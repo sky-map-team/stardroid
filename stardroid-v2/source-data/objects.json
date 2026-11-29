@@ -881,12 +881,12 @@
   "shower/northerntaurids": {
    "type": "meteor_shower",
    "ra": 58.0,
-   "dec": 22.0,
+   "dec": 22.2,
    "search_fov": 45.0,
    "activity": {
-    "from": "10-01",
+    "from": "10-20",
     "peak": "11-12",
-    "to": "11-25",
+    "to": "12-10",
     "peak_zhr": 5
    },
    "see_also": [
