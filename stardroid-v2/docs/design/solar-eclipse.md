@@ -12,8 +12,8 @@ solar eclipse is not.
 
 `core/astronomy/SolarEclipse.kt` finds the eclipse at one location by searching the topocentric
 Sun–Moon separation from `MeeusEphemeris`: least separation for greatest eclipse, then C1–C4 where
-it crosses the sum and difference of the two radii. That needs two things the Meeus Moon didn't
-have, both added here:
+it crosses the sum and difference of the two radii. That needs three things the Meeus ephemeris
+didn't have, all added here:
 
 - the observer on the ellipsoid (Meeus ch. 11) rather than a sphere, which moved a mid-latitude
   observer ~20 km and the path edge with it;
