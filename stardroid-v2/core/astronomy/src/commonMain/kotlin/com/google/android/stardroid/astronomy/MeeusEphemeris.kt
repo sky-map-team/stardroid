@@ -72,7 +72,9 @@ object MeeusEphemeris : Ephemeris {
     ): RaDec =
         when (body) {
             SolarSystemBody.MOON -> topocentricMoonPosition(time, observer)
-            SolarSystemBody.SUN -> sunApparentPosition(time) // parallax ≤ 0.002°, negligible
+            // Solar parallax is only ~8.8″, but that is a third of a solar eclipse's path-edge
+            // margin, so it is applied like the Moon's.
+            SolarSystemBody.SUN -> topocentricSunPosition(time, observer)
             else -> KeplerianEphemeris.topocentricPosition(body, time, observer)
         }
 
@@ -169,6 +171,18 @@ object MeeusEphemeris : Ephemeris {
         time: Instant,
         observer: LatLong,
     ): Double = topocentricMoonVector(time, observer).length * EARTH_EQUATORIAL_RADIUS_KM
+
+    private fun topocentricSunPosition(
+        time: Instant,
+        observer: LatLong,
+    ): RaDec {
+        val distanceEarthRadii =
+            KeplerianEphemeris.earthDistanceAu(SolarSystemBody.SUN, time) * KM_PER_AU /
+                EARTH_EQUATORIAL_RADIUS_KM
+        val topocentric =
+            sunOfDateDirection(time) * distanceEarthRadii - observerFromGeocentre(time, observer)
+        return RaDec.fromGeocentricVector(topocentric.precessedToJ2000(time))
+    }
 
     /** Observer-to-Moon vector of date, in Earth equatorial radii. */
     private fun topocentricMoonVector(

@@ -18,7 +18,10 @@ have, both added here:
 - the observer on the ellipsoid (Meeus ch. 11) rather than a sphere, which moved a mid-latitude
   observer ~20 km and the path edge with it;
 - the topocentric Moon distance, which differs from the geocentric one by up to 1.7%, enough to
-  turn a total eclipse annular.
+  turn a total eclipse annular;
+- solar parallax (~8.8″, a third of the edge margin below), applied to the topocentric Sun the
+  same way as the Moon's. With it, Madrid (partial) and Reykjavik (total) in 2026 come out on the
+  right side of the path, as they do in DE421.
 
 Besselian elements would be more accurate but are a per-eclipse table to ship and update. The
 search costs a few hundred ephemeris calls per eclipse and needs no data.
@@ -30,6 +33,9 @@ ground, so an observer within 25″ of the C2/C3 boundary is flagged `nearPathEd
 says "edge of totality" and describes the eclipse as a partial, rather than promise totality to
 someone who may not get it and might take their glasses off. A VSOP87 Sun would roughly halve
 the band.
+
+Alert times use the device time zone, which matches the saved location except for a traveller
+whose location is stale.
 
 The eclipse shown is the part with the Sun up (`visibleBegin`..`visibleEnd`); its type, magnitude
 and obscuration are for the deepest moment in that window, so a total eclipse that ends at

@@ -50,6 +50,7 @@ import com.google.android.stardroid.widget.widgetEntryPoint
 import kotlinx.coroutines.flow.first
 import kotlinx.datetime.Clock
 import kotlinx.datetime.DateTimeUnit
+import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atTime
@@ -77,6 +78,8 @@ object SolarEclipseAlertScheduler {
     internal val PLAN_HORIZON = 30.hours
 
     fun ensureScheduled(context: Context) {
+        // Up front, so the channel can be configured before the first alert arrives.
+        SolarEclipseNotifier.ensureChannel(context)
         val zone = TimeZone.currentSystemDefault()
         val now = Clock.System.now()
         // 09:00, ten hours ahead of the 19:00 "tomorrow" alert it most often arms.
@@ -217,7 +220,8 @@ class SolarEclipseAlertPosterWorker(
         val stillDue =
             eclipse != null &&
                 now < eclipse.visibleEnd &&
-                SolarEclipseAlertPlanner.keyFor(kind, eclipse, zone) == armedKey
+                SolarEclipseAlertPlanner.keyFor(kind, eclipse, zone) == armedKey &&
+                (kind != SolarEclipseAlertKind.TOMORROW || stillTheDayBefore(now, eclipse, zone))
         if (!stillDue || PostedSolarEclipseAlerts.contains(applicationContext, armedKey)) {
             Log.i(SolarEclipseAlertScheduler.TAG, "Not posting $armedKey")
             return Result.success()
@@ -228,6 +232,15 @@ class SolarEclipseAlertPosterWorker(
         return Result.success()
     }
 }
+
+/** A delayed "tomorrow" alert that runs past midnight would be wrong, so it is dropped. */
+private fun stillTheDayBefore(
+    now: Instant,
+    eclipse: SolarEclipseCircumstances,
+    zone: TimeZone,
+): Boolean =
+    now.toLocalDateTime(zone).date.plus(1, DateTimeUnit.DAY) ==
+        eclipse.visibleBegin.toLocalDateTime(zone).date
 
 /** The solar eclipse notification, on its own channel. Opens the Sun's card when tapped. */
 object SolarEclipseNotifier {
