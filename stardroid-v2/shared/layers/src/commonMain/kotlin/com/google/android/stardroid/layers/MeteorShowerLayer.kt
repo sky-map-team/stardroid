@@ -124,23 +124,20 @@ class MeteorShowerLayer(
 
     /**
      * v1's linear interpolation of the meteor rate: 0 at the window edges, [MeteorShower.peakZhr]
-     * at the peak date. Windows never cross a year boundary (generator-validated). Day-of-year
-     * arithmetic uses a fixed leap reference year so a Feb 29 catalog date never constructs an
-     * invalid [LocalDate] and interpolation is identical every year.
+     * at the peak date. Windows may wrap past Dec 31. Day offsets use [MonthDay]'s leap-year
+     * arithmetic, so a Feb 29 catalog date is valid and interpolation is identical every year.
      */
     internal fun zenithalHourlyRate(
         shower: MeteorShower,
         date: LocalDate,
     ): Double {
-        fun dayOfYear(day: MonthDay) = LocalDate(REFERENCE_YEAR, day.month, day.day).dayOfYear
-        val now = LocalDate(REFERENCE_YEAR, date.monthNumber, date.dayOfMonth).dayOfYear
-        val start = dayOfYear(shower.activeFrom)
-        val peak = dayOfYear(shower.peak)
-        val end = dayOfYear(shower.activeTo)
-        if (now < start || now > end) return 0.0
+        if (!shower.isActiveOn(date.toMonthDay())) return 0.0
+        val now = shower.daysIntoWindow(date.toMonthDay())
+        val peak = shower.peakOffset
+        val end = shower.windowLength
         val toPeak =
             when {
-                now <= peak -> if (peak == start) 1.0 else (now - start).toDouble() / (peak - start)
+                now <= peak -> if (peak == 0) 1.0 else now.toDouble() / peak
                 else -> if (end == peak) 1.0 else (end - now).toDouble() / (end - peak)
             }
         return shower.peakZhr * toPeak
@@ -156,9 +153,6 @@ class MeteorShowerLayer(
 
         /** v1 depth table: in front of the solar system (60), behind the horizon (90). */
         private const val DEPTH = 80
-
-        /** Any leap year works; 2000 makes every MonthDay (incl. Feb 29) a valid LocalDate. */
-        private const val REFERENCE_YEAR = 2000
 
         /** v1's `METEOR_THRESHOLD_PER_HR` for switching to the larger radiant graphic. */
         internal const val PEAK_ICON_THRESHOLD_ZHR = 10.0

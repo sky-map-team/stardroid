@@ -129,6 +129,36 @@ class MeteorShowerLayerTest {
         }
 
     @Test
+    fun `a window wrapping past Dec 31 shows on both sides of the new year`() =
+        runTest {
+            val layer = layer()
+            val quadrantids =
+                perseids.copy(
+                    id = CelestialObjectId("shower/quadrantids"),
+                    name = "Quadrantids",
+                    activeFrom = MonthDay(12, 28),
+                    peak = MonthDay(1, 4),
+                    activeTo = MonthDay(1, 12),
+                    peakZhr = 80,
+                )
+
+            assertThat(layer.buildScene(listOf(quadrantids), date(12, 27)).points).isEmpty()
+            assertThat(layer.buildScene(listOf(quadrantids), date(12, 30)).points).hasSize(1)
+            assertThat(layer.buildScene(listOf(quadrantids), date(1, 2)).points).hasSize(1)
+            assertThat(layer.buildScene(listOf(quadrantids), date(1, 13)).points).isEmpty()
+            assertThat(layer.zenithalHourlyRate(quadrantids, date(12, 28))).isEqualTo(0.0)
+            assertThat(layer.zenithalHourlyRate(quadrantids, date(1, 4))).isEqualTo(80.0)
+            // Dec 31 is 3 of the 7 days up to the Jan 4 peak.
+            assertThat(layer.zenithalHourlyRate(quadrantids, date(12, 31)))
+                .isWithin(1e-9)
+                .of(80.0 * 3.0 / 7.0)
+            // Jan 8 is 4 of the 8 days back down to the Jan 12 end.
+            assertThat(layer.zenithalHourlyRate(quadrantids, date(1, 8)))
+                .isWithin(1e-9)
+                .of(80.0 * 4.0 / 8.0)
+        }
+
+    @Test
     fun `handles a Feb 29 shower date in a non-leap year without crashing`() =
         runTest {
             val leapShower =

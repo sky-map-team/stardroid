@@ -233,6 +233,19 @@ class CatalogDbGeneratorTest {
     }
 
     @Test
+    fun `the quadrantid window wraps past the new year`() {
+        query(
+            "SELECT active_from, peak, active_to FROM meteor_shower " +
+                "WHERE object_id='shower/quadrantids'",
+        ) { rs ->
+            assertThat(rs.next()).isTrue()
+            assertThat(rs.getString(1)).isEqualTo("12-28")
+            assertThat(rs.getString(2)).isEqualTo("01-04")
+            assertThat(rs.getString(3)).isEqualTo("01-12")
+        }
+    }
+
+    @Test
     fun `black holes have positions but are not rendered`() {
         val expected =
             SourceDataLoader.load(sourceData).objects.count { it.type == "black_hole" }
