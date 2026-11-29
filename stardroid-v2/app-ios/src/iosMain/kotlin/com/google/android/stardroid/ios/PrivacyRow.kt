@@ -11,14 +11,12 @@ package com.google.android.stardroid.ios
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.platform.LocalUriHandler
+import com.google.android.stardroid.ui.common.PRIVACY_POLICY_URL
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.support_privacy_desc
 import com.google.android.stardroid.ui.resources.support_privacy_title
 import com.google.android.stardroid.ui.support.SupportRow
 import org.jetbrains.compose.resources.stringResource
-
-// A redirect we control, so the policy can move without a new app release.
-private const val PRIVACY_POLICY_URL = "https://privacy.getskymap.app"
 
 /** The in-app link to the privacy policy that App Review guideline 5.1.1(i) asks for. */
 @Composable
