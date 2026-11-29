@@ -11,7 +11,6 @@ package com.google.android.stardroid.ui.gallery
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.google.android.stardroid.astronomy.SpaceStations
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.GalleryItem
 import com.google.android.stardroid.catalog.LocaleSpec
@@ -27,10 +26,14 @@ import kotlinx.coroutines.launch
  * requested locale (v1's `ImageGalleryActivity` over `ObjectInfoRegistry.getAllWithImages`).
  * Tapping a tile opens the object's info card, owned by `ObjectInfoViewModel` — this view
  * model only lists. Satellite tiles are labelled here, as the catalog holds no names for them.
+ *
+ * [satelliteLabel] gives a tile label by NORAD id, or null to leave the tile unnamed. It is read
+ * on every re-list, so the labels follow a language switch.
  */
 class GalleryViewModel(
     private val catalog: suspend () -> CatalogRepository,
     private val locale: StateFlow<LocaleSpec>,
+    private val satelliteLabel: suspend (noradId: Int) -> String? = { null },
 ) : ViewModel() {
     private val _items = MutableStateFlow<List<GalleryItem>>(emptyList())
     val items: StateFlow<List<GalleryItem>> = _items.asStateFlow()
@@ -44,21 +47,13 @@ class GalleryViewModel(
     }
 
     // Satellite catalog rows have no names (see SatelliteIds), so the repository leaves them
-    // blank. Stopgap: English acronyms, untranslated;
-    // see issue 1352.
-    private fun withSatelliteLabels(items: List<GalleryItem>): List<GalleryItem> =
+    // blank and the platform supplies a localized label.
+    private suspend fun withSatelliteLabels(items: List<GalleryItem>): List<GalleryItem> =
         items
             .map { item ->
-                val label = SATELLITE_LABELS[SatelliteIds.noradIdFor(item.id)]
-                if (item.name.isEmpty() && label != null) item.copy(name = label) else item
+                if (item.name.isNotEmpty()) return@map item
+                val label = SatelliteIds.noradIdFor(item.id)?.let { satelliteLabel(it) }
+                if (label != null) item.copy(name = label) else item
             }
             .sortedBy { it.name }
-
-    private companion object {
-        val SATELLITE_LABELS =
-            mapOf(
-                SpaceStations.ISS_NORAD_ID to "ISS",
-                SpaceStations.TIANGONG_NORAD_ID to "CSS",
-            )
-    }
 }

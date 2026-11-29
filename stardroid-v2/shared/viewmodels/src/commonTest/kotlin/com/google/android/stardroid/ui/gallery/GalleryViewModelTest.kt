@@ -126,11 +126,36 @@ class GalleryViewModelTest {
                 GalleryViewModel(
                     catalog = { repository },
                     locale = MutableStateFlow(LocaleSpec("en")),
+                    satelliteLabel = { mapOf(25544 to "ISS", 48274 to "CSS")[it] },
                 )
             runCurrent()
 
             assertThat(viewModel.items.value.map { it.name })
                 .containsExactly("CSS", "Hubble", "ISS", "Jupiter", "Named")
                 .inOrder()
+        }
+
+    @Test
+    fun items_relabelSatelliteTilesWhenTheAppLanguageChanges() =
+        runTest(dispatcher) {
+            val repository =
+                GalleryRepository(
+                    listOf(GalleryItem(CelestialObjectId("satellite/25544"), "", "iss.webp")),
+                )
+            val locale = MutableStateFlow(LocaleSpec("en"))
+
+            val viewModel =
+                GalleryViewModel(
+                    catalog = { repository },
+                    locale = locale,
+                    satelliteLabel = { if (locale.value.tag == "ru") "МКС" else "ISS" },
+                )
+            runCurrent()
+            assertThat(viewModel.items.value.single().name).isEqualTo("ISS")
+
+            locale.value = LocaleSpec("ru")
+            runCurrent()
+
+            assertThat(viewModel.items.value.single().name).isEqualTo("МКС")
         }
 }

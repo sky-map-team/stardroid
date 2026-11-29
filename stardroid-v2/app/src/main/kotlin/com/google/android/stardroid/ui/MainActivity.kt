@@ -114,6 +114,7 @@ import com.google.android.stardroid.ui.map.MapViewModel
 import com.google.android.stardroid.ui.map.ReferenceFrame
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoViewModel
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.gallery_label_iss
 import com.google.android.stardroid.ui.resources.satellite_description
 import com.google.android.stardroid.ui.resources.satellite_search_name_iss
 import com.google.android.stardroid.ui.resources.satellite_search_name_tiangong
@@ -400,7 +401,16 @@ class MainActivity : ComponentActivity() {
 
     private val galleryViewModel: GalleryViewModel by viewModels {
         viewModelFactory {
-            initializer { GalleryViewModel(catalogAccess::repository, localeSource.specs) }
+            initializer {
+                GalleryViewModel(catalogAccess::repository, localeSource.specs) { norad ->
+                    when (norad) {
+                        SatelliteLayer.ISS_NORAD_ID -> getString(Res.string.gallery_label_iss)
+                        // The Chinese Space Station's official abbreviation, not translated.
+                        SatelliteLayer.TIANGONG_NORAD_ID -> "CSS"
+                        else -> null
+                    }
+                }
+            }
         }
     }
 
