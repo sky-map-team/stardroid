@@ -71,6 +71,9 @@ import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 import kotlin.coroutines.CoroutineContext
 import kotlin.math.min
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 /**
  * The card's rise/set line (D51): the next horizon crossings after the map's current time at
@@ -132,6 +135,8 @@ class ObjectInfoViewModel(
      * which is normal" versus "we could tell you, but it would be wrong". The card says which.
      */
     private val passTimesReliable: suspend () -> Boolean = { true },
+    /** Wall time for the post-dismiss tap guard; [now] is map time, which time travel moves. */
+    private val timeSource: TimeSource = TimeSource.Monotonic,
 ) : ViewModel() {
     /** The card being shown, `null` when no card is up. */
     private val _card = MutableStateFlow<ObjectInfo?>(null)
@@ -170,7 +175,10 @@ class ObjectInfoViewModel(
         }
     }
 
+    private var dismissedAt: TimeMark? = null
+
     fun dismiss() {
+        dismissedAt = timeSource.markNow()
         liveJob?.cancel()
         _card.value = null
         _live.value = null
@@ -179,8 +187,12 @@ class ObjectInfoViewModel(
     /**
      * A sky tap (v1 `ObjectInfoTapHandler.handleTap`): if the feature gates allow, hit-test the
      * tap against every curated object on an enabled layer and open the nearest card within
-     * [IdentifyGeometry.labelInclusiveTapThresholdDeg]. Silently does nothing on a miss, as v1
-     * did.
+     * [IdentifyGeometry.labelInclusiveTapThresholdDeg]. Calls [onMiss] when no card opens, so the
+     * caller can give the tap its other meaning (the chrome toggle) only then: a tap that opens a
+     * card is consumed by it (issue 1059).
+     *
+     * A tap just after a card is dismissed never identifies: it is usually the tail of the
+     * gesture that closed the card, or a second tap aimed at the card, not a new pick.
      *
      * [densityDpPerPx] lets the tolerance cover each object's label as well as the object,
      * which is what people actually aim at; see the threshold's own documentation.
@@ -193,32 +205,52 @@ class ObjectInfoViewModel(
         camera: SkyCamera,
         sensorFrame: Boolean,
         densityDpPerPx: Float,
+        onMiss: () -> Unit = {},
     ) {
-        if (widthPx <= 0 || heightPx <= 0) return
-        viewModelScope.launch {
-            if (!settings.tapToIdentify.first()) return@launch
-            if (sensorFrame && !settings.tapToIdentifyInAutoMode.first()) return@launch
-            val tapDirection =
-                IdentifyGeometry.screenToDirection(camera, widthPx, heightPx, xPx, yPx)
-            val threshold =
-                IdentifyGeometry.labelInclusiveTapThresholdDeg(
-                    fovDeg = camera.fovDeg,
-                    shortSidePx = min(widthPx, heightPx),
-                    densityDpPerPx = densityDpPerPx,
-                    labelScaleFactor = settings.fontSize.first().scale,
-                )
-            val hit =
-                withContext(computeContext) {
-                    candidates()
-                        .map {
-                            it to IdentifyGeometry.angularSeparationDeg(tapDirection, it.direction)
-                        }
-                        .filter { (_, separation) -> separation < threshold }
-                        .minByOrNull { (_, separation) -> separation }
-                        ?.first
-                } ?: return@launch
-            cardFor(hit.id)?.let { openCard(it) }
+        val justDismissed = dismissedAt?.let { it.elapsedNow() < DISMISS_TAP_GUARD } ?: false
+        if (widthPx <= 0 || heightPx <= 0 || justDismissed) {
+            onMiss()
+            return
         }
+        viewModelScope.launch {
+            val opened = identify(xPx, yPx, widthPx, heightPx, camera, sensorFrame, densityDpPerPx)
+            if (!opened) onMiss()
+        }
+    }
+
+    private suspend fun identify(
+        xPx: Float,
+        yPx: Float,
+        widthPx: Int,
+        heightPx: Int,
+        camera: SkyCamera,
+        sensorFrame: Boolean,
+        densityDpPerPx: Float,
+    ): Boolean {
+        if (!settings.tapToIdentify.first()) return false
+        if (sensorFrame && !settings.tapToIdentifyInAutoMode.first()) return false
+        val tapDirection =
+            IdentifyGeometry.screenToDirection(camera, widthPx, heightPx, xPx, yPx)
+        val threshold =
+            IdentifyGeometry.labelInclusiveTapThresholdDeg(
+                fovDeg = camera.fovDeg,
+                shortSidePx = min(widthPx, heightPx),
+                densityDpPerPx = densityDpPerPx,
+                labelScaleFactor = settings.fontSize.first().scale,
+            )
+        val hit =
+            withContext(computeContext) {
+                candidates()
+                    .map {
+                        it to IdentifyGeometry.angularSeparationDeg(tapDirection, it.direction)
+                    }
+                    .filter { (_, separation) -> separation < threshold }
+                    .minByOrNull { (_, separation) -> separation }
+                    ?.first
+            } ?: return false
+        val info = cardFor(hit.id) ?: return false
+        openCard(info)
+        return true
     }
 
     private var liveJob: Job? = null
@@ -462,6 +494,10 @@ class ObjectInfoViewModel(
         // The card keeps its sources' order (soonest first) rather than the widget's ranking.
         const val UNRANKED = 0.0
         const val SHOWER_ID_PREFIX = "shower/"
+
+        // Long enough to cover a closing tap's tail or a quick second tap, short enough that a
+        // deliberate tap on the next object still works.
+        val DISMISS_TAP_GUARD = 400.milliseconds
         val MOON_ID: CelestialObjectId = SolarSystemIds.idFor(SolarSystemBody.MOON)
         val CATALOG_LAYER_KINDS: List<Pair<LayerId, LayerKind>> =
             listOf(

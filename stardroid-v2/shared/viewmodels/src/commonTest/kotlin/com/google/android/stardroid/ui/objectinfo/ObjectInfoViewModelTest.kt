@@ -65,6 +65,8 @@ import kotlinx.datetime.Instant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TestTimeSource
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ObjectInfoViewModelTest {
@@ -128,6 +130,7 @@ class ObjectInfoViewModelTest {
     private val createdViewModels = mutableListOf<ObjectInfoViewModel>()
 
     private val locale = MutableStateFlow(LocaleSpec("en"))
+    private val timeSource = TestTimeSource()
 
     private fun viewModel(
         moonWidgetPlaced: () -> Boolean = { false },
@@ -149,6 +152,7 @@ class ObjectInfoViewModelTest {
             satellites = { satellites },
             upcomingPasses = passSearch ?: { upcomingPasses },
             passTimesReliable = { passTimesReliable },
+            timeSource = timeSource,
         ).also { createdViewModels += it }
 
     private fun ObjectInfoViewModel.riseSetState(): RiseSetState? =
@@ -274,6 +278,47 @@ class ObjectInfoViewModelTest {
             vm.tapAtCenter()
             runCurrent()
             assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+        }
+
+    @Test
+    fun `a tap that opens a card is not a miss but one that finds nothing is`() =
+        testScope.runCurrentTest {
+            givenCardedStarAtLookDirection()
+            val vm = viewModel()
+            var misses = 0
+
+            vm.tapAtCenter(onMiss = { misses++ })
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+            assertThat(misses).isEqualTo(0)
+
+            settings.setTapToIdentify(false)
+            vm.tapAtCenter(onMiss = { misses++ })
+            runCurrent()
+            assertThat(misses).isEqualTo(1)
+        }
+
+    @Test
+    fun `a tap just after a dismissal does not reopen a card`() =
+        testScope.runCurrentTest {
+            givenCardedStarAtLookDirection()
+            val vm = viewModel()
+            vm.show(SIRIUS_ID)
+            runCurrent()
+            var misses = 0
+
+            vm.dismiss()
+            timeSource += 399.milliseconds
+            vm.tapAtCenter(onMiss = { misses++ })
+            runCurrent()
+            assertThat(vm.card.value).isNull()
+            assertThat(misses).isEqualTo(1)
+
+            timeSource += 1.milliseconds
+            vm.tapAtCenter(onMiss = { misses++ })
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+            assertThat(misses).isEqualTo(1)
         }
 
     @Test
@@ -868,7 +913,10 @@ class ObjectInfoViewModelTest {
             listOf(catalogObject(SIRIUS_ID, RaDec(LOOK_RA, LOOK_DEC)))
     }
 
-    private fun ObjectInfoViewModel.tapAtCenter(sensorFrame: Boolean = false) =
+    private fun ObjectInfoViewModel.tapAtCenter(
+        sensorFrame: Boolean = false,
+        onMiss: () -> Unit = {},
+    ) =
         onSkyTap(
             xPx = WIDTH / 2f,
             yPx = HEIGHT / 2f,
@@ -877,6 +925,7 @@ class ObjectInfoViewModelTest {
             camera = CAMERA,
             sensorFrame = sensorFrame,
             densityDpPerPx = DENSITY,
+            onMiss = onMiss,
         )
 
     @Test

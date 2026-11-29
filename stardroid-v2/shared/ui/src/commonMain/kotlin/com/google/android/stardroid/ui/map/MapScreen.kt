@@ -375,14 +375,10 @@ fun MapScreen(
         }
     }
 
-    // A still finger on the sky — v1's onSingleTapUp — toggles the control chrome (v1's
-    // FullscreenControlsManager) and asks object info to identify the spot.
+    // A still finger on the sky — v1's onSingleTapUp — asks object info to identify the spot,
+    // and only when that opens no card toggles the control chrome (v1's
+    // FullscreenControlsManager): a tap that opens a card is consumed by it.
     val onSkyTap: (Offset) -> Unit = { offset ->
-        chromeToggledByUser = true
-        // Persisted, so later runs get v1's auto-hide: they have now seen the chrome go away
-        // and come back by their own hand.
-        mapViewModel.onChromeToggledByUser()
-        chromeVisible = !chromeVisible
         objectInfoViewModel.onSkyTap(
             xPx = offset.x,
             yPx = offset.y,
@@ -391,6 +387,13 @@ fun MapScreen(
             camera = camera,
             sensorFrame = referenceFrame == ReferenceFrame.SENSOR,
             densityDpPerPx = tapDensity,
+            onMiss = {
+                chromeToggledByUser = true
+                // Persisted, so later runs get v1's auto-hide: they have now seen the chrome go
+                // away and come back by their own hand.
+                mapViewModel.onChromeToggledByUser()
+                chromeVisible = !chromeVisible
+            },
         )
     }
     // A double tap in manual mode flips horizon auto-leveling.
