@@ -23,6 +23,8 @@ import kotlinx.cinterop.alloc
 import kotlinx.cinterop.memScoped
 import kotlinx.cinterop.ptr
 import kotlinx.cinterop.toKString
+import kotlinx.cinterop.useContents
+import platform.CoreGraphics.CGRectMake
 import platform.CoreLocation.CLLocationManager
 import platform.Foundation.NSBundle
 import platform.Foundation.NSURL
@@ -136,8 +138,14 @@ fun sendDiagnosticsReport(
 internal fun shareText(text: String) {
     val top = topViewController() ?: return
     val sheet = UIActivityViewController(listOf(text), null)
-    // An iPad shows the sheet as a popover, which needs an anchor.
-    sheet.popoverPresentationController?.sourceView = top.view
+    // An iPad shows the sheet as a popover, which needs an anchor. Centre it with no arrow, since
+    // the tapped control isn't known here.
+    sheet.popoverPresentationController?.let { popover ->
+        popover.sourceView = top.view
+        popover.sourceRect =
+            top.view.bounds.useContents { CGRectMake(size.width / 2, size.height / 2, 0.0, 0.0) }
+        popover.permittedArrowDirections = 0uL
+    }
     top.presentViewController(sheet, animated = true, completion = null)
 }
 
