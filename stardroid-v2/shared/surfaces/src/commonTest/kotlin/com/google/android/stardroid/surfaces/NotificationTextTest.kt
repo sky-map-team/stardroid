@@ -110,7 +110,7 @@ class NotificationTextTest {
     }
 
     @Test
-    fun `an eclipse body gives the visible start, not the peak`() {
+    fun `an eclipse body gives its visible start rather than its peak`() {
         val eclipse = nextLunarEclipse(Instant.parse("2026-02-01T12:00:00Z"))!!
         val timed =
             NotificationText(
