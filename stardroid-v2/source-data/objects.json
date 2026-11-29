@@ -797,7 +797,7 @@
     "from": "04-19",
     "peak": "05-06",
     "to": "05-28",
-    "peak_zhr": 70
+    "peak_zhr": 50
    },
    "see_also": [
     "constellation/aquarius"
@@ -810,9 +810,9 @@
    "search_fov": 45.0,
    "activity": {
     "from": "07-12",
-    "peak": "07-30",
+    "peak": "07-31",
     "to": "08-23",
-    "peak_zhr": 16
+    "peak_zhr": 25
    },
    "see_also": [
     "constellation/aquarius"
@@ -824,10 +824,10 @@
    "dec": 33.0,
    "search_fov": 45.0,
    "activity": {
-    "from": "12-06",
+    "from": "12-04",
     "peak": "12-14",
-    "to": "12-17",
-    "peak_zhr": 120
+    "to": "12-20",
+    "peak_zhr": 150
    },
    "see_also": [
     "constellation/gemini"
@@ -842,7 +842,7 @@
     "from": "11-06",
     "peak": "11-18",
     "to": "11-30",
-    "peak_zhr": 20
+    "peak_zhr": 15
    },
    "see_also": [
     "constellation/leo"
@@ -854,9 +854,9 @@
    "dec": 34.0,
    "search_fov": 45.0,
    "activity": {
-    "from": "04-16",
-    "peak": "04-22",
-    "to": "04-25",
+    "from": "04-14",
+    "peak": "04-23",
+    "to": "04-30",
     "peak_zhr": 18
    },
    "see_also": [
@@ -870,9 +870,9 @@
    "search_fov": 45.0,
    "activity": {
     "from": "10-02",
-    "peak": "10-21",
+    "peak": "10-22",
     "to": "11-07",
-    "peak_zhr": 25
+    "peak_zhr": 20
    },
    "see_also": [
     "constellation/orion"
@@ -930,7 +930,7 @@
    "dec": 76.0,
    "search_fov": 45.0,
    "activity": {
-    "from": "12-16",
+    "from": "12-17",
     "peak": "12-23",
     "to": "12-26",
     "peak_zhr": 10
