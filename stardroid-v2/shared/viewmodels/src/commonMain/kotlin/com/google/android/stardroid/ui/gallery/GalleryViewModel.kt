@@ -65,7 +65,10 @@ class GalleryViewModel(
 
 // Compares runs of digits by value, so M2 sorts before M10 and M101 (issue 792).
 internal object NaturalOrder : Comparator<String> {
-    override fun compare(a: String, b: String): Int {
+    override fun compare(
+        a: String,
+        b: String,
+    ): Int {
         var i = 0
         var j = 0
         while (i < a.length && j < b.length) {
@@ -88,7 +91,10 @@ internal object NaturalOrder : Comparator<String> {
         return (a.length - i).compareTo(b.length - j).takeIf { it != 0 } ?: a.compareTo(b)
     }
 
-    private fun digitRunEnd(s: String, start: Int): Int {
+    private fun digitRunEnd(
+        s: String,
+        start: Int,
+    ): Int {
         var end = start
         while (end < s.length && s[end].isAsciiDigit()) end++
         return end
