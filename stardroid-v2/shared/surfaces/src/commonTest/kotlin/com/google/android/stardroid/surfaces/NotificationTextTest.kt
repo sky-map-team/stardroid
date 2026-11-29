@@ -8,6 +8,8 @@
  */
 package com.google.android.stardroid.surfaces
 
+import com.google.android.stardroid.astronomy.LunarEclipseCircumstances
+import com.google.android.stardroid.astronomy.LunarEclipseType
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.nextLunarEclipse
@@ -22,6 +24,7 @@ import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.text.TextSource
 import kotlinx.datetime.Instant
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.hours
 
 class NotificationTextTest {
     private val peakTime = Instant.parse("2026-08-12T23:00:00Z")
@@ -99,12 +102,45 @@ class NotificationTextTest {
     }
 
     @Test
-    fun `an eclipse is named by its type and timed by its peak`() {
+    fun `an eclipse is named by its type`() {
         val eclipse = nextLunarEclipse(Instant.parse("2026-02-01T12:00:00Z"))!!
 
         assertThat(text.eclipseTitle(eclipse))
             .isEqualTo("NOTIF_ECLIPSE_TITLE(TONIGHT_LUNAR_ECLIPSE_TOTAL())")
-        assertThat(text.eclipseBody(eclipse)).isEqualTo("NOTIF_ECLIPSE_TEXT(t)")
+    }
+
+    @Test
+    fun `an eclipse body gives the visible start, not the peak`() {
+        val eclipse = nextLunarEclipse(Instant.parse("2026-02-01T12:00:00Z"))!!
+        val timed =
+            NotificationText(
+                texts = TextSource { id, args -> "$id(${args.joinToString()})" },
+                formatTime = { it.toString() },
+            )
+
+        assertThat(timed.eclipseBody(eclipse))
+            .isEqualTo("NOTIF_ECLIPSE_TEXT(${eclipse.umbralBegin})")
+    }
+
+    @Test
+    fun `a penumbral eclipse body gives the first penumbral contact`() {
+        val start = Instant.parse("2026-01-01T00:00:00Z")
+        val eclipse =
+            LunarEclipseCircumstances(
+                type = LunarEclipseType.PENUMBRAL,
+                greatestEclipse = start + 2.hours,
+                umbralMagnitude = -0.2,
+                penumbralMagnitude = 0.8,
+                penumbralBegin = start,
+                penumbralEnd = start + 4.hours,
+            )
+        val timed =
+            NotificationText(
+                texts = TextSource { id, args -> "$id(${args.joinToString()})" },
+                formatTime = { it.toString() },
+            )
+
+        assertThat(timed.eclipseBody(eclipse)).isEqualTo("NOTIF_ECLIPSE_TEXT($start)")
     }
 
     private companion object {
