@@ -154,6 +154,7 @@ fun SettingsScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val legacyPathActive by viewModel.legacyPathActive.collectAsStateWithLifecycle()
+    val uriHandler = LocalUriHandler.current
     Scaffold(
         topBar = {
             TopAppBar(
@@ -311,9 +312,7 @@ fun SettingsScreen(
                         onCheckedChange = viewModel::setEnableAnalytics,
                     )
                 }
-                // Always shown, even without the analytics switch: both stores expect the policy
-                // to be reachable from inside the app.
-                val uriHandler = LocalUriHandler.current
+                // Unconditional: the stores expect the policy to be reachable in-app.
                 NavigationRow(
                     title = stringResource(Res.string.support_privacy_title),
                     summary = stringResource(Res.string.support_privacy_desc),
