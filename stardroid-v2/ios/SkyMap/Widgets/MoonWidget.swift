@@ -116,10 +116,10 @@ struct MoonWidgetView: View {
             .minimumScaleFactor(0.8)
     }
 
-    /// The small widget's column beside a sun column, their rows level with each other.
+    /// The medium widget: the moon column beside the sun column, rows level.
     private func medium(phase: String) -> some View {
         let rows = max(entry.snapshot.crossings.count, entry.snapshot.sunCrossings.count)
-        return HStack(alignment: .center, spacing: 8) {
+        return HStack(alignment: .top, spacing: 8) {
             moonColumn(phase: phase, detail: nextPhaseLine, rows: rows).frame(maxWidth: .infinity)
             sunColumn(rows: rows).frame(maxWidth: .infinity)
         }
@@ -200,6 +200,8 @@ struct MoonWidgetView: View {
     private var dayLengthLine: String {
         let snapshot = entry.snapshot
         guard snapshot.dayLengthMinutes >= 0 else {
+            // Only no crossing at all means polar day or night; otherwise the span wasn't found.
+            guard snapshot.sunCrossings.isEmpty else { return " " }
             return widgetText(snapshot.sunUp ? "sun_widget_up_all_day" : "sun_widget_down_all_day")
         }
         return widgetText(

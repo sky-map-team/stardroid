@@ -57,6 +57,21 @@ class SunWidgetModelTest {
     }
 
     @Test
+    fun polarTransitions_neverGiveImplausibleSpans() {
+        // Tromsø across the start and end of midnight sun and polar night, every 3 hours.
+        val tromso = LatLong(69.65, 18.96)
+        val windows =
+            listOf(utc(2024, 5, 14), utc(2024, 7, 18), utc(2024, 11, 21), utc(2025, 1, 10))
+        for (start in windows) {
+            for (step in 0 until 14 * 8) {
+                val model = sunWidgetModel(start + (step * 3).hours, tromso)
+                model.dayLength?.let { assertThat(it.isPositive() && it <= 24.hours).isTrue() }
+                model.dayLengthChange?.let { assertThat(it.absoluteValue < 1.hours).isTrue() }
+            }
+        }
+    }
+
+    @Test
     fun polarNight_hasNoDayLength() {
         // Longyearbyen in December: the Sun never rises.
         val model = sunWidgetModel(utc(2024, 12, 21, 12), LatLong(78.22, 15.65))

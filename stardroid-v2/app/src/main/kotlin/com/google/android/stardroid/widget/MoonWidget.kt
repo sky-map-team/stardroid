@@ -68,9 +68,9 @@ import com.google.android.stardroid.surfaces.MOON_OBJECT_ID as SHARED_MOON_OBJEC
 /**
  * The moon-phase home-screen widget (D75): drawn phase disc, phase name, illumination, and
  * today's moonrise/set. Widened to about four cells it adds a sun column: sunrise/set and the
- * day's length. All astronomy lives in `:core:astronomy`'s [moonWidgetModel]; this
- * class only formats and draws. Rendered fresh on every [provideContent] call, so a refresh
- * is just [androidx.glance.appwidget.updateAll] from [MoonWidgetRefreshWorker].
+ * day's length. All astronomy lives in `:core:astronomy`'s [moonWidgetModel]; this class only
+ * formats and draws. Rendered fresh on every [provideContent] call, so a refresh is just
+ * [androidx.glance.appwidget.updateAll] from [MoonWidgetRefreshWorker].
  */
 class MoonWidget : GlanceAppWidget() {
     override val sizeMode = SizeMode.Responsive(setOf(COMPACT_SIZE) + FULL_SIZES + WIDE_SIZES)
@@ -380,6 +380,8 @@ private fun dayLengthLine(
             val (hours, minutes) = hoursAndMinutes(length)
             context.getString(R.string.sun_widget_day_length, hours, minutes)
         }
+        // Only no crossing at all means polar day or night; otherwise the span just wasn't found.
+        sun.riseTime != null || sun.setTime != null -> " "
         sun.sunUp == true -> context.getString(R.string.sun_widget_up_all_day)
         else -> context.getString(R.string.sun_widget_down_all_day)
     }
