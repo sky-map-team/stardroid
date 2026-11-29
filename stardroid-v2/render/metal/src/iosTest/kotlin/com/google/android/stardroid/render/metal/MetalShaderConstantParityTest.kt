@@ -11,6 +11,7 @@ package com.google.android.stardroid.render.metal
 
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.MoonShading
+import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.testing.assertThat
 import kotlin.test.Test
@@ -34,6 +35,13 @@ class MetalShaderConstantParityTest {
         val match =
             pattern.find(MetalShaderSource.SOURCE) ?: error("No `float $name` in the Metal source")
         return match.groupValues[1].toDouble()
+    }
+
+    private fun metalIntConstant(name: String): Int {
+        val pattern = Regex("(?m)^\\s*(?:constant|const)\\s+int\\s+$name\\s*=\\s*(-?[0-9]+)\\s*;")
+        val match =
+            pattern.find(MetalShaderSource.SOURCE) ?: error("No `int $name` in the Metal source")
+        return match.groupValues[1].toInt()
     }
 
     @Test
@@ -74,6 +82,21 @@ class MetalShaderConstantParityTest {
             )
         for ((name, kotlinValue) in expected) {
             assertThat(metalConstant(name)).isWithin(1e-12).of(kotlinValue)
+        }
+    }
+
+    @Test
+    fun theSpriteModesMatchTheirKotlinOriginals() {
+        // The halo's colour and width are uniforms fed from LabelFrame, so only the modes are
+        // transcribed into the shader.
+        val expected =
+            mapOf(
+                "MODE_ICON" to SpriteInstances.MODE_ICON,
+                "MODE_GLYPH" to SpriteInstances.MODE_GLYPH,
+                "MODE_RULE" to SpriteInstances.MODE_RULE,
+            )
+        for ((name, kotlinValue) in expected) {
+            assertThat(metalIntConstant(name)).isEqualTo(kotlinValue)
         }
     }
 }

@@ -111,6 +111,25 @@ class ShaderConstantParityTest {
     }
 
     @Test
+    fun `the sprite modes match their Kotlin originals`() {
+        // The halo's colour and width are uniforms fed from LabelFrame, so only the modes are
+        // transcribed into the shader.
+        val sprite = source("sprite.frag")
+        val expected =
+            mapOf(
+                "MODE_ICON" to SpriteBatch.MODE_ICON,
+                "MODE_GLYPH" to SpriteBatch.MODE_GLYPH,
+                "MODE_RULE" to SpriteBatch.MODE_RULE,
+            )
+        for ((name, kotlinValue) in expected) {
+            val match =
+                Regex("(?m)^\\s*const\\s+int\\s+$name\\s*=\\s*(-?[0-9]+)\\s*;").find(sprite)
+                    ?: error("No `const int $name` in sprite.frag")
+            assertThat(match.groupValues[1].toInt()).isEqualTo(kotlinValue)
+        }
+    }
+
+    @Test
     fun `the fragment stage is guaranteed full precision, which the ramp floor relies on`() {
         // EDGE_RAMP_MIN_DEG sits just above fp32 noise. At mediump it would be below half-float
         // resolution and the floor would mean nothing, so the precision qualifier is load-bearing
