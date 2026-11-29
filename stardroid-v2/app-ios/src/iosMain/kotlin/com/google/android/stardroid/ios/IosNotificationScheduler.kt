@@ -11,9 +11,11 @@ package com.google.android.stardroid.ios
 import com.google.android.stardroid.astronomy.MeeusEphemeris
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.nextLunarEclipse
+import com.google.android.stardroid.astronomy.nextSolarEclipse
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.SatelliteIds
+import com.google.android.stardroid.events.SOLAR_ECLIPSE_MIN_OBSCURATION
 import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.math.LatLong
@@ -121,6 +123,12 @@ internal class IosNotificationScheduler(
                                     null
                                 },
                             preferences = preferences,
+                            solarEclipse =
+                                if (preferences.eclipses && location != null) {
+                                    nextSolarEclipse(now, location, SOLAR_ECLIPSE_MIN_OBSCURATION)
+                                } else {
+                                    null
+                                },
                         ),
                     )
                 }

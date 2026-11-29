@@ -804,7 +804,7 @@ class ObjectInfoViewModelTest {
         }
 
     @Test
-    fun `the Sun card has no upcoming section`() =
+    fun `the Sun card shows the next solar eclipse seen from here`() =
         testScope.runCurrentTest {
             val sun = SolarSystemIds.idFor(SolarSystemBody.SUN)
             repository.infos[sun] = objectInfo(sun, "Sun")
@@ -812,7 +812,10 @@ class ObjectInfoViewModelTest {
 
             vm.show(sun)
             runCurrent()
-            assertThat(vm.live.value?.upcoming).isNull()
+            // From London, the deep partial of 12 August 2026.
+            val events = (vm.live.value?.upcoming as Upcoming.Events).events
+            val eclipse = events.filterIsInstance<SkyEvent.SolarEclipseUpcoming>().single()
+            assertThat(eclipse.circumstances.greatestEclipse.toString()).startsWith("2026-08-12")
         }
 
     @Test

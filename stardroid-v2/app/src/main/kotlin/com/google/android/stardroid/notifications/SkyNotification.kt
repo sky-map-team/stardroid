@@ -26,4 +26,5 @@ enum class SkyNotification(
 
     /** The at-rise "happening now" pass alert; separate from [SATELLITE_PASS] so both can show. */
     SATELLITE_PASS_NOW(46),
+    SOLAR_ECLIPSE(47),
 }

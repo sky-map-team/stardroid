@@ -44,6 +44,11 @@ class AndroidTextSource(
             TextId.NOTIF_PASS_TEXT -> R.string.notif_pass_text
             TextId.NOTIF_ECLIPSE_TITLE -> R.string.notif_eclipse_title
             TextId.NOTIF_ECLIPSE_TEXT -> R.string.notif_eclipse_text
+            TextId.NOTIF_SOLAR_ECLIPSE_TOMORROW_TITLE -> R.string.notif_solar_eclipse_tomorrow_title
+            TextId.NOTIF_SOLAR_ECLIPSE_SOON_TITLE -> R.string.notif_solar_eclipse_soon_title
+            TextId.NOTIF_SOLAR_ECLIPSE_PARTIAL_TEXT -> R.string.notif_solar_eclipse_partial_text
+            TextId.NOTIF_SOLAR_ECLIPSE_TOTAL_TEXT -> R.string.notif_solar_eclipse_total_text
+            TextId.NOTIF_SOLAR_ECLIPSE_ANNULAR_TEXT -> R.string.notif_solar_eclipse_annular_text
             TextId.SATELLITE_NAME_ISS -> R.string.satellite_name_iss
             TextId.SATELLITE_NAME_TIANGONG -> R.string.satellite_name_tiangong
             TextId.TONIGHT_WELL_PLACED -> R.string.tonight_well_placed
@@ -57,6 +62,12 @@ class AndroidTextSource(
             TextId.TONIGHT_LUNAR_ECLIPSE_TOTAL -> R.string.tonight_lunar_eclipse_total
             TextId.TONIGHT_LUNAR_ECLIPSE_PARTIAL -> R.string.tonight_lunar_eclipse_partial
             TextId.TONIGHT_LUNAR_ECLIPSE_PENUMBRAL -> R.string.tonight_lunar_eclipse_penumbral
+            TextId.TONIGHT_SOLAR_ECLIPSE_TOTAL -> R.string.tonight_solar_eclipse_total
+            TextId.TONIGHT_SOLAR_ECLIPSE_ANNULAR -> R.string.tonight_solar_eclipse_annular
+            TextId.TONIGHT_SOLAR_ECLIPSE_PARTIAL -> R.string.tonight_solar_eclipse_partial
+            TextId.TONIGHT_SOLAR_ECLIPSE_EDGE_TOTAL -> R.string.tonight_solar_eclipse_edge_total
+            TextId.TONIGHT_SOLAR_ECLIPSE_EDGE_ANNULAR -> R.string.tonight_solar_eclipse_edge_annular
+            TextId.TONIGHT_TRAILING_ECLIPSE_COVERED -> R.string.tonight_trailing_eclipse_covered
             TextId.TONIGHT_TRAILING_DIRECTION -> R.string.tonight_trailing_direction
             TextId.TONIGHT_TRAILING_MOON -> R.string.tonight_trailing_moon
             TextId.TONIGHT_TRAILING_PASS_PEAK -> R.string.tonight_trailing_pass_peak

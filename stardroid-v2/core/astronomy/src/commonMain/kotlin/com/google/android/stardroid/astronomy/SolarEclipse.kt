@@ -57,14 +57,19 @@ data class SolarEclipseCircumstances(
     val centralEnd: Instant?,
     /** C4, the Moon leaves the Sun. */
     val partialEnd: Instant,
+    /**
+     * What the central path is, TOTAL or ANNULAR, whether or not the observer is in it: the
+     * Moon's disc against the Sun's at greatest eclipse. Names the path for [nearPathEdge].
+     */
+    val pathType: SolarEclipseType,
     /** The later of C1 and sunrise. */
     val visibleBegin: Instant,
     /** The earlier of C4 and sunset. */
     val visibleEnd: Instant,
     /**
      * The observer is close enough to the edge of the total or annular path, on either side,
-     * that this model can't say for sure whether they're in it. Show "near the edge of the
-     * path" rather than a promise.
+     * that this model can't say for sure whether they're in it, at a time the Sun is up. Show
+     * "edge of the path" rather than a promise.
      */
     val nearPathEdge: Boolean,
 )
@@ -111,6 +116,7 @@ fun solarEclipseNear(
             else -> SolarEclipseType.ANNULAR
         }
     val edgeGap = abs(atGreatest.separationDeg - atGreatest.centralDeg) * ARCSEC_PER_DEG
+    val greatestSeen = deepest == greatestSeconds
     return SolarEclipseCircumstances(
         type = type,
         greatestEclipse = deepest.toInstant(),
@@ -121,9 +127,17 @@ fun solarEclipseNear(
         centralBegin = c2?.toInstant(),
         centralEnd = c3?.toInstant(),
         partialEnd = c4.toInstant(),
+        pathType =
+            if (atGreatest.moonRadiusDeg > atGreatest.sunRadiusDeg) {
+                SolarEclipseType.TOTAL
+            } else {
+                SolarEclipseType.ANNULAR
+            },
         visibleBegin = visibleBegin.toInstant(),
         visibleEnd = visibleEnd.toInstant(),
-        nearPathEdge = edgeGap < PATH_EDGE_MARGIN_ARCSEC,
+        // Only where the path's edge is crossed with the Sun up; otherwise the label would
+        // describe a part of the eclipse that happens below the horizon.
+        nearPathEdge = greatestSeen && edgeGap < PATH_EDGE_MARGIN_ARCSEC,
     )
 }
 
