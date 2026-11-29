@@ -102,6 +102,20 @@ class MoonWidgetModelTest {
         assertThat(model.illuminationPercent.toDouble()).isWithin(0.5).of(exact)
     }
 
+    @Test
+    fun nextMajorPhase_isWhicheverOfFullOrNewComesFirst() {
+        // Waxing gibbous on 2024-01-18; full moon 2024-01-25 17:54 UTC comes before the next new.
+        val waxing = moonWidgetModel(utc(2024, 1, 18, 12), null)
+        assertThat(waxing.nextMajorPhase).isEqualTo(LunarPhase.FULL)
+        assertThat((waxing.nextMajorPhaseTime - utc(2024, 1, 25, 17, 54)).absoluteValue < 6.hours)
+            .isTrue()
+        // Waning on 2024-01-30; new moon 2024-02-09 22:59 UTC is next.
+        val waning = moonWidgetModel(utc(2024, 1, 30, 12), null)
+        assertThat(waning.nextMajorPhase).isEqualTo(LunarPhase.NEW)
+        assertThat((waning.nextMajorPhaseTime - utc(2024, 2, 9, 22, 59)).absoluteValue < 6.hours)
+            .isTrue()
+    }
+
     private companion object {
         val LONDON = LatLong(51.51, -0.13)
         val SYDNEY = LatLong(-33.87, 151.21)

@@ -36,6 +36,9 @@ data class MoonWidgetModel(
     val riseTime: Instant?,
     /** Next moonset after the model's time, or null without a location or crossing (D51). */
     val setTime: Instant?,
+    /** Whichever of full or new moon comes next. */
+    val nextMajorPhase: LunarPhase,
+    val nextMajorPhaseTime: Instant,
 )
 
 /** The day of the lunar cycle, counting the day of new moon as day 1. */
@@ -57,6 +60,8 @@ fun moonWidgetModel(
     val waxing =
         ephemeris.phaseAngleDeg(SolarSystemBody.MOON, time + 1.days) <
             ephemeris.phaseAngleDeg(SolarSystemBody.MOON, time)
+    val nextFull = nextLunarPhaseEvent(LunarPhase.FULL, time, ephemeris)
+    val nextNew = nextLunarPhaseEvent(LunarPhase.NEW, time, ephemeris)
     return MoonWidgetModel(
         phase = lunarPhaseBucket(time, ephemeris),
         illuminatedFraction = ephemeris.illuminatedFraction(SolarSystemBody.MOON, time),
@@ -71,5 +76,7 @@ fun moonWidgetModel(
             location?.let {
                 nextRiseSetTime(SolarSystemBody.MOON, time, it, RiseSetIndicator.SET, ephemeris)
             },
+        nextMajorPhase = if (nextFull < nextNew) LunarPhase.FULL else LunarPhase.NEW,
+        nextMajorPhaseTime = minOf(nextFull, nextNew),
     )
 }
