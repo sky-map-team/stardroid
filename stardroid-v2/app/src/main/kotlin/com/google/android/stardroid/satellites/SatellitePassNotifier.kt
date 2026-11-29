@@ -32,7 +32,6 @@ import com.google.android.stardroid.settings.Settings
 import com.google.android.stardroid.ui.MainActivity
 import com.google.android.stardroid.widget.MoonWidget
 import kotlinx.coroutines.flow.first
-import kotlinx.datetime.Clock
 import kotlinx.datetime.Instant
 
 /**
@@ -93,9 +92,8 @@ object SatellitePassNotifier {
         context: Context,
         noradId: Int,
         passStart: Instant,
-        now: Instant = Clock.System.now(),
+        timeoutMillis: Long,
     ) {
-        val timeout = PassAlerts.timeoutMillis(passStart, now) ?: return
         if (!SkyNotifier.canPost(context, CHANNEL_PASSES)) return
         ensureChannel(context)
         val words = notificationText(context)
@@ -103,7 +101,7 @@ object SatellitePassNotifier {
             baseBuilder(context, CHANNEL_PASSES, noradId, SkyNotification.SATELLITE_PASS)
                 .setContentTitle(words.passTitle(noradId, satelliteName(context, noradId)))
                 .setContentText(words.passBody(passStart))
-                .setTimeoutAfter(timeout)
+                .setTimeoutAfter(timeoutMillis)
                 .build()
         notify(context, SkyNotification.SATELLITE_PASS, notification)
     }
@@ -112,13 +110,11 @@ object SatellitePassNotifier {
     fun postRising(
         context: Context,
         noradId: Int,
-        passEnd: Instant,
-        now: Instant = Clock.System.now(),
+        timeoutMillis: Long,
     ) {
         // The "soon" alert is now wrong, so it goes rather than lingering beside this one — even
         // if the user has muted this channel.
         NotificationManagerCompat.from(context).cancel(SkyNotification.SATELLITE_PASS.id)
-        val timeout = PassAlerts.timeoutMillis(passEnd, now) ?: return
         if (!SkyNotifier.canPost(context, CHANNEL_PASSES_NOW)) return
         ensureChannel(context)
         val notification =
@@ -130,7 +126,7 @@ object SatellitePassNotifier {
                     ),
                 ).setContentText(context.getString(R.string.notif_pass_now_text))
                 .setCategory(NotificationCompat.CATEGORY_EVENT)
-                .setTimeoutAfter(timeout)
+                .setTimeoutAfter(timeoutMillis)
                 .build()
         notify(context, SkyNotification.SATELLITE_PASS_NOW, notification)
     }

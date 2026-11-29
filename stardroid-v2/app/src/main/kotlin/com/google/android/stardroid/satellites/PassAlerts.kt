@@ -175,21 +175,10 @@ object PassAlerts {
         }
     }
 
-    /** True once the pass has begun; a late alert would send the user to an empty sky. */
-    internal fun isStale(
-        passStart: Instant,
-        now: Instant,
-    ): Boolean = now >= passStart
-
-    /** True once the pass has ended; the at-rise alert is still worth posting until then. */
-    internal fun isOver(
-        passEnd: Instant,
-        now: Instant,
-    ): Boolean = now >= passEnd
-
     /**
-     * How long a notification about an event at [until] should live, or null if it has already
-     * passed. Used with `setTimeoutAfter` so an unseen alert does not outlive its moment.
+     * Remaining lifetime of an alert about an event at [until], or null once it has passed. An
+     * advance alert past the pass start would send the user to an empty sky; an at-rise alert is
+     * still worth posting until the pass ends.
      */
     internal fun timeoutMillis(
         until: Instant,
@@ -240,8 +229,6 @@ class PassAlertReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
-                // goAsync() allows ~10 s before the system kills the process; stay inside it so
-                // finish() always runs.
                 withTimeout(RECEIVER_BUDGET) { deliver(context, atRise, noradId, start, end) }
             } catch (e: TimeoutCancellationException) {
                 Log.w(TAG, "Pass alert timed out before posting", e)
@@ -264,25 +251,33 @@ class PassAlertReceiver : BroadcastReceiver() {
     ) {
         if (!passAlertsEnabled(context)) {
             Log.i(TAG, "Pass alert fired but the opt-in is off; not posting")
-        } else if (atRise) {
-            // Inexact alarms land a little late, so unlike the advance alert this one is
-            // still useful after the nominal start, until the pass is over.
-            if (end == null || PassAlerts.isOver(end, Clock.System.now())) {
+            return
+        }
+        // Checked only now, since the DataStore read above can be slow on a Doze wake-up, and the
+        // OS may have deferred the alarm itself (e.g. OEM battery managers). Inexact alarms land a
+        // little late, so the at-rise alert stays useful after the nominal start.
+        val now = Clock.System.now()
+        if (atRise) {
+            val timeout = end?.let { PassAlerts.timeoutMillis(it, now) }
+            if (timeout == null) {
                 Log.i(TAG, "Rise alert fired after the pass ended; not posting")
             } else {
-                SatellitePassNotifier.postRising(context, noradId, end)
+                SatellitePassNotifier.postRising(context, noradId, timeout)
             }
-        } else if (PassAlerts.isStale(start, Clock.System.now())) {
-            // Checked after the DataStore read, which can be slow on a Doze wake-up. The OS
-            // may also have deferred the alarm itself (e.g. OEM battery managers).
-            Log.i(TAG, "Pass alert fired after the pass began ($start); not posting")
         } else {
-            SatellitePassNotifier.post(context, noradId, start)
+            val timeout = PassAlerts.timeoutMillis(start, now)
+            if (timeout == null) {
+                Log.i(TAG, "Pass alert fired after the pass began ($start); not posting")
+            } else {
+                SatellitePassNotifier.post(context, noradId, start, timeout)
+            }
         }
     }
 
     private companion object {
         const val TAG = "PassAlerts"
+
+        // goAsync() allows ~10 s before the system kills the process.
         val RECEIVER_BUDGET = 8.seconds
     }
 }
