@@ -146,10 +146,14 @@ class CatalogDbGeneratorTest {
             .isEqualTo(expectedStars)
         assertThat(queryInt("SELECT COUNT(*) FROM celestial_object WHERE layer_kind='deep_sky'"))
             .isAtLeast(130)
+        val loaded = SourceDataLoader.load(sourceData)
+        val expectedConstellations = loaded.objects.count { it.layerKind == "constellations" }
+        // The 88 IAU constellations, plus any extras the catalog adds.
+        assertThat(expectedConstellations).isAtLeast(88)
         assertThat(
             queryInt("SELECT COUNT(*) FROM celestial_object WHERE layer_kind='constellations'"),
-        ).isEqualTo(89)
-        assertThat(queryInt("SELECT COUNT(*) FROM figure")).isEqualTo(89)
+        ).isEqualTo(expectedConstellations)
+        assertThat(queryInt("SELECT COUNT(*) FROM figure")).isEqualTo(loaded.figures.size)
         assertThat(queryInt("SELECT COUNT(*) FROM figure_vertex")).isAtLeast(900)
     }
 
@@ -195,24 +199,27 @@ class CatalogDbGeneratorTest {
 
     @Test
     fun `meteor showers are rendered with an activity sidecar row each`() {
+        // Counts come from the source data, so adding a shower needs no test change.
+        val expected = SourceDataLoader.load(sourceData).showers.size
+        assertThat(expected).isAtLeast(1)
         // Every shower is in the meteor-showers layer with a position and a search FOV…
         query(
             "SELECT COUNT(*), COUNT(ra), COUNT(search_fov) FROM celestial_object " +
                 "WHERE layer_kind='meteor_showers'",
         ) { rs ->
             assertThat(rs.next()).isTrue()
-            assertThat(rs.getInt(1)).isEqualTo(13)
-            assertThat(rs.getInt(2)).isEqualTo(13)
-            assertThat(rs.getInt(3)).isEqualTo(13)
+            assertThat(rs.getInt(1)).isEqualTo(expected)
+            assertThat(rs.getInt(2)).isEqualTo(expected)
+            assertThat(rs.getInt(3)).isEqualTo(expected)
         }
         // …and exactly one sidecar row, all of which join back to a shower object.
-        assertThat(queryInt("SELECT COUNT(*) FROM meteor_shower")).isEqualTo(13)
+        assertThat(queryInt("SELECT COUNT(*) FROM meteor_shower")).isEqualTo(expected)
         assertThat(
             queryInt(
                 "SELECT COUNT(*) FROM meteor_shower s JOIN celestial_object o " +
                     "ON o.id = s.object_id WHERE o.layer_kind='meteor_showers'",
             ),
-        ).isEqualTo(13)
+        ).isEqualTo(expected)
         query(
             "SELECT active_from, peak, active_to, peak_zhr FROM meteor_shower " +
                 "WHERE object_id='shower/perseids'",
@@ -227,13 +234,16 @@ class CatalogDbGeneratorTest {
 
     @Test
     fun `black holes have positions but are not rendered`() {
+        val expected =
+            SourceDataLoader.load(sourceData).objects.count { it.type == "black_hole" }
+        assertThat(expected).isAtLeast(1)
         query(
             "SELECT COUNT(*), COUNT(ra), COUNT(layer_kind) FROM celestial_object " +
                 "WHERE type='black_hole'",
         ) { rs ->
             assertThat(rs.next()).isTrue()
-            assertThat(rs.getInt(1)).isEqualTo(3)
-            assertThat(rs.getInt(2)).isEqualTo(3)
+            assertThat(rs.getInt(1)).isEqualTo(expected)
+            assertThat(rs.getInt(2)).isEqualTo(expected)
             assertThat(rs.getInt(3)).isEqualTo(0)
         }
     }
@@ -292,9 +302,12 @@ class CatalogDbGeneratorTest {
 
     @Test
     fun `info cards cover english plus translations`() {
+        val expectedEnglish =
+            SourceDataLoader.load(sourceData).cards.count { it.locale == "en" }
+        assertThat(expectedEnglish).isAtLeast(1)
         assertThat(
             queryInt("SELECT COUNT(*) FROM info_card WHERE locale='en'"),
-        ).isEqualTo(348)
+        ).isEqualTo(expectedEnglish)
         assertThat(
             queryInt("SELECT COUNT(DISTINCT locale) FROM info_card"),
         ).isAtLeast(25)
