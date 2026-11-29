@@ -57,4 +57,17 @@ class PassAlertsTest {
         assertThat(PassAlerts.isOver(end, end)).isTrue()
         assertThat(PassAlerts.isOver(end, end + 1.hours)).isTrue()
     }
+
+    @Test
+    fun `an alert times out when the pass begins`() {
+        val now = passStart - PassAlerts.LEAD_TIME
+        assertThat(PassAlerts.timeoutMillis(passStart, now))
+            .isEqualTo(PassAlerts.LEAD_TIME.inWholeMilliseconds)
+    }
+
+    @Test
+    fun `an alert gets no timeout once its moment has passed`() {
+        assertThat(PassAlerts.timeoutMillis(passStart, passStart)).isNull()
+        assertThat(PassAlerts.timeoutMillis(passStart, passStart + 1.minutes)).isNull()
+    }
 }

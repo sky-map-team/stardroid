@@ -20,11 +20,14 @@ import com.google.android.stardroid.surfaces.NotificationPlanner
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.TimeoutCancellationException
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withTimeout
 import kotlinx.datetime.Clock
 import kotlinx.datetime.Instant
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 /**
  * The time-critical pass alert (D92 phase 4c) — deliberately not D77's nightly digest.
@@ -184,6 +187,15 @@ object PassAlerts {
         now: Instant,
     ): Boolean = now >= passEnd
 
+    /**
+     * How long a notification about an event at [until] should live, or null if it has already
+     * passed. Used with `setTimeoutAfter` so an unseen alert does not outlive its moment.
+     */
+    internal fun timeoutMillis(
+        until: Instant,
+        now: Instant,
+    ): Long? = (until - now).inWholeMilliseconds.takeIf { it > 0L }
+
     internal fun atRiseFrom(intent: Intent): Boolean = intent.getBooleanExtra(EXTRA_AT_RISE, false)
 
     internal fun endTimeFrom(intent: Intent): Instant? =
@@ -228,23 +240,14 @@ class PassAlertReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
-                if (!passAlertsEnabled(context)) {
-                    Log.i(TAG, "Pass alert fired but the opt-in is off; not posting")
-                } else if (atRise) {
-                    // Inexact alarms land a little late, so unlike the advance alert this one is
-                    // still useful after the nominal start, until the pass is over.
-                    if (end == null || PassAlerts.isOver(end, Clock.System.now())) {
-                        Log.i(TAG, "Rise alert fired after the pass ended; not posting")
-                    } else {
-                        SatellitePassNotifier.postRising(context, noradId)
-                    }
-                } else if (PassAlerts.isStale(start, Clock.System.now())) {
-                    // Checked after the DataStore read, which can be slow on a Doze wake-up. The OS
-                    // may also have deferred the alarm itself (e.g. OEM battery managers).
-                    Log.i(TAG, "Pass alert fired after the pass began ($start); not posting")
-                } else {
-                    SatellitePassNotifier.post(context, noradId, start)
-                }
+                // goAsync() allows ~10 s before the system kills the process; stay inside it so
+                // finish() always runs.
+                withTimeout(RECEIVER_BUDGET) { deliver(context, atRise, noradId, start, end) }
+            } catch (e: TimeoutCancellationException) {
+                Log.w(TAG, "Pass alert timed out before posting", e)
+            } catch (e: Exception) {
+                // A background wake-up must never crash the app (e.g. a DataStore IOException).
+                Log.e(TAG, "Pass alert failed", e)
             } finally {
                 PassAlerts.onAlarmFired(context, atRise, start)
                 pending.finish()
@@ -252,7 +255,34 @@ class PassAlertReceiver : BroadcastReceiver() {
         }
     }
 
+    private suspend fun deliver(
+        context: Context,
+        atRise: Boolean,
+        noradId: Int,
+        start: Instant,
+        end: Instant?,
+    ) {
+        if (!passAlertsEnabled(context)) {
+            Log.i(TAG, "Pass alert fired but the opt-in is off; not posting")
+        } else if (atRise) {
+            // Inexact alarms land a little late, so unlike the advance alert this one is
+            // still useful after the nominal start, until the pass is over.
+            if (end == null || PassAlerts.isOver(end, Clock.System.now())) {
+                Log.i(TAG, "Rise alert fired after the pass ended; not posting")
+            } else {
+                SatellitePassNotifier.postRising(context, noradId, end)
+            }
+        } else if (PassAlerts.isStale(start, Clock.System.now())) {
+            // Checked after the DataStore read, which can be slow on a Doze wake-up. The OS
+            // may also have deferred the alarm itself (e.g. OEM battery managers).
+            Log.i(TAG, "Pass alert fired after the pass began ($start); not posting")
+        } else {
+            SatellitePassNotifier.post(context, noradId, start)
+        }
+    }
+
     private companion object {
         const val TAG = "PassAlerts"
+        val RECEIVER_BUDGET = 8.seconds
     }
 }
