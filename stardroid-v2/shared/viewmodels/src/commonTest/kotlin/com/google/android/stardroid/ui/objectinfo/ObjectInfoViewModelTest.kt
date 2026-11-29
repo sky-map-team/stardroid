@@ -299,7 +299,7 @@ class ObjectInfoViewModelTest {
         }
 
     @Test
-    fun `a tap just after a dismissal does not reopen a card`() =
+    fun `a tap just after a dismissal is ignored entirely`() =
         testScope.runCurrentTest {
             givenCardedStarAtLookDirection()
             val vm = viewModel()
@@ -312,13 +312,13 @@ class ObjectInfoViewModelTest {
             vm.tapAtCenter(onMiss = { misses++ })
             runCurrent()
             assertThat(vm.card.value).isNull()
-            assertThat(misses).isEqualTo(1)
+            assertThat(misses).isEqualTo(0)
 
             timeSource += 1.milliseconds
             vm.tapAtCenter(onMiss = { misses++ })
             runCurrent()
             assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
-            assertThat(misses).isEqualTo(1)
+            assertThat(misses).isEqualTo(0)
         }
 
     @Test
@@ -916,17 +916,16 @@ class ObjectInfoViewModelTest {
     private fun ObjectInfoViewModel.tapAtCenter(
         sensorFrame: Boolean = false,
         onMiss: () -> Unit = {},
-    ) =
-        onSkyTap(
-            xPx = WIDTH / 2f,
-            yPx = HEIGHT / 2f,
-            widthPx = WIDTH,
-            heightPx = HEIGHT,
-            camera = CAMERA,
-            sensorFrame = sensorFrame,
-            densityDpPerPx = DENSITY,
-            onMiss = onMiss,
-        )
+    ) = onSkyTap(
+        xPx = WIDTH / 2f,
+        yPx = HEIGHT / 2f,
+        widthPx = WIDTH,
+        heightPx = HEIGHT,
+        camera = CAMERA,
+        sensorFrame = sensorFrame,
+        densityDpPerPx = DENSITY,
+        onMiss = onMiss,
+    )
 
     @Test
     fun `the moon card offers the widget until one is placed - then only quietly`() =

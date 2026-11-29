@@ -191,7 +191,7 @@ class ObjectInfoViewModel(
      * caller can give the tap its other meaning (the chrome toggle) only then: a tap that opens a
      * card is consumed by it (issue 1059).
      *
-     * A tap just after a card is dismissed never identifies: it is usually the tail of the
+     * A tap just after a card is dismissed is ignored entirely: it is usually the tail of the
      * gesture that closed the card, or a second tap aimed at the card, not a new pick.
      *
      * [densityDpPerPx] lets the tolerance cover each object's label as well as the object,
@@ -207,8 +207,9 @@ class ObjectInfoViewModel(
         densityDpPerPx: Float,
         onMiss: () -> Unit = {},
     ) {
-        val justDismissed = dismissedAt?.let { it.elapsedNow() < DISMISS_TAP_GUARD } ?: false
-        if (widthPx <= 0 || heightPx <= 0 || justDismissed) {
+        // Not a miss either: the stray tap must not toggle the chrome instead.
+        if (dismissedAt?.let { it.elapsedNow() < DISMISS_TAP_GUARD } == true) return
+        if (widthPx <= 0 || heightPx <= 0) {
             onMiss()
             return
         }
