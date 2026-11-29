@@ -13,13 +13,14 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import com.google.android.stardroid.R
 
 /**
  * Hands a formatted diagnostics report to the user's mail client, addressed to the developers.
  *
  * `ACTION_SENDTO` with a `mailto:` URI is the right intent here rather than the general share
- * sheet: it resolves only to mail apps, and it pre-fills the recipient, so the user does not
+ * sheet: it is meant for mail apps, and it pre-fills the recipient, so the user does not
  * have to know or type the address. The address is the one the app already publishes in the
  * help text and the one in `SECURITY.md`.
  *
@@ -33,9 +34,12 @@ import com.google.android.stardroid.R
  * sees exactly what would be sent — including their coordinates — and can trim it or abandon it.
  * The app never transmits anything itself.
  *
- * If no mail client is installed (common on tablets and emulators), we fall back to the general
- * share sheet with plain text, so the report can still reach a notes app, a messaging app, or
- * the clipboard.
+ * **Always a chooser, never a bare `startActivity(mail)`.** Non-mail apps can claim `mailto:`
+ * (issue 1209: Mercado Pago on a phone with no mail client), and a lone match opens directly with
+ * no way out. The chooser also carries a plain-text `ACTION_SEND` as an alternate intent (API
+ * 29+), so notes, messaging and clipboard targets sit beside the mail apps and there is still
+ * somewhere to go when no mail client is installed. On API 28, which ignores alternate intents,
+ * we fall back to the text share sheet when nothing resolves `mailto:` at all.
  */
 object DiagnosticsShare {
     fun send(
@@ -45,24 +49,27 @@ object DiagnosticsShare {
     ) {
         val address = context.getString(R.string.support_email)
         val mail = Intent(Intent.ACTION_SENDTO, mailtoUri(address, subject, body))
-        try {
-            context.startActivity(mail)
-            return
-        } catch (_: ActivityNotFoundException) {
-            // No mail client — fall through to the general share sheet.
-        }
         val share =
             Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
                 putExtra(Intent.EXTRA_SUBJECT, subject)
                 putExtra(Intent.EXTRA_TEXT, body)
             }
-        val chooser = Intent.createChooser(share, subject)
+        val chooser =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                Intent.createChooser(mail, subject).apply {
+                    putExtra(Intent.EXTRA_ALTERNATE_INTENTS, arrayOf(share))
+                }
+            } else if (mail.resolveActivity(context.packageManager) != null) {
+                Intent.createChooser(mail, subject)
+            } else {
+                Intent.createChooser(share, subject)
+            }
         try {
             context.startActivity(chooser)
         } catch (_: ActivityNotFoundException) {
-            // Nothing on the device can take text at all; there is no third option worth
-            // building, and failing silently beats crashing the diagnostics screen.
+            // The system chooser should always exist; failing silently beats crashing the
+            // diagnostics screen on a build that strips it.
         }
     }
 
