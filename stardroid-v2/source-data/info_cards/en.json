@@ -1688,6 +1688,10 @@
    "description": "The Southern Delta Aquariids peak in late July and are best seen from tropical and southern latitudes, where the radiant in Aquarius climbs high before dawn. They produce a steady stream of medium-speed meteors at up to 16 per hour, with few bright fireballs.",
    "fun_fact": "The exact parent body of the Delta Aquariids remains uncertain. The leading candidate is Comet 96P/Machholz, an unusual short-period comet with a highly tilted orbit that swings remarkably close to the Sun — closer than the planet Mercury."
   },
+  "shower/draconids": {
+   "description": "The Draconids are a short-lived October shower radiating from the head of Draco, which is high in the evening sky for northern observers. Most years they are weak, with only a handful of meteors per hour, but they are famous for sudden outbursts of hundreds or even thousands of meteors an hour. Their parent is Comet 21P/Giacobini-Zinner.",
+   "fun_fact": "Unlike most showers, the Draconids are best seen in the early evening rather than before dawn, because their radiant is highest as night falls. The slow-moving meteors, at about 20 km/s, produced spectacular storms in 1933 and 1946."
+  },
   "shower/geminids": {
    "description": "The Geminids are widely regarded as the finest meteor shower of the year — prolific (up to 120 per hour), reliable, and active from early evening rather than only after midnight. They radiate from the constellation Gemini and produce a wide range of meteor brightnesses, including vivid fireballs.",
    "fun_fact": "Uniquely among major showers, the Geminids come from an asteroid rather than a comet: 3200 Phaethon, a \"rock comet\" whose orbit takes it closer to the Sun than any other named asteroid. The extreme heat may fracture its rocky surface and drive off the dust that produces the shower."
@@ -1699,6 +1703,10 @@
   "shower/lyrids": {
    "description": "The Lyrids are a reliable spring shower radiating from near the bright star Vega in Lyra. They produce swift, moderately bright meteors, peaking at around 18 per hour, and occasionally generate fireballs that leave glowing smoke trails.",
    "fun_fact": "The Lyrids are the oldest reliably recorded meteor shower in history. Chinese astronomers documented a storm of meteors \"falling like rain\" in 687 BCE. The debris comes from Comet Thatcher, which takes 415 years to orbit the Sun and last visited the inner solar system in 1861."
+  },
+  "shower/northerntaurids": {
+   "description": "The Northern Taurids are a long, weak shower radiating from Taurus, producing only about 5 meteors per hour but stretching over many weeks in autumn. They are the northern branch of the Taurid complex, which also includes the Southern Taurids, and are shed by Comet 2P/Encke.",
+   "fun_fact": "The Taurids are low in rate but famous for bright fireballs, some brighter than Venus. Their slow meteors are often big, bright and long-lasting, which makes them a favourite for fireball hunters around Halloween."
   },
   "shower/orionids": {
    "description": "The Orionids are the second meteor shower produced each year by Halley's Comet, radiating from near the raised club of Orion. Peaking at around 25 per hour, they are known for fast, often bright meteors that frequently leave glowing ionization trains lasting several seconds.",
@@ -1715,6 +1723,10 @@
   "shower/quadrantids": {
    "description": "The Quadrantids are a prolific January meteor shower with a very sharp, brief peak lasting only a few hours. The radiant lies in the constellation Boötes, near the position of the defunct constellation Quadrans Muralis after which the shower is named. Up to 120 meteors per hour are visible under ideal conditions.",
    "fun_fact": "Unlike most major showers that originate from comets, the Quadrantids' parent body is the asteroid 2003 EH1 — thought to be the dormant nucleus of a comet that burned out centuries ago. Its existence was only confirmed in 2003."
+  },
+  "shower/southerntaurids": {
+   "description": "The Southern Taurids are a long, weak shower radiating from Taurus, producing only about 5 meteors per hour but active for weeks in autumn. They are the southern branch of the Taurid complex, which also includes the Northern Taurids, and are shed by Comet 2P/Encke.",
+   "fun_fact": "The Taurids are low in rate but famous for bright fireballs, some brighter than Venus. Slow and often long-lasting, these fireballs are best watched for around Halloween, when the Southern Taurids are near their best."
   },
   "shower/ursids": {
    "description": "The Ursids are a minor shower radiating from Ursa Minor, near Polaris, making them circumpolar for northern hemisphere observers — visible all night without setting. They peak around the winter solstice at about 10 meteors per hour, and the parent comet is 8P/Tuttle.",
