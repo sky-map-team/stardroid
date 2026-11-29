@@ -85,7 +85,7 @@
     <string name="sun_widget_day_length" translation_description="How long the Sun is up today on the widened moon-phase widget; %1$d is hours, %2$02d is minutes. Keep it compact, like 9h 12m.">%1$dh %2$02dm</string>
     <string name="sun_widget_day_longer" translation_description="Widget line: the day has this many more minutes of daylight than the day before; %1$d is a number of minutes. Keep it short, the column is narrow.">+%1$d min a day</string>
     <string name="sun_widget_day_shorter" translation_description="Widget line: the day has this many fewer minutes of daylight than the day before; %1$d is a number of minutes. The leading sign is a minus. Keep it short, the column is narrow.">−%1$d min a day</string>
-    <string name="sun_widget_day_unchanged" translation_description="Widget line: today has about the same length of daylight as yesterday, to the minute. Keep it short, the column is narrow.">±0 min a day</string>
+    <string name="sun_widget_day_unchanged" translation_description="Widget line: the day has about the same length of daylight as the day before, to the minute. Keep it short, the column is narrow.">±0 min a day</string>
     <string name="sun_widget_up_all_day" translation_description="Widget line shown near the poles in summer, when the Sun does not set at all today">Up all day</string>
     <string name="sun_widget_down_all_day" translation_description="Widget line shown near the poles in winter, when the Sun does not rise at all today">Down all day</string>
     <string name="sun_widget_rise_time" translation_description="Widget fragment showing the next sunrise time, which may be tomorrow\'s; %1$s is a clock time like 07:42">rises %1$s</string>

@@ -63,12 +63,25 @@ class SunWidgetModelTest {
         val windows =
             listOf(utc(2024, 5, 14), utc(2024, 7, 18), utc(2024, 11, 21), utc(2025, 1, 10))
         for (start in windows) {
-            for (step in 0 until 14 * 8) {
-                val model = sunWidgetModel(start + (step * 3).hours, tromso)
+            val models = (0 until 14 * 8).map { sunWidgetModel(start + (it * 3).hours, tromso) }
+            models.forEach { model ->
                 model.dayLength?.let { assertThat(it.isPositive() && it <= 24.hours).isTrue() }
                 model.dayLengthChange?.let { assertThat(it.absoluteValue < 1.hours).isTrue() }
             }
+            // The guards must not blank out the ordinary days on either side of the transition.
+            assertThat(models.any { it.dayLength != null }).isTrue()
         }
+    }
+
+    @Test
+    fun endOfMidnightSun_hasASunsetButNoSpan() {
+        // The Sun has been up for weeks, so there's no last sunrise to measure from, yet the
+        // first sunset is near: the widget must not call this "up all day".
+        val tromso = LatLong(69.65, 18.96)
+        val models = (0 until 10 * 24).map { sunWidgetModel(utc(2024, 7, 18) + it.hours, tromso) }
+        assertThat(
+            models.any { it.dayLength == null && it.sunUp == true && it.setTime != null },
+        ).isTrue()
     }
 
     @Test
