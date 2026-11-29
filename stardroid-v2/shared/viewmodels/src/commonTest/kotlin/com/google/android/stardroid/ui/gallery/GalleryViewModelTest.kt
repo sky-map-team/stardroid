@@ -133,4 +133,25 @@ class GalleryViewModelTest {
                 .containsExactly("CSS", "Hubble", "ISS", "Jupiter", "Named")
                 .inOrder()
         }
+
+    @Test
+    fun items_sortMessierNumbersByValue() =
+        runTest(dispatcher) {
+            val names = listOf("M101", "M10", "Mars", "M2", "M1", "M45", "Jupiter")
+            val repository =
+                GalleryRepository(
+                    names.map { GalleryItem(CelestialObjectId("dso/$it"), it, "$it.webp") },
+                )
+
+            val viewModel =
+                GalleryViewModel(
+                    catalog = { repository },
+                    locale = MutableStateFlow(LocaleSpec("en")),
+                )
+            runCurrent()
+
+            assertThat(viewModel.items.value.map { it.name })
+                .containsExactly("Jupiter", "M1", "M2", "M10", "M45", "M101", "Mars")
+                .inOrder()
+        }
 }

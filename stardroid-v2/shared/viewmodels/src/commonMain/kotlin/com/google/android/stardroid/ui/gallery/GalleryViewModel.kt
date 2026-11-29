@@ -52,7 +52,7 @@ class GalleryViewModel(
                 val label = SATELLITE_LABELS[SatelliteIds.noradIdFor(item.id)]
                 if (item.name.isEmpty() && label != null) item.copy(name = label) else item
             }
-            .sortedBy { it.name }
+            .sortedWith(compareBy(NaturalOrder) { it.name })
 
     private companion object {
         val SATELLITE_LABELS =
@@ -61,4 +61,38 @@ class GalleryViewModel(
                 SpaceStations.TIANGONG_NORAD_ID to "CSS",
             )
     }
+}
+
+// Compares runs of digits by value, so M2 sorts before M10 and M101 (issue 792).
+internal object NaturalOrder : Comparator<String> {
+    override fun compare(a: String, b: String): Int {
+        var i = 0
+        var j = 0
+        while (i < a.length && j < b.length) {
+            if (a[i].isAsciiDigit() && b[j].isAsciiDigit()) {
+                val aEnd = digitRunEnd(a, i)
+                val bEnd = digitRunEnd(b, j)
+                val aRun = a.substring(i, aEnd).trimStart('0')
+                val bRun = b.substring(j, bEnd).trimStart('0')
+                val byValue = compareValuesBy(aRun, bRun, { it.length }, { it })
+                if (byValue != 0) return byValue
+                i = aEnd
+                j = bEnd
+            } else {
+                val byChar = a[i].compareTo(b[j])
+                if (byChar != 0) return byChar
+                i++
+                j++
+            }
+        }
+        return (a.length - i).compareTo(b.length - j).takeIf { it != 0 } ?: a.compareTo(b)
+    }
+
+    private fun digitRunEnd(s: String, start: Int): Int {
+        var end = start
+        while (end < s.length && s[end].isAsciiDigit()) end++
+        return end
+    }
+
+    private fun Char.isAsciiDigit() = this in '0'..'9'
 }
