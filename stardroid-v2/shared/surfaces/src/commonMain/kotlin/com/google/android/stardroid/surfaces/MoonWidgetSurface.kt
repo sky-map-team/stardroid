@@ -56,6 +56,12 @@ fun hoursAndMinutes(length: Duration): Pair<Int, Int> {
     return minutes / 60 to minutes % 60
 }
 
+/** A day length in whole minutes, rounded the same way as [hoursAndMinutes]. */
+fun wholeMinutes(length: Duration): Int {
+    val (hours, minutes) = hoursAndMinutes(length)
+    return hours * 60 + minutes
+}
+
 /** A day-length change rounded to whole minutes; the solver is only good to about 30 s. */
 fun changeMinutes(change: Duration): Int = (change.inWholeSeconds.toDouble() / 60).roundToInt()
 

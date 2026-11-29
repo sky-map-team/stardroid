@@ -20,12 +20,11 @@ import com.google.android.stardroid.surfaces.WidgetColors
 import com.google.android.stardroid.surfaces.changeMinutes
 import com.google.android.stardroid.surfaces.crossingsInOrder
 import com.google.android.stardroid.surfaces.dayOffset
-import com.google.android.stardroid.surfaces.hoursAndMinutes
 import com.google.android.stardroid.surfaces.moonDisc
 import com.google.android.stardroid.surfaces.moonWidgetTimeline
+import com.google.android.stardroid.surfaces.wholeMinutes
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
-import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 
 /** One timeline entry as Swift draws it: plain values, with the strings as their resource keys. */
@@ -123,11 +122,6 @@ private fun MoonWidgetEntry.toSnapshot(zone: TimeZone): MoonWidgetSnapshot {
         hasDayLengthChange = sun.dayLengthChange != null,
         sunCrossings = sun.crossingsInOrder.map { it.toSnapshot(time, zone) },
     )
-}
-
-private fun wholeMinutes(length: Duration): Int {
-    val (hours, minutes) = hoursAndMinutes(length)
-    return hours * 60 + minutes
 }
 
 private fun RiseSetCrossing.toSnapshot(

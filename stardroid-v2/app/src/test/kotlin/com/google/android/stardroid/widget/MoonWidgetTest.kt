@@ -85,6 +85,12 @@ class MoonWidgetTest {
     }
 
     @Test
+    fun `the plan keeps room for the longer column's rise and set rows`() {
+        assertThat(fullLayoutPlan(heightDp = 150f, fontScale = 1f, timeRows = 2).timeRows)
+            .isEqualTo(2)
+    }
+
+    @Test
     fun `the disc never shrinks below its minimum`() {
         val plan = fullLayoutPlan(heightDp = 110f, fontScale = 2f, timeRows = 2)
         assertThat(plan.discDp).isEqualTo(32)

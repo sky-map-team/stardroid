@@ -23,7 +23,10 @@ data class SunWidgetModel(
     val setTime: Instant?,
     /** Length of the current daylight span, or the next one if the Sun is down. */
     val dayLength: Duration?,
-    /** [dayLength] minus the day before's; positive while days are getting longer. */
+    /**
+     * [dayLength] minus the span a day earlier's, so at night tomorrow's minus today's. Positive
+     * while days are getting longer; null when the earlier span can't be found.
+     */
     val dayLengthChange: Duration?,
     /** Whether the Sun is above the horizon now; tells polar day from polar night. */
     val sunUp: Boolean?,
@@ -55,7 +58,12 @@ fun sunWidgetModel(
         }
     val dayLength = spanStart?.let { daylight(it, ::next) }
     // Back off a little over a day so the solver lands on the previous sunrise, not this one.
-    val previousStart = spanStart?.let { next(it - 1.days - 1.hours, RiseSetIndicator.RISE) }
+    // Near the polar transitions sunrise can drift by more than that hour, and the search finds
+    // this sunrise again; that's no answer, not a zero change.
+    val previousStart =
+        spanStart?.let { start ->
+            next(start - 1.days - 1.hours, RiseSetIndicator.RISE)?.takeIf { it < start - 12.hours }
+        }
     val previousLength = previousStart?.let { daylight(it, ::next) }
     val sunNow = ephemeris.topocentricPosition(SolarSystemBody.SUN, time, location)
     return SunWidgetModel(

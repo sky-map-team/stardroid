@@ -86,6 +86,11 @@ class MoonWidgetSurfaceTest {
     }
 
     @Test
+    fun `whole minutes agree with hours and minutes`() {
+        assertThat(wholeMinutes(9.hours + 59.minutes + 31.seconds)).isEqualTo(600)
+    }
+
+    @Test
     fun `day length change rounds to whole minutes either way`() {
         assertThat(changeMinutes(2.minutes + 40.seconds)).isEqualTo(3)
         assertThat(changeMinutes(-(2.minutes + 40.seconds))).isEqualTo(-3)

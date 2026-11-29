@@ -108,22 +108,26 @@ struct MoonWidgetView: View {
     }
 
     private func full(phase: String) -> some View {
-        moonColumn(phase: phase, detail: widgetText("moon_widget_age", entry.snapshot.dayOfCycle))
+        moonColumn(
+            phase: phase,
+            detail: widgetText("moon_widget_age", entry.snapshot.dayOfCycle),
+            rows: entry.snapshot.crossings.count)
             .lineLimit(1)
             .minimumScaleFactor(0.8)
     }
 
     /// The small widget's column beside a sun column, their rows level with each other.
     private func medium(phase: String) -> some View {
-        HStack(alignment: .center, spacing: 8) {
-            moonColumn(phase: phase, detail: nextPhaseLine).frame(maxWidth: .infinity)
-            sunColumn.frame(maxWidth: .infinity)
+        let rows = max(entry.snapshot.crossings.count, entry.snapshot.sunCrossings.count)
+        return HStack(alignment: .center, spacing: 8) {
+            moonColumn(phase: phase, detail: nextPhaseLine, rows: rows).frame(maxWidth: .infinity)
+            sunColumn(rows: rows).frame(maxWidth: .infinity)
         }
         .lineLimit(1)
         .minimumScaleFactor(0.8)
     }
 
-    private func moonColumn(phase: String, detail: String) -> some View {
+    private func moonColumn(phase: String, detail: String, rows: Int) -> some View {
         let snapshot = entry.snapshot
         return VStack(spacing: 0) {
             MoonDiscView(snapshot: snapshot)
@@ -139,11 +143,13 @@ struct MoonWidgetView: View {
             Text(detail)
                 .font(.system(size: 12))
                 .foregroundColor(WidgetInk.muted)
-            crossingRows(snapshot.crossings, rise: "moon_widget_rise_time", set: "moon_widget_set_time")
+            crossingRows(
+                snapshot.crossings, rows: rows,
+                rise: "moon_widget_rise_time", set: "moon_widget_set_time")
         }
     }
 
-    private var sunColumn: some View {
+    private func sunColumn(rows: Int) -> some View {
         let snapshot = entry.snapshot
         return VStack(spacing: 0) {
             Image(systemName: "sun.max.fill")
@@ -164,13 +170,20 @@ struct MoonWidgetView: View {
             Text(changeLine ?? " ")
                 .font(.system(size: 12))
                 .foregroundColor(WidgetInk.muted)
-            crossingRows(snapshot.sunCrossings, rise: "sun_widget_rise_time", set: "sun_widget_set_time")
+            crossingRows(
+                snapshot.sunCrossings, rows: rows,
+                rise: "sun_widget_rise_time", set: "sun_widget_set_time")
         }
     }
 
-    private func crossingRows(_ crossings: [MoonWidgetCrossing], rise: String, set: String) -> some View {
-        ForEach(Array(crossings.enumerated()), id: \.offset) { index, crossing in
-            Text(crossingLine(crossing, rise: rise, set: set))
+    /// The rise and set lines, padded with blanks to [rows] so both medium columns stay level.
+    private func crossingRows(
+        _ crossings: [MoonWidgetCrossing], rows: Int, rise: String, set: String
+    ) -> some View {
+        let lines = crossings.map { crossingLine($0, rise: rise, set: set) }
+            + Array(repeating: " ", count: max(0, rows - crossings.count))
+        return ForEach(Array(lines.enumerated()), id: \.offset) { index, line in
+            Text(line)
                 .font(.system(size: 12))
                 .foregroundColor(WidgetInk.muted)
                 .padding(.top, index == 0 ? 2 : 0)

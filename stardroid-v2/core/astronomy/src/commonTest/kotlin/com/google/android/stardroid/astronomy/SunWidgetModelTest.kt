@@ -49,6 +49,14 @@ class SunWidgetModelTest {
     }
 
     @Test
+    fun dayLengthChange_staysPlausibleNearPolarNight() {
+        // Tromsø a week before its last sunrise of the year: days shrink fast, but by minutes.
+        val change = sunWidgetModel(utc(2024, 11, 19, 12), LatLong(69.65, 18.96)).dayLengthChange!!
+        assertThat(change.isNegative()).isTrue()
+        assertThat(change.absoluteValue < 1.hours).isTrue()
+    }
+
+    @Test
     fun polarNight_hasNoDayLength() {
         // Longyearbyen in December: the Sun never rises.
         val model = sunWidgetModel(utc(2024, 12, 21, 12), LatLong(78.22, 15.65))

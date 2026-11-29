@@ -62,6 +62,7 @@ import kotlinx.datetime.TimeZone
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.time.Duration
 import com.google.android.stardroid.surfaces.MOON_OBJECT_ID as SHARED_MOON_OBJECT_ID
 
 /**
@@ -275,6 +276,7 @@ private fun MoonColumn(
     // One row per crossing: they don't fit side by side in 2 cells.
     TimeRows(
         model.crossingsInOrder,
+        plan.timeRows,
         R.string.moon_widget_rise_time,
         R.string.moon_widget_set_time,
         now,
@@ -317,10 +319,11 @@ private fun SunColumn(
         maxLines = 1,
     )
     val change = sun.dayLengthChange
-    // An empty line rather than none keeps the rise and set rows level with the moon's.
-    if (plan.showDetail) DetailLine(if (change != null) changeLine(change, context) else "")
+    // A blank line rather than none keeps the rise and set rows level with the moon's.
+    if (plan.showDetail) DetailLine(if (change != null) changeLine(change, context) else " ")
     TimeRows(
         sun.crossingsInOrder,
+        plan.timeRows,
         R.string.sun_widget_rise_time,
         R.string.sun_widget_set_time,
         now,
@@ -340,6 +343,7 @@ private fun DetailLine(text: String) {
 @Composable
 private fun TimeRows(
     crossings: List<RiseSetCrossing>,
+    rows: Int,
     riseRes: Int,
     setRes: Int,
     now: Instant,
@@ -352,6 +356,16 @@ private fun TimeRows(
             now,
             context,
             topPadding = if (index == 0) FIRST_TIME_ROW_GAP_DP.dp else 0.dp,
+        )
+    }
+    // Blank rows keep this column's rows level with the other column's when it has fewer.
+    repeat((rows - crossings.size).coerceAtLeast(0)) { blank ->
+        val first = crossings.isEmpty() && blank == 0
+        Text(
+            text = " ",
+            style = TextStyle(fontSize = DETAIL_SP.sp),
+            maxLines = 1,
+            modifier = GlanceModifier.padding(top = if (first) FIRST_TIME_ROW_GAP_DP.dp else 0.dp),
         )
     }
 }
@@ -372,7 +386,7 @@ private fun dayLengthLine(
 }
 
 private fun changeLine(
-    change: kotlin.time.Duration,
+    change: Duration,
     context: Context,
 ): String {
     val minutes = changeMinutes(change)
@@ -432,7 +446,8 @@ private fun TimeRow(
     )
 }
 
-internal data class FullLayoutPlan(val showDetail: Boolean, val discDp: Int)
+/** [timeRows] is how many rise/set lines each column makes room for, padding with blanks. */
+internal data class FullLayoutPlan(val showDetail: Boolean, val discDp: Int, val timeRows: Int)
 
 private const val FULL_PADDING_DP = 8
 private const val DISC_MAX_DP = 56
@@ -465,7 +480,7 @@ internal fun fullLayoutPlan(
     val withAge = heightDp - (textWithoutAge + line(DETAIL_SP))
     val showDetail = withAge >= DISC_MIN_DP
     val room = if (showDetail) withAge else heightDp - textWithoutAge
-    return FullLayoutPlan(showDetail, room.toInt().coerceIn(DISC_MIN_DP, DISC_MAX_DP))
+    return FullLayoutPlan(showDetail, room.toInt().coerceIn(DISC_MIN_DP, DISC_MAX_DP), timeRows)
 }
 
 internal enum class MoonWidgetLayout { COMPACT, FULL, WIDE }
