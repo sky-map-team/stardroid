@@ -382,7 +382,7 @@
     <string name="settings_section_appearance" translation_description="Preferences title for section about app appearance">Appearance</string>
     <string name="settings_section_sensors" translation_description="Preferences category heading for sensor settings">Sensors</string>
     <string name="settings_section_other" translation_description="Preferences category heading for miscellaneous settings such as the usage statistics opt-out">Other</string>
-    <string name="enable_analytics" translation_description="Preference label to opt in to sending anonymous usage statistics">Send usage statistics</string>
+    <string name="enable_analytics" translation_description="Preference label to opt in to sending usage statistics">Send usage statistics</string>
     <string name="enable_analytics_desc" translation_description="Description/summary for the usage statistics preference">Make Sky Map better by sending usage statistics, not linked to your name or account, to Firebase Analytics</string>
     <string name="settings_diagnostics_summary" translation_description="Summary for the settings row that opens the diagnostics screen, which shows technical sensor, location and performance readouts useful when reporting a problem">Sensor, location and performance details</string>
     <string name="settings_section_advanced" translation_description="Preferences category heading for advanced or experimental settings that most people will not need to change">Advanced</string>
