@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.catalog
 
+import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.testing.assertThat
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
@@ -44,5 +45,71 @@ class CatalogModelTest {
         assertThat(TypeCode("galaxy.spiral").isA(TypeCode("gal"))).isFalse()
         // A parent is not a kind of its own subtype.
         assertThat(TypeCode("galaxy").isA(TypeCode("galaxy.spiral"))).isFalse()
+    }
+
+    @Test
+    fun `MonthDay day arithmetic uses a leap year and wraps past Dec 31`() {
+        assertThat(MonthDay(1, 1).dayOfYear).isEqualTo(1)
+        assertThat(MonthDay(2, 29).dayOfYear).isEqualTo(60)
+        assertThat(MonthDay(3, 1).dayOfYear).isEqualTo(61)
+        assertThat(MonthDay(12, 31).dayOfYear).isEqualTo(366)
+        assertThat(MonthDay(1, 4).daysSince(MonthDay(12, 28))).isEqualTo(7)
+        assertThat(MonthDay(12, 28).daysSince(MonthDay(12, 28))).isEqualTo(0)
+        assertThat(MonthDay(12, 27).daysSince(MonthDay(12, 28))).isEqualTo(365)
+    }
+
+    private val quadrantids =
+        MeteorShower(
+            id = CelestialObjectId("shower/quadrantids"),
+            name = "Quadrantids",
+            radiant = RaDec(230.0, 49.0),
+            activeFrom = MonthDay(12, 28),
+            peak = MonthDay(1, 4),
+            activeTo = MonthDay(1, 12),
+            peakZhr = 80,
+        )
+
+    @Test
+    fun `a window that wraps past Dec 31 is active on both sides of the new year`() {
+        assertThat(quadrantids.isActiveOn(MonthDay(12, 27))).isFalse()
+        assertThat(quadrantids.isActiveOn(MonthDay(12, 28))).isTrue()
+        assertThat(quadrantids.isActiveOn(MonthDay(12, 31))).isTrue()
+        assertThat(quadrantids.isActiveOn(MonthDay(1, 1))).isTrue()
+        assertThat(quadrantids.isActiveOn(MonthDay(1, 12))).isTrue()
+        assertThat(quadrantids.isActiveOn(MonthDay(1, 13))).isFalse()
+        assertThat(quadrantids.isActiveOn(MonthDay(7, 1))).isFalse()
+    }
+
+    @Test
+    fun `a window within one year is unchanged`() {
+        val perseids =
+            quadrantids.copy(
+                activeFrom = MonthDay(7, 17),
+                peak = MonthDay(8, 13),
+                activeTo = MonthDay(8, 24),
+            )
+        assertThat(perseids.isActiveOn(MonthDay(7, 16))).isFalse()
+        assertThat(perseids.isActiveOn(MonthDay(7, 17))).isTrue()
+        assertThat(perseids.isActiveOn(MonthDay(8, 24))).isTrue()
+        assertThat(perseids.isActiveOn(MonthDay(8, 25))).isFalse()
+    }
+
+    @Test
+    fun `window ordering accepts wrapping windows and rejects misordered or overlong ones`() {
+        val dec28 = MonthDay(12, 28)
+        val jan4 = MonthDay(1, 4)
+        val jan12 = MonthDay(1, 12)
+        assertThat(MeteorShower.isWindowOrdered(dec28, jan4, jan12)).isTrue()
+        assertThat(MeteorShower.isWindowOrdered(MonthDay(7, 17), MonthDay(8, 13), MonthDay(8, 24)))
+            .isTrue()
+        // Peak outside the window, on either side.
+        assertThat(MeteorShower.isWindowOrdered(dec28, MonthDay(6, 1), jan12)).isFalse()
+        assertThat(MeteorShower.isWindowOrdered(dec28, MonthDay(12, 20), jan12)).isFalse()
+        // Peak after the end in a plain window.
+        assertThat(MeteorShower.isWindowOrdered(MonthDay(7, 17), MonthDay(8, 30), MonthDay(8, 24)))
+            .isFalse()
+        // A swapped from/to would wrap almost the whole year: rejected as a likely typo.
+        assertThat(MeteorShower.isWindowOrdered(MonthDay(8, 24), MonthDay(9, 1), MonthDay(7, 17)))
+            .isFalse()
     }
 }

@@ -84,8 +84,8 @@ data class Figure(val owner: CelestialObjectId, val strokes: List<List<RaDec>>)
 
 /**
  * A year-agnostic calendar day ("July 17"), the unit of a meteor shower's activity window.
- * Comparable in calendar order; windows never cross a year boundary (the generator validates
- * `from <= peak <= to`), matching v1's `MeteorShowerLayer` constraint.
+ * Comparable in calendar order. Day arithmetic ([dayOfYear], [daysSince]) uses a leap-year
+ * calendar, so Feb 29 is valid and results are identical in every year.
  */
 data class MonthDay(val month: Int, val day: Int) : Comparable<MonthDay> {
     init {
@@ -103,12 +103,23 @@ data class MonthDay(val month: Int, val day: Int) : Comparable<MonthDay> {
     override fun compareTo(other: MonthDay): Int =
         compareValuesBy(this, other, { it.month }, { it.day })
 
+    /** 1-based day of a leap year (Jan 1 = 1, Dec 31 = 366). */
+    val dayOfYear: Int get() = DAYS_BEFORE_MONTH[month - 1] + day
+
+    /** Days forward from [start] to this date, wrapping past Dec 31: 0..365. */
+    fun daysSince(start: MonthDay): Int =
+        (dayOfYear - start.dayOfYear + DAYS_IN_YEAR) % DAYS_IN_YEAR
+
     companion object {
         /** Parses the schema's `"MM-DD"` column format ("07-17"). */
         fun parse(text: String): MonthDay {
             val (month, day) = text.split('-').map { it.toInt() }
             return MonthDay(month, day)
         }
+
+        private const val DAYS_IN_YEAR = 366
+        private val DAYS_BEFORE_MONTH =
+            intArrayOf(0, 31, 60, 91, 121, 152, 182, 213, 244, 274, 305, 335)
     }
 }
 
@@ -129,12 +140,36 @@ data class MeteorShower(
     val peakZhr: Int,
 ) {
     /**
-     * The annual activity window. Windows never cross a year boundary (generator-validated), so
-     * a plain range comparison holds. Drawing and tapping share this one definition — a radiant
-     * is tappable exactly while the layer draws it.
+     * Whether this shower is active on [date]. The window runs forward from [activeFrom] to
+     * [activeTo] and may wrap past Dec 31 (the Quadrantids: Dec 28 – Jan 12). Drawing and
+     * tapping share this one definition — a radiant is tappable exactly while the layer draws it.
      */
-    val window: ClosedRange<MonthDay> get() = activeFrom..activeTo
+    fun isActiveOn(date: MonthDay): Boolean = daysIntoWindow(date) <= windowLength
 
-    /** Whether this shower is active on [date] — its month/day inside [window]. */
-    fun isActiveOn(date: MonthDay): Boolean = date in window
+    /** Days from [activeFrom] to [date], wrapping; beyond [windowLength] means inactive. */
+    fun daysIntoWindow(date: MonthDay): Int = date.daysSince(activeFrom)
+
+    /** Days from [activeFrom] to [activeTo], wrapping. */
+    val windowLength: Int get() = activeTo.daysSince(activeFrom)
+
+    /** Days from [activeFrom] to the [peak], wrapping. */
+    val peakOffset: Int get() = peak.daysSince(activeFrom)
+
+    companion object {
+        /** Longest plausible window: catches a from/to typo that would otherwise wrap the year. */
+        const val MAX_WINDOW_DAYS = 180
+
+        /**
+         * Whether from → peak → to runs forward in order, wrapping past Dec 31 if needed, in a
+         * window of at most [MAX_WINDOW_DAYS] days.
+         */
+        fun isWindowOrdered(
+            from: MonthDay,
+            peak: MonthDay,
+            to: MonthDay,
+        ): Boolean {
+            val length = to.daysSince(from)
+            return peak.daysSince(from) <= length && length <= MAX_WINDOW_DAYS
+        }
+    }
 }
