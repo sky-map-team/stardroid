@@ -13,7 +13,6 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
-import android.os.Build
 import com.google.android.stardroid.R
 
 /**
@@ -34,12 +33,9 @@ import com.google.android.stardroid.R
  * sees exactly what would be sent — including their coordinates — and can trim it or abandon it.
  * The app never transmits anything itself.
  *
- * **Always a chooser, never a bare `startActivity(mail)`.** Non-mail apps can claim `mailto:`
- * (issue 1209: Mercado Pago on a phone with no mail client), and a lone match opens directly with
- * no way out. The chooser also carries a plain-text `ACTION_SEND` as an alternate intent (API
- * 29+), so notes, messaging and clipboard targets sit beside the mail apps and there is still
- * somewhere to go when no mail client is installed. On API 28, which ignores alternate intents,
- * we fall back to the text share sheet when nothing resolves `mailto:` at all.
+ * Always a chooser: non-mail apps can claim `mailto:` (issue 1209), and a lone match would open
+ * with no way out. The plain-text `ACTION_SEND` rides along as an alternate intent, so there is
+ * still somewhere to go with no mail client.
  */
 object DiagnosticsShare {
     fun send(
@@ -56,14 +52,8 @@ object DiagnosticsShare {
                 putExtra(Intent.EXTRA_TEXT, body)
             }
         val chooser =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                Intent.createChooser(mail, subject).apply {
-                    putExtra(Intent.EXTRA_ALTERNATE_INTENTS, arrayOf(share))
-                }
-            } else if (mail.resolveActivity(context.packageManager) != null) {
-                Intent.createChooser(mail, subject)
-            } else {
-                Intent.createChooser(share, subject)
+            Intent.createChooser(mail, subject).apply {
+                putExtra(Intent.EXTRA_ALTERNATE_INTENTS, arrayOf(share))
             }
         try {
             context.startActivity(chooser)
