@@ -25,15 +25,14 @@ import kotlinx.coroutines.launch
  * The image-gallery grid content: every catalog object with a photo, name-sorted for the
  * requested locale (v1's `ImageGalleryActivity` over `ObjectInfoRegistry.getAllWithImages`).
  * Tapping a tile opens the object's info card, owned by `ObjectInfoViewModel` — this view
- * model only lists. Satellite tiles are labelled here, as the catalog holds no names for them.
- *
- * [satelliteLabel] gives a tile label by NORAD id, or null to leave the tile unnamed. It is read
- * on every re-list, so the labels follow a language switch.
+ * model only lists. Satellite tiles are labelled by [satelliteLabel] (by NORAD id, null to leave
+ * a tile unnamed), as the catalog holds no names for them. It is read on every re-list, so the
+ * labels follow a language switch.
  */
 class GalleryViewModel(
     private val catalog: suspend () -> CatalogRepository,
     private val locale: StateFlow<LocaleSpec>,
-    private val satelliteLabel: suspend (noradId: Int) -> String? = { null },
+    private val satelliteLabel: suspend (noradId: Int) -> String?,
 ) : ViewModel() {
     private val _items = MutableStateFlow<List<GalleryItem>>(emptyList())
     val items: StateFlow<List<GalleryItem>> = _items.asStateFlow()
@@ -46,8 +45,7 @@ class GalleryViewModel(
         }
     }
 
-    // Satellite catalog rows have no names (see SatelliteIds), so the repository leaves them
-    // blank and the platform supplies a localized label.
+    // Satellite rows are nameless in the catalog (see SatelliteIds).
     private suspend fun withSatelliteLabels(items: List<GalleryItem>): List<GalleryItem> =
         items
             .map { item ->

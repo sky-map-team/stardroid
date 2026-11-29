@@ -60,13 +60,14 @@ import com.google.android.stardroid.time.TimeController
 import com.google.android.stardroid.ui.calibration.CompassCalibrationViewModel
 import com.google.android.stardroid.ui.diagnostics.DiagnosticsViewModel
 import com.google.android.stardroid.ui.gallery.GalleryViewModel
+import com.google.android.stardroid.ui.gallery.TIANGONG_ABBREVIATION
+import com.google.android.stardroid.ui.gallery.satelliteGalleryLabel
 import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.location.LocationViewModel
 import com.google.android.stardroid.ui.map.MapViewModel
 import com.google.android.stardroid.ui.map.ReferenceFrame
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoViewModel
 import com.google.android.stardroid.ui.resources.Res
-import com.google.android.stardroid.ui.resources.gallery_label_iss
 import com.google.android.stardroid.ui.resources.satellite_description
 import com.google.android.stardroid.ui.resources.satellite_search_name_iss
 import com.google.android.stardroid.ui.resources.satellite_search_name_tiangong
@@ -638,8 +639,7 @@ class IosAppGraph(
         when (noradId) {
             SatelliteLayer.ISS_NORAD_ID -> listOf(getString(Res.string.satellite_search_name_iss))
             SatelliteLayer.TIANGONG_NORAD_ID ->
-                // "CSS" is the Chinese Space Station's official abbreviation, so it isn't translated.
-                listOf(getString(Res.string.satellite_search_name_tiangong), "CSS")
+                listOf(getString(Res.string.satellite_search_name_tiangong), TIANGONG_ABBREVIATION)
             else -> emptyList()
         }
 
@@ -733,14 +733,7 @@ class IosAppGraph(
 
     /** The photo grid over the catalog, in the app's language. */
     fun galleryViewModel(): GalleryViewModel =
-        GalleryViewModel(::catalog, locale) { norad ->
-            when (norad) {
-                SatelliteLayer.ISS_NORAD_ID -> getString(Res.string.gallery_label_iss)
-                // The Chinese Space Station's official abbreviation, not translated.
-                SatelliteLayer.TIANGONG_NORAD_ID -> "CSS"
-                else -> null
-            }
-        }
+        GalleryViewModel(::catalog, locale, ::satelliteGalleryLabel)
 
     /** The location sheet and its dialogs, with Apple's geocoder behind manual entry. */
     fun locationViewModel(): LocationViewModel =

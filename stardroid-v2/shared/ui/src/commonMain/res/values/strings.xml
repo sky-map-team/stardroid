@@ -644,7 +644,7 @@ readings to Sky Map.</blockquote>
     <string name="notif_solar_eclipse_annular_text" translation_description="Body of an annular (ring of fire) solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of the ring phase. The safety warning must be kept.">Begins %1$s, ring of fire %2$s–%3$s. Never look at the Sun without eclipse glasses, even then.</string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">The Space Station</string>
     <string name="satellite_name_tiangong" translation_description="Display name for the Chinese space station Tiangong.">Tiangong</string>
-    <string name="gallery_label_iss" translation_description="Short label under the International Space Station\'s photo in the image gallery. Use the abbreviation people in this language know, such as МКС in Russian.">ISS</string>
+    <string name="gallery_label_iss" translation_description="Short label under the International Space Station\'s photo in the image gallery. Use the abbreviation people in this language know, such as EEI in Spanish. Keep it to a few letters: it must fit under the photo.">ISS</string>
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">Peak %1$d°, mag %2$.1f</string>
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">Tonight</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">Tonight</string>
