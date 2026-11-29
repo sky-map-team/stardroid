@@ -12,7 +12,8 @@ import SwiftUI
 import WidgetKit
 
 /// The Moon widget (Android's MoonWidget, D75): the phase disc, phase name, illumination, day of
-/// the cycle and the next rise and set, on the Home Screen and the Lock Screen.
+/// the cycle and the next rise and set, on the Home Screen and the Lock Screen. The medium size
+/// adds a sun column: daylight, its change from yesterday, and sunrise and sunset.
 struct MoonWidget: Widget {
     var body: some WidgetConfiguration {
         StaticConfiguration(kind: "MoonWidget", provider: MoonProvider()) { entry in
@@ -25,9 +26,9 @@ struct MoonWidget: Widget {
 
     private static var families: [WidgetFamily] {
         if #available(iOSApplicationExtension 16.0, *) {
-            return [.systemSmall, .accessoryCircular, .accessoryInline]
+            return [.systemSmall, .systemMedium, .accessoryCircular, .accessoryInline]
         }
-        return [.systemSmall]
+        return [.systemSmall, .systemMedium]
     }
 }
 
@@ -81,6 +82,8 @@ struct MoonWidgetView: View {
             Text(verbatim: "\(phase) \(percentShort)").widgetSurface(.clear)
         case .accessoryCircular:
             circular.widgetSurface(.clear)
+        case .systemMedium where snapshot.hasSun:
+            medium(phase: phase).widgetSurface(WidgetInk.surface)
         default:
             full(phase: phase).widgetSurface(WidgetInk.surface)
         }
@@ -105,6 +108,22 @@ struct MoonWidgetView: View {
     }
 
     private func full(phase: String) -> some View {
+        moonColumn(phase: phase, detail: widgetText("moon_widget_age", entry.snapshot.dayOfCycle))
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+    }
+
+    /// The small widget's column beside a sun column, their rows level with each other.
+    private func medium(phase: String) -> some View {
+        HStack(alignment: .center, spacing: 8) {
+            moonColumn(phase: phase, detail: nextPhaseLine).frame(maxWidth: .infinity)
+            sunColumn.frame(maxWidth: .infinity)
+        }
+        .lineLimit(1)
+        .minimumScaleFactor(0.8)
+    }
+
+    private func moonColumn(phase: String, detail: String) -> some View {
         let snapshot = entry.snapshot
         return VStack(spacing: 0) {
             MoonDiscView(snapshot: snapshot)
@@ -117,26 +136,77 @@ struct MoonWidgetView: View {
             Text(widgetText("moon_widget_illumination", snapshot.illuminationPercent))
                 .font(.system(size: 13, weight: .bold))
                 .foregroundColor(WidgetInk.starGold)
-            Text(widgetText("moon_widget_age", snapshot.dayOfCycle))
+            Text(detail)
                 .font(.system(size: 12))
                 .foregroundColor(WidgetInk.muted)
-            ForEach(Array(snapshot.crossings.enumerated()), id: \.offset) { index, crossing in
-                Text(crossingLine(crossing))
-                    .font(.system(size: 12))
-                    .foregroundColor(WidgetInk.muted)
-                    .padding(.top, index == 0 ? 2 : 0)
-            }
+            crossingRows(snapshot.crossings, rise: "moon_widget_rise_time", set: "moon_widget_set_time")
         }
-        .lineLimit(1)
-        .minimumScaleFactor(0.8)
+    }
+
+    private var sunColumn: some View {
+        let snapshot = entry.snapshot
+        return VStack(spacing: 0) {
+            Image(systemName: "sun.max.fill")
+                .resizable()
+                .scaledToFit()
+                .foregroundColor(WidgetInk.starGold)
+                .frame(width: 52, height: 52)
+                .frame(width: 64, height: 64)
+                .accessibilityLabel(widgetText("sun_widget_icon_description"))
+            Text(widgetText("sun_widget_daylight"))
+                .font(.system(size: 15, weight: .medium))
+                .foregroundColor(WidgetInk.starlight)
+                .padding(.top, 6)
+            Text(dayLengthLine)
+                .font(.system(size: 13, weight: .bold))
+                .foregroundColor(WidgetInk.starGold)
+            // A blank line when there's no change keeps the rise and set rows level with the moon's.
+            Text(changeLine ?? " ")
+                .font(.system(size: 12))
+                .foregroundColor(WidgetInk.muted)
+            crossingRows(snapshot.sunCrossings, rise: "sun_widget_rise_time", set: "sun_widget_set_time")
+        }
+    }
+
+    private func crossingRows(_ crossings: [MoonWidgetCrossing], rise: String, set: String) -> some View {
+        ForEach(Array(crossings.enumerated()), id: \.offset) { index, crossing in
+            Text(crossingLine(crossing, rise: rise, set: set))
+                .font(.system(size: 12))
+                .foregroundColor(WidgetInk.muted)
+                .padding(.top, index == 0 ? 2 : 0)
+        }
+    }
+
+    /// "Full moon Dec 4", in the locale's month-day order.
+    private var nextPhaseLine: String {
+        let date = Date(timeIntervalSince1970: entry.snapshot.nextMajorPhaseEpochSeconds)
+            .formatted(.dateTime.month(.abbreviated).day())
+        return widgetText(entry.snapshot.nextMajorPhaseKey, date)
+    }
+
+    private var dayLengthLine: String {
+        let snapshot = entry.snapshot
+        guard snapshot.dayLengthMinutes >= 0 else {
+            return widgetText(snapshot.sunUp ? "sun_widget_up_all_day" : "sun_widget_down_all_day")
+        }
+        return widgetText(
+            "sun_widget_day_length", snapshot.dayLengthMinutes / 60, snapshot.dayLengthMinutes % 60)
+    }
+
+    private var changeLine: String? {
+        let snapshot = entry.snapshot
+        guard snapshot.hasDayLengthChange else { return nil }
+        let minutes = snapshot.dayLengthChangeMinutes
+        if minutes > 0 { return widgetText("sun_widget_day_longer", minutes) }
+        if minutes < 0 { return widgetText("sun_widget_day_shorter", -minutes) }
+        return widgetText("sun_widget_day_unchanged")
     }
 
     /// "rises 17:42", with " +1" when it falls on a later local day than the entry.
-    private func crossingLine(_ crossing: MoonWidgetCrossing) -> String {
+    private func crossingLine(_ crossing: MoonWidgetCrossing, rise: String, set: String) -> String {
         let time = Date(timeIntervalSince1970: crossing.epochSeconds)
             .formatted(date: .omitted, time: .shortened)
-        let line = widgetText(
-            crossing.rise ? "moon_widget_rise_time" : "moon_widget_set_time", time)
+        let line = widgetText(crossing.rise ? rise : set, time)
         guard crossing.dayOffset > 0 else { return line }
         return line + widgetText("moon_widget_time_day_offset", crossing.dayOffset)
     }

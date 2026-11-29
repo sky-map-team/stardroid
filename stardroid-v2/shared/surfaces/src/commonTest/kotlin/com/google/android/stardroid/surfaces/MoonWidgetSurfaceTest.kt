@@ -11,10 +11,14 @@ package com.google.android.stardroid.surfaces
 
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.MoonWidgetModel
+import com.google.android.stardroid.astronomy.SunWidgetModel
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 class MoonWidgetSurfaceTest {
     private val london = TimeZone.of("Europe/London")
@@ -54,15 +58,38 @@ class MoonWidgetSurfaceTest {
         val rise = Instant.parse("2026-09-23T18:36:00Z")
         val set = Instant.parse("2026-09-23T05:56:00Z")
         assertThat(model(rise, set).crossingsInOrder)
-            .containsExactly(MoonCrossing(rise = false, time = set), MoonCrossing(true, rise))
+            .containsExactly(RiseSetCrossing(rise = false, time = set), RiseSetCrossing(true, rise))
             .inOrder()
     }
 
     @Test
     fun `a crossing that did not converge is left out`() {
         val rise = Instant.parse("2026-09-23T18:36:00Z")
-        assertThat(model(rise, null).crossingsInOrder).containsExactly(MoonCrossing(true, rise))
+        assertThat(model(rise, null).crossingsInOrder).containsExactly(RiseSetCrossing(true, rise))
         assertThat(model(null, null).crossingsInOrder).isEmpty()
+    }
+
+    @Test
+    fun `sun crossings come in the order they happen`() {
+        val rise = Instant.parse("2026-09-23T05:50:00Z")
+        val set = Instant.parse("2026-09-22T17:58:00Z")
+        val sun = SunWidgetModel(rise, set, dayLength = null, dayLengthChange = null, sunUp = true)
+        assertThat(sun.crossingsInOrder)
+            .containsExactly(RiseSetCrossing(rise = false, time = set), RiseSetCrossing(true, rise))
+            .inOrder()
+    }
+
+    @Test
+    fun `day length rounds to the nearest minute`() {
+        assertThat(hoursAndMinutes(9.hours + 12.minutes + 29.seconds)).isEqualTo(9 to 12)
+        assertThat(hoursAndMinutes(9.hours + 59.minutes + 31.seconds)).isEqualTo(10 to 0)
+    }
+
+    @Test
+    fun `day length change rounds to whole minutes either way`() {
+        assertThat(changeMinutes(2.minutes + 40.seconds)).isEqualTo(3)
+        assertThat(changeMinutes(-(2.minutes + 40.seconds))).isEqualTo(-3)
+        assertThat(changeMinutes(20.seconds)).isEqualTo(0)
     }
 
     private fun model(
@@ -76,5 +103,7 @@ class MoonWidgetSurfaceTest {
         mirrored = false,
         riseTime = rise,
         setTime = set,
+        nextMajorPhase = LunarPhase.FULL,
+        nextMajorPhaseTime = Instant.parse("2026-09-26T12:00:00Z"),
     )
 }

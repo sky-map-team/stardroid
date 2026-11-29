@@ -1,0 +1,95 @@
+/*
+ * Copyright (c) 2026 Penterakt LLC.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.google.android.stardroid.astronomy
+
+import com.google.android.stardroid.math.LatLong
+import com.google.android.stardroid.testing.assertThat
+import kotlinx.datetime.Instant
+import kotlin.test.Test
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
+
+/** Reference times from timeanddate.com for London; tolerances as in [RiseSetTest]. */
+class SunWidgetModelTest {
+    @Test
+    fun midsummerNight_givesTomorrowsLongDay() {
+        // 2024-06-20 23:00 UTC, Sun down: next sunrise 03:43 UTC, sunset 20:21 UTC, 16h38m.
+        val model = sunWidgetModel(utc(2024, 6, 20, 23), LONDON)
+        assertNear(model.riseTime, utc(2024, 6, 21, 3, 43))
+        assertNear(model.setTime, utc(2024, 6, 21, 20, 21))
+        assertNear(model.dayLength, 16.hours + 38.minutes)
+        assertThat(model.sunUp).isFalse()
+    }
+
+    @Test
+    fun sunUp_measuresTheDayInProgress() {
+        // 2024-12-21 12:00 UTC, Sun up: sunrise was 08:04, sunset 15:53, so 7h49m.
+        val model = sunWidgetModel(utc(2024, 12, 21, 12), LONDON)
+        assertThat(model.setTime!! < model.riseTime!!).isTrue()
+        assertNear(model.setTime, utc(2024, 12, 21, 15, 53))
+        assertNear(model.dayLength, 7.hours + 49.minutes)
+    }
+
+    @Test
+    fun dayLengthChange_followsTheSeason() {
+        // London gains about 3m50s a day at the March equinox and loses as much in September.
+        val spring = sunWidgetModel(utc(2024, 3, 20, 12), LONDON).dayLengthChange!!
+        val autumn = sunWidgetModel(utc(2024, 9, 22, 12), LONDON).dayLengthChange!!
+        assertNear(spring, 3.minutes + 50.seconds, within = 1.minutes)
+        assertNear(autumn, -(3.minutes + 50.seconds), within = 1.minutes)
+    }
+
+    @Test
+    fun polarNight_hasNoDayLength() {
+        // Longyearbyen in December: the Sun never rises.
+        val model = sunWidgetModel(utc(2024, 12, 21, 12), LatLong(78.22, 15.65))
+        assertThat(model.riseTime).isNull()
+        assertThat(model.dayLength).isNull()
+        assertThat(model.dayLengthChange).isNull()
+        assertThat(model.sunUp).isFalse()
+    }
+
+    @Test
+    fun midnightSun_isUp() {
+        val model = sunWidgetModel(utc(2024, 6, 21, 0), LatLong(78.22, 15.65))
+        assertThat(model.dayLength).isNull()
+        assertThat(model.sunUp).isTrue()
+    }
+
+    @Test
+    fun noLocation_isEmpty() {
+        assertThat(sunWidgetModel(utc(2024, 6, 21, 12), null))
+            .isEqualTo(SunWidgetModel(null, null, null, null, null))
+    }
+
+    private fun assertNear(
+        actual: Instant?,
+        expected: Instant,
+    ) {
+        assertThat(actual).isNotNull()
+        assertThat((actual!! - expected).absoluteValue <= TOLERANCE).isTrue()
+    }
+
+    private fun assertNear(
+        actual: Duration?,
+        expected: Duration,
+        within: Duration = TOLERANCE,
+    ) {
+        assertThat(actual).isNotNull()
+        assertThat((actual!! - expected).absoluteValue <= within).isTrue()
+    }
+
+    private companion object {
+        val LONDON = LatLong(51.51, -0.13)
+        val TOLERANCE = 3.minutes
+    }
+}
