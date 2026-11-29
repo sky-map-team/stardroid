@@ -375,9 +375,8 @@ fun MapScreen(
         }
     }
 
-    // A still finger on the sky — v1's onSingleTapUp — asks object info to identify the spot,
-    // and only when that opens no card toggles the control chrome (v1's
-    // FullscreenControlsManager): a tap that opens a card is consumed by it.
+    // A still finger on the sky (v1's onSingleTapUp) that opens no info card toggles the chrome
+    // (v1's FullscreenControlsManager).
     val onSkyTap: (Offset) -> Unit = { offset ->
         objectInfoViewModel.onSkyTap(
             xPx = offset.x,

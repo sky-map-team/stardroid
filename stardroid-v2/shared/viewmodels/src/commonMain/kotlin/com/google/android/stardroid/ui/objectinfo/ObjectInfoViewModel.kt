@@ -178,7 +178,8 @@ class ObjectInfoViewModel(
     private var dismissedAt: TimeMark? = null
 
     fun dismiss() {
-        dismissedAt = timeSource.markNow()
+        // Only a real close arms the guard: dismiss() is also called defensively, card or not.
+        if (_card.value != null) dismissedAt = timeSource.markNow()
         liveJob?.cancel()
         _card.value = null
         _live.value = null
@@ -189,10 +190,10 @@ class ObjectInfoViewModel(
      * tap against every curated object on an enabled layer and open the nearest card within
      * [IdentifyGeometry.labelInclusiveTapThresholdDeg]. Calls [onMiss] when no card opens, so the
      * caller can give the tap its other meaning (the chrome toggle) only then: a tap that opens a
-     * card is consumed by it (issue 1059).
+     * card is consumed by it.
      *
-     * A tap just after a card is dismissed is ignored entirely: it is usually the tail of the
-     * gesture that closed the card, or a second tap aimed at the card, not a new pick.
+     * Ignored entirely for [DISMISS_TAP_GUARD] after a dismissal: it's usually the tail of the
+     * closing gesture.
      *
      * [densityDpPerPx] lets the tolerance cover each object's label as well as the object,
      * which is what people actually aim at; see the threshold's own documentation.
@@ -209,10 +210,7 @@ class ObjectInfoViewModel(
     ) {
         // Not a miss either: the stray tap must not toggle the chrome instead.
         if (dismissedAt?.let { it.elapsedNow() < DISMISS_TAP_GUARD } == true) return
-        if (widthPx <= 0 || heightPx <= 0) {
-            onMiss()
-            return
-        }
+        if (widthPx <= 0 || heightPx <= 0) return onMiss()
         viewModelScope.launch {
             val opened = identify(xPx, yPx, widthPx, heightPx, camera, sensorFrame, densityDpPerPx)
             if (!opened) onMiss()
@@ -496,8 +494,7 @@ class ObjectInfoViewModel(
         const val UNRANKED = 0.0
         const val SHOWER_ID_PREFIX = "shower/"
 
-        // Long enough to cover a closing tap's tail or a quick second tap, short enough that a
-        // deliberate tap on the next object still works.
+        // Long enough to cover a closing tap's tail or a quick second tap.
         val DISMISS_TAP_GUARD = 400.milliseconds
         val MOON_ID: CelestialObjectId = SolarSystemIds.idFor(SolarSystemBody.MOON)
         val CATALOG_LAYER_KINDS: List<Pair<LayerId, LayerKind>> =

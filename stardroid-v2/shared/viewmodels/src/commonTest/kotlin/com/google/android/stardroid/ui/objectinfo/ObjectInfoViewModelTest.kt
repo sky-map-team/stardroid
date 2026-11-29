@@ -322,6 +322,30 @@ class ObjectInfoViewModelTest {
         }
 
     @Test
+    fun `dismissing with no card open does not swallow the next tap`() =
+        testScope.runCurrentTest {
+            givenCardedStarAtLookDirection()
+            val vm = viewModel()
+
+            vm.dismiss()
+            vm.tapAtCenter()
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+        }
+
+    @Test
+    fun `a tap before the screen is measured is a miss`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            var misses = 0
+
+            vm.onSkyTap(0f, 0f, 0, 0, CAMERA, sensorFrame = false, densityDpPerPx = DENSITY) {
+                misses++
+            }
+            assertThat(misses).isEqualTo(1)
+        }
+
+    @Test
     fun `a tap beyond the threshold finds nothing`() =
         testScope.runCurrentTest {
             // 10° off the look direction; at 60° FOV the tolerance is 5·60/90 ≈ 3.3°.
