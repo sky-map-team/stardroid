@@ -201,18 +201,18 @@ class CatalogDbGeneratorTest {
                 "WHERE layer_kind='meteor_showers'",
         ) { rs ->
             assertThat(rs.next()).isTrue()
-            assertThat(rs.getInt(1)).isEqualTo(10)
-            assertThat(rs.getInt(2)).isEqualTo(10)
-            assertThat(rs.getInt(3)).isEqualTo(10)
+            assertThat(rs.getInt(1)).isEqualTo(13)
+            assertThat(rs.getInt(2)).isEqualTo(13)
+            assertThat(rs.getInt(3)).isEqualTo(13)
         }
         // …and exactly one sidecar row, all of which join back to a shower object.
-        assertThat(queryInt("SELECT COUNT(*) FROM meteor_shower")).isEqualTo(10)
+        assertThat(queryInt("SELECT COUNT(*) FROM meteor_shower")).isEqualTo(13)
         assertThat(
             queryInt(
                 "SELECT COUNT(*) FROM meteor_shower s JOIN celestial_object o " +
                     "ON o.id = s.object_id WHERE o.layer_kind='meteor_showers'",
             ),
-        ).isEqualTo(10)
+        ).isEqualTo(13)
         query(
             "SELECT active_from, peak, active_to, peak_zhr FROM meteor_shower " +
                 "WHERE object_id='shower/perseids'",
@@ -294,7 +294,7 @@ class CatalogDbGeneratorTest {
     fun `info cards cover english plus translations`() {
         assertThat(
             queryInt("SELECT COUNT(*) FROM info_card WHERE locale='en'"),
-        ).isEqualTo(345)
+        ).isEqualTo(348)
         assertThat(
             queryInt("SELECT COUNT(DISTINCT locale) FROM info_card"),
         ).isAtLeast(25)
