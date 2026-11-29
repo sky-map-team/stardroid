@@ -16,7 +16,8 @@ import android.net.Uri
 import com.google.android.stardroid.R
 
 /**
- * Hands a formatted diagnostics report to the user's mail client, addressed to the developers.
+ * Hands a formatted diagnostics report to the user's mail client, addressed to the developers,
+ * or to any app that accepts plain text.
  *
  * `ACTION_SENDTO` with a `mailto:` URI is the right intent here rather than the general share
  * sheet: it is meant for mail apps, and it pre-fills the recipient, so the user does not
@@ -26,8 +27,8 @@ import com.google.android.stardroid.R
  * **The subject and body go in the URI, not in intent extras.** Gmail's `ACTION_SENDTO`
  * handler silently drops `EXTRA_SUBJECT`/`EXTRA_TEXT` — verified on a Pixel 5 — and opens an
  * empty draft, which is worse than useless because it looks like it worked. `mailto:`'s own
- * `?subject=&body=` query is what every client honours. The extras are still set on the
- * `ACTION_SEND` fallback below, where they are the only mechanism there is.
+ * `?subject=&body=` query is what every client honours. The extras are set only on the
+ * `ACTION_SEND` alternate, where they are the only mechanism there is.
  *
  * The report lands in the composer as an **editable body**. That is the consent model: the user
  * sees exactly what would be sent — including their coordinates — and can trim it or abandon it.
