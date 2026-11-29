@@ -10,6 +10,7 @@
 package com.google.android.stardroid.surfaces
 
 import com.google.android.stardroid.astronomy.SatellitePass
+import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.SatelliteIds
 import com.google.android.stardroid.catalog.SolarSystemIds
@@ -48,6 +49,7 @@ val SkyEvent.targetObjectId: String
             is SkyEvent.WellPlacedPlanet -> SolarSystemIds.idFor(body).value
             is SkyEvent.SatellitePassTonight -> SatelliteIds.idFor(pass.noradId).value
             is SkyEvent.ShowerPeak -> shower.id.value
+            is SkyEvent.SolarEclipseUpcoming -> SolarSystemIds.idFor(SolarSystemBody.SUN).value
             is SkyEvent.MoonPhaseTonight,
             is SkyEvent.BrightMoon,
             is SkyEvent.LunarEclipseUpcoming,

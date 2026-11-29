@@ -18,6 +18,8 @@
     <string name="notif_pass_now_text" translation_description="Body of the notification sent the moment a satellite pass begins.">Look up — it is crossing the sky right now</string>
     <string name="channel_eclipses_name" translation_description="Name of the notification channel for alerts before a lunar eclipse starts.">Lunar eclipses</string>
     <string name="channel_eclipses_description" translation_description="Description of the lunar-eclipse notification channel.">A single alert before a lunar eclipse begins</string>
+    <string name="channel_solar_eclipses_name" translation_description="Name of the notification channel for alerts about solar eclipses visible from the user\'s location.">Solar eclipses</string>
+    <string name="channel_solar_eclipses_description" translation_description="Description of the solar-eclipse notification channel.">An alert the evening before a solar eclipse you can see, and another just before it begins</string>
 
     <!-- Long-press help for layers in the layer-visibility sheet. -->
 

@@ -10,6 +10,7 @@ package com.google.android.stardroid.surfaces
 
 import com.google.android.stardroid.astronomy.LunarEclipseCircumstances
 import com.google.android.stardroid.astronomy.SatellitePass
+import com.google.android.stardroid.astronomy.SolarEclipseCircumstances
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.events.tonightSky
 import com.google.android.stardroid.math.LatLong
@@ -76,6 +77,8 @@ class NotificationPlanAhead(
         val passes: List<SatellitePass>,
         val eclipse: LunarEclipseCircumstances?,
         val preferences: AlertPreferences,
+        /** The next solar eclipse seen from [location], or null; alerts on with [eclipse]'s. */
+        val solarEclipse: SolarEclipseCircumstances? = null,
     )
 
     fun plan(inputs: Inputs): List<ScheduledNotification> {
@@ -83,6 +86,7 @@ class NotificationPlanAhead(
         if (inputs.preferences.showers || inputs.preferences.digest) planned += nights(inputs)
         if (inputs.preferences.passes) planned += passAlerts(inputs)
         if (inputs.preferences.eclipses) planned += eclipseAlert(inputs)
+        if (inputs.preferences.eclipses) planned += solarEclipseAlerts(inputs)
         return planned
             .filter { it.fireAt > inputs.now }
             .sortedBy { it.fireAt }
@@ -181,6 +185,28 @@ class NotificationPlanAhead(
         )
     }
 
+    // The planner's keys are already stable per eclipse and kind, so replanning replaces.
+    private fun solarEclipseAlerts(inputs: Inputs): List<ScheduledNotification> =
+        SolarEclipseAlertPlanner
+            .plan(inputs.now, inputs.solarEclipse, inputs.zone, ECLIPSE_HORIZON)
+            // Under way: the alert would be a minute from now, and was sent when it was due.
+            .filter { it.fireAt - inputs.now > NotificationPlanner.MINIMUM_LEAD }
+            .map { alert ->
+                ScheduledNotification(
+                    id = alert.key,
+                    threadId = THREAD_ECLIPSES,
+                    fireAt = alert.fireAt,
+                    title =
+                        when (alert.kind) {
+                            SolarEclipseAlertKind.TOMORROW ->
+                                words.solarEclipseTomorrowTitle(alert.eclipse)
+                            SolarEclipseAlertKind.SOON -> words.solarEclipseSoonTitle(alert.eclipse)
+                        },
+                    body = words.solarEclipseBody(alert.eclipse),
+                    objectId = SUN_OBJECT_ID,
+                )
+            }
+
     /** Now for tonight, noon for each later night: the sky is judged as of the day it is for. */
     private fun reference(
         now: Instant,
@@ -203,6 +229,7 @@ class NotificationPlanAhead(
         const val THREAD_ECLIPSES = "eclipses"
 
         const val MOON_OBJECT_ID = "planet/moon"
+        const val SUN_OBJECT_ID = "planet/sun"
 
         // Far under the system's 64 pending notifications.
         private const val MAX_NOTIFICATIONS = 20
