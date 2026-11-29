@@ -15,8 +15,10 @@ import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import kotlinx.datetime.Instant
 import kotlin.math.abs
+import kotlin.math.atan
 import kotlin.math.cos
 import kotlin.math.sin
+import kotlin.math.tan
 
 /**
  * A higher-precision ephemeris that slots in behind the [Ephemeris] interface (the successor the
@@ -154,18 +156,46 @@ object MeeusEphemeris : Ephemeris {
     private fun topocentricMoonPosition(
         time: Instant,
         observer: LatLong,
-    ): RaDec {
+    ): RaDec =
+        RaDec.fromGeocentricVector(
+            topocentricMoonVector(time, observer).precessedToJ2000(time),
+        )
+
+    /**
+     * Observer-to-Moon distance. Differs from the geocentric distance by up to an Earth radius
+     * (~1.7%), which is enough to flip a solar eclipse between total and annular.
+     */
+    fun topocentricMoonDistanceKm(
+        time: Instant,
+        observer: LatLong,
+    ): Double = topocentricMoonVector(time, observer).length * EARTH_EQUATORIAL_RADIUS_KM
+
+    /** Observer-to-Moon vector of date, in Earth equatorial radii. */
+    private fun topocentricMoonVector(
+        time: Instant,
+        observer: LatLong,
+    ): Vector3 {
         val moon = moonPosition(time)
         val distanceEarthRadii = moon.distanceKm / EARTH_EQUATORIAL_RADIUS_KM
-        val lmstRad = meanSiderealTimeDeg(time, observer.longitudeDeg) * DEGREES_TO_RADIANS
-        val latRad = observer.latitudeDeg * DEGREES_TO_RADIANS
-        val observerFromGeocentre =
-            Vector3(cos(latRad) * cos(lmstRad), cos(latRad) * sin(lmstRad), sin(latRad))
         // Sidereal time is of-date, so the observer offset is too: the subtraction has to happen
         // in that frame, and only the result is rotated into J2000.
-        val topocentric =
-            moon.directionCosines() * distanceEarthRadii - observerFromGeocentre
-        return RaDec.fromGeocentricVector(topocentric.precessedToJ2000(time))
+        return moon.directionCosines() * distanceEarthRadii - observerFromGeocentre(time, observer)
+    }
+
+    /**
+     * The observer's geocentric position in Earth equatorial radii, on the ellipsoid (Meeus ch.
+     * 11, sea level). A sphere would misplace a mid-latitude observer by ~20 km, which moves the
+     * edge of a solar eclipse path by about as much.
+     */
+    private fun observerFromGeocentre(
+        time: Instant,
+        observer: LatLong,
+    ): Vector3 {
+        val lmstRad = meanSiderealTimeDeg(time, observer.longitudeDeg) * DEGREES_TO_RADIANS
+        val u = atan(EARTH_POLAR_TO_EQUATORIAL * tan(observer.latitudeDeg * DEGREES_TO_RADIANS))
+        val rhoSinPhi = EARTH_POLAR_TO_EQUATORIAL * sin(u)
+        val rhoCosPhi = cos(u)
+        return Vector3(rhoCosPhi * cos(lmstRad), rhoCosPhi * sin(lmstRad), rhoSinPhi)
     }
 
     private fun moonPosition(time: Instant): MoonState {
@@ -249,6 +279,7 @@ object MeeusEphemeris : Ephemeris {
         }
 
     private const val EARTH_EQUATORIAL_RADIUS_KM = 6378.14
+    private const val EARTH_POLAR_TO_EQUATORIAL = 0.99664719
 
     /**
      * Meeus table 47.A: multiples of (D, M, M′, F), then the longitude coefficient (1e-6 degrees)
