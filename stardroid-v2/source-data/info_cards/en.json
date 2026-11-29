@@ -1706,7 +1706,7 @@
   },
   "shower/northerntaurids": {
    "description": "The Northern Taurids are a long, weak shower radiating from Taurus, producing only about 5 meteors per hour but stretching over many weeks in autumn. They are the northern branch of the Taurid complex, which also includes the Southern Taurids, and are shed by Comet 2P/Encke.",
-   "fun_fact": "The Northern Taurids run a little later than their southern counterpart. When both branches are active together in late October and early November, fireball activity can noticeably increase, so the best fireball odds come from watching while the two overlap rather than on the Northern peak night itself."
+   "fun_fact": "Both Taurid branches are debris from Comet 2P/Encke, which circles the Sun every 3.3 years, one of the shortest orbits of any known comet. Some researchers think Encke and the Taurid debris are remnants of a much larger comet that broke apart thousands of years ago. When the Northern and Southern branches overlap in late October and early November, fireball activity can noticeably increase."
   },
   "shower/orionids": {
    "description": "The Orionids are the second meteor shower produced each year by Halley's Comet, radiating from near the raised club of Orion. Peaking at around 25 per hour, they are known for fast, often bright meteors that frequently leave glowing ionization trains lasting several seconds.",
@@ -1726,7 +1726,7 @@
   },
   "shower/southerntaurids": {
    "description": "The Southern Taurids are a long, weak shower radiating from Taurus, producing only about 5 meteors per hour but active for weeks in autumn. They are the southern branch of the Taurid complex, which also includes the Northern Taurids, and are shed by Comet 2P/Encke.",
-   "fun_fact": "Southern Taurid meteors are slow, about 27 km/s, and the shower stays active for two months, though never at more than about 7 meteors an hour. What it lacks in numbers it makes up for with the occasional bright fireball, which is why watchers pay attention to it each autumn."
+   "fun_fact": "The Southern Taurids occasionally put on fireball displays far beyond their modest rate. Around Halloween 2005 so many bright fireballs appeared that they became known as the \"Halloween fireballs\", and in 2015 European observers recorded more than 100 bright Taurid fireballs."
   },
   "shower/ursids": {
    "description": "The Ursids are a minor shower radiating from Ursa Minor, near Polaris, making them circumpolar for northern hemisphere observers — visible all night without setting. They peak around the winter solstice at about 10 meteors per hour, and the parent comet is 8P/Tuttle.",
