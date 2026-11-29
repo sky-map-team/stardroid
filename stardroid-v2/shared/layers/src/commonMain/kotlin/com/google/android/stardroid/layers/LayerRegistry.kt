@@ -43,9 +43,9 @@ class LayerRegistry(
                 CatalogLayers.DEEP_SKY_LAYER_ID,
                 SolarSystemLayer.LAYER_ID,
                 MeteorShowerLayer.LAYER_ID,
-                GridLayer.LAYER_ID,
                 HorizonLayer.LAYER_ID,
                 EclipticLayer.LAYER_ID,
+                GridLayer.LAYER_ID,
                 AltAzGridLayer.LAYER_ID,
                 SatelliteLayer.LAYER_ID,
             )
