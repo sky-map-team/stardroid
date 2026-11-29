@@ -10,6 +10,7 @@
 package com.google.android.stardroid.ui.gallery
 
 import com.google.android.stardroid.testing.assertThat
+import kotlin.math.sign
 import kotlin.test.Test
 
 class NaturalOrderTest {
@@ -37,8 +38,35 @@ class NaturalOrderTest {
     }
 
     @Test
-    fun leadingZerosTieBreakDeterministically() {
-        assertThat(NaturalOrder.compare("M01", "M1")).isNotEqualTo(0)
+    fun leadingZerosTieBreakByPlainOrder() {
+        assertThat(NaturalOrder.compare("M01", "M1")).isLessThan(0)
+        assertThat(NaturalOrder.compare("M0", "M00")).isLessThan(0)
         assertThat(sorted("M10", "M01", "M2")).containsExactly("M01", "M2", "M10").inOrder()
+    }
+
+    @Test
+    fun laterTextOutranksLeadingZeros() {
+        assertThat(NaturalOrder.compare("M01x", "M1y")).isLessThan(0)
+    }
+
+    @Test
+    fun digitRunsLongerThanLongDoNotOverflow() {
+        assertThat(NaturalOrder.compare("M99999999999999999999", "M100000000000000000000"))
+            .isLessThan(0)
+    }
+
+    @Test
+    fun equalAndEmptyStrings() {
+        assertThat(NaturalOrder.compare("M1", "M1")).isEqualTo(0)
+        assertThat(NaturalOrder.compare("", "")).isEqualTo(0)
+        assertThat(NaturalOrder.compare("", "A")).isLessThan(0)
+    }
+
+    @Test
+    fun isAntisymmetric() {
+        val pairs = listOf("M1" to "M10", "M01" to "M1", "M0" to "M00", "Mars" to "M2", "" to "M")
+        for ((a, b) in pairs) {
+            assertThat(NaturalOrder.compare(a, b).sign).isEqualTo(-NaturalOrder.compare(b, a).sign)
+        }
     }
 }

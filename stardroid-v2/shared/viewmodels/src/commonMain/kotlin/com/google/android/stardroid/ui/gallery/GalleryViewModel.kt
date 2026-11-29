@@ -88,7 +88,11 @@ internal object NaturalOrder : Comparator<String> {
                 j++
             }
         }
-        return (a.length - i).compareTo(b.length - j).takeIf { it != 0 } ?: a.compareTo(b)
+        val aLeft = a.length - i
+        val bLeft = b.length - j
+        if (aLeft != bLeft) return aLeft.compareTo(bLeft)
+        // Equal by value: only leading zeros differ, so fall back to plain order.
+        return a.compareTo(b)
     }
 
     private fun digitRunEnd(
