@@ -11,13 +11,15 @@ package com.google.android.stardroid.render.gles3
 
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.MoonShading
+import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
 import org.junit.jupiter.api.Test
 import java.io.File
 
 /**
- * Asserts the numbers in `common.glsl` equal the Kotlin originals they were transcribed from.
+ * Asserts the constants in the GLSL shaders equal the Kotlin originals they were transcribed from.
  *
  * The conformance tests compare the shader's *functions* against `GroundRamp`, which is the right
  * guard for the algorithm but blind to the constants: they feed the shader an explicit `rampDeg`,
@@ -46,20 +48,26 @@ class ShaderConstantParityTest {
     private val common: String by lazy { source("common.glsl") }
 
     /**
-     * The value of `const float <name> = <literal>;`, the only form this file uses.
+     * The literal in `const <type> <name> = <literal>;`.
      *
      * Anchored to the start of a line (allowing indentation, since some constants are
      * function-local) so a commented-out or duplicated declaration cannot be matched in place of
      * the live one — `find` returns the first hit, and the first hit should be the real one.
      */
+    private fun glslLiteral(
+        type: String,
+        name: String,
+        source: String,
+    ): String {
+        val pattern = Regex("(?m)^\\s*const\\s+$type\\s+$name\\s*=\\s*([-+0-9.eE]+)\\s*;")
+        val match = pattern.find(source) ?: error("No `const $type $name` in the shader source")
+        return match.groupValues[1]
+    }
+
     private fun glslConstant(
         name: String,
         source: String = common,
-    ): Double {
-        val pattern = Regex("(?m)^\\s*const\\s+float\\s+$name\\s*=\\s*([-+0-9.eE]+)\\s*;")
-        val match = pattern.find(source) ?: error("No `const float $name` in the shader source")
-        return match.groupValues[1].toDouble()
-    }
+    ): Double = glslLiteral("float", name, source).toDouble()
 
     @Test
     fun `the ground ramp constants match their Kotlin originals`() {
@@ -112,20 +120,18 @@ class ShaderConstantParityTest {
 
     @Test
     fun `the sprite modes match their Kotlin originals`() {
-        // The halo's colour and width are uniforms fed from LabelFrame, so only the modes are
-        // transcribed into the shader.
+        // Halo colour and width reach the shader as uniforms, so only the modes are transcribed.
         val sprite = source("sprite.frag")
         val expected =
             mapOf(
-                "MODE_ICON" to SpriteBatch.MODE_ICON,
-                "MODE_GLYPH" to SpriteBatch.MODE_GLYPH,
-                "MODE_RULE" to SpriteBatch.MODE_RULE,
+                "MODE_ICON" to SpriteInstances.MODE_ICON,
+                "MODE_GLYPH" to SpriteInstances.MODE_GLYPH,
+                "MODE_RULE" to SpriteInstances.MODE_RULE,
             )
         for ((name, kotlinValue) in expected) {
-            val match =
-                Regex("(?m)^\\s*const\\s+int\\s+$name\\s*=\\s*(-?[0-9]+)\\s*;").find(sprite)
-                    ?: error("No `const int $name` in sprite.frag")
-            assertThat(match.groupValues[1].toInt()).isEqualTo(kotlinValue)
+            assertWithMessage(name)
+                .that(glslLiteral("int", name, sprite).toInt())
+                .isEqualTo(kotlinValue)
         }
     }
 

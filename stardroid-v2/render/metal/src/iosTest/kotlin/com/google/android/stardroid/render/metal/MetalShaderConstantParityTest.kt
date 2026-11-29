@@ -14,35 +14,37 @@ import com.google.android.stardroid.render.api.MoonShading
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.testing.assertThat
+import com.google.android.stardroid.testing.assertWithMessage
 import kotlin.test.Test
 
 /**
- * The Metal shaders' tuning constants match their Kotlin originals in `:render:api`, the golden
- * references — the counterpart of `:render:gles3`'s ShaderConstantParityTest. Transcription
- * drift, not a wrong algorithm, is the realistic failure, and a constant changed on one side
- * only would stay invisible until someone looked at a sunset. Reads the exact source the
- * renderer compiles (MetalShaderSource), so it cannot check a stale copy.
+ * The Metal shaders' tuning constants and sprite modes match their Kotlin originals in
+ * `:render:api`, the golden references — the counterpart of `:render:gles3`'s
+ * ShaderConstantParityTest. Transcription drift, not a wrong algorithm, is the realistic failure,
+ * and a constant changed on one side only would stay invisible until someone looked at a sunset.
+ * Reads the exact source the renderer compiles (MetalShaderSource), so it cannot check a stale
+ * copy.
  */
 class MetalShaderConstantParityTest {
     /**
-     * The value of `constant float <name> = <literal>;` or its function-local `const` form,
+     * The literal in `constant <type> <name> = <literal>;` or its function-local `const` form,
      * anchored to a line start so a commented-out declaration cannot match in place of the live
      * one.
      */
-    private fun metalConstant(name: String): Double {
+    private fun metalLiteral(
+        type: String,
+        name: String,
+    ): String {
         val pattern =
-            Regex("(?m)^\\s*(?:constant|const)\\s+float\\s+$name\\s*=\\s*([-+0-9.eE]+)\\s*;")
+            Regex("(?m)^\\s*(?:constant|const)\\s+$type\\s+$name\\s*=\\s*([-+0-9.eE]+)\\s*;")
         val match =
-            pattern.find(MetalShaderSource.SOURCE) ?: error("No `float $name` in the Metal source")
-        return match.groupValues[1].toDouble()
+            pattern.find(MetalShaderSource.SOURCE) ?: error("No `$type $name` in the Metal source")
+        return match.groupValues[1]
     }
 
-    private fun metalIntConstant(name: String): Int {
-        val pattern = Regex("(?m)^\\s*(?:constant|const)\\s+int\\s+$name\\s*=\\s*(-?[0-9]+)\\s*;")
-        val match =
-            pattern.find(MetalShaderSource.SOURCE) ?: error("No `int $name` in the Metal source")
-        return match.groupValues[1].toInt()
-    }
+    private fun metalConstant(name: String): Double = metalLiteral("float", name).toDouble()
+
+    private fun metalIntConstant(name: String): Int = metalLiteral("int", name).toInt()
 
     @Test
     fun theGroundRampConstantsMatchTheirKotlinOriginals() {
@@ -87,8 +89,7 @@ class MetalShaderConstantParityTest {
 
     @Test
     fun theSpriteModesMatchTheirKotlinOriginals() {
-        // The halo's colour and width are uniforms fed from LabelFrame, so only the modes are
-        // transcribed into the shader.
+        // Halo colour and width reach the shader as uniforms, so only the modes are transcribed.
         val expected =
             mapOf(
                 "MODE_ICON" to SpriteInstances.MODE_ICON,
@@ -96,7 +97,7 @@ class MetalShaderConstantParityTest {
                 "MODE_RULE" to SpriteInstances.MODE_RULE,
             )
         for ((name, kotlinValue) in expected) {
-            assertThat(metalIntConstant(name)).isEqualTo(kotlinValue)
+            assertWithMessage(name).that(metalIntConstant(name)).isEqualTo(kotlinValue)
         }
     }
 }
