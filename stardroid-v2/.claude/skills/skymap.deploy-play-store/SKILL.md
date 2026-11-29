@@ -55,7 +55,9 @@ Before deploying, confirm these are done:
    done
    ```
    `upload_to_play_store` rejects the whole upload on the first locale over the limit — better to
-   catch it here than mid-upload. Trim wording to fix it.
+   catch it here than mid-upload. Trim wording first; if a locale is still tight, it's fine to
+   drop the `<b><font color="#F67E81">...</font></b>` heading markup for that locale alone rather
+   than cut content.
 
 v2 *does* now mirror v1's splash-screen sync step: `skymap.release-splashscreen`'s Step 4
 overwrites the in-app launch splash portrait (`app/src/main/assets/splash/splash.png`) each

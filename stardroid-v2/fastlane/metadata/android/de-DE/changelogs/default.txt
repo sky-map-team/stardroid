@@ -1,5 +1,1 @@
-Neu in 2.4
-Eine „Heute Abend“-Ansicht für lohnenswerte Beobachtungen, Kameraansicht (Beta), eine neue Grafikengine (Beta), TON 618, Voyager und BepiColombo zur Suche hinzugefügt sowie Satelliten in einer schrittweisen Einführung zurück.
-
-Neu in 2.3
-Satelliten (ISS, Tiangong) mit Überflugalarmen, Live-Fakten und kommenden Ereignissen auf Infokarten sowie eine neue Grafikengine-Beta in den Einstellungen.
+<b><font color="#F67E81">Neu in 2.4</font></b> Eine „Heute Abend“-Ansicht für lohnenswerte Beobachtungen, Kameraansicht (Beta), eine neue Grafikengine (Beta), TON 618, Voyager und BepiColombo zur Suche hinzugefügt sowie Satelliten in einer schrittweisen Einführung zurück.&#10;&#10;<b><font color="#F67E81">Neu in 2.3</font></b> Satelliten (ISS, Tiangong) mit Überflugalarmen, Live-Fakten und kommenden Ereignissen auf Infokarten sowie eine neue Grafikengine-Beta in den Einstellungen.

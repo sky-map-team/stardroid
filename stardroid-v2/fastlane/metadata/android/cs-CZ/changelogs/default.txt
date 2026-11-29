@@ -1,5 +1,3 @@
-Novinky ve verzi 2.4
-Panel Dnes večer ukazuje, co stojí za to vidět, režim přes kameru (beta), nový grafický engine (beta), TON 618 / Voyager / BepiColombo přidáni do vyhledávání a postupné vracení družic.
+<b><font color="#F67E81">Novinky ve verzi 2.4</font></b> Panel Dnes večer ukazuje, co stojí za to vidět, režim přes kameru (beta), nový grafický engine (beta), TON 618 / Voyager / BepiColombo přidáni do vyhledávání a postupné vracení družic.
 
-Novinky ve verzi 2.3
-Satelity (ISS, Tchien-kung) s upozorněními na přelety, živá fakta a nadcházející události na informačních kartách a beta verze nového grafického enginu v Nastavení.
+<b><font color="#F67E81">Novinky ve verzi 2.3</font></b> Satelity (ISS, Tchien-kung) s upozorněními na přelety, živá fakta a nadcházející události na informačních kartách a beta verze nového grafického enginu v Nastavení.
