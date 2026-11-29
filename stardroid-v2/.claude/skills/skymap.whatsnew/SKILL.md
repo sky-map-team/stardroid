@@ -69,7 +69,9 @@ separate `whatsnew_content.xml`, that's a v1-only split v2 doesn't mirror at tha
 #### Target B: Fastlane metadata `default.txt` under `fastlane/metadata/android/en-US/changelogs`
 
 - **STRICT TOTAL LIMIT: 350 CHARACTERS** — verify with `wc -m` after writing.
-- Use `<b><font color="#F67E81">Section</font></b>` headings to group items.
+- **Plain text only, no HTML.** F-Droid reads this file through the repo-root `fastlane`
+  symlink and shows markup as literal tags. Put each "New in X.Y" heading on its own line, with
+  the items on the next line and a blank line between sections.
 - Select the most impactful 2-3 changes from the full set since the tag.
 - Provide the character count at the end.
 

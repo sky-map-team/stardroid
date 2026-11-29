@@ -1,3 +1,5 @@
-<b><font color="#F67E81">Nowości w wersji 2.4</font></b> Karta „Dziś wieczorem” z przeglądem najciekawszych obiektów, tryb przez aparat (beta), nowy silnik graficzny (beta), TON 618 / Voyager / BepiColombo w wyszukiwaniu oraz powrót satelitów wdrażany stopniowo.
+Nowości w wersji 2.4
+Karta „Dziś wieczorem” z przeglądem najciekawszych obiektów, tryb przez aparat (beta), nowy silnik graficzny (beta), TON 618 / Voyager / BepiColombo w wyszukiwaniu oraz powrót satelitów wdrażany stopniowo.
 
-<b><font color="#F67E81">Nowości w wersji 2.3</font></b> Satelity (ISS, Tiangong) z powiadomieniami o przelotach, ciekawostki i wydarzenia na kartach informacyjnych oraz beta silnika graficznego w Ustawieniach.
+Nowości w wersji 2.3
+Satelity (ISS, Tiangong) z powiadomieniami o przelotach, ciekawostki i wydarzenia na kartach informacyjnych oraz beta silnika graficznego w Ustawieniach.

@@ -1,3 +1,5 @@
-<b><font color="#F67E81">2.4 Sürümündeki Yenilikler</font></b> Şu anda görülmeye değer nesneler için Bu Gece paneli, kamera üzerinden görünüm modu (beta), yeni bir grafik motoru (beta), aramalara TON 618/Voyager/BepiColombo eklendi ve uydular kademeli olarak geri dönüyor.
+2.4 Sürümündeki Yenilikler
+Şu anda görülmeye değer nesneler için Bu Gece paneli, kamera üzerinden görünüm modu (beta), yeni bir grafik motoru (beta), aramalara TON 618/Voyager/BepiColombo eklendi ve uydular kademeli olarak geri dönüyor.
 
-<b><font color="#F67E81">2.3 Sürümündeki Yenilikler</font></b> Geçiş uyarılarıyla birlikte uydular (ISS, Tiangong), bilgi kartlarında canlı gerçekler ve yaklaşan etkinlikler ve Ayarlar altında yeni bir grafik motoru betası.
+2.3 Sürümündeki Yenilikler
+Geçiş uyarılarıyla birlikte uydular (ISS, Tiangong), bilgi kartlarında canlı gerçekler ve yaklaşan etkinlikler ve Ayarlar altında yeni bir grafik motoru betası.

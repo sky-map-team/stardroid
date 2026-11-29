@@ -184,14 +184,9 @@ Practical notes from running it:
     n=$(wc -m < "$f"); [ "$n" -gt 500 ] && echo "$n $f"
   done
   ```
-  Fix by trimming redundant phrasing (drop minor words/clauses, keep all markup and meaning) —
+  Fix by trimming redundant phrasing (drop minor words/clauses, keep the meaning) —
   this is subtractive editing of an already-correct translation, not new translation, so it's
-  fine to do directly even without fluency in the language. **If a locale is still too tight
-  after trimming wording, it's fine to drop the `<b><font color="#F67E81">...</font></b>`
-  heading markup entirely for that locale's changelog** (plain "New in X.Y" text instead) — the
-  markup is a visual nice-to-have, not load-bearing, and losing a few dozen characters to it when
-  a locale is genuinely cramped beats cutting content. Don't do this preemptively across the
-  board; only when a specific locale is still over after trimming words.
+  fine to do directly even without fluency in the language.
 - **Watch for `tm`'s repair step giving up and writing a defect anyway.** When a translation
   fails its structural check (unbalanced tags, unescaped quotes) `tm` retries translation up to
   `--repair-attempts` times (default 2), then **writes the last attempt anyway** if still

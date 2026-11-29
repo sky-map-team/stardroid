@@ -1,3 +1,5 @@
-<b><font color="#F67E81">Nieuw in 2.4</font></b> Een "Vanavond"-overzicht met wat je nu kunt zien, door-de-camera-modus (bèta), een nieuwe grafische engine (bèta), TON 618/Voyager/BepiColombo toegevoegd aan de zoekfunctie, en satellieten die in een geleidelijke uitrol terugkeren.
+Nieuw in 2.4
+Een "Vanavond"-overzicht met wat je nu kunt zien, door-de-camera-modus (bèta), een nieuwe grafische engine (bèta), TON 618/Voyager/BepiColombo toegevoegd aan de zoekfunctie, en satellieten die in een geleidelijke uitrol terugkeren.
 
-<b><font color="#F67E81">Nieuw in 2.3</font></b> Satellieten (ISS, Tiangong) met overgangswaarschuwingen, actuele feiten en aankomende evenementen op infokaarten, en een nieuwe grafische engine-bèta in Instellingen.
+Nieuw in 2.3
+Satellieten (ISS, Tiangong) met overgangswaarschuwingen, actuele feiten en aankomende evenementen op infokaarten, en een nieuwe grafische engine-bèta in Instellingen.
