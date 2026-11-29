@@ -135,6 +135,7 @@ fun sendDiagnosticsReport(
     }
 }
 
+@OptIn(ExperimentalForeignApi::class)
 internal fun shareText(text: String) {
     val top = topViewController() ?: return
     val sheet = UIActivityViewController(listOf(text), null)
