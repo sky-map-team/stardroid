@@ -161,9 +161,12 @@ class NotificationText(
     fun eclipseTitle(eclipse: LunarEclipseCircumstances): String =
         texts.text(TextId.NOTIF_ECLIPSE_TITLE, eclipseType(eclipse))
 
-    // The time shown is the eclipse's peak, as Android's alert has always shown it.
+    // "Begins around": the visible start the alert is timed from, not the peak.
     fun eclipseBody(eclipse: LunarEclipseCircumstances): String =
-        texts.text(TextId.NOTIF_ECLIPSE_TEXT, formatTime(eclipse.greatestEclipse))
+        texts.text(
+            TextId.NOTIF_ECLIPSE_TEXT,
+            formatTime(NotificationPlanner.eclipseAlertPoint(eclipse)),
+        )
 
     private fun eclipseType(eclipse: LunarEclipseCircumstances): String =
         texts.text(
