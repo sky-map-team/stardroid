@@ -818,6 +818,21 @@
     "constellation/aquarius"
    ]
   },
+  "shower/draconids": {
+   "type": "meteor_shower",
+   "ra": 263.0,
+   "dec": 56.0,
+   "search_fov": 45.0,
+   "activity": {
+    "from": "10-06",
+    "peak": "10-09",
+    "to": "10-10",
+    "peak_zhr": 5
+   },
+   "see_also": [
+    "constellation/draco"
+   ]
+  },
   "shower/geminids": {
    "type": "meteor_shower",
    "ra": 112.0,
@@ -861,6 +876,21 @@
    },
    "see_also": [
     "constellation/lyra"
+   ]
+  },
+  "shower/northerntaurids": {
+   "type": "meteor_shower",
+   "ra": 58.0,
+   "dec": 22.2,
+   "search_fov": 45.0,
+   "activity": {
+    "from": "10-20",
+    "peak": "11-12",
+    "to": "12-10",
+    "peak_zhr": 5
+   },
+   "see_also": [
+    "constellation/taurus"
    ]
   },
   "shower/orionids": {
@@ -922,6 +952,21 @@
    },
    "see_also": [
     "constellation/bootes"
+   ]
+  },
+  "shower/southerntaurids": {
+   "type": "meteor_shower",
+   "ra": 52.0,
+   "dec": 15.0,
+   "search_fov": 45.0,
+   "activity": {
+    "from": "09-20",
+    "peak": "11-06",
+    "to": "11-20",
+    "peak_zhr": 7
+   },
+   "see_also": [
+    "constellation/taurus"
    ]
   },
   "shower/ursids": {
