@@ -820,14 +820,14 @@
   },
   "shower/draconids": {
    "type": "meteor_shower",
-   "ra": 262.0,
-   "dec": 54.0,
+   "ra": 263.0,
+   "dec": 56.0,
    "search_fov": 45.0,
    "activity": {
     "from": "10-06",
-    "peak": "10-08",
+    "peak": "10-09",
     "to": "10-10",
-    "peak_zhr": 10
+    "peak_zhr": 5
    },
    "see_also": [
     "constellation/draco"
@@ -957,13 +957,13 @@
   "shower/southerntaurids": {
    "type": "meteor_shower",
    "ra": 52.0,
-   "dec": 13.0,
+   "dec": 15.0,
    "search_fov": 45.0,
    "activity": {
-    "from": "10-01",
-    "peak": "11-05",
-    "to": "11-25",
-    "peak_zhr": 5
+    "from": "09-20",
+    "peak": "11-06",
+    "to": "11-20",
+    "peak_zhr": 7
    },
    "see_also": [
     "constellation/taurus"
