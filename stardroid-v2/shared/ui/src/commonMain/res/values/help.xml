@@ -177,7 +177,7 @@ Use the <b>Find</b> button to locate that object in the sky.</p>
     <string name="help_widgets" translation_description="Help section: the home-screen widgets. Please do not change the markup"><![CDATA[
 <h2>Home-Screen Widgets</h2>
 <p>Sky Map has widgets that put the sky on your home screen, updated daily:</p>
-<p>• <b>Moon phase:</b> the Moon\'s current phase, how much of it is lit, and today\'s moonrise and moonset<br/>
+<p>• <b>Moon and Sun:</b> the Moon\'s current phase, how much of it is lit, and today\'s moonrise and moonset; at its wider size it adds sunrise, sunset and the length of the day<br/>
 • <b>Tonight\'s sky:</b> sunset and when the sky gets fully dark, plus tonight\'s best sights, such as well-placed planets, meteor showers and moon events<br/>
 • <b>Sky countdown:</b> the days until the next meteor shower peak or moon event</p>
 <p>Tap a widget to open Sky Map.</p>
