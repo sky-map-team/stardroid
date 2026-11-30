@@ -85,8 +85,8 @@ class MoonWidget : GlanceAppWidget() {
         val location = entryPoint.settings().savedLocation.first()
         val model = moonWidgetModel(now, location)
         val sun = sunWidgetModel(now, location)
-        // Rendered once, outside composition: Responsive composes once per size, and a fresh
-        // bitmap per size overflows the RemoteViews bitmap budget ("Can't show content").
+        // Rendered once, outside composition: Responsive composes once per size, and drawing
+        // the discs there would make a fresh bitmap per size instead of sharing these two.
         val discs = MoonDiscs(moonDisc(model, DISC_SIZE_PX), moonDisc(model, COMPACT_DISC_SIZE_PX))
         provideContent {
             MoonWidgetContent(model, sun, discs, now, context)
@@ -101,7 +101,7 @@ class MoonWidget : GlanceAppWidget() {
         // Responsive picks the largest listed size that fits the placed widget, and LocalSize
         // reports that listed size, not the real one. The extra heights are how the full
         // layout learns how much room it has (see [fullLayoutPlan]). The tall end only matters at
-        // larger font scales, so don't trim it.
+        // larger font scales, so don't trim it. Responsive sizes in total are capped at 16.
         internal val COMPACT_SIZE = DpSize(40.dp, 40.dp)
         internal val FULL_SIZE = DpSize(110.dp, 110.dp)
         internal val FULL_SIZES = (110..190 step 10).map { DpSize(FULL_SIZE.width, it.dp) }

@@ -98,9 +98,9 @@ fun WidgetOfferList(
 
 /**
  * Zone C's widgets sheet: the catalogue reached from the ⋮ menu, giving the Tonight and
- * Countdown widgets a discovery path of their own — the Moon's card promo row
- * ([com.google.android.stardroid.ui.objectinfo.MoonWidgetPromoRow]) only ever offered the Moon,
- * and only to someone already reading its info card. Help's widgets section links here too,
+ * Countdown widgets a discovery path of their own — the card promo row
+ * ([com.google.android.stardroid.ui.objectinfo.MoonWidgetPromoRow]) only ever offered the Moon and
+ * Sun widget, and only to someone already reading the Moon's or Sun's info card. Help's widgets section links here too,
  * via `skymap://widgets`, rather than repeating the list inline.
  *
  * Sibling of [com.google.android.stardroid.ui.map.OverflowSheet] rather than a destination:
