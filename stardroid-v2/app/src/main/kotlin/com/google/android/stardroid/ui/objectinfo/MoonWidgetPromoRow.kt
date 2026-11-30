@@ -28,7 +28,8 @@ import com.google.android.stardroid.ui.common.AddWidgetButton
 import com.google.android.stardroid.widget.MoonWidgetReceiver
 
 /**
- * The Moon card's permanent add-a-widget row (D75 discovery). "Add" launches the system
+ * The Moon and Sun cards' permanent add-a-widget row (D75 discovery); both offer the same
+ * widget, so only the pitch and the analytics source differ by [sunCard]. "Add" launches the system
  * one-tap pin dialog and never consumes the offer, so a cancelled pin keeps the row.
  *
  * Nothing dismisses it. Instead it recedes on its own: the full title-and-subtitle pitch
@@ -36,17 +37,23 @@ import com.google.android.stardroid.widget.MoonWidgetReceiver
  * one does — still there for a second widget, no longer selling the first.
  */
 @Composable
-fun MoonWidgetPromoRow(placed: Boolean) {
+fun MoonWidgetPromoRow(
+    placed: Boolean,
+    sunCard: Boolean = false,
+) {
+    val source =
+        if (sunCard) {
+            AnalyticsEvents.WIDGET_PIN_SOURCE_SUN_CARD
+        } else {
+            AnalyticsEvents.WIDGET_PIN_SOURCE_MOON_CARD
+        }
     if (placed) {
         Row(
             horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            AddWidgetButton(
-                MoonWidgetReceiver::class.java,
-                AnalyticsEvents.WIDGET_PIN_SOURCE_MOON_CARD,
-            )
+            AddWidgetButton(MoonWidgetReceiver::class.java, source)
         }
         return
     }
@@ -60,18 +67,27 @@ fun MoonWidgetPromoRow(placed: Boolean) {
     ) {
         Column(modifier = Modifier.padding(start = 12.dp, top = 8.dp, bottom = 8.dp)) {
             Text(
-                stringResource(R.string.moon_widget_promo_title),
+                stringResource(
+                    if (sunCard) {
+                        R.string.sun_widget_promo_title
+                    } else {
+                        R.string.moon_widget_promo_title
+                    },
+                ),
                 style = MaterialTheme.typography.titleSmall,
             )
             Text(
-                stringResource(R.string.moon_widget_promo_subtitle),
+                stringResource(
+                    if (sunCard) {
+                        R.string.sun_widget_promo_subtitle
+                    } else {
+                        R.string.moon_widget_promo_subtitle
+                    },
+                ),
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            AddWidgetButton(
-                MoonWidgetReceiver::class.java,
-                AnalyticsEvents.WIDGET_PIN_SOURCE_MOON_CARD,
-            )
+            AddWidgetButton(MoonWidgetReceiver::class.java, source)
         }
     }
 }

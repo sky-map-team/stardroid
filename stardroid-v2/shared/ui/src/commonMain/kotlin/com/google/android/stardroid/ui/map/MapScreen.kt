@@ -59,7 +59,9 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
 import com.google.android.stardroid.analytics.AnalyticsEvents
+import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.ObjectInfo
+import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.sensors.CalibrationPrompt
 import com.google.android.stardroid.time.TimeTravelState
@@ -169,7 +171,7 @@ fun MapScreen(
     // Null leaves the Widgets row out: no widget is on offer.
     onOpenWidgets: (() -> Unit)? = null,
     // The object card's moon-widget promotion; null leaves it out.
-    moonWidgetPromoRow: (@Composable (placed: Boolean) -> Unit)? = null,
+    moonWidgetPromoRow: (@Composable (placed: Boolean, sunCard: Boolean) -> Unit)? = null,
     // Through-camera mode (camera-ar-mode.md/D64): whether the Layers sheet offers it (the
     // CAMERA_AR experiment folded in), and the permission hooks. The camera itself is the
     // host's, under its sky.
@@ -730,7 +732,14 @@ fun MapScreen(
                 promoRow =
                     moonWidgetPromoRow
                         ?.takeIf { moonWidgetPromo != MoonWidgetPromo.HIDDEN }
-                        ?.let { row -> { row(moonWidgetPromo == MoonWidgetPromo.PLACED) } },
+                        ?.let { row ->
+                            {
+                                row(
+                                    moonWidgetPromo == MoonWidgetPromo.PLACED,
+                                    objectInfoCard?.id == SolarSystemIds.idFor(SolarSystemBody.SUN),
+                                )
+                            }
+                        },
             )
         }
 

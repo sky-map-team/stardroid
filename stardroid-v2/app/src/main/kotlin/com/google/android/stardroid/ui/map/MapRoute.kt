@@ -181,7 +181,7 @@ fun MapRoute(
                 .takeUnless { it == "unset" || it.isEmpty() },
         onShareSky = startShare.takeIf { shareEnabled },
         onOpenWidgets = { showWidgetsSheet = true },
-        moonWidgetPromoRow = { placed -> MoonWidgetPromoRow(placed = placed) },
+        moonWidgetPromoRow = { placed, sunCard -> MoonWidgetPromoRow(placed, sunCard) },
         hasArCamera = arCamera.hasCamera && cameraArEnabled,
         hasCameraPermission = hasCameraPermission,
         onRequestCameraPermission = onRequestCameraPermission,

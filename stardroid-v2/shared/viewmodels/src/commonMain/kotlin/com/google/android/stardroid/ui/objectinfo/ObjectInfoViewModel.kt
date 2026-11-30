@@ -87,9 +87,9 @@ sealed interface RiseSetState {
     data object AlwaysBelow : RiseSetState
 }
 
-/** What the Moon card's add-a-widget row looks like; see [ObjectInfoViewModel.moonWidgetPromo]. */
+/** What the Moon and Sun cards' add-a-widget row looks like; see [ObjectInfoViewModel.moonWidgetPromo]. */
 enum class MoonWidgetPromo {
-    /** Not on the Moon's card, or the widget experiment is off. */
+    /** Not on the Moon's or Sun's card, or the widget experiment is off. */
     HIDDEN,
 
     /** No moon widget yet: the full pitch. */
@@ -98,6 +98,13 @@ enum class MoonWidgetPromo {
     /** A moon widget exists: just a quiet "Add widget" line, for a second one. */
     PLACED,
 }
+
+/** The cards that offer the moon and sun widget. */
+private val WIDGET_PROMO_CARD_IDS =
+    setOf(
+        SolarSystemIds.idFor(SolarSystemBody.MOON),
+        SolarSystemIds.idFor(SolarSystemBody.SUN),
+    )
 
 /**
  * Card content per id + locale, see-also links, tap-to-identify hit results
@@ -142,15 +149,14 @@ class ObjectInfoViewModel(
     val live: StateFlow<CardLive?> = _live.asStateFlow()
 
     /**
-     * The Moon card's add-a-widget row (D75 discovery): Moon only, never dismissed, but it
-     * recedes to [MoonWidgetPromo.PLACED] once a moon widget exists.
+     * The add-a-widget row on the Moon's and the Sun's cards (D75 discovery): the same widget
+     * serves both. Never dismissed, but it recedes to [MoonWidgetPromo.PLACED] once one exists.
      */
     val moonWidgetPromo: StateFlow<MoonWidgetPromo> =
         _card
             .map { card ->
                 when {
-                    card?.id != SolarSystemIds.idFor(SolarSystemBody.MOON) ->
-                        MoonWidgetPromo.HIDDEN
+                    card?.id !in WIDGET_PROMO_CARD_IDS -> MoonWidgetPromo.HIDDEN
                     // A Binder call to system_server: keep it off the main thread.
                     withContext(computeContext) { moonWidgetPlaced() } -> MoonWidgetPromo.PLACED
                     else -> MoonWidgetPromo.OFFER

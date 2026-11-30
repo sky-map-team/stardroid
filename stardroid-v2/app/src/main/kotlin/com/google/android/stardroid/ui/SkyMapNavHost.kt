@@ -38,8 +38,10 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.google.android.stardroid.FlavorEdges
 import com.google.android.stardroid.R
+import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.camera.SkyCameraPreview
 import com.google.android.stardroid.catalog.ObjectInfo
+import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.startup.ExperimentConfig
 import com.google.android.stardroid.ui.calibration.CompassCalibrationScreen
@@ -288,6 +290,7 @@ fun SkyMapNavHost(
                             {
                                 MoonWidgetPromoRow(
                                     placed = moonWidgetPromo == MoonWidgetPromo.PLACED,
+                                    sunCard = card?.id == SolarSystemIds.idFor(SolarSystemBody.SUN),
                                 )
                             }
                         } else {
