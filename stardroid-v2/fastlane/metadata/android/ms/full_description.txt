@@ -1,15 +1,15 @@
-Sky Map membantu anda mengenal pasti bintang, planet, nebula dan buruj dalam masa nyata.
+Sky Map membantu anda mengenal pasti bintang, planet, nebula, dan carta buruj dalam masa nyata.
 
-Asalnya dibangunkan sebagai Google Sky Map, kini ia adalah sumber terbuka.
+Dibangunkan asal sebagai Google Sky Map, kini ia adalah sumber terbuka.
 <h3>Cari kami dalam talian:</h3>
 ⭐ <b>Laman Web Rasmi:</b> <u><a href="https://getskymap.app">getskymap.app</a></u>
-⭐ <b>Sumber Terbuka:</b> <u><a href="https://github.com/sky-map-team/stardroid">Sumbang di GitHub</a></u>
+⭐ <b>Sumber Terbuka:</b> <u><a href="https://github.com/sky-map-team/stardroid">Sumbangkan di GitHub</a></u>
 ⭐ <b>Sertai Komuniti:</b>
 &nbsp;&nbsp;&nbsp; • <u><a href="https://www.facebook.com/groups/stardroidapp/">Facebook @stardroidapp</a></u>
 &nbsp;&nbsp;&nbsp; • <u><a href="http://x.com/skymapdevs">X @skymapdevs</a></u>
 
-<h3>Kebenaran aplikasi:</h3>
-Sky Map <b>tidak memerlukan kebenaran</b>. Setiap kebenaran di bawah adalah pilihan — anda boleh menolak mana-mana daripadanya dan masih menggunakan aplikasi ini. Tiada apa-apa yang diminta semasa permulaan; setiap satu diminta hanya apabila anda mula-mula menggunakan ciri yang memerlukannya, dan setiap satu boleh ditarik balik secara berasingan dalam tetapan peranti anda.
-⭐ <b>Lokasi (pilihan)</b> — digunakan untuk melukis langit di lokasi anda. Tolak ia dan anda boleh memasukkan nama tempat atau koordinat secara manual. Lokasi anda tidak pernah meninggalkan peranti anda.
-⭐ <b>Kamera (pilihan)</b> — hanya digunakan oleh mod melalui kamera, yang menindih langit pada paparan kamera langsung. Tolak ia dan setiap mod lain berfungsi seperti biasa. Imej tidak pernah dirakam atau dihantar.
-⭐ <b>Pemberitahuan (pilihan)</b> — hanya digunakan untuk memberitahu anda tentang kemuncak hujan meteor dan langit malam ini, jika anda memintanya. Ia kekal mati sehingga anda menghidupkannya.
+<h3>Kebenaran apl:</h3>
+Sky Map mempunyai <b>tiada kebenaran yang diperlukan</b>. Setiap kebenaran di bawah adalah pilihan — anda boleh menolak mana-mana daripadanya dan masih menggunakan apl tersebut. Tiada apa-apa yang diminta semasa permulaan; setiap satu hanya diminta apabila anda mula-mula menggunakan ciri yang memerlukannya, dan setiap satu boleh ditarik balik secara berasingan dalam tetapan peranti anda.
+⭐ <b>Lokasi (pilihan)</b> — digunakan untuk melakar langit bagi tempat anda berada. Tolak ia dan anda boleh memasukkan nama tempat atau koordinat secara manual sebagai gantinya. Lokasi anda tidak pernah meninggalkan peranti anda.
+⭐ <b>Kamera (pilihan)</b> — digunakan hanya oleh mod melalui kamera, yang melapisi langit pada pandangan kamera langsung. Tolak ia dan setiap mod lain berfungsi seperti biasa. Imej tidak pernah dirakam atau dihantar.
+⭐ <b>Pemberitahuan (pilihan)</b> — digunakan hanya untuk memberitahu anda tentang kemuncak hujan meteor dan langit malam ini, jika anda memintanya. Ia kekal dimatikan sehingga anda menghidupkannya.

@@ -18,6 +18,8 @@
     <string name="notif_pass_now_text" translation_description="Body of the notification sent the moment a satellite pass begins.">Pozrite sa hore — práve prechádza oblohou</string>
     <string name="channel_eclipses_name" translation_description="Name of the notification channel for alerts before a lunar eclipse starts.">Zatmenia Mesiaca</string>
     <string name="channel_eclipses_description" translation_description="Description of the lunar-eclipse notification channel.">Jedno upozornenie pred začiatkom zatmenia Mesiaca</string>
+    <string name="channel_solar_eclipses_name" translation_description="Name of the notification channel for alerts about solar eclipses visible from the user\'s location.">Snežné zatmenia</string>
+    <string name="channel_solar_eclipses_description" translation_description="Description of the solar-eclipse notification channel.">Slnečné zatmenia</string>
 
     <!-- Long-press help for layers in the layer-visibility sheet. -->
 
@@ -73,6 +75,18 @@
     <!-- tm:omitted name="moon_widget_illumination_short" reason="identical_to_source" -->
     <string name="moon_widget_rise_time" translation_description="Widget fragment showing today\'s moonrise time; %1$s is a clock time like 17:42">vychádza %1$s</string>
     <string name="moon_widget_time_day_offset" translation_description="Compact suffix appended after a widget rise/set time that falls on a later day than today, so a reader doesn\'t mistake it for today\'s crossing; %1$d is the number of days ahead (almost always 1). Keep it short — the widget is very narrow. Note the leading space.">+%1$d</string>
+    <string name="moon_widget_next_full" translation_description="Line on the widened moon-phase widget giving the date of the next full moon; %1$s is a short date like Dec 4. Keep it short, the column is narrow.">Úplne okrúhly mesiac %1$s</string>
+    <string name="moon_widget_next_new" translation_description="Line on the widened moon-phase widget giving the date of the next new moon; %1$s is a short date like Dec 19. Keep it short, the column is narrow.">Úplnoky %1$s</string>
+    <string name="sun_widget_daylight" translation_description="Heading of the sun column on the widened moon-phase widget, above the length of the day (after sunset, the next day\'s)">Deň</string>
+    <!-- tm:omitted name="sun_widget_day_length" reason="identical_to_source" -->
+    <string name="sun_widget_day_longer" translation_description="Widget line: the day has this many more minutes of daylight than the day before; %1$d is a number of minutes. Keep it short, the column is narrow.">%1$dh %2$02dm</string>
+    <string name="sun_widget_day_shorter" translation_description="Widget line: the day has this many fewer minutes of daylight than the day before; %1$d is a number of minutes. The leading sign is a minus. Keep it short, the column is narrow.">+%1$d min/deň</string>
+    <string name="sun_widget_day_unchanged" translation_description="Widget line: the day has about the same length of daylight as the day before, to the minute. Keep it short, the column is narrow.">±0 min/deň</string>
+    <string name="sun_widget_up_all_day" translation_description="Widget line shown near the poles in summer, when the Sun does not set at all today">±0 min/deň</string>
+    <string name="sun_widget_down_all_day" translation_description="Widget line shown near the poles in winter, when the Sun does not rise at all today">Nezápad slnka</string>
+    <string name="sun_widget_rise_time" translation_description="Widget fragment showing the next sunrise time, which may be tomorrow\'s; %1$s is a clock time like 07:42">Vychádza o %1$s</string>
+    <string name="sun_widget_set_time" translation_description="Widget fragment showing the next sunset time, which may be tomorrow\'s; %1$s is a clock time like 16:03">vychádza %1$s</string>
+    <string name="sun_widget_icon_description" translation_description="Accessibility label for the sun icon on the widened moon-phase widget">Slnko</string>
     <string name="moon_widget_promo_title" translation_description="Title of the row on the Moon\'s info card offering to add the moon-phase widget to the home screen">Majte Mesiac na domovskej obrazovke</string>
     <string name="moon_widget_promo_subtitle" translation_description="Subtitle of the row offering the moon-phase widget, summarizing what the widget shows">Fáza, osvetlenie a časy východu, aktualizované denne</string>
     <string name="moon_widget_promo_add" translation_description="Button that adds the moon-phase widget to the home screen via the system dialog">Pridať widget</string>

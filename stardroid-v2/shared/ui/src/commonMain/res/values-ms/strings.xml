@@ -49,7 +49,7 @@
     <string name="layer_param_pass_alerts" translation_description="Label for the setting that turns on a notification shortly before a satellite passes overhead.">Makluman lintasan</string>
     <string name="layer_param_pass_alerts_description" translation_description="Explains what the pass-alert setting does: a single notification before the best visible pass of the night.">Beritahu saya sebelum lintasan paling jelas setiap malam</string>
     <string name="layer_param_eclipse_alerts" translation_description="Label for the setting that turns on a notification before a lunar eclipse begins.">Makluman gerhana</string>
-    <string name="layer_param_eclipse_alerts_description" translation_description="Explains what the eclipse-alert setting does: a single notification before a lunar eclipse starts.">Beritahu saya sebelum gerhana bulan bermula</string>
+    <string name="layer_param_eclipse_alerts_description" translation_description="Explains what the eclipse-alert setting does: notifications before a lunar or solar eclipse that the user can see from their location.">Beritahu saya sebelum gerhana bulan atau matahari</string>
     <string name="layer_param_altaz_grid_density" translation_description="Label for the alt/az grid's line-count setting.">Bilangan garis</string>
     <string name="layer_param_altaz_grid_density_coarse" translation_description="Option label for the alt/az grid's sparsest setting: 8 azimuth lines, 45 degrees apart.">Kasar</string>
     <string name="layer_param_altaz_grid_density_coarse_desc" translation_description="Explains the coarse alt/az grid density: 8 azimuth lines, matching the 8 compass points.">8 garis arah, sepadan dengan mawar kompas</string>
@@ -110,7 +110,7 @@
     Menunjukkan kamera langsung di belakang Sky Map sehingga peta langit yang digambar melapisi yang asli. Memerlukan sensor gerak.
     </string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Saiz cakera: betapa besar Matahari, Bulan dan planet dilukis.\nMakluman gerhana: pemberitahuan sebelum gerhana bulan.
+    Saiz cakera: betapa besar Matahari, Bulan dan planet dilukis.\nMakluman gerhana: pemberitahuan sebelum gerhana bulan atau matahari.
     </string>
     <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">
     Pemberitahuan lintasan: pemberitahuan sebelum lintasan kelihatan terbaik setiap malam.
@@ -167,13 +167,32 @@ Kecerahan garis: biasa, cerah atau paling cerah, untuk langit senja, siang hari 
     <!-- tm:omitted name="tutorial_button" reason="identical_to_source" -->
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">Apa yang baharu</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">Widget</string>
-    <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">Dukung</string>
+    <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
+    Sky Map mempunyai widget untuk Skrin Utama dan Skrin Kunci anda. iOS tidak membenarkan apl menambah widget untuk anda, jadi anda perlu menambahnya sendiri.
+    </string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Fase bulan</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">Fase bulan, iluminasi serta waktu terbit dan terbenam, diperbarui setiap hari.</string>
+    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Langit malam ini</string>
+    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
+    Pemandangan terbaik malam ini: planet yang tampak jelas, hujan meteor dan peristiwa bulan, diperbarui setiap hari.
+    </string>
+    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">Hitung mundur langit</string>
+    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">Hari hingga puncak hujan meteor atau peristiwa bulan berikutnya.</string>
+    <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">Sentuh dan tahan ruang kosong di Layar Utama Anda hingga ikon mulai bergetar.</string>
+    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">Ketuk tombol + di kiri atas.</string>
+    <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Cari Sky Map, pilih widget, lalu ketuk Tambahkan Widget.</string>
+    <string name="widgets_explainer_lock_screen" translation_description="Note on how to add a widget to the iPhone Lock Screen. Use the iOS wording for Customize">
+    Untuk Layar Kunci, sentuh dan tahan layarnya, ketuk Sesuaikan, lalu ketuk area di bawah waktu.
+    </string>
+    <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">Sokong Sky Map</string>
     <string name="support_screen_title" translation_description="Title of the screen listing ways to support Sky Map">Dukung Sky Map</string>
     <string name="support_intro" translation_description="Opening paragraph of the Support screen. Sky Map is a free, open-source app.">
     Sky Map adalah percuma dan sumber terbuka, dan ia akan kekal begitu. Jika anda menyukainya, berikut adalah beberapa cara untuk membantu.
     </string>
-    <string name="support_star_title" translation_description="Support screen row: star the project's page on GitHub">Beri Bintang Sky Map di GitHub</string>
-    <string name="support_star_desc" translation_description="Support screen row description: starring helps other people find the app">Ini membantu orang lain menemukan aplikasi ini.</string>
+    <string name="support_star_title" translation_description="Support screen row: Sky Map's source code is public on GitHub">Sky Map adalah sumber terbuka</string>
+    <string name="support_star_desc" translation_description="Support screen row description: opens the GitHub page, where the user can star the project">Beri bintang di GitHub.</string>
+    <string name="support_header_help" translation_description="Support screen section heading above the row for someone who has a problem and wants help">Butuh bantuan?</string>
+    <string name="support_header_give" translation_description="Support screen section heading above the rows for ways to support the app: rate it, tip, share, star it">Dukung Sky Map</string>
     <string name="support_issues_title" translation_description="Support screen row: report a problem or suggest an idea on GitHub">Laporkan masalah atau sarankan ide</string>
     <string name="support_issues_desc" translation_description="Support screen row description: opens the issue tracker on GitHub">Buka isu di GitHub.</string>
     <string name="support_rate_title" translation_description="Support screen row: leave a rating or review on the app store">Nilai Sky Map</string>
@@ -287,6 +306,10 @@ Kecerahan garis: biasa, cerah atau paling cerah, untuk langit senja, siang hari 
     <string name="object_info_no_eclipse" translation_description="Shown on the Moon\'s info card when no lunar eclipse is coming up in the searched time range.">Tiada gerhana bulan dijangka tidak lama lagi</string>
     <string name="object_info_eclipse_greatest" translation_description="The next lunar eclipse\'s type and the date and time of maximum eclipse (when it peaks). %1$s is a localized eclipse type like \'Total lunar eclipse\', %2$s a date, %3$s a time.">%1$s — memuncak %2$s pada %3$s</string>
     <string name="object_info_eclipse_totality" translation_description="The start and end time of totality during a total lunar eclipse. %1$s and %2$s are times.">Ketotalan %1$s – %2$s</string>
+    <string name="object_info_solar_eclipse_greatest" translation_description="The next solar eclipse seen from the user\'s location: its type, date and the time it is deepest. %1$s is a localized eclipse type like \'Partial solar eclipse\', %2$s a date, %3$s a time.">%1$s — puncak %2$s pada pukul %3$s</string>
+    <string name="object_info_solar_eclipse_covered" translation_description="How much of the Sun\'s area the Moon covers at the deepest point of a solar eclipse. %1$d is a percentage.">%1$d%% Matahari tertutup</string>
+    <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">Cincin api %1$s – %2$s</string>
+    <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">Jangan pernah melihat Matahari tanpa kacamata gerhana.</string>
     <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">Imej: %1$s</string>
     <string name="object_info_fun_fact" translation_description="An interesting trivia line on the object info card; %1$s is the fact text">Fakta menarik: %1$s</string>
     <string name="object_info_distance">Jarak:</string>
@@ -306,6 +329,12 @@ Kecerahan garis: biasa, cerah atau paling cerah, untuk langit senja, siang hari 
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">Gerhana bulan penuh</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">Gerhana bulan separa</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">Gerhana bulan penumbra</string>
+    <string name="tonight_solar_eclipse_total" translation_description="Tonight-widget row and notification: a total solar eclipse, seen from the user\'s location, is coming up or under way">Gerhana matahari total</string>
+    <string name="tonight_solar_eclipse_annular" translation_description="Tonight-widget row and notification: an annular (ring of fire) solar eclipse, seen from the user\'s location, is coming up or under way">Gerhana matahari cincin</string>
+    <string name="tonight_solar_eclipse_partial" translation_description="Tonight-widget row and notification: a partial solar eclipse, seen from the user\'s location, is coming up or under way">Gerhana matahari sebagian</string>
+    <string name="tonight_solar_eclipse_edge_total" translation_description="Tonight-widget row and notification: a solar eclipse where the user is so close to the edge of the path of totality that the app can\'t say whether they will see it total">Gerhana matahari, batas jalur totalitas</string>
+    <string name="tonight_solar_eclipse_edge_annular" translation_description="Tonight-widget row and notification: a solar eclipse where the user is so close to the edge of the path of the annular (ring) phase that the app can\'t say whether they will see it">Gerhana matahari, batas jalur cincin</string>
+    <string name="tonight_trailing_eclipse_covered" translation_description="Small note after a solar eclipse row: how much of the Sun is covered at the deepest point and when. %1$d is a percentage, %2$s a time.">%1$d%% pada pukul %2$s</string>
     <string name="location_management_title">Lokasi Anda</string>
     <string name="location_source_auto">Automatik</string>
     <!-- tm:omitted name="location_source_manual" reason="identical_to_source" -->
@@ -486,13 +515,16 @@ Kecerahan garis: biasa, cerah atau paling cerah, untuk langit senja, siang hari 
     </string>
     <string name="settings_shower_alerts" translation_description="Preference title: notify on the evening a meteor shower reaches its annual peak">Kemuncak hujan meteor</string>
     <string name="settings_shower_alerts_summary" translation_description="Explanation of the meteor-shower notification preference">Kira-kira sedozen setahun, pada petang kemuncak</string>
-    <string name="settings_eclipse_alerts" translation_description="Preference title: notify shortly before a lunar eclipse begins">Gerhana bulan</string>
-    <string name="settings_eclipse_alerts_summary" translation_description="Explanation of the lunar-eclipse notification preference">Satu pemberitahuan tunggal sebelum gerhana bulan bermula</string>
+    <string name="settings_eclipse_alerts" translation_description="Preference title: notify before a lunar or solar eclipse visible from the user\'s location">Gerhana</string>
+    <string name="settings_eclipse_alerts_summary" translation_description="Explanation of the eclipse notification preference, which covers lunar and solar eclipses">Makluman sebelum gerhana bulan atau matahari yang boleh anda lihat</string>
     <string name="settings_pass_alerts" translation_description="Preference title: notify shortly before a satellite passes overhead">Lintasan satelit</string>
     <string name="settings_pass_alerts_summary" translation_description="Explanation of the satellite-pass notification preference">Satu pemberitahuan tunggal sebelum lintasan paling kelihatan pada malam tersebut</string>
     <string name="settings_announcements" translation_description="Preference title: occasional messages from the Sky Map team about rare sky events, shown as a notification, in the widget and when the app opens">Mesej daripada Sky Map</string>
     <string name="settings_announcements_summary" translation_description="Explanation of the announcements preference">
     Makluman jarang berlaku seperti aurora kuat atau planet cerah. Dipaparkan sebagai pemberitahuan, dalam widget Sky Tonight, atau apabila anda membuka aplikasi.
+    </string>
+    <string name="settings_announcements_summary_ios" translation_description="Explanation of the announcements preference on iPhone, where messages are shown when the app is opened and in the Tonight sheet, not as notifications or in widgets. Tonight is that sheet's name.">
+    Makluman jarang berlaku seperti aurora yang kuat atau planet yang cerah. Dipaparkan apabila anda membuka apl dan dalam Tonight.
     </string>
     <string name="settings_tonight_digest" translation_description="Preference title: a single evening notification summarizing what\'s visible tonight">Ringkasan langit malam ini</string>
     <string name="settings_tonight_digest_summary" translation_description="Explanation of the tonight-digest notification preference">Satu ringkasan selepas matahari terbenam, dilewati pada malam yang tenang</string>
@@ -678,6 +710,17 @@ Kecerahan garis: biasa, cerah atau paling cerah, untuk langit senja, siang hari 
     <string name="notif_pass_text" translation_description="Body of the satellite pass notification, telling the user when to go outside. %1$s is a time.">Kelihatan dari sekitar %1$s — keluar dan biarkan mata anda menyesuaikan diri</string>
     <string name="notif_eclipse_title" translation_description="Title of the notification sent before a lunar eclipse starts. %1$s is a localized eclipse type like \'Total lunar eclipse\'.">%1$s akan bermula tidak lama lagi</string>
     <string name="notif_eclipse_text" translation_description="Body of the lunar eclipse notification, telling the user when it begins. %1$s is a time.">Bermula sekitar %1$s — berbaloi untuk keluar</string>
+    <string name="notif_solar_eclipse_tomorrow_title" translation_description="Title of the notification sent the evening before a solar eclipse. %1$s is a localized eclipse type like \'Partial solar eclipse\'.">%1$s besok</string>
+    <string name="notif_solar_eclipse_soon_title" translation_description="Title of the notification sent shortly before a solar eclipse starts. %1$s is a localized eclipse type like \'Partial solar eclipse\'.">%1$s segera dimulai</string>
+    <string name="notif_solar_eclipse_partial_text" translation_description="Body of a partial solar eclipse notification. %1$s is the start time, %2$d the percentage of the Sun covered at the deepest point, %3$s that time. The safety warning must be kept.">
+    Dimulai pukul %1$s, %2$d%% Matahari tertutup pada pukul %3$s. Jangan pernah melihat Matahari tanpa kacamata gerhana.
+    </string>
+    <string name="notif_solar_eclipse_total_text" translation_description="Body of a total solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of totality. The safety warning must be kept.">
+    Dimulai pukul %1$s, totalitas %2$s–%3$s. Tetap gunakan kacamata gerhana sampai Matahari tertutup sepenuhnya.
+    </string>
+    <string name="notif_solar_eclipse_annular_text" translation_description="Body of an annular (ring of fire) solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of the ring phase. The safety warning must be kept.">
+    Bermula %1$s, gerhana cincin %2$s–%3$s. Jangan sekali-kali melihat Matahari tanpa cermin mata gerhana, walaupun dengan cermin mata.
+    </string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">Stesen Angkasa</string>
     <!-- tm:omitted name="satellite_name_tiangong" reason="identical_to_source" -->
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">Puncak %1$d°, mag %2$.1f</string>

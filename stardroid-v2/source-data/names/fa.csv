@@ -236,13 +236,18 @@ probe/voyager_1,ویجر ۱,1
 probe/voyager_2,ویجر ۲,1
 shower/aquariids,بارش شهابی اتا دلوی,1
 shower/deltaaquariids,بارش شهابی دلتای جنوبی,1
+shower/draconids,شهاب‌های اژدهایی,1
 shower/geminids,بارش شهابی جوزایی,1
 shower/leonids,بارش شهابی اسدی,1
 shower/lyrids,بارش شهابی شلیاقی,1
+shower/northerntaurids,ثور شمالی,1
+shower/northerntaurids,Taurids,0
 shower/orionids,بارش شهابی جباری,1
 shower/perseids,بارش شهابی برساوشی,1
 shower/puppidvelids,بارش شهابی پی‌کشتیدمی,1
 shower/quadrantids,بارش شهابی ربعی,1
+shower/southerntaurids,ثور جنوبی,1
+shower/southerntaurids,Taurids,0
 shower/ursids,بارش شهابی دبی,1
 star/achernar,آخرالنهر,1
 star/acrux,آلفا صلیب,1

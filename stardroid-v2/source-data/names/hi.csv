@@ -204,13 +204,18 @@ probe/voyager_1,वॉयेजर 1,1
 probe/voyager_2,वॉयेजर 2,1
 shower/aquariids,एटा एक्वेरिड्स,1
 shower/deltaaquariids,डेल्टा एक्वेरिड्स,1
+shower/draconids,ड्राकोनिड्स,1
 shower/geminids,जेमिनिड्स,1
 shower/leonids,लियोनिड्स,1
 shower/lyrids,लिरिड्स,1
+shower/northerntaurids,उत्तरी टॉरिड्स,1
+shower/northerntaurids,Taurids,0
 shower/orionids,ओरिओनिड्स,1
 shower/perseids,पर्सिड्स,1
 shower/puppidvelids,पप्पिड-वेलिड्स,1
 shower/quadrantids,क्वाड्रेंटिड्स,1
+shower/southerntaurids,दक्षिणी टॉरिड्स,1
+shower/southerntaurids,Taurids,0
 shower/ursids,अर्सिड्स,1
 star/achernar,अचेरनार,1
 star/acrux,एक्रक्स,1

@@ -3,6 +3,7 @@
 
     <!-- Launch splash banner. -->
 
+    <!-- Sky-map labels drawn by the computed layers (LayerStrings). -->
 
     <!-- Solar-system body names, drawn as labels next to each body. -->
 
@@ -16,6 +17,8 @@
     <!-- tm:omitted name="notif_pass_now_text" reason="identical_to_source" -->
     <!-- tm:omitted name="channel_eclipses_name" reason="identical_to_source" -->
     <!-- tm:omitted name="channel_eclipses_description" reason="identical_to_source" -->
+    <!-- tm:omitted name="channel_solar_eclipses_name" reason="identical_to_source" -->
+    <!-- tm:omitted name="channel_solar_eclipses_description" reason="identical_to_source" -->
 
     <!-- Long-press help for layers in the layer-visibility sheet. -->
 
@@ -66,6 +69,18 @@
     <!-- tm:omitted name="moon_widget_illumination_short" reason="identical_to_source" -->
     <!-- tm:omitted name="moon_widget_rise_time" reason="identical_to_source" -->
     <string name="moon_widget_time_day_offset" translation_description="Compact suffix appended after a widget rise/set time that falls on a later day than today, so a reader doesn\'t mistake it for today\'s crossing; %1$d is the number of days ahead (almost always 1). Keep it short — the widget is very narrow. Note the leading space.">+%1$d</string>
+    <!-- tm:omitted name="moon_widget_next_full" reason="identical_to_source" -->
+    <!-- tm:omitted name="moon_widget_next_new" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_daylight" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_day_length" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_day_longer" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_day_shorter" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_day_unchanged" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_up_all_day" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_down_all_day" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_rise_time" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_set_time" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_icon_description" reason="identical_to_source" -->
     <!-- tm:omitted name="moon_widget_promo_title" reason="identical_to_source" -->
     <!-- tm:omitted name="moon_widget_promo_subtitle" reason="identical_to_source" -->
     <!-- tm:omitted name="moon_widget_promo_add" reason="identical_to_source" -->

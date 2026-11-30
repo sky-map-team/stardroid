@@ -1,15 +1,15 @@
-Sky Map pomaga identyfikować gwiazdy, planety, mgławice i konstelacje w czasie rzeczywistym.
+Sky Map pomaga w czasie rzeczywistym identyfikować gwiazdy, planety, mgławice i gwiazdozbiory.
 
-Pierwotnie opracowana jako Google Sky Map, jest teraz oprogramowaniem open source.
-<h3>Znajdź nas online:</h3>
+Pierwotnie rozwijany jako Google Sky Map, obecnie jest projektem o otwartym kodzie źródłowym.
+<h3>Znajdź nas w sieci:</h3>
 ⭐ <b>Oficjalna strona internetowa:</b> <u><a href="https://getskymap.app">getskymap.app</a></u>
-⭐ <b>Otwarty kod źródłowy:</b> <u><a href="https://github.com/sky-map-team/stardroid">Wspieraj na GitHubie</a></u>
+⭐ <b>Kod źródłowy:</b> <u><a href="https://github.com/sky-map-team/stardroid">Współtwórz na GitHubie</a></u>
 ⭐ <b>Dołącz do społeczności:</b>
 &nbsp;&nbsp;&nbsp; • <u><a href="https://www.facebook.com/groups/stardroidapp/">Facebook @stardroidapp</a></u>
 &nbsp;&nbsp;&nbsp; • <u><a href="http://x.com/skymapdevs">X @skymapdevs</a></u>
 
 <h3>Uprawnienia aplikacji:</h3>
-Sky Map <b>nie wymaga żadnych uprawnień</b>. Każde z poniższych uprawnień jest opcjonalne — możesz odmówić któregokolwiek z nich i nadal korzystać z aplikacji. Żadne nie jest wymagane przy uruchomieniu; każde jest proszone tylko wtedy, gdy po raz pierwszy użyjesz funkcji, która go potrzebuje, i każde może być wycofane oddzielnie w ustawieniach urządzenia.
-⭐ <b>Lokalizacja (opcjonalnie)</b> — używane do rysowania nieba dla Twojej bieżącej lokalizacji. Odmów i zamiast tego możesz ręcznie wprowadzić nazwę miejsca lub współrzędne. Twoja lokalizacja nigdy nie opuszcza Twojego urządzenia.
-⭐ <b>Aparat (opcjonalnie)</b> — używane tylko w trybie przez kamerę, który nakłada obraz nieba na podgląd z kamery na żywo. Odmów i każdy inny tryb będzie działał normalnie. Obraz nigdy nie jest nagrywany ani przesyłany.
-⭐ <b>Powiadomienia (opcjonalnie)</b> — używane tylko do informowania o szczytach rojów meteorów i dzisiejszym niebie, jeśli o to poprosisz. Pozostają wyłączone, dopóki ich nie włączysz.
+Sky Map <b>nie wymaga żadnych uprawnień</b>. Każde z poniższych uprawnień jest opcjonalne – możesz odmówić ich przyznania i nadal korzystać z aplikacji. Przy uruchamianiu aplikacji nie są żądane żadne uprawnienia; o każde z nich prosimy dopiero w momencie pierwszego użycia funkcji, która ich potrzebuje, a każde uprawnienie można w każdej chwili wycofać w ustawieniach urządzenia.
+⭐ <b>Lokalizacja (opcjonalnie)</b> – służy do rysowania mapy nieba dla Twojej aktualnej pozycji. Jeśli odmówisz, możesz zamiast tego ręcznie wpisać nazwę miejsca lub współrzędne. Twoja lokalizacja nigdy nie opuszcza Twojego urządzenia.
+⭐ <b>Aparat (opcjonalnie)</b> – używany wyłącznie w trybie nakładania na aparat, który wyświetla mapę nieba na żywym widoku z kamery. Jeśli odmówisz, wszystkie inne tryby będą działać normalnie. Obraz nie jest nagrywany ani przesyłany dalej.
+⭐ <b>Powiadomienia (opcjonalnie)</b> – używane wyłącznie do informowania o maksimach rojów meteorów oraz o dzisiejszym niebie, o ile o to poprosisz. Pozostają wyłączone, dopóki sama ich nie włączysz.

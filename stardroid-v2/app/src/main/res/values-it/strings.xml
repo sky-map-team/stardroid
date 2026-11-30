@@ -20,6 +20,10 @@
     <string name="notif_pass_now_text" translation_description="Body of the notification sent the moment a satellite pass begins.">Guarda in alto: sta attraversando il cielo proprio ora</string>
     <string name="channel_eclipses_name" translation_description="Name of the notification channel for alerts before a lunar eclipse starts.">Eclissi lunari</string>
     <string name="channel_eclipses_description" translation_description="Description of the lunar-eclipse notification channel.">Un singolo avviso prima che inizi un\'eclissi lunare</string>
+    <string name="channel_solar_eclipses_name" translation_description="Name of the notification channel for alerts about solar eclipses visible from the user\'s location.">Eclissi solari</string>
+    <string name="channel_solar_eclipses_description" translation_description="Description of the solar-eclipse notification channel.">
+    Un avviso la sera prima di un\'eclissi solare visibile e un altro poco prima che inizi
+    </string>
 
     <!-- Long-press help for layers in the layer-visibility sheet. -->
 
@@ -79,6 +83,18 @@
     <!-- tm:omitted name="moon_widget_illumination_short" reason="identical_to_source" -->
     <string name="moon_widget_rise_time" translation_description="Widget fragment showing today\'s moonrise time; %1$s is a clock time like 17:42">sorge %1$s</string>
     <string name="moon_widget_time_day_offset" translation_description="Compact suffix appended after a widget rise/set time that falls on a later day than today, so a reader doesn\'t mistake it for today\'s crossing; %1$d is the number of days ahead (almost always 1). Keep it short — the widget is very narrow. Note the leading space.">+%1$d</string>
+    <string name="moon_widget_next_full" translation_description="Line on the widened moon-phase widget giving the date of the next full moon; %1$s is a short date like Dec 4. Keep it short, the column is narrow.">Luna piena %1$s</string>
+    <string name="moon_widget_next_new" translation_description="Line on the widened moon-phase widget giving the date of the next new moon; %1$s is a short date like Dec 19. Keep it short, the column is narrow.">Luna nuova %1$s</string>
+    <string name="sun_widget_daylight" translation_description="Heading of the sun column on the widened moon-phase widget, above the length of the day (after sunset, the next day\'s)">Luce solare</string>
+    <!-- tm:omitted name="sun_widget_day_length" reason="identical_to_source" -->
+    <string name="sun_widget_day_longer" translation_description="Widget line: the day has this many more minutes of daylight than the day before; %1$d is a number of minutes. Keep it short, the column is narrow.">+%1$d min/giorno</string>
+    <string name="sun_widget_day_shorter" translation_description="Widget line: the day has this many fewer minutes of daylight than the day before; %1$d is a number of minutes. The leading sign is a minus. Keep it short, the column is narrow.">−%1$d min/giorno</string>
+    <string name="sun_widget_day_unchanged" translation_description="Widget line: the day has about the same length of daylight as the day before, to the minute. Keep it short, the column is narrow.">±0 min/giorno</string>
+    <string name="sun_widget_up_all_day" translation_description="Widget line shown near the poles in summer, when the Sun does not set at all today">Sempre sopra l\'orizzonte</string>
+    <string name="sun_widget_down_all_day" translation_description="Widget line shown near the poles in winter, when the Sun does not rise at all today">Sempre sotto l\'orizzonte</string>
+    <string name="sun_widget_rise_time" translation_description="Widget fragment showing the next sunrise time, which may be tomorrow\'s; %1$s is a clock time like 07:42">sorge alle %1$s</string>
+    <string name="sun_widget_set_time" translation_description="Widget fragment showing the next sunset time, which may be tomorrow\'s; %1$s is a clock time like 16:03">tramonta alle %1$s</string>
+    <string name="sun_widget_icon_description" translation_description="Accessibility label for the sun icon on the widened moon-phase widget">Sole</string>
     <string name="moon_widget_promo_title" translation_description="Title of the row on the Moon\'s info card offering to add the moon-phase widget to the home screen">Tieni la Luna sulla tua schermata iniziale</string>
     <string name="moon_widget_promo_subtitle" translation_description="Subtitle of the row offering the moon-phase widget, summarizing what the widget shows">Fase, illuminazione e orari di levata, aggiornati quotidianamente</string>
     <string name="moon_widget_promo_add" translation_description="Button that adds the moon-phase widget to the home screen via the system dialog">Aggiungi widget</string>

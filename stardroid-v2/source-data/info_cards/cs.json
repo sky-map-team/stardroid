@@ -1681,27 +1681,35 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "Eta Aquariidy jsou jedním ze dvou ročních meteorických rojů vytvořených úlomky z Halleyovy komety. Při maximu dosahují až 70 meteorů za hodinu a tento roj je silně orientován na jižní polokouli, kde se radianta zvedá vysoko před svítáním. Pozorovatelé na severu si stále užívají slušné počty 30 nebo více meteorů za hodinu.",
+   "description": "Eta Aquaridy jsou jedním ze dvou každoročních meteorických rojů, které pocházejí z trosek Halleyovy komety. Roj dosahuje maxima až 50 meteoru za hodinu a velmi výrazně přeje jižní polokouli, kde jeho radiant stoupá vysoko před úsvitem. Pozorovatelé na severní polokouli si stále mohou užívat slušné frekvence 30 a více meteoru za hodinu.",
    "fun_fact": "Meteory Eta Aquariidy se pohybují rychlostí 66 km/s — dostatečně rychle na to, aby ionizovaný vzduch, který vytvářejí, mohl zářit několik sekund poté, co meteor zmizí. Můžete vidět starý Halleyův prach, který se spaluje před vašima očima, uvolněný během jedné z mnoha návštěv komety před tisíci lety."
   },
   "shower/deltaaquariids": {
-   "description": "Jižní Delta Aquariidy dosahují maxima v pozdním červenci a jsou nejlépe viditelné z tropických a jižních zeměpisných šířek, kde se radianta v Aquariovi zvedá vysoko před svítáním. Produkují stálý proud meteorů střední rychlosti až 16 za hodinu, s málo jasnými ohňostrojů.",
+   "description": "Jižní Delta Aquaridy dosahují vrcholu konce července a jsou nejlépe pozorovatelné z tropických a jižních šířek, kde jejich radiant v souhvězdí Vodnáře stoupá vysoko před svítáním. Produkují stálý proud středně rychlých meteorů o frekvenci až 25 za hodinu, přičemž se objevuje jen málo jasných bolidů.",
    "fun_fact": "Přesný původní objekt Delta Aquariid zůstává nejistý. Hlavním kandidátem je kometa 96P/Machholz, neobvyklá krátkoperióda kometa s vysoce skloněnou dráhou, která se přibližuje Slunci pozoruhodně blízko — blíže než planeta Merkur."
   },
+  "shower/draconids": {
+   "description": "Drakonidy jsoukrátce trvající říjnový meteorický roj, jehož radiant leží v hlavě souhrazení Draka, která je pro pozorovatele na severní polokouli večer vysoko na obloze. Většinu let jsou slabé s pouhou hrstkou meteoru za hodinu, jsou však známé náhlými vzplanutími o stovkách nebo dokonce tisících meteorech za hodinu. Jejich mateřským tělesem je komet 21P/Giacobini-Zinner.",
+   "fun_fact": "Na rozdíl od většiny meteorických rojů jsou Drakonidy nejlépe viditelné v podvečer namísto předburského úsvitu, protože jejich radiant je nejvýše, když padá noc. Tyto pomalu se pohybující meteory o rychlosti přibližně 20 km/s vytvořily velkolepé bouře v letech 1933 a 1946."
+  },
   "shower/geminids": {
-   "description": "Geminidy jsou všeobecně považovány za nejlepší meteorický déšť v roce — hojný (až 120 za hodinu), spolehlivý a aktivní již od časného večera, ne jen po půlnoci. Vyzařují z souhvězdí Blíženci a produkují širokou škálu jasností meteorů, včetně zářivých ohnivých koulí.",
+   "description": "Geminidy jsou všeobecně považovány za nejlepší meteorický roj roku – jsou vydatné (až 150 meteorů za hodinu), spolehlivé a aktivní již od brzkého večera, nejen až po půlnoci. Radiant mají v souhvězdí Blíženců a produkují meteory různých jasností včetně výrazných bolidů.",
    "fun_fact": "Na rozdíl od ostatních velkých meteorických rojů pocházejí Geminidy z asteroidu, nikoli z komety: 3200 Phaethon, tzv. \"kamenné komety\", jejíž dráha ji přibližuje ke Slunci více než kterýkoli jiný pojmenovaný asteroid. Extrémní teplo může praskat její kamenný povrch a uvolňovat prach, který vytváří meteorický roj."
   },
   "shower/leonids": {
-   "description": "Leonidy vyzařují z srpku Lva a obvykle produkují kolem 20 meteorů za hodinu. Jsou slavné svými spektakulárními bouřemi, které vypuknou přibližně každých 33 let, když Země projde hustým páskem prachu vypuštěným kometou 55P/Tempel-Tuttle. Tyto bouře mohou produkovat tisíce meteorů za hodinu.",
+   "description": "Leonidy radiují ze srpku souhvězdí Lva a obvykle produkují kolem 15 meteoru za hodinu. Jsou známé svými velkolepými bouřemi, které propukají přibližně každých 33 let, když Zemi prochází hustým prachovým vláknem zanechaným kometou 55P/Tempel-Tuttle. Tyto bouře mohou vyprodukovat tisíce meteorů za hodinu.",
    "fun_fact": "Leonidská bouře v roce 1833 vyprodukovala odhadovaných 100 000 meteorů za hodinu, což vyděsilo pozorovatele v celé Severní Americe, kteří se obávali, že obloha hoří. Tato událost zahájila vědecké studium meteorických rojů. Srovnatelné bouře se vyskytly v letech 1966 a 1999."
   },
   "shower/lyrids": {
    "description": "Lyridy jsou spolehlivý jarní meteorický roj vyzařující z blízkosti jasné hvězdy Vega v souhvězdí Lyra. Produkují rychlé, středně jasné meteory s vrcholem kolem 18 za hodinu a příležitostně generují ohnivé koule, které zanechávají zářící kouřové stopy.",
    "fun_fact": "Lyridy jsou nejstarší spolehlivě zaznamenávaný meteorický roj v historii. Čínští astronomové zdokumentovali bouři meteorů \"padajících jako déšť\" v roce 687 př. n. l. Úlomky pocházejí z komety Thatcher, která obíhá Slunce každých 415 let a naposledy navštívila vnitřní sluneční soustavu v roce 1861."
   },
+  "shower/northerntaurids": {
+   "description": "Severní Tauridy jsou dlouhý, slabý roj vyzařující z  Býka, produkující pouze asi 5 meteorů za hodinu, ale trvající mnoho týdnů na podzim. Jsou severní větví tauřího komplexu, který zahrnuje také Jižní Tauridy, a jsou způsobeny kometou 2P/Encke.",
+   "fun_fact": "Tauridy jsou největším proudem meteoroidů vnitřní sluneční soustavy, o němž se předpokládá, že jde o pozůstatky komety o velikosti asi 40 km, která se rozpadla před přibližně 10 000 lety. Severní větev je spojena s asteroidem 2004 TG10, který je pravděpodobně velkým fragmentem Enckeovy komety. Když se severní a jižní větev na konci října a začátkem listopadu překrývají, aktivita bolidů může znatelně vzrůst."
+  },
   "shower/orionids": {
-   "description": "Orionidy jsou druhý meteorický roj produkovaný každý rok Halleyovou kometou, vyzařující z blízkosti zvednuté hole Orionu. S vrcholem kolem 25 meteorů za hodinu jsou známé svými rychlými, často jasnými meteory, které často zanechávají zářící ionizační stopy trvající několik sekund.",
+   "description": "Orionidy jsou druhým meteorickým rojovým jevem, který každoročně produkuje Halleyova kometa, a jejich radiant se nachází poblíž vztyčeného kyje Orionova souhvězdí. S maximem okolo 20 meteorů za hodinu jsou známé svými rychlými, často jasnými meteory, které nezřídka zanechávají zářící ionizační stopy trvající několik sekund.",
    "fun_fact": "Halleyova kometa je zodpovědná za dva roční meteorické roje: Eta Aquariidy v květnu, když Země protíná odcházející trasu trosek komety, a Orioniidy v říjnu, když Země protíná příchozí trasu. Společně nám umožňují vzorkovat starou Halleyovu prach dvakrát ročně."
   },
   "shower/perseids": {
@@ -1715,6 +1723,10 @@
   "shower/quadrantids": {
    "description": "Kvadrantidy jsou bohatý lednový meteorický roj s velmi ostrým a krátkým maximem trvajícím jen několik hodin. Radiant leží v souhvězdí Pastýře, blízko polohy zaniklého souhvězdí Kvadrans Muralis, podle kterého je roj pojmenován. Za ideálních podmínek je viditelných až 120 meteorů za hodinu.",
    "fun_fact": "Na rozdíl od většiny velkých meteorických rojů, které pocházejí z komet, je mateřským tělesem Kvadrantid asteroid 2003 EH1 — považovaný za spící jádro komety, která vyhořela před staletími. Jeho existence byla potvrzena až v roce 2003."
+  },
+  "shower/southerntaurids": {
+   "description": "Jižní Tauridy jsou dlouhý, slabý roj, který vyzařuje z Býka a produkuje jen asi 5 meteorů za hodinu, ale na podzim jsou aktivní po mnoho týdnů. Jsou jižní větví komplexu Taurid, který zahrnuje také Severní Tauridy, a pocházejí z komety 2P/Encke.",
+   "fun_fact": "Jižní Tauridy jsou vlastně dva rojové proudy v jednom: každoroční složka, jejíž aktivita vrcholí kolem 14. října, a roj velkých meteorů (bolidů), který vrcholí kolem 5. listopadu. Tento roj je bohatý na bolidy a často stojí za nárůstem hlášení o jasných meteorech od září do listopadu. Kolem Halloweenu v roce 2005 se objevilo tolik jasných kousků, že se začaly nazývat \"halloweenské bolidy\", a v roce 2015 evropští pozorovatelé zaznamenali více než 100 takových objektů."
   },
   "shower/ursids": {
    "description": "Ursidy jsou malý meteorický roj vyzařující z Malého medvěda, poblíž Polárky, což je pro pozorovatele na severní polokouli cirkumpolární — viditelný celou noc bez západu. Vrcholí kolem zimního slunovratu s přibližně 10 meteory za hodinu a mateřská kometa je 8P/Tuttle.",

@@ -1681,27 +1681,35 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "Las Eta Acuáridas son uno de los dos aguaceros anuales producidos por escombros del Cometa de Halley. Con un máximo de hasta 70 meteoros por hora, el aguacero favorece fuertemente al hemisferio sur, donde el radiante se eleva alto antes del amanecer. Los observadores del norte aún disfrutan de una tasa respetable de 30 o más por hora.",
+   "description": "Las Eta Acuáridas son una de las dos lluvias anuales producidas por los restos del cometa Halley. Con un máximo de hasta 50 meteoros por hora, la lluvia favorece notablemente al hemisferio sur, donde el radiante se eleva mucho antes del amanecer. Los observadores del norte aún disfrutan de una respetable tasa de 30 o más por hora.",
    "fun_fact": "Los meteoros Eta Acuáridas viajan a 66 km/s — lo suficientemente rápido para que el aire ionizado que crean pueda brillar durante varios segundos después de que el meteoro haya desaparecido. Puedes ver el polvo antiguo de Halley quemándose ante tus ojos, desprendido durante una de las muchas visitas del cometa hace miles de años."
   },
   "shower/deltaaquariids": {
-   "description": "Las Delta Acuáridas del Sur alcanzan su máximo a finales de julio y se ven mejor desde latitudes tropicales y australes, donde el radiante en Acuario se eleva alto antes del amanecer. Producen un flujo constante de meteoros de velocidad media de hasta 16 por hora, con pocos bólidos brillantes.",
+   "description": "Las Delta Acuáridas del Sur alcanzan su punto máximo a finales de julio y se observan mejor desde latitudes tropicales y del sur, donde el radiante en Acuario asciende considerablemente antes del amanecer. Producen un flujo constante de meteoros de velocidad media de hasta 25 por hora, con pocas bolas de fuego brillantes.",
    "fun_fact": "El cuerpo progenitor exacto de las Delta Acuáridas sigue siendo incierto. El principal candidato es el Cometa 96P/Machholz, un inusual cometa de período corto con una órbita muy inclinada que se acerca notablemente al Sol, más cerca que el planeta Mercurio."
   },
+  "shower/draconids": {
+   "description": "Las Dracónidas son una lluvia de corta duración en octubre que irradia desde la cabeza de Draco, la cual se encuentra alta en el cielo nocturno para los observadores del norte. La mayoría de los años son débiles, con solo un puñado de meteoros por hora, pero son famosas por repentinas explosiones de cientos o incluso miles de meteoros por hora. Su progenitor es el cometa 21P/Giacobini-Zinner.",
+   "fun_fact": "A diferencia de la mayoría de las lluvias de estrellas, las Dracónidas se observan mejor a primera hora de la noche en lugar de antes del amanecer, porque su radiante alcanza su mayor altura al caer la noche. Sus meteoros de movimiento lento, a unos 20 km/s, produjeron tormentas espectaculares en 1933 y 1946."
+  },
   "shower/geminids": {
-   "description": "Los Geminidas son ampliamente considerados como la lluvia de meteoros más hermosa del año — prolífica (hasta 120 por hora), confiable y activa desde el anochecer en lugar de solo después de la medianoche. Irradian desde la constelación de Géminis y producen una amplia gama de brillos de meteoros, incluyendo bolas de fuego vívidas.",
+   "description": "Las Gemínidas están consideradas como la mejor lluvia de meteoros del año: prolíficas (hasta 150 por hora), constantes y activas desde primera hora de la noche en lugar de solo después de medianoche. Su radiante se encuentra en la constelación de Géminis y producen una amplia gama de brillos en sus meteoros, incluyendo intensas bolas de fuego.",
    "fun_fact": "De manera única entre las lluvias principales, los Gemínidas provienen de un asteroide en lugar de un cometa: 3200 Faetón, un \"cometa de roca\" cuya órbita lo acerca más al Sol que cualquier otro asteroide nombrado. El calor extremo puede fracturar su superficie rocosa e impulsar el polvo que produce la lluvia."
   },
   "shower/leonids": {
-   "description": "Los Leónidas irradian desde la hoz de Leo y típicamente producen alrededor de 20 meteoros por hora. Son famosos por espectaculares tormentas que estallan aproximadamente cada 33 años cuando la Tierra pasa a través de un filamento de polvo denso desprendido por el Cometa 55P/Tempel-Tuttle. Estas tormentas pueden producir miles de meteoros por hora.",
+   "description": "Las Leónidas irradian desde la hoz de Leo y típicamente producen unos 15 meteoros por hora. Son famosas por sus espectaculares tormentas que estallan aproximadamente cada 33 años cuando la Tierra atraviesa un denso filamento de polvo dejado por el cometa 55P/Tempel-Tuttle. Estas tormentas pueden producir miles de meteoros por hora.",
    "fun_fact": "La tormenta de Leónidas de 1833 produjo aproximadamente 100,000 meteoros por hora, aterrando a observadores en América del Norte que temían que el cielo estuviera en llamas. El evento impulsó el estudio científico de las lluvias de meteoros. Tormentas comparables ocurrieron en 1966 y 1999."
   },
   "shower/lyrids": {
    "description": "Los Líridas son una lluvia primaveral confiable que irradia cerca de la brillante estrella Vega en Lira. Producen meteoros rápidos y moderadamente brillantes, alcanzando su máximo alrededor de 18 por hora, y ocasionalmente generan bolas de fuego que dejan rastros de humo brillante.",
    "fun_fact": "Los Líridas son la lluvia de meteoros más antigua registrada de forma fiable en la historia. Los astrónomos chinos documentaron una lluvia de meteoros \"cayendo como lluvia\" en 687 a.C. Los escombros provienen del Cometa Thatcher, que tarda 415 años en orbitar el Sol y visitó por última vez el sistema solar interior en 1861."
   },
+  "shower/northerntaurids": {
+   "description": "Las Táuridas del Norte son una lluvia de meteoros larga y débil que irradia desde Tauro; producen solo unos 5 meteoros por hora, pero se extienden a lo largo de muchas semanas en otoño. Son la rama norte del complejo de las Táuridas, que también incluye a las Táuridas del Sur, y sus partículas provienen del cometa 2P/Encke.",
+   "fun_fact": "Las Táuridas forman la mayor corriente de meteoroides del sistema solar interior y se cree que son los restos de un cometa de unos 40 km de diámetro que se desintegró hace unos 10 000 años. La rama norte está vinculada al asteroide 2004 TG10, posiblemente un gran fragmento del cometa Encke. Cuando las ramas norte y sur se superponen a finales de octubre y principios de noviembre, la actividad de bólidos puede aumentar notablemente."
+  },
   "shower/orionids": {
-   "description": "Los Oriónidas son la segunda lluvia de meteoros producida cada año por el Cometa de Halley, irradiando cerca del bastón levantado de Orión. Con un máximo de alrededor de 25 por hora, son conocidos por sus meteoros rápidos, a menudo brillantes, que frecuentemente dejan rastros de ionización luminosos que duran varios segundos.",
+   "description": "Las Oriónidas son la segunda lluvia de meteoros producida cada año por el cometa Halley, y radian desde cerca de la maza levantada de Orión. Con un pico de alrededor de 20 por hora, son conocidas por meteoros rápidos y a menudo brillantes que con frecuencia dejan estelas de ionización incandescentes que duran varios segundos.",
    "fun_fact": "El Cometa de Halley es responsable de dos lluvias de meteoros anuales: las Eta Acuáridas en mayo, cuando la Tierra cruza la estela de escombros saliente del cometa, y las Oriónidas en octubre, cuando la Tierra cruza la estela entrante. Juntas nos permiten muestrear polvo antiguo de Halley dos veces al año."
   },
   "shower/perseids": {
@@ -1715,6 +1723,10 @@
   "shower/quadrantids": {
    "description": "Los Cuadrántidas son una lluvia de meteoros de enero muy prolífica con un pico muy agudo y breve que dura solo unas pocas horas. El radiante se encuentra en la constelación de Boötes, cerca de la posición de la extinta constelación Quadrans Muralis, de la cual la lluvia toma su nombre. Bajo condiciones ideales, se pueden ver hasta 120 meteoros por hora.",
    "fun_fact": "A diferencia de la mayoría de las lluvias principales que se originan en cometas, el cuerpo progenitor de las Cuadrántidas es el asteroide 2003 EH1, que se cree es el núcleo dormido de un cometa que se extinguió hace siglos. Su existencia solo fue confirmada en 2003."
+  },
+  "shower/southerntaurids": {
+   "description": "Las Tauridas del Sur son una lluvia larga y débil que irradia desde Tauro, produciendo solo unos 5 meteoros por hora pero activa durante semanas en otoño. Son la rama meridional del complejo de las Tauridas, que también incluye las Tauridas del Norte, y están formadas por restos del cometa 2P/Encke.",
+   "fun_fact": "Las Táuridas del Sur son en realidad dos lluvias en una: un componente anual que alcanza su punto máximo alrededor del 14 de octubre y un componente de enjambre de bólidos que alcanza su punto máximo alrededor del 5 de noviembre. La lluvia es rica en bólidos y a menudo es la causa de un aumento en los informes de bólidos desde septiembre hasta noviembre. Alrededor de Halloween de 2005 aparecieron tantos bólidos brillantes que se les conoció como los \"bólidos de Halloween\", y en 2015 los observadores europeos registraron más de 100."
   },
   "shower/ursids": {
    "description": "Los Úrsidas son una lluvia menor que irradia desde la Osa Menor, cerca de Polaris, lo que los hace circumpolares para los observadores del hemisferio norte — visibles toda la noche sin ocultarse. Alcanzan su máximo alrededor del solsticio de invierno con aproximadamente 10 meteoros por hora, y el cometa progenitor es 8P/Tuttle.",

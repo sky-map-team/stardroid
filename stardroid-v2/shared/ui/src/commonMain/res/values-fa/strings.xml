@@ -50,7 +50,7 @@
     <string name="layer_param_pass_alerts" translation_description="Label for the setting that turns on a notification shortly before a satellite passes overhead.">هشدارهای گذر</string>
     <string name="layer_param_pass_alerts_description" translation_description="Explains what the pass-alert setting does: a single notification before the best visible pass of the night.">قبل از بهترین گذر قابل مشاهده هر شب به من اطلاع بده</string>
     <string name="layer_param_eclipse_alerts" translation_description="Label for the setting that turns on a notification before a lunar eclipse begins.">هشدارهای خسوف</string>
-    <string name="layer_param_eclipse_alerts_description" translation_description="Explains what the eclipse-alert setting does: a single notification before a lunar eclipse starts.">قبل از شروع خسوف به من اطلاع بده</string>
+    <string name="layer_param_eclipse_alerts_description" translation_description="Explains what the eclipse-alert setting does: notifications before a lunar or solar eclipse that the user can see from their location.">پیش از ماه گرفتگی یا خورشیدگرفتگی به من اطلاع بده</string>
     <string name="layer_param_altaz_grid_density" translation_description="Label for the alt/az grid's line-count setting.">تعداد خطوط</string>
     <string name="layer_param_altaz_grid_density_coarse" translation_description="Option label for the alt/az grid's sparsest setting: 8 azimuth lines, 45 degrees apart.">درشت</string>
     <string name="layer_param_altaz_grid_density_coarse_desc" translation_description="Explains the coarse alt/az grid density: 8 azimuth lines, matching the 8 compass points.">۸ خط جهت، مطابق با گل قطب‌نما</string>
@@ -109,8 +109,8 @@
     نمایش تصویر زنده دوربین در پشت نقشه آسمان به گونه‌ای که آسمان ترسیم‌شده روی آسمان واقعی منطبق شود. نیازمند حسگرهای حرکتی است.
     </string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    اندازه قرص: میزان بزرگی ترسیم خورشید، ماه و سیارات.
-هشدارهای گرفت: اعلان قبل از ماه گرفتگی.
+    اندازه قرص: اندازه رسم خورشید، ماه و سیارات.
+هشدارهای خورشیدگرفتگی و ماه‎گرفتگی: اعلان قبل از وقوع خورشیدگرفتگی یا ماه‎گرفتگی.
     </string>
     <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">هشدارهای گذر: اعلانی پیش از بهترین گذر قابل‌مشاهده در هر شب.</string>
     <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">هشدارهای اوج: اعلانی در شبِ رسیدن بارش به اوج سالانه خود.</string>
@@ -165,13 +165,36 @@
     <string name="tutorial_button">آموزش</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">چه خبر است</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">ویجت‌ها</string>
-    <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">پشتیبانی</string>
+    <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
+    Sky Map دارای ابزارک‌هایی برای صفحه اصلی و صفحه قفل است. سیستم‌عامل iOS به برنامه‌ها اجازه نمی‌دهد که به طور خودکار ابزارک اضافه کنند، بنابراین باید آن‌ها را به صورت دستی اضافه کنید.
+    </string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">فاز ماه</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">فاز ماه، میزان روشنایی و زمان‌های طلوع و غروب، به‌روزرسانی روزانه.</string>
+    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">آسمان امشب</string>
+    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
+    بهترین مناظر امشب: سیاره‌های در موقعیت مناسب، بارش‌های شهابی و رویدادهای ماه، به‌روزرسانی روزانه.
+    </string>
+    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">شمارش معکوس آسمان</string>
+    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">روزهای باقیمانده تا اوج بارش شهابی بعدی یا رویداد ماه.</string>
+    <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">
+    فضای خالی روی صفحه اصلی خود را لمس کرده و نگه دارید تا آیکون‌ها شروع به لرزش کنند.
+    </string>
+    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">روی دکمه + در بالا سمت چپ ضربه بزنید.</string>
+    <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">
+    عبارت Sky Map را جستجو کنید، یک ابزارک انتخاب کرده و روی افزودن ابزارک ضربه بزنید.
+    </string>
+    <string name="widgets_explainer_lock_screen" translation_description="Note on how to add a widget to the iPhone Lock Screen. Use the iOS wording for Customize">
+    برای صفحه قفل، آن را لمس کرده و نگه دارید، روی سفارشی‌سازی ضربه بزنید، سپس روی ناحیه زیر ساعت ضربه بزنید.
+    </string>
+    <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">پشتیبانی از Sky Map</string>
     <string name="support_screen_title" translation_description="Title of the screen listing ways to support Sky Map">پشتیبانی از Sky Map</string>
     <string name="support_intro" translation_description="Opening paragraph of the Support screen. Sky Map is a free, open-source app.">
     Sky Map رایگان و متن‌باز است و همین‌طور باقی خواهد ماند. اگر از آن لذت می‌برید، در اینجا چند راه برای کمک وجود دارد.
     </string>
-    <string name="support_star_title" translation_description="Support screen row: star the project's page on GitHub">ستاره دادن به Sky Map در گیت‌هاب</string>
-    <string name="support_star_desc" translation_description="Support screen row description: starring helps other people find the app">این کار به دیگران کمک می‌کند تا برنامه را پیدا کنند.</string>
+    <string name="support_star_title" translation_description="Support screen row: Sky Map's source code is public on GitHub">برنامه Sky Map متن‌باز است</string>
+    <string name="support_star_desc" translation_description="Support screen row description: opens the GitHub page, where the user can star the project">به آن در گیت‌هاب ستاره بدهید.</string>
+    <string name="support_header_help" translation_description="Support screen section heading above the row for someone who has a problem and wants help">نیاز به کمک دارید؟</string>
+    <string name="support_header_give" translation_description="Support screen section heading above the rows for ways to support the app: rate it, tip, share, star it">کمک به Sky Map</string>
     <string name="support_issues_title" translation_description="Support screen row: report a problem or suggest an idea on GitHub">گزارش مشکل یا پیشنهاد ایده</string>
     <string name="support_issues_desc" translation_description="Support screen row description: opens the issue tracker on GitHub">باز کردن یک مشکل (Issue) در گیت‌هاب.</string>
     <string name="support_rate_title" translation_description="Support screen row: leave a rating or review on the app store">امتیاز به Sky Map</string>
@@ -285,6 +308,10 @@
     <string name="object_info_no_eclipse" translation_description="Shown on the Moon\'s info card when no lunar eclipse is coming up in the searched time range.">خسوفی به زودی انتظار نمی‌رود</string>
     <string name="object_info_eclipse_greatest" translation_description="The next lunar eclipse\'s type and the date and time of maximum eclipse (when it peaks). %1$s is a localized eclipse type like \'Total lunar eclipse\', %2$s a date, %3$s a time.">%1$s — اوج %2$s ساعت %3$s</string>
     <string name="object_info_eclipse_totality" translation_description="The start and end time of totality during a total lunar eclipse. %1$s and %2$s are times.">کلیت %1$s – %2$s</string>
+    <string name="object_info_solar_eclipse_greatest" translation_description="The next solar eclipse seen from the user\'s location: its type, date and the time it is deepest. %1$s is a localized eclipse type like \'Partial solar eclipse\', %2$s a date, %3$s a time.">%1$s — اوج گرفتگی %2$s در ساعت %3$s</string>
+    <string name="object_info_solar_eclipse_covered" translation_description="How much of the Sun\'s area the Moon covers at the deepest point of a solar eclipse. %1$d is a percentage.">%1$d%% از خورشید پوشانده شده است</string>
+    <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">حلقه آتش %1$s – %2$s</string>
+    <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">هرگز بدون عینک خورشیدگرفتگی به خورشید نگاه نکنید.</string>
     <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">تصویر: %1$s</string>
     <string name="object_info_fun_fact" translation_description="An interesting trivia line on the object info card; %1$s is the fact text">واقعیت جالب: %1$s</string>
     <string name="object_info_distance">فاصله:</string>
@@ -304,6 +331,12 @@
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">خسوف کلی</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">خسوف جزئی</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">خسوف نیم‌سایه</string>
+    <string name="tonight_solar_eclipse_total" translation_description="Tonight-widget row and notification: a total solar eclipse, seen from the user\'s location, is coming up or under way">خورشیدگرفتگی کامل</string>
+    <string name="tonight_solar_eclipse_annular" translation_description="Tonight-widget row and notification: an annular (ring of fire) solar eclipse, seen from the user\'s location, is coming up or under way">خورشیدگرفتگی حلقوی</string>
+    <string name="tonight_solar_eclipse_partial" translation_description="Tonight-widget row and notification: a partial solar eclipse, seen from the user\'s location, is coming up or under way">خورشیدگرفتگی جزئی</string>
+    <string name="tonight_solar_eclipse_edge_total" translation_description="Tonight-widget row and notification: a solar eclipse where the user is so close to the edge of the path of totality that the app can\'t say whether they will see it total">خورشیدگرفتگی، لبه مسیر گرفتگی کامل</string>
+    <string name="tonight_solar_eclipse_edge_annular" translation_description="Tonight-widget row and notification: a solar eclipse where the user is so close to the edge of the path of the annular (ring) phase that the app can\'t say whether they will see it">خورشیدگرفتگی، لبه مسیر حلقه</string>
+    <string name="tonight_trailing_eclipse_covered" translation_description="Small note after a solar eclipse row: how much of the Sun is covered at the deepest point and when. %1$d is a percentage, %2$s a time.">%1$d%% در ساعت %2$s</string>
     <string name="location_management_title">موقعیت شما</string>
     <string name="location_source_auto">خودکار</string>
     <string name="location_source_manual">دستی</string>
@@ -486,13 +519,16 @@
     </string>
     <string name="settings_shower_alerts" translation_description="Preference title: notify on the evening a meteor shower reaches its annual peak">اوج بارش‌های شهابی</string>
     <string name="settings_shower_alerts_summary" translation_description="Explanation of the meteor-shower notification preference">حدود دوازده مورد در سال، در غروب روز اوج</string>
-    <string name="settings_eclipse_alerts" translation_description="Preference title: notify shortly before a lunar eclipse begins">ماه گرفتگی‌ها</string>
-    <string name="settings_eclipse_alerts_summary" translation_description="Explanation of the lunar-eclipse notification preference">یک هشدار منفرد پیش از آغاز ماه گرفتگی</string>
+    <string name="settings_eclipse_alerts" translation_description="Preference title: notify before a lunar or solar eclipse visible from the user\'s location">گرفتگی‌ها</string>
+    <string name="settings_eclipse_alerts_summary" translation_description="Explanation of the eclipse notification preference, which covers lunar and solar eclipses">هشدارها پیش از ماه گرفتگی یا خورشیدگرفتگی که می‌توانید ببینید</string>
     <string name="settings_pass_alerts" translation_description="Preference title: notify shortly before a satellite passes overhead">گذرهای ماهواره</string>
     <string name="settings_pass_alerts_summary" translation_description="Explanation of the satellite-pass notification preference">یک هشدار منفرد پیش از بهترین گذر قابل‌مشاهده در شب</string>
     <string name="settings_announcements" translation_description="Preference title: occasional messages from the Sky Map team about rare sky events, shown as a notification, in the widget and when the app opens">پیام‌هایی از Sky Map</string>
     <string name="settings_announcements_summary" translation_description="Explanation of the announcements preference">
     هشدارهای نادر مانند شفق قطبی قوی یا یک سیاره درخشان. به عنوان اعلان، در ویجت آسمان امشب، یا هنگام باز کردن برنامه نمایش داده می‌شود.
+    </string>
+    <string name="settings_announcements_summary_ios" translation_description="Explanation of the announcements preference on iPhone, where messages are shown when the app is opened and in the Tonight sheet, not as notifications or in widgets. Tonight is that sheet's name.">
+    هشدارهای نادر مانند شفق قطبی قوی یا سیاره‌ای پرنور. هنگام باز کردن برنامه و در بخش امشب نمایش داده می‌شود.
     </string>
     <string name="settings_tonight_digest" translation_description="Preference title: a single evening notification summarizing what\'s visible tonight">خلاصه آسمان امشب</string>
     <string name="settings_tonight_digest_summary" translation_description="Explanation of the tonight-digest notification preference">یک خلاصه پس از غروب آفتاب، در شب‌های آرام نادیده گرفته می‌شود</string>
@@ -680,6 +716,17 @@
     <string name="notif_pass_text" translation_description="Body of the satellite pass notification, telling the user when to go outside. %1$s is a time.">از حدود %1$s قابل مشاهده است — بیرون بروید و اجازه دهید چشمانتان عادت کند</string>
     <string name="notif_eclipse_title" translation_description="Title of the notification sent before a lunar eclipse starts. %1$s is a localized eclipse type like \'Total lunar eclipse\'.">%1$s به زودی شروع می‌شود</string>
     <string name="notif_eclipse_text" translation_description="Body of the lunar eclipse notification, telling the user when it begins. %1$s is a time.">حدود %1$s شروع می‌شود — ارزش بیرون رفتن را دارد</string>
+    <string name="notif_solar_eclipse_tomorrow_title" translation_description="Title of the notification sent the evening before a solar eclipse. %1$s is a localized eclipse type like \'Partial solar eclipse\'.">%1$s فردا</string>
+    <string name="notif_solar_eclipse_soon_title" translation_description="Title of the notification sent shortly before a solar eclipse starts. %1$s is a localized eclipse type like \'Partial solar eclipse\'.">%1$s به‌زودی آغاز می‌شود</string>
+    <string name="notif_solar_eclipse_partial_text" translation_description="Body of a partial solar eclipse notification. %1$s is the start time, %2$d the percentage of the Sun covered at the deepest point, %3$s that time. The safety warning must be kept.">
+    آغاز در %1$s، %2$d%% از خورشید در ساعت %3$s پوشانده می‌شود. هرگز بدون عینک خورشیدگرفتگی به خورشید نگاه نکنید.
+    </string>
+    <string name="notif_solar_eclipse_total_text" translation_description="Body of a total solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of totality. The safety warning must be kept.">
+    آغاز در %1$s، گرفتگی کامل از %2$s تا %3$s. تا زمانی که خورشید به طور کامل پوشانده نشده است، عینک خورشیدگرفتگی را برندارید.
+    </string>
+    <string name="notif_solar_eclipse_annular_text" translation_description="Body of an annular (ring of fire) solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of the ring phase. The safety warning must be kept.">
+    آغاز در %1$s، حلقه آتش از %2$s تا %3$s. هرگز بدون عینک خورشیدگرفتگی به خورشید نگاه نکنید، حتی در آن زمان.
+    </string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">ایستگاه فضایی</string>
     <string name="satellite_name_tiangong" translation_description="Display name for the Chinese space station Tiangong.">تیانگونگ</string>
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">اوج %1$d°، قدر %2$.1f</string>

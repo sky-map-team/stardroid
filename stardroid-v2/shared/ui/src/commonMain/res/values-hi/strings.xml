@@ -49,7 +49,7 @@
     <string name="layer_param_pass_alerts" translation_description="Label for the setting that turns on a notification shortly before a satellite passes overhead.">पारगमन अलर्ट</string>
     <string name="layer_param_pass_alerts_description" translation_description="Explains what the pass-alert setting does: a single notification before the best visible pass of the night.">हर रात सबसे अच्छे दृश्यमान पारगमन से पहले मुझे सूचित करें</string>
     <string name="layer_param_eclipse_alerts" translation_description="Label for the setting that turns on a notification before a lunar eclipse begins.">ग्रहण अलर्ट</string>
-    <string name="layer_param_eclipse_alerts_description" translation_description="Explains what the eclipse-alert setting does: a single notification before a lunar eclipse starts.">चंद्र ग्रहण शुरू होने से पहले मुझे सूचित करें</string>
+    <string name="layer_param_eclipse_alerts_description" translation_description="Explains what the eclipse-alert setting does: notifications before a lunar or solar eclipse that the user can see from their location.">चंद्र या सूर्य ग्रहण से पहले मुझे सूचित करें</string>
     <string name="layer_param_altaz_grid_density" translation_description="Label for the alt/az grid's line-count setting.">लाइन की संख्या</string>
     <string name="layer_param_altaz_grid_density_coarse" translation_description="Option label for the alt/az grid's sparsest setting: 8 azimuth lines, 45 degrees apart.">मोटा</string>
     <string name="layer_param_altaz_grid_density_coarse_desc" translation_description="Explains the coarse alt/az grid density: 8 azimuth lines, matching the 8 compass points.">दिशा सूचक के अनुरूप 8 दिशा लाइनें</string>
@@ -110,7 +110,8 @@
     आकाश मानचित्र के पीछे लाइव कैमरा दिखाता है ताकि खींचा गया आकाश वास्तविक आकाश के ऊपर दिखाई दे। गति सेंसर की आवश्यकता है।
     </string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    बिम्ब का आकार: सूर्य, चन्द्रमा और ग्रहों को कितना बड़ा दर्शाया जाता है।\nग्रहण अलर्ट: चंद्र ग्रहण से पहले की एक सूचना।
+    बिम्ब का आकार: सूर्य, चन्द्रमा और ग्रहों को कितना बड़ा दिखाया जाता है।
+ग्रहण की सूचनाएं: चंद्र या सूर्य ग्रहण से पहले एक सूचना।
     </string>
     <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">पास अलर्ट: प्रत्येक रात सबसे अच्छे दृश्य पास से पहले एक सूचना।</string>
     <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">चरम अलर्ट: बौछार के अपने वार्षिक चरम पर पहुंचने की शाम को एक सूचना।</string>
@@ -163,13 +164,34 @@
     <string name="tutorial_button">ट्यूटोरियल</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">नया क्या है</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">विजेट</string>
-    <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">समर्थन</string>
+    <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
+    Sky Map में आपकी होम स्क्रीन और लॉक स्क्रीन के लिए विजेट उपलब्ध हैं। iOS ऐप्स को खुद से विजेट जोड़ने की अनुमति नहीं देता है, इसलिए आपको इन्हें खुद जोड़ना होगा।
+    </string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">चन्द्रमा की कला</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">चन्द्रमा की कला, प्रदीप्ति और उदय तथा अस्त का समय, प्रतिदिन अपडेट होता है।</string>
+    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">आज रात का आकाश</string>
+    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
+    आज रात के सर्वोत्तम दृश्य: अच्छी स्थिति में ग्रह, उल्कापात और चन्द्रमा की घटनाएं, प्रतिदिन अपडेट किए जाते हैं।
+    </string>
+    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">आकाश उलटी गिनती</string>
+    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">अगले उल्कापात के चरम या चन्द्रमा की घटना तक के दिन।</string>
+    <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">
+    अपनी होम स्क्रीन पर किसी खाली जगह को तब तक छूकर और दबाकर रखें जब तक कि आइकन हिलने न लगें।
+    </string>
+    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">ऊपर बाईं ओर दिए गए + बटन पर टैप करें।</string>
+    <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Sky Map खोजें, कोई विजेट चुनें और विजेट जोड़ें पर टैप करें।</string>
+    <string name="widgets_explainer_lock_screen" translation_description="Note on how to add a widget to the iPhone Lock Screen. Use the iOS wording for Customize">
+    लॉक स्क्रीन के लिए, इसे छूकर और दबाकर रखें, कस्टमाइज़ पर टैप करें, फिर समय के नीचे के क्षेत्र पर टैप करें।
+    </string>
+    <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">Sky Map का समर्थन करें</string>
     <string name="support_screen_title" translation_description="Title of the screen listing ways to support Sky Map">Sky Map का समर्थन करें</string>
     <string name="support_intro" translation_description="Opening paragraph of the Support screen. Sky Map is a free, open-source app.">
     Sky Map पूरी तरह से मुफ़्त और ओपन-सोर्स है, और हमेशा ऐसा ही रहेगा। यदि आपको यह पसंद है, तो मदद करने के कुछ तरीके यहाँ दिए गए हैं।
     </string>
-    <string name="support_star_title" translation_description="Support screen row: star the project's page on GitHub">GitHub पर Sky Map को तारा दें</string>
-    <string name="support_star_desc" translation_description="Support screen row description: starring helps other people find the app">यह अन्य लोगों को ऐप ढूंढने में मदद करता है।</string>
+    <string name="support_star_title" translation_description="Support screen row: Sky Map's source code is public on GitHub">Sky Map ओपन सोर्स है</string>
+    <string name="support_star_desc" translation_description="Support screen row description: opens the GitHub page, where the user can star the project">GitHub पर इसे तारा (star) दें।</string>
+    <string name="support_header_help" translation_description="Support screen section heading above the row for someone who has a problem and wants help">मदद चाहिए?</string>
+    <string name="support_header_give" translation_description="Support screen section heading above the rows for ways to support the app: rate it, tip, share, star it">Sky Map की मदद करें</string>
     <string name="support_issues_title" translation_description="Support screen row: report a problem or suggest an idea on GitHub">कोई समस्या रिपोर्ट करें या कोई विचार सुझाएं</string>
     <string name="support_issues_desc" translation_description="Support screen row description: opens the issue tracker on GitHub">GitHub पर एक समस्या खोलें।</string>
     <string name="support_rate_title" translation_description="Support screen row: leave a rating or review on the app store">Sky Map को रेट करें</string>
@@ -283,6 +305,10 @@
     <string name="object_info_no_eclipse" translation_description="Shown on the Moon\'s info card when no lunar eclipse is coming up in the searched time range.">जल्द ही कोई चंद्र ग्रहण अपेक्षित नहीं है</string>
     <string name="object_info_eclipse_greatest" translation_description="The next lunar eclipse\'s type and the date and time of maximum eclipse (when it peaks). %1$s is a localized eclipse type like \'Total lunar eclipse\', %2$s a date, %3$s a time.">%1$s — %2$s को %3$s पर चरम</string>
     <string name="object_info_eclipse_totality" translation_description="The start and end time of totality during a total lunar eclipse. %1$s and %2$s are times.">पूर्णता %1$s – %2$s</string>
+    <string name="object_info_solar_eclipse_greatest" translation_description="The next solar eclipse seen from the user\'s location: its type, date and the time it is deepest. %1$s is a localized eclipse type like \'Partial solar eclipse\', %2$s a date, %3$s a time.">%1$s — %3$s पर सबसे गहरा %2$s</string>
+    <string name="object_info_solar_eclipse_covered" translation_description="How much of the Sun\'s area the Moon covers at the deepest point of a solar eclipse. %1$d is a percentage.">सूर्य का %1$d%% हिस्सा ढका हुआ</string>
+    <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">अग्नि वलय %1$s – %2$s</string>
+    <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">ग्रहण चश्मे के बिना कभी भी सूर्य को न देखें।</string>
     <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">छवि: %1$s</string>
     <string name="object_info_fun_fact" translation_description="An interesting trivia line on the object info card; %1$s is the fact text">मज़ेदार तथ्य: %1$s</string>
     <string name="object_info_distance">दूरी:</string>
@@ -302,6 +328,12 @@
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">पूर्ण चन्द्र ग्रहण</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">आंशिक चन्द्र ग्रहण</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">उपच्छाया चन्द्र ग्रहण</string>
+    <string name="tonight_solar_eclipse_total" translation_description="Tonight-widget row and notification: a total solar eclipse, seen from the user\'s location, is coming up or under way">पूर्ण सूर्य ग्रहण</string>
+    <string name="tonight_solar_eclipse_annular" translation_description="Tonight-widget row and notification: an annular (ring of fire) solar eclipse, seen from the user\'s location, is coming up or under way">वलयाकार सूर्य ग्रहण</string>
+    <string name="tonight_solar_eclipse_partial" translation_description="Tonight-widget row and notification: a partial solar eclipse, seen from the user\'s location, is coming up or under way">आंशिक सूर्य ग्रहण</string>
+    <string name="tonight_solar_eclipse_edge_total" translation_description="Tonight-widget row and notification: a solar eclipse where the user is so close to the edge of the path of totality that the app can\'t say whether they will see it total">सूर्य ग्रहण, पूर्णता का किनारा</string>
+    <string name="tonight_solar_eclipse_edge_annular" translation_description="Tonight-widget row and notification: a solar eclipse where the user is so close to the edge of the path of the annular (ring) phase that the app can\'t say whether they will see it">सूर्य ग्रहण, वलय पथ का किनारा</string>
+    <string name="tonight_trailing_eclipse_covered" translation_description="Small note after a solar eclipse row: how much of the Sun is covered at the deepest point and when. %1$d is a percentage, %2$s a time.">%2$s पर %1$d%%</string>
     <string name="location_management_title">आपका स्थान</string>
     <string name="location_source_auto">स्वचालित</string>
     <string name="location_source_manual">मैनुअल</string>
@@ -480,13 +512,16 @@
     </string>
     <string name="settings_shower_alerts" translation_description="Preference title: notify on the evening a meteor shower reaches its annual peak">उल्का वर्षा का चरम</string>
     <string name="settings_shower_alerts_summary" translation_description="Explanation of the meteor-shower notification preference">साल में लगभग एक दर्जन, चरम की शाम को</string>
-    <string name="settings_eclipse_alerts" translation_description="Preference title: notify shortly before a lunar eclipse begins">चंद्र ग्रहण</string>
-    <string name="settings_eclipse_alerts_summary" translation_description="Explanation of the lunar-eclipse notification preference">चंद्र ग्रहण शुरू होने से पहले एक एकल अलर्ट</string>
+    <string name="settings_eclipse_alerts" translation_description="Preference title: notify before a lunar or solar eclipse visible from the user\'s location">ग्रहण</string>
+    <string name="settings_eclipse_alerts_summary" translation_description="Explanation of the eclipse notification preference, which covers lunar and solar eclipses">आपकी दृश्य सीमा में होने वाले चंद्र या सूर्य ग्रहण से पहले अलर्ट</string>
     <string name="settings_pass_alerts" translation_description="Preference title: notify shortly before a satellite passes overhead">उपग्रह पास</string>
     <string name="settings_pass_alerts_summary" translation_description="Explanation of the satellite-pass notification preference">रात के सबसे अच्छे दृश्य पास से पहले एक एकल अलर्ट</string>
     <string name="settings_announcements" translation_description="Preference title: occasional messages from the Sky Map team about rare sky events, shown as a notification, in the widget and when the app opens">Sky Map से संदेश</string>
     <string name="settings_announcements_summary" translation_description="Explanation of the announcements preference">
     मजबूत औरोरा या चमकीले ग्रह जैसी दुर्लभ सूचनाएँ। एक सूचना के रूप में, Sky Tonight विजेट में, या ऐप खोलने पर दिखाया जाता है।
+    </string>
+    <string name="settings_announcements_summary_ios" translation_description="Explanation of the announcements preference on iPhone, where messages are shown when the app is opened and in the Tonight sheet, not as notifications or in widgets. Tonight is that sheet's name.">
+    कभी-कभार आने वाली सूचनाएं जैसे कि तेज़ ऑरोरा या चमकीला ग्रह। ऐप खोलने पर और Tonight में दिखाई जाती हैं।
     </string>
     <string name="settings_tonight_digest" translation_description="Preference title: a single evening notification summarizing what\'s visible tonight">आज रात के आकाश का सार</string>
     <string name="settings_tonight_digest_summary" translation_description="Explanation of the tonight-digest notification preference">सूर्यास्त के बाद एक सारांश, शांत रातों में छोड़ा गया</string>
@@ -672,6 +707,17 @@
     <string name="notif_pass_text" translation_description="Body of the satellite pass notification, telling the user when to go outside. %1$s is a time.">लगभग %1$s से दिखाई देगा — बाहर जाएँ और अपनी आँखों को समायोजित होने दें</string>
     <string name="notif_eclipse_title" translation_description="Title of the notification sent before a lunar eclipse starts. %1$s is a localized eclipse type like \'Total lunar eclipse\'.">%1$s जल्द ही शुरू हो रहा है</string>
     <string name="notif_eclipse_text" translation_description="Body of the lunar eclipse notification, telling the user when it begins. %1$s is a time.">लगभग %1$s के आसपास शुरू होगा — बाहर निकलने लायक है</string>
+    <string name="notif_solar_eclipse_tomorrow_title" translation_description="Title of the notification sent the evening before a solar eclipse. %1$s is a localized eclipse type like \'Partial solar eclipse\'.">कल %1$s</string>
+    <string name="notif_solar_eclipse_soon_title" translation_description="Title of the notification sent shortly before a solar eclipse starts. %1$s is a localized eclipse type like \'Partial solar eclipse\'.">%1$s जल्द ही शुरू हो रहा है</string>
+    <string name="notif_solar_eclipse_partial_text" translation_description="Body of a partial solar eclipse notification. %1$s is the start time, %2$d the percentage of the Sun covered at the deepest point, %3$s that time. The safety warning must be kept.">
+    %1$s से शुरू, %3$s पर सूर्य का %2$d%% हिस्सा ढका हुआ। ग्रहण चश्मे के बिना कभी भी सूर्य को न देखें।
+    </string>
+    <string name="notif_solar_eclipse_total_text" translation_description="Body of a total solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of totality. The safety warning must be kept.">
+    %1$s से शुरू, पूर्णता %2$s–%3$s। जब तक सूर्य पूरी तरह से न ढक जाए, तब तक ग्रहण चश्मा पहने रहें।
+    </string>
+    <string name="notif_solar_eclipse_annular_text" translation_description="Body of an annular (ring of fire) solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of the ring phase. The safety warning must be kept.">
+    %1$s पर शुरू, वलयाकार सूर्य ग्रहण %2$s–%3$s। ग्रहण चश्मे के बिना कभी भी सूर्य को न देखें, तब भी नहीं।
+    </string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">अंतरिक्ष स्टेशन</string>
     <string name="satellite_name_tiangong" translation_description="Display name for the Chinese space station Tiangong.">तियांगोंग</string>
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">शीर्ष %1$d°, चमक %2$.1f</string>

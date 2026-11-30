@@ -3,6 +3,7 @@
 
     <!-- Launch splash banner. -->
 
+    <!-- Sky-map labels drawn by the computed layers (LayerStrings). -->
 
     <!-- Solar-system body names, drawn as labels next to each body. -->
 
@@ -19,6 +20,10 @@
     <string name="notif_pass_now_text" translation_description="Body of the notification sent the moment a satellite pass begins.">เงยหน้าขึ้นมองสิ — กำลังเคลื่อนผ่านท้องฟ้าตอนนี้เลย</string>
     <string name="channel_eclipses_name" translation_description="Name of the notification channel for alerts before a lunar eclipse starts.">จันทรุปราคา</string>
     <string name="channel_eclipses_description" translation_description="Description of the lunar-eclipse notification channel.">การแจ้งเตือนเดียวก่อนจันทรุปราคาจะเริ่มต้น</string>
+    <string name="channel_solar_eclipses_name" translation_description="Name of the notification channel for alerts about solar eclipses visible from the user\'s location.">สุริยุปราคา</string>
+    <string name="channel_solar_eclipses_description" translation_description="Description of the solar-eclipse notification channel.">
+    การแจ้งเตือนในเย็นก่อนเกิดสุริยุปราคาที่คุณสามารถมองเห็นได้ และอีกครั้งก่อนที่ปรากฏการณ์จะเริ่มต้น
+    </string>
 
     <!-- Long-press help for layers in the layer-visibility sheet. -->
 
@@ -74,6 +79,18 @@
     <!-- tm:omitted name="moon_widget_illumination_short" reason="identical_to_source" -->
     <string name="moon_widget_rise_time" translation_description="Widget fragment showing today\'s moonrise time; %1$s is a clock time like 17:42">ขึ้น %1$s</string>
     <string name="moon_widget_time_day_offset" translation_description="Compact suffix appended after a widget rise/set time that falls on a later day than today, so a reader doesn\'t mistake it for today\'s crossing; %1$d is the number of days ahead (almost always 1). Keep it short — the widget is very narrow. Note the leading space.">+%1$d</string>
+    <string name="moon_widget_next_full" translation_description="Line on the widened moon-phase widget giving the date of the next full moon; %1$s is a short date like Dec 4. Keep it short, the column is narrow.">จันทร์เต็มดวง %1$s</string>
+    <string name="moon_widget_next_new" translation_description="Line on the widened moon-phase widget giving the date of the next new moon; %1$s is a short date like Dec 19. Keep it short, the column is narrow.">จันทร์ดับ %1$s</string>
+    <string name="sun_widget_daylight" translation_description="Heading of the sun column on the widened moon-phase widget, above the length of the day (after sunset, the next day\'s)">ช่วงกลางวัน</string>
+    <string name="sun_widget_day_length" translation_description="How long the Sun is up today on the widened moon-phase widget; %1$d is hours, %2$02d is minutes. Keep it compact, like 9h 12m.">%1$dชม. %2$02dน.</string>
+    <string name="sun_widget_day_longer" translation_description="Widget line: the day has this many more minutes of daylight than the day before; %1$d is a number of minutes. Keep it short, the column is narrow.">+%1$d นาที/วัน</string>
+    <string name="sun_widget_day_shorter" translation_description="Widget line: the day has this many fewer minutes of daylight than the day before; %1$d is a number of minutes. The leading sign is a minus. Keep it short, the column is narrow.">−%1$d นาที/วัน</string>
+    <string name="sun_widget_day_unchanged" translation_description="Widget line: the day has about the same length of daylight as the day before, to the minute. Keep it short, the column is narrow.">±0 นาที/วัน</string>
+    <string name="sun_widget_up_all_day" translation_description="Widget line shown near the poles in summer, when the Sun does not set at all today">ไม่ตกทั้งวัน</string>
+    <string name="sun_widget_down_all_day" translation_description="Widget line shown near the poles in winter, when the Sun does not rise at all today">ไม่ขึ้นทั้งวัน</string>
+    <string name="sun_widget_rise_time" translation_description="Widget fragment showing the next sunrise time, which may be tomorrow\'s; %1$s is a clock time like 07:42">ขึ้น %1$s</string>
+    <string name="sun_widget_set_time" translation_description="Widget fragment showing the next sunset time, which may be tomorrow\'s; %1$s is a clock time like 16:03">ตก %1$s</string>
+    <string name="sun_widget_icon_description" translation_description="Accessibility label for the sun icon on the widened moon-phase widget">ดวงอาทิตย์</string>
     <string name="moon_widget_promo_title" translation_description="Title of the row on the Moon\'s info card offering to add the moon-phase widget to the home screen">เพิ่มวิดเจ็ตดวงจันทร์ไว้ที่หน้าจอหลัก</string>
     <string name="moon_widget_promo_subtitle" translation_description="Subtitle of the row offering the moon-phase widget, summarizing what the widget shows">ข้างขึ้นข้างแรม การส่องสว่าง และเวลาดวงจันทร์ขึ้น อัปเดตทุกวัน</string>
     <string name="moon_widget_promo_add" translation_description="Button that adds the moon-phase widget to the home screen via the system dialog">เพิ่มวิดเจ็ต</string>

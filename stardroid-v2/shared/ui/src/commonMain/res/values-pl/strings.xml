@@ -32,7 +32,7 @@
     <string name="layer_param_pass_alerts" translation_description="Label for the setting that turns on a notification shortly before a satellite passes overhead.">Alerty o przejściach</string>
     <string name="layer_param_pass_alerts_description" translation_description="Explains what the pass-alert setting does: a single notification before the best visible pass of the night.">Powiadamiaj mnie przed najlepszym widocznym przejściem każdej nocy</string>
     <string name="layer_param_eclipse_alerts" translation_description="Label for the setting that turns on a notification before a lunar eclipse begins.">Alerty o zaćmieniach</string>
-    <string name="layer_param_eclipse_alerts_description" translation_description="Explains what the eclipse-alert setting does: a single notification before a lunar eclipse starts.">Powiadamiaj mnie przed rozpoczęciem zaćmienia Księżyca</string>
+    <string name="layer_param_eclipse_alerts_description" translation_description="Explains what the eclipse-alert setting does: notifications before a lunar or solar eclipse that the user can see from their location.">Powiadamiaj o zaćmieniach Słońca lub Księżyca</string>
     <string name="layer_param_altaz_grid_density" translation_description="Label for the alt/az grid's line-count setting.">Liczba linii</string>
     <string name="layer_param_altaz_grid_density_coarse" translation_description="Option label for the alt/az grid's sparsest setting: 8 azimuth lines, 45 degrees apart.">Zgrubna</string>
     <string name="layer_param_altaz_grid_density_coarse_desc" translation_description="Explains the coarse alt/az grid density: 8 azimuth lines, matching the 8 compass points.">8 linii kierunkowych, odpowiadających różie wiatrów</string>
@@ -95,7 +95,7 @@
     Wyświetla obraz z kamery na żywo za mapą nieba, dzięki czemu narysowane niebo nakłada się na rzeczywiste. Wymaga czujników ruchu.
     </string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Rozmiar tarcz: jak duże są rysowane Słońce, Księżyc i planety.\nPowiadomienia o zaćmieniach: powiadomienie przed zaćmieniem Księżyca.
+    Rozmiar tarczy: jak duże są rysowane Słońce, Księżyc i planety.\nPowiadomienia o zaćmieniach: powiadomienie przed zaćmieniem Słońca lub Księżyca.
     </string>
     <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">Alerty przelotów: powiadomienie przed najlepiej widocznym przelotem każdej nocy.</string>
     <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">
@@ -150,13 +150,36 @@ Jasność linii: normalna, jasna lub najjaśniejsza, odpowiednio do zmierzchu, d
     <string name="tutorial_button">Samouczek</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">Co nowego</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">Widżety</string>
-    <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">Wsparcie</string>
+    <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
+    Sky Map ma widżety na ekran główny i ekran blokady. iOS nie pozwala aplikacjami dodawać widżetów automatycznie, więc musisz dodać je samodzielnie.
+    </string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Faza Księżyca</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">
+    Faza Księżyca, oświetlenie oraz godziny wschodów i zachodów, aktualizowane codziennie.
+    </string>
+    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Niebo dzisiejszej nocy</string>
+    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
+    Najlepsze widoki dzisiejszej nocy: dobrze widoczne planety, roje meteorów i zjawiska księżycowe, aktualizowane codziennie.
+    </string>
+    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">Odliczanie astronomiczne</string>
+    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">Liczba dni do następnego maksimum roju meteorów lub zjawiska księżycowego.</string>
+    <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">
+    Dotknij i przytrzymaj wolne miejsce na ekranie początkowym, aż ikony zaczną drżeć.
+    </string>
+    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">Stuknij przycisk + w lewym górnym rogu.</string>
+    <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Wyszukaj Sky Map, wybierz widżet i stuknij Dodaj widżet.</string>
+    <string name="widgets_explainer_lock_screen" translation_description="Note on how to add a widget to the iPhone Lock Screen. Use the iOS wording for Customize">
+    Aby edytować ekran blokady, dotknij go i przytrzymaj, stuknij Dostosuj, a następnie stuknij obszar poniżej zegara.
+    </string>
+    <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">Wspomóż Sky Map</string>
     <string name="support_screen_title" translation_description="Title of the screen listing ways to support Sky Map">Wspomóż Sky Map</string>
     <string name="support_intro" translation_description="Opening paragraph of the Support screen. Sky Map is a free, open-source app.">
     Sky Map jest darmową aplikacją o otwartym kodzie źródłowym i tak już pozostanie. Jeśli Ci się podoba, możesz pomóc na kilka sposobów.
     </string>
-    <string name="support_star_title" translation_description="Support screen row: star the project's page on GitHub">Oznacz Sky Map gwiazdką na GitHubie</string>
-    <string name="support_star_desc" translation_description="Support screen row description: starring helps other people find the app">To pomaga innym znaleźć aplikację.</string>
+    <string name="support_star_title" translation_description="Support screen row: Sky Map's source code is public on GitHub">Sky Map ma otwarty kod źródłowy</string>
+    <string name="support_star_desc" translation_description="Support screen row description: opens the GitHub page, where the user can star the project">Dodaj gwiazdkę na GitHubie.</string>
+    <string name="support_header_help" translation_description="Support screen section heading above the row for someone who has a problem and wants help">Potrzebujesz pomocy?</string>
+    <string name="support_header_give" translation_description="Support screen section heading above the rows for ways to support the app: rate it, tip, share, star it">Wspomóż Sky Map</string>
     <string name="support_issues_title" translation_description="Support screen row: report a problem or suggest an idea on GitHub">Zgłoś problem lub zasugeruj pomysł</string>
     <string name="support_issues_desc" translation_description="Support screen row description: opens the issue tracker on GitHub">Otwórz zgłoszenie na GitHubie.</string>
     <string name="support_rate_title" translation_description="Support screen row: leave a rating or review on the app store">Oceń Sky Map</string>
@@ -268,6 +291,10 @@ Jasność linii: normalna, jasna lub najjaśniejsza, odpowiednio do zmierzchu, d
     <string name="object_info_no_eclipse" translation_description="Shown on the Moon\'s info card when no lunar eclipse is coming up in the searched time range.">Wkrótce nie przewiduje się zaćmienia Księżyca</string>
     <string name="object_info_eclipse_greatest" translation_description="The next lunar eclipse\'s type and the date and time of maximum eclipse (when it peaks). %1$s is a localized eclipse type like \'Total lunar eclipse\', %2$s a date, %3$s a time.">%1$s — maksimum %2$s o %3$s</string>
     <string name="object_info_eclipse_totality" translation_description="The start and end time of totality during a total lunar eclipse. %1$s and %2$s are times.">Całkowitość %1$s – %2$s</string>
+    <string name="object_info_solar_eclipse_greatest" translation_description="The next solar eclipse seen from the user\'s location: its type, date and the time it is deepest. %1$s is a localized eclipse type like \'Partial solar eclipse\', %2$s a date, %3$s a time.">%1$s — maksimum %2$s o %3$s</string>
+    <string name="object_info_solar_eclipse_covered" translation_description="How much of the Sun\'s area the Moon covers at the deepest point of a solar eclipse. %1$d is a percentage.">Zakryte %1$d%% tarczy Słońca</string>
+    <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">Obrączkowe %1$s – %2$s</string>
+    <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">Nigdy nie patrz na Słońce bez okularów do obserwacji zaćmień.</string>
     <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">Obraz: %1$s</string>
     <string name="object_info_fun_fact" translation_description="An interesting trivia line on the object info card; %1$s is the fact text">Ciekawostka: %1$s</string>
     <string name="object_info_distance">Odległość:</string>
@@ -287,6 +314,12 @@ Jasność linii: normalna, jasna lub najjaśniejsza, odpowiednio do zmierzchu, d
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">Całkowite zaćmienie Księżyca</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">Częściowe zaćmienie Księżyca</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">Półcieniowe zaćmienie Księżyca</string>
+    <string name="tonight_solar_eclipse_total" translation_description="Tonight-widget row and notification: a total solar eclipse, seen from the user\'s location, is coming up or under way">Całkowite zaćmienie Słońca</string>
+    <string name="tonight_solar_eclipse_annular" translation_description="Tonight-widget row and notification: an annular (ring of fire) solar eclipse, seen from the user\'s location, is coming up or under way">Obrączkowe zaćmienie Słońca</string>
+    <string name="tonight_solar_eclipse_partial" translation_description="Tonight-widget row and notification: a partial solar eclipse, seen from the user\'s location, is coming up or under way">Częściowe zaćmienie Słońca</string>
+    <string name="tonight_solar_eclipse_edge_total" translation_description="Tonight-widget row and notification: a solar eclipse where the user is so close to the edge of the path of totality that the app can\'t say whether they will see it total">Zaćmienie Słońca, granica pasa całkowitości</string>
+    <string name="tonight_solar_eclipse_edge_annular" translation_description="Tonight-widget row and notification: a solar eclipse where the user is so close to the edge of the path of the annular (ring) phase that the app can\'t say whether they will see it">Zaćmienie Słońca, granica pasa obrączkowego</string>
+    <string name="tonight_trailing_eclipse_covered" translation_description="Small note after a solar eclipse row: how much of the Sun is covered at the deepest point and when. %1$d is a percentage, %2$s a time.">%1$d%% o %2$s</string>
     <string name="location_management_title">Twoja lokalizacja</string>
     <string name="location_source_auto">Automatyczna</string>
     <string name="location_source_manual">Ręczna</string>
@@ -467,13 +500,16 @@ Jasność linii: normalna, jasna lub najjaśniejsza, odpowiednio do zmierzchu, d
     </string>
     <string name="settings_shower_alerts" translation_description="Preference title: notify on the evening a meteor shower reaches its annual peak">Maksima rojów meteorów</string>
     <string name="settings_shower_alerts_summary" translation_description="Explanation of the meteor-shower notification preference">Około tuzina rocznie, wieczorem w dniu maksimum</string>
-    <string name="settings_eclipse_alerts" translation_description="Preference title: notify shortly before a lunar eclipse begins">Zaćmienia Księżyca</string>
-    <string name="settings_eclipse_alerts_summary" translation_description="Explanation of the lunar-eclipse notification preference">Pojedynczy alert przed rozpoczęciem zaćmienia Księżyca</string>
+    <string name="settings_eclipse_alerts" translation_description="Preference title: notify before a lunar or solar eclipse visible from the user\'s location">Zaćmienia</string>
+    <string name="settings_eclipse_alerts_summary" translation_description="Explanation of the eclipse notification preference, which covers lunar and solar eclipses">Powiadomienia przed widocznym zaćmieniem Słońca lub Księżyca</string>
     <string name="settings_pass_alerts" translation_description="Preference title: notify shortly before a satellite passes overhead">Przeloty satelitów</string>
     <string name="settings_pass_alerts_summary" translation_description="Explanation of the satellite-pass notification preference">Pojedynczy alert przed najlepiej widocznym przelotem nocy</string>
     <string name="settings_announcements" translation_description="Preference title: occasional messages from the Sky Map team about rare sky events, shown as a notification, in the widget and when the app opens">Wiadomości od Sky Map</string>
     <string name="settings_announcements_summary" translation_description="Explanation of the announcements preference">
     Rzadkie powiadomienia, takie jak silna zorza polarna lub jasna planeta. Wyświetlane jako powiadomienie, w widżecie Niebo dziś wieczorem lub po otwarciu aplikacji.
+    </string>
+    <string name="settings_announcements_summary_ios" translation_description="Explanation of the announcements preference on iPhone, where messages are shown when the app is opened and in the Tonight sheet, not as notifications or in widgets. Tonight is that sheet's name.">
+    Rzadkie powiadomienia, takie jak silna zorza polarna czy jasna planeta. Wyświetlane po otwarciu aplikacji oraz w sekcji Dzisiaj.
     </string>
     <string name="settings_tonight_digest" translation_description="Preference title: a single evening notification summarizing what\'s visible tonight">Podsumowanie nieba dziś wieczorem</string>
     <string name="settings_tonight_digest_summary" translation_description="Explanation of the tonight-digest notification preference">Jedno podsumowanie po zachodzie słońca, pomijane w spokojne noce</string>
@@ -659,6 +695,17 @@ Jasność linii: normalna, jasna lub najjaśniejsza, odpowiednio do zmierzchu, d
     <string name="notif_pass_text" translation_description="Body of the satellite pass notification, telling the user when to go outside. %1$s is a time.">Widoczny od około %1$s — wyjdź na zewnątrz i pozwól oczom się przyzwyczaić</string>
     <string name="notif_eclipse_title" translation_description="Title of the notification sent before a lunar eclipse starts. %1$s is a localized eclipse type like \'Total lunar eclipse\'.">%1$s wkrótce się rozpocznie</string>
     <string name="notif_eclipse_text" translation_description="Body of the lunar eclipse notification, telling the user when it begins. %1$s is a time.">Rozpoczyna się około %1$s — warto wyjść na zewnątrz</string>
+    <string name="notif_solar_eclipse_tomorrow_title" translation_description="Title of the notification sent the evening before a solar eclipse. %1$s is a localized eclipse type like \'Partial solar eclipse\'.">%1$s jutro</string>
+    <string name="notif_solar_eclipse_soon_title" translation_description="Title of the notification sent shortly before a solar eclipse starts. %1$s is a localized eclipse type like \'Partial solar eclipse\'.">%1$s – początek wkrótce</string>
+    <string name="notif_solar_eclipse_partial_text" translation_description="Body of a partial solar eclipse notification. %1$s is the start time, %2$d the percentage of the Sun covered at the deepest point, %3$s that time. The safety warning must be kept.">
+    Początek o %1$s, zakryte %2$d%% tarczy Słońca o %3$s. Nigdy nie patrz na Słońce bez okularów do obserwacji zaćmień.
+    </string>
+    <string name="notif_solar_eclipse_total_text" translation_description="Body of a total solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of totality. The safety warning must be kept.">
+    Początek o %1$s, faza całkowita w godzinach %2$s–%3$s. Nie zdejmuj okularów do obserwacji zaćmień, dopóki Słońce nie zostanie całkowicie zakryte.
+    </string>
+    <string name="notif_solar_eclipse_annular_text" translation_description="Body of an annular (ring of fire) solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of the ring phase. The safety warning must be kept.">
+    Początek %1$s, obrączkowe zaćmienie %2$s–%3$s. Nigdy nie patrz na Słońce bez okularów do obserwacji zaćmień, nawet wtedy.
+    </string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">Międzynarodowa Stacja Kosmiczna</string>
     <!-- tm:omitted name="satellite_name_tiangong" reason="identical_to_source" -->
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">Maks. %1$d°, jasn. %2$.1f</string>

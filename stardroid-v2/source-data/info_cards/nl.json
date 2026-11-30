@@ -1681,27 +1681,35 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "De Eta Aquariïden zijn een van twee jaarlijkse meteorenregens veroorzaakt door puin van de komeet van Halley. Met een piek van tot 70 meteoren per uur, begünstigt de regen sterk het zuidelijk halfrond, waar de radiaal hoog voor zonsopgang opkomt. Waarnemers op het noordelijk halfrond genieten nog steeds van een respectabel aantal van 30 of meer per uur.",
+   "description": "De Eta Aquariden zijn een van de twee jaarlijkse meteorenzwermen die worden veroorzaakt door stofdeeltjes van de komeet van Halley. Met een piek tot wel 50 meteoren per uur is deze zwerm het best te zien op het zuidelijk halfrond, waar het vluchtpunt hoog boven de horizon staat vóór de ochtendschemering. Waarnemers op het noordelijk halfrond kunnen nog steeds genieten van een mooi aantal van 30 of meer per uur.",
    "fun_fact": "Eta Aquariïde meteoren reizen met 66 km/s — snel genoeg dat de geïoniseerde lucht die ze creëren enkele seconden na de meteorenval kan gaan gloeien. Je kunt mogelijk het oude stof van Halley zien verbranden voor je ogen, afgestoten tijdens een van de vele bezoeken van de komeet duizenden jaren geleden."
   },
   "shower/deltaaquariids": {
-   "description": "De Southern Delta Aquariids bereiken hun hoogtepunt in late juli en zijn het best zichtbaar vanaf tropische en zuidelijke breedtegraden, waar de radiaal in Aquarius hoog boven de horizon staat voor zonsopgang. Ze produceren een gestage stroom van meteoren met gemiddelde snelheid tot 16 per uur, met weinig heldere vuurpijlen.",
+   "description": "De zuidelijke Delta Aquariden bereiken hun piek eind juli en zijn het best te zien vanaf tropische en zuidelijke breedtegraden, waar het radiant in Waterman hoog aan de hemel staat voor de dageraad. Ze produceren een gestage stroom meteoren met een matige snelheid tot wel 25 per uur, met weinig heldere vuurballen.",
    "fun_fact": "De exacte moederlichaam van de Delta Aquariïden blijft onzeker. De voornaamste kandidaat is Komeet 96P/Machholz, een ongebruikelijke kortperiodieke komeet met een sterk hellende baan die opmerkelijk dicht bij de Zon komt — dichter dan de planeet Mercurius."
   },
+  "shower/draconids": {
+   "description": "De Draconiden zijn een kortstondige meteorenzwerm in oktober die uitstraalt vanuit de kop van Draco, die voor noordelijke waarnemers hoog aan de avondhemel staat. De meeste jaren zijn ze zwak, met slechts een handvol meteoren per uur, maar ze staan bekend om plotselinge uitbarstingen van honderden of zelfs duizenden meteoren per uur. Hun ouderlichaam is komeet 21P/Giacobini-Zinner.",
+   "fun_fact": "In tegenstelling tot de meeste meteorenzwermen zijn de Draconiden het best te zien in de vroege avond in plaats van voor de dageraad, omdat hun radiant het hoogst staat wanneer de nacht valt. De langzaam bewegende meteoren, met ongeveer 20 km/s, veroorzaakten spectaculaire stormen in 1933 en 1946."
+  },
   "shower/geminids": {
-   "description": "De Geminiden worden algemeen beschouwd als de beste meteorenregen van het jaar — productief (tot 120 per uur), betrouwbaar en actief vanaf vroeg in de avond in plaats van alleen na middernacht. Ze stralen uit van het sterrenbeeld Gemini en produceren een breed scala aan meteorhelderheid, inclusief levendige vuurpijlen.",
+   "description": "De Geminiden worden algemeen beschouwd als de mooiste meteorenzwerm van het jaar — productief (tot 150 per uur), betrouwbaar en al vanaf de vroege avond actief in plaats van pas na middernacht. Ze stralen uit vanuit het sterrenbeeld Tweelingen en produceren meteoren uiteenlopend in helderheid, waaronder heldere vuurballen.",
    "fun_fact": "In tegenstelling tot andere grote meteorenregens komen de Geminiden uniek van een asteroïde in plaats van een komeet: 3200 Phaethon, een \"rotskomeet\" waarvan de baan dichter bij de Zon komt dan enig ander benoemd asteroïde. De extreme hitte kan het rotsachtige oppervlak breken en het stof vrijmaken dat de regen veroorzaakt."
   },
   "shower/leonids": {
-   "description": "De Leoniden stralen uit van de sikkel van Leeuw en produceren doorgaans ongeveer 20 meteoren per uur. Ze zijn beroemd om spectaculaire stormen die zich ruwweg elke 33 jaar voordoen wanneer de Aarde door een dicht stoffilament van komeet 55P/Tempel-Tuttle gaat. Deze stormen kunnen duizenden meteoren per uur produceren.",
+   "description": "De Leoniden stralen uit vanuit de sikkel van Leeuw en produceren typisch ongeveer 15 meteoren per uur. Ze staan bekend om spectaculaire stormen die ongeveer elke 33 jaar ontstaan wanneer de Aarde door een dichte stofdraad trekt die is achtergelaten door komeet 55P/Tempel-Tuttle. Deze stormen kunnen duizenden meteoren per uur produceren.",
    "fun_fact": "De Leonidenstorm van 1833 produceerde naar schatting 100.000 meteoren per uur, wat waarnemers in Noord-Amerika in schrik joeg die vreesden dat de hemel in brand stond. Dit evenement markeerde het begin van de wetenschappelijke studie van meteorenregens. Vergelijkbare stormen traden op in 1966 en 1999."
   },
   "shower/lyrids": {
    "description": "De Lyriden zijn een betrouwbare lentestergstroom die uitstraalt vanuit de buurt van de heldere ster Vega in Lyra. Ze produceren snelle, matig heldere meteoren, met een piek van ongeveer 18 per uur, en genereren af en toe vuurpijlen die gloeiende rooksporen achterlaten.",
    "fun_fact": "De Lyriden zijn de oudste betrouwbaar geregistreerde meteorenzwerm in de geschiedenis. Chinese astronomen documenteerden een storm van meteoren die \"als regen vielen\" in 687 v.Chr. Het puin komt van komeet Thatcher, die 415 jaar nodig heeft om de zon te omcirkelen en voor het laatst in 1861 het binnenste zonnestelsel bezocht."
   },
+  "shower/northerntaurids": {
+   "description": "De Noordelijke Tauriden zijn een lange, zwakke meteorenzwerm die vanuit Stier straalt en slechts ongeveer 5 meteoren per uur produceert, maar zich over vele weken in de herfst uitstrekt. Ze zijn de noordelijke tak van het Tauriden-complex, waar ook de Zuidelijke Tauriden deel van uitmaken, en worden veroorzaakt door komeet 2P/Encke.",
+   "fun_fact": "De Tauriden vormen de grootste meteoroidenstroom in het binnenzonnestelsel en zijn vermoedelijk de overblijfselen van een komeet van ongeveer 40 km groot die zo'n 10.000 jaar geleden is opengebroken. De noordelijke tak is verbonden met de asteroïde 2004 TG10, vermoedelijk een groot fragment van komeet Encke. Wanneer de noordelijke en zuidelijke tak elkaar eind oktober en begin november overlappen, kan de vuurbalactiviteit merkbaar toenemen."
+  },
   "shower/orionids": {
-   "description": "De Orioniden zijn de tweede meteorenzwerm die elk jaar door de komeet van Halley wordt voortgebracht en straalt uit vanuit de buurt van de verheven knuppel van Orion. Met een piek van ongeveer 25 per uur, staan zij bekend om snelle, vaak heldere meteoren die regelmatig gloeiende ionisatiesporen achterlaten die enkele seconden aanhouden.",
+   "description": "De Orioniden zijn de tweede meteorietzwerm die elk jaar door de komeet van Halley wordt veroorzaakt, en stralen vanaf vlakbij de geheven knuppel van Orion. Met een piek van ongeveer 20 per uur staan ze bekend om snelle, vaak heldere meteoren die regelmatig gloeiende ionisatiesporen achterlaten die enkele seconden aanhouden.",
    "fun_fact": "De komeet van Halley is verantwoordelijk voor twee jaarlijkse meteorenregens: de Eta Aquariïden in mei, wanneer de Aarde de uitgaande puin van de komeet kruist, en de Orioniden in oktober, wanneer de Aarde de inkomende puin kruist. Samen stellen zij ons in staat om twee keer per jaar oud Halley-stof te bemonsteren."
   },
   "shower/perseids": {
@@ -1715,6 +1723,10 @@
   "shower/quadrantids": {
    "description": "De Quadrantiden zijn een productieve januarimeteorenregen met een zeer scherpe, korte piek die slechts enkele uren duurt. De radiaal ligt in het sterrenbeeld Boötes, dicht bij de positie van het vervallen sterrenbeeld Quadrans Muralis, naar welk sterrenbeeld de meteorenregen is genoemd. Onder ideale omstandigheden zijn tot 120 meteoren per uur zichtbaar.",
    "fun_fact": "In tegenstelling tot de meeste grote meteorenregens die afkomstig zijn van kometen, is het moederlichaam van de Quadrantiden de asteroïde 2003 EH1 — waarvan wordt aangenomen dat het de slapende kern is van een komeet die eeuwen geleden is uitgebreid. Het bestaan ervan werd pas in 2003 bevestigd."
+  },
+  "shower/southerntaurids": {
+   "description": "De Zuidelijke Tauriden zijn een lange, zwakke meteorenzwerm die uit Stier uitstraalt, en die slechts ongeveer 5 meteoren per uur produceert, maar wekenlang actief is in de herfst. Ze vormen de zuidelijke tak van het Tauriden-complex, waartoe ook de Noordelijke Tauriden behoren, en zijn afkomstig van komeet 2P/Encke.",
+   "fun_fact": "De Zuidelijke Tauriden bestaan eigenlijk uit twee meteorenzwermen in één: een jaarlijkse component die rond 14 oktober zijn piek bereikt en een vuurbolzwermcomponent die rond 5 november zijn piek bereikt. De zwerm is rijk aan vuurbollen en veroorzaakt vaak een toename van het aantal meldingen van vuurbollen van september tot en met november. Rond Halloween in 2005 verschenen er zoveel heldere exemplaren dat ze bekendkwamen te staan als de \"Halloween-vuurbollen\", en in 2015 legden Europese waarnemers er meer dan 100 vast."
   },
   "shower/ursids": {
    "description": "De Ursiden zijn een zwakke meteorenzwerm die uitstraalt van Ursa Minor, dicht bij Polaris, waardoor ze voor waarnemers op het noordelijk halfrond circumpolair zijn — de hele nacht zichtbaar zonder onder te gaan. Ze bereiken hun hoogtepunt rond de winterzonnewende met ongeveer 10 meteoren per uur, en de moederkomeet is 8P/Tuttle.",

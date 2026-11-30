@@ -1561,27 +1561,35 @@
    "search_subtext": "Space probe"
   },
   "shower/aquariids": {
-   "description": "The Eta Aquariids are one of two annual showers produced by debris from Halley's Comet. Peaking at up to 70 meteors per hour, the shower strongly favours the southern hemisphere, where the radiant rises high before dawn. Northern observers still enjoy a respectable rate of 30 or more per hour.",
+   "description": "The Eta Aquariids are one of two annual showers produced by debris from Halley's Comet. Peaking at up to 50 meteors per hour, the shower strongly favors the southern hemisphere, where the radiant rises high before dawn. Northern observers still enjoy a respectable rate of 30 or more per hour.",
    "fun_fact": "Eta Aquariid meteors travel at 66 km/s — fast enough that the ionised air they create can glow for several seconds after the meteor has gone. You may see Halley's ancient dust burning up in front of your eyes, shed during one of the comet's many visits thousands of years ago."
   },
   "shower/deltaaquariids": {
-   "description": "The Southern Delta Aquariids peak in late July and are best seen from tropical and southern latitudes, where the radiant in Aquarius climbs high before dawn. They produce a steady stream of medium-speed meteors at up to 16 per hour, with few bright fireballs.",
+   "description": "The Southern Delta Aquariids peak in late July and are best seen from tropical and southern latitudes, where the radiant in Aquarius climbs high before dawn. They produce a steady stream of medium-speed meteors at up to 25 per hour, with few bright fireballs.",
    "fun_fact": "The exact parent body of the Delta Aquariids remains uncertain. The leading candidate is Comet 96P/Machholz, an unusual short-period comet with a highly tilted orbit that swings remarkably close to the Sun — closer than the planet Mercury."
   },
+  "shower/draconids": {
+   "description": "The Draconids are a short-lived October shower radiating from the head of Draco, which is high in the evening sky for northern observers. Most years they are weak, with only a handful of meteors per hour, but they are famous for sudden outbursts of hundreds or even thousands of meteors an hour. Their parent is Comet 21P/Giacobini-Zinner.",
+   "fun_fact": "Unlike most showers, the Draconids are best seen in the early evening rather than before dawn, because their radiant is highest as night falls. The slow-moving meteors, at about 20 km/s, produced spectacular storms in 1933 and 1946."
+  },
   "shower/geminids": {
-   "description": "The Geminids are widely regarded as the finest meteor shower of the year — prolific (up to 120 per hour), reliable, and active from early evening rather than only after midnight. They radiate from the constellation Gemini and produce a wide range of meteor brightnesses, including vivid fireballs.",
+   "description": "The Geminids are widely regarded as the finest meteor shower of the year — prolific (up to 150 per hour), reliable, and active from early evening rather than only after midnight. They radiate from the constellation Gemini and produce a wide range of meteor brightnesses, including vivid fireballs.",
    "fun_fact": "Uniquely among major showers, the Geminids come from an asteroid rather than a comet: 3200 Phaethon, a \"rock comet\" whose orbit takes it closer to the Sun than any other named asteroid. The extreme heat may fracture its rocky surface and drive off the dust that produces the shower."
   },
   "shower/leonids": {
-   "description": "The Leonids radiate from the sickle of Leo and typically produce around 20 meteors per hour. They are famous for spectacular storms that erupt roughly every 33 years when Earth passes through a dense dust filament shed by Comet 55P/Tempel-Tuttle. These storms can produce thousands of meteors per hour.",
+   "description": "The Leonids radiate from the sickle of Leo and typically produce around 15 meteors per hour. They are famous for spectacular storms that erupt roughly every 33 years when Earth passes through a dense dust filament shed by Comet 55P/Tempel-Tuttle. These storms can produce thousands of meteors per hour.",
    "fun_fact": "The 1833 Leonid storm produced an estimated 100,000 meteors per hour, terrifying observers across North America who feared the sky was on fire. The event launched the scientific study of meteor showers. Comparable storms occurred in 1966 and 1999."
   },
   "shower/lyrids": {
    "description": "The Lyrids are a reliable spring shower radiating from near the bright star Vega in Lyra. They produce swift, moderately bright meteors, peaking at around 18 per hour, and occasionally generate fireballs that leave glowing smoke trails.",
    "fun_fact": "The Lyrids are the oldest reliably recorded meteor shower in history. Chinese astronomers documented a storm of meteors \"falling like rain\" in 687 BCE. The debris comes from Comet Thatcher, which takes 415 years to orbit the Sun and last visited the inner solar system in 1861."
   },
+  "shower/northerntaurids": {
+   "description": "The Northern Taurids are a long, weak shower radiating from Taurus, producing only about 5 meteors per hour but stretching over many weeks in autumn. They are the northern branch of the Taurid complex, which also includes the Southern Taurids, and are shed by Comet 2P/Encke.",
+   "fun_fact": "The Taurids are the largest meteoroid stream in the inner solar system, thought to be the remains of a comet about 40 km across that broke apart some 10,000 years ago. The Northern branch is linked to the asteroid 2004 TG10, possibly a large fragment of Comet Encke. When the Northern and Southern branches overlap in late October and early November, fireball activity can noticeably increase."
+  },
   "shower/orionids": {
-   "description": "The Orionids are the second meteor shower produced each year by Halley's Comet, radiating from near the raised club of Orion. Peaking at around 25 per hour, they are known for fast, often bright meteors that frequently leave glowing ionisation trains lasting several seconds.",
+   "description": "The Orionids are the second meteor shower produced each year by Halley's Comet, radiating from near the raised club of Orion. Peaking at around 20 per hour, they are known for fast, often bright meteors that frequently leave glowing ionisation trains lasting several seconds.",
    "fun_fact": "Halley's Comet is responsible for two annual meteor showers: the Eta Aquariids in May, when Earth crosses the comet's outbound debris trail, and the Orionids in October, when Earth crosses the inbound trail. Together they let us sample ancient Halley dust twice a year."
   },
   "shower/perseids": {
@@ -1595,6 +1603,10 @@
   "shower/quadrantids": {
    "description": "The Quadrantids are a prolific January meteor shower with a very sharp, brief peak lasting only a few hours. The radiant lies in the constellation Boötes, near the position of the defunct constellation Quadrans Muralis after which the shower is named. Up to 120 meteors per hour are visible under ideal conditions.",
    "fun_fact": "Unlike most major showers that originate from comets, the Quadrantids' parent body is the asteroid 2003 EH1 — thought to be the dormant nucleus of a comet that burned out centuries ago. Its existence was only confirmed in 2003."
+  },
+  "shower/southerntaurids": {
+   "description": "The Southern Taurids are a long, weak shower radiating from Taurus, producing only about 5 meteors per hour but active for weeks in autumn. They are the southern branch of the Taurid complex, which also includes the Northern Taurids, and are shed by Comet 2P/Encke.",
+   "fun_fact": "The Southern Taurids are really two showers in one: an annual component that peaks around October 14, and a fireball-swarm component that peaks around November 5. The shower is rich in fireballs and is often behind a rise in fireball reports from September through November. Around Halloween 2005 so many bright ones appeared that they became known as the \"Halloween fireballs\", and in 2015 European observers recorded more than 100."
   },
   "shower/ursids": {
    "description": "The Ursids are a minor shower radiating from Ursa Minor, near Polaris, making them circumpolar for northern hemisphere observers — visible all night without setting. They peak around the winter solstice at about 10 meteors per hour, and the parent comet is 8P/Tuttle.",

@@ -197,13 +197,18 @@ planet/uranus,Uranus,1
 planet/venus,Venus,1
 shower/aquariids,Eta Aquariiderne,1
 shower/deltaaquariids,Delta Aquariiderne,1
+shower/draconids,Draconiderne,1
 shower/geminids,Geminiderne,1
 shower/leonids,Leoniderne,1
 shower/lyrids,Lyriderne,1
+shower/northerntaurids,Nordlige Taurider,1
+shower/northerntaurids,Taurids,0
 shower/orionids,Orioniderne,1
 shower/perseids,Perseiderne,1
 shower/puppidvelids,Puppid-Veliderne,1
 shower/quadrantids,Kvadrantiderne,1
+shower/southerntaurids,Sydlige Taurider,1
+shower/southerntaurids,Taurids,0
 shower/ursids,Ursiderne,1
 star/achernar,Achernar,1
 star/acrux,Acrux,1

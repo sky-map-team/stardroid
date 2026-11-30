@@ -200,13 +200,18 @@ planet/uranus,Urano,1
 planet/venus,Venus,1
 shower/aquariids,Eta Acuáridas,1
 shower/deltaaquariids,Delta Acuáridas,1
+shower/draconids,Dracónidas,1
 shower/geminids,Gemínidas,1
 shower/leonids,Leónidas,1
 shower/lyrids,Líridas,1
+shower/northerntaurids,Táuridas del Norte,1
+shower/northerntaurids,Taurids,0
 shower/orionids,Oriónidas,1
 shower/perseids,Perseidas,1
 shower/puppidvelids,Púpidas-Vélidas,1
 shower/quadrantids,Cuadrántidas,1
+shower/southerntaurids,Táuridas del Sur,1
+shower/southerntaurids,Taurids,0
 shower/ursids,Úrsidas,1
 star/achernar,Achernar,1
 star/acrux,Acrux,1

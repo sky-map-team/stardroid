@@ -1681,27 +1681,35 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "Les Êta aquarides sont l'une des deux pluies annuelles produites par les débris de la comète de Halley. Atteignant un pic de jusqu'à 70 météores par heure, cette pluie est fortement favorisée dans l'hémisphère sud, où le radiant s'élève haut avant l'aube. Les observateurs de l'hémisphère nord bénéficient toujours d'un taux respectable de 30 ou plus par heure.",
+   "description": "Les Êta-Aquarides sont l'un des deux essaims météoriques annuels produits par les débris de la comète de Halley. Attenant un pic de 50 météores par heure, l'essaim est particulièrement favorable à l'hémisphère sud, où le radiant s'élève haut avant l'aube. Les observateurs du nord profitent tout de même d'un taux honorable de 30 météores ou plus par heure.",
    "fun_fact": "Les météores des Êta Aquarides voyagent à 66 km/s — assez vite pour que l'air ionisé qu'ils créent puisse briller pendant plusieurs secondes après le passage du météore. Vous pourriez voir l'ancienne poussière de la comète de Halley se consumer sous vos yeux, libérée lors de l'une des nombreuses visites de la comète il y a des milliers d'années."
   },
   "shower/deltaaquariids": {
-   "description": "Les Delta Aquarides du Sud atteignent leur maximum fin juillet et sont mieux visibles depuis les latitudes tropicales et australes, où le radiant dans le Verseau monte haut avant l'aube. Elles produisent un flux constant de météores de vitesse moyenne, jusqu'à 16 par heure, avec peu de bolides brillants.",
+   "description": "Les Delta-Aquarides du Sud atteignent leur maximum fin juillet et sont mieux observées depuis les latitudes tropicales et australes, où le radiant dans le Verseau s'élève haut avant l'aube. Elles produisent un flux régulier de météores de vitesse moyenne pouvant atteindre 25 par heure, avec peu de bolides brillants.",
    "fun_fact": "Le corps parent exact des Delta Aquarides reste incertain. Le principal candidat est la comète 96P/Machholz, une comète à courte période inhabituelle avec une orbite très inclinée qui passe remarquablement près du Soleil — plus près que la planète Mercure."
   },
+  "shower/draconids": {
+   "description": "Les Draconides sont un essaim de courte durée actif en octobre dont le radiant se situe dans la tête du Dragon, une constellation bien visible haut dans le ciel du soir pour les observateurs de l'hémisphère nord. La plupart du temps, l'activité est faible avec seulement quelques météores par heure, mais cet essaim est célèbre pour ses sursauts soudains atteignant des centaines, voire des milliers de météores par heure. Leur corps parent est la comète 21P/Giacobini-Zinner.",
+   "fun_fact": "Contrairement à la plupart des essaims, les Draconides s'observent mieux en début de soirée plutôt qu'avant l'aube, car leur radiant atteint sa plus haute altitude à la tombée de la nuit. Ces météores lents, voyageant à environ 20 km/s, ont produit des tempêtes spectaculaires en 1933 et en 1946."
+  },
   "shower/geminids": {
-   "description": "Les Géminides sont largement considérées comme la plus belle pluie de météores de l'année — prolifiques (jusqu'à 120 par heure), fiables et actives dès le début de soirée plutôt que seulement après minuit. Elles rayonnent depuis la constellation des Gémeaux et produisent une large gamme de luminosités de météores, y compris des boules de feu éclatantes.",
+   "description": "Les Gémeaux sont largement considérés comme la meilleure pluie de météores de l'année — prolifique (jusqu'à 150 par heure), fiable, et active dès le début de la soirée plutôt que seulement après minuit. Ils irradient de la constellation des Gémeaux et produisent une grande variété de luminosités de météores, incluant de superbes bolides.",
    "fun_fact": "Unique parmi les principales pluies d'étoiles filantes, les Géminides proviennent d'un astéroïde plutôt que d'une comète : 3200 Phæton, une « comète rocheuse » dont l'orbite l'amène plus près du Soleil que tout autre astéroïde nommé. La chaleur extrême pourrait fracturer sa surface rocheuse et expulser la poussière qui produit la pluie d'étoiles filantes."
   },
   "shower/leonids": {
-   "description": "Les Léonides rayonnent depuis la faucille du Lion et produisent généralement environ 20 météores par heure. Elles sont célèbres pour des tempêtes spectaculaires qui se produisent environ tous les 33 ans lorsque la Terre traverse un dense filament de poussière laissé par la comète 55P/Tempel-Tuttle. Ces tempêtes peuvent produire des milliers de météores par heure.",
+   "description": "Les Léonides ont leur radiant dans la faucille du Lion et produisent généralement environ 15 météores par heure. Elles sont célèbres pour leurs tempêtes spectaculaires qui se déclenchent environ tous les 33 ans lorsque la Terre traverse un filament de poussière dense laissé par la comète 55P/Tempel-Tuttle. Ces tempêtes peuvent produire des milliers de météores par heure.",
    "fun_fact": "La tempête des Léonides de 1833 a produit environ 100 000 météores par heure, terrifiant les observateurs à travers l'Amérique du Nord qui craignaient que le ciel ne soit en feu. Cet événement a lancé l'étude scientifique des pluies de météores. Des tempêtes comparables se sont produites en 1966 et 1999."
   },
   "shower/lyrids": {
    "description": "Les Lyrides sont une pluie printanière fiable rayonnant de près de l'étoile brillante Véga dans la Lyre. Elles produisent des météores rapides et modérément brillants, avec un pic d'environ 18 par heure, et génèrent occasionnellement des boules de feu qui laissent des traînées de fumée lumineuses.",
    "fun_fact": "Les Lyrides sont la plus ancienne pluie de météores enregistrée de manière fiable dans l'histoire. Des astronomes chinois ont documenté une tempête de météores « tombant comme la pluie » en 687 av. J.-C. Les débris proviennent de la comète Thatcher, qui met 415 ans à orbiter autour du Soleil et a visité le système solaire interne pour la dernière fois en 1861."
   },
+  "shower/northerntaurids": {
+   "description": "Les Taurides Nord sont un essaim météoritique prolongé et peu actif radiant du Taureau, produisant seulement environ 5 météores par heure mais s'étalant sur de nombreuses semaines en automne. Elles constituent la branche nord du complexe des Taurides, qui comprend également les Taurides Sud, et sont alimentées par la comète 2P/Encke.",
+   "fun_fact": "Les Taurides constituent le plus grand courant météorique du système solaire interne ; elles seraient les restes d'une comète d'environ 40 km de diamètre désintégrée il y a quelque 10 000 ans. La branche nord est liée à l'astéroïde 2004 TG10, qui est probablement un grand fragment de la comète Encke. Lorsque les branches nord et sud se superposent fin octobre et début novembre, l'activité des bolides peut augmenter de manière perceptible."
+  },
   "shower/orionids": {
-   "description": "Les Orionides sont la deuxième pluie de météores produite chaque année par la comète de Halley, rayonnant depuis la zone proche de la massue levée d'Orion. Atteignant un pic d'environ 25 météores par heure, elles sont connues pour leurs météores rapides, souvent brillants, qui laissent fréquemment des traînées d'ionisation lumineuses durant plusieurs secondes.",
+   "description": "Les Orionides sont le deuxième essaim météoritique produit chaque année par la comète de Halley, radiant près de la massue levée d'Orion. Culminant à environ 20 par heure, elles sont connues pour des météors rapides, souvent brillants, qui laissent fréquemment des traînées d'ionisation lumineuses persistant plusieurs secondes.",
    "fun_fact": "La comète de Halley est responsable de deux pluies de météores annuelles : les Êta aquarides en mai, lorsque la Terre traverse le sillage de débris sortant de la comète, et les Orionides en octobre, lorsque la Terre traverse le sillage entrant. Ensemble, elles nous permettent d'échantillonner la poussière ancienne de Halley deux fois par an."
   },
   "shower/perseids": {
@@ -1715,6 +1723,10 @@
   "shower/quadrantids": {
    "description": "Les Quadrantides sont une pluie de météores prolifique de janvier avec un pic très net et bref ne durant que quelques heures. Le radiant se situe dans la constellation du Bouvier, près de la position de la constellation disparue du Quadrant Mural d'après laquelle la pluie est nommée. Jusqu'à 120 météores par heure sont visibles dans des conditions idéales.",
    "fun_fact": "Contrairement à la plupart des grands essaims météoritiques qui proviennent de comètes, le corps parent des Quadrantides est l'astéroïde 2003 EH1 — que l'on pense être le noyau inactif d'une comète qui s'est éteinte il y a des siècles. Son existence n'a été confirmée qu'en 2003."
+  },
+  "shower/southerntaurids": {
+   "description": "Les Taurides australes sont un essaim météorique long et peu actif radiant du Taureau, produisant seulement environ 5 météores par heure mais actif pendant des semaines en automne. Elles constituent la branche australe du complexe des Taurides, qui comprend également les Taurides septentrionales, et sont issues de la comète 2P/Encke.",
+   "fun_fact": "Les Taurides australes sont en réalité deux essaims en un : une composante annuelle dont le pic d'activité se situe vers le 14 octobre, et une composante de sursauts de bolides qui culmine vers le 5 novembre. Cet essaim est riche en bolides et est souvent à l'origine d'une augmentation des observations de boules de feu de septembre à novembre. Vers Halloween 2005, un si grand nombre d'objets brillants sont apparus qu'ils ont été qualifiés de « bolides d'Halloween », et en 2015, des observateurs européens en ont enregistré plus de 100."
   },
   "shower/ursids": {
    "description": "Les Ursides sont une pluie mineure rayonnant de la Petite Ourse, près de l'Étoile polaire, ce qui les rend circumpolaires pour les observateurs de l'hémisphère nord — visibles toute la nuit sans se coucher. Elles atteignent leur maximum autour du solstice d'hiver à environ 10 météores par heure, et la comète parente est 8P/Tuttle.",

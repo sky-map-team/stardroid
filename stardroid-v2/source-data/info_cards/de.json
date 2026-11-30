@@ -1681,27 +1681,35 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "Die Eta-Aquariiden sind einer von zwei jährlichen Meteorströmen, die durch Trümmer des Halley'schen Kometen entstehen. Mit einer Spitzenrate von bis zu 70 Meteoren pro Stunde bevorzugt der Strom die südliche Hemisphäre stark, wo der Radiant vor der Morgenröte hoch aufsteigt. Beobachter auf der Nordhalbkugel genießen immer noch eine respektable Rate von 30 oder mehr pro Stunde.",
+   "description": "Die Eta-Aquariiden sind einer von zwei jährlichen Meteorströmen, die auf Trümmer des Halleyschen Kometen zurückgehen. Mit einem Maximum von bis zu 50 Sternschnuppen pro Stunde ist der Strom auf der Südhalbkugel besonders aktiv, wo der Radiant vor der Morgendämmerung hoch aufsteigt. Beobachter im Norden können sich dennoch über eine beachtliche Rate von 30 oder mehr Meteoren pro Stunde freuen.",
    "fun_fact": "Eta-Aquariiden-Meteore reisen mit 66 km/s — schnell genug, dass die ionisierte Luft, die sie erzeugen, mehrere Sekunden lang nach dem Meteor leuchten kann. Sie könnten Halleys antiken Staub vor Ihren Augen verglühen sehen, der während eines der vielen Besuche des Kometen vor Tausenden von Jahren abgeworfen wurde."
   },
   "shower/deltaaquariids": {
-   "description": "Die südlichen Delta-Aquariiden erreichen ihren Höhepunkt im späten Juli und sind am besten von tropischen und südlichen Breiten aus zu sehen, wo der Radiant im Wassermann vor der Dämmerung hoch am Himmel steht. Sie erzeugen einen stetigen Strom von Meteoren mittlerer Geschwindigkeit mit bis zu 16 pro Stunde, mit wenigen hellen Feuerkugeln.",
+   "description": "Die Südlichen Delta-Aquariiden erreichen Ende Juli ihr Maximum und sind am besten von tropischen und südlichen Breiten aus zu sehen, wo der Radiant im Wassermann vor der Morgendämmerung hoch aufsteigt. Sie erzeugen einen stetigen Strom mittelschneller Meteore mit bis zu 25 pro Stunde, wobei helle Feuerbälle eher selten sind.",
    "fun_fact": "Der genaue Ursprungskörper der Delta-Aquariiden bleibt unsicher. Der Hauptkandidat ist der Komet 96P/Machholz, ein ungewöhnlicher kurzperiodischer Komet mit einer stark geneigten Umlaufbahn, die sich bemerkenswert nah der Sonne nähert – näher als der Planet Merkur."
   },
+  "shower/draconids": {
+   "description": "Die Draconiden sind ein kurzlebiger Meteorstrom im Oktober, der aus dem Kopf des Drachen hervorgeht, der für Beobachter auf der Nordhalbkugel am Abend hoch am Himmel steht. In den meisten Jahren sind sie schwach mit nur einer Handvoll Sternschnuppen pro Stunde, aber sie sind berühmt für plötzliche Ausbrüche von Hunderten oder gar Tausenden Sternschnuppen pro Stunde. Ihr Mutterkörper ist der Komet 21P/Giacobini-Zinner.",
+   "fun_fact": "Anders als die meisten Sternschnuppenschwärme sind die Draconiden am besten am frühen Abend statt vor der Morgendämmerung zu sehen, da ihr Radiant bei Einbruch der Nacht am höchsten steht. Die mit etwa 20 km/s langsam fliegenden Meteore sorgten 1933 und 1946 für spektakuläre Stürme."
+  },
   "shower/geminids": {
-   "description": "Die Geminiden gelten weithin als der beste Meteorschauer des Jahres – ergiebig (bis zu 120 pro Stunde), zuverlässig und bereits am frühen Abend aktiv, nicht erst nach Mitternacht. Sie strahlen vom Sternbild Zwillinge aus und erzeugen eine große Bandbreite an Meteoritenhelligkeiten, einschließlich lebhafter Feuerkugeln.",
+   "description": "Die Geminiden gelten allgemein als der beste Meteorstrom des Jahres – ergiebig (bis zu 150 pro Stunde), zuverlässig und bereits ab dem frühen Abend statt erst nach Mitternacht aktiv. Sie strahlen vom Sternbild Zwillinge aus und erzeugen eine Vielzahl von Meteoren unterschiedlicher Helligkeit, darunter auch eindrucksvolle Feuerbälle.",
    "fun_fact": "Im Gegensatz zu anderen großen Meteorströmen stammen die Geminiden von einem Asteroiden statt von einem Kometen: 3200 Phaethon, ein \"Felsenkomet\", dessen Umlaufbahn ihn näher an die Sonne bringt als jeden anderen benannten Asteroiden. Die extreme Hitze kann seine felsige Oberfläche aufbrechen und den Staub freisetzen, der den Meteorstrom erzeugt."
   },
   "shower/leonids": {
-   "description": "Die Leoniden strahlen von der Sichel des Löwen aus und produzieren typischerweise etwa 20 Meteore pro Stunde. Sie sind berühmt für spektakuläre Stürme, die etwa alle 33 Jahre auftreten, wenn die Erde durch ein dichtes Staubfilament fliegt, das vom Kometen 55P/Tempel-Tuttle abgeworfen wurde. Diese Stürme können Tausende von Meteoren pro Stunde produzieren.",
+   "description": "Die Leoniden strahlen von der Sichel des Sternbilds Löwe aus und erzeugen typischerweise etwa 15 Meteore pro Stunde. Sie sind berühmt für spektakuläre Stürme, die etwa alle 33 Jahre ausbrechen, wenn die Erde durch einen dichten Staubfaden zieht, den der Komet 55P/Tempel-Tuttle hinterlassen hat. Diese Stürme können Tausende von Meteoren pro Stunde hervorbringen.",
    "fun_fact": "Der Leoniden-Sturm von 1833 produzierte schätzungsweise 100.000 Meteore pro Stunde und versetzte Beobachter in Nordamerika in Angst, die fürchteten, der Himmel stehe in Flammen. Das Ereignis löste die wissenschaftliche Erforschung von Meteorschauern aus. Vergleichbare Stürme traten 1966 und 1999 auf."
   },
   "shower/lyrids": {
    "description": "Die Lyriden sind ein zuverlässiger Frühjahrssternschnuppenschwarm, der in der Nähe des hellen Sterns Wega in der Leier ausstrahlt. Sie erzeugen schnelle, mäßig helle Meteore, die ihren Höhepunkt bei etwa 18 pro Stunde erreichen, und erzeugen gelegentlich Feuerkugeln, die leuchtende Rauchspuren hinterlassen.",
    "fun_fact": "Die Lyriden sind der älteste zuverlässig dokumentierte Meteorstrom der Geschichte. Chinesische Astronomen dokumentierten einen Meteorsturm, der 687 v. Chr. \"wie Regen fiel\". Die Trümmer stammen vom Kometen Thatcher, der 415 Jahre benötigt, um die Sonne zu umkreisen, und das innere Sonnensystem zuletzt 1861 besuchte."
   },
+  "shower/northerntaurids": {
+   "description": "Die Nördlichen Tauriden sind ein langer, schwacher Meteorstrom, der aus dem Stier abstrahlt und im Herbst über viele Wochen hinweg nur etwa 5 Meteore pro Stunde erzeugt. Sie sind der nördliche Zweig des Tauriden-Komplexes, zu dem auch die Südlichen Tauriden gehören, und gehen auf den Kometen 2P/Encke zurück.",
+   "fun_fact": "Die Tauriden sind der größte Meteoroidenstrom im inneren Sonnensystem. Man geht davon aus, dass sie die Überreste eines etwa 40 km großen Kometen sind, der vor rund 10.000 Jahren auseinandergebrochen ist. Der nördliche Zweig ist mit dem Asteroiden 2004 TG10 verbunden, der möglicherweise ein großes Fragment des Kometen Encke ist. Wenn sich der nördliche und südliche Zweig im späten Oktober und frühen November überlappen, kann die Aktivität von Feuerkugeln merklich zunehmen."
+  },
   "shower/orionids": {
-   "description": "Die Orioniden sind der zweite Meteorstrom, der jedes Jahr vom Halleyschen Kometen erzeugt wird und von der Nähe der erhobenen Keule des Orion ausstrahlt. Mit einem Höhepunkt von etwa 25 pro Stunde sind sie für schnelle, oft helle Meteore bekannt, die häufig leuchtende Ionisationsspuren hinterlassen, die mehrere Sekunden andauern.",
+   "description": "Die Orioniden sind der zweite Meteorschwarm des Jahres, der durch den Kometen Halley erzeugt wird, und strahlen nahe der erhobenen Keule des Orion aus. Sie erreichen einen Höhepunkt von etwa 20 Meteoren pro Stunde und sind bekannt für schnelle, oft helle Sternschnuppen, die häufig mehrere Sekunden lang glühende Ionisationsspuren hinterlassen.",
    "fun_fact": "Der Halley'sche Komet ist verantwortlich für zwei jährliche Meteorströme: die Eta-Aquariiden im Mai, wenn die Erde die Trümmerspur des Kometen auf seiner Bahn nach außen kreuzt, und die Orioniden im Oktober, wenn die Erde die Trümmerspur auf seiner Bahn nach innen kreuzt. Zusammen ermöglichen sie uns, zweimal im Jahr antiken Halley-Staub zu beobachten."
   },
   "shower/perseids": {
@@ -1715,6 +1723,10 @@
   "shower/quadrantids": {
    "description": "Die Quadrantiden sind ein ergiebiger Meteorstrom im Januar mit einem sehr scharfen, kurzen Maximum, das nur wenige Stunden andauert. Der Radiant liegt im Sternbild Boötes, in der Nähe der Position des aufgelösten Sternbildes Quadrans Muralis, nach dem der Meteorstrom benannt ist. Unter idealen Bedingungen sind bis zu 120 Meteore pro Stunde sichtbar.",
    "fun_fact": "Im Gegensatz zu den meisten großen Meteorströmen, die von Kometen stammen, ist der Ursprungskörper der Quadrantiden der Asteroid 2003 EH1 – vermutlich der inaktive Kern eines Kometen, der vor Jahrhunderten erlosch. Seine Existenz wurde erst 2003 bestätigt."
+  },
+  "shower/southerntaurids": {
+   "description": "Die Südlichen Tauriden sind ein langer, schwacher Sternstrom, der aus dem Stier ausstrahlt. Sie erzeugen nur etwa 5 Meteore pro Stunde, sind aber im Herbst wochenlang aktiv. Sie bilden den südlichen Zweig des Tauriden-Komplexes, zu dem auch die Nördlichen Tauriden gehören, und gehen auf den Kometen 2P/Encke zurück.",
+   "fun_fact": "Die Südlichen Tauriden bestehen eigentlich aus zwei Meteorströmen in einem: einer jährlichen Komponente, die um den 14. Oktober ihr Maximum erreicht, und einer Feuerkugel-Schwarm-Komponente, die um den 5. November ihr Maximum hat. Der Strom ist reich an Feuerkugeln und oft für eine Zunahme von Feuerkugel-Meldungen von September bis November verantwortlich. Um Halloween 2005 traten so viele helle auf, dass sie als „Halloween-Feuerkugeln“ bekannt wurden, und 2015 registrierten europäische Beobachter mehr als 100."
   },
   "shower/ursids": {
    "description": "Die Ursiden sind ein schwacher Meteorstrom, der von der Ursa Minor ausstrahlt, in der Nähe des Polaris, was sie für Beobachter der nördlichen Hemisphäre zirkumpolar macht – die ganze Nacht über sichtbar, ohne unterzugehen. Sie erreichen ihren Höhepunkt um die Wintersonnenwende mit etwa 10 Meteoren pro Stunde, und der Mutterkomet ist 8P/Tuttle.",

@@ -1,4 +1,4 @@
-Sky Map vam pomaga v resničnem času prepoznavati zvezde, planele, meglenice in ozvezdja.
+Sky Map vam pomaga v realnem času prepoznati zvezde, planele, meglenice in ozvezdja.
 
 Prvotno razvit kot Google Sky Map, je zdaj odprtokoden.
 <h3>Poiščite nas na spletu:</h3>
@@ -9,7 +9,7 @@ Prvotno razvit kot Google Sky Map, je zdaj odprtokoden.
 &nbsp;&nbsp;&nbsp; • <u><a href="http://x.com/skymapdevs">X @skymapdevs</a></u>
 
 <h3>Dovoljenja aplikacije:</h3>
-Sky Map nima <b>nobenih obveznih dovoljenj</b>. Vsako spodnje dovoljenje je izbirno – lahko zavrnete katerokoli od njih in aplikacijo še vedno uporabljate. Ob zagonu se ne zahteva ničesar; vsako se zahteva šele, ko prvič uporabite funkcijo, ki jo potrebuje, in vsako lahko posebej umaknete v nastavitvah svoje naprave.
+Sky Map nima <b>nobenih obveznih dovoljenj</b>. Vsako spodnje dovoljenje je izbirno – kateremukoli se lahko odpoveste in še vedno uporabljate aplikacijo. Ob zagonu ni zahtevano ničesar; vsako je zahtevano šele, ko prvič uporabite funkcijo, ki ga potrebuje, in vsako je mogoče posamezno preklicati v nastavitvah vaše naprave.
 ⭐ <b>Lokacija (izbirno)</b> – uporablja se za izris neba za vašo trenutno lokacijo. Če jo zavrnete, lahko ročno vnesete ime kraja ali koordinate. Vaša lokacija nikoli ne zapusti vaše naprave.
-⭐ <b>Kamera (izbirno)</b> – uporablja jo samo način prek kamere, ki prekriva nebo na sliki kamere v živo. Če jo zavrnete, delujejo vsi ostali načini kot običajno. Slika se nikoli ne posname ali prenaša.
-⭐ <b>Obvestila (izbirno)</b> – uporabljajo se samo za obveščanje o vrhuncih meteornih utrinkov in nocojšnjem nebu, če to zahtevate. Ostanejo izklopljena, dokler jih ne vklopite.
+⭐ <b>Kamera (izbirno)</b> – uporablja jo samo način prek kamere, ki prekriva nebo na sliki kamere v živo. Če jo zavrnete, vsi ostali načini delujejo normalno. Slika ni nikoli posneta ali poslana.
+⭐ <b>Obvestila (izbirno)</b> – uporabljajo se samo za obveščanje o vrhuncih meteorskih dežev in nocojšnjem nebu, če to zahtevate. Ostanejo izklopljena, dokler jih ne vklopite.

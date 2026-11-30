@@ -38,7 +38,7 @@ and not a build that only got a handful of test installs), not its most recent o
 
 | Icon | Name | First released | Mission |
 |---|---|---|---|
-| <img src="../assets/release-icons/2.4.0_bepicolombo_icon.png" width="40" alt="BepiColombo" /> | **BepiColombo** | _unreleased (2.4.0 beta)_ | [BepiColombo](https://en.wikipedia.org/wiki/BepiColombo) — the ESA/JAXA spacecraft that reached Mercury in November 2026, after an eight-year journey, to study the planet closest to the Sun. |
+| <img src="../assets/release-icons/2.4.0_bepicolombo_icon.png" width="40" alt="BepiColombo" /> | **BepiColombo** | 2026-11-30 (2.4.0) | [BepiColombo](https://en.wikipedia.org/wiki/BepiColombo) — the ESA/JAXA spacecraft that reached Mercury in November 2026, after an eight-year journey, to study the planet closest to the Sun. |
 | <img src="../assets/release-icons/2.3.0_cassini_icon.png" width="40" alt="Cassini" /> | **Cassini** | 2026-11-04 (2.3.0) | [Cassini–Huygens](https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens) — the NASA/ESA/ASI spacecraft that orbited Saturn from 2004 to 2017, studying its rings and moons and delivering the Huygens probe to Titan. |
 | <img src="../assets/release-icons/2.2.0_buran_icon.png" width="40" alt="Buran" /> | **Buran** | 2026-10-21 (2.2.0) | [Buran](https://en.wikipedia.org/wiki/Buran_(spacecraft)) — the Soviet Union's reusable orbital spacecraft, which flew its only, uncrewed, orbital mission in 1988. |
 | <img src="../assets/release-icons/2.1.0_artemis_icon.png" width="40" alt="Artemis" /> | **Artemis** | 2026-09-30 (2.1.2) | [Artemis program](https://en.wikipedia.org/wiki/Artemis_program) — NASA's program to return humans to the Moon and establish a sustained lunar presence. |

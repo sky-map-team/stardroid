@@ -49,7 +49,7 @@
     <string name="layer_param_pass_alerts" translation_description="Label for the setting that turns on a notification shortly before a satellite passes overhead.">Opozorila za prelete</string>
     <string name="layer_param_pass_alerts_description" translation_description="Explains what the pass-alert setting does: a single notification before the best visible pass of the night.">Obvesti me pred najboljšim vidnim preletom vsako noč</string>
     <string name="layer_param_eclipse_alerts" translation_description="Label for the setting that turns on a notification before a lunar eclipse begins.">Opozorila za mrke</string>
-    <string name="layer_param_eclipse_alerts_description" translation_description="Explains what the eclipse-alert setting does: a single notification before a lunar eclipse starts.">Obvesti me pred začetkom luninega mrka</string>
+    <string name="layer_param_eclipse_alerts_description" translation_description="Explains what the eclipse-alert setting does: notifications before a lunar or solar eclipse that the user can see from their location.">Obvesti me pred luninim ali sončnim mrkom</string>
     <string name="layer_param_altaz_grid_density" translation_description="Label for the alt/az grid's line-count setting.">Število črt</string>
     <string name="layer_param_altaz_grid_density_coarse" translation_description="Option label for the alt/az grid's sparsest setting: 8 azimuth lines, 45 degrees apart.">Gobo</string>
     <string name="layer_param_altaz_grid_density_coarse_desc" translation_description="Explains the coarse alt/az grid density: 8 azimuth lines, matching the 8 compass points.">8 smeri, ustreza vetrnici</string>
@@ -106,8 +106,7 @@
     Prikaže živo sliko kamere za zemljevidom neba, tako da se narisano nebo prekriva s pravim. Potrebuje senzorje gibanja.
     </string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Velikost diska: kako veliki so narisani Sonce, Luna in planeti.
-Opozorila o mrkih: obvestilo pred Luninim mrkom.
+    Velikost diska: kako veliko so narisani Sonce, Luna in planeti.\nOpozorila o mrkih: obvestilo pred Luninim ali Sončnim mrkom.
     </string>
     <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">Opozorila o preletih: obvestilo pred najboljšim vidnim preletom vsako noč.</string>
     <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">Opozorila o vrhu: obvestilo na večer, ko mejni meteorni roj doseže letni vrh.</string>
@@ -160,13 +159,32 @@ Svetlost črt: običajna, svetla ali najsvetlejša, za mrak, dan ali svetlobno o
     <string name="tutorial_button">Vodnik</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">Kaj je novega</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">Pripomočki</string>
-    <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">Podpora</string>
+    <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
+    Sky Map ponuja pripomočke za začetni in zaklenjeni zaslon. Ker iOS ne dovoljuje, da bi aplikacije samodejno dodajale pripomočke, jih morate dodati sami.
+    </string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Lunina faza</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">Lunina faza, osvetljenost ter časa vzhoda in zahoda, posodobljeno dnevno.</string>
+    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Današnje nebo</string>
+    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
+    Najboljši pogledi nocoj: dobro vidni planeti, meteorski utrinki in lunini dogodki, posodobljeno dnevno.
+    </string>
+    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">Odštevalnik</string>
+    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">Dnevi do naslednjega vrha meteorskega roja ali luninega dogodka.</string>
+    <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">Pridržite prazen prostor na domačem zaslonu, dokler ikone ne začnejo tresti.</string>
+    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">Tapnite gumb + zgoraj levo.</string>
+    <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Poiščite Sky Map, izberite gradnik in tapnite Dodaj gradnik.</string>
+    <string name="widgets_explainer_lock_screen" translation_description="Note on how to add a widget to the iPhone Lock Screen. Use the iOS wording for Customize">
+    Za zaklenjeni zaslon ga pridržite, tapnite Prilagodi in nato tapnite območje pod uro.
+    </string>
+    <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">Podprite Sky Map</string>
     <string name="support_screen_title" translation_description="Title of the screen listing ways to support Sky Map">Podprite Sky Map</string>
     <string name="support_intro" translation_description="Opening paragraph of the Support screen. Sky Map is a free, open-source app.">
     Sky Map je brezplačna odprtokodna aplikacija in to bo tudi ostala. Če vam je všeč, jo lahko podprete na naslednje načine.
     </string>
-    <string name="support_star_title" translation_description="Support screen row: star the project's page on GitHub">Označite Sky Map z zvezdico na GitHubu</string>
-    <string name="support_star_desc" translation_description="Support screen row description: starring helps other people find the app">Pomaga drugim pri odkrivanju aplikacije.</string>
+    <string name="support_star_title" translation_description="Support screen row: Sky Map's source code is public on GitHub">Sky Map je odprtokodna aplikacija</string>
+    <string name="support_star_desc" translation_description="Support screen row description: opens the GitHub page, where the user can star the project">Označite projekt s ⭐ na GitHubu.</string>
+    <string name="support_header_help" translation_description="Support screen section heading above the row for someone who has a problem and wants help">Potrebujete pomoč?</string>
+    <string name="support_header_give" translation_description="Support screen section heading above the rows for ways to support the app: rate it, tip, share, star it">Podprite Sky Map</string>
     <string name="support_issues_title" translation_description="Support screen row: report a problem or suggest an idea on GitHub">Prijavite težavo ali predlagajte idejo</string>
     <string name="support_issues_desc" translation_description="Support screen row description: opens the issue tracker on GitHub">Odprite zahtevek na GitHubu.</string>
     <string name="support_rate_title" translation_description="Support screen row: leave a rating or review on the app store">Ocenite Sky Map</string>
@@ -280,6 +298,10 @@ Svetlost črt: običajna, svetla ali najsvetlejša, za mrak, dan ali svetlobno o
     <string name="object_info_no_eclipse" translation_description="Shown on the Moon\'s info card when no lunar eclipse is coming up in the searched time range.">Kmalu ni pričakovanega luninega mrka</string>
     <string name="object_info_eclipse_greatest" translation_description="The next lunar eclipse\'s type and the date and time of maximum eclipse (when it peaks). %1$s is a localized eclipse type like \'Total lunar eclipse\', %2$s a date, %3$s a time.">%1$s — vrh %2$s ob %3$s</string>
     <string name="object_info_eclipse_totality" translation_description="The start and end time of totality during a total lunar eclipse. %1$s and %2$s are times.">Popolnost %1$s – %2$s</string>
+    <string name="object_info_solar_eclipse_greatest" translation_description="The next solar eclipse seen from the user\'s location: its type, date and the time it is deepest. %1$s is a localized eclipse type like \'Partial solar eclipse\', %2$s a date, %3$s a time.">%1$s — najgloblji %2$s ob %3$s</string>
+    <string name="object_info_solar_eclipse_covered" translation_description="How much of the Sun\'s area the Moon covers at the deepest point of a solar eclipse. %1$d is a percentage.">Zasidranih %1$d%% Sonca</string>
+    <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">Ognjeni obroč %1$s – %2$s</string>
+    <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">V Sonce nikoli ne glejte brez očal za mrk.</string>
     <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">Slika: %1$s</string>
     <string name="object_info_fun_fact" translation_description="An interesting trivia line on the object info card; %1$s is the fact text">Zanimivost: %1$s</string>
     <string name="object_info_distance">Razdalja:</string>
@@ -299,6 +321,12 @@ Svetlost črt: običajna, svetla ali najsvetlejša, za mrak, dan ali svetlobno o
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">Popolni lunin mrk</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">Delni lunin mrk</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">Penumbralni lunin mrk</string>
+    <string name="tonight_solar_eclipse_total" translation_description="Tonight-widget row and notification: a total solar eclipse, seen from the user\'s location, is coming up or under way">Popolni sončni mrk</string>
+    <string name="tonight_solar_eclipse_annular" translation_description="Tonight-widget row and notification: an annular (ring of fire) solar eclipse, seen from the user\'s location, is coming up or under way">Kolobarasti sončni mrk</string>
+    <string name="tonight_solar_eclipse_partial" translation_description="Tonight-widget row and notification: a partial solar eclipse, seen from the user\'s location, is coming up or under way">Delni sončni mrk</string>
+    <string name="tonight_solar_eclipse_edge_total" translation_description="Tonight-widget row and notification: a solar eclipse where the user is so close to the edge of the path of totality that the app can\'t say whether they will see it total">Sončni mrk, rob popolnosti</string>
+    <string name="tonight_solar_eclipse_edge_annular" translation_description="Tonight-widget row and notification: a solar eclipse where the user is so close to the edge of the path of the annular (ring) phase that the app can\'t say whether they will see it">Sončni mrk, rob kolobarja</string>
+    <string name="tonight_trailing_eclipse_covered" translation_description="Small note after a solar eclipse row: how much of the Sun is covered at the deepest point and when. %1$d is a percentage, %2$s a time.">%1$d%% ob %2$s</string>
     <string name="location_management_title">Vaša lokacija</string>
     <string name="location_source_auto">Samodejno</string>
     <string name="location_source_manual">Ročno</string>
@@ -477,13 +505,16 @@ Svetlost črt: običajna, svetla ali najsvetlejša, za mrak, dan ali svetlobno o
     </string>
     <string name="settings_shower_alerts" translation_description="Preference title: notify on the evening a meteor shower reaches its annual peak">Vrhunci meteorskih rojev</string>
     <string name="settings_shower_alerts_summary" translation_description="Explanation of the meteor-shower notification preference">Približno ducat na leto, na večer vrhunca</string>
-    <string name="settings_eclipse_alerts" translation_description="Preference title: notify shortly before a lunar eclipse begins">Lunini mrki</string>
-    <string name="settings_eclipse_alerts_summary" translation_description="Explanation of the lunar-eclipse notification preference">Eno opozorilo pred začetkom luninega mrka</string>
+    <string name="settings_eclipse_alerts" translation_description="Preference title: notify before a lunar or solar eclipse visible from the user\'s location">Mrki</string>
+    <string name="settings_eclipse_alerts_summary" translation_description="Explanation of the eclipse notification preference, which covers lunar and solar eclipses">Opozorila pred luninim ali sončnim mrkom, ki ga lahko opazujete</string>
     <string name="settings_pass_alerts" translation_description="Preference title: notify shortly before a satellite passes overhead">Preleti satelitov</string>
     <string name="settings_pass_alerts_summary" translation_description="Explanation of the satellite-pass notification preference">Eno opozorilo pred najboljšim vidnim preletom v noči</string>
     <string name="settings_announcements" translation_description="Preference title: occasional messages from the Sky Map team about rare sky events, shown as a notification, in the widget and when the app opens">Sporočila ekipe Sky Map</string>
     <string name="settings_announcements_summary" translation_description="Explanation of the announcements preference">
     Redka obvestila, kot sta močan polarni sij ali svetal planet. Prikazano kot obvestilo, v pripomočku Danes ponoči ali ob odprtju aplikacije.
+    </string>
+    <string name="settings_announcements_summary_ios" translation_description="Explanation of the announcements preference on iPhone, where messages are shown when the app is opened and in the Tonight sheet, not as notifications or in widgets. Tonight is that sheet's name.">
+    Redka obvestila, kot sta močen sij anurora ali svetel planet. Prikazano, ko odprete aplikacijo, in v zihavku Nocoj.
     </string>
     <string name="settings_tonight_digest" translation_description="Preference title: a single evening notification summarizing what\'s visible tonight">Povzetek današnjega neba</string>
     <string name="settings_tonight_digest_summary" translation_description="Explanation of the tonight-digest notification preference">En povzetek po sončnem zahodu, preskočen ob mirnih nočeh</string>
@@ -669,6 +700,17 @@ Svetlost črt: običajna, svetla ali najsvetlejša, za mrak, dan ali svetlobno o
     <string name="notif_pass_text" translation_description="Body of the satellite pass notification, telling the user when to go outside. %1$s is a time.">Vidno od približno %1$s — pojdite ven in pustite, da se vaše oči prilagodijo</string>
     <string name="notif_eclipse_title" translation_description="Title of the notification sent before a lunar eclipse starts. %1$s is a localized eclipse type like \'Total lunar eclipse\'.">%1$s se kmalu začne</string>
     <string name="notif_eclipse_text" translation_description="Body of the lunar eclipse notification, telling the user when it begins. %1$s is a time.">Začne se okoli %1$s — vredno je iti ven</string>
+    <string name="notif_solar_eclipse_tomorrow_title" translation_description="Title of the notification sent the evening before a solar eclipse. %1$s is a localized eclipse type like \'Partial solar eclipse\'.">%1$s jutri</string>
+    <string name="notif_solar_eclipse_soon_title" translation_description="Title of the notification sent shortly before a solar eclipse starts. %1$s is a localized eclipse type like \'Partial solar eclipse\'.">%1$s se bo kmalu začel</string>
+    <string name="notif_solar_eclipse_partial_text" translation_description="Body of a partial solar eclipse notification. %1$s is the start time, %2$d the percentage of the Sun covered at the deepest point, %3$s that time. The safety warning must be kept.">
+    Začne se ob %1$s, %2$d%% Sonca zakritega ob %3$s. V Sonce nikoli ne glejte brez očal za mrk.
+    </string>
+    <string name="notif_solar_eclipse_total_text" translation_description="Body of a total solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of totality. The safety warning must be kept.">
+    Začne se ob %1$s, popolnost %2$s–%3$s. Očala za mrk nosite, dokler Sonce ni popolnoma zakrito.
+    </string>
+    <string name="notif_solar_eclipse_annular_text" translation_description="Body of an annular (ring of fire) solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of the ring phase. The safety warning must be kept.">
+    Začetek %1$s, kolobar s sončnim obročem %2$s–%3$s. Sonca nikoli ne glejte brez zaščitnih očal za mrk, niti takrat ne.
+    </string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">Mednarodna vesoljska postaja</string>
     <!-- tm:omitted name="satellite_name_tiangong" reason="identical_to_source" -->
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">Najv. %1$d°, sij %2$.1f</string>
