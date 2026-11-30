@@ -2,14 +2,14 @@ Sky Map ti aiuta a identificare stelle, pianeti, nebulose e costellazioni in tem
 
 Originariamente sviluppato come Google Sky Map, è ora open source.
 <h3>Trovaci online:</h3>
-⭐ <b>Sito ufficiale:</b> <u><a href="https://getskymap.app">getskymap.app</a></u>
+⭐ <b>Sito Ufficiale:</b> <u><a href="https://getskymap.app">getskymap.app</a></u>
 ⭐ <b>Open Source:</b> <u><a href="https://github.com/sky-map-team/stardroid">Contribuisci su GitHub</a></u>
-⭐ <b>Unisciti alla community:</b>
+⭐ <b>Unisciti alla Community:</b>
 &nbsp;&nbsp;&nbsp; • <u><a href="https://www.facebook.com/groups/stardroidapp/">Facebook @stardroidapp</a></u>
 &nbsp;&nbsp;&nbsp; • <u><a href="http://x.com/skymapdevs">X @skymapdevs</a></u>
 
-<h3>Autorizzazioni dell'app:</h3>
-Sky Map <b>non richiede autorizzazioni obbligatorie</b>. Ciascuna delle autorizzazioni seguenti è facoltativa: puoi rifiutarne qualsiasi e continuare a usare l'app. Non viene richiesto nulla all'avvio; ciascuna autorizzazione viene richiesta solo quando utilizzi per la prima volta la funzione che la richiede e può essere revocata separatamente nelle impostazioni del tuo dispositivo.
-⭐ <b>Posizione (facoltativa)</b> — utilizzata per disegnare il cielo in base a dove ti trovi. Rifiutala e potrai invece inserire manualmente un nome di luogo o delle coordinate. La tua posizione non lascia mai il tuo dispositivo.
-⭐ <b>Fotocamera (facoltativa)</b> — utilizzata solo dalla modalità tramite fotocamera, che sovrappone il cielo alla vista della fotocamera in tempo reale. Rifiutala e tutte le altre modalità funzioneranno normalmente. L'immagine non viene mai registrata né trasmessa.
-⭐ <b>Notifiche (facoltative)</b> — utilizzate solo per informarti sui picchi di sciami meteorici e sul cielo di stasera, se lo richiedi. Rimangono disattivate finché non le attivi.
+<h3>Permessi dell'app:</h3>
+Sky Map non ha <b>permessi obbligatori</b>. Ogni permesso elencato di seguito è facoltativo — puoi rifiutarne qualsiasi e continuare a usare l'app. Nulla viene richiesto all'avvio; ogni permesso viene richiesto solo quando usi per la prima volta la funzione che lo richiede, e ciascuno può essere revocato separatamente nelle impostazioni del tuo dispositivo.
+⭐ <b>Posizione (facoltativo)</b> — utilizzato per disegnare il cielo in base alla tua posizione. Rifiutalo e potrai inserire un nome di luogo o delle coordinate manualmente. La tua posizione non lascia mai il tuo dispositivo.
+⭐ <b>Fotocamera (facoltativo)</b> — utilizzato solo dalla modalità "attraverso la fotocamera", che sovrappone il cielo alla visualizzazione live della fotocamera. Rifiutalo e tutte le altre modalità funzioneranno normalmente. L'immagine non viene mai registrata o trasmessa.
+⭐ <b>Notifiche (facoltativo)</b> — utilizzato solo per informarti sui picchi degli sciami meteorici e sul cielo di stasera, se lo richiedi. Rimangono disattivate finché non le attivi.
