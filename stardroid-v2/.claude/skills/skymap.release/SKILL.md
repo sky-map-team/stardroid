@@ -207,7 +207,9 @@ Practical notes from running it:
   platforms — there is no separate "iOS translate" step and nothing to carry across branches.
   `ca`, `hu`, and `ru` are intentionally excluded from `primary_languages` and will show low
   coverage — that's expected, not a gap to fix.
-- **`tm` works on `TM_PROJECT_ROOT` if it is set, not on the directory you are in.** A shell
+- **`tm` works on `TM_PROJECT_ROOT` if it is set, not on the directory you are in, so it must
+  not be exported globally** (`tm` serves other projects too; unset, it uses the current
+  directory and fails loudly outside a project). A shell
   that exports it (e.g. from `~/.zshrc`, which is also where the provider key lives) makes
   `tm translate`, `tm languages` and `tm validate` all act on that checkout, so run from a
   release worktree they silently translate the **main checkout's** old English and write into
