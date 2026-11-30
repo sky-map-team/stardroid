@@ -36,11 +36,17 @@ class MoonWidgetTest {
 
     @Test
     fun `every wide size is a full height at the wide width`() {
-        assertThat(MoonWidget.WIDE_SIZES.map { it.height })
-            .containsExactlyElementsIn(MoonWidget.FULL_SIZES.map { it.height })
+        assertThat(MoonWidget.FULL_SIZES.map { it.height })
+            .containsAtLeastElementsIn(MoonWidget.WIDE_SIZES.map { it.height })
         MoonWidget.WIDE_SIZES.forEach {
             assertThat(moonWidgetLayoutFor(it)).isEqualTo(MoonWidgetLayout.WIDE)
         }
+    }
+
+    @Test
+    fun `responsive sizes stay within Android's 16-view limit`() {
+        val count = 1 + MoonWidget.FULL_SIZES.size + MoonWidget.WIDE_SIZES.size
+        assertThat(count).isAtMost(16)
     }
 
     @Test

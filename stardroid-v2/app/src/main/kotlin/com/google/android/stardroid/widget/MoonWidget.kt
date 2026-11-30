@@ -10,6 +10,7 @@
 package com.google.android.stardroid.widget
 
 import android.content.Context
+import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
@@ -84,8 +85,11 @@ class MoonWidget : GlanceAppWidget() {
         val location = entryPoint.settings().savedLocation.first()
         val model = moonWidgetModel(now, location)
         val sun = sunWidgetModel(now, location)
+        // Rendered once, outside composition: Responsive composes once per size, and a fresh
+        // bitmap per size overflows the RemoteViews bitmap budget ("Can't show content").
+        val discs = MoonDiscs(moonDisc(model, DISC_SIZE_PX), moonDisc(model, COMPACT_DISC_SIZE_PX))
         provideContent {
-            MoonWidgetContent(model, sun, now, context)
+            MoonWidgetContent(model, sun, discs, now, context)
         }
     }
 
@@ -102,9 +106,10 @@ class MoonWidget : GlanceAppWidget() {
         internal val FULL_SIZE = DpSize(110.dp, 110.dp)
         internal val FULL_SIZES = (110..190 step 10).map { DpSize(FULL_SIZE.width, it.dp) }
 
-        // About four cells: room for two ~110dp columns side by side.
+        // About four cells: room for two ~110dp columns side by side. Android 12+ rejects more
+        // than 16 responsive sizes ("Too many RemoteViews"), so the wide heights step by 20dp.
         internal val WIDE_WIDTH = 250.dp
-        internal val WIDE_SIZES = FULL_SIZES.map { DpSize(WIDE_WIDTH, it.height) }
+        internal val WIDE_SIZES = (110..190 step 20).map { DpSize(WIDE_WIDTH, it.dp) }
     }
 }
 
@@ -119,6 +124,7 @@ class MoonWidget : GlanceAppWidget() {
 private fun MoonWidgetContent(
     model: MoonWidgetModel,
     sun: SunWidgetModel,
+    discs: MoonDiscs,
     now: Instant,
     context: Context,
 ) {
@@ -130,7 +136,7 @@ private fun MoonWidgetContent(
             if (it == MoonWidgetLayout.WIDE && sun.sunUp == null) MoonWidgetLayout.FULL else it
         }
     when (layout) {
-        MoonWidgetLayout.COMPACT -> CompactMoonWidget(model, context)
+        MoonWidgetLayout.COMPACT -> CompactMoonWidget(model, discs.compact, context)
         MoonWidgetLayout.FULL ->
             Column(
                 modifier = moonWidgetModifier().padding(FULL_PADDING_DP.dp),
@@ -139,6 +145,7 @@ private fun MoonWidgetContent(
             ) {
                 MoonColumn(
                     model,
+                    discs.full,
                     now,
                     context,
                     fullLayoutPlan(heightDp, fontScale, model.crossingsInOrder.size),
@@ -162,7 +169,14 @@ private fun MoonWidgetContent(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    MoonColumn(model, now, context, plan, detail = nextPhaseLine(model, context))
+                    MoonColumn(
+                        model,
+                        discs.full,
+                        now,
+                        context,
+                        plan,
+                        detail = nextPhaseLine(model, context),
+                    )
                 }
                 Spacer(GlanceModifier.width(FULL_PADDING_DP.dp))
                 Column(
@@ -180,6 +194,7 @@ private fun MoonWidgetContent(
 @Composable
 private fun CompactMoonWidget(
     model: MoonWidgetModel,
+    disc: Bitmap,
     context: Context,
 ) {
     Column(
@@ -188,7 +203,7 @@ private fun CompactMoonWidget(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
-            provider = ImageProvider(moonDisc(model, COMPACT_DISC_SIZE_PX)),
+            provider = ImageProvider(disc),
             contentDescription = context.getString(phaseNameRes(model.phase)),
             modifier = GlanceModifier.size(COMPACT_DISC_DP),
         )
@@ -223,6 +238,8 @@ private fun moonWidgetModifier(): GlanceModifier =
             ),
         )
 
+private class MoonDiscs(val full: Bitmap, val compact: Bitmap)
+
 private fun moonDisc(
     model: MoonWidgetModel,
     sizePx: Int,
@@ -237,13 +254,14 @@ private fun moonDisc(
 @Composable
 private fun MoonColumn(
     model: MoonWidgetModel,
+    disc: Bitmap,
     now: Instant,
     context: Context,
     plan: FullLayoutPlan,
     detail: String,
 ) {
     Image(
-        provider = ImageProvider(moonDisc(model, DISC_SIZE_PX)),
+        provider = ImageProvider(disc),
         contentDescription = context.getString(phaseNameRes(model.phase)),
         modifier = GlanceModifier.size(plan.discDp.dp),
     )
