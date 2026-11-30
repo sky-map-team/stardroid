@@ -170,6 +170,39 @@ Practical notes from running it:
   string to the shared file that the app file already has, and the resource merger fails with
   "Duplicate resources". Delete the old copy from `app/`. (Seen in 2.4.0 beta 2: fa
   `diagnostics_*` keys and an en-GB `layer_help_grid` written as `sky\\'s`.)
+- **Check placeholder parity for every string in every locale, straight after `tm translate`.**
+  `tm`'s structural checks don't compare format placeholders, and a batch can come back
+  misaligned or with a `%%` dropped. Seen in 2.4.0: Danish wrote `%1$d % af` where English has
+  `%%` (lint: `StringFormatInvalid`), and Slovak's `sun_widget_day_longer` held another
+  string's text with two placeholders while the code passes one, with `day_shorter` carrying a
+  `+` instead of `−`. This catches placeholder drift without a build; `./gradlew check` (lint)
+  catches the rest. Run it from the release worktree and expect no output but `mismatches 0`:
+  ```bash
+  python3 - <<'EOF'
+  import re, glob, collections
+  def load(f):
+      s = open(f, encoding='utf8').read()
+      return {m.group(1): m.group(2)
+              for m in re.finditer(r'<string name="([^"]+)"[^>]*>(.*?)</string>', s, re.S)}
+  def ph(t):
+      return collections.Counter(re.findall(r'%(?:\d\$)?[0-9.]*[sdfx%]', t))
+  bad = 0
+  for base in ['app/src/main/res', 'shared/ui/src/commonMain/res']:
+      en = load(base + '/values/strings.xml')
+      for f in sorted(glob.glob(base + '/values-*/strings.xml')):
+          for k, v in load(f).items():
+              if k in en and ph(en[k]) != ph(v):
+                  bad += 1
+                  print(f.split('/')[-2], k, dict(ph(en[k])), '->', dict(ph(v)))
+  print('mismatches', bad)
+  EOF
+  ```
+  Fix by hand (restore the placeholder or `%%`; for a misaligned batch, retranslate just those
+  keys with `tm -p "$PWD" translate <locale> -k <key> --force`). Also **do not accept a whole-file
+  retranslation of the Play `full_description.txt` files** when the English change was only link
+  text: `tm` flags every locale stale, then rewrites each file, and some locales come back in
+  English. Check `git diff --stat` on them, and if the English change was small, patch the
+  locales by hand (as was done for the 2.4.0 link text) and restore the old files.
 - **Check every locale's fastlane changelog length, not just English's.** `tm`'s structural
   checks (HTML tag balance, quote escaping) don't enforce a character limit, and a translation
   can run longer than the English source. Play's `upload_to_play_store` API enforces its own
