@@ -92,6 +92,7 @@
     <string name="sun_widget_down_all_day" translation_description="Widget line shown near the poles in winter, when the Sun does not rise at all today">Down all day</string>
     <string name="sun_widget_rise_time" translation_description="Widget fragment showing the next sunrise time, which may be tomorrow\'s; %1$s is a clock time like 07:42">rises %1$s</string>
     <string name="sun_widget_set_time" translation_description="Widget fragment showing the next sunset time, which may be tomorrow\'s; %1$s is a clock time like 16:03">sets %1$s</string>
+    <string name="sun_widget_no_location" translation_description="Line in the sun column of the wide moon and sun widget when the app has no location yet, so it cannot say when the Sun rises or sets. Keep it very short, the column is narrow">Set location</string>
     <string name="sun_widget_icon_description" translation_description="Accessibility label for the sun icon on the widened moon-phase widget">Sun</string>
     <string name="moon_widget_promo_title" translation_description="Title of the row on the Moon\'s info card offering to add the moon-phase widget to the home screen">Keep the Moon on your home screen</string>
     <string name="moon_widget_promo_subtitle" translation_description="Subtitle of the row offering the moon and sun widget, summarizing what the widget shows">Phase, illumination and rise times, plus sunrise and sunset when it\'s wide</string>

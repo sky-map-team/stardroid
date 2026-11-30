@@ -130,12 +130,9 @@ private fun MoonWidgetContent(
 ) {
     val heightDp = LocalSize.current.height.value
     val fontScale = context.resources.configuration.fontScale
-    // Without a location there is nothing for the sun column to say, so stay one column.
-    val layout =
-        moonWidgetLayoutFor(LocalSize.current).let {
-            if (it == MoonWidgetLayout.WIDE && sun.sunUp == null) MoonWidgetLayout.FULL else it
-        }
-    when (layout) {
+    // Without a location the sun column stays, asking for one: a widget added from the Sun's
+    // card would otherwise show no Sun and no reason why.
+    when (moonWidgetLayoutFor(LocalSize.current)) {
         MoonWidgetLayout.COMPACT -> CompactMoonWidget(model, discs.compact, context)
         MoonWidgetLayout.FULL ->
             Column(
@@ -394,6 +391,8 @@ private fun dayLengthLine(
 ): String {
     val length = sun.dayLength
     return when {
+        // No location at all: every field is null, which must not read as a polar night.
+        sun.sunUp == null -> context.getString(R.string.sun_widget_no_location)
         length != null -> {
             val (hours, minutes) = hoursAndMinutes(length)
             context.getString(R.string.sun_widget_day_length, hours, minutes)
