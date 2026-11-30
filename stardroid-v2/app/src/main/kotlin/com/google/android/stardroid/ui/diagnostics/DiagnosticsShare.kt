@@ -16,8 +16,7 @@ import android.net.Uri
 import com.google.android.stardroid.R
 
 /**
- * Hands a formatted diagnostics report to the user's mail client, addressed to the developers,
- * or to any app that accepts plain text.
+ * Hands a formatted diagnostics report to the user's mail client, addressed to the developers.
  *
  * `ACTION_SENDTO` with a `mailto:` URI is the right intent here rather than the general share
  * sheet: it is meant for mail apps, and it pre-fills the recipient, so the user does not
@@ -28,15 +27,16 @@ import com.google.android.stardroid.R
  * handler silently drops `EXTRA_SUBJECT`/`EXTRA_TEXT` — verified on a Pixel 5 — and opens an
  * empty draft, which is worse than useless because it looks like it worked. `mailto:`'s own
  * `?subject=&body=` query is what every client honours. The extras are set only on the
- * `ACTION_SEND` alternate, where they are the only mechanism there is.
+ * `ACTION_SEND` fallback, where they are the only mechanism there is.
  *
  * The report lands in the composer as an **editable body**. That is the consent model: the user
  * sees exactly what would be sent — including their coordinates — and can trim it or abandon it.
  * The app never transmits anything itself.
  *
- * Always a chooser: non-mail apps can claim `mailto:` (issue 1209), and a lone match would open
- * with no way out. The plain-text `ACTION_SEND` rides along as an alternate intent, so there is
- * still somewhere to go with no mail client.
+ * Non-mail apps can claim `mailto:` too (issue 1209: Mercado Pago on a phone with no mail
+ * client), and a lone match opens with no way out. So we use `mailto:` only when one of its
+ * handlers is a real mail app, as `CATEGORY_APP_EMAIL` marks; otherwise the plain-text share
+ * sheet. Both lookups need the manifest's `<queries>` entries (package visibility).
  */
 object DiagnosticsShare {
     fun send(
@@ -52,16 +52,24 @@ object DiagnosticsShare {
                 putExtra(Intent.EXTRA_SUBJECT, subject)
                 putExtra(Intent.EXTRA_TEXT, body)
             }
-        val chooser =
-            Intent.createChooser(mail, subject).apply {
-                putExtra(Intent.EXTRA_ALTERNATE_INTENTS, arrayOf(share))
-            }
+        val intent = if (hasMailApp(context, mail)) mail else Intent.createChooser(share, subject)
         try {
-            context.startActivity(chooser)
+            context.startActivity(intent)
         } catch (_: ActivityNotFoundException) {
-            // The system chooser should always exist; failing silently beats crashing the
-            // diagnostics screen on a build that strips it.
+            // Nothing on the device can take text at all; failing silently beats crashing the
+            // diagnostics screen.
         }
+    }
+
+    private fun hasMailApp(
+        context: Context,
+        mail: Intent,
+    ): Boolean {
+        val pm = context.packageManager
+        val emailAppQuery = Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_APP_EMAIL)
+        val emailApps =
+            pm.queryIntentActivities(emailAppQuery, 0).map { it.activityInfo.packageName }
+        return pm.queryIntentActivities(mail, 0).any { it.activityInfo.packageName in emailApps }
     }
 
     /**
