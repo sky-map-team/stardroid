@@ -2,7 +2,7 @@
 <!-- The widget picker's preview (API 31+): the wide layout, both columns, with representative
      values — so the picker shows the Sun too. The initial layout (moon_widget_initial.xml) stays
      moon-only, since it must also fit a 1x1 cell until the first Glance composition.
-     Not translated beyond the labels: the real content replaces it on placement.
+     The sample values are string resources, so they follow the app's locale.
 
      IFTTT: if you change the wide layout in MoonWidget.kt, change this layout too. The launcher
      inflates this in its own process, so Glance cannot supply it. -->

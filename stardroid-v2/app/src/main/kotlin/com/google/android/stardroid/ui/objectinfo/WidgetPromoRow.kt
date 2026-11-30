@@ -28,16 +28,16 @@ import com.google.android.stardroid.ui.common.AddWidgetButton
 import com.google.android.stardroid.widget.MoonWidgetReceiver
 
 /**
- * The Moon and Sun cards' permanent add-a-widget row (D75 discovery); both offer the same
- * widget, so only the pitch and the analytics source differ by [sunCard]. "Add" launches the system
- * one-tap pin dialog and never consumes the offer, so a cancelled pin keeps the row.
+ * The Moon and Sun cards' permanent add-a-widget row (D75 discovery), shared because both offer
+ * the same widget; [sunCard] only changes the pitch and the analytics source. "Add" launches the
+ * system one-tap pin dialog and never consumes the offer, so a cancelled pin keeps the row.
  *
  * Nothing dismisses it. Instead it recedes on its own: the full title-and-subtitle pitch
  * while no moon widget exists ([placed] false), then a single quiet "Add widget" line once
  * one does — still there for a second widget, no longer selling the first.
  */
 @Composable
-fun MoonWidgetPromoRow(
+fun WidgetPromoRow(
     placed: Boolean,
     sunCard: Boolean = false,
 ) {

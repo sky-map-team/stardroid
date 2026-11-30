@@ -45,8 +45,7 @@ class MoonWidgetTest {
 
     @Test
     fun `responsive sizes stay within Android's 16-view limit`() {
-        val count = 1 + MoonWidget.FULL_SIZES.size + MoonWidget.WIDE_SIZES.size
-        assertThat(count).isAtMost(16)
+        assertThat(MoonWidget.RESPONSIVE_SIZES.size).isAtMost(MoonWidget.MAX_RESPONSIVE_SIZES)
     }
 
     @Test

@@ -74,7 +74,7 @@ import com.google.android.stardroid.surfaces.MOON_OBJECT_ID as SHARED_MOON_OBJEC
  * [androidx.glance.appwidget.updateAll] from [MoonWidgetRefreshWorker].
  */
 class MoonWidget : GlanceAppWidget() {
-    override val sizeMode = SizeMode.Responsive(setOf(COMPACT_SIZE) + FULL_SIZES + WIDE_SIZES)
+    override val sizeMode = SizeMode.Responsive(RESPONSIVE_SIZES)
 
     override suspend fun provideGlance(
         context: Context,
@@ -85,8 +85,7 @@ class MoonWidget : GlanceAppWidget() {
         val location = entryPoint.settings().savedLocation.first()
         val model = moonWidgetModel(now, location)
         val sun = sunWidgetModel(now, location)
-        // Rendered once, outside composition: Responsive composes once per size, and drawing
-        // the discs there would make a fresh bitmap per size instead of sharing these two.
+        // Drawn once and shared across the size variants.
         val discs = MoonDiscs(moonDisc(model, DISC_SIZE_PX), moonDisc(model, COMPACT_DISC_SIZE_PX))
         provideContent {
             MoonWidgetContent(model, sun, discs, now, context)
@@ -101,15 +100,19 @@ class MoonWidget : GlanceAppWidget() {
         // Responsive picks the largest listed size that fits the placed widget, and LocalSize
         // reports that listed size, not the real one. The extra heights are how the full
         // layout learns how much room it has (see [fullLayoutPlan]). The tall end only matters at
-        // larger font scales, so don't trim it. Responsive sizes in total are capped at 16.
+        // larger font scales, so don't trim it.
         internal val COMPACT_SIZE = DpSize(40.dp, 40.dp)
         internal val FULL_SIZE = DpSize(110.dp, 110.dp)
         internal val FULL_SIZES = (110..190 step 10).map { DpSize(FULL_SIZE.width, it.dp) }
 
-        // About four cells: room for two ~110dp columns side by side. Android 12+ rejects more
-        // than 16 responsive sizes ("Too many RemoteViews"), so the wide heights step by 20dp.
+        // About four cells: room for two ~110dp columns side by side.
         internal val WIDE_WIDTH = 250.dp
         internal val WIDE_SIZES = (110..190 step 20).map { DpSize(WIDE_WIDTH, it.dp) }
+
+        // Android 12+ rejects more than 16 responsive sizes ("Too many RemoteViews"), hence the
+        // coarser wide heights.
+        internal const val MAX_RESPONSIVE_SIZES = 16
+        internal val RESPONSIVE_SIZES = setOf(COMPACT_SIZE) + FULL_SIZES + WIDE_SIZES
     }
 }
 
@@ -130,8 +133,6 @@ private fun MoonWidgetContent(
 ) {
     val heightDp = LocalSize.current.height.value
     val fontScale = context.resources.configuration.fontScale
-    // Without a location the sun column stays, asking for one: a widget added from the Sun's
-    // card would otherwise show no Sun and no reason why.
     when (moonWidgetLayoutFor(LocalSize.current)) {
         MoonWidgetLayout.COMPACT -> CompactMoonWidget(model, discs.compact, context)
         MoonWidgetLayout.FULL ->
@@ -391,7 +392,8 @@ private fun dayLengthLine(
 ): String {
     val length = sun.dayLength
     return when {
-        // No location at all: every field is null, which must not read as a polar night.
+        // Without a location every field is null, which must not read as polar night. The sun
+        // column stays and asks for one, so a widget added from the Sun's card isn't blank.
         sun.sunUp == null -> context.getString(R.string.sun_widget_no_location)
         length != null -> {
             val (hours, minutes) = hoursAndMinutes(length)

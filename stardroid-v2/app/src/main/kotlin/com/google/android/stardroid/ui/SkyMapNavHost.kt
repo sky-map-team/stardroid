@@ -60,10 +60,10 @@ import com.google.android.stardroid.ui.location.LocationViewModel
 import com.google.android.stardroid.ui.map.MapRoute
 import com.google.android.stardroid.ui.map.MapViewModel
 import com.google.android.stardroid.ui.objectinfo.ImageExpandOverlay
-import com.google.android.stardroid.ui.objectinfo.MoonWidgetPromo
-import com.google.android.stardroid.ui.objectinfo.MoonWidgetPromoRow
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoCard
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoViewModel
+import com.google.android.stardroid.ui.objectinfo.WidgetPromo
+import com.google.android.stardroid.ui.objectinfo.WidgetPromoRow
 import com.google.android.stardroid.ui.onboarding.WelcomeScreen
 import com.google.android.stardroid.ui.search.SearchViewModel
 import com.google.android.stardroid.ui.settings.SettingsScreen
@@ -257,7 +257,7 @@ fun SkyMapNavHost(
             // intent, D46).
             val card by objectInfoViewModel.card.collectAsStateWithLifecycle()
             val live by objectInfoViewModel.live.collectAsStateWithLifecycle()
-            val moonWidgetPromo by objectInfoViewModel.moonWidgetPromo.collectAsStateWithLifecycle()
+            val widgetPromo by objectInfoViewModel.widgetPromo.collectAsStateWithLifecycle()
             var expandedImage by
                 rememberSaveable(stateSaver = ExpandedGalleryImageSaver) {
                     mutableStateOf<ExpandedGalleryImage?>(null)
@@ -286,10 +286,10 @@ fun SkyMapNavHost(
                     },
                     onDismiss = { objectInfoViewModel.dismiss() },
                     promoRow =
-                        if (moonWidgetPromo != MoonWidgetPromo.HIDDEN) {
+                        if (widgetPromo != WidgetPromo.HIDDEN) {
                             {
-                                MoonWidgetPromoRow(
-                                    placed = moonWidgetPromo == MoonWidgetPromo.PLACED,
+                                WidgetPromoRow(
+                                    placed = widgetPromo == WidgetPromo.PLACED,
                                     sunCard = card?.id == SolarSystemIds.idFor(SolarSystemBody.SUN),
                                 )
                             }

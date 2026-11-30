@@ -87,8 +87,8 @@ sealed interface RiseSetState {
     data object AlwaysBelow : RiseSetState
 }
 
-/** What the Moon and Sun cards' add-a-widget row looks like; see [ObjectInfoViewModel.moonWidgetPromo]. */
-enum class MoonWidgetPromo {
+/** What the Moon and Sun cards' add-a-widget row shows; see [ObjectInfoViewModel.widgetPromo]. */
+enum class WidgetPromo {
     /** Not on the Moon's or Sun's card, or the widget experiment is off. */
     HIDDEN,
 
@@ -150,18 +150,18 @@ class ObjectInfoViewModel(
 
     /**
      * The add-a-widget row on the Moon's and the Sun's cards (D75 discovery): the same widget
-     * serves both. Never dismissed, but it recedes to [MoonWidgetPromo.PLACED] once one exists.
+     * serves both. Never dismissed, but it recedes to [WidgetPromo.PLACED] once one exists.
      */
-    val moonWidgetPromo: StateFlow<MoonWidgetPromo> =
+    val widgetPromo: StateFlow<WidgetPromo> =
         _card
             .map { card ->
                 when {
-                    card?.id !in WIDGET_PROMO_CARD_IDS -> MoonWidgetPromo.HIDDEN
+                    card?.id !in WIDGET_PROMO_CARD_IDS -> WidgetPromo.HIDDEN
                     // A Binder call to system_server: keep it off the main thread.
-                    withContext(computeContext) { moonWidgetPlaced() } -> MoonWidgetPromo.PLACED
-                    else -> MoonWidgetPromo.OFFER
+                    withContext(computeContext) { moonWidgetPlaced() } -> WidgetPromo.PLACED
+                    else -> WidgetPromo.OFFER
                 }
-            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MoonWidgetPromo.HIDDEN)
+            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WidgetPromo.HIDDEN)
 
     /** Opens [id]'s card — a see-also chip tap, v1's `onSeeAlsoClicked`. */
     fun show(id: CelestialObjectId) {

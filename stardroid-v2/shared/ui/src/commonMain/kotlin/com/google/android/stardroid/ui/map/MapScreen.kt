@@ -74,9 +74,9 @@ import com.google.android.stardroid.ui.location.LocationViewModel
 import com.google.android.stardroid.ui.location.ManualLocationEntryDialog
 import com.google.android.stardroid.ui.location.rememberLocationSetMessage
 import com.google.android.stardroid.ui.objectinfo.ImageExpandOverlay
-import com.google.android.stardroid.ui.objectinfo.MoonWidgetPromo
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoCard
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoViewModel
+import com.google.android.stardroid.ui.objectinfo.WidgetPromo
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.ar_alignment_adjusted_message
 import com.google.android.stardroid.ui.resources.ar_auto_mode_snackbar
@@ -171,7 +171,7 @@ fun MapScreen(
     // Null leaves the Widgets row out: no widget is on offer.
     onOpenWidgets: (() -> Unit)? = null,
     // The object card's moon-widget promotion; null leaves it out.
-    moonWidgetPromoRow: (@Composable (placed: Boolean, sunCard: Boolean) -> Unit)? = null,
+    widgetPromoRow: (@Composable (placed: Boolean, sunCard: Boolean) -> Unit)? = null,
     // Through-camera mode (camera-ar-mode.md/D64): whether the Layers sheet offers it (the
     // CAMERA_AR experiment folded in), and the permission hooks. The camera itself is the
     // host's, under its sky.
@@ -189,7 +189,7 @@ fun MapScreen(
     val searchTarget by searchViewModel.target.collectAsStateWithLifecycle()
     val objectInfoCard by objectInfoViewModel.card.collectAsStateWithLifecycle()
     val objectLive by objectInfoViewModel.live.collectAsStateWithLifecycle()
-    val moonWidgetPromo by objectInfoViewModel.moonWidgetPromo.collectAsStateWithLifecycle()
+    val widgetPromo by objectInfoViewModel.widgetPromo.collectAsStateWithLifecycle()
     val locationState by locationViewModel.state.collectAsStateWithLifecycle()
     val manualLocationMode by locationViewModel.manualMode.collectAsStateWithLifecycle()
     val locationStartResolved by locationViewModel.startResolved.collectAsStateWithLifecycle()
@@ -730,12 +730,12 @@ fun MapScreen(
                 },
                 onDismiss = { objectInfoViewModel.dismiss() },
                 promoRow =
-                    moonWidgetPromoRow
-                        ?.takeIf { moonWidgetPromo != MoonWidgetPromo.HIDDEN }
+                    widgetPromoRow
+                        ?.takeIf { widgetPromo != WidgetPromo.HIDDEN }
                         ?.let { row ->
                             {
                                 row(
-                                    moonWidgetPromo == MoonWidgetPromo.PLACED,
+                                    widgetPromo == WidgetPromo.PLACED,
                                     objectInfoCard?.id == SolarSystemIds.idFor(SolarSystemBody.SUN),
                                 )
                             }
