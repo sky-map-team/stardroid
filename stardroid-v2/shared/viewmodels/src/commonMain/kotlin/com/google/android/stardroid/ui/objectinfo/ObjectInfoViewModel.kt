@@ -87,9 +87,9 @@ sealed interface RiseSetState {
     data object AlwaysBelow : RiseSetState
 }
 
-/** What the Moon card's add-a-widget row looks like; see [ObjectInfoViewModel.moonWidgetPromo]. */
-enum class MoonWidgetPromo {
-    /** Not on the Moon's card, or the widget experiment is off. */
+/** What the Moon and Sun cards' add-a-widget row shows; see [ObjectInfoViewModel.widgetPromo]. */
+enum class WidgetPromo {
+    /** Not on the Moon's or Sun's card, or the widget experiment is off. */
     HIDDEN,
 
     /** No moon widget yet: the full pitch. */
@@ -98,6 +98,11 @@ enum class MoonWidgetPromo {
     /** A moon widget exists: just a quiet "Add widget" line, for a second one. */
     PLACED,
 }
+
+private val SUN_CARD_ID = SolarSystemIds.idFor(SolarSystemBody.SUN)
+
+/** The cards that offer the moon and sun widget. */
+private val WIDGET_PROMO_CARD_IDS = setOf(SolarSystemIds.idFor(SolarSystemBody.MOON), SUN_CARD_ID)
 
 /**
  * Card content per id + locale, see-also links, tap-to-identify hit results
@@ -142,20 +147,25 @@ class ObjectInfoViewModel(
     val live: StateFlow<CardLive?> = _live.asStateFlow()
 
     /**
-     * The Moon card's add-a-widget row (D75 discovery): Moon only, never dismissed, but it
-     * recedes to [MoonWidgetPromo.PLACED] once a moon widget exists.
+     * The add-a-widget row on the Moon's and the Sun's cards (D75 discovery): the same widget
+     * serves both. Never dismissed, but it recedes to [WidgetPromo.PLACED] once one exists.
      */
-    val moonWidgetPromo: StateFlow<MoonWidgetPromo> =
+    val widgetPromo: StateFlow<WidgetPromo> =
         _card
             .map { card ->
                 when {
-                    card?.id != SolarSystemIds.idFor(SolarSystemBody.MOON) ->
-                        MoonWidgetPromo.HIDDEN
+                    card?.id !in WIDGET_PROMO_CARD_IDS -> WidgetPromo.HIDDEN
                     // A Binder call to system_server: keep it off the main thread.
-                    withContext(computeContext) { moonWidgetPlaced() } -> MoonWidgetPromo.PLACED
-                    else -> MoonWidgetPromo.OFFER
+                    withContext(computeContext) { moonWidgetPlaced() } -> WidgetPromo.PLACED
+                    else -> WidgetPromo.OFFER
                 }
-            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MoonWidgetPromo.HIDDEN)
+            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WidgetPromo.HIDDEN)
+
+    /** Whether the shown card is the Sun's, so the widget row pitches the sun. */
+    val widgetPromoIsSun: StateFlow<Boolean> =
+        _card
+            .map { it?.id == SUN_CARD_ID }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     /** Opens [id]'s card — a see-also chip tap, v1's `onSeeAlsoClicked`. */
     fun show(id: CelestialObjectId) {

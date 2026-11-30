@@ -885,25 +885,46 @@ class ObjectInfoViewModelTest {
             repository.infos[MOON_ID] = objectInfo(MOON_ID, "Moon")
             val noWidget = viewModel(moonWidgetPlaced = { false })
             val hasWidget = viewModel(moonWidgetPlaced = { true })
-            backgroundScope.launch { noWidget.moonWidgetPromo.collect {} }
-            backgroundScope.launch { hasWidget.moonWidgetPromo.collect {} }
+            backgroundScope.launch { noWidget.widgetPromo.collect {} }
+            backgroundScope.launch { hasWidget.widgetPromo.collect {} }
+            backgroundScope.launch { noWidget.widgetPromoIsSun.collect {} }
 
             noWidget.show(MOON_ID)
             hasWidget.show(MOON_ID)
             runCurrent()
 
-            assertThat(noWidget.moonWidgetPromo.value).isEqualTo(MoonWidgetPromo.OFFER)
-            assertThat(hasWidget.moonWidgetPromo.value).isEqualTo(MoonWidgetPromo.PLACED)
+            assertThat(noWidget.widgetPromo.value).isEqualTo(WidgetPromo.OFFER)
+            assertThat(hasWidget.widgetPromo.value).isEqualTo(WidgetPromo.PLACED)
+            assertThat(noWidget.widgetPromoIsSun.value).isFalse()
+        }
+
+    @Test
+    fun `the sun card offers the same widget row`() =
+        testScope.runCurrentTest {
+            repository.infos[SUN_ID] = objectInfo(SUN_ID, "Sun")
+            val noWidget = viewModel(moonWidgetPlaced = { false })
+            val hasWidget = viewModel(moonWidgetPlaced = { true })
+            backgroundScope.launch { noWidget.widgetPromo.collect {} }
+            backgroundScope.launch { hasWidget.widgetPromo.collect {} }
+            backgroundScope.launch { noWidget.widgetPromoIsSun.collect {} }
+
+            noWidget.show(SUN_ID)
+            hasWidget.show(SUN_ID)
+            runCurrent()
+
+            assertThat(noWidget.widgetPromo.value).isEqualTo(WidgetPromo.OFFER)
+            assertThat(hasWidget.widgetPromo.value).isEqualTo(WidgetPromo.PLACED)
+            assertThat(noWidget.widgetPromoIsSun.value).isTrue()
         }
 
     @Test
     fun `the widget row is hidden when no card is open`() =
         testScope.runCurrentTest {
             val vm = viewModel()
-            backgroundScope.launch { vm.moonWidgetPromo.collect {} }
+            backgroundScope.launch { vm.widgetPromo.collect {} }
             runCurrent()
 
-            assertThat(vm.moonWidgetPromo.value).isEqualTo(MoonWidgetPromo.HIDDEN)
+            assertThat(vm.widgetPromo.value).isEqualTo(WidgetPromo.HIDDEN)
         }
 
     @Test
@@ -912,12 +933,12 @@ class ObjectInfoViewModelTest {
             repository.infos[MOON_ID] = objectInfo(MOON_ID, "Moon")
             repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
             val onSirius = viewModel()
-            backgroundScope.launch { onSirius.moonWidgetPromo.collect {} }
+            backgroundScope.launch { onSirius.widgetPromo.collect {} }
 
             onSirius.show(SIRIUS_ID)
             runCurrent()
 
-            assertThat(onSirius.moonWidgetPromo.value).isEqualTo(MoonWidgetPromo.HIDDEN)
+            assertThat(onSirius.widgetPromo.value).isEqualTo(WidgetPromo.HIDDEN)
         }
 
     private fun TestScope.runCurrentTest(body: suspend TestScope.() -> Unit) =
@@ -943,6 +964,7 @@ class ObjectInfoViewModelTest {
         const val LOOK_DEC = 10.0
 
         val MOON_ID = SolarSystemIds.idFor(SolarSystemBody.MOON)
+        val SUN_ID = SolarSystemIds.idFor(SolarSystemBody.SUN)
         val SIRIUS_ID = CelestialObjectId("star/sirius")
         val SIRIUS_POSITION = RaDec(101.287, -16.716)
 
