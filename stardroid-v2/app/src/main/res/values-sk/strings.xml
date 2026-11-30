@@ -79,8 +79,8 @@
     <string name="moon_widget_next_new" translation_description="Line on the widened moon-phase widget giving the date of the next new moon; %1$s is a short date like Dec 19. Keep it short, the column is narrow.">Úplnoky %1$s</string>
     <string name="sun_widget_daylight" translation_description="Heading of the sun column on the widened moon-phase widget, above the length of the day (after sunset, the next day\'s)">Deň</string>
     <!-- tm:omitted name="sun_widget_day_length" reason="identical_to_source" -->
-    <string name="sun_widget_day_longer" translation_description="Widget line: the day has this many more minutes of daylight than the day before; %1$d is a number of minutes. Keep it short, the column is narrow.">%1$dh %2$02dm</string>
-    <string name="sun_widget_day_shorter" translation_description="Widget line: the day has this many fewer minutes of daylight than the day before; %1$d is a number of minutes. The leading sign is a minus. Keep it short, the column is narrow.">+%1$d min/deň</string>
+    <string name="sun_widget_day_longer" translation_description="Widget line: the day has this many more minutes of daylight than the day before; %1$d is a number of minutes. Keep it short, the column is narrow.">+%1$d min/deň</string>
+    <string name="sun_widget_day_shorter" translation_description="Widget line: the day has this many fewer minutes of daylight than the day before; %1$d is a number of minutes. The leading sign is a minus. Keep it short, the column is narrow.">−%1$d min/deň</string>
     <string name="sun_widget_day_unchanged" translation_description="Widget line: the day has about the same length of daylight as the day before, to the minute. Keep it short, the column is narrow.">±0 min/deň</string>
     <string name="sun_widget_up_all_day" translation_description="Widget line shown near the poles in summer, when the Sun does not set at all today">±0 min/deň</string>
     <string name="sun_widget_down_all_day" translation_description="Widget line shown near the poles in winter, when the Sun does not rise at all today">Nezápad slnka</string>
