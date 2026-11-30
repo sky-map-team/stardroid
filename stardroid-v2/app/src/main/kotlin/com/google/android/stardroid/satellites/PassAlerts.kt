@@ -236,8 +236,14 @@ class PassAlertReceiver : BroadcastReceiver() {
                 // A background wake-up must never crash the app (e.g. a DataStore IOException).
                 Log.e(TAG, "Pass alert failed", e)
             } finally {
-                PassAlerts.onAlarmFired(context, atRise, start)
-                pending.finish()
+                // setEnabled goes through PackageManager, which can throw.
+                try {
+                    PassAlerts.onAlarmFired(context, atRise, start)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Could not update the boot receiver", e)
+                } finally {
+                    pending.finish()
+                }
             }
         }
     }
@@ -254,10 +260,10 @@ class PassAlertReceiver : BroadcastReceiver() {
             return
         }
         // Checked only now, since the DataStore read above can be slow on a Doze wake-up, and the
-        // OS may have deferred the alarm itself (e.g. OEM battery managers). Inexact alarms land a
-        // little late, so the at-rise alert stays useful after the nominal start.
+        // OS may have deferred the alarm itself (e.g. OEM battery managers).
         val now = Clock.System.now()
         if (atRise) {
+            // Inexact alarms land a little late, so this stays useful after the nominal start.
             val timeout = end?.let { PassAlerts.timeoutMillis(it, now) }
             if (timeout == null) {
                 Log.i(TAG, "Rise alert fired after the pass ended; not posting")
