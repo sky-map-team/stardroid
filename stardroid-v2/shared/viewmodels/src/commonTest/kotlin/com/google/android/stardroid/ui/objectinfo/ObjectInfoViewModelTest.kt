@@ -887,6 +887,7 @@ class ObjectInfoViewModelTest {
             val hasWidget = viewModel(moonWidgetPlaced = { true })
             backgroundScope.launch { noWidget.widgetPromo.collect {} }
             backgroundScope.launch { hasWidget.widgetPromo.collect {} }
+            backgroundScope.launch { noWidget.widgetPromoIsSun.collect {} }
 
             noWidget.show(MOON_ID)
             hasWidget.show(MOON_ID)
@@ -894,6 +895,7 @@ class ObjectInfoViewModelTest {
 
             assertThat(noWidget.widgetPromo.value).isEqualTo(WidgetPromo.OFFER)
             assertThat(hasWidget.widgetPromo.value).isEqualTo(WidgetPromo.PLACED)
+            assertThat(noWidget.widgetPromoIsSun.value).isFalse()
         }
 
     @Test
@@ -904,6 +906,7 @@ class ObjectInfoViewModelTest {
             val hasWidget = viewModel(moonWidgetPlaced = { true })
             backgroundScope.launch { noWidget.widgetPromo.collect {} }
             backgroundScope.launch { hasWidget.widgetPromo.collect {} }
+            backgroundScope.launch { noWidget.widgetPromoIsSun.collect {} }
 
             noWidget.show(SUN_ID)
             hasWidget.show(SUN_ID)
@@ -911,6 +914,7 @@ class ObjectInfoViewModelTest {
 
             assertThat(noWidget.widgetPromo.value).isEqualTo(WidgetPromo.OFFER)
             assertThat(hasWidget.widgetPromo.value).isEqualTo(WidgetPromo.PLACED)
+            assertThat(noWidget.widgetPromoIsSun.value).isTrue()
         }
 
     @Test

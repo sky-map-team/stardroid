@@ -38,10 +38,8 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.google.android.stardroid.FlavorEdges
 import com.google.android.stardroid.R
-import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.camera.SkyCameraPreview
 import com.google.android.stardroid.catalog.ObjectInfo
-import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.startup.ExperimentConfig
 import com.google.android.stardroid.ui.calibration.CompassCalibrationScreen
@@ -258,6 +256,8 @@ fun SkyMapNavHost(
             val card by objectInfoViewModel.card.collectAsStateWithLifecycle()
             val live by objectInfoViewModel.live.collectAsStateWithLifecycle()
             val widgetPromo by objectInfoViewModel.widgetPromo.collectAsStateWithLifecycle()
+            val widgetPromoIsSun by
+                objectInfoViewModel.widgetPromoIsSun.collectAsStateWithLifecycle()
             var expandedImage by
                 rememberSaveable(stateSaver = ExpandedGalleryImageSaver) {
                     mutableStateOf<ExpandedGalleryImage?>(null)
@@ -290,7 +290,7 @@ fun SkyMapNavHost(
                             {
                                 WidgetPromoRow(
                                     placed = widgetPromo == WidgetPromo.PLACED,
-                                    sunCard = card?.id == SolarSystemIds.idFor(SolarSystemBody.SUN),
+                                    sunCard = widgetPromoIsSun,
                                 )
                             }
                         } else {

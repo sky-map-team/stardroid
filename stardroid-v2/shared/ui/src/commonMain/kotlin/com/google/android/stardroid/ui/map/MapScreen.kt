@@ -59,9 +59,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
 import com.google.android.stardroid.analytics.AnalyticsEvents
-import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.ObjectInfo
-import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.sensors.CalibrationPrompt
 import com.google.android.stardroid.time.TimeTravelState
@@ -190,6 +188,7 @@ fun MapScreen(
     val objectInfoCard by objectInfoViewModel.card.collectAsStateWithLifecycle()
     val objectLive by objectInfoViewModel.live.collectAsStateWithLifecycle()
     val widgetPromo by objectInfoViewModel.widgetPromo.collectAsStateWithLifecycle()
+    val widgetPromoIsSun by objectInfoViewModel.widgetPromoIsSun.collectAsStateWithLifecycle()
     val locationState by locationViewModel.state.collectAsStateWithLifecycle()
     val manualLocationMode by locationViewModel.manualMode.collectAsStateWithLifecycle()
     val locationStartResolved by locationViewModel.startResolved.collectAsStateWithLifecycle()
@@ -736,7 +735,7 @@ fun MapScreen(
                             {
                                 row(
                                     widgetPromo == WidgetPromo.PLACED,
-                                    objectInfoCard?.id == SolarSystemIds.idFor(SolarSystemBody.SUN),
+                                    widgetPromoIsSun,
                                 )
                             }
                         },

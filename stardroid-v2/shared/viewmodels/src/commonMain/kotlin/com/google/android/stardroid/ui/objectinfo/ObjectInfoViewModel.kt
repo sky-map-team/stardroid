@@ -99,12 +99,10 @@ enum class WidgetPromo {
     PLACED,
 }
 
+private val SUN_CARD_ID = SolarSystemIds.idFor(SolarSystemBody.SUN)
+
 /** The cards that offer the moon and sun widget. */
-private val WIDGET_PROMO_CARD_IDS =
-    setOf(
-        SolarSystemIds.idFor(SolarSystemBody.MOON),
-        SolarSystemIds.idFor(SolarSystemBody.SUN),
-    )
+private val WIDGET_PROMO_CARD_IDS = setOf(SolarSystemIds.idFor(SolarSystemBody.MOON), SUN_CARD_ID)
 
 /**
  * Card content per id + locale, see-also links, tap-to-identify hit results
@@ -162,6 +160,12 @@ class ObjectInfoViewModel(
                     else -> WidgetPromo.OFFER
                 }
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WidgetPromo.HIDDEN)
+
+    /** Whether the shown card is the Sun's, so the widget row pitches the sun. */
+    val widgetPromoIsSun: StateFlow<Boolean> =
+        _card
+            .map { it?.id == SUN_CARD_ID }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     /** Opens [id]'s card — a see-also chip tap, v1's `onSeeAlsoClicked`. */
     fun show(id: CelestialObjectId) {
