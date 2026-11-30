@@ -207,6 +207,23 @@ Practical notes from running it:
   platforms — there is no separate "iOS translate" step and nothing to carry across branches.
   `ca`, `hu`, and `ru` are intentionally excluded from `primary_languages` and will show low
   coverage — that's expected, not a gap to fix.
+- **`tm` works on `TM_PROJECT_ROOT` if it is set, not on the directory you are in.** A shell
+  that exports it (e.g. from `~/.zshrc`, which is also where the provider key lives) makes
+  `tm translate`, `tm languages` and `tm validate` all act on that checkout, so run from a
+  release worktree they silently translate the **main checkout's** old English and write into
+  the main checkout. (Seen in 2.4.0: three runs did this, so the What's New and changelog
+  were translated from stale text and had to be redone.) **From a worktree, always pass the
+  project explicitly:** `tm -p "$PWD" translate ...` (and the same `-p` for `languages`,
+  `coverage` and `validate`). Before a real run, do `tm -p "$PWD" translate <locale>
+  --include-stale --dry-run` and check the counts match the English you just changed (a few
+  strings, not the whole file); afterwards check `git -C <main checkout> status` is still clean.
+  If it did write to the main checkout, `git diff` there, apply the patch in the worktree,
+  and `git restore .` the main checkout — don't just discard it, the catalog and
+  store-description translations in it are still valid.
+- **A run from `zsh -ic` starts in the main checkout.** Non-interactive tool shells don't load
+  the key from `~/.zshrc`, so people wrap `tm` in `zsh -ic`; that shell's cwd and
+  `TM_PROJECT_ROOT` are the main checkout's, which is another reason `-p` is required.
+
 - **`tm` needs a provider API key (`GOOGLE_API_KEY`/`GEMINI_API_KEY` for the default Gemini
   provider) in the process environment, not just in a project `.env` file.** `tm`'s own
   `Settings` only auto-loads `.env` keys prefixed `TM_...`; provider keys are read straight from

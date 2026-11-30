@@ -143,6 +143,11 @@ pipeline; that note was written before this was wired up.
   This is normally a handful of strings (the ones you just touched, plus anything newly
   added since the last run), not a large backlog. Once approved and run, verify with
   `tm languages` — all 28 primary locales should read 100% coverage, 0 stale.
+- **Run `tm` against the checkout you are editing.** If `TM_PROJECT_ROOT` is exported
+  (e.g. in `~/.zshrc`) it wins over the current directory, so from a worktree `tm translate`
+  silently translates and writes into the main checkout's stale English. Pass
+  `tm -p "$PWD" ...` from a worktree, dry-run first, and confirm the main checkout stays
+  clean. See `skymap.release` Step 4.
 - Read-only commands (`tm languages`, `tm coverage`, `tm validate`) need no permission; run
   them freely to work out what a change actually left stale. Deleting strings usually
   leaves nothing to translate at all — coverage stays at 100% because there is no new
