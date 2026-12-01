@@ -327,6 +327,29 @@ Practical notes from running it:
   later. Either let the run-in-background mechanism background the `bundle exec fastlane`
   command directly (no extra `&`), or explicitly wait on the real child PID.
 
+### Step 4b. Merge `master` into the release branch, right before building
+
+A release branch is cut early and `master` keeps moving. **Before every build** (and again before
+each platform's upload if hours have passed), bring the branch up to date, or the build can ship a
+feature without the fix that merged for it. 2.4.0 build 1806 shipped the wide Moon and Sun widget
+without PR 1385, its "Can't show content" crash fix, because the branch was cut before that PR
+merged and nobody refreshed it; testers hit the crash.
+
+```bash
+git fetch origin
+git log --oneline HEAD..origin/master        # what you are about to pick up; read it
+git merge --no-edit origin/master            # a merge commit, never a rebase of pushed work
+git diff --stat ORIG_HEAD HEAD               # translatable English (strings.xml, help.xml,
+                                             # whatsnew.xml, source-data) changed? then see Step 4
+./gradlew check
+git push
+```
+
+If the merge changed English source text, translations for those strings are stale: dry-run
+`tm -p "$PWD" translate <locale> --include-stale --dry-run` and, with the maintainer's OK, translate
+before building, so you don't build twice. If anything merged that should *not* ship yet, stop and
+ask. A build that was uploaded before a needed merge is a hotfix: merge, bump, rebuild, and say so.
+
 ### Step 5. Build and upload each platform in scope, one after another
 
 Do these **serially, in the same worktree, on the same branch** — see the note at the top of this
