@@ -1681,23 +1681,23 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "Eta Aquariderne er en af to årlige sværme, der produceres af støv og spor fra Halleys Komet. Med op til 50 stjerneskud i timen er sværmen bedst synlig på den sydlige halvkugle, hvor radiantpunktet stiger højt op før daggry. Observatører på den nordlige halvkugle kan stadig nyde godt af en respektabel rate på 30 eller flere i timen.",
+   "description": "Eta Aquariderne er en af to årlige meteorsværme, der stammer fra rester af Halleys komet. Med op til 50 meteorer i timen på sit højeste favoriserer sværmen i høj grad den sydlige halvkugle, hvor radianten stiger højt før daggry. Observatører på den nordlige halvkugle kan stadig glæde sig over en respektabel rate på 30 eller flere i timen.",
    "fun_fact": "Eta Aquariid-meteorer bevæger sig med 66 km/s — så hurtigt at den ioniserede luft, de skaber, kan gløde i flere sekunder efter, at meteoren er forsvundet. Du kan se Halleys gamle støv brænde op foran dine øjne, kastet af under en af kometens mange besøg for tusinder af år siden."
   },
   "shower/deltaaquariids": {
-   "description": "Søndre Delta Aquariderne når deres maksimum i slutningen af juli og ses bedst fra tropiske og sydlige breddegrader, hvor strålingspunktet i Vandmanden stiger højt op før daggry. De frembringer en jævn strøm af meteorer med middel hastighed på op til 25 i timen og få lysstærke ildkugler.",
+   "description": "De sørlige Delta Aquariider topper i slutningen af juli og ses bedst fra tropiske og sydlige breddegrader, hvor radianten i Vandmanden stiger højt op før daggry. De giver en jævn strøm af middelhurtige meteorer på op til 25 i timen, med få lysstærke ildkugler.",
    "fun_fact": "Det nøjagtige moderlegeme for Delta Aquariiderne er stadig usikkert. Den vigtigste kandidat er Komet 96P/Machholz, en usædvanlig kortperiodisk komet med en stærkt tiltet bane, der svinger bemærkelsesværdigt tæt på Solen — tættere end planeten Merkur."
   },
   "shower/draconids": {
-   "description": "Draconiderne er en kortlivet sværm i oktober, der stråler ud fra hovedet af Draco, som står højt på aftenhimlen for nordlige iagttagere. De fleste år er sværmen svag med kun en håndfuld meteorer i timen, men den er berømt for pludselige udbrud med hundreder eller endda tusindvis af meteorer i timen. Dens ophav er kometen 21P/Giacobini-Zinner.",
-   "fun_fact": "I modsætning til de fleste stjerneskudssværme ses Draconiderne bedst tidligt på aftenen i stedet for før daggry, fordi deres radiant står højest, når mørket falder på. De langsommelige meteorer på omkring 20 km/s skabte spektakulære storme i 1933 og 1946."
+   "description": "Draconiderne er en kortvarig meteorsværm i oktober, der udstråler fra Dragens hoved, som står højt på aftenhimlen for nordlige observatører. De fleste år er de svage med kun en håndfuld meteorer i timen, men de er berømte for pludselige udbrud med hundredvis eller endda tusindvis af meteorer i timen. Deres ophav er kometen 21P/Giacobini-Zinner.",
+   "fun_fact": "I modsætning til de fleste meteorsværme ses Draconiderne bedst tidligt på aftenen frem for før daggry, fordi deres radiant står højest, når mørket falder på. De langsomme meteorer, der bevæger sig med omkring 20 km/s, skabte spektakulære storme i 1933 og 1946."
   },
   "shower/geminids": {
-   "description": "Geminiderne betragtes af mange som årets bedste meteorbyge – rigelig (op til 150 i timen), pålidelig og aktiv fra den tidlige aften i stedet for først efter midnat. De udstråler fra stjernebilledet Tvillingerne og frembringer et bredt spektrum af meteonlysstyrker, herunder klare ildkugler.",
+   "description": "Geminiderne betragtes bredt som årets bedste meteorsværm – intens (op til 150 i timen), pålidelig og aktiv fra tidlig aften frem for kun efter midnat. De udstråler fra stjernebilledet Tvillingerne og danner meteorer med meget varierende lysstyrke, herunder klare ildkugler.",
    "fun_fact": "I modsætning til andre større meteorregn kommer Geminiderne unikt fra en asteroide i stedet for en komet: 3200 Phaethon, en \"stenkomet\", hvis bane bringer den tættere på Solen end nogen anden navngivet asteroide. Den ekstreme varme kan få revner i dens stenede overflade og drive det støv af, som producerer regnen."
   },
   "shower/leonids": {
-   "description": "Leoniderne stråler ud fra Løvens segl og producerer typisk omkring 15 meteorer i timen. De er berømte for spektakulære storme, der bryder ud cirka hvert 33. år, når Jorden passerer gennem en tæt støvtråd efterladt af kometen 55P/Tempel-Tuttle. Disse storme kan producere tusindvis af meteorer i timen.",
+   "description": "Leoniderne udstråler fra Løvens segl og giver typisk omkring 15 meteorer i timen. De er berømte for spektakulære storme, der bryder ud cirka hvert 33. år, når Jorden passerer gennem et tæt støvspor efterladt af kometen 55P/Tempel-Tuttle. Disse storme kan give tusindvis af meteorer i timen.",
    "fun_fact": "Leonid-stormen i 1833 producerede anslået 100.000 meteorer pr. time, hvilket skræmte observatører på tværs af Nordamerika, som frygtede, at himlen brændte. Begivenheden startede det videnskabelige studium af meteorregn. Sammenlignelige storme forekom i 1966 og 1999."
   },
   "shower/lyrids": {
@@ -1705,11 +1705,11 @@
    "fun_fact": "Lyrider er den ældste pålidelig dokumenterede meteorregn i historien. Kinesiske astronomer dokumenterede en storm af meteorer, der \"faldt som regn\" i 687 f.Kr. Skrotten stammer fra Komet Thatcher, som tager 415 år at kredse omkring Solen og sidst besøgte det indre solsystem i 1861."
   },
   "shower/northerntaurids": {
-   "description": "De Nordlige Taurider er en lang, svag sværm, der stråler ud fra Tyren og kun producerer omkring 5 meteorer i timen, men som strækker sig over mange uger om efteråret. De er den nordlige gren af Tauride-komplekset, som også omfatter de Sydlige Taurider, og de stammer fra Komet 2P/Encke.",
-   "fun_fact": "Tauriderne er den største meteoroidestrøm i det indre solsystem og menes at være resterne af en komet på omkring 40 km i diameter, som faldt fra hinanden for ca. 10.000 år siden. Den nordlige gren er knyttet til asteroiden 2004 TG10, som muligvis er et stort fragment af Enckes Komet. Når den nordlige og sydlige gren overlapper i slutningen af oktober og begyndelsen af november, kan ildkugleaktiviteten stige mærkbart."
+   "description": "De Nordlige Taurider er en langvarig, svag meteorsværm, der udstråler fra Tyren og kun giver omkring 5 meteorer i timen, men strækker sig over mange uger om efteråret. De er den nordlige gren af Tauride-komplekset, som også omfatter de Sydlige Taurider, og er efterladt af kometen 2P/Encke.",
+   "fun_fact": "Tauriderne er den største meteoroidestrøm i det indre solsystem og menes at være resterne af en komet på omkring 40 km i diameter, der gik i stykker for ca. 10.000 år siden. Den nordlige gren er knyttet til asteroiden 2004 TG10, muligvis et stort fragment af Enckes komet. Når den nordlige og den sydlige gren overlapper i slutningen af oktober og begyndelsen af november, kan ildkugleaktiviteten stige mærkbart."
   },
   "shower/orionids": {
-   "description": "Orioniderne er den anden meteorsværm, der produceres hvert år af Halleys Komet, med udgangspunkt nær Orions løftede kølle. Med et maksimum på omkring 20 i timen er de kendt for hurtige, ofte klare meteorer, der ofte efterlader glødende ioniseringsspor, som varer i flere sekunder.",
+   "description": "Orioniderne er den anden meteorsværm, der hvert år dannes af Halleys komet, og som udstråler fra nær Orions hævede kølle. Med et maksimum på omkring 20 i timen er de kendt for hurtige, ofte lysstærke meteorer, der hyppigt efterlader glødende ionisationsspor, som varer flere sekunder.",
    "fun_fact": "Halleys Komet er ansvarlig for to årlige meteorregn: Eta Aquariiderne i maj, når Jorden krydser kometens udgående debrisstribe, og Orioniderne i oktober, når Jorden krydser den indgående stribe. Sammen giver de os mulighed for at prøve gammelt Halley-støv to gange om året."
   },
   "shower/perseids": {
@@ -1725,8 +1725,8 @@
    "fun_fact": "I modsætning til de fleste større meteorregn, der stammer fra kometer, er Quadrantidernes moderlegeme asteroiden 2003 EH1 — antaget at være den sovende kerne af en komet, der brændte ud for århundreder siden. Dens eksistens blev først bekræftet i 2003."
   },
   "shower/southerntaurids": {
-   "description": "De Sydlige Taurider er en lang, svag sværm, der stråler ud fra Tyren og kun producerer omkring 5 meteorer i timen, men som er aktive i ugevis om efteråret. De er den sydlige gren af Taurid-komplekset, som også omfatter De Nordlige Taurider, og hidrører fra Komet 2P/Encke.",
-   "fun_fact": "De Sydlige Taurider er faktisk to sværme i én: en årlig komponent, der har sit maksimum omkring den 14. oktober, og en ildkuglesværm-komponent, der har sit maksimum omkring den 5. november. Sværmen er rig på ildkugler og er ofte årsag til en stigning i antallet af observationer af ildkugler fra september til november. Omkring allehelgensaften i 2005 dukkede så mange klare op, at de blev kendt som \"Halloween-ildkuglerne\", og i 2015 registrerede europæiske observatører mere end 100."
+   "description": "De Sydlige Taurider er en langvarig, svag meteorsværm, der udspringer fra Tyren og kun giver omkring 5 meteorer i timen, men som er aktiv i ugevis om efteråret. De udgør den sydlige gren af Tauride-komplekset, som også omfatter de Nordlige Taurider, og er efterladt af kometen 2P/Encke.",
+   "fun_fact": "De Sydlige Taurider er faktisk to meteorsværme i én: en årlig komponent, der topper omkring 14. oktober, og en ildkuglesværm-komponent, der topper omkring 5. november. Sværmen er rig på ildkugler og står ofte bag en stigning i rapporter om ildkugler fra september til og med november. Omkring halloween i 2005 dukkede der så mange lysstærke eksemplarer op, at de blev kendt som \"halloween-ildkuglerne\", og i 2015 registrerede europæiske observatører mere end 100."
   },
   "shower/ursids": {
    "description": "Ursiderne er en mindre meteorregn, der stråler fra Ursa Minor, tæt ved Polaris, hvilket gør dem cirkumpolære for observatører på den nordlige halvkugle — synlige hele natten uden at gå ned. De kulminerer omkring vintersolhverv med omkring 10 meteorer i timen, og moderkometen er 8P/Tuttle.",

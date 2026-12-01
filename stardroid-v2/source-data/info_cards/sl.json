@@ -1681,23 +1681,23 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "Eta Akvaridi so eden od dveh letnih meteornih dežev, ki jih povzroča prah Halleyjevega komet. Z vrhuncem do 50 utrinkov na uro je meteorni dež izrazito naklonjen južni polobli, kjer se radiant pred zoro dvigne visoko. Opazovalci na severu še vedno uživajo v spoštovanja vredni stopnji 30 ali več utrinkov na uro.",
+   "description": "Eta Akvaridi so eden od dveh letnih meteorskih rojev, ki nastajata iz ostankov Halleyjevega kometa. Z vrhuncem do 50 meteorjev na uro je roj izrazito ugodnejši za južno poloblo, kjer se radiant pred zoro dvigne visoko. Opazovalci na severu pa še vedno uživajo v spodobnem številu 30 ali več meteorjev na uro.",
    "fun_fact": "Meteorji Eta Akvaridi potujejo s hitrostjo 66 km/s — dovolj hitro, da ioniziran zrak, ki ga ustvarijo, sveti še nekaj sekund potem, ko je meteor izginil. Morda boste videli Hallejev antični prah, ki se sežiga pred vašimi očmi, odvržen med enim od številnih obiskov kometa pred tisočletji."
   },
   "shower/deltaaquariids": {
-   "description": "Južni Delta Aquariidi dosežejo vrhunec v začetku ali sredi poletja in so najbolje vidni iz tropskih ter južnih zemljepisnih širin, kjer se izhodišče v Vodnarju pred zoro dvigne visoko na nebo. Proizvajajo enakomeren tok srednje hitrih utrinkov, do 25 na uro, z malo svetlimi ognjenimi kroglami.",
+   "description": "Južni delta akvaridi dosežejo vrhunec konec julija in so najbolje vidni iz tropskih in južnih zemljepisnih širin, kjer se radiant v Vodnarju pred zoro povzpne visoko. Ustvarijo enakomeren tok srednje hitrih meteorjev, do 25 na uro, z le redkimi svetlimi bolidi.",
    "fun_fact": "Natančen izvor meteorjev Delta Aquariids ostaja negotov. Vodilni kandidat je komet 96P/Machholz, nenavaden kratkoperiodičen komet z močno nagnjeno orbito, ki se nenavadno blizu približa Soncu — bliže kot planet Merkur."
   },
   "shower/draconids": {
-   "description": "Drakonidi so kratkotrajen oktobrski meteorski roj, katerega radiant je v glavi Zmaja, ki je za opazovalce na severni polobli visoko na večernem nebu. Večino let so šibki z le peščico utrinkov na uro, vendar so znani po nenadnih izbruhih stotin ali celo tisočih meteorjev na uro. Njihovo starševsko telo je komet 21P/Giacobini-Zinner.",
-   "fun_fact": "Za razliko od večine meteorskih dežev je Drakonide najbolje opazovati v zgodnjem večeru in ne pred zoro, ker je njihov radiant najvišje, ko se stemni. Počasni meteorji s hitrostjo okoli 20 km/s so poskrbeli za spektakularne nevihte v letih 1933 in 1946."
+   "description": "Drakonidi so kratkotrajen oktobrski meteorski roj, ki izhaja iz glave Zmaja, ta pa je za opazovalce na severni polobli visoko na večernem nebu. Večino let so šibki, le s peščico meteorjev na uro, vendar so znani po nenadnih izbruhih s stotinami ali celo tisoči meteorjev na uro. Njihov matični komet je 21P/Giacobini-Zinner.",
+   "fun_fact": "V nasprotju z večino meteorskih rojev so Drakonidi najbolje vidni zgodaj zvečer in ne pred zoro, saj je njihov radiant najvišje, ko pade noč. Počasni meteorji s hitrostjo okoli 20 km/s so v letih 1933 in 1946 ustvarili spektakularne nevihte."
   },
   "shower/geminids": {
-   "description": "Geminidi veljajo za najboljši meteorski roj v letu – so bogati (do 150 na uro), zanesljivi in dejavni že v zgodnjih večernih urah in ne šele po polnoči. Izvirajo iz ozvezdja Dvojčkov in ustvarjajo meteore različnih svetlosti, med katerimi so tudi izraziti ognjeni kroglasti utrinki.",
+   "description": "Geminidi veljajo za najlepši meteorski roj leta — bogat (do 150 na uro), zanesljiv in aktiven že od zgodnjega večera, ne le po polnoči. Izvirajo iz ozvezdja Dvojčkov in ustvarjajo meteorje najrazličnejših svetlosti, vključno z izrazitimi bolidi.",
    "fun_fact": "Geminidi so med glavnimi meteornimi rojem edini, ki izvirajo iz asteroida in ne iz kometa: 3200 Phaethon, »kamniti komet«, katerega orbita ga pripelje bliže Soncu kot kateri koli drugi poimenovani asteroid. Ekstremna toplota lahko razpoka njegovo kamnito površino in sprosti prah, ki ustvari meteorni roj."
   },
   "shower/leonids": {
-   "description": "Leonidi izvirajo iz serpa v Levcu in običajno proizvedejo okoli 15 meteorjev na uro. Znani so po spektakularnih nevihtah, ki izbruhnejo približno vsakih 33 let, ko Zemlja potuje skozi gost pramen prahu, ki ga je odvrgel komet 55P/Tempel-Tuttle. Te nevihte lahko proizvedejo tisoče meteorjev na uro.",
+   "description": "Leonidi izvirajo iz srpa Leva in običajno prinesejo okoli 15 meteorjev na uro. Znani so po spektakularnih nevihtah, ki izbruhnejo približno vsakih 33 let, ko Zemlja prečka gost prašni pramen, ki ga je odvrgel komet 55P/Tempel-Tuttle. Te nevihte lahko prinesejo na tisoče meteorjev na uro.",
    "fun_fact": "Leonidska nevihta leta 1833 je proizvedla ocenjenih 100.000 meteorjev na uro, kar je prestrašilo opazovalce v Severni Ameriki, ki so se bali, da gori nebo. Dogodek je sprožil znanstveno preučevanje meteorskih rojev. Primerljive nevihte so se zgodile leta 1966 in 1999."
   },
   "shower/lyrids": {
@@ -1705,11 +1705,11 @@
    "fun_fact": "Lyridi so najstarejši zanesljivo dokumentirani meteorski roj v zgodovini. Kitajski astronomi so leta 687 pr. n. št. dokumentirali nevihto meteorjev, ki so padali \"kot dež\". Razbitine izvirajo iz kometa Thatcher, ki potrebuje 415 let za obhod Sonca in je notranjega osončja nazadnje obiskal leta 1861."
   },
   "shower/northerntaurids": {
-   "description": "Severni Tauridi so dolgotrajen, šibak meteoroidni roj, ki izhaja iz ozvezdja Bik in proizvede le približno 5 meteorjev na uro, vendar traja več tednov v jeseni. So severna veja kompleksa Tauridov, ki vključuje tudi Južne Tauride, njihov vir pa je komet 2P/Encke.",
-   "fun_fact": "Tavridi so največji meteoroidni tok v notranjem Osončju, za katerega velja, da je ostanek kometov premera okoli 40 km, ki je razpadel pred približno 10.000 leti. Severna veja je povezana z asteroidom 2004 TG10, morda velikim odlomkom Enckejevega kometa. Ko se Severna in Južna veja v poznem oktobru in začetku novembra prekrivata, se lahko dejavnost ognjeniških krogel opazno poveča."
+   "description": "Severni Tavridi so dolgotrajen, šibek meteorski roj, ki seva iz ozvezdja Bika in prinese le približno 5 meteorjev na uro, vendar se razteza čez več tednov jeseni. Predstavljajo severno vejo kompleksa Tavridov, ki vključuje tudi Južne Tavride, izvirajo pa iz kometa 2P/Encke.",
+   "fun_fact": "Tavridi so največji meteoroidni tok v notranjem Osončju, za katerega velja, da je ostanek kometa s premerom približno 40 km, ki je razpadel pred približno 10.000 leti. Severna veja je povezana z asteroidom 2004 TG10, ki je morda velik odlomek kometa Encke. Ko se severna in južna veja konec oktobra in v začetku novembra prekrivata, se lahko aktivnost bolidov opazno poveča."
   },
   "shower/orionids": {
-   "description": "Orionidi so drugi meteorski dejav, ki ga vsako leto ustvari Halleyjev komet, z radiantom blizu dvignjenega kisa Oriona. Z vrhuncem okoli 20 na uro so znani po hitrih, pogosto svetlih meteorjih, ki pogosto puščajo svetleče ionizacijske sledi, ki trajajo več sekund.",
+   "description": "Orionidi so drugi meteorski roj, ki ga vsako leto povzroča Halleyjev komet, izvirajo pa iz bližine Orionove dvignjene gorjače. Vrhunec dosežejo pri približno 20 meteorjih na uro, znani pa so po hitrih, pogosto svetlih meteorjih, za katerimi velikokrat ostajajo žareče ionizacijske sledi, ki trajajo več sekund.",
    "fun_fact": "Halleyjev komet je odgovoren za dva letna meteorska roja: Eta Akvaridi v maju, ko Zemlja prečka kometnino sled odhajajoče trdne snovi, in Orionidi v oktobru, ko Zemlja prečka sled prihajajoče trdne snovi. Skupaj nam omogočata, da dvakrat letno vzorčimo starodavno Halleyevo prah."
   },
   "shower/perseids": {
@@ -1725,8 +1725,8 @@
    "fun_fact": "Za razliko od večine večjih meteornih rojev, ki izvirajo iz kometov, je matično telo Kvadrantidov asteroid 2003 EH1 — za katerega se domneva, da je mirujuče jedro kometa, ki je izgorel pred stoletji. Njegova obstoj je bil potrjen šele leta 2003."
   },
   "shower/southerntaurids": {
-   "description": "Južni Tauridi so dolgotrajen, šibak meteorski roj, katerega radiant je v ozvezdju Bika, ki proizvede le približno 5 meteorjev na uro, a je aktiven tedne dolgo jeseni. So južna veja kompleksa Tauridov, ki vključuje tudi Severne Tauride, in izvirajo iz komet 2P/Encke.",
-   "fun_fact": "Južni Tauridi so pravzaprav dva meteorska roja v enem: letna komponenta, ki doseže vrhunec okoli 14. oktobra, in komponenta roja ognjenih krogel, ki doseže vrhunec okoli 5. novembra. Roj je bogat z ognjenimi kroglami in je pogosto vzrok za porast poročil o ognjenih krogih od septembra do novembra. Okoli noči čarovnic leta 2005 se je pojavilo toliko svetlih primerkov, da so postali znani kot »ognjene krogle za noč čarovnic«, leta 2015 pa so evropski opazovalci zabeležili več kot 100."
+   "description": "Južni Tavridi so dolg, šibak meteorski roj, ki seva iz Bika, z le približno 5 meteorji na uro, a je dejaven več tednov jeseni. So južna veja kompleksa Tavridov, ki vključuje tudi Severne Tavride, sprošča pa jih komet 2P/Encke.",
+   "fun_fact": "Južni Tavridi so pravzaprav dva roja v enem: letna komponenta, ki doseže vrhunec okoli 14. oktobra, in komponenta roja bolidov, ki doseže vrhunec okoli 5. novembra. Roj je bogat z bolidi in pogosto povzroči porast poročil o bolidih od septembra do novembra. Okoli noči čarovnic leta 2005 se je pojavilo toliko svetlih bolidov, da so postali znani kot „bolidi noči čarovnic“, leta 2015 pa so jih evropski opazovalci zabeležili več kot 100."
   },
   "shower/ursids": {
    "description": "Ursidi so manjši meteorski roj, ki seva iz Malega medveda blizu Severnice, kar jih naredi cirkumpolarne za opazovalce na severni polobli — vidni vso noč brez zahajanja. Dosežejo vrh okoli zimskega solsticija z približno 10 meteorji na uro, matična kometa pa je 8P/Tuttle.",

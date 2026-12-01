@@ -1681,23 +1681,23 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "As Eta Aquáridas são uma das duas chuvas anuais produzidas por detritos do Cometa Halley. Atingindo um pico de até 50 meteoros por hora, a chuva favorece fortemente o hemisfério sul, onde o radiante se eleva alto antes do amanhecer. Os observadores do norte ainda desfrutam de uma taxa respeitável de 30 ou mais por hora.",
+   "description": "As Eta Aquáridas são uma das duas chuvas de meteoros anuais produzidas por detritos do Cometa Halley. Com pico de até 50 meteoros por hora, a chuva favorece fortemente o hemisfério sul, onde o radiante sobe alto antes do amanhecer. Observadores do hemisfério norte ainda aproveitam uma taxa respeitável de 30 ou mais por hora.",
    "fun_fact": "Os meteoros Eta Aquáridas viajam a 66 km/s — rápido o suficiente para que o ar ionizado que criam possa brilhar por vários segundos após o meteoro desaparecer. Você pode ver a poeira antiga de Halley queimando diante de seus olhos, desprendida durante uma das muitas visitas do cometa há milhares de anos atrás."
   },
   "shower/deltaaquariids": {
-   "description": "As Delta Aquáridas do Sul atingem o pico no final de julho e são melhor vistas nas latitudes tropicais e do sul, onde o radiante em Aquarius sobe alto antes do amanhecer. Elas produzem um fluxo constante de meteoros de velocidade média de até 25 por hora, com poucas bolas de fogo brilhantes.",
+   "description": "As Delta Aquáridas do Sul atingem o pico no final de julho e são mais bem observadas em latitudes tropicais e do sul, onde o radiante em Aquário sobe alto antes do amanhecer. Elas produzem um fluxo constante de meteoros de velocidade média, de até 25 por hora, com poucos bólidos brilhantes.",
    "fun_fact": "O corpo progenitor exato das Delta Aquáridas permanece incerto. O principal candidato é o Cometa 96P/Machholz, um cometa incomum de curto período com uma órbita altamente inclinada que se aproxima notavelmente do Sol — mais perto do que o planeta Mercúrio."
   },
   "shower/draconids": {
-   "description": "As Dracônidas são uma chuva de meteoros de curta duração em outubro que se irradia a partir da cabeça de Draco, a qual fica alta no céu noturno para observadores do hemisfério norte. Na maioria dos anos são fracas, com apenas alguns meteoros por hora, mas são famosas por surtos repentinos de centenas ou até milhares de meteoros por hora. Seu corpo progenitor é o cometa 21P/Giacobini-Zinner.",
-   "fun_fact": "Ao contrário da maioria das chuvas, as Dracônidas são mais bem vistas no início da noite, e não antes do amanhecer, porque seu radiante está mais alto quando a noite cai. Os meteoros de movimento lento, a cerca de 20 km/s, produziram tempestades espetaculares em 1933 e 1946."
+   "description": "As Draconídeas são uma chuva de meteoros de curta duração em outubro que irradia da cabeça do Dragão, que fica alta no céu ao anoitecer para observadores do hemisfério norte. Na maioria dos anos são fracas, com apenas alguns meteoros por hora, mas são famosas por surtos repentinos de centenas ou até milhares de meteoros por hora. O seu corpo progenitor é o cometa 21P/Giacobini-Zinner.",
+   "fun_fact": "Ao contrário da maioria das chuvas de meteoros, as Draconídeas observam-se melhor no início da noite do que antes do amanhecer, porque o seu radiante está mais alto ao cair da noite. Os meteoros lentos, a cerca de 20 km/s, produziram tempestades espetaculares em 1933 e 1946."
   },
   "shower/geminids": {
-   "description": "As Geminíadas são amplamente consideradas a melhor chuva de meteoros do ano — prolíficas (até 150 por hora), confiáveis e ativas desde o início da noite, em vez de apenas após a meia-noite. Elas irradiam da constelação de Gêmeos e produzem uma ampla gama de brilhos de meteoros, incluindo bolas de fogo vívidas.",
+   "description": "As Geminídeas são amplamente consideradas a melhor chuva de meteoros do ano — prolífica (até 150 por hora), confiável e ativa desde o início da noite, e não apenas após a meia-noite. Elas irradiam da constelação de Gêmeos e produzem uma grande variedade de brilhos de meteoros, incluindo bolas de fogo intensas.",
    "fun_fact": "Diferentemente de outros grandes chuvas de meteoros, os Geminídeos vêm de um asteroide em vez de um cometa: 3200 Faetonte, um \"cometa rochoso\" cuja órbita o leva mais perto do Sol do que qualquer outro asteroide nomeado. O calor extremo pode fraturar sua superfície rochosa e liberar a poeira que produz a chuva."
   },
   "shower/leonids": {
-   "description": "As Perseidas irradiam-se a partir da foice de Leo e tipicamente produzem cerca de 15 meteoros por hora. Elas são famosas por tempestades espetaculares que irrompem aproximadamente a cada 33 anos, quando a Terra passa através de um filamento de poeira denso liberado pelo Cometa 55P/Tempel-Tuttle. Estas tempestades podem produzir milhares de meteoros por hora.",
+   "description": "As Leônidas irradiam da foice de Leão e normalmente produzem cerca de 15 meteoros por hora. Elas são famosas por tempestades espetaculares que irrompem aproximadamente a cada 33 anos, quando a Terra atravessa um filamento denso de poeira deixado pelo cometa 55P/Tempel-Tuttle. Essas tempestades podem produzir milhares de meteoros por hora.",
    "fun_fact": "A tempestade de Leonídas de 1833 produziu aproximadamente 100.000 meteoros por hora, aterrorizando observadores na América do Norte que temiam que o céu estivesse em chamas. O evento impulsionou o estudo científico das chuvas de meteoros. Tempestades comparáveis ocorreram em 1966 e 1999."
   },
   "shower/lyrids": {
@@ -1705,11 +1705,11 @@
    "fun_fact": "Os Líridas são o mais antigo enxame de meteoros registrado de forma confiável na história. Astrônomos chineses documentaram uma chuva de meteoros \"caindo como chuva\" em 687 a.C. Os detritos vêm do Cometa Thatcher, que leva 415 anos para orbitar o Sol e visitou pela última vez o sistema solar interno em 1861."
   },
   "shower/northerntaurids": {
-   "description": "As Tauridas do Norte são uma chuva de meteoros longa e fraca que irradia de Taurus, produzindo apenas cerca de 5 meteoros por hora, mas estendendo-se por muitas semanas no outono. Elas são o ramo norte do complexo das Tauridas, que também inclui as Tauridas do Sul, e são originadas pelo cometa 2P/Encke.",
-   "fun_fact": "As Taurídeas form a maior corrente de meteoroides no sistema solar interior, consideradas os restos de um cometa com cerca de 40 km de diâmetro que se desintegrou há cerca de 10.000 anos. O ramo norte está associado ao asteroide 2004 TG10, possivelmente um grande fragmento do Cometa Encke. Quando os ramos norte e sul se sobrepõem no final de outubro e início de novembro, a atividade de bólides pode aumentar visivelmente."
+   "description": "As Táuridas do Norte são uma chuva longa e fraca que irradia de Touro, produzindo apenas cerca de 5 meteoros por hora, mas estendendo-se por muitas semanas no outono. São o ramo norte do complexo das Táuridas, que também inclui as Táuridas do Sul, e são provenientes do cometa 2P/Encke.",
+   "fun_fact": "As Táuridas são a maior corrente de meteoroides do sistema solar interno e acredita-se que sejam os restos de um cometa com cerca de 40 km de diâmetro que se fragmentou há cerca de 10.000 anos. O ramo norte está ligado ao asteroide 2004 TG10, possivelmente um grande fragmento do cometa Encke. Quando os ramos norte e sul se sobrepõem no final de outubro e início de novembro, a atividade de bólides pode aumentar visivelmente."
   },
   "shower/orionids": {
-   "description": "As Oriônidas são a segunda chuva de meteoros produzida a cada ano pelo Cometa Halley, radiando próximo à clava erguida de Orion. Com um pico de cerca de 20 por hora, são conhecidas por meteoros rápidos e frequentemente brilhantes que deixam rastros de ionização incandescentes com duração de vários segundos.",
+   "description": "As Oriônidas são a segunda chuva de meteoros produzida a cada ano pelo Cometa Halley, irradiando de perto da clava erguida de Órion. Com pico de cerca de 20 por hora, são conhecidas por meteoros rápidos, frequentemente brilhantes, que muitas vezes deixam rastros luminosos de ionização que duram vários segundos.",
    "fun_fact": "O Cometa de Halley é responsável por dois chuveiros de meteoros anuais: as Eta Aquáridas em maio, quando a Terra cruza a trilha de detritos de saída do cometa, e as Oriónidas em outubro, quando a Terra cruza a trilha de entrada. Juntos, eles nos permitem amostrar poeira antiga de Halley duas vezes por ano."
   },
   "shower/perseids": {
@@ -1725,8 +1725,8 @@
    "fun_fact": "Ao contrário da maioria dos grandes chuvas de meteoros que originam de cometas, o corpo progenitor dos Quadrantídeos é o asteroide 2003 EH1 — pensado ser o núcleo adormecido de um cometa que se extinguiu há séculos. Sua existência foi confirmada apenas em 2003."
   },
   "shower/southerntaurids": {
-   "description": "As Táuridas do Sul são uma chuva de meteoros longa e fraca que irradia de Touro, produzindo apenas cerca de 5 meteoros por hora, mas ativa durante semanas no outono. Elas são o ramo meridional do complexo das Táuridas, que também inclui as Táuridas do Norte, e são originadas pelo Cometa 2P/Encke.",
-   "fun_fact": "As Táuridas do Sul são, na verdade, duas chuvas em uma: um componente anual que atinge o pico por volta de 14 de outubro e um componente de enxame de bólidos que atinge o pico por volta de 5 de novembro. A chuva é rica em bólidos e costuma estar por trás de um aumento nos relatos de bólidos de setembro a novembro. Perto do Halloween de 2005, tantos objetos brilhantes apareceram que ficaram conhecidos como os \"bólidos do Halloween\", e em 2015 observadores europeus registraram mais de 100."
+   "description": "As Táuridas do Sul são uma chuva de meteoros longa e fraca que irradia de Touro, produzindo apenas cerca de 5 meteoros por hora, mas ativa durante semanas no outono. São o ramo sul do complexo das Táuridas, que também inclui as Táuridas do Norte, e têm origem no cometa 2P/Encke.",
+   "fun_fact": "As Táuridas do Sul são, na verdade, duas chuvas em uma só: um componente anual que atinge o pico por volta de 14 de outubro e um componente de enxame de bolas de fogo que atinge o pico por volta de 5 de novembro. A chuva é rica em bolas de fogo e muitas vezes está por trás de um aumento nos relatos de bolas de fogo de setembro a novembro. Por volta do Halloween de 2005, apareceram tantas e tão brilhantes que ficaram conhecidas como as \"bolas de fogo de Halloween\", e em 2015 observadores europeus contabilizaram mais de 100."
   },
   "shower/ursids": {
    "description": "Os Ursídeos são um chuveiro menor irradiando de Ursa Menor, perto de Polaris, tornando-os circumpolar para observadores do hemisfério norte — visíveis a noite toda sem se pôr. Eles atingem o pico perto do solstício de inverno em cerca de 10 meteoros por hora, e o cometa progenitor é 8P/Tuttle.",

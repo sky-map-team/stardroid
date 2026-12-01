@@ -1561,7 +1561,7 @@
    "search_subtext": "Space probe"
   },
   "shower/aquariids": {
-   "description": "The Eta Aquariids are one of two annual showers produced by debris from Halley's Comet. Peaking at up to 50 meteors per hour, the shower strongly favors the southern hemisphere, where the radiant rises high before dawn. Northern observers still enjoy a respectable rate of 30 or more per hour.",
+   "description": "The Eta Aquariids are one of two annual showers produced by debris from Halley's Comet. Peaking at up to 50 meteors per hour, the shower strongly favours the southern hemisphere, where the radiant rises high before dawn. Northern observers still enjoy a respectable rate of 30 or more per hour.",
    "fun_fact": "Eta Aquariid meteors travel at 66 km/s — fast enough that the ionised air they create can glow for several seconds after the meteor has gone. You may see Halley's ancient dust burning up in front of your eyes, shed during one of the comet's many visits thousands of years ago."
   },
   "shower/deltaaquariids": {
@@ -1606,7 +1606,7 @@
   },
   "shower/southerntaurids": {
    "description": "The Southern Taurids are a long, weak shower radiating from Taurus, producing only about 5 meteors per hour but active for weeks in autumn. They are the southern branch of the Taurid complex, which also includes the Northern Taurids, and are shed by Comet 2P/Encke.",
-   "fun_fact": "The Southern Taurids are really two showers in one: an annual component that peaks around October 14, and a fireball-swarm component that peaks around November 5. The shower is rich in fireballs and is often behind a rise in fireball reports from September through November. Around Halloween 2005 so many bright ones appeared that they became known as the \"Halloween fireballs\", and in 2015 European observers recorded more than 100."
+   "fun_fact": "The Southern Taurids are really two showers in one: an annual component that peaks around 14 October, and a fireball-swarm component that peaks around 5 November. The shower is rich in fireballs and is often behind a rise in fireball reports from September to November. Around Halloween 2005 so many bright ones appeared that they became known as the \"Halloween fireballs\", and in 2015 European observers recorded more than 100."
   },
   "shower/ursids": {
    "description": "The Ursids are a minor shower radiating from Ursa Minor, near Polaris, making them circumpolar for northern hemisphere observers — visible all night without setting. They peak around the winter solstice at about 10 meteors per hour, and the parent comet is 8P/Tuttle.",
