@@ -261,8 +261,8 @@ used, now shared) and `planEclipseAlert` (next eclipse, not over, Moon up at the
 gains the pass and eclipse words. Android's eclipse planner and `PassAlerts.armBestPass` call
 the shared functions. The pass lead stays a parameter: Android passes 10 minutes for Doze, iOS
 passes 6. The two station ids moved to `core/astronomy` (`SpaceStations`) so the surfaces module
-need not depend on `shared/layers`. Android's eclipse text shows the eclipse's peak time after
-"Begins around"; that is kept as it was and tracked in #1266.
+need not depend on `shared/layers`. The eclipse text's "Begins around" time is the visible
+start the alert is timed from (`eclipseAlertPoint`), not the peak (#1266).
 
 **Slice 4 (built):** the iOS scheduler. `NotificationPlanAhead` (in `shared/surfaces`) plans the
 next three nights, the passes over three days and the next eclipse within 60 days, and renders

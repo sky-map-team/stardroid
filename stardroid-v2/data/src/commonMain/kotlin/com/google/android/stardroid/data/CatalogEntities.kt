@@ -147,8 +147,8 @@ data class ObjectNameFtsEntity(
 /**
  * Meteor-shower activity sidecar (layers-and-app.md): the annual window and peak rate for a
  * `celestial_object` whose `layer_kind` is `meteor_showers`. Dates are year-agnostic `"MM-DD"`
- * text ([com.google.android.stardroid.catalog.MonthDay.parse]); windows never cross a year
- * boundary. Cleanup on pack replacement keys through the owning object ([PackDao]).
+ * text ([com.google.android.stardroid.catalog.MonthDay.parse]); windows may wrap past
+ * Dec 31. Cleanup on pack replacement keys through the owning object ([PackDao]).
  */
 @Entity(tableName = "meteor_shower")
 data class MeteorShowerEntity(

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The sun icon on the wide moon widget, in Star Gold (WidgetColors.STAR_GOLD). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="56dp"
+    android:height="56dp"
+    android:viewportWidth="56"
+    android:viewportHeight="56">
+    <path
+        android:fillColor="#FFFFC107"
+        android:pathData="M28,16a12,12 0,1 1,0 24a12,12 0,1 1,0 -24z" />
+    <path
+        android:pathData="M28,2V10M28,46V54M2,28H10M46,28H54M9.6,9.6L15.3,15.3M40.7,40.7L46.4,46.4M9.6,46.4L15.3,40.7M40.7,15.3L46.4,9.6"
+        android:strokeWidth="3.5"
+        android:strokeColor="#FFFFC107"
+        android:strokeLineCap="round" />
+</vector>

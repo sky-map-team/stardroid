@@ -199,13 +199,18 @@ planet/uranus,Уран,1
 planet/venus,Венера,1
 shower/aquariids,Ета Аквариди,1
 shower/deltaaquariids,Дельта Аквариди,1
+shower/draconids,Драконіди,1
 shower/geminids,Гемініди,1
 shower/leonids,Леоніди,1
 shower/lyrids,Ліриди,1
+shower/northerntaurids,Північні Тауриди,1
+shower/northerntaurids,Taurids,0
 shower/orionids,Оріоніди,1
 shower/perseids,Персеїди,1
 shower/puppidvelids,Пуппіди-Веліди,1
 shower/quadrantids,Квадрантиди,1
+shower/southerntaurids,Південні Тауриди,1
+shower/southerntaurids,Taurids,0
 shower/ursids,Урсіди,1
 star/achernar,Ахернар,1
 star/acrux,Акрукс,1

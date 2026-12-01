@@ -11,9 +11,12 @@ package com.google.android.stardroid.surfaces
 import com.google.android.stardroid.astronomy.LunarEclipseCircumstances
 import com.google.android.stardroid.astronomy.LunarEclipseType
 import com.google.android.stardroid.astronomy.LunarPhase
+import com.google.android.stardroid.astronomy.SolarEclipseCircumstances
+import com.google.android.stardroid.astronomy.SolarEclipseType
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.SpaceStations
 import com.google.android.stardroid.astronomy.azimuthDeg
+import com.google.android.stardroid.astronomy.isCentral
 import com.google.android.stardroid.events.DARK_MOON_FRACTION
 import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.events.TonightSky
@@ -144,6 +147,15 @@ class NotificationText(
                     eclipseType(event.circumstances),
                     formatTime(event.circumstances.greatestEclipse),
                 )
+            is SkyEvent.SolarEclipseUpcoming ->
+                HighlightText(
+                    solarEclipseType(event.circumstances),
+                    texts.text(
+                        TextId.TONIGHT_TRAILING_ECLIPSE_COVERED,
+                        percentCovered(event.circumstances),
+                        formatTime(event.circumstances.greatestEclipse),
+                    ),
+                )
         }
 
     /** [satelliteName] names a satellite that is not one of the stations. */
@@ -161,9 +173,63 @@ class NotificationText(
     fun eclipseTitle(eclipse: LunarEclipseCircumstances): String =
         texts.text(TextId.NOTIF_ECLIPSE_TITLE, eclipseType(eclipse))
 
-    // The time shown is the eclipse's peak, as Android's alert has always shown it.
+    // "Begins around": the visible start the alert is timed from, not the peak.
     fun eclipseBody(eclipse: LunarEclipseCircumstances): String =
-        texts.text(TextId.NOTIF_ECLIPSE_TEXT, formatTime(eclipse.greatestEclipse))
+        texts.text(
+            TextId.NOTIF_ECLIPSE_TEXT,
+            formatTime(NotificationPlanner.eclipseAlertPoint(eclipse)),
+        )
+
+    /** The evening-before heads-up, so there is time to find eclipse glasses. */
+    fun solarEclipseTomorrowTitle(eclipse: SolarEclipseCircumstances): String =
+        texts.text(TextId.NOTIF_SOLAR_ECLIPSE_TOMORROW_TITLE, solarEclipseType(eclipse))
+
+    fun solarEclipseSoonTitle(eclipse: SolarEclipseCircumstances): String =
+        texts.text(TextId.NOTIF_SOLAR_ECLIPSE_SOON_TITLE, solarEclipseType(eclipse))
+
+    /**
+     * When it starts and how deep it gets, with the safety line. Near the path edge it reads as a
+     * partial: promising totality there could have someone take their glasses off too soon.
+     */
+    fun solarEclipseBody(eclipse: SolarEclipseCircumstances): String {
+        val begins = formatTime(eclipse.visibleBegin)
+        val centralBegin = eclipse.centralBegin
+        val centralEnd = eclipse.centralEnd
+        val centralShown = eclipse.isCentral && !eclipse.nearPathEdge
+        if (centralShown && centralBegin != null && centralEnd != null) {
+            return texts.text(
+                if (eclipse.type == SolarEclipseType.TOTAL) {
+                    TextId.NOTIF_SOLAR_ECLIPSE_TOTAL_TEXT
+                } else {
+                    TextId.NOTIF_SOLAR_ECLIPSE_ANNULAR_TEXT
+                },
+                begins,
+                formatTime(maxOf(centralBegin, eclipse.visibleBegin)),
+                formatTime(minOf(centralEnd, eclipse.visibleEnd)),
+            )
+        }
+        return texts.text(
+            TextId.NOTIF_SOLAR_ECLIPSE_PARTIAL_TEXT,
+            begins,
+            percentCovered(eclipse),
+            formatTime(eclipse.greatestEclipse),
+        )
+    }
+
+    private fun solarEclipseType(eclipse: SolarEclipseCircumstances): String =
+        texts.text(
+            when {
+                eclipse.nearPathEdge && eclipse.pathType == SolarEclipseType.TOTAL ->
+                    TextId.TONIGHT_SOLAR_ECLIPSE_EDGE_TOTAL
+                eclipse.nearPathEdge -> TextId.TONIGHT_SOLAR_ECLIPSE_EDGE_ANNULAR
+                eclipse.type == SolarEclipseType.TOTAL -> TextId.TONIGHT_SOLAR_ECLIPSE_TOTAL
+                eclipse.type == SolarEclipseType.ANNULAR -> TextId.TONIGHT_SOLAR_ECLIPSE_ANNULAR
+                else -> TextId.TONIGHT_SOLAR_ECLIPSE_PARTIAL
+            },
+        )
+
+    private fun percentCovered(eclipse: SolarEclipseCircumstances): Int =
+        (eclipse.obscuration * 100).roundToInt()
 
     private fun eclipseType(eclipse: LunarEclipseCircumstances): String =
         texts.text(

@@ -30,6 +30,9 @@ object AnalyticsEvents {
     const val USER_LOCALE = "user_locale_prop"
     const val COMPLETED_WARM_WELCOME = "warm_welcome_done_prop"
 
+    // The backend actually drawing the sky ("gles1"/"gles3"), after any fallback.
+    const val RENDERER_BACKEND = "renderer_backend_prop"
+
     // Startup gates.
     const val TOS_ACCEPTED_EVENT = "TOS_accepted_ev"
     const val TOS_REJECTED_EVENT = "TOS_rejected_ev"
@@ -71,6 +74,8 @@ object AnalyticsEvents {
     const val CALIBRATION_OPENED_LABEL = "calibration_opened"
     const val TIME_TRAVEL_OPENED_LABEL = "time_travel_opened"
     const val GALLERY_OPENED_LABEL = "gallery_opened"
+    const val TONIGHT_OPENED_LABEL = "tonight_opened"
+    const val LOCATION_OPENED_LABEL = "location_opened"
     const val WIDGETS_OPENED_LABEL = "widgets_opened"
     const val DIAGNOSTICS_OPENED_LABEL = "diagnostics_opened"
 
@@ -120,6 +125,7 @@ object AnalyticsEvents {
     const val WIDGET_TYPE_UNKNOWN = "unknown"
     const val WIDGET_PIN_SOURCE = "pin_source"
     const val WIDGET_PIN_SOURCE_MOON_CARD = "moon_card"
+    const val WIDGET_PIN_SOURCE_SUN_CARD = "sun_card"
     const val WIDGET_PIN_SOURCE_WIDGETS_SHEET = "widgets_sheet"
     const val WIDGET_PIN_OUTCOME = "pin_outcome"
     const val WIDGET_PIN_DIALOG_SHOWN = "dialog_shown"
@@ -131,14 +137,16 @@ object AnalyticsEvents {
     // what would tell us a retry bug is loose in production *before* anyone gets firewalled.
     const val SATELLITE_FETCH_FAILED_EVENT = "satellite_fetch_failed"
     const val SATELLITE_FETCH_HTTP_CODE = "http_code"
+
+    // http_code for a timeout that opened or extended the circuit: no response, so no status.
+    // Keep equal in tools/satellite-alerts/Code.gs and tools/satellite_alerts.py.
+    const val SATELLITE_FETCH_TIMEOUT_CODE = "timeout"
     const val SATELLITE_FETCH_CIRCUIT_OPENED = "circuit_opened"
     const val SATELLITE_FETCH_CIRCUIT_OPEN_UNTIL = "circuit_open_until"
 
-    // Samples 1 in SATELLITE_FETCH_OK_SAMPLE_ONE_IN successes so volume can be estimated.
-    // Keep SAMPLE_ONE_IN equal in tools/satellite-alerts/Code.gs (redeploy it by hand) and in
-    // tools/satellite_alerts.py.
+    // Fires on every successful download. Builds before 2.4.0 (and the 2.4.0 beta) sampled 1 in
+    // 100; the alert tools in tools/ no longer scale the count.
     const val SATELLITE_FETCH_OK_EVENT = "satellite_fetch_ok"
-    const val SATELLITE_FETCH_OK_SAMPLE_ONE_IN = 100
 
     const val SATELLITE_CIRCUIT_CLOSED_EVENT = "satellite_circuit_closed"
     const val SATELLITE_CIRCUIT_OPEN_HOURS = "open_hours"

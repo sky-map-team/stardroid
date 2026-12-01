@@ -20,12 +20,16 @@ import com.google.android.stardroid.astronomy.MeeusEphemeris
 import com.google.android.stardroid.astronomy.NAUTICAL_TWILIGHT_SUN_ALT_DEG
 import com.google.android.stardroid.astronomy.RiseSetIndicator
 import com.google.android.stardroid.astronomy.SatellitePass
+import com.google.android.stardroid.astronomy.SolarEclipseCircumstances
+import com.google.android.stardroid.astronomy.SolarEclipseType
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.altitudeDeg
 import com.google.android.stardroid.astronomy.azimuthDeg
 import com.google.android.stardroid.astronomy.nextLunarEclipse
 import com.google.android.stardroid.astronomy.nextLunarPhaseEvent
 import com.google.android.stardroid.astronomy.nextRiseSetTime
+import com.google.android.stardroid.astronomy.nextSolarEclipse
+import com.google.android.stardroid.astronomy.solarEclipseNear
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.math.LatLong
@@ -118,6 +122,15 @@ sealed interface SkyEvent {
      */
     data class LunarEclipseUpcoming(
         val circumstances: LunarEclipseCircumstances,
+        override val quality: Double,
+    ) : SkyEvent
+
+    /**
+     * A solar eclipse visible from the user's location, starting soon or under way. Daytime, so
+     * not "tonight" strictly, but nothing else in the sky is worth more notice.
+     */
+    data class SolarEclipseUpcoming(
+        val circumstances: SolarEclipseCircumstances,
         override val quality: Double,
     ) : SkyEvent
 }
@@ -229,6 +242,23 @@ private fun eclipseQuality(type: LunarEclipseType): Double =
         LunarEclipseType.NONE -> 0.0
     }
 
+/**
+ * The least share of the Sun's area covered for a solar eclipse to be worth showing anywhere.
+ * Below about a tenth the sky doesn't visibly change and only eclipse glasses would show it.
+ */
+const val SOLAR_ECLIPSE_MIN_OBSCURATION = 0.1
+
+/**
+ * Ranks a solar eclipse above anything else this engine knows: a total one above a total lunar
+ * eclipse, and even a 10% partial at planet level, since it is still rarer than any planet.
+ */
+fun solarEclipseQuality(eclipse: SolarEclipseCircumstances): Double =
+    when (eclipse.type) {
+        SolarEclipseType.TOTAL -> 1.0
+        SolarEclipseType.ANNULAR -> 0.97
+        SolarEclipseType.PARTIAL -> 0.6 + 0.3 * eclipse.obscuration
+    }
+
 /** How far ahead the countdown looks; showers beyond this fall to the next lunation. */
 private const val COUNTDOWN_HORIZON_DAYS = 45
 
@@ -276,6 +306,7 @@ fun tonightSky(
     highlights +=
         passes.map { SkyEvent.SatellitePassTonight(it, passQuality(it.peakMagnitude)) }
     lunarEclipseUpcoming(now, location)?.let { highlights += it }
+    location?.let { solarEclipseUpcoming(now, it) }?.let { highlights += it }
     if (location != null) {
         highlights += planetEvents(now, sunset ?: now, location, ephemeris)
         moonPhaseTonight(now, ephemeris)?.let { highlights += it }
@@ -332,7 +363,17 @@ fun upcomingEvents(
                         RiseSetIndicator.SET,
                         ephemeris,
                     )
-                planetEvents(from, sunset ?: from, location, ephemeris, setOf(target.body))
+                val planets =
+                    planetEvents(from, sunset ?: from, location, ephemeris, setOf(target.body))
+                val eclipse =
+                    if (target.body == SolarSystemBody.SUN) {
+                        nextSolarEclipse(from, location, SOLAR_ECLIPSE_MIN_OBSCURATION)?.let {
+                            SkyEvent.SolarEclipseUpcoming(it, solarEclipseQuality(it))
+                        }
+                    } else {
+                        null
+                    }
+                planets + listOfNotNull(eclipse)
             }
         }
     }
@@ -452,6 +493,25 @@ private fun lunarEclipseUpcoming(
         return null
     }
     return SkyEvent.LunarEclipseUpcoming(eclipse, eclipseQuality(eclipse.type))
+}
+
+/**
+ * The next solar eclipse seen from [location], if its visible part overlaps
+ * [now, now + ECLIPSE_HIGHLIGHT_HORIZON_DAYS]. Needs a location: unlike a lunar eclipse, whether
+ * there is one at all depends on where you stand.
+ */
+private fun solarEclipseUpcoming(
+    now: Instant,
+    location: LatLong,
+): SkyEvent.SolarEclipseUpcoming? {
+    // Only the one new moon that could fall in the window: this runs for every tonight sky, and
+    // a full nextSolarEclipse search would look years ahead.
+    val newMoon = nextLunarPhaseEvent(LunarPhase.NEW, now - 1.days, MeeusEphemeris)
+    if (newMoon > now + (ECLIPSE_HIGHLIGHT_HORIZON_DAYS + 1).days) return null
+    val eclipse = solarEclipseNear(newMoon, location) ?: return null
+    if (eclipse.visibleEnd < now || eclipse.obscuration < SOLAR_ECLIPSE_MIN_OBSCURATION) return null
+    if (eclipse.visibleBegin > now + ECLIPSE_HIGHLIGHT_HORIZON_DAYS.days) return null
+    return SkyEvent.SolarEclipseUpcoming(eclipse, solarEclipseQuality(eclipse))
 }
 
 /**

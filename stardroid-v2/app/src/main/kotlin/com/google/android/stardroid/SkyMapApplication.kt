@@ -14,6 +14,7 @@ import coil.ImageLoader
 import coil.ImageLoaderFactory
 import com.google.android.stardroid.announcements.AnnouncementScheduler
 import com.google.android.stardroid.eclipses.EclipseAlertScheduler
+import com.google.android.stardroid.eclipses.SolarEclipseAlertScheduler
 import com.google.android.stardroid.layers.LayerParameter
 import com.google.android.stardroid.layers.SolarSystemLayer
 import com.google.android.stardroid.notifications.NotificationScheduler
@@ -106,8 +107,10 @@ class SkyMapApplication : Application(), ImageLoaderFactory {
                 .collect { wanted ->
                     if (wanted && experimentConfig.isEnabled(Experiment.NOTIFICATIONS)) {
                         EclipseAlertScheduler.ensureScheduled(this@SkyMapApplication)
+                        SolarEclipseAlertScheduler.ensureScheduled(this@SkyMapApplication)
                     } else {
                         EclipseAlertScheduler.cancel(this@SkyMapApplication)
+                        SolarEclipseAlertScheduler.cancel(this@SkyMapApplication)
                     }
                 }
         }

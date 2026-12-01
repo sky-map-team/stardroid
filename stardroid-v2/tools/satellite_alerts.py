@@ -21,8 +21,8 @@ from zoneinfo import ZoneInfo
 
 FAILED = "satellite_fetch_failed"
 OK = "satellite_fetch_ok"
-# Must match SATELLITE_FETCH_OK_SAMPLE_ONE_IN in AnalyticsEvents.kt.
-SAMPLE_ONE_IN = 100
+# Unsampled from 2.4.0 on; earlier builds sampled 1 in 100, a negligible cohort by now.
+SAMPLE_ONE_IN = 1
 API = "https://analyticsdata.googleapis.com/v1beta/properties/{}:runReport"
 
 
@@ -32,8 +32,9 @@ def daily_counts(rows):
         totals.setdefault(event, {}).setdefault(day, 0)
         totals[event][day] += n
         if event == FAILED:
-            # http_code is client-supplied; only real status codes may reach the issue text.
-            code = code if re.fullmatch(r"\d{3}", code or "") else "other"
+            # http_code is client-supplied; only real status codes (or the timeout marker)
+            # may reach the issue text.
+            code = code if re.fullmatch(r"\d{3}|timeout", code or "") else "other"
             by_code.setdefault(day, {}).setdefault(code, 0)
             by_code[day][code] += n
     return totals, by_code

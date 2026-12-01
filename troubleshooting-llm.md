@@ -279,6 +279,28 @@ something — it's working as designed.
 
 ---
 
+### CAT-STARS · Too many objects / stars all look the same / can't filter faint stars (v2)
+
+**What users say:** "too many objects", "the update is confusing", "cluttered", "can't tell bright
+stars from faint ones", "no way to hide faint stars"
+
+**Real cause:** v2 currently draws stars at only two brightness levels and has no magnitude
+filter, so the sky can look busy and bright stars don't stand out. A redesign that fixes both is
+planned (expected to launch around the end of December 2026).
+
+**Response framing:** Acknowledge it's a fair point, say we know about it and a fix is coming.
+Don't promise an exact date or describe the design beyond "star brightness display and a
+magnitude filter".
+
+**Steps to suggest:**
+1. Tell the user a redesign of star brightness display plus a magnitude filter is coming in an
+   upcoming update (roughly the next month)
+2. Say we hope they like it
+
+**Do NOT suggest:** a current setting that hides faint stars (none exists), or a firm release date.
+
+---
+
 ### CAT-7 · "App is useless" / very negative (1–2 star, no specific technical complaint)
 
 **Response framing:** Express genuine regret. Ask what specifically went wrong so the team can

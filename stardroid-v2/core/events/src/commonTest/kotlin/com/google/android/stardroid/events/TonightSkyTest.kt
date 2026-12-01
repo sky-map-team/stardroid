@@ -11,6 +11,7 @@ package com.google.android.stardroid.events
 
 import com.google.android.stardroid.astronomy.LunarEclipseType
 import com.google.android.stardroid.astronomy.LunarPhase
+import com.google.android.stardroid.astronomy.SolarEclipseType
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.MeteorShower
@@ -189,12 +190,43 @@ class TonightSkyTest {
     fun upcomingBody_forAnObjectThatIsNotAPlanetIsEmpty() {
         val events =
             upcomingEvents(
-                EventTarget.Body(SolarSystemBody.SUN),
+                EventTarget.Body(SolarSystemBody.MOON),
                 utc(2023, 11, 10, 17),
                 LONDON,
                 UTC,
             )
         assertThat(events).isEqualTo(emptyList<SkyEvent>())
+    }
+
+    // London saw 42% of the Sun covered at 11:03 UTC on 29 March 2025 (Skyfield + DE421).
+    @Test
+    fun upcomingSun_isTheNextSolarEclipseSeenFromHere() {
+        val events =
+            upcomingEvents(
+                EventTarget.Body(SolarSystemBody.SUN),
+                utc(2023, 11, 10, 17),
+                LONDON,
+                UTC,
+            )
+        val eclipse = events.filterIsInstance<SkyEvent.SolarEclipseUpcoming>().single()
+        assertThat(eclipse.circumstances.type).isEqualTo(SolarEclipseType.PARTIAL)
+        assertThat(eclipse.circumstances.magnitude).isWithin(0.006).of(0.4165)
+        val offBy = eclipse.circumstances.greatestEclipse - utc(2025, 3, 29, 11, 3, 26)
+        assertThat(offBy.absoluteValue.inWholeSeconds).isLessThan(90L)
+    }
+
+    @Test
+    fun aSolarEclipseSeenFromHereIsTheTopHighlight() {
+        val sky = tonightSky(utc(2026, 8, 11, 12), LONDON, emptyList(), UTC)
+        val eclipse = sky.highlights.first()
+        assertThat(eclipse).isInstanceOf(SkyEvent.SolarEclipseUpcoming::class)
+    }
+
+    @Test
+    fun aSolarEclipseOnTheFarSideOfTheWorldIsNotAHighlight() {
+        val sydney = LatLong(-33.8688, 151.2093)
+        val sky = tonightSky(utc(2026, 8, 11, 12), sydney, emptyList(), UTC)
+        assertThat(sky.highlights.filterIsInstance<SkyEvent.SolarEclipseUpcoming>()).isEmpty()
     }
 
     private companion object {
@@ -218,6 +250,8 @@ class TonightSkyTest {
             month: Int,
             day: Int,
             hour: Int = 0,
-        ) = LocalDateTime(year, month, day, hour, 0, 0).toInstant(TimeZone.UTC)
+            minute: Int = 0,
+            second: Int = 0,
+        ) = LocalDateTime(year, month, day, hour, minute, second).toInstant(TimeZone.UTC)
     }
 }

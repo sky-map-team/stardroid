@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.data.generator
 
+import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.catalog.NameNormalizer
 
@@ -144,11 +145,12 @@ data class CatalogData(
             require(owner.layerKind == "meteor_showers") {
                 "shower '${s.objectId}' must have layer_kind 'meteor_showers'"
             }
-            val window = listOf(s.activeFrom, s.peak, s.activeTo).map(MonthDay::parse)
-            // Windows must not cross a year boundary (the layer's date math assumes it).
-            require(window.zipWithNext().all { (a, b) -> a <= b }) {
-                "shower '${s.objectId}' window is not ordered: " +
-                    "${s.activeFrom} <= ${s.peak} <= ${s.activeTo}"
+            // from -> peak -> to must run forward in order; the window may wrap past Dec 31.
+            val (from, peak, to) = listOf(s.activeFrom, s.peak, s.activeTo).map(MonthDay::parse)
+            require(MeteorShower.isWindowOrdered(from, peak, to)) {
+                "shower '${s.objectId}' window is not ordered (from -> peak -> to, at most " +
+                    "${MeteorShower.MAX_WINDOW_DAYS} days): " +
+                    "${s.activeFrom}, ${s.peak}, ${s.activeTo}"
             }
             require(s.peakZhr > 0) { "shower '${s.objectId}' has non-positive peak_zhr" }
         }

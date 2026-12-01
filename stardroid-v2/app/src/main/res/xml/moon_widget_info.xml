@@ -1,18 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- The moon-phase widget (D69): 2×2 cells by default, freely resizable down to 1×1
-     (MoonWidget swaps to a compact layout below 2×2).
+<!-- The moon and sun widget (D69): 4×2 cells by default, which is where the sun column joins
+     the moon's; freely resizable down to 1×1 (a single column from 2×2, a compact layout below).
      updatePeriodMillis stays 0 — refresh belongs to MoonWidgetScheduler's WorkManager job,
      not AppWidgetManager alarms. -->
 <appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
     android:description="@string/moon_widget_description"
     android:initialLayout="@layout/moon_widget_initial"
-    android:minWidth="110dp"
+    android:minWidth="250dp"
     android:minHeight="110dp"
     android:minResizeWidth="40dp"
     android:minResizeHeight="40dp"
-    android:previewLayout="@layout/moon_widget_initial"
+    android:previewLayout="@layout/moon_widget_preview"
     android:resizeMode="horizontal|vertical"
-    android:targetCellWidth="2"
+    android:targetCellWidth="4"
     android:targetCellHeight="2"
     android:updatePeriodMillis="0"
     android:widgetCategory="home_screen" />

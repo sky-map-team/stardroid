@@ -1,3 +1,1 @@
-<b><font color="#F67E81">New in 2.4</font></b> A Tonight sheet for what's worth seeing now, through-camera mode (beta), a new graphics engine (beta), TON 618/Voyager/BepiColombo added to search, and satellites returning in a gradual rollout.
-
-<b><font color="#F67E81">New in 2.3</font></b> Satellites (ISS, Tiangong) with pass alerts, live facts and upcoming events on info cards, and a new graphics engine beta in Settings.
+<b><font color="#F67E81">جدید در نسخه ۲.۴</font></b> کسوف و خورشیدگرفتگی‌ها، کارت امشب، موتور گرافیکی جدید به عنوان پیش‌فرض، ویجت ماه و خورشید، TON ۶۱۸ و ویجر در بخش جستجو، و فعال‌سازی تدریجی ماهواره‌ها.

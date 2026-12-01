@@ -39,6 +39,9 @@ import com.google.android.stardroid.astronomy.LunarEclipseCircumstances
 import com.google.android.stardroid.astronomy.LunarEclipseType
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.SatellitePass
+import com.google.android.stardroid.astronomy.SolarEclipseCircumstances
+import com.google.android.stardroid.astronomy.SolarEclipseType
+import com.google.android.stardroid.astronomy.isCentral
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.events.DARK_MOON_FRACTION
@@ -78,6 +81,10 @@ import com.google.android.stardroid.ui.resources.object_info_rises
 import com.google.android.stardroid.ui.resources.object_info_see_also
 import com.google.android.stardroid.ui.resources.object_info_sets
 import com.google.android.stardroid.ui.resources.object_info_size
+import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_annularity
+import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_covered
+import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_greatest
+import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_safety
 import com.google.android.stardroid.ui.resources.object_info_spectral_class
 import com.google.android.stardroid.ui.resources.object_info_upcoming
 import com.google.android.stardroid.ui.resources.satellite_no_pass
@@ -91,6 +98,11 @@ import com.google.android.stardroid.ui.resources.tonight_dark_skies
 import com.google.android.stardroid.ui.resources.tonight_lunar_eclipse_partial
 import com.google.android.stardroid.ui.resources.tonight_lunar_eclipse_penumbral
 import com.google.android.stardroid.ui.resources.tonight_lunar_eclipse_total
+import com.google.android.stardroid.ui.resources.tonight_solar_eclipse_annular
+import com.google.android.stardroid.ui.resources.tonight_solar_eclipse_edge_annular
+import com.google.android.stardroid.ui.resources.tonight_solar_eclipse_edge_total
+import com.google.android.stardroid.ui.resources.tonight_solar_eclipse_partial
+import com.google.android.stardroid.ui.resources.tonight_solar_eclipse_total
 import com.google.android.stardroid.ui.resources.tonight_trailing_direction
 import com.google.android.stardroid.ui.resources.tonight_trailing_moon
 import com.google.android.stardroid.ui.resources.upcoming_shower_peak
@@ -418,6 +430,7 @@ private fun UpcomingSection(upcoming: Upcoming) {
                 when (event) {
                     is SkyEvent.MoonPhaseTonight -> MoonPhaseRow(event)
                     is SkyEvent.LunarEclipseUpcoming -> EclipseRow(event.circumstances)
+                    is SkyEvent.SolarEclipseUpcoming -> SolarEclipseRow(event.circumstances)
                     is SkyEvent.ShowerPeak -> ShowerPeakRow(event)
                     is SkyEvent.WellPlacedPlanet -> WellPlacedPlanetRow(event)
                     // Passes are the table above; other events have no card row.
@@ -605,6 +618,57 @@ private fun EclipseRow(circumstances: LunarEclipseCircumstances) {
             style = MaterialTheme.typography.bodySmall,
         )
     }
+}
+
+/** The next solar eclipse seen from the user's location, on the Sun's info card. */
+@Composable
+private fun SolarEclipseRow(eclipse: SolarEclipseCircumstances) {
+    val typeRes =
+        when {
+            eclipse.nearPathEdge && eclipse.pathType == SolarEclipseType.TOTAL ->
+                Res.string.tonight_solar_eclipse_edge_total
+            eclipse.nearPathEdge -> Res.string.tonight_solar_eclipse_edge_annular
+            eclipse.type == SolarEclipseType.TOTAL -> Res.string.tonight_solar_eclipse_total
+            eclipse.type == SolarEclipseType.ANNULAR -> Res.string.tonight_solar_eclipse_annular
+            else -> Res.string.tonight_solar_eclipse_partial
+        }
+    val dateFormatter = rememberDateFormatter()
+    val timeFormatter = rememberTimeFormatter()
+    val style = MaterialTheme.typography.bodySmall
+    Text(
+        formattedStringResource(
+            Res.string.object_info_solar_eclipse_greatest,
+            stringResource(typeRes),
+            dateFormatter(eclipse.greatestEclipse),
+            timeFormatter(eclipse.greatestEclipse),
+        ),
+        style = style,
+    )
+    val centralBegin = eclipse.centralBegin
+    val centralEnd = eclipse.centralEnd
+    if (eclipse.isCentral && !eclipse.nearPathEdge && centralBegin != null && centralEnd != null) {
+        Text(
+            formattedStringResource(
+                if (eclipse.type == SolarEclipseType.TOTAL) {
+                    Res.string.object_info_eclipse_totality
+                } else {
+                    Res.string.object_info_solar_eclipse_annularity
+                },
+                timeFormatter(maxOf(centralBegin, eclipse.visibleBegin)),
+                timeFormatter(minOf(centralEnd, eclipse.visibleEnd)),
+            ),
+            style = style,
+        )
+    } else {
+        Text(
+            formattedStringResource(
+                Res.string.object_info_solar_eclipse_covered,
+                (eclipse.obscuration * PERCENT).roundToInt(),
+            ),
+            style = style,
+        )
+    }
+    Text(stringResource(Res.string.object_info_solar_eclipse_safety), style = style)
 }
 
 /** The fun fact's emphasis against the description above it (Material's medium emphasis). */

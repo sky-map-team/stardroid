@@ -15,11 +15,14 @@ import com.google.android.stardroid.astronomy.illuminationPercent
 import com.google.android.stardroid.surfaces.MOON_OBJECT_ID
 import com.google.android.stardroid.surfaces.MoonDisc
 import com.google.android.stardroid.surfaces.MoonWidgetEntry
+import com.google.android.stardroid.surfaces.RiseSetCrossing
 import com.google.android.stardroid.surfaces.WidgetColors
+import com.google.android.stardroid.surfaces.changeMinutes
 import com.google.android.stardroid.surfaces.crossingsInOrder
 import com.google.android.stardroid.surfaces.dayOffset
 import com.google.android.stardroid.surfaces.moonDisc
 import com.google.android.stardroid.surfaces.moonWidgetTimeline
+import com.google.android.stardroid.surfaces.wholeMinutes
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 import kotlin.time.Duration.Companion.hours
@@ -35,6 +38,18 @@ class MoonWidgetSnapshot(
     val terminatorRx: Double,
     val terminatorBulgesLeft: Boolean,
     val crossings: List<MoonWidgetCrossing>,
+    /** "moon_widget_next_full" or "moon_widget_next_new", for the medium widget. */
+    val nextMajorPhaseKey: String,
+    val nextMajorPhaseEpochSeconds: Double,
+    /** False without a location, when the medium widget drops its sun column. */
+    val hasSun: Boolean,
+    val sunUp: Boolean,
+    /** Daylight in whole minutes, or -1 when the Sun doesn't rise or doesn't set today. */
+    val dayLengthMinutes: Int,
+    /** Change from the day before in whole minutes; only meaningful with [hasDayLengthChange]. */
+    val dayLengthChangeMinutes: Int,
+    val hasDayLengthChange: Boolean,
+    val sunCrossings: List<MoonWidgetCrossing>,
 )
 
 /** A rise or set line; [dayOffset] is how many local days after the entry's day it falls. */
@@ -93,16 +108,30 @@ private fun MoonWidgetEntry.toSnapshot(zone: TimeZone): MoonWidgetSnapshot {
         discFlipped = disc.flipped,
         terminatorRx = disc.terminatorRx,
         terminatorBulgesLeft = disc.terminatorBulgesLeft,
-        crossings =
-            model.crossingsInOrder.map {
-                MoonWidgetCrossing(
-                    rise = it.rise,
-                    epochSeconds = it.time.toEpochMilliseconds() / 1000.0,
-                    dayOffset = dayOffset(time, it.time, zone),
-                )
+        crossings = model.crossingsInOrder.map { it.toSnapshot(time, zone) },
+        nextMajorPhaseKey =
+            when (model.nextMajorPhase) {
+                LunarPhase.FULL -> "moon_widget_next_full"
+                else -> "moon_widget_next_new"
             },
+        nextMajorPhaseEpochSeconds = model.nextMajorPhaseTime.toEpochMilliseconds() / 1000.0,
+        hasSun = sun.sunUp != null,
+        sunUp = sun.sunUp == true,
+        dayLengthMinutes = sun.dayLength?.let(::wholeMinutes) ?: -1,
+        dayLengthChangeMinutes = sun.dayLengthChange?.let(::changeMinutes) ?: 0,
+        hasDayLengthChange = sun.dayLengthChange != null,
+        sunCrossings = sun.crossingsInOrder.map { it.toSnapshot(time, zone) },
     )
 }
+
+private fun RiseSetCrossing.toSnapshot(
+    entryTime: Instant,
+    zone: TimeZone,
+) = MoonWidgetCrossing(
+    rise = rise,
+    epochSeconds = time.toEpochMilliseconds() / 1000.0,
+    dayOffset = dayOffset(entryTime, time, zone),
+)
 
 // The shared strings' names, which the generated Localizable.strings is keyed by.
 internal fun phaseNameKey(phase: LunarPhase): String =

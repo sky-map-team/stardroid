@@ -26,7 +26,7 @@ class EvaluateTest(unittest.TestCase):
         self.assertEqual(evaluate(week(800), TODAY)[0], [])
 
     def test_volume_over_budget_alerts(self):
-        rows = [("2026-11-12", "satellite_fetch_ok", "", 50)]
+        rows = [("2026-11-12", "satellite_fetch_ok", "", 5000)]
         self.assertEqual(len(evaluate(rows, TODAY, budget=4000)[0]), 1)
         self.assertEqual(evaluate(rows, TODAY, budget=6000)[0], [])
 
@@ -36,6 +36,11 @@ class EvaluateTest(unittest.TestCase):
         alerts, _ = evaluate(rows, TODAY)
         self.assertIn("other: 1000", alerts[0])
         self.assertNotIn("@maintainer", alerts[0])
+
+    def test_timeout_is_labelled_separately(self):
+        rows = week(100) + [("2026-11-12", "satellite_fetch_failed", "timeout", 900)]
+        alerts, _ = evaluate(rows, TODAY)
+        self.assertIn("timeout: 900", alerts[0])
 
     def test_yesterday_alone_can_alert(self):
         rows = week(100) + [("2026-11-11", "satellite_fetch_failed", "503", 2000)]
