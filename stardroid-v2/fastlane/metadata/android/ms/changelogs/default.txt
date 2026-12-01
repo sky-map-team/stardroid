@@ -1,3 +1,1 @@
-<b><font color="#F67E81">Baharu dalam 2.4</font></b> Helaian "Malam Ini" untuk perkara yang berbaloi dilihat sekarang, mod melalui kamera (beta), enjin grafik baharu (beta), TON 618/Voyager/BepiColombo ditambah pada carian, dan satelit kembali dalam pelancaran beransur-ansur.
-
-<b><font color="#F67E81">Baharu dalam 2.3</font></b> Satelit (ISS, Tiangong) dengan amaran lintasan, fakta langsung dan acara akan datang pada kad maklumat, serta beta enjin grafik baharu dalam Tetapan.
+<b><font color="#F67E81">Baharu dalam 2.4</font></b> Gerhana matahari, helaian Malam Ini, enjin grafik baharu sebagai lalai, widget Bulan dan Matahari, TON 618 dan Voyager dalam carian, serta satelit dihidupkan semula secara beransur-ansur.

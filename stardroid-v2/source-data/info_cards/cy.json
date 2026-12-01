@@ -1681,27 +1681,35 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "Mae'r Eta Aquariids yn un o ddwy gawod feteor blynyddol a gynhyrchir gan ddebris Comet Halley. Gan gyrraedd hyd at 70 meteor yr awr, mae'r gawod yn ffafrio'r hemisffer ddeheuol yn gryf, lle mae'r radiant yn codi'n uchel cyn y wawr. Mae arsylwyr gogleddol yn dal i fwynhau cyfradd barchus o 30 neu fwy yr awr.",
+   "description": "Mae cawod yr Eta Acwariidau yn un o ddwy gawod flynyddol a gynhyrchir gan falurion Comed Halley. Gan gyrraedd uchafbwynt o hyd at 50 meteor yr awr, mae hi yn ffafrio hemisffer y de yn gryf, lle mae ei tharddbwynt yn codi yn uchel cyn y wawr. Mae arsyllwyr yn y gogledd yn dal i fwynhau cyfradd weddus o 30 neu fwy yr awr.",
    "fun_fact": "Mae meteorau Eta Aquariid yn teithio ar 66 km/s — digon cyflym fel bod yr aer ïoneiddio y maent yn ei greu yn gallu disgleirio am rai eiliadau ar ôl i'r meteor fynd. Efallai y gwelwch lwch hynafol Halley yn llosgi o'ch blaen, a ollyngwyd yn ystod un o ymweliadau niferus y comet filoedd o flynyddoedd yn ôl."
   },
   "shower/deltaaquariids": {
-   "description": "Mae'r Delta Aquariids Deheuol ar eu huchaf yn hwyr Gorffennaf ac maent yn cael eu gweld orau o'r lledredau trofannol a deheuol, lle mae'r radiant yn Aquarius yn dringo'n uchel cyn y wawr. Maent yn cynhyrchu llif cyson o feteoraid cyflymder canolig ar hyd at 16 yr awr, gyda ychydig o beli tân disglair.",
+   "description": "Mae Delta Aquariidau Deheuol yn cyrraedd eu huchafbwynt ddiwedd mis Gorffennaf, a gellir eu gweld orau o ledredau trofannol a deheuol, lle bydd y rheiddiant yn y Dyfrwr yn dringo yn uchel cyn y wawr. Maent yn cynhyrchu ffrwd gyson o feteorau cyflymder canolig hyd at 25 yr awr, heb lawer o belenni tân llachar.",
    "fun_fact": "Mae corff rhiant union y Delta Aquariids yn parhau i fod yn ansicr. Y prif ymgeisydd yw Comet 96P/Machholz, comet anghyffredin gyda chyfnod byr ac orbit sydd wedi'i gogwyddo'n uchel sy'n dod yn rhyfeddol o agos at yr Haul — yn agosach na'r blaned Mercwri."
   },
+  "shower/draconids": {
+   "description": "Y Draconidau yw cawod fyrhoedlog ym mis Hydref sydd yn pelydru o ben Draco, sydd yn uchel yn awyr yr hwyr i arsyllwyr yn y gogledd. Yn y rhan fwyaf o flynyddoedd maent yn wan, gyda dim ond llond llaw o feteorau yr awr, ond maent yn enwog am ffrwydradau sydyn o gannoedd neu hyd yn oed filoedd o feteorau yr awr. Eu rhiant yw Comed 21P/Giacobini-Zinner.",
+   "fun_fact": "Yn wahanol i'r rhan fwyaf o gawodydd, gwelir y Draconidau orau yn gynnar gyda'r nos yn hytrach na chyn y wawr, oherwydd bod eu pelydrydd ar ei uchaf wrth iddi nosi. Cynhyrchodd y meteorau sy'n symud yn araf, tua 20 km/s, stormydd ysblennydd yn 1933 a 1946."
+  },
   "shower/geminids": {
-   "description": "Mae'r Geminidau yn cael eu hystyried yn gyffredinol fel y siawer meteorau gorau'r flwyddyn — cynhyrchiol (hyd at 120 yr awr), dibynadwy, ac yn weithredol o'r prynhawn cynnar yn hytrach nag ar ôl hanner nos yn unig. Maent yn ymbelydru o'r cytser Gemini ac yn cynhyrchu ystod eang o danbeidrwydd meteorau, gan gynnwys tân-beli llachar.",
+   "description": "Ystyrir y Geminidau yn eang fel y gawod meteorau orau yn y flwyddyn — yn doreithiog (hyd at 150 yr awr), yn ddibynadwy, ac yn weithredol yn gynnar yn y noswaith yn hytrach na dim ond ar ôl hanner nos. Maent yn pelydru o gytser y Gefeilliaid ac yn cynhyrchu amrywiaeth eang o ran disgleirdeb meteorau, gan gynnwys peli tân llachar.",
    "fun_fact": "Yn unigryw ymhlith y cawodydd mawr, mae'r Geminidau yn dod o asteroid yn hytrach na chomet: 3200 Phaethon, \"comet graig\" y mae ei orbit yn ei gymryd yn agosach at yr Haul nag unrhyw asteroid arall a enwir. Efallai y bydd y gwres eithafol yn torri ei wyneb creigog ac yn gyrru'r llwch sy'n cynhyrchu'r cawod."
   },
   "shower/leonids": {
-   "description": "Mae'r Leonidau yn ymbelydru o'r cryman Leo ac fel arfer yn cynhyrchu tua 20 meteor yr awr. Maent yn enwog am stormydd trawiadol sy'n digwydd tua bob 33 mlynedd pan fydd y Ddaear yn pasio trwy linyn llwch trwchus a ollyngwyd gan Comet 55P/Tempel-Tuttle. Gall y stormydd hyn gynhyrchu miloedd o feteorau yr awr.",
+   "description": "Bydd y Leonidau yn pelydru o gryman y Llew ac fel arfer yn cynhyrchu tua 15 meteor yr awr. Maent yn enwog am stormydd ysblennydd sydd yn ffrwydro tua bob 33 mlynedd pan fydd y Ddaear yn mynd drwy ffilament o lwch trwchus a ollyngwyd gan Gomed 55P/Tempel-Tuttle. Gall y stormydd hyn gynhyrchu miloedd o feteorau yr awr.",
    "fun_fact": "Cynhyrchodd storm Leonid 1833 tua 100,000 o feteorau yr awr, gan ddychryn arsylwyr ar draws Gogledd America a oedd yn ofni bod yr awyr ar dân. Lansiodd yr digwyddiad yr astudiaeth wyddonol o sypiau meteor. Digwyddodd stormydd tebyg yn 1966 ac 1999."
   },
   "shower/lyrids": {
    "description": "Mae'r Lyrids yn gawod wanwyn ddibynadwy sy'n ymbelydru ger y seren disglair Vega yn Lyra. Maent yn cynhyrchu meteorau cyflym, cymharol ddisglair, gan gyrraedd eu huchafbwynt o tua 18 yr awr, ac yn achlysurol yn cynhyrchu peli tân sy'n gadael llwybr mwg disglair.",
    "fun_fact": "Mae'r Lyrids yn y cawod meterorau hynaf a gofnodwyd yn ddibynadwy yn hanes. Dogfennodd seryddwyr Tsieinaidd storm o feteorau \"yn disgyn fel glaw\" yn 687 OCC. Daw'r rwbel o Gomét Thatcher, sy'n cymryd 415 mlynedd i orbitu'r Haul ac a ymwelodd â'r system solar fewnol ddiwethaf yn 1861."
   },
+  "shower/northerntaurids": {
+   "description": "Mae'r Tauridau Gogleddol yn gawod hir, wan sy'n pelydru o'r Tarw, gan gynhyrchu dim ond tua 5 meteor yr awr ond yn ymestyn dros lawer o wythnosau yn yr hydref. Nhw yw cangen ogleddol cymhlyg y Tauridau, sydd hefyd yn cynnwys y Tauridau Deheuol, ac maen nhw'n cael eu gollwng gan Gomed 2P/Encke.",
+   "fun_fact": "Y Tawridau yw llif meteoroidau mwyaf y system solar fewnol, y credir ei fod yn weddillion comed tua 40 km ar draws a chwalodd ryw 10,000 o flynyddoedd yn ôl. Cysylltir y gangen Ogleddol ag asteroid 2004 TG10, sydd efallai yn ddarn mawr o Gomed Encke. Pan fydd y canghennau Gogleddol a Deheuol yn gorgyffwrdd ar ddiwedd mis Hydref a dechrau mis Tachwedd, gall gweithgaredd peli tân gynyddu yn amlwg."
+  },
   "shower/orionids": {
-   "description": "Mae'r Orionidau yn ail gawod meteorau a gynhyrchir bob blwyddyn gan Gomét Halley, yn ymbelydriad o gyfagos i glwb codi Orion. Gan eu bod yn cyrraedd eu huchafbwynt o tua 25 yr awr, maent yn adnabyddus am feteorau cyflym, yn aml yn llachar, sy'n aml yn gadael traciau ïoneiddio disgleirio sy'n para am sawl eiliad.",
+   "description": "Yr Orionidau yw'r ail gawod feteorau a gynhyrchir bob blwyddyn gan Gomed Halley, ac maent yn pelydru o gerllaw pastwn dyrchafedig Orion. Gan gyrraedd uchafbwynt o tua 20 yr awr, maent yn adnabyddus am feteorau cyflym sy'n llachar yn aml, ac sy'n fynych yn gadael llwybrau ïoneiddio sy'n tywynnu ac yn para sawl eiliad.",
    "fun_fact": "Mae Comet Halley yn gyfrifol am ddwy siawer meteorau blynyddol: yr Eta Aquariids ym Mai, pan fydd y Ddaear yn croesi llwybr malurion allanol y comet, a'r Orionids ym Hydref, pan fydd y Ddaear yn croesi'r llwybr mewnol. Gyda'i gilydd, maent yn caniatáu i ni samplu llwch Halley hynafol ddwywaith y flwyddyn."
   },
   "shower/perseids": {
@@ -1715,6 +1723,10 @@
   "shower/quadrantids": {
    "description": "Mae'r Quadrantids yn gawod meteorau Ionawr gyda phig miniog iawn, byr sy'n para ychydig oriau yn unig. Mae'r radiant yn gorwedd yn y seren-ddarlun Boötes, yn agos i safle'r seren-ddarlun diffunct Quadrans Muralis y mae'r gawod wedi'i henwi ar ei ôl. Mae hyd at 120 meteor yr awr yn weladwy o dan amodau delfrydol.",
    "fun_fact": "Yn wahanol i'r rhan fwyaf o gawodydd mawr sy'n tarddu o gomêdau, corff rhiant y Quadrantids yw'r asteroid 2003 EH1 — a ystyrir yn niwclews cysglyd comet a losgwyd allan ganrifoedd yn ôl. Dim ond yn 2003 y cadarnhawyd ei fodolaeth."
+  },
+  "shower/southerntaurids": {
+   "description": "Mae'r Tauridau Deheuol yn gawod hir, wan sy'n pelydru o Taurus, yn cynhyrchu dim ond tua 5 meteor yr awr ond yn weithredol am wythnosau yn yr hydref. Nhw yw cangen ddeheuol cymhlyg y Tauridau, sydd hefyd yn cynnwys y Tauridau Gogleddol, ac maent yn cael eu taflu gan Gomed 2P/Encke.",
+   "fun_fact": "Mewn gwirionedd, dwy gawod mewn un yw Tauridau Deheuol: cydran flynyddol sydd yn cyrraedd uchafbwynt tua 14 Hydref, a chydran haid o beli tân sydd yn cyrraedd uchafbwynt tua 5 Tachwedd. Mae cawod Tauridau Deheuol yn llawn peli tân ac yn aml mae y tu ôl i gynnydd mewn adroddiadau am beli tân o fis Medi hyd at fis Tachwedd. Tua Chalan Gaeaf 2005 ymddangosodd cymaint o rai llachar nes daethant yn adnabyddus fel \"peli tân Calan Gaeaf\", ac yn 2015 cofnododd arsyllwyr Ewropeaidd fwy na 100."
   },
   "shower/ursids": {
    "description": "Mae'r Ursidau yn gawod fechan yn ymbelydru o Ursa Minor, yn agos at Polaris, gan eu gwneud yn gylchbegynol ar gyfer arsylwyr y hemisffer gogleddol — yn weladwy drwy'r nos heb ostwng. Maent yn cyrraedd eu huchafbwynt tua'r haul-ddro gaeaf ar tua 10 meteor yr awr, a'r comet rhiant yw 8P/Tuttle.",

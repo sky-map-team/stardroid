@@ -1681,27 +1681,35 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "Eta Aquariids adalah salah satu dari dua hujan meteor tahunan yang dihasilkan oleh puing-puing Komet Halley. Mencapai puncak hingga 70 meteor per jam, hujan ini sangat menguntungkan belahan bumi selatan, di mana radiannya naik tinggi sebelum fajar. Pengamat di belahan utara masih menikmati laju yang cukup mengesankan yaitu 30 atau lebih per jam.",
+   "description": "Eta Aquariid adalah salah satu dari dua hujan meteor tahunan yang berasal dari puing-puing Komet Halley. Dengan puncak hingga 50 meteor per jam, hujan meteor ini sangat menguntungkan belahan bumi selatan, tempat titik radiannya terbit tinggi sebelum fajar. Pengamat di belahan bumi utara masih dapat menikmati laju yang cukup baik, yaitu 30 atau lebih per jam.",
    "fun_fact": "Meteor Eta Aquariid melaju dengan kecepatan 66 km/s — cukup cepat sehingga udara terionisasi yang mereka ciptakan dapat bersinar selama beberapa detik setelah meteor hilang. Anda mungkin melihat debu kuno Halley terbakar di depan mata Anda, yang ditumpahkan selama salah satu kunjungan komet berkali-kali ribuan tahun yang lalu."
   },
   "shower/deltaaquariids": {
-   "description": "Southern Delta Aquariids mencapai puncaknya pada akhir Juli dan paling baik diamati dari lintang tropis dan selatan, di mana radiant di Aquarius naik tinggi sebelum fajar. Mereka menghasilkan aliran stabil meteor berkecepatan sedang hingga 16 per jam, dengan sedikit bola api yang terang.",
+   "description": "Delta Aquariid Selatan mencapai puncaknya pada akhir Juli dan paling baik diamati dari lintang tropis dan selatan, saat titik radiannya di Aquarius naik tinggi sebelum fajar. Hujan meteor ini menghasilkan aliran meteor berkecepatan sedang yang stabil hingga 25 per jam, dengan sedikit bola api terang.",
    "fun_fact": "Benda induk yang tepat dari Delta Aquariids masih belum pasti. Kandidat utama adalah Komet 96P/Machholz, sebuah komet periode pendek yang tidak biasa dengan orbit yang sangat miring yang berayun luar biasa dekat ke Matahari — lebih dekat daripada planet Merkurius."
   },
+  "shower/draconids": {
+   "description": "Drakonid adalah hujan meteor singkat pada bulan Oktober yang memancar dari kepala Draco, yang tampak tinggi di langit awal malam bagi pengamat di belahan bumi utara. Di sebagian besar tahun hujan meteor ini tergolong lemah dengan hanya segelintir meteor per jam, tetapi terkenal akan lonjakan mendadak hingga ratusan atau bahkan ribuan meteor per jam. Induknya adalah Komet 21P/Giacobini-Zinner.",
+   "fun_fact": "Tidak seperti kebanyakan hujan meteor, Draconid paling baik diamati pada awal malam daripada menjelang fajar, karena titik radiannya berada pada posisi tertinggi saat malam tiba. Meteor-meteor yang bergerak lambat ini, dengan kecepatan sekitar 20 km/detik, menghasilkan badai meteor yang spektakuler pada tahun 1933 dan 1946."
+  },
   "shower/geminids": {
-   "description": "Geminids dianggap secara luas sebagai hujan meteor terbaik tahun ini — melimpah (hingga 120 per jam), dapat diandalkan, dan aktif sejak sore hari bukan hanya setelah tengah malam. Mereka bersinar dari konstelasi Gemini dan menghasilkan berbagai kecerahan meteor, termasuk bola api yang mencolok.",
+   "description": "Geminid secara luas dianggap sebagai hujan meteor terbaik tahun ini — melimpah (hingga 150 per jam), dapat diandalkan, dan aktif sejak awal malam, bukan hanya setelah tengah malam. Hujan meteor ini memancar dari rasi bintang Gemini dan menghasilkan meteor dengan berbagai tingkat kecerahan, termasuk bola api yang sangat terang.",
    "fun_fact": "Unik di antara hujan meteor utama, Geminids berasal dari asteroid daripada komet: 3200 Phaethon, sebuah \"komet batu\" yang orbitnya membawanya lebih dekat ke Matahari daripada asteroid bernama lainnya. Panas ekstrem mungkin dapat memecahkan permukaan batunya dan mengeluarkan debu yang menghasilkan hujan meteor."
   },
   "shower/leonids": {
-   "description": "Leonids bersinar dari sabit Leo dan biasanya menghasilkan sekitar 20 meteor per jam. Mereka terkenal karena badai spektakuler yang meletus kira-kira setiap 33 tahun ketika Bumi melewati filamen debu padat yang ditumpahkan oleh Komet 55P/Tempel-Tuttle. Badai ini dapat menghasilkan ribuan meteor per jam.",
+   "description": "Leonid memancar dari sabit rasi Leo dan biasanya menghasilkan sekitar 15 meteor per jam. Hujan meteor ini terkenal akan badai spektakuler yang terjadi sekitar setiap 33 tahun saat Bumi melintasi filamen debu padat yang dilepaskan oleh Komet 55P/Tempel-Tuttle. Badai ini dapat menghasilkan ribuan meteor per jam.",
    "fun_fact": "Badai Leonid 1833 menghasilkan perkiraan 100.000 meteor per jam, menakut-nakuti pengamat di seluruh Amerika Utara yang takut langit sedang terbakar. Peristiwa ini meluncurkan studi ilmiah tentang hujan meteor. Badai yang sebanding terjadi pada tahun 1966 dan 1999."
   },
   "shower/lyrids": {
    "description": "Lyrids adalah hujan meteor musim semi yang andal yang bersinar dari dekat bintang terang Vega di Lyra. Mereka menghasilkan meteor yang cepat dan cukup terang, mencapai puncak sekitar 18 per jam, dan kadang-kadang menghasilkan bola api yang meninggalkan jejak asap bercahaya.",
    "fun_fact": "Lyrids adalah hujan meteor yang paling tua dan tercatat dengan andal dalam sejarah. Para astronom Tiongkok mendokumentasikan badai meteor \"jatuh seperti hujan\" pada 687 SM. Puing-puing berasal dari Komet Thatcher, yang membutuhkan 415 tahun untuk mengorbit Matahari dan terakhir kali mengunjungi sistem tata surya bagian dalam pada 1861."
   },
+  "shower/northerntaurids": {
+   "description": "Taurid Utara adalah hujan meteor lemah berdurasi panjang yang memancar dari Taurus, hanya menghasilkan sekitar 5 meteor per jam, tetapi berlangsung selama berminggu-minggu pada musim gugur. Hujan meteor ini merupakan cabang utara dari kompleks Taurid, yang juga mencakup Taurid Selatan, dan dilepaskan oleh Komet 2P/Encke.",
+   "fun_fact": "Taurid adalah aliran meteoroid terbesar di tata surya bagian dalam, yang diduga merupakan sisa-sisa komet berdiameter sekitar 40 km yang terpecah sekitar 10.000 tahun lalu. Cabang Utara terkait dengan asteroid 2004 TG10, yang kemungkinan merupakan pecahan besar dari Komet Encke. Saat Cabang Utara dan Cabang Selatan tumpang tindih pada akhir Oktober dan awal November, aktivitas bola api dapat meningkat secara signifikan."
+  },
   "shower/orionids": {
-   "description": "Orionida adalah hujan meteor kedua yang dihasilkan setiap tahun oleh Komet Halley, memancar dari dekat gada yang terangkat dari Orion. Mencapai puncaknya sekitar 25 per jam, mereka dikenal karena meteor yang cepat, sering terang, dan sering meninggalkan jejak ionisasi bercahaya yang bertahan beberapa detik.",
+   "description": "Orionid adalah hujan meteor kedua yang dihasilkan setiap tahun oleh Komet Halley, yang memancar dari dekat gada Orion yang terangkat. Dengan puncak sekitar 20 per jam, hujan meteor ini dikenal karena meteornya yang cepat dan sering kali terang, yang kerap meninggalkan jejak ionisasi berpendar yang bertahan selama beberapa detik.",
    "fun_fact": "Komet Halley bertanggung jawab atas dua hujan meteor tahunan: Eta Aquariids pada Mei, ketika Bumi melintasi jejak puing-puing komet yang keluar, dan Orionids pada Oktober, ketika Bumi melintasi jejak yang masuk. Bersama-sama mereka memungkinkan kami untuk mengambil sampel debu Halley kuno dua kali setahun."
   },
   "shower/perseids": {
@@ -1715,6 +1723,10 @@
   "shower/quadrantids": {
    "description": "Quadrantids adalah hujan meteor Januari yang produktif dengan puncak yang sangat tajam dan singkat, hanya berlangsung beberapa jam. Radiannya terletak di konstelasi Boötes, dekat posisi konstelasi yang sudah tidak digunakan Quadrans Muralis yang menjadi nama hujan meteor ini. Hingga 120 meteor per jam terlihat dalam kondisi ideal.",
    "fun_fact": "Tidak seperti sebagian besar hujan meteor utama yang berasal dari komet, benda induk Quadrantids' adalah asteroid 2003 EH1 — diduga merupakan inti komet yang tidak aktif dan terbakar berabad-abad yang lalu. Keberadaannya baru dikonfirmasi pada tahun 2003."
+  },
+  "shower/southerntaurids": {
+   "description": "Taurid Selatan adalah hujan meteor lemah yang berlangsung lama dan memancar dari Taurus, hanya menghasilkan sekitar 5 meteor per jam tetapi aktif selama berminggu-minggu pada musim gugur. Hujan meteor ini merupakan cabang selatan dari kompleks Taurid, yang juga mencakup Taurid Utara, dan dilepaskan oleh Komet 2P/Encke.",
+   "fun_fact": "Taurid Selatan sebenarnya adalah dua hujan meteor sekaligus: komponen tahunan yang memuncak sekitar 14 Oktober, dan komponen kawanan bola api yang memuncak sekitar 5 November. Hujan meteor ini kaya akan bola api dan sering menjadi penyebab meningkatnya laporan bola api dari September hingga November. Sekitar Halloween 2005, begitu banyak bola api terang yang muncul hingga dikenal sebagai \"bola api Halloween\", dan pada tahun 2015 pengamat Eropa mencatat lebih dari 100 bola api."
   },
   "shower/ursids": {
    "description": "Ursids adalah hujan meteor minor yang bersinar dari Ursa Minor, dekat Polaris, menjadikannya sirkumpolar bagi pengamat belahan utara — terlihat sepanjang malam tanpa terbenam. Mereka mencapai puncak sekitar titik balik musim dingin pada sekitar 10 meteor per jam, dan komet induknya adalah 8P/Tuttle.",

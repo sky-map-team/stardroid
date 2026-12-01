@@ -5,6 +5,67 @@ All notable changes to Sky Map are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.4.0:BepiColombo] (v2) - 2026-12-01
+
+<img src="stardroid-v2/assets/release-icons/2.4.0_bepicolombo_icon.png" width="80" alt="BepiColombo" />
+
+### Added
+- Solar eclipses: an eclipse visible from your location gets optional alerts, a row on the Sun's
+  info card and a row in the Tonight sheet, alongside lunar eclipses. The lunar eclipse alert now
+  names the time the eclipse begins instead of the peak. (#1373, #1370)
+- A Tonight sheet gathering what is worth seeing now: the Moon, visible planets, and any meteor
+  shower or satellite pass coming up. (#1320)
+- The Moon phase widget can be widened to show a Sun column (sunrise, sunset and day length), and
+  the Moon and Tonight widgets adapt their layout to the size you choose. Renamed "Moon & Sun" in
+  the widget picker, which now previews both columns. (#1372, #1385, #1318, #1324)
+- Info cards for Voyager 1, Voyager 2 and BepiColombo, TON 618 in the catalog, and an Info button
+  in search that jumps to an object's card. (#1327, #1326)
+- Search finds Orion's Belt, the Small Dipper and Tres Marias by name, and ranks an exact name
+  match first. (#1293, #1289)
+- Meteor showers: the Taurids and Draconids join the list, existing entries follow the IMO working
+  list, and showers whose window crosses 31 December (the Quadrantids) now show correctly.
+  (#1366, #1368, #1369)
+- The new graphics engine is now the default, still switchable to Classic under Settings →
+  Appearance → Graphics engine.
+- Gallery tiles for the ISS and Tiangong are labelled. (#1351)
+
+### Changed
+- The overflow menu is grouped, the Support page is reworked, and Tonight and Location are tracked
+  in analytics. The two grids sit together in the Layers sheet after the ecliptic. (#1356, #1371)
+- Satellites are being switched back on gradually through Remote Config under a new flag key,
+  `satellites_v2_enabled`. They download only for people who use the feature, back off when
+  CelesTrak is unreachable, fetch the ISS and Tiangong as separate requests, and no longer have a
+  Refresh button. (#1298, #1279, #1280, #1281, #1286, #1300)
+- Analytics: every successful satellite fetch is now logged (it was sampled 1 in 100), circuit-
+  opening CelesTrak timeouts are reported, and the running renderer backend is a user property.
+  (#1363, #1362, #1294, #1364)
+- Russian is now a complete translation. (#1267, #1268)
+
+### Fixed
+- The new wide Moon widget no longer shows "Can't show content": it declared more layout sizes than
+  Android 12 and later allow. (#1385)
+- A pass-alert wake-up no longer crashes the app on a storage or posting error, and alerts you
+  never saw expire. The boot receiver is only enabled while an alert is armed. (#1379, #1283)
+- The permission dialog no longer flashes at startup when already granted, and the onboarding
+  analytics for rejecting the terms are fixed. (#1338, #1337)
+- The landscape Location sheet no longer jitters, duplicate location toasts are removed, and
+  snackbar colours are dimmed in day mode. (#1333, #1332, #1355)
+- The bundled catalog is refreshed when its content changes, not only its schema. (#1328)
+- F-Droid reads v2's store metadata instead of v1's. (#1380)
+
+## [2.1.3:Izzie] (v2 iOS) - 2026-12-01
+
+### Added
+- Solar eclipses: optional alerts and rows in the Tonight sheet and on the Sun's info card, and the
+  lunar eclipse alert names the time the eclipse begins. (#1373, #1370)
+- The Moon widget can be widened to show a Sun column. (#1372, #1385)
+- Info cards for Voyager 1, Voyager 2 and BepiColombo, and TON 618. (#1327, #1326)
+- The Taurids and Draconids meteor showers. (#1366)
+- An explainer for the Widgets menu row. (#1357)
+
+### Fixed
+- The iPad share sheet opens centred instead of pointing at a corner. (#1374)
+
 ## [2.3.0:Cassini] (v2) - 2026-11-04
 
 <img src="stardroid-v2/assets/release-icons/2.3.0_cassini_icon.png" width="80" alt="Cassini" />

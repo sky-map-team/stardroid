@@ -1681,27 +1681,35 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "Eta Aquariiderna är en av två årliga meteorskurar som produceras av debris från Halleys komet. Med en topp på upp till 70 meteorer per timme, favoriserar skuren starkt södra halvklotet, där radianten stiger högt före gryningen. Norr om ekvatorn kan observatörer fortfarande njuta av en respektabel hastighet på 30 eller fler per timme.",
+   "description": "Eta-akvariderna är en av två årliga meteorsvärmar som bildas av stoff från Halleys komet. Med en topp på upp till 50 meteorer i timmen gynnar svärmen starkt södra halvklotet, där radianten stiger högt före gryningen. Observatörer på norra halvklotet får ändå njuta av en respektabel takt på 30 eller fler i timmen.",
    "fun_fact": "Eta Aquariid-meteorer färdas med 66 km/s — snabbt nog för att den joniserade luft de skapar kan glöda i flera sekunder efter att meteoren är borta. Du kan se Halleys gamla damm brinna upp framför dina ögon, utkastat under en av kometens många besök för tusentals år sedan."
   },
   "shower/deltaaquariids": {
-   "description": "Southern Delta Aquariids når sin topp i slutet av juli och ses bäst från tropiska och södra breddgrader, där radianterna i Vattumannen stiger högt före gryningen. De producerar en jämn ström av meteorer med medelhög hastighet på upp till 16 per timme, med få ljusa eldklot.",
+   "description": "Södra delta-aquariiderna når sitt maximum i slutet av juli och syns bäst från tropiska och sydliga breddgrader, där radianten i Vattumannen stiger högt före gryningen. De ger en jämn ström av medelsnabba meteorer på upp till 25 per timme, med få ljusstarka eldklot.",
    "fun_fact": "Den exakta moderhoppen för Delta Aquariiderna är fortfarande osäker. Den främsta kandidaten är Komet 96P/Machholz, en ovanlig kortperiodisk komet med en starkt lutad bana som svänger anmärkningsvärt nära Solen – närmare än planeten Merkurius."
   },
+  "shower/draconids": {
+   "description": "Drakoniderna är en kortvarig meteorsvärm i oktober som strålar ut från Drakens huvud, som står högt på kvällshimlen för observatörer på norra halvklotet. De flesta år är de svaga, med bara en handfull meteorer i timmen, men de är kända för plötsliga utbrott med hundratals eller till och med tusentals meteorer i timmen. Deras moderkomet är 21P/Giacobini-Zinner.",
+   "fun_fact": "Till skillnad från de flesta meteorskurar syns Drakoniderna bäst tidigt på kvällen snarare än före gryningen, eftersom deras radiant står som högst när natten faller på. De långsamma meteorerna, med en hastighet på omkring 20 km/s, gav upphov till spektakulära stormar 1933 och 1946."
+  },
   "shower/geminids": {
-   "description": "Geminiderna anses allmänt vara årets finaste meteorskur — riklig (upp till 120 per timme), pålitlig och aktiv från tidig kväll snarare än endast efter midnatt. De utgår från stjärnbilden Gemini och producerar ett brett spektrum av meteorljusstyrkor, inklusive levande eldklot.",
+   "description": "Geminiderna betraktas allmänt som årets främsta meteorsvärm – riklig (upp till 150 i timmen), pålitlig och aktiv från tidig kväll snarare än bara efter midnatt. De strålar ut från stjärnbilden Tvillingarna och ger meteorer i många olika ljusstyrkor, inklusive ljusstarka eldklot.",
    "fun_fact": "Till skillnad från andra större meteorsvärmar kommer Geminiderna från en asteroid i stället för en komet: 3200 Phaethon, en \"stenkomet\" vars bana tar den närmare solen än någon annan namngiven asteroid. Den extrema värmen kan spricka dess steniga yta och driva bort dammet som producerar svärmen."
   },
   "shower/leonids": {
-   "description": "Leoniderna strålar från Leons skära och producerar vanligtvis omkring 20 meteorer per timme. De är berömda för spektakulära stormar som uppstår ungefär var 33:e år när jorden passerar genom ett tätt dammfilament som kastats av kometen 55P/Tempel-Tuttle. Dessa stormar kan producera tusentals meteorer per timme.",
+   "description": "Leoniderna strålar ut från Lejonets skära och ger vanligtvis omkring 15 meteorer i timmen. De är kända för spektakulära stormar som bryter ut ungefär vart 33:e år när jorden passerar genom ett tätt stoftstråk som kometen 55P/Tempel-Tuttle lämnat efter sig. Dessa stormar kan ge tusentals meteorer i timmen.",
    "fun_fact": "Leonidstormen 1833 producerade uppskattningsvis 100 000 meteorer per timme och skrämde observatörer över Nordamerika som fruktade att himlen brann. Händelsen inledde den vetenskapliga studien av meteorskurar. Jämförbara stormar inträffade 1966 och 1999."
   },
   "shower/lyrids": {
    "description": "Lyrider är en pålitlig vårregn som strålar från området nära den ljusa stjärnan Vega i Lyra. De producerar snabba, måttligt ljusa meteorer, med topp omkring 18 per timme, och genererar ibland eldklot som lämnar glödande rökspår.",
    "fun_fact": "Lyrider är den äldsta pålitligt dokumenterade meteorskuren i historien. Kinesiska astronomer dokumenterade en storm av meteorer som \"föll som regn\" år 687 f.Kr. Skräpet kommer från kometen Thatcher, som tar 415 år att kretsa runt solen och besökte senast det inre solsystemet 1861."
   },
+  "shower/northerntaurids": {
+   "description": "Norra tauriderna är en långvarig, svag meteorsvärm som strålar ut från Oxen och bara ger omkring 5 meteorer i timmen, men som pågår under många veckor på hösten. De är den norra grenen av tauridkomplexet, som även omfattar södra tauriderna, och kommer från kometen 2P/Encke.",
+   "fun_fact": "Tauriderna är den största meteoroidströmmen i det inre solsystemet och tros vara resterna av en komet med en diameter på cirka 40 km som bröts sönder för omkring 10 000 år sedan. Den norra grenen är kopplad till asteroiden 2004 TG10, möjligen ett stort fragment av Enckes komet. När den norra och södra grenen överlappar varandra i slutet av oktober och början av november kan aktiviteten av eldklot öka märkbart."
+  },
   "shower/orionids": {
-   "description": "Orioniderna är den andra meteorsvärmningen som produceras varje år av Halleys komet och strålar från området nära Orions upphöjda klubba. Med en topp på omkring 25 per timme är de kända för snabba, ofta ljusa meteorer som ofta lämnar glödande joniseringsspår som varar flera sekunder.",
+   "description": "Orioniderna är den andra meteorsvärmen som varje år orsakas av Halleys komet, och de strålar ut från närheten av Orions höjda klubba. Med en topp på omkring 20 per timme är de kända för snabba, ofta ljusstarka meteorer som regelbundet lämnar lysande jonisationsspår som varar i flera sekunder.",
    "fun_fact": "Halleys komet är ansvarig för två årliga meteorskurar: Eta Aquariiderna i maj, när jorden korsar kometens utgående skräpspår, och Orioniderna i oktober, när jorden korsar det inkommande spåret. Tillsammans låter de oss sampla gammalt Halley-damm två gånger om året."
   },
   "shower/perseids": {
@@ -1715,6 +1723,10 @@
   "shower/quadrantids": {
    "description": "Quadrantiderna är en produktiv januarimeteorsvärm med en mycket skarp, kort topp som varar bara några timmar. Radianterna ligger i stjärnbilden Boötes, nära positionen för den nedlagda stjärnbilden Quadrans Muralis, efter vilken svärmen är namngiven. Under ideala förhållanden är upp till 120 meteorer per timme synliga.",
    "fun_fact": "Till skillnad från de flesta större meteorsvärmar som härstammar från kometer är Quadrantidernas moderlegeme asteroiden 2003 EH1 — som antas vara den vilande kärnan av en komet som brann ut för århundraden sedan. Dess existens bekräftades först 2003."
+  },
+  "shower/southerntaurids": {
+   "description": "Södra tauriderna är en långvarig, svag meteorsvärm som strålar ut från Oxen och som bara ger omkring 5 meteorer i timmen men är aktiv i flera veckor på hösten. De är den södra grenen av Tauridkomplexet, som även omfattar Norra tauriderna, och härstammar från kometen 2P/Encke.",
+   "fun_fact": "Södra tauriderna är egentligen två meteorsvärmar i en: en årlig komponent som når sitt maximum omkring den 14 oktober och en komponent med en eldklotssvärm som når sitt maximum omkring den 5 november. Svärmen är rik på eldklot och ligger ofta bakom en ökning av rapporter om eldklot från september till och med november. Runt halloween 2005 dök det upp så många ljusstarka eldklot att de blev kända som \"halloweeneldkloten\", och 2015 registrerade europeiska observatörer fler än 100."
   },
   "shower/ursids": {
    "description": "Ursiderna är en mindre meteorsvärm som strålar från Ursa Minor, nära Polaris, vilket gör dem cirkumpolära för observatörer på norra halvklotet — synliga hela natten utan att gå ned. De kulminerar omkring vintersolståndet med cirka 10 meteorer per timme, och moderkometen är 8P/Tuttle.",

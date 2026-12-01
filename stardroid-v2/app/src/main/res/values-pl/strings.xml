@@ -20,6 +20,10 @@
     <string name="notif_pass_now_text" translation_description="Body of the notification sent the moment a satellite pass begins.">Spójrz w górę – właśnie przecina niebo</string>
     <string name="channel_eclipses_name" translation_description="Name of the notification channel for alerts before a lunar eclipse starts.">Zaćmienia Księżyca</string>
     <string name="channel_eclipses_description" translation_description="Description of the lunar-eclipse notification channel.">Jedno powiadomienie przed rozpoczęciem zaćmienia Księżyca</string>
+    <string name="channel_solar_eclipses_name" translation_description="Name of the notification channel for alerts about solar eclipses visible from the user\'s location.">Zaćmienia Słońca</string>
+    <string name="channel_solar_eclipses_description" translation_description="Description of the solar-eclipse notification channel.">
+    Powiadomienie wieczorem przed widocznym zaćmieniem Słońca oraz tuż przed jego rozpoczęciem.
+    </string>
 
     <!-- Long-press help for layers in the layer-visibility sheet. -->
 
@@ -70,15 +74,39 @@
     <string name="widgets_sheet_subtitle" translation_description="Subtitle of the widgets sheet, explaining what the listed widgets are for">Miej dzisiejsze niebo na ekranie głównym. Wybierz jeden, aby dodać.</string>
 
     <!-- Moon-phase home-screen widget (D69). -->
-    <string name="moon_widget_label" translation_description="Name of the moon-phase home-screen widget, shown in the launcher\'s widget picker">Faza Księżyca</string>
-    <string name="moon_widget_description" translation_description="Description of the moon-phase widget, shown under its preview in the launcher\'s widget picker">
-    Faza Księżyca, jego oświetlenie oraz czasy wschodu i zachodu, aktualizowane codziennie.
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Księżyc i Słońce</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
+    Faza, oświetlenie oraz godziny wschodu i zachodu Księżyca. W szerszym rozmiarze dodaje wschód i zachód Słońca oraz długość dnia.
     </string>
     <!-- tm:omitted name="moon_widget_illumination_short" reason="identical_to_source" -->
     <string name="moon_widget_rise_time" translation_description="Widget fragment showing today\'s moonrise time; %1$s is a clock time like 17:42">wschodzi %1$s</string>
     <string name="moon_widget_time_day_offset" translation_description="Compact suffix appended after a widget rise/set time that falls on a later day than today, so a reader doesn\'t mistake it for today\'s crossing; %1$d is the number of days ahead (almost always 1). Keep it short — the widget is very narrow. Note the leading space.">+%1$d</string>
+    <string name="moon_widget_next_full" translation_description="Line on the widened moon-phase widget giving the date of the next full moon; %1$s is a short date like Dec 4. Keep it short, the column is narrow.">Pełnia %1$s</string>
+    <string name="moon_widget_next_new" translation_description="Line on the widened moon-phase widget giving the date of the next new moon; %1$s is a short date like Dec 19. Keep it short, the column is narrow.">Nów %1$s</string>
+    <string name="sun_widget_daylight" translation_description="Heading of the sun column on the widened moon-phase widget, above the length of the day (after sunset, the next day\'s)">Dzień</string>
+    <!-- tm:omitted name="sun_widget_day_length" reason="identical_to_source" -->
+    <string name="sun_widget_day_longer" translation_description="Widget line: the day has this many more minutes of daylight than the day before; %1$d is a number of minutes. Keep it short, the column is narrow.">+%1$d min/dzień</string>
+    <string name="sun_widget_day_shorter" translation_description="Widget line: the day has this many fewer minutes of daylight than the day before; %1$d is a number of minutes. The leading sign is a minus. Keep it short, the column is narrow.">−%1$d min/dzień</string>
+    <string name="sun_widget_day_unchanged" translation_description="Widget line: the day has about the same length of daylight as the day before, to the minute. Keep it short, the column is narrow.">±0 min/dzień</string>
+    <string name="sun_widget_up_all_day" translation_description="Widget line shown near the poles in summer, when the Sun does not set at all today">Przez całą dobę nad horyzontem</string>
+    <string name="sun_widget_down_all_day" translation_description="Widget line shown near the poles in winter, when the Sun does not rise at all today">Przez całą dobę pod horyzontem</string>
+    <string name="sun_widget_rise_time" translation_description="Widget fragment showing the next sunrise time, which may be tomorrow\'s; %1$s is a clock time like 07:42">wschód %1$s</string>
+    <string name="sun_widget_set_time" translation_description="Widget fragment showing the next sunset time, which may be tomorrow\'s; %1$s is a clock time like 16:03">zachód %1$s</string>
+    <string name="sun_widget_no_location" translation_description="Line in the sun column of the wide moon and sun widget when the app has no location yet, so it cannot say when the Sun rises or sets. Keep it very short, the column is narrow">Brak lokalizacji</string>
+    <string name="sun_widget_icon_description" translation_description="Accessibility label for the sun icon on the widened moon-phase widget">Słońce</string>
     <string name="moon_widget_promo_title" translation_description="Title of the row on the Moon\'s info card offering to add the moon-phase widget to the home screen">Miej Księżyc na ekranie głównym</string>
-    <string name="moon_widget_promo_subtitle" translation_description="Subtitle of the row offering the moon-phase widget, summarizing what the widget shows">Faza, oświetlenie i czasy wschodu, aktualizowane codziennie</string>
+    <string name="moon_widget_promo_subtitle" translation_description="Subtitle of the row offering the moon and sun widget, summarizing what the widget shows">
+    Faza, oświetlenie i godziny wschodu, a po poszerzeniu także wschód i zachód słońca
+    </string>
+    <string name="sun_widget_promo_title" translation_description="Title of the row on the Sun\'s info card offering to add the moon and sun widget to the home screen">Miej wschód i zachód słońca na ekranie głównym</string>
+    <string name="sun_widget_promo_subtitle" translation_description="Subtitle of the row on the Sun\'s info card offering the moon and sun widget, summarizing what it shows">Długość dnia, wschód i zachód słońca oraz Księżyc obok</string>
+    <string name="moon_widget_preview_next" translation_description="Representative next-phase line in the widget picker\'s preview of the moon and sun widget; the next full moon and a short date">Pełnia 4 gru</string>
+    <string name="moon_widget_preview_moonrise" translation_description="Representative moonrise line in the widget picker\'s preview of the moon and sun widget">wschodzi 17:42</string>
+    <string name="moon_widget_preview_moonset" translation_description="Representative moonset line in the widget picker\'s preview of the moon and sun widget">zachodzi 06:15</string>
+    <string name="sun_widget_preview_day_length" translation_description="Representative length of the day in the widget picker\'s preview of the moon and sun widget, hours and minutes">9 h 12 min</string>
+    <string name="sun_widget_preview_change" translation_description="Representative change in day length in the widget picker\'s preview of the moon and sun widget; the day is shorter than yesterday\'s by this many minutes">o 2 min krótszy</string>
+    <string name="sun_widget_preview_sunrise" translation_description="Representative sunrise line in the widget picker\'s preview of the moon and sun widget">wschodzi 07:42</string>
+    <string name="sun_widget_preview_sunset" translation_description="Representative sunset line in the widget picker\'s preview of the moon and sun widget">zachodzi 16:03</string>
     <string name="moon_widget_promo_add" translation_description="Button that adds the moon-phase widget to the home screen via the system dialog">Dodaj widżet</string>
     <string name="moon_widget_pin_unsupported_title" translation_description="Title of the fallback dialog when the launcher cannot add widgets directly">Dodaj widżet z ekranu głównego</string>
     <string name="moon_widget_pin_unsupported_body" translation_description="Body of the fallback dialog explaining how to add the widget manually">

@@ -49,7 +49,7 @@
     <string name="layer_param_pass_alerts" translation_description="Label for the setting that turns on a notification shortly before a satellite passes overhead.">通過通知</string>
     <string name="layer_param_pass_alerts_description" translation_description="Explains what the pass-alert setting does: a single notification before the best visible pass of the night.">毎晩の最もよく見える通過の前に通知する</string>
     <string name="layer_param_eclipse_alerts" translation_description="Label for the setting that turns on a notification before a lunar eclipse begins.">月食通知</string>
-    <string name="layer_param_eclipse_alerts_description" translation_description="Explains what the eclipse-alert setting does: a single notification before a lunar eclipse starts.">月食が始まる前に通知する</string>
+    <string name="layer_param_eclipse_alerts_description" translation_description="Explains what the eclipse-alert setting does: notifications before a lunar or solar eclipse that the user can see from their location.">月食や日食の前に通知を受け取る</string>
     <string name="layer_param_altaz_grid_density" translation_description="Label for the alt/az grid's line-count setting.">線の数</string>
     <string name="layer_param_altaz_grid_density_coarse" translation_description="Option label for the alt/az grid's sparsest setting: 8 azimuth lines, 45 degrees apart.">粗い</string>
     <string name="layer_param_altaz_grid_density_coarse_desc" translation_description="Explains the coarse alt/az grid density: 8 azimuth lines, matching the 8 compass points.">方位配分に合わせた8方向線</string>
@@ -87,8 +87,8 @@
     <string name="layer_help_sky_gradient" translation_description="Long-press explanation of the sky coloring toggle.">時刻に合わせて空の色を変化させ（昼は明るく夜は暗く）、地面の色も着色します。</string>
     <string name="layer_help_hud" translation_description="Long-press explanation of the pointing readout toggle.">スマートフォンが向いている方向（方位と高度）の読み取り値です。</string>
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">実際の空に星図を重ねて表示するため、スカイマップの背景にライブカメラを表示します。モーションセンサーが必要です。</string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">円盤サイズ：太陽、月、惑星の描画サイズ。
-日食・月食アラート：月食や日食の前に通知を受け取ります。</string>
+    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">円盤のサイズ：太陽、月、惑星を描画する大きさ。
+日食・月食アラート：日食または月食の前に通知を受け取ります。</string>
     <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">パスのアラート: 毎晩最もよく見えるパスの前に通知します。</string>
     <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">極大アラート: 流星群が年間最大となる極大日の夕方に通知します。</string>
     <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
@@ -138,11 +138,24 @@
     <string name="tutorial_button">チュートリアル</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">新機能</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">ウィジェット</string>
-    <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">サポート</string>
+    <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">Sky Mapにはホーム画面とロック画面用のウィジェットがあります。iOSではアプリが自動でウィジェットを追加できないため、手動で追加する必要があります。</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">月と太陽</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">月の満ち欠け、輝面率、月の出・月の入りの時刻を表示します。中サイズでは、日の出・日の入りと昼の長さが追加されます。</string>
+    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">今夜の星空</string>
+    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">今夜の見どころ：好条件の惑星、流星群、月のイベント（毎日更新）。</string>
+    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">天体カウントダウン</string>
+    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">次の流星群の極大や月のイベントまでの日数。</string>
+    <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">ホーム画面の何もない場所をアイコンが揺れるまで長押しします。</string>
+    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">左上の「+」ボタンをタップします。</string>
+    <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Sky Mapを検索し、ウィジェットを選択して「ウィジェットを追加」をタップします。</string>
+    <string name="widgets_explainer_lock_screen" translation_description="Note on how to add a widget to the iPhone Lock Screen. Use the iOS wording for Customize">ロック画面の場合は、画面を長押しして「カスタマイズ」をタップし、時刻の下のエリアをタップします。</string>
+    <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">Sky Mapをサポート</string>
     <string name="support_screen_title" translation_description="Title of the screen listing ways to support Sky Map">Sky Mapをサポート</string>
     <string name="support_intro" translation_description="Opening paragraph of the Support screen. Sky Map is a free, open-source app.">Sky Mapは無料のオープンソースであり、今後もその方針を維持します。気に入っていただけましたら、ぜひサポートする方法をご覧ください。</string>
-    <string name="support_star_title" translation_description="Support screen row: star the project's page on GitHub">GitHubでSky Mapにスターを付ける</string>
-    <string name="support_star_desc" translation_description="Support screen row description: starring helps other people find the app">他の人がこのアプリを見つけやすくなります。</string>
+    <string name="support_star_title" translation_description="Support screen row: Sky Map's source code is public on GitHub">Sky Mapはオープンソースです</string>
+    <string name="support_star_desc" translation_description="Support screen row description: opens the GitHub page, where the user can star the project">GitHubでスターを付ける。</string>
+    <string name="support_header_help" translation_description="Support screen section heading above the row for someone who has a problem and wants help">ヘルプが必要ですか？</string>
+    <string name="support_header_give" translation_description="Support screen section heading above the rows for ways to support the app: rate it, tip, share, star it">Sky Mapを支援する</string>
     <string name="support_issues_title" translation_description="Support screen row: report a problem or suggest an idea on GitHub">問題を報告する、またはアイデアを提案する</string>
     <string name="support_issues_desc" translation_description="Support screen row description: opens the issue tracker on GitHub">GitHubでIssueを作成します。</string>
     <string name="support_rate_title" translation_description="Support screen row: leave a rating or review on the app store">Sky Mapを評価</string>
@@ -246,6 +259,10 @@
     <string name="object_info_no_eclipse" translation_description="Shown on the Moon\'s info card when no lunar eclipse is coming up in the searched time range.">まもなく月食は予定されていません</string>
     <string name="object_info_eclipse_greatest" translation_description="The next lunar eclipse\'s type and the date and time of maximum eclipse (when it peaks). %1$s is a localized eclipse type like \'Total lunar eclipse\', %2$s a date, %3$s a time.">%1$s — %2$s %3$s に極大</string>
     <string name="object_info_eclipse_totality" translation_description="The start and end time of totality during a total lunar eclipse. %1$s and %2$s are times.">皆既 %1$s – %2$s</string>
+    <string name="object_info_solar_eclipse_greatest" translation_description="The next solar eclipse seen from the user\'s location: its type, date and the time it is deepest. %1$s is a localized eclipse type like \'Partial solar eclipse\', %2$s a date, %3$s a time.">%1$s — %2$sに最大食（食分時刻 %3$s）</string>
+    <string name="object_info_solar_eclipse_covered" translation_description="How much of the Sun\'s area the Moon covers at the deepest point of a solar eclipse. %1$d is a percentage.">太陽の面積の %1$d%% が隠されます</string>
+    <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">金環日食 %1$s – %2$s</string>
+    <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">日食グラスを使用せずに太陽を直接見ないでください。</string>
     <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">画像: %1$s</string>
     <string name="object_info_fun_fact" translation_description="An interesting trivia line on the object info card; %1$s is the fact text">豆知識: %1$s</string>
     <string name="object_info_distance">距離:</string>
@@ -265,6 +282,12 @@
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">皆既月食</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">部分月食</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">半影月食</string>
+    <string name="tonight_solar_eclipse_total" translation_description="Tonight-widget row and notification: a total solar eclipse, seen from the user\'s location, is coming up or under way">皆既日食</string>
+    <string name="tonight_solar_eclipse_annular" translation_description="Tonight-widget row and notification: an annular (ring of fire) solar eclipse, seen from the user\'s location, is coming up or under way">金環日食</string>
+    <string name="tonight_solar_eclipse_partial" translation_description="Tonight-widget row and notification: a partial solar eclipse, seen from the user\'s location, is coming up or under way">部分日食</string>
+    <string name="tonight_solar_eclipse_edge_total" translation_description="Tonight-widget row and notification: a solar eclipse where the user is so close to the edge of the path of totality that the app can\'t say whether they will see it total">日食（皆既帯の境界付近）</string>
+    <string name="tonight_solar_eclipse_edge_annular" translation_description="Tonight-widget row and notification: a solar eclipse where the user is so close to the edge of the path of the annular (ring) phase that the app can\'t say whether they will see it">日食（金環帯の境界付近）</string>
+    <string name="tonight_trailing_eclipse_covered" translation_description="Small note after a solar eclipse row: how much of the Sun is covered at the deepest point and when. %1$d is a percentage, %2$s a time.">%2$sに %1$d%%</string>
     <string name="location_management_title">現在地</string>
     <string name="location_source_auto">自動</string>
     <string name="location_source_manual">手動</string>
@@ -423,12 +446,13 @@
     <string name="settings_notifications_intro" translation_description="Introduction under the notifications settings header, stating how rarely the app notifies">Sky Map は、1日に多くても1回、珍しい天文現象についてのみ通知します。すべての通知は、ユーザーがオンにするまでオフになっています。</string>
     <string name="settings_shower_alerts" translation_description="Preference title: notify on the evening a meteor shower reaches its annual peak">流星群のピーク</string>
     <string name="settings_shower_alerts_summary" translation_description="Explanation of the meteor-shower notification preference">年に約12回、ピークの夜に通知</string>
-    <string name="settings_eclipse_alerts" translation_description="Preference title: notify shortly before a lunar eclipse begins">月食</string>
-    <string name="settings_eclipse_alerts_summary" translation_description="Explanation of the lunar-eclipse notification preference">月食が始まる直前の通知</string>
+    <string name="settings_eclipse_alerts" translation_description="Preference title: notify before a lunar or solar eclipse visible from the user\'s location">日食・月食</string>
+    <string name="settings_eclipse_alerts_summary" translation_description="Explanation of the eclipse notification preference, which covers lunar and solar eclipses">観測可能な日食・月食の前にアラートを受け取る</string>
     <string name="settings_pass_alerts" translation_description="Preference title: notify shortly before a satellite passes overhead">人工衛星の通過</string>
     <string name="settings_pass_alerts_summary" translation_description="Explanation of the satellite-pass notification preference">その夜に最もよく見える通過の直前の通知</string>
     <string name="settings_announcements" translation_description="Preference title: occasional messages from the Sky Map team about rare sky events, shown as a notification, in the widget and when the app opens">Sky Map からのお知らせ</string>
     <string name="settings_announcements_summary" translation_description="Explanation of the announcements preference">強力なオーロラや明るい惑星などの珍しい天文現象の通知。通知、今夜の星空ウィジェット、またはアプリを開いたときに表示されます。</string>
+    <string name="settings_announcements_summary_ios" translation_description="Explanation of the announcements preference on iPhone, where messages are shown when the app is opened and in the Tonight sheet, not as notifications or in widgets. Tonight is that sheet's name.">強力なオーロラや明るい惑星などの珍しいお知らせ。アプリを開いたときや「今夜の見どころ」に表示されます。</string>
     <string name="settings_tonight_digest" translation_description="Preference title: a single evening notification summarizing what\'s visible tonight">今夜の空の概要</string>
     <string name="settings_tonight_digest_summary" translation_description="Explanation of the tonight-digest notification preference">日没後に1回概要を通知、静かな夜はスキップ</string>
     <string name="settings_notifications_blocked" translation_description="Warning row shown when the user enabled notifications in the app but blocked them at the system level">Sky Mapの通知がブロックされています</string>
@@ -608,6 +632,11 @@
     <string name="notif_pass_text" translation_description="Body of the satellite pass notification, telling the user when to go outside. %1$s is a time.">約%1$sから見えます — 外に出て目を慣らしましょう</string>
     <string name="notif_eclipse_title" translation_description="Title of the notification sent before a lunar eclipse starts. %1$s is a localized eclipse type like \'Total lunar eclipse\'.">%1$s がまもなく始まります</string>
     <string name="notif_eclipse_text" translation_description="Body of the lunar eclipse notification, telling the user when it begins. %1$s is a time.">約%1$s頃に始まります — 外に出て見る価値があります</string>
+    <string name="notif_solar_eclipse_tomorrow_title" translation_description="Title of the notification sent the evening before a solar eclipse. %1$s is a localized eclipse type like \'Partial solar eclipse\'.">明日：%1$s</string>
+    <string name="notif_solar_eclipse_soon_title" translation_description="Title of the notification sent shortly before a solar eclipse starts. %1$s is a localized eclipse type like \'Partial solar eclipse\'.">%1$sまもなく開始</string>
+    <string name="notif_solar_eclipse_partial_text" translation_description="Body of a partial solar eclipse notification. %1$s is the start time, %2$d the percentage of the Sun covered at the deepest point, %3$s that time. The safety warning must be kept.">%1$sに開始、%3$sに太陽の %2$d%% が隠されます。日食グラスを使用せずに太陽を直接見ないでください。</string>
+    <string name="notif_solar_eclipse_total_text" translation_description="Body of a total solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of totality. The safety warning must be kept.">%1$sに開始、皆既食は %2$s～%3$sです。太陽が完全に隠されるまで日食グラスを着用し続けてください。</string>
+    <string name="notif_solar_eclipse_annular_text" translation_description="Body of an annular (ring of fire) solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of the ring phase. The safety warning must be kept.">%1$s開始、リング・オブ・ファイア（金環食）は%2$s～%3$sです。日食グラスなしでは絶対に太陽を見ないでください（着用時も同様です）。</string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">宇宙ステーション</string>
     <string name="satellite_name_tiangong" translation_description="Display name for the Chinese space station Tiangong.">天宮</string>
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">最高高度 %1$d°、等級 %2$.1f</string>
