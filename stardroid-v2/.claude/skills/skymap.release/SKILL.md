@@ -43,15 +43,17 @@ this gap has since been closed.
 
 **Ask: Android, iOS, or both?** Do this first, before anything else — it decides which version/name
 get set in Step 1, which What's New text gets written in Step 2 (and therefore what Step 4
-translates), and which of Step 5's build substeps run. Both platforms can ship under the same name
+translates), and which of Step 5's build substeps run.
+
 **Since 2.5.0:Curiosity the two platforms share one version number and release name**, and that is
 the default: bump both to the same `<version>:<ReleaseName>`, use the same splash portrait, write
 the name's `release-names.md` row once. The mechanisms stay separate on purpose (Android's
 `app/build.gradle.kts` + `app/src/main/assets/splash/splash.png`, iOS's `ios/SkyMap/project.yml` +
 `ios/SkyMap/Resources/splash/splash.png`) so they can diverge again if needed; a point release on
 one platform may then take its own number (e.g. iOS `2.5.1` alone) or a different name, but ask
-rather than assume. Unifying the mechanisms is tracked in issue #1388. Confirm with the user rather than
-assuming "both" just because both are due.
+rather than assume. Unifying the mechanisms is tracked in issue #1388.
+
+Confirm with the user rather than assuming "both" just because both are due.
 
 ### Step 1. Bring the version up to date
 
