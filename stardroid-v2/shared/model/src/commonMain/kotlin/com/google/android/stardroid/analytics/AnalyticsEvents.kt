@@ -125,6 +125,7 @@ object AnalyticsEvents {
     const val WIDGET_TYPE_UNKNOWN = "unknown"
     const val WIDGET_PIN_SOURCE = "pin_source"
     const val WIDGET_PIN_SOURCE_MOON_CARD = "moon_card"
+    const val WIDGET_PIN_SOURCE_SUN_CARD = "sun_card"
     const val WIDGET_PIN_SOURCE_WIDGETS_SHEET = "widgets_sheet"
     const val WIDGET_PIN_OUTCOME = "pin_outcome"
     const val WIDGET_PIN_DIALOG_SHOWN = "dialog_shown"

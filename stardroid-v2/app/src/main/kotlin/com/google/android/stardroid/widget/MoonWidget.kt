@@ -10,6 +10,7 @@
 package com.google.android.stardroid.widget
 
 import android.content.Context
+import android.graphics.Bitmap
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
@@ -73,7 +74,7 @@ import com.google.android.stardroid.surfaces.MOON_OBJECT_ID as SHARED_MOON_OBJEC
  * [androidx.glance.appwidget.updateAll] from [MoonWidgetRefreshWorker].
  */
 class MoonWidget : GlanceAppWidget() {
-    override val sizeMode = SizeMode.Responsive(setOf(COMPACT_SIZE) + FULL_SIZES + WIDE_SIZES)
+    override val sizeMode = SizeMode.Responsive(RESPONSIVE_SIZES)
 
     override suspend fun provideGlance(
         context: Context,
@@ -84,8 +85,10 @@ class MoonWidget : GlanceAppWidget() {
         val location = entryPoint.settings().savedLocation.first()
         val model = moonWidgetModel(now, location)
         val sun = sunWidgetModel(now, location)
+        // Drawn once and shared across the size variants.
+        val discs = MoonDiscs(moonDisc(model, DISC_SIZE_PX), moonDisc(model, COMPACT_DISC_SIZE_PX))
         provideContent {
-            MoonWidgetContent(model, sun, now, context)
+            MoonWidgetContent(model, sun, discs, now, context)
         }
     }
 
@@ -104,7 +107,12 @@ class MoonWidget : GlanceAppWidget() {
 
         // About four cells: room for two ~110dp columns side by side.
         internal val WIDE_WIDTH = 250.dp
-        internal val WIDE_SIZES = FULL_SIZES.map { DpSize(WIDE_WIDTH, it.height) }
+        internal val WIDE_SIZES = (110..190 step 20).map { DpSize(WIDE_WIDTH, it.dp) }
+
+        // Android 12+ rejects more than 16 responsive sizes ("Too many RemoteViews"), hence the
+        // coarser wide heights.
+        internal const val MAX_RESPONSIVE_SIZES = 16
+        internal val RESPONSIVE_SIZES = setOf(COMPACT_SIZE) + FULL_SIZES + WIDE_SIZES
     }
 }
 
@@ -119,18 +127,14 @@ class MoonWidget : GlanceAppWidget() {
 private fun MoonWidgetContent(
     model: MoonWidgetModel,
     sun: SunWidgetModel,
+    discs: MoonDiscs,
     now: Instant,
     context: Context,
 ) {
     val heightDp = LocalSize.current.height.value
     val fontScale = context.resources.configuration.fontScale
-    // Without a location there is nothing for the sun column to say, so stay one column.
-    val layout =
-        moonWidgetLayoutFor(LocalSize.current).let {
-            if (it == MoonWidgetLayout.WIDE && sun.sunUp == null) MoonWidgetLayout.FULL else it
-        }
-    when (layout) {
-        MoonWidgetLayout.COMPACT -> CompactMoonWidget(model, context)
+    when (moonWidgetLayoutFor(LocalSize.current)) {
+        MoonWidgetLayout.COMPACT -> CompactMoonWidget(model, discs.compact, context)
         MoonWidgetLayout.FULL ->
             Column(
                 modifier = moonWidgetModifier().padding(FULL_PADDING_DP.dp),
@@ -139,6 +143,7 @@ private fun MoonWidgetContent(
             ) {
                 MoonColumn(
                     model,
+                    discs.full,
                     now,
                     context,
                     fullLayoutPlan(heightDp, fontScale, model.crossingsInOrder.size),
@@ -162,7 +167,14 @@ private fun MoonWidgetContent(
                     horizontalAlignment = Alignment.CenterHorizontally,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    MoonColumn(model, now, context, plan, detail = nextPhaseLine(model, context))
+                    MoonColumn(
+                        model,
+                        discs.full,
+                        now,
+                        context,
+                        plan,
+                        detail = nextPhaseLine(model, context),
+                    )
                 }
                 Spacer(GlanceModifier.width(FULL_PADDING_DP.dp))
                 Column(
@@ -180,6 +192,7 @@ private fun MoonWidgetContent(
 @Composable
 private fun CompactMoonWidget(
     model: MoonWidgetModel,
+    disc: Bitmap,
     context: Context,
 ) {
     Column(
@@ -188,7 +201,7 @@ private fun CompactMoonWidget(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Image(
-            provider = ImageProvider(moonDisc(model, COMPACT_DISC_SIZE_PX)),
+            provider = ImageProvider(disc),
             contentDescription = context.getString(phaseNameRes(model.phase)),
             modifier = GlanceModifier.size(COMPACT_DISC_DP),
         )
@@ -223,6 +236,8 @@ private fun moonWidgetModifier(): GlanceModifier =
             ),
         )
 
+private class MoonDiscs(val full: Bitmap, val compact: Bitmap)
+
 private fun moonDisc(
     model: MoonWidgetModel,
     sizePx: Int,
@@ -237,13 +252,14 @@ private fun moonDisc(
 @Composable
 private fun MoonColumn(
     model: MoonWidgetModel,
+    disc: Bitmap,
     now: Instant,
     context: Context,
     plan: FullLayoutPlan,
     detail: String,
 ) {
     Image(
-        provider = ImageProvider(moonDisc(model, DISC_SIZE_PX)),
+        provider = ImageProvider(disc),
         contentDescription = context.getString(phaseNameRes(model.phase)),
         modifier = GlanceModifier.size(plan.discDp.dp),
     )
@@ -376,6 +392,9 @@ private fun dayLengthLine(
 ): String {
     val length = sun.dayLength
     return when {
+        // Without a location every field is null, which must not read as polar night. The sun
+        // column stays and asks for one, so a widget added from the Sun's card isn't blank.
+        sun.sunUp == null -> context.getString(R.string.sun_widget_no_location)
         length != null -> {
             val (hours, minutes) = hoursAndMinutes(length)
             context.getString(R.string.sun_widget_day_length, hours, minutes)
