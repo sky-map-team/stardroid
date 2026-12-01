@@ -514,7 +514,7 @@ fade is running, as `LabelFader` already does. A still device still draws nothin
 
 1. **"A calmer map"**: items 1–3, with the manual power-user controls first.
 2. **"Matches my sky"**: presets and item 4, then items 5 and 9 (Auto) later.
-3. **"Shapes you know"**: items 6, 7 and 8.
+3. **"Shapes you know"**: items 6, 7 and 8, after presets.
 4. **"Pictures"**: items 10, 11 and 13.
 5. **Binoculars**: item 12, whenever the deep catalogue is worth its size.
 
@@ -573,22 +573,22 @@ and ask before running `tm translate`.
 | W11 | Star colour | Betelgeuse orange, Rigel blue-white; faint stars stay white. Toggle in Customize, default on. | Saturation falls with brightness; near-equal-luminance tints (§3); night-mode check. |
 | W12 | First-magnitude glow | Soft halo on the ~20 brightest stars and planets. Toggle, default on. | 2.5× diameter, ~12% alpha, off in night mode (§8.3). |
 
-**Phase C: "Shapes you know" (constellation lines)**
+**Phase C: presets**
 
 | # | Task | What it delivers | Notes |
 |---|---|---|---|
-| W13 | Vertex-to-star snap tool | Every figure vertex carries a star id. A report lists the 27 unsnapped ones and they are fixed. | Build-time tool in `tools/`; build fails on unexplained misses. **No visible change.** |
-| W14 | Core flag and line weights | Recognisable shapes drawn heavier (2 dp, 65%), the rest thinner (1 dp, 35%). | Curate all 88 in `iau.json` by common practice (§4.1); all strokes still visible. |
-| W15 | Extended lines by zoom | Extended strokes appear only when zoomed in past ~70° field of view. | Fade tied to the gesture (§8.2). |
-| W16 | Lines follow their stars | A segment fades with its end stars, so a city sky reduces Ursa Major to the Big Dipper. | Unsnapped vertices don't gate (§4.2); same limit function as stars. |
-| W17 | Constellation focus | The constellation nearest the view centre draws at full strength, the rest at ~75%. | 400 ms with hysteresis. |
+| W13 | City / Suburb / Country / Dark presets | Four chips above the slider that set it (about 3.5 / 4.5 / 5.5 / 6.5), animated over ~600 ms. | No preset is selected by default (no limit). Orion thumbnails; "About N stars" line from W6. |
+| W14 | "Check my sky" | Tap-the-faintest-group calibration that sets the limit in about 15 seconds. | §1.5; no numbers shown. |
 
-**Phase D: presets**
+**Phase D: "Shapes you know" (constellation lines)**
 
 | # | Task | What it delivers | Notes |
 |---|---|---|---|
-| W18 | City / Suburb / Country / Dark presets | Four chips above the slider that set it (about 3.5 / 4.5 / 5.5 / 6.5), animated over ~600 ms. | No preset is selected by default (no limit). Orion thumbnails; "About N stars" line from W6. |
-| W19 | "Check my sky" | Tap-the-faintest-group calibration that sets the limit in about 15 seconds. | §1.5; no numbers shown. |
+| W15 | Vertex-to-star snap tool | Every figure vertex carries a star id. A report lists the 27 unsnapped ones and they are fixed. | Build-time tool in `tools/`; build fails on unexplained misses. **No visible change.** |
+| W16 | Core flag and line weights | Recognisable shapes drawn heavier (2 dp, 65%), the rest thinner (1 dp, 35%). | Curate all 88 in `iau.json` by common practice (§4.1); all strokes still visible. |
+| W17 | Extended lines by zoom | Extended strokes appear only when zoomed in past ~70° field of view. | Fade tied to the gesture (§8.2). |
+| W18 | Lines follow their stars | A segment fades with its end stars, so a city sky reduces Ursa Major to the Big Dipper. | Unsnapped vertices don't gate (§4.2); same limit function as stars. |
+| W19 | Constellation focus | The constellation nearest the view centre draws at full strength, the rest at ~75%. | 400 ms with hysteresis. |
 
 **Independent**
 
