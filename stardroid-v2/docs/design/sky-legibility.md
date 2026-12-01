@@ -2,7 +2,8 @@
 
 **Status: PROPOSED — UX design only, no code.** Scheduled after the AR-mode launch. Companion
 mockups: [`mockups/sky-legibility.html`](mockups/sky-legibility.html). Decisions are numbered
-L1–L14 here and get real D-numbers when accepted.
+L1–L14 and stay L-numbers, because they are specific to this design. The maintainer's review
+decisions and the PR-sized work plan are in §10.
 
 **Ground rules for everything below:**
 
@@ -25,8 +26,8 @@ These facts shape the recommendations, so they come first.
 
 | Fact | Where | Consequence |
 |---|---|---|
-| The star catalogue has **5,998 stars down to mag 6.16**: 1 brighter than mag 0, 15 at mag 0, 33 at mag 1, 123 at mag 2, 344 at mag 3, 1,087 at mag 4, **3,404 at mag 5** and 991 at mag 6. | `source-data/stars.csv` | **74% of the stars on screen are mag 5 or fainter**, so most city users can't see them. It also means a "binoculars" preset has nothing to add until the catalogue gets deeper (§1.6). |
-| Stars come in two sizes, 3 dp and 5 dp, split at mag 1.0. Brightness falls only from 1.0 to 0.35. | `StellarRamps.sizeDp`, `magnitudeShade` | A mag-6 star is drawn 60% the size and 35% the brightness of Sirius, which is 1,600× brighter. **Much of the clutter is a drawing problem, not a visibility problem** (§2). |
+| The star catalogue has **5,998 stars down to mag 6.16**: 1 brighter than mag 0, 15 at mag 0, 33 at mag 1, 123 at mag 2, 344 at mag 3, 1,087 at mag 4, **3,404 at mag 5** and 991 at mag 6. | `source-data/stars.csv` | **73% of the stars on screen are mag 5 or fainter**, so most city users can't see them. It also means a "binoculars" preset has nothing to add until the catalogue gets deeper (§1.6). |
+| Stars come in two sizes, 3 dp and 5 dp, split at mag 1.0. Brightness falls only from 1.0 to 0.35. | `StellarRamps.sizeDp`, `magnitudeShade` | A mag-6 star is drawn 60% the size and 35% the brightness of Sirius, which is about 1,000× brighter. **Much of the clutter is a drawing problem, not a visibility problem** (§2). |
 | `RenderState.magnitudeLimit` exists, and both new backends fade stars past it (`magnitudeAlpha`, a 0.5-mag soft edge). **No producer ever sets it.** | `RenderState.kt`, `point.vert` | Most of the plumbing for a sky-brightness threshold is already built and tested. |
 | `StellarRamps.colorForIndex` (B−V → tint) exists, but the catalogue has **no B−V column**. | `StellarRamps.kt`, `stars.csv` | Star colour is a data join, not a rendering project (§3). |
 | Constellation figures are polylines of RA/Dec points with no star identities. One colour: `#B27CC9` at 50% alpha. | `constellations/iau.json`, `SkyColors` | To weight lines or tie them to star visibility, each vertex first needs matching to a catalogue star, done once at build time (§4). |
@@ -82,8 +83,10 @@ choose.
  ▸ Customize                                         ← power users, §1.7
 ```
 
-- **Auto is the default.** It uses the light-pollution lookup (§1.3) for *site*, plus the
-  computed terms.
+- **Auto uses** the light-pollution lookup (§1.3) for *site*, plus the computed terms. **Auto is
+  deferred** (§10): presets ship first, and until Auto exists the default is *no limit* (today's
+  behaviour), so nothing changes until the user picks a preset. Auto becomes the default only
+  when it ships.
 - Picking a preset **animates the limit over ~600 ms** instead of jumping, so the faint stars
   visibly drain away or fill in. That teaches what the control does without any words.
 - When Auto changes the picture a lot (twilight, a bright Moon), a short chip appears once on the
@@ -117,6 +120,12 @@ leaves about 50 stars plus the constellation figures. The analytic sky gradient 
 clearly as day, so the user isn't misled. An opaque or misleading "you can't see these" overlay
 is not needed.
 
+**This leans on the Sky coloring layer** (`layer_sky_gradient`, already in the Layers sheet).
+If a user turns Sky coloring off, a Sun-driven limit would hide stars in daylight with nothing
+on screen to say why. When the twilight term is built (listed under "Not yet broken down" in §10.2), decide whether it still
+applies with the explanatory chip, or is skipped while Sky coloring is off. Until then there is
+no Sun term and no interaction.
+
 ### 1.5 "Check my sky" — the calibration that works (L5)
 
 This is the classic naked-eye limiting magnitude test, made tappable. The app picks a well-placed
@@ -137,10 +146,29 @@ catalogue goes past mag 6.2.** The candidates:
 The D19 perf gate already runs 100k points. Until then, hide the switch: a toggle that changes
 nothing reads as broken (the same rule `LayerRegistry` applies to satellites).
 
+**Binocular mode draws stars bigger and brighter.** The size ramp (§2.1) is defined on the aided
+magnitude `m − aid`, so a mag 3 star draws like today's mag 0, and a mag 9 star like today's
+mag 6. That is what binoculars do, and it stops everything past mag 6 collapsing onto the 1 px
+floor. Only this switch moves the ramp: presets and the "Faintest star" slider never resize
+stars.
+
 ### 1.7 Customize (power users)
 
+**Where it lives.** The manual controls are built first, before presets. They go in a **"Sky"
+section of the existing Layers sheet**, with the "Faintest star" slider first. When presets
+arrive, that section grows into the half-height sheet of §1.2, with the presets above and these
+controls under "Customize". The limit is global, not a property of one layer, so it is **not** a
+`LayerParameter` on the Stars layer. It is a small shared sky-settings object feeding
+`RenderState.magnitudeLimit`.
+
+**Considered and rejected: putting Sky coloring here.** Sky coloring (the day/night gradient and
+ground colour) is a background layer, so it stays in the Layers sheet with the other layers.
+Customize holds only settings that change *which stars you see*. The two are linked only through
+the daytime floor (§1.4).
+
 - A **"Faintest star" slider** (mag 1–6.5, or deeper with a deep pack) with a graded-disc legend
-  under it. This is the only place the magnitude number appears.
+  under it. This is the only place the magnitude number appears. Its default is "show
+  everything", which is today's behaviour.
 - **Dim toward the horizon** (default on) and **Moon washes out stars** (default on).
 - **Reveal fainter stars when zoomed in** (default **off**, see L7).
 - **Show hidden objects as faint outlines** (default off): stars below the limit drawn as hollow
@@ -209,6 +237,9 @@ removes the faint end, and the stars you already know never change. (A ramp rela
 limit would make every city star look "big", which is tempting but makes the map shift under the
 user.)
 
+The one exception is binoculars (§1.6). The ramp is really `ramp(m − aid)`, with `aid` = 0 for
+eyes and about 3 for binoculars, and only the Eyes/Binoculars switch changes it.
+
 GLES3 and Metal already take `gl_PointSize` per vertex, so this costs one function in
 `StellarRamps` and the existing conformance/parity tests. Zoom invariance (D12) stays: sizes are
 in dp, not angles.
@@ -221,7 +252,9 @@ the single biggest legibility trick in cartography: overlapping things separate,
 dense regions (Pleiades, Orion's belt) readable. It costs a few lines in `point.frag`. Over the
 camera feed the halo is the same dark ring, which also lifts stars off a noisy background.
 
-### 2.3 First-magnitude accent (optional)
+### 2.3 First-magnitude accent
+
+**Decision: on by default, with a Customize toggle.**
 
 Only the ~20 stars brighter than mag 1.0 (plus planets) get a faint soft glow at 2.5× diameter
 and ~12% alpha. This is the only "brightness" effect: no spikes, no bloom. It's optional. The
@@ -251,9 +284,11 @@ city sky.
   visible colour (Betelgeuse orange, Rigel blue-white, Antares red). That matches the eye: rods
   don't see colour, so faint stars genuinely look white. It also declutters, because the
   colourful dots are the ones worth noticing.
-- **Equal-luminance tints.** Normalise each tint to the same luminance as white, so colour never
-  changes how bright a star *looks*. Without this, night mode's luminance conversion would
-  quietly dim every red star.
+- **Near-equal-luminance tints.** Normalise each tint to roughly the same luminance as white, so
+  colour barely changes how bright a star *looks*. Without this, night mode's luminance
+  conversion would noticeably dim red stars. Even so, the reddest tints land at about 0.90 of
+  white, so night mode dims them by up to ~10%. That is small enough to ignore, but the claim
+  is "barely", not "never".
 - **Default on** with the restrained saturation above. Power users get a "Star colours" toggle.
   Colour is never the only carrier of meaning.
 
@@ -280,6 +315,10 @@ Tag each figure's strokes as **core** (the shape people recognise) or **extended
 | core | 2.0 dp | 65% | always (when the layer is on) |
 | extended | 1.0 dp | 35% | when zoomed in past ~70° field of view, *and* both end stars are visible |
 
+**Weight comes from curation, by common practice** (how atlases and planetarium apps draw the
+recognisable shape), not from the brightness of the end stars. Brightness only decides whether a
+line is *visible* (§4.2), never how heavy it is.
+
 Curating 88 constellations is roughly a day's work, done in a new `core` flag on each stroke in
 `iau.json`.
 
@@ -287,9 +326,15 @@ Curating 88 constellations is roughly a day's work, done in a new `core` flag on
 
 At build time, snap each figure vertex to its catalogue star (nearest within 0.2°) so every
 segment knows its two endpoint magnitudes. A segment fades when **either endpoint is below the
-current limit**. In a city, Ursa Major then reduces to the Big Dipper on its own, because the
-bear's legs are mag 3–4 stars. **Visibility and declutter become the same mechanism**, and no
-user is ever shown lines joining stars they can't see.
+current limit**. Its width and alpha still come from the curated core/extended flag (§4.1). In a
+city, Ursa Major then reduces to the Big Dipper on its own, because the bear's legs are mag 3–4
+stars. **Visibility and declutter become the same mechanism**, and no user is ever shown lines
+joining stars they can't see.
+
+**Unsnapped vertices.** The review found 27 of 965 vertices with no star within 0.2°. Two
+rules: (1) a vertex with no star **does not gate** its segment, so the segment follows its other
+endpoint, and (2) the snap tool reports every unsnapped vertex and the data is fixed, either by
+correcting the vertex or by naming the star by hand. The build fails if any remain unexplained.
 
 ### 4.3 Focus
 
@@ -381,6 +426,9 @@ rule**:
   lettering) is the long pole: budget it as an art project. Classify the cleaned derivatives in
   `ASSET-LICENSES.txt` as `[third-party]` (public-domain source). render-gles3 §7.3's suggestion
   of `[arr]` predates the current licensing rule and conflicts with it.
+- **Spike first.** Before any art work, check whether clean Bode scans exist for a handful of
+  figures (Orion, the Bears, Cassiopeia). If clean ones can't be had, the art phase is not
+  started. The outcome is a go/no-go note, not code (task S1, §10.2).
 - **Registration** follows render-gles3 §7.3: three anchor stars per figure on the spherical
   patch primitive.
 
@@ -436,7 +484,7 @@ fade is running, as `LabelFader` already does. A still device still draws nothin
 
 - Hierarchy survives the luminance-only red: size ramp, halo and brightness ramp; dashed
   boundaries vs solid figures; core vs extended by width.
-- Star tints are luminance-normalised (§3), so red stars don't dim.
+- Star tints are luminance-normalised (§3), so red stars dim by at most ~10%.
 - The Milky Way and art are capped at 50% of their normal opacity, and the glow accent is off.
 - Turning on night mode is a strong hint the user is outdoors in the dark. If Sky is on a manual
   preset, offer "Match my sky?" once.
@@ -448,7 +496,7 @@ fade is running, as `LabelFader` already does. A still device still draws nothin
 | # | Item | Cost | Impact | Notes |
 |---|---|---|---|---|
 | 1 | Continuous star ramp + chart halo (§2.1–2.2) | **S** | **Very high** | Pure renderer + `StellarRamps`. Fixes most of the clutter on its own |
-| 2 | Sky presets wired to `magnitudeLimit`, labels obey it (§1.2, §8.1) | **S–M** | **Very high** | Uniform already plumbed. Manual presets first, Auto later |
+| 2 | Faintest-star slider, then presets, wired to `magnitudeLimit`; labels obey it (§1.2, §8.1) | **S–M** | **Very high** | Uniform already plumbed. Manual slider first, then presets, Auto later (§10) |
 | 3 | Star colour from BSC B−V (§3) | **S** | Medium | Data join + existing `colorForIndex` |
 | 4 | "Check my sky" (§1.5) | **S–M** | High | Makes presets accurate with no sensor or data |
 | 5 | Twilight, Moon and horizon terms (§1.1) | **M** | High | Shader + one Kotlin function. Stars emerge at dusk, time travel gets better |
@@ -462,19 +510,93 @@ fade is running, as `LabelFader` already does. A still device still draws nothin
 | 13 | Constellation art (§7) | **L** (art) | Medium-high (delight) | Patch primitive + an art project + a data pack |
 | — | Light sensor (§1.10) | — | — | Don't build. Camera "Measure my sky" maybe, as a later experiment |
 
-**Suggested phases:**
+**Suggested phases** (the detailed, PR-sized breakdown is in §10.2):
 
-1. **"A calmer map"**: items 1–3. Small, lands quickly, and visibly fixes the complaint.
-2. **"Matches my sky"**: items 4, 5 and 9.
+1. **"A calmer map"**: items 1–3, with the manual power-user controls first.
+2. **"Matches my sky"**: presets and item 4, then items 5 and 9 (Auto) later.
 3. **"Shapes you know"**: items 6, 7 and 8.
 4. **"Pictures"**: items 10, 11 and 13.
 5. **Binoculars**: item 12, whenever the deep catalogue is worth its size.
 
-## 10. Open questions for the maintainer
+## 10. Decisions and work plan
 
-1. Daytime floor (L4): is ~mag 2 right, or should the day map show everything at reduced
-   strength?
-2. Zoom (L7): off by default, as recommended?
-3. Art (L14 / §7): Bode, or another single public-domain source? Is ~2 MB of art in the APK
-   acceptable, with the rest as a pack?
-4. Asterism list: which ~10–15 to ship first?
+### 10.1 Decisions
+
+From the maintainer's review of the design (PR #1359):
+
+| Topic | Decision |
+|---|---|
+| Daytime floor (L4) | ~mag 2 is right. |
+| Zoom (L7) | Off by default, as recommended. |
+| Build order | **Manual power-user controls first, presets after.** Build very incrementally, one small PR at a time. |
+| Auto and its default | **Deferred.** Presets first. Until Auto ships the default is no limit (§1.2). |
+| Light-pollution / OpenNGC licences | Deferred until Auto or DSO outlines is actually started. |
+| Night-mode tints (§3, §8.3) | Claim softened. Red tints dim by up to ~10%, which is accepted. |
+| Unsnapped vertices (§4.2) | Fallback rule plus a data fix. |
+| Constellation line weight (§4.1) | Chosen by curated common practice, not by end-star brightness. Brightness only drives visibility. |
+| Binocular star size (§1.6, §2.1) | Binocular mode draws stars bigger via `ramp(m − aid)`. Only the Eyes/Binoculars switch changes the ramp. |
+| First-magnitude glow (§2.3) | On by default, with a toggle. |
+| Phone light sensor (L9) | Dropped. |
+| Constellation art (§7) | Bode, if clean scans can be obtained. Start with a spike (S1). APK size budget still open. |
+| Asterism list (§4.4) | Deferred. |
+| Numbering | Keep L-numbers. No README note needed. |
+| Sky coloring in Customize (§1.7) | **Rejected.** It stays a layer. |
+
+Still open: the APK size budget for art (§7.2 item 6).
+
+### 10.2 Work tasks
+
+One row per PR, each delivering something visible or testable. Each task lands on the Kotlin
+reference in `:render:api` and on **both** `:render:gles3` and `:render:metal` (GLES1 gets
+nothing), with parity tests. New strings are US English only; flag stale translations afterwards
+and ask before running `tm translate`.
+
+**Phase A: "A calmer map" (manual controls, no presets)**
+
+| # | Task | What it delivers | Notes |
+|---|---|---|---|
+| W1 | Continuous star size ramp | Stars scale smoothly with magnitude (§2.1 table) instead of two sizes. No UI. | `StellarRamps.sizeDp`/`magnitudeShade`; ramp takes `aid` (0 for now); 1 px floor; before/after screenshots in the PR. |
+| W2 | Chart halo | Constellation lines visibly stop short of their stars; dense areas separate. | Halo ring in the point fragment shader, drawn after lines (check draw order); also checked over the camera feed and in night mode. |
+| W3 | Sky settings + "Faintest star" slider | A "Sky" section in the Layers sheet with the slider; stars fade out live past the limit. | New shared sky-settings object, persisted, feeding `RenderState.magnitudeLimit`; default "show everything"; 0.5-mag soft edge already exists. |
+| W4 | Labels obey the limit | Dragging the slider also removes labels of hidden stars. | Pre-filter becomes `min(FOV threshold, limit)`; named DSOs and planets keep their exemptions. |
+| W5 | Search and tap rules for hidden objects (§1.9) | Search still finds hidden stars (with the "too faint to see from here without binoculars" line); tapping empty sky never selects a hidden one. | Planets and the Moon never hidden by the limit. |
+| W6 | Slider legend and live count | Graded-disc legend under the slider, and "About N stars above the horizon right now". | Count is computed from the same limit function. |
+| W7 | Horizon dimming toggle | "Dim toward the horizon": low stars thin out naturally. | Zenith direction uniform; same function on the CPU for labels; inactive while the slider is at "show everything". |
+| W8 | Zoom-reveals toggle (L7) | Optional atlas-style "zoom shows fainter stars", default **off**. | Up to +1.5 mag below 30° field of view. |
+| W9 | Hidden objects as faint outlines | Optional hollow rings for stars below the limit, plus Uranus/Neptune outlines. Default off. | 30% alpha ring primitive. |
+
+**Phase B: colour and accents**
+
+| # | Task | What it delivers | Notes |
+|---|---|---|---|
+| W10 | B−V data join | `stars.csv` gains a `bv` column from the Yale Bright Star Catalogue. **No visible change.** | Reuses the HR join from `augment_names.py`; coverage report for stars with no match. |
+| W11 | Star colour | Betelgeuse orange, Rigel blue-white; faint stars stay white. Toggle in Customize, default on. | Saturation falls with brightness; near-equal-luminance tints (§3); night-mode check. |
+| W12 | First-magnitude glow | Soft halo on the ~20 brightest stars and planets. Toggle, default on. | 2.5× diameter, ~12% alpha, off in night mode (§8.3). |
+
+**Phase C: "Shapes you know" (constellation lines)**
+
+| # | Task | What it delivers | Notes |
+|---|---|---|---|
+| W13 | Vertex-to-star snap tool | Every figure vertex carries a star id. A report lists the 27 unsnapped ones and they are fixed. | Build-time tool in `tools/`; build fails on unexplained misses. **No visible change.** |
+| W14 | Core flag and line weights | Recognisable shapes drawn heavier (2 dp, 65%), the rest thinner (1 dp, 35%). | Curate all 88 in `iau.json` by common practice (§4.1); all strokes still visible. |
+| W15 | Extended lines by zoom | Extended strokes appear only when zoomed in past ~70° field of view. | Fade tied to the gesture (§8.2). |
+| W16 | Lines follow their stars | A segment fades with its end stars, so a city sky reduces Ursa Major to the Big Dipper. | Unsnapped vertices don't gate (§4.2); same limit function as stars. |
+| W17 | Constellation focus | The constellation nearest the view centre draws at full strength, the rest at ~75%. | 400 ms with hysteresis. |
+
+**Phase D: presets**
+
+| # | Task | What it delivers | Notes |
+|---|---|---|---|
+| W18 | City / Suburb / Country / Dark presets | Four chips above the slider that set it (about 3.5 / 4.5 / 5.5 / 6.5), animated over ~600 ms. | No preset is selected by default (no limit). Orion thumbnails; "About N stars" line from W6. |
+| W19 | "Check my sky" | Tap-the-faintest-group calibration that sets the limit in about 15 seconds. | §1.5; no numbers shown. |
+
+**Independent**
+
+| # | Task | What it delivers |
+|---|---|---|
+| S1 | Bode scan spike | A go/no-go note on whether clean Bode scans exist for Orion, the Bears and Cassiopeia, with licence status of each source. No code. |
+
+**Not yet broken down.** These get the same treatment once phase D lands: the computed terms
+(twilight, Moon, daytime floor, and the Sky coloring question in §1.4), asterisms, boundaries and
+"you're looking at Taurus", Auto with the light-pollution grid (needs the licence check first),
+the Milky Way, DSO outlines, constellation art, and the deep-star pack with binoculars.
