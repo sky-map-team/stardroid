@@ -173,9 +173,9 @@ Brilho das linhas: normal, brilhante ou o mais brilhante, para céus crepuscular
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     O Sky Map tem widgets para a sua Tela Inicial e Tela de Bloqueio. O iOS n\u00e3o permite que os aplicativos adicionem widgets por voc\u00ea, ent\u00e3o voc\u00ea mesmo os adiciona.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Fase da Lua</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">
-    A fase da Lua, iluminação e horários de nascimento e pôr, atualizados diariamente.
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Lua e Sol</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    A fase, a iluminação e os horários do nascer e do pôr da Lua. O tamanho médio adiciona o nascer do sol, o pôr do sol e a duração do dia.
     </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Céu de hoje</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">

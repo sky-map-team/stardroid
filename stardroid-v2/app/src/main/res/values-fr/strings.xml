@@ -74,9 +74,9 @@
     </string>
 
     <!-- Moon-phase home-screen widget (D69). -->
-    <string name="moon_widget_label" translation_description="Name of the moon-phase home-screen widget, shown in the launcher\'s widget picker">Phase de la Lune</string>
-    <string name="moon_widget_description" translation_description="Description of the moon-phase widget, shown under its preview in the launcher\'s widget picker">
-    La phase de la Lune, son illumination et ses heures de lever et de coucher, mis à jour quotidiennement.
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Lune &amp; Soleil</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
+    Phase, illumination et heures de lever et de coucher de la Lune. En format plus large, il ajoute le lever et le coucher du soleil ainsi que la durée du jour.
     </string>
     <!-- tm:omitted name="moon_widget_illumination_short" reason="identical_to_source" -->
     <string name="moon_widget_rise_time" translation_description="Widget fragment showing today\'s moonrise time; %1$s is a clock time like 17:42">se lève %1$s</string>
@@ -92,9 +92,21 @@
     <string name="sun_widget_down_all_day" translation_description="Widget line shown near the poles in winter, when the Sun does not rise at all today">Nuit polaire</string>
     <string name="sun_widget_rise_time" translation_description="Widget fragment showing the next sunrise time, which may be tomorrow\'s; %1$s is a clock time like 07:42">lever %1$s</string>
     <string name="sun_widget_set_time" translation_description="Widget fragment showing the next sunset time, which may be tomorrow\'s; %1$s is a clock time like 16:03">coucher %1$s</string>
+    <string name="sun_widget_no_location" translation_description="Line in the sun column of the wide moon and sun widget when the app has no location yet, so it cannot say when the Sun rises or sets. Keep it very short, the column is narrow">Position requise</string>
     <string name="sun_widget_icon_description" translation_description="Accessibility label for the sun icon on the widened moon-phase widget">Soleil</string>
     <string name="moon_widget_promo_title" translation_description="Title of the row on the Moon\'s info card offering to add the moon-phase widget to the home screen">Gardez la Lune sur votre écran d\'accueil</string>
-    <string name="moon_widget_promo_subtitle" translation_description="Subtitle of the row offering the moon-phase widget, summarizing what the widget shows">Phase, illumination et heures de lever, mis à jour quotidiennement</string>
+    <string name="moon_widget_promo_subtitle" translation_description="Subtitle of the row offering the moon and sun widget, summarizing what the widget shows">
+    Phase, éclairement et heures de lever, plus lever et coucher du soleil en format large
+    </string>
+    <string name="sun_widget_promo_title" translation_description="Title of the row on the Sun\'s info card offering to add the moon and sun widget to the home screen">Gardez le lever et le coucher du soleil sur votre écran d\'accueil</string>
+    <string name="sun_widget_promo_subtitle" translation_description="Subtitle of the row on the Sun\'s info card offering the moon and sun widget, summarizing what it shows">Durée du jour, lever et coucher du soleil, avec la Lune à côté</string>
+    <string name="moon_widget_preview_next" translation_description="Representative next-phase line in the widget picker\'s preview of the moon and sun widget; the next full moon and a short date">Pleine lune 4 déc.</string>
+    <string name="moon_widget_preview_moonrise" translation_description="Representative moonrise line in the widget picker\'s preview of the moon and sun widget">lever 17:42</string>
+    <string name="moon_widget_preview_moonset" translation_description="Representative moonset line in the widget picker\'s preview of the moon and sun widget">coucher 06:15</string>
+    <string name="sun_widget_preview_day_length" translation_description="Representative length of the day in the widget picker\'s preview of the moon and sun widget, hours and minutes">9 h 12 min</string>
+    <string name="sun_widget_preview_change" translation_description="Representative change in day length in the widget picker\'s preview of the moon and sun widget; the day is shorter than yesterday\'s by this many minutes">2 min de moins</string>
+    <string name="sun_widget_preview_sunrise" translation_description="Representative sunrise line in the widget picker\'s preview of the moon and sun widget">lever 07:42</string>
+    <string name="sun_widget_preview_sunset" translation_description="Representative sunset line in the widget picker\'s preview of the moon and sun widget">coucher 16:03</string>
     <string name="moon_widget_promo_add" translation_description="Button that adds the moon-phase widget to the home screen via the system dialog">Ajouter le widget</string>
     <string name="moon_widget_pin_unsupported_title" translation_description="Title of the fallback dialog when the launcher cannot add widgets directly">Ajoutez le widget depuis votre écran d\'accueil</string>
     <string name="moon_widget_pin_unsupported_body" tm_human="true" translation_description="Body of the fallback dialog explaining how to add the widget manually">

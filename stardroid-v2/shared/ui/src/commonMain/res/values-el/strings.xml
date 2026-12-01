@@ -174,9 +174,9 @@
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Το Sky Map διαθέτει widget για την Αρχική οθόνη και την Οθόνη κλειδώματος. Το iOS δεν επιτρέπει στις εφαρμογές να προσθέτουν widget αυτόματα, οπότε πρέπει να τα προσθέσετε εσείς.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Φάση σελήνης</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">
-    Η φάση της Σελήνης, ο φωτισμός και οι ώρες ανατολής και δύσης, ενημερώνονται καθημερινά.
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Σελήνη &amp; Ήλιος</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    Η φάση, ο φωτισμός και οι ώρες ανατολής και δύσης της Σελήνης. Το μεσαίο μέγεθος προσθέτει την ανατολή, τη δύση του ήλιου και τη διάρκεια της ημέρας.
     </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Ουρανός απόψε</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">

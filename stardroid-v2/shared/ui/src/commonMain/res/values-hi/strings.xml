@@ -167,8 +167,10 @@
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map में आपकी होम स्क्रीन और लॉक स्क्रीन के लिए विजेट उपलब्ध हैं। iOS ऐप्स को खुद से विजेट जोड़ने की अनुमति नहीं देता है, इसलिए आपको इन्हें खुद जोड़ना होगा।
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">चन्द्रमा की कला</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">चन्द्रमा की कला, प्रदीप्ति और उदय तथा अस्त का समय, प्रतिदिन अपडेट होता है।</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">चन्द्रमा और सूर्य</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    चन्द्रमा की कला, रोशनी और उदय व अस्त का समय। मध्यम आकार में सूर्योदय, सूर्यास्त और दिन की अवधि भी शामिल होती है।
+    </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">आज रात का आकाश</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
     आज रात के सर्वोत्तम दृश्य: अच्छी स्थिति में ग्रह, उल्कापात और चन्द्रमा की घटनाएं, प्रतिदिन अपडेट किए जाते हैं।

@@ -175,9 +175,9 @@ Luminosità delle linee: normale, luminosa o luminosissima, per il crepuscolo, l
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map ha widget per la schermata iniziale e la schermata di blocco. iOS non consente alle app di aggiungere widget automaticamente, quindi devi aggiungerli tu stesso.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Fasi lunari</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">
-    Fase della Luna, illuminazione e orari di sorgere e tramontare, aggiornati quotidianamente.
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Luna e Sole</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    La fase, l\'illuminazione e gli orari di sorgere e tramonto della Luna. Il formato medio aggiunge alba, tramonto e durata del giorno.
     </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Cielo di stasera</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">

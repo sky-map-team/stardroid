@@ -168,8 +168,10 @@
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map má widgety pre Plochu a Zamknutú obrazovku. iOS nedovoľuje aplikáciám pridávať widgety za vás, takže si ich pridáte sami.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Fáza Mesiaca</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">Fáza Mesiaca, osvetlenie a časy východu a západu s dennou aktualizáciou.</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Mesiac a Slnko</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    Fáza Mesiaca, osvetlenie a časy východu a západu. Stredná veľkosť pridáva východ Slnka, západ Slnka a dĺžku dňa.
+    </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Dnešná nočná obloha</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
     To najlepšie na dnešnej oblohe: dobre viditeľné planéty, meteorické roje a úkazy Mesiaca s dennou aktualizáciou.

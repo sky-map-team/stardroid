@@ -153,9 +153,9 @@ Jasność linii: normalna, jasna lub najjaśniejsza, odpowiednio do zmierzchu, d
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map ma widżety na ekran główny i ekran blokady. iOS nie pozwala aplikacjami dodawać widżetów automatycznie, więc musisz dodać je samodzielnie.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Faza Księżyca</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">
-    Faza Księżyca, oświetlenie oraz godziny wschodów i zachodów, aktualizowane codziennie.
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Księżyc i Słońce</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    Faza, oświetlenie oraz godziny wschodu i zachodu Księżyca. Średni rozmiar dodaje wschód i zachód Słońca oraz długość dnia.
     </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Niebo dzisiejszej nocy</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">

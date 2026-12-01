@@ -80,9 +80,19 @@
     <!-- tm:omitted name="sun_widget_down_all_day" reason="identical_to_source" -->
     <!-- tm:omitted name="sun_widget_rise_time" reason="identical_to_source" -->
     <!-- tm:omitted name="sun_widget_set_time" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_no_location" reason="identical_to_source" -->
     <!-- tm:omitted name="sun_widget_icon_description" reason="identical_to_source" -->
     <!-- tm:omitted name="moon_widget_promo_title" reason="identical_to_source" -->
     <!-- tm:omitted name="moon_widget_promo_subtitle" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_promo_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_promo_subtitle" reason="identical_to_source" -->
+    <string name="moon_widget_preview_next" translation_description="Representative next-phase line in the widget picker\'s preview of the moon and sun widget; the next full moon and a short date">Full moon 4 Dec</string>
+    <!-- tm:omitted name="moon_widget_preview_moonrise" reason="identical_to_source" -->
+    <!-- tm:omitted name="moon_widget_preview_moonset" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_preview_day_length" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_preview_change" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_preview_sunrise" reason="identical_to_source" -->
+    <!-- tm:omitted name="sun_widget_preview_sunset" reason="identical_to_source" -->
     <!-- tm:omitted name="moon_widget_promo_add" reason="identical_to_source" -->
     <!-- tm:omitted name="moon_widget_pin_unsupported_title" reason="identical_to_source" -->
     <!-- tm:omitted name="moon_widget_pin_unsupported_body" reason="identical_to_source" -->

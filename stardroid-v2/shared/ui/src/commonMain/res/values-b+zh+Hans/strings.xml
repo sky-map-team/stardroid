@@ -137,8 +137,8 @@
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">新功能</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">小组件</string>
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">Sky Map 提供了适用于主屏幕和小组件的的小组件。iOS 不允许应用自动添加小组件，因此您需要自行添加。</string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">月相</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">每日更新月相、照亮比例以及升起和落下时间。</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">月亮与太阳</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">月相、照明度以及月出和月落时间。中等尺寸会增加日出、日落和白昼时长。</string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">今夜星空</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">每日更新今夜最佳观测景观：位置良好的行星、流星雨和月球事件。</string>
     <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">星空倒计时</string>

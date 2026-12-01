@@ -173,9 +173,9 @@ Linienhelligkeit: normal, hell oder am hellsten für Dämmerung, Tageslicht oder
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map hat Widgets für deinen Startbildschirm und Sperrbildschirm. iOS erlaubt es Apps nicht, Widgets automatisch hinzuzufügen, daher musst du sie selbst hinzufügen.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Mondphase</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">
-    Die Mondphase, Beleuchtung sowie Auf- und Untergangszeiten, täglich aktualisiert.
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Mond &amp; Sonne</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    Phase, Beleuchtung sowie Auf- und Untergangszeiten des Mondes. Die mittlere Größe fügt Sonnenaufgang, Sonnenuntergang und die Tageslänge hinzu.
     </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Der Nachthimmel heute</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">

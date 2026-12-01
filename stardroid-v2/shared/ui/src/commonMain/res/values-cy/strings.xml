@@ -166,9 +166,9 @@ Disgleirdeb llinellau: arferol, llachar neu fwyaf llachar, ar gyfer awyr cyfnos,
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Mae gan Sky Map widgets ar gyfer eich Sgrin Gartref a Sgrin Cloi. Nid yw iOS yn caniatáu i apiau ychwanegu widgets i chi, felly rydych chi\'n eu ychwanegu eich hun.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Cyfnod y Lleuad</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">
-    Cyfnod y Lleuad, goleuedd ac amseroedd codi a machlud, yn cael eu diweddaru bob dydd.
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Lleuad a Haul</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    Gwedd, goleuedd ac amseroedd codi a machlud y Lleuad. Mae\'r maint canolig yn ychwanegu codiad haul, machlud haul a hyd y dydd.
     </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Awyr heno</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">

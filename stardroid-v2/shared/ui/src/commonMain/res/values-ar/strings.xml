@@ -159,8 +159,10 @@
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     يحتوي Sky Map على أدوات للشاشة الرئيسية وشاشة القفل. لا يسمح نظام iOS للتطبيقات بإضافة أدوات نيابة عنك، لذا يتعين عليك إضافتها بنفسك.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">أطوار القمر</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">أطوار القمر ونسبة الإضاءة وأوقات الشروق والغروب، يتم تحديثها يومياً.</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">القمر والشمس</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    طور القمر وإضاءته وأوقات شروقه وغروبه. يضيف الحجم المتوسط شروق الشمس وغروبها وطول النهار.
+    </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">سماء الليلة</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
     أفضل مشاهد الليلة: الكواكب في مواقع مميزة، زخات الشهب وأحداث القمر، يتم تحديثها يومياً.

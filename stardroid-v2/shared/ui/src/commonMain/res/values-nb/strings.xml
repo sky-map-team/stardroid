@@ -169,8 +169,10 @@ Linjelysstyrke: normal, sterk eller sterkest, for skumring, dagslys eller lysfor
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map har widgeter for startskjermen og låseskjermen. iOS lar ikke apper legge til widgeter for deg, så du må legge dem til selv.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Månefase</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">Månens fase, belysning og opp- og nedgangstider, oppdateres daglig.</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Måne og sol</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    Månens fase, belysning og tider for oppgang og nedgang. Middels størrelse legger til soloppgang, solnedgang og dagens lengde.
+    </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Himmeløyen i kveld</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
     Kveldens beste severdigheter: godt plasserte planeter, meteorsvermer og månehendelser, oppdateres daglig.

@@ -139,8 +139,8 @@
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">新機能</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">ウィジェット</string>
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">Sky Mapにはホーム画面とロック画面用のウィジェットがあります。iOSではアプリが自動でウィジェットを追加できないため、手動で追加する必要があります。</string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">月の満ち欠け</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">月の満ち欠け、輝面比、月の出・月の入りの時刻（毎日更新）。</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">月と太陽</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">月の満ち欠け、輝面率、月の出・月の入りの時刻を表示します。中サイズでは、日の出・日の入りと昼の長さが追加されます。</string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">今夜の星空</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">今夜の見どころ：好条件の惑星、流星群、月のイベント（毎日更新）。</string>
     <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">天体カウントダウン</string>

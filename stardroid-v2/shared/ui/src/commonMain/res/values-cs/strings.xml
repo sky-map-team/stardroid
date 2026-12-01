@@ -169,8 +169,10 @@ Jas čar: normální, jasný nebo nejjasnější, pro soumrak, denní světlo ne
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Aplikace Sky Map obsahuje widgety pro vaši domovskou obrazovku a obrazovku uzamčení. Systém iOS neumožňuje aplikacím přidávat widgety automaticky, takže si je musíte přidat sami.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Fáze Měsíce</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">Fáze Měsíce, osvětlení a časy východu a západu, denně aktualizováno.</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Měsíc a Slunce</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    Fáze, osvětlení a časy východu a západu Měsíce. Střední velikost přidává východ a západ Slunce a délku dne.
+    </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Noční obloha</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
     Nejlepší úkazy dnešní noci: dobře viditelné planety, meteorické roje a úkazy na Měsíci, denně aktualizováno.

@@ -168,8 +168,10 @@
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map دارای ابزارک‌هایی برای صفحه اصلی و صفحه قفل است. سیستم‌عامل iOS به برنامه‌ها اجازه نمی‌دهد که به طور خودکار ابزارک اضافه کنند، بنابراین باید آن‌ها را به صورت دستی اضافه کنید.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">فاز ماه</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">فاز ماه، میزان روشنایی و زمان‌های طلوع و غروب، به‌روزرسانی روزانه.</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">ماه و خورشید</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    فاز ماه، میزان روشنایی و زمان طلوع و غروب آن. اندازه متوسط، طلوع و غروب خورشید و طول روز را نیز اضافه می‌کند.
+    </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">آسمان امشب</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
     بهترین مناظر امشب: سیاره‌های در موقعیت مناسب، بارش‌های شهابی و رویدادهای ماه، به‌روزرسانی روزانه.

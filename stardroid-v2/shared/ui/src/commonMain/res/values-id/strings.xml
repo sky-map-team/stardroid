@@ -168,8 +168,10 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map memiliki widget untuk Layar Beranda dan Layar Kunci. iOS tidak mengizinkan aplikasi menambahkan widget secara otomatis, jadi Anda harus menambahkannya sendiri.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Fase bulan</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">Fase, iluminasi, serta waktu terbit dan terbenam Bulan, diperbarui setiap hari.</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Bulan &amp; Matahari</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    Fase, iluminasi, serta waktu terbit dan terbenam Bulan. Ukuran sedang menambahkan matahari terbit, matahari terbenam, dan durasi siang hari.
+    </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Langit malam ini</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
     Pemandangan terbaik malam ini: planet yang tampak jelas, hujan meteor, dan peristiwa bulan, diperbarui setiap hari.

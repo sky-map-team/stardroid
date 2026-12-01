@@ -138,8 +138,8 @@
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">새로운 기능</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">위젯</string>
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">Sky Map에는 홈 화면 및 잠금 화면용 위젯이 있습니다. iOS에서는 앱이 위젯을 자동으로 추가할 수 없으므로 직접 추가해야 합니다.</string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">달 위상</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">매일 업데이트되는 달의 위상, 조명률, 월출 및 월몰 시간입니다.</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">달과 태양</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">달의 위상, 밝기, 월출 및 월몰 시간. 중간 크기에서는 일출, 일몰 및 낮의 길이가 추가됩니다.</string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">오늘 밤의 하늘</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">매일 업데이트되는 오늘 밤 최고의 관측 대상: 위치가 좋은 행성, 유성우 및 월식 이벤트.</string>
     <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">천체 카운트다운</string>

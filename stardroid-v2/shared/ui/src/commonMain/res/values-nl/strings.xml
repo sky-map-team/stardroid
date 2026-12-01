@@ -171,8 +171,10 @@ Lijnhelderheid: normaal, helder of helderst, voor de schemering, daglicht of een
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map heeft widgets voor je beginscherm en vergrendelscherm. iOS laat apps geen widgets voor je toevoegen, dus die voeg je zelf toe.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Maanfase</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">De maanfase, verlichting en op- en ondergangstijden, dagelijks bijgewerkt.</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Maan &amp; Zon</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    De fase, verlichting en opkomst- en ondergangstijden van de maan. Het middelgrote formaat voegt zonsopkomst, zonsondergang en de lengte van de dag toe.
+    </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">De hemel vanavond</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
     De beste bezienswaardigheden van vanavond: gunstig geplaatste planeten, meteorenzwermen en maanfenomenen, dagelijks bijgewerkt.

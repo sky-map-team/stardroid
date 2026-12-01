@@ -170,9 +170,9 @@ Tutulma uyarıları: Ay veya güneş tutulmasından önce bir bildirim.
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map uygulamasının Ana Ekran ve Kilit Ekranı için widget\'ları vardır. iOS, uygulamaların sizin için widget eklemesine izin vermez, bu yüzden bunları kendiniz eklersiniz.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">Ay evresi</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">
-    Günlük olarak güncellenen Ay evresi, aydınlanma oranı ile doğuş ve batış saatleri.
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Ay ve Güneş</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    Ay\'ın evresi, aydınlanması ile doğuş ve batış saatleri. Orta boyuta gün doğumu, gün batımı ve gün uzunluğu eklenir.
     </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Bu geceki gökyüzü</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">

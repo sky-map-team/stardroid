@@ -146,8 +146,10 @@
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map มีวิดเจ็ตสำหรับหน้าจอหลักและหน้าจอล็อกของคุณ iOS ไม่อนุญาตให้อัปเดตเพิ่มวิดเจ็ตให้คุณ ดังนั้นคุณต้องเพิ่มด้วยตนเอง
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon-phase widget in the iOS widgets explainer sheet">ข้างขึ้นข้างแรม</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon-phase widget in the iOS widgets explainer sheet">ข้างขึ้นข้างแรมของดวงจันทร์ ความสว่าง รวมถึงเวลาดวงจันทร์ขึ้นและตก อัปเดตทุกวัน</string>
+    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">ดวงจันทร์และดวงอาทิตย์</string>
+    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
+    ข้างขึ้นข้างแรม ความสว่าง และเวลาขึ้นและตกของดวงจันทร์ ขนาดกลางจะเพิ่มเวลาดวงอาทิตย์ขึ้น ดวงอาทิตย์ตก และความยาวของกลางวัน
+    </string>
     <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">ท้องฟ้ายามค่ำคืน</string>
     <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
     ทัศนียภาพท้องฟ้ายามค่ำคืนที่ดีที่สุด: ตำแหน่งดาวเคราะห์ที่เหมาะสม ฝนดาวตก และปรากฏการณ์ดวงจันทร์ อัปเดตทุกวัน
