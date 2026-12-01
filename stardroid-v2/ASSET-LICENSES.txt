@@ -86,8 +86,8 @@ assets/planets/*.webp
 # `skymap.release-splashscreen`'s Step 4 from `assets/release-icons/` (at the stardroid-v2/
 # module root, not shipped). Must always be public-domain/CC-BY imagery — usually celestial,
 # consistent with the info-card imagery above — confirm the source before replacing this file.
-# 2.5.0 Curiosity: NASA/JPL-Caltech imagery of the Curiosity rover (NASA content is generally
-# not subject to copyright in the US; NASA acknowledged). Confirm the exact source image.
+# 2.5.0 Curiosity: NASA/JPL-Caltech/MSSS, PIA16239 (Rocknest self-portrait, sol 84),
+# https://photojournal.jpl.nasa.gov/catalog/PIA16239, cropped to a portrait.
 assets/splash/splash.png
 # iOS copy of the portrait above (shared release name since 2.5.0).
 ios/SkyMap/Resources/splash/splash.png
