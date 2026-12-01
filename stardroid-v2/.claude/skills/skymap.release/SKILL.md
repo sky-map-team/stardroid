@@ -203,6 +203,51 @@ Practical notes from running it:
   text: `tm` flags every locale stale, then rewrites each file, and some locales come back in
   English. Check `git diff --stat` on them, and if the English change was small, patch the
   locales by hand (as was done for the 2.4.0 link text) and restore the old files.
+- **Scan for shifted or scrambled strings too.** Placeholder parity can't see a batch that came
+  back misaligned (each string holding its neighbour's translation) when the placeholders happen to
+  match. Seen in 2.4.0: Slovak's widget-explainer, support-header and `tonight_solar_eclipse_*`
+  strings were each shifted by one, and `Zas-e-t-e-%1$d%%` was garbage; the automated PR review
+  caught it, not our checks. This flags, for strings changed since the base commit, any text shared
+  by two keys whose English differs, and any translation under a quarter or over three times the
+  English length. Expect a few harmless hits (`support_button`, a short word reused); a locale with
+  several length outliers is the signal. Run from the release worktree:
+  ```bash
+  BASE=$(git merge-base HEAD origin/master) python3 - <<'EOF'
+  import re, glob, subprocess, collections, os
+  BASE = os.environ['BASE']
+  def load(s):
+      return {m.group(1): m.group(2)
+              for m in re.finditer(r'<string name="([^"]+)"[^>]*>(.*?)</string>', s, re.S)}
+  def old(path):
+      r = subprocess.run(['git', 'show', f'{BASE}:stardroid-v2/{path}'],
+                         capture_output=True, text=True)
+      return load(r.stdout) if r.returncode == 0 else {}
+  for base in ['app/src/main/res', 'shared/ui/src/commonMain/res']:
+      en = load(open(base + '/values/strings.xml', encoding='utf8').read())
+      for f in sorted(glob.glob(base + '/values-*/strings.xml')):
+          loc = f.split('/')[-2].replace('values-', '')
+          new, prev = load(open(f, encoding='utf8').read()), old(f)
+          changed = [k for k in new if k in en and new[k] != prev.get(k)]
+          by_text = collections.defaultdict(list)
+          for k, v in new.items():
+              if k in en and len(v.strip()) > 12:
+                  by_text[v.strip()].append(k)
+          for ks in by_text.values():
+              if len(ks) > 1 and any(k in changed for k in ks) \
+                      and len({en[k].strip() for k in ks}) > 1:
+                  print(loc, 'same text for different keys:', ks)
+          for k in changed:
+              a = len(re.sub(r'<[^>]+>|\s', '', en[k]))
+              b = len(re.sub(r'<[^>]+>|\s', '', new[k]))
+              if a >= 25 and (b > a * 3 or b < a * 0.25):
+                  print(loc, 'length outlier:', k, a, '->', b)
+  EOF
+  ```
+  A flagged locale: retranslate the changed keys with `tm -p "$PWD" translate <locale> --source
+  <app|shared-ui> -k <keys> --force`, then re-run the scan. It can't catch a shift between
+  strings of similar length, so also run `tm verify --quality-check` (Step 4's other checks) on
+  locales you can't read, and prefer a stronger model than the cheapest tier for translating
+  (see translationmanager issue 43 on thinking level).
 - **Check every locale's fastlane changelog length, not just English's.** `tm`'s structural
   checks (HTML tag balance, quote escaping) don't enforce a character limit, and a translation
   can run longer than the English source. Play's `upload_to_play_store` API enforces its own
