@@ -50,10 +50,8 @@ adopted) are omitted here — they were pre-release names, not a shipped release
 
 ### iOS
 
-iOS has its own version line, starting at 2.0.0 because it trails the latest Android release in
-features. It uses the same naming convention, but its names are independent of Android's for the
-first two releases. From 2.5.0:Curiosity iOS shares Android's version number and name (so its
-versions jump from 2.1.3 to 2.5.0); the Izzie and GDC rows below are the independent era.
+iOS had its own version line and names from 2.0.0 to 2.1.3 (the rows below). Since 2.5.0 it shares
+Android's version number and release name, so those releases are listed in the Android table above.
 
 The version shown in the app is "`<version>:<name>`" (e.g. `2.0.0:GDC`), like Android's
 `versionName`. Apple limits `CFBundleShortVersionString` to digits and periods, so the name lives

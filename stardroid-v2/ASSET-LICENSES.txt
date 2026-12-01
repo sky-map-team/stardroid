@@ -89,8 +89,7 @@ assets/planets/*.webp
 # 2.5.0 Curiosity: NASA/JPL-Caltech imagery of the Curiosity rover (NASA content is generally
 # not subject to copyright in the US; NASA acknowledged). Confirm the exact source image.
 assets/splash/splash.png
-# iOS copy of the same portrait (iOS shares the release name from 2.5.0; earlier iOS portraits
-# Izzie/GDC were Penterakt photographs, now in git history).
+# iOS copy of the portrait above (shared release name since 2.5.0).
 ios/SkyMap/Resources/splash/splash.png
 
 
