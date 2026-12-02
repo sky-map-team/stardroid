@@ -21,6 +21,7 @@ import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.satellites.SatelliteUiStatus
 import com.google.android.stardroid.settings.Settings
+import com.google.android.stardroid.settings.SkySettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
@@ -78,6 +79,7 @@ data class LayerParameterState(
  */
 class LayersViewModel(
     private val settings: Settings,
+    private val skySettings: SkySettings,
     private val analytics: Analytics = NoOpAnalytics,
     // No default. A defaulted gate is one nobody has to wire, and an unwired one silently hides
     // the feature with nothing failing to say so — which is exactly what happened first time.
@@ -147,6 +149,20 @@ class LayersViewModel(
 
     fun setHudEnabled(enabled: Boolean) {
         viewModelScope.launch { settings.setShowHud(enabled) }
+    }
+
+    /** The Sky section's "Faintest star" limit; null is the slider's "All stars" end. */
+    val faintestStar: StateFlow<Double?> =
+        skySettings.faintestStarMagnitude.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** While the slider is dragged: the map follows, nothing is written yet. */
+    fun previewFaintestStar(magnitude: Double?) {
+        skySettings.preview(magnitude)
+    }
+
+    /** When the drag ends (or a tap or accessibility action sets the slider). */
+    fun setFaintestStar(magnitude: Double?) {
+        viewModelScope.launch { skySettings.commit(magnitude) }
     }
 
     // Registry parameters minus notification opt-ins while the experiment is off.

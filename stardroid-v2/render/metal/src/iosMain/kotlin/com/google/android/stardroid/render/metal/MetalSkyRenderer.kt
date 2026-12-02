@@ -10,8 +10,8 @@
 package com.google.android.stardroid.render.metal
 
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
-import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.GlyphRasterizer
 import com.google.android.stardroid.render.api.IconSprites
 import com.google.android.stardroid.render.api.ImageCache
@@ -56,7 +56,6 @@ import platform.UIKit.UIImage
 import kotlin.concurrent.Volatile
 import kotlin.concurrent.atomics.AtomicReference
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
-import kotlin.math.asin
 import kotlin.math.min
 import kotlin.math.tan
 
@@ -231,9 +230,9 @@ class MetalSkyRenderer(
 
         // The sky behind everything, skipped in night mode and while the background is
         // transparent, where an opaque sky would wall off the camera — as in GLES3.
-        val gradient = state.skyGradient
+        val gradient = state.drawnSkyGradient
         val viewRay = viewRay(camera, viewport)
-        if (gradient != null && !state.nightMode && !state.transparentBackground) {
+        if (gradient != null) {
             encoder.setRenderPipelineState(pipelines.sky)
             encoder.setFragmentFloats(viewRay, 0)
             encoder.setFragmentFloats(skyUniforms(gradient), 1)
@@ -275,7 +274,15 @@ class MetalSkyRenderer(
             val fader = faders.getOrPut(layerId) { LabelFader(labelFadeMillis) }
             fader.beginFrame(nowMillis)
             sprites.clear()
-            labelFrame.layout(labelGpu.atlas, fader, camera, projection, viewport, sprites)
+            labelFrame.layout(
+                labelGpu.atlas,
+                fader,
+                camera,
+                projection,
+                viewport,
+                sprites,
+                state.magnitudeLimit,
+            )
             fader.endFrame()
             animating = animating || fader.animating
             drawSprites(encoder, viewport, state, haloTexels = LabelFrame.HALO_TEXELS) { page ->
@@ -298,8 +305,7 @@ class MetalSkyRenderer(
         state: RenderState,
         viewRay: FloatArray,
     ) {
-        val gradient = state.skyGradient ?: return
-        if (state.nightMode || state.transparentBackground) return
+        val gradient = state.drawnSkyGradient ?: return
         encoder.setRenderPipelineState(pipelines.ground)
         encoder.setFragmentFloats(viewRay, 0)
         encoder.setFragmentFloats(groundUniforms(gradient), 1)
@@ -487,7 +493,9 @@ class MetalSkyRenderer(
         out[17] = viewport.heightPx.toFloat()
         out[18] = viewport.density
         out[19] = if (state.nightMode) 1f else 0f
-        out[20] = state.magnitudeLimit?.toFloat() ?: PointVertices.NO_MAGNITUDE_LIMIT
+        out[MAGNITUDE_LIMIT_SLOT] =
+            state.magnitudeLimit?.toFloat() ?: PointVertices.NO_MAGNITUDE_LIMIT
+        out[HALO_STRENGTH_SLOT] = ChartHalo.strength(state)
         return out
     }
 
@@ -566,8 +574,7 @@ class MetalSkyRenderer(
     private fun groundUniforms(gradient: SkyGradient): FloatArray {
         val zenith = gradient.zenithDirection.normalized()
         // Frame-constant, so resolved here rather than per fragment.
-        val sunDotZenith = (gradient.sunDirection.normalized() dot zenith).coerceIn(-1.0, 1.0)
-        val sunAltitudeDeg = asin(sunDotZenith) * RADIANS_TO_DEGREES
+        val sunAltitudeDeg = gradient.sunAltitudeDeg
         val ground = gradient.ground
         return floatArrayOf(
             zenith.x.toFloat(), zenith.y.toFloat(), zenith.z.toFloat(), 0f,
@@ -606,3 +613,7 @@ class MetalSkyRenderer(
         val NO_TEXEL = floatArrayOf(0f, 0f)
     }
 }
+
+/** Float offsets of FrameUniforms.params.x and .y in common.metal. */
+internal const val MAGNITUDE_LIMIT_SLOT = 20
+internal const val HALO_STRENGTH_SLOT = 21

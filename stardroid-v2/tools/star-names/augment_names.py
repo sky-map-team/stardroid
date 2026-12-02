@@ -96,6 +96,7 @@ class BscRecord:
     ra: float
     dec: float
     mag: float
+    bv: float | None = None  # B-V colour index; None when BSC5 lists none
 
 
 @dataclass
@@ -133,7 +134,7 @@ def read_bsc5(path: Path) -> list[BscRecord]:
 
     1-indexed columns: 1-4 HR, 5-7 Flamsteed, 8-10 Bayer, 11 superscript, 12-14
     constellation, 15-20 HD, 21-28 RA J2000 (HHMMSS.S), 29-35 Dec J2000 (+DDMMSS),
-    36-40 Vmag.
+    36-40 Vmag, 41-45 B-V (blank when unmeasured).
     """
     records = []
     for line in path.read_text(encoding="utf-8").splitlines():
@@ -157,6 +158,7 @@ def read_bsc5(path: Path) -> list[BscRecord]:
                 ra=ra,
                 dec=dec,
                 mag=float(mag_field),
+                bv=float(line[40:45]) if line[40:45].strip() else None,
             )
         )
     return records
@@ -304,6 +306,35 @@ def write_names(path: Path, rows: list[dict]) -> None:
         writer.writerows(rows)
 
 
+def match_bsc_to_stars(
+    bsc: list[BscRecord], matcher: PositionalMatcher, report: Report
+) -> dict[int, Star]:
+    """HR number -> catalog star."""
+    # Resolve reverse collisions (two BSC5 records on one star) by keeping the
+    # closer record; doubles merged in the source catalog must not stack designations.
+    bsc_match: dict[int, Star] = {}
+    claimed: dict[str, tuple[float, BscRecord]] = {}
+    for rec in bsc:
+        match = matcher.match(rec.ra, rec.dec, rec.mag, f"HR {rec.hr}", report)
+        if match is None:
+            continue
+        dist, star = match
+        prev = claimed.get(star.object_id)
+        if prev is not None:
+            keep_new = dist < prev[0]
+            loser = prev[1] if keep_new else rec
+            report.collisions.append(
+                f"HR {prev[1].hr} and HR {rec.hr} both match {star.object_id}; "
+                f"dropped HR {loser.hr}"
+            )
+            if not keep_new:
+                continue
+            del bsc_match[prev[1].hr]
+        claimed[star.object_id] = (dist, rec)
+        bsc_match[rec.hr] = star
+    return bsc_match
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -326,29 +357,8 @@ def main() -> None:
     report = Report()
     matcher = PositionalMatcher(stars)
 
-    # BSC5 -> star. Resolve reverse collisions (two BSC5 records on one star) by keeping the
-    # closer record; doubles merged in the source catalog must not stack designations.
     star_by_id = {s.object_id: s for s in stars}
-    bsc_match: dict[int, Star] = {}
-    claimed: dict[str, tuple[float, BscRecord]] = {}
-    for rec in bsc:
-        match = matcher.match(rec.ra, rec.dec, rec.mag, f"HR {rec.hr}", report)
-        if match is None:
-            continue
-        dist, star = match
-        prev = claimed.get(star.object_id)
-        if prev is not None:
-            keep_new = dist < prev[0]
-            loser = prev[1] if keep_new else rec
-            report.collisions.append(
-                f"HR {prev[1].hr} and HR {rec.hr} both match {star.object_id}; "
-                f"dropped HR {loser.hr}"
-            )
-            if not keep_new:
-                continue
-            del bsc_match[prev[1].hr]
-        claimed[star.object_id] = (dist, rec)
-        bsc_match[rec.hr] = star
+    bsc_match = match_bsc_to_stars(bsc, matcher, report)
     report.matched = len(bsc_match)
 
     bsc_by_hr = {r.hr: r for r in bsc}
