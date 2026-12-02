@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Guards the stars.csv `bv` column: it must match what join_bv.py produces from the checked-in
+"""Guards the stars.csv `bv` column and BSC5 positions: it must match what join_bv.py produces from the checked-in
 BSC5 extract, keep its coverage, and stay in the physical B-V range."""
 
 import csv
@@ -8,10 +8,11 @@ import unittest
 from pathlib import Path
 
 import join_bv
+import update_positions
 from augment_names import read_bsc5
 
 SOURCE_DATA = join_bv.HERE.parent.parent / "source-data"
-MIN_COVERAGE = 5862  # matched stars at the time of W10; a drop means the BSC5 match regressed
+MIN_COVERAGE = 5864  # matched stars after the position update; a drop means the HR join regressed
 
 
 class JoinBvTest(unittest.TestCase):
@@ -23,6 +24,11 @@ class JoinBvTest(unittest.TestCase):
         csv_text, report = join_bv.join_bv(SOURCE_DATA)
         self.assertEqual((SOURCE_DATA / "stars.csv").read_text(encoding="utf-8"), csv_text)
         self.assertEqual(join_bv.COVERAGE_FILE.read_text(encoding="utf-8"), report)
+
+    def test_positions_are_up_to_date(self):
+        csv_text, report, _ = update_positions.update_positions(SOURCE_DATA)
+        self.assertEqual((SOURCE_DATA / "stars.csv").read_text(encoding="utf-8"), csv_text)
+        self.assertEqual(update_positions.UNMATCHED_FILE.read_text(encoding="utf-8"), report)
 
     def test_coverage_does_not_regress(self):
         covered = sum(1 for r in self.rows if r["bv"])
