@@ -44,6 +44,18 @@ true matches and wrong neighbours). Reading the printed match report is part of 
 ambiguous pairs get no designation, shared system designations go to the brightest component,
 and primary-name conflicts always keep the existing name.
 
+## Positions (`update_positions.py`)
+
+`stars.csv` inherited positions rounded to 1-2 decimals (up to ~4.5 arcmin off), so star dots
+sat off the accurate constellation-figure vertices. `python3 update_positions.py` sets `ra_deg`
+and `dec_deg` of every BSC5-matched star to the BSC5 J2000 position (5 decimals) and lists the
+rest in `data/position_unmatched.txt`; those keep their old position. Because a better position
+can resolve a pair the match had rejected as ambiguous, the script repeats the match until it
+stops changing. Run it before `join_bv.py` and `augment_names.py` (both depend on the match).
+
+Ids are permanent and never change, so the `jHHMMSS±DDMMSS` ids still encode the old rounded
+position and no longer agree with `ra_deg`/`dec_deg` (up to ~4.5 arcmin). Treat them as opaque.
+
 ## B-V colour (`join_bv.py`)
 
 `python3 join_bv.py` adds the `bv` column to `source-data/stars.csv` using the same BSC5 match
