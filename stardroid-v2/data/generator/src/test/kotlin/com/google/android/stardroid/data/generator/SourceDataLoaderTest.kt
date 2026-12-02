@@ -83,6 +83,15 @@ class SourceDataLoaderTest {
         assertThat(SourceDataLoader.load(sourceData).gemini().searchFov).isNull()
     }
 
+    /** Snapped vertices carry a third element (the star id); the loader must read only ra/dec. */
+    @Test
+    fun `snapped figure vertices load with their positions intact`() {
+        val loaded = SourceDataLoader.load(sourceData)
+        val figure = loaded.vertices.filter { it.figureId == "figure/gemini-iau" }
+        assertThat(figure).isNotEmpty()
+        assertThat(figure.all { it.ra in 0.0..360.0 && it.dec in -90.0..90.0 }).isTrue()
+    }
+
     /** The bundled pack ships v1's star set: magnitude < 5.6 (StarAttributeCalculator). */
     @Test
     fun `stars at or above the bundled magnitude cutoff are excluded`() {
