@@ -38,6 +38,7 @@ and not a build that only got a handful of test installs), not its most recent o
 
 | Icon | Name | First released | Mission |
 |---|---|---|---|
+| <img src="../assets/release-icons/2.5.0_curiosity_icon.png" width="40" alt="Curiosity" /> | **Curiosity** | _unreleased (2.5.0 beta)_ | [Curiosity](https://en.wikipedia.org/wiki/Curiosity_(rover)) — the NASA rover that has explored Gale crater on Mars since landing in 2012, studying whether the planet could once have supported microbial life. |
 | <img src="../assets/release-icons/2.4.0_bepicolombo_icon.png" width="40" alt="BepiColombo" /> | **BepiColombo** | 2026-11-30 (2.4.0) | [BepiColombo](https://en.wikipedia.org/wiki/BepiColombo) — the ESA/JAXA spacecraft that reached Mercury in November 2026, after an eight-year journey, to study the planet closest to the Sun. |
 | <img src="../assets/release-icons/2.3.0_cassini_icon.png" width="40" alt="Cassini" /> | **Cassini** | 2026-11-04 (2.3.0) | [Cassini–Huygens](https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens) — the NASA/ESA/ASI spacecraft that orbited Saturn from 2004 to 2017, studying its rings and moons and delivering the Huygens probe to Titan. |
 | <img src="../assets/release-icons/2.2.0_buran_icon.png" width="40" alt="Buran" /> | **Buran** | 2026-10-21 (2.2.0) | [Buran](https://en.wikipedia.org/wiki/Buran_(spacecraft)) — the Soviet Union's reusable orbital spacecraft, which flew its only, uncrewed, orbital mission in 1988. |
@@ -49,9 +50,8 @@ adopted) are omitted here — they were pre-release names, not a shipped release
 
 ### iOS
 
-iOS has its own version line, starting at 2.0.0 because it trails the latest Android release in
-features. It uses the same naming convention, but its names are independent of Android's for the
-first two releases; after those we will try to align them with Android's.
+iOS had its own version line and names from 2.0.0 to 2.1.3 (the rows below). Since 2.5.0 it shares
+Android's version number and release name, so those releases are listed in the Android table above.
 
 The version shown in the app is "`<version>:<name>`" (e.g. `2.0.0:GDC`), like Android's
 `versionName`. Apple limits `CFBundleShortVersionString` to digits and periods, so the name lives

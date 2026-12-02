@@ -52,11 +52,6 @@ assets/welcome/welcome_sky_bg.webp
 # the SVG masters in tools/icons/dso/ are reserved too and carry their own notice.
 assets/catalog/icons/*.webp
 
-# iOS version-banner portrait. iOS names its releases independently of Android, so it has its
-# own file, not assets/splash/splash.png. A photograph (Izzie, 2.1.0; GDC before that), copyright Penterakt LLC;
-# All Rights Reserved.
-ios/SkyMap/Resources/splash/splash.png
-
 [gpl]
 # Functional UI artwork drawn for Sky Map and released under GPLv3 with the source.
 # These are utility glyphs — a gear, a magnifier, a chevron. Reserving rights over them
@@ -91,10 +86,11 @@ assets/planets/*.webp
 # `skymap.release-splashscreen`'s Step 4 from `assets/release-icons/` (at the stardroid-v2/
 # module root, not shipped). Must always be public-domain/CC-BY imagery — usually celestial,
 # consistent with the info-card imagery above — confirm the source before replacing this file.
-# 2.4.0 BepiColombo: reuses the app's own BepiColombo celestial image
-# (assets/celestial_images/spacecraft/nasa_bepicolombo.webp, NASA-credited per its info card,
-# covered by the third-party note above), cropped to a portrait.
+# 2.5.0 Curiosity: NASA/JPL-Caltech/MSSS, PIA16239 (Rocknest self-portrait, sol 84),
+# https://photojournal.jpl.nasa.gov/catalog/PIA16239, cropped to a portrait.
 assets/splash/splash.png
+# iOS copy of the portrait above (shared release name since 2.5.0).
+ios/SkyMap/Resources/splash/splash.png
 
 
 # Provenance documentation shipped alongside the assets it describes.
