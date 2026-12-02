@@ -116,7 +116,7 @@ class CatalogLayersTest {
         val star = obj("star/sirius", LayerKind.STARS, "star", "Sirius", magnitude = -1.46)
         val dso = obj("dso/m31", LayerKind.DEEP_SKY, "galaxy.spiral", "M31", magnitude = 3.4)
         val starLabel =
-            CatalogLayers.StarsMapping.toScene(30, listOf(star), emptyList()).labels.single()
+            CatalogLayers.StarsMapping().toScene(30, listOf(star), emptyList()).labels.single()
         val dsoLabel =
             CatalogLayers.DeepSkyMapping.toScene(20, listOf(dso), emptyList()).labels.single()
 
