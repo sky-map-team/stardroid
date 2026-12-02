@@ -23,6 +23,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -60,16 +61,18 @@ internal fun SkySection(
     DisposableEffect(Unit) { onDispose { commitOnLeave() } }
     val label = stringResource(Res.string.sky_faintest_star)
     Column(Modifier.fillMaxWidth()) {
+        // The slider announces both; these would make a linear swipe read them twice.
         Row(Modifier.fillMaxWidth()) {
             Text(
                 label,
                 style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).clearAndSetSemantics {},
             )
             Text(
                 valueText,
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.clearAndSetSemantics {},
             )
         }
         Text(
