@@ -49,6 +49,7 @@ import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
+import com.google.android.stardroid.settings.HiddenObjects
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -56,12 +57,14 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -137,6 +140,8 @@ class ObjectInfoViewModel(
      * which is normal" versus "we could tell you, but it would be wrong". The card says which.
      */
     private val passTimesReliable: suspend () -> Boolean = { true },
+    /** `RenderState.magnitudeLimit`: stars past it are neither tappable nor undescribed. */
+    private val magnitudeLimit: Flow<Double?> = flowOf(null),
 ) : ViewModel() {
     /** The card being shown, `null` when no card is up. */
     private val _card = MutableStateFlow<ObjectInfo?>(null)
@@ -219,7 +224,7 @@ class ObjectInfoViewModel(
                 )
             val hit =
                 withContext(computeContext) {
-                    candidates()
+                    candidates(magnitudeLimit.first())
                         .map {
                             it to IdentifyGeometry.angularSeparationDeg(tapDirection, it.direction)
                         }
@@ -251,8 +256,11 @@ class ObjectInfoViewModel(
             }
     }
 
-    private fun nowFactsFor(info: ObjectInfo): List<CardFact> =
+    private suspend fun nowFactsFor(info: ObjectInfo): List<CardFact> =
         buildList {
+            if (HiddenObjects.isHidden(info.layerKind, info.magnitude, magnitudeLimit.first())) {
+                add(CardFact.TooFaint)
+            }
             riseSetFor(info)?.let { add(CardFact.RiseSet(it)) }
             if (info.id == MOON_ID) {
                 // The widget's own model, so the card and the widget cannot disagree.
@@ -388,7 +396,7 @@ class ObjectInfoViewModel(
      * per-layer DB reads, the settings gates, and the carded-id lookup are independent I/O, so
      * they run concurrently rather than queued one after another.
      */
-    private suspend fun candidates(): List<TapCandidate> =
+    private suspend fun candidates(limit: Double?): List<TapCandidate> =
         coroutineScope {
             val repo = catalog()
             val cardedDeferred = async { repo.infoCardObjectIds() }
@@ -433,6 +441,8 @@ class ObjectInfoViewModel(
             val catalogCandidates =
                 layerDeferreds.awaitAll().flatten()
                     .filter { it.id in carded }
+                    // A star past the limit is not drawn, so tapping its patch of sky finds nothing.
+                    .filterNot { HiddenObjects.isHidden(it.layerKind, it.magnitude, limit) }
                     .map { TapCandidate(it.id, it.position.toGeocentricVector()) }
             val showerCandidates =
                 showerDeferred.await()

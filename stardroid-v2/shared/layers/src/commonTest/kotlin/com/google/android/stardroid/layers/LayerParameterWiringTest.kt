@@ -16,6 +16,7 @@ import com.google.android.stardroid.data.satellites.SatelliteElements
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.settings.FakeSettings
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -52,6 +53,7 @@ class LayerParameterWiringTest {
             location = MutableStateFlow(london),
             ephemeris = MeeusEphemeris,
             settings = settings,
+            skySettings = SkySettings(settings),
             satelliteElements =
                 flowOf(
                     SatelliteElements(emptyList(), ElementFreshness.ABSENT, null, null),

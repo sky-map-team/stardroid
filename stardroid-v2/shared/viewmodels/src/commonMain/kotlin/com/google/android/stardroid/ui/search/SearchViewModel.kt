@@ -34,6 +34,8 @@ import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.satellites.TrackedSatellite
+import com.google.android.stardroid.settings.PinnedStar
+import com.google.android.stardroid.settings.SearchPin
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -107,6 +109,8 @@ class SearchViewModel(
      * lookups are.
      */
     private val satelliteAliases: suspend (noradId: Int) -> List<String> = { emptyList() },
+    /** Holds the searched star so the map draws it even when the magnitude limit hides it. */
+    private val searchPin: SearchPin = SearchPin(),
 ) : ViewModel() {
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
@@ -201,6 +205,11 @@ class SearchViewModel(
                 // A live satellite has a card even with no catalog row.
                 val objectId = hit.id.takeIf { isSatellite || info != null }
                 activate(SearchTarget(hit.name, direction, hit.searchFovDeg, trackedId, objectId))
+                searchPin.pin(
+                    info?.takeIf { it.layerKind == LayerKind.STARS }?.magnitude?.let {
+                        PinnedStar(direction, hit.name, it)
+                    },
+                )
             } else {
                 searchFailed(hit.name)
             }
@@ -217,6 +226,7 @@ class SearchViewModel(
         if (q.isEmpty()) return
         CoordinateParser.parseCoordinates(q)?.let { raDec ->
             activate(SearchTarget(formatRaDec(raDec), raDec.toGeocentricVector(), null))
+            searchPin.pin(null)
             return
         }
         viewModelScope.launch {
@@ -235,6 +245,7 @@ class SearchViewModel(
     fun cancelSearch() {
         trackingJob?.cancel()
         _target.value = null
+        searchPin.pin(null)
     }
 
     /** Engaging a target starts a fresh session: the next dialog opens with an empty query. */

@@ -102,6 +102,7 @@
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Reference</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">Display</string>
     <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">Sky</string>
+    <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest star setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">Too faint to see from here without binoculars</string>
     <string name="sky_faintest_star" translation_description="Label for the Layers-sheet slider that sets the faintest star drawn on the map.">Faintest star</string>
     <string name="sky_faintest_star_hint" translation_description="Short explanation under the Faintest star slider. Magnitude is the astronomical brightness scale, where bigger numbers are fainter.">Hides stars fainter than this. Bigger numbers are fainter.</string>
     <string name="sky_faintest_star_all" translation_description="Value shown for the Faintest star slider at its far end, where no star is hidden.">All stars</string>

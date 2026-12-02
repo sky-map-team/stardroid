@@ -16,6 +16,7 @@ import com.google.android.stardroid.data.satellites.SatelliteElements
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.settings.Settings
+import com.google.android.stardroid.settings.SkySettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.datetime.Instant
@@ -117,6 +118,7 @@ class LayerRegistry(
             location: Flow<LatLong>,
             ephemeris: Ephemeris,
             settings: Settings,
+            skySettings: SkySettings,
             satelliteElements: Flow<SatelliteElements>,
             satellitesEnabled: Boolean,
             realTime: Flow<Boolean> = flowOf(false),
@@ -129,6 +131,7 @@ class LayerRegistry(
                         SatelliteLayer(satelliteElements, clock, location, realTime)
                             .takeIf { satellitesEnabled },
                         MeteorShowerLayer(catalog, locale, clock),
+                        SearchPinLayer(skySettings.searchPin.star, skySettings.magnitudeLimit),
                         GridLayer.create(strings, settings),
                         EclipticLayer(strings),
                         HorizonLayer(clock, location, strings),
