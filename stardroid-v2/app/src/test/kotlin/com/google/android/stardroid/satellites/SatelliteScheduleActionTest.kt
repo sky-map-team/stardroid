@@ -93,4 +93,20 @@ class SatelliteScheduleActionTest {
             }
         }
     }
+
+    @Test
+    fun `switching the feature on mid-session starts immediately`() {
+        assertThat(startsImmediately(layerOff, now)).isTrue()
+        assertThat(startsImmediately(lapsed, now)).isTrue()
+    }
+
+    @Test
+    fun `the first emission of a session keeps its jitter`() {
+        assertThat(startsImmediately(null, now)).isFalse()
+    }
+
+    @Test
+    fun `a change while the gates were already open keeps its jitter`() {
+        assertThat(startsImmediately(ready, now)).isFalse()
+    }
 }
