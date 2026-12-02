@@ -10,7 +10,10 @@
 package com.google.android.stardroid.settings
 
 import com.google.android.stardroid.testing.assertThat
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 
@@ -57,8 +60,55 @@ class SkySettingsTest {
         assertThat(SkySettings.normalize(0.2)).isEqualTo(SkySettings.MIN_FAINTEST_STAR)
         assertThat(SkySettings.normalize(4.04)).isEqualTo(4.0)
         assertThat(SkySettings.normalize(4.06)).isEqualTo(4.1)
+        assertThat(SkySettings.normalize(6.44)).isEqualTo(6.4)
         assertThat(SkySettings.normalize(SkySettings.MAX_FAINTEST_STAR)).isNull()
         assertThat(SkySettings.normalize(9.0)).isNull()
         assertThat(SkySettings.normalize(null)).isNull()
+    }
+
+    @Test
+    fun whatRoundsToTheFarEndIsNoLimit() {
+        assertThat(SkySettings.normalize(6.45)).isNull()
+        assertThat(SkySettings.normalize(6.46)).isNull()
+        assertThat(SkySettings.normalize(6.49)).isNull()
+    }
+
+    @Test
+    fun aDragDuringAnInFlightCommitKeepsItsPreview() =
+        runTest {
+            val gated = GatedSettings(settings)
+            val sky = SkySettings(gated)
+            val write = launch { sky.commit(4.0) }
+            testScheduler.runCurrent()
+            sky.preview(2.0)
+            gated.gate.complete(Unit)
+            write.join()
+            assertThat(settings.faintestStarState.value).isEqualTo(4.0)
+            assertThat(sky.magnitudeLimit.first()).isEqualTo(2.0)
+        }
+
+    @Test
+    fun aCancelledCommitStillClearsItsPreview() =
+        runTest {
+            val gated = GatedSettings(settings)
+            val sky = SkySettings(gated)
+            settings.faintestStarState.value = 5.0
+            val write = launch { sky.commit(3.0) }
+            testScheduler.runCurrent()
+            assertThat(sky.magnitudeLimit.first()).isEqualTo(3.0)
+            write.cancelAndJoin()
+            assertThat(sky.magnitudeLimit.first()).isEqualTo(5.0)
+        }
+
+    /** Holds every faintest-star write until [gate] opens. */
+    private class GatedSettings(
+        private val inner: FakeSettings,
+    ) : Settings by inner {
+        val gate = CompletableDeferred<Unit>()
+
+        override suspend fun setFaintestStarMagnitude(magnitude: Double?) {
+            gate.await()
+            inner.setFaintestStarMagnitude(magnitude)
+        }
     }
 }

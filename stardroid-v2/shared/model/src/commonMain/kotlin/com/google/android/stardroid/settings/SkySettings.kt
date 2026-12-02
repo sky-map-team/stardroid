@@ -49,9 +49,12 @@ class SkySettings(
     suspend fun commit(magnitude: Double?) {
         val value = Preview(normalize(magnitude))
         preview.value = value
-        settings.setFaintestStarMagnitude(value.magnitude)
-        // A drag that started during the write keeps its own preview.
-        preview.compareAndSet(value, null)
+        try {
+            settings.setFaintestStarMagnitude(value.magnitude)
+        } finally {
+            // A drag that started during the write keeps its own preview.
+            preview.compareAndSet(value, null)
+        }
     }
 
     companion object {
@@ -60,11 +63,14 @@ class SkySettings(
         /** The slider's far end, which means no limit rather than this magnitude. */
         const val MAX_FAINTEST_STAR = 6.5
 
-        /** Tenths of a magnitude; finer is invisible under the 0.5-mag fade. */
+        /**
+         * Tenths of a magnitude; finer is invisible under the 0.5-mag fade. Rounded before the
+         * far-end check, so whatever rounds to the end reads, stores and draws as no limit.
+         */
         fun normalize(magnitude: Double?): Double? {
-            if (magnitude == null || magnitude >= MAX_FAINTEST_STAR) return null
-            val clamped = magnitude.coerceAtLeast(MIN_FAINTEST_STAR)
-            return (clamped * 10).roundToInt() / 10.0
+            if (magnitude == null) return null
+            val rounded = (magnitude.coerceAtLeast(MIN_FAINTEST_STAR) * 10).roundToInt() / 10.0
+            return rounded.takeIf { it < MAX_FAINTEST_STAR }
         }
     }
 }

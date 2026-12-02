@@ -16,11 +16,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import com.google.android.stardroid.settings.SkySettings
@@ -52,10 +55,14 @@ internal fun SkySection(
         } else {
             formattedStringResource(Res.string.sky_faintest_star_value, shown)
         }
+    // A drag cut short by the sheet closing still saves what the map is already showing.
+    val commitOnLeave by rememberUpdatedState { dragging?.let { onCommit(it.toDouble()) } }
+    DisposableEffect(Unit) { onDispose { commitOnLeave() } }
+    val label = stringResource(Res.string.sky_faintest_star)
     Column(Modifier.fillMaxWidth()) {
         Row(Modifier.fillMaxWidth()) {
             Text(
-                stringResource(Res.string.sky_faintest_star),
+                label,
                 style = MaterialTheme.typography.bodyLarge,
                 modifier = Modifier.weight(1f),
             )
@@ -82,7 +89,11 @@ internal fun SkySection(
             },
             valueRange =
                 SkySettings.MIN_FAINTEST_STAR.toFloat()..SkySettings.MAX_FAINTEST_STAR.toFloat(),
-            modifier = Modifier.fillMaxWidth().semantics { stateDescription = valueText },
+            modifier =
+                Modifier.fillMaxWidth().semantics {
+                    contentDescription = label
+                    stateDescription = valueText
+                },
         )
     }
 }
