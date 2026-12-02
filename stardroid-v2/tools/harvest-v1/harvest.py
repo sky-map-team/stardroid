@@ -412,6 +412,7 @@ def main():
     # ---- stars.csv
     with open(os.path.join(OUT, "stars.csv"), "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f, lineterminator="\n")
+        # Predates the `bv` column; re-running drops it, so follow with star-names/join_bv.py.
         w.writerow(["id", "ra_deg", "dec_deg", "magnitude", "names"])
         for oid, ra, dec, mag, name_tokens in stars:
             w.writerow([oid, repr(ra), repr(dec), repr(mag), "|".join(name_tokens)])
