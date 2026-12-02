@@ -54,8 +54,11 @@ object SourceDataLoader {
 
         // Positional catalogs.
         val filteredStarIds = mutableSetOf<String>()
+        val starPositions = mutableMapOf<String, Pair<Double, Double>>()
         readCsv(sourceDir.resolve("stars.csv")).forEach { row ->
             val id = row.getValue("id")
+            starPositions[id] =
+                row.getValue("ra_deg").toDouble() to row.getValue("dec_deg").toDouble()
             val magnitude = row.getValue("magnitude").toDouble()
             if (magnitude >= BUNDLED_STAR_MAX_MAGNITUDE) {
                 filteredStarIds += id
@@ -123,8 +126,18 @@ object SourceDataLoader {
                 )
             obj.getValue("strokes").jsonArray.forEachIndexed { stroke, points ->
                 points.jsonArray.forEachIndexed { seq, point ->
-                    // A vertex is [ra, dec] or [ra, dec, starId]; the star id is not used at runtime yet.
-                    val (ra, dec) = point.jsonArray.take(2).map { it.jsonPrimitive.double }
+                    // [ra, dec] or [ra, dec, starId]. A snapped vertex takes its star's position
+                    // so the line end sits exactly on the dot, not on the figure's rounded copy.
+                    val coords = point.jsonArray
+                    val starId = coords.getOrNull(2)?.jsonPrimitive?.content
+                    val (ra, dec) =
+                        if (starId == null) {
+                            coords[0].jsonPrimitive.double to coords[1].jsonPrimitive.double
+                        } else {
+                            requireNotNull(starPositions[starId]) {
+                                "$id stroke $stroke vertex $seq names unknown star $starId"
+                            }
+                        }
                     vertices += VertexRow(figureId, stroke, seq, ra, dec)
                 }
             }

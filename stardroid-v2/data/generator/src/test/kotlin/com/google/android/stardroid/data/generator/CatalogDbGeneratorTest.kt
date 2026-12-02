@@ -11,6 +11,11 @@ package com.google.android.stardroid.data.generator
 
 import com.google.common.truth.Truth.assertThat
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.double
+import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.junit.jupiter.api.AfterAll
@@ -155,6 +160,99 @@ class CatalogDbGeneratorTest {
         ).isEqualTo(expectedConstellations)
         assertThat(queryInt("SELECT COUNT(*) FROM figure")).isEqualTo(loaded.figures.size)
         assertThat(queryInt("SELECT COUNT(*) FROM figure_vertex")).isAtLeast(900)
+    }
+
+    private fun starPosition(id: String): Pair<Double, Double> =
+        Files.readAllLines(sourceData.resolve("stars.csv")).drop(1)
+            .map { it.split(',', limit = 4) }
+            .first { it[0] == id }
+            .let { it[1].toDouble() to it[2].toDouble() }
+
+    private fun vertex(
+        database: Path,
+        figure: String,
+        stroke: Int,
+        seq: Int,
+    ): Pair<Double, Double> =
+        DriverManager.getConnection("jdbc:sqlite:$database").use { conn ->
+            conn.createStatement().use { st ->
+                st.executeQuery(
+                    "SELECT ra, dec FROM figure_vertex WHERE figure_id='$figure' " +
+                        "AND stroke=$stroke AND seq=$seq",
+                ).use { rs ->
+                    assertThat(rs.next()).isTrue()
+                    rs.getDouble(1) to rs.getDouble(2)
+                }
+            }
+        }
+
+    @Test
+    fun `every snapped figure vertex sits exactly on its star`() {
+        val iau =
+            Json.parseToJsonElement(
+                Files.readString(sourceData.resolve("constellations/iau.json")),
+            ).jsonObject
+        for (c in iau.getValue("constellations").jsonArray) {
+            val figure = "figure/${c.jsonObject.getValue(
+                "id",
+            ).jsonPrimitive.content.substringAfterLast('/')}-iau"
+            c.jsonObject.getValue("strokes").jsonArray.forEachIndexed { stroke, points ->
+                points.jsonArray.forEachIndexed { seq, point ->
+                    val starId = point.jsonArray.getOrNull(2)?.jsonPrimitive?.content
+                    if (starId != null) {
+                        assertThat(vertex(db, figure, stroke, seq)).isEqualTo(starPosition(starId))
+                    }
+                }
+            }
+        }
+    }
+
+    @Test
+    fun `a snapped vertex moves to its star and an unsnapped one stays put`() {
+        val edited = Files.createTempDirectory("snapped-source")
+        try {
+            sourceData.toFile().copyRecursively(edited.toFile(), overwrite = true)
+            val file = edited.resolve("constellations/iau.json")
+            val root = Json.parseToJsonElement(Files.readString(file)).jsonObject
+            val constellations = root.getValue("constellations").jsonArray
+            val first = constellations[0].jsonObject
+            val strokes = first.getValue("strokes").jsonArray
+            val points = strokes[0].jsonArray
+            val second = points[1].jsonArray
+            val secondStar = second.getOrNull(2)?.jsonPrimitive?.content
+            // Vertex 1 is left as it is in the source: its own coordinates, or its star's.
+            val expectedSecond =
+                if (secondStar != null) {
+                    starPosition(secondStar)
+                } else {
+                    second[0].jsonPrimitive.double to second[1].jsonPrimitive.double
+                }
+            val snapped =
+                JsonArray(
+                    listOf(JsonPrimitive(1.0), JsonPrimitive(2.0), JsonPrimitive("star/sirius")),
+                )
+            val patchedStroke = JsonArray(listOf(snapped) + points.drop(1))
+            val patchedFirst =
+                JsonObject(
+                    first + ("strokes" to JsonArray(listOf(patchedStroke) + strokes.drop(1))),
+                )
+            val rest = constellations.drop(1)
+            val patchedRoot =
+                JsonObject(
+                    root +
+                        ("constellations" to JsonArray(listOf(patchedFirst) + rest)),
+                )
+            Files.writeString(file, Json.encodeToString(JsonObject.serializer(), patchedRoot))
+            val out = edited.resolve("skymap.db")
+            generateCatalogDb(schemaPath, edited, out)
+            val figure = "figure/${first.getValue(
+                "id",
+            ).jsonPrimitive.content.substringAfterLast('/')}-iau"
+            assertThat(vertex(out, figure, 0, 0)).isEqualTo(starPosition("star/sirius"))
+            assertThat(vertex(out, figure, 0, 1)).isEqualTo(expectedSecond)
+        } finally {
+            edited.toFile().deleteRecursively()
+        }
     }
 
     @Test
