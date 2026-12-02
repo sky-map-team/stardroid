@@ -15,6 +15,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ChartHalo
+import com.google.android.stardroid.render.api.Ground
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.LinePrimitive
@@ -23,6 +24,7 @@ import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.SkyCamera
+import com.google.android.stardroid.render.api.SkyGradient
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
@@ -34,6 +36,7 @@ import java.lang.reflect.Proxy
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import javax.microedition.khronos.opengles.GL10
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -164,6 +167,72 @@ class ChartHaloRenderTest {
         assertThat(frame.alpha(200, offLine + 20)).isEqualTo(0)
     }
 
+    @Test
+    fun theRingIsDrawnOnADarkSkyAndFadesThroughTwilight() {
+        val offset = haloOffsetPx(StellarRamps.starSizeDp(3.0))
+        for (sunAltitude in listOf(-20.0, -9.0)) {
+            val state = RenderState(skyGradient = sky(sunAltitude))
+            val frame = renderLineUnderStar(state, stellar(3.0))
+            val row = lineRow(frame)
+            val far = frame.green(FAR_COLUMN, row)
+            val ringAlpha = ChartHalo.ALPHA * ChartHalo.strength(sunAltitude)
+            assertThat(ringAlpha).isGreaterThan(0.3f)
+            assertThat(frame.green(200 + offset, row).toDouble())
+                .isWithin(0.03 * far)
+                .of(far * (1.0 - ringAlpha))
+        }
+    }
+
+    @Test
+    fun theRingIsGoneWithTheSunUp() {
+        val frame = renderLineUnderStar(RenderState(skyGradient = sky(30.0)), stellar(3.0))
+        val row = lineRow(frame)
+        val far = frame.green(FAR_COLUMN, row)
+        val offset = haloOffsetPx(StellarRamps.starSizeDp(3.0))
+        for (column in listOf(200 + offset, 199 - offset)) {
+            assertThat(frame.green(column, row).toDouble()).isWithin(0.03 * far).of(far.toDouble())
+        }
+    }
+
+    @Test
+    fun withNoRingAStarDrawsAsItDidBeforeTheHalo() {
+        // A Fixed point of the star's colour and size takes the shader's pre-halo path: no ring,
+        // and a disc that fills an ungrown sprite.
+        val magnitude = 3.0
+        val shade = StellarRamps.starBrightness(magnitude)
+        val tint = StellarRamps.colorForIndex(null)
+        val unhaloed =
+            PointAppearance.Fixed(
+                Rgba(tint.r * shade, tint.g * shade, tint.b * shade),
+                StellarRamps.starSizeDp(magnitude).toDouble(),
+            )
+        val state = RenderState(skyGradient = sky(30.0))
+        val star = renderLineUnderStar(state, stellar(magnitude), withLine = false)
+        val reference = renderLineUnderStar(state, unhaloed, withLine = false)
+        // The sky's dither is seeded per frame, so allow it a couple of levels.
+        var worst = 0
+        for (y in 170 until 230) {
+            for (x in 170 until 230) {
+                for (channel in 0..3) {
+                    val diff = star.channel(x, y, channel) - reference.channel(x, y, channel)
+                    worst = maxOf(worst, abs(diff))
+                }
+            }
+        }
+        assertThat(worst).isAtMost(3)
+        assertThat(star.red(200, 200)).isGreaterThan(100)
+    }
+
+    /** A sky with the Sun [altitudeDeg] up, its zenith straight ahead and the Sun out of frame. */
+    private fun sky(altitudeDeg: Double): SkyGradient {
+        val alt = altitudeDeg * DEGREES_TO_RADIANS
+        return SkyGradient(
+            sunDirection = Vector3(cos(alt), sin(alt), 0.0),
+            zenithDirection = Vector3(0.0, 1.0, 0.0),
+            ground = Ground(nightColor = Rgba.BLACK, dayColor = Rgba.WHITE),
+        )
+    }
+
     private fun stellar(magnitude: Double) = PointAppearance.Stellar(magnitude)
 
     private fun lineRow(frame: Frame) = (150 until 250).maxBy { frame.green(FAR_COLUMN, it) }
@@ -171,6 +240,7 @@ class ChartHaloRenderTest {
     private fun renderLineUnderStar(
         state: RenderState,
         appearance: PointAppearance,
+        withLine: Boolean = true,
     ): Frame {
         val assets = InstrumentationRegistry.getInstrumentation().context.assets
         val renderer = GLES3SkyRenderer(assets, DENSITY, imageLoader = { null })
@@ -188,7 +258,7 @@ class ChartHaloRenderTest {
                 Rgba(0f, 1f, 0f),
                 widthDp = 2.0,
             )
-        renderer.submit(LayerId("lines"), LayerScene(10, lines = listOf(equator)))
+        if (withLine) renderer.submit(LayerId("lines"), LayerScene(10, lines = listOf(equator)))
         val point = PointPrimitive(Vector3(0.0, 1.0, 0.0), appearance)
         renderer.submit(LayerId("stars"), LayerScene(30, points = listOf(point)))
         GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
@@ -232,7 +302,7 @@ class ChartHaloRenderTest {
             return n
         }
 
-        private fun channel(
+        fun channel(
             x: Int,
             y: Int,
             offset: Int,

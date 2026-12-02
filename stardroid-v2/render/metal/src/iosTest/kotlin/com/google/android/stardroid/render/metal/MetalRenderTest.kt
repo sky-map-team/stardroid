@@ -27,6 +27,7 @@ import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.testscene.TestScene
 import platform.Metal.MTLPixelFormatBGRA8Unorm
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 import kotlin.test.Test
@@ -190,6 +191,74 @@ class MetalRenderTest {
         assertThat(frame.alpha(200, above - 20)).isEqualTo(0)
     }
 
+    @Test
+    fun theRingIsDrawnOnADarkSkyAndFadesThroughTwilight() {
+        val offset = haloOffsetPx(StellarRamps.starSizeDp(3.0))
+        for (sunAltitude in listOf(-20.0, -9.0)) {
+            val state = RenderState(skyGradient = haloSky(sunAltitude))
+            val frame = renderLineUnderStar(state, stellar(3.0))
+            frame.savePng("halo-sun$sunAltitude")
+            val row = lineRow(frame)
+            val far = frame.green(HALO_FAR_COLUMN, row)
+            val ringAlpha = ChartHalo.ALPHA * ChartHalo.strength(sunAltitude)
+            assertThat(ringAlpha).isGreaterThan(0.3f)
+            assertThat(frame.green(200 + offset, row).toDouble())
+                .isWithin(0.03 * far)
+                .of(far * (1.0 - ringAlpha))
+        }
+    }
+
+    @Test
+    fun theRingIsGoneWithTheSunUp() {
+        val frame = renderLineUnderStar(RenderState(skyGradient = haloSky(30.0)), stellar(3.0))
+        frame.savePng("halo-sun-up")
+        val row = lineRow(frame)
+        val far = frame.green(HALO_FAR_COLUMN, row)
+        val offset = haloOffsetPx(StellarRamps.starSizeDp(3.0))
+        for (column in listOf(200 + offset, 199 - offset)) {
+            assertThat(frame.green(column, row).toDouble()).isWithin(0.03 * far).of(far.toDouble())
+        }
+    }
+
+    @Test
+    fun withNoRingAStarDrawsAsItDidBeforeTheHalo() {
+        // A Fixed point of the star's colour and size takes the shader's pre-halo path: no ring,
+        // and a disc that fills an ungrown sprite.
+        val magnitude = 3.0
+        val shade = StellarRamps.starBrightness(magnitude)
+        val tint = StellarRamps.colorForIndex(null)
+        val unhaloed =
+            PointAppearance.Fixed(
+                Rgba(tint.r * shade, tint.g * shade, tint.b * shade),
+                StellarRamps.starSizeDp(magnitude).toDouble(),
+            )
+        val state = RenderState(skyGradient = haloSky(30.0))
+        val star = renderLineUnderStar(state, stellar(magnitude), withLine = false)
+        val reference = renderLineUnderStar(state, unhaloed, withLine = false)
+        // The sky's dither is seeded per frame, so allow it a couple of levels.
+        var worst = 0
+        for (y in 170 until 230) {
+            for (x in 170 until 230) {
+                worst = maxOf(worst, abs(star.red(x, y) - reference.red(x, y)))
+                worst = maxOf(worst, abs(star.green(x, y) - reference.green(x, y)))
+                worst = maxOf(worst, abs(star.blue(x, y) - reference.blue(x, y)))
+                worst = maxOf(worst, abs(star.alpha(x, y) - reference.alpha(x, y)))
+            }
+        }
+        assertThat(worst).isAtMost(3)
+        assertThat(star.red(200, 200)).isGreaterThan(100)
+    }
+
+    /** A sky with the Sun [altitudeDeg] up, its zenith straight ahead and the Sun out of frame. */
+    private fun haloSky(altitudeDeg: Double): SkyGradient {
+        val alt = altitudeDeg * DEGREES_TO_RADIANS
+        return SkyGradient(
+            sunDirection = Vector3(cos(alt), sin(alt), 0.0),
+            zenithDirection = TestScene.CAMERA_LOS,
+            ground = testGround,
+        )
+    }
+
     private fun stellar(magnitude: Double) = PointAppearance.Stellar(magnitude)
 
     private fun lineRow(frame: Frame) = (150 until 250).maxBy { frame.green(HALO_FAR_COLUMN, it) }
@@ -197,15 +266,18 @@ class MetalRenderTest {
     private fun renderLineUnderStar(
         state: RenderState,
         appearance: PointAppearance,
+        withLine: Boolean = true,
     ): Frame {
         val renderer = MetalSkyRenderer(device, density = HALO_DENSITY)
         renderer.setCamera(testCamera)
         renderer.setRenderState(state)
         val green = Rgba(0f, 1f, 0f)
-        renderer.submit(
-            LayerId("lines"),
-            LayerScene(10, lines = listOf(equator(widthDp = 2.0).copy(color = green))),
-        )
+        if (withLine) {
+            renderer.submit(
+                LayerId("lines"),
+                LayerScene(10, lines = listOf(equator(widthDp = 2.0).copy(color = green))),
+            )
+        }
         val point = PointPrimitive(TestScene.CAMERA_LOS, appearance)
         renderer.submit(LayerId("stars"), LayerScene(30, points = listOf(point)))
         return renderOffscreen(device, renderer, 400, 400)

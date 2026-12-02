@@ -14,6 +14,7 @@ import android.graphics.Bitmap
 import android.opengl.GLES30
 import android.opengl.GLSurfaceView
 import android.os.SystemClock
+import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.LabelDeclutterer
 import com.google.android.stardroid.render.api.LabelFader
@@ -251,6 +252,7 @@ class GLES3SkyRenderer(
         }
 
         refreshDrawOrder()
+        val haloStrength = ChartHalo.strength(state)
 
         val nowMillis = SystemClock.uptimeMillis()
         var animating = false
@@ -305,6 +307,7 @@ class GLES3SkyRenderer(
                 density = viewport.density,
                 magnitudeLimit = state.magnitudeLimit,
                 nightMode = state.nightMode,
+                haloStrength = haloStrength,
             )
 
             // 3b. Icon points: screen-space textured quads, above the plain dots.

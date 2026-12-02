@@ -9,7 +9,11 @@
 
 package com.google.android.stardroid.render.api
 
+import com.google.android.stardroid.math.DEGREES_TO_RADIANS
+import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.testing.assertThat
+import kotlin.math.cos
+import kotlin.math.sin
 import kotlin.test.Test
 
 class ChartHaloTest {
@@ -101,5 +105,77 @@ class ChartHaloTest {
                 .isAtLeast(ChartHalo.ALPHA - 1e-6f)
             d += 0.005f
         }
+    }
+
+    /** A sky with the Sun [altitudeDeg] above the horizon, for a zenith of +Z. */
+    private fun sky(altitudeDeg: Double): SkyGradient {
+        val alt = altitudeDeg * DEGREES_TO_RADIANS
+        return SkyGradient(
+            sunDirection = Vector3(cos(alt), 0.0, sin(alt)),
+            zenithDirection = Vector3.UNIT_Z,
+            ground = Ground(nightColor = Rgba.BLACK, dayColor = Rgba.WHITE),
+        )
+    }
+
+    @Test
+    fun theRingIsFullWheneverNoSkyIsDrawnBehindIt() {
+        assertThat(ChartHalo.strength(RenderState())).isEqualTo(1f)
+        // With the Sun high: night mode and the camera both skip the dome.
+        val noon = sky(60.0)
+        assertThat(ChartHalo.strength(RenderState(skyGradient = noon, nightMode = true)))
+            .isEqualTo(1f)
+        assertThat(
+            ChartHalo.strength(RenderState(skyGradient = noon, transparentBackground = true)),
+        ).isEqualTo(1f)
+    }
+
+    @Test
+    fun theRingIsFullOnADarkSkyAndGoneOnALitOne() {
+        for (altitude in listOf(-90.0, -30.0, -18.0, -12.0)) {
+            assertThat(ChartHalo.strength(RenderState(skyGradient = sky(altitude))))
+                .isWithin(1e-6f)
+                .of(1f)
+        }
+        assertThat(ChartHalo.strength(-12.0)).isEqualTo(1f)
+        assertThat(ChartHalo.strength(-6.0)).isEqualTo(0f)
+        for (altitude in listOf(-6.0, -3.0, 0.0, 45.0, 90.0)) {
+            assertThat(ChartHalo.strength(RenderState(skyGradient = sky(altitude))))
+                .isWithin(1e-6f)
+                .of(0f)
+        }
+    }
+
+    @Test
+    fun theRingFadesSmoothlyThroughTwilight() {
+        assertThat(ChartHalo.strength(-9.0)).isWithin(1e-6f).of(0.5f)
+        // smoothstep's quarter points.
+        assertThat(ChartHalo.strength(-10.5)).isWithin(1e-6f).of(0.84375f)
+        assertThat(ChartHalo.strength(-7.5)).isWithin(1e-6f).of(0.15625f)
+        assertThat(ChartHalo.strength(RenderState(skyGradient = sky(-9.0))))
+            .isWithin(1e-4f)
+            .of(0.5f)
+    }
+
+    @Test
+    fun theRingNeverStrengthensAsTheSunRises() {
+        var previous = ChartHalo.strength(-20.0)
+        var altitude = -20.0
+        while (altitude <= 5.0) {
+            val strength = ChartHalo.strength(altitude)
+            assertThat(strength).isAtMost(previous)
+            // No pop: a hundredth of a degree never moves it by more than a hair.
+            assertThat(previous - strength).isAtMost(0.005f)
+            previous = strength
+            altitude += 0.01
+        }
+    }
+
+    @Test
+    fun theSunsAltitudeComesFromItsDirectionAndTheZenith() {
+        assertThat(sky(-9.0).sunAltitudeDeg).isWithin(1e-9).of(-9.0)
+        assertThat(sky(37.0).sunAltitudeDeg).isWithin(1e-9).of(37.0)
+        // Unnormalized inputs give the same answer.
+        val scaled = sky(20.0).let { it.copy(sunDirection = it.sunDirection * 3.0) }
+        assertThat(scaled.sunAltitudeDeg).isWithin(1e-9).of(20.0)
     }
 }

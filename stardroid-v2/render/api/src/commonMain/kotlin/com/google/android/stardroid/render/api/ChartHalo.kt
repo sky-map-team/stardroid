@@ -25,6 +25,29 @@ object ChartHalo {
     /** Stars are haloed; fixed points carry [PointVertices.NO_MAGNITUDE], far below this. */
     const val MIN_MAGNITUDE = -1e6f
 
+    /** At and below this solar altitude (nautical dusk) the sky is dark: the full ring. */
+    const val DARK_SKY_SUN_ALTITUDE_DEG = -12.0
+
+    /** At and above this one the sky is lit and a black ring would read as a dark rim: none. */
+    const val LIT_SKY_SUN_ALTITUDE_DEG = -6.0
+
+    /**
+     * How much of the ring to draw, 0 to 1: it multiplies the ring's alpha and nothing else. Full
+     * wherever no sky dome is drawn behind the stars — Sky coloring off, night mode, and over the
+     * camera, which is where the dark ring helps most — and otherwise fading out through twilight
+     * as the dome brightens.
+     */
+    fun strength(state: RenderState): Float {
+        val gradient = state.skyGradient
+        if (gradient == null || state.nightMode || state.transparentBackground) return 1f
+        return strength(gradient.sunAltitudeDeg)
+    }
+
+    fun strength(sunAltitudeDeg: Double): Float =
+        GroundRamp
+            .smoothstep(LIT_SKY_SUN_ALTITUDE_DEG, DARK_SKY_SUN_ALTITUDE_DEG, sunAltitudeDeg)
+            .toFloat()
+
     fun widthDp(magnitude: Float): Float = if (magnitude > MIN_MAGNITUDE) WIDTH_DP else 0f
 
     fun spriteSizeDp(

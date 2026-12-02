@@ -9,7 +9,9 @@
 
 package com.google.android.stardroid.render.api
 
+import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.Vector3
+import kotlin.math.asin
 
 /**
  * Global, per-frame render settings, applied by the backend without any producer resubmitting.
@@ -72,6 +74,13 @@ data class SkyGradient(
     val turbidity: Double = DEFAULT_TURBIDITY,
     val ground: Ground,
 ) {
+    /** The Sun's altitude above the observer's horizon, in degrees. */
+    val sunAltitudeDeg: Double
+        get() {
+            val sinAltitude = sunDirection.normalized() dot zenithDirection.normalized()
+            return asin(sinAltitude.coerceIn(-1.0, 1.0)) * RADIANS_TO_DEGREES
+        }
+
     companion object {
         /** A clear but not pristine sky — the sensible default when nothing measures the air. */
         const val DEFAULT_TURBIDITY = 2.5
