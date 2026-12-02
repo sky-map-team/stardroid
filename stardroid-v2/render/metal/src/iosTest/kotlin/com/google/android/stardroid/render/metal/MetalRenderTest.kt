@@ -301,10 +301,9 @@ class MetalRenderTest {
         val white = renderStar(RenderState(nightMode = true), stellar(0.45))
         night.savePng("star-colour-betelgeuse-night")
         assertThat(night.count { _, g, b -> g > 0 || b > 0 }).isEqualTo(0)
-        // Luminance-normalised, so night mode dims it by at most ~10% against a white star.
+        // Night mode keeps the tint's luminance, never more than a white star's.
         val ratio = night.red(200, 200).toDouble() / white.red(200, 200)
-        assertThat(ratio).isAtLeast(0.88)
-        assertThat(ratio).isAtMost(1.0)
+        assertThat(ratio).isWithin(0.03).of(StellarRamps.luminance(expected).toDouble())
     }
 
     private fun renderStar(

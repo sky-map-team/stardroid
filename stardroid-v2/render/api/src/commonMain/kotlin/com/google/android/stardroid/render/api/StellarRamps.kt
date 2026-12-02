@@ -130,10 +130,9 @@ object StellarRamps {
      * multiplied into [starBrightness]. A missing index is white.
      *
      * Saturation follows brightness: full at [TINT_FULL_MAGNITUDE], none at
-     * [TINT_FAINT_MAGNITUDE], because the eye sees no colour in faint stars. The tint is then
-     * scaled to the luminance of white (Rec. 601, the weights night mode uses), so colour barely
-     * changes how bright a star looks there; channels clip at 1, which leaves the reddest tints
-     * about 10% dimmer.
+     * [TINT_FAINT_MAGNITUDE], because the eye sees no colour in faint stars. A tint is never
+     * brighter than white (Rec. 601 luminance, the weights night mode uses), and is never scaled
+     * up to match it: brightening clips the strong channel and washes the colour out.
      */
     fun starTint(
         colorIndex: Double?,
@@ -143,12 +142,8 @@ object StellarRamps {
         val saturation = smoothstep(TINT_FAINT_MAGNITUDE, TINT_FULL_MAGNITUDE, magnitude)
         if (saturation == 0f) return Rgba.WHITE
         val tint = lerp(Rgba.WHITE, colorForIndex(colorIndex), saturation)
-        val luminance = luminance(tint)
-        return Rgba(
-            r = (tint.r / luminance).coerceAtMost(1f),
-            g = (tint.g / luminance).coerceAtMost(1f),
-            b = (tint.b / luminance).coerceAtMost(1f),
-        )
+        val scale = minOf(1f, 1f / luminance(tint))
+        return Rgba(tint.r * scale, tint.g * scale, tint.b * scale)
     }
 
     /** Rec. 601 luma: the shaders' `applyNightMode` weights. */
@@ -169,10 +164,10 @@ object StellarRamps {
     }
 
     /** The blue-hot end of the B−V ramp. */
-    val BLUE_END = Rgba(0.65f, 0.75f, 1f)
+    val BLUE_END = Rgba(0.64f, 0.78f, 1f)
 
     /** The red-cool end of the B−V ramp. */
-    val RED_END = Rgba(1f, 0.7f, 0.4f)
+    val RED_END = Rgba(1f, 0.6f, 0.26f)
 
     // 0 at edge0, 1 at edge1, smooth between; edge0 > edge1 is allowed (GLSL's smoothstep).
     private fun smoothstep(

@@ -90,22 +90,22 @@ class StellarRampsTest {
         assertThat(StellarRamps.pointSizePx(StellarRamps.starSizeDp(20.0), 3f)).isEqualTo(1f)
     }
 
-    // Catalogue values from stars.csv.
+    // Catalogue values: B−V from stars.csv, magnitudes as observed.
     private val betelgeuse = StellarRamps.starTint(colorIndex = 1.85, magnitude = 0.45)
-    private val rigel = StellarRamps.starTint(colorIndex = -0.03, magnitude = 0.18)
+    private val rigel = StellarRamps.starTint(colorIndex = -0.03, magnitude = 0.13)
 
     @Test
     fun betelgeuseIsOrange() {
-        assertThat(betelgeuse.r).isEqualTo(1f)
-        assertThat(betelgeuse.g).isLessThan(0.97f)
-        assertThat(betelgeuse.b).isLessThan(0.7f)
+        assertThat(betelgeuse.r).isWithin(0.02f).of(1.0f)
+        assertThat(betelgeuse.g).isWithin(0.03f).of(0.65f)
+        assertThat(betelgeuse.b).isWithin(0.03f).of(0.35f)
     }
 
     @Test
     fun rigelIsBlueWhite() {
-        assertThat(rigel.b).isEqualTo(1f)
-        assertThat(rigel.r).isLessThan(rigel.b)
-        assertThat(rigel.r).isGreaterThan(0.85f)
+        assertThat(rigel.r).isWithin(0.03f).of(0.75f)
+        assertThat(rigel.g).isWithin(0.03f).of(0.85f)
+        assertThat(rigel.b).isWithin(0.02f).of(1.0f)
     }
 
     @Test
@@ -136,18 +136,15 @@ class StellarRampsTest {
     }
 
     @Test
-    fun tintsKeepNearlyTheLuminanceOfWhite() {
-        // Night mode draws this luminance in red, so it bounds how much a tint dims a star there
-        // (sky-legibility.md §3: "up to ~10%").
+    fun aTintIsNeverBrighterThanWhite() {
         var bv = -0.4
         while (bv <= 2.0) {
             for (m in listOf(-1.5, 0.0, 1.0, 2.5, 4.0)) {
-                val luminance = StellarRamps.luminance(StellarRamps.starTint(bv, m))
-                assertThat(luminance).isAtLeast(0.9f)
-                assertThat(luminance).isAtMost(1.0001f)
+                val tint = StellarRamps.starTint(bv, m)
+                assertThat(StellarRamps.luminance(tint)).isAtMost(1.0001f)
+                assertThat(maxOf(tint.r, tint.g, tint.b)).isAtMost(1f)
             }
             bv += 0.05
         }
-        assertThat(StellarRamps.luminance(betelgeuse)).isLessThan(0.95f)
     }
 }
