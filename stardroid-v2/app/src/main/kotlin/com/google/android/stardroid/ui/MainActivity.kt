@@ -69,6 +69,7 @@ import com.google.android.stardroid.announcements.tonightNotices
 import com.google.android.stardroid.astronomy.MeeusEphemeris
 import com.google.android.stardroid.camera.SkyCameraPreview
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.locale.LocaleSource
@@ -109,6 +110,7 @@ import com.google.android.stardroid.ui.diagnostics.GpsStatus
 import com.google.android.stardroid.ui.diagnostics.NetworkStatus
 import com.google.android.stardroid.ui.gallery.GalleryViewModel
 import com.google.android.stardroid.ui.layers.LayersViewModel
+import com.google.android.stardroid.ui.layers.VisibleStarCounter
 import com.google.android.stardroid.ui.location.LocationViewModel
 import com.google.android.stardroid.ui.map.ChoreographerFrameTicker
 import com.google.android.stardroid.ui.map.MapViewModel
@@ -241,6 +243,16 @@ class MainActivity : ComponentActivity() {
                         satelliteUiStatusFlow(
                             satelliteEntryPoint(appContext)
                                 .satelliteElementsRepository(),
+                        ),
+                    visibleStars =
+                        VisibleStarCounter(
+                            stars = {
+                                catalogAccess.repository()
+                                    .layerObjects(LayerKind.STARS, localeSource.current)
+                                    .first()
+                            },
+                            locations = locationController.locations,
+                            times = timeController.times,
                         ),
                 )
             }

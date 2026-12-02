@@ -1190,6 +1190,7 @@ fun LayersSheet(
     val skyGradientEnabled by layersViewModel.skyGradientEnabled.collectAsStateWithLifecycle()
     val hudEnabled by layersViewModel.hudEnabled.collectAsStateWithLifecycle()
     val faintestStar by layersViewModel.faintestStar.collectAsStateWithLifecycle()
+    val visibleStarCount by layersViewModel.visibleStarCount.collectAsStateWithLifecycle()
     val satelliteDataMissing by
         layersViewModel.satelliteDataMissing.collectAsStateWithLifecycle()
     // Reference elements are a fixed set; anything else (all object layers, and whatever
@@ -1238,6 +1239,7 @@ fun LayersSheet(
                 faintestStar = faintestStar,
                 onPreview = layersViewModel::previewFaintestStar,
                 onCommit = layersViewModel::setFaintestStar,
+                visibleStarCount = visibleStarCount,
             )
             LayerGroupHeader(Res.string.layers_group_objects)
             for (toggle in objects) {

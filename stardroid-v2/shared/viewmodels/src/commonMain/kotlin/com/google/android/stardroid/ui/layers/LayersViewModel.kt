@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -96,6 +97,8 @@ class LayersViewModel(
      * to report on (the tour's canned chrome, and tests that do not care).
      */
     satelliteStatus: Flow<SatelliteUiStatus?> = flowOf(null),
+    /** Null where there is no catalogue or location to count from; the Sky section then omits it. */
+    visibleStars: VisibleStarCounter? = null,
 ) : ViewModel() {
     private val toggleableIds = LayerRegistry.toggleableIds(satellitesEnabled)
 
@@ -154,6 +157,15 @@ class LayersViewModel(
     /** The Sky section's "Faintest star" limit; null is the slider's "All stars" end. */
     val faintestStar: StateFlow<Double?> =
         skySettings.faintestStarMagnitude.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /**
+     * Stars at or above the horizon under the current limit, rounded for display (0 means fewer
+     * than 10), or null while unknown. Only computed while the sheet observes it.
+     */
+    val visibleStarCount: StateFlow<Int?> =
+        (visibleStars?.counts(skySettings.faintestStarMagnitude) ?: emptyFlow())
+            .map(VisibleStarCounter::displayCount)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** While the slider is dragged: the map follows, nothing is written yet. */
     fun previewFaintestStar(magnitude: Double?) {

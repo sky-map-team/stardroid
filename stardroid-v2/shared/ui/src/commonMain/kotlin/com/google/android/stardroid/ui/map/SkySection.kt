@@ -9,9 +9,16 @@
 
 package com.google.android.stardroid.ui.map
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
@@ -22,11 +29,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.dp
+import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
@@ -34,6 +45,8 @@ import com.google.android.stardroid.ui.resources.sky_faintest_star
 import com.google.android.stardroid.ui.resources.sky_faintest_star_all
 import com.google.android.stardroid.ui.resources.sky_faintest_star_hint
 import com.google.android.stardroid.ui.resources.sky_faintest_star_value
+import com.google.android.stardroid.ui.resources.sky_star_count
+import com.google.android.stardroid.ui.resources.sky_star_count_few
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -45,6 +58,7 @@ internal fun SkySection(
     faintestStar: Double?,
     onPreview: (Double?) -> Unit,
     onCommit: (Double?) -> Unit,
+    visibleStarCount: Int? = null,
 ) {
     // The thumb follows the finger, not the stored value, which arrives rounded to tenths.
     var dragging by remember { mutableStateOf<Float?>(null) }
@@ -98,5 +112,60 @@ internal fun SkySection(
                     stateDescription = valueText
                 },
         )
+        StarLegend()
+        visibleStarCount?.let { count ->
+            Text(
+                if (count == 0) {
+                    stringResource(Res.string.sky_star_count_few)
+                } else {
+                    formattedStringResource(Res.string.sky_star_count, count)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
     }
 }
+
+private val LEGEND_MAGNITUDES = 1..6
+private val LEGEND_BACKGROUND = Color(0xFF0B1020)
+
+/**
+ * Discs at the size and brightness the map draws each magnitude, from the renderer's own ramp so
+ * the key cannot drift from the sky. Decorative: the slider already says the number.
+ */
+@Composable
+private fun StarLegend() {
+    Row(
+        modifier =
+            Modifier.fillMaxWidth()
+                .padding(vertical = 8.dp)
+                .background(LEGEND_BACKGROUND, RoundedCornerShape(8.dp))
+                .padding(horizontal = 12.dp, vertical = 8.dp)
+                .clearAndSetSemantics {},
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        for (magnitude in LEGEND_MAGNITUDES) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                // Room for the biggest disc, so the numbers line up.
+                Box(Modifier.size(LEGEND_DISC_BOX), contentAlignment = Alignment.Center) {
+                    val diameter = StellarRamps.starSizeDp(magnitude.toDouble()).dp
+                    val brightness = StellarRamps.starBrightness(magnitude.toDouble())
+                    Box(
+                        Modifier.size(diameter)
+                            .background(Color.White.copy(alpha = brightness), CircleShape),
+                    )
+                }
+                Text(
+                    magnitude.toString(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = Color.White.copy(alpha = LEGEND_LABEL_ALPHA),
+                )
+            }
+        }
+    }
+}
+
+private val LEGEND_DISC_BOX = 8.dp
+private const val LEGEND_LABEL_ALPHA = 0.7f
