@@ -246,14 +246,15 @@ in dp, not angles.
 
 ### 2.2 The chart halo
 
-Each star draws a **1–1.5 dp ring in the background colour** at ~70% alpha, *after* the
+Each star draws a **1–1.5 dp ring of translucent black** at ~70% alpha, *after* the
 constellation lines. Lines then visibly stop short of their stars, as on a printed chart. This is
 the single biggest legibility trick in cartography: overlapping things separate, and it makes
 dense regions (Pleiades, Orion's belt) readable. It costs a few lines in `point.frag`. Over the
 camera feed the halo is the same dark ring, which also lifts stars off a noisy background.
 
-The ring is black on purpose, not the local sky colour, so over a twilight or daytime gradient it
-reads as a dark ring. Stars draw in catalogue order, so a later star's ring can notch a neighbour
+The ring is black on purpose, not the local sky colour: a dark gap reads as a gap on any
+background, the camera feed included, so over a twilight or daytime gradient it is still a dark
+ring. Stars draw in catalogue order, so a later star's ring can notch a neighbour
 it overlaps; that separation is accepted.
 
 ### 2.3 First-magnitude accent

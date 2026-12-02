@@ -124,7 +124,7 @@ class MetalRenderTest {
             val offset = haloOffsetPx(StellarRamps.starSizeDp(magnitude))
             for (column in listOf(200 + offset, 199 - offset)) {
                 assertThat(frame.green(column, row).toDouble())
-                    .isWithin(0.1 * far)
+                    .isWithin(0.03 * far)
                     .of(far * (1.0 - ChartHalo.ALPHA))
             }
             assertThat(frame.red(200, row)).isGreaterThan(100)
@@ -142,7 +142,7 @@ class MetalRenderTest {
             val far = frame.green(HALO_FAR_COLUMN, row)
             val ringAlpha = ChartHalo.ALPHA * StellarRamps.magnitudeAlpha(magnitude, limit)
             assertThat(frame.green(200 + offset, row).toDouble())
-                .isWithin(0.1 * far)
+                .isWithin(0.03 * far)
                 .of(far * (1.0 - ringAlpha))
         }
     }
@@ -169,7 +169,7 @@ class MetalRenderTest {
         assertThat(far).isGreaterThan(100)
         val column = 200 + haloOffsetPx(StellarRamps.starSizeDp(3.0))
         assertThat(frame.red(column, row).toDouble())
-            .isWithin(0.1 * far)
+            .isWithin(0.03 * far)
             .of(far * (1.0 - ChartHalo.ALPHA))
         assertThat(frame.count { _, g, b -> g > 0 || b > 0 }).isEqualTo(0)
     }

@@ -37,7 +37,7 @@ class ChartHaloTest {
                 .isWithin(1e-6f)
                 .of(disc + 2.5f)
         }
-        // A 2 dp ring around a 6.4 dp disc is 6.4 / 8.9 of the sprite radius.
+        // A 1.25 dp ring each side of a 6.4 dp disc: 6.4 / (6.4 + 2 × 1.25) of the sprite radius.
         assertThat(discRadius(0.0)).isWithin(1e-6f).of(6.4f / 8.9f)
     }
 
