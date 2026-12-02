@@ -29,7 +29,7 @@ class PointBuffers(
  * so the runs are gone.
  *
  * The split between what is baked and what is a uniform is the interesting part. Colour tint,
- * magnitude shade and size depend only on the scene, so they are baked here. Alpha's dependence
+ * brightness and size depend only on the scene, so they are baked here. Alpha's dependence
  * on `RenderState.magnitudeLimit`, and the night-mode transform, are *not* — they go to the
  * shader as uniforms, which is why this buffer survives a magnitude-limit change or a night-mode
  * toggle that would rebuild every GLES1 point buffer in the scene.

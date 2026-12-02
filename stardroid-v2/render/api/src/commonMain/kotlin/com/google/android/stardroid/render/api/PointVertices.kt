@@ -14,7 +14,7 @@ package com.google.android.stardroid.render.api
  * `(x, y, z, r, g, b, a, sizeDp, magnitude)` per vertex — the portable `build` half of a
  * programmable backend's point drawer (render-gles3.md §6.5, D128).
  *
- * Colour tint, magnitude shade and size depend only on the scene, so they are baked. Alpha's
+ * Colour tint, brightness and size depend only on the scene, so they are baked. Alpha's
  * dependence on [RenderState.magnitudeLimit], and the night-mode transform, are *not*: the shader
  * applies them from uniforms, so neither invalidates this data. Icon points are excluded — they
  * are textured quads, not dots.

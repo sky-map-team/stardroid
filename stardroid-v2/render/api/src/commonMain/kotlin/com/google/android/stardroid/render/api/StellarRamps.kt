@@ -41,10 +41,10 @@ object StellarRamps {
     const val MAX_SHADED_MAGNITUDE = 5.6
 
     /** [starSizeDp] at magnitude 0. */
-    const val RAMP_SIZE_AT_ZERO_DP = 6.4
+    private const val RAMP_SIZE_AT_ZERO_DP = 6.4
 
     /** How much [starSizeDp] shrinks per magnitude. */
-    const val RAMP_SIZE_DP_PER_MAGNITUDE = 0.78
+    private const val RAMP_SIZE_DP_PER_MAGNITUDE = 0.78
 
     /** No point is drawn smaller than this, in physical pixels, however faint. */
     const val MIN_POINT_SIZE_PX = 1f
@@ -56,8 +56,8 @@ object StellarRamps {
     /**
      * The drawn diameter in dp of a star of [magnitude] (sky-legibility.md §2.1). Absolute, not
      * relative to any limit, so a given star keeps its size whatever the sky. [aid] is the
-     * optical aid's gain in magnitudes (0 for eyes), which draws the star as one [aid] magnitudes
-     * brighter. Never negative; [pointSizePx] applies the pixel floor.
+     * optical aid's gain in magnitudes (0 for eyes): the star is drawn as if [aid] magnitudes
+     * brighter. Never negative; the shaders apply the pixel floor, as [pointSizePx] does.
      */
     fun starSizeDp(
         magnitude: Double,
