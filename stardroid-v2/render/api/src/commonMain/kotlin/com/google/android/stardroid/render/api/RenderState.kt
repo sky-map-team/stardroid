@@ -37,7 +37,15 @@ data class RenderState(
     val skyGradient: SkyGradient? = null,
     val transparentBackground: Boolean = false,
     val cameraScrim: Double = 0.0,
-)
+) {
+    /**
+     * [skyGradient] when the backend draws its dome and ground, or `null` when the stars sit on
+     * black or on the camera: night mode skips the dome, and an opaque one would wall off the
+     * camera.
+     */
+    val drawnSkyGradient: SkyGradient?
+        get() = skyGradient?.takeUnless { nightMode || transparentBackground }
+}
 
 /**
  * Input to the backend's sky-gradient dome: where the sun is, and how hazy the air is.

@@ -141,6 +141,31 @@ class ChartHaloRenderTest {
     @Test
     fun theHaloGapSurvivesNightMode() {
         val frame = renderLineUnderStar(RenderState(nightMode = true), stellar(3.0))
+        assertFullRingInNightMode(frame)
+    }
+
+    @Test
+    fun overTheCameraTheHaloIsADarkRing() {
+        val frame = renderLineUnderStar(RenderState(transparentBackground = true), stellar(3.0))
+        assertFullRingOverTheCamera(frame)
+    }
+
+    @Test
+    fun onALitSkyNightModeKeepsTheFullRing() {
+        // The dome is skipped in night mode, so the ring is over black whatever the Sun does.
+        val state = RenderState(skyGradient = sky(30.0), nightMode = true)
+        val frame = renderLineUnderStar(state, stellar(3.0))
+        assertFullRingInNightMode(frame)
+    }
+
+    @Test
+    fun onALitSkyTheCameraKeepsTheFullRing() {
+        val state = RenderState(skyGradient = sky(30.0), transparentBackground = true)
+        val frame = renderLineUnderStar(state, stellar(3.0))
+        assertFullRingOverTheCamera(frame)
+    }
+
+    private fun assertFullRingInNightMode(frame: Frame) {
         val row = (150 until 250).maxBy { frame.red(FAR_COLUMN, it) }
         val far = frame.red(FAR_COLUMN, row)
         assertThat(far).isGreaterThan(100)
@@ -151,10 +176,8 @@ class ChartHaloRenderTest {
         assertThat(frame.count { _, g, b -> g > 0 || b > 0 }).isEqualTo(0)
     }
 
-    @Test
-    fun overTheCameraTheHaloIsADarkRing() {
+    private fun assertFullRingOverTheCamera(frame: Frame) {
         // Off the line the ring is black; its alpha is blended with SRC_ALPHA too, so ALPHA².
-        val frame = renderLineUnderStar(RenderState(transparentBackground = true), stellar(3.0))
         val offset = haloOffsetPx(StellarRamps.starSizeDp(3.0))
         val row = lineRow(frame)
         val far = frame.green(FAR_COLUMN, row)

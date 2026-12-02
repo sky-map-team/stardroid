@@ -165,6 +165,34 @@ class MetalRenderTest {
     fun theHaloGapSurvivesNightMode() {
         val frame = renderLineUnderStar(RenderState(nightMode = true), stellar(3.0))
         frame.savePng("halo-line-gap-night")
+        assertFullRingInNightMode(frame)
+    }
+
+    @Test
+    fun overTheCameraTheHaloIsADarkRing() {
+        val frame = renderLineUnderStar(RenderState(transparentBackground = true), stellar(3.0))
+        frame.savePng("halo-line-gap-camera")
+        assertFullRingOverTheCamera(frame)
+    }
+
+    @Test
+    fun onALitSkyNightModeKeepsTheFullRing() {
+        // The dome is skipped in night mode, so the ring is over black whatever the Sun does.
+        val state = RenderState(skyGradient = haloSky(30.0), nightMode = true)
+        val frame = renderLineUnderStar(state, stellar(3.0))
+        frame.savePng("halo-lit-sky-night")
+        assertFullRingInNightMode(frame)
+    }
+
+    @Test
+    fun onALitSkyTheCameraKeepsTheFullRing() {
+        val state = RenderState(skyGradient = haloSky(30.0), transparentBackground = true)
+        val frame = renderLineUnderStar(state, stellar(3.0))
+        frame.savePng("halo-lit-sky-camera")
+        assertFullRingOverTheCamera(frame)
+    }
+
+    private fun assertFullRingInNightMode(frame: Frame) {
         val row = (150 until 250).maxBy { frame.red(HALO_FAR_COLUMN, it) }
         val far = frame.red(HALO_FAR_COLUMN, row)
         assertThat(far).isGreaterThan(100)
@@ -175,20 +203,17 @@ class MetalRenderTest {
         assertThat(frame.count { _, g, b -> g > 0 || b > 0 }).isEqualTo(0)
     }
 
-    @Test
-    fun overTheCameraTheHaloIsADarkRing() {
+    private fun assertFullRingOverTheCamera(frame: Frame) {
         // Off the line the ring is black; its alpha is blended with SRC_ALPHA too, so ALPHA².
-        val frame = renderLineUnderStar(RenderState(transparentBackground = true), stellar(3.0))
-        frame.savePng("halo-line-gap-camera")
         val offset = haloOffsetPx(StellarRamps.starSizeDp(3.0))
         val row = lineRow(frame)
         val far = frame.green(HALO_FAR_COLUMN, row)
         assertThat(frame.green(200 + offset, row)).isLessThan((far * 0.45).toInt())
-        val above = 199 - offset
+        val offLine = 199 - offset
         val expectedAlpha = 255.0 * ChartHalo.ALPHA * ChartHalo.ALPHA
-        assertThat(frame.alpha(200, above).toDouble()).isWithin(4.0).of(expectedAlpha)
-        assertThat(frame.red(200, above) + frame.green(200, above)).isAtMost(3)
-        assertThat(frame.alpha(200, above - 20)).isEqualTo(0)
+        assertThat(frame.alpha(200, offLine).toDouble()).isWithin(4.0).of(expectedAlpha)
+        assertThat(frame.red(200, offLine) + frame.green(200, offLine)).isAtMost(3)
+        assertThat(frame.alpha(200, offLine - 20)).isEqualTo(0)
     }
 
     @Test

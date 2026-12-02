@@ -258,7 +258,7 @@ around every star, so **the ring is drawn only on a dark sky** (W2b). `ChartHalo
 its alpha from 1, with the Sun at or below −12°, to 0 at or above −6°, along a smoothstep, so it
 fades out through twilight rather than popping. It stays at full strength wherever no sky dome is
 drawn behind the stars: Sky coloring off, night mode, and over the camera. Only the ring fades;
-the sprite and disc are unchanged, so with no ring a star draws exactly as it did before the
+the sprite and disc are unchanged, so with no ring a star draws as it did before the
 halo. Stars draw in catalogue order, so a later star's ring can notch a neighbour
 it overlaps; that separation is accepted.
 
@@ -568,7 +568,7 @@ and ask before running `tm translate`.
 |---|---|---|---|
 | W1 | Continuous star size ramp | Stars scale smoothly with magnitude (§2.1 table) instead of two sizes. No UI. | `StellarRamps.sizeDp`/`magnitudeShade`; ramp takes `aid` (0 for now); 1 px floor; before/after screenshots in the PR. |
 | W2 | Chart halo | Constellation lines visibly stop short of their stars; dense areas separate. | Halo ring in the point fragment shader, drawn after lines (check draw order); also checked over the camera feed and in night mode. |
-| W2b | Halo on a dark sky only | The black ring no longer rims stars on a twilight or daytime sky; at night and over the camera it is unchanged. | **This PR.** `ChartHalo.strength` in `:render:api`, one uniform on GLES3 and Metal; smoothstep from Sun −12° (full) to −6° (none). |
+| W2b | Halo on a dark sky only | The black ring no longer rims stars on a twilight or daytime sky; at night and over the camera it is unchanged. | **Done.** `ChartHalo.strength` in `:render:api`, one uniform on GLES3 and Metal; smoothstep from Sun −12° (full) to −6° (none). |
 | W3 | Sky settings + "Faintest star" slider | A "Sky" section in the Layers sheet with the slider; stars fade out live past the limit. | New shared sky-settings object, persisted, feeding `RenderState.magnitudeLimit`; default "show everything"; 0.5-mag soft edge already exists. |
 | W4 | Labels obey the limit | Dragging the slider also removes labels of hidden stars. | Pre-filter becomes `min(FOV threshold, limit)`; named DSOs and planets keep their exemptions. |
 | W5 | Search and tap rules for hidden objects (§1.9) | Search still finds hidden stars (with the "too faint to see from here without binoculars" line); tapping empty sky never selects a hidden one. | Planets and the Moon never hidden by the limit. |

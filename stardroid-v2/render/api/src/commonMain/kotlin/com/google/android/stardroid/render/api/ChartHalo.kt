@@ -31,17 +31,9 @@ object ChartHalo {
     /** At and above this one the sky is lit and a black ring would read as a dark rim: none. */
     const val LIT_SKY_SUN_ALTITUDE_DEG = -6.0
 
-    /**
-     * How much of the ring to draw, 0 to 1: it multiplies the ring's alpha and nothing else. Full
-     * wherever no sky dome is drawn behind the stars — Sky coloring off, night mode, and over the
-     * camera, which is where the dark ring helps most — and otherwise fading out through twilight
-     * as the dome brightens.
-     */
-    fun strength(state: RenderState): Float {
-        val gradient = state.skyGradient
-        if (gradient == null || state.nightMode || state.transparentBackground) return 1f
-        return strength(gradient.sunAltitudeDeg)
-    }
+    /** Full where no sky dome is drawn behind the stars, else fades with the Sun's altitude. */
+    fun strength(state: RenderState): Float =
+        state.drawnSkyGradient?.let { strength(it.sunAltitudeDeg) } ?: 1f
 
     fun strength(sunAltitudeDeg: Double): Float =
         GroundRamp

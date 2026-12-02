@@ -230,9 +230,9 @@ class MetalSkyRenderer(
 
         // The sky behind everything, skipped in night mode and while the background is
         // transparent, where an opaque sky would wall off the camera — as in GLES3.
-        val gradient = state.skyGradient
+        val gradient = state.drawnSkyGradient
         val viewRay = viewRay(camera, viewport)
-        if (gradient != null && !state.nightMode && !state.transparentBackground) {
+        if (gradient != null) {
             encoder.setRenderPipelineState(pipelines.sky)
             encoder.setFragmentFloats(viewRay, 0)
             encoder.setFragmentFloats(skyUniforms(gradient), 1)
@@ -297,8 +297,7 @@ class MetalSkyRenderer(
         state: RenderState,
         viewRay: FloatArray,
     ) {
-        val gradient = state.skyGradient ?: return
-        if (state.nightMode || state.transparentBackground) return
+        val gradient = state.drawnSkyGradient ?: return
         encoder.setRenderPipelineState(pipelines.ground)
         encoder.setFragmentFloats(viewRay, 0)
         encoder.setFragmentFloats(groundUniforms(gradient), 1)
