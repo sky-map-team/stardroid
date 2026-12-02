@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Add a `bv` (B-V colour index) column to source-data/stars.csv from the Yale BSC5.
 
-Reuses augment_names.py's positional BSC5 -> star match (the HR join), so a star's B-V is the
-one on the BSC5 record that its designations come from. Stars with no BSC5 match, or whose
-record lists no B-V, get an empty `bv`. Re-running is idempotent. Writes
+B-V comes from the same BSC5 record augment_names.py matched the star's designations from.
+Stars with no match, or whose record lists no B-V, get an empty `bv`. Idempotent. Writes
 data/bv_coverage.txt (checked in) listing every star left without a value.
 
 Usage: python3 join_bv.py [--repo-root ../..] [--check]
@@ -25,17 +24,13 @@ COVERAGE_FILE = HERE / "data" / "bv_coverage.txt"
 
 
 def join_bv(source_data: Path) -> tuple[str, str]:
-    """Returns (new stars.csv text, coverage report text)."""
     stars = read_stars(source_data / "stars.csv")
     bsc = read_bsc5(HERE / "data" / "bsc5_extract.txt")
-    bv_by_id = {
-        star.object_id: bsc_rec.bv
-        for hr, star in match_bsc_to_stars(
-            bsc, PositionalMatcher(stars), Report()
-        ).items()
-        for bsc_rec in [next(r for r in bsc if r.hr == hr)]
-    }
+    bsc_by_hr = {r.hr: r for r in bsc}
+    matches = match_bsc_to_stars(bsc, PositionalMatcher(stars), Report())
+    bv_by_id = {star.object_id: bsc_by_hr[hr].bv for hr, star in matches.items()}
 
+    # Second read (not read_stars) keeps the other columns verbatim.
     with (source_data / "stars.csv").open(encoding="utf-8", newline="") as f:
         reader = csv.DictReader(f)
         fields = [c for c in reader.fieldnames if c != "bv"] + ["bv"]

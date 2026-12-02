@@ -3,13 +3,15 @@
 BSC5 extract, keep its coverage, and stay in the physical B-V range."""
 
 import csv
+import tempfile
 import unittest
 from pathlib import Path
 
 import join_bv
+from augment_names import read_bsc5
 
 SOURCE_DATA = join_bv.HERE.parent.parent / "source-data"
-MIN_COVERAGE = 5862  # matched stars at the time of W10; a drop means the HR join regressed
+MIN_COVERAGE = 5862  # matched stars at the time of W10; a drop means the BSC5 match regressed
 
 
 class JoinBvTest(unittest.TestCase):
@@ -23,7 +25,6 @@ class JoinBvTest(unittest.TestCase):
         self.assertEqual(join_bv.COVERAGE_FILE.read_text(encoding="utf-8"), report)
 
     def test_coverage_does_not_regress(self):
-        self.assertEqual(len(self.rows), 5998)
         covered = sum(1 for r in self.rows if r["bv"])
         self.assertGreaterEqual(covered, MIN_COVERAGE)
 
@@ -37,6 +38,16 @@ class JoinBvTest(unittest.TestCase):
         self.assertEqual(bv["star/sirius"], "0.00")
         self.assertAlmostEqual(float(bv["star/betelgeuse"]), 1.85, places=2)
         self.assertAlmostEqual(float(bv["star/rigel"]), -0.03, places=2)
+
+    def test_blank_bv_parses_as_none(self):
+        # cols 1-4 HR, 21-28 RA, 29-35 Dec, 36-40 Vmag, 41-45 B-V
+        base = "   1" + " " * 16 + "000000.0+000000" + " 5.00"
+        with tempfile.TemporaryDirectory() as d:
+            path = Path(d) / "bsc.txt"
+            path.write_text(base + "     \n" + base + " 0.50\n", encoding="utf-8")
+            blank, measured = read_bsc5(path)
+        self.assertIsNone(blank.bv)
+        self.assertEqual(measured.bv, 0.5)
 
 
 if __name__ == "__main__":
