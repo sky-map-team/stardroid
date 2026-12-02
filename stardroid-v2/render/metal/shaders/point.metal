@@ -15,6 +15,8 @@ struct PointOut {
     float4 position [[position]];
     float pointSize [[point_size]];
     float4 color;
+    float haloAlpha;
+    float discRadius;
 };
 
 vertex PointOut point_vertex(
@@ -29,6 +31,12 @@ vertex PointOut point_vertex(
     out.pointSize = max(p.sizeDp * u.viewport.z, MIN_POINT_SIZE_PX);
     float alpha = color.a * magnitudeAlpha(p.magnitude, u.params.x);
     out.color = applyNightMode(float4(color.rgb, alpha), u.viewport.w);
+
+    // ChartHalo: grow the sprite so the fragment shader has room for the ring.
+    float haloPx = chartHaloWidthDp(p.magnitude) * u.viewport.z;
+    out.discRadius = out.pointSize / (out.pointSize + 2.0 * haloPx);
+    out.haloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha : 0.0;
+    out.pointSize += 2.0 * haloPx;
     return out;
 }
 
@@ -38,7 +46,7 @@ fragment float4 point_fragment(PointOut in [[stage_in]], float2 pointCoord [[poi
     float d = length(pointCoord - float2(0.5)) * 2.0;
     // One pixel of feathering, in the same units as d so it holds at any point size.
     float aa = max(fwidth(d), 1e-4);
-    float coverage = 1.0 - smoothstep(1.0 - aa, 1.0, d);
-    if (coverage <= 0.0) discard_fragment();
-    return float4(in.color.rgb, in.color.a * coverage);
+    float4 color = chartHalo(in.color, in.haloAlpha, d, in.discRadius, aa);
+    if (color.a <= 0.0) discard_fragment();
+    return color;
 }

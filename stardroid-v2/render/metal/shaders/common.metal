@@ -44,6 +44,25 @@ inline float magnitudeAlpha(float magnitude, float magnitudeLimit) {
     return faintAlphaFloor + (1.0 - faintAlphaFloor) * t;
 }
 
+// ChartHalo, transcribed.
+constant float CHART_HALO_WIDTH_DP = 1.25;
+constant float CHART_HALO_ALPHA = 0.7;
+constant float CHART_HALO_MIN_MAGNITUDE = -1e6;
+
+inline float chartHaloWidthDp(float magnitude) {
+    return magnitude > CHART_HALO_MIN_MAGNITUDE ? CHART_HALO_WIDTH_DP : 0.0;
+}
+
+// ChartHalo.fragment.
+inline float4 chartHalo(float4 star, float haloAlpha, float d, float discRadius, float aa) {
+    float disc = 1.0 - smoothstep(discRadius - aa, discRadius, d);
+    float ring = (1.0 - smoothstep(1.0 - aa, 1.0, d)) * haloAlpha;
+    float starAlpha = star.a * disc;
+    float alpha = starAlpha + ring * (1.0 - starAlpha);
+    if (alpha <= 0.0) return float4(0.0);
+    return float4(star.rgb * (starAlpha / alpha), alpha);
+}
+
 // The four corners of a unit quad in triangle-strip order (LL, UL, LR, UR), from the vertex id.
 inline float2 unitQuadCorner(uint vertexId) {
     return float2(float(vertexId / 2), float(vertexId % 2));
