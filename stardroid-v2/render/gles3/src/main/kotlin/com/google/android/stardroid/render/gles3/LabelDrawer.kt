@@ -15,6 +15,7 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.opengl.GLES30
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.LabelAtlasPacker
 import com.google.android.stardroid.render.api.LabelDeclutterer
 import com.google.android.stardroid.render.api.LabelFader
@@ -300,6 +301,7 @@ object LabelDrawer {
         val lookDir = camera.lineOfSight
         val dotThreshold = frustumDotThreshold(camera, viewport)
         val magLimit = LabelDeclutterer.magnitudeThreshold(camera.fovDeg)
+        val horizonZenith = HorizonDimming.activeZenith(state)
         val pxPerDeg = pixelsPerDegree(camera, viewport)
 
         candidates.clear()
@@ -343,7 +345,7 @@ object LabelDrawer {
                         glyph.magnitude,
                         magLimit,
                         glyph.obeysMagnitudeLimit,
-                        state.magnitudeLimit,
+                        HorizonDimming.limit(state.magnitudeLimit, glyph.pos, horizonZenith),
                     ),
             )
         }

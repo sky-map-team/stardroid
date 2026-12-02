@@ -94,4 +94,16 @@ class LayersViewModelSkyTest {
             runCurrent()
             assertThat(other.faintestStar.value).isEqualTo(2.5)
         }
+
+    @Test
+    fun `dim toward the horizon is on by default and the switch persists`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModel()
+            runCurrent()
+            assertThat(vm.dimTowardHorizon.value).isTrue()
+            vm.setDimTowardHorizon(false)
+            runCurrent()
+            assertThat(vm.dimTowardHorizon.value).isFalse()
+            assertThat(settings.dimTowardHorizonState.value).isFalse()
+        }
 }

@@ -148,6 +148,11 @@ interface Settings {
     /** Null removes the limit. */
     suspend fun setFaintestStarMagnitude(magnitude: Double?)
 
+    /** "Dim toward the horizon" (sky-legibility.md §1.7): lowers the limit near the horizon. */
+    val dimTowardHorizon: Flow<Boolean>
+
+    suspend fun setDimTowardHorizon(enabled: Boolean)
+
     /** Whether a sky tap identifies the nearest object (v1's `show_object_info_on_tap2`). */
     val tapToIdentify: Flow<Boolean>
 

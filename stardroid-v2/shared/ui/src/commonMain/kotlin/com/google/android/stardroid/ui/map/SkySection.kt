@@ -9,11 +9,15 @@
 
 package com.google.android.stardroid.ui.map
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -22,14 +26,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.sky_dim_horizon
+import com.google.android.stardroid.ui.resources.sky_dim_horizon_hint
 import com.google.android.stardroid.ui.resources.sky_faintest_star
 import com.google.android.stardroid.ui.resources.sky_faintest_star_all
 import com.google.android.stardroid.ui.resources.sky_faintest_star_hint
@@ -45,6 +54,8 @@ internal fun SkySection(
     faintestStar: Double?,
     onPreview: (Double?) -> Unit,
     onCommit: (Double?) -> Unit,
+    dimTowardHorizon: Boolean,
+    onDimTowardHorizon: (Boolean) -> Unit,
 ) {
     // The thumb follows the finger, not the stored value, which arrives rounded to tenths.
     var dragging by remember { mutableStateOf<Float?>(null) }
@@ -98,5 +109,49 @@ internal fun SkySection(
                     stateDescription = valueText
                 },
         )
+        // Disabled rather than hidden at "All stars": there is no limit to lower, but the
+        // choice is kept for when there is.
+        val limited = dragging?.let { SkySettings.normalize(it.toDouble()) } ?: faintestStar
+        DimTowardHorizonRow(dimTowardHorizon, enabled = limited != null, onDimTowardHorizon)
+    }
+}
+
+@Composable
+private fun DimTowardHorizonRow(
+    checked: Boolean,
+    enabled: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .toggleable(
+                    value = checked,
+                    enabled = enabled,
+                    role = Role.Switch,
+                    onValueChange = onCheckedChange,
+                ).padding(vertical = 8.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(Res.string.sky_dim_horizon),
+                style = MaterialTheme.typography.bodyLarge,
+                color =
+                    if (enabled) {
+                        MaterialTheme.colorScheme.onSurface
+                    } else {
+                        MaterialTheme.colorScheme.outline
+                    },
+            )
+            Text(
+                stringResource(Res.string.sky_dim_horizon_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Switch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
 }

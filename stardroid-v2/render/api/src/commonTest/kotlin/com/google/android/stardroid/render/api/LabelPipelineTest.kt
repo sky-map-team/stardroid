@@ -76,11 +76,21 @@ class LabelPipelineTest {
     private fun layout(
         atlas: LabelAtlas,
         magnitudeLimit: Double? = null,
+        horizonZenith: Vector3? = null,
     ): SpriteInstances {
         val out = SpriteInstances()
         val fader = LabelFader(fadeMillis = 0)
         fader.beginFrame(0)
-        LabelFrame().layout(atlas, fader, camera, projection, viewport, out, magnitudeLimit)
+        LabelFrame().layout(
+            atlas,
+            fader,
+            camera,
+            projection,
+            viewport,
+            out,
+            magnitudeLimit,
+            horizonZenith,
+        )
         fader.endFrame()
         return out
     }
@@ -200,6 +210,16 @@ class LabelPipelineTest {
     fun aLooseLimitDoesNotRaiseTheFovThreshold() {
         val faint = label("Faint", magnitude = 5.0, obeysLimit = true)
         assertThat(layout(atlas(faint), magnitudeLimit = 9.0).size).isEqualTo(0)
+    }
+
+    @Test
+    fun aStarLabelOnTheHorizonDropsWithTheDimmedLimit() {
+        // The star sits on the camera's line of sight; with UNIT_Z up that is the horizon, where
+        // the 2.5 limit falls to 1.0. Looking straight up the limit is untouched.
+        assertThat(layout(atlas(star), 2.5, horizonZenith = Vector3.UNIT_Z).size).isEqualTo(0)
+        assertThat(layout(atlas(star), 2.5, horizonZenith = Vector3.UNIT_X).size).isEqualTo(1)
+        // No limit, nothing to lower.
+        assertThat(layout(atlas(star), null, horizonZenith = Vector3.UNIT_Z).size).isEqualTo(1)
     }
 
     @Test

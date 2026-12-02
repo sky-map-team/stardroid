@@ -29,6 +29,10 @@ import kotlin.math.asin
  * @property cameraScrim opacity (0–1) of a full-screen black quad drawn before all layers while
  *   [transparentBackground] is set — the camera dimmer: it darkens the video plane below
  *   without touching the map drawn on top. Ignored when [transparentBackground] is false.
+ * @property horizonZenith the observer's local up, in the celestial frame, while "Dim toward the
+ *   horizon" is on: [magnitudeLimit] then drops toward the horizon ([HorizonDimming]). Separate
+ *   from [skyGradient]'s zenith because that one is null whenever Sky coloring is off. Ignored
+ *   without a [magnitudeLimit].
  */
 data class RenderState(
     val nightMode: Boolean = false,
@@ -37,6 +41,7 @@ data class RenderState(
     val skyGradient: SkyGradient? = null,
     val transparentBackground: Boolean = false,
     val cameraScrim: Double = 0.0,
+    val horizonZenith: Vector3? = null,
 ) {
     /**
      * [skyGradient] when the backend draws its dome and ground, or `null` when the stars sit on

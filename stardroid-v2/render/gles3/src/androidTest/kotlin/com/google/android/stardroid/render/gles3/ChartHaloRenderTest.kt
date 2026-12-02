@@ -246,6 +246,25 @@ class ChartHaloRenderTest {
         assertThat(star.red(200, 200)).isGreaterThan(100)
     }
 
+    @Test
+    fun dimTowardTheHorizonHidesALowStarTheLimitAloneKeeps() {
+        // Not a halo test, but this rig is the one that draws a lone star. A magnitude 4 star
+        // under a 4.5 limit: on the horizon the limit drops to 3.0 and the star fades out
+        // entirely; overhead nothing changes; with no limit the term is off.
+        val onHorizon = Vector3(0.0, 0.0, 1.0)
+        val overhead = Vector3(0.0, 1.0, 0.0)
+        val star = stellar(4.0)
+
+        fun centre(state: RenderState) =
+            renderLineUnderStar(state, star, withLine = false).red(200, 200)
+        assertThat(centre(RenderState(magnitudeLimit = 4.5))).isGreaterThan(20)
+        assertThat(centre(RenderState(magnitudeLimit = 4.5, horizonZenith = overhead)))
+            .isGreaterThan(20)
+        assertThat(centre(RenderState(magnitudeLimit = 4.5, horizonZenith = onHorizon)))
+            .isEqualTo(0)
+        assertThat(centre(RenderState(horizonZenith = onHorizon))).isGreaterThan(20)
+    }
+
     /** A sky with the Sun [altitudeDeg] up, its zenith straight ahead and the Sun out of frame. */
     private fun sky(altitudeDeg: Double): SkyGradient {
         val alt = altitudeDeg * DEGREES_TO_RADIANS

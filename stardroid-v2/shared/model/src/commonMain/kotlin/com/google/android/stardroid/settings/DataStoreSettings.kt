@@ -91,6 +91,12 @@ class DataStoreSettings(
         }
     }
 
+    override val dimTowardHorizon: Flow<Boolean> = boolean(DIM_TOWARD_HORIZON, default = true)
+
+    override suspend fun setDimTowardHorizon(enabled: Boolean) {
+        dataStore.edit { it[DIM_TOWARD_HORIZON] = enabled }
+    }
+
     override val tapToIdentify: Flow<Boolean> = boolean(TAP_TO_IDENTIFY, default = true)
 
     override suspend fun setTapToIdentify(enabled: Boolean) {
@@ -346,6 +352,8 @@ class DataStoreSettings(
         private val SHOW_SKY_GRADIENT = booleanPreferencesKey("show_sky_gradient")
 
         private val FAINTEST_STAR_MAGNITUDE = doublePreferencesKey("faintest_star_magnitude")
+
+        private val DIM_TOWARD_HORIZON = booleanPreferencesKey("dim_toward_horizon")
 
         private val TAP_TO_IDENTIFY = booleanPreferencesKey("tap_to_identify")
 

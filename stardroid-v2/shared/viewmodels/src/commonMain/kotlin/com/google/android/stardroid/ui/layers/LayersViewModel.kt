@@ -165,6 +165,15 @@ class LayersViewModel(
         viewModelScope.launch { skySettings.commit(magnitude) }
     }
 
+    /** The Sky section's "Dim toward the horizon" switch. */
+    val dimTowardHorizon: StateFlow<Boolean> =
+        skySettings.dimTowardHorizon.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    fun setDimTowardHorizon(enabled: Boolean) {
+        trackToggle("dim_toward_horizon", enabled)
+        viewModelScope.launch { skySettings.setDimTowardHorizon(enabled) }
+    }
+
     // Registry parameters minus notification opt-ins while the experiment is off.
     private val offeredParameters =
         LayerRegistry.PARAMETERS.filter { (_, parameter) ->

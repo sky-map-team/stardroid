@@ -42,6 +42,18 @@ class SkySettings(
     /** What `RenderState.magnitudeLimit` gets. Only the manual limit feeds it so far. */
     val magnitudeLimit: Flow<Double?> get() = faintestStarMagnitude
 
+    /** The user's "Dim toward the horizon" choice, whether or not a limit is set. */
+    val dimTowardHorizon: Flow<Boolean> get() = settings.dimTowardHorizon
+
+    /** Whether the horizon term applies: chosen, and there is a limit for it to lower. */
+    val horizonDimmingActive: Flow<Boolean> =
+        combine(dimTowardHorizon, magnitudeLimit) { on, limit -> on && limit != null }
+            .distinctUntilChanged()
+
+    suspend fun setDimTowardHorizon(enabled: Boolean) {
+        settings.setDimTowardHorizon(enabled)
+    }
+
     fun preview(magnitude: Double?) {
         preview.value = Preview(normalize(magnitude))
     }
