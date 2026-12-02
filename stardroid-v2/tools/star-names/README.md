@@ -29,11 +29,11 @@ The BSC5 extract keeps only the columns the script needs and was produced with:
 
 ```
 curl -sL http://tdc-www.harvard.edu/catalogs/bsc5.dat.gz | gunzip | \
-  cut -c1-14,26-31,76-90,103-107 > data/bsc5_extract.txt
+  cut -c1-14,26-31,76-90,103-107,110-114 > data/bsc5_extract.txt
 ```
 
 (Extract columns, 1-indexed: 1-4 HR, 5-7 Flamsteed, 8-10 Bayer, 11 superscript,
-12-14 constellation, 15-20 HD, 21-35 RA/Dec J2000, 36-40 Vmag.)
+12-14 constellation, 15-20 HD, 21-35 RA/Dec J2000, 36-40 Vmag, 41-45 B-V.)
 
 ## Matching
 
@@ -43,3 +43,11 @@ empirical basis of the tolerances (the catalog's rounded coordinates leave a cle
 true matches and wrong neighbours). Reading the printed match report is part of any re-run:
 ambiguous pairs get no designation, shared system designations go to the brightest component,
 and primary-name conflicts always keep the existing name.
+
+## B-V colour (`join_bv.py`)
+
+`python3 join_bv.py` adds the `bv` column to `source-data/stars.csv` using the same BSC5 match
+as `augment_names.py`, and rewrites `data/bv_coverage.txt`, which lists every star left without
+a value (no BSC5 match, a match dropped as ambiguous, or a BSC5 record with no B-V). Those stars
+keep an empty `bv`. `python3 -m unittest test_join_bv` (run in CI) fails if the column or the
+coverage file is stale, or coverage drops.
