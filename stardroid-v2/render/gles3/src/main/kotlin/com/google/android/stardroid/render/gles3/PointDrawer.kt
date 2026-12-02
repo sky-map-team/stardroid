@@ -116,6 +116,7 @@ object PointDrawer {
         density: Float,
         magnitudeLimit: Double?,
         nightMode: Boolean,
+        haloStrength: Float,
     ) {
         if (mesh.count == 0) return
         gl.useProgram(program)
@@ -127,6 +128,7 @@ object PointDrawer {
             magnitudeLimit?.toFloat() ?: NO_MAGNITUDE_LIMIT,
         )
         GLES30.glUniform1i(program.uniform("uNightMode"), if (nightMode) 1 else 0)
+        GLES30.glUniform1f(program.uniform("uHaloStrength"), haloStrength)
         gl.bindVertexArray(mesh.vao)
         GLES30.glDrawArrays(GLES30.GL_POINTS, 0, mesh.count)
     }
