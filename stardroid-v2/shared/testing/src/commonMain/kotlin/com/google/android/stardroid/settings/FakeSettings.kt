@@ -74,6 +74,14 @@ class FakeSettings : Settings {
         skyGradient.value = enabled
     }
 
+    val faintestStarState = MutableStateFlow<Double?>(null)
+
+    override val faintestStarMagnitude: Flow<Double?> = faintestStarState
+
+    override suspend fun setFaintestStarMagnitude(magnitude: Double?) {
+        faintestStarState.value = magnitude
+    }
+
     val tapToIdentifyState = MutableStateFlow(true)
 
     override val tapToIdentify: Flow<Boolean> = tapToIdentifyState
