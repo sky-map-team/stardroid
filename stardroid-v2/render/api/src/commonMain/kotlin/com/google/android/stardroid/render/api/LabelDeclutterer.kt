@@ -80,21 +80,26 @@ object LabelDeclutterer {
         dotProductThreshold: Float,
     ): Boolean = (labelPos dot lookDir).toFloat() >= dotProductThreshold
 
-    /**
-     * The cutoff for one label: [fovThreshold], tightened to the sky's [limit] when the label
-     * [obeysLimit] and a limit is set. Named DSOs and planets never obey it (sky-legibility §8.1).
-     */
-    fun labelThreshold(
-        fovThreshold: Double,
-        obeysLimit: Boolean,
-        limit: Double?,
-    ): Double = if (obeysLimit && limit != null) min(fovThreshold, limit) else fovThreshold
-
     /** Pass 2 alone: is this label bright enough to show at the current zoom? */
     fun passesMagnitude(
         magnitude: Double?,
         magnitudeLimit: Double,
     ): Boolean = magnitude == null || magnitude <= magnitudeLimit
+
+    /**
+     * Pass 2 for one label: the zoom cutoff [fovLimit], tightened to the sky's [skyLimit] when the
+     * label [obeysSkyLimit] and a limit is set (sky-legibility §8.1).
+     */
+    fun passesMagnitude(
+        magnitude: Double?,
+        fovLimit: Double,
+        obeysSkyLimit: Boolean,
+        skyLimit: Double?,
+    ): Boolean =
+        passesMagnitude(
+            magnitude,
+            if (obeysSkyLimit && skyLimit != null) min(fovLimit, skyLimit) else fovLimit,
+        )
 
     /**
      * One frame's declutter candidates, held as parallel primitive arrays and reused across

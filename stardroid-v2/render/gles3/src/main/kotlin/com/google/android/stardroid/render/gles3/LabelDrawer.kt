@@ -341,11 +341,9 @@ object LabelDrawer {
                 eligible =
                     LabelDeclutterer.passesMagnitude(
                         glyph.magnitude,
-                        LabelDeclutterer.labelThreshold(
-                            magLimit,
-                            glyph.obeysMagnitudeLimit,
-                            state.magnitudeLimit,
-                        ),
+                        magLimit,
+                        glyph.obeysMagnitudeLimit,
+                        state.magnitudeLimit,
                     ),
             )
         }

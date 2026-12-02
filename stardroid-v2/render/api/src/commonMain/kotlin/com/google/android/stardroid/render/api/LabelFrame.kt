@@ -84,11 +84,9 @@ class LabelFrame {
                 eligible =
                     LabelDeclutterer.passesMagnitude(
                         label.magnitudeForThresholding,
-                        LabelDeclutterer.labelThreshold(
-                            magLimit,
-                            label.obeysMagnitudeLimit,
-                            magnitudeLimit,
-                        ),
+                        magLimit,
+                        label.obeysMagnitudeLimit,
+                        magnitudeLimit,
                     ),
             )
         }

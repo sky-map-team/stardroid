@@ -182,6 +182,11 @@ class LabelPipelineTest {
     }
 
     @Test
+    fun aStarLabelExactlyAtTheLimitIsStillDrawn() {
+        assertThat(layout(atlas(star), magnitudeLimit = 2.0).size).isEqualTo(1)
+    }
+
+    @Test
     fun aStarLabelPastTheLimitIsDroppedEvenWhenTheFovWouldShowIt() {
         assertThat(layout(atlas(star), magnitudeLimit = 1.5).size).isEqualTo(0)
     }

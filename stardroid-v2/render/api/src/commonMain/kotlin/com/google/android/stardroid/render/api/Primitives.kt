@@ -141,8 +141,7 @@ data class EclipseShadow(
  * planets, so Neptune and Pluto stay named), while [priority] keeps the honest brightness order.
  *
  * [obeysMagnitudeLimit] marks a star's label: it is also dropped past `RenderState.magnitudeLimit`,
- * so the Faintest star slider removes the names of the stars it hides. Named DSOs and planets
- * leave it false and keep their exemptions.
+ * so the Faintest star slider removes the names of the stars it hides.
  *
  * [hasDetail] says the named thing has something to show if tapped — an info card. Tapping only
  * identifies objects that have one, so today most star labels are silently untappable (see
