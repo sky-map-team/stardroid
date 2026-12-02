@@ -103,7 +103,9 @@ class MetalRenderTest {
         renderer.setRenderState(RenderState(magnitudeLimit = 2.0))
         val limited = lit(renderOffscreen(device, renderer, 360, 640))
         assertThat(limited).isGreaterThan(0)
-        assertThat(limited).isLessThan(unlimited / 2)
+        // Only ~16% of the scene's stars survive, but the size ramp draws them largest, so they
+        // keep about two thirds of the lit area.
+        assertThat(limited).isLessThan(unlimited * 3 / 4)
     }
 
     @Test

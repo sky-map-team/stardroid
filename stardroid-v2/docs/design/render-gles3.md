@@ -155,7 +155,7 @@ only on the scene; the shader computes what depends on the camera or the frame.*
 
 | Drawer | GLES1 today | GLES3 |
 |---|---|---|
-| `PointDrawer` | Per-vertex colour; size runs; one draw call per size; `GL_POINT_SMOOTH` | One VBO of `(pos, magnitude, colorIndex)`, **one draw call**. Vertex shader computes `gl_PointSize` continuously from magnitude and density; fragment shader draws an analytic anti-aliased PSF from `gl_PointCoord`. Magnitude→colour moves from `StellarStyler`'s CPU bake into the shader, so `magnitudeLimit` and night mode stop invalidating the buffer entirely |
+| `PointDrawer` | Per-vertex colour; size runs; one draw call per size; `GL_POINT_SMOOTH` | One VBO of `(pos, magnitude, colorIndex)`, **one draw call**. Size is baked per vertex from magnitude (`StellarRamps.starSizeDp`) and the vertex shader scales it by density, with a 1 px floor; fragment shader draws an analytic anti-aliased PSF from `gl_PointCoord`. Magnitude→colour moves from `StellarStyler`'s CPU bake into the shader, so `magnitudeLimit` and night mode stop invalidating the buffer entirely |
 | `LineDrawer` | `GL_LINE_STRIP` + `glLineWidth` | **Unchanged** — `glLineWidth` is core in GL ES 3.0 and the current behaviour is what we want. See §3.1 |
 | `GreatCircleSubdivision` | CPU, at build time | **Unchanged** — stays CPU-side and unit-tested. (A tessellation shader would need GLES 3.2; not worth the floor) |
 | `ImageDrawer` | Per-frame CPU quad-corner rebuild, one `glDrawArrays` per image | Corners move into the vertex shader (`SizeFloor` becomes shader arithmetic on a `fovDeg` uniform); one instanced draw for all images sharing a texture. Note: for large angular sizes the planar quad is wrong — see §7.3 |
@@ -767,9 +767,9 @@ backend that is being retired, and the fixed pipeline has no way to do it per pi
 
 - **The star field is ready for a real PSF** (§8.3). `point.frag` already computes coverage
   analytically, so scintillation keyed to altitude, or an Airy/Gaussian profile instead of a
-  disc, is a few lines in a shader that already exists — not a new pipeline. The parity ramp in
-  `StellarRamps.sizeDp` is still the two-step one GLES1 needs; `gl_PointSize` is per-vertex now,
-  so a continuous magnitude→size curve costs nothing but a decision about how it should look.
+  disc, is a few lines in a shader that already exists — not a new pipeline. GLES3 and Metal now
+  draw the continuous magnitude→size ramp (`StellarRamps.starSizeDp`, sky-legibility.md §2.1);
+  `StellarRamps.sizeDp` stays the two-step one GLES1 needs for its per-size draw calls.
 - **The point-smoothing hazard is real and was observable on the emulator.** D31 worried that
   `GL_SMOOTH_POINT_SIZE_RANGE` may be `[1, 1]`; the side-by-side screenshots of the test scene
   show GLES1 drawing hard-edged **squares** on an API 36 emulator, matching the 2026-09-18 field

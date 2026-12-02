@@ -12,18 +12,14 @@ package com.google.android.stardroid.render.api
 /**
  * How a star's magnitude and colour index become a drawn size, brightness and tint (D12).
  *
- * These four functions are the whole of the stellar appearance model, and they live here —
- * pure, backend-agnostic, unit-tested — because *both* backends need them and they mean
- * different things in each. `:render:gles1` evaluates them on the CPU and bakes the answer into
- * a vertex colour, which is why changing `RenderState.magnitudeLimit` invalidates its entire
- * point buffer. `:render:gles3` transcribes them into `point.vert`/`point.frag` and evaluates
- * them per vertex from a `(magnitude, colorIndex)` attribute pair, so the same two fields become
- * uniforms and invalidate nothing.
+ * Pure and backend-agnostic because every backend needs these, and this object is the **golden
+ * reference** for them. `:render:gles3` and `:render:metal` bake [starSizeDp], [starBrightness]
+ * and [colorForIndex] into each vertex and evaluate [magnitudeAlpha] in the shader from a
+ * uniform; the shaders' copies of [magnitudeAlpha] and the constants are checked against this
+ * file by the conformance and constant-parity tests.
  *
- * That transcription is the risk: GLSL copies of these functions can silently drift from the
- * Kotlin. This object is therefore the **golden reference** — the GLES3 conformance test renders
- * each function through its shader as a 1-D lookup and asserts it matches what is here. Change
- * a constant below and the shader must change with it, or CI says so.
+ * [sizeDp] and [magnitudeShade] are the older two-size ramp that `:render:gles1` still uses: its
+ * point drawer issues one draw call per distinct size, so a continuous ramp does not suit it.
  */
 object StellarRamps {
     /** Screen size of an ordinary star, in dp. Near-constant so zoom never makes blobs. */
@@ -44,7 +40,59 @@ object StellarRamps {
     /** v1 `StarAttributeCalculator.MAX_MAGNITUDE`: the shade ramp's faint end. */
     const val MAX_SHADED_MAGNITUDE = 5.6
 
-    /** The drawn diameter in dp for a star of [magnitude]. */
+    /** [starSizeDp] at magnitude 0. */
+    private const val RAMP_SIZE_AT_ZERO_DP = 6.4
+
+    /** How much [starSizeDp] shrinks per magnitude. */
+    private const val RAMP_SIZE_DP_PER_MAGNITUDE = 0.78
+
+    /**
+     * No point is drawn smaller than this, in physical pixels, however faint. Not yet effective:
+     * the point fragment shaders' feathered disc gives an off-centre 1 px sprite no coverage, so
+     * floored stars vanish. No catalogue star reaches the floor at phone densities until the
+     * [starSizeDp] aid or a deeper catalogue arrives.
+     */
+    const val MIN_POINT_SIZE_PX = 1f
+
+    // The table in sky-legibility.md §2.1. Linear between knots, flat beyond both ends.
+    private val BRIGHTNESS_KNOT_MAGNITUDES = doubleArrayOf(0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0)
+    private val BRIGHTNESS_KNOTS = doubleArrayOf(1.0, 0.95, 0.88, 0.78, 0.66, 0.54, 0.45)
+
+    /**
+     * The drawn diameter in dp of a star of [magnitude] (sky-legibility.md §2.1). Absolute, not
+     * relative to any limit, so a given star keeps its size whatever the sky. [aid] is the
+     * optical aid's gain in magnitudes (0 for eyes): the star is drawn as if [aid] magnitudes
+     * brighter. Never negative; the shaders apply the pixel floor, as [pointSizePx] does.
+     */
+    fun starSizeDp(
+        magnitude: Double,
+        aid: Double = 0.0,
+    ): Float {
+        val m = magnitude - aid
+        return (RAMP_SIZE_AT_ZERO_DP - RAMP_SIZE_DP_PER_MAGNITUDE * m).coerceAtLeast(0.0).toFloat()
+    }
+
+    /** The 0..1 brightness a star of [magnitude] is drawn at; [aid] as in [starSizeDp]. */
+    fun starBrightness(
+        magnitude: Double,
+        aid: Double = 0.0,
+    ): Float {
+        val m = magnitude - aid
+        val knots = BRIGHTNESS_KNOT_MAGNITUDES
+        if (m <= knots.first()) return BRIGHTNESS_KNOTS.first().toFloat()
+        if (m >= knots.last()) return BRIGHTNESS_KNOTS.last().toFloat()
+        val i = knots.indexOfLast { it <= m }
+        val t = (m - knots[i]) / (knots[i + 1] - knots[i])
+        return (BRIGHTNESS_KNOTS[i] + (BRIGHTNESS_KNOTS[i + 1] - BRIGHTNESS_KNOTS[i]) * t).toFloat()
+    }
+
+    /** A point's drawn size in physical pixels; the shaders' `gl_PointSize`/`point_size`. */
+    fun pointSizePx(
+        sizeDp: Float,
+        density: Float,
+    ): Float = maxOf(sizeDp * density, MIN_POINT_SIZE_PX)
+
+    /** GLES1's two-size ramp: the drawn diameter in dp for a star of [magnitude]. */
     fun sizeDp(magnitude: Double): Float =
         if (magnitude <= BRIGHT_MAGNITUDE_THRESHOLD) BRIGHT_SIZE_DP else BASE_SIZE_DP
 

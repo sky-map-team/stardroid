@@ -63,6 +63,13 @@ class MetalShaderConstantParityTest {
     }
 
     @Test
+    fun thePointSizeFloorMatchesItsKotlinOriginal() {
+        assertThat(metalConstant("MIN_POINT_SIZE_PX"))
+            .isWithin(1e-12)
+            .of(StellarRamps.MIN_POINT_SIZE_PX.toDouble())
+    }
+
+    @Test
     fun theMoonShadingConstantsMatchTheirKotlinOriginals() {
         val expected =
             mapOf(

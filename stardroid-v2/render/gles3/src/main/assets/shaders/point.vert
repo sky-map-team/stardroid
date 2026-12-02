@@ -15,11 +15,14 @@ uniform float uDensity;
 uniform float uMagnitudeLimit;
 uniform bool uNightMode;
 
+// StellarRamps.MIN_POINT_SIZE_PX: the faintest stars stay one pixel rather than vanishing.
+const float MIN_POINT_SIZE_PX = 1.0;
+
 out vec4 vColor;
 
 void main() {
     gl_Position = uViewProj * vec4(aPos, 1.0);
-    gl_PointSize = aSizeDp * uDensity;
+    gl_PointSize = max(aSizeDp * uDensity, MIN_POINT_SIZE_PX);
     float alpha = aColor.a * magnitudeAlpha(aMagnitude, uMagnitudeLimit);
     vColor = applyNightMode(vec4(aColor.rgb, alpha), uNightMode);
 }

@@ -14,7 +14,7 @@ package com.google.android.stardroid.render.api
  * `(x, y, z, r, g, b, a, sizeDp, magnitude)` per vertex — the portable `build` half of a
  * programmable backend's point drawer (render-gles3.md §6.5, D128).
  *
- * Colour tint, magnitude shade and size depend only on the scene, so they are baked. Alpha's
+ * Colour tint, brightness and size depend only on the scene, so they are baked. Alpha's
  * dependence on [RenderState.magnitudeLimit], and the night-mode transform, are *not*: the shader
  * applies them from uniforms, so neither invalidates this data. Icon points are excluded — they
  * are textured quads, not dots.
@@ -46,13 +46,13 @@ class PointVertices private constructor(
                 data[i++] = point.pos.z.toFloat()
                 when (val appearance = point.appearance) {
                     is PointAppearance.Stellar -> {
-                        val shade = StellarRamps.magnitudeShade(appearance.magnitude)
+                        val shade = StellarRamps.starBrightness(appearance.magnitude)
                         val tint = StellarRamps.colorForIndex(appearance.colorIndex)
                         data[i++] = tint.r * shade
                         data[i++] = tint.g * shade
                         data[i++] = tint.b * shade
                         data[i++] = 1f
-                        data[i++] = StellarRamps.sizeDp(appearance.magnitude)
+                        data[i++] = StellarRamps.starSizeDp(appearance.magnitude)
                         data[i++] = appearance.magnitude.toFloat()
                     }
                     is PointAppearance.Fixed -> {
