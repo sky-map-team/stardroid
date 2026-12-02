@@ -15,6 +15,8 @@ Writes (to stardroid-v2/source-data/):
 
 This script is retained for provenance; the source-data/ output is the
 checked-in source of truth for :data:generateCatalogDb (catalog-and-schema.md).
+Re-running it rewrites constellations/iau.json without star ids, so run
+tools/snap_constellation_vertices.py afterwards (CI checks it).
 Run from the repository root:  python3 stardroid-v2/tools/harvest-v1/harvest.py
 """
 

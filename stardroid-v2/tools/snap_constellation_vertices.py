@@ -18,6 +18,7 @@ from __future__ import annotations
 import csv
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
@@ -26,6 +27,10 @@ DIR = ROOT / "source-data" / "constellations"
 IAU = DIR / "iau.json"
 OVERRIDES = DIR / "iau-snap-overrides.json"
 STARS = ROOT / "source-data" / "stars.csv"
+LOADER = (
+    ROOT / "data/generator/src/main/kotlin/com/google/android/stardroid/data/generator"
+    / "SourceDataLoader.kt"
+)
 MAX_SEP_DEG = 0.2
 
 
@@ -35,9 +40,33 @@ def sep_deg(ra1, dec1, ra2, dec2):
     return math.degrees(math.acos(max(-1.0, min(1.0, c))))
 
 
+def bundled_max_magnitude():
+    """The pack keeps stars brighter than this; read from the loader so the two cannot drift."""
+    m = re.search(r"BUNDLED_STAR_MAX_MAGNITUDE\s*=\s*([\d.]+)", LOADER.read_text())
+    if not m:
+        raise SystemExit(f"BUNDLED_STAR_MAX_MAGNITUDE not found in {LOADER}")
+    return float(m.group(1))
+
+
 def load_stars():
+    cutoff = bundled_max_magnitude()
     with STARS.open(newline="") as f:
-        return [(r["id"], float(r["ra_deg"]), float(r["dec_deg"])) for r in csv.DictReader(f)]
+        return [
+            (r["id"], float(r["ra_deg"]), float(r["dec_deg"]))
+            for r in csv.DictReader(f)
+            if float(r["magnitude"]) < cutoff
+        ]
+
+
+def load_overrides(path):
+    """Overrides keyed by (id, stroke, vertex); a duplicate key is an error."""
+    overrides = {}
+    for o in json.loads(path.read_text())["vertices"]:
+        key = (o["id"], o["stroke"], o["vertex"])
+        if key in overrides:
+            raise ValueError(f"duplicate override for {key}")
+        overrides[key] = o
+    return overrides
 
 
 def nearest(stars, ra, dec):
@@ -49,9 +78,11 @@ def main(argv):
     stars = load_stars()
     star_ids = {s[0] for s in stars}
     data = json.loads(IAU.read_text())
-    overrides = {
-        (o["id"], o["stroke"], o["vertex"]): o for o in json.loads(OVERRIDES.read_text())["vertices"]
-    }
+    try:
+        overrides = load_overrides(OVERRIDES)
+    except ValueError as e:
+        print(f"ERROR: {OVERRIDES.name}: {e}", file=sys.stderr)
+        return 1
     used = set()
     errors = []
     snapped = 0
@@ -79,7 +110,7 @@ def main(argv):
                     else:
                         errors.append(
                             f"{where}: no star within {MAX_SEP_DEG} deg "
-                            f"(nearest {sid_or(stars, ra, dec)}); fix it or add an override"
+                            f"(nearest pack star {sid_or(stars, ra, dec)}); fix it or add an override"
                         )
                 elif override:
                     used.add(key)

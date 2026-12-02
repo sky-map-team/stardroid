@@ -37,6 +37,12 @@
    "reason": "Mid-line vertex with no catalogue star near it (nearest 0.7 to 3.8 deg); left as is."
   },
   {
+   "id": "constellation/corona_australis",
+   "stroke": 0,
+   "vertex": 0,
+   "reason": "Only star here is j183336-384348 (V 5.67), past the pack's magnitude cutoff, so it is not in the shipped catalogue."
+  },
+  {
    "id": "constellation/cygnus",
    "stroke": 0,
    "vertex": 1,
