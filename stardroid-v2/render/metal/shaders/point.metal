@@ -32,7 +32,7 @@ vertex PointOut point_vertex(
     float alpha = color.a * magnitudeAlpha(p.magnitude, u.params.x);
     out.color = applyNightMode(float4(color.rgb, alpha), u.viewport.w);
 
-    // The chart halo widens the sprite around the disc; the fragment shader draws the ring.
+    // ChartHalo: grow the sprite so the fragment shader has room for the ring.
     float haloPx = chartHaloWidthDp(p.magnitude) * u.viewport.z;
     out.discRadius = out.pointSize / (out.pointSize + 2.0 * haloPx);
     out.haloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha : 0.0;
@@ -41,7 +41,6 @@ vertex PointOut point_vertex(
 }
 
 // An analytic anti-aliased disc: the same shape on every device because we draw it ourselves.
-// A star's disc sits inside a chart halo (ChartHalo), drawn after the constellation lines.
 fragment float4 point_fragment(PointOut in [[stage_in]], float2 pointCoord [[point_coord]]) {
     // 0 at the centre of the point sprite, 1 at the inscribed circle's edge.
     float d = length(pointCoord - float2(0.5)) * 2.0;

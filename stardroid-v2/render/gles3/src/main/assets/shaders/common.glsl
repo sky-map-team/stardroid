@@ -23,7 +23,7 @@ float magnitudeAlpha(float magnitude, float magnitudeLimit) {
     return faintAlphaFloor + (1.0 - faintAlphaFloor) * t;
 }
 
-// ChartHalo, transcribed (sky-legibility.md §2.2). The Kotlin is the golden reference.
+// ChartHalo, transcribed.
 const float CHART_HALO_WIDTH_DP = 1.25;
 const float CHART_HALO_ALPHA = 0.7;
 const float CHART_HALO_MIN_MAGNITUDE = -1e6;
@@ -32,8 +32,7 @@ float chartHaloWidthDp(float magnitude) {
     return magnitude > CHART_HALO_MIN_MAGNITUDE ? CHART_HALO_WIDTH_DP : 0.0;
 }
 
-// ChartHalo.fragment: the disc over a translucent black ring, straight alpha. d is 1 at the
-// sprite's inscribed circle; discRadius and aa are in the same units.
+// ChartHalo.fragment.
 vec4 chartHalo(vec4 star, float haloAlpha, float d, float discRadius, float aa) {
     float disc = 1.0 - smoothstep(discRadius - aa, discRadius, d);
     float ring = (1.0 - smoothstep(1.0 - aa, 1.0, d)) * haloAlpha;

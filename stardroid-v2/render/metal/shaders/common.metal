@@ -44,7 +44,7 @@ inline float magnitudeAlpha(float magnitude, float magnitudeLimit) {
     return faintAlphaFloor + (1.0 - faintAlphaFloor) * t;
 }
 
-// ChartHalo, transcribed (sky-legibility.md §2.2).
+// ChartHalo, transcribed.
 constant float CHART_HALO_WIDTH_DP = 1.25;
 constant float CHART_HALO_ALPHA = 0.7;
 constant float CHART_HALO_MIN_MAGNITUDE = -1e6;
@@ -53,7 +53,7 @@ inline float chartHaloWidthDp(float magnitude) {
     return magnitude > CHART_HALO_MIN_MAGNITUDE ? CHART_HALO_WIDTH_DP : 0.0;
 }
 
-// ChartHalo.fragment: the disc over a translucent black ring, straight alpha.
+// ChartHalo.fragment.
 inline float4 chartHalo(float4 star, float haloAlpha, float d, float discRadius, float aa) {
     float disc = 1.0 - smoothstep(discRadius - aa, discRadius, d);
     float ring = (1.0 - smoothstep(1.0 - aa, 1.0, d)) * haloAlpha;

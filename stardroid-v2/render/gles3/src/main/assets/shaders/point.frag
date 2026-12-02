@@ -4,9 +4,6 @@
 // in which case every star on that device collapses to a single aliased pixel and nothing tells
 // us (D31). Computing coverage here removes the hazard entirely — the disc is the same shape on
 // every device because we draw it ourselves.
-//
-// A star's disc sits inside a chart halo (ChartHalo): a translucent black ring, drawn after the
-// constellation lines so they stop short of the star.
 precision mediump float;
 
 in vec4 vColor;

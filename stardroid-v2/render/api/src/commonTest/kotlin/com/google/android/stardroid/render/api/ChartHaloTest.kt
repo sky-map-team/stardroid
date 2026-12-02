@@ -14,70 +14,91 @@ import kotlin.test.Test
 
 class ChartHaloTest {
     private val star = Rgba(0.9f, 0.8f, 0.7f)
-
-    // A 3 dp star with its halo: the disc ends at 3 / 5.5 of the sprite radius.
-    private val discRadius = 3f / ChartHalo.spriteSizeDp(3f, magnitude = 4f)
     private val aa = 0.02f
 
-    private fun at(
-        d: Float,
-        color: Rgba = star,
-        haloAlpha: Float = ChartHalo.ALPHA,
-    ) = ChartHalo.fragment(color, haloAlpha, d, discRadius, aa)
+    /** The disc's share of the sprite radius for a star of [magnitude]. */
+    private fun discRadius(magnitude: Double): Float {
+        val disc = StellarRamps.starSizeDp(magnitude)
+        return disc / ChartHalo.spriteSizeDp(disc, magnitude.toFloat())
+    }
 
     @Test
-    fun theHaloIsWithinTheDesignedWidthAndOpacity() {
+    fun theHaloIsTheDesignedWidthAndOpacity() {
         // sky-legibility.md §2.2: a 1–1.5 dp ring at about 70% alpha.
-        assertThat(ChartHalo.WIDTH_DP).isAtLeast(1f)
-        assertThat(ChartHalo.WIDTH_DP).isAtMost(1.5f)
-        assertThat(ChartHalo.ALPHA).isWithin(0.05f).of(0.7f)
+        assertThat(ChartHalo.WIDTH_DP).isEqualTo(1.25f)
+        assertThat(ChartHalo.ALPHA).isEqualTo(0.7f)
+    }
+
+    @Test
+    fun everyStarSizeGrowsByTheSameRing() {
+        for (magnitude in listOf(-1.5, 0.0, 2.0, 4.0, 6.0)) {
+            val disc = StellarRamps.starSizeDp(magnitude)
+            assertThat(ChartHalo.spriteSizeDp(disc, magnitude.toFloat()))
+                .isWithin(1e-6f)
+                .of(disc + 2.5f)
+        }
+        // A 2 dp ring around a 6.4 dp disc is 6.4 / 8.9 of the sprite radius.
+        assertThat(discRadius(0.0)).isWithin(1e-6f).of(6.4f / 8.9f)
     }
 
     @Test
     fun starsAreHaloedAndFixedPointsAreNot() {
-        assertThat(ChartHalo.spriteSizeDp(3f, magnitude = 5f)).isWithin(1e-6f).of(5.5f)
         // The Sun is the brightest magnitude anything carries.
-        assertThat(ChartHalo.widthDp(-26.7f)).isEqualTo(ChartHalo.WIDTH_DP)
+        assertThat(ChartHalo.widthDp(-26.7f)).isEqualTo(1.25f)
+        assertThat(ChartHalo.widthDp(6.5f)).isEqualTo(1.25f)
         assertThat(ChartHalo.widthDp(PointVertices.NO_MAGNITUDE)).isEqualTo(0f)
         assertThat(ChartHalo.spriteSizeDp(4f, PointVertices.NO_MAGNITUDE)).isEqualTo(4f)
     }
 
     @Test
     fun theDiscIsTheStarAndTheRingIsTranslucentBlack() {
-        assertThat(at(0f)).isEqualTo(star)
-        val ring = at((discRadius + 1f) / 2f)
-        assertThat(ring.r).isEqualTo(0f)
-        assertThat(ring.g).isEqualTo(0f)
-        assertThat(ring.b).isEqualTo(0f)
-        assertThat(ring.a).isWithin(1e-6f).of(ChartHalo.ALPHA)
-        assertThat(at(1.01f).a).isEqualTo(0f)
+        for (magnitude in listOf(0.0, 3.0, 6.0)) {
+            val r = discRadius(magnitude)
+            assertThat(ChartHalo.fragment(star, ChartHalo.ALPHA, 0f, r, aa)).isEqualTo(star)
+            val ring = ChartHalo.fragment(star, ChartHalo.ALPHA, (r + 1f) / 2f, r, aa)
+            assertThat(ring).isEqualTo(Rgba(0f, 0f, 0f, 0.7f))
+            assertThat(ChartHalo.fragment(star, ChartHalo.ALPHA, 1.01f, r, aa))
+                .isEqualTo(Rgba.TRANSPARENT)
+        }
+    }
+
+    @Test
+    fun theDiscEdgeIsTheStarOverTheRing() {
+        // Half-way through the disc's feather: half the star over the full ring.
+        val r = discRadius(3.0)
+        val edge = ChartHalo.fragment(star, ChartHalo.ALPHA, r - aa / 2, r, aa)
+        val alpha = 0.5f + 0.7f * 0.5f
+        assertThat(edge.a).isWithin(1e-5f).of(alpha)
+        assertThat(edge.r).isWithin(1e-5f).of(star.r * 0.5f / alpha)
+        assertThat(edge.g).isWithin(1e-5f).of(star.g * 0.5f / alpha)
     }
 
     @Test
     fun theRingFadesWithTheStar() {
-        // A star fading past the magnitude limit must not leave its halo behind.
+        val r = discRadius(3.0)
         val fading = star.copy(a = 0.4f)
-        val ring = at((discRadius + 1f) / 2f, fading, ChartHalo.ALPHA * fading.a)
-        assertThat(ring.a).isWithin(1e-6f).of(ChartHalo.ALPHA * 0.4f)
-        assertThat(at(0.5f, star.copy(a = 0f), 0f).a).isEqualTo(0f)
+        val ring = ChartHalo.fragment(fading, ChartHalo.ALPHA * fading.a, (r + 1f) / 2f, r, aa)
+        assertThat(ring.a).isWithin(1e-6f).of(0.28f)
+        assertThat(ChartHalo.fragment(star.copy(a = 0f), 0f, (r + 1f) / 2f, r, aa))
+            .isEqualTo(Rgba.TRANSPARENT)
     }
 
     @Test
     fun withoutAHaloTheDiscFillsTheSprite() {
-        // A fixed point: the whole sprite is disc, and nothing outside it is darkened.
         val fixed = Rgba(0.2f, 0.4f, 1f, 0.5f)
-        val inside = ChartHalo.fragment(fixed, 0f, 0.5f, discRadius = 1f, aa = aa)
-        assertThat(inside).isEqualTo(fixed)
-        assertThat(ChartHalo.fragment(fixed, 0f, 1.01f, discRadius = 1f, aa = aa).a).isEqualTo(0f)
+        assertThat(ChartHalo.fragment(fixed, 0f, 0.9f, discRadius = 1f, aa = aa)).isEqualTo(fixed)
+        assertThat(ChartHalo.fragment(fixed, 0f, 1.01f, discRadius = 1f, aa = aa))
+            .isEqualTo(Rgba.TRANSPARENT)
     }
 
     @Test
     fun theDiscEdgeBlendsIntoTheRingWithoutAGap() {
-        // At every distance up to the ring's outer edge something covers the pixel at least as
-        // much as the ring alone, so no line can show through between the disc and the halo.
+        // Up to the ring's outer feather nothing lets a line show through more than the ring does.
+        val r = discRadius(5.0)
         var d = 0f
         while (d < 1f - aa) {
-            assertThat(at(d).a).isAtLeast(ChartHalo.ALPHA - 1e-6f)
+            assertThat(ChartHalo.fragment(star, ChartHalo.ALPHA, d, r, aa).a)
+                .isAtLeast(ChartHalo.ALPHA - 1e-6f)
             d += 0.005f
         }
     }

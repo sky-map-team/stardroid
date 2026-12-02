@@ -114,49 +114,90 @@ class MetalRenderTest {
 
     @Test
     fun aLinePassingUnderAStarStopsShortOfIt() {
-        // sky-legibility.md §2.2: the star's halo is drawn after the line, so the line has a dark
-        // gap around the disc. A green equator in a shallow layer, a star on it at frame centre.
-        val frame = renderLineUnderStar(RenderState())
-        frame.savePng("halo-line-gap")
-        val row = (150 until 250).maxBy { frame.green(HALO_FAR_COLUMN, it) }
-        val far = frame.green(HALO_FAR_COLUMN, row)
-        assertThat(far).isGreaterThan(200)
-        for (column in listOf(200 + haloOffsetPx(), 199 - haloOffsetPx())) {
-            assertThat(frame.green(column, row).toDouble())
-                .isWithin(0.1 * far)
-                .of(far * (1.0 - ChartHalo.ALPHA))
+        // sky-legibility.md §2.2: a green line in a shallow layer, a star on it at frame centre.
+        for (magnitude in listOf(1.0, 3.0, 5.0)) {
+            val frame = renderLineUnderStar(RenderState(), stellar(magnitude))
+            frame.savePng("halo-line-gap-mag$magnitude")
+            val row = lineRow(frame)
+            val far = frame.green(HALO_FAR_COLUMN, row)
+            assertThat(far).isGreaterThan(200)
+            val offset = haloOffsetPx(StellarRamps.starSizeDp(magnitude))
+            for (column in listOf(200 + offset, 199 - offset)) {
+                assertThat(frame.green(column, row).toDouble())
+                    .isWithin(0.1 * far)
+                    .of(far * (1.0 - ChartHalo.ALPHA))
+            }
+            assertThat(frame.red(200, row)).isGreaterThan(100)
         }
-        // The disc itself still draws on top.
-        assertThat(frame.red(200, row)).isGreaterThan(150)
+    }
+
+    @Test
+    fun theRingFadesWithAStarPastTheMagnitudeLimit() {
+        val magnitude = 3.0
+        val offset = haloOffsetPx(StellarRamps.starSizeDp(magnitude))
+        // Half-way through the fade, and past it.
+        for (limit in listOf(2.75, 2.0)) {
+            val frame = renderLineUnderStar(RenderState(magnitudeLimit = limit), stellar(magnitude))
+            val row = lineRow(frame)
+            val far = frame.green(HALO_FAR_COLUMN, row)
+            val ringAlpha = ChartHalo.ALPHA * StellarRamps.magnitudeAlpha(magnitude, limit)
+            assertThat(frame.green(200 + offset, row).toDouble())
+                .isWithin(0.1 * far)
+                .of(far * (1.0 - ringAlpha))
+        }
+    }
+
+    @Test
+    fun aSatelliteDotHasNoRing() {
+        // Fixed points (satellite trails and markers) carry no magnitude and are not haloed.
+        val sizeDp = 4.0
+        val dot = PointAppearance.Fixed(Rgba.WHITE, sizeDp)
+        val frame = renderLineUnderStar(RenderState(), dot)
+        frame.savePng("halo-satellite-dot")
+        val row = lineRow(frame)
+        val far = frame.green(HALO_FAR_COLUMN, row)
+        val column = 200 + haloOffsetPx(sizeDp.toFloat())
+        assertThat(frame.green(column, row).toDouble()).isWithin(0.05 * far).of(far.toDouble())
     }
 
     @Test
     fun theHaloGapSurvivesNightMode() {
-        val frame = renderLineUnderStar(RenderState(nightMode = true))
+        val frame = renderLineUnderStar(RenderState(nightMode = true), stellar(3.0))
         frame.savePng("halo-line-gap-night")
         val row = (150 until 250).maxBy { frame.red(HALO_FAR_COLUMN, it) }
         val far = frame.red(HALO_FAR_COLUMN, row)
         assertThat(far).isGreaterThan(100)
-        assertThat(frame.red(200 + haloOffsetPx(), row)).isLessThan((far * 0.45).toInt())
+        val column = 200 + haloOffsetPx(StellarRamps.starSizeDp(3.0))
+        assertThat(frame.red(column, row).toDouble())
+            .isWithin(0.1 * far)
+            .of(far * (1.0 - ChartHalo.ALPHA))
         assertThat(frame.count { _, g, b -> g > 0 || b > 0 }).isEqualTo(0)
     }
 
     @Test
     fun overTheCameraTheHaloIsADarkRing() {
-        // A transparent background: off the line the ring is black with enough alpha to darken
-        // the camera picture behind it, and on the line it still cuts the gap.
-        val frame = renderLineUnderStar(RenderState(transparentBackground = true))
+        // Off the line the ring is black; its alpha is blended with SRC_ALPHA too, so ALPHA².
+        val frame = renderLineUnderStar(RenderState(transparentBackground = true), stellar(3.0))
         frame.savePng("halo-line-gap-camera")
-        val row = (150 until 250).maxBy { frame.green(HALO_FAR_COLUMN, it) }
+        val offset = haloOffsetPx(StellarRamps.starSizeDp(3.0))
+        val row = lineRow(frame)
         val far = frame.green(HALO_FAR_COLUMN, row)
-        assertThat(frame.green(200 + haloOffsetPx(), row)).isLessThan((far * 0.45).toInt())
-        val above = 199 - haloOffsetPx()
-        assertThat(frame.alpha(200, above)).isGreaterThan(100)
+        assertThat(frame.green(200 + offset, row)).isLessThan((far * 0.45).toInt())
+        val above = 199 - offset
+        val expectedAlpha = 255.0 * ChartHalo.ALPHA * ChartHalo.ALPHA
+        assertThat(frame.alpha(200, above).toDouble()).isWithin(4.0).of(expectedAlpha)
         assertThat(frame.red(200, above) + frame.green(200, above)).isAtMost(3)
         assertThat(frame.alpha(200, above - 20)).isEqualTo(0)
     }
 
-    private fun renderLineUnderStar(state: RenderState): Frame {
+    private fun stellar(magnitude: Double) = PointAppearance.Stellar(magnitude)
+
+    private fun lineRow(frame: Frame) = (150 until 250).maxBy { frame.green(HALO_FAR_COLUMN, it) }
+
+    private fun renderLineUnderStar(
+        state: RenderState,
+        appearance: PointAppearance,
+    ): Frame {
         val renderer = MetalSkyRenderer(device, density = HALO_DENSITY)
         renderer.setCamera(testCamera)
         renderer.setRenderState(state)
@@ -165,14 +206,14 @@ class MetalRenderTest {
             LayerId("lines"),
             LayerScene(10, lines = listOf(equator(widthDp = 2.0).copy(color = green))),
         )
-        val star = PointPrimitive(TestScene.CAMERA_LOS, PointAppearance.Stellar(HALO_MAGNITUDE))
-        renderer.submit(LayerId("stars"), LayerScene(30, points = listOf(star)))
+        val point = PointPrimitive(TestScene.CAMERA_LOS, appearance)
+        renderer.submit(LayerId("stars"), LayerScene(30, points = listOf(point)))
         return renderOffscreen(device, renderer, 400, 400)
     }
 
-    /** Pixels from the star's centre to a pixel in the middle of its halo ring. */
-    private fun haloOffsetPx(): Int {
-        val discRadiusPx = StellarRamps.sizeDp(HALO_MAGNITUDE) * HALO_DENSITY / 2
+    /** Pixels from the point's centre to the middle of where its ring is (or would be). */
+    private fun haloOffsetPx(discSizeDp: Float): Int {
+        val discRadiusPx = discSizeDp * HALO_DENSITY / 2
         return (discRadiusPx + ChartHalo.WIDTH_DP * HALO_DENSITY / 2).toInt()
     }
 
@@ -272,7 +313,6 @@ class MetalRenderTest {
 
     private companion object {
         const val HALO_DENSITY = 3f
-        const val HALO_MAGNITUDE = 3.0
 
         /** On the equator, well clear of the star at the frame centre. */
         const val HALO_FAR_COLUMN = 120

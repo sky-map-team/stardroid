@@ -94,42 +94,84 @@ class ChartHaloRenderTest {
 
     @Test
     fun aLinePassingUnderAStarStopsShortOfIt() {
-        val frame = renderLineUnderStar(RenderState())
-        val row = (150 until 250).maxBy { frame.green(FAR_COLUMN, it) }
-        val far = frame.green(FAR_COLUMN, row)
-        assertThat(far).isGreaterThan(200)
-        for (column in listOf(200 + haloOffsetPx(), 199 - haloOffsetPx())) {
-            assertThat(frame.green(column, row).toDouble())
-                .isWithin(0.1 * far)
-                .of(far * (1.0 - ChartHalo.ALPHA))
+        for (magnitude in listOf(1.0, 3.0, 5.0)) {
+            val frame = renderLineUnderStar(RenderState(), stellar(magnitude))
+            val row = lineRow(frame)
+            val far = frame.green(FAR_COLUMN, row)
+            assertThat(far).isGreaterThan(200)
+            val offset = haloOffsetPx(StellarRamps.starSizeDp(magnitude))
+            for (column in listOf(200 + offset, 199 - offset)) {
+                assertThat(frame.green(column, row).toDouble())
+                    .isWithin(0.1 * far)
+                    .of(far * (1.0 - ChartHalo.ALPHA))
+            }
+            assertThat(frame.red(200, row)).isGreaterThan(100)
         }
-        assertThat(frame.red(200, row)).isGreaterThan(150)
+    }
+
+    @Test
+    fun theRingFadesWithAStarPastTheMagnitudeLimit() {
+        val magnitude = 3.0
+        val offset = haloOffsetPx(StellarRamps.starSizeDp(magnitude))
+        // Half-way through the fade, and past it.
+        for (limit in listOf(2.75, 2.0)) {
+            val frame = renderLineUnderStar(RenderState(magnitudeLimit = limit), stellar(magnitude))
+            val row = lineRow(frame)
+            val far = frame.green(FAR_COLUMN, row)
+            val ringAlpha = ChartHalo.ALPHA * StellarRamps.magnitudeAlpha(magnitude, limit)
+            assertThat(frame.green(200 + offset, row).toDouble())
+                .isWithin(0.1 * far)
+                .of(far * (1.0 - ringAlpha))
+        }
+    }
+
+    @Test
+    fun aSatelliteDotHasNoRing() {
+        val sizeDp = 4.0
+        val frame = renderLineUnderStar(RenderState(), PointAppearance.Fixed(Rgba.WHITE, sizeDp))
+        val row = lineRow(frame)
+        val far = frame.green(FAR_COLUMN, row)
+        val column = 200 + haloOffsetPx(sizeDp.toFloat())
+        assertThat(frame.green(column, row).toDouble()).isWithin(0.05 * far).of(far.toDouble())
     }
 
     @Test
     fun theHaloGapSurvivesNightMode() {
-        val frame = renderLineUnderStar(RenderState(nightMode = true))
+        val frame = renderLineUnderStar(RenderState(nightMode = true), stellar(3.0))
         val row = (150 until 250).maxBy { frame.red(FAR_COLUMN, it) }
         val far = frame.red(FAR_COLUMN, row)
         assertThat(far).isGreaterThan(100)
-        assertThat(frame.red(200 + haloOffsetPx(), row)).isLessThan((far * 0.45).toInt())
+        val column = 200 + haloOffsetPx(StellarRamps.starSizeDp(3.0))
+        assertThat(frame.red(column, row).toDouble())
+            .isWithin(0.1 * far)
+            .of(far * (1.0 - ChartHalo.ALPHA))
         assertThat(frame.count { _, g, b -> g > 0 || b > 0 }).isEqualTo(0)
     }
 
     @Test
     fun overTheCameraTheHaloIsADarkRing() {
-        val frame = renderLineUnderStar(RenderState(transparentBackground = true))
-        val row = (150 until 250).maxBy { frame.green(FAR_COLUMN, it) }
+        // Off the line the ring is black; its alpha is blended with SRC_ALPHA too, so ALPHA².
+        val frame = renderLineUnderStar(RenderState(transparentBackground = true), stellar(3.0))
+        val offset = haloOffsetPx(StellarRamps.starSizeDp(3.0))
+        val row = lineRow(frame)
         val far = frame.green(FAR_COLUMN, row)
-        assertThat(frame.green(200 + haloOffsetPx(), row)).isLessThan((far * 0.45).toInt())
-        // Off the line (GL rows count up from the bottom; the star is symmetric either way).
-        val offLine = 200 + haloOffsetPx()
-        assertThat(frame.alpha(200, offLine)).isGreaterThan(100)
+        assertThat(frame.green(200 + offset, row)).isLessThan((far * 0.45).toInt())
+        // GL rows count up from the bottom; the star is symmetric either way.
+        val offLine = 200 + offset
+        val expectedAlpha = 255.0 * ChartHalo.ALPHA * ChartHalo.ALPHA
+        assertThat(frame.alpha(200, offLine).toDouble()).isWithin(4.0).of(expectedAlpha)
         assertThat(frame.red(200, offLine) + frame.green(200, offLine)).isAtMost(3)
         assertThat(frame.alpha(200, offLine + 20)).isEqualTo(0)
     }
 
-    private fun renderLineUnderStar(state: RenderState): Frame {
+    private fun stellar(magnitude: Double) = PointAppearance.Stellar(magnitude)
+
+    private fun lineRow(frame: Frame) = (150 until 250).maxBy { frame.green(FAR_COLUMN, it) }
+
+    private fun renderLineUnderStar(
+        state: RenderState,
+        appearance: PointAppearance,
+    ): Frame {
         val assets = InstrumentationRegistry.getInstrumentation().context.assets
         val renderer = GLES3SkyRenderer(assets, DENSITY, imageLoader = { null })
         renderer.onSurfaceCreated(gl10, null)
@@ -147,9 +189,8 @@ class ChartHaloRenderTest {
                 widthDp = 2.0,
             )
         renderer.submit(LayerId("lines"), LayerScene(10, lines = listOf(equator)))
-        val star =
-            PointPrimitive(Vector3(0.0, 1.0, 0.0), PointAppearance.Stellar(MAGNITUDE))
-        renderer.submit(LayerId("stars"), LayerScene(30, points = listOf(star)))
+        val point = PointPrimitive(Vector3(0.0, 1.0, 0.0), appearance)
+        renderer.submit(LayerId("stars"), LayerScene(30, points = listOf(point)))
         GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
         renderer.onDrawFrame(gl10)
 
@@ -158,9 +199,9 @@ class ChartHaloRenderTest {
         return Frame(pixels)
     }
 
-    /** Pixels from the star's centre to a pixel in the middle of its halo ring. */
-    private fun haloOffsetPx(): Int {
-        val discRadiusPx = StellarRamps.sizeDp(MAGNITUDE) * DENSITY / 2
+    /** Pixels from the point's centre to the middle of where its ring is (or would be). */
+    private fun haloOffsetPx(discSizeDp: Float): Int {
+        val discRadiusPx = discSizeDp * DENSITY / 2
         return (discRadiusPx + ChartHalo.WIDTH_DP * DENSITY / 2).toInt()
     }
 
@@ -201,7 +242,6 @@ class ChartHaloRenderTest {
     private companion object {
         const val SIZE = 400
         const val DENSITY = 3f
-        const val MAGNITUDE = 3.0
 
         /** On the equator, well clear of the star at the frame centre. */
         const val FAR_COLUMN = 120
