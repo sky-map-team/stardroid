@@ -434,6 +434,8 @@ rule**:
 - **Spike first.** Before any art work, check whether clean Bode scans exist for a handful of
   figures (Orion, the Bears, Cassiopeia). If clean ones can't be had, the art phase is not
   started. The outcome is a go/no-go note, not code (task S1, §10.2).
+  Result: go, on the SLUB Dresden copy, with Orion as a pilot gate
+  ([constellation-art-sources.md](constellation-art-sources.md)).
 - **Registration** follows render-gles3 §7.3: three anchor stars per figure on the spherical
   patch primitive.
 
