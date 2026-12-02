@@ -10,9 +10,11 @@ art?
 
 ## Short answer
 
-**Go, on one source: the SLUB Dresden copy.** Legal clean scans exist. The *scans* are clean;
-the *plates* are not, and that changes the cost of the art phase (see "What the plates look
-like"). Treat Orion as a pilot that gates the other figures.
+**Conditional go, on one source: the SLUB Dresden copy.** Legal, uncoloured scans exist. Whether
+they are sharp enough depends on the 7306 px originals, which SLUB does not advertise: confirm
+them first (Recommendation, step 1). The *scans* are clean; the *plates* are not, and that
+changes the cost of the art phase (see "What the plates look like"). Treat Orion as a pilot
+that gates the other figures.
 
 ## Two facts that change the design
 
@@ -20,23 +22,20 @@ like"). Treat Orion as a pilot that gates the other figures.
    constellations with overlapping neighbours (Orion shares sheet XII with Taurus, Gemini, Canis
    Minor, Eridanus and Lepus). No source offers per-constellation images. Every figure has to be
    cut out and its overlaps redrawn.
-2. **Many "free" copies are not usable.** David Rumsey's images carry CC BY-NC-SA 3.0. Non-
-   commercial and share-alike cannot go into a GPLv3 app, and `stardroid-v2/AGENTS.md` allows
-   `[third-party]` assets only if public domain or CC BY 4.0.
+2. **Many "free" copies are not usable.** David Rumsey's images carry CC BY-NC-SA 3.0. The
+   non-commercial term is incompatible with a GPLv3 app and with the licences `[third-party]`
+   assets may use.
 
 ## Sources
 
 | Source | What it has | Resolution, format | Rights as stated | Verdict |
 |---|---|---|---|---|
-| **SLUB Dresden**, via [DDB](https://www.deutsche-digitale-bibliothek.de/item/KZAN4C52TLAFSPLV6UVBWK3Q7V3DGZ3P) and [IIIF manifest](https://iiif.slub-dresden.de/iiif/2/340116692/manifest.json) (PURL `http://digital.slub-dresden.de/id340116692`) | Whole book, plates I to XX as separate pages, **uncoloured** | IIIF serves 1000 px and 2000 px JPEG. The original is 7306 × 4944 px (checked for plates III, IV, VI, XII) | **Public Domain Mark 1.0**; no attribution required. DFG-funded digitisation | **Use this** |
-| [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Celestial_maps_by_Johann_Elert_Bode) | Whole sheets from the 1801 atlas (III, IV, VI, XII and others) plus smaller 1805 *Vorstellung der Gestirne* plates | 1801 sheets about 20,000 × 15,000 px JPEG, 65 to 78 MB. 1805 plates about 5,800 px wide | Tagged "Public domain". Source is the dealer Raremaps, whose own terms were not checked | Fallback only: **hand-coloured**, see below |
-| David Rumsey, via [Internet Archive](https://archive.org/details/dr_title-page-joannis-elerti-bode-uranographia-sive-astrorum-descriptio-vig-12130002) | Only the title page and covers were found on IA. Rumsey's site blocked automated access | JPEG 2000 and JPEG | **CC BY-NC-SA 3.0**, credit "David Rumsey Map Collection, Stanford Libraries" | **No.** NC and SA |
+| **SLUB Dresden**, via [DDB](https://www.deutsche-digitale-bibliothek.de/item/KZAN4C52TLAFSPLV6UVBWK3Q7V3DGZ3P) and [IIIF manifest](https://iiif.slub-dresden.de/iiif/2/340116692/manifest.json) (PURL `http://digital.slub-dresden.de/id340116692`) | Whole book, plates I to XX as separate pages, **uncoloured** | IIIF serves 1000 px and 2000 px JPEG. The original is 7306 × 4944 px (checked for plates III, IV, VI, XII) | **Public Domain Mark 1.0** ([rights statement](https://creativecommons.org/publicdomain/mark/1.0/)); no attribution required | **Use this** |
+| [Wikimedia Commons](https://commons.wikimedia.org/wiki/Category:Celestial_maps_by_Johann_Elert_Bode) | Whole sheets from the 1801 atlas (III, IV, VI, XII and others) plus smaller 1805 *Vorstellung der Gestirne* plates | 1801 sheets about 20,000 × 15,000 px JPEG, 65 to 78 MB. 1805 plates about 5,800 px wide | Tagged "Public domain". Source is the dealer Raremaps, whose own terms were not checked | Reference only: **hand-coloured**, see below |
+| David Rumsey, via [Internet Archive](https://archive.org/details/dr_title-page-joannis-elerti-bode-uranographia-sive-astrorum-descriptio-vig-12130002) | Only the title page and covers were found on IA. Rumsey's site blocked automated access | JPEG 2000 and JPEG | **CC BY-NC-SA 3.0**, credit "David Rumsey Map Collection, Stanford Libraries" | **No** (NC) |
 | [Linda Hall Library](https://www.lindahall.org/experience/digital-exhibitions/out-of-this-world/36-bode-s-uranographia-and-its-aftermath-1801-1851) | Exhibit shows 2 plates (Virgo, Globus Aerostaticus), no full scan | Not stated | [Policy](https://www.lindahall.org/research/using-the-library/document-delivery-and-image-reproduction/): public-domain images are CC BY 4.0, credit "Courtesy of The Linda Hall: Science Library & Arboretum" | No: wrong plates |
 | NYPL Digital Collections | Search results show individual 1801 plates (including Taurus, Gemini, Orion) | Not verified | Not verified | Not checked (see below) |
-| e-rara (ETH-Bibliothek), Library of Congress, Biodiversity Heritage Library | Nothing found | | | Not found or not checked (see below) |
-
-Heidelberg's Landessternwarte holds an uncoloured copy of the atlas, but its pages were not found
-as downloadable scans.
+| e-rara (ETH-Bibliothek), Library of Congress, Biodiversity Heritage Library | Not checked | | | See "Not checked" |
 
 ### SLUB details
 
@@ -55,7 +54,9 @@ as downloadable scans.
 
 The Commons sheets are far higher resolution, but they come from a **hand-coloured** impression.
 The watercolour wash lies under the engraved lines and varies in tone, so a single threshold
-cannot separate ink from colour. They are a useful second look at fine detail only.
+cannot separate ink from colour. They are a second look at fine detail only. If SLUB's originals cannot be had, the outcome is
+no-go, or redrawing from the 2000 px derivative (see the Orion size in "What the plates look
+like").
 
 ## What the plates look like (checked on SLUB)
 
@@ -74,12 +75,9 @@ work for 88 figures.
 
 ## Hevelius fallback
 
-Hevelius (*Firmamentum Sobiescianum*, 1690) is mirror-reversed (a globe view) and has none of
-Lacaille's southern constellations. The only scan checked, the Orion plate on Commons
-(tagged public domain; file "Prodromus Astronomia, Volume III, Tavola QQ - Orion"), is
-575 × 479 px, far too small. A fuller copy on Internet Archive (`PALAT.8.9.7.21_Images`) is
-tagged CC BY-NC-ND 4.0, which rules it out. Hevelius is not a better option, and it would
-need its images flipped.
+Hevelius (*Firmamentum Sobiescianum*, 1690) is mirror-reversed and has no southern figures. The
+only public-domain scan found (Orion on Commons) is 575 × 479 px; the fuller Internet Archive
+copy (`PALAT.8.9.7.21_Images`) is CC BY-NC-ND 4.0. Not a better option.
 
 ## Size: still an open question
 
@@ -89,11 +87,11 @@ The APK budget for art is not decided (§7.2 item 6). Cost per figure at 1024² 
 |---|---|---|
 | Raw R8 in memory | 1.0 MiB (1.33 MiB with mips) | 4 to 5.3 MiB |
 | EAC R11 (GPU-native, 4 bits per pixel) | 512 KiB (683 KiB with mips) | about 2 to 2.7 MiB |
-| WebP, decoded to R8 on load | about 100 to 175 KB, see below | about 0.4 to 0.7 MB |
+| WebP, decoded to R8 on load | about 100 to 175 KB, see below | about 0.4 to 0.7 MiB |
 
-The WebP figure is a proxy: an untraced grey crop of Orion from SLUB, scaled to 1024², encoded
-with `cwebp` at q40/60/80, came to 98, 126 and 173 KB. Clean line art should compress better,
-and the design's 10 to 15 MB for 88 figures implies 115 to 170 KB each. WebP is smallest to
+The WebP figure is a proxy: an untraced, noisy grey crop of Orion from SLUB, scaled to 1024²,
+encoded with `cwebp` at q40/60/80, came to 98, 126 and 173 KB. That is at or below the 115 to
+170 KB each implied by the design's 10 to 15 MB for 88 figures, so it supports the design. WebP is smallest to
 ship but costs 1 MiB of RAM per resident figure. EAC is bigger to ship but stays small on the
 GPU. That trade belongs to the maintainer.
 
@@ -104,6 +102,8 @@ GPU. That trade belongs to the maintainer.
   They would only matter if SLUB's originals could not be obtained.
 - **Biodiversity Heritage Library:** blocked automated access; it is unlikely to hold a star
   atlas.
+- **Heidelberg's Landessternwarte** holds an uncoloured copy, but no downloadable scans were
+  found.
 - **Raremaps' own terms** for the scans behind Commons.
 - **Plates other than III, IV, VI and XII.** Southern constellations (Lacaille) were not
   inspected.
@@ -111,13 +111,18 @@ GPU. That trade belongs to the maintainer.
 ## Recommendation: GO
 
 Use the **SLUB Dresden copy** (`http://digital.slub-dresden.de/id340116692`, Public Domain Mark
-1.0). It is the only source found that is uncoloured, complete, high resolution and free of
+1.0). It is the only source found that is uncoloured, complete, and free of
 non-commercial or share-alike terms.
 
-1. **Pilot Orion first.** If a hand-traced Orion looks right as a 25%-opacity ivory overlay on
-   the sky, continue to the Bears and Cassiopeia. If not, the art phase stops there.
-2. **Confirm the originals with SLUB** before building a pipeline on the 7306 px derivative.
-3. **Classify the derivatives** as `[third-party]` (public domain source) in `ASSET-LICENSES.txt`
-   per §7.1, and credit SLUB Dresden in the app's credits as a courtesy.
+1. **Step 0: confirm the originals with SLUB** before anything else. Without the 7306 px
+   originals the answer is no-go (or redraw from the 2000 px derivative).
+2. **Pilot Orion.** The maintainer judges a hand-traced Orion on a device, as a 25%-opacity
+   ivory overlay in both normal and night mode. If it looks right, continue to the Bears and
+   Cassiopeia; if not, the art phase stops there. The pilot's cost counts toward the budget
+   decision.
+3. **Classify the derivatives** in `ASSET-LICENSES.txt`. Section §7.1 says `[third-party]`
+   (public domain source), and the credits would name SLUB Dresden as a courtesy. Hand-redrawn
+   figures could instead be claimed as our own `[gpl]` work; the maintainer decides, since it
+   changes what the credits must say.
 4. **Maintainer decisions this raises:** who draws the figures and how much to spend on it; and
    the APK budget (table above).
