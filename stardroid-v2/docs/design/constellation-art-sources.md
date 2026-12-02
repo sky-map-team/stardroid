@@ -22,9 +22,9 @@ that gates the other figures.
    constellations with overlapping neighbours (Orion shares sheet XII with Taurus, Gemini, Canis
    Minor, Eridanus and Lepus). No source offers per-constellation images. Every figure has to be
    cut out and its overlaps redrawn.
-2. **Many "free" copies are not usable.** David Rumsey's images carry CC BY-NC-SA 3.0. The
+2. **The obvious free source is not usable.** David Rumsey's images carry CC BY-NC-SA 3.0. The
    non-commercial term is incompatible with a GPLv3 app and with the licences `[third-party]`
-   assets may use.
+   assets may use (see `ASSET-LICENSES.txt`).
 
 ## Sources
 
@@ -52,17 +52,17 @@ that gates the other figures.
 
 ### Commons details
 
-The Commons sheets are far higher resolution, but they come from a **hand-coloured** impression.
+The Commons sheets have far more pixels, but they come from a **hand-coloured** impression.
 The watercolour wash lies under the engraved lines and varies in tone, so a single threshold
-cannot separate ink from colour. They are a second look at fine detail only. If SLUB's originals cannot be had, the outcome is
-no-go, or redrawing from the 2000 px derivative (see the Orion size in "What the plates look
-like").
+cannot separate ink from colour. Use them only for a second look at fine detail. If SLUB's
+originals cannot be had, the outcome is no-go, or redrawing from the 2000 px derivative (see
+the Orion size in "What the plates look like").
 
 ## What the plates look like (checked on SLUB)
 
 | Figure | Plate | Condition |
 |---|---|---|
-| Orion | XII | Best case. The figure is clear and well inked. Club, lion skin and Taurus overlap it. Grid, border, engraved stars, Milky Way outline and lettering run through it. The figure spans roughly 2000 px of the 7306 px original, so 1024² is a downscale. |
+| Orion | XII | Best case. The figure is clear and well inked. Club, lion skin and Taurus overlap it. Grid, border, engraved stars, Milky Way outline and lettering run through it. The figure spans roughly 2000 px of the 7306 px original (an estimate from the plate), so 1024² is a downscale. At the 2000 px derivative it would be only about 550 px, about half of 1024², which is why confirming the originals is the gate. |
 | Ursa Major | VI | Fine hatching, pale and tonal. Stars and the grid are as dark as the fur, and Leo Minor's head overlaps a paw. |
 | Ursa Minor | III | Hardest. A polar sheet where the figure is small and pale and tangled with Draco's coils and Cepheus. The plate also has a legend box. |
 | Cassiopeia | IV | The seated figure is at the top edge, partly under the border and overlapping Cepheus and Perseus. Faint. |
@@ -87,13 +87,13 @@ The APK budget for art is not decided (§7.2 item 6). Cost per figure at 1024² 
 |---|---|---|
 | Raw R8 in memory | 1.0 MiB (1.33 MiB with mips) | 4 to 5.3 MiB |
 | EAC R11 (GPU-native, 4 bits per pixel) | 512 KiB (683 KiB with mips) | about 2 to 2.7 MiB |
-| WebP, decoded to R8 on load | about 100 to 175 KB, see below | about 0.4 to 0.7 MiB |
+| WebP, decoded to R8 on load | about 100 to 175 KiB, see below | about 0.4 to 0.7 MiB |
 
 The WebP figure is a proxy: an untraced, noisy grey crop of Orion from SLUB, scaled to 1024²,
 encoded with `cwebp` at q40/60/80, came to 98, 126 and 173 KB. That is at or below the 115 to
-170 KB each implied by the design's 10 to 15 MB for 88 figures, so it supports the design. WebP is smallest to
-ship but costs 1 MiB of RAM per resident figure. EAC is bigger to ship but stays small on the
-GPU. That trade belongs to the maintainer.
+170 KB each implied by the design's 10 to 15 MB for 88 figures, so it supports the design.
+WebP is smallest to ship but costs 1 MiB of RAM per resident figure. EAC is bigger to ship but
+stays small on the GPU. That trade belongs to the maintainer.
 
 ## Not checked
 
@@ -108,13 +108,13 @@ GPU. That trade belongs to the maintainer.
 - **Plates other than III, IV, VI and XII.** Southern constellations (Lacaille) were not
   inspected.
 
-## Recommendation: GO
+## Recommendation: conditional go
 
 Use the **SLUB Dresden copy** (`http://digital.slub-dresden.de/id340116692`, Public Domain Mark
 1.0). It is the only source found that is uncoloured, complete, and free of
-non-commercial or share-alike terms.
+non-commercial terms.
 
-1. **Step 0: confirm the originals with SLUB** before anything else. Without the 7306 px
+1. **Confirm the originals with SLUB** before anything else. Without the 7306 px
    originals the answer is no-go (or redraw from the 2000 px derivative).
 2. **Pilot Orion.** The maintainer judges a hand-traced Orion on a device, as a 25%-opacity
    ivory overlay in both normal and night mode. If it looks right, continue to the Bears and
