@@ -41,6 +41,8 @@ jobs:
         run: python3 tools/check_asset_licenses.py
       - name: Translated format-string check
         run: python3 tools/check_format_strings.py
+      - name: Constellation vertex snap
+        run: python3 tools/snap_constellation_vertices.py --check
       - name: Build and test
         run: ./gradlew check --no-daemon
         env:
