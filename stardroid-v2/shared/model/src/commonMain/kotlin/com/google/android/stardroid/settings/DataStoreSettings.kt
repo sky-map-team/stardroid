@@ -91,6 +91,12 @@ class DataStoreSettings(
         }
     }
 
+    override val firstMagnitudeGlow: Flow<Boolean> = boolean(FIRST_MAGNITUDE_GLOW, default = true)
+
+    override suspend fun setFirstMagnitudeGlow(enabled: Boolean) {
+        dataStore.edit { it[FIRST_MAGNITUDE_GLOW] = enabled }
+    }
+
     override val tapToIdentify: Flow<Boolean> = boolean(TAP_TO_IDENTIFY, default = true)
 
     override suspend fun setTapToIdentify(enabled: Boolean) {
@@ -346,6 +352,8 @@ class DataStoreSettings(
         private val SHOW_SKY_GRADIENT = booleanPreferencesKey("show_sky_gradient")
 
         private val FAINTEST_STAR_MAGNITUDE = doublePreferencesKey("faintest_star_magnitude")
+
+        private val FIRST_MAGNITUDE_GLOW = booleanPreferencesKey("first_magnitude_glow")
 
         private val TAP_TO_IDENTIFY = booleanPreferencesKey("tap_to_identify")
 

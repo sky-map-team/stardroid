@@ -16,6 +16,8 @@ uniform float uMagnitudeLimit;
 uniform bool uNightMode;
 // ChartHalo.strength: the ring fades out on a lit sky, the disc does not move.
 uniform float uHaloStrength;
+// FirstMagnitudeGlow.strength: 0 or 1.
+uniform float uGlowStrength;
 
 // StellarRamps.MIN_POINT_SIZE_PX: the faintest stars stay one pixel rather than vanishing.
 const float MIN_POINT_SIZE_PX = 1.0;
@@ -23,16 +25,23 @@ const float MIN_POINT_SIZE_PX = 1.0;
 out vec4 vColor;
 out float vHaloAlpha;
 out float vDiscRadius;
+out float vRingRadius;
+out float vGlowAlpha;
 
 void main() {
     gl_Position = uViewProj * vec4(aPos, 1.0);
-    gl_PointSize = max(aSizeDp * uDensity, MIN_POINT_SIZE_PX);
-    float alpha = aColor.a * magnitudeAlpha(aMagnitude, uMagnitudeLimit);
+    float discPx = max(aSizeDp * uDensity, MIN_POINT_SIZE_PX);
+    float fade = magnitudeAlpha(aMagnitude, uMagnitudeLimit);
+    float alpha = aColor.a * fade;
     vColor = applyNightMode(vec4(aColor.rgb, alpha), uNightMode);
 
     // ChartHalo: grow the sprite so the fragment shader has room for the ring.
     float haloPx = chartHaloWidthDp(aMagnitude) * uDensity;
-    vDiscRadius = gl_PointSize / (gl_PointSize + 2.0 * haloPx);
+    float ringPx = discPx + 2.0 * haloPx;
     vHaloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha * uHaloStrength : 0.0;
-    gl_PointSize += 2.0 * haloPx;
+    // FirstMagnitudeGlow: grow it again for the glow. Not from alpha: a Glow point's is 0.
+    vGlowAlpha = firstMagnitudeGlowAlpha(aMagnitude, fade, uGlowStrength);
+    gl_PointSize = firstMagnitudeGlowSpritePx(discPx, ringPx, vGlowAlpha);
+    vDiscRadius = discPx / gl_PointSize;
+    vRingRadius = ringPx / gl_PointSize;
 }

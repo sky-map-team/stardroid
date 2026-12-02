@@ -12,6 +12,7 @@ package com.google.android.stardroid.render.metal
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ChartHalo
+import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.GlyphRasterizer
 import com.google.android.stardroid.render.api.IconSprites
 import com.google.android.stardroid.render.api.ImageCache
@@ -496,6 +497,7 @@ class MetalSkyRenderer(
         out[MAGNITUDE_LIMIT_SLOT] =
             state.magnitudeLimit?.toFloat() ?: PointVertices.NO_MAGNITUDE_LIMIT
         out[HALO_STRENGTH_SLOT] = ChartHalo.strength(state)
+        out[GLOW_STRENGTH_SLOT] = FirstMagnitudeGlow.strength(state)
         return out
     }
 
@@ -614,6 +616,7 @@ class MetalSkyRenderer(
     }
 }
 
-/** Float offsets of FrameUniforms.params.x and .y in common.metal. */
+/** Float offsets of FrameUniforms.params.x, .y and .z in common.metal. */
 internal const val MAGNITUDE_LIMIT_SLOT = 20
 internal const val HALO_STRENGTH_SLOT = 21
+internal const val GLOW_STRENGTH_SLOT = 22

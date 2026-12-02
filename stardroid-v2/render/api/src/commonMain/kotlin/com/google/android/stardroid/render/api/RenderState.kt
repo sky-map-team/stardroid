@@ -29,6 +29,8 @@ import kotlin.math.asin
  * @property cameraScrim opacity (0–1) of a full-screen black quad drawn before all layers while
  *   [transparentBackground] is set — the camera dimmer: it darkens the video plane below
  *   without touching the map drawn on top. Ignored when [transparentBackground] is false.
+ * @property firstMagnitudeGlow the user's switch for [FirstMagnitudeGlow]. Off here so a bare
+ *   state draws plain points; the app's setting defaults it on. Night mode overrides it.
  */
 data class RenderState(
     val nightMode: Boolean = false,
@@ -37,6 +39,7 @@ data class RenderState(
     val skyGradient: SkyGradient? = null,
     val transparentBackground: Boolean = false,
     val cameraScrim: Double = 0.0,
+    val firstMagnitudeGlow: Boolean = false,
 ) {
     /**
      * [skyGradient] when the backend draws its dome and ground, or `null` when the stars sit on

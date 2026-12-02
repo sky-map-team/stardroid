@@ -148,6 +148,11 @@ interface Settings {
     /** Null removes the limit. */
     suspend fun setFaintestStarMagnitude(magnitude: Double?)
 
+    /** Whether the brightest stars and planets get a soft glow (sky-legibility.md §2.3). */
+    val firstMagnitudeGlow: Flow<Boolean>
+
+    suspend fun setFirstMagnitudeGlow(enabled: Boolean)
+
     /** Whether a sky tap identifies the nearest object (v1's `show_object_info_on_tap2`). */
     val tapToIdentify: Flow<Boolean>
 

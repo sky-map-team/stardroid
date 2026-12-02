@@ -72,6 +72,18 @@ class LayersViewModelSkyTest {
         }
 
     @Test
+    fun `the bright star glow switch defaults on and persists`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModel()
+            runCurrent()
+            assertThat(vm.firstMagnitudeGlow.value).isTrue()
+            vm.setFirstMagnitudeGlow(false)
+            runCurrent()
+            assertThat(settings.firstMagnitudeGlowState.value).isFalse()
+            assertThat(vm.firstMagnitudeGlow.value).isFalse()
+        }
+
+    @Test
     fun `the far end of the slider means no limit`() =
         runTest(dispatcher.scheduler) {
             settings.faintestStarState.value = 4.0

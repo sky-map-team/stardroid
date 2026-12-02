@@ -165,6 +165,14 @@ class LayersViewModel(
         viewModelScope.launch { skySettings.commit(magnitude) }
     }
 
+    /** The Sky section's "Bright star glow" switch (sky-legibility.md §2.3). */
+    val firstMagnitudeGlow: StateFlow<Boolean> =
+        settings.firstMagnitudeGlow.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    fun setFirstMagnitudeGlow(enabled: Boolean) {
+        viewModelScope.launch { settings.setFirstMagnitudeGlow(enabled) }
+    }
+
     // Registry parameters minus notification opt-ins while the experiment is off.
     private val offeredParameters =
         LayerRegistry.PARAMETERS.filter { (_, parameter) ->

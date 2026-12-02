@@ -17,7 +17,9 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.ImageRef
+import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.SizeFloor
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -60,7 +62,6 @@ class SolarSystemLayerTest {
             assertThat(scene.depth).isEqualTo(60)
             assertThat(scene.images).hasSize(SolarSystemLayer.BODIES.size)
             assertThat(scene.labels).hasSize(SolarSystemLayer.BODIES.size)
-            assertThat(scene.points).isEmpty()
 
             // D18: nearer bodies draw later. The Moon is always nearest, so always last.
             val moonRef = PlanetImages.imageFor(SolarSystemBody.MOON)
@@ -68,6 +69,27 @@ class SolarSystemLayerTest {
             // Every image ref resolves through the planet namespace.
             for (image in scene.images) {
                 assertThat(image.image.key).startsWith("planet/")
+            }
+        }
+
+    @Test
+    fun `planets brighter than first magnitude glow - the Sun and Moon do not`() =
+        runTest {
+            val scene = layer().buildScene(time, FakeLayerStrings(), LONDON)
+            val expected =
+                SolarSystemLayer.BODIES
+                    .filter { it != SolarSystemBody.SUN && it != SolarSystemBody.MOON }
+                    .filter { ephemeris.magnitude(it, time) < FirstMagnitudeGlow.MAX_MAGNITUDE }
+            // Venus and Jupiter always qualify.
+            assertThat(expected).contains(SolarSystemBody.VENUS)
+            assertThat(expected).contains(SolarSystemBody.JUPITER)
+            assertThat(scene.points).hasSize(expected.size)
+            for (body in expected) {
+                val pos =
+                    ephemeris.topocentricPosition(body, time, LONDON).toGeocentricVector()
+                val glow = scene.points.single { it.pos.distanceTo(pos) < 1e-9 }
+                assertThat(glow.appearance)
+                    .isEqualTo(PointAppearance.Glow(ephemeris.magnitude(body, time)))
             }
         }
 

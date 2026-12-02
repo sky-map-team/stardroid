@@ -42,6 +42,7 @@ object StellarStyler {
                 )
             is PointAppearance.Icon ->
                 error("Icon points are textured quads drawn by IconDrawer, not styled dots")
+            is PointAppearance.Glow -> error("Glow points are not drawn by GLES1")
         }
 
     /**

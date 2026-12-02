@@ -266,10 +266,17 @@ it overlaps; that separation is accepted.
 
 **Decision: on by default, with a Customize toggle.**
 
-Only the ~20 stars brighter than mag 1.0 (plus planets) get a faint soft glow at 2.5× diameter
-and ~12% alpha. This is the only "brightness" effect: no spikes, no bloom. It's optional. The
-mockup shows it on and off, and I lean **on**, because it gives the eye entry points in a sparse
-city sky.
+Only the first-magnitude stars (brighter than mag 1.5: 22 in the catalogue, Antares, Deneb and
+Regulus included) plus the planets that bright get a faint soft glow at 2.5× diameter and ~12%
+alpha. This is the only "brightness" effect: no spikes, no bloom. It's optional. The mockup
+shows it on and off, and I lean **on**, because it gives the eye entry points in a sparse city
+sky.
+
+As built (W12): `FirstMagnitudeGlow` in `:render:api`, drawn by the point shader under the chart
+halo's ring, gated by `RenderState.firstMagnitudeGlow` and off in night mode. A planet is an
+image, so `SolarSystemLayer` adds a glow-only point (`PointAppearance.Glow`) sized from the star
+ramp, clear at its centre so it doesn't veil the disc. The Sun and Moon don't glow. GLES1 draws
+nothing.
 
 ### 2.4 Other objects by brightness
 
@@ -583,7 +590,7 @@ and ask before running `tm translate`.
 |---|---|---|---|
 | W10 | B−V data join | `stars.csv` gains a `bv` column from the Yale Bright Star Catalogue. **No visible change.** | Reuses the HR join from `augment_names.py`; coverage report for stars with no match. |
 | W11 | Star colour | Betelgeuse orange, Rigel blue-white; faint stars stay white. Toggle in Customize, default on. | Saturation falls with brightness; near-equal-luminance tints (§3); night-mode check. |
-| W12 | First-magnitude glow | Soft halo on the ~20 brightest stars and planets. Toggle, default on. | 2.5× diameter, ~12% alpha, off in night mode (§8.3). |
+| W12 | First-magnitude glow | Soft halo on the ~20 brightest stars and planets. Toggle, default on. | 2.5× diameter, ~12% alpha, off in night mode (§8.3). Threshold mag 1.5 (§2.3). |
 
 **Phase C: presets**
 

@@ -15,6 +15,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.EclipseGeometry
 import com.google.android.stardroid.render.api.EclipseShadow
+import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.PhaseGeometry
 import com.google.android.stardroid.render.api.Rgba
@@ -270,6 +271,39 @@ class ShaderConformanceTest {
         for (i in 0 until SAMPLES) {
             val d = inputAt(i, 0.0, 1.1).toFloat()
             val expected = ChartHalo.fragment(star, haloAlpha, d, discRadius, aa)
+            assertThat(rgb[i][0]).isWithin(TOLERANCE).of(expected.r)
+            assertThat(rgb[i][1]).isWithin(TOLERANCE).of(expected.g)
+            assertThat(rgb[i][2]).isWithin(TOLERANCE).of(expected.b)
+            assertThat(alpha[i][0]).isWithin(TOLERANCE).of(expected.a)
+        }
+    }
+
+    @Test
+    fun pointSpriteMatchesFirstMagnitudeGlow() {
+        // Disc, ring, then the glow past the ring out to the sprite's edge.
+        val star = Rgba(0.9f, 0.6f, 0.3f, 0.8f)
+        val haloAlpha = ChartHalo.ALPHA * star.a
+        val glowAlpha = FirstMagnitudeGlow.ALPHA
+        val discRadius = 0.4f
+        val ringRadius = 0.55f
+        val aa = 0.02f
+        val call =
+            "pointSprite(vec4(${star.r}, ${star.g}, ${star.b}, ${star.a}), $haloAlpha, " +
+                "$glowAlpha, mix(0.0, 1.1, t), $discRadius, $ringRadius, $aa)"
+        val rgb = evaluate("$call.rgb")
+        val alpha = evaluate("vec3($call.a)")
+        for (i in 0 until SAMPLES) {
+            val d = inputAt(i, 0.0, 1.1).toFloat()
+            val expected =
+                FirstMagnitudeGlow.fragment(
+                    star,
+                    haloAlpha,
+                    glowAlpha,
+                    d,
+                    discRadius,
+                    ringRadius,
+                    aa,
+                )
             assertThat(rgb[i][0]).isWithin(TOLERANCE).of(expected.r)
             assertThat(rgb[i][1]).isWithin(TOLERANCE).of(expected.g)
             assertThat(rgb[i][2]).isWithin(TOLERANCE).of(expected.b)

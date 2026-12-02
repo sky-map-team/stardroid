@@ -46,6 +46,17 @@ class VertexBuildersTest {
     }
 
     @Test
+    fun points_bakeAGlowWithNoDiscAtTheStarRampSize() {
+        val built =
+            PointVertices.build(
+                listOf(PointPrimitive(Vector3.UNIT_X, PointAppearance.Glow(magnitude = -2.5))),
+            )
+        assertThat(built.data.toList())
+            .containsExactly(1f, 0f, 0f, 1f, 1f, 1f, 0f, StellarRamps.starSizeDp(-2.5), -2.5f)
+            .inOrder()
+    }
+
+    @Test
     fun lines_emitTwoSidesPerVertexWithNeighbours() {
         val a = Vector3.UNIT_X
         val b = Vector3(1.0, 0.01, 0.0).normalized()

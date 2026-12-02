@@ -21,12 +21,15 @@ import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.EclipseShadow
+import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.ImagePrimitive
 import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.LabelStyle
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
+import com.google.android.stardroid.render.api.PointAppearance
+import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.Terminator
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.Dispatchers
@@ -131,6 +134,7 @@ class SolarSystemLayer(
         val sunPosition = ephemeris.geocentricPosition(SolarSystemBody.SUN, time)
         val imagePrimitives = ArrayList<ImagePrimitive>()
         val labels = ArrayList<LabelPrimitive>()
+        val glows = ArrayList<PointPrimitive>()
         for (body in byDistance) {
             val pos = ephemeris.topocentricPosition(body, time, observer).toGeocentricVector()
             imagePrimitives +=
@@ -144,6 +148,9 @@ class SolarSystemLayer(
                     minSizeDp = MIN_BODY_SIZE_DP,
                 )
             val magnitude = ephemeris.magnitude(body, time)
+            if (body !in NO_GLOW && magnitude < FirstMagnitudeGlow.MAX_MAGNITUDE) {
+                glows += PointPrimitive(pos, PointAppearance.Glow(magnitude))
+            }
             // Clearance follows the *drawn* size, which only the backend knows, so the label
             // carries the same floors and the label drawer applies the same formula. Otherwise a
             // name would sit inside a floored — or a true-scale — Moon (D86).
@@ -174,7 +181,12 @@ class SolarSystemLayer(
                     hasDetail = true,
                 )
         }
-        return LayerScene(depth = depth, images = imagePrimitives, labels = labels)
+        return LayerScene(
+            depth = depth,
+            points = glows,
+            images = imagePrimitives,
+            labels = labels,
+        )
     }
 
     /**
@@ -416,6 +428,9 @@ class SolarSystemLayer(
          * body is genuinely visible and tappable, not a single physical pixel on a 3x screen.
          */
         private const val MIN_BODY_SIZE_DP = 3.0
+
+        /** The glow is for point-like bodies; the Sun and Moon are discs (§2.3). */
+        private val NO_GLOW = setOf(SolarSystemBody.SUN, SolarSystemBody.MOON)
 
         /** A name clears its disc by this fraction of the drawn diameter. */
         private const val LABEL_CLEARANCE = 0.6

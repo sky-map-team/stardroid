@@ -10,6 +10,7 @@
 package com.google.android.stardroid.render.metal
 
 import com.google.android.stardroid.render.api.ChartHalo
+import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.MoonShading
 import com.google.android.stardroid.render.api.StellarRamps
@@ -93,6 +94,30 @@ class MetalShaderConstantParityTest {
         val haloAlpha =
             "out.haloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha * u.params.$component :"
         assertThat(MetalShaderSource.SOURCE).contains(haloAlpha)
+    }
+
+    @Test
+    fun theFirstMagnitudeGlowConstantsMatchTheirKotlinOriginals() {
+        val expected =
+            mapOf(
+                "FIRST_MAGNITUDE_GLOW_MAX_MAGNITUDE" to FirstMagnitudeGlow.MAX_MAGNITUDE,
+                "FIRST_MAGNITUDE_GLOW_DIAMETER_RATIO" to FirstMagnitudeGlow.DIAMETER_RATIO,
+                "FIRST_MAGNITUDE_GLOW_ALPHA" to FirstMagnitudeGlow.ALPHA,
+            )
+        for ((name, kotlinValue) in expected) {
+            assertThat(metalConstant(name)).isWithin(1e-6).of(kotlinValue.toDouble())
+        }
+    }
+
+    @Test
+    fun theGlowIsScaledByTheSlotTheRendererWritesTheGlowStrengthTo() {
+        val paramsStart = 16 + 4
+        assertThat(GLOW_STRENGTH_SLOT - paramsStart in 1..3).isTrue()
+        assertThat(GLOW_STRENGTH_SLOT).isNotEqualTo(HALO_STRENGTH_SLOT)
+        val component = "xyzw"[GLOW_STRENGTH_SLOT - paramsStart]
+        val glowAlpha =
+            "out.glowAlpha = firstMagnitudeGlowAlpha(p.magnitude, fade, u.params.$component);"
+        assertThat(MetalShaderSource.SOURCE).contains(glowAlpha)
     }
 
     @Test

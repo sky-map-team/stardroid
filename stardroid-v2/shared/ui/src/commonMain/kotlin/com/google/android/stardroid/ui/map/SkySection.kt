@@ -12,8 +12,11 @@ package com.google.android.stardroid.ui.map
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -22,14 +25,19 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
+import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.sky_bright_star_glow
+import com.google.android.stardroid.ui.resources.sky_bright_star_glow_hint
 import com.google.android.stardroid.ui.resources.sky_faintest_star
 import com.google.android.stardroid.ui.resources.sky_faintest_star_all
 import com.google.android.stardroid.ui.resources.sky_faintest_star_hint
@@ -38,13 +46,16 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The Layers sheet's Sky section (sky-legibility.md §1.7): the "Faintest star" slider, the only
- * place the magnitude number is shown. Its right end is "All stars", no limit.
+ * place the magnitude number is shown. Its right end is "All stars", no limit. Then the
+ * "Bright star glow" switch (§2.3).
  */
 @Composable
 internal fun SkySection(
     faintestStar: Double?,
     onPreview: (Double?) -> Unit,
     onCommit: (Double?) -> Unit,
+    firstMagnitudeGlow: Boolean,
+    onFirstMagnitudeGlowChange: (Boolean) -> Unit,
 ) {
     // The thumb follows the finger, not the stored value, which arrives rounded to tenths.
     var dragging by remember { mutableStateOf<Float?>(null) }
@@ -98,5 +109,29 @@ internal fun SkySection(
                     stateDescription = valueText
                 },
         )
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .toggleable(
+                    value = firstMagnitudeGlow,
+                    role = Role.Switch,
+                    onValueChange = onFirstMagnitudeGlowChange,
+                ).padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    stringResource(Res.string.sky_bright_star_glow),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                Text(
+                    stringResource(Res.string.sky_bright_star_glow_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            // The row is the toggle; a second clickable here would be a second focus stop.
+            Switch(checked = firstMagnitudeGlow, onCheckedChange = null)
+        }
     }
 }

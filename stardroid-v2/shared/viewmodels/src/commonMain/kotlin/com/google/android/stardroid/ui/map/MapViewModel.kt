@@ -277,11 +277,11 @@ class MapViewModel(
     val renderState: Flow<RenderState> =
         combine(
             combine(settings.nightMode, skySettings.magnitudeLimit, ::Pair),
-            settings.fontSize,
+            combine(settings.fontSize, settings.firstMagnitudeGlow, ::Pair),
             skyGradients(),
             _arMode,
             effectiveArScrim(),
-        ) { (night, limit), font, gradient, ar, scrim ->
+        ) { (night, limit), (font, glow), gradient, ar, scrim ->
             RenderState(
                 nightMode = night,
                 magnitudeLimit = limit,
@@ -289,6 +289,7 @@ class MapViewModel(
                 skyGradient = gradient,
                 transparentBackground = ar,
                 cameraScrim = if (ar) scrim else 0.0,
+                firstMagnitudeGlow = glow,
             )
         }
 

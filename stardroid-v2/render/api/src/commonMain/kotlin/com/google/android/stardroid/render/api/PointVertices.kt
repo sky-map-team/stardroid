@@ -55,6 +55,15 @@ class PointVertices private constructor(
                         data[i++] = StellarRamps.starSizeDp(appearance.magnitude)
                         data[i++] = appearance.magnitude.toFloat()
                     }
+                    is PointAppearance.Glow -> {
+                        // Alpha 0 hides the disc and ring; the glow takes its alpha elsewhere.
+                        data[i++] = appearance.color.r
+                        data[i++] = appearance.color.g
+                        data[i++] = appearance.color.b
+                        data[i++] = 0f
+                        data[i++] = StellarRamps.starSizeDp(appearance.magnitude)
+                        data[i++] = appearance.magnitude.toFloat()
+                    }
                     is PointAppearance.Fixed -> {
                         data[i++] = appearance.color.r
                         data[i++] = appearance.color.g

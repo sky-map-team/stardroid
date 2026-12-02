@@ -68,6 +68,13 @@ object PointDrawer {
                     data.put(StellarRamps.starSizeDp(appearance.magnitude))
                     data.put(appearance.magnitude.toFloat())
                 }
+                is PointAppearance.Glow -> {
+                    // Alpha 0 hides the disc and ring; the glow takes its alpha elsewhere.
+                    val color = appearance.color
+                    data.put(color.r).put(color.g).put(color.b).put(0f)
+                    data.put(StellarRamps.starSizeDp(appearance.magnitude))
+                    data.put(appearance.magnitude.toFloat())
+                }
                 is PointAppearance.Fixed -> {
                     val color = appearance.color
                     data.put(color.r).put(color.g).put(color.b).put(color.a)
@@ -117,6 +124,7 @@ object PointDrawer {
         magnitudeLimit: Double?,
         nightMode: Boolean,
         haloStrength: Float,
+        glowStrength: Float,
     ) {
         if (mesh.count == 0) return
         gl.useProgram(program)
@@ -129,6 +137,7 @@ object PointDrawer {
         )
         GLES30.glUniform1i(program.uniform("uNightMode"), if (nightMode) 1 else 0)
         GLES30.glUniform1f(program.uniform("uHaloStrength"), haloStrength)
+        GLES30.glUniform1f(program.uniform("uGlowStrength"), glowStrength)
         gl.bindVertexArray(mesh.vao)
         GLES30.glDrawArrays(GLES30.GL_POINTS, 0, mesh.count)
     }
