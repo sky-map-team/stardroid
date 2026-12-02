@@ -140,7 +140,7 @@ class ObjectInfoViewModel(
      * which is normal" versus "we could tell you, but it would be wrong". The card says which.
      */
     private val passTimesReliable: suspend () -> Boolean = { true },
-    /** `RenderState.magnitudeLimit`: stars past it are neither tappable nor undescribed. */
+    /** `RenderState.magnitudeLimit`: stars past it can't be tapped, and their card says so. */
     private val magnitudeLimit: Flow<Double?> = flowOf(null),
 ) : ViewModel() {
     /** The card being shown, `null` when no card is up. */
@@ -441,7 +441,7 @@ class ObjectInfoViewModel(
             val catalogCandidates =
                 layerDeferreds.awaitAll().flatten()
                     .filter { it.id in carded }
-                    // A star past the limit is not drawn, so tapping its patch of sky finds nothing.
+                    // Stars past the limit are hidden or fading out, so tapping their patch of sky finds nothing.
                     .filterNot { HiddenObjects.isHidden(it.layerKind, it.magnitude, limit) }
                     .map { TapCandidate(it.id, it.position.toGeocentricVector()) }
             val showerCandidates =

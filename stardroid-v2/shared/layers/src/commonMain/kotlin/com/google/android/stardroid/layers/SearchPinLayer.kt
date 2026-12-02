@@ -43,7 +43,8 @@ class SearchPinLayer(
         pinned: PinnedStar?,
         limit: Double?,
     ): LayerScene {
-        if (pinned == null || !HiddenObjects.isHidden(LayerKind.STARS, pinned.magnitude, limit)) {
+        if (pinned == null || limit == null) return LayerScene(depth = DEPTH)
+        if (!HiddenObjects.isHidden(LayerKind.STARS, pinned.magnitude, limit)) {
             return LayerScene(depth = DEPTH)
         }
         return LayerScene(
@@ -54,7 +55,7 @@ class SearchPinLayer(
                     PointPrimitive(
                         pinned.direction,
                         PointAppearance.Stellar(
-                            magnitude = limit!!.coerceAtMost(pinned.magnitude),
+                            magnitude = limit,
                             colorIndex = pinned.colorIndex,
                         ),
                     ),

@@ -26,6 +26,14 @@ class HiddenObjectsTest {
     }
 
     @Test
+    fun `a star in the fade band past the limit is still hidden`() {
+        // Stars up to 0.5 mag past the limit are partly drawn, but taps and cards treat them as
+        // hidden; moving the threshold to limit + 0.5 must fail this.
+        assertThat(HiddenObjects.isHidden(LayerKind.STARS, 4.1, 4.0)).isTrue()
+        assertThat(HiddenObjects.isHidden(LayerKind.STARS, 4.4, 4.0)).isTrue()
+    }
+
+    @Test
     fun `no limit hides nothing`() {
         assertThat(HiddenObjects.isHidden(LayerKind.STARS, 12.0, null)).isFalse()
     }

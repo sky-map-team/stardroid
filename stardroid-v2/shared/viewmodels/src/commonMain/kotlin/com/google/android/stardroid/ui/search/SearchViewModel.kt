@@ -207,7 +207,7 @@ class SearchViewModel(
                 activate(SearchTarget(hit.name, direction, hit.searchFovDeg, trackedId, objectId))
                 searchPin.pin(
                     info?.takeIf { it.layerKind == LayerKind.STARS }?.magnitude?.let {
-                        PinnedStar(direction, hit.name, it)
+                        PinnedStar(direction, hit.name, it, info.colorIndex)
                     },
                 )
             } else {
@@ -239,6 +239,10 @@ class SearchViewModel(
                 searchFailed(q)
             }
         }
+    }
+
+    override fun onCleared() {
+        searchPin.pin(null)
     }
 
     /** v1 `cancelSearch`: fired by the cancel button or BACK. */

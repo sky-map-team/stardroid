@@ -9,7 +9,11 @@
 
 package com.google.android.stardroid.ui.search
 
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.FakeAnalytics
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
@@ -249,6 +253,26 @@ class SearchViewModelTest {
             assertThat(pinned.name).isEqualTo("Sirius")
             assertThat(pinned.magnitude).isEqualTo(7.5)
             assertThat(pinned.direction).isEqualTo(vm.target.value!!.direction)
+        }
+
+    @Test
+    fun `the pin carries the star colour and clearing the view model drops it`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_HIT.id] =
+                starInfo(SIRIUS_HIT.id, LayerKind.STARS, magnitude = 7.5).copy(colorIndex = 1.4)
+            val store = ViewModelStore()
+            val vm =
+                ViewModelProvider.create(
+                    store,
+                    viewModelFactory { initializer { viewModel() } },
+                )[SearchViewModel::class]
+            vm.select(SIRIUS_HIT)
+            runCurrent()
+            assertThat(searchPin.star.value!!.colorIndex).isEqualTo(1.4)
+
+            store.clear()
+
+            assertThat(searchPin.star.value).isNull()
         }
 
     @Test
