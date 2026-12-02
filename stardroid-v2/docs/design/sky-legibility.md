@@ -172,7 +172,8 @@ applies when the Stars layer is off. Unlike the limit, they are properties of a 
 be `LayerParameter`s on Stars (the glow also covers planets, so it may span two layers). Against:
 a "Sky" section that holds every legibility control is easier to find, and today's controls (slider,
 horizon dimming, zoom reveals, hidden outlines) all act on stars too, so moving only some splits the
-family. Decide before W12 ships. W11 currently sits in the Sky section.
+family. **Decision for now: they stay in the Sky section (W11 and W12 as built).** Revisit if the
+Sky section grows unwieldy.
 
 - A **"Faintest star" slider** (mag 1–6.5, or deeper with a deep pack) with a graded-disc legend
   under it. This is the only place the magnitude number appears. Its default is "show
@@ -562,7 +563,7 @@ From the maintainer's review of the design (PR #1359):
 | Black chart halo at dusk (§2.2) | **Resolved by W2b.** Kept after comparing builds on a phone, but drawn only on a dark sky: it fades out between a Sun altitude of −12° and −6°. |
 
 Still open: the APK size budget for art (§7.2 item 6).
-Also open: whether star colour (W11) and the glow (W12) live on the Stars layer or in the Sky section (§1.7).
+Star colour and the glow stay in the Sky section for now; the arguments for the Stars layer are in §1.7.
 
 ### 10.2 Work tasks
 
