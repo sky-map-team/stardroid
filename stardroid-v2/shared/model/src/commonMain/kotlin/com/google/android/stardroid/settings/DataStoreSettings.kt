@@ -91,6 +91,12 @@ class DataStoreSettings(
         }
     }
 
+    override val starColors: Flow<Boolean> = boolean(STAR_COLORS, default = true)
+
+    override suspend fun setStarColors(enabled: Boolean) {
+        dataStore.edit { it[STAR_COLORS] = enabled }
+    }
+
     override val tapToIdentify: Flow<Boolean> = boolean(TAP_TO_IDENTIFY, default = true)
 
     override suspend fun setTapToIdentify(enabled: Boolean) {
@@ -346,6 +352,8 @@ class DataStoreSettings(
         private val SHOW_SKY_GRADIENT = booleanPreferencesKey("show_sky_gradient")
 
         private val FAINTEST_STAR_MAGNITUDE = doublePreferencesKey("faintest_star_magnitude")
+
+        private val STAR_COLORS = booleanPreferencesKey("star_colors")
 
         private val TAP_TO_IDENTIFY = booleanPreferencesKey("tap_to_identify")
 

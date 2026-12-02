@@ -122,7 +122,7 @@ class LayerRegistry(
             realTime: Flow<Boolean> = flowOf(false),
         ): LayerRegistry =
             LayerRegistry(
-                CatalogLayers.create(catalog, locale) +
+                CatalogLayers.create(catalog, locale, settings.starColors) +
                     listOfNotNull(
                         // Not registered at all when the experiment is off, so the feature is
                         // absent rather than present-but-inert.

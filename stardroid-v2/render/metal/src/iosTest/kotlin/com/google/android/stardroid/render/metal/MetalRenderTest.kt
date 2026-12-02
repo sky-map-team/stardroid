@@ -284,6 +284,41 @@ class MetalRenderTest {
         )
     }
 
+    @Test
+    fun betelgeuseIsOrangeAndStaysRedSafeAtNight() {
+        // sky-legibility.md §3. Catalogue values; the centre of the disc is fully covered.
+        val betelgeuse = PointAppearance.Stellar(0.45, colorIndex = 1.85)
+        val day = renderStar(RenderState(), betelgeuse)
+        day.savePng("star-colour-betelgeuse")
+        val expected = StellarRamps.starTint(1.85, 0.45)
+        val shade = StellarRamps.starBrightness(0.45)
+        assertThat(day.red(200, 200).toDouble()).isWithin(3.0).of(255.0 * expected.r * shade)
+        assertThat(day.green(200, 200).toDouble()).isWithin(3.0).of(255.0 * expected.g * shade)
+        assertThat(day.blue(200, 200).toDouble()).isWithin(3.0).of(255.0 * expected.b * shade)
+        assertThat(day.blue(200, 200)).isLessThan(day.red(200, 200) * 3 / 4)
+
+        val night = renderStar(RenderState(nightMode = true), betelgeuse)
+        val white = renderStar(RenderState(nightMode = true), stellar(0.45))
+        night.savePng("star-colour-betelgeuse-night")
+        assertThat(night.count { _, g, b -> g > 0 || b > 0 }).isEqualTo(0)
+        // Luminance-normalised, so night mode dims it by at most ~10% against a white star.
+        val ratio = night.red(200, 200).toDouble() / white.red(200, 200)
+        assertThat(ratio).isAtLeast(0.88)
+        assertThat(ratio).isAtMost(1.0)
+    }
+
+    private fun renderStar(
+        state: RenderState,
+        appearance: PointAppearance,
+    ): Frame {
+        val renderer = MetalSkyRenderer(device, density = HALO_DENSITY)
+        renderer.setCamera(testCamera)
+        renderer.setRenderState(state)
+        val point = PointPrimitive(TestScene.CAMERA_LOS, appearance)
+        renderer.submit(LayerId("stars"), LayerScene(30, points = listOf(point)))
+        return renderOffscreen(device, renderer, 400, 400)
+    }
+
     private fun stellar(magnitude: Double) = PointAppearance.Stellar(magnitude)
 
     private fun lineRow(frame: Frame) = (150 until 250).maxBy { frame.green(HALO_FAR_COLUMN, it) }

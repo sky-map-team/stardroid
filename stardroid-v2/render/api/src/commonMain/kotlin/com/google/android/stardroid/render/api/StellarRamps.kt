@@ -14,7 +14,7 @@ package com.google.android.stardroid.render.api
  *
  * Pure and backend-agnostic because every backend needs these, and this object is the **golden
  * reference** for them. `:render:gles3` and `:render:metal` bake [starSizeDp], [starBrightness]
- * and [colorForIndex] into each vertex and evaluate [magnitudeAlpha] in the shader from a
+ * and [starTint] into each vertex and evaluate [magnitudeAlpha] in the shader from a
  * uniform; the shaders' copies of [magnitudeAlpha] and the constants are checked against this
  * file by the conformance and constant-parity tests.
  *
@@ -119,13 +119,47 @@ object StellarRamps {
         return FAINT_ALPHA_FLOOR + (1f - FAINT_ALPHA_FLOOR) * t
     }
 
+    /** At or fainter than this magnitude a star's tint is plain white. */
+    const val TINT_FAINT_MAGNITUDE = 4.5
+
+    /** At or brighter than this magnitude a star carries its full B−V tint. */
+    const val TINT_FULL_MAGNITUDE = 1.0
+
     /**
-     * Maps a B-V color index (negative = blue-hot, positive = red-cool) to an approximate tint via
-     * a blue -> white -> orange-red ramp. B-V outside roughly [-0.4, 2.0] is astrophysically rare,
-     * so the ramp clamps there; a missing index renders white.
+     * The colour a star of [magnitude] is tinted by its B−V [colorIndex] (sky-legibility.md §3),
+     * multiplied into [starBrightness]. A missing index is white.
+     *
+     * Saturation follows brightness: full at [TINT_FULL_MAGNITUDE], none at
+     * [TINT_FAINT_MAGNITUDE], because the eye sees no colour in faint stars. The tint is then
+     * scaled to the luminance of white (Rec. 601, the weights night mode uses), so colour barely
+     * changes how bright a star looks there; channels clip at 1, which leaves the reddest tints
+     * about 10% dimmer.
      */
-    fun colorForIndex(colorIndex: Double?): Rgba {
+    fun starTint(
+        colorIndex: Double?,
+        magnitude: Double,
+    ): Rgba {
         if (colorIndex == null) return Rgba.WHITE
+        val saturation = smoothstep(TINT_FAINT_MAGNITUDE, TINT_FULL_MAGNITUDE, magnitude)
+        if (saturation == 0f) return Rgba.WHITE
+        val tint = lerp(Rgba.WHITE, colorForIndex(colorIndex), saturation)
+        val luminance = luminance(tint)
+        return Rgba(
+            r = (tint.r / luminance).coerceAtMost(1f),
+            g = (tint.g / luminance).coerceAtMost(1f),
+            b = (tint.b / luminance).coerceAtMost(1f),
+        )
+    }
+
+    /** Rec. 601 luma: the shaders' `applyNightMode` weights. */
+    fun luminance(color: Rgba): Float = 0.299f * color.r + 0.587f * color.g + 0.114f * color.b
+
+    /**
+     * The fully saturated B−V ramp, blue → white → orange-red, before [starTint] fades and
+     * normalises it. B−V outside roughly [-0.4, 2.0] is astrophysically rare, so the ramp clamps
+     * there.
+     */
+    fun colorForIndex(colorIndex: Double): Rgba {
         val t = ((colorIndex + 0.4) / 2.4).coerceIn(0.0, 1.0)
         return if (t < 0.5) {
             lerp(BLUE_END, Rgba.WHITE, (t / 0.5).toFloat())
@@ -139,6 +173,16 @@ object StellarRamps {
 
     /** The red-cool end of the B−V ramp. */
     val RED_END = Rgba(1f, 0.7f, 0.4f)
+
+    // 0 at edge0, 1 at edge1, smooth between; edge0 > edge1 is allowed (GLSL's smoothstep).
+    private fun smoothstep(
+        edge0: Double,
+        edge1: Double,
+        x: Double,
+    ): Float {
+        val t = ((x - edge0) / (edge1 - edge0)).coerceIn(0.0, 1.0)
+        return (t * t * (3 - 2 * t)).toFloat()
+    }
 
     private fun lerp(
         a: Rgba,
