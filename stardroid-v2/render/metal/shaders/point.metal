@@ -8,6 +8,9 @@ struct PointVertex {
     float magnitude;
 };
 
+// StellarRamps.MIN_POINT_SIZE_PX: the faintest stars stay one pixel rather than vanishing.
+constant float MIN_POINT_SIZE_PX = 1.0;
+
 struct PointOut {
     float4 position [[position]];
     float pointSize [[point_size]];
@@ -23,7 +26,7 @@ vertex PointOut point_vertex(
     float4 color = float4(p.color);
     PointOut out;
     out.position = toMetalClip(u.viewProj * float4(float3(p.pos), 1.0));
-    out.pointSize = p.sizeDp * u.viewport.z;
+    out.pointSize = max(p.sizeDp * u.viewport.z, MIN_POINT_SIZE_PX);
     float alpha = color.a * magnitudeAlpha(p.magnitude, u.params.x);
     out.color = applyNightMode(float4(color.rgb, alpha), u.viewport.w);
     return out;

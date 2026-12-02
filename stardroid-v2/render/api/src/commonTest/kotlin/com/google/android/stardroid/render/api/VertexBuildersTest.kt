@@ -30,13 +30,13 @@ class VertexBuildersTest {
         assertThat(built.data.size).isEqualTo(2 * PointVertices.FLOATS_PER_VERTEX)
 
         val star = built.data.copyOfRange(0, PointVertices.FLOATS_PER_VERTEX).toList()
-        val shade = StellarRamps.magnitudeShade(2.0)
+        val shade = StellarRamps.starBrightness(2.0)
         val tint = StellarRamps.colorForIndex(null)
         assertThat(star)
             .containsExactly(
                 1f, 0f, 0f,
                 tint.r * shade, tint.g * shade, tint.b * shade, 1f,
-                StellarRamps.sizeDp(2.0), 2f,
+                StellarRamps.starSizeDp(2.0), 2f,
             ).inOrder()
 
         val fixed = built.data.copyOfRange(PointVertices.FLOATS_PER_VERTEX, built.data.size)

@@ -91,6 +91,13 @@ class ShaderConstantParityTest {
     }
 
     @Test
+    fun `the point size floor matches its Kotlin original`() {
+        assertThat(glslConstant("MIN_POINT_SIZE_PX", source("point.vert")))
+            .isWithin(1e-12)
+            .of(StellarRamps.MIN_POINT_SIZE_PX.toDouble())
+    }
+
+    @Test
     fun `the moon shading constants match their Kotlin originals`() {
         // These were private in :render:gles1's PhaseCompositor and hand-copied into
         // skyquad.frag, with nothing comparing them -- parity held by convention while the design
