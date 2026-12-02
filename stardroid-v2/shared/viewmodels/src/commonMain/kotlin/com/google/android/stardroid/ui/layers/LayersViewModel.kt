@@ -159,8 +159,9 @@ class LayersViewModel(
         skySettings.faintestStarMagnitude.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /**
-     * Stars at or above the horizon under the current limit, rounded for display (0 means fewer
-     * than 10), or null while unknown. Only computed while the sheet observes it.
+     * Stars above the horizon under the current limit, rounded for display (0 means fewer than
+     * 10), or null while unknown. May lag the clock by up to one time bucket
+     * ([VisibleStarCounter.BUCKET_MS]). Only computed while the sheet observes it.
      */
     val visibleStarCount: StateFlow<Int?> =
         (visibleStars?.counts(skySettings.faintestStarMagnitude) ?: emptyFlow())

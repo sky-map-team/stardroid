@@ -15,6 +15,7 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
@@ -35,7 +36,10 @@ class VisibleStarCounter(
     private val locations: Flow<LatLong>,
     private val times: Flow<Instant>,
 ) {
-    /** A null limit counts every star; the flow is empty until the catalogue has loaded. */
+    /**
+     * A null limit counts every star. The flow is empty until the catalogue has loaded, and the
+     * count may lag the clock by up to one [BUCKET_MS].
+     */
     fun counts(limit: Flow<Double?>): Flow<Int> {
         val skyState =
             combine(
@@ -52,6 +56,8 @@ class VisibleStarCounter(
                 .flowOn(Dispatchers.Default)
         return combine(tallies, limit) { tally, faintest -> tally.countAtOrBrighter(faintest) }
             .distinctUntilChanged()
+            // A catalogue that fails to load leaves the line out rather than crashing the sheet.
+            .catch { }
     }
 
     private fun timeBuckets(): Flow<Long> =
@@ -93,11 +99,16 @@ class VisibleStarCounter(
         }
     }
 
+    /** How many horizon passes have run; for tests of the reuse. */
+    internal var tallyRuns = 0
+        private set
+
     private fun tally(
         stars: List<Star>,
         place: LatLong,
         time: Instant,
     ): Tally {
+        tallyRuns++
         val running = IntArray(stars.size)
         var up = 0
         for ((i, star) in stars.withIndex()) {

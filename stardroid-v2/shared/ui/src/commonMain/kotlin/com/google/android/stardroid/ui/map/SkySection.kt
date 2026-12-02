@@ -31,7 +31,6 @@ import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -129,7 +128,6 @@ internal fun SkySection(
 }
 
 private val LEGEND_MAGNITUDES = 1..6
-private val LEGEND_BACKGROUND = Color(0xFF0B1020)
 
 /**
  * Discs at the size and brightness the map draws each magnitude, from the renderer's own ramp so
@@ -137,11 +135,14 @@ private val LEGEND_BACKGROUND = Color(0xFF0B1020)
  */
 @Composable
 private fun StarLegend() {
+    // Theme colours, so night mode's red scheme carries through to the key.
+    val sky = MaterialTheme.colorScheme.surfaceContainerLowest
+    val star = MaterialTheme.colorScheme.onSurface
     Row(
         modifier =
             Modifier.fillMaxWidth()
                 .padding(vertical = 8.dp)
-                .background(LEGEND_BACKGROUND, RoundedCornerShape(8.dp))
+                .background(sky, RoundedCornerShape(8.dp))
                 .padding(horizontal = 12.dp, vertical = 8.dp)
                 .clearAndSetSemantics {},
         horizontalArrangement = Arrangement.SpaceBetween,
@@ -154,13 +155,13 @@ private fun StarLegend() {
                     val brightness = StellarRamps.starBrightness(magnitude.toDouble())
                     Box(
                         Modifier.size(diameter)
-                            .background(Color.White.copy(alpha = brightness), CircleShape),
+                            .background(star.copy(alpha = brightness), CircleShape),
                     )
                 }
                 Text(
                     magnitude.toString(),
                     style = MaterialTheme.typography.labelSmall,
-                    color = Color.White.copy(alpha = LEGEND_LABEL_ALPHA),
+                    color = star.copy(alpha = LEGEND_LABEL_ALPHA),
                 )
             }
         }

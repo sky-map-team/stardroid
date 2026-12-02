@@ -17,9 +17,11 @@ import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.testing.assertThat
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.Instant
 import kotlin.test.Test
@@ -108,7 +110,22 @@ class VisibleStarCounterTest {
     @Test
     fun `minutes within a bucket do not recount`() =
         runTest {
-            assertThat(count(null, at = time + 4.minutes)).isEqualTo(count(null))
+            // Half a degree short of rising at `time`, so up four minutes later without bucketing.
+            val rising = star(2.5, lst + 90.5, 0.0)
+            val withRising = stars + rising
+            val atBucketStart =
+                VisibleStarCounter({ withRising }, flowOf(northern), flowOf(time))
+                    .counts(flowOf(null)).first()
+            val fourMinutesOn =
+                VisibleStarCounter({ withRising }, flowOf(northern), flowOf(time + 4.minutes))
+                    .counts(flowOf(null)).first()
+            assertThat(atBucketStart).isEqualTo(4)
+            assertThat(fourMinutesOn).isEqualTo(4)
+            // The next bucket does see it.
+            val nextBucket =
+                VisibleStarCounter({ withRising }, flowOf(northern), flowOf(time + 5.minutes))
+                    .counts(flowOf(null)).first()
+            assertThat(nextBucket).isEqualTo(5)
         }
 
     @Test
@@ -116,15 +133,20 @@ class VisibleStarCounterTest {
         runTest {
             var loads = 0
             val limit = MutableStateFlow<Double?>(null)
-            val counts =
-                VisibleStarCounter({
-                    loads++
-                    stars
-                }, flowOf(northern), flowOf(time))
-                    .counts(limit)
-            assertThat(counts.first()).isEqualTo(4)
+            val counter =
+                VisibleStarCounter(
+                    { loads++.let { stars } },
+                    flowOf(northern),
+                    flowOf(time),
+                )
+            val results = Channel<Int>(Channel.UNLIMITED)
+            backgroundScope.launch { counter.counts(limit).collect { results.send(it) } }
+            assertThat(results.receive()).isEqualTo(4)
             limit.value = 2.0
-            assertThat(counts.first()).isEqualTo(2)
+            assertThat(results.receive()).isEqualTo(2)
+            limit.value = 1.0
+            assertThat(results.receive()).isEqualTo(1)
+            assertThat(counter.tallyRuns).isEqualTo(1)
             assertThat(loads).isEqualTo(1)
         }
 
