@@ -10,6 +10,7 @@
 package com.google.android.stardroid.render.api
 
 import com.google.android.stardroid.math.Vector3
+import kotlin.math.min
 
 /**
  * Pure (no GL, no Android) per-frame label visibility filter (render-api.md "Label decluttering").
@@ -78,6 +79,16 @@ object LabelDeclutterer {
         lookDir: Vector3,
         dotProductThreshold: Float,
     ): Boolean = (labelPos dot lookDir).toFloat() >= dotProductThreshold
+
+    /**
+     * The cutoff for one label: [fovThreshold], tightened to the sky's [limit] when the label
+     * [obeysLimit] and a limit is set. Named DSOs and planets never obey it (sky-legibility §8.1).
+     */
+    fun labelThreshold(
+        fovThreshold: Double,
+        obeysLimit: Boolean,
+        limit: Double?,
+    ): Double = if (obeysLimit && limit != null) min(fovThreshold, limit) else fovThreshold
 
     /** Pass 2 alone: is this label bright enough to show at the current zoom? */
     fun passesMagnitude(

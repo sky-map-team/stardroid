@@ -39,6 +39,7 @@ class LabelFrame {
         projection: SkyProjection,
         viewport: Viewport,
         out: SpriteInstances,
+        magnitudeLimit: Double? = null,
     ) {
         if (atlas.glyphs.isEmpty()) return
         val lookDir = camera.lineOfSight
@@ -83,7 +84,11 @@ class LabelFrame {
                 eligible =
                     LabelDeclutterer.passesMagnitude(
                         label.magnitudeForThresholding,
-                        magLimit,
+                        LabelDeclutterer.labelThreshold(
+                            magLimit,
+                            label.obeysMagnitudeLimit,
+                            magnitudeLimit,
+                        ),
                     ),
             )
         }

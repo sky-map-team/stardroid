@@ -51,6 +51,7 @@ class LabelGlyph(
     val pos: Vector3,
     val priority: Int,
     val magnitude: Double?,
+    val obeysMagnitudeLimit: Boolean,
     val color: Rgba,
     val hasDetail: Boolean,
     val offsetDp: Double,
@@ -248,6 +249,7 @@ object LabelDrawer {
                     pos = label.pos,
                     priority = label.priority,
                     magnitude = label.magnitudeForThresholding,
+                    obeysMagnitudeLimit = label.obeysMagnitudeLimit,
                     color = label.style.color,
                     hasDetail = label.hasDetail,
                     offsetDp = label.style.offsetDp,
@@ -336,7 +338,15 @@ object LabelDrawer {
                 glyph.widthPx,
                 glyph.heightPx + if (glyph.hasDetail) underlineAllowance(glyph) else 0,
                 glyph.priority,
-                eligible = LabelDeclutterer.passesMagnitude(glyph.magnitude, magLimit),
+                eligible =
+                    LabelDeclutterer.passesMagnitude(
+                        glyph.magnitude,
+                        LabelDeclutterer.labelThreshold(
+                            magLimit,
+                            glyph.obeysMagnitudeLimit,
+                            state.magnitudeLimit,
+                        ),
+                    ),
             )
         }
         if (candidates.size == 0) return

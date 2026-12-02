@@ -140,6 +140,10 @@ data class EclipseShadow(
  * objects subtract a bonus so famous-but-faint targets still label) or drop it altogether (the
  * planets, so Neptune and Pluto stay named), while [priority] keeps the honest brightness order.
  *
+ * [obeysMagnitudeLimit] marks a star's label: it is also dropped past `RenderState.magnitudeLimit`,
+ * so the Faintest star slider removes the names of the stars it hides. Named DSOs and planets
+ * leave it false and keep their exemptions.
+ *
  * [hasDetail] says the named thing has something to show if tapped — an info card. Tapping only
  * identifies objects that have one, so today most star labels are silently untappable (see
  * `docs/info-card-coverage.md`); a backend that can afford it draws carded labels at full
@@ -155,6 +159,7 @@ data class LabelPrimitive(
     val priority: Int,
     val magnitudeForThresholding: Double? = null,
     val hasDetail: Boolean = false,
+    val obeysMagnitudeLimit: Boolean = false,
 )
 
 /**

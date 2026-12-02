@@ -57,17 +57,30 @@ class LabelPipelineTest {
         priority: Int = 1,
         hasDetail: Boolean = false,
         size: LabelSize = LabelSize.STANDARD,
-    ) = LabelPrimitive(pos, text, LabelStyle(size, white), priority, hasDetail = hasDetail)
+        magnitude: Double? = null,
+        obeysLimit: Boolean = false,
+    ) = LabelPrimitive(
+        pos,
+        text,
+        LabelStyle(size, white),
+        priority,
+        magnitudeForThresholding = magnitude,
+        hasDetail = hasDetail,
+        obeysMagnitudeLimit = obeysLimit,
+    )
 
     private fun atlas(vararg labels: LabelPrimitive) =
         LabelAtlas.build(labels.toList(), 1.0, 2f, FakeRasterizer(), maxTextureSizePx = 4096)
 
     /** Lays [atlas] out once with an instant fader, so the frame shows the declutter decision. */
-    private fun layout(atlas: LabelAtlas): SpriteInstances {
+    private fun layout(
+        atlas: LabelAtlas,
+        magnitudeLimit: Double? = null,
+    ): SpriteInstances {
         val out = SpriteInstances()
         val fader = LabelFader(fadeMillis = 0)
         fader.beginFrame(0)
-        LabelFrame().layout(atlas, fader, camera, projection, viewport, out)
+        LabelFrame().layout(atlas, fader, camera, projection, viewport, out, magnitudeLimit)
         fader.endFrame()
         return out
     }
@@ -156,6 +169,64 @@ class LabelPipelineTest {
         assertThat(out.size).isEqualTo(1)
         // The survivor samples Major's cell.
         assertThat(instance(out, 0)[4]).isEqualTo(built.glyphs[1].u0)
+    }
+
+    // ---- the sky limit and labels ---------------------------------------------------------
+
+    // The 60-degree test camera's FOV threshold is about 3.7, so mag 2 passes it unaided.
+    private val star = label("Star", magnitude = 2.0, obeysLimit = true)
+
+    @Test
+    fun aStarLabelWithinTheLimitIsDrawn() {
+        assertThat(layout(atlas(star), magnitudeLimit = 2.5).size).isEqualTo(1)
+    }
+
+    @Test
+    fun aStarLabelPastTheLimitIsDroppedEvenWhenTheFovWouldShowIt() {
+        assertThat(layout(atlas(star), magnitudeLimit = 1.5).size).isEqualTo(0)
+    }
+
+    @Test
+    fun aStarLabelWithNoLimitFollowsTheFovThresholdAlone() {
+        assertThat(layout(atlas(star), magnitudeLimit = null).size).isEqualTo(1)
+    }
+
+    @Test
+    fun aLooseLimitDoesNotRaiseTheFovThreshold() {
+        val faint = label("Faint", magnitude = 5.0, obeysLimit = true)
+        assertThat(layout(atlas(faint), magnitudeLimit = 9.0).size).isEqualTo(0)
+    }
+
+    @Test
+    fun labelsThatDoNotObeyTheLimitKeepTheirExemptions() {
+        // A named DSO (biased magnitude, no obey flag) and a planet (no magnitude).
+        val dso = label("M57", pos = Vector3.UNIT_X, magnitude = 1.0)
+        val planet = label("Neptune", pos = Vector3(1.0, 0.3, 0.0).normalized(), magnitude = null)
+        assertThat(layout(atlas(dso, planet), magnitudeLimit = -5.0).size).isEqualTo(2)
+    }
+
+    @Test
+    fun aStarLabelFadesOutAsTheLimitFallsRatherThanPopping() {
+        val built = atlas(star)
+        val fader = LabelFader(fadeMillis = 200)
+        val frame = LabelFrame()
+
+        fun alphaAt(
+            nowMillis: Long,
+            limit: Double,
+        ): Float {
+            val out = SpriteInstances()
+            fader.beginFrame(nowMillis)
+            frame.layout(built, fader, camera, projection, viewport, out, limit)
+            fader.endFrame()
+            return if (out.size == 0) 0f else instance(out, 0)[11]
+        }
+        // Fully in (the fader needs a few steps from its first, zero-length frame).
+        for (t in 0L..300L step 50L) alphaAt(t, limit = 2.5)
+        val before = alphaAt(350L, limit = 2.5)
+        val midway = alphaAt(400L, limit = 1.5)
+        assertThat(before).isWithin(1e-6f).of(LabelFrame.NO_DETAIL_ALPHA)
+        assertThat(midway > 0f && midway < before).isTrue()
     }
 
     // ---- IconSprites ------------------------------------------------------------------------

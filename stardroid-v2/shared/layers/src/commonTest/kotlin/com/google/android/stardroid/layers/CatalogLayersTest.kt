@@ -112,6 +112,19 @@ class CatalogLayersTest {
     }
 
     @Test
+    fun `only star labels obey the sky magnitude limit`() {
+        val star = obj("star/sirius", LayerKind.STARS, "star", "Sirius", magnitude = -1.46)
+        val dso = obj("dso/m31", LayerKind.DEEP_SKY, "galaxy.spiral", "M31", magnitude = 3.4)
+        val starLabel =
+            CatalogLayers.StarsMapping.toScene(30, listOf(star), emptyList()).labels.single()
+        val dsoLabel =
+            CatalogLayers.DeepSkyMapping.toScene(20, listOf(dso), emptyList()).labels.single()
+
+        assertThat(starLabel.obeysMagnitudeLimit).isTrue()
+        assertThat(dsoLabel.obeysMagnitudeLimit).isFalse()
+    }
+
+    @Test
     fun `deep-sky labels get a magnitude bonus so faint DSOs still label when zoomed in`() {
         // The Ring Nebula: mag 9.0, fainter than the ~8.4 threshold reachable at maximum zoom.
         val ringNebula =

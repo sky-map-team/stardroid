@@ -275,7 +275,15 @@ class MetalSkyRenderer(
             val fader = faders.getOrPut(layerId) { LabelFader(labelFadeMillis) }
             fader.beginFrame(nowMillis)
             sprites.clear()
-            labelFrame.layout(labelGpu.atlas, fader, camera, projection, viewport, sprites)
+            labelFrame.layout(
+                labelGpu.atlas,
+                fader,
+                camera,
+                projection,
+                viewport,
+                sprites,
+                state.magnitudeLimit,
+            )
             fader.endFrame()
             animating = animating || fader.animating
             drawSprites(encoder, viewport, state, haloTexels = LabelFrame.HALO_TEXELS) { page ->
