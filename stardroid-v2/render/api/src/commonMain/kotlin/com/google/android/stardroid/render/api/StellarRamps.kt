@@ -46,7 +46,12 @@ object StellarRamps {
     /** How much [starSizeDp] shrinks per magnitude. */
     private const val RAMP_SIZE_DP_PER_MAGNITUDE = 0.78
 
-    /** No point is drawn smaller than this, in physical pixels, however faint. */
+    /**
+     * No point is drawn smaller than this, in physical pixels, however faint. Not yet effective:
+     * the point fragment shaders' feathered disc gives an off-centre 1 px sprite no coverage, so
+     * floored stars vanish. No catalogue star reaches the floor at phone densities until the
+     * [starSizeDp] aid or a deeper catalogue arrives.
+     */
     const val MIN_POINT_SIZE_PX = 1f
 
     // The table in sky-legibility.md §2.1. Linear between knots, flat beyond both ends.
