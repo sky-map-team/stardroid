@@ -42,6 +42,7 @@ import com.google.android.stardroid.sensors.SensorStatusSource
 import com.google.android.stardroid.settings.DataStoreSettings
 import com.google.android.stardroid.settings.RendererBackend
 import com.google.android.stardroid.settings.Settings
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.startup.DataStoreStartupState
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.startup.ExperimentConfig
@@ -104,6 +105,11 @@ object AppModule {
             rendererBackendDefault = { defaultBackend },
         )
     }
+
+    /** One per app: the Layers sheet sets it and the map draws with it. */
+    @Provides
+    @Singleton
+    fun skySettings(settings: Settings): SkySettings = SkySettings(settings)
 
     /**
      * The satellite element sets (D92/D95). The store lives under `filesDir`, not `cacheDir`:

@@ -84,6 +84,18 @@ class MetalShaderConstantParityTest {
     }
 
     @Test
+    fun theRingAlphaIsScaledByTheSlotTheRendererWritesTheHaloStrengthTo() {
+        // FrameUniforms is a float4x4, then the viewport float4, then params.
+        val paramsStart = 16 + 4
+        assertThat(MAGNITUDE_LIMIT_SLOT).isEqualTo(paramsStart)
+        assertThat(HALO_STRENGTH_SLOT - paramsStart in 1..3).isTrue()
+        val component = "xyzw"[HALO_STRENGTH_SLOT - paramsStart]
+        val haloAlpha =
+            "out.haloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha * u.params.$component :"
+        assertThat(MetalShaderSource.SOURCE).contains(haloAlpha)
+    }
+
+    @Test
     fun theMoonShadingConstantsMatchTheirKotlinOriginals() {
         val expected =
             mapOf(

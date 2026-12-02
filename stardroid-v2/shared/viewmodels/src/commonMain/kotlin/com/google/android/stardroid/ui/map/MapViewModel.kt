@@ -36,6 +36,7 @@ import com.google.android.stardroid.render.api.SkyGradient
 import com.google.android.stardroid.sensors.MagneticDeclinationSource
 import com.google.android.stardroid.sensors.OrientationSource
 import com.google.android.stardroid.settings.Settings
+import com.google.android.stardroid.settings.SkySettings
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -93,6 +94,7 @@ class MapViewModel(
     private val declinationSource: MagneticDeclinationSource,
     private val locations: Flow<LatLong>,
     private val settings: Settings,
+    private val skySettings: SkySettings,
     private val ephemeris: Ephemeris,
     private val timeFlow: Flow<Instant>,
     private val now: () -> Instant,
@@ -274,14 +276,15 @@ class MapViewModel(
     /** What the render binder feeds `SkyRenderer.setRenderState`. */
     val renderState: Flow<RenderState> =
         combine(
-            settings.nightMode,
+            combine(settings.nightMode, skySettings.magnitudeLimit, ::Pair),
             settings.fontSize,
             skyGradients(),
             _arMode,
             effectiveArScrim(),
-        ) { night, font, gradient, ar, scrim ->
+        ) { (night, limit), font, gradient, ar, scrim ->
             RenderState(
                 nightMode = night,
+                magnitudeLimit = limit,
                 labelScaleFactor = font.scale,
                 skyGradient = gradient,
                 transparentBackground = ar,

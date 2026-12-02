@@ -32,10 +32,11 @@ vertex PointOut point_vertex(
     float alpha = color.a * magnitudeAlpha(p.magnitude, u.params.x);
     out.color = applyNightMode(float4(color.rgb, alpha), u.viewport.w);
 
-    // ChartHalo: grow the sprite so the fragment shader has room for the ring.
+    // ChartHalo: grow the sprite so the fragment shader has room for the ring. params.y fades the
+    // ring out on a lit sky without moving the disc.
     float haloPx = chartHaloWidthDp(p.magnitude) * u.viewport.z;
     out.discRadius = out.pointSize / (out.pointSize + 2.0 * haloPx);
-    out.haloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha : 0.0;
+    out.haloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha * u.params.y : 0.0;
     out.pointSize += 2.0 * haloPx;
     return out;
 }
