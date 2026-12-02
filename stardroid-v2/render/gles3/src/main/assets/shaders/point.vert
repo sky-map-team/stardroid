@@ -19,10 +19,18 @@ uniform bool uNightMode;
 const float MIN_POINT_SIZE_PX = 1.0;
 
 out vec4 vColor;
+out float vHaloAlpha;
+out float vDiscRadius;
 
 void main() {
     gl_Position = uViewProj * vec4(aPos, 1.0);
     gl_PointSize = max(aSizeDp * uDensity, MIN_POINT_SIZE_PX);
     float alpha = aColor.a * magnitudeAlpha(aMagnitude, uMagnitudeLimit);
     vColor = applyNightMode(vec4(aColor.rgb, alpha), uNightMode);
+
+    // The chart halo widens the sprite around the disc; the fragment shader draws the ring.
+    float haloPx = chartHaloWidthDp(aMagnitude) * uDensity;
+    vDiscRadius = gl_PointSize / (gl_PointSize + 2.0 * haloPx);
+    vHaloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha : 0.0;
+    gl_PointSize += 2.0 * haloPx;
 }

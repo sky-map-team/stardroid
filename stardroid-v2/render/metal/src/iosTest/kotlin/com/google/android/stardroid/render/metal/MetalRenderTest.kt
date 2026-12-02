@@ -11,15 +11,19 @@ package com.google.android.stardroid.render.metal
 
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.Ground
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.LinePrimitive
+import com.google.android.stardroid.render.api.PointAppearance
+import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyGradient
+import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.testscene.TestScene
 import platform.Metal.MTLPixelFormatBGRA8Unorm
@@ -106,6 +110,70 @@ class MetalRenderTest {
         // Only ~16% of the scene's stars survive, but the size ramp draws them largest, so they
         // keep about two thirds of the lit area.
         assertThat(limited).isLessThan(unlimited * 3 / 4)
+    }
+
+    @Test
+    fun aLinePassingUnderAStarStopsShortOfIt() {
+        // sky-legibility.md §2.2: the star's halo is drawn after the line, so the line has a dark
+        // gap around the disc. A green equator in a shallow layer, a star on it at frame centre.
+        val frame = renderLineUnderStar(RenderState())
+        frame.savePng("halo-line-gap")
+        val row = (150 until 250).maxBy { frame.green(HALO_FAR_COLUMN, it) }
+        val far = frame.green(HALO_FAR_COLUMN, row)
+        assertThat(far).isGreaterThan(200)
+        for (column in listOf(200 + haloOffsetPx(), 199 - haloOffsetPx())) {
+            assertThat(frame.green(column, row).toDouble())
+                .isWithin(0.1 * far)
+                .of(far * (1.0 - ChartHalo.ALPHA))
+        }
+        // The disc itself still draws on top.
+        assertThat(frame.red(200, row)).isGreaterThan(150)
+    }
+
+    @Test
+    fun theHaloGapSurvivesNightMode() {
+        val frame = renderLineUnderStar(RenderState(nightMode = true))
+        frame.savePng("halo-line-gap-night")
+        val row = (150 until 250).maxBy { frame.red(HALO_FAR_COLUMN, it) }
+        val far = frame.red(HALO_FAR_COLUMN, row)
+        assertThat(far).isGreaterThan(100)
+        assertThat(frame.red(200 + haloOffsetPx(), row)).isLessThan((far * 0.45).toInt())
+        assertThat(frame.count { _, g, b -> g > 0 || b > 0 }).isEqualTo(0)
+    }
+
+    @Test
+    fun overTheCameraTheHaloIsADarkRing() {
+        // A transparent background: off the line the ring is black with enough alpha to darken
+        // the camera picture behind it, and on the line it still cuts the gap.
+        val frame = renderLineUnderStar(RenderState(transparentBackground = true))
+        frame.savePng("halo-line-gap-camera")
+        val row = (150 until 250).maxBy { frame.green(HALO_FAR_COLUMN, it) }
+        val far = frame.green(HALO_FAR_COLUMN, row)
+        assertThat(frame.green(200 + haloOffsetPx(), row)).isLessThan((far * 0.45).toInt())
+        val above = 199 - haloOffsetPx()
+        assertThat(frame.alpha(200, above)).isGreaterThan(100)
+        assertThat(frame.red(200, above) + frame.green(200, above)).isAtMost(3)
+        assertThat(frame.alpha(200, above - 20)).isEqualTo(0)
+    }
+
+    private fun renderLineUnderStar(state: RenderState): Frame {
+        val renderer = MetalSkyRenderer(device, density = HALO_DENSITY)
+        renderer.setCamera(testCamera)
+        renderer.setRenderState(state)
+        val green = Rgba(0f, 1f, 0f)
+        renderer.submit(
+            LayerId("lines"),
+            LayerScene(10, lines = listOf(equator(widthDp = 2.0).copy(color = green))),
+        )
+        val star = PointPrimitive(TestScene.CAMERA_LOS, PointAppearance.Stellar(HALO_MAGNITUDE))
+        renderer.submit(LayerId("stars"), LayerScene(30, points = listOf(star)))
+        return renderOffscreen(device, renderer, 400, 400)
+    }
+
+    /** Pixels from the star's centre to a pixel in the middle of its halo ring. */
+    private fun haloOffsetPx(): Int {
+        val discRadiusPx = StellarRamps.sizeDp(HALO_MAGNITUDE) * HALO_DENSITY / 2
+        return (discRadiusPx + ChartHalo.WIDTH_DP * HALO_DENSITY / 2).toInt()
     }
 
     @Test
@@ -200,6 +268,14 @@ class MetalRenderTest {
         val shallowColumn = 433
         assertThat(frame.red(horizonColumn, frame.brightestRow(horizonColumn))).isGreaterThan(250)
         assertThat(frame.red(shallowColumn, frame.brightestRow(shallowColumn))).isLessThan(235)
+    }
+
+    private companion object {
+        const val HALO_DENSITY = 3f
+        const val HALO_MAGNITUDE = 3.0
+
+        /** On the equator, well clear of the star at the frame centre. */
+        const val HALO_FAR_COLUMN = 120
     }
 
     /** The test ground: the app's own palette (SkyColors), at the default opacity. */

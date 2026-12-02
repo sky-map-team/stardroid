@@ -65,6 +65,11 @@ internal class Frame(
         y: Int,
     ): Int = channel(x, y, 0)
 
+    fun alpha(
+        x: Int,
+        y: Int,
+    ): Int = channel(x, y, 3)
+
     private fun channel(
         x: Int,
         y: Int,

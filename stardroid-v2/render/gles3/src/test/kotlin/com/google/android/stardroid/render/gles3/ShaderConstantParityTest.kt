@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.render.gles3
 
+import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.MoonShading
 import com.google.android.stardroid.render.api.StellarRamps
@@ -95,6 +96,19 @@ class ShaderConstantParityTest {
         assertThat(glslConstant("MIN_POINT_SIZE_PX", source("point.vert")))
             .isWithin(1e-12)
             .of(StellarRamps.MIN_POINT_SIZE_PX.toDouble())
+    }
+
+    @Test
+    fun `the chart halo constants match their Kotlin originals`() {
+        val expected =
+            mapOf(
+                "CHART_HALO_WIDTH_DP" to ChartHalo.WIDTH_DP,
+                "CHART_HALO_ALPHA" to ChartHalo.ALPHA,
+                "CHART_HALO_MIN_MAGNITUDE" to ChartHalo.MIN_MAGNITUDE,
+            )
+        for ((name, kotlinValue) in expected) {
+            assertThat(glslConstant(name)).isWithin(1e-6).of(kotlinValue.toDouble())
+        }
     }
 
     @Test
