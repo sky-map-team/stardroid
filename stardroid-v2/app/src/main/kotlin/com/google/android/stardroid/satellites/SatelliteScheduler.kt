@@ -51,11 +51,10 @@ fun satelliteScheduleAction(
     }
 
 /**
- * True only when the user themselves just switched the feature on during a session we were
- * already following: the data-consent or layer switch went off to on while the flag and terms
- * already held. Any other opening keeps its jitter, because the user's tap is the only trigger
- * that scatters itself. Reopening the app after lapsed use, a Remote Config flip, a staged
- * rollout and first emissions (`previous == null`) all arrive in correlated waves.
+ * True only when the user themselves just switched the data-consent or layer setting on during a
+ * session we were already following, with the flag and terms already holding. Their tap scatters
+ * itself; every other opening arrives in correlated waves and keeps the jitter. A rapid off/on
+ * repeat is bounded by the repository's 2-hour floor and breaker.
  */
 fun startsImmediately(
     previous: SatelliteFetchConditions?,
@@ -80,9 +79,8 @@ fun startsImmediately(
  *    waits for connectivity rather than failing and burning a scheduled run.
  *  - **Up to five minutes of random initial delay**, except when the user has just switched the
  *    feature on ([startsImmediately]): their own timing already scatters those, and they are
- *    waiting. Installs are scattered by install time, but a staged Play rollout or a Remote Config
- *    flip reaching many devices in a coordinated window is a real herd source, and those keep the
- *    delay. Either way the delay fixes the device's phase for the 12-hour period.
+ *    waiting. A staged Play rollout or a Remote Config flip reaching many devices in a
+ *    coordinated window is a real herd source, and those keep the delay. Either way the delay fixes the device's phase for the 12-hour period.
  *  - **Scheduled only for people using the feature**, and only from a session they can see: see
  *    [SatelliteFetchConditions] and [satelliteScheduleAction]. Cancelled as soon as a setting
  *    turns off, and by the worker once use lapses.
@@ -107,8 +105,8 @@ object SatelliteScheduler {
      * `KEEP` means an existing schedule — including its already-drawn jitter — survives, so
      * repeated calls across app starts do not reset the clock and turn every launch into a fetch.
      *
-     * Private on purpose: every automatic schedule must come through [follow], and only
-     * [startsImmediately] may skip the jitter.
+     * Private on purpose: every automatic schedule must come through [follow], the only caller
+     * that passes `immediate`, and only from [startsImmediately].
      */
     private fun ensureScheduled(
         context: Context,

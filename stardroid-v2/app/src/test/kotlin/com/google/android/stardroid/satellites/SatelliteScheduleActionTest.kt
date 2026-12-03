@@ -134,4 +134,10 @@ class SatelliteScheduleActionTest {
         val widgetOnly = ready.copy(lastForegroundAt = null, backgroundUse = false)
         assertThat(startsImmediately(widgetOnly, widgetOnly.copy(backgroundUse = true))).isFalse()
     }
+
+    @Test
+    fun `a layer switch with the flag or terms off keeps its jitter`() {
+        assertThat(startsImmediately(layerOff, ready.copy(featureEnabled = false))).isFalse()
+        assertThat(startsImmediately(layerOff, ready.copy(termsAccepted = false))).isFalse()
+    }
 }
