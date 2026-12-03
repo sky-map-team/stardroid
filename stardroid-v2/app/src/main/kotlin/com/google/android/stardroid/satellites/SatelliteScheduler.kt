@@ -51,14 +51,23 @@ fun satelliteScheduleAction(
     }
 
 /**
- * True when the fetch gates just opened during a session we were already following, which means
- * the user switched the feature on and is waiting for data. The first emission of a session
- * (`previous == null`) is not that: it covers updates and flag flips, which keep their jitter.
+ * True only when the user themselves just switched the feature on during a session we were
+ * already following: the data-consent or layer switch went off to on while the flag and terms
+ * already held. Any other opening keeps its jitter, because the user's tap is the only trigger
+ * that scatters itself. Reopening the app after lapsed use, a Remote Config flip, a staged
+ * rollout and first emissions (`previous == null`) all arrive in correlated waves.
  */
 fun startsImmediately(
     previous: SatelliteFetchConditions?,
-    now: Instant,
-): Boolean = previous != null && !previous.allowFetch(now)
+    current: SatelliteFetchConditions,
+): Boolean {
+    if (previous == null) return false
+    if (!(previous.featureEnabled && previous.termsAccepted)) return false
+    if (!(current.featureEnabled && current.termsAccepted)) return false
+    val consentOn = !previous.dataConsented && current.dataConsented
+    val layerOn = !previous.layerEnabled && current.layerEnabled
+    return consentOn || layerOn
+}
 
 /**
  * Schedules the periodic CelesTrak fetch (D92).
@@ -97,8 +106,11 @@ object SatelliteScheduler {
      *
      * `KEEP` means an existing schedule — including its already-drawn jitter — survives, so
      * repeated calls across app starts do not reset the clock and turn every launch into a fetch.
+     *
+     * Private on purpose: every automatic schedule must come through [follow], and only
+     * [startsImmediately] may skip the jitter.
      */
-    fun ensureScheduled(
+    private fun ensureScheduled(
         context: Context,
         random: Random = Random.Default,
         immediate: Boolean = false,
@@ -141,7 +153,7 @@ object SatelliteScheduler {
             val now = Clock.System.now()
             when (satelliteScheduleAction(conditions, now, userVisible)) {
                 SatelliteScheduleAction.SCHEDULE ->
-                    ensureScheduled(context, immediate = startsImmediately(previous, now))
+                    ensureScheduled(context, immediate = startsImmediately(previous, conditions))
                 SatelliteScheduleAction.CANCEL -> cancel(context)
                 SatelliteScheduleAction.LEAVE -> Unit
             }

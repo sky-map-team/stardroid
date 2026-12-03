@@ -95,18 +95,43 @@ class SatelliteScheduleActionTest {
     }
 
     @Test
-    fun `switching the feature on mid-session starts immediately`() {
-        assertThat(startsImmediately(layerOff, now)).isTrue()
-        assertThat(startsImmediately(lapsed, now)).isTrue()
+    fun `the user switching the layer on mid-session starts immediately`() {
+        assertThat(startsImmediately(layerOff, ready)).isTrue()
+    }
+
+    @Test
+    fun `the user granting data consent mid-session starts immediately`() {
+        assertThat(startsImmediately(ready.copy(dataConsented = false), ready)).isTrue()
     }
 
     @Test
     fun `the first emission of a session keeps its jitter`() {
-        assertThat(startsImmediately(null, now)).isFalse()
+        assertThat(startsImmediately(null, ready)).isFalse()
     }
 
     @Test
     fun `a change while the gates were already open keeps its jitter`() {
-        assertThat(startsImmediately(ready, now)).isFalse()
+        assertThat(startsImmediately(ready, ready.copy(backgroundUse = true))).isFalse()
+    }
+
+    @Test
+    fun `reopening after lapsed use keeps its jitter`() {
+        assertThat(startsImmediately(lapsed, ready)).isFalse()
+    }
+
+    @Test
+    fun `a Remote Config flip keeps its jitter`() {
+        assertThat(startsImmediately(ready.copy(featureEnabled = false), ready)).isFalse()
+    }
+
+    @Test
+    fun `accepting the terms keeps its jitter`() {
+        assertThat(startsImmediately(ready.copy(termsAccepted = false), ready)).isFalse()
+    }
+
+    @Test
+    fun `a widget or alert opening the gate keeps its jitter`() {
+        val widgetOnly = ready.copy(lastForegroundAt = null, backgroundUse = false)
+        assertThat(startsImmediately(widgetOnly, widgetOnly.copy(backgroundUse = true))).isFalse()
     }
 }
