@@ -41,6 +41,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -51,6 +52,7 @@ import com.google.android.stardroid.settings.FontSize
 import com.google.android.stardroid.settings.OneEuroEaseOff
 import com.google.android.stardroid.settings.OneEuroSteadiness
 import com.google.android.stardroid.settings.RendererBackend
+import com.google.android.stardroid.ui.common.PRIVACY_POLICY_URL
 import com.google.android.stardroid.ui.common.announcementsSummaryResource
 import com.google.android.stardroid.ui.common.notificationsBlocked
 import com.google.android.stardroid.ui.common.rememberNotificationPermissionRequest
@@ -128,13 +130,16 @@ import com.google.android.stardroid.ui.resources.settings_view_direction_rotate9
 import com.google.android.stardroid.ui.resources.settings_view_direction_standard
 import com.google.android.stardroid.ui.resources.settings_view_direction_summary
 import com.google.android.stardroid.ui.resources.settings_view_direction_telescope
+import com.google.android.stardroid.ui.resources.support_privacy_desc
+import com.google.android.stardroid.ui.resources.support_privacy_title
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * The settings screen — v1's `EditSettingsActivity` four sections (controls / appearance /
- * sensors / other) as a full-screen Compose overlay. "Other" holds the analytics opt-out
- * (D49); v1's sound-effects toggle still waits for sounds to be ported (D45).
+ * sensors / other) as a full-screen Compose overlay. "Other" holds the analytics opt-out (D49)
+ * and the privacy policy link; v1's sound-effects toggle still waits for sounds to be ported
+ * (D45).
  *
  * A platform shows only the rows it acts on: [SettingsViewModel]'s flags hide the rest (iOS has
  * no classic sensor path and no analytics), and a null [onOpenDiagnostics] hides that row. Back
@@ -149,6 +154,7 @@ fun SettingsScreen(
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val legacyPathActive by viewModel.legacyPathActive.collectAsStateWithLifecycle()
+    val uriHandler = LocalUriHandler.current
     Scaffold(
         topBar = {
             TopAppBar(
@@ -297,12 +303,7 @@ fun SettingsScreen(
                     NotificationsSection(state, viewModel)
                 }
 
-                if (viewModel.analyticsChoiceAvailable ||
-                    viewModel.announcementsAvailable ||
-                    onOpenDiagnostics != null
-                ) {
-                    SectionHeader(Res.string.settings_section_other)
-                }
+                SectionHeader(Res.string.settings_section_other)
                 if (viewModel.analyticsChoiceAvailable) {
                     SwitchRow(
                         title = stringResource(Res.string.enable_analytics),
@@ -311,6 +312,12 @@ fun SettingsScreen(
                         onCheckedChange = viewModel::setEnableAnalytics,
                     )
                 }
+                // Unconditional: the stores expect the policy to be reachable in-app.
+                NavigationRow(
+                    title = stringResource(Res.string.support_privacy_title),
+                    summary = stringResource(Res.string.support_privacy_desc),
+                    onClick = { uriHandler.openUri(PRIVACY_POLICY_URL) },
+                )
                 if (viewModel.announcementsAvailable) {
                     SwitchRow(
                         title = stringResource(Res.string.settings_announcements),
