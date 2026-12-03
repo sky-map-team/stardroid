@@ -165,6 +165,14 @@ class LayersViewModel(
         viewModelScope.launch { skySettings.commit(magnitude) }
     }
 
+    /** The Sky section's "Star colors" switch (sky-legibility.md §3). */
+    val starColors: StateFlow<Boolean> =
+        settings.starColors.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    fun setStarColors(enabled: Boolean) {
+        viewModelScope.launch { settings.setStarColors(enabled) }
+    }
+
     /** The Sky section's "Bright star glow" switch (sky-legibility.md §2.3). */
     val firstMagnitudeGlow: StateFlow<Boolean> =
         settings.firstMagnitudeGlow.stateIn(viewModelScope, SharingStarted.Eagerly, true)

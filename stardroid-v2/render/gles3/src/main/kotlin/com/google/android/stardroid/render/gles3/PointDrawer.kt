@@ -63,7 +63,7 @@ object PointDrawer {
             when (val appearance = point.appearance) {
                 is PointAppearance.Stellar -> {
                     val shade = StellarRamps.starBrightness(appearance.magnitude)
-                    val tint = StellarRamps.colorForIndex(appearance.colorIndex)
+                    val tint = StellarRamps.starTint(appearance.colorIndex, appearance.magnitude)
                     data.put(tint.r * shade).put(tint.g * shade).put(tint.b * shade).put(1f)
                     data.put(StellarRamps.starSizeDp(appearance.magnitude))
                     data.put(appearance.magnitude.toFloat())

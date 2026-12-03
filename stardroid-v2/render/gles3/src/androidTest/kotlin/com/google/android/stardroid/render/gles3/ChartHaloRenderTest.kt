@@ -224,7 +224,7 @@ class ChartHaloRenderTest {
         // and a disc that fills an ungrown sprite.
         val magnitude = 3.0
         val shade = StellarRamps.starBrightness(magnitude)
-        val tint = StellarRamps.colorForIndex(null)
+        val tint = StellarRamps.starTint(null, magnitude)
         val unhaloed =
             PointAppearance.Fixed(
                 Rgba(tint.r * shade, tint.g * shade, tint.b * shade),

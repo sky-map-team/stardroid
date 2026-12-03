@@ -42,18 +42,23 @@ import com.google.android.stardroid.ui.resources.sky_faintest_star
 import com.google.android.stardroid.ui.resources.sky_faintest_star_all
 import com.google.android.stardroid.ui.resources.sky_faintest_star_hint
 import com.google.android.stardroid.ui.resources.sky_faintest_star_value
+import com.google.android.stardroid.ui.resources.sky_star_colors
+import com.google.android.stardroid.ui.resources.sky_star_colors_hint
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * The Layers sheet's Sky section (sky-legibility.md §1.7): the "Faintest star" slider, the only
- * place the magnitude number is shown. Its right end is "All stars", no limit. Then the
- * "Bright star glow" switch (§2.3).
+ * place the magnitude number is shown, whose right end is "All stars", no limit; then the
+ * "Star colors" (§3) and "Bright star glow" (§2.3) switches.
  */
 @Composable
 internal fun SkySection(
     faintestStar: Double?,
     onPreview: (Double?) -> Unit,
     onCommit: (Double?) -> Unit,
+    starColors: Boolean,
+    onStarColorsChange: (Boolean) -> Unit,
     firstMagnitudeGlow: Boolean,
     onFirstMagnitudeGlowChange: (Boolean) -> Unit,
 ) {
@@ -109,29 +114,47 @@ internal fun SkySection(
                     stateDescription = valueText
                 },
         )
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .toggleable(
-                    value = firstMagnitudeGlow,
-                    role = Role.Switch,
-                    onValueChange = onFirstMagnitudeGlowChange,
-                ).padding(vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    stringResource(Res.string.sky_bright_star_glow),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                Text(
-                    stringResource(Res.string.sky_bright_star_glow_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            // The row is the toggle; a second clickable here would be a second focus stop.
-            Switch(checked = firstMagnitudeGlow, onCheckedChange = null)
+        SkySwitch(
+            checked = starColors,
+            onCheckedChange = onStarColorsChange,
+            label = Res.string.sky_star_colors,
+            hint = Res.string.sky_star_colors_hint,
+        )
+        SkySwitch(
+            checked = firstMagnitudeGlow,
+            onCheckedChange = onFirstMagnitudeGlowChange,
+            label = Res.string.sky_bright_star_glow,
+            hint = Res.string.sky_bright_star_glow_hint,
+        )
+    }
+}
+
+@Composable
+private fun SkySwitch(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    label: StringResource,
+    hint: StringResource,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .toggleable(
+                value = checked,
+                role = Role.Switch,
+                onValueChange = onCheckedChange,
+            ).padding(vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(stringResource(label), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                stringResource(hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
+        // The row is the toggle; a second clickable here would be a second focus stop.
+        Switch(checked = checked, onCheckedChange = null)
     }
 }

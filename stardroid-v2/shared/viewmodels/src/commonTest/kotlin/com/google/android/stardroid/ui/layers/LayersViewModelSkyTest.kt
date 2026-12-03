@@ -106,4 +106,16 @@ class LayersViewModelSkyTest {
             runCurrent()
             assertThat(other.faintestStar.value).isEqualTo(2.5)
         }
+
+    @Test
+    fun `star colors default on and the switch persists`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModel()
+            runCurrent()
+            assertThat(vm.starColors.value).isTrue()
+            vm.setStarColors(false)
+            runCurrent()
+            assertThat(settings.starColorsState.value).isFalse()
+            assertThat(vm.starColors.value).isFalse()
+        }
 }

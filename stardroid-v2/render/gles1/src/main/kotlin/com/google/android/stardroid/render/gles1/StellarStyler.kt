@@ -69,8 +69,8 @@ object StellarStyler {
         val sizeDp = StellarRamps.sizeDp(stellar.magnitude)
         val alpha = StellarRamps.magnitudeAlpha(stellar.magnitude, state.magnitudeLimit)
         val shade = StellarRamps.magnitudeShade(stellar.magnitude)
-        val tint = StellarRamps.colorForIndex(stellar.colorIndex)
-        val shaded = Rgba(tint.r * shade, tint.g * shade, tint.b * shade, alpha)
+        // B−V is ignored: star colour (sky-legibility.md §3) is GLES3/Metal only.
+        val shaded = Rgba(shade, shade, shade, alpha)
         val color = applyNightMode(shaded, state.nightMode)
         return StarAppearance(color, sizeDp * density)
     }

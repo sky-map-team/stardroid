@@ -94,13 +94,10 @@ class StellarStylerTest {
     }
 
     @Test
-    fun `negative color index skews blue, positive skews red`() {
-        val blueAppearance = PointAppearance.Stellar(2.0, colorIndex = -0.4)
-        val redAppearance = PointAppearance.Stellar(2.0, colorIndex = 2.0)
-        val blue = StellarStyler.style(blueAppearance, defaultState, density = 1f)
-        val red = StellarStyler.style(redAppearance, defaultState, density = 1f)
-        assertThat(blue.color.b).isGreaterThan(blue.color.r)
-        assertThat(red.color.r).isGreaterThan(red.color.b)
+    fun `color index is ignored, so stars stay grey-white`() {
+        val red = StellarStyler.style(PointAppearance.Stellar(0.5, 2.0), defaultState, 1f)
+        val plain = StellarStyler.style(PointAppearance.Stellar(0.5), defaultState, 1f)
+        assertThat(red).isEqualTo(plain)
     }
 
     @Test

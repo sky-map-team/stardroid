@@ -148,6 +148,11 @@ interface Settings {
     /** Null removes the limit. */
     suspend fun setFaintestStarMagnitude(magnitude: Double?)
 
+    /** Whether bright stars are tinted by their B−V colour (sky-legibility.md §3). */
+    val starColors: Flow<Boolean>
+
+    suspend fun setStarColors(enabled: Boolean)
+
     /** Whether the brightest stars and planets get a soft glow (sky-legibility.md §2.3). */
     val firstMagnitudeGlow: Flow<Boolean>
 
