@@ -348,6 +348,7 @@ class MainActivity : ComponentActivity() {
                 ObjectInfoViewModel(
                     catalog = catalogAccess::repository,
                     magnitudeLimit = skySettings.magnitudeLimit,
+                    searchPin = skySettings.searchPin.star,
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,

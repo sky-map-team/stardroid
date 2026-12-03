@@ -43,6 +43,7 @@ import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
 import com.google.android.stardroid.settings.FakeSettings
+import com.google.android.stardroid.settings.PinnedStar
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -138,6 +139,7 @@ class ObjectInfoViewModelTest {
         passSearch: (suspend (Int) -> List<SatellitePass>)? = null,
         at: Instant = NOW,
         magnitudeLimit: Double? = null,
+        searchPin: PinnedStar? = null,
     ): ObjectInfoViewModel =
         ObjectInfoViewModel(
             catalog = { repository },
@@ -152,6 +154,7 @@ class ObjectInfoViewModelTest {
             upcomingPasses = passSearch ?: { upcomingPasses },
             passTimesReliable = { passTimesReliable },
             magnitudeLimit = flowOf(magnitudeLimit),
+            searchPin = flowOf(searchPin),
         ).also { createdViewModels += it }
 
     private fun ObjectInfoViewModel.riseSetState(): RiseSetState? =
@@ -449,6 +452,46 @@ class ObjectInfoViewModelTest {
             shown.show(SIRIUS_ID)
             runCurrent()
             assertThat(shown.live.value?.now.orEmpty()).doesNotContain(CardFact.TooFaint)
+        }
+
+    @Test
+    fun `the pin drawn for a searched faint star can be tapped`() =
+        testScope.runCurrentTest {
+            // Past the limit, so the stars layer is told not to draw it; only the pin is there.
+            repository.infos[SIRIUS_ID] =
+                objectInfo(SIRIUS_ID, "Faint").copy(layerKind = LayerKind.STARS, magnitude = 6.0)
+            val pin =
+                PinnedStar(
+                    RaDec(LOOK_RA, LOOK_DEC).toGeocentricVector(),
+                    "Faint",
+                    magnitude = 6.0,
+                    id = SIRIUS_ID,
+                )
+
+            val withPin = viewModel(magnitudeLimit = 4.0, searchPin = pin)
+            withPin.tapAtCenter()
+            runCurrent()
+            assertThat(withPin.card.value?.id).isEqualTo(SIRIUS_ID)
+
+            val withoutPin = viewModel(magnitudeLimit = 4.0)
+            withoutPin.tapAtCenter()
+            runCurrent()
+            assertThat(withoutPin.card.value).isNull()
+        }
+
+    @Test
+    fun `the info button for a searched faint star opens a card that says so`() =
+        testScope.runCurrentTest {
+            // The search bar's info button is show(objectId) with the search target's id.
+            repository.infos[SIRIUS_ID] =
+                objectInfo(SIRIUS_ID, "Faint").copy(layerKind = LayerKind.STARS, magnitude = 6.0)
+            val vm = viewModel(magnitudeLimit = 4.0)
+
+            vm.show(SIRIUS_ID)
+            runCurrent()
+
+            assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+            assertThat(vm.live.value?.now.orEmpty()).contains(CardFact.TooFaint)
         }
 
     @Test

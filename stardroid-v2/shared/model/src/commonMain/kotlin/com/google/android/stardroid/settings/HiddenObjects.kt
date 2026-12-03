@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.settings
 
+import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.math.Vector3
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -38,6 +39,8 @@ data class PinnedStar(
     val name: String,
     val magnitude: Double,
     val colorIndex: Double? = null,
+    /** Lets a tap on the pin open the star's card. */
+    val id: CelestialObjectId? = null,
 )
 
 /** The searched-for star, shared between the search bar that sets it and the map layer. */
