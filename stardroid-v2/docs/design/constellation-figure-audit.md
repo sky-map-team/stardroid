@@ -214,7 +214,7 @@ reference-only ones above wherever they differ. On the charts the bold lines are
 and the thin lines the extended figure; both count as edges here, since the catalogue draws them
 alike until W16 adds the core flag.
 
-Result: **31 match, 54 fixed, 3 exceptions** (Corona Australis, Mensa, Microscopium; see
+Result: **31 match, 53 fixed, 4 exceptions** (Corona Australis, Carina, Mensa, Microscopium; see
 "Exceptions to the IAU charts"). Nothing is left open on these 88 except the leftovers listed under
 "Needs a decision". The commonest defects were mid-line vertices that snapped to a faint star (a
 line detoured through it), v1 chains that joined the wrong stars, and extended figures the charts
