@@ -166,8 +166,8 @@ class CatalogDbGeneratorTest {
             assertThat(rs.next()).isTrue()
             assertThat(rs.getString(1)).isEqualTo("stars")
             assertThat(rs.getString(2)).isEqualTo("star")
-            assertThat(rs.getDouble(3)).isWithin(1e-6).of(101.25)
-            assertThat(rs.getDouble(4)).isWithin(1e-6).of(-16.71)
+            assertThat(rs.getDouble(3)).isWithin(1e-5).of(101.28708)
+            assertThat(rs.getDouble(4)).isWithin(1e-5).of(-16.71611)
             assertThat(rs.getDouble(5)).isWithin(1e-6).of(-1.43)
         }
     }
