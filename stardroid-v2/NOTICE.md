@@ -60,6 +60,13 @@ attribution obligations. Full attribution is in the app's credits screen,
 
 Classification of every shipped asset is in [`ASSET-LICENSES.txt`](ASSET-LICENSES.txt).
 
+**IAU constellation charts** (`source-data/iau/`, not shipped in the app): charts produced by the
+International Astronomical Union in collaboration with Sky & Telescope (Roger Sinnott, Rick
+Fienberg; constellation patterns by Alan MacRobert), released under
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Source: the IAU's constellations page
+(`https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx`, Wayback snapshot 20260826114145), mirrored by
+`tools/iau-constellations/fetch.py`. The files are unmodified.
+
 ---
 
 ## Contributions
