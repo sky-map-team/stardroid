@@ -82,6 +82,14 @@ class FakeSettings : Settings {
         faintestStarState.value = magnitude
     }
 
+    val starColorsState = MutableStateFlow(true)
+
+    override val starColors: Flow<Boolean> = starColorsState
+
+    override suspend fun setStarColors(enabled: Boolean) {
+        starColorsState.value = enabled
+    }
+
     val tapToIdentifyState = MutableStateFlow(true)
 
     override val tapToIdentify: Flow<Boolean> = tapToIdentifyState

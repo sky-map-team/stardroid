@@ -165,6 +165,14 @@ class LayersViewModel(
         viewModelScope.launch { skySettings.commit(magnitude) }
     }
 
+    /** The Sky section's "Star colors" switch (sky-legibility.md §3). */
+    val starColors: StateFlow<Boolean> =
+        settings.starColors.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    fun setStarColors(enabled: Boolean) {
+        viewModelScope.launch { settings.setStarColors(enabled) }
+    }
+
     // Registry parameters minus notification opt-ins while the experiment is off.
     private val offeredParameters =
         LayerRegistry.PARAMETERS.filter { (_, parameter) ->

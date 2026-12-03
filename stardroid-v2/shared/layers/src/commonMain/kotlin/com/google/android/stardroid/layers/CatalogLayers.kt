@@ -26,6 +26,8 @@ import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.Rgba
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlin.math.roundToInt
 
 /**
@@ -50,10 +52,14 @@ object CatalogLayers {
     /** The v1 icons are 40 px bitmaps authored for ~2x density: 20 dp on screen. */
     private const val DSO_ICON_SIZE_DP = 20.0
 
-    /** All three catalog layers, wired to [catalog] and re-emitting on [locale] change. */
+    /**
+     * All three catalog layers, wired to [catalog] and re-emitting on [locale] change. Stars are
+     * tinted by B−V while [starColors] is true (sky-legibility.md §3).
+     */
     fun create(
         catalog: CatalogRepository,
         locale: Flow<LocaleSpec>,
+        starColors: Flow<Boolean>,
     ): List<CatalogLayer> =
         listOf(
             CatalogLayer(
@@ -62,7 +68,7 @@ object CatalogLayers {
                 kind = LayerKind.STARS,
                 catalog = catalog,
                 locale = locale,
-                mapping = StarsMapping,
+                mapping = starColors.map { StarsMapping(colors = it) },
             ),
             CatalogLayer(
                 id = DEEP_SKY_LAYER_ID,
@@ -70,7 +76,7 @@ object CatalogLayers {
                 kind = LayerKind.DEEP_SKY,
                 catalog = catalog,
                 locale = locale,
-                mapping = DeepSkyMapping,
+                mapping = flowOf(DeepSkyMapping),
             ),
             CatalogLayer(
                 id = CONSTELLATIONS_LAYER_ID,
@@ -78,12 +84,17 @@ object CatalogLayers {
                 kind = LayerKind.CONSTELLATIONS,
                 catalog = catalog,
                 locale = locale,
-                mapping = ConstellationsMapping,
+                mapping = flowOf(ConstellationsMapping),
             ),
         )
 
-    /** Stars: one stellar point per object (D12 styling in the backend), labels for named ones. */
-    internal object StarsMapping : PrimitiveMapping {
+    /**
+     * Stars: one stellar point per object (D12 styling in the backend), labels for named ones.
+     * Without [colors] the B−V index is withheld, so the backend draws every star white.
+     */
+    internal data class StarsMapping(
+        val colors: Boolean = true,
+    ) : PrimitiveMapping {
         override fun toScene(
             depth: Int,
             objects: List<CatalogObject>,
@@ -97,7 +108,7 @@ object CatalogLayers {
                             // The rare magnitude-less star renders at the faint floor, not
                             // maximally bright.
                             magnitude = it.magnitude ?: FAINT_MAGNITUDE_FALLBACK,
-                            colorIndex = it.colorIndex,
+                            colorIndex = it.colorIndex.takeIf { colors },
                         ),
                     )
                 }

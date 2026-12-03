@@ -76,6 +76,16 @@ class DataStoreSettingsTest {
         }
 
     @Test
+    fun starColorsDefaultOnAndRoundTrip() =
+        runTest {
+            val settings =
+                DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
+            assertThat(settings.starColors.first()).isTrue()
+            settings.setStarColors(false)
+            assertThat(settings.starColors.first()).isFalse()
+        }
+
+    @Test
     fun startupStateSharesTheFile() =
         runTest {
             val store = settingsDataStore(path, CoroutineScope(Dispatchers.IO))
