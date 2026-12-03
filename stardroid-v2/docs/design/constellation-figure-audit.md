@@ -214,10 +214,11 @@ reference-only ones above wherever they differ. On the charts the bold lines are
 and the thin lines the extended figure; both count as edges here, since the catalogue draws them
 alike until W16 adds the core flag.
 
-Result: **31 match, 51 were fixed, 6 need a decision** (Corona Australis, Carina, Leo Minor,
-Puppis, Mensa, Microscopium). The commonest defects were mid-line vertices that snapped to a faint
-star (a line detoured through it), v1 chains that joined the wrong stars, and extended figures the
-charts draw and ours omitted. Edges only join stars in the shipped pack (V below 5.6).
+Result: **31 match, 54 fixed, 3 exceptions** (Corona Australis, Mensa, Microscopium; see
+"Exceptions to the IAU charts"). Nothing is left open on these 88 except the leftovers listed under
+"Needs a decision". The commonest defects were mid-line vertices that snapped to a faint star (a
+line detoured through it), v1 chains that joined the wrong stars, and extended figures the charts
+draw and ours omitted. Edges only join stars in the shipped pack (V below 5.6).
 
 Pictures: the chart, our figure on master (before) and ours in this change (after), drawn over
 the pack stars by `tools/render_figures.py` into `figure-audit/`. Regenerate with
@@ -241,7 +242,7 @@ the pack stars by `tools/render_figures.py` into `figure-audit/`. Regenerate wit
 | Canis Major | <a href="../../source-data/iau/CMA/CMA.gif"><img src="../../source-data/iau/CMA/CMA.gif" width="200"></a> | <img src="figure-audit/cma-before.svg" width="200"> | <img src="figure-audit/cma-after.svg" width="200"> | fixed | chart joins Sirius to β directly (bold) and has no α–ν3–ν2, ν2–ξ1, ε–ζ or ε–κ edges Bold: α CMa–β CMa, α CMa–ο2 CMa–δ CMa, δ CMa–ω CMa–η CMa, δ CMa–ε CMa. |
 | Canis Minor | <a href="../../source-data/iau/CMI/CMI.gif"><img src="../../source-data/iau/CMI/CMI.gif" width="200"></a> | <img src="figure-audit/cmi-before.svg" width="200"> | <img src="figure-audit/cmi-after.svg" width="200"> | matches | α–β, as the chart |
 | Capricornus | <a href="../../source-data/iau/CAP/CAP.gif"><img src="../../source-data/iau/CAP/CAP.gif" width="200"></a> | <img src="figure-audit/cap-before.svg" width="200"> | <img src="figure-audit/cap-after.svg" width="200"> | fixed | chart: δ–γ–ι–θ–(τ)–α2–β–ρ–ψ–ω–24–ζ–ε–δ loop; ours has θ–β, ι–36–ζ–θ, θ–η–ρ, η–24 instead of θ–α2, ζ–ε–δ, ζ–24–ω |
-| Carina | <a href="../../source-data/iau/CAR/CAR.gif"><img src="../../source-data/iau/CAR/CAR.gif" width="200"></a> | <img src="figure-audit/car-before.svg" width="200"> | <img src="figure-audit/car-after.svg" width="200"> | needs a decision | chart draws α–β (Canopus–Miaplacidus, with a gap over Volans), χ–ε, ε–ι and a keel chain ι–…–θ–ω–β; ours joins α to χ and loops through j101648/j103148/υ |
+| Carina | <a href="../../source-data/iau/CAR/CAR.gif"><img src="../../source-data/iau/CAR/CAR.gif" width="200"></a> | <img src="figure-audit/car-before.svg" width="200"> | <img src="figure-audit/car-after.svg" width="200"> | exception | chart draws a shortened keel (Canopus–Miaplacidus across Volans, χ–ε–ι, a keel chain); judged lacking, so the figure follows d3-celestial. See Exceptions
 | Cassiopeia | <a href="../../source-data/iau/CAS/CAS.gif"><img src="../../source-data/iau/CAS/CAS.gif" width="200"></a> | <img src="figure-audit/cas-before.svg" width="200"> | <img src="figure-audit/cas-after.svg" width="200"> | matches | W as the chart; all four edges bold Bold: ε Cas–δ Cas–γ Cas–α Cas–β Cas. |
 | Centaurus | <a href="../../source-data/iau/CEN/CEN.gif"><img src="../../source-data/iau/CEN/CEN.gif" width="200"></a> | <img src="figure-audit/cen-before.svg" width="200"> | <img src="figure-audit/cen-after.svg" width="200"> | fixed | chart joins ζ–μ, υ1–φ, φ–η, ν–ι and draws ε–ξ2–γ, φ–χ–ψ–θ and σ–ρ; ours has υ1–μ, η–μ, μ–ι and π–λ instead Bold: α1 Cen–β Cen–ε Cen–ζ Cen, ζ Cen–μ Cen–ν Cen–θ Cen, ζ Cen–υ1 Cen–φ Cen, ε Cen–ξ2 Cen–γ Cen, ψ Cen–θ Cen. |
 | Cepheus | <a href="../../source-data/iau/CEP/CEP.gif"><img src="../../source-data/iau/CEP/CEP.gif" width="200"></a> | <img src="figure-audit/cep-before.svg" width="200"> | <img src="figure-audit/cep-after.svg" width="200"> | fixed | house shape: chart runs γ–ι–δ–ζ–ε–μ–α with α–η–θ; ours closes ι–ζ–α |
@@ -250,7 +251,7 @@ the pack stars by `tools/render_figures.py` into `figure-audit/`. Regenerate wit
 | Circinus | <a href="../../source-data/iau/CIR/CIR.gif"><img src="../../source-data/iau/CIR/CIR.gif" width="200"></a> | <img src="figure-audit/cir-before.svg" width="200"> | <img src="figure-audit/cir-after.svg" width="200"> | matches | two thin lines from α to β and γ |
 | Columba | <a href="../../source-data/iau/COL/COL.gif"><img src="../../source-data/iau/COL/COL.gif" width="200"></a> | <img src="figure-audit/col-before.svg" width="200"> | <img src="figure-audit/col-after.svg" width="200"> | matches | δ–γ–β–α–ε with β–η, as the chart |
 | Coma Berenices | <a href="../../source-data/iau/COM/COM.gif"><img src="../../source-data/iau/COM/COM.gif" width="200"></a> | <img src="figure-audit/com-before.svg" width="200"> | <img src="figure-audit/com-after.svg" width="200"> | matches | β–γ and β–α (Diadem), as the chart |
-| Corona Australis | <a href="../../source-data/iau/CRA/CRA.gif"><img src="../../source-data/iau/CRA/CRA.gif" width="200"></a> | <img src="figure-audit/cra-before.svg" width="200"> | <img src="figure-audit/cra-after.svg" width="200"> | needs a decision | the chart draws only γ–α–β–δ and a faint δ–θ; ours is the whole crown arc (λ, ε, ζ, η1…) |
+| Corona Australis | <a href="../../source-data/iau/CRA/CRA.gif"><img src="../../source-data/iau/CRA/CRA.gif" width="200"></a> | <img src="figure-audit/cra-before.svg" width="200"> | <img src="figure-audit/cra-after.svg" width="200"> | exception | chart draws only γ–α–β–δ and a faint δ–θ; ours keeps the whole crown arc. See Exceptions
 | Corona Borealis | <a href="../../source-data/iau/CRB/CRB.gif"><img src="../../source-data/iau/CRB/CRB.gif" width="200"></a> | <img src="figure-audit/crb-before.svg" width="200"> | <img src="figure-audit/crb-after.svg" width="200"> | matches | θ–β–α–γ–δ–ε–ι arc, as the chart |
 | Corvus | <a href="../../source-data/iau/CRV/CRV.gif"><img src="../../source-data/iau/CRV/CRV.gif" width="200"></a> | <img src="figure-audit/crv-before.svg" width="200"> | <img src="figure-audit/crv-after.svg" width="200"> | matches | the quadrilateral with the ε–α spur, as the chart |
 | Crater | <a href="../../source-data/iau/CRT/CRT.gif"><img src="../../source-data/iau/CRT/CRT.gif" width="200"></a> | <img src="figure-audit/crt-before.svg" width="200"> | <img src="figure-audit/crt-after.svg" width="200"> | matches | cup with γ–δ, as the chart |
@@ -271,14 +272,14 @@ the pack stars by `tools/render_figures.py` into `figure-audit/`. Regenerate wit
 | Indus | <a href="../../source-data/iau/IND/IND.gif"><img src="../../source-data/iau/IND/IND.gif" width="200"></a> | <img src="figure-audit/ind-before.svg" width="200"> | <img src="figure-audit/ind-after.svg" width="200"> | fixed | extra θ–β; chart closes α–θ–δ–β–α |
 | Lacerta | <a href="../../source-data/iau/LAC/LAC.gif"><img src="../../source-data/iau/LAC/LAC.gif" width="200"></a> | <img src="figure-audit/lac-before.svg" width="200"> | <img src="figure-audit/lac-after.svg" width="200"> | fixed | chart bends the tail through j221348+394236 (mag 4.5); ours joins 6–1 directly |
 | Leo | <a href="../../source-data/iau/LEO/LEO.gif"><img src="../../source-data/iau/LEO/LEO.gif" width="200"></a> | <img src="figure-audit/leo-before.svg" width="200"> | <img src="figure-audit/leo-after.svg" width="200"> | fixed | chart has Algieba–Eta (bold), Denebola–Chertan; ours has ο–η, α–31, ρ–θ legs the chart omits Bold: γ1 Leo–η Leo, η Leo–α Leo, γ1 Leo–ζ Leo–μ Leo–ε Leo. |
-| Leo Minor | <a href="../../source-data/iau/LMI/LMI.gif"><img src="../../source-data/iau/LMI/LMI.gif" width="200"></a> | <img src="figure-audit/lmi-before.svg" width="200"> | <img src="figure-audit/lmi-after.svg" width="200"> | needs a decision | chart draws a pentagon-like outline (46 LMi–β, 46 LMi–star, β–star, star–star, plus a tail); ours is a triangle β–46 LMi–j100712+351424 |
+| Leo Minor | <a href="../../source-data/iau/LMI/LMI.gif"><img src="../../source-data/iau/LMI/LMI.gif" width="200"></a> | <img src="figure-audit/lmi-before.svg" width="200"> | <img src="figure-audit/lmi-after.svg" width="200"> | fixed | chart draws a five-star outline (21 LMi, 10 LMi, 46 LMi, β, with a tail to 9h34). Ours was a triangle; now the chart outline, stars identified with d3-celestial
 | Lepus | <a href="../../source-data/iau/LEP/LEP.gif"><img src="../../source-data/iau/LEP/LEP.gif" width="200"></a> | <img src="figure-audit/lep-before.svg" width="200"> | <img src="figure-audit/lep-after.svg" width="200"> | matches | body, ears and Arneb–Mu–Epsilon frame as the chart; bold α–μ, α–β, β–ε, ε–μ Bold: μ Lep–α Lep–β Lep–ε Lep–μ Lep. |
 | Libra | <a href="../../source-data/iau/LIB/LIB.gif"><img src="../../source-data/iau/LIB/LIB.gif" width="200"></a> | <img src="figure-audit/lib-before.svg" width="200"> | <img src="figure-audit/lib-after.svg" width="200"> | matches | σ–α2–β–γ–υ–τ with γ–α2, as the chart |
 | Lupus | <a href="../../source-data/iau/LUP/LUP.gif"><img src="../../source-data/iau/LUP/LUP.gif" width="200"></a> | <img src="figure-audit/lup-before.svg" width="200"> | <img src="figure-audit/lup-after.svg" width="200"> | fixed | chart joins η to χ, φ1 and ζ and γ to δ; ours has η–θ–χ, φ1–δ, β–α and α–ι instead |
 | Lynx | <a href="../../source-data/iau/LYN/LYN.gif"><img src="../../source-data/iau/LYN/LYN.gif" width="200"></a> | <img src="figure-audit/lyn-before.svg" width="200"> | <img src="figure-audit/lyn-after.svg" width="200"> | fixed | chart has two more stars between 38 Lyn and 31 Lyn (j090636+382700 mag 4.56, j090036+414648 mag 4.11) |
 | Lyra | <a href="../../source-data/iau/LYR/LYR.gif"><img src="../../source-data/iau/LYR/LYR.gif" width="200"></a> | <img src="figure-audit/lyr-before.svg" width="200"> | <img src="figure-audit/lyr-after.svg" width="200"> | fixed | chart has no line to Vega; it joins ε1–ζ1 instead. The parallelogram ζ–δ–γ–β–ζ matches |
-| Mensa | <a href="../../source-data/iau/MEN/MEN.gif"><img src="../../source-data/iau/MEN/MEN.gif" width="200"></a> | <img src="figure-audit/men-before.svg" width="200"> | <img src="figure-audit/men-after.svg" width="200"> | needs a decision | the chart draws no figure for Mensa; ours is α–γ–η–β through 5th-magnitude stars |
-| Microscopium | <a href="../../source-data/iau/MIC/MIC.gif"><img src="../../source-data/iau/MIC/MIC.gif" width="200"></a> | <img src="figure-audit/mic-before.svg" width="200"> | <img src="figure-audit/mic-after.svg" width="200"> | needs a decision | the chart draws no figure for Microscopium; ours is α–γ–ε–θ1–ι–α |
+| Mensa | <a href="../../source-data/iau/MEN/MEN.gif"><img src="../../source-data/iau/MEN/MEN.gif" width="200"></a> | <img src="figure-audit/men-before.svg" width="200"> | <img src="figure-audit/men-after.svg" width="200"> | exception | chart draws no figure; ours already equals d3-celestial (α–γ–η–β). See Exceptions
+| Microscopium | <a href="../../source-data/iau/MIC/MIC.gif"><img src="../../source-data/iau/MIC/MIC.gif" width="200"></a> | <img src="figure-audit/mic-before.svg" width="200"> | <img src="figure-audit/mic-after.svg" width="200"> | exception | chart draws no figure; ours already equals d3-celestial (α–γ–ε–θ1–ι–α). See Exceptions
 | Monoceros | <a href="../../source-data/iau/MON/MON.gif"><img src="../../source-data/iau/MON/MON.gif" width="200"></a> | <img src="figure-audit/mon-before.svg" width="200"> | <img src="figure-audit/mon-after.svg" width="200"> | fixed | chart draws δ–ζ straight and ζ–α; ours bends δ–28–ζ and joins 28–α |
 | Musca | <a href="../../source-data/iau/MUS/MUS.gif"><img src="../../source-data/iau/MUS/MUS.gif" width="200"></a> | <img src="figure-audit/mus-before.svg" width="200"> | <img src="figure-audit/mus-after.svg" width="200"> | matches | λ–ε–α–β–δ–γ–α, as the chart |
 | Norma | <a href="../../source-data/iau/NOR/NOR.gif"><img src="../../source-data/iau/NOR/NOR.gif" width="200"></a> | <img src="figure-audit/nor-before.svg" width="200"> | <img src="figure-audit/nor-after.svg" width="200"> | matches | δ–η–γ2–ε–δ, as the chart |
@@ -292,7 +293,7 @@ the pack stars by `tools/render_figures.py` into `figure-audit/`. Regenerate wit
 | Pictor | <a href="../../source-data/iau/PIC/PIC.gif"><img src="../../source-data/iau/PIC/PIC.gif" width="200"></a> | <img src="figure-audit/pic-before.svg" width="200"> | <img src="figure-audit/pic-after.svg" width="200"> | fixed | chart is β–γ–α only; ours closes a kite with β–δ and δ–α |
 | Pisces | <a href="../../source-data/iau/PSC/PSC.gif"><img src="../../source-data/iau/PSC/PSC.gif" width="200"></a> | <img src="figure-audit/psc-before.svg" width="200"> | <img src="figure-audit/psc-after.svg" width="200"> | fixed | extra γ–β; the chart leaves β isolated. Both fish, the cord and the circlet match |
 | Piscis Austrinus | <a href="../../source-data/iau/PSA/PSA.gif"><img src="../../source-data/iau/PSA/PSA.gif" width="200"></a> | <img src="figure-audit/psa-before.svg" width="200"> | <img src="figure-audit/psa-after.svg" width="200"> | fixed | chart joins β–μ and μ–θ; ours detours β–τ and τ–θ |
-| Puppis | <a href="../../source-data/iau/PUP/PUP.gif"><img src="../../source-data/iau/PUP/PUP.gif" width="200"></a> | <img src="figure-audit/pup-before.svg" width="200"> | <img src="figure-audit/pup-after.svg" width="200"> | needs a decision | chart runs ρ–ζ, ξ–faint chain–π–ν–τ and a small ξ–ο loop; ours has ρ–ξ–ζ–π–σ and a σ–ν–τ spur. The chain uses stars near the cutoff, so it needs a call |
+| Puppis | <a href="../../source-data/iau/PUP/PUP.gif"><img src="../../source-data/iau/PUP/PUP.gif" width="200"></a> | <img src="figure-audit/pup-before.svg" width="200"> | <img src="figure-audit/pup-after.svg" width="200"> | fixed | chart runs ν–π–two faint stars–ξ, ρ–ξ, ρ–ζ and a ξ–ο loop, plus Canopus–ν and ζ–γ2 Vel links; ours had σ and τ edges the chart lacks. Now the chart, stars identified with d3-celestial
 | Pyxis | <a href="../../source-data/iau/PYX/PYX.gif"><img src="../../source-data/iau/PYX/PYX.gif" width="200"></a> | <img src="figure-audit/pyx-before.svg" width="200"> | <img src="figure-audit/pyx-after.svg" width="200"> | matches | β–α–γ, as the chart |
 | Reticulum | <a href="../../source-data/iau/RET/RET.gif"><img src="../../source-data/iau/RET/RET.gif" width="200"></a> | <img src="figure-audit/ret-before.svg" width="200"> | <img src="figure-audit/ret-after.svg" width="200"> | matches | α–β–δ–ε–α, as the chart |
 | Sagitta | <a href="../../source-data/iau/SGE/SGE.gif"><img src="../../source-data/iau/SGE/SGE.gif" width="200"></a> | <img src="figure-audit/sge-before.svg" width="200"> | <img src="figure-audit/sge-after.svg" width="200"> | matches | γ–δ–α with δ–β, as the chart |
@@ -322,8 +323,10 @@ the pack stars by `tools/render_figures.py` into `figure-audit/`. Regenerate wit
    `serpens_cauda` is gone.
 2. **Phoenix.** The chart is Alpha–Beta (bold), Beta–Gamma through Nu (bold), Gamma–Delta–Zeta–
    Beta and Beta–Epsilon–Alpha. Ours was a different shape and is replaced.
-3. **Puppis.** Not resolved: the chart runs Rho–Zeta and a Xi–faint-chain–Pi–Nu–Tau path through
-   stars near the cutoff. See below.
+3. **Puppis.** The chart is not lacking, so it wins. Rho–Xi, Rho–Zeta (on to Gamma2 Vel), a
+   Xi–two faint stars–Pi–Nu–Canopus path and a Xi–Omicron–3 Pup loop. The faint stars are V 3.8 and
+   4.65, inside the pack, once d3-celestial names them. Sigma and Tau, which ours joined, are
+   not on the chart.
 4. **Gemini.** The chart draws no Castor–Pollux line, so ours is right.
 5. **Orion.** The chart draws the shield arc (11 Ori, Omicron2, Pi1 to Pi6 with the Bellatrix
    spur from Pi3) and Bellatrix–Betelgeuse. Added; the Rigel–Saiph and Mu–Nu edges ours had are not
@@ -332,27 +335,30 @@ the pack stars by `tools/render_figures.py` into `figure-audit/`. Regenerate wit
 7. **Sagittarius.** The chart draws the Teapot with Phi–Delta and Epsilon–Eta, plus a thin
    Lambda–Mu line. Added; the Zeta–Alpha–Beta1 arm ours had is not on the chart and was removed.
 
+### Exceptions to the IAU charts
+
+Rule: follow the chart unless it is plainly lacking, then d3-celestial (BSD-3-Clause; edges
+compared with the chart and matched to our stars), or ours where ours is better. Decided with the
+maintainer for the first four rows; Leo Minor and Puppis were applied by the same rule and ended
+up following the chart, so they are not exceptions.
+
+| Constellation | What the chart shows | What we use | Source | Reason |
+|---|---|---|---|---|
+| Corona Australis | γ–α–β–δ and a faint δ–θ; no crown arc | the whole crown arc | ours (unchanged) | Better than the chart: keeps the traditional crown. One vertex is unsnapped (only star V 5.67) |
+| Carina | a keel that differs from common renderings (Canopus–Miaplacidus across Volans, χ–ε–ι, a chain through θ) | Canopus–β–ω–θ–two stars–ι–δ Vel, ι–ε–χ–γ2 Vel and the eastern θ loop | d3-celestial | Chart plainly lacking. I dropped d3's ν Pup–Canopus (it belongs to Puppis) and its repeat γ2–δ Vel (already in Vela) |
+| Mensa | no figure | α–γ–η–β | d3-celestial (equal to ours) | Chart draws nothing; the catalogue wants a shape |
+| Microscopium | no figure | α–γ–ε–θ1–ι–α | d3-celestial (equal to ours) | Chart draws nothing; the catalogue wants a shape |
+
 ### Needs a decision
 
-1. **Corona Australis.** The chart draws only Gamma–Alpha–Beta–Delta and a faint Delta–Theta,
-   dropping the crown arc. Following it loses the traditional crown shape, so I left the figure.
-   It also leaves the one unsnapped vertex (its only star is V 5.67).
-2. **Carina.** About 8 edges differ: the chart joins Canopus to Miaplacidus (with a gap over
-   Volans) and draws a keel chain and Chi–Epsilon–Iota that ours routes differently. Too intricate
-   to patch edge by edge; redraw from the chart or keep.
-3. **Leo Minor.** The chart draws an outline through five stars I could not identify reliably at
-   this scale. Redraw or keep the triangle.
-4. **Puppis.** See above; needs stars at the cutoff.
-5. **Mensa and Microscopium.** The charts draw no figure at all; ours are 4 and 5 star shapes
-   through 5th-magnitude stars. Keep them (the catalogue wants a shape) or drop them?
-6. **Left unfixed inside fixed figures:** Aquarius' south-west 98/99/101 and 88/89/86 chains
+1. **Left unfixed inside fixed figures:** Aquarius' south-west 98/99/101 and 88/89/86 chains
    (the chart shows two spokes from Psi that I cannot match); Centaurus' Rho–Omicron1–Iota spur;
    Cygnus' thin Deneb–Nu–Zeta line and Delta–Theta–Iota2 (ours joins Delta–Iota2 directly);
    Scorpius' unlabelled star west of Shaula that the chart joins to Lambda; Serpens Cauda's
    Zeta Oph and Delta Oph joins, which now sit in Cauda and Caput but belong to Ophiuchus.
-7. **Beyond the cutoff.** Theta Pav (V 5.71), which the chart joins to Pi Pav, is not in the
+2. **Beyond the cutoff.** Theta Pav (V 5.71), which the chart joins to Pi Pav, is not in the
    catalogue, so that edge is not drawn.
-8. **Bold edges.** I recorded which edges the charts draw bold for 17 of 88 figures (noted in the
+3. **Bold edges.** I recorded which edges the charts draw bold for 17 of 88 figures (noted in the
    table). That is not enough for a core-edge file, so there is no `iau-core-edges.json` and
    W16's `core` flag still needs its own pass.
 
