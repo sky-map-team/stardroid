@@ -92,6 +92,17 @@ class SourceDataLoaderTest {
         assertThat(figure.all { it.ra in 0.0..360.0 && it.dec in -90.0..90.0 }).isTrue()
     }
 
+    /** A stroke ending exactly on RA 0h/360 is a figure split at the wrap (figure audit). */
+    @Test
+    fun `no figure stroke is split at the RA seam`() {
+        val loaded = SourceDataLoader.load(sourceData)
+        val ends =
+            loaded.vertices.groupBy { it.figureId to it.stroke }.values.flatMap {
+                listOf(it.minBy { v -> v.seq }, it.maxBy { v -> v.seq })
+            }
+        assertThat(ends.filter { it.ra == 0.0 || it.ra == 360.0 }).isEmpty()
+    }
+
     /** The bundled pack ships v1's star set: magnitude < 5.6 (StarAttributeCalculator). */
     @Test
     fun `stars at or above the bundled magnitude cutoff are excluded`() {

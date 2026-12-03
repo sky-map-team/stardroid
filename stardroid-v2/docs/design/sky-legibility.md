@@ -343,7 +343,7 @@ Curating 88 constellations is roughly a day's work, done in a new `core` flag on
 
 ### 4.2 Lines follow their stars
 
-At build time, snap each figure vertex to its catalogue star (nearest within 0.2°) so every
+At build time, snap each figure vertex to its catalogue star (brightest within 0.2°, so a double's faint companion never gates) so every
 segment knows its two endpoint magnitudes. A segment fades when **either endpoint is below the
 current limit**. Its width and alpha still come from the curated core/extended flag (§4.1). In a
 city, Ursa Major then reduces to the Big Dipper on its own, because the bear's legs are mag 3–4
