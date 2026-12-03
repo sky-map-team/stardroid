@@ -13,6 +13,7 @@ import com.google.android.stardroid.data.satellites.ElementFreshness
 import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.satellites.SatelliteUiStatus
 import com.google.android.stardroid.settings.FakeSettings
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -51,6 +52,7 @@ class LayersFreshnessTest {
         freshness: ElementFreshness? = null,
     ) = LayersViewModel(
         settings,
+        SkySettings(settings),
         satellitesEnabled = true,
         notificationsEnabled = true,
         satelliteStatus = MutableStateFlow(freshness?.let { SatelliteUiStatus(it) }),
@@ -119,6 +121,7 @@ class LayersFreshnessTest {
             val vm =
                 LayersViewModel(
                     settings,
+                    SkySettings(settings),
                     satellitesEnabled = false,
                     notificationsEnabled = true,
                     satelliteStatus =

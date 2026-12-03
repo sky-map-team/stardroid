@@ -14,6 +14,7 @@ import com.google.android.stardroid.analytics.FakeAnalytics
 import com.google.android.stardroid.layers.LayerParameter
 import com.google.android.stardroid.layers.SolarSystemLayer
 import com.google.android.stardroid.settings.FakeSettings
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -44,6 +45,7 @@ class LayersViewModelParameterTest {
     private fun viewModel() =
         LayersViewModel(
             settings,
+            SkySettings(settings),
             analytics,
             satellitesEnabled = false,
             notificationsEnabled = true,
@@ -56,6 +58,7 @@ class LayersViewModelParameterTest {
             val vm =
                 LayersViewModel(
                     settings,
+                    SkySettings(settings),
                     analytics,
                     satellitesEnabled = true,
                     notificationsEnabled = false,
@@ -72,6 +75,7 @@ class LayersViewModelParameterTest {
             val vm =
                 LayersViewModel(
                     settings,
+                    SkySettings(settings),
                     analytics,
                     satellitesEnabled = true,
                     notificationsEnabled = true,

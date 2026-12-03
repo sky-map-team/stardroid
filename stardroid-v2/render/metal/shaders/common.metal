@@ -15,7 +15,7 @@ struct FrameUniforms {
     float4x4 viewProj;
     // x: viewport width px, y: viewport height px, z: density (dp → px), w: night mode (0 or 1).
     float4 viewport;
-    // x: magnitude limit (a huge value when there is none). y, z, w: unused.
+    // x: magnitude limit (a huge value when there is none). y: ChartHalo.strength. z, w: unused.
     float4 params;
 };
 

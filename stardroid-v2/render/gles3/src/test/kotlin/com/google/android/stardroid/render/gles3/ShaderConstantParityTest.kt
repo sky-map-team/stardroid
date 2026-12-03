@@ -112,6 +112,14 @@ class ShaderConstantParityTest {
     }
 
     @Test
+    fun `the ring alpha is scaled by the halo strength uniform PointDrawer sets`() {
+        val vert = source("point.vert")
+        assertThat(vert).containsMatch("(?m)^uniform float uHaloStrength;")
+        assertThat(vert)
+            .contains("vHaloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha * uHaloStrength :")
+    }
+
+    @Test
     fun `the moon shading constants match their Kotlin originals`() {
         // These were private in :render:gles1's PhaseCompositor and hand-copied into
         // skyquad.frag, with nothing comparing them -- parity held by convention while the design

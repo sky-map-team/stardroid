@@ -76,6 +76,21 @@ class DataStoreSettings(
         dataStore.edit { it[SHOW_SKY_GRADIENT] = enabled }
     }
 
+    override val faintestStarMagnitude: Flow<Double?> =
+        safeData()
+            .map { it[FAINTEST_STAR_MAGNITUDE] }
+            .distinctUntilChanged()
+
+    override suspend fun setFaintestStarMagnitude(magnitude: Double?) {
+        dataStore.edit {
+            if (magnitude == null) {
+                it.remove(FAINTEST_STAR_MAGNITUDE)
+            } else {
+                it[FAINTEST_STAR_MAGNITUDE] = magnitude
+            }
+        }
+    }
+
     override val tapToIdentify: Flow<Boolean> = boolean(TAP_TO_IDENTIFY, default = true)
 
     override suspend fun setTapToIdentify(enabled: Boolean) {
@@ -329,6 +344,8 @@ class DataStoreSettings(
         private val NIGHT_MODE = booleanPreferencesKey("night_mode")
 
         private val SHOW_SKY_GRADIENT = booleanPreferencesKey("show_sky_gradient")
+
+        private val FAINTEST_STAR_MAGNITUDE = doublePreferencesKey("faintest_star_magnitude")
 
         private val TAP_TO_IDENTIFY = booleanPreferencesKey("tap_to_identify")
 

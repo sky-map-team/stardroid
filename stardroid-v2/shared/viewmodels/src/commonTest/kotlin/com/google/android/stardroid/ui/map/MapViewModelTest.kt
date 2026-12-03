@@ -27,6 +27,7 @@ import com.google.android.stardroid.sensors.SensorPath
 import com.google.android.stardroid.sensors.ZeroMagneticDeclinationSource
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.FontSize
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -63,6 +64,7 @@ class MapViewModelTest {
     private val orientations = MutableSharedFlow<Matrix3>()
     private val locations = MutableStateFlow(LocationController.DEFAULT_LOCATION)
     private val settings = FakeSettings()
+    private val skySettings = SkySettings(settings)
 
     /** The shared clock bus, driven by hand (D42). */
     private val times = MutableStateFlow(TIME)
@@ -113,6 +115,7 @@ class MapViewModelTest {
         declinationSource = declinationSource,
         locations = locations,
         settings = settings,
+        skySettings = skySettings,
         ephemeris = KeplerianEphemeris,
         timeFlow = times,
         now = { times.value },
@@ -595,6 +598,26 @@ class MapViewModelTest {
             assertThat(vm.renderState.first().skyGradient).isNull()
             settings.setShowSkyGradient(true)
             assertThat(vm.renderState.first().skyGradient).isNotNull()
+        }
+
+    @Test
+    fun `render state carries no magnitude limit until the user sets one`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            assertThat(vm.renderState.first().magnitudeLimit).isNull()
+        }
+
+    @Test
+    fun `the faintest-star limit reaches render state - live while dragged and then persisted`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            skySettings.preview(3.5)
+            assertThat(vm.renderState.first().magnitudeLimit).isEqualTo(3.5)
+            skySettings.commit(4.2)
+            assertThat(vm.renderState.first().magnitudeLimit).isEqualTo(4.2)
+            assertThat(settings.faintestStarState.value).isEqualTo(4.2)
+            skySettings.commit(null)
+            assertThat(vm.renderState.first().magnitudeLimit).isNull()
         }
 
     @Test
