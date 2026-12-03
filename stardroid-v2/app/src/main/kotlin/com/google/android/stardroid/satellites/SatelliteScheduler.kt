@@ -80,7 +80,8 @@ fun startsImmediately(
  *  - **Up to five minutes of random initial delay**, except when the user has just switched the
  *    feature on ([startsImmediately]): their own timing already scatters those, and they are
  *    waiting. A staged Play rollout or a Remote Config flip reaching many devices in a
- *    coordinated window is a real herd source, and those keep the delay. Either way the delay fixes the device's phase for the 12-hour period.
+ *    coordinated window is a real herd source, and those keep the delay. Either way the delay
+ *    fixes the device's phase for the 12-hour period.
  *  - **Scheduled only for people using the feature**, and only from a session they can see: see
  *    [SatelliteFetchConditions] and [satelliteScheduleAction]. Cancelled as soon as a setting
  *    turns off, and by the worker once use lapses.
