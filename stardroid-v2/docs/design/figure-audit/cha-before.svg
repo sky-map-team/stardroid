@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200"><rect width="100%" height="100%" fill="#0b1020"/>
+<circle cx="355" cy="67" r="1.6" fill="#dfe6f5"/>
+<circle cx="161" cy="75" r="1.5" fill="#dfe6f5"/>
+<circle cx="45" cy="134" r="1.5" fill="#dfe6f5"/>
+<circle cx="345" cy="78" r="1.4" fill="#dfe6f5"/>
+<circle cx="156" cy="127" r="1.4" fill="#dfe6f5"/>
+<circle cx="52" cy="97" r="1.1" fill="#dfe6f5"/>
+<circle cx="25" cy="61" r="1.0" fill="#dfe6f5"/>
+<circle cx="232" cy="137" r="1.0" fill="#dfe6f5"/>
+<circle cx="6" cy="36" r="1.0" fill="#dfe6f5"/>
+<circle cx="243" cy="135" r="1.0" fill="#dfe6f5"/>
+<circle cx="230" cy="26" r="1.0" fill="#dfe6f5"/>
+<circle cx="304" cy="103" r="1.0" fill="#dfe6f5"/>
+<circle cx="156" cy="125" r="1.0" fill="#dfe6f5"/>
+<circle cx="203" cy="168" r="1.0" fill="#dfe6f5"/>
+<circle cx="383" cy="154" r="1.0" fill="#dfe6f5"/>
+<polyline points="355,66 161,74 45,134 156,127 345,78 355,66" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Chamaeleon (before)</text></svg>

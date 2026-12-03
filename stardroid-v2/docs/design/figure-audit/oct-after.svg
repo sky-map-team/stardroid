@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 511" width="400" height="511"><rect width="100%" height="100%" fill="#0b1020"/>
+<circle cx="103" cy="52" r="1.7" fill="#dfe6f5"/>
+<circle cx="52" cy="191" r="1.5" fill="#dfe6f5"/>
+<circle cx="348" cy="460" r="1.4" fill="#dfe6f5"/>
+<circle cx="70" cy="153" r="1.0" fill="#dfe6f5"/>
+<circle cx="2" cy="245" r="1.0" fill="#dfe6f5"/>
+<circle cx="164" cy="37" r="1.0" fill="#dfe6f5"/>
+<circle cx="118" cy="212" r="1.0" fill="#dfe6f5"/>
+<circle cx="199" cy="366" r="1.0" fill="#dfe6f5"/>
+<circle cx="31" cy="159" r="1.0" fill="#dfe6f5"/>
+<circle cx="159" cy="395" r="1.0" fill="#dfe6f5"/>
+<circle cx="284" cy="507" r="1.0" fill="#dfe6f5"/>
+<circle cx="46" cy="69" r="1.0" fill="#dfe6f5"/>
+<circle cx="116" cy="365" r="1.0" fill="#dfe6f5"/>
+<circle cx="278" cy="474" r="1.0" fill="#dfe6f5"/>
+<circle cx="325" cy="400" r="1.0" fill="#dfe6f5"/>
+<polyline points="52,191 348,460 103,52 52,191" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Octans (after)</text></svg>

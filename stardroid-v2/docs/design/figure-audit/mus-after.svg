@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 325" width="400" height="325"><rect width="100%" height="100%" fill="#0b1020"/>
+<circle cx="140" cy="144" r="2.3" fill="#dfe6f5"/>
+<circle cx="107" cy="106" r="2.1" fill="#dfe6f5"/>
+<circle cx="66" cy="243" r="1.8" fill="#dfe6f5"/>
+<circle cx="334" cy="67" r="1.8" fill="#dfe6f5"/>
+<circle cx="157" cy="259" r="1.7" fill="#dfe6f5"/>
+<circle cx="210" cy="100" r="1.6" fill="#dfe6f5"/>
+<circle cx="323" cy="68" r="1.2" fill="#dfe6f5"/>
+<circle cx="2" cy="110" r="1.2" fill="#dfe6f5"/>
+<circle cx="319" cy="5" r="1.1" fill="#dfe6f5"/>
+<circle cx="295" cy="197" r="1.1" fill="#dfe6f5"/>
+<circle cx="367" cy="21" r="1.0" fill="#dfe6f5"/>
+<circle cx="194" cy="82" r="1.0" fill="#dfe6f5"/>
+<circle cx="255" cy="118" r="1.0" fill="#dfe6f5"/>
+<circle cx="13" cy="7" r="1.0" fill="#dfe6f5"/>
+<circle cx="106" cy="255" r="1.0" fill="#dfe6f5"/>
+<circle cx="355" cy="291" r="1.0" fill="#dfe6f5"/>
+<polyline points="334,66 210,99 140,144 107,106 66,243 157,259 140,144" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Musca (after)</text></svg>
