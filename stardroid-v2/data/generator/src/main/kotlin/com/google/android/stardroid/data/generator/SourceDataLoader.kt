@@ -69,7 +69,8 @@ object SourceDataLoader {
                     ra = row.getValue("ra_deg").toDouble(),
                     dec = row.getValue("dec_deg").toDouble(),
                     magnitude = magnitude,
-                    colorIndex = null,
+                    // Blank where the Yale BSC has no B−V for the star; it renders white.
+                    colorIndex = row.getValue("bv").toDoubleOrNull(),
                     searchFov = null,
                     parentObjectId = null,
                     imageRef = null,

@@ -148,6 +148,11 @@ interface Settings {
     /** Null removes the limit. */
     suspend fun setFaintestStarMagnitude(magnitude: Double?)
 
+    /** Whether bright stars are tinted by their B−V colour (sky-legibility.md §3). */
+    val starColors: Flow<Boolean>
+
+    suspend fun setStarColors(enabled: Boolean)
+
     /** Whether a sky tap identifies the nearest object (v1's `show_object_info_on_tap2`). */
     val tapToIdentify: Flow<Boolean>
 
