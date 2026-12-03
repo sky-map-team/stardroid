@@ -36,12 +36,12 @@ class PointDrawerTest {
         val point =
             PointPrimitive(
                 Vector3(1.0, 0.0, 0.0),
-                PointAppearance.Stellar(magnitude = 2.0, colorIndex = 0.0),
+                PointAppearance.Stellar(magnitude = 2.0, colorIndex = 1.5),
             )
         val v = vertex(PointDrawer.build(listOf(point)), 0)
 
         val shade = StellarRamps.starBrightness(2.0)
-        val tint = StellarRamps.colorForIndex(0.0)
+        val tint = StellarRamps.starTint(1.5, 2.0)
         assertThat(v[0]).isEqualTo(1f)
         assertThat(v[3]).isWithin(1e-5f).of(tint.r * shade)
         assertThat(v[4]).isWithin(1e-5f).of(tint.g * shade)
