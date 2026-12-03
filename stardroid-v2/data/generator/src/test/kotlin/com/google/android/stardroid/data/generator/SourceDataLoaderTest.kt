@@ -105,6 +105,14 @@ class SourceDataLoaderTest {
         ).isEmpty()
     }
 
+    @Test
+    fun `stars carry their B-V colour index, blank as null`() {
+        val stars = SourceDataLoader.load(sourceData).objects.filter { it.id.startsWith("star/") }
+        assertThat(stars.single { it.id == "star/betelgeuse" }.colorIndex).isEqualTo(1.85)
+        assertThat(stars.single { it.id == "star/rigel" }.colorIndex).isEqualTo(-0.03)
+        assertThat(stars.count { it.colorIndex == null }).isLessThan(stars.size / 20)
+    }
+
     /** Names of filtered-out stars are pruned rather than failing validation. */
     @Test
     fun `names of excluded faint stars are pruned`() {

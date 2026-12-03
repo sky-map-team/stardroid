@@ -89,4 +89,62 @@ class StellarRampsTest {
         assertThat(StellarRamps.pointSizePx(0.2f, 2f)).isEqualTo(1f)
         assertThat(StellarRamps.pointSizePx(StellarRamps.starSizeDp(20.0), 3f)).isEqualTo(1f)
     }
+
+    // Catalogue values: B−V from stars.csv, magnitudes as observed.
+    private val betelgeuse = StellarRamps.starTint(colorIndex = 1.85, magnitude = 0.45)
+    private val rigel = StellarRamps.starTint(colorIndex = -0.03, magnitude = 0.13)
+
+    @Test
+    fun betelgeuseIsOrange() {
+        assertThat(betelgeuse.r).isWithin(0.02f).of(1.0f)
+        assertThat(betelgeuse.g).isWithin(0.03f).of(0.65f)
+        assertThat(betelgeuse.b).isWithin(0.03f).of(0.35f)
+    }
+
+    @Test
+    fun rigelIsBlueWhite() {
+        assertThat(rigel.r).isWithin(0.03f).of(0.75f)
+        assertThat(rigel.g).isWithin(0.03f).of(0.85f)
+        assertThat(rigel.b).isWithin(0.02f).of(1.0f)
+    }
+
+    @Test
+    fun faintStarsAreWhiteWhateverTheirColour() {
+        for (bv in listOf(-0.4, 0.6, 2.0)) {
+            assertThat(StellarRamps.starTint(bv, StellarRamps.TINT_FAINT_MAGNITUDE))
+                .isEqualTo(Rgba.WHITE)
+            assertThat(StellarRamps.starTint(bv, 6.0)).isEqualTo(Rgba.WHITE)
+        }
+    }
+
+    @Test
+    fun aMissingIndexIsWhite() {
+        assertThat(StellarRamps.starTint(null, 0.0)).isEqualTo(Rgba.WHITE)
+    }
+
+    @Test
+    fun saturationFallsWithBrightness() {
+        var lastBlue = 0f
+        var m = 0.0
+        while (m <= 5.0) {
+            val blue = StellarRamps.starTint(2.0, m).b
+            assertThat(blue).isAtLeast(lastBlue)
+            lastBlue = blue
+            m += 0.25
+        }
+        assertThat(StellarRamps.starTint(2.0, 1.0)).isEqualTo(StellarRamps.starTint(2.0, -1.0))
+    }
+
+    @Test
+    fun aTintIsNeverBrighterThanWhite() {
+        var bv = -0.4
+        while (bv <= 2.0) {
+            for (m in listOf(-1.5, 0.0, 1.0, 2.5, 4.0)) {
+                val tint = StellarRamps.starTint(bv, m)
+                assertThat(StellarRamps.luminance(tint)).isAtMost(1.0001f)
+                assertThat(maxOf(tint.r, tint.g, tint.b)).isAtMost(1f)
+            }
+            bv += 0.05
+        }
+    }
 }

@@ -251,7 +251,7 @@ class MetalRenderTest {
         // and a disc that fills an ungrown sprite.
         val magnitude = 3.0
         val shade = StellarRamps.starBrightness(magnitude)
-        val tint = StellarRamps.colorForIndex(null)
+        val tint = StellarRamps.starTint(null, magnitude)
         val unhaloed =
             PointAppearance.Fixed(
                 Rgba(tint.r * shade, tint.g * shade, tint.b * shade),
@@ -300,6 +300,40 @@ class MetalRenderTest {
             zenithDirection = TestScene.CAMERA_LOS,
             ground = testGround,
         )
+    }
+
+    @Test
+    fun betelgeuseIsOrangeAndStaysRedSafeAtNight() {
+        // sky-legibility.md §3. Catalogue values; the centre of the disc is fully covered.
+        val betelgeuse = PointAppearance.Stellar(0.45, colorIndex = 1.85)
+        val day = renderStar(RenderState(), betelgeuse)
+        day.savePng("star-colour-betelgeuse")
+        val expected = StellarRamps.starTint(1.85, 0.45)
+        val shade = StellarRamps.starBrightness(0.45)
+        assertThat(day.red(200, 200).toDouble()).isWithin(3.0).of(255.0 * expected.r * shade)
+        assertThat(day.green(200, 200).toDouble()).isWithin(3.0).of(255.0 * expected.g * shade)
+        assertThat(day.blue(200, 200).toDouble()).isWithin(3.0).of(255.0 * expected.b * shade)
+        assertThat(day.blue(200, 200)).isLessThan(day.red(200, 200) * 3 / 4)
+
+        val night = renderStar(RenderState(nightMode = true), betelgeuse)
+        val white = renderStar(RenderState(nightMode = true), stellar(0.45))
+        night.savePng("star-colour-betelgeuse-night")
+        assertThat(night.count { _, g, b -> g > 0 || b > 0 }).isEqualTo(0)
+        // Night mode keeps the tint's luminance, never more than a white star's.
+        val ratio = night.red(200, 200).toDouble() / white.red(200, 200)
+        assertThat(ratio).isWithin(0.03).of(StellarRamps.luminance(expected).toDouble())
+    }
+
+    private fun renderStar(
+        state: RenderState,
+        appearance: PointAppearance,
+    ): Frame {
+        val renderer = MetalSkyRenderer(device, density = HALO_DENSITY)
+        renderer.setCamera(testCamera)
+        renderer.setRenderState(state)
+        val point = PointPrimitive(TestScene.CAMERA_LOS, appearance)
+        renderer.submit(LayerId("stars"), LayerScene(30, points = listOf(point)))
+        return renderOffscreen(device, renderer, 400, 400)
     }
 
     private fun stellar(magnitude: Double) = PointAppearance.Stellar(magnitude)

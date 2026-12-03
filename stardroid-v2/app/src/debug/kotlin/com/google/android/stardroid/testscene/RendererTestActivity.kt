@@ -386,7 +386,7 @@ class RendererTestActivity : Activity() {
             database = db
             val catalog = RoomCatalogRepository(db)
             val locale = flowOf(LocaleSpec(Locale.getDefault().toLanguageTag()))
-            for (layer in CatalogLayers.create(catalog, locale)) {
+            for (layer in CatalogLayers.create(catalog, locale, flowOf(true))) {
                 launch { layer.scenes().collect { connector.submit(layer.id, it) } }
             }
         }

@@ -51,6 +51,24 @@ fun satelliteScheduleAction(
     }
 
 /**
+ * True only when the user themselves just switched the data-consent or layer setting on during a
+ * session we were already following, with the flag and terms already holding. Their tap scatters
+ * itself; every other opening arrives in correlated waves and keeps the jitter. A rapid off/on
+ * repeat is bounded by the repository's 2-hour floor and breaker.
+ */
+fun startsImmediately(
+    previous: SatelliteFetchConditions?,
+    current: SatelliteFetchConditions,
+): Boolean {
+    if (previous == null) return false
+    if (!(previous.featureEnabled && previous.termsAccepted)) return false
+    if (!(current.featureEnabled && current.termsAccepted)) return false
+    val consentOn = !previous.dataConsented && current.dataConsented
+    val layerOn = !previous.layerEnabled && current.layerEnabled
+    return consentOn || layerOn
+}
+
+/**
  * Schedules the periodic CelesTrak fetch (D92).
  *
  * Mirrors [com.google.android.stardroid.widget.WidgetScheduler] — `enqueueUniquePeriodicWork`,
@@ -59,10 +77,11 @@ fun satelliteScheduleAction(
  *
  *  - **A network constraint.** Nothing else in the repo sets constraints, and this job must, so it
  *    waits for connectivity rather than failing and burning a scheduled run.
- *  - **Up to five minutes of random initial delay.** Installs are already scattered by install
- *    time, but a staged Play rollout or a Remote Config flip reaching many devices in a coordinated
- *    window is a real herd source. Five minutes spreads that without leaving a new user staring at
- *    an empty layer for an hour; the delay also fixes the device's phase for the 12-hour period.
+ *  - **Up to five minutes of random initial delay**, except when the user has just switched the
+ *    feature on ([startsImmediately]): their own timing already scatters those, and they are
+ *    waiting. A staged Play rollout or a Remote Config flip reaching many devices in a
+ *    coordinated window is a real herd source, and those keep the delay. Either way the delay
+ *    fixes the device's phase for the 12-hour period.
  *  - **Scheduled only for people using the feature**, and only from a session they can see: see
  *    [SatelliteFetchConditions] and [satelliteScheduleAction]. Cancelled as soon as a setting
  *    turns off, and by the worker once use lapses.
@@ -86,10 +105,14 @@ object SatelliteScheduler {
      *
      * `KEEP` means an existing schedule — including its already-drawn jitter — survives, so
      * repeated calls across app starts do not reset the clock and turn every launch into a fetch.
+     *
+     * Private on purpose: every automatic schedule must come through [follow], the only caller
+     * that passes `immediate`, and only from [startsImmediately].
      */
-    fun ensureScheduled(
+    private fun ensureScheduled(
         context: Context,
         random: Random = Random.Default,
+        immediate: Boolean = false,
     ) {
         val request =
             PeriodicWorkRequestBuilder<SatelliteRefreshWorker>(PERIOD_HOURS, TimeUnit.HOURS)
@@ -99,7 +122,7 @@ object SatelliteScheduler {
                         .setRequiredNetworkType(NetworkType.CONNECTED)
                         .build(),
                 ).setInitialDelay(
-                    random.nextLong(MAX_JITTER_MINUTES + 1),
+                    if (immediate) 0L else random.nextLong(MAX_JITTER_MINUTES + 1),
                     TimeUnit.MINUTES,
                 ).build()
         WorkManager.getInstance(context).enqueueUniquePeriodicWork(
@@ -124,12 +147,16 @@ object SatelliteScheduler {
         context: Context,
         userVisible: Boolean,
     ) {
+        var previous: SatelliteFetchConditions? = null
         conditions(context).distinctUntilChanged().collect { conditions ->
-            when (satelliteScheduleAction(conditions, Clock.System.now(), userVisible)) {
-                SatelliteScheduleAction.SCHEDULE -> ensureScheduled(context)
+            val now = Clock.System.now()
+            when (satelliteScheduleAction(conditions, now, userVisible)) {
+                SatelliteScheduleAction.SCHEDULE ->
+                    ensureScheduled(context, immediate = startsImmediately(previous, conditions))
                 SatelliteScheduleAction.CANCEL -> cancel(context)
                 SatelliteScheduleAction.LEAVE -> Unit
             }
+            previous = conditions
         }
     }
 

@@ -43,11 +43,14 @@ import com.google.android.stardroid.ui.resources.sky_faintest_star
 import com.google.android.stardroid.ui.resources.sky_faintest_star_all
 import com.google.android.stardroid.ui.resources.sky_faintest_star_hint
 import com.google.android.stardroid.ui.resources.sky_faintest_star_value
+import com.google.android.stardroid.ui.resources.sky_star_colors
+import com.google.android.stardroid.ui.resources.sky_star_colors_hint
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * The Layers sheet's Sky section (sky-legibility.md §1.7): the "Faintest star" slider, the only
- * place the magnitude number is shown. Its right end is "All stars", no limit.
+ * place the magnitude number is shown, whose right end is "All stars", no limit; then the
+ * "Star colors" switch (§3).
  */
 @Composable
 internal fun SkySection(
@@ -56,6 +59,8 @@ internal fun SkySection(
     onCommit: (Double?) -> Unit,
     dimTowardHorizon: Boolean,
     onDimTowardHorizon: (Boolean) -> Unit,
+    starColors: Boolean,
+    onStarColorsChange: (Boolean) -> Unit,
 ) {
     // The thumb follows the finger, not the stored value, which arrives rounded to tenths.
     var dragging by remember { mutableStateOf<Float?>(null) }
@@ -113,6 +118,30 @@ internal fun SkySection(
         // choice is kept for when there is.
         val limited = dragging?.let { SkySettings.normalize(it.toDouble()) } ?: faintestStar
         DimTowardHorizonRow(dimTowardHorizon, enabled = limited != null, onDimTowardHorizon)
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .toggleable(
+                    value = starColors,
+                    role = Role.Switch,
+                    onValueChange = onStarColorsChange,
+                ).padding(vertical = 8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(
+                    stringResource(Res.string.sky_star_colors),
+                    style = MaterialTheme.typography.bodyLarge,
+                )
+                Text(
+                    stringResource(Res.string.sky_star_colors_hint),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+            // The row is the toggle; a second clickable here would be a second focus stop.
+            Switch(checked = starColors, onCheckedChange = null)
+        }
     }
 }
 

@@ -1191,6 +1191,7 @@ fun LayersSheet(
     val hudEnabled by layersViewModel.hudEnabled.collectAsStateWithLifecycle()
     val faintestStar by layersViewModel.faintestStar.collectAsStateWithLifecycle()
     val dimTowardHorizon by layersViewModel.dimTowardHorizon.collectAsStateWithLifecycle()
+    val starColors by layersViewModel.starColors.collectAsStateWithLifecycle()
     val satelliteDataMissing by
         layersViewModel.satelliteDataMissing.collectAsStateWithLifecycle()
     // Reference elements are a fixed set; anything else (all object layers, and whatever
@@ -1241,6 +1242,8 @@ fun LayersSheet(
                 onCommit = layersViewModel::setFaintestStar,
                 dimTowardHorizon = dimTowardHorizon,
                 onDimTowardHorizon = layersViewModel::setDimTowardHorizon,
+                starColors = starColors,
+                onStarColorsChange = layersViewModel::setStarColors,
             )
             LayerGroupHeader(Res.string.layers_group_objects)
             for (toggle in objects) {
