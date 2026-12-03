@@ -67,6 +67,8 @@ import kotlinx.datetime.Instant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TestTimeSource
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ObjectInfoViewModelTest {
@@ -130,6 +132,7 @@ class ObjectInfoViewModelTest {
     private val createdViewModels = mutableListOf<ObjectInfoViewModel>()
 
     private val locale = MutableStateFlow(LocaleSpec("en"))
+    private val timeSource = TestTimeSource()
 
     private fun viewModel(
         moonWidgetPlaced: () -> Boolean = { false },
@@ -153,6 +156,7 @@ class ObjectInfoViewModelTest {
             satellites = { satellites },
             upcomingPasses = passSearch ?: { upcomingPasses },
             passTimesReliable = { passTimesReliable },
+            timeSource = timeSource,
             magnitudeLimit = flowOf(magnitudeLimit),
             searchPin = flowOf(searchPin),
         ).also { createdViewModels += it }
@@ -280,6 +284,71 @@ class ObjectInfoViewModelTest {
             vm.tapAtCenter()
             runCurrent()
             assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+        }
+
+    @Test
+    fun `a tap that opens a card is not a miss but one that finds nothing is`() =
+        testScope.runCurrentTest {
+            givenCardedStarAtLookDirection()
+            val vm = viewModel()
+            var misses = 0
+
+            vm.tapAtCenter(onMiss = { misses++ })
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+            assertThat(misses).isEqualTo(0)
+
+            settings.setTapToIdentify(false)
+            vm.tapAtCenter(onMiss = { misses++ })
+            runCurrent()
+            assertThat(misses).isEqualTo(1)
+        }
+
+    @Test
+    fun `a tap just after a dismissal is ignored entirely`() =
+        testScope.runCurrentTest {
+            givenCardedStarAtLookDirection()
+            val vm = viewModel()
+            vm.show(SIRIUS_ID)
+            runCurrent()
+            var misses = 0
+
+            vm.dismiss()
+            timeSource += 399.milliseconds
+            vm.tapAtCenter(onMiss = { misses++ })
+            runCurrent()
+            assertThat(vm.card.value).isNull()
+            assertThat(misses).isEqualTo(0)
+
+            timeSource += 1.milliseconds
+            vm.tapAtCenter(onMiss = { misses++ })
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+            assertThat(misses).isEqualTo(0)
+        }
+
+    @Test
+    fun `dismissing with no card open does not swallow the next tap`() =
+        testScope.runCurrentTest {
+            givenCardedStarAtLookDirection()
+            val vm = viewModel()
+
+            vm.dismiss()
+            vm.tapAtCenter()
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+        }
+
+    @Test
+    fun `a tap before the screen is measured is a miss`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            var misses = 0
+
+            vm.onSkyTap(0f, 0f, 0, 0, CAMERA, sensorFrame = false, densityDpPerPx = DENSITY) {
+                misses++
+            }
+            assertThat(misses).isEqualTo(1)
         }
 
     @Test
@@ -991,16 +1060,19 @@ class ObjectInfoViewModelTest {
             listOf(catalogObject(SIRIUS_ID, RaDec(LOOK_RA, LOOK_DEC)).copy(magnitude = magnitude))
     }
 
-    private fun ObjectInfoViewModel.tapAtCenter(sensorFrame: Boolean = false) =
-        onSkyTap(
-            xPx = WIDTH / 2f,
-            yPx = HEIGHT / 2f,
-            widthPx = WIDTH,
-            heightPx = HEIGHT,
-            camera = CAMERA,
-            sensorFrame = sensorFrame,
-            densityDpPerPx = DENSITY,
-        )
+    private fun ObjectInfoViewModel.tapAtCenter(
+        sensorFrame: Boolean = false,
+        onMiss: () -> Unit = {},
+    ) = onSkyTap(
+        xPx = WIDTH / 2f,
+        yPx = HEIGHT / 2f,
+        widthPx = WIDTH,
+        heightPx = HEIGHT,
+        camera = CAMERA,
+        sensorFrame = sensorFrame,
+        densityDpPerPx = DENSITY,
+        onMiss = onMiss,
+    )
 
     @Test
     fun `the moon card offers the widget until one is placed - then only quietly`() =
