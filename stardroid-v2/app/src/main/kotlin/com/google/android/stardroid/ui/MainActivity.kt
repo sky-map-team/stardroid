@@ -270,6 +270,7 @@ class MainActivity : ComponentActivity() {
                 val map = mapViewModel
                 SearchViewModel(
                     catalog = catalogAccess::repository,
+                    searchPin = skySettings.searchPin,
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,
@@ -346,6 +347,8 @@ class MainActivity : ComponentActivity() {
                 val time = timeController
                 ObjectInfoViewModel(
                     catalog = catalogAccess::repository,
+                    magnitudeLimit = skySettings.magnitudeLimit,
+                    searchPin = skySettings.searchPin.star,
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,

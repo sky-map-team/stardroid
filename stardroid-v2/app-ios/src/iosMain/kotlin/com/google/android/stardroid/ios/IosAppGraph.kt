@@ -311,6 +311,7 @@ class IosAppGraph(
                     location = locationController.locations,
                     ephemeris = MeeusEphemeris,
                     settings = settings,
+                    skySettings = skySettings,
                     satelliteElements =
                         if (satellitesEnabled) {
                             satelliteElementsFlow(satellites.repository)
@@ -599,6 +600,7 @@ class IosAppGraph(
     fun searchViewModel(map: MapViewModel): SearchViewModel =
         SearchViewModel(
             catalog = ::catalog,
+            searchPin = skySettings.searchPin,
             locale = locale,
             ephemeris = MeeusEphemeris,
             now = timeController::now,
@@ -674,6 +676,8 @@ class IosAppGraph(
     fun objectInfoViewModel(): ObjectInfoViewModel =
         ObjectInfoViewModel(
             catalog = ::catalog,
+            magnitudeLimit = skySettings.magnitudeLimit,
+            searchPin = skySettings.searchPin.star,
             locale = locale,
             ephemeris = MeeusEphemeris,
             now = timeController::now,

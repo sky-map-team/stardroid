@@ -43,6 +43,7 @@ import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
 import com.google.android.stardroid.settings.FakeSettings
+import com.google.android.stardroid.settings.PinnedStar
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -52,6 +53,7 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -136,6 +138,8 @@ class ObjectInfoViewModelTest {
         passTimesReliable: Boolean = true,
         passSearch: (suspend (Int) -> List<SatellitePass>)? = null,
         at: Instant = NOW,
+        magnitudeLimit: Double? = null,
+        searchPin: PinnedStar? = null,
     ): ObjectInfoViewModel =
         ObjectInfoViewModel(
             catalog = { repository },
@@ -149,6 +153,8 @@ class ObjectInfoViewModelTest {
             satellites = { satellites },
             upcomingPasses = passSearch ?: { upcomingPasses },
             passTimesReliable = { passTimesReliable },
+            magnitudeLimit = flowOf(magnitudeLimit),
+            searchPin = flowOf(searchPin),
         ).also { createdViewModels += it }
 
     private fun ObjectInfoViewModel.riseSetState(): RiseSetState? =
@@ -382,6 +388,123 @@ class ObjectInfoViewModelTest {
             )
             runCurrent()
             assertThat(vm.card.value?.id).isEqualTo(jupiterId)
+        }
+
+    @Test
+    fun `tapping a star past the magnitude limit selects nothing`() =
+        testScope.runCurrentTest {
+            givenCardedStarAtLookDirection(magnitude = 6.0)
+            val vm = viewModel(magnitudeLimit = 4.0)
+
+            vm.tapAtCenter()
+            runCurrent()
+
+            assertThat(vm.card.value).isNull()
+        }
+
+    @Test
+    fun `tapping a star within the magnitude limit still selects it`() =
+        testScope.runCurrentTest {
+            givenCardedStarAtLookDirection(magnitude = 3.0)
+            val vm = viewModel(magnitudeLimit = 4.0)
+
+            vm.tapAtCenter()
+            runCurrent()
+
+            assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+        }
+
+    @Test
+    fun `a planet is tappable whatever the magnitude limit`() =
+        testScope.runCurrentTest {
+            // Neptune is about magnitude 7.8, far past any limit the slider offers.
+            val neptuneId = CelestialObjectId("planet/neptune")
+            repository.infos[neptuneId] = objectInfo(neptuneId, "Neptune")
+            val neptune = KeplerianEphemeris.geocentricPosition(SolarSystemBody.NEPTUNE, NOW)
+            val vm = viewModel(magnitudeLimit = 1.0)
+
+            vm.onSkyTap(
+                xPx = WIDTH / 2f,
+                yPx = HEIGHT / 2f,
+                widthPx = WIDTH,
+                heightPx = HEIGHT,
+                camera = camera(neptune),
+                sensorFrame = false,
+                densityDpPerPx = DENSITY,
+            )
+            runCurrent()
+
+            assertThat(vm.card.value?.id).isEqualTo(neptuneId)
+        }
+
+    @Test
+    fun `the card of a star the limit hides says it is too faint to see`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_ID] =
+                objectInfo(SIRIUS_ID, "Faint").copy(layerKind = LayerKind.STARS, magnitude = 6.0)
+            val hidden = viewModel(magnitudeLimit = 4.0)
+            val shown = viewModel(magnitudeLimit = 7.0)
+
+            hidden.show(SIRIUS_ID)
+            runCurrent()
+            assertThat(hidden.live.value?.now.orEmpty()).contains(CardFact.TooFaint)
+
+            shown.show(SIRIUS_ID)
+            runCurrent()
+            assertThat(shown.live.value?.now.orEmpty()).doesNotContain(CardFact.TooFaint)
+        }
+
+    @Test
+    fun `the pin drawn for a searched faint star can be tapped`() =
+        testScope.runCurrentTest {
+            // Past the limit, so the stars layer is told not to draw it; only the pin is there.
+            repository.infos[SIRIUS_ID] =
+                objectInfo(SIRIUS_ID, "Faint").copy(layerKind = LayerKind.STARS, magnitude = 6.0)
+            val pin =
+                PinnedStar(
+                    RaDec(LOOK_RA, LOOK_DEC).toGeocentricVector(),
+                    "Faint",
+                    magnitude = 6.0,
+                    id = SIRIUS_ID,
+                )
+
+            val withPin = viewModel(magnitudeLimit = 4.0, searchPin = pin)
+            withPin.tapAtCenter()
+            runCurrent()
+            assertThat(withPin.card.value?.id).isEqualTo(SIRIUS_ID)
+
+            val withoutPin = viewModel(magnitudeLimit = 4.0)
+            withoutPin.tapAtCenter()
+            runCurrent()
+            assertThat(withoutPin.card.value).isNull()
+        }
+
+    @Test
+    fun `the info button for a searched faint star opens a card that says so`() =
+        testScope.runCurrentTest {
+            // The search bar's info button is show(objectId) with the search target's id.
+            repository.infos[SIRIUS_ID] =
+                objectInfo(SIRIUS_ID, "Faint").copy(layerKind = LayerKind.STARS, magnitude = 6.0)
+            val vm = viewModel(magnitudeLimit = 4.0)
+
+            vm.show(SIRIUS_ID)
+            runCurrent()
+
+            assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+            assertThat(vm.live.value?.now.orEmpty()).contains(CardFact.TooFaint)
+        }
+
+    @Test
+    fun `a planet's card never says it is too faint`() =
+        testScope.runCurrentTest {
+            val neptuneId = CelestialObjectId("planet/neptune")
+            repository.infos[neptuneId] = objectInfo(neptuneId, "Neptune").copy(magnitude = 7.8)
+            val vm = viewModel(magnitudeLimit = 1.0)
+
+            vm.show(neptuneId)
+            runCurrent()
+
+            assertThat(vm.live.value?.now.orEmpty()).doesNotContain(CardFact.TooFaint)
         }
 
     @Test
@@ -862,10 +985,10 @@ class ObjectInfoViewModelTest {
         assertThat(vm.isFindable(shower)).isFalse()
     }
 
-    private fun givenCardedStarAtLookDirection() {
+    private fun givenCardedStarAtLookDirection(magnitude: Double = 1.0) {
         repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
         repository.objectsByKind.getValue(LayerKind.STARS).value =
-            listOf(catalogObject(SIRIUS_ID, RaDec(LOOK_RA, LOOK_DEC)))
+            listOf(catalogObject(SIRIUS_ID, RaDec(LOOK_RA, LOOK_DEC)).copy(magnitude = magnitude))
     }
 
     private fun ObjectInfoViewModel.tapAtCenter(sensorFrame: Boolean = false) =

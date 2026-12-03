@@ -21,6 +21,7 @@ import com.google.android.stardroid.location.LocationController
 import com.google.android.stardroid.satellites.satelliteElementsFlow
 import com.google.android.stardroid.satellites.satelliteEntryPoint
 import com.google.android.stardroid.settings.Settings
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.startup.ExperimentConfig
 import com.google.android.stardroid.time.TimeController
@@ -48,6 +49,7 @@ class CatalogAccess
         private val locationController: LocationController,
         private val localeSource: LocaleSource,
         private val settings: Settings,
+        private val skySettings: SkySettings,
         private val experimentConfig: ExperimentConfig,
     ) {
         private val catalogMutex = Mutex()
@@ -90,6 +92,7 @@ class CatalogAccess
                             location = locationController.locations,
                             ephemeris = MeeusEphemeris,
                             settings = settings,
+                            skySettings = skySettings,
                             satelliteElements =
                                 satelliteElementsFlow(
                                     satelliteEntryPoint(application).satelliteElementsRepository(),

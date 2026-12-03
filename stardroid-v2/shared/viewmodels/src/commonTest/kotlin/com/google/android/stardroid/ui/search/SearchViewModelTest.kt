@@ -9,7 +9,11 @@
 
 package com.google.android.stardroid.ui.search
 
+import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.ViewModelStore
 import androidx.lifecycle.viewModelScope
+import androidx.lifecycle.viewmodel.initializer
+import androidx.lifecycle.viewmodel.viewModelFactory
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.FakeAnalytics
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
@@ -34,6 +38,7 @@ import com.google.android.stardroid.layers.SolarSystemLayer
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.satellites.TrackedSatellite
 import com.google.android.stardroid.settings.FakeSettings
+import com.google.android.stardroid.settings.SearchPin
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -133,6 +138,8 @@ class SearchViewModelTest {
 
     private val locale = MutableStateFlow(LocaleSpec("en"))
 
+    private val searchPin = SearchPin()
+
     private fun viewModel(): SearchViewModel =
         SearchViewModel(
             catalog = { repository },
@@ -143,6 +150,7 @@ class SearchViewModelTest {
             logError = { _, _ -> },
             analytics = analytics,
             isManualMode = { manualMode },
+            searchPin = searchPin,
             satelliteAliases = { aliases[it].orEmpty() },
             satellites = {
                 satelliteLookups++
@@ -229,6 +237,61 @@ class SearchViewModelTest {
                 target.direction.distanceTo(SIRIUS_POSITION.toGeocentricVector()),
             ).isLessThan(TOL)
             assertThat(target.fovDeg).isEqualTo(20.0)
+        }
+
+    @Test
+    fun `searching for a star pins it so the map can draw it past the limit`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_HIT.id] =
+                starInfo(SIRIUS_HIT.id, LayerKind.STARS, magnitude = 7.5)
+            val vm = viewModel()
+
+            vm.select(SIRIUS_HIT)
+            runCurrent()
+
+            val pinned = searchPin.star.value!!
+            assertThat(pinned.name).isEqualTo("Sirius")
+            assertThat(pinned.magnitude).isEqualTo(7.5)
+            assertThat(pinned.direction).isEqualTo(vm.target.value!!.direction)
+        }
+
+    @Test
+    fun `the pin carries the star colour and clearing the view model drops it`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_HIT.id] =
+                starInfo(SIRIUS_HIT.id, LayerKind.STARS, magnitude = 7.5).copy(colorIndex = 1.4)
+            val store = ViewModelStore()
+            val vm =
+                ViewModelProvider.create(
+                    store,
+                    viewModelFactory { initializer { viewModel() } },
+                )[SearchViewModel::class]
+            vm.select(SIRIUS_HIT)
+            runCurrent()
+            assertThat(searchPin.star.value!!.colorIndex).isEqualTo(1.4)
+
+            store.clear()
+
+            assertThat(searchPin.star.value).isNull()
+        }
+
+    @Test
+    fun `cancelling the search or searching for a non-star clears the pin`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_HIT.id] =
+                starInfo(SIRIUS_HIT.id, LayerKind.STARS, magnitude = 7.5)
+            repository.infos[IO_ID] = starInfo(IO_ID, LayerKind.DEEP_SKY, magnitude = 7.5)
+            val vm = viewModel()
+            vm.select(SIRIUS_HIT)
+            runCurrent()
+            vm.cancelSearch()
+            assertThat(searchPin.star.value).isNull()
+
+            vm.select(SIRIUS_HIT)
+            runCurrent()
+            vm.select(SIRIUS_HIT.copy(id = IO_ID))
+            runCurrent()
+            assertThat(searchPin.star.value).isNull()
         }
 
     @Test
@@ -776,6 +839,31 @@ class SearchViewModelTest {
         const val TOL = 1e-9
 
         val SIRIUS_POSITION = RaDec(101.287, -16.716)
+        val IO_ID = CelestialObjectId("moon/io")
+
+        fun starInfo(
+            id: CelestialObjectId,
+            kind: LayerKind,
+            magnitude: Double,
+        ) = ObjectInfo(
+            id = id,
+            name = "Object",
+            type = TypeCode("star"),
+            layerKind = kind,
+            position = SIRIUS_POSITION,
+            parent = null,
+            magnitude = magnitude,
+            description = null,
+            funFact = null,
+            distance = null,
+            size = null,
+            mass = null,
+            spectralClass = null,
+            imageRef = null,
+            imageCredit = null,
+            searchSubtext = null,
+        )
+
         val SIRIUS_HIT =
             SearchHit(CelestialObjectId("star/sirius"), "Sirius", "Star", SIRIUS_POSITION, 20.0)
         val JUPITER_HIT =
