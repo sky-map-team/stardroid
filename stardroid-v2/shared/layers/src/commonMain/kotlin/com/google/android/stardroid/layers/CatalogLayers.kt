@@ -103,7 +103,7 @@ object CatalogLayers {
                 }
             val labels =
                 objects.mapNotNull { obj ->
-                    label(obj, LabelSize.STANDARD, SkyColors.STAR_LABEL)
+                    label(obj, LabelSize.STANDARD, SkyColors.STAR_LABEL, obeysMagnitudeLimit = true)
                 }
             return LayerScene(depth = depth, points = points, labels = labels)
         }
@@ -220,6 +220,7 @@ object CatalogLayers {
         color: Rgba,
         magnitudeBonus: Double = 0.0,
         offsetDp: Double = LabelStyle.DEFAULT_OFFSET_DP,
+        obeysMagnitudeLimit: Boolean = false,
     ): LabelPrimitive? {
         if (obj.name.isEmpty() || !obj.nameIsPrimary) return null
         return LabelPrimitive(
@@ -229,6 +230,7 @@ object CatalogLayers {
             priority = labelPriority(obj.magnitude),
             magnitudeForThresholding = obj.magnitude?.minus(magnitudeBonus),
             hasDetail = obj.hasInfoCard,
+            obeysMagnitudeLimit = obeysMagnitudeLimit,
         )
     }
 

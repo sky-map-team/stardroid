@@ -9,7 +9,9 @@
 
 package com.google.android.stardroid.render.api
 
+import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.Vector3
+import kotlin.math.asin
 
 /**
  * Global, per-frame render settings, applied by the backend without any producer resubmitting.
@@ -35,7 +37,15 @@ data class RenderState(
     val skyGradient: SkyGradient? = null,
     val transparentBackground: Boolean = false,
     val cameraScrim: Double = 0.0,
-)
+) {
+    /**
+     * [skyGradient] when the backend draws its dome and ground, or `null` when the stars sit on
+     * black or on the camera: night mode skips the dome, and an opaque one would wall off the
+     * camera.
+     */
+    val drawnSkyGradient: SkyGradient?
+        get() = skyGradient?.takeUnless { nightMode || transparentBackground }
+}
 
 /**
  * Input to the backend's sky-gradient dome: where the sun is, and how hazy the air is.
@@ -72,6 +82,13 @@ data class SkyGradient(
     val turbidity: Double = DEFAULT_TURBIDITY,
     val ground: Ground,
 ) {
+    /** The Sun's altitude above the observer's horizon, in degrees. */
+    val sunAltitudeDeg: Double
+        get() {
+            val sinAltitude = sunDirection.normalized() dot zenithDirection.normalized()
+            return asin(sinAltitude.coerceIn(-1.0, 1.0)) * RADIANS_TO_DEGREES
+        }
+
     companion object {
         /** A clear but not pristine sky — the sensible default when nothing measures the air. */
         const val DEFAULT_TURBIDITY = 2.5

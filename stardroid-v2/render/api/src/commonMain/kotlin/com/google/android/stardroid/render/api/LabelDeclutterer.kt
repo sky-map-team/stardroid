@@ -10,6 +10,7 @@
 package com.google.android.stardroid.render.api
 
 import com.google.android.stardroid.math.Vector3
+import kotlin.math.min
 
 /**
  * Pure (no GL, no Android) per-frame label visibility filter (render-api.md "Label decluttering").
@@ -84,6 +85,21 @@ object LabelDeclutterer {
         magnitude: Double?,
         magnitudeLimit: Double,
     ): Boolean = magnitude == null || magnitude <= magnitudeLimit
+
+    /**
+     * Pass 2 for one label: the zoom cutoff [fovLimit], tightened to the sky's [skyLimit] when the
+     * label [obeysSkyLimit] and a limit is set (sky-legibility §8.1).
+     */
+    fun passesMagnitude(
+        magnitude: Double?,
+        fovLimit: Double,
+        obeysSkyLimit: Boolean,
+        skyLimit: Double?,
+    ): Boolean =
+        passesMagnitude(
+            magnitude,
+            if (obeysSkyLimit && skyLimit != null) min(fovLimit, skyLimit) else fovLimit,
+        )
 
     /**
      * One frame's declutter candidates, held as parallel primitive arrays and reused across
