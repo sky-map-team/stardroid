@@ -69,7 +69,8 @@ object SourceDataLoader {
                     ra = row.getValue("ra_deg").toDouble(),
                     dec = row.getValue("dec_deg").toDouble(),
                     magnitude = magnitude,
-                    colorIndex = null,
+                    // Blank where the Yale BSC has no B−V for the star; it renders white.
+                    colorIndex = row.getValue("bv").toDoubleOrNull(),
                     searchFov = null,
                     parentObjectId = null,
                     imageRef = null,
@@ -123,7 +124,8 @@ object SourceDataLoader {
                 )
             obj.getValue("strokes").jsonArray.forEachIndexed { stroke, points ->
                 points.jsonArray.forEachIndexed { seq, point ->
-                    val (ra, dec) = point.jsonArray.map { it.jsonPrimitive.double }
+                    // A vertex is [ra, dec] or [ra, dec, starId]; the star id is not used at runtime yet.
+                    val (ra, dec) = point.jsonArray.take(2).map { it.jsonPrimitive.double }
                     vertices += VertexRow(figureId, stroke, seq, ra, dec)
                 }
             }

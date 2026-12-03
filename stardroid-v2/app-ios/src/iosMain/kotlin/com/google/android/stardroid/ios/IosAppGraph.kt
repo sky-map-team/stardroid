@@ -46,6 +46,7 @@ import com.google.android.stardroid.sensors.SensorConfig
 import com.google.android.stardroid.sensors.ZeroMagneticDeclinationSource
 import com.google.android.stardroid.settings.DataStoreSettings
 import com.google.android.stardroid.settings.Settings
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.settings.settingsDataStore
 import com.google.android.stardroid.startup.DataStoreStartupState
 import com.google.android.stardroid.startup.Experiment
@@ -159,6 +160,8 @@ class IosAppGraph(
     // Smoothing defaults on, as on Android while the 1€ filter is in beta (issue #1007): the
     // settings row says so, and Core Motion goes through the same filter.
     val settings: Settings = DataStoreSettings(settingsStore, smoothingEnabledDefault = true)
+
+    private val skySettings = SkySettings(settings)
 
     val startupState: StartupState = DataStoreStartupState(settingsStore)
 
@@ -308,6 +311,7 @@ class IosAppGraph(
                     location = locationController.locations,
                     ephemeris = MeeusEphemeris,
                     settings = settings,
+                    skySettings = skySettings,
                     satelliteElements =
                         if (satellitesEnabled) {
                             satelliteElementsFlow(satellites.repository)
@@ -578,6 +582,7 @@ class IosAppGraph(
     fun layersViewModel(): LayersViewModel =
         LayersViewModel(
             settings,
+            skySettings,
             satellitesEnabled = satellitesEnabled,
             notificationsEnabled = experiments.isEnabled(Experiment.NOTIFICATIONS),
             satelliteStatus =
@@ -595,6 +600,7 @@ class IosAppGraph(
     fun searchViewModel(map: MapViewModel): SearchViewModel =
         SearchViewModel(
             catalog = ::catalog,
+            searchPin = skySettings.searchPin,
             locale = locale,
             ephemeris = MeeusEphemeris,
             now = timeController::now,
@@ -670,6 +676,8 @@ class IosAppGraph(
     fun objectInfoViewModel(): ObjectInfoViewModel =
         ObjectInfoViewModel(
             catalog = ::catalog,
+            magnitudeLimit = skySettings.magnitudeLimit,
+            searchPin = skySettings.searchPin.star,
             locale = locale,
             ephemeris = MeeusEphemeris,
             now = timeController::now,
@@ -748,6 +756,7 @@ class IosAppGraph(
             declinationSource = ZeroMagneticDeclinationSource,
             locations = locationController.locations,
             settings = settings,
+            skySettings = skySettings,
             ephemeris = MeeusEphemeris,
             timeFlow = timeController.times,
             now = timeController::now,

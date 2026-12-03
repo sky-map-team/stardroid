@@ -64,6 +64,28 @@ class DataStoreSettingsTest {
         }
 
     @Test
+    fun faintestStarRoundTripsAndClearsBackToNoLimit() =
+        runTest {
+            val settings =
+                DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
+            assertThat(settings.faintestStarMagnitude.first()).isNull()
+            settings.setFaintestStarMagnitude(4.5)
+            assertThat(settings.faintestStarMagnitude.first()).isEqualTo(4.5)
+            settings.setFaintestStarMagnitude(null)
+            assertThat(settings.faintestStarMagnitude.first()).isNull()
+        }
+
+    @Test
+    fun starColorsDefaultOnAndRoundTrip() =
+        runTest {
+            val settings =
+                DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
+            assertThat(settings.starColors.first()).isTrue()
+            settings.setStarColors(false)
+            assertThat(settings.starColors.first()).isFalse()
+        }
+
+    @Test
     fun startupStateSharesTheFile() =
         runTest {
             val store = settingsDataStore(path, CoroutineScope(Dispatchers.IO))

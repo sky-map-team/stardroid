@@ -46,8 +46,8 @@ interface PrimitiveMapping {
 
 /**
  * The one catalog-backed [SkyLayer] (layers-and-app.md): three instances — stars, deep sky,
- * constellations — each parameterized by [kind] and a [PrimitiveMapping]. Re-emits on catalog or
- * locale change; ignores the clock.
+ * constellations — each parameterized by [kind] and a [PrimitiveMapping]. Re-emits on catalog,
+ * locale or mapping change (a style setting such as star colours); ignores the clock.
  */
 class CatalogLayer(
     override val id: LayerId,
@@ -55,7 +55,7 @@ class CatalogLayer(
     private val kind: LayerKind,
     private val catalog: CatalogRepository,
     private val locale: Flow<LocaleSpec>,
-    private val mapping: PrimitiveMapping,
+    private val mapping: Flow<PrimitiveMapping>,
     /** Where [PrimitiveMapping.toScene] runs — trig over thousands of objects, so not Main. */
     private val mapContext: CoroutineContext = Dispatchers.Default,
 ) : SkyLayer {
@@ -64,10 +64,12 @@ class CatalogLayer(
         locale
             .distinctUntilChanged()
             .flatMapLatest { localeSpec ->
-                val figures =
-                    if (mapping.usesFigures) catalog.figures(kind) else flowOf(emptyList())
-                combine(catalog.layerObjects(kind, localeSpec), figures) { objects, figs ->
-                    mapping.toScene(depth, objects, figs)
+                mapping.distinctUntilChanged().flatMapLatest { mapping ->
+                    val figures =
+                        if (mapping.usesFigures) catalog.figures(kind) else flowOf(emptyList())
+                    combine(catalog.layerObjects(kind, localeSpec), figures) { objects, figs ->
+                        mapping.toScene(depth, objects, figs)
+                    }
                 }
             }
             .flowOn(mapContext)

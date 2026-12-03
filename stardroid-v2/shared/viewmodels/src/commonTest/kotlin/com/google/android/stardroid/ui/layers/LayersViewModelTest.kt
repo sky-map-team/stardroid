@@ -13,6 +13,7 @@ import com.google.android.stardroid.layers.CatalogLayers
 import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.settings.FakeSettings
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -46,6 +47,7 @@ class LayersViewModelTest {
             val vm =
                 LayersViewModel(
                     settings,
+                    SkySettings(settings),
                     satellitesEnabled = false,
                     notificationsEnabled = true,
                 )
@@ -64,6 +66,7 @@ class LayersViewModelTest {
             val vm =
                 LayersViewModel(
                     settings,
+                    SkySettings(settings),
                     satellitesEnabled = false,
                     notificationsEnabled = true,
                 )
@@ -87,6 +90,7 @@ class LayersViewModelTest {
             val vm =
                 LayersViewModel(
                     settings,
+                    SkySettings(settings),
                     satellitesEnabled = false,
                     notificationsEnabled = true,
                 )
@@ -103,6 +107,7 @@ class LayersViewModelTest {
             val vm =
                 LayersViewModel(
                     settings,
+                    SkySettings(settings),
                     satellitesEnabled = false,
                     notificationsEnabled = true,
                 )
@@ -126,6 +131,7 @@ class LayersViewModelTest {
             val off =
                 LayersViewModel(
                     settings,
+                    SkySettings(settings),
                     satellitesEnabled = false,
                     notificationsEnabled = true,
                 )
@@ -135,6 +141,7 @@ class LayersViewModelTest {
             val on =
                 LayersViewModel(
                     settings,
+                    SkySettings(settings),
                     satellitesEnabled = true,
                     notificationsEnabled = true,
                 )

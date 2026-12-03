@@ -1,3 +1,1 @@
-<b><font color="#F67E81">Baru di 2.4</font></b> Lembar Malam Ini untuk apa yang layak dilihat sekarang, mode lewat-kamera (beta), mesin grafis baru (beta), TON 618/Voyager/BepiColombo ditambahkan ke pencarian, dan satelit kembali secara bertahap.
-
-<b><font color="#F67E81">Baru di 2.3</font></b> Satelit (ISS, Tiangong) dengan peringatan lintasan, fakta langsung dan acara mendatang pada kartu info, serta beta mesin grafis baru di Pengaturan.
+<b><font color="#F67E81">Baru di 2.4</font></b> Gerhana matahari, lembar Malam Ini, mesin grafis baru sebagai default, widget Bulan dan Matahari, TON 618 dan Voyager dalam pencarian, serta satelit yang diaktifkan kembali secara bertahap.

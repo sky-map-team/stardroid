@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.render.gles3
 
+import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.MoonShading
 import com.google.android.stardroid.render.api.StellarRamps
@@ -88,6 +89,34 @@ class ShaderConstantParityTest {
         assertThat(glslConstant("faintAlphaFloor"))
             .isWithin(1e-6)
             .of(StellarRamps.FAINT_ALPHA_FLOOR.toDouble())
+    }
+
+    @Test
+    fun `the point size floor matches its Kotlin original`() {
+        assertThat(glslConstant("MIN_POINT_SIZE_PX", source("point.vert")))
+            .isWithin(1e-12)
+            .of(StellarRamps.MIN_POINT_SIZE_PX.toDouble())
+    }
+
+    @Test
+    fun `the chart halo constants match their Kotlin originals`() {
+        val expected =
+            mapOf(
+                "CHART_HALO_WIDTH_DP" to ChartHalo.WIDTH_DP,
+                "CHART_HALO_ALPHA" to ChartHalo.ALPHA,
+                "CHART_HALO_MIN_MAGNITUDE" to ChartHalo.MIN_MAGNITUDE,
+            )
+        for ((name, kotlinValue) in expected) {
+            assertThat(glslConstant(name)).isWithin(1e-6).of(kotlinValue.toDouble())
+        }
+    }
+
+    @Test
+    fun `the ring alpha is scaled by the halo strength uniform PointDrawer sets`() {
+        val vert = source("point.vert")
+        assertThat(vert).containsMatch("(?m)^uniform float uHaloStrength;")
+        assertThat(vert)
+            .contains("vHaloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha * uHaloStrength :")
     }
 
     @Test

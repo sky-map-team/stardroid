@@ -92,6 +92,7 @@ object SatellitePassNotifier {
         context: Context,
         noradId: Int,
         passStart: Instant,
+        timeoutMillis: Long,
     ) {
         if (!SkyNotifier.canPost(context, CHANNEL_PASSES)) return
         ensureChannel(context)
@@ -100,6 +101,7 @@ object SatellitePassNotifier {
             baseBuilder(context, CHANNEL_PASSES, noradId, SkyNotification.SATELLITE_PASS)
                 .setContentTitle(words.passTitle(noradId, satelliteName(context, noradId)))
                 .setContentText(words.passBody(passStart))
+                .setTimeoutAfter(timeoutMillis)
                 .build()
         notify(context, SkyNotification.SATELLITE_PASS, notification)
     }
@@ -108,6 +110,7 @@ object SatellitePassNotifier {
     fun postRising(
         context: Context,
         noradId: Int,
+        timeoutMillis: Long,
     ) {
         // The "soon" alert is now wrong, so it goes rather than lingering beside this one — even
         // if the user has muted this channel.
@@ -123,6 +126,7 @@ object SatellitePassNotifier {
                     ),
                 ).setContentText(context.getString(R.string.notif_pass_now_text))
                 .setCategory(NotificationCompat.CATEGORY_EVENT)
+                .setTimeoutAfter(timeoutMillis)
                 .build()
         notify(context, SkyNotification.SATELLITE_PASS_NOW, notification)
     }

@@ -139,6 +139,20 @@ interface Settings {
 
     suspend fun setShowSkyGradient(enabled: Boolean)
 
+    /**
+     * The manual "Faintest star" limit (sky-legibility.md §1.7), or null for no limit. Read it
+     * through [SkySettings], which also carries the live value while the slider is dragged.
+     */
+    val faintestStarMagnitude: Flow<Double?>
+
+    /** Null removes the limit. */
+    suspend fun setFaintestStarMagnitude(magnitude: Double?)
+
+    /** Whether bright stars are tinted by their B−V colour (sky-legibility.md §3). */
+    val starColors: Flow<Boolean>
+
+    suspend fun setStarColors(enabled: Boolean)
+
     /** Whether a sky tap identifies the nearest object (v1's `show_object_info_on_tap2`). */
     val tapToIdentify: Flow<Boolean>
 

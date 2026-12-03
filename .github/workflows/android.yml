@@ -39,8 +39,14 @@ jobs:
       # a full check. See stardroid-v2/LICENSE.md.
       - name: Asset licence manifest
         run: python3 tools/check_asset_licenses.py
+      - name: Star B-V column check
+        run: cd tools/star-names && python3 -m unittest test_join_bv
       - name: Translated format-string check
         run: python3 tools/check_format_strings.py
+      - name: Constellation vertex snap
+        run: |
+          python3 tools/snap_constellation_vertices.py --check
+          python3 -m unittest discover -s tools -p 'test_snap_*.py'
       - name: Build and test
         run: ./gradlew check --no-daemon
         env:

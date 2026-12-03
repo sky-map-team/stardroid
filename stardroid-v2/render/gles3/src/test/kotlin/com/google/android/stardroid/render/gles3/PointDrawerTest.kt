@@ -13,6 +13,7 @@ import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
+import com.google.android.stardroid.render.api.PointVertices
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.common.truth.Truth.assertThat
@@ -35,12 +36,12 @@ class PointDrawerTest {
         val point =
             PointPrimitive(
                 Vector3(1.0, 0.0, 0.0),
-                PointAppearance.Stellar(magnitude = 2.0, colorIndex = 0.0),
+                PointAppearance.Stellar(magnitude = 2.0, colorIndex = 1.5),
             )
         val v = vertex(PointDrawer.build(listOf(point)), 0)
 
-        val shade = StellarRamps.magnitudeShade(2.0)
-        val tint = StellarRamps.colorForIndex(0.0)
+        val shade = StellarRamps.starBrightness(2.0)
+        val tint = StellarRamps.starTint(1.5, 2.0)
         assertThat(v[0]).isEqualTo(1f)
         assertThat(v[3]).isWithin(1e-5f).of(tint.r * shade)
         assertThat(v[4]).isWithin(1e-5f).of(tint.g * shade)
@@ -48,7 +49,7 @@ class PointDrawerTest {
         // Alpha is left at 1: the magnitude-limit fade is a shader uniform, which is exactly why
         // changing the limit does not invalidate this buffer the way it does on GLES1.
         assertThat(v[6]).isEqualTo(1f)
-        assertThat(v[7]).isEqualTo(StellarRamps.sizeDp(2.0))
+        assertThat(v[7]).isEqualTo(StellarRamps.starSizeDp(2.0))
         assertThat(v[8]).isEqualTo(2f)
     }
 
@@ -109,5 +110,21 @@ class PointDrawerTest {
                 )
             }
         assertThat(PointDrawer.build(points).vertexCount).isEqualTo(21)
+    }
+
+    @Test
+    fun `builds the same vertices as the Metal backend's PointVertices`() {
+        // Two hand-kept copies of one layout; Metal draws PointVertices.build's output.
+        val points =
+            (-3..14).map {
+                PointPrimitive(
+                    Vector3(1.0, 0.0, 0.0),
+                    PointAppearance.Stellar(magnitude = it * 0.5, colorIndex = it * 0.1),
+                )
+            } + PointPrimitive(Vector3.UNIT_Y, PointAppearance.Fixed(Rgba.WHITE, sizeDp = 4.0))
+        val gles3 = PointDrawer.build(points).data
+        val expected = PointVertices.build(points).data
+        val actual = FloatArray(gles3.remaining()).also { gles3.get(it) }
+        assertThat(actual.toList()).containsExactlyElementsIn(expected.toList()).inOrder()
     }
 }

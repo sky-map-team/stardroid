@@ -65,8 +65,8 @@ import com.google.android.stardroid.ui.common.WidgetsSheet
 import com.google.android.stardroid.ui.common.widgetOffers
 import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.location.LocationViewModel
-import com.google.android.stardroid.ui.objectinfo.MoonWidgetPromoRow
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoViewModel
+import com.google.android.stardroid.ui.objectinfo.WidgetPromoRow
 import com.google.android.stardroid.ui.search.SearchViewModel
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
 import kotlinx.coroutines.NonCancellable
@@ -181,7 +181,7 @@ fun MapRoute(
                 .takeUnless { it == "unset" || it.isEmpty() },
         onShareSky = startShare.takeIf { shareEnabled },
         onOpenWidgets = { showWidgetsSheet = true },
-        moonWidgetPromoRow = { placed -> MoonWidgetPromoRow(placed = placed) },
+        widgetPromoRow = { placed, sunCard -> WidgetPromoRow(placed, sunCard) },
         hasArCamera = arCamera.hasCamera && cameraArEnabled,
         hasCameraPermission = hasCameraPermission,
         onRequestCameraPermission = onRequestCameraPermission,

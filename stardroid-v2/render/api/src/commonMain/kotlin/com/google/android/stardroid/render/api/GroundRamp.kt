@@ -154,7 +154,7 @@ object GroundRamp {
      * descending case [coverage] needs) because the division flips the sense before clamping —
      * GLSL leaves that case undefined, so the transcription uses the complement form instead.
      */
-    private fun smoothstep(
+    internal fun smoothstep(
         edge0: Double,
         edge1: Double,
         x: Double,

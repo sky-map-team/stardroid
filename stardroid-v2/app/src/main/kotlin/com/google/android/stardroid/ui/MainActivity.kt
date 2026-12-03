@@ -96,6 +96,7 @@ import com.google.android.stardroid.sensors.SensorKind
 import com.google.android.stardroid.sensors.SensorStatusSource
 import com.google.android.stardroid.settings.AutoDimness
 import com.google.android.stardroid.settings.RendererBackend
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.startup.ExperimentConfig
 import com.google.android.stardroid.startup.StartupRouter
@@ -195,6 +196,8 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var catalogAccess: CatalogAccess
 
+    @Inject lateinit var skySettings: SkySettings
+
     /** Filled in by the GL backend once its surface exists; read by the diagnostics screen. */
     @Inject lateinit var rendererInfoStore: RendererInfoStore
 
@@ -212,6 +215,7 @@ class MainActivity : ComponentActivity() {
                     declinationSource = declinationSource,
                     locations = locationController.locations,
                     settings = settings,
+                    skySettings = skySettings,
                     ephemeris = MeeusEphemeris,
                     timeFlow = timeController.times,
                     now = timeController::now,
@@ -228,6 +232,7 @@ class MainActivity : ComponentActivity() {
                 val appContext = applicationContext
                 LayersViewModel(
                     settings,
+                    skySettings,
                     analytics,
                     satellitesEnabled = experimentConfig.isEnabled(Experiment.SATELLITES),
                     notificationsEnabled =
@@ -265,6 +270,7 @@ class MainActivity : ComponentActivity() {
                 val map = mapViewModel
                 SearchViewModel(
                     catalog = catalogAccess::repository,
+                    searchPin = skySettings.searchPin,
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,
@@ -341,6 +347,8 @@ class MainActivity : ComponentActivity() {
                 val time = timeController
                 ObjectInfoViewModel(
                     catalog = catalogAccess::repository,
+                    magnitudeLimit = skySettings.magnitudeLimit,
+                    searchPin = skySettings.searchPin.star,
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,

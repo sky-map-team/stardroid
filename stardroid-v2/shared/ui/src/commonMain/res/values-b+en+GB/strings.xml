@@ -71,10 +71,7 @@
     </string>
     <!-- tm:omitted name="layer_help_hud" reason="identical_to_source" -->
     <!-- tm:omitted name="layer_help_camera" reason="identical_to_source" -->
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Disc size: how big the Sun, Moon and planets are drawn.
-Eclipse alerts: a notification before a lunar eclipse.
-    </string>
+    <!-- tm:omitted name="layer_help_options_solar_system" reason="identical_to_source" -->
     <!-- tm:omitted name="layer_help_options_satellites" reason="identical_to_source" -->
     <!-- tm:omitted name="layer_help_options_meteor_showers" reason="identical_to_source" -->
     <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
@@ -126,11 +123,24 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="tutorial_button" reason="identical_to_source" -->
     <!-- tm:omitted name="whats_new_button" reason="identical_to_source" -->
     <!-- tm:omitted name="widgets_button" reason="identical_to_source" -->
+    <!-- tm:omitted name="widgets_explainer_intro" reason="identical_to_source" -->
+    <!-- tm:omitted name="widgets_explainer_moon_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="widgets_explainer_moon_desc" reason="identical_to_source" -->
+    <!-- tm:omitted name="widgets_explainer_tonight_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="widgets_explainer_tonight_desc" reason="identical_to_source" -->
+    <!-- tm:omitted name="widgets_explainer_countdown_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="widgets_explainer_countdown_desc" reason="identical_to_source" -->
+    <!-- tm:omitted name="widgets_explainer_step_1" reason="identical_to_source" -->
+    <!-- tm:omitted name="widgets_explainer_step_2" reason="identical_to_source" -->
+    <!-- tm:omitted name="widgets_explainer_step_3" reason="identical_to_source" -->
+    <!-- tm:omitted name="widgets_explainer_lock_screen" reason="identical_to_source" -->
     <!-- tm:omitted name="support_button" reason="identical_to_source" -->
     <!-- tm:omitted name="support_screen_title" reason="identical_to_source" -->
     <!-- tm:omitted name="support_intro" reason="identical_to_source" -->
     <!-- tm:omitted name="support_star_title" reason="identical_to_source" -->
     <!-- tm:omitted name="support_star_desc" reason="identical_to_source" -->
+    <!-- tm:omitted name="support_header_help" reason="identical_to_source" -->
+    <!-- tm:omitted name="support_header_give" reason="identical_to_source" -->
     <!-- tm:omitted name="support_issues_title" reason="identical_to_source" -->
     <!-- tm:omitted name="support_issues_desc" reason="identical_to_source" -->
     <!-- tm:omitted name="support_rate_title" reason="identical_to_source" -->
@@ -234,6 +244,10 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="object_info_no_eclipse" reason="identical_to_source" -->
     <!-- tm:omitted name="object_info_eclipse_greatest" reason="identical_to_source" -->
     <!-- tm:omitted name="object_info_eclipse_totality" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_solar_eclipse_greatest" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_solar_eclipse_covered" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_solar_eclipse_annularity" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_solar_eclipse_safety" reason="identical_to_source" -->
     <!-- tm:omitted name="object_info_image_credit" reason="identical_to_source" -->
     <!-- tm:omitted name="object_info_fun_fact" reason="identical_to_source" -->
     <!-- tm:omitted name="object_info_distance" reason="identical_to_source" -->
@@ -253,6 +267,12 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="tonight_lunar_eclipse_total" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_lunar_eclipse_partial" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_lunar_eclipse_penumbral" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_solar_eclipse_total" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_solar_eclipse_annular" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_solar_eclipse_partial" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_solar_eclipse_edge_total" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_solar_eclipse_edge_annular" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_trailing_eclipse_covered" reason="identical_to_source" -->
     <!-- tm:omitted name="location_management_title" reason="identical_to_source" -->
     <!-- tm:omitted name="location_source_auto" reason="identical_to_source" -->
     <!-- tm:omitted name="location_source_manual" reason="identical_to_source" -->
@@ -409,6 +429,7 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="settings_pass_alerts_summary" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_announcements" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_announcements_summary" reason="identical_to_source" -->
+    <!-- tm:omitted name="settings_announcements_summary_ios" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_tonight_digest" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_tonight_digest_summary" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_notifications_blocked" reason="identical_to_source" -->
@@ -585,6 +606,11 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="notif_pass_text" reason="identical_to_source" -->
     <!-- tm:omitted name="notif_eclipse_title" reason="identical_to_source" -->
     <!-- tm:omitted name="notif_eclipse_text" reason="identical_to_source" -->
+    <!-- tm:omitted name="notif_solar_eclipse_tomorrow_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="notif_solar_eclipse_soon_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="notif_solar_eclipse_partial_text" reason="identical_to_source" -->
+    <!-- tm:omitted name="notif_solar_eclipse_total_text" reason="identical_to_source" -->
+    <!-- tm:omitted name="notif_solar_eclipse_annular_text" reason="identical_to_source" -->
     <!-- tm:omitted name="satellite_name_iss" reason="identical_to_source" -->
     <!-- tm:omitted name="satellite_name_tiangong" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_trailing_pass_peak" reason="identical_to_source" -->

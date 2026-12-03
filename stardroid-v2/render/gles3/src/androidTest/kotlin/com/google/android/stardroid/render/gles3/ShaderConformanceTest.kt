@@ -12,10 +12,12 @@ package com.google.android.stardroid.render.gles3
 import android.opengl.GLES30
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.EclipseGeometry
 import com.google.android.stardroid.render.api.EclipseShadow
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.PhaseGeometry
+import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
@@ -249,6 +251,29 @@ class ShaderConformanceTest {
             assertThat(actual[i][0]).isWithin(TOLERANCE).of(expected.red.toFloat())
             assertThat(actual[i][1]).isWithin(TOLERANCE).of(expected.green.toFloat())
             assertThat(actual[i][2]).isWithin(TOLERANCE).of(expected.blue.toFloat())
+        }
+    }
+
+    @Test
+    fun chartHaloMatchesChartHalo() {
+        // A sweep from the sprite centre out past its edge: disc, the blend into the ring, the
+        // ring and nothing. Alpha needs its own pass, as evaluate() writes an opaque pixel.
+        val star = Rgba(0.9f, 0.6f, 0.3f, 0.8f)
+        val haloAlpha = ChartHalo.ALPHA * star.a
+        val discRadius = 0.55f
+        val aa = 0.05f
+        val call =
+            "chartHalo(vec4(${star.r}, ${star.g}, ${star.b}, ${star.a}), $haloAlpha, " +
+                "mix(0.0, 1.1, t), $discRadius, $aa)"
+        val rgb = evaluate("$call.rgb")
+        val alpha = evaluate("vec3($call.a)")
+        for (i in 0 until SAMPLES) {
+            val d = inputAt(i, 0.0, 1.1).toFloat()
+            val expected = ChartHalo.fragment(star, haloAlpha, d, discRadius, aa)
+            assertThat(rgb[i][0]).isWithin(TOLERANCE).of(expected.r)
+            assertThat(rgb[i][1]).isWithin(TOLERANCE).of(expected.g)
+            assertThat(rgb[i][2]).isWithin(TOLERANCE).of(expected.b)
+            assertThat(alpha[i][0]).isWithin(TOLERANCE).of(expected.a)
         }
     }
 

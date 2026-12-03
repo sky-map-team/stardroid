@@ -1681,27 +1681,35 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "Eta Aquariidler, Halley Kuyruklu Yıldızı'ndan gelen enkaz tarafından üretilen yıllık iki meteor yağmurından biridir. Saatte 70 meteora kadar yoğunlaşan bu yağmur, özellikle güney yarımküreyi tercih eder; burada radyant şafaktan önce yüksekte doğar. Kuzey gözlemcileri de saatte 30 veya daha fazla sayıda meteoru gözlemleyebilirler.",
+   "description": "Eta Aquariidler, Halley Kuyruklu Yıldızı kalıntılarının oluşturduğu yıllık iki meteor yağmurundan biridir. Saatte 50 meteora kadar ulaşan bu yağmur, saçılma noktasının şafaktan önce yükseğe çıktığı güney yarımküre için çok daha elverişlidir. Kuzeydeki gözlemciler ise yine de saatte 30 veya daha fazla meteorla tatmin edici bir oran yakalayabilir.",
    "fun_fact": "Eta Aquariid meteorları 66 km/s hızında hareket eder — bu kadar hızlı ki, oluşturdukları iyonize hava, meteor geçtikten birkaç saniye sonra bile parlayabilir. Binlerce yıl önce kuyrukluyıldızın birçok ziyareti sırasında dökülen Halley'in eski tozunun gözlerinizin önünde yanıp söndüğünü görebilirsiniz."
   },
   "shower/deltaaquariids": {
-   "description": "Güney Delta Aquariidleri Temmuz ayının sonunda zirveye ulaşır ve tropikal ve güney enlemlerde en iyi şekilde görülür; burada Aquarius'taki radyant şafaktan önce yüksekte yer alır. Saatte 16'ya kadar orta hızlı meteorların sabit bir akışını üretirler ve çok az parlak ateş topu içerirler.",
+   "description": "Güney Delta Aquariidleri temmuz sonlarında zirveye ulaşır ve Kova takımyıldızındaki saçılma noktasının şafaktan önce yükseğe çıktığı tropikal ve güney enlemlerden en iyi şekilde görülür. Saatte en fazla 25 meteora ulaşan orta hızda düzenli bir akış oluşturur; parlak ateş topları ise azdır.",
    "fun_fact": "Delta Aquariids meteor yağmurının tam ana gövdesi belirsiz kalır. En güçlü aday, Güneş'e dikkat çekici şekilde yakın olan — Merkez gezegeninden daha yakın olan — oldukça eğimli bir yörüngeye sahip olağandışı bir kısa dönemli kuyruklu yıldız olan Kuyruklu Yıldız 96P/Machholz'dir."
   },
+  "shower/draconids": {
+   "description": "Drakonidler, kuzeydeki gözlemciler için akşam gökyüzünde yüksekte yer alan Ejderha takımyıldızının başından yayılan kısa ömürlü bir ekim meteor yağmurudur. Çoğu yıl saatte yalnızca bir avuç meteorla zayıf geçer, ancak saatte yüzlerce, hatta binlerce meteorun görüldüğü ani patlamalarıyla ünlüdür. Kaynağı 21P/Giacobini-Zinner kuyruklu yıldızıdır.",
+   "fun_fact": "Çoğu meteor yağmurunun aksine Drakonidler, şafaktan önce değil akşamın erken saatlerinde en iyi şekilde görülür; çünkü saçılma noktası gece çökerken en yüksek konumdadır. Yaklaşık 20 km/s hızla yavaş hareket eden meteorlar, 1933 ve 1946 yıllarında görkemli fırtınalar oluşturdu."
+  },
   "shower/geminids": {
-   "description": "Geminidler, yılın en güzel meteor yağmuru olarak kabul edilir — verimli (saatte 120'ye kadar), güvenilir ve gece yarısından sonra değil erken akşamdan itibaren aktiftir. Gemini takımyıldızından yayılırlar ve canlı ateş topları da dahil olmak üzere geniş bir meteor parlaklığı aralığı üretirler.",
+   "description": "Geminidler, yaygın olarak yılın en iyi meteor yağmuru olarak kabul edilir — yoğun (saatte 150 meteora kadar), güvenilir ve yalnızca gece yarısından sonra değil, akşamın erken saatlerinden itibaren aktiftir. İkizler takımyıldızından yayılır ve canlı ateş topları da dahil olmak üzere çok çeşitli parlaklıklarda meteorlar oluşturur.",
    "fun_fact": "Geminidler, büyük meteor yağmurları arasında benzersiz bir şekilde, bir kuyruklu yıldızdan değil bir asteroidten gelir: 3200 Phaethon, yörüngesi onu adlandırılmış herhangi bir asteroidten Güneş'e daha yakın götüren bir \"kaya kuyruklu yıldız\"dır. Aşırı ısı, kayalık yüzeyini kırabilir ve yağmuru üreten tozu uzaklaştırabilir."
   },
   "shower/leonids": {
-   "description": "Leonidler, Aslan'ın orakçığından yayılır ve tipik olarak saatte yaklaşık 20 meteor üretir. Dünya, Kuyrulu Yıldız 55P/Tempel-Tuttle tarafından dökülen yoğun bir toz filamentinden geçtiğinde, kabaca her 33 yılda bir ortaya çıkan muhteşem fırtınalarla ünlüdürler. Bu fırtınalar saatte binlerce meteor üretebilir.",
+   "description": "Leonidler, Aslan takımyıldızının orak kısmından yayılır ve genellikle saatte yaklaşık 15 meteor üretir. Dünya, 55P/Tempel-Tuttle kuyruklu yıldızının bıraktığı yoğun bir toz şeridinden geçtiğinde yaklaşık her 33 yılda bir ortaya çıkan görkemli fırtınalarıyla ünlüdür. Bu fırtınalar saatte binlerce meteor üretebilir.",
    "fun_fact": "1833 Leonid fırtınası saatte tahminen 100.000 meteor üretmiş ve Kuzey Amerika'daki gözlemcileri gökyüzünün yanmakta olduğundan korku içinde bırakmıştır. Bu olay meteor yağmurlarının bilimsel çalışmasını başlatmıştır. Benzer fırtınalar 1966 ve 1999 yıllarında meydana gelmiştir."
   },
   "shower/lyrids": {
    "description": "Lirid yağmuru, Lira takımyıldızında parlak Vega yıldızının yakınından yayılan güvenilir bir ilkbahar yağmuruyudur. Hızlı, orta derecede parlak meteorlar üretir, saatte yaklaşık 18'de zirveye ulaşır ve bazen parlayan duman izleri bırakan ateş topları oluşturur.",
    "fun_fact": "Liridler, tarihte en eski güvenilir şekilde kaydedilen meteor yağmurıdır. Çin astronomları, 687 BCE'de meteors'un \"yağmur gibi düşmesini\" belgelemişlerdir. Enkaz, Thatcher Kuyruklu Yıldızı'ndan gelir ve Güneş'in etrafında yörüngede dolanması 415 yıl sürer ve son olarak 1861'de iç güneş sistemini ziyaret etmiştir."
   },
+  "shower/northerntaurids": {
+   "description": "Kuzey Tauridleri, Boğa takımyıldızından yayılan, saatte yalnızca yaklaşık 5 meteor üreten ancak sonbaharda haftalar boyunca devam eden uzun ve zayıf bir gök taşı yağmurudur. Güney Tauridlerini de içeren Taurid kompleksinin kuzey koludur ve 2P/Encke kuyruklu yıldızından saçılan parçacıklardan oluşur.",
+   "fun_fact": "Tauridler, iç Güneş Sistemi'ndeki en büyük meteoroit akıntısıdır; 10.000 yıl kadar önce parçalanan yaklaşık 40 km çapındaki bir kuyruklu yıldızın kalıntıları olduğu düşünülüyor. Kuzey kolu, büyük olasılıkla Encke Kuyruklu Yıldızı'nın büyük bir parçası olan 2004 TG10 asteroidiyle bağlantılıdır. Kuzey ve Güney kolları ekim sonu ve kasım başında örtüştüğünde ateş topu etkinliği belirgin şekilde artabilir."
+  },
   "shower/orionids": {
-   "description": "Orionidler, Halley Kuyruklu Yıldızı tarafından her yıl üretilen ikinci meteor yağmurıdır ve Orion'un kaldırılmış sopasının yakınından yayılır. Saatte yaklaşık 25'e ulaşan bu meteor yağmuru, hızlı ve sıklıkla parlak meteorlarıyla bilinir ve bunlar birkaç saniye süren parlayan iyonizasyon izleri bırakır.",
+   "description": "Orionidler, her yıl Halley Kuyruklu Yıldızı tarafından oluşturulan ikinci meteor yağmurudur ve Avcı takımyıldızının yukarı kaldırdığı sopanın yakınından saçılır. Saatte yaklaşık 20 meteorla zirveye ulaşan bu yağmur, sıklıkla birkaç saniye süren parlayan iyonizasyon izleri bırakan hızlı ve çoğu zaman parlak meteorlarıyla bilinir.",
    "fun_fact": "Halley's Kuyruklu Yıldızı iki yıllık meteor yağmuruna neden olur: Mayıs ayında Dünya'nın kuyruklu yıldızın giden enkaz izini geçtiği Eta Aquariidler ve Ekim ayında Dünya'nın gelen izini geçtiği Orionidler. Birlikte, yılda iki kez eski Halley tozunu örneklememize izin verirler."
   },
   "shower/perseids": {
@@ -1715,6 +1723,10 @@
   "shower/quadrantids": {
    "description": "Quadrantidler, Ocak ayında meydana gelen ve çok keskin, yalnızca birkaç saat süren kısa bir zirveye sahip verimli bir meteor yağmurıdır. Radyant, Boötes takımyıldızında, yağmurun adını aldığı eski Quadrans Muralis takımyıldızının konumunun yakınında yer alır. İdeal koşullar altında saatte 120'ye kadar meteor görülebilir.",
    "fun_fact": "Çoğu büyük yağmurdan farklı olarak, kometin çekirdeğinden kaynaklanmayan Quadrantidler'in ana gövdesi, yüzyıllar önce yanmış bir kometin uyku halindeki çekirdeği olduğu düşünülen 2003 EH1 asteroiddir. Varlığı ancak 2003 yılında doğrulanmıştır."
+  },
+  "shower/southerntaurids": {
+   "description": "Güney Tauridler, Boğa takımyıldızından yayılan, saatte yalnızca yaklaşık 5 meteor üreten ancak sonbaharda haftalarca etkin kalan uzun süreli, zayıf bir meteor yağmurudur. Kuzey Tauridleri de içeren Taurid kompleksinin güney koludur ve 2P/Encke Kuyruklu Yıldızı tarafından saçılır.",
+   "fun_fact": "Güney Tauridler aslında iki göktaşı yağmurunun birleşimidir: 14 Ekim civarında zirveye ulaşan yıllık bir bileşen ve 5 Kasım civarında zirveye ulaşan bir ateş topu sürüsü bileşeni. Bu yağmur ateş topları açısından zengindir ve genellikle Eylül ile Kasım ayları arasındaki ateş topu bildirimlerindeki artışın arkasındaki nedendir. 2005 Cadılar Bayramı civarında o kadar çok parlak ateş topu görüldü ki bunlar \"Cadılar Bayramı ateş topları\" olarak anılmaya başlandı ve 2015 yılında Avrupalı gözlemciler yüzden fazla ateş topu kaydetti."
   },
   "shower/ursids": {
    "description": "Ursidler, Ursa Minor'dan ve Polaris'in yakınından yayılan küçük bir meteor yağmurıdır ve kuzey yarımküre gözlemcileri için kutup çevresinde görülür — batmadan tüm gece görülebilir. Kış gündönümü civarında saatte yaklaşık 10 meteor ile zirveye ulaşırlar ve ana kuyruklu yıldız 8P/Tuttle'dir.",

@@ -202,13 +202,18 @@ probe/voyager_1,วอยเอเจอร์ 1,1
 probe/voyager_2,วอยเอเจอร์ 2,1
 shower/aquariids,เอตา อควาริอิดส์,1
 shower/deltaaquariids,เดลตา อควาริอิดส์,1
+shower/draconids,ฝนดาวตกกลุ่มดาวมังกร,1
 shower/geminids,ฝนดาวเจมินิดส์,1
 shower/leonids,ฝนดาวลีโอนิดส์,1
 shower/lyrids,ไลริดส์,1
+shower/northerntaurids,ฝนดาวตกกลุ่มดาววัวเหนือ,1
+shower/northerntaurids,Taurids,0
 shower/orionids,ออริออนิดส์,1
 shower/perseids,เพอร์เซอิดส์,1
 shower/puppidvelids,พัพพิด-เวลิดส์,1
 shower/quadrantids,ควอดแรนติดส์,1
+shower/southerntaurids,ฝนดาวตกกลุ่มดาววัวใต้,1
+shower/southerntaurids,Taurids,0
 shower/ursids,เออร์ซิดส์,1
 star/achernar,ดาวอาเฌอนาร์,1
 star/acrux,ดาวแบคครักซ์,1

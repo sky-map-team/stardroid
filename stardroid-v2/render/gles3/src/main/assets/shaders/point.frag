@@ -7,6 +7,8 @@
 precision mediump float;
 
 in vec4 vColor;
+in float vHaloAlpha;
+in float vDiscRadius;
 out vec4 fragColor;
 
 void main() {
@@ -14,7 +16,6 @@ void main() {
     float d = length(gl_PointCoord - vec2(0.5)) * 2.0;
     // One pixel of feathering, measured in the same units as d so it holds at any point size.
     float aa = max(fwidth(d), 1e-4);
-    float coverage = 1.0 - smoothstep(1.0 - aa, 1.0, d);
-    if (coverage <= 0.0) discard;
-    fragColor = vec4(vColor.rgb, vColor.a * coverage);
+    fragColor = chartHalo(vColor, vHaloAlpha, d, vDiscRadius, aa);
+    if (fragColor.a <= 0.0) discard;
 }

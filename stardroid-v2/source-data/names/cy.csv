@@ -196,13 +196,18 @@ planet/uranus,Wranws,1
 planet/venus,Gwener,1
 shower/aquariids,Eta Aquariids,1
 shower/deltaaquariids,Delta Aquariids,1
+shower/draconids,Draconidau,1
 shower/geminids,Geminids,1
 shower/leonids,Leonids,1
 shower/lyrids,Lyrids,1
+shower/northerntaurids,Tauridau Gogleddol,1
+shower/northerntaurids,Taurids,0
 shower/orionids,Orionids,1
 shower/perseids,Perseids,1
 shower/puppidvelids,Puppid-Velids,1
 shower/quadrantids,Quadrantids,1
+shower/southerntaurids,Tauridau Deheuol,1
+shower/southerntaurids,Taurids,0
 shower/ursids,Ursids,1
 star/achernar,Achernar,1
 star/acrux,Acrux,1

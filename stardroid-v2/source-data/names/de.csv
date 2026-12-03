@@ -201,13 +201,18 @@ planet/uranus,Uranus,1
 planet/venus,Venus,1
 shower/aquariids,Eta-Aquariiden,1
 shower/deltaaquariids,Delta-Aquariiden,1
+shower/draconids,Draconiden,1
 shower/geminids,Geminiden,1
 shower/leonids,Leoniden,1
 shower/lyrids,Lyriden,1
+shower/northerntaurids,Nördliche Tauriden,1
+shower/northerntaurids,Taurids,0
 shower/orionids,Orioniden,1
 shower/perseids,Perseiden,1
 shower/puppidvelids,Puppiden-Veliden,1
 shower/quadrantids,Quadrantiden,1
+shower/southerntaurids,Südliche Tauriden,1
+shower/southerntaurids,Taurids,0
 shower/ursids,Ursiden,1
 star/achernar,Achernar,1
 star/acrux,Acrux,1

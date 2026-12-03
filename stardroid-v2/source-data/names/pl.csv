@@ -195,13 +195,18 @@ planet/uranus,Uran,1
 planet/venus,Wenus,1
 shower/aquariids,Eta Akwarydy,1
 shower/deltaaquariids,Południowe delta Akwarydy,1
+shower/draconids,Drakonidy,1
 shower/geminids,Geminidy,1
 shower/leonids,Leonidy,1
 shower/lyrids,Lirydy,1
+shower/northerntaurids,Północne Taurydy,1
+shower/northerntaurids,Taurids,0
 shower/orionids,Orionidy,1
 shower/perseids,Perseidy,1
 shower/puppidvelids,Puppid-Velids,1
 shower/quadrantids,Kwadrantydy,1
+shower/southerntaurids,Południowe Taurydy,1
+shower/southerntaurids,Taurids,0
 shower/ursids,Ursydy,1
 star/achernar,Achernar,1
 star/acrux,Acrux,1

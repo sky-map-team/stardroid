@@ -43,11 +43,17 @@ this gap has since been closed.
 
 **Ask: Android, iOS, or both?** Do this first, before anything else — it decides which version/name
 get set in Step 1, which What's New text gets written in Step 2 (and therefore what Step 4
-translates), and which of Step 5's build substeps run. Both platforms can ship under the same name
-with different version numbers (Android's and iOS's are independent — e.g. Android
-`2.4.0:BepiColombo`, iOS `2.1.2:Izzie` — or the same name can be reused across both if it fits), or
-under different names if their namesakes genuinely differ. Confirm with the user rather than
-assuming "both" just because both are due.
+translates), and which of Step 5's build substeps run.
+
+**Since 2.5.0:Curiosity the two platforms share one version number and release name**, and that is
+the default: bump both to the same `<version>:<ReleaseName>`, use the same splash portrait, write
+the name's `release-names.md` row once. The mechanisms stay separate on purpose (Android's
+`app/build.gradle.kts` + `app/src/main/assets/splash/splash.png`, iOS's `ios/SkyMap/project.yml` +
+`ios/SkyMap/Resources/splash/splash.png`) so they can diverge again if needed; a point release on
+one platform may then take its own number (e.g. iOS `2.5.1` alone) or a different name, but ask
+rather than assume. Unifying the mechanisms is tracked in issue #1388.
+
+Confirm with the user rather than assuming "both" just because both are due.
 
 ### Step 1. Bring the version up to date
 
@@ -170,6 +176,84 @@ Practical notes from running it:
   string to the shared file that the app file already has, and the resource merger fails with
   "Duplicate resources". Delete the old copy from `app/`. (Seen in 2.4.0 beta 2: fa
   `diagnostics_*` keys and an en-GB `layer_help_grid` written as `sky\\'s`.)
+- **Check placeholder parity for every string in every locale, straight after `tm translate`.**
+  `tm`'s structural checks don't compare format placeholders, and a batch can come back
+  misaligned or with a `%%` dropped. Seen in 2.4.0: Danish wrote `%1$d % af` where English has
+  `%%` (lint: `StringFormatInvalid`), and Slovak's `sun_widget_day_longer` held another
+  string's text with two placeholders while the code passes one, with `day_shorter` carrying a
+  `+` instead of `−`. This catches placeholder drift without a build; `./gradlew check` (lint)
+  catches the rest. Run it from the release worktree and expect no output but `mismatches 0`:
+  ```bash
+  python3 - <<'EOF'
+  import re, glob, collections
+  def load(f):
+      s = open(f, encoding='utf8').read()
+      return {m.group(1): m.group(2)
+              for m in re.finditer(r'<string name="([^"]+)"[^>]*>(.*?)</string>', s, re.S)}
+  def ph(t):
+      return collections.Counter(re.findall(r'%(?:\d\$)?[0-9.]*[sdfx%]', t))
+  bad = 0
+  for base in ['app/src/main/res', 'shared/ui/src/commonMain/res']:
+      en = load(base + '/values/strings.xml')
+      for f in sorted(glob.glob(base + '/values-*/strings.xml')):
+          for k, v in load(f).items():
+              if k in en and ph(en[k]) != ph(v):
+                  bad += 1
+                  print(f.split('/')[-2], k, dict(ph(en[k])), '->', dict(ph(v)))
+  print('mismatches', bad)
+  EOF
+  ```
+  Fix by hand (restore the placeholder or `%%`; for a misaligned batch, retranslate just those
+  keys with `tm -p "$PWD" translate <locale> -k <key> --force`). Also **do not accept a whole-file
+  retranslation of the Play `full_description.txt` files** when the English change was only link
+  text: `tm` flags every locale stale, then rewrites each file, and some locales come back in
+  English. Check `git diff --stat` on them, and if the English change was small, patch the
+  locales by hand (as was done for the 2.4.0 link text) and restore the old files.
+- **Scan for shifted or scrambled strings too.** Placeholder parity can't see a batch that came
+  back misaligned (each string holding its neighbour's translation) when the placeholders happen to
+  match. Seen in 2.4.0: Slovak's widget-explainer, support-header and `tonight_solar_eclipse_*`
+  strings were each shifted by one, and `Zas-e-t-e-%1$d%%` was garbage; the automated PR review
+  caught it, not our checks. This flags, for strings changed since the base commit, any text shared
+  by two keys whose English differs, and any translation under a quarter or over three times the
+  English length. Expect a few harmless hits (`support_button`, a short word reused); a locale with
+  several length outliers is the signal. Run from the release worktree:
+  ```bash
+  BASE=$(git merge-base HEAD origin/master) python3 - <<'EOF'
+  import re, glob, subprocess, collections, os
+  BASE = os.environ['BASE']
+  def load(s):
+      return {m.group(1): m.group(2)
+              for m in re.finditer(r'<string name="([^"]+)"[^>]*>(.*?)</string>', s, re.S)}
+  def old(path):
+      r = subprocess.run(['git', 'show', f'{BASE}:stardroid-v2/{path}'],
+                         capture_output=True, text=True)
+      return load(r.stdout) if r.returncode == 0 else {}
+  for base in ['app/src/main/res', 'shared/ui/src/commonMain/res']:
+      en = load(open(base + '/values/strings.xml', encoding='utf8').read())
+      for f in sorted(glob.glob(base + '/values-*/strings.xml')):
+          loc = f.split('/')[-2].replace('values-', '')
+          new, prev = load(open(f, encoding='utf8').read()), old(f)
+          changed = [k for k in new if k in en and new[k] != prev.get(k)]
+          by_text = collections.defaultdict(list)
+          for k, v in new.items():
+              if k in en and len(v.strip()) > 12:
+                  by_text[v.strip()].append(k)
+          for ks in by_text.values():
+              if len(ks) > 1 and any(k in changed for k in ks) \
+                      and len({en[k].strip() for k in ks}) > 1:
+                  print(loc, 'same text for different keys:', ks)
+          for k in changed:
+              a = len(re.sub(r'<[^>]+>|\s', '', en[k]))
+              b = len(re.sub(r'<[^>]+>|\s', '', new[k]))
+              if a >= 25 and (b > a * 3 or b < a * 0.25):
+                  print(loc, 'length outlier:', k, a, '->', b)
+  EOF
+  ```
+  A flagged locale: retranslate the changed keys with `tm -p "$PWD" translate <locale> --source
+  <app|shared-ui> -k <keys> --force`, then re-run the scan. It can't catch a shift between
+  strings of similar length, so also run `tm verify --quality-check` (Step 4's other checks) on
+  locales you can't read, and prefer a stronger model than the cheapest tier for translating
+  (see translationmanager issue 43 on thinking level).
 - **Check every locale's fastlane changelog length, not just English's.** `tm`'s structural
   checks (HTML tag balance, quote escaping) don't enforce a character limit, and a translation
   can run longer than the English source. Play's `upload_to_play_store` API enforces its own
@@ -207,6 +291,25 @@ Practical notes from running it:
   platforms — there is no separate "iOS translate" step and nothing to carry across branches.
   `ca`, `hu`, and `ru` are intentionally excluded from `primary_languages` and will show low
   coverage — that's expected, not a gap to fix.
+- **`tm` works on `TM_PROJECT_ROOT` if it is set, not on the directory you are in, so it must
+  not be exported globally** (`tm` serves other projects too; unset, it uses the current
+  directory and fails loudly outside a project). A shell
+  that exports it (e.g. from `~/.zshrc`, which is also where the provider key lives) makes
+  `tm translate`, `tm languages` and `tm validate` all act on that checkout, so run from a
+  release worktree they silently translate the **main checkout's** old English and write into
+  the main checkout. (Seen in 2.4.0: three runs did this, so the What's New and changelog
+  were translated from stale text and had to be redone.) **From a worktree, always pass the
+  project explicitly:** `tm -p "$PWD" translate ...` (and the same `-p` for `languages`,
+  `coverage` and `validate`). Before a real run, do `tm -p "$PWD" translate <locale>
+  --include-stale --dry-run` and check the counts match the English you just changed (a few
+  strings, not the whole file); afterwards check `git -C <main checkout> status` is still clean.
+  If it did write to the main checkout, `git diff` there, apply the patch in the worktree,
+  and `git restore .` the main checkout — don't just discard it, the catalog and
+  store-description translations in it are still valid.
+- **A run from `zsh -ic` starts in the main checkout.** Non-interactive tool shells don't load
+  the key from `~/.zshrc`, so people wrap `tm` in `zsh -ic`; that shell's cwd and
+  `TM_PROJECT_ROOT` are the main checkout's, which is another reason `-p` is required.
+
 - **`tm` needs a provider API key (`GOOGLE_API_KEY`/`GEMINI_API_KEY` for the default Gemini
   provider) in the process environment, not just in a project `.env` file.** `tm`'s own
   `Settings` only auto-loads `.env` keys prefixed `TM_...`; provider keys are read straight from
@@ -229,6 +332,29 @@ Practical notes from running it:
   exit 0" signal arrives almost immediately while fastlane is still running for real minutes
   later. Either let the run-in-background mechanism background the `bundle exec fastlane`
   command directly (no extra `&`), or explicitly wait on the real child PID.
+
+### Step 4b. Merge `master` into the release branch, right before building
+
+A release branch is cut early and `master` keeps moving. **Before every build** (and again before
+each platform's upload if hours have passed), bring the branch up to date, or the build can ship a
+feature without the fix that merged for it. 2.4.0 build 1806 shipped the wide Moon and Sun widget
+without PR 1385, its "Can't show content" crash fix, because the branch was cut before that PR
+merged and nobody refreshed it; testers hit the crash.
+
+```bash
+git fetch origin
+git log --oneline HEAD..origin/master        # what you are about to pick up; read it
+git merge --no-edit origin/master            # a merge commit, never a rebase of pushed work
+git diff --stat ORIG_HEAD HEAD               # translatable English (strings.xml, help.xml,
+                                             # whatsnew.xml, source-data) changed? then see Step 4
+./gradlew check
+git push
+```
+
+If the merge changed English source text, translations for those strings are stale: dry-run
+`tm -p "$PWD" translate <locale> --include-stale --dry-run` and, with the maintainer's OK, translate
+before building, so you don't build twice. If anything merged that should *not* ship yet, stop and
+ask. A build that was uploaded before a needed merge is a hotfix: merge, bump, rebuild, and say so.
 
 ### Step 5. Build and upload each platform in scope, one after another
 
@@ -274,8 +400,8 @@ uploads. The build number is TestFlight's latest for that version plus 1 (a new 
 After getting explicit confirmation from the user:
 
 In all commands below, substitute `<version>` and `<ReleaseName>` with the values confirmed in
-Step 1 — for each platform in scope, since Android and iOS have independent version numbers (e.g.
-Android `2.4.0`/`BepiColombo`, iOS `2.1.2`/`Izzie`).
+Step 1 — for each platform in scope, since Android and iOS normally share them (e.g. `2.5.0`/`Curiosity`) but
+can diverge (a platform-only point release).
 
 1. Update `../CHANGELOG.md` (repo root, shared with v1) for this release. If the
    `skymap.whatsnew` skill was run (Step 2), it will have prepended content without a version
