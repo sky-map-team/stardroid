@@ -205,7 +205,157 @@ where noted below.
    another constellation. Result: 935 vertices snapped, 1 unsnapped (Corona Australis' first
    vertex, whose only star is outside the shipped pack), one hand override (Eta Cygni).
 
-## Needs a maintainer decision
+## Comparison with the IAU charts
+
+The IAU/Sky & Telescope charts (mirrored in `source-data/iau/`, CC BY 4.0) are the authority the
+rest of this audit lacked. I compared all 88 figures (Serpens is two charts) with
+`source-data/constellations/iau.json`, chart by chart, and the verdicts below replace the
+reference-only ones above wherever they differ. On the charts the bold lines are the main figure
+and the thin lines the extended figure; both count as edges here, since the catalogue draws them
+alike until W16 adds the core flag.
+
+Result: **31 match, 51 were fixed, 6 need a decision** (Corona Australis, Carina, Leo Minor,
+Puppis, Mensa, Microscopium). The commonest defects were mid-line vertices that snapped to a faint
+star (a line detoured through it), v1 chains that joined the wrong stars, and extended figures the
+charts draw and ours omitted. Edges only join stars in the shipped pack (V below 5.6).
+
+| Constellation | Verdict | Difference from the chart |
+|---|---|---|
+| Andromeda | fixed | β–γ edge detoured through υ And (a mid-line vertex that snapped to a star); otherwise matches Bold: γ1 And–β And–δ And–α And. |
+| Antlia | fixed | extra α–θ and θ–ε; chart is ι–α–ε only |
+| Apus | fixed | extra δ–γ; chart is α–δ–β–γ |
+| Aquarius | fixed | jar uses η where the chart has ζ; β–μ and α–θ detoured through ν and ο Aqr |
+| Aquila | fixed | different design: chart joins ζ to δ and λ, ι to θ, η to δ; ours joins γ–ζ–ε and θ–β Bold: γ Aql–δ Aql–λ Aql, ζ Aql–δ Aql, ζ Aql–λ Aql, α Aql–β Aql, α Aql–γ Aql, θ Aql–η Aql–δ Aql. |
+| Ara | fixed | extra β–ζ; chart adds θ–α, α–ε1 and δ–η |
+| Aries | matches | γ–β–α–41 Ari, exactly as the chart |
+| Auriga | fixed | chart runs α–η–ι (bold) and joins ζ to η; ours has ζ–ι Bold: δ Aur–β Aur–θ Aur, δ Aur–α Aur, β Aur–α Aur, α Aur–η Aur–ι Aur, ι Aur–β Tau, θ Aur–β Tau. |
+| Boötes | fixed | λ–η and η–υ cross the constellation (v1 chain mis-join); ζ–ε, δ–μ1 and ρ–σ–ε are not on the chart; chart adds θ–κ–λ, α–η–τ and ε–α |
+| Caelum | matches | γ–β–α–δ as the chart (CAE.gif is a 200 px thumbnail; read from CAE.pdf) |
+| Camelopardalis | fixed | chart continues γ Cam to two more stars (j034948+653148, j032848+595624); ours stops at γ |
+| Cancer | fixed | extra β–8 Cnc–γ edges; chart is ι–γ–δ with δ–α and δ–β |
+| Canes Venatici | matches | α–β, as the chart |
+| Canis Major | fixed | chart joins Sirius to β directly (bold) and has no α–ν3–ν2, ν2–ξ1, ε–ζ or ε–κ edges Bold: α CMa–β CMa, α CMa–ο2 CMa–δ CMa, δ CMa–ω CMa–η CMa, δ CMa–ε CMa. |
+| Canis Minor | matches | α–β, as the chart |
+| Capricornus | fixed | chart: δ–γ–ι–θ–(τ)–α2–β–ρ–ψ–ω–24–ζ–ε–δ loop; ours has θ–β, ι–36–ζ–θ, θ–η–ρ, η–24 instead of θ–α2, ζ–ε–δ, ζ–24–ω |
+| Carina | needs a decision | chart draws α–β (Canopus–Miaplacidus, with a gap over Volans), χ–ε, ε–ι and a keel chain ι–…–θ–ω–β; ours joins α to χ and loops through j101648/j103148/υ |
+| Cassiopeia | matches | W as the chart; all four edges bold Bold: ε Cas–δ Cas–γ Cas–α Cas–β Cas. |
+| Centaurus | fixed | chart joins ζ–μ, υ1–φ, φ–η, ν–ι and draws ε–ξ2–γ, φ–χ–ψ–θ and σ–ρ; ours has υ1–μ, η–μ, μ–ι and π–λ instead Bold: α1 Cen–β Cen–ε Cen–ζ Cen, ζ Cen–μ Cen–ν Cen–θ Cen, ζ Cen–υ1 Cen–φ Cen, ε Cen–ξ2 Cen–γ Cen, ψ Cen–θ Cen. |
+| Cepheus | fixed | house shape: chart runs γ–ι–δ–ζ–ε–μ–α with α–η–θ; ours closes ι–ζ–α |
+| Cetus | fixed | extra θ–ι (chart θ–η–ι) and β–υ–δ (υ Cet is far to the south); chart adds ζ–τ |
+| Chamaeleon | fixed | extra γ–β and δ–θ; chart is the kite γ–ε–β–δ–γ plus γ–α/θ |
+| Circinus | matches | two thin lines from α to β and γ |
+| Columba | matches | δ–γ–β–α–ε with β–η, as the chart |
+| Coma Berenices | matches | β–γ and β–α (Diadem), as the chart |
+| Corona Australis | needs a decision | the chart draws only γ–α–β–δ and a faint δ–θ; ours is the whole crown arc (λ, ε, ζ, η1…) |
+| Corona Borealis | matches | θ–β–α–γ–δ–ε–ι arc, as the chart |
+| Corvus | matches | the quadrilateral with the ε–α spur, as the chart |
+| Crater | matches | cup with γ–δ, as the chart |
+| Crux | matches | γ–α and β–δ, both bold Bold: γ Cru–α1 Cru, β Cru–δ Cru. |
+| Cygnus | fixed | chart adds a thin Deneb–ι2–κ line; ours stops at δ Bold: β1 Cyg–η Cyg–γ Cyg–α Cyg, ζ Cyg–ε Cyg–γ Cyg–δ Cyg. |
+| Delphinus | matches | diamond with the β–ε tail, as the chart |
+| Dorado | fixed | chart adds α–β and the β–star–δ triangle (star = j055400-630524, mag 4.65) |
+| Draco | fixed | chart joins ζ–φ–χ and φ–δ; ours runs ζ–χ–τ–ε, which the chart does not draw |
+| Equuleus | matches | α–δ–γ, as the chart |
+| Eridanus | matches | one long stream Achernar to Cursa through the τ chain, as the chart (τ ordering not checked star by star) |
+| Fornax | matches | α–β–ν, as the chart |
+| Gemini | matches | all 14 edges as the chart; the chart draws no Castor–Pollux line, so the open call resolves to absent |
+| Grus | fixed | extra β–ι; chart closes the triangle with α–δ1 |
+| Hercules | fixed | Keystone, legs and Rasalgethi present; ours has ι–τ, φ–σ–ι, ε–β, ε–μ, ξ–π and the ο–102–109–110–111 tail, none on the chart, and lacks τ–σ–η, ε–δ, ζ–β, β–α, φ–χ and γ–ω–29 Her |
+| Horologium | fixed | chart continues ζ–μ–β; ours stops at ζ |
+| Hydra | matches | head ring, neck, body and tail as the chart (ε–ρ–η ring drawn via ζ in ours) |
+| Hydrus | fixed | chart is the triangle α–γ–β; ours routes γ–ε–δ–α through faint stars |
+| Indus | fixed | extra θ–β; chart closes α–θ–δ–β–α |
+| Lacerta | fixed | chart bends the tail through j221348+394236 (mag 4.5); ours joins 6–1 directly |
+| Leo | fixed | chart has Algieba–Eta (bold), Denebola–Chertan; ours has ο–η, α–31, ρ–θ legs the chart omits Bold: γ1 Leo–η Leo, η Leo–α Leo, γ1 Leo–ζ Leo–μ Leo–ε Leo. |
+| Leo Minor | needs a decision | chart draws a pentagon-like outline (46 LMi–β, 46 LMi–star, β–star, star–star, plus a tail); ours is a triangle β–46 LMi–j100712+351424 |
+| Lepus | matches | body, ears and Arneb–Mu–Epsilon frame as the chart; bold α–μ, α–β, β–ε, ε–μ Bold: μ Lep–α Lep–β Lep–ε Lep–μ Lep. |
+| Libra | matches | σ–α2–β–γ–υ–τ with γ–α2, as the chart |
+| Lupus | fixed | chart joins η to χ, φ1 and ζ and γ to δ; ours has η–θ–χ, φ1–δ, β–α and α–ι instead |
+| Lynx | fixed | chart has two more stars between 38 Lyn and 31 Lyn (j090636+382700 mag 4.56, j090036+414648 mag 4.11) |
+| Lyra | fixed | chart has no line to Vega; it joins ε1–ζ1 instead. The parallelogram ζ–δ–γ–β–ζ matches |
+| Mensa | needs a decision | the chart draws no figure for Mensa; ours is α–γ–η–β through 5th-magnitude stars |
+| Microscopium | needs a decision | the chart draws no figure for Microscopium; ours is α–γ–ε–θ1–ι–α |
+| Monoceros | fixed | chart draws δ–ζ straight and ζ–α; ours bends δ–28–ζ and joins 28–α |
+| Musca | matches | λ–ε–α–β–δ–γ–α, as the chart |
+| Norma | matches | δ–η–γ2–ε–δ, as the chart |
+| Octans | matches | triangle β–δ–ν, as the chart |
+| Ophiuchus | fixed | ours runs γ–68–70–67 and 67–72, ψ–ω; chart has γ–ν, ε–υ–ζ and ψ–ρ Bold: α Oph–β Oph, β Oph–η Oph, γ Oph–ν Oph, κ Oph–ζ Oph, ζ Oph–η Oph, κ Oph–λ Oph–δ Oph–ε Oph. |
+| Orion | fixed | chart adds Bellatrix–Betelgeuse, Bellatrix–π3, and the full shield arc 11 Ori–ο2–π1–π2; ours joins π6 to Bellatrix, has Rigel–Saiph and μ–ν, none of which the chart draws Bold: α Ori–ζ Ori, ζ Ori–ε Ori–δ Ori, γ Ori–δ Ori, δ Ori–η Ori–τ Ori–β Ori, ζ Ori–κ Ori. |
+| Pavo | fixed | chart joins δ to ζ and λ and λ–ξ, π–θ; ours has κ–ζ–ε, κ–λ–ν–ξ and π–ν instead Bold: α Pav–δ Pav. |
+| Pegasus | matches | Great Square (bold), Pegasus neck/head and legs as the chart Bold: α And–β Peg–α Peg–γ Peg–α And. |
+| Perseus | fixed | chart goes α–ψ–δ–ε and bends the western arm through j041800+501800; ours detours α–σ–ν–ε, joins μ–λ directly and adds ρ–16 |
+| Phoenix | fixed | the chart draws α–β (bold), β–γ (bold, via ν), γ–δ–ζ–β and β–ε–α; ours is a different shape (κ spokes, ι–σ–ε triangle, κ–ζ–η) Bold: α Phe–β Phe, β Phe–γ Phe. |
+| Pictor | fixed | chart is β–γ–α only; ours closes a kite with β–δ and δ–α |
+| Pisces | fixed | extra γ–β; the chart leaves β isolated. Both fish, the cord and the circlet match |
+| Piscis Austrinus | fixed | chart joins β–μ and μ–θ; ours detours β–τ and τ–θ |
+| Puppis | needs a decision | chart runs ρ–ζ, ξ–faint chain–π–ν–τ and a small ξ–ο loop; ours has ρ–ξ–ζ–π–σ and a σ–ν–τ spur. The chain uses stars near the cutoff, so it needs a call |
+| Pyxis | matches | β–α–γ, as the chart |
+| Reticulum | matches | α–β–δ–ε–α, as the chart |
+| Sagitta | matches | γ–δ–α with δ–β, as the chart |
+| Sagittarius | fixed | chart adds φ–δ, ε–η and thin λ–μ; ours has ζ–α–β1 which the chart omits Bold: ζ Sgr–τ Sgr–σ Sgr–φ Sgr–ζ Sgr, φ Sgr–λ Sgr–δ Sgr, δ Sgr–γ2 Sgr–ε Sgr–δ Sgr, ε Sgr–ζ Sgr, φ Sgr–δ Sgr. |
+| Scorpius | fixed | chart runs σ–δ, δ–β, ν–β and δ–π–ρ; ours runs σ–ν–β–δ and σ–ρ–π. An unlabelled star west of λ is joined to λ on the chart |
+| Sculptor | fixed | chart has α–δ (through ι), δ–γ–β; ours also closes β–α |
+| Scutum | fixed | chart is a long triangle β–α–γ with β–δ–γ; ours lacks the β–δ–γ side |
+| Serpens | fixed | Caput: chart adds ι–κ and ι–β and joins μ to δ Oph (ours: ε Oph). Cauda: chart is θ–η–ζ Oph and ζ Oph–ξ–ν Oph; ours is a chain through υ Oph, ν, ο and 70 Oph that the chart does not draw |
+| Sextans | fixed | chart has α–β, β–δ and α–γ; ours closes a triangle with β–γ |
+| Taurus | fixed | chart does not join Alcyone: ε–η is ours alone. Horns, face and Hyades otherwise match |
+| Telescopium | fixed | chart draws only α–ζ and ζ–ε; ours is a larger loop through ι, η and λ |
+| Triangulum | matches | α–β–γ triangle, as the chart |
+| Triangulum Australe | matches | α–β–ε–γ–α, as the chart |
+| Tucana | fixed | chart is α–γ–β–ζ–ε–δ–α; ours has γ–ε and γ–δ instead of ε–δ and δ–α |
+| Ursa Major | fixed | chart adds β–υ, ο–υ, υ–θ–κ, γ–χ, χ–ν and ψ–ω–μ; ours joins ο–ι, κ–μ, ν–ψ, χ–η and routes υ–φ–θ–λ, which the chart does not draw Bold: η UMa–ζ UMa–ε UMa–δ UMa–γ UMa–β UMa–α UMa–δ UMa. |
+| Ursa Minor | matches | α–δ–ε–ζ–η–γ–β–ζ, as the chart |
+| Vela | matches | μ–ψ–λ–γ–δ–κ–φ–μ, as the chart; the chart bends μ–ψ through two faint stars, not needed |
+| Virgo | fixed | chart adds η–ο–ν, ζ–γ and ζ–ι; ours lacks them and has α–ι and θ–ζ instead |
+| Volans | fixed | chart is α–β–ε–α with ε–δ, δ–γ and ε–γ; ours routes ε–ζ–γ and ε–θ, which the chart does not draw |
+| Vulpecula | fixed | chart draws only 13–α; ours adds α–1 |
+
+### The open calls, resolved by the chart
+
+1. **Serpens.** The chart draws two figures. Caput is the head triangle (Beta, Gamma, Kappa) and
+   Iota, then Beta–Delta–Alpha–Epsilon–Mu, which ends at Delta Oph. Cauda is Theta–Eta Ser–Zeta
+   Oph and Zeta Oph–Xi Ser–Nu Oph. Both now own their strokes, and the `no_figure` exemption for
+   `serpens_cauda` is gone.
+2. **Phoenix.** The chart is Alpha–Beta (bold), Beta–Gamma through Nu (bold), Gamma–Delta–Zeta–
+   Beta and Beta–Epsilon–Alpha. Ours was a different shape and is replaced.
+3. **Puppis.** Not resolved: the chart runs Rho–Zeta and a Xi–faint-chain–Pi–Nu–Tau path through
+   stars near the cutoff. See below.
+4. **Gemini.** The chart draws no Castor–Pollux line, so ours is right.
+5. **Orion.** The chart draws the shield arc (11 Ori, Omicron2, Pi1 to Pi6 with the Bellatrix
+   spur from Pi3) and Bellatrix–Betelgeuse. Added; the Rigel–Saiph and Mu–Nu edges ours had are not
+   on the chart and were removed.
+6. **Leo.** The chart joins Algieba to Eta, as most atlases do. Added in place of Omicron–Eta.
+7. **Sagittarius.** The chart draws the Teapot with Phi–Delta and Epsilon–Eta, plus a thin
+   Lambda–Mu line. Added; the Zeta–Alpha–Beta1 arm ours had is not on the chart and was removed.
+
+### Needs a decision
+
+1. **Corona Australis.** The chart draws only Gamma–Alpha–Beta–Delta and a faint Delta–Theta,
+   dropping the crown arc. Following it loses the traditional crown shape, so I left the figure.
+   It also leaves the one unsnapped vertex (its only star is V 5.67).
+2. **Carina.** About 8 edges differ: the chart joins Canopus to Miaplacidus (with a gap over
+   Volans) and draws a keel chain and Chi–Epsilon–Iota that ours routes differently. Too intricate
+   to patch edge by edge; redraw from the chart or keep.
+3. **Leo Minor.** The chart draws an outline through five stars I could not identify reliably at
+   this scale. Redraw or keep the triangle.
+4. **Puppis.** See above; needs stars at the cutoff.
+5. **Mensa and Microscopium.** The charts draw no figure at all; ours are 4 and 5 star shapes
+   through 5th-magnitude stars. Keep them (the catalogue wants a shape) or drop them?
+6. **Left unfixed inside fixed figures:** Aquarius' south-west 98/99/101 and 88/89/86 chains
+   (the chart shows two spokes from Psi that I cannot match); Centaurus' Rho–Omicron1–Iota spur;
+   Cygnus' thin Deneb–Nu–Zeta line and Delta–Theta–Iota2 (ours joins Delta–Iota2 directly);
+   Scorpius' unlabelled star west of Shaula that the chart joins to Lambda; Serpens Cauda's
+   Zeta Oph and Delta Oph joins, which now sit in Cauda and Caput but belong to Ophiuchus.
+7. **Beyond the cutoff.** Theta Pav (V 5.71), which the chart joins to Pi Pav, is not in the
+   catalogue, so that edge is not drawn.
+8. **Bold edges.** I recorded which edges the charts draw bold for 17 of 88 figures (noted in the
+   table). That is not enough for a core-edge file, so there is no `iau-core-edges.json` and
+   W16's `core` flag still needs its own pass.
+
+## Earlier decisions (before the IAU charts)
+
+Items 1, 2, 4 and 7 below are settled by the chart comparison above (Puppis aside); 3, 5 and 6
+stand.
 
 1. **Serpens.** The IAU figure is one constellation, the catalogue has Caput and Cauda. All of
    it is now under `serpens_caput` and `serpens_cauda` is exempted from the "has a shape" check
