@@ -17,7 +17,7 @@ package com.google.android.stardroid.render.api
  * Sizes are in sprite units, 1 at the sprite's inscribed circle, as in [ChartHalo.fragment].
  */
 object FirstMagnitudeGlow {
-    /** Strictly brighter than this glows: the traditional first magnitude, 22 catalogue stars. */
+    /** Strictly brighter than this glows: the traditional first magnitude, about 20 stars. */
     const val MAX_MAGNITUDE = 1.5f
 
     /** The glow's diameter over the star disc's. */

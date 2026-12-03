@@ -266,7 +266,7 @@ it overlaps; that separation is accepted.
 
 **Decision: on by default, with a Customize toggle.**
 
-Only the first-magnitude stars (brighter than mag 1.5: 22 in the catalogue, Antares, Deneb and
+Only the first-magnitude stars (brighter than mag 1.5: 23 in the catalogue, Antares, Deneb and
 Regulus included) plus the planets that bright get a faint soft glow at 2.5× diameter and ~12%
 alpha. This is the only "brightness" effect: no spikes, no bloom. It's optional. The mockup
 shows it on and off, and I lean **on**, because it gives the eye entry points in a sparse city
