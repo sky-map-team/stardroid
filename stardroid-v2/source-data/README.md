@@ -53,3 +53,8 @@ Catalogue, 5th ed. (public-domain catalog data). Both were merged by
 `tools/star-names/augment_names.py`. Card text and translations were written
 for Sky Map and are covered by the repository's GPLv3 code license. No
 branding assets live here.
+
+`iau/` is a reference mirror of the IAU's constellation charts (GIF) and boundary files, used
+only to audit `constellations/iau.json`; nothing is built from it. The charts are by the IAU and
+Sky & Telescope (Sinnott, Fienberg, MacRobert) under CC BY 4.0; see `NOTICE.md` and
+`tools/iau-constellations/README.md` for the exact wording and how it was fetched.
