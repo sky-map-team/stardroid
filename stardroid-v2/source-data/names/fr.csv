@@ -182,13 +182,18 @@ planet/sun,Soleil,1
 planet/venus,Vénus,1
 shower/aquariids,Eta Aquarides,1
 shower/deltaaquariids,Delta Aquarides,1
+shower/draconids,Draconides,1
 shower/geminids,Géminides,1
 shower/leonids,Léonides,1
 shower/lyrids,Lyrides,1
+shower/northerntaurids,Taurides du Nord,1
+shower/northerntaurids,Taurids,0
 shower/orionids,Orionides,1
 shower/perseids,Perséides,1
 shower/puppidvelids,Puppides-Vélides,1
 shower/quadrantids,Quadrantides,1
+shower/southerntaurids,Taurides du Sud,1
+shower/southerntaurids,Taurids,0
 shower/ursids,Ursides,1
 star/aldebaran,Aldébaran,1
 star/alhena,Alhéna,1

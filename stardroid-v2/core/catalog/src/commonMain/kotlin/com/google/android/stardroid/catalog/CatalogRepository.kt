@@ -54,6 +54,8 @@ data class ObjectInfo(
     /** Hierarchical parent (Jupiter for Io) — the info card's breadcrumb; usually `null`. */
     val parent: CelestialObjectId?,
     val magnitude: Double?,
+    /** B–V where known (stars). */
+    val colorIndex: Double? = null,
     val description: String?,
     val funFact: String?,
     val distance: String?,

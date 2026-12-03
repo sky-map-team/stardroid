@@ -19,6 +19,9 @@ sealed interface CardFact {
     data class MoonPhase(val phase: LunarPhase, val illuminationPercent: Int) : CardFact
 
     data class MoonAge(val dayOfCycle: Int) : CardFact
+
+    /** A star the magnitude limit hides, reached by search or a see-also link. */
+    data object TooFaint : CardFact
 }
 
 /** What an [Upcoming] section is about; picks its empty-state wording. */

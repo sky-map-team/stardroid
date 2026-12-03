@@ -29,7 +29,7 @@ class PointBuffers(
  * so the runs are gone.
  *
  * The split between what is baked and what is a uniform is the interesting part. Colour tint,
- * magnitude shade and size depend only on the scene, so they are baked here. Alpha's dependence
+ * brightness and size depend only on the scene, so they are baked here. Alpha's dependence
  * on `RenderState.magnitudeLimit`, and the night-mode transform, are *not* — they go to the
  * shader as uniforms, which is why this buffer survives a magnitude-limit change or a night-mode
  * toggle that would rebuild every GLES1 point buffer in the scene.
@@ -62,10 +62,10 @@ object PointDrawer {
             data.put(pos.x.toFloat()).put(pos.y.toFloat()).put(pos.z.toFloat())
             when (val appearance = point.appearance) {
                 is PointAppearance.Stellar -> {
-                    val shade = StellarRamps.magnitudeShade(appearance.magnitude)
-                    val tint = StellarRamps.colorForIndex(appearance.colorIndex)
+                    val shade = StellarRamps.starBrightness(appearance.magnitude)
+                    val tint = StellarRamps.starTint(appearance.colorIndex, appearance.magnitude)
                     data.put(tint.r * shade).put(tint.g * shade).put(tint.b * shade).put(1f)
-                    data.put(StellarRamps.sizeDp(appearance.magnitude))
+                    data.put(StellarRamps.starSizeDp(appearance.magnitude))
                     data.put(appearance.magnitude.toFloat())
                 }
                 is PointAppearance.Fixed -> {
@@ -116,6 +116,7 @@ object PointDrawer {
         density: Float,
         magnitudeLimit: Double?,
         nightMode: Boolean,
+        haloStrength: Float,
     ) {
         if (mesh.count == 0) return
         gl.useProgram(program)
@@ -127,6 +128,7 @@ object PointDrawer {
             magnitudeLimit?.toFloat() ?: NO_MAGNITUDE_LIMIT,
         )
         GLES30.glUniform1i(program.uniform("uNightMode"), if (nightMode) 1 else 0)
+        GLES30.glUniform1f(program.uniform("uHaloStrength"), haloStrength)
         gl.bindVertexArray(mesh.vao)
         GLES30.glDrawArrays(GLES30.GL_POINTS, 0, mesh.count)
     }

@@ -49,6 +49,8 @@ import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
+import com.google.android.stardroid.settings.HiddenObjects
+import com.google.android.stardroid.settings.PinnedStar
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -56,12 +58,14 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -87,9 +91,9 @@ sealed interface RiseSetState {
     data object AlwaysBelow : RiseSetState
 }
 
-/** What the Moon card's add-a-widget row looks like; see [ObjectInfoViewModel.moonWidgetPromo]. */
-enum class MoonWidgetPromo {
-    /** Not on the Moon's card, or the widget experiment is off. */
+/** What the Moon and Sun cards' add-a-widget row shows; see [ObjectInfoViewModel.widgetPromo]. */
+enum class WidgetPromo {
+    /** Not on the Moon's or Sun's card, or the widget experiment is off. */
     HIDDEN,
 
     /** No moon widget yet: the full pitch. */
@@ -98,6 +102,11 @@ enum class MoonWidgetPromo {
     /** A moon widget exists: just a quiet "Add widget" line, for a second one. */
     PLACED,
 }
+
+private val SUN_CARD_ID = SolarSystemIds.idFor(SolarSystemBody.SUN)
+
+/** The cards that offer the moon and sun widget. */
+private val WIDGET_PROMO_CARD_IDS = setOf(SolarSystemIds.idFor(SolarSystemBody.MOON), SUN_CARD_ID)
 
 /**
  * Card content per id + locale, see-also links, tap-to-identify hit results
@@ -132,6 +141,10 @@ class ObjectInfoViewModel(
      * which is normal" versus "we could tell you, but it would be wrong". The card says which.
      */
     private val passTimesReliable: suspend () -> Boolean = { true },
+    /** `RenderState.magnitudeLimit`: stars past it can't be tapped, and their card says so. */
+    private val magnitudeLimit: Flow<Double?> = flowOf(null),
+    /** The searched-for star the map draws past the limit; tapping it opens its card. */
+    private val searchPin: Flow<PinnedStar?> = flowOf(null),
 ) : ViewModel() {
     /** The card being shown, `null` when no card is up. */
     private val _card = MutableStateFlow<ObjectInfo?>(null)
@@ -142,20 +155,25 @@ class ObjectInfoViewModel(
     val live: StateFlow<CardLive?> = _live.asStateFlow()
 
     /**
-     * The Moon card's add-a-widget row (D75 discovery): Moon only, never dismissed, but it
-     * recedes to [MoonWidgetPromo.PLACED] once a moon widget exists.
+     * The add-a-widget row on the Moon's and the Sun's cards (D75 discovery): the same widget
+     * serves both. Never dismissed, but it recedes to [WidgetPromo.PLACED] once one exists.
      */
-    val moonWidgetPromo: StateFlow<MoonWidgetPromo> =
+    val widgetPromo: StateFlow<WidgetPromo> =
         _card
             .map { card ->
                 when {
-                    card?.id != SolarSystemIds.idFor(SolarSystemBody.MOON) ->
-                        MoonWidgetPromo.HIDDEN
+                    card?.id !in WIDGET_PROMO_CARD_IDS -> WidgetPromo.HIDDEN
                     // A Binder call to system_server: keep it off the main thread.
-                    withContext(computeContext) { moonWidgetPlaced() } -> MoonWidgetPromo.PLACED
-                    else -> MoonWidgetPromo.OFFER
+                    withContext(computeContext) { moonWidgetPlaced() } -> WidgetPromo.PLACED
+                    else -> WidgetPromo.OFFER
                 }
-            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), MoonWidgetPromo.HIDDEN)
+            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), WidgetPromo.HIDDEN)
+
+    /** Whether the shown card is the Sun's, so the widget row pitches the sun. */
+    val widgetPromoIsSun: StateFlow<Boolean> =
+        _card
+            .map { it?.id == SUN_CARD_ID }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
     /** Opens [id]'s card — a see-also chip tap, v1's `onSeeAlsoClicked`. */
     fun show(id: CelestialObjectId) {
@@ -209,7 +227,7 @@ class ObjectInfoViewModel(
                 )
             val hit =
                 withContext(computeContext) {
-                    candidates()
+                    candidates(magnitudeLimit.first(), searchPin.first())
                         .map {
                             it to IdentifyGeometry.angularSeparationDeg(tapDirection, it.direction)
                         }
@@ -241,8 +259,11 @@ class ObjectInfoViewModel(
             }
     }
 
-    private fun nowFactsFor(info: ObjectInfo): List<CardFact> =
+    private suspend fun nowFactsFor(info: ObjectInfo): List<CardFact> =
         buildList {
+            if (HiddenObjects.isHidden(info.layerKind, info.magnitude, magnitudeLimit.first())) {
+                add(CardFact.TooFaint)
+            }
             riseSetFor(info)?.let { add(CardFact.RiseSet(it)) }
             if (info.id == MOON_ID) {
                 // The widget's own model, so the card and the widget cannot disagree.
@@ -378,7 +399,10 @@ class ObjectInfoViewModel(
      * per-layer DB reads, the settings gates, and the carded-id lookup are independent I/O, so
      * they run concurrently rather than queued one after another.
      */
-    private suspend fun candidates(): List<TapCandidate> =
+    private suspend fun candidates(
+        limit: Double?,
+        pinned: PinnedStar?,
+    ): List<TapCandidate> =
         coroutineScope {
             val repo = catalog()
             val cardedDeferred = async { repo.infoCardObjectIds() }
@@ -423,6 +447,8 @@ class ObjectInfoViewModel(
             val catalogCandidates =
                 layerDeferreds.awaitAll().flatten()
                     .filter { it.id in carded }
+                    // Stars past the limit are hidden or fading out, so their patch of sky finds nothing.
+                    .filterNot { HiddenObjects.isHidden(it.layerKind, it.magnitude, limit) }
                     .map { TapCandidate(it.id, it.position.toGeocentricVector()) }
             val showerCandidates =
                 showerDeferred.await()
@@ -430,8 +456,18 @@ class ObjectInfoViewModel(
                     .map { TapCandidate(it.id, it.radiant.toGeocentricVector()) }
             val satelliteCandidates =
                 satellites().map { TapCandidate(it.info.id, it.position.toGeocentricVector()) }
+            // The pin is drawn exactly when the limit hides the star, so it is tappable then.
+            val pinId = pinned?.id
+            val pinCandidates =
+                if (pinned != null && pinId != null && pinId in carded &&
+                    HiddenObjects.isHidden(LayerKind.STARS, pinned.magnitude, limit)
+                ) {
+                    listOf(TapCandidate(pinId, pinned.direction))
+                } else {
+                    emptyList()
+                }
             catalogCandidates + showerCandidates + solarSystemDeferred.await() +
-                satelliteCandidates
+                satelliteCandidates + pinCandidates
         }
 
     /**

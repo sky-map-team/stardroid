@@ -56,6 +56,7 @@ tasks.register<ExportAppleStrings>("exportWidgetStrings") {
             "moon_widget_next_full",
             "moon_widget_next_new",
             "sun_widget_daylight",
+            "sun_widget_no_location",
             "sun_widget_day_length",
             "sun_widget_day_longer",
             "sun_widget_day_shorter",

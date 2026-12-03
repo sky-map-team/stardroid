@@ -1681,27 +1681,35 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "Le Eta Aquariidi sono uno dei due sciami meteorici annuali prodotti dai detriti della Cometa di Halley. Con un picco fino a 70 meteore all'ora, lo sciame favorisce fortemente l'emisfero meridionale, dove il radiante sorge alto prima dell'alba. Gli osservatori dell'emisfero settentrionale godono comunque di un tasso rispettabile di 30 o più meteore all'ora.",
+   "description": "Le Eta Aquaridi sono uno dei due sciami meteorici annuali prodotti dai detriti della cometa di Halley. Con un picco fino a 50 meteore all'ora, lo sciame favorisce nettamente l'emisfero australe, dove il radiante sale alto prima dell'alba. Gli osservatori dell'emisfero boreale possono comunque godere di un tasso rispettabile di 30 o più meteore all'ora.",
    "fun_fact": "I meteoroidi Eta Aquaridi viaggiano a 66 km/s — abbastanza veloci da far brillare l'aria ionizzata che creano per diversi secondi dopo che il meteoroide è scomparso. Potresti vedere la polvere antica di Halley che brucia davanti ai tuoi occhi, rilasciata durante una delle molte visite della cometa migliaia di anni fa."
   },
   "shower/deltaaquariids": {
-   "description": "Le Delta Aquariidi meridionali raggiungono il picco a fine luglio e sono meglio visibili dalle latitudini tropicali e meridionali, dove il radiante in Acquario sale alto prima dell'alba. Producono un flusso costante di meteore a velocità media fino a 16 all'ora, con pochi bolidi luminosi.",
+   "description": "Le Delta Aquaridi meridionali raggiungono il picco a fine luglio e sono visibili al meglio dalle latitudini tropicali e australi, dove il radiante in Acquario sale alto prima del sorgere del sole. Producono un flusso costante di meteore di velocità media, fino a 25 ogni ora, con pochi bolidi luminosi.",
    "fun_fact": "Il corpo genitore esatto delle Delta Aquariidi rimane incerto. Il candidato principale è la Cometa 96P/Machholz, una cometa insolita a breve periodo con un'orbita molto inclinata che si avvicina notevolmente al Sole — più vicino del pianeta Mercurio."
   },
+  "shower/draconids": {
+   "description": "Le Draconidi sono uno sciame meteorico di ottobre di breve durata che si irradia dalla testa del Dragone, alta nel cielo serale per gli osservatori settentrionali. Nella maggior parte degli anni sono deboli, con solo una manciata di meteore ogni ora, ma sono famose per improvvisi picchi di centinaia o persino migliaia di meteore ogni ora. Il loro corpo progenitore è la cometa 21P/Giacobini-Zinner.",
+   "fun_fact": "A differenza della maggior parte degli sciami, le Draconidi si osservano meglio nelle prime ore della sera anziché prima dell'alba, perché il loro radiante è più alto al calar della notte. Queste meteore lente, a circa 20 km/s, hanno prodotto tempeste spettacolari nel 1933 e nel 1946."
+  },
   "shower/geminids": {
-   "description": "I Geminidi sono ampiamente considerati lo sciame meteorico più bello dell'anno — prolifico (fino a 120 all'ora), affidabile e attivo dalla sera presto piuttosto che solo dopo la mezzanotte. Irradiano dalla costellazione dei Gemelli e producono un'ampia gamma di luminosità meteoriche, inclusi vividi bolidi.",
+   "description": "Le Geminidi sono ampiamente considerate il miglior sciame meteorico dell'anno — prolifico (fino a 150 all'ora), affidabile e attivo fin dalla prima serata, anziché solo dopo la mezzanotte. Irradiano dalla costellazione dei Gemelli e producono meteore di luminosità molto varia, inclusi vividi bolidi.",
    "fun_fact": "Diversamente dalle altre piogge meteoriche principali, i Geminidi provengono da un asteroide piuttosto che da una cometa: 3200 Fetonte, una \"cometa rocciosa\" la cui orbita la porta più vicina al Sole di qualsiasi altro asteroide denominato. Il calore estremo potrebbe fratturare la sua superficie rocciosa e liberare la polvere che produce la pioggia meteorica."
   },
   "shower/leonids": {
-   "description": "I Leonidi irradiano dalla falce del Leone e tipicamente producono circa 20 meteore all'ora. Sono famosi per spettacolari tempeste che si verificano approssimativamente ogni 33 anni quando la Terra passa attraverso un filamento di polvere denso rilasciato dalla Cometa 55P/Tempel-Tuttle. Queste tempeste possono produrre migliaia di meteore all'ora.",
+   "description": "Le Leonidi irradiano dalla falce del Leone e producono in genere circa 15 meteore ogni ora. Sono famose per le spettacolari tempeste che si scatenano circa ogni 33 anni, quando la Terra attraversa un denso filamento di polveri rilasciato dalla cometa 55P/Tempel-Tuttle. Queste tempeste possono produrre migliaia di meteore ogni ora.",
    "fun_fact": "La tempesta di Leonidi del 1833 produsse un numero stimato di 100.000 meteore all'ora, terrorizzando gli osservatori in Nord America che temevano che il cielo fosse in fiamme. L'evento ha avviato lo studio scientifico delle piogge meteoriche. Tempeste comparabili si verificarono nel 1966 e nel 1999."
   },
   "shower/lyrids": {
    "description": "Le Liridi sono uno sciame meteorico primaverile affidabile che irradia vicino alla brillante stella Vega nella Lira. Producono meteore veloci e moderatamente luminose, raggiungendo il picco di circa 18 per ora, e occasionalmente generano palle di fuoco che lasciano scie di fumo luminoso.",
    "fun_fact": "Le Liridi sono lo sciame meteorico più antico registrato in modo affidabile nella storia. Gli astronomi cinesi hanno documentato una tempesta di meteore \"che cadevano come pioggia\" nel 687 a.C. I detriti provengono dalla Cometa Thatcher, che impiega 415 anni per orbitare intorno al Sole e ha visitato l'ultimo sistema solare interno nel 1861."
   },
+  "shower/northerntaurids": {
+   "description": "Le Tauridi settentrionali sono uno sciame lungo e debole che si irradia dal Toro, producendo solo circa 5 meteore ogni ora ma estendendosi per molte settimane in autunno. Costituiscono il ramo settentrionale del complesso delle Tauridi, che include anche le Tauridi meridionali, e sono rilasciate dalla cometa 2P/Encke.",
+   "fun_fact": "Le Tauridi sono il più grande sciame di meteoroidi del sistema solare interno e si ritiene siano i resti di una cometa di circa 40 km di diametro che si è frammentata circa 10.000 anni fa. Il ramo settentrionale è collegato a 2004 TG10, un asteroide che potrebbe essere un grande frammento della cometa Encke. Quando il ramo settentrionale e quello meridionale si sovrappongono tra fine ottobre e inizio novembre, la frequenza dei bolidi può aumentare notevolmente."
+  },
   "shower/orionids": {
-   "description": "Gli Orionidi sono la seconda pioggia meteorica prodotta ogni anno dalla Cometa di Halley, irradiandosi vicino al bastone sollevato di Orione. Con un picco di circa 25 per ora, sono noti per meteore veloci, spesso luminose, che frequentemente lasciano tracce di ionizzazione incandescente che durano diversi secondi.",
+   "description": "Le Orionidi sono il secondo sciame meteorico prodotto ogni anno dalla cometa di Halley, con radiante vicino alla clava alzata di Orione. Con un picco di circa 20 ogni ora, sono note per le meteore veloci e spesso luminose, che lasciano frequentemente scie di ionizzazione luminose che durano diversi secondi.",
    "fun_fact": "La Cometa di Halley è responsabile di due sciami meteorici annuali: gli Eta Aquaridi a maggio, quando la Terra attraversa la scia di detriti in uscita della cometa, e gli Orionidi a ottobre, quando la Terra attraversa la scia in entrata. Insieme ci permettono di campionare la polvere antica di Halley due volte all'anno."
   },
   "shower/perseids": {
@@ -1715,6 +1723,10 @@
   "shower/quadrantids": {
    "description": "I Quadrantidi sono uno sciame meteorico di gennaio molto prolifico con un picco molto acuto e breve che dura solo poche ore. Il radiante si trova nella costellazione di Boote, vicino alla posizione della defunta costellazione Quadrans Muralis da cui lo sciame prende il nome. Fino a 120 meteore all'ora sono visibili in condizioni ideali.",
    "fun_fact": "A differenza della maggior parte dei principali sciami che hanno origine da comete, il corpo progenitore dei Quadrantidi è l'asteroide 2003 EH1 — ritenuto il nucleo dormiente di una cometa che si è estinta secoli fa. La sua esistenza è stata confermata solo nel 2003."
+  },
+  "shower/southerntaurids": {
+   "description": "Le Tauridi meridionali sono uno sciame lungo e debole che irradia dal Toro; produce solo circa 5 meteore ogni ora, ma è attivo per settimane in autunno. Sono il ramo meridionale del complesso delle Tauridi, che include anche le Tauridi settentrionali, e sono generate dalla cometa 2P/Encke.",
+   "fun_fact": "Le Tauridi meridionali sono in realtà due sciami in uno: una componente annuale che raggiunge il picco intorno al 14 ottobre e una componente a sciame di bolidi che raggiunge il picco intorno al 5 novembre. Lo sciame è ricco di bolidi ed è spesso responsabile di un aumento delle segnalazioni di bolidi da settembre a novembre. Intorno ad Halloween 2005 ne apparvero così tanti particolarmente luminosi da diventare noti come i \"bolidi di Halloween\", e nel 2015 gli osservatori europei ne registrarono più di 100."
   },
   "shower/ursids": {
    "description": "Gli Ursidi sono uno sciame minore che irradia da Orsa Minore, vicino a Polaris, rendendoli circumpolari per gli osservatori dell'emisfero settentrionale — visibili tutta la notte senza tramontare. Raggiungono il picco intorno al solstizio d'inverno con circa 10 meteore all'ora, e la cometa madre è 8P/Tuttle.",

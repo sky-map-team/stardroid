@@ -18,6 +18,18 @@ build outputs are v2's own.
 - `app/no-checkin.properties` — required for release signing
 - Environment: `export JAVA_HOME=$(/usr/libexec/java_home -v 17)`
 
+**Ruby:** macOS's system Ruby (2.6) is too old for `Gemfile.lock` (needs Bundler 4.0.2); you'll
+see `Could not find 'bundler' (4.0.2)`. Use Homebrew Ruby, which is keg-only so it never replaces
+the system one. One-time setup:
+
+```bash
+brew install ruby
+export PATH=/opt/homebrew/opt/ruby/bin:/opt/homebrew/lib/ruby/gems/4.0.0/bin:$PATH
+gem install bundler:4.0.2 && bundle install
+```
+
+Repeat the `export PATH=...` in any new shell (or add it to `~/.zshrc`) before running fastlane.
+
 Run fastlane commands from `stardroid-v2/` with `bundle exec fastlane android
 <lane>` (or plain `fastlane android <lane>` if not using Bundler).
 

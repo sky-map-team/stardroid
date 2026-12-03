@@ -200,13 +200,18 @@ probe/voyager_1,보이저 1호,1
 probe/voyager_2,보이저 2호,1
 shower/aquariids,에타 물병자리 유성우,1
 shower/deltaaquariids,델타 물병자리 유성우,1
+shower/draconids,용자리 유성군,1
 shower/geminids,쌍둥이자리 유성우,1
 shower/leonids,사자자리 유성우,1
 shower/lyrids,거문고자리 유성우,1
+shower/northerntaurids,황소자리 북쪽 유성군,1
+shower/northerntaurids,Taurids,0
 shower/orionids,오리온자리 유성우,1
 shower/perseids,페르세우스자리 유성우,1
 shower/puppidvelids,고물-돛자리 유성우,1
 shower/quadrantids,사분의자리 유성우,1
+shower/southerntaurids,황소자리 남쪽 유성군,1
+shower/southerntaurids,Taurids,0
 shower/ursids,작은곰자리 유성우,1
 star/achernar,아케르나르,1
 star/acrux,아크룩스,1

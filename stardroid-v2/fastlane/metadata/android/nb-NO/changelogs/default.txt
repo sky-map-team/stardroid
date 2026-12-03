@@ -1,3 +1,1 @@
-<b><font color="#F67E81">Nytt i 2.4</font></b> En «I kveld»-oversikt over hva som er verdt å se akkurat nå, gjennom-kamera-modus (beta), en ny grafikkmotor (beta), TON 618 / Voyager / BepiColombo lagt til i søket, og satellitter som returnerer i en gradvis utrulling.
-
-<b><font color="#F67E81">Nytt i 2.3</font></b> Satellitter (ISS, Tiangong) med passasjevarsler, ferske fakta og kommende hendelser på informasjonskort, samt en ny grafikkmotor-beta i Innstillinger.
+<b><font color="#F67E81">Nytt i 2.4</font></b> Solformørkelser, et «I kveld»-ark, den nye grafikkmotoren som standard, et Måne- og sol-widgets, TON 618 og Voyager i søket, og satelitter slås gradvis på igjen.

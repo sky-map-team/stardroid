@@ -16,6 +16,7 @@ import com.google.android.stardroid.data.satellites.SatelliteElements
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.settings.FakeSettings
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -44,6 +45,7 @@ class LayerDepthOrderTest {
             location = MutableStateFlow(LatLong(51.5, -0.13)),
             ephemeris = MeeusEphemeris,
             settings = FakeSettings(),
+            skySettings = SkySettings(FakeSettings()),
             satelliteElements =
                 flowOf(SatelliteElements(emptyList(), ElementFreshness.ABSENT, null, null)),
             // On, so SatelliteLayer is actually enumerated: with it off the registry omits the
@@ -83,7 +85,8 @@ class LayerDepthOrderTest {
         // absent here and no test would notice -- which is what happened with SatelliteLayer
         // while `satellitesEnabled` was false. Pinning the two lists equal makes adding a layer
         // to one and not the other a build failure.
-        assertThat(registry.layers.map { it.id }.toSet())
+        // The search pin is the one deliberate exception: part of search, not a layer to toggle.
+        assertThat(registry.layers.map { it.id }.toSet() - SearchPinLayer.LAYER_ID)
             .isEqualTo(LayerRegistry.TOGGLEABLE_IDS.toSet())
     }
 

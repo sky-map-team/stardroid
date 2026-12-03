@@ -86,6 +86,7 @@ import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_cover
 import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_greatest
 import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_safety
 import com.google.android.stardroid.ui.resources.object_info_spectral_class
+import com.google.android.stardroid.ui.resources.object_info_too_faint
 import com.google.android.stardroid.ui.resources.object_info_upcoming
 import com.google.android.stardroid.ui.resources.satellite_no_pass
 import com.google.android.stardroid.ui.resources.satellite_pass_col_magnitude
@@ -281,6 +282,11 @@ private fun DataRows(
             when (fact) {
                 is CardFact.RiseSet -> RiseSetRows(fact.state)
                 is CardFact.MoonPhase -> MoonPhaseRows(fact)
+                CardFact.TooFaint ->
+                    Text(
+                        stringResource(Res.string.object_info_too_faint),
+                        style = MaterialTheme.typography.bodySmall,
+                    )
                 is CardFact.MoonAge ->
                     Text(
                         formattedStringResource(Res.string.moon_widget_age, fact.dayOfCycle),

@@ -255,8 +255,8 @@ class GLSkyRenderer(
         // 0. The sky-gradient dome goes behind everything (v1 gave its SkyBox MIN_VALUE depth)
         // and is skipped entirely in night mode, as v1's SkyBox.drawInternal was — and while
         // the background is transparent, where an opaque dome would wall off the camera.
-        val gradient = state.skyGradient
-        if (gradient != null && !state.nightMode && !state.transparentBackground) {
+        val gradient = state.drawnSkyGradient
+        if (gradient != null) {
             val buffers =
                 skyGradientBuffers
                     ?: SkyGradientDrawer.build().also { skyGradientBuffers = it }
@@ -351,7 +351,7 @@ class GLSkyRenderer(
         state: RenderState,
         gradient: SkyGradient?,
     ) {
-        if (gradient == null || state.nightMode || state.transparentBackground) return
+        if (gradient == null) return
         if (gradient.ground != groundGround ||
             gradient.sunDirection != groundSun ||
             gradient.zenithDirection != groundZenith

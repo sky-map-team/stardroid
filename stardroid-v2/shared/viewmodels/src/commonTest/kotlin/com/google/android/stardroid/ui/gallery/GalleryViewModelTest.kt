@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.ui.gallery
 
+import com.google.android.stardroid.astronomy.SpaceStations
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.GalleryItem
@@ -66,7 +67,11 @@ class GalleryViewModelTest {
             val locale = LocaleSpec("es")
 
             val viewModel =
-                GalleryViewModel(catalog = { repository }, locale = MutableStateFlow(locale))
+                GalleryViewModel(
+                    catalog = { repository },
+                    locale = MutableStateFlow(locale),
+                    satelliteLabel = { null },
+                )
             runCurrent()
 
             assertThat(viewModel.items.value).isEqualTo(catalogItems)
@@ -80,6 +85,7 @@ class GalleryViewModelTest {
                 GalleryViewModel(
                     catalog = { GalleryRepository(emptyList()) },
                     locale = MutableStateFlow(LocaleSpec("en")),
+                    satelliteLabel = { null },
                 )
 
             assertThat(viewModel.items.value).isEmpty()
@@ -97,7 +103,12 @@ class GalleryViewModelTest {
                 }
             val locale = MutableStateFlow(LocaleSpec("en"))
 
-            val viewModel = GalleryViewModel(catalog = { repository }, locale = locale)
+            val viewModel =
+                GalleryViewModel(
+                    catalog = { repository },
+                    locale = locale,
+                    satelliteLabel = { null },
+                )
             runCurrent()
             assertThat(viewModel.items.value.single().name).isEqualTo("Andromeda Galaxy")
 
@@ -126,12 +137,42 @@ class GalleryViewModelTest {
                 GalleryViewModel(
                     catalog = { repository },
                     locale = MutableStateFlow(LocaleSpec("en")),
+                    satelliteLabel = {
+                        mapOf(
+                            SpaceStations.ISS_NORAD_ID to "ISS",
+                            SpaceStations.TIANGONG_NORAD_ID to "CSS",
+                        )[it]
+                    },
                 )
             runCurrent()
 
             assertThat(viewModel.items.value.map { it.name })
                 .containsExactly("CSS", "Hubble", "ISS", "Jupiter", "Named")
                 .inOrder()
+        }
+
+    @Test
+    fun items_relabelSatelliteTilesWhenTheAppLanguageChanges() =
+        runTest(dispatcher) {
+            val repository =
+                GalleryRepository(
+                    listOf(GalleryItem(CelestialObjectId("satellite/25544"), "", "iss.webp")),
+                )
+            val locale = MutableStateFlow(LocaleSpec("en"))
+
+            val viewModel =
+                GalleryViewModel(
+                    catalog = { repository },
+                    locale = locale,
+                    satelliteLabel = { if (locale.value.tag == "ru") "МКС" else "ISS" },
+                )
+            runCurrent()
+            assertThat(viewModel.items.value.single().name).isEqualTo("ISS")
+
+            locale.value = LocaleSpec("ru")
+            runCurrent()
+
+            assertThat(viewModel.items.value.single().name).isEqualTo("МКС")
         }
 
     @Test
@@ -147,6 +188,7 @@ class GalleryViewModelTest {
                 GalleryViewModel(
                     catalog = { repository },
                     locale = MutableStateFlow(LocaleSpec("en")),
+                    satelliteLabel = { null },
                 )
             runCurrent()
 

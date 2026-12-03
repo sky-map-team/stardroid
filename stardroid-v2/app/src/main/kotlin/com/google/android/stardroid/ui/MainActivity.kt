@@ -96,6 +96,7 @@ import com.google.android.stardroid.sensors.SensorKind
 import com.google.android.stardroid.sensors.SensorStatusSource
 import com.google.android.stardroid.settings.AutoDimness
 import com.google.android.stardroid.settings.RendererBackend
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.startup.ExperimentConfig
 import com.google.android.stardroid.startup.StartupRouter
@@ -107,6 +108,8 @@ import com.google.android.stardroid.ui.diagnostics.DiagnosticsViewModel
 import com.google.android.stardroid.ui.diagnostics.GpsStatus
 import com.google.android.stardroid.ui.diagnostics.NetworkStatus
 import com.google.android.stardroid.ui.gallery.GalleryViewModel
+import com.google.android.stardroid.ui.gallery.TIANGONG_ABBREVIATION
+import com.google.android.stardroid.ui.gallery.satelliteGalleryLabel
 import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.location.LocationViewModel
 import com.google.android.stardroid.ui.map.ChoreographerFrameTicker
@@ -195,6 +198,8 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var catalogAccess: CatalogAccess
 
+    @Inject lateinit var skySettings: SkySettings
+
     /** Filled in by the GL backend once its surface exists; read by the diagnostics screen. */
     @Inject lateinit var rendererInfoStore: RendererInfoStore
 
@@ -212,6 +217,7 @@ class MainActivity : ComponentActivity() {
                     declinationSource = declinationSource,
                     locations = locationController.locations,
                     settings = settings,
+                    skySettings = skySettings,
                     ephemeris = MeeusEphemeris,
                     timeFlow = timeController.times,
                     now = timeController::now,
@@ -228,6 +234,7 @@ class MainActivity : ComponentActivity() {
                 val appContext = applicationContext
                 LayersViewModel(
                     settings,
+                    skySettings,
                     analytics,
                     satellitesEnabled = experimentConfig.isEnabled(Experiment.SATELLITES),
                     notificationsEnabled =
@@ -265,6 +272,7 @@ class MainActivity : ComponentActivity() {
                 val map = mapViewModel
                 SearchViewModel(
                     catalog = catalogAccess::repository,
+                    searchPin = skySettings.searchPin,
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,
@@ -289,7 +297,10 @@ class MainActivity : ComponentActivity() {
                             SatelliteLayer.ISS_NORAD_ID ->
                                 listOf(getString(Res.string.satellite_search_name_iss))
                             SatelliteLayer.TIANGONG_NORAD_ID ->
-                                listOf(getString(Res.string.satellite_search_name_tiangong), "CSS")
+                                listOf(
+                                    getString(Res.string.satellite_search_name_tiangong),
+                                    TIANGONG_ABBREVIATION,
+                                )
                             else -> emptyList()
                         }
                     },
@@ -341,6 +352,8 @@ class MainActivity : ComponentActivity() {
                 val time = timeController
                 ObjectInfoViewModel(
                     catalog = catalogAccess::repository,
+                    magnitudeLimit = skySettings.magnitudeLimit,
+                    searchPin = skySettings.searchPin.star,
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,
@@ -400,7 +413,13 @@ class MainActivity : ComponentActivity() {
 
     private val galleryViewModel: GalleryViewModel by viewModels {
         viewModelFactory {
-            initializer { GalleryViewModel(catalogAccess::repository, localeSource.specs) }
+            initializer {
+                GalleryViewModel(
+                    catalogAccess::repository,
+                    localeSource.specs,
+                    ::satelliteGalleryLabel,
+                )
+            }
         }
     }
 

@@ -83,6 +83,15 @@ class SourceDataLoaderTest {
         assertThat(SourceDataLoader.load(sourceData).gemini().searchFov).isNull()
     }
 
+    /** Snapped vertices carry a third element (the star id); the loader must read only ra/dec. */
+    @Test
+    fun `snapped figure vertices load with their positions intact`() {
+        val loaded = SourceDataLoader.load(sourceData)
+        val figure = loaded.vertices.filter { it.figureId == "figure/gemini-iau" }
+        assertThat(figure).isNotEmpty()
+        assertThat(figure.all { it.ra in 0.0..360.0 && it.dec in -90.0..90.0 }).isTrue()
+    }
+
     /** The bundled pack ships v1's star set: magnitude < 5.6 (StarAttributeCalculator). */
     @Test
     fun `stars at or above the bundled magnitude cutoff are excluded`() {
@@ -94,6 +103,14 @@ class SourceDataLoaderTest {
         assertThat(
             stars.filter { it.magnitude!! >= SourceDataLoader.BUNDLED_STAR_MAX_MAGNITUDE },
         ).isEmpty()
+    }
+
+    @Test
+    fun `stars carry their B-V colour index, blank as null`() {
+        val stars = SourceDataLoader.load(sourceData).objects.filter { it.id.startsWith("star/") }
+        assertThat(stars.single { it.id == "star/betelgeuse" }.colorIndex).isEqualTo(1.85)
+        assertThat(stars.single { it.id == "star/rigel" }.colorIndex).isEqualTo(-0.03)
+        assertThat(stars.count { it.colorIndex == null }).isLessThan(stars.size / 20)
     }
 
     /** Names of filtered-out stars are pruned rather than failing validation. */

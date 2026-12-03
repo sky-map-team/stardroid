@@ -18,6 +18,8 @@
     <string name="notif_pass_now_text" translation_description="Body of the notification sent the moment a satellite pass begins.">하늘을 올려다보세요 — 지금 하늘을 가로지르고 있습니다</string>
     <string name="channel_eclipses_name" translation_description="Name of the notification channel for alerts before a lunar eclipse starts.">월식</string>
     <string name="channel_eclipses_description" translation_description="Description of the lunar-eclipse notification channel.">월식 시작 전 한 번 알림</string>
+    <string name="channel_solar_eclipses_name" translation_description="Name of the notification channel for alerts about solar eclipses visible from the user\'s location.">일식</string>
+    <string name="channel_solar_eclipses_description" translation_description="Description of the solar-eclipse notification channel.">볼 수 있는 일식 전날 저녁 및 시작 직전에 보내는 알림</string>
 
     <!-- Long-press help for layers in the layer-visibility sheet. -->
 
@@ -68,13 +70,35 @@
     <string name="widgets_sheet_subtitle" translation_description="Subtitle of the widgets sheet, explaining what the listed widgets are for">오늘 밤 하늘을 홈 화면에 유지하세요. 추가할 위젯을 선택하세요.</string>
 
     <!-- Moon-phase home-screen widget (D69). -->
-    <string name="moon_widget_label" translation_description="Name of the moon-phase home-screen widget, shown in the launcher\'s widget picker">달의 위상</string>
-    <string name="moon_widget_description" translation_description="Description of the moon-phase widget, shown under its preview in the launcher\'s widget picker">달의 위상, 밝기, 뜨고 지는 시간. 매일 업데이트됩니다.</string>
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">달과 태양</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">달의 위상, 밝기, 월출 및 월몰 시간을 표시합니다. 더 넓은 크기에서는 일출, 일몰 및 낮의 길이가 추가됩니다.</string>
     <!-- tm:omitted name="moon_widget_illumination_short" reason="identical_to_source" -->
     <string name="moon_widget_rise_time" translation_description="Widget fragment showing today\'s moonrise time; %1$s is a clock time like 17:42">%1$s에 뜸</string>
     <string name="moon_widget_time_day_offset" translation_description="Compact suffix appended after a widget rise/set time that falls on a later day than today, so a reader doesn\'t mistake it for today\'s crossing; %1$d is the number of days ahead (almost always 1). Keep it short — the widget is very narrow. Note the leading space.">+%1$d일</string>
+    <string name="moon_widget_next_full" translation_description="Line on the widened moon-phase widget giving the date of the next full moon; %1$s is a short date like Dec 4. Keep it short, the column is narrow.">보름달 %1$s</string>
+    <string name="moon_widget_next_new" translation_description="Line on the widened moon-phase widget giving the date of the next new moon; %1$s is a short date like Dec 19. Keep it short, the column is narrow.">그믐달 %1$s</string>
+    <string name="sun_widget_daylight" translation_description="Heading of the sun column on the widened moon-phase widget, above the length of the day (after sunset, the next day\'s)">낮 시간</string>
+    <string name="sun_widget_day_length" translation_description="How long the Sun is up today on the widened moon-phase widget; %1$d is hours, %2$02d is minutes. Keep it compact, like 9h 12m.">%1$d시간 %2$02d분</string>
+    <string name="sun_widget_day_longer" translation_description="Widget line: the day has this many more minutes of daylight than the day before; %1$d is a number of minutes. Keep it short, the column is narrow.">하루 +%1$d분</string>
+    <string name="sun_widget_day_shorter" translation_description="Widget line: the day has this many fewer minutes of daylight than the day before; %1$d is a number of minutes. The leading sign is a minus. Keep it short, the column is narrow.">하루 −%1$d분</string>
+    <string name="sun_widget_day_unchanged" translation_description="Widget line: the day has about the same length of daylight as the day before, to the minute. Keep it short, the column is narrow.">하루 ±0분</string>
+    <string name="sun_widget_up_all_day" translation_description="Widget line shown near the poles in summer, when the Sun does not set at all today">백야</string>
+    <string name="sun_widget_down_all_day" translation_description="Widget line shown near the poles in winter, when the Sun does not rise at all today">극밤</string>
+    <string name="sun_widget_rise_time" translation_description="Widget fragment showing the next sunrise time, which may be tomorrow\'s; %1$s is a clock time like 07:42">출몰 %1$s</string>
+    <string name="sun_widget_set_time" translation_description="Widget fragment showing the next sunset time, which may be tomorrow\'s; %1$s is a clock time like 16:03">일몰 %1$s</string>
+    <string name="sun_widget_no_location" translation_description="Line in the sun column of the wide moon and sun widget when the app has no location yet, so it cannot say when the Sun rises or sets. Keep it very short, the column is narrow">위치 필요</string>
+    <string name="sun_widget_icon_description" translation_description="Accessibility label for the sun icon on the widened moon-phase widget">태양</string>
     <string name="moon_widget_promo_title" translation_description="Title of the row on the Moon\'s info card offering to add the moon-phase widget to the home screen">홈 화면에 달을 유지하세요</string>
-    <string name="moon_widget_promo_subtitle" translation_description="Subtitle of the row offering the moon-phase widget, summarizing what the widget shows">위상, 밝기, 뜨는 시간. 매일 업데이트됩니다</string>
+    <string name="moon_widget_promo_subtitle" translation_description="Subtitle of the row offering the moon and sun widget, summarizing what the widget shows">달의 위상, 밝기, 월출 시각과 함께 위젯을 넓히면 일출과 일몰도 표시</string>
+    <string name="sun_widget_promo_title" translation_description="Title of the row on the Sun\'s info card offering to add the moon and sun widget to the home screen">홈 화면에서 일출과 일몰 확인하기</string>
+    <string name="sun_widget_promo_subtitle" translation_description="Subtitle of the row on the Sun\'s info card offering the moon and sun widget, summarizing what it shows">낮 길이, 일출과 일몰, 그리고 달 정보까지 함께 표시</string>
+    <string name="moon_widget_preview_next" translation_description="Representative next-phase line in the widget picker\'s preview of the moon and sun widget; the next full moon and a short date">보름달 12월 4일</string>
+    <string name="moon_widget_preview_moonrise" translation_description="Representative moonrise line in the widget picker\'s preview of the moon and sun widget">월출 17:42</string>
+    <string name="moon_widget_preview_moonset" translation_description="Representative moonset line in the widget picker\'s preview of the moon and sun widget">월몰 06:15</string>
+    <string name="sun_widget_preview_day_length" translation_description="Representative length of the day in the widget picker\'s preview of the moon and sun widget, hours and minutes">9시간 12분</string>
+    <string name="sun_widget_preview_change" translation_description="Representative change in day length in the widget picker\'s preview of the moon and sun widget; the day is shorter than yesterday\'s by this many minutes">2분 짧아짐</string>
+    <string name="sun_widget_preview_sunrise" translation_description="Representative sunrise line in the widget picker\'s preview of the moon and sun widget">일출 07:42</string>
+    <string name="sun_widget_preview_sunset" translation_description="Representative sunset line in the widget picker\'s preview of the moon and sun widget">일몰 16:03</string>
     <string name="moon_widget_promo_add" translation_description="Button that adds the moon-phase widget to the home screen via the system dialog">위젯 추가</string>
     <string name="moon_widget_pin_unsupported_title" translation_description="Title of the fallback dialog when the launcher cannot add widgets directly">홈 화면에서 위젯을 추가하세요</string>
     <string name="moon_widget_pin_unsupported_body" translation_description="Body of the fallback dialog explaining how to add the widget manually">런처에서 앱을 통해 위젯을 추가하는 것을 지원하지 않습니다. 홈 화면을 길게 터치하여 위젯을 선택한 다음, Sky Map을 찾으세요.</string>

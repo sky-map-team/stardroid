@@ -234,13 +234,18 @@ probe/voyager_1,旅行者 1 号,1
 probe/voyager_2,旅行者 2 号,1
 shower/aquariids,水瓶座η流星雨,1
 shower/deltaaquariids,水瓶座δ南流星雨,1
+shower/draconids,天龙座流星雨,1
 shower/geminids,双子座流星雨,1
 shower/leonids,狮子座流星雨,1
 shower/lyrids,天琴座流星雨,1
+shower/northerntaurids,金牛座北流星雨,1
+shower/northerntaurids,Taurids,0
 shower/orionids,猎户座流星雨,1
 shower/perseids,英仙座流星雨,1
 shower/puppidvelids,船尾/船帆座流星雨,1
 shower/quadrantids,象限仪座流星雨,1
+shower/southerntaurids,金牛座南流星雨,1
+shower/southerntaurids,Taurids,0
 shower/ursids,小熊座流星雨,1
 star/achernar,水委一（波江座 a）,1
 star/acrux,十字架二（南十字座 α）,1

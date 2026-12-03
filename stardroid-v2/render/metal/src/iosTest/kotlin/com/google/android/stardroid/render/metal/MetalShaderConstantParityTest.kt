@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.render.metal
 
+import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.MoonShading
 import com.google.android.stardroid.render.api.StellarRamps
@@ -60,6 +61,38 @@ class MetalShaderConstantParityTest {
         assertThat(metalConstant("faintAlphaFloor"))
             .isWithin(1e-6)
             .of(StellarRamps.FAINT_ALPHA_FLOOR.toDouble())
+    }
+
+    @Test
+    fun thePointSizeFloorMatchesItsKotlinOriginal() {
+        assertThat(metalConstant("MIN_POINT_SIZE_PX"))
+            .isWithin(1e-12)
+            .of(StellarRamps.MIN_POINT_SIZE_PX.toDouble())
+    }
+
+    @Test
+    fun theChartHaloConstantsMatchTheirKotlinOriginals() {
+        val expected =
+            mapOf(
+                "CHART_HALO_WIDTH_DP" to ChartHalo.WIDTH_DP,
+                "CHART_HALO_ALPHA" to ChartHalo.ALPHA,
+                "CHART_HALO_MIN_MAGNITUDE" to ChartHalo.MIN_MAGNITUDE,
+            )
+        for ((name, kotlinValue) in expected) {
+            assertThat(metalConstant(name)).isWithin(1e-6).of(kotlinValue.toDouble())
+        }
+    }
+
+    @Test
+    fun theRingAlphaIsScaledByTheSlotTheRendererWritesTheHaloStrengthTo() {
+        // FrameUniforms is a float4x4, then the viewport float4, then params.
+        val paramsStart = 16 + 4
+        assertThat(MAGNITUDE_LIMIT_SLOT).isEqualTo(paramsStart)
+        assertThat(HALO_STRENGTH_SLOT - paramsStart in 1..3).isTrue()
+        val component = "xyzw"[HALO_STRENGTH_SLOT - paramsStart]
+        val haloAlpha =
+            "out.haloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha * u.params.$component :"
+        assertThat(MetalShaderSource.SOURCE).contains(haloAlpha)
     }
 
     @Test

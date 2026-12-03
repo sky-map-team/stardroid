@@ -1681,27 +1681,35 @@
    "image_credit": "Rendering by Shujianyang/CC BY-SA 4.0"
   },
   "shower/aquariids": {
-   "description": "Eta Aquariidy to jeden z dwóch corocznych rojem meteorów powstałych z pozostałości komety Halleya. Osiągając szczyt do 70 meteorów na godzinę, rój silnie faworyzuje półkulę południową, gdzie radiant wznosi się wysoko przed świtem. Obserwatorzy z północy nadal cieszą się szacunkową szybkością 30 lub więcej na godzinę.",
+   "description": "Eta Akwarydy to jeden z dwóch corocznych rojów meteorów powstałych z pozostałości komety Halleya. Osiągając w maksimum do 50 meteorów na godzinę, rój ten wyraźnie sprzyja półkuli południowej, gdzie radiant wznosi się wysoko przed świtem. Obserwatorzy na półkuli północnej wciąż mogą jednak liczyć na przyzwoitą liczbę 30 lub więcej meteorów na godzinę.",
    "fun_fact": "Meteory Eta Aquariidy poruszają się z prędkością 66 km/s — wystarczająco szybko, aby jonizowane powietrze, które tworzą, mogło świecić się przez kilka sekund po zniknięciu meteoru. Możesz obserwować starożysty pył Halleya spalający się na Twoich oczach, wyrzucony podczas jednej z wielu wizyt komety sprzed tysięcy lat temu."
   },
   "shower/deltaaquariids": {
-   "description": "Południowe Delta Aquariidy osiągają maksimum w końcu lipca i są najlepiej widoczne z szerokości geograficznych tropikalnych i południowych, gdzie radiant w Wodnika wspina się wysoko przed świtem. Produkują stały strumień meteorów o średniej prędkości do 16 na godzinę, z kilkoma jasnymi kulami ognistymi.",
+   "description": "Południowe delta Akwarydy osiągają maksimum pod koniec lipca i są najlepiej widoczne z tropikalnych oraz południowych szerokości geograficznych, gdzie radiant w Wodniku wznosi się wysoko przed świtem. Dają równomierny strumień meteorów o średniej prędkości, do 25 na godzinę, z niewielką liczbą jasnych bolidów.",
    "fun_fact": "Dokładne ciało macierzyste Delta Aquariidów pozostaje niepewne. Głównym kandydatem jest Kometa 96P/Machholz, niezwykła kometa o krótkim okresie orbitalnym z wysoce nachyloną orbitą, która zbliża się niezwykle blisko do Słońca — bliżej niż planeta Merkury."
   },
+  "shower/draconids": {
+   "description": "Drakonidy to krótkotrwały październikowy rój meteorów promieniujący z głowy Smoka, która dla obserwatorów na półkuli północnej znajduje się wysoko na wieczornym niebie. W większości lat są słabe i dają zaledwie kilka meteorów na godzinę, ale słyną z nagłych wybuchów aktywności, sięgających setek, a nawet tysięcy meteorów na godzinę. Ich ciałem macierzystym jest kometa 21P/Giacobini-Zinner.",
+   "fun_fact": "W przeciwieństwie do większości rojów Drakonidy najlepiej widać wczesnym wieczorem, a nie przed świtem, ponieważ ich radiant znajduje się najwyżej, gdy zapada noc. Te wolne meteory, poruszające się z prędkością około 20 km/s, wywołały spektakularne deszcze meteorów w 1933 i 1946 roku."
+  },
   "shower/geminids": {
-   "description": "Geminidy są powszechnie uważane za najlepszy deszcz meteorów w roku — obfity (do 120 na godzinę), niezawodny i aktywny od wczesnego wieczoru, a nie tylko po północy. Promieniują z konstelacji Bliźniąt i wytwarzają szeroki zakres jasności meteorów, w tym żywe kule ognia.",
+   "description": "Geminidy są powszechnie uważane za najwspanialszy rój meteorów w roku — obfity (do 150 na godzinę), niezawodny i aktywny już od wczesnego wieczora, a nie dopiero po północy. Mają radiant w gwiazdozbiorze Bliźniąt i dają meteory o bardzo zróżnicowanej jasności, w tym efektowne bolidy.",
    "fun_fact": "W odróżnieniu od innych głównych rojów meteorów, Geminidy pochodzą z asteroidy, a nie z komety: 3200 Faeton, \"komety skalnej\", której orbita zbliża ją do Słońca bardziej niż jakakolwiek inna nazwana asteroida. Ekstremalne ciepło może pękać jej skalną powierzchnię i uwalniać pył, który tworzy rój."
   },
   "shower/leonids": {
-   "description": "Leonidy pochodzą z serca Lwa i zwykle produkują około 20 meteorów na godzinę. Są słynne ze spektakularnych burz, które wybuchają mniej więcej co 33 lata, gdy Ziemia przechodzi przez gęsty filament pyłu wyrzucanego przez kometę 55P/Tempel-Tuttle. Te burze mogą produkować tysiące meteorów na godzinę.",
+   "description": "Leonidy promieniują z sierpa Lwa i zazwyczaj dają około 15 meteorów na godzinę. Słyną ze spektakularnych burz, które wybuchają mniej więcej co 33 lata, gdy Ziemia przechodzi przez gęstą smugę pyłu pozostawioną przez kometę 55P/Tempel-Tuttle. Burze te mogą przynosić tysiące meteorów na godzinę.",
    "fun_fact": "Burza Leonidów w 1833 roku wyprodukowała szacunkowo 100 000 meteorów na godzinę, terryfikując obserwatorów w całej Ameryce Północnej, którzy obawiali się, że niebo płonie. To zdarzenie zapoczątkowało naukowe badania meteorów. Porównywalne burze miały miejsce w 1966 i 1999 roku."
   },
   "shower/lyrids": {
    "description": "Liridy to niezawodny wiosenny rój meteorów promieniujący spod jasnej gwiazdy Vega w konstelacji Liry. Produkują szybkie, umiarkowanie jasne meteory, osiągające szczyt około 18 na godzinę, i okazjonalnie generują kule ognia, które pozostawiają świecące ślady dymu.",
    "fun_fact": "Lyridy to najstarsza niezawodnie udokumentowana rój meteorów w historii. Chińscy astronomowie zanotowali burzę meteorów \"padających jak deszcz\" w 687 roku p.n.e. Pozostałości pochodzą z komety Thatchera, która potrzebuje 415 lat na orbitę wokół Słońca i ostatnio odwiedziła wewnętrzny układ słoneczny w 1861 roku."
   },
+  "shower/northerntaurids": {
+   "description": "Północne Taurydy to długotrwały, słaby rój meteorów o radiancie w gwiazdozbiorze Byka, dający zaledwie około 5 meteorów na godzinę, ale rozciągający się na wiele tygodni jesienią. Stanowią północną gałąź kompleksu Taurydów, do którego należą również Południowe Taurydy, i pochodzą od komety 2P/Encke.",
+   "fun_fact": "Taurydy to największy strumień meteoroidów w wewnętrznym Układzie Słonecznym, uważany za pozostałość komety o średnicy około 40 km, która rozpadła się mniej więcej 10 000 lat temu. Gałąź północna jest powiązana z planetoidą 2004 TG10, prawdopodobnie dużym fragmentem komety Enckego. Gdy gałęzie północna i południowa nakładają się na siebie pod koniec października i na początku listopada, aktywność bolidów może wyraźnie wzrosnąć."
+  },
   "shower/orionids": {
-   "description": "Orionidy to druga roczna burza meteorów wytwarzana przez Kometę Halleya, promieniująca spod podniesionej maczugi Oriona. Osiągając szczyt około 25 meteorów na godzinę, są znane z szybkich, często jasnych meteorów, które często pozostawiają świecące ślady jonizacji trwające kilka sekund.",
+   "description": "Orionidy to drugi rój meteorów wytwarzany co roku przez kometę Halleya, którego radiant znajduje się w pobliżu uniesionej maczugi Oriona. Osiągając maksimum około 20 zjawisk na godzinę, słyną z szybkich, często jasnych meteorów, które nierzadko pozostawiają świecące ślady jonizacyjne utrzymujące się przez kilka sekund.",
    "fun_fact": "Kometa Halleya jest odpowiedzialna za dwie coroczne roje meteorów: Eta Akwarydów w maju, kiedy Ziemia przecina zewnętrzny szlak gruzu komety, oraz Orionidy w październiku, kiedy Ziemia przecina szlak wewnętrzny. Razem pozwalają nam próbować starożytnego pyłu Halleya dwa razy w roku."
   },
   "shower/perseids": {
@@ -1715,6 +1723,10 @@
   "shower/quadrantids": {
    "description": "Kwadrantydy to obfita styczniowa rój meteorów o bardzo ostrym, krótkim maksimum trwającym zaledwie kilka godzin. Radiant znajduje się w gwiazdozbiorze Boötes, w pobliżu pozycji nieistniejącego gwiazdozbioru Quadrans Muralis, od którego pochodzi nazwa roju. W idealnych warunkach widoczne są do 120 meteorów na godzinę.",
    "fun_fact": "W przeciwieństwie do większości głównych rojów pochodzących z komet, ciałem macierzystym Quadrantydów jest asteroida 2003 EH1 — uważana za uśpiony rdzeń komety, która wypalała się wiele wieków temu. Jej istnienie potwierdzono dopiero w 2003 roku."
+  },
+  "shower/southerntaurids": {
+   "description": "Południowe Taurydy to długotrwały, słaby rój o radiancie w gwiazdozbiorze Byka, dający zaledwie około 5 meteorów na godzinę, ale aktywny przez wiele tygodni jesienią. Stanowią południową gałąź kompleksu Taurydów, który obejmuje również Północne Taurydy, i pochodzą z komety 2P/Encke.",
+   "fun_fact": "Południowe Taurydy to tak naprawdę dwa roje w jednym: coroczna składowa osiągająca maksimum około 14 października oraz składowa roju bolidów z maksimum około 5 listopada. Rój ten obfituje w bolidy i często odpowiada za wzrost liczby zgłoszeń bolidów od września do listopada. W okolicach Halloween w 2005 roku pojawiło się tak wiele jasnych meteorów, że zaczęto je nazywać „halloweenowymi bolidami”, a w 2015 roku europejscy obserwatorzy odnotowali ich ponad 100."
   },
   "shower/ursids": {
    "description": "Urydy to mały rój meteorów promieniujący z Małej Niedźwiedzicy, blisko Gwiazdy Polarnej, co czyni je zirkumpolarnymi dla obserwatorów półkuli północnej — widoczne przez całą noc bez zachodzenia. Osiągają maksimum około przesilenia zimowego z prędkością około 10 meteorów na godzinę, a kometą macierzystą jest 8P/Tuttle.",

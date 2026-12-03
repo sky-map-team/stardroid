@@ -53,7 +53,7 @@ class CatalogLayersTest {
                 magnitude = -1.46,
                 colorIndex = 0.0,
             )
-        val scene = CatalogLayers.StarsMapping.toScene(30, listOf(sirius), emptyList())
+        val scene = CatalogLayers.StarsMapping().toScene(30, listOf(sirius), emptyList())
 
         assertThat(scene.depth).isEqualTo(30)
         assertThat(scene.points).hasSize(1)
@@ -66,7 +66,7 @@ class CatalogLayersTest {
     @Test
     fun `unnamed stars render as points but get no label`() {
         val unnamed = obj("star/j0000", LayerKind.STARS, "star", name = "", magnitude = 5.5)
-        val scene = CatalogLayers.StarsMapping.toScene(30, listOf(unnamed), emptyList())
+        val scene = CatalogLayers.StarsMapping().toScene(30, listOf(unnamed), emptyList())
 
         assertThat(scene.points).hasSize(1)
         assertThat(scene.labels).isEmpty()
@@ -75,7 +75,7 @@ class CatalogLayersTest {
     @Test
     fun `named stars get a label carrying text and magnitude`() {
         val sirius = obj("star/sirius", LayerKind.STARS, "star", "Sirius", magnitude = -1.46)
-        val scene = CatalogLayers.StarsMapping.toScene(30, listOf(sirius), emptyList())
+        val scene = CatalogLayers.StarsMapping().toScene(30, listOf(sirius), emptyList())
 
         val label = scene.labels.single()
         assertThat(label.text).isEqualTo("Sirius")
@@ -93,7 +93,7 @@ class CatalogLayersTest {
                 magnitude = 2.47,
                 nameIsPrimary = false,
             )
-        val scene = CatalogLayers.StarsMapping.toScene(30, listOf(gammaCas), emptyList())
+        val scene = CatalogLayers.StarsMapping().toScene(30, listOf(gammaCas), emptyList())
 
         assertThat(scene.points).hasSize(1)
         assertThat(scene.labels).isEmpty()
@@ -112,6 +112,19 @@ class CatalogLayersTest {
     }
 
     @Test
+    fun `only star labels obey the sky magnitude limit`() {
+        val star = obj("star/sirius", LayerKind.STARS, "star", "Sirius", magnitude = -1.46)
+        val dso = obj("dso/m31", LayerKind.DEEP_SKY, "galaxy.spiral", "M31", magnitude = 3.4)
+        val starLabel =
+            CatalogLayers.StarsMapping().toScene(30, listOf(star), emptyList()).labels.single()
+        val dsoLabel =
+            CatalogLayers.DeepSkyMapping.toScene(20, listOf(dso), emptyList()).labels.single()
+
+        assertThat(starLabel.obeysMagnitudeLimit).isTrue()
+        assertThat(dsoLabel.obeysMagnitudeLimit).isFalse()
+    }
+
+    @Test
     fun `deep-sky labels get a magnitude bonus so faint DSOs still label when zoomed in`() {
         // The Ring Nebula: mag 9.0, fainter than the ~8.4 threshold reachable at maximum zoom.
         val ringNebula =
@@ -122,7 +135,7 @@ class CatalogLayersTest {
         // A star of the same real magnitude keeps its true (un-bonused) filter magnitude.
         val star = obj("star/faint", LayerKind.STARS, "star", "Faint", magnitude = 9.0)
         val starLabel =
-            CatalogLayers.StarsMapping.toScene(30, listOf(star), emptyList()).labels.single()
+            CatalogLayers.StarsMapping().toScene(30, listOf(star), emptyList()).labels.single()
 
         assertThat(starLabel.magnitudeForThresholding).isEqualTo(9.0)
         // 9.0 brightened by the 2.0 DSO bonus clears the ~8.4 max-zoom threshold.
@@ -178,7 +191,7 @@ class CatalogLayersTest {
     @Test
     fun `constellations request figures - star and deep-sky layers do not`() {
         assertThat(CatalogLayers.ConstellationsMapping.usesFigures).isTrue()
-        assertThat(CatalogLayers.StarsMapping.usesFigures).isFalse()
+        assertThat(CatalogLayers.StarsMapping().usesFigures).isFalse()
         assertThat(CatalogLayers.DeepSkyMapping.usesFigures).isFalse()
     }
 
@@ -204,6 +217,7 @@ class CatalogLayersTest {
             CatalogLayers.create(
                 catalog = FakeCatalogRepository(),
                 locale = kotlinx.coroutines.flow.emptyFlow(),
+                starColors = kotlinx.coroutines.flow.emptyFlow(),
             ).associateBy { it.id }
 
         assertThat(layers[CatalogLayers.CONSTELLATIONS_LAYER_ID]!!.depth).isEqualTo(10)

@@ -82,7 +82,7 @@ struct MoonWidgetView: View {
             Text(verbatim: "\(phase) \(percentShort)").widgetSurface(.clear)
         case .accessoryCircular:
             circular.widgetSurface(.clear)
-        case .systemMedium where snapshot.hasSun:
+        case .systemMedium:
             medium(phase: phase).widgetSurface(WidgetInk.surface)
         default:
             full(phase: phase).widgetSurface(WidgetInk.surface)
@@ -199,6 +199,8 @@ struct MoonWidgetView: View {
 
     private var dayLengthLine: String {
         let snapshot = entry.snapshot
+        // Without a location every sun field is empty, which must not read as polar night.
+        guard snapshot.hasSun else { return widgetText("sun_widget_no_location") }
         guard snapshot.dayLengthMinutes >= 0 else {
             // Only no crossing at all means polar day or night; otherwise the span wasn't found.
             guard snapshot.sunCrossings.isEmpty else { return " " }

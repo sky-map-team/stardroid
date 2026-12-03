@@ -229,6 +229,7 @@ import com.google.android.stardroid.ui.resources.layer_stars
 import com.google.android.stardroid.ui.resources.layers_group_display
 import com.google.android.stardroid.ui.resources.layers_group_objects
 import com.google.android.stardroid.ui.resources.layers_group_reference
+import com.google.android.stardroid.ui.resources.layers_group_sky
 import com.google.android.stardroid.ui.resources.layers_sheet_title
 import com.google.android.stardroid.ui.resources.location_button
 import com.google.android.stardroid.ui.resources.more_button
@@ -1188,6 +1189,8 @@ fun LayersSheet(
     val parameters by layersViewModel.parameters.collectAsStateWithLifecycle()
     val skyGradientEnabled by layersViewModel.skyGradientEnabled.collectAsStateWithLifecycle()
     val hudEnabled by layersViewModel.hudEnabled.collectAsStateWithLifecycle()
+    val faintestStar by layersViewModel.faintestStar.collectAsStateWithLifecycle()
+    val starColors by layersViewModel.starColors.collectAsStateWithLifecycle()
     val satelliteDataMissing by
         layersViewModel.satelliteDataMissing.collectAsStateWithLifecycle()
     // Reference elements are a fixed set; anything else (all object layers, and whatever
@@ -1228,6 +1231,16 @@ fun LayersSheet(
                 stringResource(Res.string.layers_sheet_title),
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(bottom = 4.dp),
+            )
+            // First, because it decides which stars every layer below shows; presets will join
+            // it here (sky-legibility.md §1.7).
+            LayerGroupHeader(Res.string.layers_group_sky)
+            SkySection(
+                faintestStar = faintestStar,
+                onPreview = layersViewModel::previewFaintestStar,
+                onCommit = layersViewModel::setFaintestStar,
+                starColors = starColors,
+                onStarColorsChange = layersViewModel::setStarColors,
             )
             LayerGroupHeader(Res.string.layers_group_objects)
             for (toggle in objects) {
