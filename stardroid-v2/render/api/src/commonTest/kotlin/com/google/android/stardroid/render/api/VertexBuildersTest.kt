@@ -21,7 +21,7 @@ class VertexBuildersTest {
     fun points_bakeStellarStyleAndSkipIcons() {
         val points =
             listOf(
-                PointPrimitive(Vector3.UNIT_X, PointAppearance.Stellar(magnitude = 2.0)),
+                PointPrimitive(Vector3.UNIT_X, PointAppearance.Stellar(2.0, colorIndex = 1.5)),
                 PointPrimitive(Vector3.UNIT_Y, PointAppearance.Icon(ImageRef("icon"), 12.0)),
                 PointPrimitive(Vector3.UNIT_Z, PointAppearance.Fixed(red, sizeDp = 4.0)),
             )
@@ -31,7 +31,7 @@ class VertexBuildersTest {
 
         val star = built.data.copyOfRange(0, PointVertices.FLOATS_PER_VERTEX).toList()
         val shade = StellarRamps.starBrightness(2.0)
-        val tint = StellarRamps.colorForIndex(null)
+        val tint = StellarRamps.starTint(1.5, 2.0)
         assertThat(star)
             .containsExactly(
                 1f, 0f, 0f,

@@ -17,10 +17,13 @@ import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.render.api.LayerId
+import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -32,6 +35,8 @@ class CatalogLayerTest {
     private val catalog = FakeCatalogRepository()
     private val locale = MutableStateFlow(LocaleSpec("en"))
 
+    private val starColors = MutableStateFlow(true)
+
     private fun TestScope.starsLayer() =
         CatalogLayer(
             id = LayerId("catalog/stars"),
@@ -39,7 +44,7 @@ class CatalogLayerTest {
             kind = LayerKind.STARS,
             catalog = catalog,
             locale = locale,
-            mapping = CatalogLayers.StarsMapping,
+            mapping = starColors.map { CatalogLayers.StarsMapping(colors = it) },
             mapContext = UnconfinedTestDispatcher(testScheduler),
         )
 
@@ -77,6 +82,24 @@ class CatalogLayerTest {
         }
 
     @Test
+    fun `turning star colours off re-emits the stars untinted`() =
+        runTest {
+            catalog.objectsByKind.getValue(LayerKind.STARS).value =
+                listOf(star("star/betelgeuse", "Betelgeuse"))
+            val scenes = collectInBackground(starsLayer().scenes())
+
+            fun colorIndex() =
+                (scenes.last().points.single().appearance as PointAppearance.Stellar).colorIndex
+
+            assertThat(colorIndex()).isEqualTo(1.85)
+
+            starColors.value = false
+
+            assertThat(scenes).hasSize(2)
+            assertThat(colorIndex()).isNull()
+        }
+
+    @Test
     fun `locale change restarts the catalog query with the new locale`() =
         runTest {
             collectInBackground(starsLayer().scenes())
@@ -107,7 +130,7 @@ class CatalogLayerTest {
                     kind = LayerKind.CONSTELLATIONS,
                     catalog = catalog,
                     locale = locale,
-                    mapping = CatalogLayers.ConstellationsMapping,
+                    mapping = flowOf(CatalogLayers.ConstellationsMapping),
                     mapContext = UnconfinedTestDispatcher(testScheduler),
                 )
             catalog.objectsByKind.getValue(LayerKind.CONSTELLATIONS).value =

@@ -10,11 +10,17 @@
 package com.google.android.stardroid.layers
 
 import com.google.android.stardroid.astronomy.MeeusEphemeris
+import com.google.android.stardroid.catalog.CatalogObject
+import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
+import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.data.satellites.ElementFreshness
 import com.google.android.stardroid.data.satellites.SatelliteElements
 import com.google.android.stardroid.math.LatLong
+import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.render.api.ImageRef
+import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
@@ -44,22 +50,24 @@ class LayerParameterWiringTest {
     private val time = Instant.parse("2026-08-14T22:00:00Z")
     private val london = LatLong(51.5, -0.13)
 
-    private fun registryOver(settings: FakeSettings) =
-        LayerRegistry.create(
-            catalog = FakeCatalogRepository(),
-            locale = flowOf(LocaleSpec("en")),
-            strings = flowOf(FakeLayerStrings()),
-            clock = MutableStateFlow(time),
-            location = MutableStateFlow(london),
-            ephemeris = MeeusEphemeris,
-            settings = settings,
-            skySettings = SkySettings(settings),
-            satelliteElements =
-                flowOf(
-                    SatelliteElements(emptyList(), ElementFreshness.ABSENT, null, null),
-                ),
-            satellitesEnabled = false,
-        )
+    private fun registryOver(
+        settings: FakeSettings,
+        catalog: FakeCatalogRepository = FakeCatalogRepository(),
+    ) = LayerRegistry.create(
+        catalog = catalog,
+        locale = flowOf(LocaleSpec("en")),
+        strings = flowOf(FakeLayerStrings()),
+        clock = MutableStateFlow(time),
+        location = MutableStateFlow(london),
+        ephemeris = MeeusEphemeris,
+        settings = settings,
+        skySettings = SkySettings(settings),
+        satelliteElements =
+            flowOf(
+                SatelliteElements(emptyList(), ElementFreshness.ABSENT, null, null),
+            ),
+        satellitesEnabled = false,
+    )
 
     private suspend fun jupiterSizeFrom(settings: FakeSettings): Double {
         val layer =
@@ -92,6 +100,39 @@ class LayerParameterWiringTest {
             )
             // Glyphs: the compressed physical size, hundreds of times larger than the truth.
             assertThat(jupiterSizeFrom(settings)).isWithin(0.1).of(2.05)
+        }
+
+    @Test
+    fun `the star colours setting reaches the stars the layer submits`() =
+        runTest {
+            val settings = FakeSettings()
+            val catalog = FakeCatalogRepository()
+            catalog.objectsByKind.getValue(LayerKind.STARS).value =
+                listOf(
+                    CatalogObject(
+                        id = CelestialObjectId("star/betelgeuse"),
+                        layerKind = LayerKind.STARS,
+                        type = TypeCode("star"),
+                        position = RaDec(88.8, 7.4),
+                        magnitude = 0.45,
+                        colorIndex = 1.85,
+                        name = "Betelgeuse",
+                        nameIsPrimary = true,
+                        searchFovDeg = null,
+                    ),
+                )
+            val stars =
+                registryOver(settings, catalog).layers.single {
+                    it.id == CatalogLayers.STARS_LAYER_ID
+                }
+
+            suspend fun colorIndex() =
+                (stars.scenes().first().points.single().appearance as PointAppearance.Stellar)
+                    .colorIndex
+
+            assertThat(colorIndex()).isEqualTo(1.85)
+            settings.setStarColors(false)
+            assertThat(colorIndex()).isNull()
         }
 
     @Test
