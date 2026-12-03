@@ -657,7 +657,10 @@ computed from the previous visit could land after `MainActivity` schedules. The 
 every condition on each run and cancels its own schedule once they fail. An install whose user
 stops opening the app therefore makes no request after day 14 and wakes at most once more.
 Opening the app again reschedules, and the first fetch follows within the usual jitter, still
-subject to the 2-hour floor.
+subject to the 2-hour floor. The one exception is the user switching data consent or the layer on
+while the session is already being followed (`startsImmediately`): their tap scatters itself and
+they are waiting, so that fetch skips the jitter. App opens, Remote Config flips and widgets never
+do.
 
 **Order inside the worker.** On each run:
 
