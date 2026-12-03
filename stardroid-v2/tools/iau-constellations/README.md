@@ -26,6 +26,15 @@ The GIFs, boundary files, `abbreviations.csv`, the saved page and `manifest.json
 (A4 print versions of the same charts, 75 MB) are gitignored; `fetch.py` re-downloads them and the
 manifest records their hashes.
 
+## Full mirror backup
+
+The full mirror, including the PDFs, is kept as `iau-mirror.tar.gz` (78 MB) in a private Google
+Drive file, access restricted to the maintainer:
+<https://drive.google.com/file/d/1fCQH0miZrJWdjRgFjQHm_KjsJyfrBux2/view?usp=sharing>
+(SHA-256 `36bb361ba0540bc44610eae87bb249ef67c467faff75ceb5da7f10b502788c75`). Use it if the
+Wayback copy goes away. Extract it into `source-data/`. The PDFs stay gitignored and are not
+committed.
+
 ## Licence
 
 The IAU page states, under "Charts":

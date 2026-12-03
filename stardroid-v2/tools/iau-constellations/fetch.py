@@ -2,7 +2,8 @@
 """Mirror the IAU constellation charts and boundary files from a Wayback copy of the IAU page.
 
 Writes source-data/iau/<ABBR>/ (GIF, PDF, boundary TXT), abbreviations.csv, the saved page and
-manifest.json. Resumable: a file already on disk that passes its type check is kept. See README.md.
+manifest.json. If the Wayback copy goes away, the full mirror (with PDFs) is in a private Drive
+file named in README.md. Resumable: a file already on disk that passes its type check is kept.
 """
 import argparse
 import csv
