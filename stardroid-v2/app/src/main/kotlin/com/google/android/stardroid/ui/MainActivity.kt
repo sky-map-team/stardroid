@@ -108,6 +108,8 @@ import com.google.android.stardroid.ui.diagnostics.DiagnosticsViewModel
 import com.google.android.stardroid.ui.diagnostics.GpsStatus
 import com.google.android.stardroid.ui.diagnostics.NetworkStatus
 import com.google.android.stardroid.ui.gallery.GalleryViewModel
+import com.google.android.stardroid.ui.gallery.TIANGONG_ABBREVIATION
+import com.google.android.stardroid.ui.gallery.satelliteGalleryLabel
 import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.location.LocationViewModel
 import com.google.android.stardroid.ui.map.ChoreographerFrameTicker
@@ -295,7 +297,10 @@ class MainActivity : ComponentActivity() {
                             SatelliteLayer.ISS_NORAD_ID ->
                                 listOf(getString(Res.string.satellite_search_name_iss))
                             SatelliteLayer.TIANGONG_NORAD_ID ->
-                                listOf(getString(Res.string.satellite_search_name_tiangong), "CSS")
+                                listOf(
+                                    getString(Res.string.satellite_search_name_tiangong),
+                                    TIANGONG_ABBREVIATION,
+                                )
                             else -> emptyList()
                         }
                     },
@@ -408,7 +413,13 @@ class MainActivity : ComponentActivity() {
 
     private val galleryViewModel: GalleryViewModel by viewModels {
         viewModelFactory {
-            initializer { GalleryViewModel(catalogAccess::repository, localeSource.specs) }
+            initializer {
+                GalleryViewModel(
+                    catalogAccess::repository,
+                    localeSource.specs,
+                    ::satelliteGalleryLabel,
+                )
+            }
         }
     }
 
