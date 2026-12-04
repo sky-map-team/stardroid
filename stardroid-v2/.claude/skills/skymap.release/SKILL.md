@@ -395,6 +395,28 @@ uploads. The build number is TestFlight's latest for that version plus 1 (a new 
   ```
   Do not run it while a TestFlight archive is running in the same worktree (both drive Gradle).
 
+**5c. Manual testing checklist (after each internal/TestFlight upload).** Once a platform's build
+is up, stop and hand the user a checklist to test it by hand. Build it from what actually changed,
+not a generic smoke test:
+
+1. Find the previous release for that platform: the latest `v<version>` tag (Android) or
+   `ios-v<version>-bN` tag (iOS), ignoring the one just made. Use the previous *stable* release
+   unless the user says betas count, and say which tag you used.
+2. Read what changed since then: `git log <prev-tag>..HEAD --oneline` (skip merge noise), the
+   entries in `../CHANGELOG.md` between the tags, and this release's `whatsnew.xml` text. Open
+   the diff or PR for anything vague or risky (sensors, rendering, permissions, widgets,
+   notifications, data/catalog, billing).
+3. Write a concise checklist, grouped by feature, one line per check: what to do and what
+   "good" looks like. Cover each user-visible change and fix (confirm the fix, not just that
+   the screen opens), plus anything adjacent that the change could have broken. Mark which
+   items need a real device, sensors or a dark sky, and which platform each applies to.
+4. Add a short fixed regression tail: launches cleanly, sky tracks the device, search works,
+   settings persist, upgrade-in-place from the previous release keeps preferences.
+5. Present the list in the terminal and **wait**. Do not go on to Step 6 or 7 until the user
+   reports results. Ask separately per platform if both are in scope. If they find a bug, fix
+   it on the release branch, rebuild (version bump, Step 4b merge, Step 5) and regenerate the
+   checklist for the new build.
+
 ### Step 6. Update GitHub with a new release
 
 After getting explicit confirmation from the user:
@@ -497,7 +519,7 @@ can diverge (a platform-only point release).
 ### Step 7. Progress each platform in scope beyond internal/TestFlight
 
 **Before progressing either platform, pause and explicitly ask the user to confirm that the
-internal/TestFlight build has been reviewed and tested.** Do not proceed until you receive
+internal/TestFlight build has been reviewed and tested** (the Step 5c checklist). Do not proceed until you receive
 explicit approval, and ask separately per platform if both are in scope — one may be ready before
 the other.
 
