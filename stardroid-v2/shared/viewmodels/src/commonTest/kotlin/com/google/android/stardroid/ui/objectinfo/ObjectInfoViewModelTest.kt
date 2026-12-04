@@ -517,7 +517,9 @@ class ObjectInfoViewModelTest {
             runCurrent()
 
             assertThat(vm.live.value?.now.orEmpty())
-                .contains(CardFact.Magnitude(KeplerianEphemeris.magnitude(SolarSystemBody.JUPITER, NOW)))
+                .contains(
+                    CardFact.Magnitude(KeplerianEphemeris.magnitude(SolarSystemBody.JUPITER, NOW)),
+                )
         }
 
     @Test
