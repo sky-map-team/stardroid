@@ -1271,6 +1271,7 @@ fun LayersSheet(
                                     firstMagnitudeGlow = firstMagnitudeGlow,
                                     onFirstMagnitudeGlowChange =
                                         layersViewModel::setFirstMagnitudeGlow,
+                                    enabled = toggle.enabled,
                                 )
                             }
                         } else {

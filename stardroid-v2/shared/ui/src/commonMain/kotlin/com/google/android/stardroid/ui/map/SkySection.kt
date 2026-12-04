@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
@@ -69,10 +70,7 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The Layers sheet's Sky section (sky-legibility.md §1.7): sky-wide controls behind one summary
- * row, collapsed by default so per-layer options stay above the fold. Expanded: the "Faintest
- * object" slider, the only place the magnitude number is shown, whose right end is "Everything",
- * no limit; a legend of what each magnitude looks like and the count of stars it leaves above the
- * horizon; then the "Dim toward the horizon" switch (§10.2, W7), disabled at "Everything".
+ * row, collapsed by default so per-layer options stay above the fold.
  */
 @Composable
 internal fun SkySection(
@@ -181,7 +179,7 @@ private fun SkySummaryRow(
             Modifier
                 .fillMaxWidth()
                 .clickable(onClickLabel = null, role = Role.Button, onClick = onToggle)
-                .semantics { stateDescription = summary }
+                .heightIn(min = 48.dp)
                 .padding(vertical = 8.dp),
     ) {
         Text(
@@ -202,30 +200,32 @@ private fun SkySummaryRow(
     }
 }
 
-/** Per-star appearance switches, shown under the Stars layer row when it is expanded. */
 @Composable
 internal fun StarsLayerOptions(
     starColors: Boolean,
     onStarColorsChange: (Boolean) -> Unit,
     firstMagnitudeGlow: Boolean,
     onFirstMagnitudeGlowChange: (Boolean) -> Unit,
+    enabled: Boolean,
 ) {
     SwitchRow(
         stringResource(Res.string.sky_star_colors),
         stringResource(Res.string.sky_star_colors_hint),
         starColors,
         onStarColorsChange,
+        enabled,
     )
     SwitchRow(
         stringResource(Res.string.sky_bright_star_glow),
         stringResource(Res.string.sky_bright_star_glow_hint),
         firstMagnitudeGlow,
         onFirstMagnitudeGlowChange,
+        enabled,
     )
 }
 
 @Composable
-internal fun SwitchRow(
+private fun SwitchRow(
     title: String,
     hint: String,
     checked: Boolean,
