@@ -10,6 +10,7 @@
 package com.google.android.stardroid.render.gles3
 
 import android.opengl.GLES30
+import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.StellarRamps
@@ -117,6 +118,7 @@ object PointDrawer {
         magnitudeLimit: Double?,
         nightMode: Boolean,
         haloStrength: Float,
+        horizonZenith: Vector3?,
     ) {
         if (mesh.count == 0) return
         gl.useProgram(program)
@@ -129,6 +131,15 @@ object PointDrawer {
         )
         GLES30.glUniform1i(program.uniform("uNightMode"), if (nightMode) 1 else 0)
         GLES30.glUniform1f(program.uniform("uHaloStrength"), haloStrength)
+        val zenith = horizonZenith ?: Vector3.ZERO
+        GLES30.glUniform3f(
+            program.uniform("uZenith"),
+            zenith.x.toFloat(),
+            zenith.y.toFloat(),
+            zenith.z.toFloat(),
+        )
+        val dimming = if (horizonZenith != null) 1f else 0f
+        GLES30.glUniform1f(program.uniform("uHorizonDimming"), dimming)
         gl.bindVertexArray(mesh.vao)
         GLES30.glDrawArrays(GLES30.GL_POINTS, 0, mesh.count)
     }

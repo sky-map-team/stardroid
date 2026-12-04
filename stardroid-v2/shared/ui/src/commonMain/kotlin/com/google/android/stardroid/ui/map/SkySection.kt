@@ -43,6 +43,8 @@ import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.sky_dim_horizon
+import com.google.android.stardroid.ui.resources.sky_dim_horizon_hint
 import com.google.android.stardroid.ui.resources.sky_faintest_star
 import com.google.android.stardroid.ui.resources.sky_faintest_star_all
 import com.google.android.stardroid.ui.resources.sky_faintest_star_hint
@@ -57,13 +59,16 @@ import org.jetbrains.compose.resources.stringResource
  * The Layers sheet's Sky section (sky-legibility.md §1.7): the "Faintest star" slider, the only
  * place the magnitude number is shown, whose right end is "All stars", no limit; a legend of
  * what each magnitude looks like and the count of stars it leaves above the horizon; then the
- * "Star colors" switch (§3).
+ * "Dim toward the horizon" switch (§10.2, W7), disabled at "All stars"; then the "Star colors"
+ * switch (§3).
  */
 @Composable
 internal fun SkySection(
     faintestStar: Double?,
     onPreview: (Double?) -> Unit,
     onCommit: (Double?) -> Unit,
+    dimTowardHorizon: Boolean,
+    onDimTowardHorizon: (Boolean) -> Unit,
     visibleStarCount: Int? = null,
     starColors: Boolean,
     onStarColorsChange: (Boolean) -> Unit,
@@ -133,30 +138,64 @@ internal fun SkySection(
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
-        Row(
+        // Disabled rather than hidden at "All stars": there is no limit to lower, but the
+        // choice is kept for when there is.
+        SwitchRow(
+            stringResource(Res.string.sky_dim_horizon),
+            stringResource(Res.string.sky_dim_horizon_hint),
+            dimTowardHorizon,
+            onDimTowardHorizon,
+            enabled = shown != null,
+        )
+        SwitchRow(
+            stringResource(Res.string.sky_star_colors),
+            stringResource(Res.string.sky_star_colors_hint),
+            starColors,
+            onStarColorsChange,
+        )
+    }
+}
+
+@Composable
+private fun SwitchRow(
+    title: String,
+    hint: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    enabled: Boolean = true,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        modifier =
             Modifier
                 .fillMaxWidth()
                 .toggleable(
-                    value = starColors,
+                    value = checked,
+                    enabled = enabled,
                     role = Role.Switch,
-                    onValueChange = onStarColorsChange,
+                    onValueChange = onCheckedChange,
                 ).padding(vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    stringResource(Res.string.sky_star_colors),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                Text(
-                    stringResource(Res.string.sky_star_colors_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            // The row is the toggle; a second clickable here would be a second focus stop.
-            Switch(checked = starColors, onCheckedChange = null)
+    ) {
+        Column(Modifier.weight(1f)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.bodyLarge,
+                color =
+                    if (enabled) {
+                        MaterialTheme.colorScheme.onSurface
+                    } else {
+                        MaterialTheme.colorScheme.outline
+                    },
+            )
+            Text(
+                hint,
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
+        // The row is the toggle; a second clickable here would be a second focus stop.
+        Switch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
 }
 

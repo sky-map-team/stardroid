@@ -29,7 +29,9 @@ vertex PointOut point_vertex(
     PointOut out;
     out.position = toMetalClip(u.viewProj * float4(float3(p.pos), 1.0));
     out.pointSize = max(p.sizeDp * u.viewport.z, MIN_POINT_SIZE_PX);
-    float alpha = color.a * magnitudeAlpha(p.magnitude, u.params.x);
+    float3 pos = float3(p.pos);
+    float limit = u.params.x - u.horizon.w * horizonPenalty(pos, u.horizon.xyz);
+    float alpha = color.a * magnitudeAlpha(p.magnitude, limit);
     out.color = applyNightMode(float4(color.rgb, alpha), u.viewport.w);
 
     // ChartHalo: grow the sprite so the fragment shader has room for the ring. params.y fades the

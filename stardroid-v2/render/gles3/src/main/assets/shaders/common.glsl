@@ -23,6 +23,18 @@ float magnitudeAlpha(float magnitude, float magnitudeLimit) {
     return faintAlphaFloor + (1.0 - faintAlphaFloor) * t;
 }
 
+// HorizonDimming.penalty, transcribed: magnitudes taken off the limit toward the horizon. `dir`
+// need not be unit length but is never zero (no point sits at the origin); `zenith` must be unit.
+const float HORIZON_DIMMING_MAX_PENALTY_MAGNITUDES = 1.5;
+const float HORIZON_DIMMING_ONSET_ALTITUDE_DEG = 15.0;
+
+float horizonPenalty(vec3 dir, vec3 zenith) {
+    float sinAltitude = clamp(dot(normalize(dir), zenith), -1.0, 1.0);
+    float altitudeDeg = degrees(asin(sinAltitude));
+    float t = clamp(1.0 - altitudeDeg / HORIZON_DIMMING_ONSET_ALTITUDE_DEG, 0.0, 1.0);
+    return HORIZON_DIMMING_MAX_PENALTY_MAGNITUDES * t * t;
+}
+
 // ChartHalo, transcribed.
 const float CHART_HALO_WIDTH_DP = 1.25;
 const float CHART_HALO_ALPHA = 0.7;

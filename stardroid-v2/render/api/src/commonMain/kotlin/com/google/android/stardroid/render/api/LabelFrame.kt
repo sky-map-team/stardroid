@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.render.api
 
+import com.google.android.stardroid.math.Vector3
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
@@ -40,6 +41,7 @@ class LabelFrame {
         viewport: Viewport,
         out: SpriteInstances,
         magnitudeLimit: Double? = null,
+        horizonZenith: Vector3? = null,
     ) {
         if (atlas.glyphs.isEmpty()) return
         val lookDir = camera.lineOfSight
@@ -86,7 +88,11 @@ class LabelFrame {
                         label.magnitudeForThresholding,
                         magLimit,
                         label.obeysMagnitudeLimit,
-                        magnitudeLimit,
+                        if (label.obeysMagnitudeLimit) {
+                            HorizonDimming.limit(magnitudeLimit, glyph.pos, horizonZenith)
+                        } else {
+                            null
+                        },
                     ),
             )
         }

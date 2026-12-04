@@ -91,6 +91,12 @@ class DataStoreSettings(
         }
     }
 
+    override val dimTowardHorizon: Flow<Boolean> = boolean(DIM_TOWARD_HORIZON, default = true)
+
+    override suspend fun setDimTowardHorizon(enabled: Boolean) {
+        dataStore.edit { it[DIM_TOWARD_HORIZON] = enabled }
+    }
+
     override val starColors: Flow<Boolean> = boolean(STAR_COLORS, default = true)
 
     override suspend fun setStarColors(enabled: Boolean) {
@@ -352,6 +358,8 @@ class DataStoreSettings(
         private val SHOW_SKY_GRADIENT = booleanPreferencesKey("show_sky_gradient")
 
         private val FAINTEST_STAR_MAGNITUDE = doublePreferencesKey("faintest_star_magnitude")
+
+        private val DIM_TOWARD_HORIZON = booleanPreferencesKey("dim_toward_horizon")
 
         private val STAR_COLORS = booleanPreferencesKey("star_colors")
 

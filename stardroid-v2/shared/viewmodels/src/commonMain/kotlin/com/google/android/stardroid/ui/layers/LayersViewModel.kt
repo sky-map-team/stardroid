@@ -178,6 +178,15 @@ class LayersViewModel(
         viewModelScope.launch { skySettings.commit(magnitude) }
     }
 
+    /** The Sky section's "Dim toward the horizon" switch. */
+    val dimTowardHorizon: StateFlow<Boolean> =
+        skySettings.dimTowardHorizon.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    fun setDimTowardHorizon(enabled: Boolean) {
+        trackToggle("dim_toward_horizon", enabled)
+        viewModelScope.launch { skySettings.setDimTowardHorizon(enabled) }
+    }
+
     /** The Sky section's "Star colors" switch (sky-legibility.md §3). */
     val starColors: StateFlow<Boolean> =
         settings.starColors.stateIn(viewModelScope, SharingStarted.Eagerly, true)

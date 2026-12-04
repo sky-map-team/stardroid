@@ -16,6 +16,7 @@ import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.EclipseGeometry
 import com.google.android.stardroid.render.api.EclipseShadow
 import com.google.android.stardroid.render.api.GroundRamp
+import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.PhaseGeometry
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.StellarRamps
@@ -161,6 +162,24 @@ class ShaderConformanceTest {
         for (i in 0 until SAMPLES) {
             val expected = StellarRamps.magnitudeAlpha(inputAt(i, min, max), limit)
             assertThat(actual[i][0]).isWithin(TOLERANCE).of(expected)
+        }
+    }
+
+    @Test
+    fun horizonPenaltyMatchesHorizonDimming() {
+        // From below the horizon to well past the onset. The direction is deliberately not unit
+        // length, since the vertex shader feeds it raw positions. Scaled into [0, 1] for readback.
+        val min = -10.0
+        val max = 30.0
+        val scale = HorizonDimming.MAX_PENALTY_MAGNITUDES
+        val actual =
+            evaluate(
+                "vec3(horizonPenalty(2.0 * vec3(cos(radians(mix($min, $max, t))), 0.0, " +
+                    "sin(radians(mix($min, $max, t)))), vec3(0.0, 0.0, 1.0)) / $scale)",
+            )
+        for (i in 0 until SAMPLES) {
+            val expected = HorizonDimming.penalty(inputAt(i, min, max)) / scale
+            assertThat(actual[i][0]).isWithin(TOLERANCE).of(expected.toFloat())
         }
     }
 

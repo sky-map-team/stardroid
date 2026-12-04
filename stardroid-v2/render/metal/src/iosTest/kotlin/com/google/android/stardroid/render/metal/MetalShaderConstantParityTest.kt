@@ -11,6 +11,7 @@ package com.google.android.stardroid.render.metal
 
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.GroundRamp
+import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.MoonShading
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.StellarRamps
@@ -103,6 +104,25 @@ class MetalShaderConstantParityTest {
         val haloAlpha =
             "out.haloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha * u.params.$component :"
         assertThat(MetalShaderSource.SOURCE).contains(haloAlpha)
+    }
+
+    @Test
+    fun theHorizonDimmingConstantsMatchTheirKotlinOriginals() {
+        assertThat(metalConstant("HORIZON_DIMMING_MAX_PENALTY_MAGNITUDES"))
+            .isWithin(1e-12)
+            .of(HorizonDimming.MAX_PENALTY_MAGNITUDES)
+        assertThat(metalConstant("HORIZON_DIMMING_ONSET_ALTITUDE_DEG"))
+            .isWithin(1e-12)
+            .of(HorizonDimming.ONSET_ALTITUDE_DEG)
+    }
+
+    @Test
+    fun theStarFadeReadsTheHorizonFromTheSlotTheRendererWritesItTo() {
+        // FrameUniforms is a float4x4, the viewport float4, params, then horizon.
+        assertThat(HORIZON_SLOT).isEqualTo(16 + 4 + 4)
+        assertThat(MetalShaderSource.SOURCE)
+            .contains("limit = u.params.x - u.horizon.w * horizonPenalty(pos, u.horizon.xyz);")
+        assertThat(MetalShaderSource.SOURCE).contains("magnitudeAlpha(p.magnitude, limit)")
     }
 
     @Test

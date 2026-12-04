@@ -11,6 +11,7 @@ package com.google.android.stardroid.render.gles3
 
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.GroundRamp
+import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.MoonShading
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.StellarRamps
@@ -125,6 +126,26 @@ class ShaderConstantParityTest {
         assertThat(vert).containsMatch("(?m)^uniform float uHaloStrength;")
         assertThat(vert)
             .contains("vHaloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha * uHaloStrength :")
+    }
+
+    @Test
+    fun `the horizon dimming constants match their Kotlin originals`() {
+        assertThat(glslConstant("HORIZON_DIMMING_MAX_PENALTY_MAGNITUDES"))
+            .isWithin(1e-12)
+            .of(HorizonDimming.MAX_PENALTY_MAGNITUDES)
+        assertThat(glslConstant("HORIZON_DIMMING_ONSET_ALTITUDE_DEG"))
+            .isWithin(1e-12)
+            .of(HorizonDimming.ONSET_ALTITUDE_DEG)
+    }
+
+    @Test
+    fun `the star fade uses the limit lowered by the horizon uniforms PointDrawer sets`() {
+        val vert = source("point.vert")
+        assertThat(vert).containsMatch("(?m)^uniform vec3 uZenith;")
+        assertThat(vert).containsMatch("(?m)^uniform float uHorizonDimming;")
+        assertThat(vert)
+            .contains("limit = uMagnitudeLimit - uHorizonDimming * horizonPenalty(aPos, uZenith);")
+        assertThat(vert).contains("magnitudeAlpha(aMagnitude, limit)")
     }
 
     @Test

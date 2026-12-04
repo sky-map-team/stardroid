@@ -80,7 +80,14 @@ class ShaderCompilationTest {
         for (attrib in listOf("aPos", "aColor", "aSizeDp", "aMagnitude")) {
             assertThat(program.attrib(attrib)).isAtLeast(0)
         }
-        for (uniform in listOf("uViewProj", "uDensity", "uMagnitudeLimit", "uHaloStrength")) {
+        for (uniform in listOf(
+            "uViewProj",
+            "uDensity",
+            "uMagnitudeLimit",
+            "uHaloStrength",
+            "uZenith",
+            "uHorizonDimming",
+        )) {
             assertThat(program.uniform(uniform)).isAtLeast(0)
         }
         program.release()

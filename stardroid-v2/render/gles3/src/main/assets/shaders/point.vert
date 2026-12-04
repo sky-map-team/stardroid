@@ -16,6 +16,9 @@ uniform float uMagnitudeLimit;
 uniform bool uNightMode;
 // ChartHalo.strength: the ring fades out on a lit sky, the disc does not move.
 uniform float uHaloStrength;
+// HorizonDimming.activeZenith, and 1 while it is set (0 leaves the limit alone).
+uniform vec3 uZenith;
+uniform float uHorizonDimming;
 
 // StellarRamps.MIN_POINT_SIZE_PX: the faintest stars stay one pixel rather than vanishing.
 const float MIN_POINT_SIZE_PX = 1.0;
@@ -27,7 +30,8 @@ out float vDiscRadius;
 void main() {
     gl_Position = uViewProj * vec4(aPos, 1.0);
     gl_PointSize = max(aSizeDp * uDensity, MIN_POINT_SIZE_PX);
-    float alpha = aColor.a * magnitudeAlpha(aMagnitude, uMagnitudeLimit);
+    float limit = uMagnitudeLimit - uHorizonDimming * horizonPenalty(aPos, uZenith);
+    float alpha = aColor.a * magnitudeAlpha(aMagnitude, limit);
     vColor = applyNightMode(vec4(aColor.rgb, alpha), uNightMode);
 
     // ChartHalo: grow the sprite so the fragment shader has room for the ring.
