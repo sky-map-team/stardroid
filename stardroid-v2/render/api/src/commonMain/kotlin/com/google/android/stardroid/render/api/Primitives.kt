@@ -154,7 +154,7 @@ data class EclipseShadow(
  * while [priority] keeps the honest brightness order.
  *
  * [obeysMagnitudeLimit] marks a star's label: it is also dropped past `RenderState.magnitudeLimit`,
- * so the Faintest star slider removes the names of the stars it hides.
+ * so the Faintest object slider removes the names of the stars it hides.
  *
  * [skyLimitMagnitude], when set, drops the label once its object is faded out by
  * `RenderState.magnitudeLimit` ([ObjectFade]), and it skips the zoom-dependent threshold: planets
