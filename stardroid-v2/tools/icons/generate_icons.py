@@ -174,7 +174,7 @@ ICONS = {
         "size_dp": 20,
         "parts": [("line", [(12, 6.4), (17, 12), (12, 17.6), (7, 12)], True, 1.0)],
     },
-    "search_ring": {"size_dp": 40, "parts": [("ring", 12, 12, 9.0)]},
+    "search_ring": {"size_dp": 80, "parts": [("ring", 12, 12, 10.8)]},
     "meteor_radiant": {
         "size_dp": 32,
         "parts": _rays([

@@ -189,6 +189,12 @@ class SolarSystemLayer(
                         LabelStyle(
                             LabelSize.STANDARD,
                             LABEL_COLOR,
+                            offsetDp =
+                                if (hiddenPin) {
+                                    SearchPinLayer.LABEL_OFFSET_DP
+                                } else {
+                                    LabelStyle.DEFAULT_OFFSET_DP
+                                },
                             clearanceDeg = clearanceDeg,
                             clearanceMinScreenFraction =
                                 minScreenFraction(body, time, discSize) * LABEL_CLEARANCE,

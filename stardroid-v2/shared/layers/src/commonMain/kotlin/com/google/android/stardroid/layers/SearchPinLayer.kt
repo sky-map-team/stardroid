@@ -84,10 +84,14 @@ class SearchPinLayer(
                                 LabelStyle(
                                     LabelSize.MINOR,
                                     SkyColors.DEEP_SKY_LABEL,
-                                    offsetDp = CatalogLayers.DSO_ICON_SIZE_DP / 2 + 2.0,
+                                    offsetDp = LABEL_OFFSET_DP,
                                 )
                             } else {
-                                LabelStyle(LabelSize.STANDARD, SkyColors.STAR_LABEL)
+                                LabelStyle(
+                                    LabelSize.STANDARD,
+                                    SkyColors.STAR_LABEL,
+                                    offsetDp = LABEL_OFFSET_DP,
+                                )
                             },
                         priority = PRIORITY,
                         // Exempt from the label gates: search wins.
@@ -98,9 +102,12 @@ class SearchPinLayer(
     }
 
     companion object {
-        /** The ring drawn round a pinned object the limit hides (search_ring.webp, 40 dp). */
+        /** The ring drawn round a pinned object the limit hides (search_ring.webp, 80 dp). */
         internal val RING_IMAGE = ImageRef("icon/search_ring")
-        internal const val RING_SIZE_DP = 40.0
+        internal const val RING_SIZE_DP = 80.0
+
+        /** Ring diameter is 0.9 of the icon (72 dp): clears the reticle and a planet disc. Label sits below it. */
+        internal const val LABEL_OFFSET_DP = RING_SIZE_DP * 0.45 + 4.0
 
         internal fun ringAt(direction: Vector3) =
             PointPrimitive(
