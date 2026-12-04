@@ -207,15 +207,16 @@ below 30°.
   that people look for them.
 - **Outlines (W9, optional, default off).** A star past the disc's fade gets a faint hollow ring
   (30% alpha) while "Show hidden objects as faint outlines" is on and a limit is set. They are
-  decoration only: no label, no tap (tap-to-identify still ignores hidden stars), and no chart
-  halo, so a constellation line may pass through one. *Bounded:* only stars up to 1.5 mag past the
+  decoration only: no label and no chart halo, so a constellation line may pass through one.
+  Star rings are not tappable (tap-to-identify still ignores hidden stars); Uranus and Neptune
+  stay tappable, since a tap picks by sky position, not by label. *Bounded:* only stars up to 1.5 mag past the
   disc's fade get a ring (fading out over 0.5 mag at the far edge), so a limit of 3 outlines the
   3.5–5.0 stars, not the catalogue; the GPU clips the rest to the view. *Search pin:* the searched
   star is still drawn as a solid disc with its label by `SearchPinLayer`; if it also falls in the
   ring band, the Stars layer's ring surrounds the pin, which reads as a highlight. Rings use the
   limit after horizon dimming, so they appear toward the horizon along with the stars that
   dimming hides. Uranus and Neptune become a 10 dp ring with no label when fainter than the
-  limit (no horizon term); GLES1 draws none of this, so with the setting on it shows no Uranus or
+  limit (no horizon term, no label); GLES1 draws none of this, so with the setting on it shows no Uranus or
   Neptune below the limit.
 - **DSOs use surface brightness, not total magnitude.** Effective magnitude = `mag +
   2.5·log10(area)`-style penalty from `size_arcmin`, capped. In a city, M31's total magnitude of
