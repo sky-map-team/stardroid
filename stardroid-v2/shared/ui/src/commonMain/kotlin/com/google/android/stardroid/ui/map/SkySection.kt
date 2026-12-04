@@ -178,7 +178,7 @@ private fun SkySummaryRow(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .clickable(onClickLabel = null, role = Role.Button, onClick = onToggle)
+                .clickable(role = Role.Button, onClick = onToggle)
                 .heightIn(min = 48.dp)
                 .padding(vertical = 8.dp),
     ) {
