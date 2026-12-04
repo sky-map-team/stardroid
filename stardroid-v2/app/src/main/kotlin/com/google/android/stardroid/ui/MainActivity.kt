@@ -253,6 +253,9 @@ class MainActivity : ComponentActivity() {
                             },
                             locations = locationController.locations,
                             times = timeController.times,
+                            logError = { message, cause ->
+                                Log.e("VisibleStarCounter", message, cause)
+                            },
                         ),
                 )
             }

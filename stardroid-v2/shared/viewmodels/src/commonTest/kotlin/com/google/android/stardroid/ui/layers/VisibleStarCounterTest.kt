@@ -17,20 +17,25 @@ import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.testing.assertThat
-import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.Instant
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.hours
-import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.milliseconds
 
 class VisibleStarCounterTest {
     // On a bucket boundary, so the count is taken at exactly this instant.
-    private val time = Instant.fromEpochMilliseconds(1_800_000_000_000L / 300_000 * 300_000)
+    private val time =
+        Instant.fromEpochMilliseconds(
+            1_800_000_000_000L / VisibleStarCounter.BUCKET_MS * VisibleStarCounter.BUCKET_MS,
+        )
     private val northern = LatLong(45.0, 0.0)
     private val southern = LatLong(-45.0, 0.0)
     private val lst = meanSiderealTimeDeg(time, 0.0)
@@ -64,16 +69,39 @@ class VisibleStarCounterTest {
             star(null, lst, 0.0),
         )
 
-    private fun counter(
-        place: LatLong = northern,
-        at: Instant = time,
-    ) = VisibleStarCounter({ stars }, flowOf(place), flowOf(at))
+    /** What a counter has emitted so far; the horizon pass runs on the test scheduler. */
+    private class Run(
+        val counter: VisibleStarCounter,
+        val counts: MutableList<Int>,
+    )
 
-    private suspend fun count(
+    private fun TestScope.start(
+        catalogue: suspend () -> List<CatalogObject> = { stars },
+        place: Flow<LatLong> = flowOf(northern),
+        at: Flow<Instant> = flowOf(time),
+        limit: Flow<Double?> = flowOf(null),
+        logError: (String, Throwable) -> Unit = { _, _ -> },
+    ): Run {
+        val counter =
+            VisibleStarCounter(
+                catalogue,
+                place,
+                at,
+                StandardTestDispatcher(testScheduler),
+                logError,
+            )
+        val counts = mutableListOf<Int>()
+        backgroundScope.launch { counter.counts(limit).collect { counts += it } }
+        runCurrent()
+        return Run(counter, counts)
+    }
+
+    private fun TestScope.count(
         limit: Double?,
         place: LatLong = northern,
         at: Instant = time,
-    ) = counter(place, at).counts(flowOf(limit)).first()
+        catalogue: List<CatalogObject> = stars,
+    ): Int? = start({ catalogue }, flowOf(place), flowOf(at), flowOf(limit)).counts.lastOrNull()
 
     @Test
     fun `no limit counts every star above the horizon`() =
@@ -108,24 +136,39 @@ class VisibleStarCounterTest {
         }
 
     @Test
-    fun `minutes within a bucket do not recount`() =
+    fun `time inside a bucket does not recount and the next bucket does`() =
         runTest {
-            // Half a degree short of rising at `time`, so up four minutes later without bucketing.
-            val rising = star(2.5, lst + 90.5, 0.0)
-            val withRising = stars + rising
-            val atBucketStart =
-                VisibleStarCounter({ withRising }, flowOf(northern), flowOf(time))
-                    .counts(flowOf(null)).first()
-            val fourMinutesOn =
-                VisibleStarCounter({ withRising }, flowOf(northern), flowOf(time + 4.minutes))
-                    .counts(flowOf(null)).first()
-            assertThat(atBucketStart).isEqualTo(4)
-            assertThat(fourMinutesOn).isEqualTo(4)
-            // The next bucket does see it.
-            val nextBucket =
-                VisibleStarCounter({ withRising }, flowOf(northern), flowOf(time + 5.minutes))
-                    .counts(flowOf(null)).first()
-            assertThat(nextBucket).isEqualTo(5)
+            // Half a degree short of rising at the bucket start: up only in the next bucket.
+            val withRising = stars + star(2.5, lst + 90.5, 0.0)
+            val justInside = time + (VisibleStarCounter.BUCKET_MS - 1).milliseconds
+            val nextBucket = time + VisibleStarCounter.BUCKET_MS.milliseconds
+            assertThat(count(null, at = time, catalogue = withRising)).isEqualTo(4)
+            assertThat(count(null, at = justInside, catalogue = withRising)).isEqualTo(4)
+            assertThat(count(null, at = nextBucket, catalogue = withRising)).isEqualTo(5)
+        }
+
+    @Test
+    fun `a small move does not recount and half a degree does`() =
+        runTest {
+            val place = MutableStateFlow(northern)
+            val run = start(place = place)
+            assertThat(run.counter.tallyRuns).isEqualTo(1)
+            place.value = LatLong(45.2, 0.0)
+            runCurrent()
+            assertThat(run.counter.tallyRuns).isEqualTo(1)
+            place.value = LatLong(45.5, 0.0)
+            runCurrent()
+            assertThat(run.counter.tallyRuns).isEqualTo(2)
+        }
+
+    @Test
+    fun `the two sides of the date line are one place`() =
+        runTest {
+            val place = MutableStateFlow(LatLong(0.0, 179.9))
+            val run = start(place = place)
+            place.value = LatLong(0.0, -179.9)
+            runCurrent()
+            assertThat(run.counter.tallyRuns).isEqualTo(1)
         }
 
     @Test
@@ -133,21 +176,38 @@ class VisibleStarCounterTest {
         runTest {
             var loads = 0
             val limit = MutableStateFlow<Double?>(null)
-            val counter =
-                VisibleStarCounter(
-                    { loads++.let { stars } },
-                    flowOf(northern),
-                    flowOf(time),
+            val run =
+                start(
+                    catalogue = {
+                        loads++
+                        stars
+                    },
+                    limit = limit,
                 )
-            val results = Channel<Int>(Channel.UNLIMITED)
-            backgroundScope.launch { counter.counts(limit).collect { results.send(it) } }
-            assertThat(results.receive()).isEqualTo(4)
             limit.value = 2.0
-            assertThat(results.receive()).isEqualTo(2)
+            runCurrent()
             limit.value = 1.0
-            assertThat(results.receive()).isEqualTo(1)
-            assertThat(counter.tallyRuns).isEqualTo(1)
+            runCurrent()
+            assertThat(run.counts).containsExactly(4, 2, 1).inOrder()
+            assertThat(run.counter.tallyRuns).isEqualTo(1)
             assertThat(loads).isEqualTo(1)
+        }
+
+    @Test
+    fun `an empty catalogue counts zero`() =
+        runTest { assertThat(count(null, catalogue = emptyList())).isEqualTo(0) }
+
+    @Test
+    fun `a catalogue that fails to load emits nothing and is logged`() =
+        runTest {
+            val logged = mutableListOf<String?>()
+            val run =
+                start(
+                    catalogue = { error("no catalogue") },
+                    logError = { _, cause -> logged += cause.message },
+                )
+            assertThat(run.counts).isEmpty()
+            assertThat(logged).containsExactly("no catalogue")
         }
 
     @Test

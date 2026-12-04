@@ -20,7 +20,6 @@ import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
-import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -121,31 +120,54 @@ class LayersViewModelSkyTest {
             )
         }
 
+    private fun viewModelCounting(catalogue: suspend () -> List<CatalogObject>) =
+        LayersViewModel(
+            settings,
+            skySettings,
+            satellitesEnabled = false,
+            notificationsEnabled = false,
+            visibleStars =
+                VisibleStarCounter(
+                    catalogue,
+                    flowOf(LatLong(45.0, 0.0)),
+                    flowOf(Instant.fromEpochMilliseconds(1_800_000_000_000L)),
+                    StandardTestDispatcher(dispatcher.scheduler),
+                ),
+        )
+
     @Test
     fun `the star count follows the live limit and is rounded for display`() =
         runTest(dispatcher.scheduler) {
-            val vm =
-                LayersViewModel(
-                    settings,
-                    skySettings,
-                    satellitesEnabled = false,
-                    notificationsEnabled = false,
-                    visibleStars =
-                        VisibleStarCounter(
-                            { circumpolar },
-                            flowOf(LatLong(45.0, 0.0)),
-                            flowOf(Instant.fromEpochMilliseconds(1_800_000_000_000L)),
-                        ),
-                )
-            val counts = Channel<Int?>(Channel.UNLIMITED)
-            backgroundScope.launch { vm.visibleStarCount.collect { counts.send(it) } }
-            // No limit: all 30. A preview to mag 2.0 keeps 11, shown as 10.
-            assertThat(counts.receiveUntil { it == 30 }).isEqualTo(30)
+            val vm = viewModelCounting { circumpolar }
+            backgroundScope.launch { vm.visibleStarCount.collect {} }
+            runCurrent()
+            assertThat(vm.visibleStarCount.value).isEqualTo(30)
+            // A preview to mag 2.0 keeps 11 stars, shown as 10.
             vm.previewFaintestStar(2.0)
-            assertThat(counts.receiveUntil { it == 10 }).isEqualTo(10)
+            runCurrent()
+            assertThat(vm.visibleStarCount.value).isEqualTo(10)
             // Mag 1.0 keeps one star, which reads as "fewer than 10" (0).
             vm.previewFaintestStar(1.0)
-            assertThat(counts.receiveUntil { it == 0 }).isEqualTo(0)
+            runCurrent()
+            assertThat(vm.visibleStarCount.value).isEqualTo(0)
+        }
+
+    @Test
+    fun `an empty catalogue reads as fewer than ten`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModelCounting { emptyList() }
+            backgroundScope.launch { vm.visibleStarCount.collect {} }
+            runCurrent()
+            assertThat(vm.visibleStarCount.value).isEqualTo(0)
+        }
+
+    @Test
+    fun `a catalogue that fails to load leaves the count unknown`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModelCounting { error("no catalogue") }
+            backgroundScope.launch { vm.visibleStarCount.collect {} }
+            runCurrent()
+            assertThat(vm.visibleStarCount.value).isNull()
         }
 
     @Test
@@ -155,13 +177,6 @@ class LayersViewModelSkyTest {
             runCurrent()
             assertThat(vm.visibleStarCount.value).isNull()
         }
-
-    private suspend fun Channel<Int?>.receiveUntil(match: (Int?) -> Boolean): Int? {
-        while (true) {
-            val next = receive()
-            if (match(next)) return next
-        }
-    }
 
     @Test
     fun `star colors default on and the switch persists`() =

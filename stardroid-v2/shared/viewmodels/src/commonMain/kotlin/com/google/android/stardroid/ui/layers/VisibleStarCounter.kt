@@ -22,19 +22,23 @@ import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.datetime.Instant
+import kotlin.coroutines.CoroutineContext
 import kotlin.math.roundToLong
 
 /**
  * "About N stars above the horizon right now" (sky-legibility.md §1.2): the catalogue stars at or
- * brighter than the limit that are above the horizon.
+ * brighter than the limit that are above the horizon. The horizon pass is per place and time
+ * bucket so that dragging the slider costs a lookup, not a pass over the catalogue.
  *
- * The horizon test runs once per place and time bucket, over the catalogue sorted by magnitude,
- * leaving a running total. A limit change, such as a slider drag, is then a binary search.
+ * The star list is read once and kept: a deeper catalogue pack would need that cache refreshed.
+ * [context] is where the horizon pass runs, injected so tests need no real threads.
  */
 class VisibleStarCounter(
     private val stars: suspend () -> List<CatalogObject>,
     private val locations: Flow<LatLong>,
     private val times: Flow<Instant>,
+    private val context: CoroutineContext = Dispatchers.Default,
+    private val logError: (message: String, cause: Throwable) -> Unit = { _, _ -> },
 ) {
     /**
      * A null limit counts every star. The flow is empty until the catalogue has loaded, and the
@@ -53,11 +57,11 @@ class VisibleStarCounter(
                 .mapLatest { (place, bucket) ->
                     tally(sortedStars(), place, Instant.fromEpochMilliseconds(bucket * BUCKET_MS))
                 }
-                .flowOn(Dispatchers.Default)
+                .flowOn(context)
         return combine(tallies, limit) { tally, faintest -> tally.countAtOrBrighter(faintest) }
             .distinctUntilChanged()
             // A catalogue that fails to load leaves the line out rather than crashing the sheet.
-            .catch { }
+            .catch { logError("Star count failed", it) }
     }
 
     private fun timeBuckets(): Flow<Long> =
@@ -78,7 +82,7 @@ class VisibleStarCounter(
     )
 
     /** [aboveHorizon] is the running count of stars above the horizon along [magnitudes]. */
-    class Tally(
+    private class Tally(
         private val magnitudes: DoubleArray,
         private val aboveHorizon: IntArray,
     ) {
@@ -99,7 +103,7 @@ class VisibleStarCounter(
         }
     }
 
-    /** How many horizon passes have run; for tests of the reuse. */
+    /** Test hook: how many horizon passes have run, to pin when a pass is and is not repeated. */
     internal var tallyRuns = 0
         private set
 
@@ -135,7 +139,7 @@ class VisibleStarCounter(
          * What the Sky section says: the nearest ten, or 0 for "fewer than 10", so the line never
          * needs a singular form.
          */
-        fun displayCount(count: Int): Int = if (count < FEW) 0 else (count + 5) / 10 * 10
+        internal fun displayCount(count: Int): Int = if (count < FEW) 0 else (count + 5) / 10 * 10
 
         private const val FEW = 10
     }

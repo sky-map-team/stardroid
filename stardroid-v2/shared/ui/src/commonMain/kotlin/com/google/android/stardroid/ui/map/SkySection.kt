@@ -55,7 +55,8 @@ import org.jetbrains.compose.resources.stringResource
 
 /**
  * The Layers sheet's Sky section (sky-legibility.md §1.7): the "Faintest star" slider, the only
- * place the magnitude number is shown, whose right end is "All stars", no limit; then the
+ * place the magnitude number is shown, whose right end is "All stars", no limit; a legend of
+ * what each magnitude looks like and the count of stars it leaves above the horizon; then the
  * "Star colors" switch (§3).
  */
 @Composable
@@ -193,7 +194,7 @@ private fun StarLegend() {
                 Text(
                     magnitude.toString(),
                     style = MaterialTheme.typography.labelSmall,
-                    color = star.copy(alpha = LEGEND_LABEL_ALPHA),
+                    color = star,
                 )
             }
         }
@@ -201,4 +202,3 @@ private fun StarLegend() {
 }
 
 private val LEGEND_DISC_BOX = 8.dp
-private const val LEGEND_LABEL_ALPHA = 0.7f

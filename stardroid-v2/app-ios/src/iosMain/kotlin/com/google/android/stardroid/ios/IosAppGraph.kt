@@ -600,6 +600,9 @@ class IosAppGraph(
                     stars = { catalog().layerObjects(LayerKind.STARS, locale.value).first() },
                     locations = locationController.locations,
                     times = timeController.times,
+                    logError = { message, cause ->
+                        println("VisibleStarCounter: $message: $cause")
+                    },
                 ),
         )
 
