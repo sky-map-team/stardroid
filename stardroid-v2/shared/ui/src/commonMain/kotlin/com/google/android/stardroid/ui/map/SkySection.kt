@@ -43,6 +43,8 @@ import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.sky_bright_star_glow
+import com.google.android.stardroid.ui.resources.sky_bright_star_glow_hint
 import com.google.android.stardroid.ui.resources.sky_dim_horizon
 import com.google.android.stardroid.ui.resources.sky_dim_horizon_hint
 import com.google.android.stardroid.ui.resources.sky_faintest_star
@@ -58,11 +60,11 @@ import com.google.android.stardroid.ui.resources.sky_zoom_reveals_hint
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The Layers sheet's Sky section (sky-legibility.md §1.7): the "Faintest star" slider, the only
- * place the magnitude number is shown, whose right end is "All stars", no limit; a legend of
+ * The Layers sheet's Sky section (sky-legibility.md §1.7): the "Faintest object" slider, the only
+ * place the magnitude number is shown, whose right end is "Everything", no limit; a legend of
  * what each magnitude looks like and the count of stars it leaves above the horizon; then the
- * "Dim toward the horizon" switch (§10.2, W7), disabled at "All stars"; then the "Star colors"
- * switch (§3).
+ * "Dim toward the horizon" switch (§10.2, W7), disabled at "Everything"; then the "Star colors"
+ * (§3) and "Bright star glow" (§2.3) switches.
  */
 @Composable
 internal fun SkySection(
@@ -76,6 +78,8 @@ internal fun SkySection(
     visibleStarCount: Int? = null,
     starColors: Boolean,
     onStarColorsChange: (Boolean) -> Unit,
+    firstMagnitudeGlow: Boolean,
+    onFirstMagnitudeGlowChange: (Boolean) -> Unit,
 ) {
     // The thumb follows the finger, not the stored value, which arrives rounded to tenths.
     var dragging by remember { mutableStateOf<Float?>(null) }
@@ -142,7 +146,7 @@ internal fun SkySection(
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
-        // Disabled rather than hidden at "All stars": there is no limit to lower, but the
+        // Disabled rather than hidden at "Everything": there is no limit to lower, but the
         // choice is kept for when there is.
         SwitchRow(
             stringResource(Res.string.sky_dim_horizon),
@@ -163,6 +167,12 @@ internal fun SkySection(
             stringResource(Res.string.sky_star_colors_hint),
             starColors,
             onStarColorsChange,
+        )
+        SwitchRow(
+            stringResource(Res.string.sky_bright_star_glow),
+            stringResource(Res.string.sky_bright_star_glow_hint),
+            firstMagnitudeGlow,
+            onFirstMagnitudeGlowChange,
         )
     }
 }

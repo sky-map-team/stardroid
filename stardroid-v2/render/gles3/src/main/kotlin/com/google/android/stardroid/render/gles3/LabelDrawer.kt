@@ -55,6 +55,7 @@ class LabelGlyph(
     val priority: Int,
     val magnitude: Double?,
     val obeysMagnitudeLimit: Boolean,
+    val skyLimitMagnitude: Double?,
     val color: Rgba,
     val hasDetail: Boolean,
     val offsetDp: Double,
@@ -244,6 +245,7 @@ object LabelDrawer {
                     priority = label.priority,
                     magnitude = label.magnitudeForThresholding,
                     obeysMagnitudeLimit = label.obeysMagnitudeLimit,
+                    skyLimitMagnitude = label.skyLimitMagnitude,
                     color = label.style.color,
                     hasDetail = label.hasDetail,
                     offsetDp = label.style.offsetDp,
@@ -346,9 +348,12 @@ object LabelDrawer {
                         glyph.obeysMagnitudeLimit,
                         if (glyph.obeysMagnitudeLimit) {
                             HorizonDimming.limit(magnitudeLimit, glyph.pos, horizonZenith)
+                        } else if (glyph.skyLimitMagnitude != null) {
+                            HorizonDimming.limit(state.magnitudeLimit, glyph.pos, horizonZenith)
                         } else {
                             null
                         },
+                        glyph.skyLimitMagnitude,
                     ),
             )
         }

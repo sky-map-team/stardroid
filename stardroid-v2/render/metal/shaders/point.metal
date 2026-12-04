@@ -17,6 +17,8 @@ struct PointOut {
     float4 color;
     float haloAlpha;
     float discRadius;
+    float ringRadius;
+    float glowAlpha;
 };
 
 vertex PointOut point_vertex(
@@ -28,18 +30,23 @@ vertex PointOut point_vertex(
     float4 color = float4(p.color);
     PointOut out;
     out.position = toMetalClip(u.viewProj * float4(float3(p.pos), 1.0));
-    out.pointSize = max(p.sizeDp * u.viewport.z, MIN_POINT_SIZE_PX);
+    float discPx = max(p.sizeDp * u.viewport.z, MIN_POINT_SIZE_PX);
     float3 pos = float3(p.pos);
     float limit = u.params.x - u.horizon.w * horizonPenalty(pos, u.horizon.xyz);
-    float alpha = color.a * magnitudeAlpha(p.magnitude, limit);
+    float fade = magnitudeAlpha(p.magnitude, limit);
+    float alpha = color.a * fade;
     out.color = applyNightMode(float4(color.rgb, alpha), u.viewport.w);
 
     // ChartHalo: grow the sprite so the fragment shader has room for the ring. params.y fades the
     // ring out on a lit sky without moving the disc.
     float haloPx = chartHaloWidthDp(p.magnitude) * u.viewport.z;
-    out.discRadius = out.pointSize / (out.pointSize + 2.0 * haloPx);
+    float ringPx = discPx + 2.0 * haloPx;
     out.haloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha * u.params.y : 0.0;
-    out.pointSize += 2.0 * haloPx;
+    // FirstMagnitudeGlow: grow it again for the glow. Not from alpha: a Glow point's is 0.
+    out.glowAlpha = firstMagnitudeGlowAlpha(p.magnitude, fade, u.params.z);
+    out.pointSize = firstMagnitudeGlowSpritePx(discPx, ringPx, out.glowAlpha);
+    out.discRadius = discPx / out.pointSize;
+    out.ringRadius = ringPx / out.pointSize;
     return out;
 }
 
@@ -49,7 +56,8 @@ fragment float4 point_fragment(PointOut in [[stage_in]], float2 pointCoord [[poi
     float d = length(pointCoord - float2(0.5)) * 2.0;
     // One pixel of feathering, in the same units as d so it holds at any point size.
     float aa = max(fwidth(d), 1e-4);
-    float4 color = chartHalo(in.color, in.haloAlpha, d, in.discRadius, aa);
+    float4 color =
+        pointSprite(in.color, in.haloAlpha, in.glowAlpha, d, in.discRadius, in.ringRadius, aa);
     if (color.a <= 0.0) discard_fragment();
     return color;
 }

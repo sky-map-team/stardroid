@@ -14,7 +14,9 @@ import android.graphics.Bitmap
 import android.opengl.GLES30
 import android.opengl.GLSurfaceView
 import android.os.SystemClock
+import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ChartHalo
+import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.LabelDeclutterer
@@ -91,7 +93,7 @@ class GLES3SkyRenderer(
 
     private val textureCache = TextureCache(imageLoader, gl)
 
-    private val pointCache = HashMap<LayerId, MeshCache>()
+    private val pointCache = HashMap<LayerId, PointCache>()
     private val lineCache = HashMap<LayerId, LineCache>()
     private val imageCache = HashMap<LayerId, ImageLayerCache>()
     private val iconCache = HashMap<LayerId, IconLayerCache>()
@@ -109,7 +111,14 @@ class GLES3SkyRenderer(
      */
     private val faders = HashMap<LayerId, LabelFader>()
 
-    private class MeshCache(val scene: LayerScene, val mesh: Mesh)
+    /** This frame's per-layer point uniforms, which depend on the state alone. */
+    private class PointUniforms(
+        val haloStrength: Float,
+        val glowStrength: Float,
+        val horizonZenith: Vector3?,
+    )
+
+    private class PointCache(val scene: LayerScene, val mesh: Mesh, val glowCount: Int)
 
     private class LineCache(
         val scene: LayerScene,
@@ -254,8 +263,12 @@ class GLES3SkyRenderer(
         }
 
         refreshDrawOrder()
-        val haloStrength = ChartHalo.strength(state)
-        val horizonZenith = HorizonDimming.activeZenith(state)
+        val pointUniforms =
+            PointUniforms(
+                haloStrength = ChartHalo.strength(state),
+                glowStrength = FirstMagnitudeGlow.strength(state),
+                horizonZenith = HorizonDimming.activeZenith(state),
+            )
 
         val nowMillis = SystemClock.uptimeMillis()
         var animating = false
@@ -282,7 +295,20 @@ class GLES3SkyRenderer(
                 state.nightMode,
             )
 
-            // 2. Images.
+            // 2. Images, over the layer's glow-only points, so a planet hides its own glow
+            // wherever it is drawn larger than it. Points are not baked with magnitudeLimit or
+            // night mode, so neither invalidates this buffer: they are uniforms.
+            val points = cachedPoints(layerId, scene)
+            drawPoints(
+                state,
+                points,
+                viewProj,
+                viewport.density,
+                pointUniforms,
+                0,
+                points.glowCount,
+                camera.fovDeg,
+            )
             val imageGpu = cachedImage(layerId, scene)
             ImageDrawer.draw(
                 gl = gl,
@@ -294,29 +320,20 @@ class GLES3SkyRenderer(
                 viewProj = viewProj,
                 nightMode = state.nightMode,
                 emptyVao = emptyVao,
+                magnitudeLimit = state.magnitudeLimit,
+                zenith = HorizonDimming.activeZenith(state),
             )
 
-            // 3. Points. Neither magnitudeLimit nor night mode is baked in, so unlike GLES1
-            // neither invalidates this buffer — they are uniforms.
-            val points =
-                cachedMesh(pointCache, layerId, scene) {
-                    PointDrawer.upload(gl, PointDrawer.build(scene.points), program("point"))
-                }
-            PointDrawer.draw(
-                gl = gl,
-                program = program("point"),
-                mesh = points,
-                viewProj = viewProj,
-                density = viewport.density,
-                magnitudeLimit =
-                    ZoomReveal.limit(
-                        state.magnitudeLimit,
-                        state.zoomReveals,
-                        camera.fovDeg,
-                    ),
-                nightMode = state.nightMode,
-                haloStrength = haloStrength,
-                horizonZenith = horizonZenith,
+            // 3. Points.
+            drawPoints(
+                state,
+                points,
+                viewProj,
+                viewport.density,
+                pointUniforms,
+                points.glowCount,
+                points.mesh.count - points.glowCount,
+                camera.fovDeg,
             )
 
             // 3b. Icon points: screen-space textured quads, above the plain dots.
@@ -330,6 +347,8 @@ class GLES3SkyRenderer(
                 projection = projection,
                 viewport = viewport,
                 nightMode = state.nightMode,
+                magnitudeLimit = state.magnitudeLimit,
+                zenith = HorizonDimming.activeZenith(state),
             )
 
             // 4. Labels.
@@ -399,19 +418,43 @@ class GLES3SkyRenderer(
         drawOrderVersion = version
     }
 
-    private inline fun cachedMesh(
-        cache: HashMap<LayerId, MeshCache>,
+    private fun cachedPoints(
         layerId: LayerId,
         scene: LayerScene,
-        build: () -> Mesh,
-    ): Mesh {
-        val existing = cache[layerId]
-        if (existing != null && existing.scene === scene) return existing.mesh
+    ): PointCache {
+        val existing = pointCache[layerId]
+        if (existing != null && existing.scene === scene) return existing
         existing?.mesh?.release(gl)
-        val mesh = build()
-        cache[layerId] = MeshCache(scene, mesh)
-        return mesh
+        val buffers = PointDrawer.build(scene.points)
+        val cache =
+            PointCache(scene, PointDrawer.upload(gl, buffers, program("point")), buffers.glowCount)
+        pointCache[layerId] = cache
+        return cache
     }
+
+    private fun drawPoints(
+        state: RenderState,
+        points: PointCache,
+        viewProj: FloatArray,
+        density: Float,
+        uniforms: PointUniforms,
+        first: Int,
+        count: Int,
+        fovDeg: Double,
+    ) = PointDrawer.draw(
+        gl = gl,
+        program = program("point"),
+        mesh = points.mesh,
+        viewProj = viewProj,
+        density = density,
+        magnitudeLimit = ZoomReveal.limit(state.magnitudeLimit, state.zoomReveals, fovDeg),
+        nightMode = state.nightMode,
+        haloStrength = uniforms.haloStrength,
+        glowStrength = uniforms.glowStrength,
+        horizonZenith = uniforms.horizonZenith,
+        first = first,
+        count = count,
+    )
 
     private fun cachedLines(
         layerId: LayerId,

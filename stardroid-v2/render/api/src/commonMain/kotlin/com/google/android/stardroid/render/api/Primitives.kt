@@ -33,6 +33,13 @@ sealed interface PointAppearance {
      */
     data class Stellar(val magnitude: Double, val colorIndex: Double? = null) : PointAppearance
 
+    /**
+     * Only the [FirstMagnitudeGlow] of a body of [magnitude], with no disc or ring. Drawn under
+     * the planet's image, which is the body itself, and sized from the star ramp as §2.4 sizes
+     * planets, so a disc drawn larger than that covers it. Deliberately (sky-legibility.md §2.3).
+     */
+    data class Glow(val magnitude: Double, val color: Rgba = Rgba.WHITE) : PointAppearance
+
     /** A fixed-appearance dot (planets-as-points, markers): explicit [color] and [sizeDp]. */
     data class Fixed(val color: Rgba, val sizeDp: Double) : PointAppearance
 
@@ -45,11 +52,15 @@ sealed interface PointAppearance {
      * [tint] modulates the texture at draw time (upstream #925's tintable-glyph path): glyph
      * assets are authored white so their color is layer policy like every other primitive's,
      * not baked into the bitmap. The default leaves full-color images unchanged.
+     *
+     * [magnitude], when set, fades the icon past `RenderState.magnitudeLimit` like a star
+     * (see [ObjectFade]); for a deep-sky object it is the *effective* magnitude.
      */
     data class Icon(
         val image: ImageRef,
         val sizeDp: Double,
         val tint: Rgba = Rgba.WHITE,
+        val magnitude: Double? = null,
     ) : PointAppearance
 }
 
@@ -73,6 +84,8 @@ data class LinePrimitive(val vertices: List<Vector3>, val color: Rgba, val width
  * whose texture is authored north-pole-up, that is the position angle of its **north pole**
  * (D88). It orients the surface only: phase belongs to [terminator], which is applied on top and
  * rotates independently, so the surface stays fixed against the sky as the phase sweeps.
+ * [magnitude], when set, fades the image past `RenderState.magnitudeLimit` over the stars' soft
+ * edge ([ObjectFade]); the producer passes the body's live magnitude.
  * A `null` [terminator] draws the image fully lit, which is right for everything that is not a
  * body catching sunlight.
  */
@@ -85,6 +98,7 @@ data class ImagePrimitive(
     val minScreenFraction: Double = 0.0,
     val minSizeDp: Double = 0.0,
     val visibleBelowFovDeg: Double? = null,
+    val magnitude: Double? = null,
 )
 
 /**
@@ -136,12 +150,15 @@ data class EclipseShadow(
  *
  * [magnitudeForThresholding], when present, lets the backend apply an FOV-dependent label-depth
  * threshold (zoom in → fainter objects' labels appear); `null` opts the label out of that test
- * entirely. It is deliberately *not* the object's true magnitude: producers bias it (deep-sky
- * objects subtract a bonus so famous-but-faint targets still label) or drop it altogether (the
- * planets, so Neptune and Pluto stay named), while [priority] keeps the honest brightness order.
+ * entirely. Only stars set it; deep-sky objects and planets drop it and use [skyLimitMagnitude],
+ * while [priority] keeps the honest brightness order.
  *
  * [obeysMagnitudeLimit] marks a star's label: it is also dropped past `RenderState.magnitudeLimit`,
- * so the Faintest star slider removes the names of the stars it hides.
+ * so the Faintest object slider removes the names of the stars it hides.
+ *
+ * [skyLimitMagnitude], when set, drops the label once its object is faded out by
+ * `RenderState.magnitudeLimit` ([ObjectFade]), and it skips the zoom-dependent threshold: planets
+ * and deep-sky objects show a label iff they are drawn (sky-legibility.md §1.9).
  *
  * [hasDetail] says the named thing has something to show if tapped — an info card. Tapping only
  * identifies objects that have one, so today most star labels are silently untappable (see
@@ -159,6 +176,7 @@ data class LabelPrimitive(
     val magnitudeForThresholding: Double? = null,
     val hasDetail: Boolean = false,
     val obeysMagnitudeLimit: Boolean = false,
+    val skyLimitMagnitude: Double? = null,
 )
 
 /**

@@ -92,9 +92,12 @@ class LabelFrame {
                         label.obeysMagnitudeLimit,
                         if (label.obeysMagnitudeLimit) {
                             HorizonDimming.limit(limit, glyph.pos, horizonZenith)
+                        } else if (label.skyLimitMagnitude != null) {
+                            HorizonDimming.limit(magnitudeLimit, glyph.pos, horizonZenith)
                         } else {
                             null
                         },
+                        label.skyLimitMagnitude,
                     ),
             )
         }

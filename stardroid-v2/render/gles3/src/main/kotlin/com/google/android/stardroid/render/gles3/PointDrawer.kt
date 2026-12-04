@@ -20,6 +20,8 @@ import java.nio.FloatBuffer
 class PointBuffers(
     val data: FloatBuffer,
     val vertexCount: Int,
+    /** Glow-only points, first in [data]; see PointVertices. */
+    val glowCount: Int = 0,
 )
 
 /**
@@ -56,7 +58,12 @@ object PointDrawer {
     /** Pure: interleaves [allPoints] into one vertex buffer. No GL, no [RenderState]. */
     fun build(allPoints: List<PointPrimitive>): PointBuffers {
         // Icon points are textured quads owned by IconDrawer; this drawer draws only the dots.
-        val points = allPoints.filterNot { it.appearance is PointAppearance.Icon }
+        // Glow-only points first, drawn before the layer's images (PointVertices).
+        val (glows, others) =
+            allPoints
+                .filterNot { it.appearance is PointAppearance.Icon }
+                .partition { it.appearance is PointAppearance.Glow }
+        val points = glows + others
         val data = directFloatBuffer(points.size * FLOATS_PER_VERTEX)
         for (point in points) {
             val pos = point.pos
@@ -66,6 +73,13 @@ object PointDrawer {
                     val shade = StellarRamps.starBrightness(appearance.magnitude)
                     val tint = StellarRamps.starTint(appearance.colorIndex, appearance.magnitude)
                     data.put(tint.r * shade).put(tint.g * shade).put(tint.b * shade).put(1f)
+                    data.put(StellarRamps.starSizeDp(appearance.magnitude))
+                    data.put(appearance.magnitude.toFloat())
+                }
+                is PointAppearance.Glow -> {
+                    // Alpha 0 hides the disc and ring; the glow takes its alpha elsewhere.
+                    val color = appearance.color
+                    data.put(color.r).put(color.g).put(color.b).put(0f)
                     data.put(StellarRamps.starSizeDp(appearance.magnitude))
                     data.put(appearance.magnitude.toFloat())
                 }
@@ -80,7 +94,7 @@ object PointDrawer {
             }
         }
         data.rewind()
-        return PointBuffers(data, points.size)
+        return PointBuffers(data, points.size, glows.size)
     }
 
     /**
@@ -108,7 +122,7 @@ object PointDrawer {
         return Mesh(vao, vbo, buffers.vertexCount)
     }
 
-    /** Must be called on the GL thread. */
+    /** Draws vertices [first] until [first] + [count]. Must be called on the GL thread. */
     fun draw(
         gl: GlState,
         program: ShaderProgram,
@@ -118,9 +132,12 @@ object PointDrawer {
         magnitudeLimit: Double?,
         nightMode: Boolean,
         haloStrength: Float,
+        glowStrength: Float,
         horizonZenith: Vector3?,
+        first: Int = 0,
+        count: Int = mesh.count,
     ) {
-        if (mesh.count == 0) return
+        if (count <= 0) return
         gl.useProgram(program)
         gl.blend(GlState.BlendMode.ALPHA)
         GLES30.glUniformMatrix4fv(program.uniform("uViewProj"), 1, false, viewProj, 0)
@@ -131,6 +148,7 @@ object PointDrawer {
         )
         GLES30.glUniform1i(program.uniform("uNightMode"), if (nightMode) 1 else 0)
         GLES30.glUniform1f(program.uniform("uHaloStrength"), haloStrength)
+        GLES30.glUniform1f(program.uniform("uGlowStrength"), glowStrength)
         val zenith = horizonZenith ?: Vector3.ZERO
         GLES30.glUniform3f(
             program.uniform("uZenith"),
@@ -141,6 +159,6 @@ object PointDrawer {
         val dimming = if (horizonZenith != null) 1f else 0f
         GLES30.glUniform1f(program.uniform("uHorizonDimming"), dimming)
         gl.bindVertexArray(mesh.vao)
-        GLES30.glDrawArrays(GLES30.GL_POINTS, 0, mesh.count)
+        GLES30.glDrawArrays(GLES30.GL_POINTS, first, count)
     }
 }

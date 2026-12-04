@@ -34,7 +34,7 @@ import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.satellites.TrackedSatellite
-import com.google.android.stardroid.settings.PinnedStar
+import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.SearchPin
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.CancellationException
@@ -205,10 +205,21 @@ class SearchViewModel(
                 // A live satellite has a card even with no catalog row.
                 val objectId = hit.id.takeIf { isSatellite || info != null }
                 activate(SearchTarget(hit.name, direction, hit.searchFovDeg, trackedId, objectId))
+                val pinnable = info?.takeIf { it.layerKind in PINNABLE_KINDS }
                 searchPin.pin(
-                    info?.takeIf { it.layerKind == LayerKind.STARS }?.magnitude?.let {
-                        PinnedStar(direction, hit.name, it, info.colorIndex, info.id)
+                    pinnable?.magnitude?.let {
+                        PinnedObject(
+                            direction,
+                            hit.name,
+                            it,
+                            pinnable.colorIndex,
+                            pinnable.id,
+                            pinnable.layerKind ?: LayerKind.STARS,
+                            pinnable.type,
+                            pinnable.sizeArcmin,
+                        )
                     },
+                    SolarSystemIds.bodyFor(hit.id),
                 )
             } else {
                 searchFailed(hit.name)
@@ -413,6 +424,8 @@ class SearchViewModel(
         ephemeris.topocentricPosition(body, now(), location()).toGeocentricVector()
 
     companion object {
+        private val PINNABLE_KINDS = setOf(LayerKind.STARS, LayerKind.DEEP_SKY)
+
         private val WHITESPACE = Regex("\\s+")
 
         private fun words(text: String): List<String> =

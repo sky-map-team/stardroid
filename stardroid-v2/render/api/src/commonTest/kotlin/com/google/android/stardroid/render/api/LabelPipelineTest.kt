@@ -59,6 +59,7 @@ class LabelPipelineTest {
         size: LabelSize = LabelSize.STANDARD,
         magnitude: Double? = null,
         obeysLimit: Boolean = false,
+        skyLimit: Double? = null,
     ) = LabelPrimitive(
         pos,
         text,
@@ -67,6 +68,7 @@ class LabelPipelineTest {
         magnitudeForThresholding = magnitude,
         hasDetail = hasDetail,
         obeysMagnitudeLimit = obeysLimit,
+        skyLimitMagnitude = skyLimit,
     )
 
     private fun atlas(vararg labels: LabelPrimitive) =
@@ -235,6 +237,41 @@ class LabelPipelineTest {
     }
 
     @Test
+    fun aSkyLimitLabelIsDroppedOnceItsObjectHasFadedOut() {
+        // A planet-style label: no FOV gate, just the sky limit and its 0.5-mag soft edge.
+        val planet = label("Neptune", skyLimit = 7.8)
+        assertThat(layout(atlas(planet), magnitudeLimit = 7.8).size).isEqualTo(1)
+        assertThat(layout(atlas(planet), magnitudeLimit = 7.4).size).isEqualTo(1)
+        // Overshoot of exactly the fade range: the image alpha is 0, so the label goes too.
+        assertThat(layout(atlas(planet), magnitudeLimit = 7.3).size).isEqualTo(0)
+        assertThat(layout(atlas(planet), magnitudeLimit = 4.0).size).isEqualTo(0)
+        assertThat(layout(atlas(planet), magnitudeLimit = null).size).isEqualTo(1)
+    }
+
+    @Test
+    fun aSkyLimitLabelSkipsTheFovGateAndDimsTowardTheHorizon() {
+        // Mag 8.2 is far past the ~3.7 FOV threshold, yet it shows under a loose limit.
+        val faint = label("Neptune", skyLimit = 8.2)
+        assertThat(layout(atlas(faint), magnitudeLimit = 9.0).size).isEqualTo(1)
+        // On the horizon the 9.0 limit falls to 7.5; 8.2 is past its 0.5 soft edge.
+        assertThat(layout(atlas(faint), 9.0, horizonZenith = Vector3.UNIT_Z).size).isEqualTo(0)
+        assertThat(layout(atlas(faint), 9.0, horizonZenith = Vector3.UNIT_X).size).isEqualTo(1)
+    }
+
+    @Test
+    fun passesMagnitudeUsesTheSoftEdgeForSkyMagnitude() {
+        fun passes(
+            skyMagnitude: Double?,
+            skyLimit: Double?,
+        ) = LabelDeclutterer.passesMagnitude(null, 4.0, false, skyLimit, skyMagnitude)
+        assertThat(passes(5.0, 5.0)).isTrue()
+        assertThat(passes(5.49, 5.0)).isTrue()
+        assertThat(passes(5.5, 5.0)).isFalse()
+        assertThat(passes(5.5, null)).isTrue()
+        assertThat(passes(null, 5.0)).isTrue()
+    }
+
+    @Test
     fun labelsThatDoNotObeyTheLimitKeepTheirExemptions() {
         // A named DSO (biased magnitude, no obey flag) and a planet (no magnitude).
         val dso = label("M57", pos = Vector3.UNIT_X, magnitude = 1.0)
@@ -295,6 +332,33 @@ class LabelPipelineTest {
         assertThat(out.runTexture[1]).isEqualTo(1)
         assertThat(instance(out, 0)[2]).isEqualTo(20f)
         assertThat(instance(out, 0)[12]).isEqualTo(SpriteInstances.MODE_ICON.toFloat())
+    }
+
+    @Test
+    fun iconsWithAMagnitudeFadeWithTheLimitAndThePastItAreDropped() {
+        val ref = ImageRef("icon/galaxy")
+        val icons =
+            IconSprites.build(
+                listOf(
+                    PointPrimitive(
+                        Vector3.UNIT_X,
+                        PointAppearance.Icon(ref, 10.0, magnitude = 4.2),
+                    ),
+                    PointPrimitive(
+                        Vector3.UNIT_X,
+                        PointAppearance.Icon(ref, 10.0, magnitude = 9.0),
+                    ),
+                    PointPrimitive(Vector3.UNIT_X, PointAppearance.Icon(ref, 10.0)),
+                ),
+                density = 1f,
+            )
+        val out = SpriteInstances()
+        icons.layout(camera, projection, viewport, out, magnitudeLimit = 4.0, zenith = null)
+        // The magnitude-less icon is opaque, the 4.2 one is partway, the 9.0 one is gone.
+        assertThat(out.size).isEqualTo(2)
+        val faded = (0 until out.size).map { instance(out, it)[11] }.sorted()
+        assertThat(faded[1]).isEqualTo(1f)
+        assertThat(faded[0]).isEqualTo(StellarRamps.magnitudeAlpha(4.2, 4.0))
     }
 
     // ---- SpriteInstances and ScreenSpace ----------------------------------------------------

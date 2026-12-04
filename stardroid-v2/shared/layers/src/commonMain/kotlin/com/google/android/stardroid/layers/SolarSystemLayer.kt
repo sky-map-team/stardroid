@@ -21,13 +21,17 @@ import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.EclipseShadow
+import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.ImagePrimitive
 import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.LabelStyle
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
+import com.google.android.stardroid.render.api.PointAppearance
+import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.Terminator
+import com.google.android.stardroid.settings.HiddenObjects
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -66,6 +70,10 @@ class SolarSystemLayer(
     private val location: Flow<LatLong>,
     private val discSize: Flow<String> =
         flowOf(LayerParameter.DISC_SIZE_PARAMETER.defaultOption),
+    /** The searched-for body, drawn at full strength even past the magnitude limit. */
+    private val pinnedBody: Flow<SolarSystemBody?> = flowOf(null),
+    /** With [pinnedBody], decides whether the pinned body is hidden and so is marked. */
+    private val magnitudeLimit: Flow<Double?> = flowOf(null),
     private val mapContext: CoroutineContext = Dispatchers.Default,
 ) : SkyLayer {
     override val id = LAYER_ID
@@ -78,20 +86,28 @@ class SolarSystemLayer(
             var lastStrings: LayerStrings? = null
             var lastLocation: LatLong? = null
             var lastDiscSize: String? = null
-            combine(clock, strings, location, discSize) { time, str, loc, size ->
-                Scene(time, str, loc, size)
+            var lastPinned: Pin? = null
+            // No pin means the limit is irrelevant here, so dragging the slider never rebuilds.
+            val pins =
+                combine(pinnedBody, magnitudeLimit) { body, limit ->
+                    if (body == null) Pin(null, null) else Pin(body, limit)
+                }
+            combine(clock, strings, location, discSize, pins) { time, str, loc, size, pin ->
+                Scene(time, str, loc, size, pin)
             }
-                .collect { (time, str, loc, size) ->
+                .collect { (time, str, loc, size, pin) ->
                     if (lastStrings !== str ||
                         lastLocation != loc ||
                         lastDiscSize != size ||
+                        lastPinned != pin ||
                         due(lastTime, time)
                     ) {
+                        lastPinned = pin
                         lastTime = time
                         lastStrings = str
                         lastLocation = loc
                         lastDiscSize = size
-                        emit(buildScene(time, str, loc, size))
+                        emit(buildScene(time, str, loc, size, pin.body, pin.limit))
                     }
                 }
         }.flowOn(mapContext)
@@ -113,13 +129,18 @@ class SolarSystemLayer(
         val strings: LayerStrings,
         val location: LatLong,
         val discSize: String,
+        val pinned: Pin,
     )
+
+    private data class Pin(val body: SolarSystemBody?, val limit: Double?)
 
     internal fun buildScene(
         time: Instant,
         strings: LayerStrings,
         observer: LatLong,
         discSize: String = LayerParameter.DISC_SIZE_PARAMETER.defaultOption,
+        pinned: SolarSystemBody? = null,
+        limit: Double? = null,
     ): LayerScene {
         val byDistance =
             BODIES.map { it to ephemeris.earthDistanceAu(it, time) }
@@ -131,8 +152,13 @@ class SolarSystemLayer(
         val sunPosition = ephemeris.geocentricPosition(SolarSystemBody.SUN, time)
         val imagePrimitives = ArrayList<ImagePrimitive>()
         val labels = ArrayList<LabelPrimitive>()
+        val glows = ArrayList<PointPrimitive>()
         for (body in byDistance) {
             val pos = ephemeris.topocentricPosition(body, time, observer).toGeocentricVector()
+            val magnitude = ephemeris.magnitude(body, time)
+            // Search wins: the pinned body is exempt from the sky limit.
+            val limitMagnitude = magnitude.takeIf { body != pinned }
+            val hiddenPin = body == pinned && HiddenObjects.isMagnitudeHidden(magnitude, limit)
             imagePrimitives +=
                 ImagePrimitive(
                     center = pos,
@@ -142,8 +168,11 @@ class SolarSystemLayer(
                     terminator = terminatorFor(body, time, sunPosition),
                     minScreenFraction = minScreenFraction(body, time, discSize),
                     minSizeDp = MIN_BODY_SIZE_DP,
+                    magnitude = limitMagnitude,
                 )
-            val magnitude = ephemeris.magnitude(body, time)
+            if (body !in NO_GLOW && magnitude < FirstMagnitudeGlow.MAX_MAGNITUDE) {
+                glows += PointPrimitive(pos, PointAppearance.Glow(magnitude))
+            }
             // Clearance follows the *drawn* size, which only the backend knows, so the label
             // carries the same floors and the label drawer applies the same formula. Otherwise a
             // name would sit inside a floored — or a true-scale — Moon (D86).
@@ -151,30 +180,42 @@ class SolarSystemLayer(
             labels +=
                 LabelPrimitive(
                     pos = pos,
-                    text = strings.bodyName(body),
+                    text =
+                        strings.bodyName(body).let {
+                            if (hiddenPin) strings.tooFaintLabel(it) else it
+                        },
                     style =
                         LabelStyle(
                             LabelSize.STANDARD,
                             LABEL_COLOR,
+                            offsetDp =
+                                if (hiddenPin) {
+                                    SearchPinLayer.LABEL_OFFSET_DP
+                                } else {
+                                    LabelStyle.DEFAULT_OFFSET_DP
+                                },
                             clearanceDeg = clearanceDeg,
                             clearanceMinScreenFraction =
                                 minScreenFraction(body, time, discSize) * LABEL_CLEARANCE,
                             clearanceMinSizeDp = MIN_BODY_SIZE_DP * LABEL_CLEARANCE,
                         ),
                     priority = CatalogLayers.labelPriority(magnitude),
-                    // Exempt from the FOV→magnitude gate, the way named deep-sky objects
-                    // effectively are via their bonus: there are only ten bodies here, and a
-                    // user who turns the planet layer on wants Neptune (mag ~7.8) and Pluto
-                    // (~14) named, not silently dropped for being faint. The true magnitude
-                    // still sets the decluttering priority above, so a planet label never wins
-                    // a screen-space conflict against a brighter star.
+                    // No FOV gate: there are ten bodies, and a planet is labeled whenever it is
+                    // drawn. The sky limit alone hides it, by live magnitude, as it fades the
+                    // image. Priority keeps the honest brightness order.
                     magnitudeForThresholding = null,
+                    skyLimitMagnitude = limitMagnitude,
                     // Every solar-system body ships an info card, so every one of these
                     // labels is tappable.
                     hasDetail = true,
                 )
         }
-        return LayerScene(depth = depth, images = imagePrimitives, labels = labels)
+        return LayerScene(
+            depth = depth,
+            points = glows,
+            images = imagePrimitives,
+            labels = labels,
+        )
     }
 
     /**
@@ -370,6 +411,8 @@ class SolarSystemLayer(
             strings: Flow<LayerStrings>,
             location: Flow<LatLong>,
             settings: Settings,
+            pinnedBody: Flow<SolarSystemBody?> = flowOf(null),
+            magnitudeLimit: Flow<Double?> = flowOf(null),
         ): SolarSystemLayer =
             SolarSystemLayer(
                 ephemeris,
@@ -381,6 +424,8 @@ class SolarSystemLayer(
                     LayerParameter.DISC_SIZE_PARAMETER.key,
                     LayerParameter.DISC_SIZE_PARAMETER.defaultOption,
                 ),
+                pinnedBody,
+                magnitudeLimit,
             )
 
         /**
@@ -416,6 +461,9 @@ class SolarSystemLayer(
          * body is genuinely visible and tappable, not a single physical pixel on a 3x screen.
          */
         private const val MIN_BODY_SIZE_DP = 3.0
+
+        /** The glow is for point-like bodies; the Sun and Moon are discs (§2.3). */
+        private val NO_GLOW = setOf(SolarSystemBody.SUN, SolarSystemBody.MOON)
 
         /** A name clears its disc by this fraction of the drawn diameter. */
         private const val LABEL_CLEARANCE = 0.6

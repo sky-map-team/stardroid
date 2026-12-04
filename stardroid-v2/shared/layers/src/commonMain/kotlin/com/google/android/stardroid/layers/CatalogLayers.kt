@@ -15,6 +15,7 @@ import com.google.android.stardroid.catalog.Figure
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.TypeCode
+import com.google.android.stardroid.render.api.DeepSkyVisibility
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
@@ -50,7 +51,7 @@ object CatalogLayers {
     private const val CONSTELLATION_LINE_WIDTH_DP = 1.5
 
     /** The v1 icons are 40 px bitmaps authored for ~2x density: 20 dp on screen. */
-    private const val DSO_ICON_SIZE_DP = 20.0
+    internal const val DSO_ICON_SIZE_DP = 20.0
 
     /**
      * All three catalog layers, wired to [catalog] and re-emitting on [locale] change. Stars are
@@ -135,6 +136,7 @@ object CatalogLayers {
                             iconFor(it.type),
                             DSO_ICON_SIZE_DP,
                             tint = SkyColors.DEEP_SKY_ICON,
+                            magnitude = effectiveMagnitude(it),
                         ),
                     )
                 }
@@ -144,7 +146,7 @@ object CatalogLayers {
                         obj,
                         LabelSize.MINOR,
                         SkyColors.DEEP_SKY_LABEL,
-                        magnitudeBonus = DSO_LABEL_MAGNITUDE_BONUS,
+                        skyLimitMagnitude = effectiveMagnitude(obj),
                         // Past the type icon's lower half.
                         offsetDp = DSO_ICON_SIZE_DP / 2 + 2.0,
                     )
@@ -218,18 +220,15 @@ object CatalogLayers {
      * designation ("Alpha Cygni" — searchable, but not label-worthy); the declutterer ranks
      * the rest by [labelPriority].
      *
-     * [magnitudeBonus] brightens the magnitude the *declutterer* sees (not the decluttering
-     * [labelPriority], which keeps the true magnitude). Deep-sky objects use it because the
-     * shared FOV→magnitude threshold tops out near 8.4 at maximum zoom, so a faint-but-famous
-     * DSO like the Ring Nebula (M57, mag 9.0) would otherwise never earn a label however far
-     * you zoom in. Named DSOs are few and worth labeling; a mag-9 *star* is one of ~10^5 and
-     * stays gated because stars pass no bonus.
+     * Stars keep the zoom-dependent FOV→magnitude gate, being ~10^5 of them. A deep-sky label
+     * skips it and passes [skyLimitMagnitude] instead: it shows iff its icon is drawn, and the
+     * declutterer only resolves overlap, by [labelPriority].
      */
     private fun label(
         obj: CatalogObject,
         size: LabelSize,
         color: Rgba,
-        magnitudeBonus: Double = 0.0,
+        skyLimitMagnitude: Double? = null,
         offsetDp: Double = LabelStyle.DEFAULT_OFFSET_DP,
         obeysMagnitudeLimit: Boolean = false,
     ): LabelPrimitive? {
@@ -239,7 +238,8 @@ object CatalogLayers {
             text = obj.name,
             style = LabelStyle(size, color, offsetDp = offsetDp),
             priority = labelPriority(obj.magnitude),
-            magnitudeForThresholding = obj.magnitude?.minus(magnitudeBonus),
+            magnitudeForThresholding = obj.magnitude.takeIf { skyLimitMagnitude == null },
+            skyLimitMagnitude = skyLimitMagnitude,
             hasDetail = obj.hasInfoCard,
             obeysMagnitudeLimit = obeysMagnitudeLimit,
         )
@@ -257,10 +257,6 @@ object CatalogLayers {
 
     private const val FAINT_MAGNITUDE_FALLBACK = 6.0
 
-    /**
-     * Magnitude the declutterer subtracts from a deep-sky object's real magnitude. 2.0 lets M57
-     * (mag 9.0) and the rest of the Messier list clear the FOV→magnitude threshold once the user
-     * has zoomed in to look, without flooding wide-field views with faint-DSO labels.
-     */
-    private const val DSO_LABEL_MAGNITUDE_BONUS = 2.0
+    private fun effectiveMagnitude(obj: CatalogObject): Double? =
+        DeepSkyVisibility.effectiveMagnitude(obj.magnitude, obj.sizeArcmin)
 }

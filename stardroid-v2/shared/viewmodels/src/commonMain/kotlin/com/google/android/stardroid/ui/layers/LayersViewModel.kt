@@ -154,7 +154,7 @@ class LayersViewModel(
         viewModelScope.launch { settings.setShowHud(enabled) }
     }
 
-    /** The Sky section's "Faintest star" limit; null is the slider's "All stars" end. */
+    /** The Sky section's "Faintest object" limit; null is the slider's "Everything" end. */
     val faintestStar: StateFlow<Double?> =
         skySettings.faintestStarMagnitude.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
@@ -202,6 +202,14 @@ class LayersViewModel(
     fun setZoomReveals(enabled: Boolean) {
         trackToggle("zoom_reveals", enabled)
         viewModelScope.launch { skySettings.setZoomReveals(enabled) }
+    }
+
+    /** The Sky section's "Bright star glow" switch (sky-legibility.md §2.3). */
+    val firstMagnitudeGlow: StateFlow<Boolean> =
+        settings.firstMagnitudeGlow.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    fun setFirstMagnitudeGlow(enabled: Boolean) {
+        viewModelScope.launch { settings.setFirstMagnitudeGlow(enabled) }
     }
 
     // Registry parameters minus notification opt-ins while the experiment is off.

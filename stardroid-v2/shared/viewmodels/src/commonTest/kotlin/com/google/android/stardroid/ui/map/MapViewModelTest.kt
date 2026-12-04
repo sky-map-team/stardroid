@@ -608,6 +608,15 @@ class MapViewModelTest {
         }
 
     @Test
+    fun `the bright star glow switch reaches render state`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            assertThat(vm.renderState.first().firstMagnitudeGlow).isTrue()
+            settings.setFirstMagnitudeGlow(false)
+            assertThat(vm.renderState.first().firstMagnitudeGlow).isFalse()
+        }
+
+    @Test
     fun `the faintest-star limit reaches render state - live while dragged and then persisted`() =
         testScope.runCurrentTest {
             val vm = viewModel()

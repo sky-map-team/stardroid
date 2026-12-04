@@ -15,7 +15,8 @@ struct FrameUniforms {
     float4x4 viewProj;
     // x: viewport width px, y: viewport height px, z: density (dp → px), w: night mode (0 or 1).
     float4 viewport;
-    // x: magnitude limit (a huge value when there is none). y: ChartHalo.strength. z, w: unused.
+    // x: magnitude limit (a huge value when there is none). y: ChartHalo.strength.
+    // z: FirstMagnitudeGlow.strength. w: unused.
     float4 params;
     // xyz: HorizonDimming.activeZenith, unit length. w: 1 while it is set, else 0.
     float4 horizon;
@@ -75,6 +76,35 @@ inline float4 chartHalo(float4 star, float haloAlpha, float d, float discRadius,
     float alpha = starAlpha + ring * (1.0 - starAlpha);
     if (alpha <= 0.0) return float4(0.0);
     return float4(star.rgb * (starAlpha / alpha), alpha);
+}
+
+// FirstMagnitudeGlow, transcribed.
+constant float FIRST_MAGNITUDE_GLOW_MAX_MAGNITUDE = 1.5;
+constant float FIRST_MAGNITUDE_GLOW_DIAMETER_RATIO = 2.5;
+constant float FIRST_MAGNITUDE_GLOW_ALPHA = 0.25;
+
+inline float firstMagnitudeGlowAlpha(float magnitude, float magnitudeAlpha, float strength) {
+    bool applies = magnitude > CHART_HALO_MIN_MAGNITUDE
+        && magnitude < FIRST_MAGNITUDE_GLOW_MAX_MAGNITUDE;
+    return applies ? FIRST_MAGNITUDE_GLOW_ALPHA * magnitudeAlpha * strength : 0.0;
+}
+
+inline float firstMagnitudeGlowSpritePx(float discPx, float ringPx, float glowAlpha) {
+    return glowAlpha > 0.0 ? max(ringPx, FIRST_MAGNITUDE_GLOW_DIAMETER_RATIO * discPx) : ringPx;
+}
+
+// FirstMagnitudeGlow.fragment: the chart-halo disc and ring over the glow.
+inline float4 pointSprite(
+    float4 star, float haloAlpha, float glowAlpha, float d, float discRadius, float ringRadius,
+    float aa
+) {
+    float4 top =
+        chartHalo(star, haloAlpha, d / ringRadius, discRadius / ringRadius, aa / ringRadius);
+    float glow =
+        glowAlpha * smoothstep(0.0, discRadius, d) * (1.0 - smoothstep(discRadius, 1.0, d));
+    float alpha = top.a + glow * (1.0 - top.a);
+    if (alpha <= 0.0) return float4(0.0);
+    return float4((top.rgb * top.a + star.rgb * glow * (1.0 - top.a)) / alpha, alpha);
 }
 
 // The four corners of a unit quad in triangle-strip order (LL, UL, LR, UR), from the vertex id.

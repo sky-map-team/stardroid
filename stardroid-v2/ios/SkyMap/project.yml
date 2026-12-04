@@ -95,6 +95,12 @@ targets:
         # Read by both bundles' Kotlin (WidgetSharedStore, MoonWidgets).
         SkyMapAppGroup: $(SKYMAP_APP_GROUP)
         SkyMapURLScheme: $(SKYMAP_URL_SCHEME)
+        # The app's strings are Compose resources, not .lproj folders, so iOS sees one localization
+        # and hides Settings > Sky Map > Language. Declaring the core locales (.tmconfig.toml)
+        # shows the per-app picker; the choice reaches NSLocale.preferredLanguages (IosAppGraph).
+        CFBundleLocalizations:
+          [en, en-GB, ar, cs, cy, da, de, el, es, fa, fr, hi, id, it, ja, ko, ms, nb, nl, pl, pt,
+           sk, sl, sv, th, tr, uk, zh-Hans, zh-Hant]
         # Links to an object's card (ObjectLink), which the widgets open the app with.
         CFBundleURLTypes:
           - CFBundleURLName: io.penterakt.skymap.object

@@ -17,6 +17,9 @@ import com.google.android.stardroid.render.api.ImageQuad
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
+import com.google.android.stardroid.render.api.PointAppearance
+import com.google.android.stardroid.render.api.PointPrimitive
+import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.Terminator
@@ -55,10 +58,15 @@ class MetalImageTest {
     private fun render(
         vararg images: ImagePrimitive,
         loader: (ImageRef) -> UIImage? = { if (it == disc) whiteDisc() else null },
+        points: List<PointPrimitive> = emptyList(),
     ): Frame {
         val renderer = MetalSkyRenderer(device, density = 1f, imageLoader = loader)
         renderer.setCamera(camera)
-        renderer.submit(LayerId("images"), LayerScene(0, images = images.toList()))
+        renderer.setRenderState(RenderState(firstMagnitudeGlow = true))
+        renderer.submit(
+            LayerId("images"),
+            LayerScene(0, images = images.toList(), points = points),
+        )
         return renderOffscreen(device, renderer, size, size)
     }
 
@@ -87,6 +95,21 @@ class MetalImageTest {
         // A 10° image spans 2 sin 5° of chord; the disc fills 62 of its 64 px.
         val expected = 2 * focalPx * kotlin.math.sin(5.0 * DEGREES_TO_RADIANS) * 62 / 64
         assertThat(litWidth(frame).toDouble()).isWithin(3.0).of(expected)
+    }
+
+    @Test
+    fun aPlanetDrawnLargerThanItsGlowHidesIt() {
+        // Venus zoomed in (a field report): the glow-only point stayed a few px wide on a dark
+        // disc hundreds of px across and showed as a ring at its centre. The disc is unlit, so
+        // any glow over it would show.
+        val dark = image(angularSizeDeg = 20.0, terminator = Terminator(0.0, 0.0))
+        val glow = PointPrimitive(Vector3.UNIT_Y, PointAppearance.Glow(magnitude = -4.0))
+        val without = render(dark)
+        val with = render(dark, points = listOf(glow))
+        with.savePng("image-over-glow")
+        for (x in size / 2 - 30..size / 2 + 30) {
+            assertThat(with.red(x, size / 2)).isEqualTo(without.red(x, size / 2))
+        }
     }
 
     @Test

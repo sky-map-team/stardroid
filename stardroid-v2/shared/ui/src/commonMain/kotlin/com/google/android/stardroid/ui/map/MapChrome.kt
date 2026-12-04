@@ -1194,6 +1194,7 @@ fun LayersSheet(
     val zoomReveals by layersViewModel.zoomReveals.collectAsStateWithLifecycle()
     val visibleStarCount by layersViewModel.visibleStarCount.collectAsStateWithLifecycle()
     val starColors by layersViewModel.starColors.collectAsStateWithLifecycle()
+    val firstMagnitudeGlow by layersViewModel.firstMagnitudeGlow.collectAsStateWithLifecycle()
     val satelliteDataMissing by
         layersViewModel.satelliteDataMissing.collectAsStateWithLifecycle()
     // Reference elements are a fixed set; anything else (all object layers, and whatever
@@ -1249,6 +1250,8 @@ fun LayersSheet(
                 visibleStarCount = visibleStarCount,
                 starColors = starColors,
                 onStarColorsChange = layersViewModel::setStarColors,
+                firstMagnitudeGlow = firstMagnitudeGlow,
+                onFirstMagnitudeGlowChange = layersViewModel::setFirstMagnitudeGlow,
             )
             LayerGroupHeader(Res.string.layers_group_objects)
             for (toggle in objects) {

@@ -95,6 +95,30 @@ class PointDrawerTest {
     }
 
     @Test
+    fun `a glow point bakes no disc and the star ramp size, matching PointVertices`() {
+        val point = PointPrimitive(Vector3(0.0, 1.0, 0.0), PointAppearance.Glow(magnitude = -2.5))
+        val v = vertex(PointDrawer.build(listOf(point)), 0)
+
+        assertThat(v[6]).isEqualTo(0f)
+        assertThat(v[7]).isEqualTo(StellarRamps.starSizeDp(-2.5))
+        assertThat(v[8]).isEqualTo(-2.5f)
+        assertThat(v.toList()).isEqualTo(PointVertices.build(listOf(point)).data.toList())
+    }
+
+    @Test
+    fun `glow points come first, matching PointVertices`() {
+        val points =
+            listOf(
+                PointPrimitive(Vector3(0.0, 1.0, 0.0), PointAppearance.Stellar(magnitude = 1.0)),
+                PointPrimitive(Vector3(1.0, 0.0, 0.0), PointAppearance.Glow(magnitude = -2.5)),
+            )
+        val built = PointDrawer.build(points)
+        assertThat(built.glowCount).isEqualTo(1)
+        val all = (0 until built.vertexCount).flatMap { vertex(built, it).toList() }
+        assertThat(all).isEqualTo(PointVertices.build(points).data.toList())
+    }
+
+    @Test
     fun `an empty scene builds an empty buffer`() {
         assertThat(PointDrawer.build(emptyList()).vertexCount).isEqualTo(0)
     }

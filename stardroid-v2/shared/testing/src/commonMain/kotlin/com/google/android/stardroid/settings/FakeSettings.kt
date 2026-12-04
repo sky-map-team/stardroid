@@ -106,6 +106,14 @@ class FakeSettings : Settings {
         zoomRevealsState.value = enabled
     }
 
+    val firstMagnitudeGlowState = MutableStateFlow(true)
+
+    override val firstMagnitudeGlow: Flow<Boolean> = firstMagnitudeGlowState
+
+    override suspend fun setFirstMagnitudeGlow(enabled: Boolean) {
+        firstMagnitudeGlowState.value = enabled
+    }
+
     val tapToIdentifyState = MutableStateFlow(true)
 
     override val tapToIdentify: Flow<Boolean> = tapToIdentifyState

@@ -112,7 +112,7 @@ class CatalogLayersTest {
     }
 
     @Test
-    fun `only star labels obey the sky magnitude limit`() {
+    fun `star labels obey the sky limit through the FOV gate`() {
         val star = obj("star/sirius", LayerKind.STARS, "star", "Sirius", magnitude = -1.46)
         val dso = obj("dso/m31", LayerKind.DEEP_SKY, "galaxy.spiral", "M31", magnitude = 3.4)
         val starLabel =
@@ -122,26 +122,32 @@ class CatalogLayersTest {
 
         assertThat(starLabel.obeysMagnitudeLimit).isTrue()
         assertThat(dsoLabel.obeysMagnitudeLimit).isFalse()
+        assertThat(dsoLabel.skyLimitMagnitude).isEqualTo(3.4)
     }
 
     @Test
-    fun `deep-sky labels get a magnitude bonus so faint DSOs still label when zoomed in`() {
-        // The Ring Nebula: mag 9.0, fainter than the ~8.4 threshold reachable at maximum zoom.
+    fun `deep-sky labels skip the FOV gate and follow the sky limit with their icon`() {
         val ringNebula =
             obj("dso/m57", LayerKind.DEEP_SKY, "nebula.planetary", "Ring Nebula", magnitude = 9.0)
-        val dsoLabel =
-            CatalogLayers.DeepSkyMapping.toScene(20, listOf(ringNebula), emptyList())
-                .labels.single()
-        // A star of the same real magnitude keeps its true (un-bonused) filter magnitude.
+                .copy(sizeArcmin = 10.0)
+        val scene = CatalogLayers.DeepSkyMapping.toScene(20, listOf(ringNebula), emptyList())
+        val label = scene.labels.single()
+        val icon = scene.points.single().appearance as PointAppearance.Icon
+
+        assertThat(label.magnitudeForThresholding).isNull()
+        // 9.0 plus the 1.0 size penalty for a 10' object.
+        assertThat(label.skyLimitMagnitude!!).isWithin(1e-9).of(10.0)
+        assertThat(icon.magnitude!!).isWithin(1e-9).of(10.0)
+    }
+
+    @Test
+    fun `star labels keep the FOV gate and no sky-limit magnitude`() {
         val star = obj("star/faint", LayerKind.STARS, "star", "Faint", magnitude = 9.0)
-        val starLabel =
+        val label =
             CatalogLayers.StarsMapping().toScene(30, listOf(star), emptyList()).labels.single()
 
-        assertThat(starLabel.magnitudeForThresholding).isEqualTo(9.0)
-        // 9.0 brightened by the 2.0 DSO bonus clears the ~8.4 max-zoom threshold.
-        assertThat(dsoLabel.magnitudeForThresholding).isEqualTo(7.0)
-        assertThat(dsoLabel.magnitudeForThresholding!!)
-            .isLessThan(starLabel.magnitudeForThresholding!!)
+        assertThat(label.magnitudeForThresholding).isEqualTo(9.0)
+        assertThat(label.skyLimitMagnitude).isNull()
     }
 
     @Test

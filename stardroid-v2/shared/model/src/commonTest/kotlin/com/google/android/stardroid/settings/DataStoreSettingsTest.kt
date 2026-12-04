@@ -106,6 +106,16 @@ class DataStoreSettingsTest {
         }
 
     @Test
+    fun firstMagnitudeGlowDefaultsOnAndRoundTrips() =
+        runTest {
+            val settings =
+                DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
+            assertThat(settings.firstMagnitudeGlow.first()).isTrue()
+            settings.setFirstMagnitudeGlow(false)
+            assertThat(settings.firstMagnitudeGlow.first()).isFalse()
+        }
+
+    @Test
     fun startupStateSharesTheFile() =
         runTest {
             val store = settingsDataStore(path, CoroutineScope(Dispatchers.IO))

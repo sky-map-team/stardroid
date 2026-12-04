@@ -10,6 +10,7 @@
 package com.google.android.stardroid.render.gles3
 
 import com.google.android.stardroid.render.api.ChartHalo
+import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.MoonShading
@@ -129,6 +130,27 @@ class ShaderConstantParityTest {
     }
 
     @Test
+    fun `the first magnitude glow constants match their Kotlin originals`() {
+        val expected =
+            mapOf(
+                "FIRST_MAGNITUDE_GLOW_MAX_MAGNITUDE" to FirstMagnitudeGlow.MAX_MAGNITUDE,
+                "FIRST_MAGNITUDE_GLOW_DIAMETER_RATIO" to FirstMagnitudeGlow.DIAMETER_RATIO,
+                "FIRST_MAGNITUDE_GLOW_ALPHA" to FirstMagnitudeGlow.ALPHA,
+            )
+        for ((name, kotlinValue) in expected) {
+            assertThat(glslConstant(name)).isWithin(1e-6).of(kotlinValue.toDouble())
+        }
+    }
+
+    @Test
+    fun `the glow is scaled by the glow strength uniform PointDrawer sets`() {
+        val vert = source("point.vert")
+        assertThat(vert).containsMatch("(?m)^uniform float uGlowStrength;")
+        assertThat(vert)
+            .contains("vGlowAlpha = firstMagnitudeGlowAlpha(aMagnitude, fade, uGlowStrength);")
+    }
+
+    @Test
     fun `the horizon dimming constants match their Kotlin originals`() {
         assertThat(glslConstant("HORIZON_DIMMING_MAX_PENALTY_MAGNITUDES"))
             .isWithin(1e-12)
@@ -192,5 +214,11 @@ class ShaderConstantParityTest {
         // rather than boilerplate.
         val composed = ShaderProgram.compose("// common", "void main() {}", fragment = true)
         assertThat(composed).contains("precision highp float;")
+    }
+
+    @Test
+    fun `the image shader applies the CPU-side object fade to the alpha`() {
+        // ObjectFade.alpha is computed in Kotlin for both backends; the shader only multiplies.
+        assertThat(source("skyquad.frag")).contains("texel.a * uAlpha")
     }
 }
