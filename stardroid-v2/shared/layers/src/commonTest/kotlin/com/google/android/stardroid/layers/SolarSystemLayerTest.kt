@@ -80,10 +80,17 @@ class SolarSystemLayerTest {
                     FakeLayerStrings(),
                     LONDON,
                     pinned = SolarSystemBody.NEPTUNE,
+                    limit = 4.0,
                 )
             val neptune = FakeLayerStrings().bodyName(SolarSystemBody.NEPTUNE)
 
-            assertThat(scene.labels.first { it.text == neptune }.skyLimitMagnitude).isNull()
+            val label = scene.labels.first { it.text == "$neptune (too faint)" }
+            assertThat(label.skyLimitMagnitude).isNull()
+            assertThat(
+                scene.points.count {
+                    (it.appearance as? PointAppearance.Icon)?.image == SearchPinLayer.RING_IMAGE
+                },
+            ).isEqualTo(1)
             assertThat(scene.images.count { it.magnitude == null }).isEqualTo(1)
         }
 

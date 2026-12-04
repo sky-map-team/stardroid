@@ -30,6 +30,9 @@ class ResourceLayerStrings(
     override val west: String get() = resources.getString(R.string.west)
     override val ecliptic: String get() = resources.getString(R.string.ecliptic)
 
+    override fun tooFaintLabel(name: String): String =
+        resources.getString(R.string.label_too_faint, name)
+
     override fun bodyName(body: SolarSystemBody): String {
         val resId =
             when (body) {

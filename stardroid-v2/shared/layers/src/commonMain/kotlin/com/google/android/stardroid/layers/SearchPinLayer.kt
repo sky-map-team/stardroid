@@ -11,6 +11,8 @@ package com.google.android.stardroid.layers
 
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.TypeCode
+import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.LabelStyle
@@ -24,8 +26,9 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
 /**
- * Draws the star or deep-sky object being searched for when the magnitude limit would hide it, with its label, so
- * the search arrow never leads to empty sky (sky-legibility.md §1.9: search always wins). Empty
+ * Draws the star or deep-sky object being searched for when the magnitude limit would hide it,
+ * so the search arrow never leads to empty sky (sky-legibility.md §1.9: search always wins). It
+ * is ringed and labeled "too faint", so it is clear why it vanishes when the search ends. Empty
  * otherwise; the Stars layer draws the star itself whenever it is within the limit.
  *
  * Not user-toggleable: it is a part of search, not a layer of the sky.
@@ -33,16 +36,22 @@ import kotlinx.coroutines.flow.combine
 class SearchPinLayer(
     private val pinned: Flow<PinnedStar?>,
     private val magnitudeLimit: Flow<Double?>,
+    private val strings: Flow<LayerStrings>,
 ) : SkyLayer {
     override val id: LayerId = LAYER_ID
     override val depth: Int = DEPTH
 
     override fun scenes(): Flow<LayerScene> =
-        combine(pinned, magnitudeLimit) { target, limit -> sceneFor(target, limit) }
+        combine(
+            pinned,
+            magnitudeLimit,
+            strings,
+        ) { target, limit, str -> sceneFor(target, limit, str) }
 
     internal fun sceneFor(
         pinned: PinnedStar?,
         limit: Double?,
+        strings: LayerStrings,
     ): LayerScene {
         if (pinned == null || limit == null ||
             !HiddenObjects.isHidden(pinned.layerKind, pinned.magnitude, limit, pinned.sizeArcmin)
@@ -64,12 +73,12 @@ class SearchPinLayer(
             }
         return LayerScene(
             depth = DEPTH,
-            points = listOf(PointPrimitive(pinned.direction, appearance)),
+            points = listOf(PointPrimitive(pinned.direction, appearance), ringAt(pinned.direction)),
             labels =
                 listOf(
                     LabelPrimitive(
                         pos = pinned.direction,
-                        text = pinned.name,
+                        text = strings.tooFaintLabel(pinned.name),
                         style =
                             if (deepSky) {
                                 LabelStyle(
@@ -89,6 +98,16 @@ class SearchPinLayer(
     }
 
     companion object {
+        /** The ring drawn round a pinned object the limit hides (search_ring.webp, 40 dp). */
+        internal val RING_IMAGE = ImageRef("icon/search_ring")
+        internal const val RING_SIZE_DP = 40.0
+
+        internal fun ringAt(direction: Vector3) =
+            PointPrimitive(
+                direction,
+                PointAppearance.Icon(RING_IMAGE, RING_SIZE_DP, tint = SkyColors.SEARCH_RING),
+            )
+
         val LAYER_ID = LayerId("search/pin")
 
         // Over the Stars layer (30), under the horizon furniture.

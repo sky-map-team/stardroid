@@ -31,6 +31,7 @@ import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.Terminator
+import com.google.android.stardroid.settings.HiddenObjects
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -71,6 +72,8 @@ class SolarSystemLayer(
         flowOf(LayerParameter.DISC_SIZE_PARAMETER.defaultOption),
     /** The searched-for body, drawn at full strength even past the magnitude limit. */
     private val pinnedBody: Flow<SolarSystemBody?> = flowOf(null),
+    /** With [pinnedBody], decides whether the pinned body is hidden and so gets the ring. */
+    private val magnitudeLimit: Flow<Double?> = flowOf(null),
     private val mapContext: CoroutineContext = Dispatchers.Default,
 ) : SkyLayer {
     override val id = LAYER_ID
@@ -83,8 +86,13 @@ class SolarSystemLayer(
             var lastStrings: LayerStrings? = null
             var lastLocation: LatLong? = null
             var lastDiscSize: String? = null
-            var lastPinned: SolarSystemBody? = null
-            combine(clock, strings, location, discSize, pinnedBody) { time, str, loc, size, pin ->
+            var lastPinned: Pin? = null
+            // No pin means the limit is irrelevant here, so dragging the slider never rebuilds.
+            val pins =
+                combine(pinnedBody, magnitudeLimit) { body, limit ->
+                    if (body == null) Pin(null, null) else Pin(body, limit)
+                }
+            combine(clock, strings, location, discSize, pins) { time, str, loc, size, pin ->
                 Scene(time, str, loc, size, pin)
             }
                 .collect { (time, str, loc, size, pin) ->
@@ -99,7 +107,7 @@ class SolarSystemLayer(
                         lastStrings = str
                         lastLocation = loc
                         lastDiscSize = size
-                        emit(buildScene(time, str, loc, size, pin))
+                        emit(buildScene(time, str, loc, size, pin.body, pin.limit))
                     }
                 }
         }.flowOn(mapContext)
@@ -121,8 +129,10 @@ class SolarSystemLayer(
         val strings: LayerStrings,
         val location: LatLong,
         val discSize: String,
-        val pinned: SolarSystemBody?,
+        val pinned: Pin,
     )
+
+    private data class Pin(val body: SolarSystemBody?, val limit: Double?)
 
     internal fun buildScene(
         time: Instant,
@@ -130,6 +140,7 @@ class SolarSystemLayer(
         observer: LatLong,
         discSize: String = LayerParameter.DISC_SIZE_PARAMETER.defaultOption,
         pinned: SolarSystemBody? = null,
+        limit: Double? = null,
     ): LayerScene {
         val byDistance =
             BODIES.map { it to ephemeris.earthDistanceAu(it, time) }
@@ -147,6 +158,8 @@ class SolarSystemLayer(
             val magnitude = ephemeris.magnitude(body, time)
             // Search wins: the pinned body is exempt from the sky limit.
             val limitMagnitude = magnitude.takeIf { body != pinned }
+            val hiddenPin = body == pinned && HiddenObjects.isMagnitudeHidden(magnitude, limit)
+            if (hiddenPin) glows += SearchPinLayer.ringAt(pos)
             imagePrimitives +=
                 ImagePrimitive(
                     center = pos,
@@ -168,7 +181,10 @@ class SolarSystemLayer(
             labels +=
                 LabelPrimitive(
                     pos = pos,
-                    text = strings.bodyName(body),
+                    text =
+                        strings.bodyName(body).let {
+                            if (hiddenPin) strings.tooFaintLabel(it) else it
+                        },
                     style =
                         LabelStyle(
                             LabelSize.STANDARD,
@@ -391,6 +407,7 @@ class SolarSystemLayer(
             location: Flow<LatLong>,
             settings: Settings,
             pinnedBody: Flow<SolarSystemBody?> = flowOf(null),
+            magnitudeLimit: Flow<Double?> = flowOf(null),
         ): SolarSystemLayer =
             SolarSystemLayer(
                 ephemeris,
@@ -403,6 +420,7 @@ class SolarSystemLayer(
                     LayerParameter.DISC_SIZE_PARAMETER.defaultOption,
                 ),
                 pinnedBody,
+                magnitudeLimit,
             )
 
         /**

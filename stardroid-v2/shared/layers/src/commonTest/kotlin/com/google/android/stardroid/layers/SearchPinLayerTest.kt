@@ -20,32 +20,36 @@ import kotlinx.coroutines.flow.flowOf
 import kotlin.test.Test
 
 class SearchPinLayerTest {
-    private val layer = SearchPinLayer(flowOf(null), flowOf(null))
+    private val strings = FakeLayerStrings()
+    private val layer = SearchPinLayer(flowOf(null), flowOf(null), flowOf(FakeLayerStrings()))
     private val faint = PinnedStar(Vector3(1.0, 0.0, 0.0), "Faint", magnitude = 7.0)
 
     @Test
     fun `a searched star past the limit is drawn at full strength with its label`() {
-        val scene = layer.sceneFor(faint, limit = 4.0)
+        val scene = layer.sceneFor(faint, limit = 4.0, strings)
 
-        val star = scene.points.single().appearance as PointAppearance.Stellar
+        val star = scene.points.first().appearance as PointAppearance.Stellar
         assertThat(StellarRamps.magnitudeAlpha(star.magnitude, 4.0)).isEqualTo(1f)
         val label = scene.labels.single()
-        assertThat(label.text).isEqualTo("Faint")
+        assertThat(label.text).isEqualTo("Faint (too faint)")
+        // Ringed, so it reads as a search result rather than a star the sky limit missed.
+        assertThat(scene.points.map { (it.appearance as? PointAppearance.Icon)?.image })
+            .contains(SearchPinLayer.RING_IMAGE)
         // Exempt from the zoom-dependent label gate, so the name shows however far out.
         assertThat(label.magnitudeForThresholding).isNull()
     }
 
     @Test
     fun `a searched star within the limit is left to the Stars layer`() {
-        val scene = layer.sceneFor(faint.copy(magnitude = 3.0), limit = 4.0)
+        val scene = layer.sceneFor(faint.copy(magnitude = 3.0), limit = 4.0, strings)
         assertThat(scene.points).isEmpty()
         assertThat(scene.labels).isEmpty()
     }
 
     @Test
     fun `nothing is drawn with no search or no limit`() {
-        assertThat(layer.sceneFor(null, limit = 4.0).points).isEmpty()
-        assertThat(layer.sceneFor(faint, limit = null).points).isEmpty()
+        assertThat(layer.sceneFor(null, limit = 4.0, strings).points).isEmpty()
+        assertThat(layer.sceneFor(faint, limit = null, strings).points).isEmpty()
     }
 
     @Test
@@ -58,12 +62,12 @@ class SearchPinLayerTest {
                 layerKind = LayerKind.DEEP_SKY,
                 type = TypeCode("galaxy.spiral"),
             )
-        val scene = layer.sceneFor(galaxy, limit = 4.0)
+        val scene = layer.sceneFor(galaxy, limit = 4.0, strings)
 
-        val icon = scene.points.single().appearance as PointAppearance.Icon
+        val icon = scene.points.first().appearance as PointAppearance.Icon
         // No magnitude, so the renderer never fades it.
         assertThat(icon.magnitude).isNull()
-        assertThat(scene.labels.single().text).isEqualTo("Faint Galaxy")
+        assertThat(scene.labels.single().text).isEqualTo("Faint Galaxy (too faint)")
         assertThat(scene.labels.single().skyLimitMagnitude).isNull()
     }
 
@@ -77,6 +81,6 @@ class SearchPinLayerTest {
                 layerKind = LayerKind.DEEP_SKY,
                 type = TypeCode("galaxy.spiral"),
             )
-        assertThat(layer.sceneFor(galaxy, limit = 4.0).points).isEmpty()
+        assertThat(layer.sceneFor(galaxy, limit = 4.0, strings).points).isEmpty()
     }
 }
