@@ -1,43 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 279" width="400" height="279"><rect width="100%" height="100%" fill="#0b1020"/>
-<circle cx="92" cy="25" r="2.7" fill="#dfe6f5"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 278" width="400" height="278"><rect width="100%" height="100%" fill="#0b1020"/>
+<circle cx="90" cy="25" r="2.7" fill="#dfe6f5"/>
 <circle cx="96" cy="170" r="1.9" fill="#dfe6f5"/>
-<circle cx="149" cy="157" r="1.8" fill="#dfe6f5"/>
-<circle cx="367" cy="161" r="1.8" fill="#dfe6f5"/>
-<circle cx="43" cy="66" r="1.8" fill="#dfe6f5"/>
-<circle cx="175" cy="253" r="1.6" fill="#dfe6f5"/>
-<circle cx="263" cy="233" r="1.6" fill="#dfe6f5"/>
-<circle cx="33" cy="183" r="1.5" fill="#dfe6f5"/>
-<circle cx="270" cy="96" r="1.5" fill="#dfe6f5"/>
-<circle cx="337" cy="133" r="1.4" fill="#dfe6f5"/>
-<circle cx="322" cy="95" r="1.4" fill="#dfe6f5"/>
-<circle cx="254" cy="169" r="1.4" fill="#dfe6f5"/>
-<circle cx="306" cy="103" r="1.3" fill="#dfe6f5"/>
-<circle cx="87" cy="86" r="1.2" fill="#dfe6f5"/>
-<circle cx="379" cy="217" r="1.2" fill="#dfe6f5"/>
-<circle cx="276" cy="137" r="1.2" fill="#dfe6f5"/>
-<circle cx="88" cy="100" r="1.1" fill="#dfe6f5"/>
-<circle cx="145" cy="55" r="1.1" fill="#dfe6f5"/>
-<circle cx="81" cy="239" r="1.0" fill="#dfe6f5"/>
-<circle cx="79" cy="87" r="1.0" fill="#dfe6f5"/>
-<circle cx="263" cy="65" r="1.0" fill="#dfe6f5"/>
-<circle cx="103" cy="176" r="1.0" fill="#dfe6f5"/>
-<circle cx="3" cy="22" r="1.0" fill="#dfe6f5"/>
-<circle cx="153" cy="47" r="1.0" fill="#dfe6f5"/>
-<circle cx="234" cy="185" r="1.0" fill="#dfe6f5"/>
+<circle cx="149" cy="156" r="1.8" fill="#dfe6f5"/>
+<circle cx="367" cy="158" r="1.8" fill="#dfe6f5"/>
+<circle cx="42" cy="67" r="1.8" fill="#dfe6f5"/>
+<circle cx="176" cy="253" r="1.6" fill="#dfe6f5"/>
+<circle cx="264" cy="232" r="1.6" fill="#dfe6f5"/>
+<circle cx="33" cy="184" r="1.5" fill="#dfe6f5"/>
+<circle cx="270" cy="94" r="1.5" fill="#dfe6f5"/>
+<circle cx="337" cy="131" r="1.4" fill="#dfe6f5"/>
+<circle cx="321" cy="93" r="1.4" fill="#dfe6f5"/>
+<circle cx="254" cy="168" r="1.4" fill="#dfe6f5"/>
+<circle cx="305" cy="101" r="1.3" fill="#dfe6f5"/>
+<circle cx="86" cy="86" r="1.2" fill="#dfe6f5"/>
+<circle cx="380" cy="214" r="1.2" fill="#dfe6f5"/>
+<circle cx="275" cy="135" r="1.2" fill="#dfe6f5"/>
+<circle cx="87" cy="100" r="1.1" fill="#dfe6f5"/>
+<circle cx="144" cy="55" r="1.1" fill="#dfe6f5"/>
+<circle cx="82" cy="239" r="1.0" fill="#dfe6f5"/>
+<circle cx="78" cy="88" r="1.0" fill="#dfe6f5"/>
+<circle cx="262" cy="64" r="1.0" fill="#dfe6f5"/>
+<circle cx="103" cy="177" r="1.0" fill="#dfe6f5"/>
+<circle cx="2" cy="23" r="1.0" fill="#dfe6f5"/>
+<circle cx="152" cy="47" r="1.0" fill="#dfe6f5"/>
+<circle cx="234" cy="184" r="1.0" fill="#dfe6f5"/>
 <circle cx="161" cy="166" r="1.0" fill="#dfe6f5"/>
-<circle cx="167" cy="8" r="1.0" fill="#dfe6f5"/>
-<circle cx="354" cy="19" r="1.0" fill="#dfe6f5"/>
-<circle cx="362" cy="248" r="1.0" fill="#dfe6f5"/>
-<circle cx="186" cy="246" r="1.0" fill="#dfe6f5"/>
-<circle cx="165" cy="50" r="1.0" fill="#dfe6f5"/>
+<circle cx="165" cy="7" r="1.0" fill="#dfe6f5"/>
+<circle cx="352" cy="17" r="1.0" fill="#dfe6f5"/>
+<circle cx="363" cy="245" r="1.0" fill="#dfe6f5"/>
+<circle cx="187" cy="245" r="1.0" fill="#dfe6f5"/>
+<circle cx="164" cy="50" r="1.0" fill="#dfe6f5"/>
 <circle cx="103" cy="208" r="1.0" fill="#dfe6f5"/>
-<circle cx="59" cy="239" r="1.0" fill="#dfe6f5"/>
-<circle cx="342" cy="109" r="1.0" fill="#dfe6f5"/>
+<circle cx="60" cy="240" r="1.0" fill="#dfe6f5"/>
+<circle cx="341" cy="106" r="1.0" fill="#dfe6f5"/>
 <circle cx="36" cy="256" r="1.0" fill="#dfe6f5"/>
-<circle cx="225" cy="158" r="1.0" fill="#dfe6f5"/>
-<circle cx="329" cy="121" r="1.0" fill="#dfe6f5"/>
-<polyline points="92,25 149,157 96,170 33,183 92,25" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
-<polyline points="149,157 254,169 263,233 175,253 149,157" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
-<polyline points="254,169 270,96 306,103 322,95 337,133 306,103" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
-<polyline points="337,133 367,161" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<circle cx="225" cy="157" r="1.0" fill="#dfe6f5"/>
+<circle cx="328" cy="119" r="1.0" fill="#dfe6f5"/>
+<polyline points="90,25 149,156 96,170 33,184 90,25" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<polyline points="149,156 254,168 264,232 176,253 149,156" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<polyline points="254,168 270,94 305,101 321,93 337,131 305,101" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<polyline points="337,131 367,158" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
 <text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Pavo (before)</text></svg>

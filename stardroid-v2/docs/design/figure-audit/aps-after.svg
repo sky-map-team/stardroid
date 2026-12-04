@@ -6,5 +6,5 @@
 <circle cx="353" cy="229" r="1.0" fill="#dfe6f5"/>
 <circle cx="132" cy="121" r="1.0" fill="#dfe6f5"/>
 <circle cx="335" cy="58" r="1.0" fill="#dfe6f5"/>
-<polyline points="324,165 132,123 76,76 105,133" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<polyline points="324,165 105,133 76,76 132,123" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
 <text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Apus (after)</text></svg>

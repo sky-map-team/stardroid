@@ -1,14 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 364" width="400" height="364"><rect width="100%" height="100%" fill="#0b1020"/>
-<circle cx="371" cy="288" r="2.7" fill="#dfe6f5"/>
-<circle cx="356" cy="44" r="2.1" fill="#dfe6f5"/>
-<circle cx="268" cy="321" r="1.8" fill="#dfe6f5"/>
-<circle cx="44" cy="246" r="1.4" fill="#dfe6f5"/>
-<circle cx="180" cy="193" r="1.3" fill="#dfe6f5"/>
-<circle cx="318" cy="158" r="1.3" fill="#dfe6f5"/>
-<circle cx="33" cy="295" r="1.2" fill="#dfe6f5"/>
-<circle cx="307" cy="12" r="1.1" fill="#dfe6f5"/>
-<circle cx="290" cy="148" r="1.0" fill="#dfe6f5"/>
-<circle cx="235" cy="225" r="1.0" fill="#dfe6f5"/>
-<circle cx="53" cy="47" r="1.0" fill="#dfe6f5"/>
-<polyline points="356,44 180,193 44,246 268,321 356,44" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 360" width="400" height="360"><rect width="100%" height="100%" fill="#0b1020"/>
+<circle cx="368" cy="286" r="2.7" fill="#dfe6f5"/>
+<circle cx="357" cy="43" r="2.1" fill="#dfe6f5"/>
+<circle cx="265" cy="317" r="1.8" fill="#dfe6f5"/>
+<circle cx="43" cy="240" r="1.4" fill="#dfe6f5"/>
+<circle cx="179" cy="189" r="1.3" fill="#dfe6f5"/>
+<circle cx="317" cy="156" r="1.3" fill="#dfe6f5"/>
+<circle cx="32" cy="288" r="1.2" fill="#dfe6f5"/>
+<circle cx="308" cy="11" r="1.1" fill="#dfe6f5"/>
+<circle cx="289" cy="146" r="1.0" fill="#dfe6f5"/>
+<circle cx="233" cy="222" r="1.0" fill="#dfe6f5"/>
+<circle cx="55" cy="43" r="1.0" fill="#dfe6f5"/>
+<polyline points="357,43 179,189 43,240" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<polyline points="179,189 264,317" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
 <text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Indus (after)</text></svg>

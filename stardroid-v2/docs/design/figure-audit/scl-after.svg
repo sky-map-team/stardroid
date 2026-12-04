@@ -8,10 +8,10 @@
 <circle cx="158" cy="43" r="1.0" fill="#dfe6f5"/>
 <circle cx="196" cy="136" r="1.0" fill="#dfe6f5"/>
 <circle cx="296" cy="88" r="1.0" fill="#dfe6f5"/>
-<circle cx="192" cy="23" r="1.0" fill="#dfe6f5"/>
+<circle cx="191" cy="23" r="1.0" fill="#dfe6f5"/>
 <circle cx="199" cy="25" r="1.0" fill="#dfe6f5"/>
 <circle cx="26" cy="98" r="1.0" fill="#dfe6f5"/>
 <circle cx="118" cy="55" r="1.0" fill="#dfe6f5"/>
 <circle cx="233" cy="48" r="1.0" fill="#dfe6f5"/>
-<polyline points="316,178 367,100 269,27 33,62" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<polyline points="269,27 367,99 316,178 33,62 269,27" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
 <text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Sculptor (after)</text></svg>

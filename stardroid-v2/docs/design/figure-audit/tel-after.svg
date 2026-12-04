@@ -18,5 +18,5 @@
 <circle cx="345" cy="3" r="1.0" fill="#dfe6f5"/>
 <circle cx="199" cy="56" r="1.0" fill="#dfe6f5"/>
 <circle cx="34" cy="44" r="1.0" fill="#dfe6f5"/>
-<polyline points="361,44 289,111 299,41" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<polyline points="361,44 299,41 289,111" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
 <text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Telescopium (after)</text></svg>
