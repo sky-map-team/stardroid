@@ -162,6 +162,9 @@ internal fun SkySection(
 
 private val LEGEND_MAGNITUDES = 1..6
 
+// Numbers sit quieter than the discs they label.
+private const val LEGEND_LABEL_ALPHA = 0.7f
+
 /**
  * Discs at the size and brightness the map draws each magnitude, from the renderer's own ramp so
  * the key cannot drift from the sky. Decorative: the slider already says the number.
@@ -194,7 +197,7 @@ private fun StarLegend() {
                 Text(
                     magnitude.toString(),
                     style = MaterialTheme.typography.labelSmall,
-                    color = star,
+                    color = star.copy(alpha = LEGEND_LABEL_ALPHA),
                 )
             }
         }
