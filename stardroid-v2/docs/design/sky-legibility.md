@@ -166,14 +166,21 @@ ground colour) is a background layer, so it stays in the Layers sheet with the o
 Customize holds only settings that change *which stars you see*. The two are linked only through
 the daytime floor (§1.4).
 
-**Open: do the per-star appearance options belong on the Stars layer instead?** Star colour (W11)
-and the first-magnitude glow (W12) change how stars are drawn, not which are shown, and neither
-applies when the Stars layer is off. Unlike the limit, they are properties of a layer, so they could
-be `LayerParameter`s on Stars (the glow also covers planets, so it may span two layers). Against:
-a "Sky" section that holds every legibility control is easier to find, and today's controls (slider,
-horizon dimming, zoom reveals, hidden outlines) all act on stars too, so moving only some splits the
-family. **Decision for now: they stay in the Sky section (W11 and W12 as built).** Revisit if the
-Sky section grows unwieldy.
+**Decided: the Sky section is collapsed, and star appearance lives on the Stars layer.** This
+reverses the earlier call to keep Star colour (W11) and the first-magnitude glow (W12) in the Sky
+section. Every new sky feature pushed the per-layer settings further below the fold when a layer
+was long-pressed, so:
+
+1. The sky-wide controls (Faintest star with its legend and live star count, Dim toward the
+   horizon, and Zoom reveals) sit behind **one summary row**, e.g. "Faintest star: 5.5" with a
+   chevron. It is collapsed by default and expands on tap.
+2. **Star colors and Bright star glow move to the Stars layer's own options**, shown when its
+   chevron is opened or its button is long-pressed. They change how stars are drawn, not which are
+   shown, and neither applies with the Stars layer off.
+3. **Zoom reveals** is sky-wide (it moves the limit for every layer), so it belongs in the
+   collapsed Sky section.
+
+Settings, persistence and `SkySettings` are unchanged; this is a UI move.
 
 - A **"Faintest star" slider** (mag 1–6.5, or deeper with a deep pack) with a graded-disc legend
   under it. This is the only place the magnitude number appears. Its default is "show
@@ -580,7 +587,7 @@ From the maintainer's review of the design (PR #1359):
 | Black chart halo at dusk (§2.2) | **Resolved by W2b.** Kept after comparing builds on a phone, but drawn only on a dark sky: it fades out between a Sun altitude of −12° and −6°. |
 
 Still open: the APK size budget for art (§7.2 item 6).
-Star colour and the glow stay in the Sky section for now; the arguments for the Stars layer are in §1.7.
+Star colour and the glow moved to the Stars layer, and the Sky section is collapsed by default (§1.7).
 
 ### 10.2 Work tasks
 

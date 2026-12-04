@@ -1245,10 +1245,6 @@ fun LayersSheet(
                 dimTowardHorizon = dimTowardHorizon,
                 onDimTowardHorizon = layersViewModel::setDimTowardHorizon,
                 visibleStarCount = visibleStarCount,
-                starColors = starColors,
-                onStarColorsChange = layersViewModel::setStarColors,
-                firstMagnitudeGlow = firstMagnitudeGlow,
-                onFirstMagnitudeGlowChange = layersViewModel::setFirstMagnitudeGlow,
             )
             LayerGroupHeader(Res.string.layers_group_objects)
             for (toggle in objects) {
@@ -1266,6 +1262,20 @@ fun LayersSheet(
                     help = layerHelp(toggle.id),
                     initiallyExpanded = toggle.id == expandLayer,
                     onExpandToggled = keepExpanded,
+                    extraOptions =
+                        if (toggle.id == CatalogLayers.STARS_LAYER_ID) {
+                            {
+                                StarsLayerOptions(
+                                    starColors = starColors,
+                                    onStarColorsChange = layersViewModel::setStarColors,
+                                    firstMagnitudeGlow = firstMagnitudeGlow,
+                                    onFirstMagnitudeGlowChange =
+                                        layersViewModel::setFirstMagnitudeGlow,
+                                )
+                            }
+                        } else {
+                            null
+                        },
                 )
                 if (toggle.id == SatelliteLayer.LAYER_ID && satelliteDataMissing) {
                     SatelliteEmptyStateCard()
@@ -1341,6 +1351,8 @@ private fun LayerRow(
     help: LayerHelp,
     initiallyExpanded: Boolean = false,
     onExpandToggled: () -> Unit = {},
+    // Layer-specific switches that are not LayerParameters (e.g. star appearance).
+    extraOptions: (@Composable () -> Unit)? = null,
 ) {
     var expanded by rememberSaveable(label) { mutableStateOf(initiallyExpanded) }
     var showHelp by rememberSaveable(label) { mutableStateOf(false) }
@@ -1355,7 +1367,7 @@ private fun LayerRow(
             onCheckedChange = onCheckedChange,
             enabled = enabled,
             subtitle = subtitle,
-            expandable = parameters.isNotEmpty(),
+            expandable = parameters.isNotEmpty() || extraOptions != null,
             expanded = expanded,
             onExpandToggle = {
                 onExpandToggled()
@@ -1369,6 +1381,9 @@ private fun LayerRow(
                     state = state,
                     onSelect = { onParameterChange(state.parameter.key, it) },
                 )
+            }
+            if (extraOptions != null) {
+                Column(Modifier.padding(start = 40.dp, bottom = 8.dp)) { extraOptions() }
             }
         }
     }
