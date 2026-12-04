@@ -35,7 +35,6 @@ import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.SkyRenderer
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.Viewport
-import com.google.android.stardroid.render.api.ZoomReveal
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
@@ -272,7 +271,7 @@ class MetalSkyRenderer(
                 projection,
                 viewport,
                 sprites,
-                state.magnitudeLimit,
+                state.revealedLimit(camera.fovDeg),
                 HorizonDimming.activeZenith(state),
             )
             drawSprites(encoder, viewport, state, haloTexels = 0f) { ref ->
@@ -428,7 +427,7 @@ class MetalSkyRenderer(
                 ObjectFade.alpha(
                     image.magnitude,
                     image.center,
-                    state.magnitudeLimit,
+                    state.revealedLimit(camera.fovDeg),
                     zenith,
                 )
             if (alpha <= 0f) continue
@@ -532,7 +531,7 @@ class MetalSkyRenderer(
         out[18] = viewport.density
         out[19] = if (state.nightMode) 1f else 0f
         out[MAGNITUDE_LIMIT_SLOT] =
-            ZoomReveal.limit(state.magnitudeLimit, state.zoomReveals, camera.fovDeg)?.toFloat()
+            state.revealedLimit(camera.fovDeg)?.toFloat()
                 ?: PointVertices.NO_MAGNITUDE_LIMIT
         out[HALO_STRENGTH_SLOT] = ChartHalo.strength(state)
         out[GLOW_STRENGTH_SLOT] = FirstMagnitudeGlow.strength(state)

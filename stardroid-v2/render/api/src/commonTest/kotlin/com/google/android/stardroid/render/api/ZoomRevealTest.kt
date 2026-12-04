@@ -59,4 +59,13 @@ class ZoomRevealTest {
         assertThat(HorizonDimming.limit(zoomed, horizon, zenith)!!).isWithin(1e-9).of(4.0)
         assertThat(HorizonDimming.limit(zoomed, zenith, zenith)!!).isWithin(1e-9).of(5.5)
     }
+
+    @Test
+    fun renderStateRaisesItsLimitOnlyWhenTheSwitchIsOn() {
+        val on = RenderState(magnitudeLimit = 4.0, zoomReveals = true)
+        assertThat(on.revealedLimit(3.0)).isEqualTo(5.5)
+        assertThat(on.revealedLimit(45.0)).isEqualTo(4.0)
+        assertThat(RenderState(magnitudeLimit = 4.0).revealedLimit(3.0)).isEqualTo(4.0)
+        assertThat(RenderState(zoomReveals = true).revealedLimit(3.0)).isNull()
+    }
 }

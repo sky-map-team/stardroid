@@ -12,12 +12,13 @@ package com.google.android.stardroid.render.api
 import kotlin.math.log10
 
 /**
- * "Reveal fainter stars when zoomed in" (sky-legibility.md §1.8, W8): below [ONSET_FOV_DEG] the
+ * "Reveal fainter objects when zoomed in" (sky-legibility.md §1.8, W8): below [ONSET_FOV_DEG] the
  * limit rises by up to [MAX_BONUS_MAGNITUDES], full at [FULL_FOV_DEG] and narrower. The bonus
  * depends only on the camera, so backends add it to the scalar limit on the CPU and feed that
  * through the existing limit uniform; there is no shader copy to keep in step.
  *
- * Order: zoom bonus first, then [HorizonDimming] subtracts its per-direction penalty. With no
+ * The raised limit is what every object is judged by (stars, planets, DSOs and their labels), via
+ * [RenderState.revealedLimit]. Order: zoom bonus first, then [HorizonDimming] subtracts its per-direction penalty. With no
  * limit (slider at "show everything") neither applies.
  */
 object ZoomReveal {

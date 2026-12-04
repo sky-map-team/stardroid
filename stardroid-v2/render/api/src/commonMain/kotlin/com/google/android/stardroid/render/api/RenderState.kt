@@ -35,7 +35,7 @@ import kotlin.math.asin
  *   horizon" is on: [magnitudeLimit] then drops toward the horizon ([HorizonDimming]). Separate
  *   from [skyGradient]'s zenith because that one is null whenever Sky coloring is off. Ignored
  *   without a [magnitudeLimit]. Need not be unit length; [HorizonDimming.activeZenith] normalizes.
- * @property zoomReveals "Reveal fainter stars when zoomed in": [magnitudeLimit] rises as the field
+ * @property zoomReveals "Reveal fainter objects when zoomed in": [magnitudeLimit] rises as the field
  *   of view narrows ([ZoomReveal]), before [horizonZenith] lowers it. Ignored without a limit.
  */
 data class RenderState(
@@ -56,6 +56,10 @@ data class RenderState(
      */
     val drawnSkyGradient: SkyGradient?
         get() = skyGradient?.takeUnless { nightMode || transparentBackground }
+
+    /** [magnitudeLimit] as raised by the zoom reveal at [fovDeg], which every object uses. */
+    fun revealedLimit(fovDeg: Double): Double? =
+        ZoomReveal.limit(magnitudeLimit, zoomReveals, fovDeg)
 }
 
 /**

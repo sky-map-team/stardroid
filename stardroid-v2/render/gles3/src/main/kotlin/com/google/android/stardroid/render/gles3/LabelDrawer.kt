@@ -346,10 +346,8 @@ object LabelDrawer {
                         glyph.magnitude,
                         magLimit,
                         glyph.obeysMagnitudeLimit,
-                        if (glyph.obeysMagnitudeLimit) {
+                        if (glyph.obeysMagnitudeLimit || glyph.skyLimitMagnitude != null) {
                             HorizonDimming.limit(magnitudeLimit, glyph.pos, horizonZenith)
-                        } else if (glyph.skyLimitMagnitude != null) {
-                            HorizonDimming.limit(state.magnitudeLimit, glyph.pos, horizonZenith)
                         } else {
                             null
                         },

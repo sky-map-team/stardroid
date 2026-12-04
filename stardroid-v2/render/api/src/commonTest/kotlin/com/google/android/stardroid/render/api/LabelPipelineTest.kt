@@ -249,6 +249,17 @@ class LabelPipelineTest {
     }
 
     @Test
+    fun zoomRevealsKeepsASkyLimitLabelOnlyWhenZoomedInWithTheSwitchOn() {
+        val planet = label("Neptune", skyLimit = 7.8)
+        val zoomed = SkyCamera(Vector3.UNIT_X, Vector3.UNIT_Z, fovDeg = 3.0)
+        // Limit 6.5 drops a mag 7.8 planet's label; zoomed to 3 deg it rises to 8.0 and keeps it.
+        assertThat(
+            layout(atlas(planet), 6.5, zoomReveals = true, camera = zoomed).size,
+        ).isEqualTo(1)
+        assertThat(layout(atlas(planet), 6.5, camera = zoomed).size).isEqualTo(0)
+    }
+
+    @Test
     fun aSkyLimitLabelSkipsTheFovGateAndDimsTowardTheHorizon() {
         // Mag 8.2 is far past the ~3.7 FOV threshold, yet it shows under a loose limit.
         val faint = label("Neptune", skyLimit = 8.2)
