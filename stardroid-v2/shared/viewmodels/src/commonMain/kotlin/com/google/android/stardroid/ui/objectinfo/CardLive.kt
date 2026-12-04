@@ -18,6 +18,9 @@ sealed interface CardFact {
 
     data class MoonPhase(val phase: LunarPhase, val illuminationPercent: Int) : CardFact
 
+    /** Live apparent magnitude of a solar-system body; shown instead of the catalog row. */
+    data class Magnitude(val value: Double) : CardFact
+
     data class MoonAge(val dayOfCycle: Int) : CardFact
 
     /** A star the magnitude limit hides, reached by search or a see-also link. */

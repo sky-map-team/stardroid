@@ -507,6 +507,44 @@ class ObjectInfoViewModelTest {
         }
 
     @Test
+    fun `a planet card shows its current magnitude`() =
+        testScope.runCurrentTest {
+            val jupiterId = CelestialObjectId("planet/jupiter")
+            repository.infos[jupiterId] = objectInfo(jupiterId, "Jupiter")
+            val vm = viewModel()
+
+            vm.show(jupiterId)
+            runCurrent()
+
+            // Jupiter is always brighter than -1 and never brighter than -3.
+            assertThat(liveMagnitude(vm)).isIn(-3.0..-1.0)
+        }
+
+    @Test
+    fun `the Sun card shows its magnitude near minus 27`() =
+        testScope.runCurrentTest {
+            repository.infos[SUN_ID] = objectInfo(SUN_ID, "Sun")
+            val vm = viewModel()
+
+            vm.show(SUN_ID)
+            runCurrent()
+
+            assertThat(liveMagnitude(vm)).isIn(-27.5..-26.0)
+        }
+
+    @Test
+    fun `the Moon card shows a magnitude`() =
+        testScope.runCurrentTest {
+            repository.infos[MOON_ID] = objectInfo(MOON_ID, "Moon")
+            val vm = viewModel()
+
+            vm.show(MOON_ID)
+            runCurrent()
+
+            assertThat(liveMagnitude(vm)).isIn(-13.0..-2.0)
+        }
+
+    @Test
     fun `the card of a star the limit hides says it is too faint to see`() =
         testScope.runCurrentTest {
             repository.infos[SIRIUS_ID] =
@@ -1053,6 +1091,13 @@ class ObjectInfoViewModelTest {
         assertThat(vm.isFindable(moon)).isTrue()
         assertThat(vm.isFindable(shower)).isFalse()
     }
+
+    private fun liveMagnitude(vm: ObjectInfoViewModel): Double? =
+        vm.live.value
+            ?.now
+            ?.filterIsInstance<CardFact.Magnitude>()
+            ?.firstOrNull()
+            ?.value
 
     private fun givenCardedStarAtLookDirection(magnitude: Double = 1.0) {
         repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")

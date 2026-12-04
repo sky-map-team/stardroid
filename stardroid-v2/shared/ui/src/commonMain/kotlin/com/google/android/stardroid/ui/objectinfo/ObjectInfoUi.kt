@@ -274,12 +274,14 @@ private fun DataRows(
         DataRow(Res.string.object_info_size, info.size)
         DataRow(Res.string.object_info_mass, info.mass)
         DataRow(Res.string.object_info_spectral_class, info.spectralClass)
+        val liveMagnitude = facts.filterIsInstance<CardFact.Magnitude>().firstOrNull()?.value
         DataRow(
             Res.string.object_info_magnitude,
-            info.magnitude?.let { formatForLocale("%.1f", arrayOf(it)) },
+            (liveMagnitude ?: info.magnitude)?.let { formatForLocale("%.1f", arrayOf(it)) },
         )
         facts.forEach { fact ->
             when (fact) {
+                is CardFact.Magnitude -> Unit
                 is CardFact.RiseSet -> RiseSetRows(fact.state)
                 is CardFact.MoonPhase -> MoonPhaseRows(fact)
                 CardFact.TooFaint ->
