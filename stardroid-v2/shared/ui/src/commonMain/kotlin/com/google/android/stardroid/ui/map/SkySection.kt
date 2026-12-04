@@ -70,9 +70,9 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The Layers sheet's Sky section (sky-legibility.md §1.7): sky-wide controls behind one summary
  * row, collapsed by default so per-layer options stay above the fold. Expanded: the "Faintest
- * star" slider, the only place the magnitude number is shown, whose right end is "All stars", no
- * limit; a legend of what each magnitude looks like and the count of stars it leaves above the
- * horizon; then the "Dim toward the horizon" switch (§10.2, W7), disabled at "All stars".
+ * object" slider, the only place the magnitude number is shown, whose right end is "Everything",
+ * no limit; a legend of what each magnitude looks like and the count of stars it leaves above the
+ * horizon; then the "Dim toward the horizon" switch (§10.2, W7), disabled at "Everything".
  */
 @Composable
 internal fun SkySection(
@@ -157,7 +157,7 @@ internal fun SkySection(
                 modifier = Modifier.padding(top = 4.dp),
             )
         }
-        // Disabled rather than hidden at "All stars": there is no limit to lower, but the
+        // Disabled rather than hidden at "Everything": there is no limit to lower, but the
         // choice is kept for when there is.
         SwitchRow(
             stringResource(Res.string.sky_dim_horizon),

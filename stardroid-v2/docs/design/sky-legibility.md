@@ -171,8 +171,8 @@ reverses the earlier call to keep Star colour (W11) and the first-magnitude glow
 section. Every new sky feature pushed the per-layer settings further below the fold when a layer
 was long-pressed, so:
 
-1. The sky-wide controls (Faintest star with its legend and live star count, Dim toward the
-   horizon, and Zoom reveals) sit behind **one summary row**, e.g. "Faintest star: 5.5" with a
+1. The sky-wide controls (Faintest object with its legend and live star count, Dim toward the
+   horizon, and Zoom reveals) sit behind **one summary row**, e.g. "Faintest object: 5.5" with a
    chevron. It is collapsed by default and expands on tap.
 2. **Star colors and Bright star glow move to the Stars layer's own options**, shown when its
    chevron is opened or its button is long-pressed. They change how stars are drawn, not which are
