@@ -202,9 +202,13 @@ below 30°.
   arrow. Its info card adds one line: "Too faint to see from here without binoculars".
 - **Tap-to-identify ignores hidden objects.** Tapping empty sky never selects something you were
   told isn't there.
-- **Planets and the Moon are never hidden by the site limit** (only Mercury/Venus by the daytime
-  floor). Uranus and Neptune draw as faint outlines when below the limit; they are famous enough
-  that people look for them.
+- **One limit applies to everything with a magnitude.** Planets, the Moon and the Sun use their
+  live magnitude (`ephemeris.magnitude`), so Venus, Jupiter, the Moon and the Sun never drop out
+  and need no exemption, while Uranus (~5.7) and Neptune (~7.8) hide like any faint star. Saturn
+  (about 0 to 1.5, depending on ring tilt) can fade at the slider's bottom end; that is the
+  rule working, not a bug. Mercury/Venus also obey the daytime floor. Search still finds a hidden
+  planet, with the "too faint" line. (Rings for hidden objects, the old W9, were dropped:
+  an unlabelled ring says something is there but not what.)
 - **DSOs use surface brightness, not total magnitude.** Effective magnitude = `mag +
   2.5·log10(area)`-style penalty from `size_arcmin`, capped. In a city, M31's total magnitude of
   3.4 is misleading, because its light is spread over 3°, while M45 and M42 survive.
@@ -598,11 +602,12 @@ and ask before running `tm translate`.
 | W2b | Halo on a dark sky only | The black ring no longer rims stars on a twilight or daytime sky; at night and over the camera it is unchanged. | **Done.** `ChartHalo.strength` in `:render:api`, one uniform on GLES3 and Metal; smoothstep from Sun −12° (full) to −6° (none). |
 | W3 | Sky settings + "Faintest star" slider | A "Sky" section in the Layers sheet with the slider; stars fade out live past the limit. | New shared sky-settings object, persisted, feeding `RenderState.magnitudeLimit`; default "show everything"; 0.5-mag soft edge already exists. |
 | W4 | Labels obey the limit | Dragging the slider also removes labels of hidden stars. | Pre-filter becomes `min(FOV threshold, limit)`; named DSOs and planets keep their exemptions. |
-| W5 | Search and tap rules for hidden objects (§1.9) | Search still finds hidden stars (with the "too faint to see from here without binoculars" line); tapping empty sky never selects a hidden one. | Planets and the Moon never hidden by the limit. |
+| W5 | Search and tap rules for hidden objects (§1.9) | Search still finds hidden stars (with the "too faint to see from here without binoculars" line); tapping empty sky never selects a hidden one. | Search wins for any hidden object, planets included. |
 | W6 | Slider legend and live count | Graded-disc legend under the slider, and "About N stars above the horizon right now". | **Done.** The count is of stars at or brighter than the limit and above the horizon: a hard cut, not the renderer's 0.5-mag fade, which rounding to tens hides. `VisibleStarCounter` caches the star list, so a deeper star pack would need that cache refreshed. |
 | W7 | Horizon dimming toggle | "Dim toward the horizon": low stars thin out naturally. | **Done.** `HorizonDimming` in `:render:api`: the limit drops by 1.5·t² mag, t = 1 − alt/15° (full at and below the horizon). Zenith uniform on GLES3 and Metal, `HorizonDimming.limit` for labels. Default on (§1.7); the switch is disabled while the slider is at "show everything". |
 | W8 | Zoom-reveals toggle (L7) | Optional atlas-style "zoom shows fainter stars", default **off**. | Up to +1.5 mag below 30° field of view. |
-| W9 | Hidden objects as faint outlines | Optional hollow rings for stars below the limit, plus Uranus/Neptune outlines. Default off. | 30% alpha ring primitive. |
+| W9 | ~~Hidden objects as faint outlines~~ | **Dropped** (PR #1421 closed). Unlabelled rings don't say what is hidden, and they undercut the slider. | Replaced by W9b. |
+| W9b | Planets and DSOs obey the limit | Planets, Moon and Sun fade by live magnitude; DSO icons and labels fade by an effective magnitude (`mag + k·log10(size_arcmin)`, capped). | Today planets are `ImagePrimitive`s and DSO icons are magnitude-less `PointPrimitive`s, so the shader limit skips both; planet labels pass `magnitudeForThresholding = null` and DSO labels ignore the sky limit (`obeysMagnitudeLimit` is stars only). Needs a magnitude on image and icon primitives, or a CPU-side alpha. Also raise the slider's lower bound from 1 to about 2. |
 
 **Phase B: colour and accents**
 
