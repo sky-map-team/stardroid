@@ -72,7 +72,7 @@ class SolarSystemLayer(
         flowOf(LayerParameter.DISC_SIZE_PARAMETER.defaultOption),
     /** The searched-for body, drawn at full strength even past the magnitude limit. */
     private val pinnedBody: Flow<SolarSystemBody?> = flowOf(null),
-    /** With [pinnedBody], decides whether the pinned body is hidden and so gets the ring. */
+    /** With [pinnedBody], decides whether the pinned body is hidden and so is marked. */
     private val magnitudeLimit: Flow<Double?> = flowOf(null),
     private val mapContext: CoroutineContext = Dispatchers.Default,
 ) : SkyLayer {
@@ -159,7 +159,6 @@ class SolarSystemLayer(
             // Search wins: the pinned body is exempt from the sky limit.
             val limitMagnitude = magnitude.takeIf { body != pinned }
             val hiddenPin = body == pinned && HiddenObjects.isMagnitudeHidden(magnitude, limit)
-            if (hiddenPin) glows += SearchPinLayer.ringAt(pos)
             imagePrimitives +=
                 ImagePrimitive(
                     center = pos,

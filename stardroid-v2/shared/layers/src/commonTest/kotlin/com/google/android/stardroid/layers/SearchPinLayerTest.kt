@@ -32,9 +32,6 @@ class SearchPinLayerTest {
         assertThat(StellarRamps.magnitudeAlpha(star.magnitude, 4.0)).isEqualTo(1f)
         val label = scene.labels.single()
         assertThat(label.text).isEqualTo("Faint (too faint)")
-        // Ringed, so it reads as a search result rather than a star the sky limit missed.
-        assertThat(scene.points.map { (it.appearance as? PointAppearance.Icon)?.image })
-            .contains(SearchPinLayer.RING_IMAGE)
         // Exempt from the zoom-dependent label gate, so the name shows however far out.
         assertThat(label.magnitudeForThresholding).isNull()
     }

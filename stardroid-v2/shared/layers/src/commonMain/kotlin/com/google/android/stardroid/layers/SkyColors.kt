@@ -97,9 +97,6 @@ object SkyColors {
      */
     val DEEP_SKY_LABEL = Rgba(0x5e / 255f, 0x96 / 255f, 0xaa / 255f, 1f)
 
-    /** The ring marking a searched-for object that the magnitude limit would hide. */
-    val SEARCH_RING = Rgba(1f, 0.82f, 0.4f, 1f)
-
     /** Constellation figure lines (v1 `constellations.ascii` rendered `#80B27CC9`). */
     val CONSTELLATION_LINE = Rgba(0xb2 / 255f, 0x7c / 255f, 0xc9 / 255f, 0x80 / 255f)
 

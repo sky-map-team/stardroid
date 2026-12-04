@@ -11,8 +11,6 @@ package com.google.android.stardroid.layers
 
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.TypeCode
-import com.google.android.stardroid.math.Vector3
-import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.LabelStyle
@@ -28,7 +26,7 @@ import kotlinx.coroutines.flow.combine
 /**
  * Draws the star or deep-sky object being searched for when the magnitude limit would hide it,
  * so the search arrow never leads to empty sky (sky-legibility.md §1.9: search always wins). It
- * is ringed and labeled "too faint", so it is clear why it vanishes when the search ends. Empty
+ * is labeled "too faint", so it is clear why it vanishes when the search ends. Empty
  * otherwise; the Stars layer draws the star itself whenever it is within the limit.
  *
  * Not user-toggleable: it is a part of search, not a layer of the sky.
@@ -73,7 +71,7 @@ class SearchPinLayer(
             }
         return LayerScene(
             depth = DEPTH,
-            points = listOf(PointPrimitive(pinned.direction, appearance), ringAt(pinned.direction)),
+            points = listOf(PointPrimitive(pinned.direction, appearance)),
             labels =
                 listOf(
                     LabelPrimitive(
@@ -102,18 +100,8 @@ class SearchPinLayer(
     }
 
     companion object {
-        /** The ring drawn round a pinned object the limit hides (search_ring.webp, 80 dp). */
-        internal val RING_IMAGE = ImageRef("icon/search_ring")
-        internal const val RING_SIZE_DP = 80.0
-
-        /** Ring diameter is 0.9 of the icon (72 dp): clears the reticle and a planet disc. Label sits below it. */
-        internal const val LABEL_OFFSET_DP = RING_SIZE_DP * 0.45 + 4.0
-
-        internal fun ringAt(direction: Vector3) =
-            PointPrimitive(
-                direction,
-                PointAppearance.Icon(RING_IMAGE, RING_SIZE_DP, tint = SkyColors.SEARCH_RING),
-            )
+        /** Clears the search reticle drawn over the object. */
+        internal const val LABEL_OFFSET_DP = 24.0
 
         val LAYER_ID = LayerId("search/pin")
 
