@@ -34,8 +34,9 @@ sealed interface PointAppearance {
     data class Stellar(val magnitude: Double, val colorIndex: Double? = null) : PointAppearance
 
     /**
-     * Only the [FirstMagnitudeGlow] of a body of [magnitude], with no disc or ring: drawn over a
-     * planet's image, which is the body itself. Sized from the star ramp, as §2.4 sizes planets.
+     * Only the [FirstMagnitudeGlow] of a body of [magnitude], with no disc or ring. Drawn under
+     * the planet's image, which is the body itself, and sized from the star ramp as §2.4 sizes
+     * planets, so a disc drawn larger than that covers it. Deliberately (sky-legibility.md §2.3).
      */
     data class Glow(val magnitude: Double, val color: Rgba = Rgba.WHITE) : PointAppearance
 

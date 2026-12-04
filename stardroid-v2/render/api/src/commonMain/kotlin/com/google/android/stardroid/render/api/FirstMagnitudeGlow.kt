@@ -15,6 +15,9 @@ package com.google.android.stardroid.render.api
  * `common.glsl`/`common.metal`.
  *
  * Sizes are in sprite units, 1 at the sprite's inscribed circle, as in [ChartHalo.fragment].
+ *
+ * A planet's glow ([PointAppearance.Glow]) sits under its image and is sized from magnitude, so
+ * an exaggerated planet disc hides it; it shows only near true size. Intended (§2.3).
  */
 object FirstMagnitudeGlow {
     /** Strictly brighter than this glows: the traditional first magnitude, 23 stars. */

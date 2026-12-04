@@ -289,6 +289,12 @@ layer's images, so a zoomed-in planet covers its own glow rather than wearing it
 Sun and Moon don't glow. GLES1 draws nothing. Peak alpha is 25%, not the ~12% planned: on a phone
 12% was invisible (tried on device with 12%, 25% and 35%).
 
+A planet's glow is a point sprite under its image, sized from its magnitude, not from the disc.
+With the default exaggerated discs (Disc size: Glyphs), and with Steady's floor, the drawn disc
+is usually wider than the glow and covers it. The glow shows only when the disc is drawn near its
+true size (True scale, or Steady past its switch-over). This is deliberate: an exaggerated glyph
+already marks the planet, and the glow is there for when the planet is little more than a point.
+
 ### 2.4 Other objects by brightness
 
 - **Planets** use the same size ramp from their ephemeris magnitude, so Venus visibly outshines
