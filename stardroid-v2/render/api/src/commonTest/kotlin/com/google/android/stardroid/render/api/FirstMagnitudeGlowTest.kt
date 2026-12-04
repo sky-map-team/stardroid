@@ -18,9 +18,9 @@ class FirstMagnitudeGlowTest {
 
     @Test
     fun theGlowIsTheDesignedSizeAndOpacity() {
-        // sky-legibility.md §2.3: 2.5× the diameter at about 12% alpha.
+        // sky-legibility.md §2.3: 2.5× the diameter at 25% alpha, tuned on a phone.
         assertThat(FirstMagnitudeGlow.DIAMETER_RATIO).isEqualTo(2.5f)
-        assertThat(FirstMagnitudeGlow.ALPHA).isEqualTo(0.12f)
+        assertThat(FirstMagnitudeGlow.ALPHA).isEqualTo(0.25f)
     }
 
     @Test
@@ -44,8 +44,10 @@ class FirstMagnitudeGlowTest {
 
     @Test
     fun theGlowFollowsTheMagnitudeFadeAndTheSwitch() {
-        assertThat(FirstMagnitudeGlow.alpha(0f, 1f, 1f)).isEqualTo(0.12f)
-        assertThat(FirstMagnitudeGlow.alpha(0f, 0.5f, 1f)).isWithin(1e-6f).of(0.06f)
+        assertThat(FirstMagnitudeGlow.alpha(0f, 1f, 1f)).isEqualTo(FirstMagnitudeGlow.ALPHA)
+        assertThat(FirstMagnitudeGlow.alpha(0f, 0.5f, 1f))
+            .isWithin(1e-6f)
+            .of(FirstMagnitudeGlow.ALPHA / 2)
         assertThat(FirstMagnitudeGlow.alpha(0f, 1f, 0f)).isEqualTo(0f)
         assertThat(FirstMagnitudeGlow.alpha(2f, 1f, 1f)).isEqualTo(0f)
     }

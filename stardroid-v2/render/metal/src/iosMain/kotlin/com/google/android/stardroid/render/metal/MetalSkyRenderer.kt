@@ -130,6 +130,7 @@ class MetalSkyRenderer(
     private class LayerGpu(
         val scene: LayerScene,
         val points: Mesh?,
+        val glowCount: Int,
         val lines: Mesh?,
         val icons: IconSprites,
     )
@@ -255,13 +256,11 @@ class MetalSkyRenderer(
             }
             val gpu = layers[layerId] ?: continue
             gpu.lines?.let { drawIndexed(encoder, pipelines.line, it, frame) }
+            // Glow-only points under the images, so a planet hides its own glow wherever it is
+            // drawn larger than it.
+            drawPoints(encoder, gpu, frame, 0, gpu.glowCount)
             drawImages(encoder, scene.images, frame, camera, viewport)
-            gpu.points?.let { mesh ->
-                encoder.setRenderPipelineState(pipelines.point)
-                encoder.setVertexBuffer(mesh.vertices, 0u, 0u)
-                encoder.setVertexFloats(frame, 1)
-                encoder.drawPrimitives(MTLPrimitiveTypePoint, 0u, mesh.count.toULong())
-            }
+            drawPoints(encoder, gpu, frame, gpu.glowCount, (gpu.points?.count ?: 0) - gpu.glowCount)
 
             // Icons: one run per image, which the layer claimed when it was built.
             sprites.clear()
@@ -377,6 +376,21 @@ class MetalSkyRenderer(
         )
     }
 
+    private fun drawPoints(
+        encoder: MTLRenderCommandEncoderProtocol,
+        gpu: LayerGpu,
+        frame: FloatArray,
+        first: Int,
+        count: Int,
+    ) {
+        val mesh = gpu.points ?: return
+        if (count <= 0) return
+        encoder.setRenderPipelineState(pipelines.point)
+        encoder.setVertexBuffer(mesh.vertices, 0u, 0u)
+        encoder.setVertexFloats(frame, 1)
+        encoder.drawPrimitives(MTLPrimitiveTypePoint, first.toULong(), count.toULong())
+    }
+
     /**
      * Each image is a quad sized for this frame's field of view — its true size or its floor
      * (SizeFloor, D86) — so the geometry is uniforms, not a buffer, and the list order the
@@ -437,6 +451,7 @@ class MetalSkyRenderer(
             LayerGpu(
                 scene = scene,
                 points = device.bufferOf(points.data)?.let { Mesh(it, null, points.vertexCount) },
+                glowCount = points.glowCount,
                 lines = indexedMesh(lines.vertices, lines.indices),
                 icons = icons,
             )

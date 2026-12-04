@@ -67,7 +67,7 @@ inline float4 chartHalo(float4 star, float haloAlpha, float d, float discRadius,
 // FirstMagnitudeGlow, transcribed.
 constant float FIRST_MAGNITUDE_GLOW_MAX_MAGNITUDE = 1.5;
 constant float FIRST_MAGNITUDE_GLOW_DIAMETER_RATIO = 2.5;
-constant float FIRST_MAGNITUDE_GLOW_ALPHA = 0.12;
+constant float FIRST_MAGNITUDE_GLOW_ALPHA = 0.25;
 
 inline float firstMagnitudeGlowAlpha(float magnitude, float magnitudeAlpha, float strength) {
     bool applies = magnitude > CHART_HALO_MIN_MAGNITUDE

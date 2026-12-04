@@ -24,7 +24,7 @@ object FirstMagnitudeGlow {
     const val DIAMETER_RATIO = 2.5f
 
     /** Peak alpha, at the disc's edge. */
-    const val ALPHA = 0.12f
+    const val ALPHA = 0.25f
 
     /** Fixed points carry [PointVertices.NO_MAGNITUDE], so they never glow. */
     fun applies(magnitude: Float): Boolean =

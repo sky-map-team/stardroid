@@ -19,6 +19,8 @@ import java.nio.FloatBuffer
 class PointBuffers(
     val data: FloatBuffer,
     val vertexCount: Int,
+    /** Glow-only points, first in [data]; see PointVertices. */
+    val glowCount: Int = 0,
 )
 
 /**
@@ -55,7 +57,12 @@ object PointDrawer {
     /** Pure: interleaves [allPoints] into one vertex buffer. No GL, no [RenderState]. */
     fun build(allPoints: List<PointPrimitive>): PointBuffers {
         // Icon points are textured quads owned by IconDrawer; this drawer draws only the dots.
-        val points = allPoints.filterNot { it.appearance is PointAppearance.Icon }
+        // Glow-only points first, drawn before the layer's images (PointVertices).
+        val (glows, others) =
+            allPoints
+                .filterNot { it.appearance is PointAppearance.Icon }
+                .partition { it.appearance is PointAppearance.Glow }
+        val points = glows + others
         val data = directFloatBuffer(points.size * FLOATS_PER_VERTEX)
         for (point in points) {
             val pos = point.pos
@@ -86,7 +93,7 @@ object PointDrawer {
             }
         }
         data.rewind()
-        return PointBuffers(data, points.size)
+        return PointBuffers(data, points.size, glows.size)
     }
 
     /**
@@ -114,7 +121,7 @@ object PointDrawer {
         return Mesh(vao, vbo, buffers.vertexCount)
     }
 
-    /** Must be called on the GL thread. */
+    /** Draws vertices [first] until [first] + [count]. Must be called on the GL thread. */
     fun draw(
         gl: GlState,
         program: ShaderProgram,
@@ -125,8 +132,10 @@ object PointDrawer {
         nightMode: Boolean,
         haloStrength: Float,
         glowStrength: Float,
+        first: Int = 0,
+        count: Int = mesh.count,
     ) {
-        if (mesh.count == 0) return
+        if (count <= 0) return
         gl.useProgram(program)
         gl.blend(GlState.BlendMode.ALPHA)
         GLES30.glUniformMatrix4fv(program.uniform("uViewProj"), 1, false, viewProj, 0)
@@ -139,6 +148,6 @@ object PointDrawer {
         GLES30.glUniform1f(program.uniform("uHaloStrength"), haloStrength)
         GLES30.glUniform1f(program.uniform("uGlowStrength"), glowStrength)
         gl.bindVertexArray(mesh.vao)
-        GLES30.glDrawArrays(GLES30.GL_POINTS, 0, mesh.count)
+        GLES30.glDrawArrays(GLES30.GL_POINTS, first, count)
     }
 }

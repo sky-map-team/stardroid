@@ -106,6 +106,19 @@ class PointDrawerTest {
     }
 
     @Test
+    fun `glow points come first, matching PointVertices`() {
+        val points =
+            listOf(
+                PointPrimitive(Vector3(0.0, 1.0, 0.0), PointAppearance.Stellar(magnitude = 1.0)),
+                PointPrimitive(Vector3(1.0, 0.0, 0.0), PointAppearance.Glow(magnitude = -2.5)),
+            )
+        val built = PointDrawer.build(points)
+        assertThat(built.glowCount).isEqualTo(1)
+        val all = (0 until built.vertexCount).flatMap { vertex(built, it).toList() }
+        assertThat(all).isEqualTo(PointVertices.build(points).data.toList())
+    }
+
+    @Test
     fun `an empty scene builds an empty buffer`() {
         assertThat(PointDrawer.build(emptyList()).vertexCount).isEqualTo(0)
     }

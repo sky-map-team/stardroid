@@ -45,7 +45,7 @@ vec4 chartHalo(vec4 star, float haloAlpha, float d, float discRadius, float aa) 
 // FirstMagnitudeGlow, transcribed.
 const float FIRST_MAGNITUDE_GLOW_MAX_MAGNITUDE = 1.5;
 const float FIRST_MAGNITUDE_GLOW_DIAMETER_RATIO = 2.5;
-const float FIRST_MAGNITUDE_GLOW_ALPHA = 0.12;
+const float FIRST_MAGNITUDE_GLOW_ALPHA = 0.25;
 
 float firstMagnitudeGlowAlpha(float magnitude, float magnitudeAlpha, float strength) {
     bool applies = magnitude > CHART_HALO_MIN_MAGNITUDE

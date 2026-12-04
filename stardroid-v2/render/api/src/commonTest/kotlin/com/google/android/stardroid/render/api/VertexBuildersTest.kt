@@ -57,6 +57,20 @@ class VertexBuildersTest {
     }
 
     @Test
+    fun points_putGlowsFirstSoTheyCanBeDrawnUnderImages() {
+        val built =
+            PointVertices.build(
+                listOf(
+                    PointPrimitive(Vector3.UNIT_X, PointAppearance.Stellar(magnitude = 1.0)),
+                    PointPrimitive(Vector3.UNIT_Y, PointAppearance.Glow(magnitude = -2.5)),
+                ),
+            )
+        assertThat(built.glowCount).isEqualTo(1)
+        assertThat(built.data[6]).isEqualTo(0f)
+        assertThat(built.data[PointVertices.FLOATS_PER_VERTEX + 6]).isEqualTo(1f)
+    }
+
+    @Test
     fun lines_emitTwoSidesPerVertexWithNeighbours() {
         val a = Vector3.UNIT_X
         val b = Vector3(1.0, 0.01, 0.0).normalized()
