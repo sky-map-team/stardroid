@@ -143,6 +143,7 @@ class ObjectInfoViewModelTest {
         at: Instant = NOW,
         magnitudeLimit: Double? = null,
         searchPin: PinnedObject? = null,
+        searchPinBody: SolarSystemBody? = null,
     ): ObjectInfoViewModel =
         ObjectInfoViewModel(
             catalog = { repository },
@@ -159,6 +160,7 @@ class ObjectInfoViewModelTest {
             timeSource = timeSource,
             magnitudeLimit = flowOf(magnitudeLimit),
             searchPin = flowOf(searchPin),
+            searchPinBody = flowOf(searchPinBody),
         ).also { createdViewModels += it }
 
     private fun ObjectInfoViewModel.riseSetState(): RiseSetState? =
@@ -1123,6 +1125,96 @@ class ObjectInfoViewModelTest {
             listOf(catalogObject(SIRIUS_ID, RaDec(LOOK_RA, LOOK_DEC)).copy(magnitude = magnitude))
     }
 
+    private fun givenCardedDeepSkyAtLookDirection(magnitude: Double) {
+        repository.infos[DSO_ID] =
+            objectInfo(DSO_ID, "Faint Galaxy")
+                .copy(layerKind = LayerKind.DEEP_SKY, magnitude = magnitude)
+        repository.objectsByKind.getValue(LayerKind.DEEP_SKY).value =
+            listOf(
+                catalogObject(DSO_ID, RaDec(LOOK_RA, LOOK_DEC))
+                    .copy(layerKind = LayerKind.DEEP_SKY, magnitude = magnitude),
+            )
+    }
+
+    @Test
+    fun `a deep-sky object past the magnitude limit is not tappable`() =
+        testScope.runCurrentTest {
+            givenCardedDeepSkyAtLookDirection(magnitude = 9.0)
+            val vm = viewModel(magnitudeLimit = 4.0)
+
+            vm.tapAtCenter()
+            runCurrent()
+            assertThat(vm.card.value).isNull()
+        }
+
+    @Test
+    fun `a deep-sky object within the magnitude limit is tappable`() =
+        testScope.runCurrentTest {
+            givenCardedDeepSkyAtLookDirection(magnitude = 3.0)
+            val vm = viewModel(magnitudeLimit = 4.0)
+
+            vm.tapAtCenter()
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(DSO_ID)
+        }
+
+    @Test
+    fun `a searched deep-sky object is tappable even past the limit`() =
+        testScope.runCurrentTest {
+            givenCardedDeepSkyAtLookDirection(magnitude = 9.0)
+            val pin =
+                PinnedObject(
+                    direction = RaDec(LOOK_RA, LOOK_DEC).toGeocentricVector(),
+                    name = "Faint Galaxy",
+                    magnitude = 9.0,
+                    id = DSO_ID,
+                    layerKind = LayerKind.DEEP_SKY,
+                    type = TypeCode("galaxy"),
+                )
+            val vm = viewModel(magnitudeLimit = 4.0, searchPin = pin)
+
+            vm.tapAtCenter()
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(DSO_ID)
+        }
+
+    @Test
+    fun `a hidden deep-sky object's card says it is too faint`() =
+        testScope.runCurrentTest {
+            givenCardedDeepSkyAtLookDirection(magnitude = 9.0)
+            val vm = viewModel(magnitudeLimit = 4.0)
+
+            vm.show(DSO_ID)
+            runCurrent()
+            assertThat(vm.live.value?.now.orEmpty()).contains(CardFact.TooFaint)
+
+            val bright = viewModel(magnitudeLimit = 12.0)
+            bright.show(DSO_ID)
+            runCurrent()
+            assertThat(bright.live.value?.now.orEmpty()).doesNotContain(CardFact.TooFaint)
+        }
+
+    @Test
+    fun `a searched planet is tappable even past the limit`() =
+        testScope.runCurrentTest {
+            val neptuneId = CelestialObjectId("planet/neptune")
+            repository.infos[neptuneId] = objectInfo(neptuneId, "Neptune")
+            val neptune = KeplerianEphemeris.geocentricPosition(SolarSystemBody.NEPTUNE, NOW)
+
+            val pinned = viewModel(magnitudeLimit = 1.0, searchPinBody = SolarSystemBody.NEPTUNE)
+            pinned.onSkyTap(
+                xPx = WIDTH / 2f,
+                yPx = HEIGHT / 2f,
+                widthPx = WIDTH,
+                heightPx = HEIGHT,
+                camera = camera(neptune),
+                sensorFrame = false,
+                densityDpPerPx = DENSITY,
+            )
+            runCurrent()
+            assertThat(pinned.card.value?.id).isEqualTo(neptuneId)
+        }
+
     private fun ObjectInfoViewModel.tapAtCenter(
         sensorFrame: Boolean = false,
         onMiss: () -> Unit = {},
@@ -1263,6 +1355,8 @@ class ObjectInfoViewModelTest {
                 up = Vector3(0.0, 0.0, 1.0),
                 fovDeg = 60.0,
             )
+
+        val DSO_ID = CelestialObjectId("dso/test-galaxy")
 
         fun catalogObject(
             id: CelestialObjectId,
