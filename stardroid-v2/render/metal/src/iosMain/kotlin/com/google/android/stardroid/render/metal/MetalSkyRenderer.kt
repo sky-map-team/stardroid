@@ -33,6 +33,7 @@ import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.SkyRenderer
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.Viewport
+import com.google.android.stardroid.render.api.ZoomReveal
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
@@ -284,6 +285,7 @@ class MetalSkyRenderer(
                 sprites,
                 state.magnitudeLimit,
                 HorizonDimming.activeZenith(state),
+                state.zoomReveals,
             )
             fader.endFrame()
             animating = animating || fader.animating
@@ -496,7 +498,8 @@ class MetalSkyRenderer(
         out[18] = viewport.density
         out[19] = if (state.nightMode) 1f else 0f
         out[MAGNITUDE_LIMIT_SLOT] =
-            state.magnitudeLimit?.toFloat() ?: PointVertices.NO_MAGNITUDE_LIMIT
+            ZoomReveal.limit(state.magnitudeLimit, state.zoomReveals, camera.fovDeg)?.toFloat()
+                ?: PointVertices.NO_MAGNITUDE_LIMIT
         out[HALO_STRENGTH_SLOT] = ChartHalo.strength(state)
         HorizonDimming.activeZenith(state)?.let { zenith ->
             out[HORIZON_SLOT] = zenith.x.toFloat()

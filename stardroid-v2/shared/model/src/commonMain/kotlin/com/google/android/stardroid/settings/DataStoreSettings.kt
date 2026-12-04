@@ -103,6 +103,12 @@ class DataStoreSettings(
         dataStore.edit { it[STAR_COLORS] = enabled }
     }
 
+    override val zoomReveals: Flow<Boolean> = boolean(ZOOM_REVEALS, default = false)
+
+    override suspend fun setZoomReveals(enabled: Boolean) {
+        dataStore.edit { it[ZOOM_REVEALS] = enabled }
+    }
+
     override val tapToIdentify: Flow<Boolean> = boolean(TAP_TO_IDENTIFY, default = true)
 
     override suspend fun setTapToIdentify(enabled: Boolean) {
@@ -362,6 +368,8 @@ class DataStoreSettings(
         private val DIM_TOWARD_HORIZON = booleanPreferencesKey("dim_toward_horizon")
 
         private val STAR_COLORS = booleanPreferencesKey("star_colors")
+
+        private val ZOOM_REVEALS = booleanPreferencesKey("zoom_reveals")
 
         private val TAP_TO_IDENTIFY = booleanPreferencesKey("tap_to_identify")
 

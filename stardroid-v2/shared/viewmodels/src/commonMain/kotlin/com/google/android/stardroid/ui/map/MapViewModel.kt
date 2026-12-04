@@ -280,8 +280,8 @@ class MapViewModel(
             settings.fontSize,
             skyGradients(),
             _arMode,
-            effectiveArScrim(),
-        ) { (night, limit, zenith), font, gradient, ar, scrim ->
+            combine(effectiveArScrim(), skySettings.zoomRevealsActive, ::Pair),
+        ) { (night, limit, zenith), font, gradient, ar, (scrim, zoom) ->
             RenderState(
                 nightMode = night,
                 magnitudeLimit = limit,
@@ -290,6 +290,7 @@ class MapViewModel(
                 transparentBackground = ar,
                 cameraScrim = if (ar) scrim else 0.0,
                 horizonZenith = zenith,
+                zoomReveals = zoom,
             )
         }
 

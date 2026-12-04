@@ -77,6 +77,8 @@ class LabelPipelineTest {
         atlas: LabelAtlas,
         magnitudeLimit: Double? = null,
         horizonZenith: Vector3? = null,
+        zoomReveals: Boolean = false,
+        camera: SkyCamera = this.camera,
     ): SpriteInstances {
         val out = SpriteInstances()
         val fader = LabelFader(fadeMillis = 0)
@@ -90,6 +92,7 @@ class LabelPipelineTest {
             out,
             magnitudeLimit,
             horizonZenith,
+            zoomReveals,
         )
         fader.endFrame()
         return out
@@ -220,6 +223,16 @@ class LabelPipelineTest {
         assertThat(layout(atlas(star), 2.5, horizonZenith = Vector3.UNIT_X).size).isEqualTo(1)
         // No limit, nothing to lower.
         assertThat(layout(atlas(star), null, horizonZenith = Vector3.UNIT_Z).size).isEqualTo(1)
+    }
+
+    @Test
+    fun zoomRevealsKeepsAStarLabelOnlyWhenZoomedInWithTheSwitchOn() {
+        val faint = label("Faint", magnitude = 5.0, obeysLimit = true)
+        val zoomed = SkyCamera(Vector3.UNIT_X, Vector3.UNIT_Z, fovDeg = 3.0)
+        // Limit 4.0 hides a magnitude 5 star; zoomed to 3 deg it rises to 5.5.
+        assertThat(layout(atlas(faint), 4.0, zoomReveals = true, camera = zoomed).size).isEqualTo(1)
+        assertThat(layout(atlas(faint), 4.0, zoomReveals = true).size).isEqualTo(0)
+        assertThat(layout(atlas(faint), 4.0, camera = zoomed).size).isEqualTo(0)
     }
 
     @Test

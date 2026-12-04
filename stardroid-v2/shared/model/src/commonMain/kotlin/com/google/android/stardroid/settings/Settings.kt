@@ -153,6 +153,11 @@ interface Settings {
 
     suspend fun setDimTowardHorizon(enabled: Boolean)
 
+    /** "Reveal fainter stars when zoomed in" (sky-legibility.md §1.8): default off. */
+    val zoomReveals: Flow<Boolean>
+
+    suspend fun setZoomReveals(enabled: Boolean)
+
     /** Whether bright stars are tinted by their B−V colour (sky-legibility.md §3). */
     val starColors: Flow<Boolean>
 

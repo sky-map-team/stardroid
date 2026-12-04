@@ -195,6 +195,15 @@ class LayersViewModel(
         viewModelScope.launch { settings.setStarColors(enabled) }
     }
 
+    /** The Sky section's "Reveal fainter stars when zoomed in" switch. */
+    val zoomReveals: StateFlow<Boolean> =
+        skySettings.zoomReveals.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    fun setZoomReveals(enabled: Boolean) {
+        trackToggle("zoom_reveals", enabled)
+        viewModelScope.launch { skySettings.setZoomReveals(enabled) }
+    }
+
     // Registry parameters minus notification opt-ins while the experiment is off.
     private val offeredParameters =
         LayerRegistry.PARAMETERS.filter { (_, parameter) ->

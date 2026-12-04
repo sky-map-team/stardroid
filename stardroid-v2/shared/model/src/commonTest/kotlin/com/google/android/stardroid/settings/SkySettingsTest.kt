@@ -41,6 +41,17 @@ class SkySettingsTest {
         }
 
     @Test
+    fun zoomRevealsIsOffByDefaultAndInactiveWithoutALimit() =
+        runTest {
+            assertThat(sky.zoomReveals.first()).isFalse()
+            sky.setZoomReveals(true)
+            assertThat(settings.zoomRevealsState.value).isTrue()
+            assertThat(sky.zoomRevealsActive.first()).isFalse()
+            sky.preview(4.0)
+            assertThat(sky.zoomRevealsActive.first()).isTrue()
+        }
+
+    @Test
     fun previewIsLiveButNotStored() =
         runTest {
             sky.preview(3.5)

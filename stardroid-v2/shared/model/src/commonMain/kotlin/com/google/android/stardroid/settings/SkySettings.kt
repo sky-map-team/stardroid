@@ -57,6 +57,18 @@ class SkySettings(
         settings.setDimTowardHorizon(enabled)
     }
 
+    /** The user's "Reveal fainter stars when zoomed in" choice. */
+    val zoomReveals: Flow<Boolean> get() = settings.zoomReveals
+
+    /** Whether the zoom term applies: chosen, and there is a limit for it to raise. */
+    val zoomRevealsActive: Flow<Boolean> =
+        combine(zoomReveals, magnitudeLimit) { on, limit -> on && limit != null }
+            .distinctUntilChanged()
+
+    suspend fun setZoomReveals(enabled: Boolean) {
+        settings.setZoomReveals(enabled)
+    }
+
     fun preview(magnitude: Double?) {
         preview.value = Preview(normalize(magnitude))
     }

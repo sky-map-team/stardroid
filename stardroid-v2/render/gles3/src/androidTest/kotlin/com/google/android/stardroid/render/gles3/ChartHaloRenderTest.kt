@@ -246,6 +246,23 @@ class ChartHaloRenderTest {
         assertThat(star.red(200, 200)).isGreaterThan(100)
     }
 
+    @Test
+    fun zoomRevealsShowsAStarTheLimitAloneHidesOnlyWhenZoomedIn() {
+        // A magnitude 3 star under a 2.0 limit is hidden. Zoomed to 3 deg the limit rises 1.5, to
+        // 3.5, and it shows; at the 45 deg default, or with the switch off, it stays hidden.
+        val star = stellar(3.0)
+
+        fun centre(
+            state: RenderState,
+            fovDeg: Double,
+        ) = renderLineUnderStar(state, star, withLine = false, fovDeg = fovDeg).red(200, 200)
+        val on = RenderState(magnitudeLimit = 2.0, zoomReveals = true)
+        assertThat(centre(on, fovDeg = 45.0)).isEqualTo(0)
+        assertThat(centre(on, fovDeg = 3.0)).isGreaterThan(20)
+        assertThat(centre(RenderState(magnitudeLimit = 2.0), fovDeg = 3.0)).isEqualTo(0)
+        assertThat(centre(RenderState(zoomReveals = true), fovDeg = 3.0)).isGreaterThan(20)
+    }
+
     /** A sky with the Sun [altitudeDeg] up, its zenith straight ahead and the Sun out of frame. */
     private fun sky(altitudeDeg: Double): SkyGradient {
         val alt = altitudeDeg * DEGREES_TO_RADIANS
@@ -264,13 +281,14 @@ class ChartHaloRenderTest {
         state: RenderState,
         appearance: PointAppearance,
         withLine: Boolean = true,
+        fovDeg: Double = 45.0,
     ): Frame {
         val assets = InstrumentationRegistry.getInstrumentation().context.assets
         val renderer = GLES3SkyRenderer(assets, DENSITY, imageLoader = { null })
         renderer.onSurfaceCreated(gl10, null)
         renderer.onSurfaceChanged(gl10, SIZE, SIZE)
         // Looking at RA 6h, Dec 0, so the celestial equator crosses the frame's middle.
-        renderer.setCamera(SkyCamera(Vector3(0.0, 1.0, 0.0), Vector3(0.0, 0.0, 1.0), 45.0))
+        renderer.setCamera(SkyCamera(Vector3(0.0, 1.0, 0.0), Vector3(0.0, 0.0, 1.0), fovDeg))
         renderer.setRenderState(state)
         val equator =
             LinePrimitive(

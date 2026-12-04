@@ -98,6 +98,14 @@ class FakeSettings : Settings {
         starColorsState.value = enabled
     }
 
+    val zoomRevealsState = MutableStateFlow(false)
+
+    override val zoomReveals: Flow<Boolean> = zoomRevealsState
+
+    override suspend fun setZoomReveals(enabled: Boolean) {
+        zoomRevealsState.value = enabled
+    }
+
     val tapToIdentifyState = MutableStateFlow(true)
 
     override val tapToIdentify: Flow<Boolean> = tapToIdentifyState
