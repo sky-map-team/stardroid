@@ -295,6 +295,9 @@ class ObjectInfoViewModel(
             if (HiddenObjects.isHidden(info.layerKind, info.magnitude, magnitudeLimit.first())) {
                 add(CardFact.TooFaint)
             }
+            SolarSystemIds.bodyFor(info.id)?.let {
+                add(CardFact.Magnitude(ephemeris.magnitude(it, now())))
+            }
             riseSetFor(info)?.let { add(CardFact.RiseSet(it)) }
             if (info.id == MOON_ID) {
                 // The widget's own model, so the card and the widget cannot disagree.

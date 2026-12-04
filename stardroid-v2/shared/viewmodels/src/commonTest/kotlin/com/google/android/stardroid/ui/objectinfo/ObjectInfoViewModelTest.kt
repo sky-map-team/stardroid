@@ -507,6 +507,20 @@ class ObjectInfoViewModelTest {
         }
 
     @Test
+    fun `a planet card shows its current magnitude`() =
+        testScope.runCurrentTest {
+            val jupiterId = CelestialObjectId("planet/jupiter")
+            repository.infos[jupiterId] = objectInfo(jupiterId, "Jupiter")
+            val vm = viewModel()
+
+            vm.show(jupiterId)
+            runCurrent()
+
+            assertThat(vm.live.value?.now.orEmpty())
+                .contains(CardFact.Magnitude(KeplerianEphemeris.magnitude(SolarSystemBody.JUPITER, NOW)))
+        }
+
+    @Test
     fun `the card of a star the limit hides says it is too faint to see`() =
         testScope.runCurrentTest {
             repository.infos[SIRIUS_ID] =
