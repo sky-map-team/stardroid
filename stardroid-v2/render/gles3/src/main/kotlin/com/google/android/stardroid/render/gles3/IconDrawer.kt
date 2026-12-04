@@ -11,6 +11,7 @@ package com.google.android.stardroid.render.gles3
 
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ImageRef
+import com.google.android.stardroid.render.api.ObjectFade
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.Rgba
@@ -26,6 +27,7 @@ data class IconSprite(
     /** Index into [IconGpuData.refs]; sprites are sorted by this so each texture binds once. */
     val textureIndex: Int,
     val tint: Rgba,
+    val magnitude: Double?,
 )
 
 /** Distinct texture refs (in first-seen order) and the sprites that use them, for one layer. */
@@ -68,6 +70,7 @@ object IconDrawer {
                         sizePx = (icon.sizeDp * density).toFloat(),
                         textureIndex = refIndices.getValue(icon.image),
                         tint = icon.tint,
+                        magnitude = icon.magnitude,
                     )
                 }
                 .sortedBy { it.textureIndex }
@@ -85,6 +88,8 @@ object IconDrawer {
         projection: SkyProjection,
         viewport: Viewport,
         nightMode: Boolean,
+        magnitudeLimit: Double? = null,
+        zenith: Vector3? = null,
     ) {
         if (gpu.sprites.isEmpty()) return
         val dotThreshold = frustumDotThreshold(camera, viewport)
@@ -102,6 +107,8 @@ object IconDrawer {
                 activeIndex = sprite.textureIndex
             }
             if ((sprite.pos dot lookDir).toFloat() < dotThreshold) continue
+            val alpha = ObjectFade.alpha(sprite.magnitude, sprite.pos, magnitudeLimit, zenith)
+            if (alpha <= 0f) continue
             val screen = projection.worldToScreen(sprite.pos) ?: continue
             // Flip to GL's bottom-left origin, and pixel-snap as GLES1 does to reduce aliasing.
             val x = floor(screen.xPx) + PIXEL_SNAP
@@ -114,7 +121,7 @@ object IconDrawer {
                 uv0 = SpriteBatch.FULL_UV0,
                 uv1 = SpriteBatch.FULL_UV1,
                 tint = sprite.tint,
-                alpha = 1f,
+                alpha = alpha,
                 mode = SpriteBatch.MODE_ICON,
             )
         }

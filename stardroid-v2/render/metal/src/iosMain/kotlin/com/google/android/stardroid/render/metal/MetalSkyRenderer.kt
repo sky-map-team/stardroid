@@ -26,6 +26,7 @@ import com.google.android.stardroid.render.api.LabelFrame
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.LineStrips
+import com.google.android.stardroid.render.api.ObjectFade
 import com.google.android.stardroid.render.api.PointVertices
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.SkyCamera
@@ -260,12 +261,19 @@ class MetalSkyRenderer(
             // Glow-only points under the images, so a planet hides its own glow wherever it is
             // drawn larger than it.
             drawPoints(encoder, gpu, frame, 0, gpu.glowCount)
-            drawImages(encoder, scene.images, frame, camera, viewport)
+            drawImages(encoder, scene.images, frame, camera, viewport, state)
             drawPoints(encoder, gpu, frame, gpu.glowCount, (gpu.points?.count ?: 0) - gpu.glowCount)
 
             // Icons: one run per image, which the layer claimed when it was built.
             sprites.clear()
-            gpu.icons.layout(camera, projection, viewport, sprites)
+            gpu.icons.layout(
+                camera,
+                projection,
+                viewport,
+                sprites,
+                state.magnitudeLimit,
+                HorizonDimming.activeZenith(state),
+            )
             drawSprites(encoder, viewport, state, haloTexels = 0f) { ref ->
                 images[gpu.icons.refs[ref]]?.let { it to NO_TEXEL }
             }
@@ -404,15 +412,25 @@ class MetalSkyRenderer(
         frame: FloatArray,
         camera: SkyCamera,
         viewport: Viewport,
+        state: RenderState,
     ) {
         if (scene.isEmpty()) return
+        val zenith = HorizonDimming.activeZenith(state)
         encoder.setRenderPipelineState(pipelines.image)
         encoder.setVertexFloats(frame, 1)
         encoder.setFragmentFloats(frame, 1)
         for (image in scene) {
             val drawnDeg = ImageQuad.drawnDiameterDeg(image, camera, viewport) ?: continue
             val texture = images[image.image] ?: continue
-            val uniforms = imageUniforms(image, drawnDeg)
+            val alpha =
+                ObjectFade.alpha(
+                    image.magnitude,
+                    image.center,
+                    state.magnitudeLimit,
+                    zenith,
+                )
+            if (alpha <= 0f) continue
+            val uniforms = imageUniforms(image, drawnDeg, alpha)
             encoder.setVertexFloats(uniforms, 2)
             encoder.setFragmentFloats(uniforms, 2)
             encoder.setFragmentTexture(texture, 0u)
@@ -528,9 +546,11 @@ class MetalSkyRenderer(
     private fun imageUniforms(
         image: ImagePrimitive,
         drawnDeg: Double,
+        alpha: Float,
     ): FloatArray {
         val axes = ImageQuad.halfAxes(image, drawnDeg)
         val out = FloatArray(IMAGE_UNIFORM_FLOATS)
+        out[24] = alpha
         out.putVector(0, image.center)
         out.putVector(4, axes.u)
         out.putVector(8, axes.v)
@@ -614,7 +634,7 @@ class MetalSkyRenderer(
         const val FRAME_UNIFORM_FLOATS = 28
 
         /** Six float4s: centre, half-u, half-v, terminator, eclipse, shadow centre. */
-        const val IMAGE_UNIFORM_FLOATS = 24
+        const val IMAGE_UNIFORM_FLOATS = 28
 
         /** ViewRay: three float4 basis vectors and a float4 of tangents. */
         const val VIEW_RAY_FLOATS = 16

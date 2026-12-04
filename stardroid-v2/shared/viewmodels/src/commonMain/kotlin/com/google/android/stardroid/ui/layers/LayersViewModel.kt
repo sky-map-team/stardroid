@@ -154,7 +154,7 @@ class LayersViewModel(
         viewModelScope.launch { settings.setShowHud(enabled) }
     }
 
-    /** The Sky section's "Faintest star" limit; null is the slider's "All stars" end. */
+    /** The Sky section's "Faintest object" limit; null is the slider's "Everything" end. */
     val faintestStar: StateFlow<Double?> =
         skySettings.faintestStarMagnitude.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 

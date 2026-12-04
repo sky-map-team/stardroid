@@ -39,10 +39,15 @@ class HiddenObjectsTest {
     }
 
     @Test
-    fun `objects that are not catalog stars are never hidden by the limit`() {
-        // Planets and the Moon have no layer kind in the catalog; Neptune is magnitude 7.8.
+    fun `objects with no layer are not hidden and deep sky uses effective magnitude`() {
+        // Planets have no layer kind; they use isMagnitudeHidden. Neptune is magnitude 7.8.
         assertThat(HiddenObjects.isHidden(null, 7.8, 4.0)).isFalse()
-        assertThat(HiddenObjects.isHidden(LayerKind.DEEP_SKY, 9.0, 4.0)).isFalse()
+        assertThat(HiddenObjects.isHidden(LayerKind.DEEP_SKY, 9.0, 4.0)).isTrue()
+        assertThat(HiddenObjects.isHidden(LayerKind.DEEP_SKY, 3.0, 4.0)).isFalse()
+        // 3.0 + the 1.5 size cap is past the limit.
+        assertThat(HiddenObjects.isHidden(LayerKind.DEEP_SKY, 3.0, 4.0, 200.0)).isTrue()
+        assertThat(HiddenObjects.isMagnitudeHidden(7.8, 4.0)).isTrue()
+        assertThat(HiddenObjects.isMagnitudeHidden(-4.0, 4.0)).isFalse()
         assertThat(HiddenObjects.isHidden(LayerKind.STARS, null, 4.0)).isFalse()
     }
 }

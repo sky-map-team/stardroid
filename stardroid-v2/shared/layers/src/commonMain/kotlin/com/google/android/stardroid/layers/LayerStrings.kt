@@ -30,4 +30,7 @@ interface LayerStrings {
     val ecliptic: String
 
     fun bodyName(body: SolarSystemBody): String
+
+    /** [name] marked as hidden by the magnitude limit, for a searched-for object drawn anyway. */
+    fun tooFaintLabel(name: String): String
 }

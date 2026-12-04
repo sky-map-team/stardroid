@@ -95,11 +95,17 @@ object LabelDeclutterer {
         fovLimit: Double,
         obeysSkyLimit: Boolean,
         skyLimit: Double?,
+        skyMagnitude: Double? = null,
     ): Boolean =
         passesMagnitude(
             magnitude,
             if (obeysSkyLimit && skyLimit != null) min(fovLimit, skyLimit) else fovLimit,
-        )
+        ) &&
+            (
+                skyMagnitude == null ||
+                    skyLimit == null ||
+                    skyMagnitude < skyLimit + StellarRamps.FADE_RANGE_MAGNITUDES
+            )
 
     /**
      * One frame's declutter candidates, held as parallel primitive arrays and reused across

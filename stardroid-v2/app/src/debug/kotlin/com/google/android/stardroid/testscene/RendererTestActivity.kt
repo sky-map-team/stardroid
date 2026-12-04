@@ -651,6 +651,8 @@ class RendererTestActivity : Activity() {
 
         override fun bodyName(body: SolarSystemBody): String =
             body.name.lowercase().replaceFirstChar { it.uppercase() }
+
+        override fun tooFaintLabel(name: String): String = "$name (too faint)"
     }
 
     /** The backend named by [EXTRA_BACKEND], or the shipping default. */

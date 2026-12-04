@@ -50,7 +50,7 @@ import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
 import com.google.android.stardroid.settings.HiddenObjects
-import com.google.android.stardroid.settings.PinnedStar
+import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -149,7 +149,9 @@ class ObjectInfoViewModel(
     /** `RenderState.magnitudeLimit`: stars past it can't be tapped, and their card says so. */
     private val magnitudeLimit: Flow<Double?> = flowOf(null),
     /** The searched-for star the map draws past the limit; tapping it opens its card. */
-    private val searchPin: Flow<PinnedStar?> = flowOf(null),
+    private val searchPin: Flow<PinnedObject?> = flowOf(null),
+    /** The searched-for planet, which the map draws past the limit; tappable like the pin. */
+    private val searchPinBody: Flow<SolarSystemBody?> = flowOf(null),
 ) : ViewModel() {
     /** The card being shown, `null` when no card is up. */
     private val _card = MutableStateFlow<ObjectInfo?>(null)
@@ -257,7 +259,7 @@ class ObjectInfoViewModel(
             )
         val hit =
             withContext(computeContext) {
-                candidates(magnitudeLimit.first(), searchPin.first())
+                candidates(magnitudeLimit.first(), searchPin.first(), searchPinBody.first())
                     .map {
                         it to IdentifyGeometry.angularSeparationDeg(tapDirection, it.direction)
                     }
@@ -292,12 +294,17 @@ class ObjectInfoViewModel(
 
     private suspend fun nowFactsFor(info: ObjectInfo): List<CardFact> =
         buildList {
-            if (HiddenObjects.isHidden(info.layerKind, info.magnitude, magnitudeLimit.first())) {
-                add(CardFact.TooFaint)
-            }
-            SolarSystemIds.bodyFor(info.id)?.let {
-                add(CardFact.Magnitude(ephemeris.magnitude(it, now())))
-            }
+            val limit = magnitudeLimit.first()
+            val body = SolarSystemIds.bodyFor(info.id)
+            val liveMagnitude = body?.let { ephemeris.magnitude(it, now()) }
+            val hidden =
+                if (liveMagnitude != null) {
+                    HiddenObjects.isMagnitudeHidden(liveMagnitude, limit)
+                } else {
+                    HiddenObjects.isHidden(info.layerKind, info.magnitude, limit, info.sizeArcmin)
+                }
+            if (hidden) add(CardFact.TooFaint)
+            if (liveMagnitude != null) add(CardFact.Magnitude(liveMagnitude))
             riseSetFor(info)?.let { add(CardFact.RiseSet(it)) }
             if (info.id == MOON_ID) {
                 // The widget's own model, so the card and the widget cannot disagree.
@@ -435,11 +442,13 @@ class ObjectInfoViewModel(
      */
     private suspend fun candidates(
         limit: Double?,
-        pinned: PinnedStar?,
+        pinned: PinnedObject?,
+        pinnedBody: SolarSystemBody?,
     ): List<TapCandidate> =
         coroutineScope {
             val repo = catalog()
             val cardedDeferred = async { repo.infoCardObjectIds() }
+            val pinnedBodyId = pinnedBody?.let { SolarSystemIds.idFor(it) }
             val layerDeferreds =
                 CATALOG_LAYER_KINDS.map { (layerId, kind) ->
                     async {
@@ -473,16 +482,27 @@ class ObjectInfoViewModel(
                                 ephemeris
                                     .topocentricPosition(body, time, observer)
                                     .toGeocentricVector(),
-                            )
+                            ) to ephemeris.magnitude(body, time)
+                        }.filterNot { (candidate, magnitude) ->
+                            candidate.id != pinnedBodyId &&
+                                HiddenObjects.isMagnitudeHidden(magnitude, limit)
                         }
+                            .map { it.first }
                     }
                 }
             val carded = cardedDeferred.await()
             val catalogCandidates =
                 layerDeferreds.awaitAll().flatten()
                     .filter { it.id in carded }
-                    // Stars past the limit are hidden or fading out, so their patch of sky finds nothing.
-                    .filterNot { HiddenObjects.isHidden(it.layerKind, it.magnitude, limit) }
+                    // Stars and deep-sky objects past the limit are hidden or fading out, so their patch of sky finds nothing.
+                    .filterNot {
+                        HiddenObjects.isHidden(
+                            it.layerKind,
+                            it.magnitude,
+                            limit,
+                            it.sizeArcmin,
+                        )
+                    }
                     .map { TapCandidate(it.id, it.position.toGeocentricVector()) }
             val showerCandidates =
                 showerDeferred.await()
@@ -494,7 +514,12 @@ class ObjectInfoViewModel(
             val pinId = pinned?.id
             val pinCandidates =
                 if (pinned != null && pinId != null && pinId in carded &&
-                    HiddenObjects.isHidden(LayerKind.STARS, pinned.magnitude, limit)
+                    HiddenObjects.isHidden(
+                        pinned.layerKind,
+                        pinned.magnitude,
+                        limit,
+                        pinned.sizeArcmin,
+                    )
                 ) {
                     listOf(TapCandidate(pinId, pinned.direction))
                 } else {

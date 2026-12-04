@@ -158,8 +158,8 @@ data class LabelPrimitive(
     val priority: Int,                     // decluttering rank (higher wins)
     val magnitudeForThresholding: Double? = null,
 )                                          // enables FOV-dependent label depth (see decluttering
-                                           //   below); producers may bias it (DSO bonus) or drop
-                                           //   it (planets) — `priority` keeps true brightness
+                                           //   below); only stars set it; DSOs and planets drop it and use
+                                           //   `skyLimitMagnitude` — `priority` keeps true brightness
 ```
 
 Design notes:

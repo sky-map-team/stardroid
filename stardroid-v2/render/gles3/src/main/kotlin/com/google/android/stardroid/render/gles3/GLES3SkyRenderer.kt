@@ -318,6 +318,8 @@ class GLES3SkyRenderer(
                 viewProj = viewProj,
                 nightMode = state.nightMode,
                 emptyVao = emptyVao,
+                magnitudeLimit = state.magnitudeLimit,
+                zenith = HorizonDimming.activeZenith(state),
             )
 
             // 3. Points.
@@ -342,6 +344,8 @@ class GLES3SkyRenderer(
                 projection = projection,
                 viewport = viewport,
                 nightMode = state.nightMode,
+                magnitudeLimit = state.magnitudeLimit,
+                zenith = HorizonDimming.activeZenith(state),
             )
 
             // 4. Labels.
