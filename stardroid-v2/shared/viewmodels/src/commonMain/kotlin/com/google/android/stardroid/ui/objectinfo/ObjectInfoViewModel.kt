@@ -50,7 +50,7 @@ import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
 import com.google.android.stardroid.settings.HiddenObjects
-import com.google.android.stardroid.settings.PinnedStar
+import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -149,7 +149,7 @@ class ObjectInfoViewModel(
     /** `RenderState.magnitudeLimit`: stars past it can't be tapped, and their card says so. */
     private val magnitudeLimit: Flow<Double?> = flowOf(null),
     /** The searched-for star the map draws past the limit; tapping it opens its card. */
-    private val searchPin: Flow<PinnedStar?> = flowOf(null),
+    private val searchPin: Flow<PinnedObject?> = flowOf(null),
     /** The searched-for planet, which the map draws past the limit; tappable like the pin. */
     private val searchPinBody: Flow<SolarSystemBody?> = flowOf(null),
 ) : ViewModel() {
@@ -442,7 +442,7 @@ class ObjectInfoViewModel(
      */
     private suspend fun candidates(
         limit: Double?,
-        pinned: PinnedStar?,
+        pinned: PinnedObject?,
         pinnedBody: SolarSystemBody?,
     ): List<TapCandidate> =
         coroutineScope {

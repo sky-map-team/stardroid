@@ -132,7 +132,7 @@ class LayerRegistry(
                             .takeIf { satellitesEnabled },
                         MeteorShowerLayer(catalog, locale, clock),
                         SearchPinLayer(
-                            skySettings.searchPin.star,
+                            skySettings.searchPin.pinned,
                             skySettings.magnitudeLimit,
                             strings,
                         ),

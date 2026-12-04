@@ -689,7 +689,7 @@ class IosAppGraph(
         ObjectInfoViewModel(
             catalog = ::catalog,
             magnitudeLimit = skySettings.magnitudeLimit,
-            searchPin = skySettings.searchPin.star,
+            searchPin = skySettings.searchPin.pinned,
             searchPinBody = skySettings.searchPin.body,
             locale = locale,
             ephemeris = MeeusEphemeris,

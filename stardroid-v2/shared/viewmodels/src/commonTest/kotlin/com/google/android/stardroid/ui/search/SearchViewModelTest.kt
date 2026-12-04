@@ -249,7 +249,7 @@ class SearchViewModelTest {
             vm.select(SIRIUS_HIT)
             runCurrent()
 
-            val pinned = searchPin.star.value!!
+            val pinned = searchPin.pinned.value!!
             assertThat(pinned.name).isEqualTo("Sirius")
             assertThat(pinned.magnitude).isEqualTo(7.5)
             assertThat(pinned.direction).isEqualTo(vm.target.value!!.direction)
@@ -268,11 +268,11 @@ class SearchViewModelTest {
                 )[SearchViewModel::class]
             vm.select(SIRIUS_HIT)
             runCurrent()
-            assertThat(searchPin.star.value!!.colorIndex).isEqualTo(1.4)
+            assertThat(searchPin.pinned.value!!.colorIndex).isEqualTo(1.4)
 
             store.clear()
 
-            assertThat(searchPin.star.value).isNull()
+            assertThat(searchPin.pinned.value).isNull()
         }
 
     @Test
@@ -285,13 +285,13 @@ class SearchViewModelTest {
             vm.select(SIRIUS_HIT)
             runCurrent()
             vm.cancelSearch()
-            assertThat(searchPin.star.value).isNull()
+            assertThat(searchPin.pinned.value).isNull()
 
             vm.select(SIRIUS_HIT)
             runCurrent()
             vm.select(SIRIUS_HIT.copy(id = IO_ID))
             runCurrent()
-            assertThat(searchPin.star.value).isNull()
+            assertThat(searchPin.pinned.value).isNull()
         }
 
     @Test
@@ -301,12 +301,12 @@ class SearchViewModelTest {
             val vm = viewModel()
             vm.select(SIRIUS_HIT.copy(id = IO_ID))
             runCurrent()
-            assertThat(searchPin.star.value?.layerKind).isEqualTo(LayerKind.DEEP_SKY)
+            assertThat(searchPin.pinned.value?.layerKind).isEqualTo(LayerKind.DEEP_SKY)
             assertThat(searchPin.body.value).isNull()
 
             vm.select(JUPITER_HIT)
             runCurrent()
-            assertThat(searchPin.star.value).isNull()
+            assertThat(searchPin.pinned.value).isNull()
             assertThat(searchPin.body.value).isEqualTo(SolarSystemBody.JUPITER)
         }
 

@@ -34,7 +34,7 @@ import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.satellites.TrackedSatellite
-import com.google.android.stardroid.settings.PinnedStar
+import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.SearchPin
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.CancellationException
@@ -208,7 +208,7 @@ class SearchViewModel(
                 val pinnable = info?.takeIf { it.layerKind in PINNABLE_KINDS }
                 searchPin.pin(
                     pinnable?.magnitude?.let {
-                        PinnedStar(
+                        PinnedObject(
                             direction,
                             hit.name,
                             it,

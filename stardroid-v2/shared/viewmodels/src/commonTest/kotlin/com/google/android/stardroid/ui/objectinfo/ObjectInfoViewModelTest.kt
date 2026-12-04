@@ -43,7 +43,7 @@ import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
 import com.google.android.stardroid.settings.FakeSettings
-import com.google.android.stardroid.settings.PinnedStar
+import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -142,7 +142,7 @@ class ObjectInfoViewModelTest {
         passSearch: (suspend (Int) -> List<SatellitePass>)? = null,
         at: Instant = NOW,
         magnitudeLimit: Double? = null,
-        searchPin: PinnedStar? = null,
+        searchPin: PinnedObject? = null,
     ): ObjectInfoViewModel =
         ObjectInfoViewModel(
             catalog = { repository },
@@ -580,7 +580,7 @@ class ObjectInfoViewModelTest {
             repository.infos[SIRIUS_ID] =
                 objectInfo(SIRIUS_ID, "Faint").copy(layerKind = LayerKind.STARS, magnitude = 6.0)
             val pin =
-                PinnedStar(
+                PinnedObject(
                     RaDec(LOOK_RA, LOOK_DEC).toGeocentricVector(),
                     "Faint",
                     magnitude = 6.0,

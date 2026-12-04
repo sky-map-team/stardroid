@@ -236,11 +236,11 @@ Eight issues from a second device test, all fixed on `feature/ux-feedback-batch`
 The per-frame label filter uses a shared FOV→magnitude threshold
 (`LabelDeclutterer.magnitudeThreshold`) that rises as you zoom in but bottoms the FOV at
 `MIN_FOV_DEG = 0.5°`, capping the threshold near **8.4**. The Ring Nebula is mag 9.0, so its
-label was gated at *every* reachable zoom. Fix: deep-sky labels carry a fixed **2.0-mag
-decluttering bonus** (`DeepSkyMapping.label`, `CatalogLayers.DSO_LABEL_MAGNITUDE_BONUS`) — the
-declutterer sees M57 as mag 7.0 and shows it once zoomed in, while stars (which pass no bonus)
-stay gated. Chosen over lowering the global curve, which would also surface fainter stars; DSOs
-are few and each named one is worth a label. Decluttering *priority* keeps the true magnitude.
+label was gated at *every* reachable zoom. It was first fixed with a 2.0-mag decluttering
+bonus, which W9b (sky-legibility.md §1.9) replaced: deep-sky labels no longer pass the FOV
+threshold at all. They show iff the object is drawn under the sky limit
+(`LabelPrimitive.skyLimitMagnitude`) and there is room, ranked by `labelPriority`. Stars stay
+FOV-gated.
 
 ## R2.2 Time-travel controls under the camera cutout
 

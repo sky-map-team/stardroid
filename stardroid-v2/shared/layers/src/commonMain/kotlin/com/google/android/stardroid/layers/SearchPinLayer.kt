@@ -19,7 +19,7 @@ import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.settings.HiddenObjects
-import com.google.android.stardroid.settings.PinnedStar
+import com.google.android.stardroid.settings.PinnedObject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
@@ -32,7 +32,7 @@ import kotlinx.coroutines.flow.combine
  * Not user-toggleable: it is a part of search, not a layer of the sky.
  */
 class SearchPinLayer(
-    private val pinned: Flow<PinnedStar?>,
+    private val pinned: Flow<PinnedObject?>,
     private val magnitudeLimit: Flow<Double?>,
     private val strings: Flow<LayerStrings>,
 ) : SkyLayer {
@@ -47,7 +47,7 @@ class SearchPinLayer(
         ) { target, limit, str -> sceneFor(target, limit, str) }
 
     internal fun sceneFor(
-        pinned: PinnedStar?,
+        pinned: PinnedObject?,
         limit: Double?,
         strings: LayerStrings,
     ): LayerScene {

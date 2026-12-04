@@ -14,7 +14,7 @@ import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.StellarRamps
-import com.google.android.stardroid.settings.PinnedStar
+import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.flow.flowOf
 import kotlin.test.Test
@@ -22,7 +22,7 @@ import kotlin.test.Test
 class SearchPinLayerTest {
     private val strings = FakeLayerStrings()
     private val layer = SearchPinLayer(flowOf(null), flowOf(null), flowOf(FakeLayerStrings()))
-    private val faint = PinnedStar(Vector3(1.0, 0.0, 0.0), "Faint", magnitude = 7.0)
+    private val faint = PinnedObject(Vector3(1.0, 0.0, 0.0), "Faint", magnitude = 7.0)
 
     @Test
     fun `a searched star past the limit is drawn at full strength with its label`() {
@@ -52,7 +52,7 @@ class SearchPinLayerTest {
     @Test
     fun `a searched deep-sky object past the limit is drawn as an icon with its label`() {
         val galaxy =
-            PinnedStar(
+            PinnedObject(
                 Vector3(1.0, 0.0, 0.0),
                 "Faint Galaxy",
                 magnitude = 11.0,
@@ -71,7 +71,7 @@ class SearchPinLayerTest {
     @Test
     fun `a bright deep-sky object is left to its own layer`() {
         val galaxy =
-            PinnedStar(
+            PinnedObject(
                 Vector3(1.0, 0.0, 0.0),
                 "M31",
                 magnitude = 3.0,

@@ -31,7 +31,7 @@ These facts shape the recommendations, so they come first.
 | `RenderState.magnitudeLimit` exists, and both new backends fade stars past it (`magnitudeAlpha`, a 0.5-mag soft edge). **No producer ever sets it.** | `RenderState.kt`, `point.vert` | Most of the plumbing for a sky-brightness threshold is already built and tested. |
 | `StellarRamps.colorForIndex` (B−V → tint) exists, but the catalogue has **no B−V column**. | `StellarRamps.kt`, `stars.csv` | Star colour is a data join, not a rendering project (§3). |
 | Constellation figures are polylines of RA/Dec points with no star identities. One colour: `#B27CC9` at 50% alpha. | `constellations/iau.json`, `SkyColors` | To weight lines or tie them to star visibility, each vertex first needs matching to a catalogue star, done once at build time (§4). |
-| Labels already fade in and out over time, and are filtered by an FOV-dependent magnitude threshold (mag 4 at 45°, 3 at 90°, 6 at 25°). Named DSOs and planets are exempt. | `LabelFader`, `LabelDeclutterer` | Label decluttering is a good base. The new limit plugs into the existing pre-filter (§8). |
+| Labels already fade in and out over time, and are filtered by an FOV-dependent magnitude threshold (mag 4 at 45°, 3 at 90°, 6 at 25°). Stars keep the FOV threshold; DSO and planet labels skip it and follow the sky limit (§1.9). | `LabelFader`, `LabelDeclutterer` | Label decluttering is a good base. The new limit plugs into the existing pre-filter (§8). |
 | `dso.csv` carries `size_arcmin`, marked as not yet loaded. There is no Milky Way object. | `source-data/README.md` | Showing extended objects at their true size is a data-wiring job (§6). |
 | `ImagePrimitive` is a flat quad. render-gles3 §7.3 already says constellation art needs a **spherical patch** primitive. | `render-gles3.md` | Large images reuse that plan (§7). |
 
@@ -210,7 +210,8 @@ below 30°.
   planet, with the "too faint" line. (Rings for hidden objects, the old W9, were dropped:
   an unlabelled ring says something is there but not what.)
 - **DSOs use surface brightness, not total magnitude.** Effective magnitude = `mag +
-  2.5·log10(area)`-style penalty from `size_arcmin`, capped. In a city, M31's total magnitude of
+  min(1.5, 1.0·log10(size_arcmin))` (`DeepSkyVisibility`; no penalty at 1′ or less). The size
+  is not in the app's catalog yet, so until it is loaded DSOs fade by total magnitude. In a city, M31's total magnitude of
   3.4 is misleading, because its light is spread over 3°, while M45 and M42 survive.
 
 ### 1.10 The phone's light sensor — honest opinion (L9): don't build it
@@ -494,7 +495,7 @@ rule**:
 ### 8.1 Labels
 
 - **Labels obey the visibility limit.** The pre-filter becomes `min(FOV threshold, local
-  limit)` for stars. Named DSOs and planets keep their exemptions but respect §1.9.
+  limit)` for stars. DSO and planet labels skip the FOV threshold and show iff the object is drawn (§1.9).
 - **Three type styles, not three colours:**
   - constellations in spaced small caps at lower contrast (region names);
   - stars in regular weight;
@@ -601,13 +602,13 @@ and ask before running `tm translate`.
 | W2 | Chart halo | Constellation lines visibly stop short of their stars; dense areas separate. | Halo ring in the point fragment shader, drawn after lines (check draw order); also checked over the camera feed and in night mode. |
 | W2b | Halo on a dark sky only | The black ring no longer rims stars on a twilight or daytime sky; at night and over the camera it is unchanged. | **Done.** `ChartHalo.strength` in `:render:api`, one uniform on GLES3 and Metal; smoothstep from Sun −12° (full) to −6° (none). |
 | W3 | Sky settings + "Faintest star" slider | A "Sky" section in the Layers sheet with the slider; stars fade out live past the limit. | New shared sky-settings object, persisted, feeding `RenderState.magnitudeLimit`; default "show everything"; 0.5-mag soft edge already exists. |
-| W4 | Labels obey the limit | Dragging the slider also removes labels of hidden stars. | Pre-filter becomes `min(FOV threshold, limit)`; named DSOs and planets keep their exemptions. |
+| W4 | Labels obey the limit | Dragging the slider also removes labels of hidden stars. | Pre-filter becomes `min(FOV threshold, limit)`; DSO and planet labels skip the FOV threshold (see W9b). |
 | W5 | Search and tap rules for hidden objects (§1.9) | Search still finds hidden stars (with the "too faint to see from here without binoculars" line); tapping empty sky never selects a hidden one. | Search wins for any hidden object, planets included. |
 | W6 | Slider legend and live count | Graded-disc legend under the slider, and "About N stars above the horizon right now". | **Done.** The count is of stars at or brighter than the limit and above the horizon: a hard cut, not the renderer's 0.5-mag fade, which rounding to tens hides. `VisibleStarCounter` caches the star list, so a deeper star pack would need that cache refreshed. |
 | W7 | Horizon dimming toggle | "Dim toward the horizon": low stars thin out naturally. | **Done.** `HorizonDimming` in `:render:api`: the limit drops by 1.5·t² mag, t = 1 − alt/15° (full at and below the horizon). Zenith uniform on GLES3 and Metal, `HorizonDimming.limit` for labels. Default on (§1.7); the switch is disabled while the slider is at "show everything". |
 | W8 | Zoom-reveals toggle (L7) | Optional atlas-style "zoom shows fainter stars", default **off**. | Up to +1.5 mag below 30° field of view. |
 | W9 | ~~Hidden objects as faint outlines~~ | **Dropped** (PR #1421 closed). Unlabelled rings don't say what is hidden, and they undercut the slider. | Replaced by W9b. |
-| W9b | Planets and DSOs obey the limit | Planets, Moon and Sun fade by live magnitude; DSO icons and labels fade by an effective magnitude (`mag + k·log10(size_arcmin)`, capped). | Today planets are `ImagePrimitive`s and DSO icons are magnitude-less `PointPrimitive`s, so the shader limit skips both; planet labels pass `magnitudeForThresholding = null` and DSO labels ignore the sky limit (`obeysMagnitudeLimit` is stars only). Needs a magnitude on image and icon primitives, or a CPU-side alpha. **Labels:** a DSO that is drawn gets its label if there is room. The label no longer passes the FOV→magnitude gate (`LabelDeclutterer.magnitudeThreshold`) and `DSO_LABEL_MAGNITUDE_BONUS` (2.0) is deleted. Visibility is decided once, by the effective magnitude against the sky limit; the declutterer's only job is overlap, ranking by `labelPriority`. Stars keep the FOV gate, since there are ~10^5 of them. |
+| W9b | Planets and DSOs obey the limit | Planets, Moon and Sun fade by live magnitude; DSO icons and labels fade by an effective magnitude (`mag + k·log10(size_arcmin)`, capped). | **Done.** `ObjectFade.alpha` fades images and icons on the CPU (same ramp and horizon dimming as stars), so GLES3 and Metal share one function and need no vertex attribute. Labels use `LabelPrimitive.skyLimitMagnitude`; `DSO_LABEL_MAGNITUDE_BONUS` is gone. The slider keeps its full range (the presets, W13, need it). A searched object the limit hides is drawn anyway, with a "Name · too faint" label (`SearchPinLayer`, and the pinned body in `SolarSystemLayer`). Open: the catalog does not load `size_arcmin` yet, so the DSO size penalty is dormant. |
 
 **Phase B: colour and accents**
 

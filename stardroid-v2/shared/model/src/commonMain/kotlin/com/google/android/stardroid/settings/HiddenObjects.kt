@@ -47,13 +47,13 @@ object HiddenObjects {
     ): Boolean = magnitude != null && magnitudeLimit != null && magnitude > magnitudeLimit
 }
 
-/** A star being searched for, which the map must draw even when the limit would hide it. */
-data class PinnedStar(
+/** A star or deep-sky object being searched for, which the map draws even if the limit hides it. */
+data class PinnedObject(
     val direction: Vector3,
     val name: String,
     val magnitude: Double,
     val colorIndex: Double? = null,
-    /** Lets a tap on the pin open the star's card. */
+    /** Lets a tap on the pin open its card. */
     val id: CelestialObjectId? = null,
     /** [LayerKind.DEEP_SKY] pins draw a type icon ([type]) instead of a star. */
     val layerKind: LayerKind = LayerKind.STARS,
@@ -63,19 +63,19 @@ data class PinnedStar(
 
 /**
  * The searched-for object, shared between the search bar that sets it and the map layers: a star
- * or deep-sky object as a [PinnedStar], or a solar-system [body], which its own layer draws.
+ * or deep-sky object as a [PinnedObject], or a solar-system [body], which its own layer draws.
  */
 class SearchPin {
-    private val _star = MutableStateFlow<PinnedStar?>(null)
-    val star: StateFlow<PinnedStar?> = _star.asStateFlow()
+    private val _pinned = MutableStateFlow<PinnedObject?>(null)
+    val pinned: StateFlow<PinnedObject?> = _pinned.asStateFlow()
     private val _body = MutableStateFlow<SolarSystemBody?>(null)
     val body: StateFlow<SolarSystemBody?> = _body.asStateFlow()
 
     fun pin(
-        star: PinnedStar?,
+        pinned: PinnedObject?,
         body: SolarSystemBody? = null,
     ) {
-        _star.value = star
+        _pinned.value = pinned
         _body.value = body
     }
 }
