@@ -206,7 +206,7 @@ below 30°.
   live magnitude (`ephemeris.magnitude`), so Venus, Jupiter, the Moon and the Sun never drop out
   and need no exemption, while Uranus (~5.7) and Neptune (~7.8) hide like any faint star. Saturn
   (about 0 to 1.5, depending on ring tilt) can fade at the slider's bottom end; that is the
-  rule working, not a bug. Mercury/Venus also obey the daytime floor. Search still finds a hidden
+  rule working, not a bug. The slider keeps its full range, which the preset skies (W13) need. Mercury/Venus also obey the daytime floor. Search still finds a hidden
   planet, with the "too faint" line. (Rings for hidden objects, the old W9, were dropped:
   an unlabelled ring says something is there but not what.)
 - **DSOs use surface brightness, not total magnitude.** Effective magnitude = `mag +
@@ -607,7 +607,7 @@ and ask before running `tm translate`.
 | W7 | Horizon dimming toggle | "Dim toward the horizon": low stars thin out naturally. | **Done.** `HorizonDimming` in `:render:api`: the limit drops by 1.5·t² mag, t = 1 − alt/15° (full at and below the horizon). Zenith uniform on GLES3 and Metal, `HorizonDimming.limit` for labels. Default on (§1.7); the switch is disabled while the slider is at "show everything". |
 | W8 | Zoom-reveals toggle (L7) | Optional atlas-style "zoom shows fainter stars", default **off**. | Up to +1.5 mag below 30° field of view. |
 | W9 | ~~Hidden objects as faint outlines~~ | **Dropped** (PR #1421 closed). Unlabelled rings don't say what is hidden, and they undercut the slider. | Replaced by W9b. |
-| W9b | Planets and DSOs obey the limit | Planets, Moon and Sun fade by live magnitude; DSO icons and labels fade by an effective magnitude (`mag + k·log10(size_arcmin)`, capped). | Today planets are `ImagePrimitive`s and DSO icons are magnitude-less `PointPrimitive`s, so the shader limit skips both; planet labels pass `magnitudeForThresholding = null` and DSO labels ignore the sky limit (`obeysMagnitudeLimit` is stars only). Needs a magnitude on image and icon primitives, or a CPU-side alpha. Also raise the slider's lower bound from 1 to about 2. **Labels:** a DSO that is drawn gets its label if there is room. The label no longer passes the FOV→magnitude gate (`LabelDeclutterer.magnitudeThreshold`) and `DSO_LABEL_MAGNITUDE_BONUS` (2.0) is deleted. Visibility is decided once, by the effective magnitude against the sky limit; the declutterer's only job is overlap, ranking by `labelPriority`. Stars keep the FOV gate, since there are ~10^5 of them. |
+| W9b | Planets and DSOs obey the limit | Planets, Moon and Sun fade by live magnitude; DSO icons and labels fade by an effective magnitude (`mag + k·log10(size_arcmin)`, capped). | Today planets are `ImagePrimitive`s and DSO icons are magnitude-less `PointPrimitive`s, so the shader limit skips both; planet labels pass `magnitudeForThresholding = null` and DSO labels ignore the sky limit (`obeysMagnitudeLimit` is stars only). Needs a magnitude on image and icon primitives, or a CPU-side alpha. **Labels:** a DSO that is drawn gets its label if there is room. The label no longer passes the FOV→magnitude gate (`LabelDeclutterer.magnitudeThreshold`) and `DSO_LABEL_MAGNITUDE_BONUS` (2.0) is deleted. Visibility is decided once, by the effective magnitude against the sky limit; the declutterer's only job is overlap, ranking by `labelPriority`. Stars keep the FOV gate, since there are ~10^5 of them. |
 
 **Phase B: colour and accents**
 
