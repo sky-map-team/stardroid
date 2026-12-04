@@ -137,6 +137,7 @@ class SolarSystemLayer(
         val glows = ArrayList<PointPrimitive>()
         for (body in byDistance) {
             val pos = ephemeris.topocentricPosition(body, time, observer).toGeocentricVector()
+            val magnitude = ephemeris.magnitude(body, time)
             imagePrimitives +=
                 ImagePrimitive(
                     center = pos,
@@ -146,8 +147,8 @@ class SolarSystemLayer(
                     terminator = terminatorFor(body, time, sunPosition),
                     minScreenFraction = minScreenFraction(body, time, discSize),
                     minSizeDp = MIN_BODY_SIZE_DP,
+                    magnitude = magnitude,
                 )
-            val magnitude = ephemeris.magnitude(body, time)
             if (body !in NO_GLOW && magnitude < FirstMagnitudeGlow.MAX_MAGNITUDE) {
                 glows += PointPrimitive(pos, PointAppearance.Glow(magnitude))
             }
@@ -169,13 +170,11 @@ class SolarSystemLayer(
                             clearanceMinSizeDp = MIN_BODY_SIZE_DP * LABEL_CLEARANCE,
                         ),
                     priority = CatalogLayers.labelPriority(magnitude),
-                    // Exempt from the FOV→magnitude gate, the way named deep-sky objects
-                    // effectively are via their bonus: there are only ten bodies here, and a
-                    // user who turns the planet layer on wants Neptune (mag ~7.8) and Pluto
-                    // (~14) named, not silently dropped for being faint. The true magnitude
-                    // still sets the decluttering priority above, so a planet label never wins
-                    // a screen-space conflict against a brighter star.
+                    // No FOV gate: there are ten bodies, and a planet is labeled whenever it is
+                    // drawn. The sky limit alone hides it, by live magnitude, as it fades the
+                    // image. Priority keeps the honest brightness order.
                     magnitudeForThresholding = null,
+                    skyLimitMagnitude = magnitude,
                     // Every solar-system body ships an info card, so every one of these
                     // labels is tappable.
                     hasDetail = true,

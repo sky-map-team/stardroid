@@ -55,16 +55,20 @@ class SolarSystemLayerTest {
         )
 
     @Test
-    fun `planets and the Moon are exempt from the magnitude limit`() =
+    fun `planets and the Moon carry their live magnitude for the sky limit`() =
         runTest {
             val scene = layer().buildScene(time, FakeLayerStrings(), LONDON)
 
-            // Images carry no magnitude for the limit to fade, and a null threshold exempts the
-            // label from the zoom-dependent magnitude gate, Neptune and Pluto included.
             assertThat(scene.images).isNotEmpty()
-            assertThat(
-                scene.labels.map { it.magnitudeForThresholding }.distinct(),
-            ).containsExactly(null)
+            for (body in SolarSystemBody.entries.filter { it != SolarSystemBody.EARTH }) {
+                val expected = ephemeris.magnitude(body, time)
+                val name = FakeLayerStrings().bodyName(body)
+                assertThat(scene.images.count { it.magnitude == expected }).isAtLeast(1)
+                assertThat(scene.labels.first { it.text == name }.skyLimitMagnitude)
+                    .isEqualTo(expected)
+            }
+            // No FOV gate on any of them.
+            assertThat(scene.labels.mapNotNull { it.magnitudeForThresholding }).isEmpty()
         }
 
     @Test
