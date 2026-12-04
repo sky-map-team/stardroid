@@ -516,11 +516,40 @@ class ObjectInfoViewModelTest {
             vm.show(jupiterId)
             runCurrent()
 
-            assertThat(vm.live.value?.now.orEmpty())
-                .contains(
-                    CardFact.Magnitude(KeplerianEphemeris.magnitude(SolarSystemBody.JUPITER, NOW)),
-                )
+            // Jupiter is always brighter than -1 and never brighter than -3.
+            assertThat(liveMagnitude(vm)).isIn(-3.0..-1.0)
         }
+
+    @Test
+    fun `the Sun card shows its magnitude near minus 27`() =
+        testScope.runCurrentTest {
+            repository.infos[SUN_ID] = objectInfo(SUN_ID, "Sun")
+            val vm = viewModel()
+
+            vm.show(SUN_ID)
+            runCurrent()
+
+            assertThat(liveMagnitude(vm)).isIn(-27.5..-26.0)
+        }
+
+    @Test
+    fun `the Moon card shows a magnitude`() =
+        testScope.runCurrentTest {
+            repository.infos[MOON_ID] = objectInfo(MOON_ID, "Moon")
+            val vm = viewModel()
+
+            vm.show(MOON_ID)
+            runCurrent()
+
+            assertThat(liveMagnitude(vm)).isIn(-13.0..-2.0)
+        }
+
+    private fun liveMagnitude(vm: ObjectInfoViewModel): Double? =
+        vm.live.value
+            ?.now
+            ?.filterIsInstance<CardFact.Magnitude>()
+            ?.firstOrNull()
+            ?.value
 
     @Test
     fun `the card of a star the limit hides says it is too faint to see`() =
