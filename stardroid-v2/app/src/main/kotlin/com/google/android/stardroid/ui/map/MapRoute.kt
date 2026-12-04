@@ -11,6 +11,7 @@ package com.google.android.stardroid.ui.map
 
 import android.graphics.Bitmap
 import android.opengl.GLSurfaceView
+import android.view.ViewGroup
 import androidx.camera.view.PreviewView
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -223,7 +224,15 @@ fun MapRoute(
                 onDispose { arCamera.unbind() }
             }
         }
-        AndroidView(factory = { glSurfaceView }, modifier = Modifier.matchParentSize())
+        AndroidView(
+            factory = {
+                // The activity owns this view across route visits, so a previous holder (e.g.
+                // mid navigation transition) may still be its parent; addView would throw.
+                (glSurfaceView.parent as? ViewGroup)?.removeView(glSurfaceView)
+                glSurfaceView
+            },
+            modifier = Modifier.matchParentSize(),
+        )
 
         // Transparent gesture layer above the GL surface. The detector outlives recompositions
         // (it restarts only when the screen's size does), so it calls through to the latest
