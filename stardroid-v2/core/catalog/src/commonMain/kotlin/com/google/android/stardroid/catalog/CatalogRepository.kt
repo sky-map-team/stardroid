@@ -72,7 +72,7 @@ data class ObjectInfo(
     /** Resolved like [SearchHit.searchFovDeg] — lets the card re-aim exactly like a search. */
     val searchFovDeg: Double? = null,
     val links: List<SearchHit> = emptyList(),
-    /** Deep-sky angular size in arcminutes, where known; not loaded from the catalog yet. */
+    /** Deep-sky angular size in arcminutes, where known; not loaded from the catalog yet (issue 1428). */
     val sizeArcmin: Double? = null,
 )
 
