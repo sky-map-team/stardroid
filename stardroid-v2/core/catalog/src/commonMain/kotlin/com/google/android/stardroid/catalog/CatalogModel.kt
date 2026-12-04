@@ -74,6 +74,8 @@ data class CatalogObject(
      * backend that can afford to say so marks these labels; see `LabelPrimitive.hasDetail`.
      */
     val hasInfoCard: Boolean = false,
+    /** Deep-sky angular size, for the sky limit's surface-brightness penalty; not loaded yet. */
+    val sizeArcmin: Double? = null,
 )
 
 /**

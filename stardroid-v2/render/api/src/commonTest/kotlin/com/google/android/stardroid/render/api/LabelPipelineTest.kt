@@ -285,6 +285,33 @@ class LabelPipelineTest {
         assertThat(instance(out, 0)[12]).isEqualTo(SpriteInstances.MODE_ICON.toFloat())
     }
 
+    @Test
+    fun iconsWithAMagnitudeFadeWithTheLimitAndThePastItAreDropped() {
+        val ref = ImageRef("icon/galaxy")
+        val icons =
+            IconSprites.build(
+                listOf(
+                    PointPrimitive(
+                        Vector3.UNIT_X,
+                        PointAppearance.Icon(ref, 10.0, magnitude = 4.2),
+                    ),
+                    PointPrimitive(
+                        Vector3.UNIT_X,
+                        PointAppearance.Icon(ref, 10.0, magnitude = 9.0),
+                    ),
+                    PointPrimitive(Vector3.UNIT_X, PointAppearance.Icon(ref, 10.0)),
+                ),
+                density = 1f,
+            )
+        val out = SpriteInstances()
+        icons.layout(camera, projection, viewport, out, magnitudeLimit = 4.0, zenith = null)
+        // The magnitude-less icon is opaque, the 4.2 one is partway, the 9.0 one is gone.
+        assertThat(out.size).isEqualTo(2)
+        val faded = (0 until out.size).map { instance(out, it)[11] }.sorted()
+        assertThat(faded[1]).isEqualTo(1f)
+        assertThat(faded[0]).isEqualTo(StellarRamps.magnitudeAlpha(4.2, 4.0))
+    }
+
     // ---- SpriteInstances and ScreenSpace ----------------------------------------------------
 
     @Test

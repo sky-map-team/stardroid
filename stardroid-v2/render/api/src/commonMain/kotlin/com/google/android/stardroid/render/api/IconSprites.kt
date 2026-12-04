@@ -31,6 +31,7 @@ class IconSprites private constructor(
         val sizePx: Float,
         val refIndex: Int,
         val tint: Rgba,
+        val magnitude: Double?,
     )
 
     fun layout(
@@ -38,6 +39,8 @@ class IconSprites private constructor(
         projection: SkyProjection,
         viewport: Viewport,
         out: SpriteInstances,
+        magnitudeLimit: Double? = null,
+        zenith: Vector3? = null,
     ) {
         if (sprites.isEmpty()) return
         val dotThreshold = ScreenSpace.frustumDotThreshold(camera, viewport)
@@ -48,6 +51,8 @@ class IconSprites private constructor(
         var activeRef = -1
         for (sprite in sprites) {
             if ((sprite.pos dot lookDir).toFloat() < dotThreshold) continue
+            val alpha = ObjectFade.alpha(sprite.magnitude, sprite.pos, magnitudeLimit, zenith)
+            if (alpha <= 0f) continue
             val screen = projection.worldToScreen(sprite.pos) ?: continue
             if (sprite.refIndex != activeRef) {
                 out.beginRun(sprite.refIndex)
@@ -64,7 +69,7 @@ class IconSprites private constructor(
                 1f,
                 0f,
                 sprite.tint,
-                1f,
+                alpha,
                 SpriteInstances.MODE_ICON,
             )
         }
@@ -93,6 +98,7 @@ class IconSprites private constructor(
                             (icon.sizeDp * density).toFloat(),
                             refIndices.getValue(icon.image),
                             icon.tint,
+                            icon.magnitude,
                         )
                     }.sortedBy { it.refIndex }
             return IconSprites(refIndices.keys.toList(), sprites)

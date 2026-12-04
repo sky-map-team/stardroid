@@ -13,6 +13,7 @@ import android.opengl.GLES30
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ImagePrimitive
+import com.google.android.stardroid.render.api.ObjectFade
 import com.google.android.stardroid.render.api.SizeFloor
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.Viewport
@@ -102,6 +103,8 @@ object ImageDrawer {
         viewProj: FloatArray,
         nightMode: Boolean,
         emptyVao: Int,
+        magnitudeLimit: Double? = null,
+        zenith: Vector3? = null,
     ) {
         if (gpu.images.isEmpty()) return
         gl.useProgram(program)
@@ -125,6 +128,9 @@ object ImageDrawer {
             if (below != null && fovDeg > below) continue
             val textureId = cache.textureId(image.image)
             if (textureId == 0) continue
+            val alpha = ObjectFade.alpha(image.magnitude, image.center, magnitudeLimit, zenith)
+            if (alpha <= 0f) continue
+            GLES30.glUniform1f(program.uniform("uAlpha"), alpha)
 
             val drawnDeg =
                 SizeFloor.drawnDiameterDeg(

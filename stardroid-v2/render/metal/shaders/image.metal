@@ -9,6 +9,7 @@ struct ImageUniforms {
     float4 terminator;   // x: has a terminator (0/1), y: illuminated fraction, zw: lit direction
     float4 eclipse;      // x: in Earth's shadow (0/1), y: umbra radius, z: penumbra radius
     float4 shadowCenter; // xy: the shadow axis in the disc frame, in Moon radii
+    float4 fade;         // x: ObjectFade.alpha, the magnitude-limit fade
 };
 
 struct ImageOut {
@@ -78,5 +79,5 @@ fragment float4 image_fragment(
         rgb *= eclipseTint(in.disc, img.eclipse.y, img.eclipse.z, img.shadowCenter.xy);
     }
 
-    return applyNightMode(float4(rgb, texel.a), u.viewport.w);
+    return applyNightMode(float4(rgb, texel.a * img.fade.x), u.viewport.w);
 }
