@@ -142,6 +142,7 @@ class LayerRegistry(
                             strings,
                             location,
                             settings,
+                            skySettings.searchPin.body,
                         ),
                     ),
             )

@@ -72,6 +72,22 @@ class SolarSystemLayerTest {
         }
 
     @Test
+    fun `the searched-for body is exempt from the sky limit`() =
+        runTest {
+            val scene =
+                layer().buildScene(
+                    time,
+                    FakeLayerStrings(),
+                    LONDON,
+                    pinned = SolarSystemBody.NEPTUNE,
+                )
+            val neptune = FakeLayerStrings().bodyName(SolarSystemBody.NEPTUNE)
+
+            assertThat(scene.labels.first { it.text == neptune }.skyLimitMagnitude).isNull()
+            assertThat(scene.images.count { it.magnitude == null }).isEqualTo(1)
+        }
+
+    @Test
     fun `scene has an image and a label per body - ordered by descending Earth distance`() =
         runTest {
             val scene = layer().buildScene(time, FakeLayerStrings(), LONDON)

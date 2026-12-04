@@ -9,6 +9,8 @@
 
 package com.google.android.stardroid.layers
 
+import com.google.android.stardroid.catalog.LayerKind
+import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.StellarRamps
@@ -44,5 +46,37 @@ class SearchPinLayerTest {
     fun `nothing is drawn with no search or no limit`() {
         assertThat(layer.sceneFor(null, limit = 4.0).points).isEmpty()
         assertThat(layer.sceneFor(faint, limit = null).points).isEmpty()
+    }
+
+    @Test
+    fun `a searched deep-sky object past the limit is drawn as an icon with its label`() {
+        val galaxy =
+            PinnedStar(
+                Vector3(1.0, 0.0, 0.0),
+                "Faint Galaxy",
+                magnitude = 11.0,
+                layerKind = LayerKind.DEEP_SKY,
+                type = TypeCode("galaxy.spiral"),
+            )
+        val scene = layer.sceneFor(galaxy, limit = 4.0)
+
+        val icon = scene.points.single().appearance as PointAppearance.Icon
+        // No magnitude, so the renderer never fades it.
+        assertThat(icon.magnitude).isNull()
+        assertThat(scene.labels.single().text).isEqualTo("Faint Galaxy")
+        assertThat(scene.labels.single().skyLimitMagnitude).isNull()
+    }
+
+    @Test
+    fun `a bright deep-sky object is left to its own layer`() {
+        val galaxy =
+            PinnedStar(
+                Vector3(1.0, 0.0, 0.0),
+                "M31",
+                magnitude = 3.0,
+                layerKind = LayerKind.DEEP_SKY,
+                type = TypeCode("galaxy.spiral"),
+            )
+        assertThat(layer.sceneFor(galaxy, limit = 4.0).points).isEmpty()
     }
 }

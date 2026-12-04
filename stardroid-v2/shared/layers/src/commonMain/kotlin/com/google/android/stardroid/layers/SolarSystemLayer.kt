@@ -69,6 +69,8 @@ class SolarSystemLayer(
     private val location: Flow<LatLong>,
     private val discSize: Flow<String> =
         flowOf(LayerParameter.DISC_SIZE_PARAMETER.defaultOption),
+    /** The searched-for body, drawn at full strength even past the magnitude limit. */
+    private val pinnedBody: Flow<SolarSystemBody?> = flowOf(null),
     private val mapContext: CoroutineContext = Dispatchers.Default,
 ) : SkyLayer {
     override val id = LAYER_ID
@@ -81,20 +83,23 @@ class SolarSystemLayer(
             var lastStrings: LayerStrings? = null
             var lastLocation: LatLong? = null
             var lastDiscSize: String? = null
-            combine(clock, strings, location, discSize) { time, str, loc, size ->
-                Scene(time, str, loc, size)
+            var lastPinned: SolarSystemBody? = null
+            combine(clock, strings, location, discSize, pinnedBody) { time, str, loc, size, pin ->
+                Scene(time, str, loc, size, pin)
             }
-                .collect { (time, str, loc, size) ->
+                .collect { (time, str, loc, size, pin) ->
                     if (lastStrings !== str ||
                         lastLocation != loc ||
                         lastDiscSize != size ||
+                        lastPinned != pin ||
                         due(lastTime, time)
                     ) {
+                        lastPinned = pin
                         lastTime = time
                         lastStrings = str
                         lastLocation = loc
                         lastDiscSize = size
-                        emit(buildScene(time, str, loc, size))
+                        emit(buildScene(time, str, loc, size, pin))
                     }
                 }
         }.flowOn(mapContext)
@@ -116,6 +121,7 @@ class SolarSystemLayer(
         val strings: LayerStrings,
         val location: LatLong,
         val discSize: String,
+        val pinned: SolarSystemBody?,
     )
 
     internal fun buildScene(
@@ -123,6 +129,7 @@ class SolarSystemLayer(
         strings: LayerStrings,
         observer: LatLong,
         discSize: String = LayerParameter.DISC_SIZE_PARAMETER.defaultOption,
+        pinned: SolarSystemBody? = null,
     ): LayerScene {
         val byDistance =
             BODIES.map { it to ephemeris.earthDistanceAu(it, time) }
@@ -138,6 +145,8 @@ class SolarSystemLayer(
         for (body in byDistance) {
             val pos = ephemeris.topocentricPosition(body, time, observer).toGeocentricVector()
             val magnitude = ephemeris.magnitude(body, time)
+            // Search wins: the pinned body is exempt from the sky limit.
+            val limitMagnitude = magnitude.takeIf { body != pinned }
             imagePrimitives +=
                 ImagePrimitive(
                     center = pos,
@@ -147,7 +156,7 @@ class SolarSystemLayer(
                     terminator = terminatorFor(body, time, sunPosition),
                     minScreenFraction = minScreenFraction(body, time, discSize),
                     minSizeDp = MIN_BODY_SIZE_DP,
-                    magnitude = magnitude,
+                    magnitude = limitMagnitude,
                 )
             if (body !in NO_GLOW && magnitude < FirstMagnitudeGlow.MAX_MAGNITUDE) {
                 glows += PointPrimitive(pos, PointAppearance.Glow(magnitude))
@@ -174,7 +183,7 @@ class SolarSystemLayer(
                     // drawn. The sky limit alone hides it, by live magnitude, as it fades the
                     // image. Priority keeps the honest brightness order.
                     magnitudeForThresholding = null,
-                    skyLimitMagnitude = magnitude,
+                    skyLimitMagnitude = limitMagnitude,
                     // Every solar-system body ships an info card, so every one of these
                     // labels is tappable.
                     hasDetail = true,
@@ -381,6 +390,7 @@ class SolarSystemLayer(
             strings: Flow<LayerStrings>,
             location: Flow<LatLong>,
             settings: Settings,
+            pinnedBody: Flow<SolarSystemBody?> = flowOf(null),
         ): SolarSystemLayer =
             SolarSystemLayer(
                 ephemeris,
@@ -392,6 +402,7 @@ class SolarSystemLayer(
                     LayerParameter.DISC_SIZE_PARAMETER.key,
                     LayerParameter.DISC_SIZE_PARAMETER.defaultOption,
                 ),
+                pinnedBody,
             )
 
         /**

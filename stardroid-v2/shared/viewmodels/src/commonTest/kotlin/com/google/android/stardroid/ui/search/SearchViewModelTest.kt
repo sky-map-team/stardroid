@@ -280,7 +280,7 @@ class SearchViewModelTest {
         testScope.runCurrentTest {
             repository.infos[SIRIUS_HIT.id] =
                 starInfo(SIRIUS_HIT.id, LayerKind.STARS, magnitude = 7.5)
-            repository.infos[IO_ID] = starInfo(IO_ID, LayerKind.DEEP_SKY, magnitude = 7.5)
+            repository.infos[IO_ID] = starInfo(IO_ID, LayerKind.CONSTELLATIONS, magnitude = 7.5)
             val vm = viewModel()
             vm.select(SIRIUS_HIT)
             runCurrent()
@@ -292,6 +292,22 @@ class SearchViewModelTest {
             vm.select(SIRIUS_HIT.copy(id = IO_ID))
             runCurrent()
             assertThat(searchPin.star.value).isNull()
+        }
+
+    @Test
+    fun `searching for a deep-sky object pins it and a planet pins its body`() =
+        testScope.runCurrentTest {
+            repository.infos[IO_ID] = starInfo(IO_ID, LayerKind.DEEP_SKY, magnitude = 11.0)
+            val vm = viewModel()
+            vm.select(SIRIUS_HIT.copy(id = IO_ID))
+            runCurrent()
+            assertThat(searchPin.star.value?.layerKind).isEqualTo(LayerKind.DEEP_SKY)
+            assertThat(searchPin.body.value).isNull()
+
+            vm.select(JUPITER_HIT)
+            runCurrent()
+            assertThat(searchPin.star.value).isNull()
+            assertThat(searchPin.body.value).isEqualTo(SolarSystemBody.JUPITER)
         }
 
     @Test

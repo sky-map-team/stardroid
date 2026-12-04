@@ -51,7 +51,7 @@ object CatalogLayers {
     private const val CONSTELLATION_LINE_WIDTH_DP = 1.5
 
     /** The v1 icons are 40 px bitmaps authored for ~2x density: 20 dp on screen. */
-    private const val DSO_ICON_SIZE_DP = 20.0
+    internal const val DSO_ICON_SIZE_DP = 20.0
 
     /**
      * All three catalog layers, wired to [catalog] and re-emitting on [locale] change. Stars are

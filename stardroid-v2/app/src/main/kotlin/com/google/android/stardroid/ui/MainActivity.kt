@@ -369,6 +369,7 @@ class MainActivity : ComponentActivity() {
                     catalog = catalogAccess::repository,
                     magnitudeLimit = skySettings.magnitudeLimit,
                     searchPin = skySettings.searchPin.star,
+                    searchPinBody = skySettings.searchPin.body,
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,

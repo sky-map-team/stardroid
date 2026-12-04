@@ -9,8 +9,10 @@
 
 package com.google.android.stardroid.settings
 
+import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.LayerKind
+import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.DeepSkyVisibility
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -53,14 +55,27 @@ data class PinnedStar(
     val colorIndex: Double? = null,
     /** Lets a tap on the pin open the star's card. */
     val id: CelestialObjectId? = null,
+    /** [LayerKind.DEEP_SKY] pins draw a type icon ([type]) instead of a star. */
+    val layerKind: LayerKind = LayerKind.STARS,
+    val type: TypeCode? = null,
+    val sizeArcmin: Double? = null,
 )
 
-/** The searched-for star, shared between the search bar that sets it and the map layer. */
+/**
+ * The searched-for object, shared between the search bar that sets it and the map layers: a star
+ * or deep-sky object as a [PinnedStar], or a solar-system [body], which its own layer draws.
+ */
 class SearchPin {
     private val _star = MutableStateFlow<PinnedStar?>(null)
     val star: StateFlow<PinnedStar?> = _star.asStateFlow()
+    private val _body = MutableStateFlow<SolarSystemBody?>(null)
+    val body: StateFlow<SolarSystemBody?> = _body.asStateFlow()
 
-    fun pin(star: PinnedStar?) {
+    fun pin(
+        star: PinnedStar?,
+        body: SolarSystemBody? = null,
+    ) {
         _star.value = star
+        _body.value = body
     }
 }

@@ -690,6 +690,7 @@ class IosAppGraph(
             catalog = ::catalog,
             magnitudeLimit = skySettings.magnitudeLimit,
             searchPin = skySettings.searchPin.star,
+            searchPinBody = skySettings.searchPin.body,
             locale = locale,
             ephemeris = MeeusEphemeris,
             now = timeController::now,

@@ -150,6 +150,8 @@ class ObjectInfoViewModel(
     private val magnitudeLimit: Flow<Double?> = flowOf(null),
     /** The searched-for star the map draws past the limit; tapping it opens its card. */
     private val searchPin: Flow<PinnedStar?> = flowOf(null),
+    /** The searched-for planet, which the map draws past the limit; tappable like the pin. */
+    private val searchPinBody: Flow<SolarSystemBody?> = flowOf(null),
 ) : ViewModel() {
     /** The card being shown, `null` when no card is up. */
     private val _card = MutableStateFlow<ObjectInfo?>(null)
@@ -257,7 +259,7 @@ class ObjectInfoViewModel(
             )
         val hit =
             withContext(computeContext) {
-                candidates(magnitudeLimit.first(), searchPin.first())
+                candidates(magnitudeLimit.first(), searchPin.first(), searchPinBody.first())
                     .map {
                         it to IdentifyGeometry.angularSeparationDeg(tapDirection, it.direction)
                     }
@@ -441,10 +443,12 @@ class ObjectInfoViewModel(
     private suspend fun candidates(
         limit: Double?,
         pinned: PinnedStar?,
+        pinnedBody: SolarSystemBody?,
     ): List<TapCandidate> =
         coroutineScope {
             val repo = catalog()
             val cardedDeferred = async { repo.infoCardObjectIds() }
+            val pinnedBodyId = pinnedBody?.let { SolarSystemIds.idFor(it) }
             val layerDeferreds =
                 CATALOG_LAYER_KINDS.map { (layerId, kind) ->
                     async {
@@ -479,9 +483,9 @@ class ObjectInfoViewModel(
                                     .topocentricPosition(body, time, observer)
                                     .toGeocentricVector(),
                             ) to ephemeris.magnitude(body, time)
-                        }.filterNot {
-                                (_, magnitude) ->
-                            HiddenObjects.isMagnitudeHidden(magnitude, limit)
+                        }.filterNot { (candidate, magnitude) ->
+                            candidate.id != pinnedBodyId &&
+                                HiddenObjects.isMagnitudeHidden(magnitude, limit)
                         }
                             .map { it.first }
                     }
@@ -510,7 +514,12 @@ class ObjectInfoViewModel(
             val pinId = pinned?.id
             val pinCandidates =
                 if (pinned != null && pinId != null && pinId in carded &&
-                    HiddenObjects.isHidden(LayerKind.STARS, pinned.magnitude, limit)
+                    HiddenObjects.isHidden(
+                        pinned.layerKind,
+                        pinned.magnitude,
+                        limit,
+                        pinned.sizeArcmin,
+                    )
                 ) {
                     listOf(TapCandidate(pinId, pinned.direction))
                 } else {
