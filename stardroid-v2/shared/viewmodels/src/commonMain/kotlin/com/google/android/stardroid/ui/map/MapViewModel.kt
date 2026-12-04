@@ -426,6 +426,9 @@ class MapViewModel(
     val localFrame: StateFlow<LocalFrame> = _localFrame.asStateFlow()
 
     init {
+        viewModelScope.launch {
+            _camera.map { it.fovDeg }.distinctUntilChanged().collect(skySettings::reportFov)
+        }
         // Watch the camera rather than the pinch handler: `onStretch` is only one of several
         // things that change the FOV (search fly-to picks a per-object zoom, the AR lock
         // drives it from the lens), and a hint about zoom should not depend on *how* the user

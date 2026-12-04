@@ -688,7 +688,7 @@ class IosAppGraph(
     fun objectInfoViewModel(): ObjectInfoViewModel =
         ObjectInfoViewModel(
             catalog = ::catalog,
-            magnitudeLimit = skySettings.magnitudeLimit,
+            magnitudeLimit = skySettings.effectiveLimit,
             searchPin = skySettings.searchPin.star,
             locale = locale,
             ephemeris = MeeusEphemeris,

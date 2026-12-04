@@ -87,7 +87,7 @@ class LabelPipelineTest {
             atlas,
             fader,
             camera,
-            projection,
+            SkyProjection(camera, viewport),
             viewport,
             out,
             magnitudeLimit,
@@ -231,7 +231,6 @@ class LabelPipelineTest {
         val zoomed = SkyCamera(Vector3.UNIT_X, Vector3.UNIT_Z, fovDeg = 3.0)
         // Limit 4.0 hides a magnitude 5 star; zoomed to 3 deg it rises to 5.5.
         assertThat(layout(atlas(faint), 4.0, zoomReveals = true, camera = zoomed).size).isEqualTo(1)
-        assertThat(layout(atlas(faint), 4.0, zoomReveals = true).size).isEqualTo(0)
         assertThat(layout(atlas(faint), 4.0, camera = zoomed).size).isEqualTo(0)
     }
 

@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.settings
 
+import com.google.android.stardroid.render.api.ZoomReveal
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
@@ -69,6 +70,23 @@ class SkySettings(
         settings.setZoomReveals(enabled)
     }
 
+    private val fovDeg = MutableStateFlow(NO_ZOOM_FOV_DEG)
+
+    /** The map reports its field of view here, for [effectiveLimit]. */
+    fun reportFov(fovDegrees: Double) {
+        fovDeg.value = fovDegrees
+    }
+
+    /**
+     * The limit as the map draws it right now: [magnitudeLimit] plus the zoom bonus at the reported
+     * field of view. What tap and search compare stars against, so what you see is what you can
+     * tap. Horizon dimming is per direction and stays out of it.
+     */
+    val effectiveLimit: Flow<Double?> =
+        combine(magnitudeLimit, zoomRevealsActive, fovDeg) { limit, zoom, fov ->
+            ZoomReveal.limit(limit, zoom, fov)
+        }.distinctUntilChanged()
+
     fun preview(magnitude: Double?) {
         preview.value = Preview(normalize(magnitude))
     }
@@ -85,6 +103,9 @@ class SkySettings(
     }
 
     companion object {
+        // Wider than ZoomReveal's onset, so no bonus until the map reports a field of view.
+        private const val NO_ZOOM_FOV_DEG = 90.0
+
         const val MIN_FAINTEST_STAR = 1.0
 
         /** The slider's far end, which means no limit rather than this magnitude. */

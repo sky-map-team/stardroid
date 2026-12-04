@@ -12,9 +12,13 @@ package com.google.android.stardroid.layers
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.StellarRamps
+import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.PinnedStar
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 
 class SearchPinLayerTest {
@@ -39,6 +43,22 @@ class SearchPinLayerTest {
         assertThat(scene.points).isEmpty()
         assertThat(scene.labels).isEmpty()
     }
+
+    @Test
+    fun `a star the zoom reveals gets no duplicate pin`() =
+        runTest {
+            val fake = FakeSettings()
+            fake.faintestStarState.value = 4.0
+            fake.zoomRevealsState.value = true
+            val sky = SkySettings(fake)
+            val zoomLayer = SearchPinLayer(flowOf(faint.copy(magnitude = 5.0)), sky.effectiveLimit)
+            // 45 deg: limit 4.0, so the star is hidden and pinned.
+            sky.reportFov(45.0)
+            assertThat(zoomLayer.scenes().first().points).hasSize(1)
+            // 3 deg: limit 5.5, so the Stars layer draws it and the pin steps aside.
+            sky.reportFov(3.0)
+            assertThat(zoomLayer.scenes().first().points).isEmpty()
+        }
 
     @Test
     fun `nothing is drawn with no search or no limit`() {

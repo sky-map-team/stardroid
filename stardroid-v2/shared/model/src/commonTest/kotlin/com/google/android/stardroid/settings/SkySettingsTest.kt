@@ -52,6 +52,24 @@ class SkySettingsTest {
         }
 
     @Test
+    fun theEffectiveLimitFollowsTheReportedFovOnlyWhileZoomRevealsIsActive() =
+        runTest {
+            sky.preview(4.0)
+            assertThat(sky.effectiveLimit.first()).isEqualTo(4.0)
+            sky.setZoomReveals(true)
+            sky.reportFov(3.0)
+            assertThat(sky.effectiveLimit.first()!!).isWithin(1e-9).of(5.5)
+            sky.reportFov(45.0)
+            assertThat(sky.effectiveLimit.first()).isEqualTo(4.0)
+            sky.reportFov(3.0)
+            sky.setZoomReveals(false)
+            assertThat(sky.effectiveLimit.first()).isEqualTo(4.0)
+            sky.preview(null)
+            sky.setZoomReveals(true)
+            assertThat(sky.effectiveLimit.first()).isNull()
+        }
+
+    @Test
     fun previewIsLiveButNotStored() =
         runTest {
             sky.preview(3.5)

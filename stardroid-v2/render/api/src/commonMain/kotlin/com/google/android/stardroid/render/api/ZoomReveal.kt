@@ -17,10 +17,8 @@ import kotlin.math.log10
  * depends only on the camera, so backends add it to the scalar limit on the CPU and feed that
  * through the existing limit uniform; there is no shader copy to keep in step.
  *
- * Order: zoom bonus first, giving the frame's limit; [HorizonDimming] then subtracts its
- * per-direction penalty from that. Both are additive, so the order is a convention, but it fixes
- * what "limit" means to labels and shaders alike. With no limit (slider at "show everything")
- * neither term applies.
+ * Order: zoom bonus first, then [HorizonDimming] subtracts its per-direction penalty. With no
+ * limit (slider at "show everything") neither applies.
  */
 object ZoomReveal {
     const val MAX_BONUS_MAGNITUDES = 1.5

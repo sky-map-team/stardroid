@@ -131,7 +131,7 @@ class LayerRegistry(
                         SatelliteLayer(satelliteElements, clock, location, realTime)
                             .takeIf { satellitesEnabled },
                         MeteorShowerLayer(catalog, locale, clock),
-                        SearchPinLayer(skySettings.searchPin.star, skySettings.magnitudeLimit),
+                        SearchPinLayer(skySettings.searchPin.star, skySettings.effectiveLimit),
                         GridLayer.create(strings, settings),
                         EclipticLayer(strings),
                         HorizonLayer(clock, location, strings),

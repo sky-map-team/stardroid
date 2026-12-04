@@ -27,6 +27,7 @@ import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.SkyRenderer
 import com.google.android.stardroid.render.api.Viewport
+import com.google.android.stardroid.render.api.ZoomReveal
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 import javax.microedition.khronos.egl.EGLConfig
@@ -307,7 +308,12 @@ class GLES3SkyRenderer(
                 mesh = points,
                 viewProj = viewProj,
                 density = viewport.density,
-                magnitudeLimit = state.magnitudeLimit,
+                magnitudeLimit =
+                    ZoomReveal.limit(
+                        state.magnitudeLimit,
+                        state.zoomReveals,
+                        camera.fovDeg,
+                    ),
                 nightMode = state.nightMode,
                 haloStrength = haloStrength,
                 horizonZenith = horizonZenith,
