@@ -14,5 +14,10 @@
    "reason": "Eta Cygni (V 3.89, 19h56m18s +35d05m); the vertex is 0.54 deg off."
   }
  ],
- "no_figure": []
+ "no_figure": [
+  {
+   "id": "constellation/serpens_cauda",
+   "reason": "Serpens is one IAU figure; the v1 data draws head and tail together, so it is owned by serpens_caput. Needs a maintainer decision (see the figure audit)."
+  }
+ ]
 }

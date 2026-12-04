@@ -93,8 +93,8 @@ class BundledCatalogTest {
     fun constellationFiguresCoverTheWholeSky() =
         runTest {
             val figures = repository.figures(LayerKind.CONSTELLATIONS).first()
-            // 88 IAU constellations; Serpens is two figures, Caput and Cauda.
-            assertThat(figures).hasSize(89)
+            // Serpens Cauda has no strokes: its tail is drawn with Serpens Caput.
+            assertThat(figures).hasSize(88)
             val orion =
                 figures.single { it.owner == CelestialObjectId("constellation/orion") }
             assertThat(orion.strokes).isNotEmpty()
