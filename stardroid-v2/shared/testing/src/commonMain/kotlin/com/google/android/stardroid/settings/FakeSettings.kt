@@ -90,6 +90,14 @@ class FakeSettings : Settings {
         dimTowardHorizonState.value = enabled
     }
 
+    val hiddenOutlinesState = MutableStateFlow(false)
+
+    override val hiddenOutlines: Flow<Boolean> = hiddenOutlinesState
+
+    override suspend fun setHiddenOutlines(enabled: Boolean) {
+        hiddenOutlinesState.value = enabled
+    }
+
     val starColorsState = MutableStateFlow(true)
 
     override val starColors: Flow<Boolean> = starColorsState

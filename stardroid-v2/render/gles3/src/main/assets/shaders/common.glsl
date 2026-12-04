@@ -54,6 +54,39 @@ vec4 chartHalo(vec4 star, float haloAlpha, float d, float discRadius, float aa) 
     return vec4(star.rgb * (starAlpha / alpha), alpha);
 }
 
+// HiddenOutlines, transcribed: faint hollow rings for stars past the limit (W9).
+const float HIDDEN_OUTLINE_ALPHA = 0.3;
+const float HIDDEN_OUTLINE_BAND_MAGNITUDES = 1.5;
+const float HIDDEN_OUTLINE_SIZE_DP = 7.0;
+const float HIDDEN_OUTLINE_STROKE_DP = 1.0;
+// Halfway between PointVertices.NO_MAGNITUDE and HiddenOutlines.RING_MAGNITUDE.
+const float HIDDEN_OUTLINE_RING_MAGNITUDE_MAX = -1.5e9;
+
+float hiddenOutlineAlpha(float magnitude, float magnitudeLimit) {
+    const float fadeRange = 0.5;
+    float overshoot = magnitude - magnitudeLimit;
+    float rampIn = clamp(overshoot / fadeRange, 0.0, 1.0);
+    float rampOut = clamp((fadeRange + HIDDEN_OUTLINE_BAND_MAGNITUDES - overshoot) / fadeRange, 0.0, 1.0);
+    return HIDDEN_OUTLINE_ALPHA * min(rampIn, rampOut);
+}
+
+float hiddenOutlineSpritePx(float pointPx, float density) {
+    return max(pointPx, HIDDEN_OUTLINE_SIZE_DP * density);
+}
+
+float hiddenOutlineInnerRadius(float spritePx, float density) {
+    return 1.0 - 2.0 * HIDDEN_OUTLINE_STROKE_DP * density / spritePx;
+}
+
+// HiddenOutlines.fragment.
+vec4 hiddenOutline(vec4 base, vec4 ring, float d, float innerRadius, float aa) {
+    float coverage = (1.0 - smoothstep(1.0 - aa, 1.0, d)) * smoothstep(innerRadius - aa, innerRadius, d);
+    float ringAlpha = ring.a * coverage;
+    float alpha = ringAlpha + base.a * (1.0 - ringAlpha);
+    if (alpha <= 0.0) return vec4(0.0);
+    return vec4((ring.rgb * ringAlpha + base.rgb * base.a * (1.0 - ringAlpha)) / alpha, alpha);
+}
+
 // The four corners of a unit quad in triangle-strip order (LL, UL, LR, UR), from gl_VertexID.
 // Quads are expanded in the vertex shader, so instanced geometry needs no vertex buffer at all.
 vec2 unitQuadCorner(int vertexId) {

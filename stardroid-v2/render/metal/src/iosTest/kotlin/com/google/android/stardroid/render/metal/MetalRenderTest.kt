@@ -14,6 +14,7 @@ import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.Ground
 import com.google.android.stardroid.render.api.GroundRamp
+import com.google.android.stardroid.render.api.HiddenOutlines
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.LinePrimitive
@@ -519,5 +520,46 @@ class MetalRenderTest {
     private fun altAz(altitudeDeg: Double): Vector3 {
         val alt = altitudeDeg * DEGREES_TO_RADIANS
         return Vector3(cos(alt), 0.0, sin(alt))
+    }
+
+    @Test
+    fun hiddenOutlinesDrawAHollowRingForAStarPastTheLimit() {
+        // Magnitude 4 under a limit of 3: a magnitude past it, so the disc is gone and the ring
+        // is at full strength.
+        val star = stellar(4.0)
+        val offset = (HiddenOutlines.SIZE_DP * HALO_DENSITY / 2 - 1).toInt()
+
+        fun frame(outlines: Boolean) =
+            renderLineUnderStar(
+                RenderState(magnitudeLimit = 3.0, hiddenOutlines = outlines),
+                star,
+                withLine = false,
+            )
+        val off = frame(false)
+        assertThat(off.red(200, 200)).isEqualTo(0)
+        assertThat(off.red(200 + offset, 200)).isEqualTo(0)
+        val on = frame(true)
+        // Hollow: nothing at the centre, a faint ring at the edge (30% of white).
+        assertThat(on.red(200, 200)).isEqualTo(0)
+        assertThat(on.red(200 + offset, 200)).isGreaterThan(40)
+        assertThat(on.red(200 + offset, 200)).isLessThan(120)
+        // Within the limit nothing changes, and with no limit there is nothing to outline.
+        val kept =
+            renderLineUnderStar(
+                RenderState(magnitudeLimit = 6.0, hiddenOutlines = true),
+                star,
+                withLine = false,
+            )
+        assertThat(kept.red(200 + offset, 200)).isEqualTo(0)
+        assertThat(kept.red(200, 200)).isGreaterThan(20)
+    }
+
+    @Test
+    fun aRingPointDrawsWithoutAnyLimitOrSetting() {
+        val offset = (10f * HALO_DENSITY / 2 - 2).toInt()
+        val ring = PointAppearance.Ring(10.0)
+        val frame = renderLineUnderStar(RenderState(), ring, withLine = false)
+        assertThat(frame.red(200, 200)).isEqualTo(0)
+        assertThat(frame.red(200 + offset, 200)).isGreaterThan(40)
     }
 }

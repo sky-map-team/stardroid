@@ -27,6 +27,8 @@ import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.LabelStyle
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
+import com.google.android.stardroid.render.api.PointAppearance
+import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.Terminator
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.Dispatchers
@@ -66,6 +68,12 @@ class SolarSystemLayer(
     private val location: Flow<LatLong>,
     private val discSize: Flow<String> =
         flowOf(LayerParameter.DISC_SIZE_PARAMETER.defaultOption),
+    /**
+     * The limit below which Uranus and Neptune are drawn as faint rings instead of discs (W9,
+     * sky-legibility.md §1.9), or null to draw them as always. Emitted only while "Show hidden
+     * objects as faint outlines" is on and there is a limit.
+     */
+    private val outlineLimit: Flow<Double?> = flowOf(null),
     private val mapContext: CoroutineContext = Dispatchers.Default,
 ) : SkyLayer {
     override val id = LAYER_ID
@@ -78,20 +86,23 @@ class SolarSystemLayer(
             var lastStrings: LayerStrings? = null
             var lastLocation: LatLong? = null
             var lastDiscSize: String? = null
-            combine(clock, strings, location, discSize) { time, str, loc, size ->
-                Scene(time, str, loc, size)
+            var lastOutlineLimit: Double? = null
+            combine(clock, strings, location, discSize, outlineLimit) { time, str, loc, size, ol ->
+                Scene(time, str, loc, size, ol)
             }
-                .collect { (time, str, loc, size) ->
+                .collect { (time, str, loc, size, ol) ->
                     if (lastStrings !== str ||
                         lastLocation != loc ||
                         lastDiscSize != size ||
+                        lastOutlineLimit != ol ||
                         due(lastTime, time)
                     ) {
                         lastTime = time
                         lastStrings = str
                         lastLocation = loc
                         lastDiscSize = size
-                        emit(buildScene(time, str, loc, size))
+                        lastOutlineLimit = ol
+                        emit(buildScene(time, str, loc, size, ol))
                     }
                 }
         }.flowOn(mapContext)
@@ -113,6 +124,7 @@ class SolarSystemLayer(
         val strings: LayerStrings,
         val location: LatLong,
         val discSize: String,
+        val outlineLimit: Double?,
     )
 
     internal fun buildScene(
@@ -120,6 +132,7 @@ class SolarSystemLayer(
         strings: LayerStrings,
         observer: LatLong,
         discSize: String = LayerParameter.DISC_SIZE_PARAMETER.defaultOption,
+        outlineLimit: Double? = null,
     ): LayerScene {
         val byDistance =
             BODIES.map { it to ephemeris.earthDistanceAu(it, time) }
@@ -131,8 +144,15 @@ class SolarSystemLayer(
         val sunPosition = ephemeris.geocentricPosition(SolarSystemBody.SUN, time)
         val imagePrimitives = ArrayList<ImagePrimitive>()
         val labels = ArrayList<LabelPrimitive>()
+        val rings = ArrayList<PointPrimitive>()
         for (body in byDistance) {
             val pos = ephemeris.topocentricPosition(body, time, observer).toGeocentricVector()
+            val magnitude = ephemeris.magnitude(body, time)
+            // Below the limit with outlines on: a bare ring, no disc, no label, and so no tap.
+            if (outlineLimit != null && body in OUTLINE_BODIES && magnitude > outlineLimit) {
+                rings += PointPrimitive(pos, PointAppearance.Ring(OUTLINE_RING_DP))
+                continue
+            }
             imagePrimitives +=
                 ImagePrimitive(
                     center = pos,
@@ -143,7 +163,6 @@ class SolarSystemLayer(
                     minScreenFraction = minScreenFraction(body, time, discSize),
                     minSizeDp = MIN_BODY_SIZE_DP,
                 )
-            val magnitude = ephemeris.magnitude(body, time)
             // Clearance follows the *drawn* size, which only the backend knows, so the label
             // carries the same floors and the label drawer applies the same formula. Otherwise a
             // name would sit inside a floored — or a true-scale — Moon (D86).
@@ -174,7 +193,12 @@ class SolarSystemLayer(
                     hasDetail = true,
                 )
         }
-        return LayerScene(depth = depth, images = imagePrimitives, labels = labels)
+        return LayerScene(
+            depth = depth,
+            points = rings,
+            images = imagePrimitives,
+            labels = labels,
+        )
     }
 
     /**
@@ -370,6 +394,7 @@ class SolarSystemLayer(
             strings: Flow<LayerStrings>,
             location: Flow<LatLong>,
             settings: Settings,
+            outlineLimit: Flow<Double?> = flowOf(null),
         ): SolarSystemLayer =
             SolarSystemLayer(
                 ephemeris,
@@ -381,7 +406,12 @@ class SolarSystemLayer(
                     LayerParameter.DISC_SIZE_PARAMETER.key,
                     LayerParameter.DISC_SIZE_PARAMETER.defaultOption,
                 ),
+                outlineLimit,
             )
+
+        /** The two planets famous enough to look for that the limit can still hide (§1.9). */
+        private val OUTLINE_BODIES = setOf(SolarSystemBody.URANUS, SolarSystemBody.NEPTUNE)
+        private const val OUTLINE_RING_DP = 10.0
 
         /**
          * The field of view the size floors are calibrated against — the one the map opens at.

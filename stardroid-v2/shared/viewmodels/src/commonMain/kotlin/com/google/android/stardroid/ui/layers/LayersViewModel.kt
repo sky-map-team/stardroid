@@ -187,6 +187,15 @@ class LayersViewModel(
         viewModelScope.launch { skySettings.setDimTowardHorizon(enabled) }
     }
 
+    /** The Sky section's "Show hidden objects as faint outlines" switch (W9). */
+    val hiddenOutlines: StateFlow<Boolean> =
+        skySettings.hiddenOutlines.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    fun setHiddenOutlines(enabled: Boolean) {
+        trackToggle("hidden_outlines", enabled)
+        viewModelScope.launch { skySettings.setHiddenOutlines(enabled) }
+    }
+
     /** The Sky section's "Star colors" switch (sky-legibility.md §3). */
     val starColors: StateFlow<Boolean> =
         settings.starColors.stateIn(viewModelScope, SharingStarted.Eagerly, true)

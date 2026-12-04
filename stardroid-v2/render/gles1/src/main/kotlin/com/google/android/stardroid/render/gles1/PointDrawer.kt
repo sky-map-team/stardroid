@@ -39,8 +39,12 @@ internal object PointDrawer {
         state: RenderState,
         density: Float,
     ): PointBuffers {
-        // Icon points are textured quads owned by IconDrawer; this drawer draws only the dots.
-        val points = allPoints.filterNot { it.appearance is PointAppearance.Icon }
+        // Icon points are textured quads owned by IconDrawer, and rings (W9) are not drawn on
+        // GLES1; this drawer draws only the dots.
+        val points =
+            allPoints.filterNot {
+                it.appearance is PointAppearance.Icon || it.appearance is PointAppearance.Ring
+            }
         val styled = points.map { StellarStyler.style(it.appearance, state, density) }
         val order = styled.indices.sortedBy { styled[it].sizePx }
 

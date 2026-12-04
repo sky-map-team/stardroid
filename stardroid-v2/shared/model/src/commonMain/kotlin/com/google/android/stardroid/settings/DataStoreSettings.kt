@@ -97,6 +97,12 @@ class DataStoreSettings(
         dataStore.edit { it[DIM_TOWARD_HORIZON] = enabled }
     }
 
+    override val hiddenOutlines: Flow<Boolean> = boolean(HIDDEN_OUTLINES, default = false)
+
+    override suspend fun setHiddenOutlines(enabled: Boolean) {
+        dataStore.edit { it[HIDDEN_OUTLINES] = enabled }
+    }
+
     override val starColors: Flow<Boolean> = boolean(STAR_COLORS, default = true)
 
     override suspend fun setStarColors(enabled: Boolean) {
@@ -360,6 +366,7 @@ class DataStoreSettings(
         private val FAINTEST_STAR_MAGNITUDE = doublePreferencesKey("faintest_star_magnitude")
 
         private val DIM_TOWARD_HORIZON = booleanPreferencesKey("dim_toward_horizon")
+        private val HIDDEN_OUTLINES = booleanPreferencesKey("hidden_outlines")
 
         private val STAR_COLORS = booleanPreferencesKey("star_colors")
 

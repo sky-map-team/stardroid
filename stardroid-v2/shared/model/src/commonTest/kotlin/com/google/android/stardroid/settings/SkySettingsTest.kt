@@ -123,4 +123,21 @@ class SkySettingsTest {
             inner.setFaintestStarMagnitude(magnitude)
         }
     }
+
+    @Test
+    fun hiddenOutlinesAreOffByDefaultAndNeedALimit() =
+        runTest {
+            assertThat(sky.hiddenOutlines.first()).isFalse()
+            sky.setHiddenOutlines(true)
+            assertThat(settings.hiddenOutlinesState.value).isTrue()
+            // Chosen, but nothing is hidden at "All stars".
+            assertThat(sky.hiddenOutlinesActive.first()).isFalse()
+            assertThat(sky.outlineLimit.first()).isNull()
+            sky.preview(4.0)
+            assertThat(sky.hiddenOutlinesActive.first()).isTrue()
+            assertThat(sky.outlineLimit.first()).isEqualTo(4.0)
+            sky.setHiddenOutlines(false)
+            assertThat(sky.hiddenOutlinesActive.first()).isFalse()
+            assertThat(sky.outlineLimit.first()).isNull()
+        }
 }

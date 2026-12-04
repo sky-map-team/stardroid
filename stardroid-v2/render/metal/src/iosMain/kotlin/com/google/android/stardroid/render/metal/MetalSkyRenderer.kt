@@ -498,6 +498,7 @@ class MetalSkyRenderer(
         out[MAGNITUDE_LIMIT_SLOT] =
             state.magnitudeLimit?.toFloat() ?: PointVertices.NO_MAGNITUDE_LIMIT
         out[HALO_STRENGTH_SLOT] = ChartHalo.strength(state)
+        out[HIDDEN_OUTLINES_SLOT] = if (state.hiddenOutlines) 1f else 0f
         HorizonDimming.activeZenith(state)?.let { zenith ->
             out[HORIZON_SLOT] = zenith.x.toFloat()
             out[HORIZON_SLOT + 1] = zenith.y.toFloat()
@@ -622,7 +623,8 @@ class MetalSkyRenderer(
     }
 }
 
-/** Float offsets of FrameUniforms.params.x and .y, and of .horizon, in common.metal. */
+/** Float offsets of FrameUniforms.params.x, .y and .z, and of .horizon, in common.metal. */
 internal const val MAGNITUDE_LIMIT_SLOT = 20
 internal const val HALO_STRENGTH_SLOT = 21
+internal const val HIDDEN_OUTLINES_SLOT = 22
 internal const val HORIZON_SLOT = 24

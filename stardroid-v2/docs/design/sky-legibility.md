@@ -205,6 +205,18 @@ below 30°.
 - **Planets and the Moon are never hidden by the site limit** (only Mercury/Venus by the daytime
   floor). Uranus and Neptune draw as faint outlines when below the limit; they are famous enough
   that people look for them.
+- **Outlines (W9, optional, default off).** A star past the disc's fade gets a faint hollow ring
+  (30% alpha) while "Show hidden objects as faint outlines" is on and a limit is set. They are
+  decoration only: no label, no tap (tap-to-identify still ignores hidden stars), and no chart
+  halo, so a constellation line may pass through one. *Bounded:* only stars up to 1.5 mag past the
+  disc's fade get a ring (fading out over 0.5 mag at the far edge), so a limit of 3 outlines the
+  3.5–5.0 stars, not the catalogue; the GPU clips the rest to the view. *Search pin:* the searched
+  star is still drawn as a solid disc with its label by `SearchPinLayer`; if it also falls in the
+  ring band, the Stars layer's ring surrounds the pin, which reads as a highlight. Rings use the
+  limit after horizon dimming, so they appear toward the horizon along with the stars that
+  dimming hides. Uranus and Neptune become a 10 dp ring with no label when fainter than the
+  limit (no horizon term); GLES1 draws none of this, so with the setting on it shows no Uranus or
+  Neptune below the limit.
 - **DSOs use surface brightness, not total magnitude.** Effective magnitude = `mag +
   2.5·log10(area)`-style penalty from `size_arcmin`, capped. In a city, M31's total magnitude of
   3.4 is misleading, because its light is spread over 3°, while M45 and M42 survive.
@@ -587,7 +599,7 @@ and ask before running `tm translate`.
 | W6 | Slider legend and live count | Graded-disc legend under the slider, and "About N stars above the horizon right now". | **Done.** The count is of stars at or brighter than the limit and above the horizon: a hard cut, not the renderer's 0.5-mag fade, which rounding to tens hides. `VisibleStarCounter` caches the star list, so a deeper star pack would need that cache refreshed. |
 | W7 | Horizon dimming toggle | "Dim toward the horizon": low stars thin out naturally. | **Done.** `HorizonDimming` in `:render:api`: the limit drops by 1.5·t² mag, t = 1 − alt/15° (full at and below the horizon). Zenith uniform on GLES3 and Metal, `HorizonDimming.limit` for labels. Default on (§1.7); the switch is disabled while the slider is at "show everything". |
 | W8 | Zoom-reveals toggle (L7) | Optional atlas-style "zoom shows fainter stars", default **off**. | Up to +1.5 mag below 30° field of view. |
-| W9 | Hidden objects as faint outlines | Optional hollow rings for stars below the limit, plus Uranus/Neptune outlines. Default off. | 30% alpha ring primitive. |
+| W9 | Hidden objects as faint outlines | Optional hollow rings for stars below the limit, plus Uranus/Neptune outlines. Default off. | **Done.** `HiddenOutlines` in `:render:api` (30% alpha, hollow ring, 7 dp, 1 dp stroke) mirrored in the GLES3 and Metal point shaders; `PointAppearance.Ring` for Uranus and Neptune. Rules in §1.9. |
 
 **Phase B: colour and accents**
 

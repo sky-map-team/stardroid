@@ -49,6 +49,8 @@ import com.google.android.stardroid.ui.resources.sky_faintest_star
 import com.google.android.stardroid.ui.resources.sky_faintest_star_all
 import com.google.android.stardroid.ui.resources.sky_faintest_star_hint
 import com.google.android.stardroid.ui.resources.sky_faintest_star_value
+import com.google.android.stardroid.ui.resources.sky_hidden_outlines
+import com.google.android.stardroid.ui.resources.sky_hidden_outlines_hint
 import com.google.android.stardroid.ui.resources.sky_star_colors
 import com.google.android.stardroid.ui.resources.sky_star_colors_hint
 import com.google.android.stardroid.ui.resources.sky_star_count
@@ -72,6 +74,8 @@ internal fun SkySection(
     visibleStarCount: Int? = null,
     starColors: Boolean,
     onStarColorsChange: (Boolean) -> Unit,
+    hiddenOutlines: Boolean,
+    onHiddenOutlinesChange: (Boolean) -> Unit,
 ) {
     // The thumb follows the finger, not the stored value, which arrives rounded to tenths.
     var dragging by remember { mutableStateOf<Float?>(null) }
@@ -152,6 +156,14 @@ internal fun SkySection(
             stringResource(Res.string.sky_star_colors_hint),
             starColors,
             onStarColorsChange,
+        )
+        // Disabled at "All stars" like the horizon switch: nothing is hidden to outline.
+        SwitchRow(
+            stringResource(Res.string.sky_hidden_outlines),
+            stringResource(Res.string.sky_hidden_outlines_hint),
+            hiddenOutlines,
+            onHiddenOutlinesChange,
+            enabled = shown != null,
         )
     }
 }

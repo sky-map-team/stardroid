@@ -17,6 +17,8 @@ struct PointOut {
     float4 color;
     float haloAlpha;
     float discRadius;
+    float4 ring;
+    float ringInner;
 };
 
 vertex PointOut point_vertex(
@@ -34,12 +36,27 @@ vertex PointOut point_vertex(
     float alpha = color.a * magnitudeAlpha(p.magnitude, limit);
     out.color = applyNightMode(float4(color.rgb, alpha), u.viewport.w);
 
-    // ChartHalo: grow the sprite so the fragment shader has room for the ring. params.y fades the
-    // ring out on a lit sky without moving the disc.
-    float haloPx = chartHaloWidthDp(p.magnitude) * u.viewport.z;
-    out.discRadius = out.pointSize / (out.pointSize + 2.0 * haloPx);
+    // HiddenOutlines: a ring-point (the sentinel magnitude) always has one; a star only past the
+    // limit while the setting is on (params.z). A ringed sprite has no chart halo.
+    bool fixedRing = p.magnitude < HIDDEN_OUTLINE_RING_MAGNITUDE_MAX;
+    float ringAlpha = fixedRing
+        ? HIDDEN_OUTLINE_ALPHA
+        : u.params.z * hiddenOutlineAlpha(p.magnitude, limit);
+    float spritePx;
+    float haloPx = 0.0;
+    if (ringAlpha > 0.0) {
+        spritePx = hiddenOutlineSpritePx(out.pointSize, u.viewport.z);
+    } else {
+        // ChartHalo: grow the sprite so the fragment shader has room for the ring. params.y fades
+        // the ring out on a lit sky without moving the disc.
+        haloPx = chartHaloWidthDp(p.magnitude) * u.viewport.z;
+        spritePx = out.pointSize + 2.0 * haloPx;
+    }
+    out.discRadius = out.pointSize / spritePx;
     out.haloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha * u.params.y : 0.0;
-    out.pointSize += 2.0 * haloPx;
+    out.ring = applyNightMode(float4(1.0, 1.0, 1.0, ringAlpha), u.viewport.w);
+    out.ringInner = hiddenOutlineInnerRadius(spritePx, u.viewport.z);
+    out.pointSize = spritePx;
     return out;
 }
 
@@ -49,7 +66,8 @@ fragment float4 point_fragment(PointOut in [[stage_in]], float2 pointCoord [[poi
     float d = length(pointCoord - float2(0.5)) * 2.0;
     // One pixel of feathering, in the same units as d so it holds at any point size.
     float aa = max(fwidth(d), 1e-4);
-    float4 color = chartHalo(in.color, in.haloAlpha, d, in.discRadius, aa);
+    float4 base = chartHalo(in.color, in.haloAlpha, d, in.discRadius, aa);
+    float4 color = hiddenOutline(base, in.ring, d, in.ringInner, aa);
     if (color.a <= 0.0) discard_fragment();
     return color;
 }

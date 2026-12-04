@@ -30,6 +30,7 @@ class PrimitivesTest {
             listOf(
                 PointAppearance.Stellar(magnitude = 2.5, colorIndex = 0.6),
                 PointAppearance.Fixed(color = Rgba.WHITE, sizeDp = 4.0),
+                PointAppearance.Ring(sizeDp = 10.0),
                 PointAppearance.Icon(image = ImageRef("icon/galaxy"), sizeDp = 20.0),
             )
         for (a in appearances) {
@@ -37,6 +38,7 @@ class PrimitivesTest {
                 when (a) { // exhaustive without an else branch
                     is PointAppearance.Stellar -> "stellar"
                     is PointAppearance.Fixed -> "fixed"
+                    is PointAppearance.Ring -> "ring"
                     is PointAppearance.Icon -> "icon"
                 }
             assertThat(label).isNotEmpty()

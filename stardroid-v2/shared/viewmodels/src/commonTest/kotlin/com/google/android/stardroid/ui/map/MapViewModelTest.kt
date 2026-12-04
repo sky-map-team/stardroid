@@ -1362,4 +1362,18 @@ class MapViewModelTest {
                 exposureTimeRangeNs = 1_000_000L..1_000_000_000L,
             )
     }
+
+    @Test
+    fun `hidden outlines reach render state only while chosen and there is a limit`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            assertThat(vm.renderState.first().hiddenOutlines).isFalse()
+            skySettings.setHiddenOutlines(true)
+            // Chosen, but the slider shows everything.
+            assertThat(vm.renderState.first().hiddenOutlines).isFalse()
+            skySettings.commit(4.0)
+            assertThat(vm.renderState.first().hiddenOutlines).isTrue()
+            skySettings.setHiddenOutlines(false)
+            assertThat(vm.renderState.first().hiddenOutlines).isFalse()
+        }
 }

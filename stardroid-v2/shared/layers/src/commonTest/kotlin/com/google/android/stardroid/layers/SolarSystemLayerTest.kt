@@ -18,6 +18,7 @@ import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ImageRef
+import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.SizeFloor
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -354,4 +355,37 @@ class SolarSystemLayerTest {
         private val LONDON = LatLong(51.51, -0.13)
         private val SYDNEY = LatLong(-33.87, 151.21)
     }
+
+    @Test
+    fun `below the outline limit Uranus and Neptune are bare rings with no label`() =
+        runTest {
+            val layer = layer()
+            val plain = layer.buildScene(time, FakeLayerStrings(), LONDON)
+            // Faint against a limit of 1.0, as both are, with no tap target either.
+            val scene = layer.buildScene(time, FakeLayerStrings(), LONDON, outlineLimit = 1.0)
+
+            assertThat(plain.points).isEmpty()
+            assertThat(scene.points).hasSize(2)
+            assertThat(scene.points.map { it.appearance }.distinct().single())
+                .isInstanceOf(PointAppearance.Ring::class)
+            assertThat(scene.images).hasSize(SolarSystemLayer.BODIES.size - 2)
+            assertThat(scene.labels).hasSize(SolarSystemLayer.BODIES.size - 2)
+            val names = scene.labels.map { it.text }
+            val outlined = listOf(SolarSystemBody.URANUS, SolarSystemBody.NEPTUNE)
+            for (body in outlined) {
+                assertThat(names).doesNotContain(FakeLayerStrings().bodyName(body))
+            }
+        }
+
+    @Test
+    fun `a limit fainter than the planet leaves it drawn and other planets are never outlined`() =
+        runTest {
+            val layer = layer()
+            val deep = layer.buildScene(time, FakeLayerStrings(), LONDON, outlineLimit = 20.0)
+            assertThat(deep.points).isEmpty()
+            assertThat(deep.images).hasSize(SolarSystemLayer.BODIES.size)
+            // A limit of -5 is past even Venus, yet only Uranus and Neptune turn into rings.
+            val harsh = layer.buildScene(time, FakeLayerStrings(), LONDON, outlineLimit = -5.0)
+            assertThat(harsh.points).hasSize(2)
+        }
 }

@@ -163,4 +163,14 @@ class DataStoreSettingsTest {
                 DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
             assertThat(settings.rendererBackend.first()).isEqualTo(RendererBackend.GLES1)
         }
+
+    @Test
+    fun hiddenOutlinesDefaultOffAndRoundTrip() =
+        runTest {
+            val settings =
+                DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
+            assertThat(settings.hiddenOutlines.first()).isFalse()
+            settings.setHiddenOutlines(true)
+            assertThat(settings.hiddenOutlines.first()).isTrue()
+        }
 }

@@ -19,6 +19,8 @@ uniform float uHaloStrength;
 // HorizonDimming.activeZenith, and 1 while it is set (0 leaves the limit alone).
 uniform vec3 uZenith;
 uniform float uHorizonDimming;
+// 1 while "Show hidden objects as faint outlines" is on (RenderState.hiddenOutlines).
+uniform float uHiddenOutlines;
 
 // StellarRamps.MIN_POINT_SIZE_PX: the faintest stars stay one pixel rather than vanishing.
 const float MIN_POINT_SIZE_PX = 1.0;
@@ -26,6 +28,8 @@ const float MIN_POINT_SIZE_PX = 1.0;
 out vec4 vColor;
 out float vHaloAlpha;
 out float vDiscRadius;
+out vec4 vRing;
+out float vRingInner;
 
 void main() {
     gl_Position = uViewProj * vec4(aPos, 1.0);
@@ -34,9 +38,24 @@ void main() {
     float alpha = aColor.a * magnitudeAlpha(aMagnitude, limit);
     vColor = applyNightMode(vec4(aColor.rgb, alpha), uNightMode);
 
-    // ChartHalo: grow the sprite so the fragment shader has room for the ring.
-    float haloPx = chartHaloWidthDp(aMagnitude) * uDensity;
-    vDiscRadius = gl_PointSize / (gl_PointSize + 2.0 * haloPx);
+    // HiddenOutlines: a ring-point (the sentinel magnitude) always has one; a star only past the
+    // limit while the setting is on. A ringed sprite has no chart halo.
+    bool fixedRing = aMagnitude < HIDDEN_OUTLINE_RING_MAGNITUDE_MAX;
+    float ringAlpha = fixedRing
+        ? HIDDEN_OUTLINE_ALPHA
+        : uHiddenOutlines * hiddenOutlineAlpha(aMagnitude, limit);
+    float spritePx;
+    float haloPx = 0.0;
+    if (ringAlpha > 0.0) {
+        spritePx = hiddenOutlineSpritePx(gl_PointSize, uDensity);
+    } else {
+        // ChartHalo: grow the sprite so the fragment shader has room for the ring.
+        haloPx = chartHaloWidthDp(aMagnitude) * uDensity;
+        spritePx = gl_PointSize + 2.0 * haloPx;
+    }
+    vDiscRadius = gl_PointSize / spritePx;
     vHaloAlpha = haloPx > 0.0 ? CHART_HALO_ALPHA * alpha * uHaloStrength : 0.0;
-    gl_PointSize += 2.0 * haloPx;
+    vRing = applyNightMode(vec4(1.0, 1.0, 1.0, ringAlpha), uNightMode);
+    vRingInner = hiddenOutlineInnerRadius(spritePx, uDensity);
+    gl_PointSize = spritePx;
 }

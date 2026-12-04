@@ -37,6 +37,13 @@ sealed interface PointAppearance {
     data class Fixed(val color: Rgba, val sizeDp: Double) : PointAppearance
 
     /**
+     * A faint hollow ring of [sizeDp] (W9: Uranus and Neptune below the limit). Drawn at
+     * [HiddenOutlines.ALPHA] whatever the limit; the producer decides when to emit it. Backends
+     * without ring support (GLES1) draw nothing.
+     */
+    data class Ring(val sizeDp: Double) : PointAppearance
+
+    /**
      * A screen-space icon (deep-sky type markers, meteor-shower radiants): a textured quad of
      * [sizeDp] square, anchored at the point's sky position. Like [Fixed] it does not scale with
      * zoom — unlike [ImagePrimitive], whose angular size is world-anchored. [image] is an opaque

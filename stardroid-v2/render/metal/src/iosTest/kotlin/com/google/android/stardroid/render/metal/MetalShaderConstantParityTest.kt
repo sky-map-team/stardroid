@@ -11,8 +11,10 @@ package com.google.android.stardroid.render.metal
 
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.GroundRamp
+import com.google.android.stardroid.render.api.HiddenOutlines
 import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.MoonShading
+import com.google.android.stardroid.render.api.PointVertices
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.testing.assertThat
@@ -152,5 +154,32 @@ class MetalShaderConstantParityTest {
         for ((name, kotlinValue) in expected) {
             assertWithMessage(name).that(metalIntConstant(name)).isEqualTo(kotlinValue)
         }
+    }
+
+    @Test
+    fun theHiddenOutlineConstantsMatchTheirKotlinOriginals() {
+        assertThat(metalConstant("HIDDEN_OUTLINE_ALPHA"))
+            .isWithin(1e-6)
+            .of(HiddenOutlines.ALPHA.toDouble())
+        assertThat(metalConstant("HIDDEN_OUTLINE_BAND_MAGNITUDES"))
+            .isWithin(1e-6)
+            .of(HiddenOutlines.BAND_MAGNITUDES.toDouble())
+        assertThat(metalConstant("HIDDEN_OUTLINE_SIZE_DP"))
+            .isWithin(1e-6)
+            .of(HiddenOutlines.SIZE_DP.toDouble())
+        assertThat(metalConstant("HIDDEN_OUTLINE_STROKE_DP"))
+            .isWithin(1e-6)
+            .of(HiddenOutlines.STROKE_DP.toDouble())
+        val cut = metalConstant("HIDDEN_OUTLINE_RING_MAGNITUDE_MAX")
+        assertThat(HiddenOutlines.RING_MAGNITUDE.toDouble()).isLessThan(cut)
+        assertThat(PointVertices.NO_MAGNITUDE.toDouble()).isGreaterThan(cut)
+    }
+
+    @Test
+    fun thePointShaderReadsTheOutlineFlagFromTheSlotTheRendererWritesItTo() {
+        // params.z: after the float4x4 and the viewport float4, then x, y, z.
+        assertThat(HIDDEN_OUTLINES_SLOT).isEqualTo(16 + 4 + 2)
+        assertThat(MetalShaderSource.SOURCE)
+            .contains("u.params.z * hiddenOutlineAlpha(p.magnitude, limit)")
     }
 }

@@ -57,6 +57,23 @@ class SkySettings(
         settings.setDimTowardHorizon(enabled)
     }
 
+    /** The user's "Show hidden objects as faint outlines" choice, whether or not a limit is set. */
+    val hiddenOutlines: Flow<Boolean> get() = settings.hiddenOutlines
+
+    /** Whether outlines apply: chosen, and there is a limit to hide things past. */
+    val hiddenOutlinesActive: Flow<Boolean> =
+        combine(hiddenOutlines, magnitudeLimit) { on, limit -> on && limit != null }
+            .distinctUntilChanged()
+
+    /** The limit Uranus and Neptune are outlined below, or null while outlines are inactive. */
+    val outlineLimit: Flow<Double?> =
+        combine(hiddenOutlines, magnitudeLimit) { on, limit -> limit.takeIf { on } }
+            .distinctUntilChanged()
+
+    suspend fun setHiddenOutlines(enabled: Boolean) {
+        settings.setHiddenOutlines(enabled)
+    }
+
     fun preview(magnitude: Double?) {
         preview.value = Preview(normalize(magnitude))
     }

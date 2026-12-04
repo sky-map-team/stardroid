@@ -11,6 +11,7 @@ package com.google.android.stardroid.render.gles3
 
 import android.opengl.GLES30
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.HiddenOutlines
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.StellarRamps
@@ -75,6 +76,12 @@ object PointDrawer {
                     data.put(appearance.sizeDp.toFloat())
                     data.put(NO_MAGNITUDE)
                 }
+                is PointAppearance.Ring -> {
+                    // No disc: the shader draws the ring from the magnitude sentinel.
+                    data.put(1f).put(1f).put(1f).put(0f)
+                    data.put(appearance.sizeDp.toFloat())
+                    data.put(HiddenOutlines.RING_MAGNITUDE)
+                }
                 is PointAppearance.Icon ->
                     error("Icon points are textured quads drawn by IconDrawer, not styled dots")
             }
@@ -119,6 +126,7 @@ object PointDrawer {
         nightMode: Boolean,
         haloStrength: Float,
         horizonZenith: Vector3?,
+        hiddenOutlines: Boolean,
     ) {
         if (mesh.count == 0) return
         gl.useProgram(program)
@@ -140,6 +148,7 @@ object PointDrawer {
         )
         val dimming = if (horizonZenith != null) 1f else 0f
         GLES30.glUniform1f(program.uniform("uHorizonDimming"), dimming)
+        GLES30.glUniform1f(program.uniform("uHiddenOutlines"), if (hiddenOutlines) 1f else 0f)
         gl.bindVertexArray(mesh.vao)
         GLES30.glDrawArrays(GLES30.GL_POINTS, 0, mesh.count)
     }

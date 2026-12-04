@@ -153,6 +153,11 @@ interface Settings {
 
     suspend fun setDimTowardHorizon(enabled: Boolean)
 
+    /** "Show hidden objects as faint outlines" (sky-legibility.md §1.7, W9). Default off. */
+    val hiddenOutlines: Flow<Boolean>
+
+    suspend fun setHiddenOutlines(enabled: Boolean)
+
     /** Whether bright stars are tinted by their B−V colour (sky-legibility.md §3). */
     val starColors: Flow<Boolean>
 

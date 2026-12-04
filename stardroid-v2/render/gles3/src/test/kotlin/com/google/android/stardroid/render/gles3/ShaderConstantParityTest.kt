@@ -11,8 +11,10 @@ package com.google.android.stardroid.render.gles3
 
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.GroundRamp
+import com.google.android.stardroid.render.api.HiddenOutlines
 import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.MoonShading
+import com.google.android.stardroid.render.api.PointVertices
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.common.truth.Truth.assertThat
@@ -192,5 +194,33 @@ class ShaderConstantParityTest {
         // rather than boilerplate.
         val composed = ShaderProgram.compose("// common", "void main() {}", fragment = true)
         assertThat(composed).contains("precision highp float;")
+    }
+
+    @Test
+    fun `the hidden outline constants match their Kotlin originals`() {
+        assertThat(glslConstant("HIDDEN_OUTLINE_ALPHA"))
+            .isWithin(1e-6)
+            .of(HiddenOutlines.ALPHA.toDouble())
+        assertThat(glslConstant("HIDDEN_OUTLINE_BAND_MAGNITUDES"))
+            .isWithin(1e-6)
+            .of(HiddenOutlines.BAND_MAGNITUDES.toDouble())
+        assertThat(glslConstant("HIDDEN_OUTLINE_SIZE_DP"))
+            .isWithin(1e-6)
+            .of(HiddenOutlines.SIZE_DP.toDouble())
+        assertThat(glslConstant("HIDDEN_OUTLINE_STROKE_DP"))
+            .isWithin(1e-6)
+            .of(HiddenOutlines.STROKE_DP.toDouble())
+        // The ring sentinel sits below the cut and the fixed-dot sentinel above it.
+        val cut = glslConstant("HIDDEN_OUTLINE_RING_MAGNITUDE_MAX")
+        assertThat(HiddenOutlines.RING_MAGNITUDE.toDouble()).isLessThan(cut)
+        assertThat(PointVertices.NO_MAGNITUDE.toDouble()).isGreaterThan(cut)
+    }
+
+    @Test
+    fun `the point shader draws rings from the uniform PointDrawer sets`() {
+        val vert = source("point.vert")
+        assertThat(vert).containsMatch("(?m)^uniform float uHiddenOutlines;")
+        assertThat(vert).contains("uHiddenOutlines * hiddenOutlineAlpha(aMagnitude, limit)")
+        assertThat(source("point.frag")).contains("hiddenOutline(base, vRing, d, vRingInner, aa)")
     }
 }

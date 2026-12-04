@@ -87,6 +87,7 @@ class ShaderCompilationTest {
             "uHaloStrength",
             "uZenith",
             "uHorizonDimming",
+            "uHiddenOutlines",
         )) {
             assertThat(program.uniform(uniform)).isAtLeast(0)
         }

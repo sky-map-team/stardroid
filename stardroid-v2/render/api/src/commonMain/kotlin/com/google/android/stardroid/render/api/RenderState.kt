@@ -33,6 +33,8 @@ import kotlin.math.asin
  *   horizon" is on: [magnitudeLimit] then drops toward the horizon ([HorizonDimming]). Separate
  *   from [skyGradient]'s zenith because that one is null whenever Sky coloring is off. Ignored
  *   without a [magnitudeLimit]. Need not be unit length; [HorizonDimming.activeZenith] normalizes.
+ * @property hiddenOutlines draw stars past the limit as faint rings ([HiddenOutlines]). Ignored
+ *   without a [magnitudeLimit], and by GLES1.
  */
 data class RenderState(
     val nightMode: Boolean = false,
@@ -42,6 +44,7 @@ data class RenderState(
     val transparentBackground: Boolean = false,
     val cameraScrim: Double = 0.0,
     val horizonZenith: Vector3? = null,
+    val hiddenOutlines: Boolean = false,
 ) {
     /**
      * [skyGradient] when the backend draws its dome and ground, or `null` when the stars sit on

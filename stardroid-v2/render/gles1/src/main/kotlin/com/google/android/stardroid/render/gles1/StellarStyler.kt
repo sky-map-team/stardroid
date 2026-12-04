@@ -40,6 +40,8 @@ object StellarStyler {
                     applyNightMode(appearance.color, state.nightMode),
                     (appearance.sizeDp * density).toFloat(),
                 )
+            is PointAppearance.Ring ->
+                error("Ring points are filtered out before styling; GLES1 draws no outlines")
             is PointAppearance.Icon ->
                 error("Icon points are textured quads drawn by IconDrawer, not styled dots")
         }

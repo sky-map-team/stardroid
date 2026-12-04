@@ -201,4 +201,16 @@ class LayersViewModelSkyTest {
             assertThat(settings.starColorsState.value).isFalse()
             assertThat(vm.starColors.value).isFalse()
         }
+
+    @Test
+    fun `hidden outlines are off by default and the switch persists`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModel()
+            runCurrent()
+            assertThat(vm.hiddenOutlines.value).isFalse()
+            vm.setHiddenOutlines(true)
+            runCurrent()
+            assertThat(vm.hiddenOutlines.value).isTrue()
+            assertThat(settings.hiddenOutlinesState.value).isTrue()
+        }
 }

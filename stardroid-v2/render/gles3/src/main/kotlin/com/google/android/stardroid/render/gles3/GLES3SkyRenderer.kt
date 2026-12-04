@@ -311,6 +311,7 @@ class GLES3SkyRenderer(
                 nightMode = state.nightMode,
                 haloStrength = haloStrength,
                 horizonZenith = horizonZenith,
+                hiddenOutlines = state.hiddenOutlines,
             )
 
             // 3b. Icon points: screen-space textured quads, above the plain dots.

@@ -67,6 +67,15 @@ class PointVertices private constructor(
                         data[i++] = appearance.sizeDp.toFloat()
                         data[i++] = NO_MAGNITUDE
                     }
+                    is PointAppearance.Ring -> {
+                        // No disc: the shader draws the ring from the magnitude sentinel.
+                        data[i++] = 1f
+                        data[i++] = 1f
+                        data[i++] = 1f
+                        data[i++] = 0f
+                        data[i++] = appearance.sizeDp.toFloat()
+                        data[i++] = HiddenOutlines.RING_MAGNITUDE
+                    }
                     is PointAppearance.Icon -> error("icon points were filtered out above")
                 }
             }

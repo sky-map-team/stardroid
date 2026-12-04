@@ -276,12 +276,18 @@ class MapViewModel(
     /** What the render binder feeds `SkyRenderer.setRenderState`. */
     val renderState: Flow<RenderState> =
         combine(
-            combine(settings.nightMode, skySettings.magnitudeLimit, horizonZeniths(), ::Triple),
+            combine(
+                settings.nightMode,
+                skySettings.magnitudeLimit,
+                horizonZeniths(),
+                skySettings.hiddenOutlinesActive,
+                ::SkyInputs,
+            ),
             settings.fontSize,
             skyGradients(),
             _arMode,
             effectiveArScrim(),
-        ) { (night, limit, zenith), font, gradient, ar, scrim ->
+        ) { (night, limit, zenith, outlines), font, gradient, ar, scrim ->
             RenderState(
                 nightMode = night,
                 magnitudeLimit = limit,
@@ -290,8 +296,16 @@ class MapViewModel(
                 transparentBackground = ar,
                 cameraScrim = if (ar) scrim else 0.0,
                 horizonZenith = zenith,
+                hiddenOutlines = outlines,
             )
         }
+
+    private data class SkyInputs(
+        val nightMode: Boolean,
+        val limit: Double?,
+        val zenith: Vector3?,
+        val outlines: Boolean,
+    )
 
     /**
      * The observer's up while "Dim toward the horizon" applies, else null. Built from the same
