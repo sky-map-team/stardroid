@@ -226,8 +226,7 @@ fun MapRoute(
         }
         AndroidView(
             factory = {
-                // The activity owns this view across route visits, so a previous holder (e.g.
-                // mid navigation transition) may still be its parent; addView would throw.
+                // Activity-owned view: a stale holder may still parent it, and addView would throw.
                 (glSurfaceView.parent as? ViewGroup)?.removeView(glSurfaceView)
                 glSurfaceView
             },
