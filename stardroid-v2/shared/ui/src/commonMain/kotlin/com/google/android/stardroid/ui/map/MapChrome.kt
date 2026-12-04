@@ -1190,6 +1190,7 @@ fun LayersSheet(
     val skyGradientEnabled by layersViewModel.skyGradientEnabled.collectAsStateWithLifecycle()
     val hudEnabled by layersViewModel.hudEnabled.collectAsStateWithLifecycle()
     val faintestStar by layersViewModel.faintestStar.collectAsStateWithLifecycle()
+    val visibleStarCount by layersViewModel.visibleStarCount.collectAsStateWithLifecycle()
     val starColors by layersViewModel.starColors.collectAsStateWithLifecycle()
     val satelliteDataMissing by
         layersViewModel.satelliteDataMissing.collectAsStateWithLifecycle()
@@ -1239,6 +1240,7 @@ fun LayersSheet(
                 faintestStar = faintestStar,
                 onPreview = layersViewModel::previewFaintestStar,
                 onCommit = layersViewModel::setFaintestStar,
+                visibleStarCount = visibleStarCount,
                 starColors = starColors,
                 onStarColorsChange = layersViewModel::setStarColors,
             )

@@ -20,6 +20,7 @@ import com.google.android.stardroid.astronomy.MeeusEphemeris
 import com.google.android.stardroid.astronomy.PassSearch
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.catalog.CatalogRepository
+import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.data.RoomCatalogRepository
 import com.google.android.stardroid.data.SkyMapDatabaseFactory
@@ -64,6 +65,7 @@ import com.google.android.stardroid.ui.gallery.GalleryViewModel
 import com.google.android.stardroid.ui.gallery.TIANGONG_ABBREVIATION
 import com.google.android.stardroid.ui.gallery.satelliteGalleryLabel
 import com.google.android.stardroid.ui.layers.LayersViewModel
+import com.google.android.stardroid.ui.layers.VisibleStarCounter
 import com.google.android.stardroid.ui.location.LocationViewModel
 import com.google.android.stardroid.ui.map.MapViewModel
 import com.google.android.stardroid.ui.map.ReferenceFrame
@@ -596,6 +598,15 @@ class IosAppGraph(
                     flowOf(null)
                 },
             analytics = analytics,
+            visibleStars =
+                VisibleStarCounter(
+                    stars = { catalog().layerObjects(LayerKind.STARS, locale.value).first() },
+                    locations = locationController.locations,
+                    times = timeController.times,
+                    logError = { message, cause ->
+                        println("VisibleStarCounter: $message: $cause")
+                    },
+                ),
         )
 
     /** Search over the catalog; [map] answers whether it is in manual mode, as on Android. */
