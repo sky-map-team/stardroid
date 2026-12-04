@@ -10,6 +10,7 @@
 package com.google.android.stardroid.render.api
 
 import com.google.android.stardroid.math.RADIANS_TO_DEGREES
+import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.testing.assertThat
 import kotlin.math.acos
@@ -72,6 +73,20 @@ class GreatCircleSubdivisionTest {
         val vertices = listOf(Vector3.UNIT_X, Vector3.UNIT_Y)
         assertFailsWith<IllegalArgumentException> {
             GreatCircleSubdivision.subdivide(vertices, maxSegmentAngleDeg = 0.0)
+        }
+    }
+
+    @Test
+    fun `a segment across RA 0h takes the short way round`() {
+        val from = RaDec(359.0, 10.0).toGeocentricVector()
+        val to = RaDec(1.0, 10.0).toGeocentricVector()
+        val result = GreatCircleSubdivision.subdivide(listOf(from, to), maxSegmentAngleDeg = 0.5)
+        // 2 degrees of RA at dec 10 is about 1.97 degrees of arc; the long way is ~354.
+        for (v in result) {
+            assertThat(angleDeg(v, RaDec(0.0, 10.0).toGeocentricVector())).isAtMost(2.0)
+        }
+        for (i in 0 until result.size - 1) {
+            assertThat(angleDeg(result[i], result[i + 1])).isAtMost(0.5 + 1e-6)
         }
     }
 

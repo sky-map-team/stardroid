@@ -343,7 +343,7 @@ Curating 88 constellations is roughly a day's work, done in a new `core` flag on
 
 ### 4.2 Lines follow their stars
 
-At build time, snap each figure vertex to its catalogue star (nearest within 0.2°) so every
+At build time, snap each figure vertex to its catalogue star (brightest within 0.2°, so a double's faint companion never gates) so every
 segment knows its two endpoint magnitudes. A segment fades when **either endpoint is below the
 current limit**. Its width and alpha still come from the curated core/extended flag (§4.1). In a
 city, Ursa Major then reduces to the Big Dipper on its own, because the bear's legs are mag 3–4
@@ -584,7 +584,7 @@ and ask before running `tm translate`.
 | W3 | Sky settings + "Faintest star" slider | A "Sky" section in the Layers sheet with the slider; stars fade out live past the limit. | New shared sky-settings object, persisted, feeding `RenderState.magnitudeLimit`; default "show everything"; 0.5-mag soft edge already exists. |
 | W4 | Labels obey the limit | Dragging the slider also removes labels of hidden stars. | Pre-filter becomes `min(FOV threshold, limit)`; named DSOs and planets keep their exemptions. |
 | W5 | Search and tap rules for hidden objects (§1.9) | Search still finds hidden stars (with the "too faint to see from here without binoculars" line); tapping empty sky never selects a hidden one. | Planets and the Moon never hidden by the limit. |
-| W6 | Slider legend and live count | Graded-disc legend under the slider, and "About N stars above the horizon right now". | Count is computed from the same limit function. |
+| W6 | Slider legend and live count | Graded-disc legend under the slider, and "About N stars above the horizon right now". | **Done.** The count is of stars at or brighter than the limit and above the horizon: a hard cut, not the renderer's 0.5-mag fade, which rounding to tens hides. `VisibleStarCounter` caches the star list, so a deeper star pack would need that cache refreshed. |
 | W7 | Horizon dimming toggle | "Dim toward the horizon": low stars thin out naturally. | **Done.** `HorizonDimming` in `:render:api`: the limit drops by 1.5·t² mag, t = 1 − alt/15° (full at and below the horizon). Zenith uniform on GLES3 and Metal, `HorizonDimming.limit` for labels. Default on (§1.7); the switch is disabled while the slider is at "show everything". |
 | W8 | Zoom-reveals toggle (L7) | Optional atlas-style "zoom shows fainter stars", default **off**. | Up to +1.5 mag below 30° field of view. |
 | W9 | Hidden objects as faint outlines | Optional hollow rings for stars below the limit, plus Uranus/Neptune outlines. Default off. | 30% alpha ring primitive. |

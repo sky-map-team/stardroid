@@ -11,6 +11,7 @@ package com.google.android.stardroid.render.gles3
 
 import android.opengl.GLES30
 import com.google.android.stardroid.render.api.Rgba
+import com.google.android.stardroid.render.api.SpriteInstances
 import java.nio.FloatBuffer
 
 /**
@@ -173,13 +174,13 @@ class SpriteBatch(private val program: ShaderProgram) {
         private const val INITIAL_CAPACITY = 128
 
         /** An RGBA texture modulated by a tint: deep-sky markers, shower radiants. */
-        const val MODE_ICON = 0
+        const val MODE_ICON = SpriteInstances.MODE_ICON
 
         /** An R8 coverage mask: one label's glyph run, with a halo under it. */
-        const val MODE_GLYPH = 1
+        const val MODE_GLYPH = SpriteInstances.MODE_GLYPH
 
         /** A solid bar: the underline marking a label whose object has an info card. */
-        const val MODE_RULE = 2
+        const val MODE_RULE = SpriteInstances.MODE_RULE
 
         /** Full-texture coordinates, in the atlas's unflipped convention. */
         val FULL_UV0 = floatArrayOf(0f, 1f)

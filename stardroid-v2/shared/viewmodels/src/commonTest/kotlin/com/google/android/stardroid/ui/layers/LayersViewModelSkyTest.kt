@@ -9,16 +9,25 @@
 
 package com.google.android.stardroid.ui.layers
 
+import com.google.android.stardroid.catalog.CatalogObject
+import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.LayerKind
+import com.google.android.stardroid.catalog.TypeCode
+import com.google.android.stardroid.math.LatLong
+import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.datetime.Instant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -93,6 +102,80 @@ class LayersViewModelSkyTest {
             sheet.previewFaintestStar(2.5)
             runCurrent()
             assertThat(other.faintestStar.value).isEqualTo(2.5)
+        }
+
+    // Thirty circumpolar stars from mag 1.0 to 3.9, all above the horizon at 45°N.
+    private val circumpolar =
+        List(30) { i ->
+            CatalogObject(
+                id = CelestialObjectId("star-$i"),
+                layerKind = LayerKind.STARS,
+                type = TypeCode("star"),
+                position = RaDec(i * 10.0, 89.0),
+                magnitude = 1.0 + i / 10.0,
+                colorIndex = null,
+                name = "",
+                nameIsPrimary = false,
+                searchFovDeg = null,
+            )
+        }
+
+    private fun viewModelCounting(catalogue: suspend () -> List<CatalogObject>) =
+        LayersViewModel(
+            settings,
+            skySettings,
+            satellitesEnabled = false,
+            notificationsEnabled = false,
+            visibleStars =
+                VisibleStarCounter(
+                    catalogue,
+                    flowOf(LatLong(45.0, 0.0)),
+                    flowOf(Instant.fromEpochMilliseconds(1_800_000_000_000L)),
+                    StandardTestDispatcher(dispatcher.scheduler),
+                ),
+        )
+
+    @Test
+    fun `the star count follows the live limit and is rounded for display`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModelCounting { circumpolar }
+            backgroundScope.launch { vm.visibleStarCount.collect {} }
+            runCurrent()
+            assertThat(vm.visibleStarCount.value).isEqualTo(30)
+            // A preview to mag 2.0 keeps 11 stars, shown as 10.
+            vm.previewFaintestStar(2.0)
+            runCurrent()
+            assertThat(vm.visibleStarCount.value).isEqualTo(10)
+            // Mag 1.0 keeps one star, which reads as "fewer than 10" (0).
+            vm.previewFaintestStar(1.0)
+            runCurrent()
+            assertThat(vm.visibleStarCount.value).isEqualTo(0)
+        }
+
+    @Test
+    fun `an empty catalogue reads as fewer than ten`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModelCounting { emptyList() }
+            backgroundScope.launch { vm.visibleStarCount.collect {} }
+            runCurrent()
+            assertThat(vm.visibleStarCount.value).isEqualTo(0)
+        }
+
+    @Test
+    fun `a catalogue that fails to load leaves the count unknown`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModelCounting { error("no catalogue") }
+            backgroundScope.launch { vm.visibleStarCount.collect {} }
+            runCurrent()
+            assertThat(vm.visibleStarCount.value).isNull()
+        }
+
+    @Test
+    fun `the star count is unknown without a counter`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModel()
+            runCurrent()
+            assertThat(vm.visibleStarCount.value).isNull()
         }
 
     @Test

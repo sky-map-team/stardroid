@@ -41,3 +41,7 @@ GoogleService-Info*.plist
 # Fastlane's Bundler install (bundle config + vendored gems)
 /.bundle/
 /vendor/
+
+# IAU chart PDFs (A4 print versions, ~75 MB) are mirrored by tools/iau-constellations/fetch.py
+# but not committed; the GIFs, boundary files and manifest are.
+source-data/iau/**/*.pdf

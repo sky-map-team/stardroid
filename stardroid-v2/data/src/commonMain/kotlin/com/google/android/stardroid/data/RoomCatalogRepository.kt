@@ -188,6 +188,7 @@ class RoomCatalogRepository(
             position = resolvePosition(entity.ra, entity.dec, parent?.ra, parent?.dec),
             parent = entity.parentObjectId?.let { CelestialObjectId(it) },
             magnitude = entity.magnitude,
+            colorIndex = entity.colorIndex,
             description = card?.description,
             funFact = card?.funFact,
             distance = card?.distance,

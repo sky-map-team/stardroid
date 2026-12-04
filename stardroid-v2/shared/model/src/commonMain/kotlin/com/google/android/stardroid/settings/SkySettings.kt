@@ -33,6 +33,9 @@ class SkySettings(
 
     private val preview = MutableStateFlow<Preview?>(null)
 
+    /** The star being searched for, drawn even past the limit (sky-legibility.md §1.9). */
+    val searchPin = SearchPin()
+
     /** The faintest star the user wants drawn, or null for no limit (the default). */
     val faintestStarMagnitude: Flow<Double?> =
         combine(settings.faintestStarMagnitude, preview) { stored, live ->

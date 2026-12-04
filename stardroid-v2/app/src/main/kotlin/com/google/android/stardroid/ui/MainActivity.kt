@@ -69,6 +69,7 @@ import com.google.android.stardroid.announcements.tonightNotices
 import com.google.android.stardroid.astronomy.MeeusEphemeris
 import com.google.android.stardroid.camera.SkyCameraPreview
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.locale.LocaleSource
@@ -108,7 +109,10 @@ import com.google.android.stardroid.ui.diagnostics.DiagnosticsViewModel
 import com.google.android.stardroid.ui.diagnostics.GpsStatus
 import com.google.android.stardroid.ui.diagnostics.NetworkStatus
 import com.google.android.stardroid.ui.gallery.GalleryViewModel
+import com.google.android.stardroid.ui.gallery.TIANGONG_ABBREVIATION
+import com.google.android.stardroid.ui.gallery.satelliteGalleryLabel
 import com.google.android.stardroid.ui.layers.LayersViewModel
+import com.google.android.stardroid.ui.layers.VisibleStarCounter
 import com.google.android.stardroid.ui.location.LocationViewModel
 import com.google.android.stardroid.ui.map.ChoreographerFrameTicker
 import com.google.android.stardroid.ui.map.MapViewModel
@@ -242,6 +246,19 @@ class MainActivity : ComponentActivity() {
                             satelliteEntryPoint(appContext)
                                 .satelliteElementsRepository(),
                         ),
+                    visibleStars =
+                        VisibleStarCounter(
+                            stars = {
+                                catalogAccess.repository()
+                                    .layerObjects(LayerKind.STARS, localeSource.current)
+                                    .first()
+                            },
+                            locations = locationController.locations,
+                            times = timeController.times,
+                            logError = { message, cause ->
+                                Log.e("VisibleStarCounter", message, cause)
+                            },
+                        ),
                 )
             }
         }
@@ -270,6 +287,7 @@ class MainActivity : ComponentActivity() {
                 val map = mapViewModel
                 SearchViewModel(
                     catalog = catalogAccess::repository,
+                    searchPin = skySettings.searchPin,
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,
@@ -294,7 +312,10 @@ class MainActivity : ComponentActivity() {
                             SatelliteLayer.ISS_NORAD_ID ->
                                 listOf(getString(Res.string.satellite_search_name_iss))
                             SatelliteLayer.TIANGONG_NORAD_ID ->
-                                listOf(getString(Res.string.satellite_search_name_tiangong), "CSS")
+                                listOf(
+                                    getString(Res.string.satellite_search_name_tiangong),
+                                    TIANGONG_ABBREVIATION,
+                                )
                             else -> emptyList()
                         }
                     },
@@ -346,6 +367,8 @@ class MainActivity : ComponentActivity() {
                 val time = timeController
                 ObjectInfoViewModel(
                     catalog = catalogAccess::repository,
+                    magnitudeLimit = skySettings.magnitudeLimit,
+                    searchPin = skySettings.searchPin.star,
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,
@@ -405,7 +428,13 @@ class MainActivity : ComponentActivity() {
 
     private val galleryViewModel: GalleryViewModel by viewModels {
         viewModelFactory {
-            initializer { GalleryViewModel(catalogAccess::repository, localeSource.specs) }
+            initializer {
+                GalleryViewModel(
+                    catalogAccess::repository,
+                    localeSource.specs,
+                    ::satelliteGalleryLabel,
+                )
+            }
         }
     }
 

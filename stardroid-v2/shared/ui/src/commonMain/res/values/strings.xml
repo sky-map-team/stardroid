@@ -108,6 +108,8 @@
     <string name="sky_faintest_star_value" translation_description="Value shown for the Faintest star slider. %1$.1f is a star magnitude, such as 4.5.">Magnitude %1$.1f</string>
     <string name="sky_dim_horizon" translation_description="Switch in the Layers sheet's Sky section. When on, fewer stars are drawn near the horizon, as in the real sky.">Dim toward the horizon</string>
     <string name="sky_dim_horizon_hint" translation_description="Short explanation under the Dim toward the horizon switch. Faintest star is the name of the slider above it.">Hides more stars near the horizon, where haze and glow wash them out. Works with a Faintest star limit.</string>
+    <string name="sky_star_count" translation_description="Line under the Faintest star slider. %1$d is an approximate number of stars, such as 240, that are above the horizon and bright enough to be drawn.">About %1$d stars above the horizon right now</string>
+    <string name="sky_star_count_few" translation_description="Line under the Faintest star slider when fewer than ten stars are above the horizon and bright enough to be drawn.">Fewer than 10 stars above the horizon right now</string>
     <string name="sky_star_colors" translation_description="Label for the Layers-sheet switch that tints bright stars by their true color (for example, Betelgeuse orange and Rigel blue-white).">Star colors</string>
     <string name="sky_star_colors_hint" translation_description="Short explanation under the Star colors switch. Faint stars look white to the eye, so only bright stars are tinted.">Tints bright stars by their true color. Faint stars stay white.</string>
     <string name="show_layers" translation_description="Accessibility description and label for the button opening the layer-visibility sheet, which holds the layers that do not fit on the rail plus display options.">More layers and options</string>
@@ -290,6 +292,7 @@
     <string name="object_info_find_in_sky" translation_description="Button on the info card that points the sky map toward this object (v1\'s gallery search button wording)">Find in sky</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">Close</string>
     <string name="object_info_tap_to_close" translation_description="Hint shown on the expanded full-screen image telling the user a tap closes it">Tap to close</string>
+    <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest star setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">Too faint to see from here without binoculars</string>
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">Total lunar eclipse</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">Partial lunar eclipse</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">Penumbral lunar eclipse</string>
@@ -653,6 +656,7 @@ readings to Sky Map.</blockquote>
     <string name="notif_solar_eclipse_annular_text" translation_description="Body of an annular (ring of fire) solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of the ring phase. The safety warning must be kept.">Begins %1$s, ring of fire %2$s–%3$s. Never look at the Sun without eclipse glasses, even then.</string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">The Space Station</string>
     <string name="satellite_name_tiangong" translation_description="Display name for the Chinese space station Tiangong.">Tiangong</string>
+    <string name="gallery_label_iss" translation_description="Short label under the International Space Station\'s photo in the image gallery. Use the abbreviation people in this language know, such as EEI in Spanish. Keep it to a few letters: it must fit under the photo.">ISS</string>
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">Peak %1$d°, mag %2$.1f</string>
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">Tonight</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">Tonight</string>
