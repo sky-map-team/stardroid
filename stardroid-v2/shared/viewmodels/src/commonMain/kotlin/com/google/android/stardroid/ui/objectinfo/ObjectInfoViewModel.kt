@@ -292,12 +292,17 @@ class ObjectInfoViewModel(
 
     private suspend fun nowFactsFor(info: ObjectInfo): List<CardFact> =
         buildList {
-            if (HiddenObjects.isHidden(info.layerKind, info.magnitude, magnitudeLimit.first())) {
-                add(CardFact.TooFaint)
-            }
-            SolarSystemIds.bodyFor(info.id)?.let {
-                add(CardFact.Magnitude(ephemeris.magnitude(it, now())))
-            }
+            val limit = magnitudeLimit.first()
+            val body = SolarSystemIds.bodyFor(info.id)
+            val liveMagnitude = body?.let { ephemeris.magnitude(it, now()) }
+            val hidden =
+                if (liveMagnitude != null) {
+                    HiddenObjects.isMagnitudeHidden(liveMagnitude, limit)
+                } else {
+                    HiddenObjects.isHidden(info.layerKind, info.magnitude, limit, info.sizeArcmin)
+                }
+            if (hidden) add(CardFact.TooFaint)
+            if (liveMagnitude != null) add(CardFact.Magnitude(liveMagnitude))
             riseSetFor(info)?.let { add(CardFact.RiseSet(it)) }
             if (info.id == MOON_ID) {
                 // The widget's own model, so the card and the widget cannot disagree.
@@ -473,16 +478,27 @@ class ObjectInfoViewModel(
                                 ephemeris
                                     .topocentricPosition(body, time, observer)
                                     .toGeocentricVector(),
-                            )
+                            ) to ephemeris.magnitude(body, time)
+                        }.filterNot {
+                                (_, magnitude) ->
+                            HiddenObjects.isMagnitudeHidden(magnitude, limit)
                         }
+                            .map { it.first }
                     }
                 }
             val carded = cardedDeferred.await()
             val catalogCandidates =
                 layerDeferreds.awaitAll().flatten()
                     .filter { it.id in carded }
-                    // Stars past the limit are hidden or fading out, so their patch of sky finds nothing.
-                    .filterNot { HiddenObjects.isHidden(it.layerKind, it.magnitude, limit) }
+                    // Stars and deep-sky objects past the limit are hidden or fading out, so their patch of sky finds nothing.
+                    .filterNot {
+                        HiddenObjects.isHidden(
+                            it.layerKind,
+                            it.magnitude,
+                            limit,
+                            it.sizeArcmin,
+                        )
+                    }
                     .map { TapCandidate(it.id, it.position.toGeocentricVector()) }
             val showerCandidates =
                 showerDeferred.await()

@@ -484,7 +484,7 @@ class ObjectInfoViewModelTest {
         }
 
     @Test
-    fun `a planet is tappable whatever the magnitude limit`() =
+    fun `a planet past the magnitude limit is not tappable but a bright one is`() =
         testScope.runCurrentTest {
             // Neptune is about magnitude 7.8, far past any limit the slider offers.
             val neptuneId = CelestialObjectId("planet/neptune")
@@ -502,8 +502,20 @@ class ObjectInfoViewModelTest {
                 densityDpPerPx = DENSITY,
             )
             runCurrent()
+            assertThat(vm.card.value?.id).isNull()
 
-            assertThat(vm.card.value?.id).isEqualTo(neptuneId)
+            val tolerant = viewModel(magnitudeLimit = 9.0)
+            tolerant.onSkyTap(
+                xPx = WIDTH / 2f,
+                yPx = HEIGHT / 2f,
+                widthPx = WIDTH,
+                heightPx = HEIGHT,
+                camera = camera(neptune),
+                sensorFrame = false,
+                densityDpPerPx = DENSITY,
+            )
+            runCurrent()
+            assertThat(tolerant.card.value?.id).isEqualTo(neptuneId)
         }
 
     @Test
@@ -602,7 +614,7 @@ class ObjectInfoViewModelTest {
         }
 
     @Test
-    fun `a planet's card never says it is too faint`() =
+    fun `a planet past the limit says it is too faint and a bright one does not`() =
         testScope.runCurrentTest {
             val neptuneId = CelestialObjectId("planet/neptune")
             repository.infos[neptuneId] = objectInfo(neptuneId, "Neptune").copy(magnitude = 7.8)
@@ -611,6 +623,12 @@ class ObjectInfoViewModelTest {
             vm.show(neptuneId)
             runCurrent()
 
+            assertThat(vm.live.value?.now.orEmpty()).contains(CardFact.TooFaint)
+
+            val jupiterId = CelestialObjectId("planet/jupiter")
+            repository.infos[jupiterId] = objectInfo(jupiterId, "Jupiter")
+            vm.show(jupiterId)
+            runCurrent()
             assertThat(vm.live.value?.now.orEmpty()).doesNotContain(CardFact.TooFaint)
         }
 

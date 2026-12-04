@@ -12,6 +12,7 @@ package com.google.android.stardroid.settings
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.DeepSkyVisibility
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,18 +20,29 @@ import kotlinx.coroutines.flow.asStateFlow
 /** Sky-legibility.md §1.9: which objects the magnitude limit hides. */
 object HiddenObjects {
     /**
-     * Only stars are hidden by the limit. Planets, the Moon and the Sun are drawn as images the
-     * limit never touches, and deep-sky objects follow surface brightness (a later task).
+     * Stars by magnitude, deep-sky objects by [DeepSkyVisibility.effectiveMagnitude]. Solar-system
+     * bodies have no catalog layer: pass their live magnitude to [isMagnitudeHidden].
      */
     fun isHidden(
         layerKind: LayerKind?,
         magnitude: Double?,
         magnitudeLimit: Double?,
+        sizeArcmin: Double? = null,
     ): Boolean =
-        layerKind == LayerKind.STARS &&
-            magnitude != null &&
-            magnitudeLimit != null &&
-            magnitude > magnitudeLimit
+        when (layerKind) {
+            LayerKind.STARS -> isMagnitudeHidden(magnitude, magnitudeLimit)
+            LayerKind.DEEP_SKY ->
+                isMagnitudeHidden(
+                    DeepSkyVisibility.effectiveMagnitude(magnitude, sizeArcmin),
+                    magnitudeLimit,
+                )
+            else -> false
+        }
+
+    fun isMagnitudeHidden(
+        magnitude: Double?,
+        magnitudeLimit: Double?,
+    ): Boolean = magnitude != null && magnitudeLimit != null && magnitude > magnitudeLimit
 }
 
 /** A star being searched for, which the map must draw even when the limit would hide it. */
