@@ -24,7 +24,7 @@ float magnitudeAlpha(float magnitude, float magnitudeLimit) {
 }
 
 // HorizonDimming.penalty, transcribed: magnitudes taken off the limit toward the horizon. `dir`
-// need not be unit length; `zenith` must be.
+// need not be unit length but is never zero (no point sits at the origin); `zenith` must be unit.
 const float HORIZON_DIMMING_MAX_PENALTY_MAGNITUDES = 1.5;
 const float HORIZON_DIMMING_ONSET_ALTITUDE_DEG = 15.0;
 

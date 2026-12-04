@@ -31,6 +31,7 @@ object HorizonDimming {
         return MAX_PENALTY_MAGNITUDES * t * t
     }
 
+    /** [zenith] must be a unit vector ([activeZenith] gives one); [direction] need not be. */
     fun penalty(
         direction: Vector3,
         zenith: Vector3,
@@ -39,9 +40,12 @@ object HorizonDimming {
         return penalty(asin(sinAltitude) * RADIANS_TO_DEGREES)
     }
 
-    /** The zenith to dim toward, or null when the term is off: no zenith, or no limit to lower. */
+    /**
+     * The unit zenith to dim toward, or null when the term is off: no zenith, or no limit to
+     * lower. Normalized here so [penalty] can take a plain dot product, as the shaders do.
+     */
     fun activeZenith(state: RenderState): Vector3? =
-        state.horizonZenith?.takeIf { state.magnitudeLimit != null }
+        state.horizonZenith?.takeIf { state.magnitudeLimit != null }?.normalized()
 
     /** The limit in [direction]: [magnitudeLimit] lowered by the horizon term when [zenith] is set. */
     fun limit(

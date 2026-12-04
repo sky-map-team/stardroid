@@ -498,7 +498,7 @@ class MetalSkyRenderer(
         out[MAGNITUDE_LIMIT_SLOT] =
             state.magnitudeLimit?.toFloat() ?: PointVertices.NO_MAGNITUDE_LIMIT
         out[HALO_STRENGTH_SLOT] = ChartHalo.strength(state)
-        HorizonDimming.activeZenith(state)?.normalized()?.let { zenith ->
+        HorizonDimming.activeZenith(state)?.let { zenith ->
             out[HORIZON_SLOT] = zenith.x.toFloat()
             out[HORIZON_SLOT + 1] = zenith.y.toFloat()
             out[HORIZON_SLOT + 2] = zenith.z.toFloat()

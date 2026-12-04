@@ -50,7 +50,8 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The Layers sheet's Sky section (sky-legibility.md §1.7): the "Faintest star" slider, the only
  * place the magnitude number is shown, whose right end is "All stars", no limit; then the
- * "Star colors" switch (§3).
+ * "Dim toward the horizon" switch (§10.2, W7), disabled at "All stars"; then the "Star colors"
+ * switch (§3).
  */
 @Composable
 internal fun SkySection(
@@ -116,40 +117,29 @@ internal fun SkySection(
         )
         // Disabled rather than hidden at "All stars": there is no limit to lower, but the
         // choice is kept for when there is.
-        val limited = dragging?.let { SkySettings.normalize(it.toDouble()) } ?: faintestStar
-        DimTowardHorizonRow(dimTowardHorizon, enabled = limited != null, onDimTowardHorizon)
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .toggleable(
-                    value = starColors,
-                    role = Role.Switch,
-                    onValueChange = onStarColorsChange,
-                ).padding(vertical = 8.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Column(Modifier.weight(1f)) {
-                Text(
-                    stringResource(Res.string.sky_star_colors),
-                    style = MaterialTheme.typography.bodyLarge,
-                )
-                Text(
-                    stringResource(Res.string.sky_star_colors_hint),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            // The row is the toggle; a second clickable here would be a second focus stop.
-            Switch(checked = starColors, onCheckedChange = null)
-        }
+        SwitchRow(
+            stringResource(Res.string.sky_dim_horizon),
+            stringResource(Res.string.sky_dim_horizon_hint),
+            dimTowardHorizon,
+            onDimTowardHorizon,
+            enabled = shown != null,
+        )
+        SwitchRow(
+            stringResource(Res.string.sky_star_colors),
+            stringResource(Res.string.sky_star_colors_hint),
+            starColors,
+            onStarColorsChange,
+        )
     }
 }
 
 @Composable
-private fun DimTowardHorizonRow(
+private fun SwitchRow(
+    title: String,
+    hint: String,
     checked: Boolean,
-    enabled: Boolean,
     onCheckedChange: (Boolean) -> Unit,
+    enabled: Boolean = true,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -166,7 +156,7 @@ private fun DimTowardHorizonRow(
     ) {
         Column(Modifier.weight(1f)) {
             Text(
-                stringResource(Res.string.sky_dim_horizon),
+                title,
                 style = MaterialTheme.typography.bodyLarge,
                 color =
                     if (enabled) {
@@ -176,11 +166,12 @@ private fun DimTowardHorizonRow(
                     },
             )
             Text(
-                stringResource(Res.string.sky_dim_horizon_hint),
+                hint,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+        // The row is the toggle; a second clickable here would be a second focus stop.
         Switch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
 }

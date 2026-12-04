@@ -74,4 +74,13 @@ class HorizonDimmingTest {
             HorizonDimming.activeZenith(RenderState(magnitudeLimit = 4.0, horizonZenith = zenith)),
         ).isEqualTo(zenith)
     }
+
+    @Test
+    fun theActiveZenithIsUnitLength() {
+        val active =
+            HorizonDimming.activeZenith(
+                RenderState(magnitudeLimit = 4.0, horizonZenith = zenith * 2.0),
+            )!!
+        assertThat(active.length).isWithin(1e-12).of(1.0)
+    }
 }

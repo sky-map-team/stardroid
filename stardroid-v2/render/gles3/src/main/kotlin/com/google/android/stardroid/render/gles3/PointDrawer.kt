@@ -131,7 +131,7 @@ object PointDrawer {
         )
         GLES30.glUniform1i(program.uniform("uNightMode"), if (nightMode) 1 else 0)
         GLES30.glUniform1f(program.uniform("uHaloStrength"), haloStrength)
-        val zenith = horizonZenith?.normalized() ?: Vector3.ZERO
+        val zenith = horizonZenith ?: Vector3.ZERO
         GLES30.glUniform3f(
             program.uniform("uZenith"),
             zenith.x.toFloat(),

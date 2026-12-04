@@ -88,7 +88,11 @@ class LabelFrame {
                         label.magnitudeForThresholding,
                         magLimit,
                         label.obeysMagnitudeLimit,
-                        HorizonDimming.limit(magnitudeLimit, glyph.pos, horizonZenith),
+                        if (label.obeysMagnitudeLimit) {
+                            HorizonDimming.limit(magnitudeLimit, glyph.pos, horizonZenith)
+                        } else {
+                            null
+                        },
                     ),
             )
         }

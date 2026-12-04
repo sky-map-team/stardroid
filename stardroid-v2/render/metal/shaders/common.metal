@@ -46,7 +46,8 @@ inline float magnitudeAlpha(float magnitude, float magnitudeLimit) {
     return faintAlphaFloor + (1.0 - faintAlphaFloor) * t;
 }
 
-// HorizonDimming.penalty, transcribed. `dir` need not be unit length; `zenith` must be.
+// HorizonDimming.penalty, transcribed. `dir` need not be unit length but is never zero (no point
+// sits at the origin); `zenith` must be unit.
 constant float HORIZON_DIMMING_MAX_PENALTY_MAGNITUDES = 1.5;
 constant float HORIZON_DIMMING_ONSET_ALTITUDE_DEG = 15.0;
 

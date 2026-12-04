@@ -345,7 +345,11 @@ object LabelDrawer {
                         glyph.magnitude,
                         magLimit,
                         glyph.obeysMagnitudeLimit,
-                        HorizonDimming.limit(state.magnitudeLimit, glyph.pos, horizonZenith),
+                        if (glyph.obeysMagnitudeLimit) {
+                            HorizonDimming.limit(state.magnitudeLimit, glyph.pos, horizonZenith)
+                        } else {
+                            null
+                        },
                     ),
             )
         }

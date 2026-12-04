@@ -32,7 +32,7 @@ import kotlin.math.asin
  * @property horizonZenith the observer's local up, in the celestial frame, while "Dim toward the
  *   horizon" is on: [magnitudeLimit] then drops toward the horizon ([HorizonDimming]). Separate
  *   from [skyGradient]'s zenith because that one is null whenever Sky coloring is off. Ignored
- *   without a [magnitudeLimit].
+ *   without a [magnitudeLimit]. Need not be unit length; [HorizonDimming.activeZenith] normalizes.
  */
 data class RenderState(
     val nightMode: Boolean = false,
