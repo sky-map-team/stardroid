@@ -18,10 +18,15 @@ package com.google.android.stardroid.render.api
  * dependence on [RenderState.magnitudeLimit], and the night-mode transform, are *not*: the shader
  * applies them from uniforms, so neither invalidates this data. Icon points are excluded — they
  * are textured quads, not dots.
+ *
+ * Glow-only points ([PointAppearance.Glow]) come first, [glowCount] of them, so a backend can
+ * draw them before the layer's images: an opaque planet image then hides any glow inside it,
+ * however far the planet is zoomed.
  */
 class PointVertices private constructor(
     val data: FloatArray,
     val vertexCount: Int,
+    val glowCount: Int,
 ) {
     companion object {
         /** Floats per vertex: position 3, colour 4, size 1, magnitude 1. */
@@ -37,7 +42,11 @@ class PointVertices private constructor(
         const val NO_MAGNITUDE_LIMIT = 1e9f
 
         fun build(allPoints: List<PointPrimitive>): PointVertices {
-            val points = allPoints.filterNot { it.appearance is PointAppearance.Icon }
+            val (glows, others) =
+                allPoints
+                    .filterNot { it.appearance is PointAppearance.Icon }
+                    .partition { it.appearance is PointAppearance.Glow }
+            val points = glows + others
             val data = FloatArray(points.size * FLOATS_PER_VERTEX)
             var i = 0
             for (point in points) {
@@ -59,6 +68,15 @@ class PointVertices private constructor(
                         data[i++] = StellarRamps.starSizeDp(appearance.magnitude)
                         data[i++] = appearance.magnitude.toFloat()
                     }
+                    is PointAppearance.Glow -> {
+                        // Alpha 0 hides the disc and ring; the glow takes its alpha elsewhere.
+                        data[i++] = appearance.color.r
+                        data[i++] = appearance.color.g
+                        data[i++] = appearance.color.b
+                        data[i++] = 0f
+                        data[i++] = StellarRamps.starSizeDp(appearance.magnitude)
+                        data[i++] = appearance.magnitude.toFloat()
+                    }
                     is PointAppearance.Fixed -> {
                         data[i++] = appearance.color.r
                         data[i++] = appearance.color.g
@@ -70,7 +88,7 @@ class PointVertices private constructor(
                     is PointAppearance.Icon -> error("icon points were filtered out above")
                 }
             }
-            return PointVertices(data, points.size)
+            return PointVertices(data, points.size, glows.size)
         }
     }
 }

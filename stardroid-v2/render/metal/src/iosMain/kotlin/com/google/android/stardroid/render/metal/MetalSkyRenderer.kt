@@ -12,6 +12,7 @@ package com.google.android.stardroid.render.metal
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ChartHalo
+import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.GlyphRasterizer
 import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.IconSprites
@@ -130,6 +131,7 @@ class MetalSkyRenderer(
     private class LayerGpu(
         val scene: LayerScene,
         val points: Mesh?,
+        val glowCount: Int,
         val lines: Mesh?,
         val icons: IconSprites,
     )
@@ -255,13 +257,11 @@ class MetalSkyRenderer(
             }
             val gpu = layers[layerId] ?: continue
             gpu.lines?.let { drawIndexed(encoder, pipelines.line, it, frame) }
+            // Glow-only points under the images, so a planet hides its own glow wherever it is
+            // drawn larger than it.
+            drawPoints(encoder, gpu, frame, 0, gpu.glowCount)
             drawImages(encoder, scene.images, frame, camera, viewport)
-            gpu.points?.let { mesh ->
-                encoder.setRenderPipelineState(pipelines.point)
-                encoder.setVertexBuffer(mesh.vertices, 0u, 0u)
-                encoder.setVertexFloats(frame, 1)
-                encoder.drawPrimitives(MTLPrimitiveTypePoint, 0u, mesh.count.toULong())
-            }
+            drawPoints(encoder, gpu, frame, gpu.glowCount, (gpu.points?.count ?: 0) - gpu.glowCount)
 
             // Icons: one run per image, which the layer claimed when it was built.
             sprites.clear()
@@ -378,6 +378,21 @@ class MetalSkyRenderer(
         )
     }
 
+    private fun drawPoints(
+        encoder: MTLRenderCommandEncoderProtocol,
+        gpu: LayerGpu,
+        frame: FloatArray,
+        first: Int,
+        count: Int,
+    ) {
+        val mesh = gpu.points ?: return
+        if (count <= 0) return
+        encoder.setRenderPipelineState(pipelines.point)
+        encoder.setVertexBuffer(mesh.vertices, 0u, 0u)
+        encoder.setVertexFloats(frame, 1)
+        encoder.drawPrimitives(MTLPrimitiveTypePoint, first.toULong(), count.toULong())
+    }
+
     /**
      * Each image is a quad sized for this frame's field of view — its true size or its floor
      * (SizeFloor, D86) — so the geometry is uniforms, not a buffer, and the list order the
@@ -438,6 +453,7 @@ class MetalSkyRenderer(
             LayerGpu(
                 scene = scene,
                 points = device.bufferOf(points.data)?.let { Mesh(it, null, points.vertexCount) },
+                glowCount = points.glowCount,
                 lines = indexedMesh(lines.vertices, lines.indices),
                 icons = icons,
             )
@@ -498,6 +514,7 @@ class MetalSkyRenderer(
         out[MAGNITUDE_LIMIT_SLOT] =
             state.magnitudeLimit?.toFloat() ?: PointVertices.NO_MAGNITUDE_LIMIT
         out[HALO_STRENGTH_SLOT] = ChartHalo.strength(state)
+        out[GLOW_STRENGTH_SLOT] = FirstMagnitudeGlow.strength(state)
         HorizonDimming.activeZenith(state)?.let { zenith ->
             out[HORIZON_SLOT] = zenith.x.toFloat()
             out[HORIZON_SLOT + 1] = zenith.y.toFloat()
@@ -622,7 +639,8 @@ class MetalSkyRenderer(
     }
 }
 
-/** Float offsets of FrameUniforms.params.x and .y, and of .horizon, in common.metal. */
+/** Float offsets of FrameUniforms.params.x, .y and .z, and of .horizon, in common.metal. */
 internal const val MAGNITUDE_LIMIT_SLOT = 20
 internal const val HALO_STRENGTH_SLOT = 21
+internal const val GLOW_STRENGTH_SLOT = 22
 internal const val HORIZON_SLOT = 24

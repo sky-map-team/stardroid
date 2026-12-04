@@ -54,6 +54,35 @@ vec4 chartHalo(vec4 star, float haloAlpha, float d, float discRadius, float aa) 
     return vec4(star.rgb * (starAlpha / alpha), alpha);
 }
 
+// FirstMagnitudeGlow, transcribed.
+const float FIRST_MAGNITUDE_GLOW_MAX_MAGNITUDE = 1.5;
+const float FIRST_MAGNITUDE_GLOW_DIAMETER_RATIO = 2.5;
+const float FIRST_MAGNITUDE_GLOW_ALPHA = 0.25;
+
+float firstMagnitudeGlowAlpha(float magnitude, float magnitudeAlpha, float strength) {
+    bool applies = magnitude > CHART_HALO_MIN_MAGNITUDE
+        && magnitude < FIRST_MAGNITUDE_GLOW_MAX_MAGNITUDE;
+    return applies ? FIRST_MAGNITUDE_GLOW_ALPHA * magnitudeAlpha * strength : 0.0;
+}
+
+float firstMagnitudeGlowSpritePx(float discPx, float ringPx, float glowAlpha) {
+    return glowAlpha > 0.0 ? max(ringPx, FIRST_MAGNITUDE_GLOW_DIAMETER_RATIO * discPx) : ringPx;
+}
+
+// FirstMagnitudeGlow.fragment: the chart-halo disc and ring over the glow.
+vec4 pointSprite(
+    vec4 star, float haloAlpha, float glowAlpha, float d, float discRadius, float ringRadius,
+    float aa
+) {
+    vec4 top =
+        chartHalo(star, haloAlpha, d / ringRadius, discRadius / ringRadius, aa / ringRadius);
+    float glow =
+        glowAlpha * smoothstep(0.0, discRadius, d) * (1.0 - smoothstep(discRadius, 1.0, d));
+    float alpha = top.a + glow * (1.0 - top.a);
+    if (alpha <= 0.0) return vec4(0.0);
+    return vec4((top.rgb * top.a + star.rgb * glow * (1.0 - top.a)) / alpha, alpha);
+}
+
 // The four corners of a unit quad in triangle-strip order (LL, UL, LR, UR), from gl_VertexID.
 // Quads are expanded in the vertex shader, so instanced geometry needs no vertex buffer at all.
 vec2 unitQuadCorner(int vertexId) {

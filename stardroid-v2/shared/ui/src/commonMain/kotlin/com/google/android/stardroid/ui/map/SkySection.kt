@@ -43,6 +43,8 @@ import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.sky_bright_star_glow
+import com.google.android.stardroid.ui.resources.sky_bright_star_glow_hint
 import com.google.android.stardroid.ui.resources.sky_dim_horizon
 import com.google.android.stardroid.ui.resources.sky_dim_horizon_hint
 import com.google.android.stardroid.ui.resources.sky_faintest_star
@@ -60,7 +62,7 @@ import org.jetbrains.compose.resources.stringResource
  * place the magnitude number is shown, whose right end is "All stars", no limit; a legend of
  * what each magnitude looks like and the count of stars it leaves above the horizon; then the
  * "Dim toward the horizon" switch (§10.2, W7), disabled at "All stars"; then the "Star colors"
- * switch (§3).
+ * (§3) and "Bright star glow" (§2.3) switches.
  */
 @Composable
 internal fun SkySection(
@@ -72,6 +74,8 @@ internal fun SkySection(
     visibleStarCount: Int? = null,
     starColors: Boolean,
     onStarColorsChange: (Boolean) -> Unit,
+    firstMagnitudeGlow: Boolean,
+    onFirstMagnitudeGlowChange: (Boolean) -> Unit,
 ) {
     // The thumb follows the finger, not the stored value, which arrives rounded to tenths.
     var dragging by remember { mutableStateOf<Float?>(null) }
@@ -152,6 +156,12 @@ internal fun SkySection(
             stringResource(Res.string.sky_star_colors_hint),
             starColors,
             onStarColorsChange,
+        )
+        SwitchRow(
+            stringResource(Res.string.sky_bright_star_glow),
+            stringResource(Res.string.sky_bright_star_glow_hint),
+            firstMagnitudeGlow,
+            onFirstMagnitudeGlowChange,
         )
     }
 }

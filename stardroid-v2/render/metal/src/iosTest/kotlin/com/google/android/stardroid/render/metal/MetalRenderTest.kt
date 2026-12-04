@@ -12,6 +12,7 @@ package com.google.android.stardroid.render.metal
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ChartHalo
+import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.Ground
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.LayerId
@@ -275,6 +276,64 @@ class MetalRenderTest {
     }
 
     @Test
+    fun aFirstMagnitudeStarGlowsWhenTheSwitchIsOn() {
+        val on = renderLineUnderStar(RenderState(firstMagnitudeGlow = true), stellar(0.0), false)
+        on.savePng("glow-on")
+        val off = renderLineUnderStar(RenderState(), stellar(0.0), withLine = false)
+        val expected = 255.0 * glowAlphaAt(0.0, GLOW_SAMPLE_PX)
+        assertThat(expected).isGreaterThan(5.0)
+        assertThat(on.red(200 + GLOW_SAMPLE_PX, 200).toDouble()).isWithin(4.0).of(expected)
+        assertThat(off.red(200 + GLOW_SAMPLE_PX, 200)).isAtMost(1)
+    }
+
+    @Test
+    fun theGlowIsOffInNightModeAndForFainterStars() {
+        val night = RenderState(firstMagnitudeGlow = true, nightMode = true)
+        val nightFrame = renderLineUnderStar(night, stellar(0.0), withLine = false)
+        assertThat(nightFrame.red(200 + GLOW_SAMPLE_PX, 200)).isAtMost(1)
+        val faint = renderLineUnderStar(RenderState(firstMagnitudeGlow = true), stellar(2.0), false)
+        assertThat(faint.red(200 + GLOW_SAMPLE_PX, 200)).isAtMost(1)
+    }
+
+    @Test
+    fun aGlowPointIsClearAtItsCentreAndGlowsAtTheDiscEdge() {
+        val magnitude = -2.5
+        val frame =
+            renderLineUnderStar(
+                RenderState(firstMagnitudeGlow = true),
+                PointAppearance.Glow(magnitude),
+                withLine = false,
+            )
+        frame.savePng("glow-point")
+        assertThat(frame.red(200, 200)).isAtMost(2)
+        val edge = (StellarRamps.starSizeDp(magnitude) * HALO_DENSITY / 2).toInt()
+        assertThat(frame.red(200 + edge, 200).toDouble())
+            .isWithin(4.0)
+            .of(255.0 * glowAlphaAt(magnitude, edge))
+    }
+
+    @Test
+    fun aGlowFadesWithItsPlanetUnderAFaintestStarLimitBrighterThanIt() {
+        // The image stays; only the glow follows the limit, like a star's would.
+        val magnitude = -2.5
+        val edge = (StellarRamps.starSizeDp(magnitude) * HALO_DENSITY / 2).toInt()
+        val state = RenderState(firstMagnitudeGlow = true, magnitudeLimit = -4.0)
+        val frame = renderLineUnderStar(state, PointAppearance.Glow(magnitude), withLine = false)
+        assertThat(frame.red(200 + edge, 200)).isAtMost(1)
+    }
+
+    /** The glow's alpha [px] right of a centred point, at that pixel's centre. */
+    private fun glowAlphaAt(
+        magnitude: Double,
+        px: Int,
+    ): Double {
+        val discPx = StellarRamps.starSizeDp(magnitude) * HALO_DENSITY
+        val spritePx = FirstMagnitudeGlow.DIAMETER_RATIO * discPx
+        val d = (px + 0.5f) / (spritePx / 2)
+        return FirstMagnitudeGlow.profile(FirstMagnitudeGlow.ALPHA, d, discPx / spritePx).toDouble()
+    }
+
+    @Test
     fun dimTowardTheHorizonHidesALowStarTheLimitAloneKeeps() {
         // A magnitude 4 star under a 4.5 limit. On the horizon the limit drops to 3.0 and the
         // star fades out entirely; overhead nothing changes; with no limit the term is off.
@@ -462,6 +521,9 @@ class MetalRenderTest {
 
     private companion object {
         const val HALO_DENSITY = 3f
+
+        /** Outside a magnitude-0 star's ring, inside its glow (radius 24 px at this density). */
+        const val GLOW_SAMPLE_PX = 17
 
         /** On the equator, well clear of the star at the frame centre. */
         const val HALO_FAR_COLUMN = 120

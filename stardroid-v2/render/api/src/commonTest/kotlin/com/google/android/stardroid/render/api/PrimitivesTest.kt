@@ -31,6 +31,7 @@ class PrimitivesTest {
                 PointAppearance.Stellar(magnitude = 2.5, colorIndex = 0.6),
                 PointAppearance.Fixed(color = Rgba.WHITE, sizeDp = 4.0),
                 PointAppearance.Icon(image = ImageRef("icon/galaxy"), sizeDp = 20.0),
+                PointAppearance.Glow(magnitude = -2.0),
             )
         for (a in appearances) {
             val label =
@@ -38,6 +39,7 @@ class PrimitivesTest {
                     is PointAppearance.Stellar -> "stellar"
                     is PointAppearance.Fixed -> "fixed"
                     is PointAppearance.Icon -> "icon"
+                    is PointAppearance.Glow -> "glow"
                 }
             assertThat(label).isNotEmpty()
         }

@@ -103,6 +103,12 @@ class DataStoreSettings(
         dataStore.edit { it[STAR_COLORS] = enabled }
     }
 
+    override val firstMagnitudeGlow: Flow<Boolean> = boolean(FIRST_MAGNITUDE_GLOW, default = true)
+
+    override suspend fun setFirstMagnitudeGlow(enabled: Boolean) {
+        dataStore.edit { it[FIRST_MAGNITUDE_GLOW] = enabled }
+    }
+
     override val tapToIdentify: Flow<Boolean> = boolean(TAP_TO_IDENTIFY, default = true)
 
     override suspend fun setTapToIdentify(enabled: Boolean) {
@@ -362,6 +368,8 @@ class DataStoreSettings(
         private val DIM_TOWARD_HORIZON = booleanPreferencesKey("dim_toward_horizon")
 
         private val STAR_COLORS = booleanPreferencesKey("star_colors")
+
+        private val FIRST_MAGNITUDE_GLOW = booleanPreferencesKey("first_magnitude_glow")
 
         private val TAP_TO_IDENTIFY = booleanPreferencesKey("tap_to_identify")
 

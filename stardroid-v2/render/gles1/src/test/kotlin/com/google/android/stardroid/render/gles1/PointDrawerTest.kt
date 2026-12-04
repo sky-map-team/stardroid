@@ -72,6 +72,18 @@ class PointDrawerTest {
     }
 
     @Test
+    fun `glow points are not drawn`() {
+        val points =
+            listOf(
+                PointPrimitive(Vector3.UNIT_X, PointAppearance.Stellar(2.0)),
+                PointPrimitive(Vector3.UNIT_Y, PointAppearance.Glow(magnitude = -2.0)),
+            )
+        val buffers = PointDrawer.build(points, RenderState(firstMagnitudeGlow = true), 1f)
+
+        assertThat(buffers.vertices.remaining()).isEqualTo(3)
+    }
+
+    @Test
     fun `empty scene produces no size runs`() {
         val buffers = PointDrawer.build(emptyList(), RenderState(), density = 1f)
         assertThat(buffers.sizeRuns).isEmpty()

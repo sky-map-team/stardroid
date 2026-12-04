@@ -40,7 +40,11 @@ internal object PointDrawer {
         density: Float,
     ): PointBuffers {
         // Icon points are textured quads owned by IconDrawer; this drawer draws only the dots.
-        val points = allPoints.filterNot { it.appearance is PointAppearance.Icon }
+        // Glow points are a shader effect GLES1 does not draw.
+        val points =
+            allPoints.filterNot {
+                it.appearance is PointAppearance.Icon || it.appearance is PointAppearance.Glow
+            }
         val styled = points.map { StellarStyler.style(it.appearance, state, density) }
         val order = styled.indices.sortedBy { styled[it].sizePx }
 
