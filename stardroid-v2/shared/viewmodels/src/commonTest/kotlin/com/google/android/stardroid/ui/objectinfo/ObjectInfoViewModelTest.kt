@@ -544,13 +544,6 @@ class ObjectInfoViewModelTest {
             assertThat(liveMagnitude(vm)).isIn(-13.0..-2.0)
         }
 
-    private fun liveMagnitude(vm: ObjectInfoViewModel): Double? =
-        vm.live.value
-            ?.now
-            ?.filterIsInstance<CardFact.Magnitude>()
-            ?.firstOrNull()
-            ?.value
-
     @Test
     fun `the card of a star the limit hides says it is too faint to see`() =
         testScope.runCurrentTest {
@@ -1098,6 +1091,13 @@ class ObjectInfoViewModelTest {
         assertThat(vm.isFindable(moon)).isTrue()
         assertThat(vm.isFindable(shower)).isFalse()
     }
+
+    private fun liveMagnitude(vm: ObjectInfoViewModel): Double? =
+        vm.live.value
+            ?.now
+            ?.filterIsInstance<CardFact.Magnitude>()
+            ?.firstOrNull()
+            ?.value
 
     private fun givenCardedStarAtLookDirection(magnitude: Double = 1.0) {
         repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
