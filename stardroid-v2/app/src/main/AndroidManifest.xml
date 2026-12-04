@@ -31,6 +31,18 @@
         android:name="android.hardware.touchscreen"
         android:required="true" />
 
+    <!-- Diagnostics "Send report" checks for a real mail app before using mailto: (issue 1209). -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.SENDTO" />
+            <data android:scheme="mailto" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.MAIN" />
+            <category android:name="android.intent.category.APP_EMAIL" />
+        </intent>
+    </queries>
+
     <application
         android:name=".SkyMapApplication"
         android:icon="@mipmap/ic_launcher"

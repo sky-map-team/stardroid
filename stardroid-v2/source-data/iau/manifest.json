@@ -1,0 +1,1881 @@
+{
+ "snapshot": "20260826114145",
+ "files": [
+  {
+   "url": "https://web.archive.org/web/20260826114145/https://www.iau.org/IAU/IAU/Astronomy-FAQs/Constellations.aspx?hkey=bb9dc841-0618-41b5-ac70-149741062141",
+   "path": "constellations-page.html",
+   "sha256": "27d10ae4454d85711df81bf748d51aebe9d9cf727e922decd8f60f31a8c7b1c0",
+   "size": 261491,
+   "content_type": "text/html"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/AND.gif",
+   "path": "AND/AND.gif",
+   "sha256": "2ea24e6a7c44a1935db55563ea8bc8f22235e0196a86d42baf733db4985a2acc",
+   "size": 119526,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/AND.pdf",
+   "path": "AND/AND.pdf",
+   "sha256": "98940289b4806deeb947fbfa0dd2deda432c9928a46932953d161feb06c431a5",
+   "size": 848274,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/and.txt",
+   "path": "AND/and.txt",
+   "sha256": "00c148a632c2c833b03c4c43f96d2d80314826db25d5d9c8359f7d50f6d982fb",
+   "size": 1146,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/ANT.gif",
+   "path": "ANT/ANT.gif",
+   "sha256": "609617db4227ebcffbb6e82a503fded235a33e93553c932feafb9ef3a605aba4",
+   "size": 112782,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/ANT.pdf",
+   "path": "ANT/ANT.pdf",
+   "sha256": "e84fc91a71388f44f6b309ea6a97889b792b7097d9389aae0d8d1a13636404cf",
+   "size": 833914,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/ant.txt",
+   "path": "ANT/ant.txt",
+   "sha256": "795b53ade527162e31fee27d28c6b9dcc7a83aac24efdefa66a8b3097fbae5ff",
+   "size": 402,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/APS.gif",
+   "path": "APS/APS.gif",
+   "sha256": "410163a456f2a6b220439967a426321af308aa70f5d62cc9bdf9a71e1b979c9e",
+   "size": 158238,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/APS.pdf",
+   "path": "APS/APS.pdf",
+   "sha256": "464b695690dc181d4d20805453acd932f9cc26cf6e454311ad9349f9e6435612",
+   "size": 855041,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/aps.txt",
+   "path": "APS/aps.txt",
+   "sha256": "74afb475ba8d67909b132310b3211330d5020b738e036467324ab2904202eafa",
+   "size": 310,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/AQR.gif",
+   "path": "AQR/AQR.gif",
+   "sha256": "eb6307426feddb4802a1557d42270124ae2404d451ddc8b259ee5382fceed33a",
+   "size": 126473,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/AQR.pdf",
+   "path": "AQR/AQR.pdf",
+   "sha256": "ded34e575f2fe6e7e5ff3148573213aea625520c7ad985b3f7b6dc3930f25dfd",
+   "size": 899676,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/aqr.txt",
+   "path": "AQR/aqr.txt",
+   "sha256": "bbba932a0da5f9bd3e9385c97efb0946824fbc4adedd4a93597ee4a95210ba50",
+   "size": 713,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/AQL.gif",
+   "path": "AQL/AQL.gif",
+   "sha256": "7d8b1ebb6e05ff627840ced806c273bd3e42b7442b0e846c252cbdbadff3db9d",
+   "size": 110175,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/AQL.pdf",
+   "path": "AQL/AQL.pdf",
+   "sha256": "6435a666bc8e70ade1b1d1af952459affb5c6ca307cb87ccde87f8f4d318dc3b",
+   "size": 839439,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/aql.txt",
+   "path": "AQL/aql.txt",
+   "sha256": "b71cf96cde4fe74b83a3c9c70efbb961449c42a156997fdc664d647af004710f",
+   "size": 744,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/ARA.gif",
+   "path": "ARA/ARA.gif",
+   "sha256": "cd9f807c013147f0063ac6cd1d7f83a7b8dee320084af4ba2c0229a211d544cb",
+   "size": 116016,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/ARA.pdf",
+   "path": "ARA/ARA.pdf",
+   "sha256": "6844d400019d5d7a5412f4d0e39a2526e1689b693efb11dbd3abd1643278c52c",
+   "size": 826245,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/ara.txt",
+   "path": "ARA/ara.txt",
+   "sha256": "d2b669a1bcc8f68a0a92871c3bdd5c30bb516d95002c882897a56c5797fdedd2",
+   "size": 465,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/ARI.gif",
+   "path": "ARI/ARI.gif",
+   "sha256": "829f1f730dfa7158b57fc8524e523bc50ab691b44002c5170d4db5f3b7040233",
+   "size": 119966,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/ARI.pdf",
+   "path": "ARI/ARI.pdf",
+   "sha256": "5b94aadeffd05028dc08a8398b838f36a6e9bc8e645b85d8edeb16ceeaa6b90b",
+   "size": 824208,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/ari.txt",
+   "path": "ARI/ari.txt",
+   "sha256": "268495f93a47eef2f63438e51f6062d230d309ad0e8fe0a6748b8a23ecf32fc8",
+   "size": 372,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/AUR.gif",
+   "path": "AUR/AUR.gif",
+   "sha256": "e94d3dee705ec756e83effeaf5f4c309e5ec18c1a4fa15cf0be82dea82217581",
+   "size": 334326,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/AUR.pdf",
+   "path": "AUR/AUR.pdf",
+   "sha256": "e6c403be55d6a9d3cec1e7bd4d5d5b7500c4e737bb4891bf9201ac6a0e3f1e9c",
+   "size": 1530818,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/aur.txt",
+   "path": "AUR/aur.txt",
+   "sha256": "782812c33da9846ff765da480625875de256846f957471a5108de381740dd645",
+   "size": 651,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/BOO.gif",
+   "path": "BOO/BOO.gif",
+   "sha256": "08d0b982a95f7073956b7be71c0a212da7ed02f612bd97b8fb608a683aa17325",
+   "size": 149555,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/BOO.pdf",
+   "path": "BOO/BOO.pdf",
+   "sha256": "e2fd110e3f64d1103f75c9bf8fba1eb75b7d245f0aafc9835a22eaed1d36a349",
+   "size": 842495,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/boo.txt",
+   "path": "BOO/boo.txt",
+   "sha256": "7879570457ae512ba1ce87e5e5bf79fa545176af87cce86e081877096bef3ca8",
+   "size": 620,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CAE.gif",
+   "path": "CAE/CAE.gif",
+   "sha256": "eeef048a165a7037c69857fd87a7a3306b32b8b80490e99b86afc9955120e4fd",
+   "size": 17454,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CAE.pdf",
+   "path": "CAE/CAE.pdf",
+   "sha256": "d75e8f3f7bbb0a155b92ef9a74fcbc239162f39e8347867e7e2927daa62a1a3d",
+   "size": 1538295,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cae.txt",
+   "path": "CAE/cae.txt",
+   "sha256": "9151ba3666f26c17a6530811dea99ef233fed9e908253b9abee8b698d9b991ac",
+   "size": 434,
+   "content_type": "text/plain; charset=utf-8"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CAM.gif",
+   "path": "CAM/CAM.gif",
+   "sha256": "ca3bf936c1af6fb0ff404e2c94af48dc80f3ae8b59bffa38cb38a53878e753bc",
+   "size": 159053,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CAM.pdf",
+   "path": "CAM/CAM.pdf",
+   "sha256": "6b5ffd4924482f290f47dab7632334dae48f62191181928dd3499d230df166c2",
+   "size": 908622,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cam.txt",
+   "path": "CAM/cam.txt",
+   "sha256": "a2da3edb54e6cfa492522ab9c4b9bfbfa0008af01c896d66e2c0c9ef42b2f763",
+   "size": 1054,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CNC.gif",
+   "path": "CNC/CNC.gif",
+   "sha256": "3a39b25ca62d8ffb1a752098970d099178ef83a787f378895f220928e45944e8",
+   "size": 109659,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CNC.pdf",
+   "path": "CNC/CNC.pdf",
+   "sha256": "3bbc62d283e5f6be92f7db22c46d7dd6bf18627819384f1daebdef00d9272ff9",
+   "size": 833277,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cnc.txt",
+   "path": "CNC/cnc.txt",
+   "sha256": "6dda78fce685c5d57e4fba609663774638f9b339ae82ead52d75b399b30ebbde",
+   "size": 371,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CVN.gif",
+   "path": "CVN/CVN.gif",
+   "sha256": "83c6895ed6fb7b0cbc98530e74e9de8661d42f9f729b55919d969abe46c934c8",
+   "size": 107760,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CVN.pdf",
+   "path": "CVN/CVN.pdf",
+   "sha256": "9555cc0c28320ab93043d9efc87eb7506243dd13283537176599c03db1d178b9",
+   "size": 808054,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cvn.txt",
+   "path": "CVN/cvn.txt",
+   "sha256": "db4e8d9d2dc427573a72b3b3b96cab4eccf7e34586158da9fc3926dde57e071b",
+   "size": 464,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CMA.gif",
+   "path": "CMA/CMA.gif",
+   "sha256": "db02fda945e4858bfe8aa61f6961559bb0f6934e159a72b25f8125c35f86d482",
+   "size": 136751,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CMA.pdf",
+   "path": "CMA/CMA.pdf",
+   "sha256": "77add7c4a289d5b26075b4ab089c4471061436b93e4b8df5d022f4adfc60a88c",
+   "size": 869076,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cma.txt",
+   "path": "CMA/cma.txt",
+   "sha256": "6c739383b5f60b3450b18c981e3cefac697a5668e42ed2a5b1e495e3175ed638",
+   "size": 185,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CMI.gif",
+   "path": "CMI/CMI.gif",
+   "sha256": "ed68d7442760e047e11da0977512b944dbbba5c542f41b8698630b4fc0385666",
+   "size": 84541,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CMI.pdf",
+   "path": "CMI/CMI.pdf",
+   "sha256": "c56a0dde7a1247253626f8492ff708f7141911050aa3214e508907d9eb46b1cf",
+   "size": 783564,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cmi.txt",
+   "path": "CMI/cmi.txt",
+   "sha256": "d2c333c38cea2bf8827f59136b007039808f3257341d2651b2236b8d0f4a7aa7",
+   "size": 465,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CAP.gif",
+   "path": "CAP/CAP.gif",
+   "sha256": "3e2cb250a4d4501bb52060e46c70c561dd78aafae9b25b8f2ab5de97e10319aa",
+   "size": 99666,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CAP.pdf",
+   "path": "CAP/CAP.pdf",
+   "sha256": "dda9b4980f79746204f3547c83eb2b1d1a00e576c70a08d32ee8d7d3215fc2b4",
+   "size": 836839,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cap.txt",
+   "path": "CAP/cap.txt",
+   "sha256": "cc3fb3c009b9054472a819050dd8a44241c4b518a30874afa7d6725c1f4999d9",
+   "size": 372,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CAR.gif",
+   "path": "CAR/CAR.gif",
+   "sha256": "abcc1fcadd9cd68fc948e81cf27965795c8a2458c7d77b53a93896a2d8836104",
+   "size": 145829,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CAR.pdf",
+   "path": "CAR/CAR.pdf",
+   "sha256": "d4a7f5d4d6880e6ba0dab2aaeb799d6e57be254ceeba13a03a53a1de9eeab847",
+   "size": 902600,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/car.txt",
+   "path": "CAR/car.txt",
+   "sha256": "4d5c0321b9032a63e226456090e5b7b023f07f2c27f4b98aef998575f764cd4a",
+   "size": 652,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CAS.gif",
+   "path": "CAS/CAS.gif",
+   "sha256": "f054dee4a1684f8813a1e39f3a4715839fb1a4a011ec73cbcb89576cf000d182",
+   "size": 141535,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CAS.pdf",
+   "path": "CAS/CAS.pdf",
+   "sha256": "0a32a0a29f949dcac6ff76ce0ebd34c950f8bd9dc875451c62d200dec74d6c04",
+   "size": 865337,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cas.txt",
+   "path": "CAS/cas.txt",
+   "sha256": "ea05d876791fdd92a237d2e79c7688e2227080c381e767afaac6294e5b9b9693",
+   "size": 961,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CEN.gif",
+   "path": "CEN/CEN.gif",
+   "sha256": "08bdb438fe6c7418818e107e0d6017e20652bade135947b63a180d8f50c0aa53",
+   "size": 181706,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CEN.pdf",
+   "path": "CEN/CEN.pdf",
+   "sha256": "8186cc9b0d5c7ff53c92dc18fff08e9fb2122ef7357c99e14ef67650a5a91e7f",
+   "size": 562004,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cen.txt",
+   "path": "CEN/cen.txt",
+   "sha256": "90c7c416f86d8d0fa7c98c4276d41418e70b0f6ba92b22a425903530571fcb41",
+   "size": 620,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CEP.gif",
+   "path": "CEP/CEP.gif",
+   "sha256": "c662e80467bc544728a5d2aa30371787283ce639ec76ef5276918c3bf2c2407f",
+   "size": 204574,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CEP.pdf",
+   "path": "CEP/CEP.pdf",
+   "sha256": "b28482e3b084adca55c229cc519502ab9f9007a3649112e91c17e867b72f9827",
+   "size": 893860,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cep.txt",
+   "path": "CEP/cep.txt",
+   "sha256": "bf851554426e50abbb1a332030ea87bc9ac006fe3fe42a62a6702ac1e9ae4269",
+   "size": 1207,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CET.gif",
+   "path": "CET/CET.gif",
+   "sha256": "14684e0d82d7d355a62a9484c33fc192e9afc8146fcb9d4b9cfeb432386adf3f",
+   "size": 123949,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CET.pdf",
+   "path": "CET/CET.pdf",
+   "sha256": "0c2a638dc96dea8b0feeecbe435c78600247847ec116c99b3fce72eff92ded1a",
+   "size": 893141,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cet.txt",
+   "path": "CET/cet.txt",
+   "sha256": "5bf50c318ff879d9e69f319a147c2de644c68010ccb5820377f0dbf95ec90c7c",
+   "size": 434,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CHA.gif",
+   "path": "CHA/CHA.gif",
+   "sha256": "e0b62b9dd96f3880340179f9e3559781ac322c9e7b12c1e6e35f075015b2fa8b",
+   "size": 186471,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CHA.pdf",
+   "path": "CHA/CHA.pdf",
+   "sha256": "a39df9e4b51a220b0e716dfb556ad54f7acd8befb346619b76b515b61a033d33",
+   "size": 853124,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cha.txt",
+   "path": "CHA/cha.txt",
+   "sha256": "f09c85c8d005851b35e4aabe2877824da782e82cb5b4a0504846108547d87d66",
+   "size": 186,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CIR.gif",
+   "path": "CIR/CIR.gif",
+   "sha256": "61a576e55fe4f4ad671b9a5809957eafffe8d33b0d03f05b4a0cd0cc19830386",
+   "size": 133173,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CIR.pdf",
+   "path": "CIR/CIR.pdf",
+   "sha256": "045d25b005cb703ac6fe4ed2c81be70ff056a5208eb8f889e5675adee4b0afe5",
+   "size": 837109,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cir.txt",
+   "path": "CIR/cir.txt",
+   "sha256": "81dec4fa96f29ce5ae26f6d6a7611c9aae30e4adad7caeff748e68fbeb87db02",
+   "size": 496,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/COL.gif",
+   "path": "COL/COL.gif",
+   "sha256": "51f0e093e16752d27e3728e90b70cd3744c42a7d84087477b5fbf6f4fdfe15e7",
+   "size": 100391,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/COL.pdf",
+   "path": "COL/COL.pdf",
+   "sha256": "0baebc34829cd6eedeb8cb99991e9c38b20967ca09d301209aa51ce7c303caee",
+   "size": 815256,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/col.txt",
+   "path": "COL/col.txt",
+   "sha256": "3ecc325c181b8a525b0abf32138d4034b5d2dcf42985341f1f714a9fa0b1aefc",
+   "size": 217,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/COM.gif",
+   "path": "COM/COM.gif",
+   "sha256": "494ec9cd5438d9902f0988084758800e332ae252bc2241ce57497fc5cf13a244",
+   "size": 103242,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/COM.pdf",
+   "path": "COM/COM.pdf",
+   "sha256": "f92cacfd5ad6db059c710a4f25d112da240a5ebc6a76a2c5973df57fae0c8294",
+   "size": 806015,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/com.txt",
+   "path": "COM/com.txt",
+   "sha256": "6f57b5ab91bafda3ca4d86d133195b8007e824416a217640a0f0a864a74df3f6",
+   "size": 372,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CRA.gif",
+   "path": "CRA/CRA.gif",
+   "sha256": "c141c6027f9d23ea79ebbee999af4f30e9081efb51098149b99aa8fccb1008af",
+   "size": 109070,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CRA.pdf",
+   "path": "CRA/CRA.pdf",
+   "sha256": "aa9ede477d8c8a93c128aca07ce0ef10b0427a0c1698f26aaaa42d71b67809ee",
+   "size": 805859,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cra.txt",
+   "path": "CRA/cra.txt",
+   "sha256": "1e22ee1497bf4caa52970e487dc03ea81655b40c2512413aed3fc63eecf34568",
+   "size": 155,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CRB.gif",
+   "path": "CRB/CRB.gif",
+   "sha256": "f1554b2824edecc0a8b923692f9266deaca3aad9635a022404cac314815e4555",
+   "size": 91117,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CRB.pdf",
+   "path": "CRB/CRB.pdf",
+   "sha256": "20cda9a9d5bbc58be63c4054818b442ad32ed75ba3d34b656a4fd89dc12ebabe",
+   "size": 789494,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/crb.txt",
+   "path": "CRB/crb.txt",
+   "sha256": "7d532d6f5788e25ab4131a10f4d111b52a864380a72dd7c4e947294862d35769",
+   "size": 310,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CRV.gif",
+   "path": "CRV/CRV.gif",
+   "sha256": "4d0addc23cfc4366ba9a32133ba7578f04de7ad469110d30f93a5fe5b9cf0d67",
+   "size": 75051,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CRV.pdf",
+   "path": "CRV/CRV.pdf",
+   "sha256": "eef252d59b0156a1d42c91523b78d9069b79c6535096b863c851d865f7e43d9b",
+   "size": 780946,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/crv.txt",
+   "path": "CRV/crv.txt",
+   "sha256": "37018ebfc493a1f58fa91646661c9a7f3b4c7f87948080e259fec690a112985b",
+   "size": 186,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CRT.gif",
+   "path": "CRT/CRT.gif",
+   "sha256": "dce66c101e6975daaa77789d9848a116e7f377e09b4fd96ec29aff68bbc56945",
+   "size": 76081,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CRT.pdf",
+   "path": "CRT/CRT.pdf",
+   "sha256": "b6d00e31f145ebf6b9323f808f4d8718b42d9cc0b75d9d3d067cf8d45c1069c3",
+   "size": 781447,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/crt.txt",
+   "path": "CRT/crt.txt",
+   "sha256": "aa0cba8128c3da9caa8b9a144af92052f6d3c350081e18356958a19ca316c569",
+   "size": 279,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CRU.gif",
+   "path": "CRU/CRU.gif",
+   "sha256": "ba1a4f67dcdbbfa1a001cd083dd41a09f84eb88239086047558a5d6a0b5a7489",
+   "size": 120861,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CRU.pdf",
+   "path": "CRU/CRU.pdf",
+   "sha256": "c1ace35de1bece8463340996b74a91d7d1e23678e82c9a088843ac120afe67cc",
+   "size": 829702,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cru.txt",
+   "path": "CRU/cru.txt",
+   "sha256": "125b4855f89aa53ea12e31b72f025951452cd5a262d44daf52e42f2359bf3782",
+   "size": 124,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/CYG.gif",
+   "path": "CYG/CYG.gif",
+   "sha256": "b762281779b637eaafb5d32b8c5585733ffd02770939d581480a543a1171d1d9",
+   "size": 177773,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/CYG.pdf",
+   "path": "CYG/CYG.pdf",
+   "sha256": "a54a917bb347f802f41addab1bb242f80d3e0502092474e3cad6064f3291b739",
+   "size": 886502,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/cyg.txt",
+   "path": "CYG/cyg.txt",
+   "sha256": "9cce81e154d2baff01256581c7df52de6984193c3a961d536c379f0c1d013228",
+   "size": 1023,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/DEL.gif",
+   "path": "DEL/DEL.gif",
+   "sha256": "bced1140af4c966418d8d6c7566e0e3fb1e7506799f9351e1aacaaf0eb801158",
+   "size": 81925,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/DEL.pdf",
+   "path": "DEL/DEL.pdf",
+   "sha256": "b0e753ceb02107f39a9ddb9590adf4206565efbc98d4e2a288e75ed5d8898a98",
+   "size": 784775,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/del.txt",
+   "path": "DEL/del.txt",
+   "sha256": "32e9c00ded0e1c40ba669c57d0b32df7624d39df9531efec2dd94bc5a0c0e852",
+   "size": 464,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/DOR.gif",
+   "path": "DOR/DOR.gif",
+   "sha256": "37210714c567b34c9ee83c54286f6ffdd6eef5871e72532deb5ada8beda04787",
+   "size": 109616,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/DOR.pdf",
+   "path": "DOR/DOR.pdf",
+   "sha256": "94e9d5a50c8d537b9ed427374790e914249c5c9360b5c6020d91d801beea5f9a",
+   "size": 813166,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/dor.txt",
+   "path": "DOR/dor.txt",
+   "sha256": "805044312fea09269470d0c6eea5bfaa6f9e2adfc2f697a331d8d61fa5897859",
+   "size": 682,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/DRA.gif",
+   "path": "DRA/DRA.gif",
+   "sha256": "bef2acfbf6183b8d1fc9bb22da478f7cd1fcf8b19a272504666c47bd963519bf",
+   "size": 156180,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/DRA.pdf",
+   "path": "DRA/DRA.pdf",
+   "sha256": "004f1d261fa69db055766b37e23ba9f8328a46d66cfd0fd2f9ea1b187986a9de",
+   "size": 918553,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/dra.txt",
+   "path": "DRA/dra.txt",
+   "sha256": "837b6ca8995b1b2577df91efcf7c0fb5fd4d57b7fe24533ad909e2ea9f11ec48",
+   "size": 1549,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/EQU.gif",
+   "path": "EQU/EQU.gif",
+   "sha256": "07950f7815b9ffef80813efe9e3e74af60b7971ec5385c0d03fd6d8b5d5503dc",
+   "size": 70140,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/EQU.pdf",
+   "path": "EQU/EQU.pdf",
+   "sha256": "de5f1e6a7bca5ac5f6330ba0690f8df89d12bc393fb8a890cafdcf9779e0ca43",
+   "size": 766632,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/equ.txt",
+   "path": "EQU/equ.txt",
+   "sha256": "18c65248d6a8ddc0d3f27f8fda588da99e16a6ccbeddd1068e4e536240c925a0",
+   "size": 279,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/ERI.gif",
+   "path": "ERI/ERI.gif",
+   "sha256": "55ae4e8fb4315ef20ae8c4d379a86dce3fc95d38eb39bb8e1120f260593b2cf1",
+   "size": 170796,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/ERI.pdf",
+   "path": "ERI/ERI.pdf",
+   "sha256": "209087db24b6867443ce9c23860d93049f7e9d3f7d1f79e79e5b5fc3815faadc",
+   "size": 963139,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/eri.txt",
+   "path": "ERI/eri.txt",
+   "sha256": "392053124f7aa69436729ef55e8171bc20299faac8090d3f65c14fd2540b774b",
+   "size": 1426,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/FOR.gif",
+   "path": "FOR/FOR.gif",
+   "sha256": "980fb80b4ae5d837e37105471fd7f65623598f047c5adb405269953a2e3896fd",
+   "size": 110190,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/FOR.pdf",
+   "path": "FOR/FOR.pdf",
+   "sha256": "75a5b420d21ebf1c306b4649aef782948f4a1326d4a0808c5414b71697250f77",
+   "size": 829786,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/for.txt",
+   "path": "FOR/for.txt",
+   "sha256": "d545046b740d650a557f03ea83bad57c4c177a30058d813e30341a417d69ca83",
+   "size": 341,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/GEM.gif",
+   "path": "GEM/GEM.gif",
+   "sha256": "3cbc991d68ff17bd0f83a75334d5b110fdc76e9ce75b07d1b6196eb73cfacb0c",
+   "size": 138509,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/GEM.pdf",
+   "path": "GEM/GEM.pdf",
+   "sha256": "5ff87e28dbac343109662aa204bc84790c9df130836a0370c311a27b452ded97",
+   "size": 380896,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/gem.txt",
+   "path": "GEM/gem.txt",
+   "sha256": "c5b47b29155e1505b8e48de5671a550014ff34f79dbce334f15e0948b78d0d40",
+   "size": 744,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/GRU.gif",
+   "path": "GRU/GRU.gif",
+   "sha256": "f1fed97ba5e610a76442d2967518bd567eca449b4c9130c66ba48302fe22c45b",
+   "size": 129862,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/GRU.pdf",
+   "path": "GRU/GRU.pdf",
+   "sha256": "d1bd374a1718d7ede020bf7be4365dc269c160136aa464d8763398ac78a472da",
+   "size": 848335,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/gru.txt",
+   "path": "GRU/gru.txt",
+   "sha256": "8422cce28f1ec990edeb6b11b710a08a04642af52a28b9c648cf56d8618342f5",
+   "size": 279,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/HER.gif",
+   "path": "HER/HER.gif",
+   "sha256": "0b476c0ec3496a6cff25427900afd361474d10fbb2c0c9bcde6d3372811874ce",
+   "size": 159404,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/HER.pdf",
+   "path": "HER/HER.pdf",
+   "sha256": "df554f994fa77b45925aba01d74a70fe25a97f2fe03a14f08990ede2d3acb694",
+   "size": 848516,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/her.txt",
+   "path": "HER/her.txt",
+   "sha256": "235853724dcff8efc366721c224373e8edff11dd54e10655557cbb3f66df6273",
+   "size": 1023,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/HOR.gif",
+   "path": "HOR/HOR.gif",
+   "sha256": "6c479e8988849f102a59a9596b5bd8c41589b18a525879486392043243ca5840",
+   "size": 109052,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/HOR.pdf",
+   "path": "HOR/HOR.pdf",
+   "sha256": "c33f51f29906d36600e2c8985c466e5f89bede7cecd72f3c55abb18095ac4948",
+   "size": 806398,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/hor.txt",
+   "path": "HOR/hor.txt",
+   "sha256": "d8a6f536ca0fbaa789867a1b33b7129f085d5bff4d30dda0ea1f186687335ac4",
+   "size": 713,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/HYA.gif",
+   "path": "HYA/HYA.gif",
+   "sha256": "f8a5cf393945114003e036a0ef73f0e2efebe6ade5a497a2fe5dc8a1ecf84dd6",
+   "size": 129804,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/HYA.pdf",
+   "path": "HYA/HYA.pdf",
+   "sha256": "cbebb1a7066b14bfe45a26f4142678703afc06b54cea847cc8d1a294f255a8ac",
+   "size": 950984,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/hya.txt",
+   "path": "HYA/hya.txt",
+   "sha256": "4fcf4ea86510b4ca8c58410f217896747cdbc124ef0e4e6d1bff78a886082fa9",
+   "size": 1209,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/HYI.gif",
+   "path": "HYI/HYI.gif",
+   "sha256": "c2ad826ba7baf4b4cecd7c5d3b70e765344efa2b7af6a8f6af958b92464d235e",
+   "size": 145497,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/HYI.pdf",
+   "path": "HYI/HYI.pdf",
+   "sha256": "a195cb6a2dee0b62196d0acd644d789933af8e829b741fcd588837e606ef3f53",
+   "size": 840235,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/hyi.txt",
+   "path": "HYI/hyi.txt",
+   "sha256": "aed47cece5d79f5b7fade266d2dd9fe5653ebf2c6680ac0dfe114b089e437176",
+   "size": 434,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/IND.gif",
+   "path": "IND/IND.gif",
+   "sha256": "7bce63e984135dd957eb3b9beff8f4cbe62ac5e3ede66e91cfb0d0bf7156dbf8",
+   "size": 133148,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/IND.pdf",
+   "path": "IND/IND.pdf",
+   "sha256": "22caf0a756bf40f435ff19bad1683f436274df81c5e080a44a0f9503f1096f61",
+   "size": 853143,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/ind.txt",
+   "path": "IND/ind.txt",
+   "sha256": "ba77dbe94ab60146d19a4014eabd3ac9ae8a0047ec4f9d0dd84df33c0d791e48",
+   "size": 374,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/LAC.gif",
+   "path": "LAC/LAC.gif",
+   "sha256": "e85982455f97b1665fdf93f929be85d8efb06ad8816c9d4e6995f0e72d6d0942",
+   "size": 126431,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/LAC.pdf",
+   "path": "LAC/LAC.pdf",
+   "sha256": "f2c96be345d0446b60df3929885f6a34cf55aed55aebf251b3815b4cdbf6ab7d",
+   "size": 831301,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/lac.txt",
+   "path": "LAC/lac.txt",
+   "sha256": "e271d0b1c1acbf128aaabd4dd5d9de56dd34ea481266827cafd27f3a2cd82f54",
+   "size": 527,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/LEO.gif",
+   "path": "LEO/LEO.gif",
+   "sha256": "8c5d38a2544ccce7cccbf188b21290909fa32085a2e38af56c05982bc80246f2",
+   "size": 145121,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/LEO.pdf",
+   "path": "LEO/LEO.pdf",
+   "sha256": "377133a9ef07f6a2f05ba4c1e2f8fece3669c3a7f1a8032aa67c790c07c411c1",
+   "size": 838807,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/leo.txt",
+   "path": "LEO/leo.txt",
+   "sha256": "f8b70c2fe59853077021760018d089639faa0d30a1eccf783d2d638b60c125ba",
+   "size": 620,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/LMI.gif",
+   "path": "LMI/LMI.gif",
+   "sha256": "e5b5cc0cc729c8090a6665a02c5ce4cb3e95b0036a563ed508fa9072402314d8",
+   "size": 104786,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/LMI.pdf",
+   "path": "LMI/LMI.pdf",
+   "sha256": "4bc551fb049f334455082902cd6d889d961281c214ead37a8f57f5cb3b6847e5",
+   "size": 796985,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/lmi.txt",
+   "path": "LMI/lmi.txt",
+   "sha256": "21960188b2aabff3fd7ca8d428afb5fc7313f2b3081158b0908d81f00d786863",
+   "size": 527,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/LEP.gif",
+   "path": "LEP/LEP.gif",
+   "sha256": "88524ab9ec10436a5ec54388d6a4273648a114c9cf6ec91edf392b26918490b1",
+   "size": 95656,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/LEP.pdf",
+   "path": "LEP/LEP.pdf",
+   "sha256": "715bda5be40554db8ef597bf17af4e08bdac55483d53847c5d09be1ea0b7b352",
+   "size": 805334,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/lep.txt",
+   "path": "LEP/lep.txt",
+   "sha256": "971cbcddb765c4fe980a226e1e189e87a30b12b1b3fc5007855eecda7a600dda",
+   "size": 279,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/LIB.gif",
+   "path": "LIB/LIB.gif",
+   "sha256": "d37f9ace2e0620f6ef8385532d3a673de8ad0e6be80dca3cc9fcd83b5cd827a6",
+   "size": 112873,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/LIB.pdf",
+   "path": "LIB/LIB.pdf",
+   "sha256": "b7cd4f21690b1569afbdd0b7a9d32b1f9567f8f5aa4a85110f572f6fd1aa624e",
+   "size": 838475,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/lib.txt",
+   "path": "LIB/lib.txt",
+   "sha256": "33a22d542e4388ded71d263e67beb81b96f7a78d7206d601f73ead606d002bd6",
+   "size": 434,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/LUP.gif",
+   "path": "LUP/LUP.gif",
+   "sha256": "f4c5c3cf66fc6635662789b02915db290004533f17286e211bf8b599ffe62ebe",
+   "size": 139585,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/LUP.pdf",
+   "path": "LUP/LUP.pdf",
+   "sha256": "728fc2d0930de74d3c6a22231cb3c505f636e58f50c05ea144a529c18be482b8",
+   "size": 876944,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/lup.txt",
+   "path": "LUP/lup.txt",
+   "sha256": "ed5c3bb0323aaa989b2280904d30b6a51b9ff124384845b404dd2a96189eaebd",
+   "size": 434,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/LYN.gif",
+   "path": "LYN/LYN.gif",
+   "sha256": "257d95440e3651b4ae0f26c09d2fa71ff0e86d58e11087ae7b1d9d020fa5ebb9",
+   "size": 112644,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/LYN.pdf",
+   "path": "LYN/LYN.pdf",
+   "sha256": "e8f293c30ea23d3c85df078a76586312f73b5ad40ff09daa519adec5bf48f696",
+   "size": 814438,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/lyn.txt",
+   "path": "LYN/lyn.txt",
+   "sha256": "b870e8328880371091f4fcf78a3302a87cd3c4568ac55440504b87fc9c19cb14",
+   "size": 713,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/LYR.gif",
+   "path": "LYR/LYR.gif",
+   "sha256": "b152751b27d596d4dbb0b351bc04b888aa48ec1b0db1bea92e03c384d14788b2",
+   "size": 93029,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/LYR.pdf",
+   "path": "LYR/LYR.pdf",
+   "sha256": "529f01c6f956117943ea01242adf5cfde3643a89ca68dfb87aca79b47a7b16a7",
+   "size": 794294,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/lyr.txt",
+   "path": "LYR/lyr.txt",
+   "sha256": "c781ece11ae8403a5a120aa50f2a7c93fccf510ef51eb9e7a605f859ffbc8389",
+   "size": 527,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/MEN.gif",
+   "path": "MEN/MEN.gif",
+   "sha256": "31c2b38e8495297be1d6e81a991d6a79176997cec807095d39483f932947030f",
+   "size": 164551,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/MEN.pdf",
+   "path": "MEN/MEN.pdf",
+   "sha256": "be577bc39631d36dd45c8707f2a88e7bac4944cc4b8d1130438cb098e5782770",
+   "size": 845973,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/men.txt",
+   "path": "MEN/men.txt",
+   "sha256": "6c032cec48ad2fbbfa7c140020c1b86dac45a025b97b1122cc6b9f0d39aa0573",
+   "size": 310,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/MIC.gif",
+   "path": "MIC/MIC.gif",
+   "sha256": "fa5873f2833d9352913856cbd793d3ffee175afc263e6210b9786273b05a2b60",
+   "size": 88226,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/MIC.pdf",
+   "path": "MIC/MIC.pdf",
+   "sha256": "7fe362d06d9848a5274ce93cc89cb0b1ec4871d1066c9e4b447e9592bb0560d2",
+   "size": 794051,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/mic.txt",
+   "path": "MIC/mic.txt",
+   "sha256": "66dddeb89d79b0444ab5bbafd385ca26c9def932db7b8b598894565bfab314bf",
+   "size": 155,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/MON.gif",
+   "path": "MON/MON.gif",
+   "sha256": "2cc9d5402b7709c08ffa41e2abc164592c0ea97d791058187a8e6780a75a4c0a",
+   "size": 112045,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/MON.pdf",
+   "path": "MON/MON.pdf",
+   "sha256": "2a7dbfc403da45e5fe012910a01e054479f1bd9a37a49fa7e087a583d21ff5c2",
+   "size": 840448,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/mon.txt",
+   "path": "MON/mon.txt",
+   "sha256": "9b33e4effff870c5bb93bd2cd0a82ab73243b0abb3a30cf0a221e40243459a79",
+   "size": 589,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/MUS.gif",
+   "path": "MUS/MUS.gif",
+   "sha256": "45a07ed345bd323c17e654eb1be49e847a5a534335485fdf35ab0ee09e386570",
+   "size": 136580,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/MUS.pdf",
+   "path": "MUS/MUS.pdf",
+   "sha256": "ffce4285600b8bb46c7ac402c895cde1e2a965b70d5576ed0630608466bed562",
+   "size": 847735,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/mus.txt",
+   "path": "MUS/mus.txt",
+   "sha256": "e62dcad536e6f6f1860b591f07b83561c2b910fed2e9f269b09384293319e7e5",
+   "size": 279,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/NOR.gif",
+   "path": "NOR/NOR.gif",
+   "sha256": "42a8f97bce6fac623dba224b8891cf0e5ac63c1a72f06145a8fa3dccfc5172d9",
+   "size": 120571,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/NOR.pdf",
+   "path": "NOR/NOR.pdf",
+   "sha256": "6d42518d8cde727341f61c8216fe379605f8d3d9d61b70e63ac4a9ddd4940c8f",
+   "size": 821764,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/nor.txt",
+   "path": "NOR/nor.txt",
+   "sha256": "902bd23ecd9b0171db11f6781478f384a4b8f803efc34746ea0153ed576cadbb",
+   "size": 372,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/OCT.gif",
+   "path": "OCT/OCT.gif",
+   "sha256": "32d2333ee398fe3717efcd595d8769b099ae8b9948aa9305d9ec4457969d1d38",
+   "size": 143077,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/OCT.pdf",
+   "path": "OCT/OCT.pdf",
+   "sha256": "42d7ad0fa3bf36fcf1d3f00bb24443b27dd3c461960941309963a286b94a9804",
+   "size": 840081,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/oct.txt",
+   "path": "OCT/oct.txt",
+   "sha256": "3ab1dd4ac91fb7fcd1b5325ee8c5a32431d1ef01cf39144ec7d40e4441f13ef7",
+   "size": 434,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/OPH.gif",
+   "path": "OPH/OPH.gif",
+   "sha256": "02baa7d8158025308dc0f75f149b1af52b7b5ee075cdb28c72dc14ed2ade0d2f",
+   "size": 178903,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/OPH.pdf",
+   "path": "OPH/OPH.pdf",
+   "sha256": "fbe912bf564166e20154e480aae1202fcbe813ae48fe7ebf564fc90d438e059a",
+   "size": 874340,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/oph.txt",
+   "path": "OPH/oph.txt",
+   "sha256": "3f806f1914c0505d60cfca8a51aac832b295186bb8c76b59598a533bee53fb8d",
+   "size": 1210,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/ORI.gif",
+   "path": "ORI/ORI.gif",
+   "sha256": "0bacc6624be63db3187641ea6fb971ffaa3d5c298d1755c9f04b9c8ef2a967a8",
+   "size": 185184,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/ORI.pdf",
+   "path": "ORI/ORI.pdf",
+   "sha256": "529e9329600304d7e25b5893c07cd90ca9ca1ee2354b3bfbca3cb7fa64831e07",
+   "size": 893450,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/ori.txt",
+   "path": "ORI/ori.txt",
+   "sha256": "8454cd1d863b71902e7fd28a985096c15b970c50e37a905256e3841a1521a35a",
+   "size": 868,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/PAV.gif",
+   "path": "PAV/PAV.gif",
+   "sha256": "115f7e0cdb3f778493f92d13ada1d79d4ae2ecec898e84ab7540fe71641063ac",
+   "size": 145919,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/PAV.pdf",
+   "path": "PAV/PAV.pdf",
+   "sha256": "57ada232dff052774f6b6f39ce64bcd45c06afadd82bd3cac5fbbee184e977f9",
+   "size": 878935,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/pav.txt",
+   "path": "PAV/pav.txt",
+   "sha256": "99d654fec75432ce39373b0d2ec74d8be304be0f243e84c46abfc26db8150e84",
+   "size": 279,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/PEG.gif",
+   "path": "PEG/PEG.gif",
+   "sha256": "d2f44e2c39cfb12b26b4dff986bfd9accc94e800a3aea77592cace94b003d95d",
+   "size": 139070,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/PEG.pdf",
+   "path": "PEG/PEG.pdf",
+   "sha256": "5b740a0d4ea33884b82511ece6d2c58c01042cae9ac25d050029b291c2ff9fc2",
+   "size": 888781,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/peg.txt",
+   "path": "PEG/peg.txt",
+   "sha256": "a61d4da69edeb8c29ffd33f534732a4423c166a8f8b4c2e1ec9f8555b0f217ee",
+   "size": 1272,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/PER.gif",
+   "path": "PER/PER.gif",
+   "sha256": "e9ea5b737b772d9fbb76d6704e035d820a935c69d029880ae110e0ac56667514",
+   "size": 354659,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/PER.pdf",
+   "path": "PER/PER.pdf",
+   "sha256": "ff5b6638df874d76370e089259fe450c7e7254ce4ed71ba03eb05f063f2ea4ed",
+   "size": 835135,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/per.txt",
+   "path": "PER/per.txt",
+   "sha256": "6cb6e1fe4b92f089a4e0cbbe28679bd736599031ed6fb369591a3694af507530",
+   "size": 868,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/PHE.gif",
+   "path": "PHE/PHE.gif",
+   "sha256": "0af3b13b4fcff73836d689a1f5c4f18fb44832d757505669952d2785d0997ee2",
+   "size": 121765,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/PHE.pdf",
+   "path": "PHE/PHE.pdf",
+   "sha256": "7e2e572912db0eff54d09cc32c5e72905dbbb9aa7f31118673d9f7cb4e412816",
+   "size": 847724,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/phe.txt",
+   "path": "PHE/phe.txt",
+   "sha256": "c63ab092dda4ee385c856959f8b2bc8cf2686fae3406888b8902fc4f629e5760",
+   "size": 372,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/PIC.gif",
+   "path": "PIC/PIC.gif",
+   "sha256": "a71d569906cefdda31887920789bffccbace5acd16115079ac890cdd457adb74",
+   "size": 109964,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/PIC.pdf",
+   "path": "PIC/PIC.pdf",
+   "sha256": "28618345f4f90097eb2440f11a8516e7f6430b003a20c710caa343c41c0ed363",
+   "size": 812425,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/pic.txt",
+   "path": "PIC/pic.txt",
+   "sha256": "0f6bdb26bc9aad00771fae298692c1171e3d789cc47b98b53276e5d27c9c78fe",
+   "size": 682,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/PSC.gif",
+   "path": "PSC/PSC.gif",
+   "sha256": "da2f1df59ceac98cc657fc53882fd61b90180012bfd159dc2de24d784908950b",
+   "size": 130127,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/PSC.pdf",
+   "path": "PSC/PSC.pdf",
+   "sha256": "0995e10b5c68f95c62c3e1b90b91fa8c1748849c2dc94ef6ccb53ecf4d3c87ff",
+   "size": 879113,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/psc.txt",
+   "path": "PSC/psc.txt",
+   "sha256": "60a270eb42cb753f35d3659fa44f9562246be7af0376ceb7a758a7c8b458d85a",
+   "size": 806,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/PSA.gif",
+   "path": "PSA/PSA.gif",
+   "sha256": "0c4c3a8a7b96061d10562c64070dcd6984ceabbb71ed5fe3cdb95e1363554aee",
+   "size": 89072,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/PSA.pdf",
+   "path": "PSA/PSA.pdf",
+   "sha256": "bcaa98ef56c4f5417215916809475ecaa38bd1e49c4c5bf0fed8d2654e2008f8",
+   "size": 795669,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/psa.txt",
+   "path": "PSA/psa.txt",
+   "sha256": "da7b4c4a7bf8780f2f316e84a9a562b0fccd129d16630921607d2377a503c797",
+   "size": 186,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/PUP.gif",
+   "path": "PUP/PUP.gif",
+   "sha256": "78ffc0318cfee9a1d56253b1911adaa8ba987442067e485a94eefd36174e2395",
+   "size": 188436,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/PUP.pdf",
+   "path": "PUP/PUP.pdf",
+   "sha256": "f6909fb80b695d62c786f48e00865e2336639d7e743222cd406b75bb5def6a22",
+   "size": 888376,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/pup.txt",
+   "path": "PUP/pup.txt",
+   "sha256": "447c04b89e5a7a52c962823bd055a90aa5ceefa63971aea3a52196e3bc6c117e",
+   "size": 403,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/PYX.gif",
+   "path": "PYX/PYX.gif",
+   "sha256": "c9bf56c480e22d12f629395f534d041845995fa2408919b530d08f5f582a65b7",
+   "size": 85741,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/PYX.pdf",
+   "path": "PYX/PYX.pdf",
+   "sha256": "519165e77f1f61fe65908911c7dd5c5ff098f645b06676d1c8026867fb0e1817",
+   "size": 793021,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/pyx.txt",
+   "path": "PYX/pyx.txt",
+   "sha256": "ae82bee91e380da6aea3451250a453259779017bafd42040fad722b0972e0371",
+   "size": 248,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/RET.gif",
+   "path": "RET/RET.gif",
+   "sha256": "57950b73b1ddb03316be6c9090a86dd21e1c909b1a2329ae2f04add6bc0f47fe",
+   "size": 109137,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/RET.pdf",
+   "path": "RET/RET.pdf",
+   "sha256": "3e3642a3da24359f125dbc82e9d015eca656ad20a09bd50fdbb70d5c1819071c",
+   "size": 804081,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/ret.txt",
+   "path": "RET/ret.txt",
+   "sha256": "fc385362a58982ae75381503d13ec96210841efdbb6770084fc9e6fc1b3d8afa",
+   "size": 341,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/SGE.gif",
+   "path": "SGE/SGE.gif",
+   "sha256": "af27611df97eab7fcc5a4524675e963c2e6051470a8379db91952df4dbaa6f36",
+   "size": 91725,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/SGE.pdf",
+   "path": "SGE/SGE.pdf",
+   "sha256": "9bc37a47422b8bccdbb5e658a91b6a7aecc0ef2213fdb814cb7878986a2c8212",
+   "size": 791070,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/sge.txt",
+   "path": "SGE/sge.txt",
+   "sha256": "6e5a05e88f38ca6b101ee206a8820bb1eccfdaf57bf2480d305c1e5754751b22",
+   "size": 434,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/SGR.gif",
+   "path": "SGR/SGR.gif",
+   "sha256": "50f74c7e90c47d86845b6422581e98ae20c7c7c97cefd54a6346c837c3b4da04",
+   "size": 165968,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/SGR.pdf",
+   "path": "SGR/SGR.pdf",
+   "sha256": "550a9569b2495e86f4d847766ae0030e87542b917ce413d4746d1e40f305ede9",
+   "size": 898569,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/sgr.txt",
+   "path": "SGR/sgr.txt",
+   "sha256": "965e29fa421db63cc78be2c307ad3eec6a771fd7de98485153f95a43c3e979de",
+   "size": 403,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/SCO.gif",
+   "path": "SCO/SCO.gif",
+   "sha256": "43f839a1a8b3f90c2c02320dfc6aa8d082905c119a94a4772315729727a19ec2",
+   "size": 197752,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/SCO.pdf",
+   "path": "SCO/SCO.pdf",
+   "sha256": "12cac34a7d188f9bbfa2192484081da711227e9698e83fee1ebe77300182951f",
+   "size": 894169,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/sco.txt",
+   "path": "SCO/sco.txt",
+   "sha256": "3824170d01600ee9ea258dba05d45c0bcee04fe066a42b54b97f9ad57dcdaf3b",
+   "size": 620,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/SCL.gif",
+   "path": "SCL/SCL.gif",
+   "sha256": "be4dc9fc58c3ef7ff1dbcbd04fb71a0c230f34f8f0fe21de74da8d30021ee8bb",
+   "size": 121032,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/SCL.pdf",
+   "path": "SCL/SCL.pdf",
+   "sha256": "d7c675847ab9aa6185ab5237330dde4d8f2e1d5f095e9af7e11bfb5ddf53f7e7",
+   "size": 829353,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/scl.txt",
+   "path": "SCL/scl.txt",
+   "sha256": "297c3b4462e0315d9177e4805248b6b263766ac3c904195dceb9ab4e46eda45a",
+   "size": 217,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/SCT.gif",
+   "path": "SCT/SCT.gif",
+   "sha256": "0a23731f93376a4e26756a9feab7faf60553dbf9a2f88e6347c4fa0ffbea1391",
+   "size": 122877,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/SCT.pdf",
+   "path": "SCT/SCT.pdf",
+   "sha256": "8dc2be8dab3be147a67364adb673fe09e67424cfc7ab7866f11e31798dadbc2e",
+   "size": 802607,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/sct.txt",
+   "path": "SCT/sct.txt",
+   "sha256": "25645746a8184ec075fdb07332b249f96a24a9c0a34bdf7074fadd10b818a64c",
+   "size": 186,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/SERCP.gif",
+   "path": "SER/SERCP.gif",
+   "sha256": "e536bf0f8515f8f94ac0a07d2f7c37b5f23c43472d2db3608ab0356348f14e03",
+   "size": 113726,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/SERCP.pdf",
+   "path": "SER/SERCP.pdf",
+   "sha256": "dce661449987d928487f155d3703360f516c0fbc2e7e4c611bfc4002128ef3f2",
+   "size": 798089,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/ser1.txt",
+   "path": "SER/ser1.txt",
+   "sha256": "defdef4839497fac79d3b593e2e416d9d48ff13df0966568caff3965bdcd0db2",
+   "size": 465,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/SERCD.gif",
+   "path": "SER/SERCD.gif",
+   "sha256": "00dfe2f0dcf7653dfb58a171af9c0d495ba13b6f763bebb69aaaff93c33f8996",
+   "size": 128247,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/SERCD.pdf",
+   "path": "SER/SERCD.pdf",
+   "sha256": "c8bd169ccc3d9d7dfce1a1bac4017ae35780502e633568a3792dc35c44494bfc",
+   "size": 809594,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/ser2.txt",
+   "path": "SER/ser2.txt",
+   "sha256": "4c53ef186ca1d39bc19c85bc8bbfb2fdcc49e133c956906bfb09c5384691a232",
+   "size": 775,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/SEX.gif",
+   "path": "SEX/SEX.gif",
+   "sha256": "daf7f739448112b6e3a63e97ee3313b73643623d901ae870f592096ba324a6db",
+   "size": 84007,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/SEX.pdf",
+   "path": "SEX/SEX.pdf",
+   "sha256": "ce71daf2c242c2d47a9f04efd9e14ec73faa44146507cda53bd61c7b5563419b",
+   "size": 800702,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/sex.txt",
+   "path": "SEX/sex.txt",
+   "sha256": "352761204192f83660cba9cc80c175eff4a703fa8010b3e62d1c4079b7e73cb8",
+   "size": 217,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/TAU.gif",
+   "path": "TAU/TAU.gif",
+   "sha256": "9dd6113c6ea5195d926d2f56b344bb4f06211d51e73ba4d9dad0290c4f6a9d29",
+   "size": 116754,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/TAU.pdf",
+   "path": "TAU/TAU.pdf",
+   "sha256": "c7d2a42e33d047f05e55f33bd3e7ac4a335de58cc7911bb8ce682ae84421a81f",
+   "size": 851392,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/tau.txt",
+   "path": "TAU/tau.txt",
+   "sha256": "7ca7a13c5c1b52f4e91714cd28a43180ef0bf6252c3791e3fcba6366b21605f0",
+   "size": 837,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/TEL.gif",
+   "path": "TEL/TEL.gif",
+   "sha256": "62240b10a22851e932ee67d7727137ed2937ae99f6d14cec64ecca8e01840f5f",
+   "size": 151066,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/TEL.pdf",
+   "path": "TEL/TEL.pdf",
+   "sha256": "dcb948871b802c9a74be4e0d782a2825ff2dad801e30361f4e0789ca08a45b94",
+   "size": 853576,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/tel.txt",
+   "path": "TEL/tel.txt",
+   "sha256": "23a7aa07093c194984d8dcbbed23baeccf49bdd0313c230ed36d49e408d61e9a",
+   "size": 155,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/TRI.gif",
+   "path": "TRI/TRI.gif",
+   "sha256": "340f016bb255e03adc98f8e8871383a15b7a3d7f0f75d9d77375b1ff6da2b42f",
+   "size": 90812,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/TRI.pdf",
+   "path": "TRI/TRI.pdf",
+   "sha256": "c01da5b8227e7ab72f7b64f0f29dd73d1338c067c247a3a972f7e530e1e7687d",
+   "size": 781323,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/tri.txt",
+   "path": "TRI/tri.txt",
+   "sha256": "97e93b51a3174b183099a6f59cc71c515eaa0b3297f18fe32dd261cf53341b13",
+   "size": 496,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/TRA.gif",
+   "path": "TRA/TRA.gif",
+   "sha256": "7ac71d2d2210b7e4a33098b40d7028344954b92fe16f55108901c342101c71e2",
+   "size": 126065,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/TRA.pdf",
+   "path": "TRA/TRA.pdf",
+   "sha256": "bff3a595b0e9c6f2541c778ab56d821dd333ed3e950a4d879cc8149bdf405ab1",
+   "size": 834512,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/tra.txt",
+   "path": "TRA/tra.txt",
+   "sha256": "24bf7c38217b7e9de62e7f70b9affea0a24a04155c47ec4ad46653c56d758a4c",
+   "size": 558,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/TUC.gif",
+   "path": "TUC/TUC.gif",
+   "sha256": "83d2d39f2e5bbbde62e670f8ed942b915f9b9b980b70593aab325b013fba8844",
+   "size": 129727,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/TUC.pdf",
+   "path": "TUC/TUC.pdf",
+   "sha256": "72630eb8d18bb53376d398e761d0424fe8e17bd8263b74429ec47cd041cffa6a",
+   "size": 825113,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/tuc.txt",
+   "path": "TUC/tuc.txt",
+   "sha256": "166ec053ca5d4e349615b25fd2173c5e4ffc37e6fd4832d7724dd421c7967f22",
+   "size": 341,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/UMA.gif",
+   "path": "UMA/UMA.gif",
+   "sha256": "e2fc891879f6a1a14ca08d5fd6f0ff25006e9b38f04eb0d19b4afd64430131f8",
+   "size": 177304,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/UMA.pdf",
+   "path": "UMA/UMA.pdf",
+   "sha256": "bdeeb50dfc30e07b643f2f93ce7f623f466e420f64551dd24107b4f1ecdef7ba",
+   "size": 905997,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/uma.txt",
+   "path": "UMA/uma.txt",
+   "sha256": "681a1db59fa563a15de88269bb000d6732b959652138b043128385a0d555aa10",
+   "size": 992,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/UMI.gif",
+   "path": "UMI/UMI.gif",
+   "sha256": "19fdf50f4d50b86fcdd22927e8afef7ea00bad83202fcffa9fd16f43e28dbaf9",
+   "size": 137392,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/UMI.pdf",
+   "path": "UMI/UMI.pdf",
+   "sha256": "8992e5cfd31e4005f3dbdecf43653b6e802e42a6428b40224a108fbe9e9a2264",
+   "size": 819077,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/umi.txt",
+   "path": "UMI/umi.txt",
+   "sha256": "c644dc8bede98a0499343cab7a00251f2091ab38e1334f36e6264f4e55a76404",
+   "size": 682,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/VEL.gif",
+   "path": "VEL/VEL.gif",
+   "sha256": "434c6654f441960c277a13b41ffa63e5a4b81ac6a4f1cbc6b521045c01ec2625",
+   "size": 134005,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/VEL.pdf",
+   "path": "VEL/VEL.pdf",
+   "sha256": "98190bcfd3de5444aa0de37e449fb45b424ecf7b590a2655d712cfe3dfa98b49",
+   "size": 870271,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/vel.txt",
+   "path": "VEL/vel.txt",
+   "sha256": "fd8a427cca0270e454341e6a582616ca88d493b60a8e0d360b74ea21c5f7b04d",
+   "size": 434,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/VIR.gif",
+   "path": "VIR/VIR.gif",
+   "sha256": "16d95c6b6af221955c8dba40a9443554591960a16e5fcab3eba1c6db97a94af6",
+   "size": 99566,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/VIR.pdf",
+   "path": "VIR/VIR.pdf",
+   "sha256": "4506f9ad1424dc6c5f32eaa3cada7a3519b015def65c61cf3e416df046885c97",
+   "size": 850666,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/vir.txt",
+   "path": "VIR/vir.txt",
+   "sha256": "057e4129798f8850eba9216be7d120d0b21e541f12a528676bdee747b1c6de5f",
+   "size": 589,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/VOL.gif",
+   "path": "VOL/VOL.gif",
+   "sha256": "412c9fc7bd489082893f702c366d106f32422ce710913d21ef87f25f1f83cdf4",
+   "size": 125486,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/VOL.pdf",
+   "path": "VOL/VOL.pdf",
+   "sha256": "d85c6f2b6091f9f147b24bed62496e0aecc446357edb5a0178463593ad68d8f4",
+   "size": 831291,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/vol.txt",
+   "path": "VOL/vol.txt",
+   "sha256": "9d0cc26a56431c495bdff5c0abd5b45ca521df13cd86fa4d61dd1e06a7afb4ec",
+   "size": 217,
+   "content_type": "text/plain"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/gif/VUL.gif",
+   "path": "VUL/VUL.gif",
+   "sha256": "bbb923db1621d108fe52113ccea20adf9978b8b0770caa9a79a0681d3fdd8e82",
+   "size": 126337,
+   "content_type": "image/gif"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/pdf/VUL.pdf",
+   "path": "VUL/VUL.pdf",
+   "sha256": "99a4ae3706965d109d3599e4994b94a080141cb1902ec78db1f0f45f2238876b",
+   "size": 824195,
+   "content_type": "application/pdf"
+  },
+  {
+   "url": "https://iauarchive.eso.org/static/public/constellations/txt/vul.txt",
+   "path": "VUL/vul.txt",
+   "sha256": "0e435b788ee88d54ba67772820a4981c749261f4030ecc3662485a4627509c59",
+   "size": 651,
+   "content_type": "text/plain"
+  }
+ ]
+}

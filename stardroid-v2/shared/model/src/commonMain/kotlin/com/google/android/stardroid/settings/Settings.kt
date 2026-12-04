@@ -148,6 +148,11 @@ interface Settings {
     /** Null removes the limit. */
     suspend fun setFaintestStarMagnitude(magnitude: Double?)
 
+    /** "Dim toward the horizon" (sky-legibility.md §1.7): lowers the limit near the horizon. */
+    val dimTowardHorizon: Flow<Boolean>
+
+    suspend fun setDimTowardHorizon(enabled: Boolean)
+
     /** Whether bright stars are tinted by their B−V colour (sky-legibility.md §3). */
     val starColors: Flow<Boolean>
 

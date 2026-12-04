@@ -18,6 +18,9 @@ uniform bool uNightMode;
 uniform float uHaloStrength;
 // FirstMagnitudeGlow.strength: 0 or 1.
 uniform float uGlowStrength;
+// HorizonDimming.activeZenith, and 1 while it is set (0 leaves the limit alone).
+uniform vec3 uZenith;
+uniform float uHorizonDimming;
 
 // StellarRamps.MIN_POINT_SIZE_PX: the faintest stars stay one pixel rather than vanishing.
 const float MIN_POINT_SIZE_PX = 1.0;
@@ -31,7 +34,8 @@ out float vGlowAlpha;
 void main() {
     gl_Position = uViewProj * vec4(aPos, 1.0);
     float discPx = max(aSizeDp * uDensity, MIN_POINT_SIZE_PX);
-    float fade = magnitudeAlpha(aMagnitude, uMagnitudeLimit);
+    float limit = uMagnitudeLimit - uHorizonDimming * horizonPenalty(aPos, uZenith);
+    float fade = magnitudeAlpha(aMagnitude, limit);
     float alpha = aColor.a * fade;
     vColor = applyNightMode(vec4(aColor.rgb, alpha), uNightMode);
 

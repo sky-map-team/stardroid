@@ -28,6 +28,7 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
@@ -96,6 +97,8 @@ class LayersViewModel(
      * to report on (the tour's canned chrome, and tests that do not care).
      */
     satelliteStatus: Flow<SatelliteUiStatus?> = flowOf(null),
+    /** Null where there is no catalogue or location to count from; the Sky section then omits it. */
+    visibleStars: VisibleStarCounter? = null,
 ) : ViewModel() {
     private val toggleableIds = LayerRegistry.toggleableIds(satellitesEnabled)
 
@@ -155,6 +158,16 @@ class LayersViewModel(
     val faintestStar: StateFlow<Double?> =
         skySettings.faintestStarMagnitude.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
+    /**
+     * Stars above the horizon under the current limit, rounded for display (0 means fewer than
+     * 10), or null while unknown. May lag the clock by up to one time bucket
+     * ([VisibleStarCounter.BUCKET_MS]). Only computed while the sheet observes it.
+     */
+    val visibleStarCount: StateFlow<Int?> =
+        (visibleStars?.counts(skySettings.faintestStarMagnitude) ?: emptyFlow())
+            .map(VisibleStarCounter::displayCount)
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
+
     /** While the slider is dragged: the map follows, nothing is written yet. */
     fun previewFaintestStar(magnitude: Double?) {
         skySettings.preview(magnitude)
@@ -163,6 +176,15 @@ class LayersViewModel(
     /** When the drag ends (or a tap or accessibility action sets the slider). */
     fun setFaintestStar(magnitude: Double?) {
         viewModelScope.launch { skySettings.commit(magnitude) }
+    }
+
+    /** The Sky section's "Dim toward the horizon" switch. */
+    val dimTowardHorizon: StateFlow<Boolean> =
+        skySettings.dimTowardHorizon.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+
+    fun setDimTowardHorizon(enabled: Boolean) {
+        trackToggle("dim_toward_horizon", enabled)
+        viewModelScope.launch { skySettings.setDimTowardHorizon(enabled) }
     }
 
     /** The Sky section's "Star colors" switch (sky-legibility.md §3). */

@@ -14,6 +14,7 @@ import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.GlyphRasterizer
+import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.IconSprites
 import com.google.android.stardroid.render.api.ImageCache
 import com.google.android.stardroid.render.api.ImagePrimitive
@@ -282,6 +283,7 @@ class MetalSkyRenderer(
                 viewport,
                 sprites,
                 state.magnitudeLimit,
+                HorizonDimming.activeZenith(state),
             )
             fader.endFrame()
             animating = animating || fader.animating
@@ -513,6 +515,12 @@ class MetalSkyRenderer(
             state.magnitudeLimit?.toFloat() ?: PointVertices.NO_MAGNITUDE_LIMIT
         out[HALO_STRENGTH_SLOT] = ChartHalo.strength(state)
         out[GLOW_STRENGTH_SLOT] = FirstMagnitudeGlow.strength(state)
+        HorizonDimming.activeZenith(state)?.let { zenith ->
+            out[HORIZON_SLOT] = zenith.x.toFloat()
+            out[HORIZON_SLOT + 1] = zenith.y.toFloat()
+            out[HORIZON_SLOT + 2] = zenith.z.toFloat()
+            out[HORIZON_SLOT + 3] = 1f
+        }
         return out
     }
 
@@ -602,8 +610,8 @@ class MetalSkyRenderer(
     }
 
     private companion object {
-        /** float4x4 + float4 viewport + float4 params. */
-        const val FRAME_UNIFORM_FLOATS = 24
+        /** float4x4 + float4 viewport + float4 params + float4 horizon. */
+        const val FRAME_UNIFORM_FLOATS = 28
 
         /** Six float4s: centre, half-u, half-v, terminator, eclipse, shadow centre. */
         const val IMAGE_UNIFORM_FLOATS = 24
@@ -631,7 +639,8 @@ class MetalSkyRenderer(
     }
 }
 
-/** Float offsets of FrameUniforms.params.x, .y and .z in common.metal. */
+/** Float offsets of FrameUniforms.params.x, .y and .z, and of .horizon, in common.metal. */
 internal const val MAGNITUDE_LIMIT_SLOT = 20
 internal const val HALO_STRENGTH_SLOT = 21
 internal const val GLOW_STRENGTH_SLOT = 22
+internal const val HORIZON_SLOT = 24

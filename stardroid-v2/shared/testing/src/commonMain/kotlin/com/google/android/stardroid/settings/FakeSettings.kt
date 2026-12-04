@@ -82,6 +82,14 @@ class FakeSettings : Settings {
         faintestStarState.value = magnitude
     }
 
+    val dimTowardHorizonState = MutableStateFlow(true)
+
+    override val dimTowardHorizon: Flow<Boolean> = dimTowardHorizonState
+
+    override suspend fun setDimTowardHorizon(enabled: Boolean) {
+        dimTowardHorizonState.value = enabled
+    }
+
     val starColorsState = MutableStateFlow(true)
 
     override val starColors: Flow<Boolean> = starColorsState

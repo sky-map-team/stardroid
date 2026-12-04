@@ -276,12 +276,12 @@ class MapViewModel(
     /** What the render binder feeds `SkyRenderer.setRenderState`. */
     val renderState: Flow<RenderState> =
         combine(
-            combine(settings.nightMode, skySettings.magnitudeLimit, ::Pair),
+            combine(settings.nightMode, skySettings.magnitudeLimit, horizonZeniths(), ::Triple),
             combine(settings.fontSize, settings.firstMagnitudeGlow, ::Pair),
             skyGradients(),
             _arMode,
             effectiveArScrim(),
-        ) { (night, limit), (font, glow), gradient, ar, scrim ->
+        ) { (night, limit, zenith), (font, glow), gradient, ar, scrim ->
             RenderState(
                 nightMode = night,
                 magnitudeLimit = limit,
@@ -290,7 +290,21 @@ class MapViewModel(
                 transparentBackground = ar,
                 cameraScrim = if (ar) scrim else 0.0,
                 firstMagnitudeGlow = glow,
+                horizonZenith = zenith,
             )
+        }
+
+    /**
+     * The observer's up while "Dim toward the horizon" applies, else null. Built from the same
+     * instant and location as [skyGradients]' zenith, for the same reason given there.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    private fun horizonZeniths(): Flow<Vector3?> =
+        skySettings.horizonDimmingActive.flatMapLatest { active ->
+            if (!active) return@flatMapLatest flowOf(null)
+            combine(timeFlow, locations) { time, location ->
+                SkyModel.localFrame(time, location).up
+            }.distinctUntilChanged()
         }
 
     /**

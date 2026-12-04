@@ -76,6 +76,16 @@ class DataStoreSettingsTest {
         }
 
     @Test
+    fun dimTowardHorizonDefaultsOnAndRoundTrips() =
+        runTest {
+            val settings =
+                DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
+            assertThat(settings.dimTowardHorizon.first()).isTrue()
+            settings.setDimTowardHorizon(false)
+            assertThat(settings.dimTowardHorizon.first()).isFalse()
+        }
+
+    @Test
     fun starColorsDefaultOnAndRoundTrip() =
         runTest {
             val settings =

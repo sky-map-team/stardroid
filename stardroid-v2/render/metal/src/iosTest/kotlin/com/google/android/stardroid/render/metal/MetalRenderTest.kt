@@ -312,6 +312,16 @@ class MetalRenderTest {
             .of(255.0 * glowAlphaAt(magnitude, edge))
     }
 
+    @Test
+    fun aGlowFadesWithItsPlanetUnderAFaintestStarLimitBrighterThanIt() {
+        // The image stays; only the glow follows the limit, like a star's would.
+        val magnitude = -2.5
+        val edge = (StellarRamps.starSizeDp(magnitude) * HALO_DENSITY / 2).toInt()
+        val state = RenderState(firstMagnitudeGlow = true, magnitudeLimit = -4.0)
+        val frame = renderLineUnderStar(state, PointAppearance.Glow(magnitude), withLine = false)
+        assertThat(frame.red(200 + edge, 200)).isAtMost(1)
+    }
+
     /** The glow's alpha [px] right of a centred point, at that pixel's centre. */
     private fun glowAlphaAt(
         magnitude: Double,
@@ -321,6 +331,24 @@ class MetalRenderTest {
         val spritePx = FirstMagnitudeGlow.DIAMETER_RATIO * discPx
         val d = (px + 0.5f) / (spritePx / 2)
         return FirstMagnitudeGlow.profile(FirstMagnitudeGlow.ALPHA, d, discPx / spritePx).toDouble()
+    }
+
+    @Test
+    fun dimTowardTheHorizonHidesALowStarTheLimitAloneKeeps() {
+        // A magnitude 4 star under a 4.5 limit. On the horizon the limit drops to 3.0 and the
+        // star fades out entirely; overhead nothing changes; with no limit the term is off.
+        val onHorizon = TestScene.CAMERA_UP
+        val overhead = TestScene.CAMERA_LOS
+        val star = stellar(4.0)
+
+        fun centre(state: RenderState) =
+            renderLineUnderStar(state, star, withLine = false).red(200, 200)
+        assertThat(centre(RenderState(magnitudeLimit = 4.5))).isGreaterThan(20)
+        assertThat(centre(RenderState(magnitudeLimit = 4.5, horizonZenith = overhead)))
+            .isGreaterThan(20)
+        assertThat(centre(RenderState(magnitudeLimit = 4.5, horizonZenith = onHorizon)))
+            .isEqualTo(0)
+        assertThat(centre(RenderState(horizonZenith = onHorizon))).isGreaterThan(20)
     }
 
     /** A sky with the Sun [altitudeDeg] up, its zenith straight ahead and the Sun out of frame. */

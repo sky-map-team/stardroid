@@ -9,11 +9,17 @@
 
 package com.google.android.stardroid.ui.map
 
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -33,30 +39,39 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
+import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.sky_bright_star_glow
 import com.google.android.stardroid.ui.resources.sky_bright_star_glow_hint
+import com.google.android.stardroid.ui.resources.sky_dim_horizon
+import com.google.android.stardroid.ui.resources.sky_dim_horizon_hint
 import com.google.android.stardroid.ui.resources.sky_faintest_star
 import com.google.android.stardroid.ui.resources.sky_faintest_star_all
 import com.google.android.stardroid.ui.resources.sky_faintest_star_hint
 import com.google.android.stardroid.ui.resources.sky_faintest_star_value
 import com.google.android.stardroid.ui.resources.sky_star_colors
 import com.google.android.stardroid.ui.resources.sky_star_colors_hint
-import org.jetbrains.compose.resources.StringResource
+import com.google.android.stardroid.ui.resources.sky_star_count
+import com.google.android.stardroid.ui.resources.sky_star_count_few
 import org.jetbrains.compose.resources.stringResource
 
 /**
  * The Layers sheet's Sky section (sky-legibility.md §1.7): the "Faintest star" slider, the only
- * place the magnitude number is shown, whose right end is "All stars", no limit; then the
- * "Star colors" (§3) and "Bright star glow" (§2.3) switches.
+ * place the magnitude number is shown, whose right end is "All stars", no limit; a legend of
+ * what each magnitude looks like and the count of stars it leaves above the horizon; then the
+ * "Dim toward the horizon" switch (§10.2, W7), disabled at "All stars"; then the "Star colors"
+ * (§3) and "Bright star glow" (§2.3) switches.
  */
 @Composable
 internal fun SkySection(
     faintestStar: Double?,
     onPreview: (Double?) -> Unit,
     onCommit: (Double?) -> Unit,
+    dimTowardHorizon: Boolean,
+    onDimTowardHorizon: (Boolean) -> Unit,
+    visibleStarCount: Int? = null,
     starColors: Boolean,
     onStarColorsChange: (Boolean) -> Unit,
     firstMagnitudeGlow: Boolean,
@@ -114,47 +129,128 @@ internal fun SkySection(
                     stateDescription = valueText
                 },
         )
-        SkySwitch(
-            checked = starColors,
-            onCheckedChange = onStarColorsChange,
-            label = Res.string.sky_star_colors,
-            hint = Res.string.sky_star_colors_hint,
+        StarLegend()
+        visibleStarCount?.let { count ->
+            Text(
+                if (count == 0) {
+                    stringResource(Res.string.sky_star_count_few)
+                } else {
+                    formattedStringResource(Res.string.sky_star_count, count)
+                },
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(top = 4.dp),
+            )
+        }
+        // Disabled rather than hidden at "All stars": there is no limit to lower, but the
+        // choice is kept for when there is.
+        SwitchRow(
+            stringResource(Res.string.sky_dim_horizon),
+            stringResource(Res.string.sky_dim_horizon_hint),
+            dimTowardHorizon,
+            onDimTowardHorizon,
+            enabled = shown != null,
         )
-        SkySwitch(
-            checked = firstMagnitudeGlow,
-            onCheckedChange = onFirstMagnitudeGlowChange,
-            label = Res.string.sky_bright_star_glow,
-            hint = Res.string.sky_bright_star_glow_hint,
+        SwitchRow(
+            stringResource(Res.string.sky_star_colors),
+            stringResource(Res.string.sky_star_colors_hint),
+            starColors,
+            onStarColorsChange,
+        )
+        SwitchRow(
+            stringResource(Res.string.sky_bright_star_glow),
+            stringResource(Res.string.sky_bright_star_glow_hint),
+            firstMagnitudeGlow,
+            onFirstMagnitudeGlowChange,
         )
     }
 }
 
 @Composable
-private fun SkySwitch(
+private fun SwitchRow(
+    title: String,
+    hint: String,
     checked: Boolean,
     onCheckedChange: (Boolean) -> Unit,
-    label: StringResource,
-    hint: StringResource,
+    enabled: Boolean = true,
 ) {
     Row(
-        Modifier
-            .fillMaxWidth()
-            .toggleable(
-                value = checked,
-                role = Role.Switch,
-                onValueChange = onCheckedChange,
-            ).padding(vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .toggleable(
+                    value = checked,
+                    enabled = enabled,
+                    role = Role.Switch,
+                    onValueChange = onCheckedChange,
+                ).padding(vertical = 8.dp),
     ) {
         Column(Modifier.weight(1f)) {
-            Text(stringResource(label), style = MaterialTheme.typography.bodyLarge)
             Text(
-                stringResource(hint),
+                title,
+                style = MaterialTheme.typography.bodyLarge,
+                color =
+                    if (enabled) {
+                        MaterialTheme.colorScheme.onSurface
+                    } else {
+                        MaterialTheme.colorScheme.outline
+                    },
+            )
+            Text(
+                hint,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
         // The row is the toggle; a second clickable here would be a second focus stop.
-        Switch(checked = checked, onCheckedChange = null)
+        Switch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
 }
+
+private val LEGEND_MAGNITUDES = 1..6
+
+// Numbers sit quieter than the discs they label.
+private const val LEGEND_LABEL_ALPHA = 0.7f
+
+/**
+ * Discs at the size and brightness the map draws each magnitude, from the renderer's own ramp so
+ * the key cannot drift from the sky. Decorative: the slider already says the number.
+ */
+@Composable
+private fun StarLegend() {
+    // Theme colours, so night mode's red scheme carries through to the key.
+    val sky = MaterialTheme.colorScheme.surfaceContainerLowest
+    val star = MaterialTheme.colorScheme.onSurface
+    Row(
+        modifier =
+            Modifier.fillMaxWidth()
+                .padding(vertical = 8.dp)
+                .background(sky, RoundedCornerShape(8.dp))
+                .padding(horizontal = 12.dp, vertical = 8.dp)
+                .clearAndSetSemantics {},
+        horizontalArrangement = Arrangement.SpaceBetween,
+    ) {
+        for (magnitude in LEGEND_MAGNITUDES) {
+            Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                // Room for the biggest disc, so the numbers line up.
+                Box(Modifier.size(LEGEND_DISC_BOX), contentAlignment = Alignment.Center) {
+                    val diameter = StellarRamps.starSizeDp(magnitude.toDouble()).dp
+                    val brightness = StellarRamps.starBrightness(magnitude.toDouble())
+                    Box(
+                        Modifier.size(diameter)
+                            .background(star.copy(alpha = brightness), CircleShape),
+                    )
+                }
+                Text(
+                    magnitude.toString(),
+                    style = MaterialTheme.typography.labelSmall,
+                    color = star.copy(alpha = LEGEND_LABEL_ALPHA),
+                )
+            }
+        }
+    }
+}
+
+private val LEGEND_DISC_BOX = 8.dp

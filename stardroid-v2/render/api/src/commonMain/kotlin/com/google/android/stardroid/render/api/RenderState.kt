@@ -31,6 +31,10 @@ import kotlin.math.asin
  *   without touching the map drawn on top. Ignored when [transparentBackground] is false.
  * @property firstMagnitudeGlow the user's switch for [FirstMagnitudeGlow]. Off here so a bare
  *   state draws plain points; the app's setting defaults it on. Night mode overrides it.
+ * @property horizonZenith the observer's local up, in the celestial frame, while "Dim toward the
+ *   horizon" is on: [magnitudeLimit] then drops toward the horizon ([HorizonDimming]). Separate
+ *   from [skyGradient]'s zenith because that one is null whenever Sky coloring is off. Ignored
+ *   without a [magnitudeLimit]. Need not be unit length; [HorizonDimming.activeZenith] normalizes.
  */
 data class RenderState(
     val nightMode: Boolean = false,
@@ -40,6 +44,7 @@ data class RenderState(
     val transparentBackground: Boolean = false,
     val cameraScrim: Double = 0.0,
     val firstMagnitudeGlow: Boolean = false,
+    val horizonZenith: Vector3? = null,
 ) {
     /**
      * [skyGradient] when the backend draws its dome and ground, or `null` when the stars sit on

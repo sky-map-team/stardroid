@@ -630,6 +630,32 @@ class MapViewModelTest {
         }
 
     @Test
+    fun `horizon dimming sends the zenith only while there is a limit and it is on`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            // On by default, but the slider shows everything.
+            assertThat(vm.renderState.first().horizonZenith).isNull()
+            skySettings.commit(4.0)
+            val expected = SkyModel.localFrame(TIME, LocationController.DEFAULT_LOCATION).up
+            assertThat(vm.renderState.first().horizonZenith!!.distanceTo(expected)).isLessThan(TOL)
+            // Without Sky coloring too: the zenith does not ride on the gradient.
+            settings.setShowSkyGradient(false)
+            assertThat(vm.renderState.first().horizonZenith).isNotNull()
+            skySettings.setDimTowardHorizon(false)
+            assertThat(vm.renderState.first().horizonZenith).isNull()
+        }
+
+    @Test
+    fun `the horizon zenith follows a location change`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            skySettings.commit(4.0)
+            locations.value = LatLong(-33.9, 18.4)
+            val expected = SkyModel.localFrame(TIME, LatLong(-33.9, 18.4)).up
+            assertThat(vm.renderState.first().horizonZenith!!.distanceTo(expected)).isLessThan(TOL)
+        }
+
+    @Test
     fun `the gradient tracks the clock bus - a time-travel tick moves the sun`() =
         testScope.runCurrentTest {
             val vm = viewModel()

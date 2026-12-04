@@ -49,6 +49,8 @@ import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
+import com.google.android.stardroid.settings.HiddenObjects
+import com.google.android.stardroid.settings.PinnedStar
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -56,12 +58,14 @@ import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -71,6 +75,9 @@ import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 import kotlin.coroutines.CoroutineContext
 import kotlin.math.min
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 /**
  * The card's rise/set line (D51): the next horizon crossings after the map's current time at
@@ -137,6 +144,12 @@ class ObjectInfoViewModel(
      * which is normal" versus "we could tell you, but it would be wrong". The card says which.
      */
     private val passTimesReliable: suspend () -> Boolean = { true },
+    /** Wall time for the post-dismiss tap guard; [now] is map time, which time travel moves. */
+    private val timeSource: TimeSource = TimeSource.Monotonic,
+    /** `RenderState.magnitudeLimit`: stars past it can't be tapped, and their card says so. */
+    private val magnitudeLimit: Flow<Double?> = flowOf(null),
+    /** The searched-for star the map draws past the limit; tapping it opens its card. */
+    private val searchPin: Flow<PinnedStar?> = flowOf(null),
 ) : ViewModel() {
     /** The card being shown, `null` when no card is up. */
     private val _card = MutableStateFlow<ObjectInfo?>(null)
@@ -180,7 +193,11 @@ class ObjectInfoViewModel(
         }
     }
 
+    private var dismissedAt: TimeMark? = null
+
     fun dismiss() {
+        // Only a real close arms the guard: dismiss() is also called defensively, card or not.
+        if (_card.value != null) dismissedAt = timeSource.markNow()
         liveJob?.cancel()
         _card.value = null
         _live.value = null
@@ -189,8 +206,12 @@ class ObjectInfoViewModel(
     /**
      * A sky tap (v1 `ObjectInfoTapHandler.handleTap`): if the feature gates allow, hit-test the
      * tap against every curated object on an enabled layer and open the nearest card within
-     * [IdentifyGeometry.labelInclusiveTapThresholdDeg]. Silently does nothing on a miss, as v1
-     * did.
+     * [IdentifyGeometry.labelInclusiveTapThresholdDeg]. Calls [onMiss] when no card opens, so the
+     * caller can give the tap its other meaning (the chrome toggle) only then: a tap that opens a
+     * card is consumed by it.
+     *
+     * Ignored entirely for [DISMISS_TAP_GUARD] after a dismissal: it's usually the tail of the
+     * closing gesture.
      *
      * [densityDpPerPx] lets the tolerance cover each object's label as well as the object,
      * which is what people actually aim at; see the threshold's own documentation.
@@ -203,32 +224,50 @@ class ObjectInfoViewModel(
         camera: SkyCamera,
         sensorFrame: Boolean,
         densityDpPerPx: Float,
+        onMiss: () -> Unit = {},
     ) {
-        if (widthPx <= 0 || heightPx <= 0) return
+        // Not a miss either: the stray tap must not toggle the chrome instead.
+        if (dismissedAt?.let { it.elapsedNow() < DISMISS_TAP_GUARD } == true) return
+        if (widthPx <= 0 || heightPx <= 0) return onMiss()
         viewModelScope.launch {
-            if (!settings.tapToIdentify.first()) return@launch
-            if (sensorFrame && !settings.tapToIdentifyInAutoMode.first()) return@launch
-            val tapDirection =
-                IdentifyGeometry.screenToDirection(camera, widthPx, heightPx, xPx, yPx)
-            val threshold =
-                IdentifyGeometry.labelInclusiveTapThresholdDeg(
-                    fovDeg = camera.fovDeg,
-                    shortSidePx = min(widthPx, heightPx),
-                    densityDpPerPx = densityDpPerPx,
-                    labelScaleFactor = settings.fontSize.first().scale,
-                )
-            val hit =
-                withContext(computeContext) {
-                    candidates()
-                        .map {
-                            it to IdentifyGeometry.angularSeparationDeg(tapDirection, it.direction)
-                        }
-                        .filter { (_, separation) -> separation < threshold }
-                        .minByOrNull { (_, separation) -> separation }
-                        ?.first
-                } ?: return@launch
-            cardFor(hit.id)?.let { openCard(it) }
+            val opened = identify(xPx, yPx, widthPx, heightPx, camera, sensorFrame, densityDpPerPx)
+            if (!opened) onMiss()
         }
+    }
+
+    private suspend fun identify(
+        xPx: Float,
+        yPx: Float,
+        widthPx: Int,
+        heightPx: Int,
+        camera: SkyCamera,
+        sensorFrame: Boolean,
+        densityDpPerPx: Float,
+    ): Boolean {
+        if (!settings.tapToIdentify.first()) return false
+        if (sensorFrame && !settings.tapToIdentifyInAutoMode.first()) return false
+        val tapDirection =
+            IdentifyGeometry.screenToDirection(camera, widthPx, heightPx, xPx, yPx)
+        val threshold =
+            IdentifyGeometry.labelInclusiveTapThresholdDeg(
+                fovDeg = camera.fovDeg,
+                shortSidePx = min(widthPx, heightPx),
+                densityDpPerPx = densityDpPerPx,
+                labelScaleFactor = settings.fontSize.first().scale,
+            )
+        val hit =
+            withContext(computeContext) {
+                candidates(magnitudeLimit.first(), searchPin.first())
+                    .map {
+                        it to IdentifyGeometry.angularSeparationDeg(tapDirection, it.direction)
+                    }
+                    .filter { (_, separation) -> separation < threshold }
+                    .minByOrNull { (_, separation) -> separation }
+                    ?.first
+            } ?: return false
+        val info = cardFor(hit.id) ?: return false
+        openCard(info)
+        return true
     }
 
     private var liveJob: Job? = null
@@ -251,8 +290,11 @@ class ObjectInfoViewModel(
             }
     }
 
-    private fun nowFactsFor(info: ObjectInfo): List<CardFact> =
+    private suspend fun nowFactsFor(info: ObjectInfo): List<CardFact> =
         buildList {
+            if (HiddenObjects.isHidden(info.layerKind, info.magnitude, magnitudeLimit.first())) {
+                add(CardFact.TooFaint)
+            }
             riseSetFor(info)?.let { add(CardFact.RiseSet(it)) }
             if (info.id == MOON_ID) {
                 // The widget's own model, so the card and the widget cannot disagree.
@@ -388,7 +430,10 @@ class ObjectInfoViewModel(
      * per-layer DB reads, the settings gates, and the carded-id lookup are independent I/O, so
      * they run concurrently rather than queued one after another.
      */
-    private suspend fun candidates(): List<TapCandidate> =
+    private suspend fun candidates(
+        limit: Double?,
+        pinned: PinnedStar?,
+    ): List<TapCandidate> =
         coroutineScope {
             val repo = catalog()
             val cardedDeferred = async { repo.infoCardObjectIds() }
@@ -433,6 +478,8 @@ class ObjectInfoViewModel(
             val catalogCandidates =
                 layerDeferreds.awaitAll().flatten()
                     .filter { it.id in carded }
+                    // Stars past the limit are hidden or fading out, so their patch of sky finds nothing.
+                    .filterNot { HiddenObjects.isHidden(it.layerKind, it.magnitude, limit) }
                     .map { TapCandidate(it.id, it.position.toGeocentricVector()) }
             val showerCandidates =
                 showerDeferred.await()
@@ -440,8 +487,18 @@ class ObjectInfoViewModel(
                     .map { TapCandidate(it.id, it.radiant.toGeocentricVector()) }
             val satelliteCandidates =
                 satellites().map { TapCandidate(it.info.id, it.position.toGeocentricVector()) }
+            // The pin is drawn exactly when the limit hides the star, so it is tappable then.
+            val pinId = pinned?.id
+            val pinCandidates =
+                if (pinned != null && pinId != null && pinId in carded &&
+                    HiddenObjects.isHidden(LayerKind.STARS, pinned.magnitude, limit)
+                ) {
+                    listOf(TapCandidate(pinId, pinned.direction))
+                } else {
+                    emptyList()
+                }
             catalogCandidates + showerCandidates + solarSystemDeferred.await() +
-                satelliteCandidates
+                satelliteCandidates + pinCandidates
         }
 
     /**
@@ -472,6 +529,9 @@ class ObjectInfoViewModel(
         // The card keeps its sources' order (soonest first) rather than the widget's ranking.
         const val UNRANKED = 0.0
         const val SHOWER_ID_PREFIX = "shower/"
+
+        // Long enough to cover a closing tap's tail or a quick second tap.
+        val DISMISS_TAP_GUARD = 400.milliseconds
         val MOON_ID: CelestialObjectId = SolarSystemIds.idFor(SolarSystemBody.MOON)
         val CATALOG_LAYER_KINDS: List<Pair<LayerId, LayerKind>> =
             listOf(

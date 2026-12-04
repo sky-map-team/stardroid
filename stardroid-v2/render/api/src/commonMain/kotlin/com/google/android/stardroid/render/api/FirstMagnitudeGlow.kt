@@ -10,14 +10,14 @@
 package com.google.android.stardroid.render.api
 
 /**
- * The first-magnitude glow (sky-legibility.md §2.3): a faint soft halo around the ~20 brightest
+ * The first-magnitude glow (sky-legibility.md §2.3): a faint soft halo around the 23 brightest
  * stars and the bright planets. Golden reference for `firstMagnitudeGlow*` and `pointSprite` in
  * `common.glsl`/`common.metal`.
  *
  * Sizes are in sprite units, 1 at the sprite's inscribed circle, as in [ChartHalo.fragment].
  */
 object FirstMagnitudeGlow {
-    /** Strictly brighter than this glows: the traditional first magnitude, about 20 stars. */
+    /** Strictly brighter than this glows: the traditional first magnitude, 23 stars. */
     const val MAX_MAGNITUDE = 1.5f
 
     /** The glow's diameter over the star disc's. */

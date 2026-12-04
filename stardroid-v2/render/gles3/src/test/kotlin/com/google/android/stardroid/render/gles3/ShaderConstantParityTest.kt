@@ -12,14 +12,17 @@ package com.google.android.stardroid.render.gles3
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.GroundRamp
+import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.MoonShading
+import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
 import org.junit.jupiter.api.Test
 import java.io.File
 
 /**
- * Asserts the numbers in `common.glsl` equal the Kotlin originals they were transcribed from.
+ * Asserts the constants in the GLSL shaders equal the Kotlin originals they were transcribed from.
  *
  * The conformance tests compare the shader's *functions* against `GroundRamp`, which is the right
  * guard for the algorithm but blind to the constants: they feed the shader an explicit `rampDeg`,
@@ -48,20 +51,26 @@ class ShaderConstantParityTest {
     private val common: String by lazy { source("common.glsl") }
 
     /**
-     * The value of `const float <name> = <literal>;`, the only form this file uses.
+     * The literal in `const <type> <name> = <literal>;`.
      *
      * Anchored to the start of a line (allowing indentation, since some constants are
      * function-local) so a commented-out or duplicated declaration cannot be matched in place of
      * the live one — `find` returns the first hit, and the first hit should be the real one.
      */
+    private fun glslLiteral(
+        type: String,
+        name: String,
+        source: String,
+    ): String {
+        val pattern = Regex("(?m)^\\s*const\\s+$type\\s+$name\\s*=\\s*([-+0-9.eE]+)\\s*;")
+        val match = pattern.find(source) ?: error("No `const $type $name` in the shader source")
+        return match.groupValues[1]
+    }
+
     private fun glslConstant(
         name: String,
         source: String = common,
-    ): Double {
-        val pattern = Regex("(?m)^\\s*const\\s+float\\s+$name\\s*=\\s*([-+0-9.eE]+)\\s*;")
-        val match = pattern.find(source) ?: error("No `const float $name` in the shader source")
-        return match.groupValues[1].toDouble()
-    }
+    ): Double = glslLiteral("float", name, source).toDouble()
 
     @Test
     fun `the ground ramp constants match their Kotlin originals`() {
@@ -142,6 +151,26 @@ class ShaderConstantParityTest {
     }
 
     @Test
+    fun `the horizon dimming constants match their Kotlin originals`() {
+        assertThat(glslConstant("HORIZON_DIMMING_MAX_PENALTY_MAGNITUDES"))
+            .isWithin(1e-12)
+            .of(HorizonDimming.MAX_PENALTY_MAGNITUDES)
+        assertThat(glslConstant("HORIZON_DIMMING_ONSET_ALTITUDE_DEG"))
+            .isWithin(1e-12)
+            .of(HorizonDimming.ONSET_ALTITUDE_DEG)
+    }
+
+    @Test
+    fun `the star fade uses the limit lowered by the horizon uniforms PointDrawer sets`() {
+        val vert = source("point.vert")
+        assertThat(vert).containsMatch("(?m)^uniform vec3 uZenith;")
+        assertThat(vert).containsMatch("(?m)^uniform float uHorizonDimming;")
+        assertThat(vert)
+            .contains("limit = uMagnitudeLimit - uHorizonDimming * horizonPenalty(aPos, uZenith);")
+        assertThat(vert).contains("magnitudeAlpha(aMagnitude, limit)")
+    }
+
+    @Test
     fun `the moon shading constants match their Kotlin originals`() {
         // These were private in :render:gles1's PhaseCompositor and hand-copied into
         // skyquad.frag, with nothing comparing them -- parity held by convention while the design
@@ -158,6 +187,23 @@ class ShaderConstantParityTest {
             )
         for ((name, kotlinValue) in expected) {
             assertThat(glslConstant(name, skyquad)).isWithin(1e-12).of(kotlinValue)
+        }
+    }
+
+    @Test
+    fun `the sprite modes match their Kotlin originals`() {
+        // Halo colour and width reach the shader as uniforms, so only the modes are transcribed.
+        val sprite = source("sprite.frag")
+        val expected =
+            mapOf(
+                "MODE_ICON" to SpriteInstances.MODE_ICON,
+                "MODE_GLYPH" to SpriteInstances.MODE_GLYPH,
+                "MODE_RULE" to SpriteInstances.MODE_RULE,
+            )
+        for ((name, kotlinValue) in expected) {
+            assertWithMessage(name)
+                .that(glslLiteral("int", name, sprite).toInt())
+                .isEqualTo(kotlinValue)
         }
     }
 

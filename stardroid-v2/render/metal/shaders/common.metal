@@ -18,6 +18,8 @@ struct FrameUniforms {
     // x: magnitude limit (a huge value when there is none). y: ChartHalo.strength.
     // z: FirstMagnitudeGlow.strength. w: unused.
     float4 params;
+    // xyz: HorizonDimming.activeZenith, unit length. w: 1 while it is set, else 0.
+    float4 horizon;
 };
 
 // :render:api builds GL-convention matrices, whose clip volume is -w <= z <= w; Metal's is
@@ -43,6 +45,18 @@ inline float magnitudeAlpha(float magnitude, float magnitudeLimit) {
     if (overshoot >= fadeRange) return 0.0;
     float t = 1.0 - overshoot / fadeRange;
     return faintAlphaFloor + (1.0 - faintAlphaFloor) * t;
+}
+
+// HorizonDimming.penalty, transcribed. `dir` need not be unit length but is never zero (no point
+// sits at the origin); `zenith` must be unit.
+constant float HORIZON_DIMMING_MAX_PENALTY_MAGNITUDES = 1.5;
+constant float HORIZON_DIMMING_ONSET_ALTITUDE_DEG = 15.0;
+
+inline float horizonPenalty(float3 dir, float3 zenith) {
+    float sinAltitude = clamp(dot(normalize(dir), zenith), -1.0, 1.0);
+    float altitudeDeg = asin(sinAltitude) * (180.0 / M_PI_F);
+    float t = clamp(1.0 - altitudeDeg / HORIZON_DIMMING_ONSET_ALTITUDE_DEG, 0.0, 1.0);
+    return HORIZON_DIMMING_MAX_PENALTY_MAGNITUDES * t * t;
 }
 
 // ChartHalo, transcribed.

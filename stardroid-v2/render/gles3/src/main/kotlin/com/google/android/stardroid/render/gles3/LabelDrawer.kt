@@ -15,9 +15,11 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.opengl.GLES30
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.LabelAtlasPacker
 import com.google.android.stardroid.render.api.LabelDeclutterer
 import com.google.android.stardroid.render.api.LabelFader
+import com.google.android.stardroid.render.api.LabelFrame
 import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.RenderState
@@ -111,15 +113,6 @@ object LabelDrawer {
      * [SpriteBatch.flush] before the call returns, so one instance is safe to share.
      */
     private val texelScratch = FloatArray(2)
-
-    /** Halo width in atlas texels — about one pixel of outline at the sizes labels are drawn. */
-    const val HALO_TEXELS = 1.3f
-
-    /**
-     * Outline colour. Near-black rather than black, and not fully opaque, so the outline reads as
-     * a shadow the text sits on rather than a cartoon stroke around it.
-     */
-    val HALO_COLOR = Rgba(0.02f, 0.02f, 0.04f, 0.85f)
 
     /**
      * Thickness of the has-an-info-card underline, as a fraction of the label's cell height.
@@ -300,6 +293,7 @@ object LabelDrawer {
         val lookDir = camera.lineOfSight
         val dotThreshold = frustumDotThreshold(camera, viewport)
         val magLimit = LabelDeclutterer.magnitudeThreshold(camera.fovDeg)
+        val horizonZenith = HorizonDimming.activeZenith(state)
         val pxPerDeg = pixelsPerDegree(camera, viewport)
 
         candidates.clear()
@@ -343,7 +337,11 @@ object LabelDrawer {
                         glyph.magnitude,
                         magLimit,
                         glyph.obeysMagnitudeLimit,
-                        state.magnitudeLimit,
+                        if (glyph.obeysMagnitudeLimit) {
+                            HorizonDimming.limit(state.magnitudeLimit, glyph.pos, horizonZenith)
+                        } else {
+                            null
+                        },
                     ),
             )
         }
@@ -437,8 +435,8 @@ object LabelDrawer {
             viewportHeightPx = heightPx,
             texelSize = texelScratch,
             nightMode = nightMode,
-            haloColor = HALO_COLOR,
-            haloTexels = HALO_TEXELS,
+            haloColor = LabelFrame.HALO_COLOR,
+            haloTexels = LabelFrame.HALO_TEXELS,
         )
     }
 

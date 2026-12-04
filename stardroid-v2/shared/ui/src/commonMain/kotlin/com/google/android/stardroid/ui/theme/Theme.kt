@@ -261,6 +261,8 @@ private val NightColors =
         background = Color.Black,
         onBackground = Color(0xFFB03030),
         surface = Color(0xFF150000),
+        // The sky box behind the Faintest star legend; unset it falls back to a non-red default.
+        surfaceContainerLowest = Color(0xFF080000),
         onSurface = Color(0xFFB03030),
         surfaceVariant = Color(0xFF200000),
         onSurfaceVariant = Color(0xFFA03030),

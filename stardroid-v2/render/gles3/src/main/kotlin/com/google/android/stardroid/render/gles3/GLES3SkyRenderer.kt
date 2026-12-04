@@ -14,8 +14,10 @@ import android.graphics.Bitmap
 import android.opengl.GLES30
 import android.opengl.GLSurfaceView
 import android.os.SystemClock
+import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.FirstMagnitudeGlow
+import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.LabelDeclutterer
 import com.google.android.stardroid.render.api.LabelFader
@@ -107,6 +109,13 @@ class GLES3SkyRenderer(
      * because a layer being switched off should take its fades with it.
      */
     private val faders = HashMap<LayerId, LabelFader>()
+
+    /** This frame's per-layer point uniforms, which depend on the state alone. */
+    private class PointUniforms(
+        val haloStrength: Float,
+        val glowStrength: Float,
+        val horizonZenith: Vector3?,
+    )
 
     private class PointCache(val scene: LayerScene, val mesh: Mesh, val glowCount: Int)
 
@@ -253,8 +262,12 @@ class GLES3SkyRenderer(
         }
 
         refreshDrawOrder()
-        val haloStrength = ChartHalo.strength(state)
-        val glowStrength = FirstMagnitudeGlow.strength(state)
+        val pointUniforms =
+            PointUniforms(
+                haloStrength = ChartHalo.strength(state),
+                glowStrength = FirstMagnitudeGlow.strength(state),
+                horizonZenith = HorizonDimming.activeZenith(state),
+            )
 
         val nowMillis = SystemClock.uptimeMillis()
         var animating = false
@@ -290,8 +303,7 @@ class GLES3SkyRenderer(
                 points,
                 viewProj,
                 viewport.density,
-                haloStrength,
-                glowStrength,
+                pointUniforms,
                 0,
                 points.glowCount,
             )
@@ -314,8 +326,7 @@ class GLES3SkyRenderer(
                 points,
                 viewProj,
                 viewport.density,
-                haloStrength,
-                glowStrength,
+                pointUniforms,
                 points.glowCount,
                 points.mesh.count - points.glowCount,
             )
@@ -414,14 +425,12 @@ class GLES3SkyRenderer(
         return cache
     }
 
-    @Suppress("LongParameterList")
     private fun drawPoints(
         state: RenderState,
         points: PointCache,
         viewProj: FloatArray,
         density: Float,
-        haloStrength: Float,
-        glowStrength: Float,
+        uniforms: PointUniforms,
         first: Int,
         count: Int,
     ) = PointDrawer.draw(
@@ -432,8 +441,9 @@ class GLES3SkyRenderer(
         density = density,
         magnitudeLimit = state.magnitudeLimit,
         nightMode = state.nightMode,
-        haloStrength = haloStrength,
-        glowStrength = glowStrength,
+        haloStrength = uniforms.haloStrength,
+        glowStrength = uniforms.glowStrength,
+        horizonZenith = uniforms.horizonZenith,
         first = first,
         count = count,
     )

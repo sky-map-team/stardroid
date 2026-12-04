@@ -29,6 +29,18 @@ class SkySettingsTest {
         }
 
     @Test
+    fun horizonDimmingIsOnByDefaultButInactiveWithoutALimit() =
+        runTest {
+            assertThat(sky.dimTowardHorizon.first()).isTrue()
+            assertThat(sky.horizonDimmingActive.first()).isFalse()
+            sky.preview(4.0)
+            assertThat(sky.horizonDimmingActive.first()).isTrue()
+            sky.setDimTowardHorizon(false)
+            assertThat(settings.dimTowardHorizonState.value).isFalse()
+            assertThat(sky.horizonDimmingActive.first()).isFalse()
+        }
+
+    @Test
     fun previewIsLiveButNotStored() =
         runTest {
             sky.preview(3.5)
