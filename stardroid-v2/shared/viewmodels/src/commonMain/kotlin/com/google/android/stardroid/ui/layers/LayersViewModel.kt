@@ -267,10 +267,11 @@ class LayersViewModel(
         preset: SkyPreset? = null,
     ) {
         val mag =
-            magnitude
-                ?.takeIf { SkySettings.normalize(it) != null }
-                ?.let { ((it * 2).roundToInt() / 2.0).toString() }
-                ?: AnalyticsEvents.FAINTEST_LIMIT_ALL
+            if (magnitude == null || SkySettings.normalize(magnitude) == null) {
+                AnalyticsEvents.FAINTEST_LIMIT_ALL
+            } else {
+                ((magnitude * 2).roundToInt() / 2.0).toString()
+            }
         val params =
             mutableMapOf(
                 AnalyticsEvents.FAINTEST_LIMIT_MAG to mag,

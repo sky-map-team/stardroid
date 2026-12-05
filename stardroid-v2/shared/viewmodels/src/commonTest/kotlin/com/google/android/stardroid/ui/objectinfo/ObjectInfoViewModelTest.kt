@@ -146,6 +146,7 @@ class ObjectInfoViewModelTest {
         skySettings: SkySettings? = null,
         searchPinBody: SolarSystemBody? = null,
     ): ObjectInfoViewModel {
+        require(skySettings == null || magnitudeLimit == null) { "set the limit on skySettings" }
         // Each view model gets its own limit; SkySettings reads 6.5 and fainter as no limit.
         val sky =
             skySettings

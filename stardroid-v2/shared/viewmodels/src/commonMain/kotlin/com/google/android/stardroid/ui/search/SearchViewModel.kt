@@ -205,23 +205,20 @@ class SearchViewModel(
                 // A live satellite has a card even with no catalog row.
                 val objectId = hit.id.takeIf { isSatellite || info != null }
                 activate(SearchTarget(hit.name, direction, hit.searchFovDeg, trackedId, objectId))
-                val kind = info?.layerKind?.takeIf { it in PINNABLE_KINDS }
                 val pinned =
-                    if (info != null && kind != null) {
-                        info.magnitude?.let {
-                            PinnedObject(
-                                direction,
-                                hit.name,
-                                it,
-                                info.colorIndex,
-                                info.id,
-                                kind,
-                                info.type,
-                                info.sizeArcmin,
-                            )
-                        }
-                    } else {
-                        null
+                    info?.let { row ->
+                        val kind = row.layerKind.takeIf { it in PINNABLE_KINDS } ?: return@let null
+                        val magnitude = row.magnitude ?: return@let null
+                        PinnedObject(
+                            direction,
+                            hit.name,
+                            magnitude,
+                            row.colorIndex,
+                            row.id,
+                            kind,
+                            row.type,
+                            row.sizeArcmin,
+                        )
                     }
                 searchPin.pin(
                     pinned,

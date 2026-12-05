@@ -40,6 +40,12 @@ class SkyCheckTest {
     }
 
     @Test
+    fun `groups are lettered from A as the analytics report them`() {
+        assertThat((0 until SkyCheck.groupCount).map { SkyCheck.groupLetter(it) })
+            .isEqualTo(listOf("A", "B", "C", "D"))
+    }
+
+    @Test
     fun `every limit is already in the slider's own steps`() {
         for (group in 0 until SkyCheck.groupCount) {
             val limit = SkyCheck.limitForGroup(group)
