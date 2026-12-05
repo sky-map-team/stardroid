@@ -14,10 +14,12 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.datetime.Instant
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.seconds
 
 class SkyCheckTest {
     private val northern = LatLong(50.0, 0.0)
+    private val subtropical = LatLong(30.0, 0.0)
     private val southern = LatLong(-35.0, 150.0)
 
     // Local midnight in early January at longitude 0: Orion and the Pleiades are high.
@@ -83,13 +85,82 @@ class SkyCheckTest {
     ) = (SkyCheck.availability(location, time) as? SkyCheck.Availability.Ready)?.asterism
 
     @Test
-    fun `picks the highest asterism on a winter night in the north`() {
-        val picked = ready(northern, winterNight)!!
-        val altitude = altitudeDeg(picked.center, winterNight, northern)
-        assertThat(altitude >= SkyCheck.MIN_ALTITUDE_DEG).isTrue()
-        for (other in SkyCheck.ASTERISMS) {
-            assertThat(altitudeDeg(other.center, winterNight, northern) <= altitude).isTrue()
+    fun `prefers Orion to the Pleiades when both are up`() {
+        val time = winterNight
+        assertThat(
+            altitudeDeg(SkyCheck.PLEIADES.center, time, northern) >= SkyCheck.MIN_ALTITUDE_DEG,
+        )
+            .isTrue()
+        assertThat(ready(northern, time)?.id).isEqualTo(SkyCheck.AsterismId.ORION)
+    }
+
+    @Test
+    fun `falls back to the Pleiades when Orion and the better-known groups are down`() {
+        // Sweep the year at 30N; wherever the Pleiades are chosen, the others must be below the gate.
+        var pleiadesPicks = 0
+        for (day in 0 until 365 step 5) {
+            for (hour in 0 until 24) {
+                val time = Instant.parse("2027-01-01T00:00:00Z") + (day * 24 + hour).hours
+                if (ready(subtropical, time)?.id != SkyCheck.AsterismId.PLEIADES) continue
+                pleiadesPicks++
+                for (other in SkyCheck.ASTERISMS.filter { it !== SkyCheck.PLEIADES }) {
+                    assertThat(
+                        altitudeDeg(other.center, time, subtropical) < SkyCheck.MIN_ALTITUDE_DEG,
+                    )
+                        .isTrue()
+                }
+            }
         }
+        assertThat(pleiadesPicks > 0).isTrue()
+    }
+
+    @Test
+    fun `never picks something below the altitude gate`() {
+        for (hour in 0 until 24) {
+            val time = Instant.parse("2027-01-05T00:00:00Z") + (hour * 3600).seconds
+            val picked = ready(northern, time) ?: continue
+            assertThat(altitudeDeg(picked.center, time, northern) >= SkyCheck.MIN_ALTITUDE_DEG)
+                .isTrue()
+        }
+    }
+
+    @Test
+    fun `ready carries the direction of the chosen asterism`() {
+        val ready =
+            SkyCheck.availability(northern, winterNight) as SkyCheck.Availability.Ready
+        val altitude = altitudeDeg(ready.asterism.center, winterNight, northern)
+        assertThat(ready.direction.height).isEqualTo(SkyCheck.heightOf(altitude))
+        // About 30 degrees west of south at 50N, which falls in the south-west sector.
+        assertThat(ready.direction.compass).isEqualTo(SkyCheck.Compass.SOUTH_WEST)
+    }
+
+    @Test
+    fun `compass words cover the eight sectors and wrap at north`() {
+        assertThat(SkyCheck.compassOf(0.0)).isEqualTo(SkyCheck.Compass.NORTH)
+        assertThat(SkyCheck.compassOf(22.4)).isEqualTo(SkyCheck.Compass.NORTH)
+        assertThat(SkyCheck.compassOf(22.5)).isEqualTo(SkyCheck.Compass.NORTH_EAST)
+        assertThat(SkyCheck.compassOf(90.0)).isEqualTo(SkyCheck.Compass.EAST)
+        assertThat(SkyCheck.compassOf(135.0)).isEqualTo(SkyCheck.Compass.SOUTH_EAST)
+        assertThat(SkyCheck.compassOf(180.0)).isEqualTo(SkyCheck.Compass.SOUTH)
+        assertThat(SkyCheck.compassOf(225.0)).isEqualTo(SkyCheck.Compass.SOUTH_WEST)
+        assertThat(SkyCheck.compassOf(270.0)).isEqualTo(SkyCheck.Compass.WEST)
+        assertThat(SkyCheck.compassOf(315.0)).isEqualTo(SkyCheck.Compass.NORTH_WEST)
+        assertThat(SkyCheck.compassOf(337.4)).isEqualTo(SkyCheck.Compass.NORTH_WEST)
+        assertThat(SkyCheck.compassOf(337.5)).isEqualTo(SkyCheck.Compass.NORTH)
+        assertThat(SkyCheck.compassOf(359.9)).isEqualTo(SkyCheck.Compass.NORTH)
+        assertThat(SkyCheck.compassOf(360.0)).isEqualTo(SkyCheck.Compass.NORTH)
+        assertThat(SkyCheck.compassOf(-10.0)).isEqualTo(SkyCheck.Compass.NORTH)
+    }
+
+    @Test
+    fun `height words run from low to overhead`() {
+        assertThat(SkyCheck.heightOf(30.0)).isEqualTo(SkyCheck.Height.LOW)
+        assertThat(SkyCheck.heightOf(39.9)).isEqualTo(SkyCheck.Height.LOW)
+        assertThat(SkyCheck.heightOf(45.0)).isEqualTo(SkyCheck.Height.HALFWAY)
+        assertThat(SkyCheck.heightOf(60.0)).isEqualTo(SkyCheck.Height.HIGH)
+        assertThat(SkyCheck.heightOf(74.9)).isEqualTo(SkyCheck.Height.HIGH)
+        assertThat(SkyCheck.heightOf(75.0)).isEqualTo(SkyCheck.Height.OVERHEAD)
+        assertThat(SkyCheck.heightOf(90.0)).isEqualTo(SkyCheck.Height.OVERHEAD)
     }
 
     @Test
@@ -103,6 +174,26 @@ class SkyCheckTest {
         val sydney = LatLong(-33.9, 151.2)
         val time = Instant.parse("2027-07-15T10:00:00Z")
         assertThat(ready(sydney, time)?.id).isEqualTo(SkyCheck.AsterismId.SCORPIUS)
+    }
+
+    @Test
+    fun `the chart turns when the asterism is in the north half of the sky`() {
+        val north =
+            setOf(SkyCheck.Compass.NORTH, SkyCheck.Compass.NORTH_EAST, SkyCheck.Compass.NORTH_WEST)
+        for (compass in SkyCheck.Compass.entries) {
+            assertThat(SkyCheck.northIsDown(compass)).isEqualTo(compass in north)
+        }
+    }
+
+    @Test
+    fun `availability carries the orientation`() {
+        val sydney = LatLong(-33.9, 151.2)
+        val time = Instant.parse("2027-07-15T10:00:00Z")
+        val ready = SkyCheck.availability(sydney, time) as SkyCheck.Availability.Ready
+        assertThat(ready.northDown).isEqualTo(SkyCheck.northIsDown(ready.direction.compass))
+        val north = SkyCheck.availability(northern, winterNight) as SkyCheck.Availability.Ready
+        // Orion is south-west from 50 N, so the chart stays north up.
+        assertThat(north.northDown).isFalse()
     }
 
     @Test

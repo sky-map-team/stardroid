@@ -126,6 +126,19 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="check_my_sky" translation_description="Button in the Layers sheet's Sky section that starts a short guided test of how dark the user's sky is.">Check my sky</string>
     <string name="check_my_sky_hint" translation_description="Short explanation under the Check my sky button. Faintest object is the name of the slider above it.">Tell us which stars you can see. It sets Faintest object.</string>
     <string name="check_my_sky_prompt" translation_description="Instruction in the Check my sky dialog. %1$s is a constellation or star cluster name, such as Orion.">Look up at %1$s. Tap the faintest group of stars, marked A, B, C and so on, that you can make out. Fainter groups come later in the alphabet.</string>
+    <string name="check_my_sky_direction" translation_description="Line in the Check my sky dialog telling the user which way to face. %1$s is a compass direction such as south-west, %2$s is how high to look, such as about halfway up the sky.">Face %1$s, %2$s.</string>
+    <string name="compass_north" translation_description="Compass direction, lower case, used mid-sentence after Face.">north</string>
+    <string name="compass_north_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">north-east</string>
+    <string name="compass_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">east</string>
+    <string name="compass_south_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">south-east</string>
+    <string name="compass_south" translation_description="Compass direction, lower case, used mid-sentence after Face.">south</string>
+    <string name="compass_south_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">south-west</string>
+    <string name="compass_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">west</string>
+    <string name="compass_north_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">north-west</string>
+    <string name="sky_height_low" translation_description="How high to look, following a compass direction: close to the horizon.">low in the sky</string>
+    <string name="sky_height_halfway" translation_description="How high to look, following a compass direction: halfway between the horizon and straight up.">about halfway up the sky</string>
+    <string name="sky_height_high" translation_description="How high to look, following a compass direction: well above halfway.">high in the sky</string>
+    <string name="sky_height_overhead" translation_description="How high to look, following a compass direction: nearly straight up.">almost overhead</string>
     <string name="check_my_sky_none" translation_description="Button in the Check my sky dialog for someone who cannot see even the brightest group.">I can\'t see any of these</string>
     <string name="check_my_sky_cancel" translation_description="Button that closes the Check my sky dialog without changing anything.">Cancel</string>
     <string name="check_my_sky_group" translation_description="Spoken label of a button in the Check my sky dialog. %1$s is a letter such as A.">Group %1$s</string>

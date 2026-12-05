@@ -1194,7 +1194,7 @@ fun LayersSheet(
     val faintestStar by layersViewModel.faintestStar.collectAsStateWithLifecycle()
     val selectedPreset by layersViewModel.selectedPreset.collectAsStateWithLifecycle()
     // Picked when the button is pressed, so the chart does not change under the user's finger.
-    var checkAsterism by remember { mutableStateOf<SkyCheck.Asterism?>(null) }
+    var checkReady by remember { mutableStateOf<SkyCheck.Availability.Ready?>(null) }
     val skyCheck = remember(layersViewModel) { layersViewModel.skyCheckAvailability() }
     val dimTowardHorizon by layersViewModel.dimTowardHorizon.collectAsStateWithLifecycle()
     val zoomReveals by layersViewModel.zoomReveals.collectAsStateWithLifecycle()
@@ -1258,14 +1258,18 @@ fun LayersSheet(
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(bottom = 4.dp).alpha(chrome),
             )
-            checkAsterism?.let { asterism ->
+            // First, because it decides which stars every layer below shows; presets will join
+            // it here (sky-legibility.md §1.7).
+            checkReady?.let { ready ->
                 CheckMySkyDialog(
-                    asterism = asterism,
+                    asterism = ready.asterism,
+                    direction = ready.direction,
+                    northDown = ready.northDown,
                     onChoose = {
                         layersViewModel.applySkyCheck(it)
-                        checkAsterism = null
+                        checkReady = null
                     },
-                    onDismiss = { checkAsterism = null },
+                    onDismiss = { checkReady = null },
                 )
             }
             Box(Modifier.alpha(chrome)) { LayerGroupHeader(Res.string.layers_group_sky) }
@@ -1276,9 +1280,8 @@ fun LayersSheet(
                 onPreset = layersViewModel::selectPreset,
                 skyCheck = skyCheck,
                 onCheckMySky = {
-                    checkAsterism =
-                        (layersViewModel.skyCheckAvailability() as? SkyCheck.Availability.Ready)
-                            ?.asterism
+                    checkReady =
+                        layersViewModel.skyCheckAvailability() as? SkyCheck.Availability.Ready
                 },
                 onPreview = layersViewModel::previewFaintestStar,
                 onCommit = layersViewModel::setFaintestStar,
