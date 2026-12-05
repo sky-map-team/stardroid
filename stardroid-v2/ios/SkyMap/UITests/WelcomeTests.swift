@@ -10,7 +10,7 @@
 import XCTest
 
 /// The warm welcome, replayed from the overflow menu (a first run shows the same screen, which
-/// passStartup skips): the chrome tour, the sample info card and the sensor check, captured as
+/// passStartup skips): the chrome tour, the sample info card and the compass expectations, captured as
 /// test attachments.
 final class WelcomeTests: XCTestCase {
     func testTutorialReplay() {

@@ -68,13 +68,18 @@ No figures beyond "a few degrees, sometimes more": precise numbers vary by phone
 ### C2. The sensor check collapses to one chip
 
 The 2.4 s staged check (spinner → tick per sensor, with haptics) only reveals what the app
-knows instantly. It becomes one line — *"✓ Compass and motion sensors ready"* — and expands to
-today's per-sensor rows only when a sensor is missing, which is the case where the Manual Mode
-reassurance (`warm_welcome_slide3_no_sensors`) matters. With no compass, rows 1–3 of C1 are
-replaced by that reassurance, since they no longer apply.
+knows instantly. It becomes one line — *"✓ Compass and motion sensors ready"* — in three cases:
 
-The per-sensor haptics go too; `SensorCheckHaptics` can be deleted unless the missing-sensor
-path keeps a single buzz.
+- **Everything present:** the three C1 rows and the ready chip.
+- **Compass and accelerometer present, gyroscope missing:** the three C1 rows, and the chip
+  becomes a gentle warning-colour line, *"No gyroscope: the sky will move less smoothly"*.
+  Tracking works, so nothing more is said, but the degraded experience is not hidden.
+- **Compass or accelerometer missing:** rows 1–3 of C1 are replaced by the Manual Mode
+  reassurance (`warm_welcome_slide3_no_sensors`), which is the case it matters for, and the
+  chip expands to today's per-sensor rows.
+
+The per-sensor haptics are gone (with `SensorCheckHaptics` and the `VIBRATE` permission); the
+missing-sensor path does not buzz either.
 
 ### C3. The low-accuracy page becomes a snackbar
 

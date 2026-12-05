@@ -89,6 +89,7 @@ import com.google.android.stardroid.ui.resources.warm_welcome_compass_magnets_de
 import com.google.android.stardroid.ui.resources.warm_welcome_compass_magnets_title
 import com.google.android.stardroid.ui.resources.warm_welcome_finish
 import com.google.android.stardroid.ui.resources.warm_welcome_next
+import com.google.android.stardroid.ui.resources.warm_welcome_no_gyroscope
 import com.google.android.stardroid.ui.resources.warm_welcome_sensor_missing
 import com.google.android.stardroid.ui.resources.warm_welcome_sensor_ok
 import com.google.android.stardroid.ui.resources.warm_welcome_sensors_ready
@@ -443,9 +444,7 @@ private fun SensorSlide(
                 hasGyroscope,
             ),
         )
-    // Tracking needs the compass and accelerometer; the gyroscope only smooths it, so its
-    // absence alone doesn't warrant alarming anyone.
-    val canTrack = hasCompass && hasAccelerometer
+    val state = sensorSlideState(hasCompass, hasAccelerometer, hasGyroscope)
 
     Box(Modifier.fillMaxSize()) {
         AssetBackdrop("celestial_images/planets/cassini_iapetus.webp", nightMode)
@@ -469,7 +468,7 @@ private fun SensorSlide(
             verticalArrangement = Arrangement.Center,
         ) {
             SlideTitle(Res.string.warm_welcome_slide3_title)
-            if (canTrack) {
+            if (state != SensorSlideState.CannotTrack) {
                 ExpectationRow(
                     Res.drawable.ic_compass,
                     Res.string.warm_welcome_compass_approx_title,
@@ -489,10 +488,10 @@ private fun SensorSlide(
                 SlideBody(Res.string.warm_welcome_slide3_no_sensors)
             }
             Spacer(Modifier.height(8.dp))
-            if (canTrack) {
-                SensorsReadyChip(nightMode)
-            } else {
-                sensors.forEach { SensorRow(it, nightMode) }
+            when (state) {
+                SensorSlideState.Ready -> SensorsChip(ready = true, nightMode = nightMode)
+                SensorSlideState.NoGyroscope -> SensorsChip(ready = false, nightMode = nightMode)
+                SensorSlideState.CannotTrack -> sensors.forEach { SensorRow(it, nightMode) }
             }
         }
     }
@@ -541,7 +540,11 @@ private fun ExpectationRow(
 }
 
 @Composable
-private fun SensorsReadyChip(nightMode: Boolean) {
+private fun SensorsChip(
+    ready: Boolean,
+    nightMode: Boolean,
+) {
+    val colors = statusColors(nightMode)
     Row(
         Modifier
             .background(PanelScrim, RoundedCornerShape(50))
@@ -549,14 +552,20 @@ private fun SensorsReadyChip(nightMode: Boolean) {
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            painterResource(Res.drawable.ic_check_circle),
+            painterResource(if (ready) Res.drawable.ic_check_circle else Res.drawable.ic_warning),
             contentDescription = null,
-            tint = statusColors(nightMode).good,
+            tint = if (ready) colors.good else colors.warning,
             modifier = Modifier.size(20.dp),
         )
         Spacer(Modifier.width(8.dp))
         Text(
-            stringResource(Res.string.warm_welcome_sensors_ready),
+            stringResource(
+                if (ready) {
+                    Res.string.warm_welcome_sensors_ready
+                } else {
+                    Res.string.warm_welcome_no_gyroscope
+                },
+            ),
             style = MaterialTheme.typography.bodyMedium,
         )
     }
