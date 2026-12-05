@@ -1190,6 +1190,7 @@ fun LayersSheet(
     val skyGradientEnabled by layersViewModel.skyGradientEnabled.collectAsStateWithLifecycle()
     val hudEnabled by layersViewModel.hudEnabled.collectAsStateWithLifecycle()
     val faintestStar by layersViewModel.faintestStar.collectAsStateWithLifecycle()
+    val selectedPreset by layersViewModel.selectedPreset.collectAsStateWithLifecycle()
     val dimTowardHorizon by layersViewModel.dimTowardHorizon.collectAsStateWithLifecycle()
     val zoomReveals by layersViewModel.zoomReveals.collectAsStateWithLifecycle()
     val visibleStarCount by layersViewModel.visibleStarCount.collectAsStateWithLifecycle()
@@ -1241,6 +1242,8 @@ fun LayersSheet(
             LayerGroupHeader(Res.string.layers_group_sky)
             SkySection(
                 faintestStar = faintestStar,
+                selectedPreset = selectedPreset,
+                onPreset = layersViewModel::selectPreset,
                 onPreview = layersViewModel::previewFaintestStar,
                 onCommit = layersViewModel::setFaintestStar,
                 dimTowardHorizon = dimTowardHorizon,

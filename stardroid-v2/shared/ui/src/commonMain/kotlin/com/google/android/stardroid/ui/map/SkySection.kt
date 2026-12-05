@@ -47,6 +47,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.render.api.StellarRamps
+import com.google.android.stardroid.settings.SkyPreset
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
@@ -77,6 +78,8 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun SkySection(
     faintestStar: Double?,
+    selectedPreset: SkyPreset?,
+    onPreset: (SkyPreset) -> Unit,
     onPreview: (Double?) -> Unit,
     onCommit: (Double?) -> Unit,
     dimTowardHorizon: Boolean,
@@ -109,6 +112,10 @@ internal fun SkySection(
     Column(Modifier.fillMaxWidth()) {
         SkySummaryRow(summary, expanded) { expanded = !expanded }
         if (!expanded) return@Column
+        SkyPresetChips(selectedPreset) {
+            dragging = null
+            onPreset(it)
+        }
         // The slider announces both; these would make a linear swipe read them twice.
         Row(Modifier.fillMaxWidth()) {
             Text(
