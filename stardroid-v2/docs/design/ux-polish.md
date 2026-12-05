@@ -238,7 +238,7 @@ The per-frame label filter uses a shared FOV→magnitude threshold
 `MIN_FOV_DEG = 0.5°`, capping the threshold near **8.4**. The Ring Nebula is mag 9.0, so its
 label was gated at *every* reachable zoom. It was first fixed with a 2.0-mag decluttering
 bonus, which W9b (sky-legibility.md §1.9) replaced: deep-sky labels no longer pass the FOV
-threshold at all. They show iff the object is drawn under the sky limit
+threshold at all. They show iff the object is within the sky limit
 (`LabelPrimitive.skyLimitMagnitude`) and there is room, ranked by `labelPriority`. Stars stay
 FOV-gated.
 
@@ -317,3 +317,5 @@ Nothing crashed — "broken" meant out-of-date and unguided versus v1. Rebuilt a
   result) with **per-sensor haptics** — a happy tap when present, a double-buzz when absent —
   porting v1's `WarmWelcomeActivity.buzz()` (`ui/onboarding/SensorCheckHaptics.kt`) behind a new
   `VIBRATE` permission.
+  *Superseded: the staged check and its haptics (and the permission) were removed by
+  [compass-expectations.md](compass-expectations.md) C2.*

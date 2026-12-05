@@ -11,6 +11,7 @@ package com.google.android.stardroid.render.gles3
 
 import android.opengl.GLES30
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.FrameLimit
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.StellarRamps
@@ -70,9 +71,8 @@ object PointDrawer {
             data.put(pos.x.toFloat()).put(pos.y.toFloat()).put(pos.z.toFloat())
             when (val appearance = point.appearance) {
                 is PointAppearance.Stellar -> {
-                    val shade = StellarRamps.starBrightness(appearance.magnitude)
-                    val tint = StellarRamps.starTint(appearance.colorIndex, appearance.magnitude)
-                    data.put(tint.r * shade).put(tint.g * shade).put(tint.b * shade).put(1f)
+                    val color = StellarRamps.starColor(appearance.colorIndex, appearance.magnitude)
+                    data.put(color.r).put(color.g).put(color.b).put(color.a)
                     data.put(StellarRamps.starSizeDp(appearance.magnitude))
                     data.put(appearance.magnitude.toFloat())
                 }
@@ -129,11 +129,10 @@ object PointDrawer {
         mesh: Mesh,
         viewProj: FloatArray,
         density: Float,
-        magnitudeLimit: Double?,
+        limit: FrameLimit,
         nightMode: Boolean,
         haloStrength: Float,
         glowStrength: Float,
-        horizonZenith: Vector3?,
         first: Int = 0,
         count: Int = mesh.count,
     ) {
@@ -144,19 +143,19 @@ object PointDrawer {
         GLES30.glUniform1f(program.uniform("uDensity"), density)
         GLES30.glUniform1f(
             program.uniform("uMagnitudeLimit"),
-            magnitudeLimit?.toFloat() ?: NO_MAGNITUDE_LIMIT,
+            limit.limit?.toFloat() ?: NO_MAGNITUDE_LIMIT,
         )
         GLES30.glUniform1i(program.uniform("uNightMode"), if (nightMode) 1 else 0)
         GLES30.glUniform1f(program.uniform("uHaloStrength"), haloStrength)
         GLES30.glUniform1f(program.uniform("uGlowStrength"), glowStrength)
-        val zenith = horizonZenith ?: Vector3.ZERO
+        val zenith = limit.zenith ?: Vector3.ZERO
         GLES30.glUniform3f(
             program.uniform("uZenith"),
             zenith.x.toFloat(),
             zenith.y.toFloat(),
             zenith.z.toFloat(),
         )
-        val dimming = if (horizonZenith != null) 1f else 0f
+        val dimming = if (limit.zenith != null) 1f else 0f
         GLES30.glUniform1f(program.uniform("uHorizonDimming"), dimming)
         gl.bindVertexArray(mesh.vao)
         GLES30.glDrawArrays(GLES30.GL_POINTS, first, count)

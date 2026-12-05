@@ -161,7 +161,6 @@ Jas čar: normální, jasný nebo nejjasnější, pro soumrak, denní světlo ne
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">Poloha</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">Galerie oblohy</string>
     <string name="settings_button">Nastavení</string>
-    <string name="calibration_button">Kalibrovat</string>
     <string name="help_button">Nápověda</string>
     <string name="tutorial_button">Průvodce</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">Co je nového</string>
@@ -430,9 +429,7 @@ Jas čar: normální, jasný nebo nejjasnější, pro soumrak, denní světlo ne
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6 500 světelných let</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">11 světelných let v průměru</string>
     <string name="warm_welcome_slide3_title">Senzory a kalibrace</string>
-    <string name="warm_welcome_slide3_desc">Sky Map používá senzory vašeho telefonu k zarovnání s hvězdami.</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[Zdá se, že vašemu zařízení chybí potřebné senzory pro automatické sledování. Nemusíte se bát—stále můžete prozkoumat celý vesmír v <b>manuálním režimu</b>!]]></string>
-    <string name="warm_welcome_slide3_compass_calib" translation_description="Compass calibration advice on the third Warm Welcome slide. Please do not change the &lt; and &gt; markup"><![CDATA[Pro zachování přesnosti, občas rychle zamávejte telefonem ve tvaru <b>osmičky</b>.]]></string>
     <string name="warm_welcome_skip">Přeskočit</string>
     <string name="warm_welcome_next">Další</string>
     <string name="warm_welcome_finish">Spustit!</string>
@@ -615,19 +612,7 @@ Jas čar: normální, jasný nebo nejjasnější, pro soumrak, denní světlo ne
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Zavřít</string>
     <string name="snackbar_action_open" translation_description="Snackbar action button that opens the screen the snackbar refers to, e.g. the compass calibration screen">Otevřít</string>
     <!-- tm:omitted name="settings_ok" reason="identical_to_source" -->
-    <string name="calibration_heading_user">Kompas vašeho telefonu</string>
-    <string name="calibration_heading_warning">Kompas vašeho telefonu potřebuje pozornost</string>
-    <string name="calibration_accuracy_unknown">Kalibrace: Neznámá</string>
-    <string name="calibration_accuracy_unreliable">Kalibrace: Nezkalibrováno</string>
-    <string name="calibration_accuracy_low">Kalibrace: Špatná</string>
-    <string name="calibration_accuracy_medium">Kalibrace: OK</string>
-    <string name="calibration_accuracy_high">Kalibrace: Dobrá</string>
-    <string name="calibration_accuracy_no_contact">Kalibrace: Bez kontaktu</string>
-    <string name="calibration_do_not_show_again">Toto již nezobrazovat</string>
-    <string name="calibration_what_to_do" translation_description="Information for the user on how to calibrate the compass when the screen auto-opens. Placeholder is the video URL. Please do not change the &lt; and &gt; markup - the &lt;blockquote&gt; renders as a highlighted callout"><![CDATA[Kompasový senzor vašeho telefonu hlásí špatnou kalibraci. Pohyb ve tvaru osmičky (<a href="%s">podívejte se na ukázku</a>) vyzve hardware vašeho telefonu k resetování kompasového senzoru — Sky Map tento proces nemůže ovlivnit.<br/><br/><blockquote><b>Zkalibrováno neznamená přesné.</b> Gesto ve tvaru osmičky pomáhá resetovat senzor, ale nemůže odstranit rušení od blízkých kovových předmětů, palubních desek aut nebo pouzder na telefon. Pokud je mapa po kalibraci stále nepřesná, nejpravděpodobnější příčinou jsou tyto externí zdroje — nikoli Sky Map.</blockquote>Přesuňte se na otevřené prostranství mimo kovové předměty a zkuste to znovu.]]></string>
-    <string name="calibration_what_to_do_user" translation_description="Information for the user on how to calibrate the compass when they open the calibration screen. Placeholder is the video URL. Please do not change the &lt; and &gt; markup - the &lt;blockquote&gt; renders as a highlighted callout"><![CDATA[Váš telefon hlásí stav kalibrace kompasu, jak je uvedeno výše.<br/><br/>V případě potřeby proveďte pohyb ve tvaru osmičky (<a href="%s">podívejte se na ukázku</a>), abyste vyzvali hardware telefonu k rekalibraci senzoru kompasu.<br/><br/><blockquote><b>Důležité:</b> kalibrace pomáhá senzoru interně se resetovat. Neznamená to, že kompas je nutně přesný! Místní magnetické rušení (kovové předměty, palubní desky automobilů, pouzdra na telefony) může stále způsobovat, že kompas vašeho telefonu odesílá nepřesné údaje do Sky Map.</blockquote><b>Pokud mapa nezobrazuje polohy správně, problém je pravděpodobně ve vašem telefonu – ne v Sky Map!</b>]]></string>
     <string name="calibration_low_accuracy_toast">Kompas vašeho telefonu hlásí nízkou přesnost</string>
-    <string name="calibration_complete_toast" translation_description="Toast shown when the compass reaches high accuracy and the auto-opened calibration screen closes itself">Senzory mají vysokou přesnost</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">
     Toto zařízení nemá kompas ani pohybové senzory, takže Sky Map nemůže sledovat, kam ho namíříte. Místo toho mapu přetáhněte ručně.
     </string>

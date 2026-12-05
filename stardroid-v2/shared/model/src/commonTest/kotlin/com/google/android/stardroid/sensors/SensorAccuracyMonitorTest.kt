@@ -26,16 +26,16 @@ class SensorAccuracyMonitorTest {
     private fun reading(accuracy: SensorAccuracy) = SensorReading(accuracy, emptyList())
 
     @Test
-    fun `low accuracy prompts the calibration screen and stamps the warning time`() =
+    fun `low accuracy warns and stamps the warning time`() =
         runTest {
-            val prompts = mutableListOf<CalibrationPrompt>()
-            val job = launch { monitor.prompts(readings).collect { prompts.add(it) } }
+            val warnings = mutableListOf<Unit>()
+            val job = launch { monitor.warnings(readings).collect { warnings.add(it) } }
             runCurrent()
 
             readings.emit(reading(SensorAccuracy.LOW))
             runCurrent()
 
-            assertThat(prompts).containsExactly(CalibrationPrompt.SCREEN)
+            assertThat(warnings).hasSize(1)
             assertThat(settings.lastCalibrationWarningMillisState.value).isEqualTo(nowMillis)
             job.cancel()
         }
@@ -43,23 +43,23 @@ class SensorAccuracyMonitorTest {
     @Test
     fun `good accuracy stays silent`() =
         runTest {
-            val prompts = mutableListOf<CalibrationPrompt>()
-            val job = launch { monitor.prompts(readings).collect { prompts.add(it) } }
+            val warnings = mutableListOf<Unit>()
+            val job = launch { monitor.warnings(readings).collect { warnings.add(it) } }
             runCurrent()
 
             readings.emit(reading(SensorAccuracy.HIGH))
             readings.emit(reading(SensorAccuracy.MEDIUM))
             runCurrent()
 
-            assertThat(prompts).isEmpty()
+            assertThat(warnings).isEmpty()
             job.cancel()
         }
 
     @Test
     fun `warnings are throttled to one per three minutes - persisted`() =
         runTest {
-            val prompts = mutableListOf<CalibrationPrompt>()
-            val job = launch { monitor.prompts(readings).collect { prompts.add(it) } }
+            val warnings = mutableListOf<Unit>()
+            val job = launch { monitor.warnings(readings).collect { warnings.add(it) } }
             runCurrent()
 
             readings.emit(reading(SensorAccuracy.LOW))
@@ -68,21 +68,21 @@ class SensorAccuracyMonitorTest {
             nowMillis += SensorAccuracyMonitor.MIN_INTERVAL_BETWEEN_WARNINGS_MILLIS - 1
             readings.emit(reading(SensorAccuracy.UNRELIABLE))
             runCurrent()
-            assertThat(prompts).hasSize(1)
+            assertThat(warnings).hasSize(1)
 
             // ...but re-warns once the window has passed.
             nowMillis += SensorAccuracyMonitor.MIN_INTERVAL_BETWEEN_WARNINGS_MILLIS
             readings.emit(reading(SensorAccuracy.LOW))
             runCurrent()
-            assertThat(prompts).hasSize(2)
+            assertThat(warnings).hasSize(2)
             job.cancel()
         }
 
     @Test
     fun `a steady bad level only warns once - v1 only heard accuracy changes`() =
         runTest {
-            val prompts = mutableListOf<CalibrationPrompt>()
-            val job = launch { monitor.prompts(readings).collect { prompts.add(it) } }
+            val warnings = mutableListOf<Unit>()
+            val job = launch { monitor.warnings(readings).collect { warnings.add(it) } }
             runCurrent()
 
             readings.emit(reading(SensorAccuracy.LOW))
@@ -90,22 +90,22 @@ class SensorAccuracyMonitorTest {
             readings.emit(reading(SensorAccuracy.LOW))
             runCurrent()
 
-            assertThat(prompts).hasSize(1)
+            assertThat(warnings).hasSize(1)
             job.cancel()
         }
 
     @Test
-    fun `the opted-out user gets a toast instead of the screen`() =
+    fun `the old page opt-out no longer silences the warning`() =
         runTest {
             settings.dontShowCalibrationDialogState.value = true
-            val prompts = mutableListOf<CalibrationPrompt>()
-            val job = launch { monitor.prompts(readings).collect { prompts.add(it) } }
+            val warnings = mutableListOf<Unit>()
+            val job = launch { monitor.warnings(readings).collect { warnings.add(it) } }
             runCurrent()
 
             readings.emit(reading(SensorAccuracy.UNRELIABLE))
             runCurrent()
 
-            assertThat(prompts).containsExactly(CalibrationPrompt.TOAST)
+            assertThat(warnings).hasSize(1)
             job.cancel()
         }
 }

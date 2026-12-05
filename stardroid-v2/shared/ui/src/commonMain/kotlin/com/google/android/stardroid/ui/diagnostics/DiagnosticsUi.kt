@@ -53,7 +53,7 @@ import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.topBarWindowInsets
 import com.google.android.stardroid.ui.map.ReferenceFrame
 import com.google.android.stardroid.ui.resources.Res
-import com.google.android.stardroid.ui.resources.calibration_button
+import com.google.android.stardroid.ui.resources.compass_button
 import com.google.android.stardroid.ui.resources.diagnostics_accelerometer
 import com.google.android.stardroid.ui.resources.diagnostics_alignment_adjustment
 import com.google.android.stardroid.ui.resources.diagnostics_alignment_format
@@ -287,7 +287,7 @@ fun DiagnosticsScreen(
                             onClick = onOpenCalibration,
                             modifier = Modifier.padding(vertical = 8.dp),
                         ) {
-                            Text(stringResource(Res.string.calibration_button))
+                            Text(stringResource(Res.string.compass_button))
                         }
                     }
                 }

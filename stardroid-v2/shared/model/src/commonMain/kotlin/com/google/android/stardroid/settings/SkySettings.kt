@@ -9,7 +9,11 @@
 
 package com.google.android.stardroid.settings
 
+import com.google.android.stardroid.astronomy.SkyModel
+import com.google.android.stardroid.math.LatLong
+import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ZoomReveal
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -17,9 +21,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.withContext
+import kotlinx.datetime.Instant
 import kotlin.math.roundToInt
 
 /**
@@ -44,11 +51,11 @@ class SkySettings(
     private val generation = MutableStateFlow(0)
     private val animatingTo = MutableStateFlow<Preview?>(null)
 
-    /** The star being searched for, drawn even past the limit (sky-legibility.md §1.9). */
+    /** The star, deep-sky object or planet being searched for, drawn even past the limit. */
     val searchPin = SearchPin()
 
-    /** The faintest star the user wants drawn, or null for no limit (the default). */
-    val faintestStarMagnitude: Flow<Double?> =
+    /** The faintest object the user wants drawn, or null for no limit (the default). */
+    val magnitudeLimit: Flow<Double?> =
         combine(settings.faintestStarMagnitude, preview) { stored, live ->
             if (live != null) live.magnitude else stored
         }.distinctUntilChanged()
@@ -58,36 +65,30 @@ class SkySettings(
      * any other route (slider, calibration) that moves it off a preset clears this.
      */
     val selectedPreset: Flow<SkyPreset?> =
-        combine(settings.faintestStarMagnitude, preview, animatingTo) { stored, live, target ->
-            SkyPreset.matching(target?.magnitude ?: if (live != null) live.magnitude else stored)
+        combine(magnitudeLimit, animatingTo) { live, target ->
+            SkyPreset.matching(target?.magnitude ?: live)
         }.distinctUntilChanged()
-
-    /** What `RenderState.magnitudeLimit` gets. Only the manual limit feeds it so far. */
-    val magnitudeLimit: Flow<Double?> get() = faintestStarMagnitude
-
-    /** The user's "Dim toward the horizon" choice, whether or not a limit is set. */
-    val dimTowardHorizon: Flow<Boolean> get() = settings.dimTowardHorizon
 
     /** Whether the horizon term applies: chosen, and there is a limit for it to lower. */
     val horizonDimmingActive: Flow<Boolean> =
-        combine(dimTowardHorizon, magnitudeLimit) { on, limit -> on && limit != null }
+        combine(settings.dimTowardHorizon, magnitudeLimit) { on, limit -> on && limit != null }
             .distinctUntilChanged()
 
-    suspend fun setDimTowardHorizon(enabled: Boolean) {
-        settings.setDimTowardHorizon(enabled)
-    }
-
-    /** The user's "Reveal fainter stars when zoomed in" choice. */
-    val zoomReveals: Flow<Boolean> get() = settings.zoomReveals
-
-    /** Whether the zoom term applies: chosen, and there is a limit for it to raise. */
-    val zoomRevealsActive: Flow<Boolean> =
-        combine(zoomReveals, magnitudeLimit) { on, limit -> on && limit != null }
-            .distinctUntilChanged()
-
-    suspend fun setZoomReveals(enabled: Boolean) {
-        settings.setZoomReveals(enabled)
-    }
+    /**
+     * The observer's unit up while the horizon term applies, else null. The renderer lowers the
+     * limit toward it, and the search pin must judge "too faint" by the same zenith, so both take
+     * it from here with the map's own [time] and [location].
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun horizonZeniths(
+        time: Flow<Instant>,
+        location: Flow<LatLong>,
+    ): Flow<Vector3?> =
+        horizonDimmingActive.flatMapLatest { active ->
+            if (!active) return@flatMapLatest flowOf(null)
+            combine(time, location) { t, l -> SkyModel.localFrame(t, l).up.normalized() }
+                .distinctUntilChanged()
+        }
 
     private val fovDeg = MutableStateFlow(NO_ZOOM_FOV_DEG)
 
@@ -102,7 +103,7 @@ class SkySettings(
      * tap. Horizon dimming is per direction and stays out of it.
      */
     val effectiveLimit: Flow<Double?> =
-        combine(magnitudeLimit, zoomRevealsActive, fovDeg) { limit, zoom, fov ->
+        combine(magnitudeLimit, settings.zoomReveals, fovDeg) { limit, zoom, fov ->
             ZoomReveal.limit(limit, zoom, fov)
         }.distinctUntilChanged()
 

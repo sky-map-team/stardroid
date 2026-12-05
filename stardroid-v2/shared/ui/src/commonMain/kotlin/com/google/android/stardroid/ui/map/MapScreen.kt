@@ -61,7 +61,6 @@ import androidx.lifecycle.flowWithLifecycle
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.render.api.LayerId
-import com.google.android.stardroid.sensors.CalibrationPrompt
 import com.google.android.stardroid.time.TimeTravelState
 import com.google.android.stardroid.ui.calibration.CompassCalibrationViewModel
 import com.google.android.stardroid.ui.common.SystemBackHandler
@@ -151,7 +150,7 @@ fun MapScreen(
     onOpenWhatsNew: () -> Unit,
     onOpenSupport: (() -> Unit)?,
     onOpenTonight: (() -> Unit)?,
-    onOpenCalibration: (userInitiated: Boolean) -> Unit,
+    onOpenCalibration: () -> Unit,
     // Null where the system's own prompt is the rationale (iOS).
     onRequestLocationPermission: (() -> Unit)?,
     onRequestAutoLocation: () -> Unit,
@@ -253,11 +252,11 @@ fun MapScreen(
     val alignmentResetMessage = stringResource(Res.string.hud_alignment_reset_message)
     val arAutoModeMessage = stringResource(Res.string.ar_auto_mode_snackbar)
 
-    // v1 ran SensorAccuracyMonitor for the life of the map activity: a badly calibrated
-    // compass opens the calibration screen in its auto-dismissable form (or nudges via
-    // snackbar, if the user opted out there — v1 toasted). Only over the bare map, so the
-    // screen never opens under a dialog or sheet the user is working in; the monitor's own
-    // throttle is persisted, so restarting it as they come and go doesn't re-nag.
+    // v1 ran SensorAccuracyMonitor for the life of the map activity. A badly calibrated
+    // compass gets a snackbar whose action opens the Compass screen; the screen never opens
+    // itself (compass-expectations.md C3/C5). Only over the bare map, so it never lands on a
+    // dialog or sheet the user is working in; the monitor's own throttle is persisted, so
+    // restarting it as they come and go doesn't re-nag.
     val scope = rememberCoroutineScope()
     val lifecycleOwner = LocalLifecycleOwner.current
     var gracePeriodPassed by rememberSaveable { mutableStateOf(false) }
@@ -274,24 +273,17 @@ fun MapScreen(
     LaunchedEffect(mapIdle) { onIdleChanged(mapIdle) }
     LaunchedEffect(calibrationViewModel, lifecycleOwner, gracePeriodPassed && mapIdle) {
         if (gracePeriodPassed && mapIdle) {
-            calibrationViewModel.prompts
+            calibrationViewModel.lowAccuracyWarnings
                 .flowWithLifecycle(lifecycleOwner.lifecycle, Lifecycle.State.STARTED)
-                .collect { prompt ->
-                    when (prompt) {
-                        CalibrationPrompt.SCREEN -> onOpenCalibration(false)
-                        CalibrationPrompt.TOAST -> {
-                            launch {
-                                val result =
-                                    snackbarHostState.showSnackbar(
-                                        lowAccuracyMessage,
-                                        actionLabel = openAction,
-                                        duration = SnackbarDuration.Long,
-                                    )
-                                if (result == SnackbarResult.ActionPerformed) {
-                                    onOpenCalibration(false)
-                                }
-                            }
-                        }
+                .collect {
+                    launch {
+                        val result =
+                            snackbarHostState.showSnackbar(
+                                lowAccuracyMessage,
+                                actionLabel = openAction,
+                                duration = SnackbarDuration.Long,
+                            )
+                        if (result == SnackbarResult.ActionPerformed) onOpenCalibration()
                     }
                 }
         }

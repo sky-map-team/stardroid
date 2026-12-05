@@ -153,7 +153,7 @@ interface Settings {
 
     suspend fun setDimTowardHorizon(enabled: Boolean)
 
-    /** "Reveal fainter stars when zoomed in" (sky-legibility.md §1.8): default off. */
+    /** "Reveal fainter objects when zoomed in" (sky-legibility.md §1.8): default off. */
     val zoomReveals: Flow<Boolean>
 
     suspend fun setZoomReveals(enabled: Boolean)
@@ -301,8 +301,8 @@ interface Settings {
     suspend fun setViewDirectionMode(mode: ViewDirectionMode)
 
     /**
-     * Suppress the automatic compass-calibration screen; low accuracy becomes a toast
-     * instead (v1's `no calibration dialog`).
+     * v1's `no calibration dialog`. Only Diagnostics shows it now the page never opens itself;
+     * it stays so C4's "stop reminders" can reuse its key and keep existing opt-outs.
      */
     val dontShowCalibrationDialog: Flow<Boolean>
 

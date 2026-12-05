@@ -58,7 +58,6 @@ class LabelPipelineTest {
         hasDetail: Boolean = false,
         size: LabelSize = LabelSize.STANDARD,
         magnitude: Double? = null,
-        obeysLimit: Boolean = false,
         skyLimit: Double? = null,
     ) = LabelPrimitive(
         pos,
@@ -67,9 +66,14 @@ class LabelPipelineTest {
         priority,
         magnitudeForThresholding = magnitude,
         hasDetail = hasDetail,
-        obeysMagnitudeLimit = obeysLimit,
         skyLimitMagnitude = skyLimit,
     )
+
+    /** A star label: both gates carry its magnitude. */
+    private fun starLabel(
+        text: String,
+        magnitude: Double,
+    ) = label(text, magnitude = magnitude, skyLimit = magnitude)
 
     private fun atlas(vararg labels: LabelPrimitive) =
         LabelAtlas.build(labels.toList(), 1.0, 2f, FakeRasterizer(), maxTextureSizePx = 4096)
@@ -92,9 +96,10 @@ class LabelPipelineTest {
             SkyProjection(camera, viewport),
             viewport,
             out,
-            magnitudeLimit,
-            horizonZenith,
-            zoomReveals,
+            FrameLimit(
+                ZoomReveal.limit(magnitudeLimit, zoomReveals, camera.fovDeg),
+                horizonZenith?.normalized(),
+            ),
         )
         fader.endFrame()
         return out
@@ -189,7 +194,7 @@ class LabelPipelineTest {
     // ---- the sky limit and labels ---------------------------------------------------------
 
     // The 60-degree test camera's FOV threshold is about 3.7, so mag 2 passes it unaided.
-    private val star = label("Star", magnitude = 2.0, obeysLimit = true)
+    private val star = starLabel("Star", 2.0)
 
     @Test
     fun aStarLabelWithinTheLimitIsDrawn() {
@@ -213,7 +218,7 @@ class LabelPipelineTest {
 
     @Test
     fun aLooseLimitDoesNotRaiseTheFovThreshold() {
-        val faint = label("Faint", magnitude = 5.0, obeysLimit = true)
+        val faint = starLabel("Faint", 5.0)
         assertThat(layout(atlas(faint), magnitudeLimit = 9.0).size).isEqualTo(0)
     }
 
@@ -229,7 +234,7 @@ class LabelPipelineTest {
 
     @Test
     fun zoomRevealsKeepsAStarLabelOnlyWhenZoomedInWithTheSwitchOn() {
-        val faint = label("Faint", magnitude = 5.0, obeysLimit = true)
+        val faint = starLabel("Faint", 5.0)
         val zoomed = SkyCamera(Vector3.UNIT_X, Vector3.UNIT_Z, fovDeg = 3.0)
         // Limit 4.0 hides a magnitude 5 star; zoomed to 3 deg it rises to 5.5.
         assertThat(layout(atlas(faint), 4.0, zoomReveals = true, camera = zoomed).size).isEqualTo(1)
@@ -237,13 +242,13 @@ class LabelPipelineTest {
     }
 
     @Test
-    fun aSkyLimitLabelIsDroppedOnceItsObjectHasFadedOut() {
-        // A planet-style label: no FOV gate, just the sky limit and its 0.5-mag soft edge.
+    fun aSkyLimitLabelIsDroppedAsSoonAsItsObjectPassesTheLimit() {
+        // A DSO or planet label: no FOV gate, just the sky limit, like a star's.
         val planet = label("Neptune", skyLimit = 7.8)
+        assertThat(layout(atlas(planet), magnitudeLimit = 8.0).size).isEqualTo(1)
         assertThat(layout(atlas(planet), magnitudeLimit = 7.8).size).isEqualTo(1)
-        assertThat(layout(atlas(planet), magnitudeLimit = 7.4).size).isEqualTo(1)
-        // Overshoot of exactly the fade range: the image alpha is 0, so the label goes too.
-        assertThat(layout(atlas(planet), magnitudeLimit = 7.3).size).isEqualTo(0)
+        // Past it, even within the object's 0.5 mag icon fade, the label is gone.
+        assertThat(layout(atlas(planet), magnitudeLimit = 7.6).size).isEqualTo(0)
         assertThat(layout(atlas(planet), magnitudeLimit = 4.0).size).isEqualTo(0)
         assertThat(layout(atlas(planet), magnitudeLimit = null).size).isEqualTo(1)
     }
@@ -264,27 +269,43 @@ class LabelPipelineTest {
         // Mag 8.2 is far past the ~3.7 FOV threshold, yet it shows under a loose limit.
         val faint = label("Neptune", skyLimit = 8.2)
         assertThat(layout(atlas(faint), magnitudeLimit = 9.0).size).isEqualTo(1)
-        // On the horizon the 9.0 limit falls to 7.5; 8.2 is past its 0.5 soft edge.
+        // On the horizon the 9.0 limit falls to 7.5, and 8.2 is past it.
         assertThat(layout(atlas(faint), 9.0, horizonZenith = Vector3.UNIT_Z).size).isEqualTo(0)
         assertThat(layout(atlas(faint), 9.0, horizonZenith = Vector3.UNIT_X).size).isEqualTo(1)
     }
 
     @Test
-    fun passesMagnitudeUsesTheSoftEdgeForSkyMagnitude() {
+    fun passesMagnitudeAppliesTheSkyGateAtTheLimit() {
         fun passes(
             skyMagnitude: Double?,
             skyLimit: Double?,
-        ) = LabelDeclutterer.passesMagnitude(null, 4.0, false, skyLimit, skyMagnitude)
+        ) = LabelDeclutterer.passesMagnitude(null, 4.0, skyMagnitude, skyLimit)
         assertThat(passes(5.0, 5.0)).isTrue()
-        assertThat(passes(5.49, 5.0)).isTrue()
-        assertThat(passes(5.5, 5.0)).isFalse()
+        assertThat(passes(5.2, 5.0)).isFalse()
         assertThat(passes(5.5, null)).isTrue()
         assertThat(passes(null, 5.0)).isTrue()
     }
 
     @Test
-    fun labelsThatDoNotObeyTheLimitKeepTheirExemptions() {
-        // A named DSO (biased magnitude, no obey flag) and a planet (no magnitude).
+    fun aStarPassesOnlyWithinBothTheFovCutoffAndTheSkyLimit() {
+        fun passes(
+            magnitude: Double,
+            fovLimit: Double,
+            skyLimit: Double?,
+        ) = LabelDeclutterer.passesMagnitude(magnitude, fovLimit, magnitude, skyLimit)
+        assertThat(passes(3.0, 4.0, 5.0)).isTrue()
+        // Past the FOV cutoff only.
+        assertThat(passes(4.5, 4.0, 5.0)).isFalse()
+        // Past the sky limit only.
+        assertThat(passes(3.0, 4.0, 2.5)).isFalse()
+        // No sky limit: the FOV cutoff alone.
+        assertThat(passes(3.0, 4.0, null)).isTrue()
+        assertThat(passes(4.5, 4.0, null)).isFalse()
+    }
+
+    @Test
+    fun labelsWithoutASkyGateAreExemptFromTheLimit() {
+        // A label with only an FOV gate has no sky gate, and one with no gates is exempt from both.
         val dso = label("M57", pos = Vector3.UNIT_X, magnitude = 1.0)
         val planet = label("Neptune", pos = Vector3(1.0, 0.3, 0.0).normalized(), magnitude = null)
         assertThat(layout(atlas(dso, planet), magnitudeLimit = -5.0).size).isEqualTo(2)
@@ -302,7 +323,7 @@ class LabelPipelineTest {
         ): Float {
             val out = SpriteInstances()
             fader.beginFrame(nowMillis)
-            frame.layout(built, fader, camera, projection, viewport, out, limit)
+            frame.layout(built, fader, camera, projection, viewport, out, FrameLimit(limit, null))
             fader.endFrame()
             return if (out.size == 0) 0f else instance(out, 0)[11]
         }
@@ -334,7 +355,7 @@ class LabelPipelineTest {
             )
         assertThat(icons.refs).containsExactly(galaxy, cluster).inOrder()
         val out = SpriteInstances()
-        icons.layout(camera, projection, viewport, out)
+        icons.layout(camera, projection, viewport, out, FrameLimit.NONE)
         // The behind-the-viewer cluster is culled; the stellar point is not an icon.
         assertThat(out.size).isEqualTo(3)
         assertThat(out.runCount).isEqualTo(2)
@@ -364,7 +385,7 @@ class LabelPipelineTest {
                 density = 1f,
             )
         val out = SpriteInstances()
-        icons.layout(camera, projection, viewport, out, magnitudeLimit = 4.0, zenith = null)
+        icons.layout(camera, projection, viewport, out, FrameLimit(4.0, null))
         // The magnitude-less icon is opaque, the 4.2 one is partway, the 9.0 one is gone.
         assertThat(out.size).isEqualTo(2)
         val faded = (0 until out.size).map { instance(out, it)[11] }.sorted()

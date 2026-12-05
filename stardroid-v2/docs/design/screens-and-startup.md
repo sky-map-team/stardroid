@@ -72,16 +72,26 @@ through the new `SensorStatusSource` (not `OrientationSource` taps — the fused
 the raw per-sensor taps stayed separate contracts); the polled facts are a 500 ms sampled
 snapshot, as in v1.
 
-## Compass calibration
+## Compass
 
-Port of v1's screen: live magnetometer accuracy readout (`SensorAccuracyMonitor`),
-figure-eight instruction content, "don't show again" preference, and the auto-prompt when
-accuracy degrades on the map screen. The future device-calibration mode (manual bias
+The Compass screen (`CompassCalibrationScreen`, labelled "Compass" since
+[compass-expectations.md](compass-expectations.md) C6; `skymap://calibrate` still opens it):
+a figure-8 drawn in Compose (a phone outline on a lemniscate, so the same code runs on both
+platforms and follows night mode through the theme), the calibration level the phone reports
+on a 4-step meter in the status colours, an instruction that follows the level, the demo-video
+link, and a "Good doesn't always mean accurate" callout that puts accuracy on the phone's
+hardware and nearby magnetic interference. The future device-calibration mode (manual bias
 correction, roadmap) will extend this screen — keep its ViewModel separate from Diagnostics.
 
-*Status (D72)*: implemented as a full-screen overlay; the monitor ported as a cold prompt
-flow the map collects, and the figure-eight gif plays via `ImageDecoder` instead of v1's
-WebView wrapper (`ImageDecoder` shipped in API 28, within our minSdk).
+The user always opens it (menu on Android, Diagnostics and Help on both); it never opens or
+closes itself. `SensorAccuracyMonitor`, a cold warning flow the map collects over the bare map,
+shows the low-accuracy snackbar, whose Open action leads here. The v1-era "don't show again"
+preference is still stored but read by nothing until C4 repurposes it.
+
+*Status*: v1's port (D72: `ImageDecoder`-driven gif, auto-opened form with opt-out and
+auto-close at High) was replaced by the C5 redesign; `calib.gif`, the `FigureEightAnimation`
+expect/actuals and the route's `userInitiated` argument are gone. The snackbar of C3/C4 is
+still to come.
 
 ## Gallery
 
@@ -133,7 +143,7 @@ three things a single string could not offer:
   a filtered list, since a bare section title above filtered results titles nothing.
 - **Deep links.** `htmlWithLinks` now passes `AnnotatedString.fromHtml` the
   `linkInteractionListener` it always accepted, so a private `skymap://` scheme in the help
-  strings routes into the app: Settings, Diagnostics, Calibrate, Gallery, the tutorial replay,
+  strings routes into the app: Settings, Diagnostics, Compass, Gallery, the tutorial replay,
   the system's per-app settings, the widget catalogue, and `skymap://help#<anchor>` for another
   part of the same document. Still no WebView, so D48 holds.
 - **Anchors.** "See the troubleshooting section below" is now a link that scrolls there.

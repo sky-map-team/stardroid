@@ -5,25 +5,21 @@ Sky Map v2
 Copyright © 2026 Penterakt LLC and the Sky Map contributors.
 
 This module is licensed under the GNU General Public License v3 or later (see
-[`LICENSE.md`](LICENSE.md)). It carries a single file inherited from **Sky Map v1** under the
-Apache License, Version 2.0, recorded here.
+[`LICENSE.md`](LICENSE.md)). It carries no Apache-licensed files inherited from **Sky Map v1**
+(the translations carried across from v1 are addressed below); this file records what was, and
+what is not, inherited.
 
 ---
 
 ## Apache-2.0 material in v2
 
-One file: the compass-calibration animation,
-`app/src/main/assets/calibration/calib.gif`. It was added to Sky Map v1 in 2016 — after the
-January 2012 Google open-source release — so it is **not Google-authored**. It is inherited under
-v1's Apache-2.0 licence, and its authorship has not been established.
+None remains. The last file, the compass-calibration animation `calib.gif` (added to Sky Map v1 in
+2016, after the January 2012 Google open-source release, so not Google-authored), was replaced by
+an animation drawn in code (compass-expectations.md C5).
 
 **No Google-authored material remains in v2.** The two time-travel sound effects, which shipped as
 `.wav` in the 2012 release and were later transcoded, were the last of it; they were removed
 entirely rather than carried forward.
-
-Sky Map v1 ships no `NOTICE` file, so Apache-2.0 §4(d) is not engaged; this file exists to satisfy
-§4(c) for the item above. Should `calib.gif` prove to be the project's own work, or be replaced,
-this file can be deleted — nothing else in v2 requires it.
 
 ---
 

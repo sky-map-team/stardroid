@@ -132,7 +132,6 @@
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">위치</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">하늘 갤러리</string>
     <string name="settings_button">설정</string>
-    <string name="calibration_button" translation_description="Map-screen button that opens the compass calibration screen">보정</string>
     <string name="help_button">도움말</string>
     <string name="tutorial_button" translation_description="Map-screen menu item that replays the warm welcome tutorial">튜토리얼</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">새로운 기능</string>
@@ -369,9 +368,7 @@
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6,500광년</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">11광년 너비</string>
     <string name="warm_welcome_slide3_title" translation_description="Title for the third slide of the Warm Welcome onboarding">센서 및 보정</string>
-    <string name="warm_welcome_slide3_desc" translation_description="Description for the third slide of the Warm Welcome onboarding">Sky Map은 휴대전화 센서를 사용하여 별과 정렬합니다.</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[기기에 자동 추적에 필요한 센서가 없는 것 같습니다. 걱정하지 마세요. <b>수동 모드</b>에서 여전히 전체 우주를 탐험할 수 있습니다!]]></string>
-    <string name="warm_welcome_slide3_compass_calib" translation_description="Compass calibration advice on the third Warm Welcome slide. Please do not change the &lt; and &gt; markup"><![CDATA[정확도를 유지하려면, 가끔 휴대폰을 빠르게 <b>8자</b> 모양으로 흔들어 주세요.]]></string>
     <string name="warm_welcome_skip" translation_description="Button to skip the Warm Welcome onboarding">건너뛰기</string>
     <string name="warm_welcome_next" translation_description="Button to go to the next Warm Welcome slide">다음</string>
     <string name="warm_welcome_finish" translation_description="Button to finish the Warm Welcome onboarding and start exploring. Needs to be short - the width of 9 letter Ms maximum.">시작!</string>
@@ -542,19 +539,7 @@
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">닫기</string>
     <string name="snackbar_action_open" translation_description="Snackbar action button that opens the screen the snackbar refers to, e.g. the compass calibration screen">열기</string>
     <string name="settings_ok" translation_description="Confirm button in settings dialogs">확인</string>
-    <string name="calibration_heading_user" translation_description="Heading shown in the compass calibration screen when the user opens it themselves">휴대전화의 나침반</string>
-    <string name="calibration_heading_warning" translation_description="Heading shown in the compass calibration screen when it opens automatically due to low accuracy">휴대전화의 나침반 주의 필요</string>
-    <string name="calibration_accuracy_unknown" translation_description="Sensor calibration level shown in the calibration screen">보정: 알 수 없음</string>
-    <string name="calibration_accuracy_unreliable" translation_description="Sensor calibration level shown in the calibration screen">보정: 보정되지 않음</string>
-    <string name="calibration_accuracy_low" translation_description="Sensor calibration level shown in the calibration screen">보정: 나쁨</string>
-    <string name="calibration_accuracy_medium" translation_description="Sensor calibration level shown in the calibration screen">보정: 양호</string>
-    <string name="calibration_accuracy_high" translation_description="Sensor calibration level shown in the calibration screen">보정: 좋음</string>
-    <string name="calibration_accuracy_no_contact" translation_description="Sensor calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness">보정: 연결 없음</string>
-    <string name="calibration_do_not_show_again" translation_description="Checkbox label in the compass calibration screen to suppress future automatic appearances">다시 표시 안 함</string>
-    <string name="calibration_what_to_do" translation_description="Information for the user on how to calibrate the compass when the screen auto-opens. Placeholder is the video URL. Please do not change the &lt; and &gt; markup - the &lt;blockquote&gt; renders as a highlighted callout"><![CDATA[휴대폰의 나침반 센서가 보정 상태가 좋지 않다고 보고하고 있습니다. 숫자 8자 모양으로 움직이는 동작(<a href="%s">시연 보기</a>)은 휴대폰 하드웨어의 나침반 센서를 재설정하도록 유도합니다. Sky Map은 이 과정에 대해 제어할 수 없습니다.<br/><br/><blockquote><b>보정되었다고 정확하다는 의미는 아닙니다.</b> 숫자 8자 제스처는 센서를 재설정하는 데 도움이 되지만, 주변 금속 물체, 자동차 대시보드 또는 휴대폰 케이스로 인한 간섭을 제거할 수는 없습니다. 보정 후에도 지도가 여전히 정확하지 않다면, Sky Map이 아닌 이러한 외부 요인이 가장 큰 원인일 가능성이 높습니다.</blockquote>금속이 없는 개방된 공간으로 이동하여 다시 시도해 보세요.]]></string>
-    <string name="calibration_what_to_do_user" translation_description="Information for the user on how to calibrate the compass when they open the calibration screen. Placeholder is the video URL. Please do not change the &lt; and &gt; markup - the &lt;blockquote&gt; renders as a highlighted callout"><![CDATA[휴대전화에서 나침반 보정 상태를 위와 같이 보고하고 있습니다.<br/><br/>필요한 경우, 8자 모양으로 움직여 (<a href="%s">시연 영상 보기</a>) 휴대전화 하드웨어에서 나침반 센서를 다시 보정하도록 유도하세요.<br/><br/><blockquote><b>중요:</b> 보정은 센서가 내부적으로 자체 재설정하는 데 도움이 됩니다. 그렇다고 나침반이 반드시 정확하다는 의미는 아닙니다! 국부적인 자기 간섭(금속 물체, 자동차 대시보드, 휴대전화 케이스)으로 인해 휴대전화의 나침반이 Sky Map에 부정확한 판독값을 보낼 수 있습니다.</blockquote><b>지도가 위치를 올바르게 표시하지 않는다면 문제는 Sky Map이 아니라 휴대전화일 가능성이 높습니다!</b>]]></string>
     <string name="calibration_low_accuracy_toast" translation_description="Brief toast shown when compass accuracy is low and the user has disabled the calibration screen">휴대전화 나침반의 정확도가 낮습니다</string>
-    <string name="calibration_complete_toast" translation_description="Toast shown when the compass reaches high accuracy and the auto-opened calibration screen closes itself">센서 정확도가 높습니다</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">이 기기에는 나침반이나 모션 센서가 없으므로 Sky Map이 가리키는 방향을 따라갈 수 없습니다. 대신 지도를 직접 드래그하세요.</string>
     <string name="no_sensor_warning_dismiss" translation_description="Button that dismisses the missing-sensors warning dialog.">확인</string>
     <string name="hud_alignment_reset_message" translation_description="Snackbar confirming the sensor-alignment correction was cleared; shown with an Undo action.">정렬 보정 초기화됨</string>

@@ -76,7 +76,6 @@
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">Localización</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">Galería do ceo</string>
     <string name="settings_button" translation_description="Map-screen button that opens the settings screen">Axustes</string>
-    <string name="calibration_button" translation_description="Map-screen button that opens the compass calibration screen">Calibrar</string>
     <string name="help_button" translation_description="Map-screen button that opens the help dialog">Axuda</string>
     <string name="tutorial_button" translation_description="Map-screen menu item that replays the warm welcome tutorial">Titorial</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">Novidades</string>
@@ -240,9 +239,7 @@
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6.500 anos luz</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">11 anos luz de diámetro</string>
     <string name="warm_welcome_slide3_title" translation_description="Title for the third slide of the Warm Welcome onboarding">Sensores &amp; calibración</string>
-    <string name="warm_welcome_slide3_desc" translation_description="Description for the third slide of the Warm Welcome onboarding">Sky Map utiliza os sensores do teu teléfono para aliñarse coas estrelas.</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[O teu dispositivo parece carecer dos sensores necesarios para o seguimento automático. Non te preocupes—aínda podes explorar todo o cosmos en <b>Modo Manual</b>!]]></string>
-    <string name="warm_welcome_slide3_compass_calib" translation_description="Compass calibration advice on the third Warm Welcome slide. Please do not change the &lt; and &gt; markup"><![CDATA[Para maior precisión, axita o teu teléfono en <b>forma de oito</b> de cando en vez.]]></string>
     <string name="warm_welcome_skip" translation_description="Button to skip the Warm Welcome onboarding">Omitir</string>
     <string name="warm_welcome_next" translation_description="Button to go to the next Warm Welcome slide">Seguinte</string>
     <string name="warm_welcome_finish" translation_description="Button to finish the Warm Welcome onboarding and start exploring. Needs to be short - the width of 9 letter Ms maximum.">Comezar!</string>
@@ -356,31 +353,7 @@
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Descartar</string>
     <string name="snackbar_action_open" translation_description="Snackbar action button that opens the screen the snackbar refers to, e.g. the compass calibration screen">Abrir</string>
     <string name="settings_ok" translation_description="Confirm button in settings dialogs">Aceptar</string>
-    <string name="calibration_heading_user" translation_description="Heading shown in the compass calibration screen when the user opens it themselves">O compás do teu teléfono</string>
-    <string name="calibration_heading_warning" translation_description="Heading shown in the compass calibration screen when it opens automatically due to low accuracy">O compás do teu teléfono precisa atención</string>
-    <string name="calibration_accuracy_unknown" translation_description="Sensor calibration level shown in the calibration screen">Calibración: descoñecida</string>
-    <string name="calibration_accuracy_unreliable" translation_description="Sensor calibration level shown in the calibration screen">Calibración: sen calibrar</string>
-    <string name="calibration_accuracy_low" translation_description="Sensor calibration level shown in the calibration screen">Calibración: mala</string>
-    <string name="calibration_accuracy_medium" translation_description="Sensor calibration level shown in the calibration screen">Calibración: ben</string>
-    <string name="calibration_accuracy_high" translation_description="Sensor calibration level shown in the calibration screen">Calibración: boa</string>
-    <string name="calibration_accuracy_no_contact" translation_description="Sensor calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness">Calibración: sen contacto</string>
-    <string name="calibration_do_not_show_again" translation_description="Checkbox label in the compass calibration screen to suppress future automatic appearances">Non volver amosar</string>
-    <string name="calibration_what_to_do"
-        translation_description="Information for the user on how to calibrate the compass when the screen auto-opens. Placeholder is the video URL. Please do not change the &lt; and &gt; markup - the &lt;blockquote&gt; renders as a highlighted callout"><![CDATA[
-O sensor de compás do teu teléfono está informando dunha calibración deficiente. O movemento en forma de oito (<a href="%s">ver unha demostración</a>) solicita ao soporte físico do teu teléfono que reinicie o seu sensor de compás — Sky Map non ten control sobre este proceso.<br/><br/>
-<blockquote><b>Calibrado non significa preciso.</b> O xesto en forma de oito axuda a reiniciar o sensor, pero non pode eliminar a interferencia de obxectos metálicos próximos, taboleiros de automóbiles ou fundas de teléfono. Se o mapa segue desorientado despois de calibrar, esas fontes externas son a causa máis probable — non Sky Map.</blockquote>
-Móvete a unha área aberta lonxe de obxectos metálicos e téntao de novo.
-    ]]></string>
-    <string name="calibration_what_to_do_user"
-        translation_description="Information for the user on how to calibrate the compass when they open the calibration screen. Placeholder is the video URL. Please do not change the &lt; and &gt; markup - the &lt;blockquote&gt; renders as a highlighted callout"><![CDATA[
-O teu teléfono está informando do seu estado de calibración do compás como se amosa arriba.<br/><br/>
-Se é necesario, realiza o movemento en forma de oito (<a href="%s">ver unha demostración</a>) para co soporte físico do teu teléfono recalibre o seu sensor de compás.<br/><br/>
-<blockquote><b>Importante:</b> a calibración axuda ao sensor a reiniciarse internamente. Non significa co compás sexa necesariamente preciso!
-A interferencia magnética local (obxectos metálicos, salpicadeiros de coches, fundas de teléfono) aínda pode facer co compás do teu teléfono envíe lecturas imprecisas a Sky Map.</blockquote>
-<b>Se o mapa non mostra as posicións correctamente, o problema é probablemente o teu teléfono, non Sky Map!</b>
-    ]]></string>
     <string name="calibration_low_accuracy_toast" translation_description="Brief toast shown when compass accuracy is low and the user has disabled the calibration screen">O compás do teu teléfono está reportando baixa precisión</string>
-    <string name="calibration_complete_toast" translation_description="Toast shown when the compass reaches high accuracy and the auto-opened calibration screen closes itself">Sensores con alta precisión</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">Este dispositivo non ten compás nin sensores de movemento, polo que Sky Map non pode seguir cara onde o apuntas. Arrastra o mapa á man no seu lugar.</string>
     <string name="no_sensor_warning_dismiss" translation_description="Button that dismisses the missing-sensors warning dialog.">Aceptar</string>
     <string name="hud_alignment_reset_message" translation_description="Snackbar confirming the sensor-alignment correction was cleared; shown with an Undo action.">Corrección de aliñamento restabelecida</string>

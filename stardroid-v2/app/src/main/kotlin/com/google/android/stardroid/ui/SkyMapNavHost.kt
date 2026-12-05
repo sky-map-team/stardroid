@@ -23,7 +23,6 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
@@ -69,7 +68,6 @@ import com.google.android.stardroid.ui.settings.SettingsScreen
 import com.google.android.stardroid.ui.settings.SettingsViewModel
 import com.google.android.stardroid.ui.support.SupportScreen
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
-import kotlinx.coroutines.launch
 
 /** The Navigation-Compose destinations (screens-and-startup.md's graph). */
 object Routes {
@@ -81,9 +79,7 @@ object Routes {
     const val HELP = "help"
     const val WHATS_NEW = "whatsnew"
     const val SUPPORT = "support"
-    const val CALIBRATION = "calibration/{userInitiated}"
-
-    fun calibration(userInitiated: Boolean) = "calibration/$userInitiated"
+    const val CALIBRATION = "calibration"
 
     fun welcomeReplay() = "welcome?replay=true"
 }
@@ -145,10 +141,9 @@ fun SkyMapNavHost(
     experimentConfig: ExperimentConfig = ExperimentConfig.Static,
 ) {
     val nightMode by mapViewModel.nightMode.collectAsStateWithLifecycle()
-    // Owned here, hosted by the map screen: destinations that pop back to the map (e.g. the
-    // calibration-complete notice) can enqueue a snackbar that shows once the map is up.
+    // Owned here, hosted by the map screen, so a destination that pops back to the map can
+    // enqueue a snackbar that shows once the map is up.
     val snackbarHostState = remember { SnackbarHostState() }
-    val scope = rememberCoroutineScope()
     NavHost(
         navController = navController,
         startDestination = if (startOnWelcome) Routes.WELCOME else Routes.MAP,
@@ -174,9 +169,7 @@ fun SkyMapNavHost(
                 onOpenWhatsNew = { navController.navigate(Routes.WHATS_NEW) },
                 onOpenSupport = { navController.navigate(Routes.SUPPORT) },
                 onOpenTonight = onOpenTonight,
-                onOpenCalibration = { userInitiated ->
-                    navController.navigate(Routes.calibration(userInitiated))
-                },
+                onOpenCalibration = { navController.navigate(Routes.CALIBRATION) },
                 onRequestLocationPermission = onRequestLocationPermission,
                 onRequestAutoLocation = onRequestAutoLocation,
                 onOpenAppSettings = onOpenAppSettings,
@@ -344,7 +337,7 @@ fun SkyMapNavHost(
                             mapViewModel.logCalibrationOpened(
                                 AnalyticsEvents.CALIBRATION_SOURCE_HELP,
                             )
-                            navController.navigate(Routes.calibration(true))
+                            navController.navigate(Routes.CALIBRATION)
                         }
                         HelpLink.Destination.GALLERY -> navController.navigate(Routes.GALLERY)
                         HelpLink.Destination.TUTORIAL ->
@@ -401,35 +394,16 @@ fun SkyMapNavHost(
                     mapViewModel.logCalibrationOpened(
                         AnalyticsEvents.CALIBRATION_SOURCE_DIAGNOSTICS,
                     )
-                    navController.navigate(Routes.calibration(true))
+                    navController.navigate(Routes.CALIBRATION)
                 },
             )
         }
 
-        composable(
-            Routes.CALIBRATION,
-            arguments =
-                listOf(
-                    navArgument("userInitiated") { type = NavType.BoolType },
-                ),
-        ) { entry ->
-            val userInitiated = entry.arguments?.getBoolean("userInitiated") ?: true
-            val context = LocalContext.current
+        composable(Routes.CALIBRATION) {
             CompassCalibrationScreen(
                 calibrationViewModel,
                 nightMode = nightMode,
-                userInitiated = userInitiated,
                 demoVideoUrl = CALIBRATION_VIDEO_URL,
-                onCalibrated = {
-                    // v1 AUTO_DISMISSABLE: a compass back at HIGH closes the nudge itself;
-                    // the notice queues on the shared host and shows once the map is back.
-                    scope.launch {
-                        snackbarHostState.showSnackbar(
-                            context.getString(R.string.calibration_complete_toast),
-                        )
-                    }
-                    navController.popBackStack()
-                },
                 onBack = { navController.popBackStack() },
             )
         }

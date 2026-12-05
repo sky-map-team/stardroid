@@ -10,8 +10,8 @@
 package com.google.android.stardroid.render.gles3
 
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.FrameLimit
 import com.google.android.stardroid.render.api.ImageRef
-import com.google.android.stardroid.render.api.ObjectFade
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.Rgba
@@ -88,8 +88,7 @@ object IconDrawer {
         projection: SkyProjection,
         viewport: Viewport,
         nightMode: Boolean,
-        magnitudeLimit: Double? = null,
-        zenith: Vector3? = null,
+        limit: FrameLimit,
     ) {
         if (gpu.sprites.isEmpty()) return
         val dotThreshold = frustumDotThreshold(camera, viewport)
@@ -107,7 +106,7 @@ object IconDrawer {
                 activeIndex = sprite.textureIndex
             }
             if ((sprite.pos dot lookDir).toFloat() < dotThreshold) continue
-            val alpha = ObjectFade.alpha(sprite.magnitude, sprite.pos, magnitudeLimit, zenith)
+            val alpha = limit.fade(sprite.magnitude, sprite.pos)
             if (alpha <= 0f) continue
             val screen = projection.worldToScreen(sprite.pos) ?: continue
             // Flip to GL's bottom-left origin, and pixel-snap as GLES1 does to reduce aliasing.

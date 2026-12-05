@@ -282,7 +282,7 @@ semantics), action cluster, overflow sheet — all tagged as `ChromeTourTarget`s
 welcome can spotlight the *real* chrome with canned state.
 
 The other screens: warm welcome (3-slide pager: live chrome tour, real Crab Nebula info card,
-sensor check), object info cards (photo, description, data rows, rise/set, "Now" facts and
+compass expectations and sensor status), object info cards (photo, description, data rows, rise/set, "Now" facts and
 "Upcoming" events per D141, see-also chips) + tap-to-identify, gallery (downsampled decode +
 LRU cache), time travel, diagnostics, help (with the DSO symbol key rendered from real map
 textures), what's new, settings (Controls, Appearance, Sensors, Notifications and Other, over

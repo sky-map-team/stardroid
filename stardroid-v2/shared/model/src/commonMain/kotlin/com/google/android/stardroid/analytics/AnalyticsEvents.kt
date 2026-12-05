@@ -233,7 +233,6 @@ object AnalyticsEvents {
 
     // Sensor warnings and the calibration funnel.
     const val NO_SENSORS_WARNING_EVENT = "no_sensors_warning_ev"
-    const val CALIBRATION_AUTO_TRIGGERED_EVENT = "calibration_auto_triggered_ev"
     const val CALIBRATION_TOAST_SHOWN_EVENT = "calibration_toast_shown_ev"
 
     // The warm-welcome funnel.

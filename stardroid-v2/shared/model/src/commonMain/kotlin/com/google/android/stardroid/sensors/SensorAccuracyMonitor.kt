@@ -16,31 +16,22 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.transform
 
-/** How to nag about a poorly calibrated compass. */
-enum class CalibrationPrompt {
-    /** Open the calibration screen in its auto-dismissable form. */
-    SCREEN,
-
-    /** The user opted out of the screen; show v1's low-accuracy toast instead. */
-    TOAST,
-}
-
 /**
  * Port of v1's `SensorAccuracyMonitor`: watches the magnetometer's calibration level while the
- * map is visible and prompts when it drops below MEDIUM — at most once per
+ * map is visible and warns when it drops below MEDIUM — at most once per
  * [MIN_INTERVAL_BETWEEN_WARNINGS_MILLIS], persisted so restarts don't re-nag ([Settings]
  * replaces v1's SharedPreferences pair). Pure flow logic; the caller supplies the readings and
- * acts on the prompts.
+ * acts on the warnings.
  */
 class SensorAccuracyMonitor(
     private val settings: Settings,
     private val nowMillis: () -> Long,
 ) {
     /**
-     * The prompts to show, derived from [readings]. Fires on the first reading and on
+     * One emission per warning due, derived from [readings]. Fires on the first reading and on
      * accuracy *changes* (v1 only heard `onAccuracyChanged` after its first sample).
      */
-    fun prompts(readings: Flow<SensorReading>): Flow<CalibrationPrompt> =
+    fun warnings(readings: Flow<SensorReading>): Flow<Unit> =
         readings
             .map { it.accuracy }
             .distinctUntilChanged()
@@ -58,13 +49,7 @@ class SensorAccuracyMonitor(
                 val lastWarned = settings.lastCalibrationWarningMillis.first()
                 if (now - lastWarned < MIN_INTERVAL_BETWEEN_WARNINGS_MILLIS) return@transform
                 settings.setLastCalibrationWarningMillis(now)
-                emit(
-                    if (settings.dontShowCalibrationDialog.first()) {
-                        CalibrationPrompt.TOAST
-                    } else {
-                        CalibrationPrompt.SCREEN
-                    },
-                )
+                emit(Unit)
             }
 
     companion object {

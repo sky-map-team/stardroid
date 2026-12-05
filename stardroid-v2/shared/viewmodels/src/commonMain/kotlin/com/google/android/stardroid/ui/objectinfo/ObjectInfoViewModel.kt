@@ -52,20 +52,19 @@ import com.google.android.stardroid.satellites.TrackedSatellite
 import com.google.android.stardroid.settings.HiddenObjects
 import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.Settings
+import com.google.android.stardroid.settings.SkySettings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
 import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.ensureActive
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -126,6 +125,8 @@ class ObjectInfoViewModel(
     private val ephemeris: Ephemeris,
     private val now: () -> Instant,
     private val settings: Settings,
+    /** The limit as drawn (stars past it can't be tapped) and the search pin drawn past it. */
+    private val skySettings: SkySettings,
     private val analytics: Analytics = NoOpAnalytics,
     private val location: () -> LatLong = { LatLong(0.0, 0.0) },
     private val computeContext: CoroutineContext = Dispatchers.Default,
@@ -146,12 +147,6 @@ class ObjectInfoViewModel(
     private val passTimesReliable: suspend () -> Boolean = { true },
     /** Wall time for the post-dismiss tap guard; [now] is map time, which time travel moves. */
     private val timeSource: TimeSource = TimeSource.Monotonic,
-    /** `RenderState.magnitudeLimit`: stars past it can't be tapped, and their card says so. */
-    private val magnitudeLimit: Flow<Double?> = flowOf(null),
-    /** The searched-for star the map draws past the limit; tapping it opens its card. */
-    private val searchPin: Flow<PinnedObject?> = flowOf(null),
-    /** The searched-for planet, which the map draws past the limit; tappable like the pin. */
-    private val searchPinBody: Flow<SolarSystemBody?> = flowOf(null),
 ) : ViewModel() {
     /** The card being shown, `null` when no card is up. */
     private val _card = MutableStateFlow<ObjectInfo?>(null)
@@ -259,7 +254,11 @@ class ObjectInfoViewModel(
             )
         val hit =
             withContext(computeContext) {
-                candidates(magnitudeLimit.first(), searchPin.first(), searchPinBody.first())
+                candidates(
+                    skySettings.effectiveLimit.first(),
+                    skySettings.searchPin.pinned.first(),
+                    skySettings.searchPin.body.first(),
+                )
                     .map {
                         it to IdentifyGeometry.angularSeparationDeg(tapDirection, it.direction)
                     }
@@ -294,7 +293,7 @@ class ObjectInfoViewModel(
 
     private suspend fun nowFactsFor(info: ObjectInfo): List<CardFact> =
         buildList {
-            val limit = magnitudeLimit.first()
+            val limit = skySettings.effectiveLimit.first()
             val body = SolarSystemIds.bodyFor(info.id)
             val liveMagnitude = body?.let { ephemeris.magnitude(it, now()) }
             val hidden =
@@ -510,7 +509,8 @@ class ObjectInfoViewModel(
                     .map { TapCandidate(it.id, it.radiant.toGeocentricVector()) }
             val satelliteCandidates =
                 satellites().map { TapCandidate(it.info.id, it.position.toGeocentricVector()) }
-            // The pin is drawn exactly when the limit hides the star, so it is tappable then.
+            // A hidden object is drawn only as the pin, so the pin is tappable then. Otherwise the
+            // object's own catalog candidate already is.
             val pinId = pinned?.id
             val pinCandidates =
                 if (pinned != null && pinId != null && pinId in carded &&
