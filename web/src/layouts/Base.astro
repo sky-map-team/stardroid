@@ -59,6 +59,12 @@ const ogImage = new URL('/og.png', Astro.site).href;
           <a href="/terms">{t('nav.terms')}</a>
           <a class="muted" href={links.penterakt}>{t('footer.more')}</a>
         </nav>
+        <nav aria-label={t('footer.social')}>
+          <a href={links.x}>X</a>
+          <a href={links.instagram}>Instagram</a>
+          <a href={links.tiktok}>TikTok</a>
+          <a href={links.facebook}>Facebook</a>
+        </nav>
         <p class="muted">© Penterakt LLC. Sky Map is open source.</p>
       </div>
     </footer>
@@ -75,5 +81,6 @@ const ogImage = new URL('/og.png', Astro.site).href;
   nav a:hover { color: var(--link-hover); }
   footer { margin-top: 6rem; padding-block: 2.5rem; border-top: 1px solid var(--outline-variant); }
   .foot nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  .foot nav + nav { margin-top: .5rem; }
   .foot nav a { margin: 0; }
 </style>

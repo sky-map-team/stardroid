@@ -10,3 +10,5 @@ Hold your iPhone up and the sky follows your view: stars, planets, constellation
 • Free and open source, with no ads and no account
 
 Location is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. Sky Map is free; if you enjoy it, there are optional tips on the Support screen.
+
+Follow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok.
