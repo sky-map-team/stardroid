@@ -198,7 +198,7 @@ with the `search` count for the same term (gotcha 13).
   calibration rate after a release is a sensor-fusion regression signal. Split by device model
   (`mobileDeviceModel`) to find specific bad phones.
 - **Compass screen opens** — `menu_item_pressed_ev` with `menu_item == calibration_opened`.
-  From 2.5 it carries `calibration_source` (`menu` | `diagnostics` | `help` | `snackbar`), not
+  From 2.5 it carries `calibration_source` (`diagnostics` | `help` | `snackbar`), not
   yet a registered custom dimension (gotcha 1): until it is, only the total count works. The
   menu entry is gone on Android as of that release, so the total drops by design (see
   `docs/design/compass-expectations.md` C7/C8).

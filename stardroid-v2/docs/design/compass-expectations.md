@@ -142,7 +142,7 @@ as a link.
 
 ### C7. Android moves the entry from the overflow menu to Diagnostics
 
-Matching iOS (`calibrationInMenu = false` in `SkyMapScreen.kt`): the Compass screen is reached
+Matching iOS, which has no menu row: the Compass screen is reached
 from the snackbar, from Diagnostics → Sensors, and from Help. Diagnostics rather than Settings,
 because the screen is a live read-out, not a preference.
 

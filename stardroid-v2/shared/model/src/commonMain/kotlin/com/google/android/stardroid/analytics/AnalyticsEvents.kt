@@ -73,13 +73,12 @@ object AnalyticsEvents {
     const val TUTORIAL_OPENED_LABEL = "tutorial_opened"
     const val CALIBRATION_OPENED_LABEL = "calibration_opened"
 
-    // Which way into the Compass screen was taken, sent with the calibration_opened menu item.
-    // Named calibration_source, not source, to stay clear of GA4's built-in traffic-source name.
-    // SNACKBAR is reserved for the low-accuracy snackbar (compass-expectations.md C3).
+    // On the calibration_opened menu item. Not "source": that clashes with GA4's traffic source.
     const val CALIBRATION_SOURCE = "calibration_source"
-    const val CALIBRATION_SOURCE_MENU = "menu"
     const val CALIBRATION_SOURCE_DIAGNOSTICS = "diagnostics"
     const val CALIBRATION_SOURCE_HELP = "help"
+
+    // Reserved for the low-accuracy snackbar (compass-expectations.md C3).
     const val CALIBRATION_SOURCE_SNACKBAR = "snackbar"
     const val TIME_TRAVEL_OPENED_LABEL = "time_travel_opened"
     const val GALLERY_OPENED_LABEL = "gallery_opened"

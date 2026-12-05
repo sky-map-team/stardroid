@@ -42,7 +42,7 @@ which anyone can read. If the categories change, we will update this policy.
 
 - **Usage patterns**: when you launch the app (hour of day, day of week), how long each
   session lasts, and which features you open (gallery, time travel, settings, etc.). For the
-  compass screen this includes which way you reached it (the menu, Diagnostics or Help).
+  compass screen this includes which part of the app you reached it from.
 - **Search terms**: the text you type when you search, the name of the object you pick, and
   whether the search succeeded. We use searches that find nothing to learn what people are
   looking for, which is how we found out that Sky Map needed to understand "the big dipper".

@@ -186,8 +186,7 @@ data class DiagnosticsPlatform(
  * The host supplies what only its platform has: the [platform] facts, the way the report leaves
  * ([onSendReport]), the app's own recent log, Android's satellite data status (with a
  * debug-only fetch, [onForceSatelliteFetch]), and a way into compass calibration under the
- * sensors ([onOpenCalibration]); null or empty hides
- * each. Back belongs to the host.
+ * sensors ([onOpenCalibration]); null or empty hides each. Back belongs to the host.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
