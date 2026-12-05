@@ -216,7 +216,6 @@ class DiagnosticsViewModelTest {
             settings.easeOffState.value = OneEuroEaseOff.LOW
             settings.reverseMagneticZState.value = true
             settings.viewDirectionModeState.value = ViewDirectionMode.TELESCOPE
-            settings.dontShowCalibrationDialogState.value = true
             val collector = launch { viewModel.snapshots.collect {} }
             runCurrent()
 
@@ -228,8 +227,34 @@ class DiagnosticsViewModelTest {
             assertThat(snapshot.reverseMagneticZ).isTrue()
             assertThat(snapshot.useMagneticCorrection).isTrue()
             assertThat(snapshot.viewDirectionMode).isEqualTo(ViewDirectionMode.TELESCOPE)
-            assertThat(snapshot.dontShowCalibrationDialog).isTrue()
             collector.cancel()
+        }
+
+    @Test
+    fun `the compass reminders switch follows and sets the stop preference`() =
+        testScope.runTest {
+            val collector = launch { viewModel.compassRemindersOn.collect {} }
+            runCurrent()
+            assertThat(viewModel.compassRemindersOn.value).isTrue()
+
+            viewModel.setCompassRemindersOn(false)
+            runCurrent()
+            assertThat(settings.compassRemindersStoppedState.value).isTrue()
+            assertThat(viewModel.compassRemindersOn.value).isFalse()
+            collector.cancel()
+        }
+
+    @Test
+    fun `turning the compass reminders back on restarts the dismissal count`() =
+        testScope.runTest {
+            settings.compassRemindersStoppedState.value = true
+            settings.compassReminderDismissalsState.value = 4
+
+            viewModel.setCompassRemindersOn(true)
+            runCurrent()
+
+            assertThat(settings.compassRemindersStoppedState.value).isFalse()
+            assertThat(settings.compassReminderDismissalsState.value).isEqualTo(0)
         }
 
     @Test

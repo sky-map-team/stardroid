@@ -469,7 +469,6 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="diagnostics_reverse_magnetic_z" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_use_magnetic_correction_setting" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_view_direction_mode" reason="identical_to_source" -->
-    <!-- tm:omitted name="diagnostics_calibration_dialog" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_jitter_raw" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_jitter_smoothed" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_jitter_format" reason="identical_to_source" -->
@@ -515,9 +514,7 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="app_name" reason="identical_to_source" -->
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <!-- tm:omitted name="splash_dismiss" reason="identical_to_source" -->
-    <!-- tm:omitted name="snackbar_action_open" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_ok" reason="identical_to_source" -->
-    <!-- tm:omitted name="calibration_low_accuracy_toast" reason="identical_to_source" -->
     <!-- tm:omitted name="no_sensor_warning" reason="identical_to_source" -->
     <!-- tm:omitted name="no_sensor_warning_dismiss" reason="identical_to_source" -->
     <!-- tm:omitted name="hud_alignment_reset_message" reason="identical_to_source" -->

@@ -260,12 +260,20 @@ class FakeSettings : Settings {
         viewDirectionModeState.value = mode
     }
 
-    val dontShowCalibrationDialogState = MutableStateFlow(false)
+    val compassRemindersStoppedState = MutableStateFlow(false)
 
-    override val dontShowCalibrationDialog: Flow<Boolean> = dontShowCalibrationDialogState
+    override val compassRemindersStopped: Flow<Boolean> = compassRemindersStoppedState
 
-    override suspend fun setDontShowCalibrationDialog(enabled: Boolean) {
-        dontShowCalibrationDialogState.value = enabled
+    override suspend fun setCompassRemindersStopped(stopped: Boolean) {
+        compassRemindersStoppedState.value = stopped
+    }
+
+    val compassReminderDismissalsState = MutableStateFlow(0)
+
+    override val compassReminderDismissals: Flow<Int> = compassReminderDismissalsState
+
+    override suspend fun setCompassReminderDismissals(count: Int) {
+        compassReminderDismissalsState.value = count
     }
 
     val lastCalibrationWarningMillisState = MutableStateFlow(0L)

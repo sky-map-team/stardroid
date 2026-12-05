@@ -491,7 +491,6 @@
     <string name="diagnostics_reverse_magnetic_z">Инверсия магнитной оси Z</string>
     <string name="diagnostics_use_magnetic_correction_setting">Магнитная поправка</string>
     <string name="diagnostics_view_direction_mode">Направление обзора</string>
-    <string name="diagnostics_calibration_dialog">Автоподсказка калибровки</string>
     <string name="diagnostics_jitter_raw">Дрожание (без сглаживания)</string>
     <string name="diagnostics_jitter_smoothed">Дрожание (со сглаживанием)</string>
     <string name="diagnostics_jitter_format">аз σ%1$.2f°, выс σ%2$.2f°</string>
@@ -538,11 +537,9 @@
     <string name="app_name">Карта звёздного неба</string>
     <string name="splash_version">v%1$s</string>
     <string name="splash_dismiss">Закрыть</string>
-    <string name="snackbar_action_open">Открыть</string>
     <string name="settings_ok">ОК</string>
 
     <!-- Калибровка компаса -->
-    <string name="calibration_low_accuracy_toast">Компас вашего телефона сообщает о низкой точности</string>
     <string name="no_sensor_warning">На этом устройстве нет компаса и датчиков движения, поэтому Sky Map не может следовать за тем, куда вы его направляете. Перетаскивайте карту вручную.</string>
     <string name="no_sensor_warning_dismiss">ОК</string>
 

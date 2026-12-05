@@ -1,11 +1,10 @@
 # Design: Compass expectations — warn early, interrupt gently
 
-**Status: C5 and C6 implemented (work item 1: the Compass screen and its rename); C1–C4 and
-C7–C9 proposed.** Until C3's snackbar lands, low accuracy shows the existing
-`calibration_low_accuracy_toast` snackbar to everyone, whose Open action leads to the Compass
-screen; the screen itself never opens automatically. Every such warning logs
-`calibration_toast_shown_ev`, and `calibration_auto_triggered_ev` is no longer logged (C8's
-retirement, brought forward with the page). Decisions are numbered C1–C9 and stay C-numbers,
+**Status: C3–C6 implemented (work items 1 and 2: the Compass screen and its rename, the
+snackbar and its snooze rule); C8's snackbar events done; C1, C2, C7, C9 and the rest of C8
+proposed.** Low accuracy now raises the snackbar; the Compass screen never opens itself, and
+`calibration_low_accuracy_toast`, `calibration_toast_shown_ev` and
+`calibration_auto_triggered_ev` are gone. Decisions are numbered C1–C9 and stay C-numbers,
 because they are specific to this design. Mockups are on a private design canvas
 (https://claude.ai/artifact/DEjhXGKg6zeL3p3wR1aFKH): welcome slide 3, the map snackbar (both
 variants), and the new Compass screen.
@@ -97,6 +96,23 @@ auto-opening the Compass page:
 The existing `calibration_low_accuracy_toast` (shown today when the page is turned off) is
 replaced by this; it stops being a separate path.
 
+*Implemented:* the reminder is `CompassCalibrationViewModel.reminder`, raised by
+`monitorLowAccuracy()` (which the map runs while bare and started) and drawn by
+`CompassReminderSnackbar` on the map's shared snackbar host, so it queues behind any other
+notice rather than overlapping it. Choices the design left open:
+
+- **Show me also snoozes for the session**, without counting as a dismissal: the user has
+  just been shown what to do.
+- **Unanswered, it times out** after the host's long duration (10 s) like any other map
+  notice. A timeout is neither a snooze nor a dismissal, so the next warning (no sooner than
+  `SensorAccuracyMonitor`'s three minutes) shows it again. An indefinite snackbar would hold
+  up every other map notice behind it.
+- **It hides while something covers the map** and comes back when the map is bare again,
+  because it is ViewModel state rather than a one-shot; a recovery to High while it's hidden
+  clears it as soon as the monitor resumes.
+- A swipe is a horizontal drag past 96 dp; anything shorter springs back.
+- No leading compass icon: the shared module has only Material's core icons.
+
 ### C4. Repeated dismissals offer "Stop reminders"
 
 After the user has dismissed the snackbar **three times** (across sessions), the next one
@@ -114,6 +130,12 @@ don't fit on one snackbar line in most locales.
 
 To make this reversible, the Diagnostics row "Auto calibration prompt" becomes a switch
 ("Compass accuracy reminders"), not just a read-out.
+
+*Implemented:* the preference is `Settings.compassRemindersStopped`, still stored under the
+`dont_show_calibration_dialog` key so earlier opt-outs carry over, and the count is
+`compassReminderDismissals`. The repeat snackbar has no close button but can still be swiped
+away, which counts (four, five, ...) and snoozes as usual. Turning the Diagnostics switch back
+on resets the count to zero, so the user is not offered Stop reminders straight away.
 
 ### C5. The Compass screen is redesigned, and always user-opened
 
@@ -167,6 +189,10 @@ opens are invisible — which is why iOS shows none. Add a source parameter
 
 This changes analytics events, so `PRIVACY_POLICY.md` is updated in the same PR (see
 `stardroid-v2/AGENTS.md` → Privacy). The parameter carries no user data.
+
+*Implemented (snackbar part):* the three snackbar events are logged, `dismiss_count` carrying
+the running total after the dismissal, and the two retired events are gone. The `source`
+parameter on `calibration_opened` is not done yet, so Show me logs no `calibration_opened`.
 
 What to watch after launch: whether `calibration_opened` reappears under `diagnostics` and
 `snackbar` or simply disappears, the Show me rate on the snackbar, and how many users reach C4.

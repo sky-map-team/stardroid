@@ -11,11 +11,16 @@ package com.google.android.stardroid.ui.diagnostics
 
 import androidx.compose.ui.graphics.Color
 
-/** One label/value pair on the diagnostics screen, and in the report built from it. */
+/**
+ * One label/value pair on the diagnostics screen, and in the report built from it. A row with
+ * [onCheckedChange] is drawn as a switch showing [checked]; the report still prints [value].
+ */
 data class DiagnosticsRow(
     val label: String,
     val value: String,
     val valueColor: Color = Color.Unspecified,
+    val checked: Boolean = false,
+    val onCheckedChange: ((Boolean) -> Unit)? = null,
 )
 
 /** A titled group of [DiagnosticsRow]s — one section heading on screen. */

@@ -83,15 +83,26 @@ link, and a "Good doesn't always mean accurate" callout that puts accuracy on th
 hardware and nearby magnetic interference. The future device-calibration mode (manual bias
 correction, roadmap) will extend this screen — keep its ViewModel separate from Diagnostics.
 
-The user always opens it (menu on Android, Diagnostics and Help on both); it never opens or
-closes itself. `SensorAccuracyMonitor`, a cold warning flow the map collects over the bare map,
-shows the low-accuracy snackbar, whose Open action leads here. The v1-era "don't show again"
-preference is still stored but read by nothing until C4 repurposes it.
+The user always opens it (menu on Android, Diagnostics and Help on both, and the low-accuracy
+snackbar's Show me); it never opens or closes itself.
+
+**Low accuracy** (compass-expectations.md C3, C4). While the map is bare and started it runs
+`CompassCalibrationViewModel.monitorLowAccuracy()`, which feeds the magnetometer to
+`SensorAccuracyMonitor` (below Medium, at most once per three minutes, persisted). A warning
+raises a snackbar, "Your phone's compass may be off. A figure-8 can help.", with Show me and a
+close button. Close or a swipe snoozes it for the session (the ViewModel lives as long as the
+app on both platforms) and adds one to a persisted dismissal count; Show me also snoozes but
+doesn't count; a recovery to High while it is up takes it down with no follow-up; left alone
+it times out like any other map notice. Once the count reaches three, the next one asks "Your
+phone keeps reporting low compass accuracy. Want to stop these reminders?" with Stop reminders
+and Show me. Stop reminders sets `Settings.compassRemindersStopped` (the old page's "don't
+show again" key, so that choice carries over), which the Diagnostics switch "Compass accuracy
+reminders" also toggles; switching it back on resets the count.
 
 *Status*: v1's port (D72: `ImageDecoder`-driven gif, auto-opened form with opt-out and
 auto-close at High) was replaced by the C5 redesign; `calib.gif`, the `FigureEightAnimation`
-expect/actuals and the route's `userInitiated` argument are gone. The snackbar of C3/C4 is
-still to come.
+expect/actuals and the route's `userInitiated` argument are gone. The C3/C4 snackbar replaced
+the interim `calibration_low_accuracy_toast`.
 
 ## Gallery
 

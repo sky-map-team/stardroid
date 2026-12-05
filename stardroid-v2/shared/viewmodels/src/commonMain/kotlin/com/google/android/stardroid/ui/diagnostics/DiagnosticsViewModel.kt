@@ -49,6 +49,7 @@ import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.sample
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 import kotlinx.datetime.Clock
 import kotlinx.datetime.Instant
 import kotlin.coroutines.CoroutineContext
@@ -101,7 +102,6 @@ data class DiagnosticsSnapshot(
     val reverseMagneticZ: Boolean = false,
     val useMagneticCorrection: Boolean = true,
     val viewDirectionMode: ViewDirectionMode = ViewDirectionMode.STANDARD,
-    val dontShowCalibrationDialog: Boolean = false,
     val sensorPath: SensorPath = SensorPath.FUSED,
     /** The map's own view of its sensor pipeline (issue #1109), next to the settings above. */
     val mapReferenceFrame: ReferenceFrame = ReferenceFrame.SENSOR,
@@ -134,7 +134,6 @@ private data class OrientationSettingsSnapshot(
     val easeOff: OneEuroEaseOff,
     val reverseMagneticZ: Boolean,
     val viewDirectionMode: ViewDirectionMode,
-    val dontShowCalibrationDialog: Boolean,
 )
 
 /**
@@ -190,6 +189,23 @@ class DiagnosticsViewModel(
             )
         }
         return result
+    }
+
+    /**
+     * The "Compass accuracy reminders" switch (compass-expectations.md C4), read live rather
+     * than from the polled snapshot so the switch moves when tapped.
+     */
+    val compassRemindersOn: StateFlow<Boolean> =
+        settings.compassRemindersStopped
+            .map { !it }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
+    /** Turning reminders back on restarts the count, so Stop reminders isn't offered at once. */
+    fun setCompassRemindersOn(on: Boolean) {
+        viewModelScope.launch {
+            settings.setCompassRemindersStopped(!on)
+            if (on) settings.setCompassReminderDismissals(0)
+        }
     }
 
     /** One rate tracker per sensor kind — fed by the same collection [sensors] registers. */
@@ -269,8 +285,7 @@ class DiagnosticsViewModel(
             ),
             settings.reverseMagneticZ,
             settings.viewDirectionMode,
-            settings.dontShowCalibrationDialog,
-        ) { smoothing, reverseMagneticZ, viewDirectionMode, dontShowCalibrationDialog ->
+        ) { smoothing, reverseMagneticZ, viewDirectionMode ->
             OrientationSettingsSnapshot(
                 useMagneticCorrection = smoothing.useMagneticCorrection,
                 disableGyro = smoothing.disableGyro,
@@ -279,7 +294,6 @@ class DiagnosticsViewModel(
                 easeOff = smoothing.easeOff,
                 reverseMagneticZ = reverseMagneticZ,
                 viewDirectionMode = viewDirectionMode,
-                dontShowCalibrationDialog = dontShowCalibrationDialog,
             )
         }
 
@@ -359,7 +373,6 @@ class DiagnosticsViewModel(
                 reverseMagneticZ = orientation.reverseMagneticZ,
                 useMagneticCorrection = orientation.useMagneticCorrection,
                 viewDirectionMode = orientation.viewDirectionMode,
-                dontShowCalibrationDialog = orientation.dontShowCalibrationDialog,
                 sensorPath = orientationSource.sensorPath(orientation.disableGyro),
                 mapReferenceFrame = mapReferenceFrame(),
                 mapOrientationAgeSeconds =

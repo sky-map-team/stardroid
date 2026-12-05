@@ -301,13 +301,18 @@ interface Settings {
     suspend fun setViewDirectionMode(mode: ViewDirectionMode)
 
     /**
-     * v1's `no calibration dialog`, the opt-out from the compass page opening itself. Nothing
-     * reads it now that the page only opens on request; compass-expectations.md C4 makes it the
-     * "stop reminders" switch.
+     * The user turned off the low-accuracy compass reminders (compass-expectations.md C4):
+     * Stop reminders on the snackbar, or the Diagnostics switch. Stored under the key of the old
+     * page's "don't show again" box, so that opt-out carries over.
      */
-    val dontShowCalibrationDialog: Flow<Boolean>
+    val compassRemindersStopped: Flow<Boolean>
 
-    suspend fun setDontShowCalibrationDialog(enabled: Boolean)
+    suspend fun setCompassRemindersStopped(stopped: Boolean)
+
+    /** How many times the user has dismissed the compass reminder, across sessions (C4). */
+    val compassReminderDismissals: Flow<Int>
+
+    suspend fun setCompassReminderDismissals(count: Int)
 
     /**
      * Whether usage statistics are collected (v1's `enable_analytics`). The default is

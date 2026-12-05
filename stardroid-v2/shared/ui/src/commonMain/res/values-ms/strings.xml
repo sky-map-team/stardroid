@@ -567,7 +567,6 @@ Kecerahan garis: biasa, cerah atau paling cerah, untuk langit senja, siang hari 
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Songsangkan Z magnetik</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Pembetulan magnetik</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Arah pandangan</string>
-    <string name="diagnostics_calibration_dialog" translation_description="Row label in the diagnostics screen for whether the compass-calibration screen may open automatically; value is On or Off">Promp kalibrasi automatik</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">Gementar (mentah)</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">Gementar (dilicinkan)</string>
     <!-- tm:omitted name="diagnostics_jitter_format" reason="identical_to_source" -->
@@ -613,9 +612,7 @@ Kecerahan garis: biasa, cerah atau paling cerah, untuk langit senja, siang hari 
     <!-- tm:omitted name="app_name" reason="identical_to_source" -->
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Buang</string>
-    <string name="snackbar_action_open" translation_description="Snackbar action button that opens the screen the snackbar refers to, e.g. the compass calibration screen">Buka</string>
     <!-- tm:omitted name="settings_ok" reason="identical_to_source" -->
-    <string name="calibration_low_accuracy_toast">Kompas telefon anda melaporkan ketepatan rendah</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">
     Peranti ini tiada kompas atau penderia gerakan, jadi Sky Map tidak dapat mengikut arah yang anda halakan. Seret peta secara manual.
     </string>
