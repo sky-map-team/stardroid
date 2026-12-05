@@ -148,17 +148,17 @@ data class EclipseShadow(
  * A text label. [text] is already localized by the producer (the data layer); the renderer only
  * draws it. [priority] is the decluttering rank (higher wins screen-space conflicts).
  *
- * [magnitudeForThresholding], when present, lets the backend apply an FOV-dependent label-depth
- * threshold (zoom in → fainter objects' labels appear); `null` opts the label out of that test
- * entirely. Only stars set it; deep-sky objects and planets drop it and use [skyLimitMagnitude],
- * while [priority] keeps the honest brightness order.
+ * A label has two independent, nullable magnitude gates; `null` skips a gate. Stars set both to
+ * their magnitude, deep-sky objects and planets only the second, and [priority] keeps the honest
+ * brightness order.
  *
- * [obeysMagnitudeLimit] marks a star's label: it is also dropped past `RenderState.magnitudeLimit`,
- * so the Faintest object slider removes the names of the stars it hides.
+ * [magnitudeForThresholding] is the FOV gate: the backend drops the label past a zoom-dependent
+ * cutoff (zoom in → fainter labels appear).
  *
- * [skyLimitMagnitude], when set, drops the label once its object is faded out by
- * `RenderState.magnitudeLimit` ([ObjectFade]), and it skips the zoom-dependent threshold: planets
- * and deep-sky objects show a label iff they are drawn (sky-legibility.md §1.9).
+ * [skyLimitMagnitude] is the sky gate: the label is dropped once this magnitude is past the
+ * (horizon-lowered) `RenderState.magnitudeLimit`, so it goes when taps stop accepting the object.
+ * The object's icon or image still fades out over the next [ObjectFade] range, unlabelled
+ * (sky-legibility.md §1.9).
  *
  * [hasDetail] says the named thing has something to show if tapped — an info card. Tapping only
  * identifies objects that have one, so today most star labels are silently untappable (see
@@ -175,7 +175,6 @@ data class LabelPrimitive(
     val priority: Int,
     val magnitudeForThresholding: Double? = null,
     val hasDetail: Boolean = false,
-    val obeysMagnitudeLimit: Boolean = false,
     val skyLimitMagnitude: Double? = null,
 )
 

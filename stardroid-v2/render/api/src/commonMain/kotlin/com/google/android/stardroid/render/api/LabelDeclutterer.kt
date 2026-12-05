@@ -10,7 +10,6 @@
 package com.google.android.stardroid.render.api
 
 import com.google.android.stardroid.math.Vector3
-import kotlin.math.min
 
 /**
  * Pure (no GL, no Android) per-frame label visibility filter (render-api.md "Label decluttering").
@@ -87,25 +86,19 @@ object LabelDeclutterer {
     ): Boolean = magnitude == null || magnitude <= magnitudeLimit
 
     /**
-     * Pass 2 for one label: the zoom cutoff [fovLimit], tightened to the sky's [skyLimit] when the
-     * label [obeysSkyLimit] and a limit is set (sky-legibility §8.1).
+     * Pass 2 for one label, two independent gates (sky-legibility §8.1). The FOV gate passes while
+     * [fovMagnitude] is within the zoom cutoff [fovLimit]; the sky gate passes while [skyMagnitude]
+     * is within [skyLimit], the same "past the limit is gone" test as taps. A null magnitude, or a
+     * null [skyLimit] (no limit set), skips that gate.
      */
     fun passesMagnitude(
-        magnitude: Double?,
+        fovMagnitude: Double?,
         fovLimit: Double,
-        obeysSkyLimit: Boolean,
+        skyMagnitude: Double?,
         skyLimit: Double?,
-        skyMagnitude: Double? = null,
     ): Boolean =
-        passesMagnitude(
-            magnitude,
-            if (obeysSkyLimit && skyLimit != null) min(fovLimit, skyLimit) else fovLimit,
-        ) &&
-            (
-                skyMagnitude == null ||
-                    skyLimit == null ||
-                    skyMagnitude < skyLimit + StellarRamps.FADE_RANGE_MAGNITUDES
-            )
+        passesMagnitude(fovMagnitude, fovLimit) &&
+            (skyMagnitude == null || skyLimit == null || skyMagnitude <= skyLimit)
 
     /**
      * One frame's declutter candidates, held as parallel primitive arrays and reused across

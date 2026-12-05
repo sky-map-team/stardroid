@@ -112,7 +112,7 @@ class CatalogLayersTest {
     }
 
     @Test
-    fun `star labels obey the sky limit through the FOV gate`() {
+    fun `star labels carry both gates and DSO labels only the sky gate`() {
         val star = obj("star/sirius", LayerKind.STARS, "star", "Sirius", magnitude = -1.46)
         val dso = obj("dso/m31", LayerKind.DEEP_SKY, "galaxy.spiral", "M31", magnitude = 3.4)
         val starLabel =
@@ -120,8 +120,9 @@ class CatalogLayersTest {
         val dsoLabel =
             CatalogLayers.DeepSkyMapping.toScene(20, listOf(dso), emptyList()).labels.single()
 
-        assertThat(starLabel.obeysMagnitudeLimit).isTrue()
-        assertThat(dsoLabel.obeysMagnitudeLimit).isFalse()
+        assertThat(starLabel.magnitudeForThresholding).isEqualTo(-1.46)
+        assertThat(starLabel.skyLimitMagnitude).isEqualTo(-1.46)
+        assertThat(dsoLabel.magnitudeForThresholding).isNull()
         assertThat(dsoLabel.skyLimitMagnitude).isEqualTo(3.4)
     }
 
@@ -141,13 +142,13 @@ class CatalogLayersTest {
     }
 
     @Test
-    fun `star labels keep the FOV gate and no sky-limit magnitude`() {
+    fun `star labels carry their magnitude on both gates`() {
         val star = obj("star/faint", LayerKind.STARS, "star", "Faint", magnitude = 9.0)
         val label =
             CatalogLayers.StarsMapping().toScene(30, listOf(star), emptyList()).labels.single()
 
         assertThat(label.magnitudeForThresholding).isEqualTo(9.0)
-        assertThat(label.skyLimitMagnitude).isNull()
+        assertThat(label.skyLimitMagnitude).isEqualTo(9.0)
     }
 
     @Test

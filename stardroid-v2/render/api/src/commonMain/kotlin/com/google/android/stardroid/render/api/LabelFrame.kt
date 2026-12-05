@@ -89,13 +89,12 @@ class LabelFrame {
                     LabelDeclutterer.passesMagnitude(
                         label.magnitudeForThresholding,
                         magLimit,
-                        label.obeysMagnitudeLimit,
-                        if (label.obeysMagnitudeLimit || label.skyLimitMagnitude != null) {
+                        label.skyLimitMagnitude,
+                        if (label.skyLimitMagnitude != null) {
                             HorizonDimming.limit(limit, glyph.pos, horizonZenith)
                         } else {
                             null
                         },
-                        label.skyLimitMagnitude,
                     ),
             )
         }

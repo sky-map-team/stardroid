@@ -115,7 +115,13 @@ object CatalogLayers {
                 }
             val labels =
                 objects.mapNotNull { obj ->
-                    label(obj, LabelSize.STANDARD, SkyColors.STAR_LABEL, obeysMagnitudeLimit = true)
+                    label(
+                        obj,
+                        LabelSize.STANDARD,
+                        SkyColors.STAR_LABEL,
+                        fovMagnitude = obj.magnitude,
+                        skyLimitMagnitude = obj.magnitude,
+                    )
                 }
             return LayerScene(depth = depth, points = points, labels = labels)
         }
@@ -220,17 +226,17 @@ object CatalogLayers {
      * designation ("Alpha Cygni" — searchable, but not label-worthy); the declutterer ranks
      * the rest by [labelPriority].
      *
-     * Stars keep the zoom-dependent FOV→magnitude gate, being ~10^5 of them. A deep-sky label
-     * skips it and passes [skyLimitMagnitude] instead: it shows iff its icon is drawn, and the
-     * declutterer only resolves overlap, by [labelPriority].
+     * Stars pass both gates: the zoom-dependent [fovMagnitude] one, being ~10^5 of them, and the
+     * [skyLimitMagnitude] one. A deep-sky label passes only the sky gate, and the declutterer
+     * only resolves overlap, by [labelPriority].
      */
     private fun label(
         obj: CatalogObject,
         size: LabelSize,
         color: Rgba,
+        fovMagnitude: Double? = null,
         skyLimitMagnitude: Double? = null,
         offsetDp: Double = LabelStyle.DEFAULT_OFFSET_DP,
-        obeysMagnitudeLimit: Boolean = false,
     ): LabelPrimitive? {
         if (obj.name.isEmpty() || !obj.nameIsPrimary) return null
         return LabelPrimitive(
@@ -238,10 +244,9 @@ object CatalogLayers {
             text = obj.name,
             style = LabelStyle(size, color, offsetDp = offsetDp),
             priority = labelPriority(obj.magnitude),
-            magnitudeForThresholding = obj.magnitude.takeIf { skyLimitMagnitude == null },
+            magnitudeForThresholding = fovMagnitude,
             skyLimitMagnitude = skyLimitMagnitude,
             hasDetail = obj.hasInfoCard,
-            obeysMagnitudeLimit = obeysMagnitudeLimit,
         )
     }
 
