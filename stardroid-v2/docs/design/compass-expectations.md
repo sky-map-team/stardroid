@@ -1,6 +1,11 @@
 # Design: Compass expectations — warn early, interrupt gently
 
-**Status: PROPOSED — UX design, no code yet.** Decisions are numbered C1–C9 and stay C-numbers,
+**Status: C5 and C6 implemented (work item 1: the Compass screen and its rename); C1–C4 and
+C7–C9 proposed.** Until C3's snackbar lands, low accuracy shows the existing
+`calibration_low_accuracy_toast` snackbar to everyone, whose Open action leads to the Compass
+screen; the screen itself never opens automatically. Every such warning logs
+`calibration_toast_shown_ev`, and `calibration_auto_triggered_ev` is no longer logged (C8's
+retirement, brought forward with the page). Decisions are numbered C1–C9 and stay C-numbers,
 because they are specific to this design. Mockups are on a private design canvas
 (https://claude.ai/artifact/DEjhXGKg6zeL3p3wR1aFKH): welcome slide 3, the map snackbar (both
 variants), and the new Compass screen.

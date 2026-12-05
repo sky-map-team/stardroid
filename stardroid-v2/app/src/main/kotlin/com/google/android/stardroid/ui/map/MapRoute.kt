@@ -102,7 +102,7 @@ fun MapRoute(
     onOpenWhatsNew: () -> Unit,
     onOpenSupport: () -> Unit,
     onOpenTonight: () -> Unit,
-    onOpenCalibration: (userInitiated: Boolean) -> Unit,
+    onOpenCalibration: () -> Unit,
     onRequestLocationPermission: () -> Unit,
     onRequestAutoLocation: () -> Unit,
     onOpenAppSettings: () -> Unit,

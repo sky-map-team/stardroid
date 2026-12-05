@@ -126,7 +126,7 @@ import com.google.android.stardroid.ui.layers.LayerParameterState
 import com.google.android.stardroid.ui.layers.LayerToggle
 import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.resources.Res
-import com.google.android.stardroid.ui.resources.calibration_button
+import com.google.android.stardroid.ui.resources.compass_button
 import com.google.android.stardroid.ui.resources.gallery_button
 import com.google.android.stardroid.ui.resources.help_button
 import com.google.android.stardroid.ui.resources.ic_calibrate
@@ -1129,7 +1129,7 @@ fun OverflowSheet(
             if (widgetsEnabled) {
                 OverflowRow(Res.drawable.ic_widgets, Res.string.widgets_button, onOpenWidgets)
             }
-            OverflowRow(Res.drawable.ic_calibrate, Res.string.calibration_button, onOpenCalibration)
+            OverflowRow(Res.drawable.ic_calibrate, Res.string.compass_button, onOpenCalibration)
         }
     }
 }

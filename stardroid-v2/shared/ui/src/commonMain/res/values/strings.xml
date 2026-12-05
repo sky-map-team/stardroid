@@ -180,7 +180,7 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">Location</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">Sky gallery</string>
     <string name="settings_button" translation_description="Map-screen button that opens the settings screen">Settings</string>
-    <string name="calibration_button" translation_description="Map-screen button that opens the compass calibration screen">Calibrate</string>
+    <string name="compass_button" translation_description="Name of the Compass screen, which shows how well the phone\'s compass is calibrated and how to calibrate it: its menu entry, its button in Diagnostics and its title bar">Compass</string>
     <string name="help_button" translation_description="Map-screen button that opens the help dialog">Help</string>
     <string name="tutorial_button" translation_description="Map-screen menu item that replays the warm welcome tutorial">Tutorial</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">What\'s new</string>
@@ -586,36 +586,30 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="app_name" translation_description="The application name, shown under the launcher icon and in the app switcher.">Sky Map</string>
     <string name="splash_version" translation_description="Version line under the app name on the launch splash. %1$s is the app version name, e.g. 1.2.3">v%1$s</string>
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Dismiss</string>
-    <string name="snackbar_action_open" translation_description="Snackbar action button that opens the screen the snackbar refers to, e.g. the compass calibration screen">Open</string>
+    <string name="snackbar_action_open" translation_description="Snackbar action button that opens the screen the snackbar refers to, e.g. the Compass screen">Open</string>
     <string name="settings_ok" translation_description="Confirm button in settings dialogs">OK</string>
-    <string name="calibration_heading_user" translation_description="Heading shown in the compass calibration screen when the user opens it themselves">Your Phone\'s Compass</string>
-    <string name="calibration_heading_warning" translation_description="Heading shown in the compass calibration screen when it opens automatically due to low accuracy">Your Phone\'s Compass Needs Attention</string>
-    <string name="calibration_accuracy_unknown" translation_description="Sensor calibration level shown in the calibration screen">Calibration: Unknown</string>
-    <string name="calibration_accuracy_unreliable" translation_description="Sensor calibration level shown in the calibration screen">Calibration: Uncalibrated</string>
-    <string name="calibration_accuracy_low" translation_description="Sensor calibration level shown in the calibration screen">Calibration: Poor</string>
-    <string name="calibration_accuracy_medium" translation_description="Sensor calibration level shown in the calibration screen">Calibration: OK</string>
-    <string name="calibration_accuracy_high" translation_description="Sensor calibration level shown in the calibration screen">Calibration: Good</string>
-    <string name="calibration_accuracy_no_contact" translation_description="Sensor calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness">Calibration: No contact</string>
-    <string name="calibration_do_not_show_again" translation_description="Checkbox label in the compass calibration screen to suppress future automatic appearances">Do not show this again</string>
-    <string name="calibration_what_to_do"
-        translation_description="Information for the user on how to calibrate the compass when the screen auto-opens. Placeholder is the video URL. Please do not change the &lt; and &gt; markup - the &lt;blockquote&gt; renders as a highlighted callout"><![CDATA[
-Your phone\'s compass sensor is reporting poor calibration. The figure-8 motion (<a href="%s">watch a demonstration</a>) prompts your phone\'s
- hardware to reset its compass sensor — Sky Map has no control over this process.<br/><br/>
-<blockquote><b>Calibrated does not mean accurate.</b> The figure-8 gesture helps reset the sensor, but it cannot remove interference from nearby metal objects,
-car dashboards, or phone cases. If the map is still off after calibrating, those external sources are the most likely cause — not Sky Map.</blockquote>
-Move to an open area away from metal and try again.
-    ]]></string>
-    <string name="calibration_what_to_do_user"
-        translation_description="Information for the user on how to calibrate the compass when they open the calibration screen. Placeholder is the video URL. Please do not change the &lt; and &gt; markup - the &lt;blockquote&gt; renders as a highlighted callout"><![CDATA[
-Your phone is reporting its compass calibration status as shown above.<br/><br/>
-If necessary, perform the figure-8 motion (<a href="%s">watch a demonstration</a>) to prompt your phone\'s hardware to recalibrate its compass sensor.<br/><br/>
-<blockquote><b>Important:</b> calibration helps the sensor reset itself internally. It does not mean the compass is necessarily accurate!
-Local magnetic interference (metal objects, car dashboards, phone cases) can still cause your phone\'s compass to send inaccurate
-readings to Sky Map.</blockquote>
-<b>If the map isn\'t showing positions correctly the problem is likely your phone - not Sky Map!</b>
-    ]]></string>
-    <string name="calibration_low_accuracy_toast" translation_description="Brief toast shown when compass accuracy is low and the user has disabled the calibration screen">Your phone\'s compass is reporting low accuracy</string>
-    <string name="calibration_complete_toast" translation_description="Toast shown when the compass reaches high accuracy and the auto-opened calibration screen closes itself">Sensors have high accuracy</string>
+    <string name="compass_phone_reports" translation_description="Small caption on the Compass screen above the compass calibration level the phone reports, e.g. Good">Your phone reports</string>
+    <string name="compass_level_unknown" translation_description="Compass calibration level on the Compass screen, before the phone has reported one. Shown in large type. Keep short">Unknown</string>
+    <string name="compass_level_uncalibrated" translation_description="Lowest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Uncalibrated</string>
+    <string name="compass_level_poor" translation_description="Second of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Poor</string>
+    <string name="compass_level_ok" translation_description="Third of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">OK</string>
+    <string name="compass_level_good" translation_description="Highest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Good</string>
+    <string name="compass_level_no_contact" translation_description="Compass calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness. Shown in large type. Keep short">No contact</string>
+    <string name="compass_figure_eight_description" translation_description="Accessibility description of the animation on the Compass screen">A phone tracing a figure-8</string>
+    <string name="compass_wave_title" translation_description="Instruction on the Compass screen when the compass is uncalibrated or poorly calibrated">Wave your phone in a figure-8</string>
+    <string name="compass_wave_body" translation_description="Explains the figure-8 motion on the Compass screen, under Wave your phone in a figure-8">Trace a large, slow figure-8 a few times, turning your wrist as you go.</string>
+    <string name="compass_nearly_title" translation_description="Instruction on the Compass screen when the compass calibration is OK, one step below Good">Nearly there</string>
+    <string name="compass_nearly_body" translation_description="Shown on the Compass screen under Nearly there. Good is the highest calibration level">A few more slow figure-8s should bring it to Good.</string>
+    <string name="compass_good_title" translation_description="Shown on the Compass screen when the compass calibration is Good">No need to calibrate</string>
+    <string name="compass_good_body" translation_description="Shown on the Compass screen under No need to calibrate">Your phone is happy with its compass. Waving more won\'t improve it.</string>
+    <string name="compass_watch_how" translation_description="Link on the Compass screen to a video demonstrating the figure-8 calibration motion">Watch how</string>
+    <string name="compass_callout_title" translation_description="Heading of a callout on the Compass screen: a Good calibration level does not guarantee the compass points the right way">Good doesn\'t always mean accurate</string>
+    <string name="compass_callout_body" translation_description="Callout text on the Compass screen, followed by a short list of things that disturb the phone\'s compass">Sky Map can only point where your phone\'s compass hardware says, and it can\'t correct it. If the sky still looks off, something nearby is probably bending the magnetic field:</string>
+    <string name="compass_callout_case" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Take it out of a magnetic case or mount</string>
+    <string name="compass_callout_metal" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Step away from cars, railings and speakers</string>
+    <string name="compass_callout_indoors" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Indoors, steel in the building can do it too</string>
+    <string name="compass_done" translation_description="Button that closes the Compass screen">Done</string>
+    <string name="calibration_low_accuracy_toast" translation_description="Brief notice on the map when the phone reports low compass accuracy; its Open action opens the Compass screen">Your phone\'s compass is reporting low accuracy</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">This device has no compass or motion sensors, so Sky Map can\'t follow where you point it. Drag the map by hand instead.</string>
     <string name="no_sensor_warning_dismiss" translation_description="Button that dismisses the missing-sensors warning dialog.">OK</string>
     <string name="hud_alignment_reset_message" translation_description="Snackbar confirming the sensor-alignment correction was cleared; shown with an Undo action.">Alignment correction reset</string>

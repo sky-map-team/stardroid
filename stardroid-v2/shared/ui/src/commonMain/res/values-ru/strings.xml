@@ -139,7 +139,6 @@
     <string name="location_button">Местоположение</string>
     <string name="gallery_button">Галерея неба</string>
     <string name="settings_button">Настройки</string>
-    <string name="calibration_button">Калибровка</string>
     <string name="help_button">Справка</string>
     <string name="tutorial_button">Обучение</string>
     <string name="whats_new_button">Что нового</string>
@@ -543,32 +542,7 @@
     <string name="settings_ok">ОК</string>
 
     <!-- Калибровка компаса -->
-    <string name="calibration_heading_user">Компас вашего телефона</string>
-    <string name="calibration_heading_warning">Компас вашего телефона требует внимания</string>
-    <string name="calibration_accuracy_unknown">Калибровка: неизвестна</string>
-    <string name="calibration_accuracy_unreliable">Калибровка: не откалиброван</string>
-    <string name="calibration_accuracy_low">Калибровка: плохая</string>
-    <string name="calibration_accuracy_medium">Калибровка: нормальная</string>
-    <string name="calibration_accuracy_high">Калибровка: хорошая</string>
-    <string name="calibration_accuracy_no_contact">Калибровка: нет контакта с датчиком</string>
-    <string name="calibration_do_not_show_again">Больше не показывать</string>
-    <string name="calibration_what_to_do"><![CDATA[
-Датчик компаса вашего телефона сообщает о плохой калибровке. Движение «восьмёркой» (<a href="%s">посмотрите демонстрацию</a>) побуждает аппаратную часть телефона
-сбросить показания датчика компаса — Sky Map не управляет этим процессом.<br/><br/>
-<blockquote><b>Откалиброван — не значит точен.</b> Жест «восьмёркой» помогает сбросить датчик, но не может устранить помехи от находящихся рядом металлических предметов,
-панелей автомобиля или чехлов телефона. Если после калибровки карта всё равно врёт, вероятнее всего дело в этих внешних источниках, а не в Sky Map.</blockquote>
-Отойдите на открытое место подальше от металла и попробуйте снова.
-]]></string>
-    <string name="calibration_what_to_do_user"><![CDATA[
-Ваш телефон сообщает состояние калибровки компаса, показанное выше.<br/><br/>
-При необходимости выполните движение «восьмёркой» (<a href="%s">посмотрите демонстрацию</a>), чтобы побудить аппаратную часть телефона перекалибровать датчик компаса.<br/><br/>
-<blockquote><b>Важно:</b> калибровка помогает датчику сброситься изнутри. Это не значит, что компас обязательно точен!
-Местные магнитные помехи (металлические предметы, панели автомобиля, чехлы телефона) всё равно могут приводить к тому, что компас телефона передаёт в Sky Map
-неточные показания.</blockquote>
-<b>Если карта показывает положения неправильно, проблема, скорее всего, в телефоне, а не в Sky Map!</b>
-]]></string>
     <string name="calibration_low_accuracy_toast">Компас вашего телефона сообщает о низкой точности</string>
-    <string name="calibration_complete_toast">Датчики вышли на высокую точность</string>
     <string name="no_sensor_warning">На этом устройстве нет компаса и датчиков движения, поэтому Sky Map не может следовать за тем, куда вы его направляете. Перетаскивайте карту вручную.</string>
     <string name="no_sensor_warning_dismiss">ОК</string>
 

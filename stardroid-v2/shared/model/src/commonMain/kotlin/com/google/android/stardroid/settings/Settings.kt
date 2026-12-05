@@ -301,8 +301,9 @@ interface Settings {
     suspend fun setViewDirectionMode(mode: ViewDirectionMode)
 
     /**
-     * Suppress the automatic compass-calibration screen; low accuracy becomes a toast
-     * instead (v1's `no calibration dialog`).
+     * v1's `no calibration dialog`, the opt-out from the compass page opening itself. Nothing
+     * reads it now that the page only opens on request; compass-expectations.md C4 makes it the
+     * "stop reminders" switch.
      */
     val dontShowCalibrationDialog: Flow<Boolean>
 
