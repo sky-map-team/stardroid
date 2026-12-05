@@ -132,8 +132,8 @@ private fun OrionThumbnail(
                 magnitude,
                 Offset(data[i] * size.width, data[i + 1] * size.height),
                 if (isNew) added else star,
-                THUMBNAIL_STAR_SCALE,
-                THUMBNAIL_MIN_RADIUS,
+                scale = THUMBNAIL_STAR_SCALE,
+                minRadius = THUMBNAIL_MIN_RADIUS,
             )
         }
     }

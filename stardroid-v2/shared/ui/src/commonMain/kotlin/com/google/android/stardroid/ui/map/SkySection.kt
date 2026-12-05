@@ -468,7 +468,7 @@ private fun StarLegend() {
     ) {
         for (magnitude in LEGEND_MAGNITUDES) {
             Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                // Room for the biggest disc (magnitude 1, about 5.6 dp), so the numbers line up.
+                // Room for the biggest disc (magnitude 1), so the numbers line up.
                 Box(Modifier.size(LEGEND_DISC_BOX), contentAlignment = Alignment.Center) {
                     val diameter = StellarRamps.starSizeDp(magnitude.toDouble()).dp
                     val brightness = StellarRamps.starBrightness(magnitude.toDouble())

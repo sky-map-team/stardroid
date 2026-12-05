@@ -10,10 +10,8 @@
 package com.google.android.stardroid.render.api
 
 /**
- * GLSL's `smoothstep`, which Kotlin has no equivalent of. Handles `edge0 > edge1` (the
- * descending case [GroundRamp.coverage] needs) because the division flips the sense before
- * clamping — GLSL leaves that case undefined, so the transcription uses the complement form
- * instead.
+ * GLSL's `smoothstep`. Unlike GLSL it accepts `edge0 > edge1` (descending, as
+ * [GroundRamp.coverage] uses), because the division flips the sense before clamping.
  */
 internal fun smoothstep(
     edge0: Double,

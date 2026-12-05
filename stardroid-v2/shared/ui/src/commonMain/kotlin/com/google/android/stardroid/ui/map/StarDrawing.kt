@@ -21,8 +21,8 @@ internal fun DrawScope.drawCatalogueStar(
     magnitude: Double,
     center: Offset,
     color: Color,
-    scale: Float = 1f,
-    minRadius: Dp = 0.dp,
+    scale: Float,
+    minRadius: Dp,
 ): Float {
     val radius = maxOf(StellarRamps.starSizeDp(magnitude).dp.toPx() * scale / 2f, minRadius.toPx())
     drawCircle(color.copy(alpha = StellarRamps.starBrightness(magnitude)), radius, center)

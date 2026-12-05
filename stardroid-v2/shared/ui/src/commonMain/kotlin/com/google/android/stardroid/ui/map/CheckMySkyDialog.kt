@@ -175,7 +175,13 @@ private fun AsterismChart(
         for (s in asterism.stars) {
             val at = frame.offset(s)
             val radius =
-                drawCatalogueStar(s.magnitude, at, star, CHART_STAR_SCALE, CHART_MIN_STAR_RADIUS)
+                drawCatalogueStar(
+                    s.magnitude,
+                    at,
+                    star,
+                    scale = CHART_STAR_SCALE,
+                    minRadius = CHART_MIN_STAR_RADIUS,
+                )
             s.group?.let { drawLetter(measurer, labelStyle, SkyCheck.groupLetter(it), at, radius) }
         }
     }
