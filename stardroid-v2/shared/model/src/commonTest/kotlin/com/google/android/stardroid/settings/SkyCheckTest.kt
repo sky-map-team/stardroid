@@ -30,7 +30,7 @@ class SkyCheckTest {
 
     @Test
     fun `groups run from bright to faint and map to rising limits`() {
-        val limits = (0 until SkyCheck.groupCount).map { SkyCheck.limitForGroup(it)!! }
+        val limits = (0 until SkyCheck.groupCount).map { SkyCheck.limitForGroup(it) }
         assertThat(limits).isEqualTo(limits.sorted())
         assertThat(limits.distinct().size).isEqualTo(SkyCheck.groupCount)
         for (limit in limits) {
@@ -53,7 +53,7 @@ class SkyCheckTest {
         for (asterism in SkyCheck.ASTERISMS) {
             for (star in asterism.stars) {
                 val group = star.group ?: continue
-                assertThat(SkyCheck.limitForGroup(group)!! >= star.magnitude).isTrue()
+                assertThat(SkyCheck.limitForGroup(group) >= star.magnitude).isTrue()
             }
         }
     }

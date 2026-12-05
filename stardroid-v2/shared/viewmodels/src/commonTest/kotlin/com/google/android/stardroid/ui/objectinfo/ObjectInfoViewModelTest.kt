@@ -54,7 +54,6 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
-import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -144,15 +143,21 @@ class ObjectInfoViewModelTest {
         at: Instant = NOW,
         magnitudeLimit: Double? = null,
         searchPin: PinnedObject? = null,
-        limitFlow: Flow<Double?> = flowOf(magnitudeLimit),
+        skySettings: SkySettings? = null,
         searchPinBody: SolarSystemBody? = null,
-    ): ObjectInfoViewModel =
-        ObjectInfoViewModel(
+    ): ObjectInfoViewModel {
+        // Each view model gets its own limit; SkySettings reads 6.5 and fainter as no limit.
+        val sky =
+            skySettings
+                ?: SkySettings(FakeSettings().also { it.faintestStarState.value = magnitudeLimit })
+        sky.searchPin.pin(searchPin, searchPinBody)
+        return ObjectInfoViewModel(
             catalog = { repository },
             locale = locale,
             ephemeris = KeplerianEphemeris,
             now = { at },
             settings = settings,
+            skySettings = sky,
             location = { LONDON },
             computeContext = UnconfinedTestDispatcher(dispatcher.scheduler),
             moonWidgetPlaced = moonWidgetPlaced,
@@ -160,10 +165,8 @@ class ObjectInfoViewModelTest {
             upcomingPasses = passSearch ?: { upcomingPasses },
             passTimesReliable = { passTimesReliable },
             timeSource = timeSource,
-            magnitudeLimit = limitFlow,
-            searchPin = flowOf(searchPin),
-            searchPinBody = flowOf(searchPinBody),
         ).also { createdViewModels += it }
+    }
 
     private fun ObjectInfoViewModel.riseSetState(): RiseSetState? =
         live.value?.now?.filterIsInstance<CardFact.RiseSet>()?.firstOrNull()?.state
@@ -508,7 +511,7 @@ class ObjectInfoViewModelTest {
             runCurrent()
             assertThat(vm.card.value?.id).isNull()
 
-            val tolerant = viewModel(magnitudeLimit = 9.0)
+            val tolerant = viewModel(magnitudeLimit = null)
             tolerant.onSkyTap(
                 xPx = WIDTH / 2f,
                 yPx = HEIGHT / 2f,
@@ -566,7 +569,7 @@ class ObjectInfoViewModelTest {
             repository.infos[SIRIUS_ID] =
                 objectInfo(SIRIUS_ID, "Faint").copy(layerKind = LayerKind.STARS, magnitude = 6.0)
             val hidden = viewModel(magnitudeLimit = 4.0)
-            val shown = viewModel(magnitudeLimit = 7.0)
+            val shown = viewModel(magnitudeLimit = null)
 
             hidden.show(SIRIUS_ID)
             runCurrent()
@@ -610,24 +613,24 @@ class ObjectInfoViewModelTest {
             fun limit(
                 zoomReveals: Boolean,
                 fovDeg: Double,
-            ): Flow<Double?> {
+            ): SkySettings {
                 val fake = FakeSettings()
                 fake.faintestStarState.value = 4.0
                 fake.zoomRevealsState.value = zoomReveals
-                return SkySettings(fake).also { it.reportFov(fovDeg) }.effectiveLimit
+                return SkySettings(fake).also { it.reportFov(fovDeg) }
             }
 
-            val zoomed = viewModel(limitFlow = limit(zoomReveals = true, fovDeg = 3.0))
+            val zoomed = viewModel(skySettings = limit(zoomReveals = true, fovDeg = 3.0))
             zoomed.tapAtCenter()
             runCurrent()
             assertThat(zoomed.card.value?.id).isEqualTo(SIRIUS_ID)
 
-            val wide = viewModel(limitFlow = limit(zoomReveals = true, fovDeg = 45.0))
+            val wide = viewModel(skySettings = limit(zoomReveals = true, fovDeg = 45.0))
             wide.tapAtCenter()
             runCurrent()
             assertThat(wide.card.value).isNull()
 
-            val off = viewModel(limitFlow = limit(zoomReveals = false, fovDeg = 3.0))
+            val off = viewModel(skySettings = limit(zoomReveals = false, fovDeg = 3.0))
             off.tapAtCenter()
             runCurrent()
             assertThat(off.card.value).isNull()
@@ -1221,7 +1224,7 @@ class ObjectInfoViewModelTest {
             runCurrent()
             assertThat(vm.live.value?.now.orEmpty()).contains(CardFact.TooFaint)
 
-            val bright = viewModel(magnitudeLimit = 12.0)
+            val bright = viewModel(magnitudeLimit = null)
             bright.show(DSO_ID)
             runCurrent()
             assertThat(bright.live.value?.now.orEmpty()).doesNotContain(CardFact.TooFaint)

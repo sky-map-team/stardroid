@@ -71,7 +71,6 @@ import com.google.android.stardroid.camera.SkyCameraPreview
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.layers.LayerRegistry
-import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.locale.LocaleSource
 import com.google.android.stardroid.location.AndroidGeocoding
 import com.google.android.stardroid.location.LocationController
@@ -109,8 +108,8 @@ import com.google.android.stardroid.ui.diagnostics.DiagnosticsViewModel
 import com.google.android.stardroid.ui.diagnostics.GpsStatus
 import com.google.android.stardroid.ui.diagnostics.NetworkStatus
 import com.google.android.stardroid.ui.gallery.GalleryViewModel
-import com.google.android.stardroid.ui.gallery.TIANGONG_ABBREVIATION
 import com.google.android.stardroid.ui.gallery.satelliteGalleryLabel
+import com.google.android.stardroid.ui.gallery.satelliteSearchAliases
 import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.layers.VisibleStarCounter
 import com.google.android.stardroid.ui.location.LocationViewModel
@@ -120,8 +119,6 @@ import com.google.android.stardroid.ui.map.ReferenceFrame
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoViewModel
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.satellite_description
-import com.google.android.stardroid.ui.resources.satellite_search_name_iss
-import com.google.android.stardroid.ui.resources.satellite_search_name_tiangong
 import com.google.android.stardroid.ui.search.SearchViewModel
 import com.google.android.stardroid.ui.settings.SettingsViewModel
 import com.google.android.stardroid.ui.startup.AnnouncementDialog
@@ -308,18 +305,7 @@ class MainActivity : ComponentActivity() {
                     },
                     // Read on every search so the names follow a language switch: the view model
                     // outlives the activity whose context would be frozen at its creation locale.
-                    satelliteAliases = { norad ->
-                        when (norad) {
-                            SatelliteLayer.ISS_NORAD_ID ->
-                                listOf(getString(Res.string.satellite_search_name_iss))
-                            SatelliteLayer.TIANGONG_NORAD_ID ->
-                                listOf(
-                                    getString(Res.string.satellite_search_name_tiangong),
-                                    TIANGONG_ABBREVIATION,
-                                )
-                            else -> emptyList()
-                        }
-                    },
+                    satelliteAliases = ::satelliteSearchAliases,
                 )
             }
         }
@@ -368,13 +354,11 @@ class MainActivity : ComponentActivity() {
                 val time = timeController
                 ObjectInfoViewModel(
                     catalog = catalogAccess::repository,
-                    magnitudeLimit = skySettings.effectiveLimit,
-                    searchPin = skySettings.searchPin.pinned,
-                    searchPinBody = skySettings.searchPin.body,
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,
                     settings = settings,
+                    skySettings = skySettings,
                     analytics = analytics,
                     location = { locations.value },
                     moonWidgetPlaced = {

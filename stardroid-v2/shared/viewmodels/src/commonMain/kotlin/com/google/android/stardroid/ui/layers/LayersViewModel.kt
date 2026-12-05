@@ -159,14 +159,11 @@ class LayersViewModel(
     val hudEnabled: StateFlow<Boolean> =
         settings.showHud.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
-    fun setHudEnabled(enabled: Boolean) {
-        trackToggle("hud", enabled)
-        viewModelScope.launch { settings.setShowHud(enabled) }
-    }
+    fun setHudEnabled(enabled: Boolean) = toggle("hud", enabled, settings::setShowHud)
 
     /** The Sky section's "Faintest object" limit; null is the slider's "Everything" end. */
     val faintestStar: StateFlow<Double?> =
-        skySettings.faintestStarMagnitude.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+        skySettings.magnitudeLimit.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
     /**
      * Stars above the horizon under the current limit, rounded for display (0 means fewer than
@@ -174,7 +171,7 @@ class LayersViewModel(
      * ([VisibleStarCounter.BUCKET_MS]). Only computed while the sheet observes it.
      */
     val visibleStarCount: StateFlow<Int?> =
-        (visibleStars?.counts(skySettings.faintestStarMagnitude) ?: emptyFlow())
+        (visibleStars?.counts(skySettings.magnitudeLimit) ?: emptyFlow())
             .map(VisibleStarCounter::displayCount)
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
@@ -236,18 +233,17 @@ class LayersViewModel(
             trackSkyCheck(AnalyticsEvents.CHECK_MY_SKY_STEP_NONE_VISIBLE, asterismParam(asterism))
             applySkyCheck(SkyCheck.NOTHING_LIMIT)
         } else {
-            val limit = SkyCheck.limitForGroup(group) ?: return
             trackSkyCheck(
                 AnalyticsEvents.CHECK_MY_SKY_STEP_COMPLETED,
                 asterismParam(asterism),
-                AnalyticsEvents.CHECK_MY_SKY_GROUP to ('A' + group).toString(),
+                AnalyticsEvents.CHECK_MY_SKY_GROUP to SkyCheck.groupLetter(group),
             )
-            applySkyCheck(limit)
+            applySkyCheck(SkyCheck.limitForGroup(group))
         }
     }
 
     /** A "Check my sky" answer: eases the limit there like a preset, and outlives the dialog. */
-    fun applySkyCheck(magnitude: Double) {
+    private fun applySkyCheck(magnitude: Double) {
         trackLimit(magnitude, AnalyticsEvents.FAINTEST_LIMIT_SOURCE_CHECK_MY_SKY)
         viewModelScope.launch { skySettings.setLimit(magnitude, animate = true) }
     }
@@ -271,11 +267,10 @@ class LayersViewModel(
         preset: SkyPreset? = null,
     ) {
         val mag =
-            if (magnitude == null || SkySettings.normalize(magnitude) == null) {
-                AnalyticsEvents.FAINTEST_LIMIT_ALL
-            } else {
-                ((magnitude * 2).roundToInt() / 2.0).toString()
-            }
+            magnitude
+                ?.takeIf { SkySettings.normalize(it) != null }
+                ?.let { ((it * 2).roundToInt() / 2.0).toString() }
+                ?: AnalyticsEvents.FAINTEST_LIMIT_ALL
         val params =
             mutableMapOf(
                 AnalyticsEvents.FAINTEST_LIMIT_MAG to mag,
@@ -297,39 +292,29 @@ class LayersViewModel(
 
     /** The Sky section's "Dim toward the horizon" switch. */
     val dimTowardHorizon: StateFlow<Boolean> =
-        skySettings.dimTowardHorizon.stateIn(viewModelScope, SharingStarted.Eagerly, true)
+        settings.dimTowardHorizon.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
-    fun setDimTowardHorizon(enabled: Boolean) {
-        trackToggle("dim_toward_horizon", enabled)
-        viewModelScope.launch { skySettings.setDimTowardHorizon(enabled) }
-    }
+    fun setDimTowardHorizon(enabled: Boolean) =
+        toggle("dim_toward_horizon", enabled, settings::setDimTowardHorizon)
 
     /** The Sky section's "Star colors" switch (sky-legibility.md §3). */
     val starColors: StateFlow<Boolean> =
         settings.starColors.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
-    fun setStarColors(enabled: Boolean) {
-        trackToggle("star_colors", enabled)
-        viewModelScope.launch { settings.setStarColors(enabled) }
-    }
+    fun setStarColors(enabled: Boolean) = toggle("star_colors", enabled, settings::setStarColors)
 
-    /** The Sky section's "Reveal fainter stars when zoomed in" switch. */
+    /** The Sky section's "Reveal fainter objects when zoomed in" switch. */
     val zoomReveals: StateFlow<Boolean> =
-        skySettings.zoomReveals.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+        settings.zoomReveals.stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
-    fun setZoomReveals(enabled: Boolean) {
-        trackToggle("zoom_reveals", enabled)
-        viewModelScope.launch { skySettings.setZoomReveals(enabled) }
-    }
+    fun setZoomReveals(enabled: Boolean) = toggle("zoom_reveals", enabled, settings::setZoomReveals)
 
     /** The Sky section's "Bright star glow" switch (sky-legibility.md §2.3). */
     val firstMagnitudeGlow: StateFlow<Boolean> =
         settings.firstMagnitudeGlow.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
-    fun setFirstMagnitudeGlow(enabled: Boolean) {
-        trackToggle("bright_star_glow", enabled)
-        viewModelScope.launch { settings.setFirstMagnitudeGlow(enabled) }
-    }
+    fun setFirstMagnitudeGlow(enabled: Boolean) =
+        toggle("bright_star_glow", enabled, settings::setFirstMagnitudeGlow)
 
     // Registry parameters minus notification opt-ins while the experiment is off.
     private val offeredParameters =
@@ -381,15 +366,19 @@ class LayersViewModel(
     fun setEnabled(
         id: LayerId,
         enabled: Boolean,
-    ) {
-        trackToggle(id.id, enabled)
-        viewModelScope.launch { settings.setLayerEnabled(id, enabled) }
-    }
+    ) = toggle(id.id, enabled) { settings.setLayerEnabled(id, it) }
 
-    fun setSkyGradientEnabled(enabled: Boolean) {
-        // Not a layer internally, but it toggles alongside them in the sheet.
-        trackToggle("sky_gradient", enabled)
-        viewModelScope.launch { settings.setShowSkyGradient(enabled) }
+    // Not a layer internally, but it toggles alongside them in the sheet.
+    fun setSkyGradientEnabled(enabled: Boolean) =
+        toggle("sky_gradient", enabled, settings::setShowSkyGradient)
+
+    private fun toggle(
+        name: String,
+        enabled: Boolean,
+        write: suspend (Boolean) -> Unit,
+    ) {
+        trackToggle(name, enabled)
+        viewModelScope.launch { write(enabled) }
     }
 
     /** v1's layer toggle event; the stable `LayerId` replaces the `source_provider.N` map. */

@@ -153,7 +153,7 @@ interface Settings {
 
     suspend fun setDimTowardHorizon(enabled: Boolean)
 
-    /** "Reveal fainter stars when zoomed in" (sky-legibility.md §1.8): default off. */
+    /** "Reveal fainter objects when zoomed in" (sky-legibility.md §1.8): default off. */
     val zoomReveals: Flow<Boolean>
 
     suspend fun setZoomReveals(enabled: Boolean)

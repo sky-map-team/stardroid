@@ -110,7 +110,7 @@ class SearchViewModel(
      */
     private val satelliteAliases: suspend (noradId: Int) -> List<String> = { emptyList() },
     /** Holds the searched star so the map draws it even when the magnitude limit hides it. */
-    private val searchPin: SearchPin = SearchPin(),
+    private val searchPin: SearchPin,
 ) : ViewModel() {
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
@@ -205,20 +205,26 @@ class SearchViewModel(
                 // A live satellite has a card even with no catalog row.
                 val objectId = hit.id.takeIf { isSatellite || info != null }
                 activate(SearchTarget(hit.name, direction, hit.searchFovDeg, trackedId, objectId))
-                val pinnable = info?.takeIf { it.layerKind in PINNABLE_KINDS }
+                val kind = info?.layerKind?.takeIf { it in PINNABLE_KINDS }
+                val pinned =
+                    if (info != null && kind != null) {
+                        info.magnitude?.let {
+                            PinnedObject(
+                                direction,
+                                hit.name,
+                                it,
+                                info.colorIndex,
+                                info.id,
+                                kind,
+                                info.type,
+                                info.sizeArcmin,
+                            )
+                        }
+                    } else {
+                        null
+                    }
                 searchPin.pin(
-                    pinnable?.magnitude?.let {
-                        PinnedObject(
-                            direction,
-                            hit.name,
-                            it,
-                            pinnable.colorIndex,
-                            pinnable.id,
-                            pinnable.layerKind ?: LayerKind.STARS,
-                            pinnable.type,
-                            pinnable.sizeArcmin,
-                        )
-                    },
+                    pinned,
                     SolarSystemIds.bodyFor(hit.id),
                 )
             } else {

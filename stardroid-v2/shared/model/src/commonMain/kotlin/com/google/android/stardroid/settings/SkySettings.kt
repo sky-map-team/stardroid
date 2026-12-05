@@ -51,11 +51,11 @@ class SkySettings(
     private val generation = MutableStateFlow(0)
     private val animatingTo = MutableStateFlow<Preview?>(null)
 
-    /** The star being searched for, drawn even past the limit (sky-legibility.md §1.9). */
+    /** The star, deep-sky object or planet being searched for, drawn even past the limit. */
     val searchPin = SearchPin()
 
-    /** The faintest star the user wants drawn, or null for no limit (the default). */
-    val faintestStarMagnitude: Flow<Double?> =
+    /** The faintest object the user wants drawn, or null for no limit (the default). */
+    val magnitudeLimit: Flow<Double?> =
         combine(settings.faintestStarMagnitude, preview) { stored, live ->
             if (live != null) live.magnitude else stored
         }.distinctUntilChanged()
@@ -65,19 +65,13 @@ class SkySettings(
      * any other route (slider, calibration) that moves it off a preset clears this.
      */
     val selectedPreset: Flow<SkyPreset?> =
-        combine(settings.faintestStarMagnitude, preview, animatingTo) { stored, live, target ->
-            SkyPreset.matching(target?.magnitude ?: if (live != null) live.magnitude else stored)
+        combine(magnitudeLimit, animatingTo) { live, target ->
+            SkyPreset.matching(target?.magnitude ?: live)
         }.distinctUntilChanged()
-
-    /** What `RenderState.magnitudeLimit` gets. Only the manual limit feeds it so far. */
-    val magnitudeLimit: Flow<Double?> get() = faintestStarMagnitude
-
-    /** The user's "Dim toward the horizon" choice, whether or not a limit is set. */
-    val dimTowardHorizon: Flow<Boolean> get() = settings.dimTowardHorizon
 
     /** Whether the horizon term applies: chosen, and there is a limit for it to lower. */
     val horizonDimmingActive: Flow<Boolean> =
-        combine(dimTowardHorizon, magnitudeLimit) { on, limit -> on && limit != null }
+        combine(settings.dimTowardHorizon, magnitudeLimit) { on, limit -> on && limit != null }
             .distinctUntilChanged()
 
     /**
@@ -96,22 +90,6 @@ class SkySettings(
                 .distinctUntilChanged()
         }
 
-    suspend fun setDimTowardHorizon(enabled: Boolean) {
-        settings.setDimTowardHorizon(enabled)
-    }
-
-    /** The user's "Reveal fainter stars when zoomed in" choice. */
-    val zoomReveals: Flow<Boolean> get() = settings.zoomReveals
-
-    /** Whether the zoom term applies: chosen, and there is a limit for it to raise. */
-    val zoomRevealsActive: Flow<Boolean> =
-        combine(zoomReveals, magnitudeLimit) { on, limit -> on && limit != null }
-            .distinctUntilChanged()
-
-    suspend fun setZoomReveals(enabled: Boolean) {
-        settings.setZoomReveals(enabled)
-    }
-
     private val fovDeg = MutableStateFlow(NO_ZOOM_FOV_DEG)
 
     /** The map reports its field of view here, for [effectiveLimit]. */
@@ -125,7 +103,7 @@ class SkySettings(
      * tap. Horizon dimming is per direction and stays out of it.
      */
     val effectiveLimit: Flow<Double?> =
-        combine(magnitudeLimit, zoomRevealsActive, fovDeg) { limit, zoom, fov ->
+        combine(magnitudeLimit, settings.zoomReveals, fovDeg) { limit, zoom, fov ->
             ZoomReveal.limit(limit, zoom, fov)
         }.distinctUntilChanged()
 

@@ -1271,13 +1271,9 @@ fun LayersSheet(
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.padding(bottom = 4.dp).alpha(chrome),
             )
-            // First, because it decides which stars every layer below shows; presets will join
-            // it here (sky-legibility.md §1.7).
             checkReady?.let { ready ->
                 CheckMySkyDialog(
-                    asterism = ready.asterism,
-                    direction = ready.direction,
-                    northDown = ready.northDown,
+                    ready = ready,
                     onChoose = {
                         layersViewModel.completeSkyCheck(ready.asterism, it)
                         checkReady = null
