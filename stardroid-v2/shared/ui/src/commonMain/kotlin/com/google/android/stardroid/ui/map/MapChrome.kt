@@ -185,6 +185,7 @@ import com.google.android.stardroid.ui.resources.layer_help_options_grid
 import com.google.android.stardroid.ui.resources.layer_help_options_meteor_showers
 import com.google.android.stardroid.ui.resources.layer_help_options_satellites
 import com.google.android.stardroid.ui.resources.layer_help_options_solar_system
+import com.google.android.stardroid.ui.resources.layer_help_options_stars
 import com.google.android.stardroid.ui.resources.layer_help_satellites
 import com.google.android.stardroid.ui.resources.layer_help_sky_gradient
 import com.google.android.stardroid.ui.resources.layer_help_solar_system
@@ -1195,7 +1196,7 @@ fun LayersSheet(
     val selectedPreset by layersViewModel.selectedPreset.collectAsStateWithLifecycle()
     // Picked when the button is pressed, so the chart does not change under the user's finger.
     var checkReady by remember { mutableStateOf<SkyCheck.Availability.Ready?>(null) }
-    val skyCheck = remember(layersViewModel) { layersViewModel.skyCheckAvailability() }
+    val skyCheck = remember(layersViewModel) { layersViewModel.skyCheckShown() }
     val dimTowardHorizon by layersViewModel.dimTowardHorizon.collectAsStateWithLifecycle()
     val zoomReveals by layersViewModel.zoomReveals.collectAsStateWithLifecycle()
     val visibleStarCount by layersViewModel.visibleStarCount.collectAsStateWithLifecycle()
@@ -1266,10 +1267,13 @@ fun LayersSheet(
                     direction = ready.direction,
                     northDown = ready.northDown,
                     onChoose = {
-                        layersViewModel.applySkyCheck(it)
+                        layersViewModel.completeSkyCheck(ready.asterism, it)
                         checkReady = null
                     },
-                    onDismiss = { checkReady = null },
+                    onDismiss = {
+                        layersViewModel.cancelSkyCheck(ready.asterism)
+                        checkReady = null
+                    },
                 )
             }
             Box(Modifier.alpha(chrome)) { LayerGroupHeader(Res.string.layers_group_sky) }
@@ -1280,8 +1284,7 @@ fun LayersSheet(
                 onPreset = layersViewModel::selectPreset,
                 skyCheck = skyCheck,
                 onCheckMySky = {
-                    checkReady =
-                        layersViewModel.skyCheckAvailability() as? SkyCheck.Availability.Ready
+                    checkReady = layersViewModel.openSkyCheck()
                 },
                 onPreview = layersViewModel::previewFaintestStar,
                 onCommit = layersViewModel::setFaintestStar,
@@ -1687,7 +1690,8 @@ private class LayerHelp(
 
 private fun layerHelp(id: LayerId): LayerHelp =
     when (id) {
-        CatalogLayers.STARS_LAYER_ID -> LayerHelp(Res.string.layer_help_stars)
+        CatalogLayers.STARS_LAYER_ID ->
+            LayerHelp(Res.string.layer_help_stars, Res.string.layer_help_options_stars)
         CatalogLayers.CONSTELLATIONS_LAYER_ID -> LayerHelp(Res.string.layer_help_constellations)
         CatalogLayers.DEEP_SKY_LAYER_ID -> LayerHelp(Res.string.layer_help_deep_sky)
         SolarSystemLayer.LAYER_ID ->
