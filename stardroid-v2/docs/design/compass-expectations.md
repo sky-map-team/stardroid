@@ -1,6 +1,11 @@
 # Design: Compass expectations — warn early, interrupt gently
 
-**Status: PROPOSED — UX design, no code yet.** Decisions are numbered C1–C9 and stay C-numbers,
+**Status: C5 and C6 implemented (work item 1: the Compass screen and its rename); C1–C4 and
+C7–C9 proposed.** Until C3's snackbar lands, low accuracy shows the existing
+`calibration_low_accuracy_toast` snackbar to everyone, whose Open action leads to the Compass
+screen; the screen itself never opens automatically. Every such warning logs
+`calibration_toast_shown_ev`, and `calibration_auto_triggered_ev` is no longer logged (C8's
+retirement, brought forward with the page). Decisions are numbered C1–C9 and stay C-numbers,
 because they are specific to this design. Mockups are on a private design canvas
 (https://claude.ai/artifact/DEjhXGKg6zeL3p3wR1aFKH): welcome slide 3, the map snackbar (both
 variants), and the new Compass screen.
@@ -192,8 +197,9 @@ Deleted: `warm_welcome_slide3_compass_calib`, `calibration_heading_warning`,
 `calibration_low_accuracy_toast`, `calibration_complete_toast`, `warm_welcome_sensor_ok` /
 `_missing` if C2 drops the per-sensor rows' descriptions.
 
-The help text's calibrate section (`help_calibrate`) and the troubleshooting entry are reworded
-to match C5's language. All of this leaves every primary locale stale: propose a
+The help text's calibrate section (`help_calibrate`) is reworded to match C5's language. The
+troubleshooting entry was left as is: its wording (calibrated is not accurate; metal, dashboards
+and magnetic cases; move to an open area) already matches C5. All of this leaves every primary locale stale: propose a
 `tm translate --all-primary --include-stale` run in the PR rather than running it.
 
 The meter's four level labels may not fit at 11 sp in German or Russian. If they don't, drop

@@ -21,7 +21,6 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -63,7 +62,6 @@ import com.google.android.stardroid.ui.objectinfo.ObjectInfoCard
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoViewModel
 import com.google.android.stardroid.ui.onboarding.WelcomeScreen
 import com.google.android.stardroid.ui.resources.Res
-import com.google.android.stardroid.ui.resources.calibration_complete_toast
 import com.google.android.stardroid.ui.resources.support_email
 import com.google.android.stardroid.ui.resources.support_share_message
 import com.google.android.stardroid.ui.search.SearchViewModel
@@ -82,7 +80,6 @@ import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
 import com.google.android.stardroid.ui.tonight.TonightSheet
 import com.google.android.stardroid.ui.tonight.TonightViewModel
 import com.google.android.stardroid.ui.widgets.WidgetsExplainerSheet
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
 import platform.UIKit.UIViewController
 
@@ -169,8 +166,8 @@ private fun SkyMapScreen(
     val nightMode by mapViewModel.nightMode.collectAsState()
     val gates by startup.state.collectAsState()
     val sensorWarningSuppressed by startup.suppressMissingSensorWarning.collectAsState()
-    // Owned here and shown by the map, so a page that closes back to the map (calibration's
-    // calibrated notice) can leave a snackbar there, as Android's nav host does.
+    // Owned here and shown by the map, so a page that closes back to the map can leave a
+    // snackbar there, as Android's nav host does.
     val snackbarHostState = remember { SnackbarHostState() }
     // The full-screen pages over the map, standing in for Android's navigation routes: a stack,
     // so back from a page opened from another (Settings from Help) returns there, as Android pops.
@@ -190,7 +187,6 @@ private fun SkyMapScreen(
     val diagnosticsPlatform = remember { iosDiagnosticsPlatform() }
     val supportEmail = stringResource(Res.string.support_email)
     val shareMessage = formattedStringResource(Res.string.support_share_message, SHARE_LINK)
-    val scope = rememberCoroutineScope()
     LaunchedEffect(Unit) {
         // A tapped notification: back to the map (the gallery shows cards itself), then the card.
         // While the terms or the tour cover the map the card waits, as Android's does.
@@ -242,16 +238,14 @@ private fun SkyMapScreen(
                 onOpenSupport = { open(Page.SUPPORT) },
                 onOpenWidgets = { showWidgetsExplainer = true },
                 onOpenTonight = tonightViewModel::open,
-                onOpenCalibration = { userInitiated ->
-                    open(if (userInitiated) Page.CALIBRATION else Page.CALIBRATION_PROMPT)
-                },
+                onOpenCalibration = { open(Page.CALIBRATION) },
                 // The system prompt, shown after the EULA, is iOS's rationale.
                 onRequestLocationPermission = null,
                 onRequestAutoLocation = onRequestAutoLocation,
                 onOpenAppSettings = onOpenAppSettings,
                 covered = covered,
                 onIdleChanged = { mapIdle = it },
-                // Calibrate lives in Diagnostics (and Help links to it).
+                // Compass lives in Diagnostics (and Help links to it).
                 calibrationInMenu = false,
                 mapApiKey = GEOAPIFY_MAPS_API_KEY.takeUnless { it == "unset" || it.isEmpty() },
             ) { onTap, onDoubleTap ->
@@ -338,21 +332,13 @@ private fun SkyMapScreen(
                         onOpenCalibration = { open(Page.CALIBRATION) },
                     )
                 }
-                Page.CALIBRATION, Page.CALIBRATION_PROMPT -> {
-                    val calibrated = stringResource(Res.string.calibration_complete_toast)
+                Page.CALIBRATION ->
                     CompassCalibrationScreen(
                         calibrationViewModel,
                         nightMode = nightMode,
-                        userInitiated = page == Page.CALIBRATION,
                         demoVideoUrl = CALIBRATION_VIDEO_URL,
-                        // The prompt closes itself once the compass reads High, as on Android.
-                        onCalibrated = {
-                            scope.launch { snackbarHostState.showSnackbar(calibrated) }
-                            back()
-                        },
                         onBack = ::back,
                     )
-                }
                 // A replay: no analytics funnel, and nothing re-marked as seen (as on Android).
                 // Finishing or skipping lands on the map, taking Help with it if Help opened
                 // it, as Android's replay pops to the map; back still returns to Help.
@@ -541,14 +527,8 @@ private enum class Page {
     /** The warm welcome, replayed from the overflow sheet or Help. */
     TUTORIAL,
 
-    /** Compass calibration, opened from Diagnostics or Help. */
+    /** The Compass screen, opened from Diagnostics, Help or the low-accuracy snackbar. */
     CALIBRATION,
-
-    /**
-     * Compass calibration, opened by the low-accuracy monitor: it offers the opt-out, and closes
-     * itself once the compass reads High.
-     */
-    CALIBRATION_PROMPT,
 }
 
 /** A third-party iPhone compass calibration video; to be replaced by our own. */

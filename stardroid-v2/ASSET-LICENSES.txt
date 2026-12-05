@@ -62,15 +62,6 @@ res/drawable/moon_widget_preview_disc.xml
 shared/ui/src/commonMain/res/drawable/ic_*.xml
 
 
-[apache-v1]
-# Inherited from Sky Map v1 under Apache-2.0. The time-travel sounds - the only
-# Google-authored material v2 carried - were removed in #151, leaving one file.
-# calib.gif was added to v1 in 2016, after the 2012 Google release, so it is not
-# Google's either; its authorship has not been established. See NOTICE.md.
-# If it turns out to be our own work it belongs in [gpl], and this section goes.
-assets/calibration/calib.gif
-
-
 [third-party]
 # Scientific imagery under its own terms — public domain (NASA/ESA/JPL), CC BY 4.0
 # (ESO, IAU, IAU/Sky & Telescope, EHT) or CC BY-SA 4.0 (individual Commons contributors,

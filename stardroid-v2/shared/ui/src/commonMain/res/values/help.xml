@@ -246,15 +246,16 @@ device\'s <a href="skymap://app-settings"><b>App Settings → Permissions</b></a
     <p>When reporting a problem, tap the share button at the top of the page to email these details to us at <a href="mailto:skymapdevs@gmail.com">skymapdevs@gmail.com</a>. You can read and edit the report before sending it.</p>
     ]]></string>
 
-    <string name="help_calibrate" translation_description="Help section: the calibrate page. Please do not change the markup"><![CDATA[
-    <h2>Calibrate</h2>
-    From time to time you should calibrate your phone\'s compass – <a href="skymap://calibrate">this page</a> shows you how. Sky Map will
-    also warn you if your compass requires calibration.
-    <blockquote><b>IMPORTANT:</b> A calibrated compass does NOT mean an <b>accurate</b> compass.
-    All calibration does is reset the compass internally. It can still be inaccurate due to nearby
-    magnetic interference or simply bad hardware. Almost all accuracy issues are due to the
-    phone\'s hardware and are <b>nothing to do with Sky Map</b>. All Sky Map does is report to
-    you what the phone is reporting to it.</blockquote>
+    <string name="help_calibrate" translation_description="Help section: the Compass page, which shows the phone\'s compass calibration level. Please do not change the markup"><![CDATA[
+    <h2>Compass</h2>
+    <p>Sky Map points wherever your phone\'s compass says. <a href="skymap://calibrate">The Compass page</a> shows the
+    calibration level your phone reports, and whether a figure-8 wave would help. Sky Map will also let you know when
+    your phone reports low accuracy.</p>
+    <blockquote><b>Good doesn\'t always mean accurate.</b> The figure-8 resets the sensor, but it can\'t remove
+    interference. Phone compass hardware is often a few degrees off, sometimes more, and Sky Map can only follow what it
+    reports: it can\'t correct it. If the sky still looks off, something nearby is probably bending the magnetic field.
+    Take your phone out of a magnetic case or mount, and step away from cars, railings and speakers. Indoors, steel in
+    the building can do it too.</blockquote>
     <br/>
     <p>See the <a href="skymap://help#troubleshooting">troubleshooting section</a> below for more help.</p>
     ]]></string>

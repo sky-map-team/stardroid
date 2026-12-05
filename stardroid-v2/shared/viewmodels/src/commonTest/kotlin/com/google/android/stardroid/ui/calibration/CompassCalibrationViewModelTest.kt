@@ -9,7 +9,6 @@
 
 package com.google.android.stardroid.ui.calibration
 
-import com.google.android.stardroid.sensors.CalibrationPrompt
 import com.google.android.stardroid.sensors.FakeSensorStatusSource
 import com.google.android.stardroid.sensors.SensorAccuracy
 import com.google.android.stardroid.sensors.SensorKind
@@ -66,21 +65,10 @@ class CompassCalibrationViewModelTest {
         }
 
     @Test
-    fun `dont-show-again round-trips through settings`() =
+    fun `warnings surface the monitor's nudges`() =
         testScope.runTest {
-            runCurrent()
-            assertThat(viewModel.dontShowAgain.value).isFalse()
-            viewModel.setDontShowAgain(true)
-            runCurrent()
-            assertThat(viewModel.dontShowAgain.value).isTrue()
-            assertThat(settings.dontShowCalibrationDialogState.value).isTrue()
-        }
-
-    @Test
-    fun `prompts surface the monitor's nudges`() =
-        testScope.runTest {
-            val prompts = mutableListOf<CalibrationPrompt>()
-            val collector = launch { viewModel.prompts.collect { prompts.add(it) } }
+            val warnings = mutableListOf<Unit>()
+            val collector = launch { viewModel.lowAccuracyWarnings.collect { warnings.add(it) } }
             runCurrent()
 
             sensors.emit(
@@ -89,7 +77,7 @@ class CompassCalibrationViewModelTest {
             )
             runCurrent()
 
-            assertThat(prompts).containsExactly(CalibrationPrompt.SCREEN)
+            assertThat(warnings).hasSize(1)
             collector.cancel()
         }
 
