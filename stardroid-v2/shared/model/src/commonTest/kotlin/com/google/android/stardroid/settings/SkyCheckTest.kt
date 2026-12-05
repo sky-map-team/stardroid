@@ -106,6 +106,31 @@ class SkyCheckTest {
     }
 
     @Test
+    fun `Orion is upside down from the south and upright from the north`() {
+        assertThat(SkyCheck.northIsDown(SkyCheck.ORION, southern)).isTrue()
+        assertThat(SkyCheck.northIsDown(SkyCheck.ORION, northern)).isFalse()
+    }
+
+    @Test
+    fun `turns on the asterism's declination against the latitude`() {
+        // Pleiades, dec +24: upright from 50 N, but north of the zenith from 20 N.
+        assertThat(SkyCheck.northIsDown(SkyCheck.PLEIADES, northern)).isFalse()
+        assertThat(SkyCheck.northIsDown(SkyCheck.PLEIADES, LatLong(20.0, 0.0))).isTrue()
+        // Scorpius, dec -32, is north of the zenith from Sydney.
+        assertThat(SkyCheck.northIsDown(SkyCheck.SCORPIUS, LatLong(-33.9, 151.2))).isTrue()
+    }
+
+    @Test
+    fun `availability carries the orientation`() {
+        val sydney = LatLong(-33.9, 151.2)
+        val time = Instant.parse("2027-07-15T10:00:00Z")
+        val ready = SkyCheck.availability(sydney, time) as SkyCheck.Availability.Ready
+        assertThat(ready.northDown).isTrue()
+        val north = SkyCheck.availability(northern, winterNight) as SkyCheck.Availability.Ready
+        assertThat(north.northDown).isFalse()
+    }
+
+    @Test
     fun `never offers the Little Dipper from the south`() {
         val sydney = LatLong(-33.9, 151.2)
         for (hour in 0 until 24) {

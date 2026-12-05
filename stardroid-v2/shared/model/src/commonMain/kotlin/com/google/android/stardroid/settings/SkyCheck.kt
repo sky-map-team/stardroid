@@ -72,6 +72,9 @@ object SkyCheck {
     sealed interface Availability {
         data class Ready(
             val asterism: Asterism,
+            // The asterism is north of the zenith, so the observer faces north and sees the chart
+            // turned half way round: north down, east right.
+            val northDown: Boolean = false,
         ) : Availability
 
         /** The Sun is too high for faint stars to show. */
@@ -98,8 +101,18 @@ object SkyCheck {
                 .map { it to altitudeDeg(it.center, time, location) }
                 .filter { (_, altitude) -> altitude >= MIN_ALTITUDE_DEG }
                 .maxByOrNull { (_, altitude) -> altitude }
-        return best?.let { Availability.Ready(it.first) } ?: Availability.NothingUp
+        return best?.let { Availability.Ready(it.first, northIsDown(it.first, location)) }
+            ?: Availability.NothingUp
     }
+
+    /**
+     * True when [asterism] culminates north of the zenith, as Orion does from the south. Exact on
+     * the meridian; away from it the real sky is tilted, and this stays the nearer of the two.
+     */
+    fun northIsDown(
+        asterism: Asterism,
+        location: LatLong,
+    ): Boolean = asterism.center.decDeg > location.latitudeDeg
 
     // Positions are schematic: relative, in degrees, east to the left. Magnitudes are catalogue.
     val LITTLE_DIPPER =
