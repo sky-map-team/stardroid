@@ -245,7 +245,6 @@ class LabelPipelineTest {
         // A DSO or planet label: no FOV gate, just the sky limit, like a star's.
         val planet = label("Neptune", skyLimit = 7.8)
         assertThat(layout(atlas(planet), magnitudeLimit = 8.0).size).isEqualTo(1)
-        // Exactly at the limit is still there.
         assertThat(layout(atlas(planet), magnitudeLimit = 7.8).size).isEqualTo(1)
         // Past it, even within the object's 0.5 mag icon fade, the label is gone.
         assertThat(layout(atlas(planet), magnitudeLimit = 7.6).size).isEqualTo(0)
@@ -269,7 +268,7 @@ class LabelPipelineTest {
         // Mag 8.2 is far past the ~3.7 FOV threshold, yet it shows under a loose limit.
         val faint = label("Neptune", skyLimit = 8.2)
         assertThat(layout(atlas(faint), magnitudeLimit = 9.0).size).isEqualTo(1)
-        // On the horizon the 9.0 limit falls to 7.5; 8.2 is past its 0.5 soft edge.
+        // On the horizon the 9.0 limit falls to 7.5, and 8.2 is past it.
         assertThat(layout(atlas(faint), 9.0, horizonZenith = Vector3.UNIT_Z).size).isEqualTo(0)
         assertThat(layout(atlas(faint), 9.0, horizonZenith = Vector3.UNIT_X).size).isEqualTo(1)
     }
@@ -304,7 +303,7 @@ class LabelPipelineTest {
     }
 
     @Test
-    fun labelsThatDoNotObeyTheLimitKeepTheirExemptions() {
+    fun labelsWithoutASkyGateAreExemptFromTheLimit() {
         // A label with only an FOV gate has no sky gate, and one with no gates is exempt from both.
         val dso = label("M57", pos = Vector3.UNIT_X, magnitude = 1.0)
         val planet = label("Neptune", pos = Vector3(1.0, 0.3, 0.0).normalized(), magnitude = null)

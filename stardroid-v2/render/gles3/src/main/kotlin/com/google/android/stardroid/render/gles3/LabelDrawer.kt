@@ -341,14 +341,15 @@ object LabelDrawer {
                 glyph.priority,
                 eligible =
                     LabelDeclutterer.passesMagnitude(
-                        glyph.magnitude,
-                        magLimit,
-                        glyph.skyLimitMagnitude,
-                        if (glyph.skyLimitMagnitude != null) {
-                            HorizonDimming.limit(magnitudeLimit, glyph.pos, horizonZenith)
-                        } else {
-                            null
-                        },
+                        fovMagnitude = glyph.magnitude,
+                        fovLimit = magLimit,
+                        skyMagnitude = glyph.skyLimitMagnitude,
+                        skyLimit =
+                            if (glyph.skyLimitMagnitude != null) {
+                                HorizonDimming.limit(magnitudeLimit, glyph.pos, horizonZenith)
+                            } else {
+                                null
+                            },
                     ),
             )
         }

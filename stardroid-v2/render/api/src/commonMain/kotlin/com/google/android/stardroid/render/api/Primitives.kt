@@ -156,7 +156,7 @@ data class EclipseShadow(
  * cutoff (zoom in → fainter labels appear).
  *
  * [skyLimitMagnitude] is the sky gate: the label is dropped once this magnitude is past the
- * (horizon-lowered) `RenderState.magnitudeLimit`, so it goes when taps stop accepting the object.
+ * (horizon-lowered) `RenderState.magnitudeLimit`.
  * The object's icon or image still fades out over the next [ObjectFade] range, unlabelled
  * (sky-legibility.md §1.9).
  *

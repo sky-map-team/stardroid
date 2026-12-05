@@ -204,7 +204,7 @@ below 30°.
 
 - Objects past the limit **fade** over a 0.5-mag soft edge (the existing `FADE_RANGE_MAGNITUDES`).
   The limit moves continuously through twilight, so stars come out one by one, the way they do
-  in the real sky.
+  in the real sky. Their labels go at the limit itself; only the dot, icon or image fades.
 - **Search always wins.** Searching for a hidden object draws it, with its label and the search
   arrow. Its info card adds one line: "Too faint to see from here without binoculars".
 - **Tap-to-identify ignores hidden objects.** Tapping empty sky never selects something you were
@@ -502,7 +502,8 @@ rule**:
 ### 8.1 Labels
 
 - **Labels obey the visibility limit.** The pre-filter becomes `min(FOV threshold, local
-  limit)` for stars. DSO and planet labels skip the FOV threshold and hide once the object passes the limit, like stars, while its icon or image fades out unlabelled over the next 0.5 mag (§1.9).
+  limit)` for stars. DSO and planet labels skip the FOV threshold and hide at the limit; the
+  icon or image fades out unlabelled over the next 0.5 mag (§1.9).
 - **Three type styles, not three colours:**
   - constellations in spaced small caps at lower contrast (region names);
   - stars in regular weight;

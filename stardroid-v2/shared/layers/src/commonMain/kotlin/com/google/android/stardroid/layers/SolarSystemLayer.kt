@@ -200,9 +200,9 @@ class SolarSystemLayer(
                             clearanceMinSizeDp = MIN_BODY_SIZE_DP * LABEL_CLEARANCE,
                         ),
                     priority = CatalogLayers.labelPriority(magnitude),
-                    // No FOV gate: there are ten bodies, and a planet is labeled whenever it is
-                    // drawn. The sky limit alone hides it, by live magnitude, as it fades the
-                    // image. Priority keeps the honest brightness order.
+                    // No FOV gate: there are ten bodies. The sky limit alone hides the label, by
+                    // live magnitude, while the image fades over the next 0.5 mag. Priority keeps
+                    // the honest brightness order.
                     magnitudeForThresholding = null,
                     skyLimitMagnitude = limitMagnitude,
                     // Every solar-system body ships an info card, so every one of these

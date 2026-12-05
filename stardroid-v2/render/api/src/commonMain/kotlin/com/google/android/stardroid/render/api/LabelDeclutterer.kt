@@ -86,10 +86,9 @@ object LabelDeclutterer {
     ): Boolean = magnitude == null || magnitude <= magnitudeLimit
 
     /**
-     * Pass 2 for one label, two independent gates (sky-legibility §8.1). The FOV gate passes while
-     * [fovMagnitude] is within the zoom cutoff [fovLimit]; the sky gate passes while [skyMagnitude]
-     * is within [skyLimit], the same "past the limit is gone" test as taps. A null magnitude, or a
-     * null [skyLimit] (no limit set), skips that gate.
+     * Pass 2 for one label (sky-legibility §8.1): passes while [fovMagnitude] is within [fovLimit]
+     * (the FOV gate) and [skyMagnitude] within [skyLimit] (the sky gate). A null magnitude or a
+     * null [skyLimit] skips that gate.
      */
     fun passesMagnitude(
         fovMagnitude: Double?,
