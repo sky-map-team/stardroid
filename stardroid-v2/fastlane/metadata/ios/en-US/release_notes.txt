@@ -1,11 +1,5 @@
-• Notifications: optional alerts for meteor shower peaks, lunar eclipses and a summary of tonight's sky, at most one a day. Everything is off until you turn it on in Settings.
-• Widgets: add the Moon, Tonight and Countdown widgets to your Home Screen or Lock Screen for an at-a-glance look at the sky.
-• Solar eclipses: solar eclipses are now covered alongside lunar ones. If one is visible from where you are, you can get an optional alert.
-• Moon and Sun widget: stretch the Moon widget wider and a Sun column appears beside the Moon.
-• Meteor showers: the Taurids and Draconids join the list.
-• Tonight sheet: a new Tonight sheet gathers what is worth seeing right now - the Moon, visible planets, and any meteor shower or satellite pass coming up.
-• New objects: search now finds info cards for Voyager 1, Voyager 2 and BepiColombo.
-• iPad: Sky Map now fills larger screens and works in every orientation, and the share sheet opens centred instead of pointing at a corner.
-• Satellites: see the International Space Station and other satellites crossing the sky. Satellites are being rolled out gradually to protect the server, so you may not see them yet.
-• Support screen: tell a friend about Sky Map, or rate it.
-• More is on the way. Tell us what you would like from the Support screen.
+• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.
+• Check my sky: tell us which stars you can see and it sets the slider for you.
+• A more natural sky: smooth star sizes and real colours, thinning toward the horizon.
+• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.
+• Assorted enhancements and bug fixes.
