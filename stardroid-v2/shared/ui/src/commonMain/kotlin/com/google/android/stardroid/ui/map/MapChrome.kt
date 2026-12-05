@@ -1193,7 +1193,7 @@ fun LayersSheet(
     val faintestStar by layersViewModel.faintestStar.collectAsStateWithLifecycle()
     val selectedPreset by layersViewModel.selectedPreset.collectAsStateWithLifecycle()
     // Picked when the button is pressed, so the chart does not change under the user's finger.
-    var checkAsterism by remember { mutableStateOf<SkyCheck.Asterism?>(null) }
+    var checkAsterism by remember { mutableStateOf<SkyCheck.Availability.Ready?>(null) }
     val skyCheck = remember(layersViewModel) { layersViewModel.skyCheckAvailability() }
     val dimTowardHorizon by layersViewModel.dimTowardHorizon.collectAsStateWithLifecycle()
     val zoomReveals by layersViewModel.zoomReveals.collectAsStateWithLifecycle()
@@ -1243,9 +1243,10 @@ fun LayersSheet(
             )
             // First, because it decides which stars every layer below shows; presets will join
             // it here (sky-legibility.md §1.7).
-            checkAsterism?.let { asterism ->
+            checkAsterism?.let { ready ->
                 CheckMySkyDialog(
-                    asterism = asterism,
+                    asterism = ready.asterism,
+                    direction = ready.direction,
                     onChoose = {
                         layersViewModel.applySkyCheck(it)
                         checkAsterism = null
@@ -1261,8 +1262,7 @@ fun LayersSheet(
                 skyCheck = skyCheck,
                 onCheckMySky = {
                     checkAsterism =
-                        (layersViewModel.skyCheckAvailability() as? SkyCheck.Availability.Ready)
-                            ?.asterism
+                        layersViewModel.skyCheckAvailability() as? SkyCheck.Availability.Ready
                 },
                 onPreview = layersViewModel::previewFaintestStar,
                 onCommit = layersViewModel::setFaintestStar,

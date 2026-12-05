@@ -41,9 +41,22 @@ import com.google.android.stardroid.ui.resources.asterism_scorpius
 import com.google.android.stardroid.ui.resources.check_my_sky
 import com.google.android.stardroid.ui.resources.check_my_sky_cancel
 import com.google.android.stardroid.ui.resources.check_my_sky_diagram
+import com.google.android.stardroid.ui.resources.check_my_sky_direction
 import com.google.android.stardroid.ui.resources.check_my_sky_group
 import com.google.android.stardroid.ui.resources.check_my_sky_none
 import com.google.android.stardroid.ui.resources.check_my_sky_prompt
+import com.google.android.stardroid.ui.resources.compass_east
+import com.google.android.stardroid.ui.resources.compass_north
+import com.google.android.stardroid.ui.resources.compass_north_east
+import com.google.android.stardroid.ui.resources.compass_north_west
+import com.google.android.stardroid.ui.resources.compass_south
+import com.google.android.stardroid.ui.resources.compass_south_east
+import com.google.android.stardroid.ui.resources.compass_south_west
+import com.google.android.stardroid.ui.resources.compass_west
+import com.google.android.stardroid.ui.resources.sky_height_halfway
+import com.google.android.stardroid.ui.resources.sky_height_high
+import com.google.android.stardroid.ui.resources.sky_height_low
+import com.google.android.stardroid.ui.resources.sky_height_overhead
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.max
 
@@ -54,6 +67,7 @@ import kotlin.math.max
 @Composable
 internal fun CheckMySkyDialog(
     asterism: SkyCheck.Asterism,
+    direction: SkyCheck.Direction,
     onChoose: (Double) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -66,6 +80,14 @@ internal fun CheckMySkyDialog(
             Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                 Text(
                     formattedStringResource(Res.string.check_my_sky_prompt, name),
+                    style = MaterialTheme.typography.bodyMedium,
+                )
+                Text(
+                    formattedStringResource(
+                        Res.string.check_my_sky_direction,
+                        stringResource(direction.compass.nameRes()),
+                        stringResource(direction.height.nameRes()),
+                    ),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 AsterismChart(
@@ -98,6 +120,26 @@ internal fun CheckMySkyDialog(
 }
 
 internal fun groupLetter(group: Int): String = ('A' + group).toString()
+
+private fun SkyCheck.Compass.nameRes() =
+    when (this) {
+        SkyCheck.Compass.NORTH -> Res.string.compass_north
+        SkyCheck.Compass.NORTH_EAST -> Res.string.compass_north_east
+        SkyCheck.Compass.EAST -> Res.string.compass_east
+        SkyCheck.Compass.SOUTH_EAST -> Res.string.compass_south_east
+        SkyCheck.Compass.SOUTH -> Res.string.compass_south
+        SkyCheck.Compass.SOUTH_WEST -> Res.string.compass_south_west
+        SkyCheck.Compass.WEST -> Res.string.compass_west
+        SkyCheck.Compass.NORTH_WEST -> Res.string.compass_north_west
+    }
+
+private fun SkyCheck.Height.nameRes() =
+    when (this) {
+        SkyCheck.Height.LOW -> Res.string.sky_height_low
+        SkyCheck.Height.HALFWAY -> Res.string.sky_height_halfway
+        SkyCheck.Height.HIGH -> Res.string.sky_height_high
+        SkyCheck.Height.OVERHEAD -> Res.string.sky_height_overhead
+    }
 
 private fun SkyCheck.AsterismId.nameRes() =
     when (this) {
