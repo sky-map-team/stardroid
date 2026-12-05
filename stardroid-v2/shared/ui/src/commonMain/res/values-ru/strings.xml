@@ -372,9 +372,7 @@
     <string name="warm_welcome_card_distance">6500 световых лет</string>
     <string name="warm_welcome_card_size">11 световых лет в поперечнике</string>
     <string name="warm_welcome_slide3_title">Датчики и калибровка</string>
-    <string name="warm_welcome_slide3_desc">Sky Map использует датчики вашего телефона, чтобы совместить карту со звёздами.</string>
     <string name="warm_welcome_slide3_no_sensors"><![CDATA[Похоже, на вашем устройстве нет датчиков, необходимых для автоматического слежения. Не беда — вы можете исследовать весь космос в <b>ручном режиме</b>!]]></string>
-    <string name="warm_welcome_slide3_compass_calib"><![CDATA[Чтобы всё оставалось точным, время от времени «рисуйте» телефоном в воздухе <b>восьмёрку</b>.]]></string>
     <string name="warm_welcome_skip">Пропустить</string>
     <string name="warm_welcome_next">Далее</string>
     <string name="warm_welcome_finish">Поехали!</string>

@@ -33,16 +33,15 @@ final class WelcomeTests: XCTestCase {
         sleep(1)
         capture(self, "2-card")
         app.buttons["Next"].tap()
-        XCTAssertTrue(app.staticTexts["Sensors & Calibration"].waitForExistence(timeout: 5))
-        // The check reveals one sensor every 0.8 s.
-        sleep(4)
+        XCTAssertTrue(app.staticTexts["About your phone's compass"].waitForExistence(timeout: 5))
+        sleep(1)
         capture(self, "3-sensors")
         app.buttons["Launch!"].tap()
         // Back to the map. Not "the map's controls are reachable": a location dialog may be up
         // there (a simulator has no fix), which hides them from accessibility.
         expectation(
             for: NSPredicate(format: "exists == false"),
-            evaluatedWith: app.staticTexts["Sensors & Calibration"],
+            evaluatedWith: app.staticTexts["About your phone's compass"],
         )
         waitForExpectations(timeout: 5)
     }

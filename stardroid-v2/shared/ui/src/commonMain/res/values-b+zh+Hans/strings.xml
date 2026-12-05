@@ -366,9 +366,7 @@
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6,500 光年</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">宽 11 光年</string>
     <string name="warm_welcome_slide3_title">传感器与校准</string>
-    <string name="warm_welcome_slide3_desc">Sky Map 使用您手机的传感器来对准星空。</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[您的设备似乎缺少自动跟踪所需的传感器。别担心—您仍然可以在<b>手动模式</b>下探索整个宇宙！]]></string>
-    <string name="warm_welcome_slide3_compass_calib" translation_description="Compass calibration advice on the third Warm Welcome slide. Please do not change the &lt; and &gt; markup"><![CDATA[为了保持准确，请不时地将手机<b>画8字形</b>晃动。]]></string>
     <string name="warm_welcome_skip">跳过</string>
     <string name="warm_welcome_next">下一步</string>
     <string name="warm_welcome_finish">启动！</string>

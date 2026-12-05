@@ -353,9 +353,7 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="warm_welcome_card_distance" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_card_size" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_slide3_title" reason="identical_to_source" -->
-    <!-- tm:omitted name="warm_welcome_slide3_desc" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_slide3_no_sensors" reason="identical_to_source" -->
-    <!-- tm:omitted name="warm_welcome_slide3_compass_calib" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_skip" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_next" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_finish" reason="identical_to_source" -->
