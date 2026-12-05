@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated:** November 2026
+**Last Updated:** December 2026
 
 This policy covers Sky Map on Android (Google Play and F-Droid), on iOS (the App Store), and this website, getskymap.app.
 
@@ -49,6 +49,11 @@ which anyone can read. If the categories change, we will update this policy.
 - **Feature interactions**: which sky layers you toggle, which time travel events you select,
   which gallery images you view, whether you use manual or automatic sensor mode, which
   announcements you see or dismiss, and which options you choose on the Support screen.
+- **Sky controls**: the "Faintest object" limit you settle on (rounded to half a magnitude)
+  and whether it came from the slider, a preset (City, Suburb, Country, Dark) or "Check my
+  sky"; the steps of "Check my sky" (opened, finished with which group, cancelled, "I can't see
+  any", or why it was unavailable, such as daylight); and the on/off state of the sky display
+  switches. These record only your choices, never your location or the time you were looking.
 - **Device capabilities**: which motion sensors your device has (accelerometer, gyroscope,
   magnetometer, rotation vector) and which sensor path is active. This helps us understand
   which hardware to support. On Android this includes whether you navigate by buttons or

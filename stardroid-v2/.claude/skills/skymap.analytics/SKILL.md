@@ -23,7 +23,8 @@ If they are missing or return auth errors, tell the user — don't try to work a
    `support_action`, `http_code`, `circuit_opened`, `open_hours`, `search_term`, `search_success`,
    `menu_item`, `object_id`, `layer_name`, `session_bucket`, `sensor_path`, `local_hour`,
    `day_of_week`, `travel_event`, `image_name`, `value`, `enabled`; user prop `device_sensors_prop`.
-   **Not registered** (so can't be split by): `search_query`, `widget`, `pin_source`,
+   **Not registered** (so can't be split by; includes the Dec 2026 sky-control params `limit_mag`,
+   `limit_source`, `limit_preset`, `check_step`, `check_asterism`, `check_group`, `check_reason` until added): `search_query`, `widget`, `pin_source`,
    `pin_outcome`, `announcement_id`/`announcement_surface`, `fetch_outcome`, `error_type`,
    `navigation_mode`, `layer_enabled`, `slide_number`, `object_name`, `mode`, `new_version`.
    Event *counts* for those events still work. If a deep dive needs one, say so and suggest
@@ -201,6 +202,12 @@ with the `search` count for the same term (gotcha 13).
   `time_travel_used_ev` by `customEvent:travel_event`, `object_info_viewed_ev` by
   `customEvent:object_id` (top info cards), `gallery_image_viewed_ev` by `customEvent:image_name`.
   Tells you what to invest in and which layers nobody toggles.
+- **Sky controls** (new Dec 2026; params not registered until the user adds them in GA4, and not
+  backfilled) — `faintest_limit_set_ev` by `limit_source` (slider/preset/check_my_sky), `limit_mag`
+  and `limit_preset`; `check_my_sky_ev` by `check_step` (opened → completed / cancelled /
+  none_visible; `unavailable` carries `check_reason`), `check_asterism`, `check_group`. Sky switches
+  (`zoom_reveals`, `dim_toward_horizon`, `star_colors`, `bright_star_glow`, `hud`) ride on
+  `layer_toggled_ev` by `layer_name`. Event counts work without registration.
 - **Widgets** — `widget_pin_requested_ev` vs `widget_added_ev` vs `widget_removed_ev` per day
   (see the caveat in `AnalyticsEvents.kt` about what each counts). Net adds = added − removed.
 - **Announcements** — `announcement_shown_ev` vs `announcement_dismissed_ev` per day after a

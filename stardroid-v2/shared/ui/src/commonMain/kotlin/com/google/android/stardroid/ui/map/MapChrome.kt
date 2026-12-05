@@ -1195,7 +1195,7 @@ fun LayersSheet(
     val selectedPreset by layersViewModel.selectedPreset.collectAsStateWithLifecycle()
     // Picked when the button is pressed, so the chart does not change under the user's finger.
     var checkReady by remember { mutableStateOf<SkyCheck.Availability.Ready?>(null) }
-    val skyCheck = remember(layersViewModel) { layersViewModel.skyCheckAvailability() }
+    val skyCheck = remember(layersViewModel) { layersViewModel.skyCheckShown() }
     val dimTowardHorizon by layersViewModel.dimTowardHorizon.collectAsStateWithLifecycle()
     val zoomReveals by layersViewModel.zoomReveals.collectAsStateWithLifecycle()
     val visibleStarCount by layersViewModel.visibleStarCount.collectAsStateWithLifecycle()
@@ -1266,10 +1266,13 @@ fun LayersSheet(
                     direction = ready.direction,
                     northDown = ready.northDown,
                     onChoose = {
-                        layersViewModel.applySkyCheck(it)
+                        layersViewModel.completeSkyCheck(ready.asterism, it)
                         checkReady = null
                     },
-                    onDismiss = { checkReady = null },
+                    onDismiss = {
+                        layersViewModel.cancelSkyCheck(ready.asterism)
+                        checkReady = null
+                    },
                 )
             }
             Box(Modifier.alpha(chrome)) { LayerGroupHeader(Res.string.layers_group_sky) }
@@ -1280,8 +1283,7 @@ fun LayersSheet(
                 onPreset = layersViewModel::selectPreset,
                 skyCheck = skyCheck,
                 onCheckMySky = {
-                    checkReady =
-                        layersViewModel.skyCheckAvailability() as? SkyCheck.Availability.Ready
+                    checkReady = layersViewModel.openSkyCheck()
                 },
                 onPreview = layersViewModel::previewFaintestStar,
                 onCommit = layersViewModel::setFaintestStar,
