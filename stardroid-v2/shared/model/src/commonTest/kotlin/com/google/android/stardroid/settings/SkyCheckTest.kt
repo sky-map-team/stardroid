@@ -177,6 +177,26 @@ class SkyCheckTest {
     }
 
     @Test
+    fun `the chart turns when the asterism is in the north half of the sky`() {
+        val north =
+            setOf(SkyCheck.Compass.NORTH, SkyCheck.Compass.NORTH_EAST, SkyCheck.Compass.NORTH_WEST)
+        for (compass in SkyCheck.Compass.entries) {
+            assertThat(SkyCheck.northIsDown(compass)).isEqualTo(compass in north)
+        }
+    }
+
+    @Test
+    fun `availability carries the orientation`() {
+        val sydney = LatLong(-33.9, 151.2)
+        val time = Instant.parse("2027-07-15T10:00:00Z")
+        val ready = SkyCheck.availability(sydney, time) as SkyCheck.Availability.Ready
+        assertThat(ready.northDown).isEqualTo(SkyCheck.northIsDown(ready.direction.compass))
+        val north = SkyCheck.availability(northern, winterNight) as SkyCheck.Availability.Ready
+        // Orion is south-west from 50 N, so the chart stays north up.
+        assertThat(north.northDown).isFalse()
+    }
+
+    @Test
     fun `never offers the Little Dipper from the south`() {
         val sydney = LatLong(-33.9, 151.2)
         for (hour in 0 until 24) {
