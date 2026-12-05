@@ -55,16 +55,12 @@ class PointVertices private constructor(
                 data[i++] = point.pos.z.toFloat()
                 when (val appearance = point.appearance) {
                     is PointAppearance.Stellar -> {
-                        val shade = StellarRamps.starBrightness(appearance.magnitude)
-                        val tint =
-                            StellarRamps.starTint(
-                                appearance.colorIndex,
-                                appearance.magnitude,
-                            )
-                        data[i++] = tint.r * shade
-                        data[i++] = tint.g * shade
-                        data[i++] = tint.b * shade
-                        data[i++] = 1f
+                        val color =
+                            StellarRamps.starColor(appearance.colorIndex, appearance.magnitude)
+                        data[i++] = color.r
+                        data[i++] = color.g
+                        data[i++] = color.b
+                        data[i++] = color.a
                         data[i++] = StellarRamps.starSizeDp(appearance.magnitude)
                         data[i++] = appearance.magnitude.toFloat()
                     }

@@ -134,6 +134,8 @@ class LayerRegistry(
                         SearchPinLayer(
                             skySettings.searchPin.pinned,
                             skySettings.effectiveLimit,
+                            skySettings.horizonZeniths(clock, location),
+                            settings.starColors,
                             strings,
                         ),
                         GridLayer.create(strings, settings),
@@ -147,7 +149,7 @@ class LayerRegistry(
                             location,
                             settings,
                             skySettings.searchPin.body,
-                            skySettings.magnitudeLimit,
+                            skySettings.effectiveLimit,
                         ),
                     ),
             )

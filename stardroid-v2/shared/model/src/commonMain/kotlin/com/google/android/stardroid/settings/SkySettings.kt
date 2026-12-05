@@ -9,7 +9,11 @@
 
 package com.google.android.stardroid.settings
 
+import com.google.android.stardroid.astronomy.SkyModel
+import com.google.android.stardroid.math.LatLong
+import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ZoomReveal
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -17,9 +21,12 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.flow.updateAndGet
 import kotlinx.coroutines.withContext
+import kotlinx.datetime.Instant
 import kotlin.math.roundToInt
 
 /**
@@ -72,6 +79,22 @@ class SkySettings(
     val horizonDimmingActive: Flow<Boolean> =
         combine(dimTowardHorizon, magnitudeLimit) { on, limit -> on && limit != null }
             .distinctUntilChanged()
+
+    /**
+     * The observer's unit up while the horizon term applies, else null. The renderer lowers the
+     * limit toward it, and the search pin must judge "too faint" by the same zenith, so both take
+     * it from here with the map's own [time] and [location].
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    fun horizonZeniths(
+        time: Flow<Instant>,
+        location: Flow<LatLong>,
+    ): Flow<Vector3?> =
+        horizonDimmingActive.flatMapLatest { active ->
+            if (!active) return@flatMapLatest flowOf(null)
+            combine(time, location) { t, l -> SkyModel.localFrame(t, l).up.normalized() }
+                .distinctUntilChanged()
+        }
 
     suspend fun setDimTowardHorizon(enabled: Boolean) {
         settings.setDimTowardHorizon(enabled)

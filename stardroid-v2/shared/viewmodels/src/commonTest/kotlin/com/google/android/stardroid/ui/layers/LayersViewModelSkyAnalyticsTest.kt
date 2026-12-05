@@ -135,7 +135,7 @@ class LayersViewModelSkyAnalyticsTest {
     @Test
     fun `an unavailable check says why once per sheet open`() {
         val vm = viewModel()
-        vm.skyCheckShown()
+        vm.reportSkyCheckShown(vm.skyCheckAvailability())
         assertThat(checkEvents().single())
             .containsExactly(
                 AnalyticsEvents.CHECK_MY_SKY_STEP,
@@ -146,14 +146,15 @@ class LayersViewModelSkyAnalyticsTest {
 
         val day = viewModel(LatLong(50.0, 0.0), DAY)
         analytics.events.clear()
-        day.skyCheckShown()
+        day.reportSkyCheckShown(day.skyCheckAvailability())
         assertThat(checkEvents().single())
             .containsEntry(AnalyticsEvents.CHECK_MY_SKY_REASON, "not_dark")
     }
 
     @Test
     fun `a ready check logs nothing when shown`() {
-        viewModel(LatLong(50.0, 0.0)).skyCheckShown()
+        val vm = viewModel(LatLong(50.0, 0.0))
+        vm.reportSkyCheckShown(vm.skyCheckAvailability())
         assertThat(checkEvents()).isEmpty()
     }
 
@@ -258,7 +259,7 @@ class LayersViewModelSkyAnalyticsTest {
     fun `no sky event carries a location or free text`() =
         runTest(dispatcher.scheduler) {
             val vm = viewModel(LatLong(50.0, 0.0))
-            vm.skyCheckShown()
+            vm.reportSkyCheckShown(vm.skyCheckAvailability())
             vm.completeSkyCheck(vm.openSkyCheck()!!.asterism, group = 0)
             vm.selectPreset(SkyPreset.CITY)
             advanceUntilIdle()

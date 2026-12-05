@@ -198,9 +198,8 @@ class LayersViewModel(
         analytics.trackEvent(AnalyticsEvents.MAGNITUDE_INFO_OPENED_EVENT, emptyMap())
     }
 
-    /** [skyCheckAvailability] for when the sheet opens; reports why the button is disabled. */
-    fun skyCheckShown(): SkyCheck.Availability {
-        val availability = skyCheckAvailability()
+    /** Logs why the button is disabled; call once per sheet open, outside composition. */
+    fun reportSkyCheckShown(availability: SkyCheck.Availability) {
         val reason =
             when (availability) {
                 is SkyCheck.Availability.Ready -> null
@@ -215,7 +214,6 @@ class LayersViewModel(
                 AnalyticsEvents.CHECK_MY_SKY_REASON to reason,
             )
         }
-        return availability
     }
 
     /** The user pressed "Check my sky"; null if it is no longer available. */
