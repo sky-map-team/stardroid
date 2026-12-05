@@ -148,18 +148,4 @@ object GroundRamp {
         opacity: Double,
         rampDeg: Double = EDGE_RAMP_DEG,
     ): Double = opacity * coverage(viewAltitudeDeg, rampDeg) * depthProfile(viewAltitudeDeg)
-
-    /**
-     * GLSL's `smoothstep`, which Kotlin has no equivalent of. Handles `edge0 > edge1` (the
-     * descending case [coverage] needs) because the division flips the sense before clamping —
-     * GLSL leaves that case undefined, so the transcription uses the complement form instead.
-     */
-    internal fun smoothstep(
-        edge0: Double,
-        edge1: Double,
-        x: Double,
-    ): Double {
-        val t = ((x - edge0) / (edge1 - edge0)).coerceIn(0.0, 1.0)
-        return t * t * (3.0 - 2.0 * t)
-    }
 }

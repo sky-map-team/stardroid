@@ -96,10 +96,4 @@ object FirstMagnitudeGlow {
             alpha,
         )
     }
-
-    private fun smoothstep(
-        edge0: Float,
-        edge1: Float,
-        x: Float,
-    ): Float = GroundRamp.smoothstep(edge0.toDouble(), edge1.toDouble(), x.toDouble()).toFloat()
 }

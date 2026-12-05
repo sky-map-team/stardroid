@@ -162,6 +162,7 @@ class SolarSystemLayer(
             // Search wins: the pinned body is exempt from the sky limit.
             val limitMagnitude = magnitude.takeIf { body != pinned }
             val hiddenPin = body == pinned && HiddenObjects.isMagnitudeHidden(magnitude, limit)
+            val minScreen = minScreenFraction(body, time, discSize)
             imagePrimitives +=
                 ImagePrimitive(
                     center = pos,
@@ -169,11 +170,11 @@ class SolarSystemLayer(
                     rotationDeg = northPoleAngleDeg(pos),
                     image = PlanetImages.imageFor(body),
                     terminator = terminatorFor(body, time, sunPosition),
-                    minScreenFraction = minScreenFraction(body, time, discSize),
+                    minScreenFraction = minScreen,
                     minSizeDp = MIN_BODY_SIZE_DP,
                     magnitude = limitMagnitude,
                 )
-            if (body !in NO_GLOW && magnitude < FirstMagnitudeGlow.MAX_MAGNITUDE) {
+            if (body !in NO_GLOW && FirstMagnitudeGlow.applies(magnitude.toFloat())) {
                 glows += PointPrimitive(pos, PointAppearance.Glow(magnitude))
             }
             // Clearance follows the *drawn* size, which only the backend knows, so the label
@@ -198,8 +199,7 @@ class SolarSystemLayer(
                                     LabelStyle.DEFAULT_OFFSET_DP
                                 },
                             clearanceDeg = clearanceDeg,
-                            clearanceMinScreenFraction =
-                                minScreenFraction(body, time, discSize) * LABEL_CLEARANCE,
+                            clearanceMinScreenFraction = minScreen * LABEL_CLEARANCE,
                             clearanceMinSizeDp = MIN_BODY_SIZE_DP * LABEL_CLEARANCE,
                         ),
                     priority = CatalogLayers.labelPriority(magnitude),

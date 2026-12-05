@@ -32,12 +32,8 @@ object ZoomReveal {
      */
     fun bonus(fovDeg: Double): Double {
         if (fovDeg >= ONSET_FOV_DEG) return 0.0
-        val t =
-            (log10(ONSET_FOV_DEG / fovDeg.coerceAtLeast(FULL_FOV_DEG)) / DECADES).coerceIn(
-                0.0,
-                1.0,
-            )
-        return MAX_BONUS_MAGNITUDES * t * t * (3.0 - 2.0 * t)
+        val t = log10(ONSET_FOV_DEG / fovDeg.coerceAtLeast(FULL_FOV_DEG)) / DECADES
+        return MAX_BONUS_MAGNITUDES * smoothstep(0.0, 1.0, t)
     }
 
     /** [magnitudeLimit] raised by [bonus] when [enabled]; null (no limit) stays null. */

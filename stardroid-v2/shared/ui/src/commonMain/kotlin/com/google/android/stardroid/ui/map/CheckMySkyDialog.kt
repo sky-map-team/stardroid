@@ -27,10 +27,10 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
-import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.settings.SkyCheck
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
@@ -175,22 +175,18 @@ private fun AsterismChart(
         for (s in asterism.stars) {
             val at = frame.offset(s)
             val radius =
-                StellarRamps.starSizeDp(s.magnitude).dp.toPx() * CHART_STAR_SCALE / 2f
-            drawCircle(
-                star.copy(alpha = StellarRamps.starBrightness(s.magnitude)),
-                max(radius, 1.5.dp.toPx()),
-                at,
-            )
+                drawCatalogueStar(s.magnitude, at, star, CHART_STAR_SCALE, CHART_MIN_STAR_RADIUS)
             s.group?.let { drawLetter(measurer, labelStyle, SkyCheck.groupLetter(it), at, radius) }
         }
     }
 }
 
 private const val CHART_STAR_SCALE = 1.5f
+private val CHART_MIN_STAR_RADIUS = 1.5.dp
 
 private fun DrawScope.drawLetter(
     measurer: TextMeasurer,
-    style: androidx.compose.ui.text.TextStyle,
+    style: TextStyle,
     letter: String,
     at: Offset,
     radius: Float,
@@ -217,9 +213,10 @@ private class ChartFrame(
             (height - 2 * margin) / max(maxY - minY, 1e-6),
         ).toFloat()
 
+    private val cx = (width - (maxX - minX).toFloat() * scale) / 2f
+    private val cy = (height - (maxY - minY).toFloat() * scale) / 2f
+
     fun offset(star: SkyCheck.Star): Offset {
-        val cx = (width - (maxX - minX).toFloat() * scale) / 2f
-        val cy = (height - (maxY - minY).toFloat() * scale) / 2f
         // East is left and north is up, so x grows rightwards and y is flipped; north down turns
         // the chart half way round, which flips both.
         val dx = (if (northDown) maxX - star.x else star.x - minX).toFloat() * scale

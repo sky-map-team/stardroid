@@ -36,9 +36,7 @@ object ChartHalo {
         state.drawnSkyGradient?.let { strength(it.sunAltitudeDeg) } ?: 1f
 
     fun strength(sunAltitudeDeg: Double): Float =
-        GroundRamp
-            .smoothstep(LIT_SKY_SUN_ALTITUDE_DEG, DARK_SKY_SUN_ALTITUDE_DEG, sunAltitudeDeg)
-            .toFloat()
+        smoothstep(LIT_SKY_SUN_ALTITUDE_DEG, DARK_SKY_SUN_ALTITUDE_DEG, sunAltitudeDeg).toFloat()
 
     fun widthDp(magnitude: Float): Float = if (magnitude > MIN_MAGNITUDE) WIDTH_DP else 0f
 
@@ -66,10 +64,4 @@ object ChartHalo {
         val k = starAlpha / alpha
         return Rgba(star.r * k, star.g * k, star.b * k, alpha)
     }
-
-    private fun smoothstep(
-        edge0: Float,
-        edge1: Float,
-        x: Float,
-    ): Float = GroundRamp.smoothstep(edge0.toDouble(), edge1.toDouble(), x.toDouble()).toFloat()
 }

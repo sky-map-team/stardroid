@@ -9,7 +9,11 @@ code files. Data, tooling scripts and translations were not reviewed.
 **Method:** read every changed non-test source file, traced the limit and search-pin wiring
 end to end on both platforms, and compared the GLES3, Metal and GLES1 render paths.
 
-**Progress:** B1–B3 (with D3) fixed in PR 1442. D2 + S5 in PR 1443.
+**Progress:** B1–B3 (with D3, including the horizon-aware "too faint" label) in PR 1442.
+D2 + S5 in PR 1443. S1, S7, N3 in PR 1445. S2, S3, S4, X2, X3, N1, N2, N8 in PR 1446.
+S6, S8, S9, S10, S11, N4–N7, N9 in the cleanup PR. Open: X1 (phases A–B need a before/after
+RendererPerfTest on one device), S7b (measure first), N10 (maintainer's call), X1 phases C–D
+(later).
 
 **No code was changed when this was written.** Line numbers are as of `0d153cc2` and will
 drift: find each place by the quoted text, not by the number.
