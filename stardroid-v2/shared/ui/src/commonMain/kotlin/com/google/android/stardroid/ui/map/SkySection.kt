@@ -24,6 +24,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -40,9 +41,12 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.render.api.StellarRamps
+import com.google.android.stardroid.settings.SkyPreset
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.check_my_sky
+import com.google.android.stardroid.ui.resources.check_my_sky_hint
 import com.google.android.stardroid.ui.resources.sky_bright_star_glow
 import com.google.android.stardroid.ui.resources.sky_bright_star_glow_hint
 import com.google.android.stardroid.ui.resources.sky_dim_horizon
@@ -69,6 +73,10 @@ import org.jetbrains.compose.resources.stringResource
 @Composable
 internal fun SkySection(
     faintestStar: Double?,
+    selectedPreset: SkyPreset?,
+    onPreset: (SkyPreset) -> Unit,
+    // Null where no asterism is well placed, which hides the button.
+    onCheckMySky: (() -> Unit)? = null,
     onPreview: (Double?) -> Unit,
     onCommit: (Double?) -> Unit,
     dimTowardHorizon: Boolean,
@@ -96,6 +104,11 @@ internal fun SkySection(
     DisposableEffect(Unit) { onDispose { commitOnLeave() } }
     val label = stringResource(Res.string.sky_faintest_star)
     Column(Modifier.fillMaxWidth()) {
+        SkyPresetChips(selectedPreset) {
+            dragging = null
+            onPreset(it)
+        }
+        onCheckMySky?.let { CheckMySkyEntry(it) }
         // The slider announces both; these would make a linear swipe read them twice.
         Row(Modifier.fillMaxWidth()) {
             Text(
@@ -173,6 +186,18 @@ internal fun SkySection(
             stringResource(Res.string.sky_bright_star_glow_hint),
             firstMagnitudeGlow,
             onFirstMagnitudeGlowChange,
+        )
+    }
+}
+
+@Composable
+private fun CheckMySkyEntry(onClick: () -> Unit) {
+    Column(Modifier.fillMaxWidth()) {
+        TextButton(onClick = onClick) { Text(stringResource(Res.string.check_my_sky)) }
+        Text(
+            stringResource(Res.string.check_my_sky_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

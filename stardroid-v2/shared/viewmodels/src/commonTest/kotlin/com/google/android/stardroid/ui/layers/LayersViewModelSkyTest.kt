@@ -17,6 +17,7 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.SkyCheck
+import com.google.android.stardroid.settings.SkyPreset
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.Dispatchers
@@ -24,6 +25,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -77,6 +79,21 @@ class LayersViewModelSkyTest {
     }
 
     @Test
+    fun `a check my sky answer lands on the limit and selects a preset only when it equals one`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModel()
+            runCurrent()
+            vm.applySkyCheck(4.5)
+            advanceUntilIdle()
+            assertThat(vm.faintestStar.value).isEqualTo(4.5)
+            assertThat(vm.selectedPreset.value).isEqualTo(SkyPreset.SUBURB)
+            vm.applySkyCheck(SkyCheck.NOTHING_LIMIT)
+            advanceUntilIdle()
+            assertThat(settings.faintestStarState.value).isEqualTo(SkyCheck.NOTHING_LIMIT)
+            assertThat(vm.selectedPreset.value).isNull()
+        }
+
+    @Test
     fun `faintest star defaults to no limit`() =
         runTest(dispatcher.scheduler) {
             val vm = viewModel()
@@ -98,6 +115,22 @@ class LayersViewModelSkyTest {
             runCurrent()
             assertThat(vm.faintestStar.value).isEqualTo(3.0)
             assertThat(settings.faintestStarState.value).isEqualTo(3.0)
+        }
+
+    @Test
+    fun `a preset eases the limit there and is selected until the slider moves`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModel()
+            runCurrent()
+            assertThat(vm.selectedPreset.value).isNull()
+            vm.selectPreset(SkyPreset.SUBURB)
+            advanceUntilIdle()
+            assertThat(vm.faintestStar.value).isEqualTo(4.5)
+            assertThat(settings.faintestStarState.value).isEqualTo(4.5)
+            assertThat(vm.selectedPreset.value).isEqualTo(SkyPreset.SUBURB)
+            vm.previewFaintestStar(4.0)
+            runCurrent()
+            assertThat(vm.selectedPreset.value).isNull()
         }
 
     @Test

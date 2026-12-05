@@ -117,6 +117,7 @@ import com.google.android.stardroid.layers.MeteorShowerLayer
 import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.layers.SolarSystemLayer
 import com.google.android.stardroid.render.api.LayerId
+import com.google.android.stardroid.settings.SkyCheck
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberNotificationPermissionRequest
 import com.google.android.stardroid.ui.layers.LayerDataStatus
@@ -1190,6 +1191,10 @@ fun LayersSheet(
     val skyGradientEnabled by layersViewModel.skyGradientEnabled.collectAsStateWithLifecycle()
     val hudEnabled by layersViewModel.hudEnabled.collectAsStateWithLifecycle()
     val faintestStar by layersViewModel.faintestStar.collectAsStateWithLifecycle()
+    val selectedPreset by layersViewModel.selectedPreset.collectAsStateWithLifecycle()
+    // Picked when the button is pressed, so the chart does not change under the user's finger.
+    var checkAsterism by remember { mutableStateOf<SkyCheck.Asterism?>(null) }
+    val checkAvailable = remember(layersViewModel) { layersViewModel.skyCheckAsterism() != null }
     val dimTowardHorizon by layersViewModel.dimTowardHorizon.collectAsStateWithLifecycle()
     val zoomReveals by layersViewModel.zoomReveals.collectAsStateWithLifecycle()
     val visibleStarCount by layersViewModel.visibleStarCount.collectAsStateWithLifecycle()
@@ -1238,9 +1243,27 @@ fun LayersSheet(
             )
             // First, because it decides which stars every layer below shows; presets will join
             // it here (sky-legibility.md §1.7).
+            checkAsterism?.let { asterism ->
+                CheckMySkyDialog(
+                    asterism = asterism,
+                    onChoose = {
+                        layersViewModel.applySkyCheck(it)
+                        checkAsterism = null
+                    },
+                    onDismiss = { checkAsterism = null },
+                )
+            }
             LayerGroupHeader(Res.string.layers_group_sky)
             SkySection(
                 faintestStar = faintestStar,
+                selectedPreset = selectedPreset,
+                onPreset = layersViewModel::selectPreset,
+                onCheckMySky =
+                    if (checkAvailable) {
+                        { checkAsterism = layersViewModel.skyCheckAsterism() }
+                    } else {
+                        null
+                    },
                 onPreview = layersViewModel::previewFaintestStar,
                 onCommit = layersViewModel::setFaintestStar,
                 dimTowardHorizon = dimTowardHorizon,

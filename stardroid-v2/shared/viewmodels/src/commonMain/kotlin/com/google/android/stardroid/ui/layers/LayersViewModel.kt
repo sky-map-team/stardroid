@@ -23,6 +23,7 @@ import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.satellites.SatelliteUiStatus
 import com.google.android.stardroid.settings.Settings
 import com.google.android.stardroid.settings.SkyCheck
+import com.google.android.stardroid.settings.SkyPreset
 import com.google.android.stardroid.settings.SkySettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -188,6 +189,20 @@ class LayersViewModel(
     /** The asterism "Check my sky" would show right now, or null if none is well placed. */
     fun skyCheckAsterism(): SkyCheck.Asterism? =
         skyCheckLocation()?.let { SkyCheck.pick(it, skyCheckClock()) }
+
+    /** A "Check my sky" answer: eases the limit there like a preset, and outlives the dialog. */
+    fun applySkyCheck(magnitude: Double) {
+        viewModelScope.launch { skySettings.setLimit(magnitude, animate = true) }
+    }
+
+    /** The preset the limit is at, or heading to; null once anything else moves it. */
+    val selectedPreset: StateFlow<SkyPreset?> =
+        skySettings.selectedPreset.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    /** A preset chip: eases the limit there over 600 ms; it outlives the sheet closing. */
+    fun selectPreset(preset: SkyPreset) {
+        viewModelScope.launch { skySettings.setLimit(preset.magnitude, animate = true) }
+    }
 
     /** The Sky section's "Dim toward the horizon" switch. */
     val dimTowardHorizon: StateFlow<Boolean> =

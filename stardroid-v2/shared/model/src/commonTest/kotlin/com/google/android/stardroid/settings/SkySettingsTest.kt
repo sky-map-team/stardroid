@@ -14,6 +14,9 @@ import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.advanceTimeBy
+import kotlinx.coroutines.test.advanceUntilIdle
+import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 
@@ -152,4 +155,87 @@ class SkySettingsTest {
             inner.setFaintestStarMagnitude(magnitude)
         }
     }
+
+    @Test
+    fun setLimitWithoutAnimationPersistsAtOnce() =
+        runTest {
+            sky.setLimit(4.5)
+            assertThat(settings.faintestStarState.value).isEqualTo(4.5)
+            assertThat(currentTime == 0L).isTrue()
+            assertThat(sky.selectedPreset.first()).isEqualTo(SkyPreset.SUBURB)
+        }
+
+    @Test
+    fun animatedSetLimitDrainsMonotonicallyOverTheTransitionThenPersists() =
+        runTest {
+            val seen = mutableListOf<Double?>()
+            val watcher = launch { sky.faintestStarMagnitude.collect { seen += it } }
+            sky.setLimit(3.5, animate = true)
+            advanceUntilIdle()
+            watcher.cancel()
+            assertThat(
+                currentTime,
+            ).isEqualTo(SkySettings.TRANSITION_MILLIS - SkySettings.TRANSITION_MILLIS % 16)
+            assertThat(seen.first()).isNull()
+            assertThat(seen.last()).isEqualTo(3.5)
+            assertThat(settings.faintestStarState.value).isEqualTo(3.5)
+            val limits = seen.filterNotNull()
+            assertThat(limits.zipWithNext().all { (a, b) -> b <= a }).isTrue()
+            assertThat(limits.size > 5).isTrue()
+        }
+
+    @Test
+    fun presetIsSelectedWhileAnimatingToIt() =
+        runTest {
+            val job = launch { sky.setLimit(3.5, animate = true) }
+            advanceTimeBy(100)
+            assertThat(sky.selectedPreset.first()).isEqualTo(SkyPreset.CITY)
+            assertThat(settings.faintestStarState.value).isNull()
+            job.join()
+            assertThat(sky.selectedPreset.first()).isEqualTo(SkyPreset.CITY)
+        }
+
+    @Test
+    fun aSliderDragMidAnimationWinsAndClearsThePreset() =
+        runTest {
+            val job = launch { sky.setLimit(3.5, animate = true) }
+            advanceTimeBy(200)
+            sky.preview(5.2)
+            job.join()
+            assertThat(sky.faintestStarMagnitude.first()).isEqualTo(5.2)
+            assertThat(settings.faintestStarState.value).isNull()
+            assertThat(sky.selectedPreset.first()).isNull()
+        }
+
+    @Test
+    fun anotherSetLimitMidAnimationWins() =
+        runTest {
+            val first = launch { sky.setLimit(3.5, animate = true) }
+            advanceTimeBy(200)
+            sky.setLimit(4.7)
+            first.join()
+            assertThat(settings.faintestStarState.value).isEqualTo(4.7)
+            assertThat(sky.selectedPreset.first()).isNull()
+        }
+
+    @Test
+    fun movingOffAPresetByAnyRouteClearsIt() =
+        runTest {
+            sky.setLimit(SkyPreset.COUNTRY.magnitude)
+            assertThat(sky.selectedPreset.first()).isEqualTo(SkyPreset.COUNTRY)
+            sky.commit(5.3)
+            assertThat(sky.selectedPreset.first()).isNull()
+            sky.setLimit(null)
+            assertThat(sky.selectedPreset.first()).isNull()
+        }
+
+    @Test
+    fun cancellingMidAnimationStillLandsOnTheTarget() =
+        runTest {
+            val job = launch { sky.setLimit(4.5, animate = true) }
+            advanceTimeBy(200)
+            job.cancelAndJoin()
+            assertThat(settings.faintestStarState.value).isEqualTo(4.5)
+            assertThat(sky.selectedPreset.first()).isEqualTo(SkyPreset.SUBURB)
+        }
 }
