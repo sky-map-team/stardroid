@@ -238,7 +238,7 @@ The per-frame label filter uses a shared FOV→magnitude threshold
 `MIN_FOV_DEG = 0.5°`, capping the threshold near **8.4**. The Ring Nebula is mag 9.0, so its
 label was gated at *every* reachable zoom. It was first fixed with a 2.0-mag decluttering
 bonus, which W9b (sky-legibility.md §1.9) replaced: deep-sky labels no longer pass the FOV
-threshold at all. They show iff the object is drawn under the sky limit
+threshold at all. They show iff the object is within the sky limit
 (`LabelPrimitive.skyLimitMagnitude`) and there is room, ranked by `labelPriority`. Stars stay
 FOV-gated.
 

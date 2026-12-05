@@ -204,7 +204,7 @@ below 30°.
 
 - Objects past the limit **fade** over a 0.5-mag soft edge (the existing `FADE_RANGE_MAGNITUDES`).
   The limit moves continuously through twilight, so stars come out one by one, the way they do
-  in the real sky.
+  in the real sky. Their labels go at the limit itself; only the dot, icon or image fades.
 - **Search always wins.** Searching for a hidden object draws it, with its label and the search
   arrow. Its info card adds one line: "Too faint to see from here without binoculars".
 - **Tap-to-identify ignores hidden objects.** Tapping empty sky never selects something you were
@@ -502,7 +502,8 @@ rule**:
 ### 8.1 Labels
 
 - **Labels obey the visibility limit.** The pre-filter becomes `min(FOV threshold, local
-  limit)` for stars. DSO and planet labels skip the FOV threshold and show iff the object is drawn (§1.9).
+  limit)` for stars. DSO and planet labels skip the FOV threshold and hide at the limit; the
+  icon or image fades out unlabelled over the next 0.5 mag (§1.9).
 - **Three type styles, not three colours:**
   - constellations in spaced small caps at lower contrast (region names);
   - stars in regular weight;
@@ -615,7 +616,7 @@ and ask before running `tm translate`.
 | W7 | Horizon dimming toggle | "Dim toward the horizon": low stars thin out naturally. | **Done.** `HorizonDimming` in `:render:api`: the limit drops by 1.5·t² mag, t = 1 − alt/15° (full at and below the horizon). Zenith uniform on GLES3 and Metal, `HorizonDimming.limit` for labels. Default on (§1.7); the switch is disabled while the slider is at "show everything". |
 | W8 | Zoom-reveals toggle (L7) | Optional "zoom shows fainter objects" (up to 1.5 mag past the limit), default **off**. | **Done.** `ZoomReveal` in `:render:api`: up to +1.5 mag below 30° field of view (smoothstep on log fov, full at 3°), added to the scalar limit on the CPU, then horizon dimming. Tap and the search pin use the same limit (`SkySettings.effectiveLimit`). Smaller gain where the catalogue runs out (about mag 6.16). Default off; inactive at "show everything". |
 | W9 | ~~Hidden objects as faint outlines~~ | **Dropped** (PR #1421 closed). Unlabelled rings don't say what is hidden, and they undercut the slider. | Replaced by W9b. |
-| W9b | Planets and DSOs obey the limit | Planets, Moon and Sun fade by live magnitude; DSO icons and labels fade by an effective magnitude (`mag + k·log10(size_arcmin)`, capped). | **Done.** `ObjectFade.alpha` fades images and icons on the CPU (same ramp and horizon dimming as stars), so GLES3 and Metal share one function and need no vertex attribute. Labels use `LabelPrimitive.skyLimitMagnitude`; `DSO_LABEL_MAGNITUDE_BONUS` is gone. The slider keeps its full range (the presets, W13, need it). A searched object the limit hides is drawn anyway, with a "Name · too faint" label (`SearchPinLayer`, and the pinned body in `SolarSystemLayer`). Open: the catalog does not load `size_arcmin` yet, so the DSO size penalty is dormant (issue 1428). |
+| W9b | Planets and DSOs obey the limit | Planets, Moon and Sun fade by live magnitude; DSO icons fade, and their labels hide at the limit, by an effective magnitude (`mag + k·log10(size_arcmin)`, capped). | **Done.** `ObjectFade.alpha` fades images and icons on the CPU (same ramp and horizon dimming as stars), so GLES3 and Metal share one function and need no vertex attribute. Labels use `LabelPrimitive.skyLimitMagnitude`; `DSO_LABEL_MAGNITUDE_BONUS` is gone. The slider keeps its full range (the presets, W13, need it). A searched object the limit hides is drawn anyway, with a "Name · too faint" label (`SearchPinLayer`, and the pinned body in `SolarSystemLayer`). Open: the catalog does not load `size_arcmin` yet, so the DSO size penalty is dormant (issue 1428). |
 
 **Phase B: colour and accents**
 
