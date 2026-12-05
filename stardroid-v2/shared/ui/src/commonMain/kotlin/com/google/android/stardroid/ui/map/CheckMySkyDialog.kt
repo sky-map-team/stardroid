@@ -70,6 +70,7 @@ internal fun CheckMySkyDialog(
     direction: SkyCheck.Direction,
     onChoose: (group: Int?) -> Unit,
     onDismiss: () -> Unit,
+    northDown: Boolean = false,
 ) {
     val name = stringResource(asterism.id.nameRes())
     val chartDescription = formattedStringResource(Res.string.check_my_sky_diagram, name)
@@ -92,6 +93,7 @@ internal fun CheckMySkyDialog(
                 )
                 AsterismChart(
                     asterism,
+                    northDown = northDown,
                     Modifier.fillMaxWidth().aspectRatio(1f).semantics {
                         contentDescription = chartDescription
                     },
@@ -153,6 +155,7 @@ private fun SkyCheck.AsterismId.nameRes() =
 @Composable
 private fun AsterismChart(
     asterism: SkyCheck.Asterism,
+    northDown: Boolean,
     modifier: Modifier,
 ) {
     val sky = MaterialTheme.colorScheme.surfaceContainerLowest
@@ -162,7 +165,8 @@ private fun AsterismChart(
     val labelStyle = MaterialTheme.typography.labelMedium.copy(color = star)
     Canvas(modifier) {
         drawRect(sky)
-        val frame = ChartFrame(asterism, size.width, size.height, 24.dp.toPx())
+        val frame =
+            ChartFrame(asterism, northDown = northDown, size.width, size.height, 24.dp.toPx())
         for ((a, b) in asterism.lines) {
             drawLine(
                 line,
@@ -201,6 +205,7 @@ private fun DrawScope.drawLetter(
 /** Fits the stars into the canvas with [margin] to spare and the aspect ratio kept. */
 private class ChartFrame(
     asterism: SkyCheck.Asterism,
+    private val northDown: Boolean,
     private val width: Float,
     private val height: Float,
     private val margin: Float,
@@ -218,10 +223,10 @@ private class ChartFrame(
     fun offset(star: SkyCheck.Star): Offset {
         val cx = (width - (maxX - minX).toFloat() * scale) / 2f
         val cy = (height - (maxY - minY).toFloat() * scale) / 2f
-        // East is left and north is up, so x grows rightwards and y is flipped.
-        return Offset(
-            cx + (star.x - minX).toFloat() * scale,
-            cy + (maxY - star.y).toFloat() * scale,
-        )
+        // East is left and north is up, so x grows rightwards and y is flipped; north down turns
+        // the chart half way round, which flips both.
+        val dx = (if (northDown) maxX - star.x else star.x - minX).toFloat() * scale
+        val dy = (if (northDown) star.y - minY else maxY - star.y).toFloat() * scale
+        return Offset(cx + dx, cy + dy)
     }
 }

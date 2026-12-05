@@ -11,6 +11,7 @@ package com.google.android.stardroid.ui.map
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -1193,7 +1194,7 @@ fun LayersSheet(
     val faintestStar by layersViewModel.faintestStar.collectAsStateWithLifecycle()
     val selectedPreset by layersViewModel.selectedPreset.collectAsStateWithLifecycle()
     // Picked when the button is pressed, so the chart does not change under the user's finger.
-    var checkAsterism by remember { mutableStateOf<SkyCheck.Availability.Ready?>(null) }
+    var checkReady by remember { mutableStateOf<SkyCheck.Availability.Ready?>(null) }
     val skyCheck = remember(layersViewModel) { layersViewModel.skyCheckShown() }
     val dimTowardHorizon by layersViewModel.dimTowardHorizon.collectAsStateWithLifecycle()
     val zoomReveals by layersViewModel.zoomReveals.collectAsStateWithLifecycle()
@@ -1207,6 +1208,15 @@ fun LayersSheet(
     val (reference, objects) = toggles.partition { it.id in REFERENCE_LAYER_IDS }
     val sheetState = rememberModalBottomSheetState()
     val scope = rememberCoroutineScope()
+    // While the Faintest object slider is dragged the sheet turns see-through and everything
+    // but the slider fades, so the sky it is changing shows through.
+    var scrubbing by remember { mutableStateOf(false) }
+    val chrome by scrubChromeAlpha(scrubbing)
+    val sheetAlpha by animateFloatAsState(
+        targetValue = if (scrubbing) SCRUB_SHEET_ALPHA else 1f,
+        animationSpec = tween(durationMillis = 250),
+        label = "scrubSheet",
+    )
     // Material re-targets a fully expanded sheet to half height whenever its content resizes,
     // so opening a section would undo the user's drag to full screen (#1122). Put it back.
     val keepExpanded: () -> Unit =
@@ -1226,7 +1236,14 @@ fun LayersSheet(
                 }
             }
         }
-    ModalBottomSheet(onDismissRequest = onDismiss, sheetState = sheetState) {
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = sheetState,
+        containerColor = MaterialTheme.colorScheme.surfaceContainerLow.copy(alpha = sheetAlpha),
+        // A translucent container matches no theme colour, so Material would pick black text.
+        contentColor = MaterialTheme.colorScheme.onSurface,
+        scrimColor = Color.Black.copy(alpha = SHEET_SCRIM_ALPHA * sheetAlpha),
+    ) {
         // Scrollable: in landscape the rows are taller than the sheet. Always full height, so
         // opening a section never resizes the sheet — a resize makes Material drop an expanded
         // sheet back to half height (#1122), and the restore below shows as a visible dip.
@@ -1239,32 +1256,34 @@ fun LayersSheet(
             Text(
                 stringResource(Res.string.layers_sheet_title),
                 style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(bottom = 4.dp),
+                modifier = Modifier.padding(bottom = 4.dp).alpha(chrome),
             )
             // First, because it decides which stars every layer below shows; presets will join
             // it here (sky-legibility.md §1.7).
-            checkAsterism?.let { ready ->
+            checkReady?.let { ready ->
                 CheckMySkyDialog(
                     asterism = ready.asterism,
                     direction = ready.direction,
+                    northDown = ready.northDown,
                     onChoose = {
                         layersViewModel.completeSkyCheck(ready.asterism, it)
-                        checkAsterism = null
+                        checkReady = null
                     },
                     onDismiss = {
                         layersViewModel.cancelSkyCheck(ready.asterism)
-                        checkAsterism = null
+                        checkReady = null
                     },
                 )
             }
-            LayerGroupHeader(Res.string.layers_group_sky)
+            Box(Modifier.alpha(chrome)) { LayerGroupHeader(Res.string.layers_group_sky) }
+            // First, because it decides which stars every layer below shows.
             SkySection(
                 faintestStar = faintestStar,
                 selectedPreset = selectedPreset,
                 onPreset = layersViewModel::selectPreset,
                 skyCheck = skyCheck,
                 onCheckMySky = {
-                    checkAsterism = layersViewModel.openSkyCheck()
+                    checkReady = layersViewModel.openSkyCheck()
                 },
                 onPreview = layersViewModel::previewFaintestStar,
                 onCommit = layersViewModel::setFaintestStar,
@@ -1273,89 +1292,95 @@ fun LayersSheet(
                 zoomReveals = zoomReveals,
                 onZoomReveals = layersViewModel::setZoomReveals,
                 visibleStarCount = visibleStarCount,
+                scrubbing = scrubbing,
+                onScrubbingChange = { scrubbing = it },
             )
-            LayerGroupHeader(Res.string.layers_group_objects)
-            for (toggle in objects) {
-                LayerRow(
-                    icon = layerIcon(toggle.id),
-                    label = layerName(toggle.id),
-                    checked = toggle.enabled,
-                    onCheckedChange = { layersViewModel.setEnabled(toggle.id, it) },
-                    // D87: a layer that declares parameters gets an inline expander, collapsed
-                    // by default, so the sheet reads exactly as before until you go looking.
-                    parameters = parameters.filter { it.id == toggle.id },
-                    onParameterChange = { key, option ->
-                        layersViewModel.setParameter(toggle.id, key, option)
-                    },
-                    help = layerHelp(toggle.id),
-                    initiallyExpanded = toggle.id == expandLayer,
-                    onExpandToggled = keepExpanded,
-                    extraOptions =
-                        if (toggle.id == CatalogLayers.STARS_LAYER_ID) {
-                            {
-                                StarsLayerOptions(
-                                    starColors = starColors,
-                                    onStarColorsChange = layersViewModel::setStarColors,
-                                    firstMagnitudeGlow = firstMagnitudeGlow,
-                                    onFirstMagnitudeGlowChange =
-                                        layersViewModel::setFirstMagnitudeGlow,
-                                    enabled = toggle.enabled,
-                                )
-                            }
-                        } else {
-                            null
+            Column(Modifier.alpha(chrome)) {
+                LayerGroupHeader(Res.string.layers_group_objects)
+                for (toggle in objects) {
+                    LayerRow(
+                        icon = layerIcon(toggle.id),
+                        label = layerName(toggle.id),
+                        checked = toggle.enabled,
+                        onCheckedChange = { layersViewModel.setEnabled(toggle.id, it) },
+                        // D87: a layer that declares parameters gets an inline expander, collapsed
+                        // by default, so the sheet reads exactly as before until you go looking.
+                        parameters = parameters.filter { it.id == toggle.id },
+                        onParameterChange = { key, option ->
+                            layersViewModel.setParameter(toggle.id, key, option)
                         },
-                )
-                if (toggle.id == SatelliteLayer.LAYER_ID && satelliteDataMissing) {
-                    SatelliteEmptyStateCard()
+                        help = layerHelp(toggle.id),
+                        initiallyExpanded = toggle.id == expandLayer,
+                        onExpandToggled = keepExpanded,
+                        extraOptions =
+                            if (toggle.id == CatalogLayers.STARS_LAYER_ID) {
+                                {
+                                    StarsLayerOptions(
+                                        starColors = starColors,
+                                        onStarColorsChange = layersViewModel::setStarColors,
+                                        firstMagnitudeGlow = firstMagnitudeGlow,
+                                        onFirstMagnitudeGlowChange =
+                                            layersViewModel::setFirstMagnitudeGlow,
+                                        enabled = toggle.enabled,
+                                    )
+                                }
+                            } else {
+                                null
+                            },
+                    )
+                    if (toggle.id == SatelliteLayer.LAYER_ID && satelliteDataMissing) {
+                        SatelliteEmptyStateCard()
+                    }
                 }
-            }
-            LayerGroupHeader(Res.string.layers_group_reference)
-            for (toggle in reference) {
+                LayerGroupHeader(Res.string.layers_group_reference)
+                for (toggle in reference) {
+                    LayerRow(
+                        icon = layerIcon(toggle.id),
+                        label = layerName(toggle.id),
+                        checked = toggle.enabled,
+                        onCheckedChange = { layersViewModel.setEnabled(toggle.id, it) },
+                        parameters = parameters.filter { it.id == toggle.id },
+                        onParameterChange = { key, option ->
+                            layersViewModel.setParameter(toggle.id, key, option)
+                        },
+                        help = layerHelp(toggle.id),
+                        initiallyExpanded = toggle.id == expandLayer,
+                        onExpandToggled = keepExpanded,
+                    )
+                }
+                LayerGroupHeader(Res.string.layers_group_display)
                 LayerRow(
-                    icon = layerIcon(toggle.id),
-                    label = layerName(toggle.id),
-                    checked = toggle.enabled,
-                    onCheckedChange = { layersViewModel.setEnabled(toggle.id, it) },
-                    parameters = parameters.filter { it.id == toggle.id },
-                    onParameterChange = { key, option ->
-                        layersViewModel.setParameter(toggle.id, key, option)
-                    },
-                    help = layerHelp(toggle.id),
-                    initiallyExpanded = toggle.id == expandLayer,
-                    onExpandToggled = keepExpanded,
+                    icon = Res.drawable.ic_layer_sky_gradient,
+                    label = Res.string.layer_sky_gradient,
+                    checked = skyGradientEnabled,
+                    onCheckedChange = { layersViewModel.setSkyGradientEnabled(it) },
+                    help = LayerHelp(Res.string.layer_help_sky_gradient),
                 )
-            }
-            LayerGroupHeader(Res.string.layers_group_display)
-            LayerRow(
-                icon = Res.drawable.ic_layer_sky_gradient,
-                label = Res.string.layer_sky_gradient,
-                checked = skyGradientEnabled,
-                onCheckedChange = { layersViewModel.setSkyGradientEnabled(it) },
-                help = LayerHelp(Res.string.layer_help_sky_gradient),
-            )
-            LayerRow(
-                icon = Res.drawable.ic_layer_hud,
-                label = Res.string.layer_hud,
-                checked = hudEnabled,
-                onCheckedChange = { layersViewModel.setHudEnabled(it) },
-                help = LayerHelp(Res.string.layer_help_hud),
-            )
-            if (hasCamera) {
                 LayerRow(
-                    icon = Res.drawable.ic_layer_camera,
-                    label = Res.string.layer_camera,
-                    checked = arModeOn && sensorsAvailable,
-                    onCheckedChange = onSetArMode,
-                    enabled = sensorsAvailable,
-                    subtitle =
-                        if (sensorsAvailable) null else Res.string.layer_camera_needs_sensors,
-                    help = LayerHelp(Res.string.layer_help_camera),
+                    icon = Res.drawable.ic_layer_hud,
+                    label = Res.string.layer_hud,
+                    checked = hudEnabled,
+                    onCheckedChange = { layersViewModel.setHudEnabled(it) },
+                    help = LayerHelp(Res.string.layer_help_hud),
                 )
+                if (hasCamera) {
+                    LayerRow(
+                        icon = Res.drawable.ic_layer_camera,
+                        label = Res.string.layer_camera,
+                        checked = arModeOn && sensorsAvailable,
+                        onCheckedChange = onSetArMode,
+                        enabled = sensorsAvailable,
+                        subtitle =
+                            if (sensorsAvailable) null else Res.string.layer_camera_needs_sensors,
+                        help = LayerHelp(Res.string.layer_help_camera),
+                    )
+                }
             }
         }
     }
 }
+
+private const val SHEET_SCRIM_ALPHA = 0.32f
 
 @Composable
 private fun LayerGroupHeader(label: StringResource) {

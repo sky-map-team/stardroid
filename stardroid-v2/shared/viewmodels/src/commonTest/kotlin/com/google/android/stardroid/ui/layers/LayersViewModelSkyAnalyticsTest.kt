@@ -115,7 +115,7 @@ class LayersViewModelSkyAnalyticsTest {
         }
 
     @Test
-    fun `the dark preset rounds to 6_5 rather than reading as no limit`() =
+    fun `the dark preset rounds to 6 5 rather than reading as no limit`() =
         runTest(dispatcher.scheduler) {
             viewModel().selectPreset(SkyPreset.DARK)
             advanceUntilIdle()
@@ -188,7 +188,7 @@ class LayersViewModelSkyAnalyticsTest {
         }
 
     @Test
-    fun `I can't see any logs none_visible and still sets the floor limit`() =
+    fun `I can't see any logs none visible and still sets the floor limit`() =
         runTest(dispatcher.scheduler) {
             val vm = viewModel(LatLong(50.0, 0.0))
             vm.completeSkyCheck(vm.openSkyCheck()!!.asterism, group = null)
