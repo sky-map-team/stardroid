@@ -10,6 +10,7 @@
 package com.google.android.stardroid.ui.map
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -158,9 +159,49 @@ internal fun SkySection(
     val label = stringResource(Res.string.sky_faintest_star)
     val chrome by scrubChromeAlpha(scrubbing)
     if (showInfo) MagnitudeInfoDialog { showInfo = false }
+    val card by animateColorAsState(
+        if (scrubbing) {
+            MaterialTheme.colorScheme.surfaceContainerHigh
+        } else {
+            Color.Transparent
+        },
+        animationSpec = tween(durationMillis = 120),
+        label = "scrubCard",
+    )
+    val cardInset by animateDpAsState(
+        if (scrubbing) 8.dp else 0.dp,
+        animationSpec = tween(durationMillis = 120),
+        label = "scrubCardInset",
+    )
     Column(Modifier.fillMaxWidth()) {
-        // Title and live readout in one row, collapsed or not; the chips and slider follow it.
-        SkySummaryRow(label, valueText, expanded, { showInfo = true }) { expanded = !expanded }
+        // The title with its live readout, and the slider under it: the two things that stay
+        // visible while dragging, on one solid card.
+        Column(
+            Modifier
+                .fillMaxWidth()
+                .background(card, RoundedCornerShape(12.dp))
+                .padding(horizontal = cardInset),
+        ) {
+            SkySummaryRow(label, valueText, expanded, { showInfo = true }) {
+                expanded = !expanded
+            }
+            if (expanded) {
+                FaintestSlider(
+                    position = position,
+                    label = label,
+                    valueText = valueText,
+                    touch = touch,
+                    onValueChange = {
+                        dragging = it
+                        onPreview(it.toDouble())
+                    },
+                    onValueChangeFinished = {
+                        dragging?.let { onCommit(it.toDouble()) }
+                        dragging = null
+                    },
+                )
+            }
+        }
         if (!expanded) return@Column
         Box(Modifier.alpha(chrome)) {
             SkyPresetChips(selectedPreset) {
@@ -168,21 +209,6 @@ internal fun SkySection(
                 onPreset(it)
             }
         }
-        FaintestSlider(
-            position = position,
-            label = label,
-            valueText = valueText,
-            touch = touch,
-            scrubbing = scrubbing,
-            onValueChange = {
-                dragging = it
-                onPreview(it.toDouble())
-            },
-            onValueChangeFinished = {
-                dragging?.let { onCommit(it.toDouble()) }
-                dragging = null
-            },
-        )
         Column(Modifier.alpha(chrome)) {
             StarLegend()
             visibleStarCount?.let { count ->
@@ -218,32 +244,17 @@ internal fun SkySection(
     }
 }
 
-/** The slider with its hint, backed by a solid card while the rest of the sheet fades. */
+/** The slider with its one-line hint. */
 @Composable
 private fun FaintestSlider(
     position: Float,
     label: String,
     valueText: String,
     touch: MutableInteractionSource,
-    scrubbing: Boolean,
     onValueChange: (Float) -> Unit,
     onValueChangeFinished: () -> Unit,
 ) {
-    val card by animateColorAsState(
-        if (scrubbing) {
-            MaterialTheme.colorScheme.surfaceContainerHigh
-        } else {
-            Color.Transparent
-        },
-        animationSpec = tween(durationMillis = 120),
-        label = "scrubCard",
-    )
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .background(card, RoundedCornerShape(12.dp))
-            .padding(horizontal = 4.dp),
-    ) {
+    Column(Modifier.fillMaxWidth()) {
         Slider(
             value = position,
             onValueChange = onValueChange,
@@ -262,7 +273,7 @@ private fun FaintestSlider(
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             maxLines = 1,
-            modifier = Modifier.padding(bottom = 4.dp, start = 12.dp),
+            modifier = Modifier.padding(bottom = 4.dp),
         )
     }
 }
