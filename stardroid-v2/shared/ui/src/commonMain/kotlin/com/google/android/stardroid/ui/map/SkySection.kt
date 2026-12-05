@@ -40,6 +40,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.render.api.StellarRamps
+import com.google.android.stardroid.settings.SkyPreset
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
@@ -83,7 +84,11 @@ internal fun SkySection(
 ) {
     // The thumb follows the finger, not the stored value, which arrives rounded to tenths.
     var dragging by remember { mutableStateOf<Float?>(null) }
-    val position = dragging ?: (faintestStar ?: SkySettings.MAX_FAINTEST_STAR).toFloat()
+    val presets = rememberPresetAnimator(onPreview, onCommit)
+    val position =
+        dragging
+            ?: presets.value?.toFloat()
+            ?: (faintestStar ?: SkySettings.MAX_FAINTEST_STAR).toFloat()
     val shown = SkySettings.normalize(position.toDouble())
     val valueText =
         if (shown == null) {
@@ -92,10 +97,17 @@ internal fun SkySection(
             formattedStringResource(Res.string.sky_faintest_star_value, shown)
         }
     // A drag cut short by the sheet closing still saves what the map is already showing.
-    val commitOnLeave by rememberUpdatedState { dragging?.let { onCommit(it.toDouble()) } }
+    val commitOnLeave by rememberUpdatedState {
+        presets.commitIfRunning()
+        dragging?.let { onCommit(it.toDouble()) }
+    }
     DisposableEffect(Unit) { onDispose { commitOnLeave() } }
     val label = stringResource(Res.string.sky_faintest_star)
     Column(Modifier.fillMaxWidth()) {
+        SkyPresetChips(presets.target ?: SkyPreset.matching(faintestStar)) {
+            dragging = null
+            presets.start(position.toDouble(), it)
+        }
         // The slider announces both; these would make a linear swipe read them twice.
         Row(Modifier.fillMaxWidth()) {
             Text(
@@ -118,6 +130,7 @@ internal fun SkySection(
         Slider(
             value = position,
             onValueChange = {
+                presets.cancel()
                 dragging = it
                 onPreview(it.toDouble())
             },
