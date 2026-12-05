@@ -1300,7 +1300,6 @@ fun LayersSheet(
                     if (ready != null) {
                         checkReady = ready
                     } else {
-                        // No longer available: grey the button out with its reason.
                         skyCheck = layersViewModel.skyCheckAvailability()
                     }
                 },

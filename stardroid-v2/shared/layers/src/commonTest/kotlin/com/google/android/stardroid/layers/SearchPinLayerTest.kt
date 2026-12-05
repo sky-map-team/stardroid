@@ -12,7 +12,9 @@ package com.google.android.stardroid.layers
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.PointAppearance
+import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.PointVertices
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.StellarRamps
@@ -20,8 +22,12 @@ import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.toList
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 
@@ -51,16 +57,17 @@ class SearchPinLayerTest {
         assertThat(vertices.data[8]).isEqualTo(PointVertices.NO_MAGNITUDE)
     }
 
-    private fun fixedOf(scene: com.google.android.stardroid.render.api.LayerScene) =
+    private fun fixedOf(scene: LayerScene) =
         scene.points.single().appearance as PointAppearance.Fixed
 
+    /** The Stars layer's bake of a star, read back from its vertex: r, g, b, a at 3..6. */
     private fun stellarBake(
         magnitude: Double,
         colorIndex: Double?,
     ): Rgba {
-        val shade = StellarRamps.starBrightness(magnitude)
-        val tint = StellarRamps.starTint(colorIndex, magnitude)
-        return Rgba(tint.r * shade, tint.g * shade, tint.b * shade)
+        val star = PointPrimitive(faint.direction, PointAppearance.Stellar(magnitude, colorIndex))
+        val data = PointVertices.build(listOf(star)).data
+        return Rgba(data[3], data[4], data[5], data[6])
     }
 
     @Test
@@ -121,6 +128,21 @@ class SearchPinLayerTest {
             val scene = zoomLayer.scenes().first()
             assertThat(scene.points).hasSize(1)
             assertThat(scene.labels).isEmpty()
+        }
+
+    @Test
+    fun `a limit change that leaves the scene as it was emits nothing new`() =
+        runTest {
+            // The zoom bonus changes the limit every pinch frame; with no pin the scene is empty.
+            val limit = MutableStateFlow<Double?>(4.0)
+            val idle = SearchPinLayer(flowOf(null), limit, flowOf(true), flowOf(strings))
+            val scenes = mutableListOf<LayerScene>()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+                idle.scenes().toList(scenes)
+            }
+            limit.value = 4.5
+            limit.value = 5.0
+            assertThat(scenes).hasSize(1)
         }
 
     @Test

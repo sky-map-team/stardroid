@@ -146,6 +146,16 @@ object StellarRamps {
         return Rgba(tint.r * scale, tint.g * scale, tint.b * scale)
     }
 
+    /** A star's baked colour: [starTint] scaled by [starBrightness], opaque. */
+    fun starColor(
+        colorIndex: Double?,
+        magnitude: Double,
+    ): Rgba {
+        val shade = starBrightness(magnitude)
+        val tint = starTint(colorIndex, magnitude)
+        return Rgba(tint.r * shade, tint.g * shade, tint.b * shade)
+    }
+
     /** Rec. 601 luma: the shaders' `applyNightMode` weights. */
     fun luminance(color: Rgba): Float = 0.299f * color.r + 0.587f * color.g + 0.114f * color.b
 

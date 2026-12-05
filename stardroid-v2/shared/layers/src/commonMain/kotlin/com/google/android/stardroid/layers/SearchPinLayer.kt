@@ -18,7 +18,6 @@ import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
-import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.settings.HiddenObjects
 import com.google.android.stardroid.settings.PinnedObject
@@ -27,12 +26,9 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 
 /**
- * Draws the star or deep-sky object being searched for, so the search arrow never leads to empty
- * sky (sky-legibility.md §1.9: search always wins). The point is drawn whenever a pin and a
- * limit exist, because horizon dimming and zoom reveals can fade an object the limit itself
- * still shows. It is labeled "too faint" only when the limit hides the object, so it is clear
- * why it vanishes when the search ends; otherwise the object's own layer supplies the label.
- * Empty without a pin or a limit.
+ * Draws the object being searched for whenever a limit is set, so the search arrow never leads to
+ * empty sky (sky-legibility.md §1.9: search always wins). Labeled "too faint" only when the limit
+ * hides it; otherwise the object's own layer supplies the label.
  *
  * Not user-toggleable: it is a part of search, not a layer of the sky.
  */
@@ -74,33 +70,30 @@ class SearchPinLayer(
                     tint = SkyColors.DEEP_SKY_ICON,
                 )
             } else {
-                // Fixed carries no magnitude, so no backend fades it, horizon term included. This
-                // draws over the Stars layer, so a visible star is drawn as the Stars layer
-                // draws it (same colour and size) and only a hidden one is held at the limit.
+                // Fixed carries no magnitude, so no backend fades it, horizon dimming included.
+                // It draws over the Stars layer, so a visible star keeps its own magnitude and
+                // only a hidden one is held at the limit.
                 val drawn = minOf(pinned.magnitude, limit)
-                val brightness = StellarRamps.starBrightness(drawn)
-                val tint = StellarRamps.starTint(pinned.colorIndex.takeIf { starColors }, drawn)
                 PointAppearance.Fixed(
-                    Rgba(tint.r * brightness, tint.g * brightness, tint.b * brightness),
+                    StellarRamps.starColor(pinned.colorIndex.takeIf { starColors }, drawn),
                     StellarRamps.starSizeDp(drawn).toDouble(),
                 )
             }
         return LayerScene(
             depth = DEPTH,
             points = listOf(PointPrimitive(pinned.direction, appearance)),
-            labels = if (hidden) listOf(tooFaintLabel(pinned, deepSky, strings)) else emptyList(),
+            labels = if (hidden) listOf(tooFaintLabel(pinned, strings)) else emptyList(),
         )
     }
 
     private fun tooFaintLabel(
         pinned: PinnedObject,
-        deepSky: Boolean,
         strings: LayerStrings,
     ) = LabelPrimitive(
         pos = pinned.direction,
         text = strings.tooFaintLabel(pinned.name),
         style =
-            if (deepSky) {
+            if (pinned.layerKind == LayerKind.DEEP_SKY) {
                 LabelStyle(LabelSize.MINOR, SkyColors.DEEP_SKY_LABEL, offsetDp = LABEL_OFFSET_DP)
             } else {
                 LabelStyle(LabelSize.STANDARD, SkyColors.STAR_LABEL, offsetDp = LABEL_OFFSET_DP)
