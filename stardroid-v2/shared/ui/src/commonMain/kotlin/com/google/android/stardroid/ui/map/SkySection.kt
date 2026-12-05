@@ -9,11 +9,17 @@
 
 package com.google.android.stardroid.ui.map
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsDraggedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -25,7 +31,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -33,6 +42,8 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -41,6 +52,8 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -58,6 +71,7 @@ import com.google.android.stardroid.ui.resources.check_my_sky_hint
 import com.google.android.stardroid.ui.resources.check_my_sky_unavailable_light
 import com.google.android.stardroid.ui.resources.check_my_sky_unavailable_location
 import com.google.android.stardroid.ui.resources.check_my_sky_unavailable_stars
+import com.google.android.stardroid.ui.resources.dialog_ok_button
 import com.google.android.stardroid.ui.resources.layer_param_expand
 import com.google.android.stardroid.ui.resources.layers_group_sky
 import com.google.android.stardroid.ui.resources.sky_bright_star_glow
@@ -68,15 +82,30 @@ import com.google.android.stardroid.ui.resources.sky_faintest_star
 import com.google.android.stardroid.ui.resources.sky_faintest_star_all
 import com.google.android.stardroid.ui.resources.sky_faintest_star_hint
 import com.google.android.stardroid.ui.resources.sky_faintest_star_value
+import com.google.android.stardroid.ui.resources.sky_magnitude_info_body
+import com.google.android.stardroid.ui.resources.sky_magnitude_info_title
 import com.google.android.stardroid.ui.resources.sky_star_colors
 import com.google.android.stardroid.ui.resources.sky_star_colors_hint
 import com.google.android.stardroid.ui.resources.sky_star_count
 import com.google.android.stardroid.ui.resources.sky_star_count_few
-import com.google.android.stardroid.ui.resources.sky_summary_all_stars
-import com.google.android.stardroid.ui.resources.sky_summary_faintest_star
 import com.google.android.stardroid.ui.resources.sky_zoom_reveals
 import com.google.android.stardroid.ui.resources.sky_zoom_reveals_hint
 import org.jetbrains.compose.resources.stringResource
+
+/** What stays visible of everything but the slider while it is dragged. */
+private const val SCRUB_CHROME_ALPHA = 0.1f
+
+/** The sheet's own fill while the slider is dragged, so the map shows through. */
+internal const val SCRUB_SHEET_ALPHA = 0.12f
+
+/** Fades everything except the slider out (and back) as [scrubbing] changes. */
+@Composable
+internal fun scrubChromeAlpha(scrubbing: Boolean): State<Float> =
+    animateFloatAsState(
+        targetValue = if (scrubbing) SCRUB_CHROME_ALPHA else 1f,
+        animationSpec = tween(durationMillis = 120),
+        label = "scrubChrome",
+    )
 
 /**
  * The Layers sheet's Sky section (sky-legibility.md §1.7): sky-wide controls behind one summary
@@ -97,8 +126,12 @@ internal fun SkySection(
     zoomReveals: Boolean,
     onZoomReveals: (Boolean) -> Unit,
     visibleStarCount: Int? = null,
+    // The sheet fades itself and its other rows while true; see LayersSheet.
+    scrubbing: Boolean = false,
+    onScrubbingChange: (Boolean) -> Unit = {},
 ) {
     var expanded by rememberSaveable { mutableStateOf(false) }
+    var showInfo by rememberSaveable { mutableStateOf(false) }
     // The thumb follows the finger, not the stored value, which arrives rounded to tenths.
     var dragging by remember { mutableStateOf<Float?>(null) }
     val position = dragging ?: (faintestStar ?: SkySettings.MAX_FAINTEST_STAR).toFloat()
@@ -111,43 +144,36 @@ internal fun SkySection(
         }
     // A drag cut short by the sheet closing still saves what the map is already showing.
     val commitOnLeave by rememberUpdatedState { dragging?.let { onCommit(it.toDouble()) } }
-    DisposableEffect(Unit) { onDispose { commitOnLeave() } }
+    val touch = remember { MutableInteractionSource() }
+    // A drag only: a tap on the track moves the value without hiding the sheet.
+    val dragged by touch.collectIsDraggedAsState()
+    val currentOnScrubbingChange by rememberUpdatedState(onScrubbingChange)
+    LaunchedEffect(dragged) { currentOnScrubbingChange(dragged) }
+    DisposableEffect(Unit) {
+        onDispose {
+            commitOnLeave()
+            currentOnScrubbingChange(false)
+        }
+    }
     val label = stringResource(Res.string.sky_faintest_star)
-    val summary =
-        if (shown == null) {
-            stringResource(Res.string.sky_summary_all_stars)
-        } else {
-            formattedStringResource(Res.string.sky_summary_faintest_star, shown)
-        }
+    val chrome by scrubChromeAlpha(scrubbing)
+    if (showInfo) MagnitudeInfoDialog { showInfo = false }
     Column(Modifier.fillMaxWidth()) {
-        SkySummaryRow(summary, expanded) { expanded = !expanded }
+        // Title and live readout in one row, collapsed or not; the chips and slider follow it.
+        SkySummaryRow(label, valueText, expanded, { showInfo = true }) { expanded = !expanded }
         if (!expanded) return@Column
-        SkyPresetChips(selectedPreset) {
-            dragging = null
-            onPreset(it)
+        Box(Modifier.alpha(chrome)) {
+            SkyPresetChips(selectedPreset) {
+                dragging = null
+                onPreset(it)
+            }
         }
-        skyCheck?.let { CheckMySkyEntry(it, onCheckMySky) }
-        // The slider announces both; these would make a linear swipe read them twice.
-        Row(Modifier.fillMaxWidth()) {
-            Text(
-                label,
-                style = MaterialTheme.typography.bodyLarge,
-                modifier = Modifier.weight(1f).clearAndSetSemantics {},
-            )
-            Text(
-                valueText,
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.clearAndSetSemantics {},
-            )
-        }
-        Text(
-            stringResource(Res.string.sky_faintest_star_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Slider(
-            value = position,
+        FaintestSlider(
+            position = position,
+            label = label,
+            valueText = valueText,
+            touch = touch,
+            scrubbing = scrubbing,
             onValueChange = {
                 dragging = it
                 onPreview(it.toDouble())
@@ -156,6 +182,73 @@ internal fun SkySection(
                 dragging?.let { onCommit(it.toDouble()) }
                 dragging = null
             },
+        )
+        Column(Modifier.alpha(chrome)) {
+            StarLegend()
+            visibleStarCount?.let { count ->
+                Text(
+                    if (count == 0) {
+                        stringResource(Res.string.sky_star_count_few)
+                    } else {
+                        formattedStringResource(Res.string.sky_star_count, count)
+                    },
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 4.dp),
+                )
+            }
+            skyCheck?.let { CheckMySkyEntry(it, onCheckMySky) }
+            // Disabled rather than hidden at "Everything": there is no limit to lower, but the
+            // choice is kept for when there is.
+            SwitchRow(
+                stringResource(Res.string.sky_dim_horizon),
+                stringResource(Res.string.sky_dim_horizon_hint),
+                dimTowardHorizon,
+                onDimTowardHorizon,
+                enabled = shown != null,
+            )
+            SwitchRow(
+                stringResource(Res.string.sky_zoom_reveals),
+                stringResource(Res.string.sky_zoom_reveals_hint),
+                zoomReveals,
+                onZoomReveals,
+                enabled = shown != null,
+            )
+        }
+    }
+}
+
+/** The slider with its hint, backed by a solid card while the rest of the sheet fades. */
+@Composable
+private fun FaintestSlider(
+    position: Float,
+    label: String,
+    valueText: String,
+    touch: MutableInteractionSource,
+    scrubbing: Boolean,
+    onValueChange: (Float) -> Unit,
+    onValueChangeFinished: () -> Unit,
+) {
+    val card by animateColorAsState(
+        if (scrubbing) {
+            MaterialTheme.colorScheme.surfaceContainerHigh
+        } else {
+            Color.Transparent
+        },
+        animationSpec = tween(durationMillis = 120),
+        label = "scrubCard",
+    )
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(card, RoundedCornerShape(12.dp))
+            .padding(horizontal = 4.dp),
+    ) {
+        Slider(
+            value = position,
+            onValueChange = onValueChange,
+            onValueChangeFinished = onValueChangeFinished,
+            interactionSource = touch,
             valueRange =
                 SkySettings.MIN_FAINTEST_STAR.toFloat()..SkySettings.MAX_FAINTEST_STAR.toFloat(),
             modifier =
@@ -164,42 +257,34 @@ internal fun SkySection(
                     stateDescription = valueText
                 },
         )
-        StarLegend()
-        visibleStarCount?.let { count ->
-            Text(
-                if (count == 0) {
-                    stringResource(Res.string.sky_star_count_few)
-                } else {
-                    formattedStringResource(Res.string.sky_star_count, count)
-                },
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 4.dp),
-            )
-        }
-        // Disabled rather than hidden at "Everything": there is no limit to lower, but the
-        // choice is kept for when there is.
-        SwitchRow(
-            stringResource(Res.string.sky_dim_horizon),
-            stringResource(Res.string.sky_dim_horizon_hint),
-            dimTowardHorizon,
-            onDimTowardHorizon,
-            enabled = shown != null,
-        )
-        SwitchRow(
-            stringResource(Res.string.sky_zoom_reveals),
-            stringResource(Res.string.sky_zoom_reveals_hint),
-            zoomReveals,
-            onZoomReveals,
-            enabled = shown != null,
+        Text(
+            stringResource(Res.string.sky_faintest_star_hint),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            modifier = Modifier.padding(bottom = 4.dp, start = 12.dp),
         )
     }
 }
 
 @Composable
+private fun MagnitudeInfoDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(Res.string.sky_magnitude_info_title)) },
+        text = { Text(stringResource(Res.string.sky_magnitude_info_body)) },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.dialog_ok_button)) }
+        },
+    )
+}
+
+@Composable
 private fun SkySummaryRow(
-    summary: String,
+    label: String,
+    valueText: String,
     expanded: Boolean,
+    onInfo: () -> Unit,
     onToggle: () -> Unit,
 ) {
     Row(
@@ -209,13 +294,23 @@ private fun SkySummaryRow(
                 .fillMaxWidth()
                 .clickable(role = Role.Button, onClick = onToggle)
                 .heightIn(min = 48.dp)
-                .padding(vertical = 8.dp),
+                .padding(vertical = 4.dp),
     ) {
+        Text(label, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         Text(
-            summary,
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.weight(1f),
+            valueText,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        if (expanded) {
+            IconButton(onClick = onInfo, modifier = Modifier.size(40.dp)) {
+                Icon(
+                    Icons.Outlined.Info,
+                    contentDescription = stringResource(Res.string.sky_magnitude_info_title),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         Icon(
             imageVector =
                 if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
@@ -229,14 +324,21 @@ private fun SkySummaryRow(
     }
 }
 
+/** The button and its reason read as one unit: the same dimming when it cannot run. */
 @Composable
 private fun CheckMySkyEntry(
     availability: SkyCheck.Availability,
     onClick: () -> Unit,
 ) {
     val ready = availability is SkyCheck.Availability.Ready
-    Column(Modifier.fillMaxWidth()) {
-        TextButton(onClick = onClick, enabled = ready) {
+    val colors = MaterialTheme.colorScheme
+    val reasonColor = if (ready) colors.onSurfaceVariant else colors.onSurface.copy(alpha = 0.38f)
+    Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
+        TextButton(
+            onClick = onClick,
+            enabled = ready,
+            contentPadding = PaddingValues(0.dp),
+        ) {
             Text(stringResource(Res.string.check_my_sky))
         }
         Text(
@@ -250,7 +352,7 @@ private fun CheckMySkyEntry(
                 },
             ),
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = reasonColor,
         )
     }
 }

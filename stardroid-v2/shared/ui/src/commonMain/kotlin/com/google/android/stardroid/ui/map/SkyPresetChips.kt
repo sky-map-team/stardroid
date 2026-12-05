@@ -55,8 +55,15 @@ internal fun SkyPresetChips(
                 contentDescription = group
             },
     ) {
-        for (preset in SkyPreset.entries) {
-            PresetChip(preset, preset == selected, { onSelect(preset) }, Modifier.weight(1f))
+        for ((i, preset) in SkyPreset.entries.withIndex()) {
+            val previous = SkyPreset.entries.getOrNull(i - 1)?.magnitude
+            PresetChip(
+                preset,
+                previous,
+                preset == selected,
+                { onSelect(preset) },
+                Modifier.weight(1f),
+            )
         }
     }
 }
@@ -64,6 +71,7 @@ internal fun SkyPresetChips(
 @Composable
 private fun PresetChip(
     preset: SkyPreset,
+    previousLimit: Double?,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier,
@@ -82,7 +90,7 @@ private fun PresetChip(
             horizontalAlignment = Alignment.CenterHorizontally,
             modifier = Modifier.padding(horizontal = 4.dp, vertical = 6.dp),
         ) {
-            OrionThumbnail(preset.magnitude)
+            OrionThumbnail(preset.magnitude, previousLimit)
             Text(
                 label,
                 style = MaterialTheme.typography.labelMedium,
@@ -100,77 +108,39 @@ private fun SkyPreset.labelRes() =
         SkyPreset.DARK -> Res.string.sky_preset_dark
     }
 
-/** Orion as that sky shows it: stars at or brighter than [limit], drawn like the map draws them. */
+/**
+ * Orion as that sky shows it: catalogue stars at or brighter than [limit], drawn like the map
+ * draws them. Those fainter than [previousLimit], the step below, are tinted: what this sky adds.
+ */
 @Composable
-private fun OrionThumbnail(limit: Double) {
+private fun OrionThumbnail(
+    limit: Double,
+    previousLimit: Double?,
+) {
     val sky = MaterialTheme.colorScheme.surfaceContainerLowest
     val star = MaterialTheme.colorScheme.onSurface
+    val added = MaterialTheme.colorScheme.primary
     Canvas(
         Modifier.fillMaxWidth().height(THUMBNAIL_HEIGHT).background(sky, RoundedCornerShape(8.dp))
             .clearAndSetSemantics {},
     ) {
-        for (s in OrionStars.all) {
-            if (s.magnitude > limit) continue
-            val diameter = StellarRamps.starSizeDp(s.magnitude) * THUMBNAIL_STAR_SCALE
-            val brightness = StellarRamps.starBrightness(s.magnitude).coerceIn(0.0f, 1.0f)
+        val data = ORION_STAR_DATA
+        for (i in data.indices step 3) {
+            val magnitude = data[i + 2].toDouble()
+            if (magnitude > limit) break
+            val diameter = StellarRamps.starSizeDp(magnitude) * THUMBNAIL_STAR_SCALE
+            val radius = maxOf(diameter.dp.toPx() / 2, THUMBNAIL_MIN_RADIUS.toPx())
+            val brightness = StellarRamps.starBrightness(magnitude).coerceIn(0.0f, 1.0f)
+            val isNew = previousLimit != null && magnitude > previousLimit
             drawCircle(
-                color = star.copy(alpha = brightness),
-                radius = diameter.dp.toPx() / 2,
-                center = Offset(s.x * size.width, s.y * size.height),
+                color = (if (isNew) added else star).copy(alpha = brightness),
+                radius = radius,
+                center = Offset(data[i] * size.width, data[i + 1] * size.height),
             )
         }
     }
 }
 
-private val THUMBNAIL_HEIGHT = 56.dp
-private const val THUMBNAIL_STAR_SCALE = 0.8f
-
-/** A thumbnail star: [x] and [y] in 0..1 across the box, y down, north up, east left. */
-internal class ThumbStar(
-    val x: Float,
-    val y: Float,
-    val magnitude: Double,
-)
-
-/**
- * Orion from the catalogue's brighter stars, plotted from RA and Dec on a flat projection: a
- * sketch for the thumbnails, not a chart.
- */
-internal object OrionStars {
-    private const val RA_MIN = 4.78
-    private const val RA_SPAN = 1.45
-    private const val DEC_MAX = 11.0
-    private const val DEC_SPAN = 22.0
-
-    // RA hours, Dec degrees, magnitude.
-    private val catalogue =
-        listOf(
-            Triple(5.919 to 7.41, "Betelgeuse", 0.5),
-            Triple(5.242 to -8.20, "Rigel", 0.13),
-            Triple(5.419 to 6.35, "Bellatrix", 1.64),
-            Triple(5.533 to -0.30, "Mintaka", 2.23),
-            Triple(5.604 to -1.20, "Alnilam", 1.69),
-            Triple(5.679 to -1.94, "Alnitak", 1.77),
-            Triple(5.796 to -9.67, "Saiph", 2.06),
-            Triple(5.585 to 9.93, "Meissa", 3.33),
-            Triple(5.408 to -2.40, "Eta", 3.36),
-            Triple(5.590 to -5.91, "Iota", 2.77),
-            Triple(4.831 to 6.96, "Pi3", 3.19),
-            Triple(4.906 to 5.61, "Pi4", 3.69),
-            Triple(4.976 to 2.44, "Pi5", 3.72),
-            Triple(4.855 to 8.90, "Pi2", 4.36),
-            Triple(5.007 to 1.71, "Pi6", 4.47),
-            Triple(4.826 to 10.15, "Pi1", 4.65),
-            Triple(5.588 to -5.39, "Theta", 4.70),
-            Triple(5.582 to -4.84, "42 Ori", 4.59),
-        )
-
-    val all: List<ThumbStar> =
-        catalogue.map { (pos, _, mag) ->
-            ThumbStar(
-                x = ((RA_MIN + RA_SPAN - pos.first) / RA_SPAN).toFloat(),
-                y = ((DEC_MAX - pos.second) / DEC_SPAN).toFloat(),
-                magnitude = mag,
-            )
-        }
-}
+private val THUMBNAIL_HEIGHT = 64.dp
+private val THUMBNAIL_MIN_RADIUS = 0.7.dp
+private const val THUMBNAIL_STAR_SCALE = 0.9f
