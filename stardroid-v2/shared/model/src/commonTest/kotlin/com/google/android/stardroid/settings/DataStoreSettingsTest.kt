@@ -86,6 +86,16 @@ class DataStoreSettingsTest {
         }
 
     @Test
+    fun zoomRevealsDefaultsOffAndRoundTrips() =
+        runTest {
+            val settings =
+                DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
+            assertThat(settings.zoomReveals.first()).isFalse()
+            settings.setZoomReveals(true)
+            assertThat(settings.zoomReveals.first()).isTrue()
+        }
+
+    @Test
     fun starColorsDefaultOnAndRoundTrip() =
         runTest {
             val settings =

@@ -367,7 +367,7 @@ class MainActivity : ComponentActivity() {
                 val time = timeController
                 ObjectInfoViewModel(
                     catalog = catalogAccess::repository,
-                    magnitudeLimit = skySettings.magnitudeLimit,
+                    magnitudeLimit = skySettings.effectiveLimit,
                     searchPin = skySettings.searchPin.pinned,
                     searchPinBody = skySettings.searchPin.body,
                     locale = localeSource.specs,

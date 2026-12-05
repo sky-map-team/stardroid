@@ -55,6 +55,8 @@ import com.google.android.stardroid.ui.resources.sky_star_colors
 import com.google.android.stardroid.ui.resources.sky_star_colors_hint
 import com.google.android.stardroid.ui.resources.sky_star_count
 import com.google.android.stardroid.ui.resources.sky_star_count_few
+import com.google.android.stardroid.ui.resources.sky_zoom_reveals
+import com.google.android.stardroid.ui.resources.sky_zoom_reveals_hint
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -71,6 +73,8 @@ internal fun SkySection(
     onCommit: (Double?) -> Unit,
     dimTowardHorizon: Boolean,
     onDimTowardHorizon: (Boolean) -> Unit,
+    zoomReveals: Boolean,
+    onZoomReveals: (Boolean) -> Unit,
     visibleStarCount: Int? = null,
     starColors: Boolean,
     onStarColorsChange: (Boolean) -> Unit,
@@ -149,6 +153,13 @@ internal fun SkySection(
             stringResource(Res.string.sky_dim_horizon_hint),
             dimTowardHorizon,
             onDimTowardHorizon,
+            enabled = shown != null,
+        )
+        SwitchRow(
+            stringResource(Res.string.sky_zoom_reveals),
+            stringResource(Res.string.sky_zoom_reveals_hint),
+            zoomReveals,
+            onZoomReveals,
             enabled = shown != null,
         )
         SwitchRow(

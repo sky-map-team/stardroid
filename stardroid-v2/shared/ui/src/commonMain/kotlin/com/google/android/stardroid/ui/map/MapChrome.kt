@@ -1191,6 +1191,7 @@ fun LayersSheet(
     val hudEnabled by layersViewModel.hudEnabled.collectAsStateWithLifecycle()
     val faintestStar by layersViewModel.faintestStar.collectAsStateWithLifecycle()
     val dimTowardHorizon by layersViewModel.dimTowardHorizon.collectAsStateWithLifecycle()
+    val zoomReveals by layersViewModel.zoomReveals.collectAsStateWithLifecycle()
     val visibleStarCount by layersViewModel.visibleStarCount.collectAsStateWithLifecycle()
     val starColors by layersViewModel.starColors.collectAsStateWithLifecycle()
     val firstMagnitudeGlow by layersViewModel.firstMagnitudeGlow.collectAsStateWithLifecycle()
@@ -1244,6 +1245,8 @@ fun LayersSheet(
                 onCommit = layersViewModel::setFaintestStar,
                 dimTowardHorizon = dimTowardHorizon,
                 onDimTowardHorizon = layersViewModel::setDimTowardHorizon,
+                zoomReveals = zoomReveals,
+                onZoomReveals = layersViewModel::setZoomReveals,
                 visibleStarCount = visibleStarCount,
                 starColors = starColors,
                 onStarColorsChange = layersViewModel::setStarColors,

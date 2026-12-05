@@ -195,6 +195,15 @@ class LayersViewModel(
         viewModelScope.launch { settings.setStarColors(enabled) }
     }
 
+    /** The Sky section's "Reveal fainter stars when zoomed in" switch. */
+    val zoomReveals: StateFlow<Boolean> =
+        skySettings.zoomReveals.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    fun setZoomReveals(enabled: Boolean) {
+        trackToggle("zoom_reveals", enabled)
+        viewModelScope.launch { skySettings.setZoomReveals(enabled) }
+    }
+
     /** The Sky section's "Bright star glow" switch (sky-legibility.md §2.3). */
     val firstMagnitudeGlow: StateFlow<Boolean> =
         settings.firstMagnitudeGlow.stateIn(viewModelScope, SharingStarted.Eagerly, true)

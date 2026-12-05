@@ -79,6 +79,8 @@ class LabelPipelineTest {
         atlas: LabelAtlas,
         magnitudeLimit: Double? = null,
         horizonZenith: Vector3? = null,
+        zoomReveals: Boolean = false,
+        camera: SkyCamera = this.camera,
     ): SpriteInstances {
         val out = SpriteInstances()
         val fader = LabelFader(fadeMillis = 0)
@@ -87,11 +89,12 @@ class LabelPipelineTest {
             atlas,
             fader,
             camera,
-            projection,
+            SkyProjection(camera, viewport),
             viewport,
             out,
             magnitudeLimit,
             horizonZenith,
+            zoomReveals,
         )
         fader.endFrame()
         return out
@@ -225,6 +228,15 @@ class LabelPipelineTest {
     }
 
     @Test
+    fun zoomRevealsKeepsAStarLabelOnlyWhenZoomedInWithTheSwitchOn() {
+        val faint = label("Faint", magnitude = 5.0, obeysLimit = true)
+        val zoomed = SkyCamera(Vector3.UNIT_X, Vector3.UNIT_Z, fovDeg = 3.0)
+        // Limit 4.0 hides a magnitude 5 star; zoomed to 3 deg it rises to 5.5.
+        assertThat(layout(atlas(faint), 4.0, zoomReveals = true, camera = zoomed).size).isEqualTo(1)
+        assertThat(layout(atlas(faint), 4.0, camera = zoomed).size).isEqualTo(0)
+    }
+
+    @Test
     fun aSkyLimitLabelIsDroppedOnceItsObjectHasFadedOut() {
         // A planet-style label: no FOV gate, just the sky limit and its 0.5-mag soft edge.
         val planet = label("Neptune", skyLimit = 7.8)
@@ -234,6 +246,17 @@ class LabelPipelineTest {
         assertThat(layout(atlas(planet), magnitudeLimit = 7.3).size).isEqualTo(0)
         assertThat(layout(atlas(planet), magnitudeLimit = 4.0).size).isEqualTo(0)
         assertThat(layout(atlas(planet), magnitudeLimit = null).size).isEqualTo(1)
+    }
+
+    @Test
+    fun zoomRevealsKeepsASkyLimitLabelOnlyWhenZoomedInWithTheSwitchOn() {
+        val planet = label("Neptune", skyLimit = 7.8)
+        val zoomed = SkyCamera(Vector3.UNIT_X, Vector3.UNIT_Z, fovDeg = 3.0)
+        // Limit 6.5 drops a mag 7.8 planet's label; zoomed to 3 deg it rises to 8.0 and keeps it.
+        assertThat(
+            layout(atlas(planet), 6.5, zoomReveals = true, camera = zoomed).size,
+        ).isEqualTo(1)
+        assertThat(layout(atlas(planet), 6.5, camera = zoomed).size).isEqualTo(0)
     }
 
     @Test

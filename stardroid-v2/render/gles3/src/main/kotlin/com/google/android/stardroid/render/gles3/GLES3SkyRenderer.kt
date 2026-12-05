@@ -306,6 +306,7 @@ class GLES3SkyRenderer(
                 pointUniforms,
                 0,
                 points.glowCount,
+                camera.fovDeg,
             )
             val imageGpu = cachedImage(layerId, scene)
             ImageDrawer.draw(
@@ -318,7 +319,7 @@ class GLES3SkyRenderer(
                 viewProj = viewProj,
                 nightMode = state.nightMode,
                 emptyVao = emptyVao,
-                magnitudeLimit = state.magnitudeLimit,
+                magnitudeLimit = state.revealedLimit(camera.fovDeg),
                 zenith = HorizonDimming.activeZenith(state),
             )
 
@@ -331,6 +332,7 @@ class GLES3SkyRenderer(
                 pointUniforms,
                 points.glowCount,
                 points.mesh.count - points.glowCount,
+                camera.fovDeg,
             )
 
             // 3b. Icon points: screen-space textured quads, above the plain dots.
@@ -344,7 +346,7 @@ class GLES3SkyRenderer(
                 projection = projection,
                 viewport = viewport,
                 nightMode = state.nightMode,
-                magnitudeLimit = state.magnitudeLimit,
+                magnitudeLimit = state.revealedLimit(camera.fovDeg),
                 zenith = HorizonDimming.activeZenith(state),
             )
 
@@ -437,13 +439,14 @@ class GLES3SkyRenderer(
         uniforms: PointUniforms,
         first: Int,
         count: Int,
+        fovDeg: Double,
     ) = PointDrawer.draw(
         gl = gl,
         program = program("point"),
         mesh = points.mesh,
         viewProj = viewProj,
         density = density,
-        magnitudeLimit = state.magnitudeLimit,
+        magnitudeLimit = state.revealedLimit(fovDeg),
         nightMode = state.nightMode,
         haloStrength = uniforms.haloStrength,
         glowStrength = uniforms.glowStrength,

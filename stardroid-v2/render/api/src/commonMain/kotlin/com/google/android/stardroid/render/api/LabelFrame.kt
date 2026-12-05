@@ -42,12 +42,14 @@ class LabelFrame {
         out: SpriteInstances,
         magnitudeLimit: Double? = null,
         horizonZenith: Vector3? = null,
+        zoomReveals: Boolean = false,
     ) {
         if (atlas.glyphs.isEmpty()) return
         val lookDir = camera.lineOfSight
         val dotThreshold = ScreenSpace.frustumDotThreshold(camera, viewport)
         val magLimit = LabelDeclutterer.magnitudeThreshold(camera.fovDeg)
         val pxPerDeg = ScreenSpace.pixelsPerDegree(camera, viewport)
+        val limit = ZoomReveal.limit(magnitudeLimit, zoomReveals, camera.fovDeg)
         val shortSidePx = min(viewport.widthPx, viewport.heightPx)
 
         candidates.clear()
@@ -89,7 +91,7 @@ class LabelFrame {
                         magLimit,
                         label.obeysMagnitudeLimit,
                         if (label.obeysMagnitudeLimit || label.skyLimitMagnitude != null) {
-                            HorizonDimming.limit(magnitudeLimit, glyph.pos, horizonZenith)
+                            HorizonDimming.limit(limit, glyph.pos, horizonZenith)
                         } else {
                             null
                         },

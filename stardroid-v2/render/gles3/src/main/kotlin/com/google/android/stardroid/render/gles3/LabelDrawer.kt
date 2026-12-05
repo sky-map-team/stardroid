@@ -28,6 +28,7 @@ import com.google.android.stardroid.render.api.SizeFloor
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.Viewport
+import com.google.android.stardroid.render.api.ZoomReveal
 import java.nio.ByteBuffer
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -296,6 +297,12 @@ object LabelDrawer {
         val dotThreshold = frustumDotThreshold(camera, viewport)
         val magLimit = LabelDeclutterer.magnitudeThreshold(camera.fovDeg)
         val horizonZenith = HorizonDimming.activeZenith(state)
+        val magnitudeLimit =
+            ZoomReveal.limit(
+                state.magnitudeLimit,
+                state.zoomReveals,
+                camera.fovDeg,
+            )
         val pxPerDeg = pixelsPerDegree(camera, viewport)
 
         candidates.clear()
@@ -340,7 +347,7 @@ object LabelDrawer {
                         magLimit,
                         glyph.obeysMagnitudeLimit,
                         if (glyph.obeysMagnitudeLimit || glyph.skyLimitMagnitude != null) {
-                            HorizonDimming.limit(state.magnitudeLimit, glyph.pos, horizonZenith)
+                            HorizonDimming.limit(magnitudeLimit, glyph.pos, horizonZenith)
                         } else {
                             null
                         },

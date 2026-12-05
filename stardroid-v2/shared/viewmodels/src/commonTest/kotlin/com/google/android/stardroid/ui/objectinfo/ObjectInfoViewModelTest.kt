@@ -44,6 +44,7 @@ import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.PinnedObject
+import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
@@ -143,6 +144,7 @@ class ObjectInfoViewModelTest {
         at: Instant = NOW,
         magnitudeLimit: Double? = null,
         searchPin: PinnedObject? = null,
+        limitFlow: Flow<Double?> = flowOf(magnitudeLimit),
         searchPinBody: SolarSystemBody? = null,
     ): ObjectInfoViewModel =
         ObjectInfoViewModel(
@@ -158,7 +160,7 @@ class ObjectInfoViewModelTest {
             upcomingPasses = passSearch ?: { upcomingPasses },
             passTimesReliable = { passTimesReliable },
             timeSource = timeSource,
-            magnitudeLimit = flowOf(magnitudeLimit),
+            magnitudeLimit = limitFlow,
             searchPin = flowOf(searchPin),
             searchPinBody = flowOf(searchPinBody),
         ).also { createdViewModels += it }
@@ -598,6 +600,37 @@ class ObjectInfoViewModelTest {
             withoutPin.tapAtCenter()
             runCurrent()
             assertThat(withoutPin.card.value).isNull()
+        }
+
+    @Test
+    fun `a star revealed by zoom can be tapped and one hidden at the same limit cannot`() =
+        testScope.runCurrentTest {
+            givenCardedStarAtLookDirection(magnitude = 5.0)
+
+            fun limit(
+                zoomReveals: Boolean,
+                fovDeg: Double,
+            ): Flow<Double?> {
+                val fake = FakeSettings()
+                fake.faintestStarState.value = 4.0
+                fake.zoomRevealsState.value = zoomReveals
+                return SkySettings(fake).also { it.reportFov(fovDeg) }.effectiveLimit
+            }
+
+            val zoomed = viewModel(limitFlow = limit(zoomReveals = true, fovDeg = 3.0))
+            zoomed.tapAtCenter()
+            runCurrent()
+            assertThat(zoomed.card.value?.id).isEqualTo(SIRIUS_ID)
+
+            val wide = viewModel(limitFlow = limit(zoomReveals = true, fovDeg = 45.0))
+            wide.tapAtCenter()
+            runCurrent()
+            assertThat(wide.card.value).isNull()
+
+            val off = viewModel(limitFlow = limit(zoomReveals = false, fovDeg = 3.0))
+            off.tapAtCenter()
+            runCurrent()
+            assertThat(off.card.value).isNull()
         }
 
     @Test

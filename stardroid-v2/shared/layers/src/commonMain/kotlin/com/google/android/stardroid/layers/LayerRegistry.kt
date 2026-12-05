@@ -133,7 +133,7 @@ class LayerRegistry(
                         MeteorShowerLayer(catalog, locale, clock),
                         SearchPinLayer(
                             skySettings.searchPin.pinned,
-                            skySettings.magnitudeLimit,
+                            skySettings.effectiveLimit,
                             strings,
                         ),
                         GridLayer.create(strings, settings),
