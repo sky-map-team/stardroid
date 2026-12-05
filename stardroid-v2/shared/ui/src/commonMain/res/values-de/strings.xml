@@ -576,7 +576,6 @@ Linienhelligkeit: normal, hell oder am hellsten für Dämmerung, Tageslicht oder
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Magnetische Z-Achse umkehren</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Magnetische Korrektur</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Blickrichtung</string>
-    <string name="diagnostics_calibration_dialog" translation_description="Row label in the diagnostics screen for whether the compass-calibration screen may open automatically; value is On or Off">Automatische Kalibrierungsaufforderung</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">Jitter (roh)</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">Jitter (geglättet)</string>
     <string name="diagnostics_jitter_format" translation_description="Row value in the diagnostics screen showing the standard deviation of azimuth and altitude over a trailing window, in degrees. \'az\' abbreviates azimuth, \'alt\' abbreviates altitude, the sigma character denotes standard deviation. %1$.2f is the azimuth standard deviation in degrees, %2$.2f is the altitude standard deviation in degrees.">Az %1$.2f°, Alt σ%2$.2f°</string>
@@ -622,9 +621,7 @@ Linienhelligkeit: normal, hell oder am hellsten für Dämmerung, Tageslicht oder
     <!-- tm:omitted name="app_name" reason="identical_to_source" -->
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Schließen</string>
-    <string name="snackbar_action_open" translation_description="Snackbar action button that opens the screen the snackbar refers to, e.g. the compass calibration screen">Öffnen</string>
     <!-- tm:omitted name="settings_ok" reason="identical_to_source" -->
-    <string name="calibration_low_accuracy_toast">Der Kompass Ihres Telefons meldet geringe Genauigkeit</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">
     Dieses Handy hat keine Kompass- oder Bewegungssensoren, deshalb kann Sky Map nicht folgen, wohin du es zeigst. Ziehe die Karte stattdessen manuell.
     </string>

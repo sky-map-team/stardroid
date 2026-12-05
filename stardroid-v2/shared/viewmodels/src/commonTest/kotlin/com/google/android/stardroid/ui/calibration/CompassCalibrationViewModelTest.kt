@@ -9,8 +9,11 @@
 
 package com.google.android.stardroid.ui.calibration
 
+import com.google.android.stardroid.analytics.AnalyticsEvents
+import com.google.android.stardroid.analytics.FakeAnalytics
 import com.google.android.stardroid.sensors.FakeSensorStatusSource
 import com.google.android.stardroid.sensors.SensorAccuracy
+import com.google.android.stardroid.sensors.SensorAccuracyMonitor
 import com.google.android.stardroid.sensors.SensorKind
 import com.google.android.stardroid.sensors.SensorReading
 import com.google.android.stardroid.settings.FakeSettings
@@ -34,8 +37,10 @@ class CompassCalibrationViewModelTest {
     private val testScope = TestScope(dispatcher)
     private val settings = FakeSettings()
     private val sensors = FakeSensorStatusSource()
+    private val analytics = FakeAnalytics()
+    private var nowMillis = 1_000_000L
     private val viewModel by lazy {
-        CompassCalibrationViewModel(sensors, settings, nowMillis = { 1_000_000L })
+        CompassCalibrationViewModel(sensors, settings, nowMillis = { nowMillis }, analytics)
     }
 
     @BeforeTest
@@ -64,21 +69,227 @@ class CompassCalibrationViewModelTest {
             collector.cancel()
         }
 
+    private suspend fun reportAccuracy(accuracy: SensorAccuracy) {
+        sensors.emit(SensorKind.MAGNETOMETER, SensorReading(accuracy, emptyList()))
+    }
+
+    /** Low accuracy again, after the monitor's own throttle has run out. */
+    private suspend fun TestScope.lowAgainLater() {
+        reportAccuracy(SensorAccuracy.HIGH)
+        runCurrent()
+        nowMillis += SensorAccuracyMonitor.MIN_INTERVAL_BETWEEN_WARNINGS_MILLIS
+        reportAccuracy(SensorAccuracy.LOW)
+        runCurrent()
+    }
+
+    private fun TestScope.monitor() = launch { viewModel.monitorLowAccuracy() }
+
+    private fun eventNames() = analytics.events.map { it.name }
+
     @Test
-    fun `warnings surface the monitor's nudges`() =
+    fun `low accuracy raises the reminder and logs it`() =
         testScope.runTest {
-            val warnings = mutableListOf<Unit>()
-            val collector = launch { viewModel.lowAccuracyWarnings.collect { warnings.add(it) } }
+            val monitor = monitor()
+            runCurrent()
+            assertThat(viewModel.reminder.value).isNull()
+
+            reportAccuracy(SensorAccuracy.LOW)
             runCurrent()
 
-            sensors.emit(
-                SensorKind.MAGNETOMETER,
-                SensorReading(SensorAccuracy.LOW, emptyList()),
-            )
+            assertThat(viewModel.reminder.value).isEqualTo(CompassReminder.STANDARD)
+            assertThat(eventNames()).containsExactly(AnalyticsEvents.COMPASS_SNACKBAR_SHOWN_EVENT)
+            monitor.cancel()
+        }
+
+    @Test
+    fun `recovery to high closes the reminder without snoozing or counting it`() =
+        testScope.runTest {
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
             runCurrent()
 
-            assertThat(warnings).hasSize(1)
-            collector.cancel()
+            reportAccuracy(SensorAccuracy.HIGH)
+            runCurrent()
+            assertThat(viewModel.reminder.value).isNull()
+            assertThat(settings.compassReminderDismissalsState.value).isEqualTo(0)
+
+            lowAgainLater()
+            assertThat(viewModel.reminder.value).isEqualTo(CompassReminder.STANDARD)
+            monitor.cancel()
+        }
+
+    @Test
+    fun `a pending reminder is cleared when reminders are turned off elsewhere`() =
+        testScope.runTest {
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
+            runCurrent()
+            monitor.cancel()
+
+            // The Diagnostics switch, while the reminder waited behind the covered map.
+            settings.setCompassRemindersStopped(true)
+            runCurrent()
+
+            assertThat(viewModel.reminder.value).isNull()
+        }
+
+    @Test
+    fun `a high reading after the monitor restarts clears a waiting reminder`() =
+        testScope.runTest {
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
+            runCurrent()
+            monitor.cancel()
+
+            val restarted = monitor()
+            reportAccuracy(SensorAccuracy.HIGH)
+            runCurrent()
+
+            assertThat(viewModel.reminder.value).isNull()
+            assertThat(settings.compassReminderDismissalsState.value).isEqualTo(0)
+            restarted.cancel()
+        }
+
+    @Test
+    fun `medium accuracy leaves a showing reminder up`() =
+        testScope.runTest {
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
+            runCurrent()
+
+            reportAccuracy(SensorAccuracy.MEDIUM)
+            runCurrent()
+
+            assertThat(viewModel.reminder.value).isEqualTo(CompassReminder.STANDARD)
+            monitor.cancel()
+        }
+
+    @Test
+    fun `dismissing counts and logs the count and snoozes for the session`() =
+        testScope.runTest {
+            settings.compassReminderDismissalsState.value = 1
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
+            runCurrent()
+
+            viewModel.dismissReminder()
+            runCurrent()
+
+            assertThat(viewModel.reminder.value).isNull()
+            assertThat(settings.compassReminderDismissalsState.value).isEqualTo(2)
+            val dismissed = analytics.events.last()
+            assertThat(dismissed.name).isEqualTo(AnalyticsEvents.COMPASS_SNACKBAR_DISMISSED_EVENT)
+            assertThat(dismissed.params[AnalyticsEvents.COMPASS_SNACKBAR_DISMISS_COUNT])
+                .isEqualTo(2)
+
+            lowAgainLater()
+            assertThat(viewModel.reminder.value).isNull()
+            monitor.cancel()
+        }
+
+    @Test
+    fun `a new session after a dismissal reminds again`() =
+        testScope.runTest {
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
+            runCurrent()
+            viewModel.dismissReminder()
+            runCurrent()
+            monitor.cancel()
+
+            val nextSession =
+                CompassCalibrationViewModel(sensors, settings, nowMillis = { nowMillis })
+            val nextMonitor = launch { nextSession.monitorLowAccuracy() }
+            lowAgainLater()
+
+            assertThat(nextSession.reminder.value).isEqualTo(CompassReminder.STANDARD)
+            nextMonitor.cancel()
+        }
+
+    @Test
+    fun `after three dismissals the reminder offers to stop`() =
+        testScope.runTest {
+            settings.compassReminderDismissalsState.value =
+                CompassCalibrationViewModel.OFFER_STOP_AFTER_DISMISSALS - 1
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
+            runCurrent()
+            assertThat(viewModel.reminder.value).isEqualTo(CompassReminder.STANDARD)
+            viewModel.dismissReminder()
+            runCurrent()
+            monitor.cancel()
+
+            val nextSession =
+                CompassCalibrationViewModel(sensors, settings, nowMillis = { nowMillis })
+            val nextMonitor = launch { nextSession.monitorLowAccuracy() }
+            lowAgainLater()
+
+            assertThat(nextSession.reminder.value).isEqualTo(CompassReminder.OFFER_STOP)
+            nextMonitor.cancel()
+        }
+
+    @Test
+    fun `stop reminders turns them off and logs it`() =
+        testScope.runTest {
+            settings.compassReminderDismissalsState.value = 3
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
+            runCurrent()
+
+            viewModel.stopReminders()
+            runCurrent()
+
+            assertThat(viewModel.reminder.value).isNull()
+            assertThat(settings.compassRemindersStoppedState.value).isTrue()
+            assertThat(eventNames()).contains(AnalyticsEvents.COMPASS_REMINDERS_STOPPED_EVENT)
+            monitor.cancel()
+        }
+
+    @Test
+    fun `no reminder once reminders are stopped`() =
+        testScope.runTest {
+            settings.compassRemindersStoppedState.value = true
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
+            runCurrent()
+
+            assertThat(viewModel.reminder.value).isNull()
+            assertThat(analytics.events).isEmpty()
+            monitor.cancel()
+        }
+
+    @Test
+    fun `show me snoozes for the session but is not a dismissal`() =
+        testScope.runTest {
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
+            runCurrent()
+
+            viewModel.showMeChosen()
+            runCurrent()
+            assertThat(viewModel.reminder.value).isNull()
+            assertThat(settings.compassReminderDismissalsState.value).isEqualTo(0)
+
+            lowAgainLater()
+            assertThat(viewModel.reminder.value).isNull()
+            monitor.cancel()
+        }
+
+    @Test
+    fun `a timed-out reminder neither snoozes nor counts`() =
+        testScope.runTest {
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
+            runCurrent()
+
+            viewModel.reminderTimedOut()
+            runCurrent()
+            assertThat(viewModel.reminder.value).isNull()
+            assertThat(settings.compassReminderDismissalsState.value).isEqualTo(0)
+
+            lowAgainLater()
+            assertThat(viewModel.reminder.value).isEqualTo(CompassReminder.STANDARD)
+            monitor.cancel()
         }
 
     @Test

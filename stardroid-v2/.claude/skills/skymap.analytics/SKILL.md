@@ -194,9 +194,10 @@ with the `search` count for the same term (gotcha 13).
   Shows how fast a new release rolls out and whether anything regressed after it.
 - **Sensor health** — `start_up_event_ev` by `customEvent:sensor_path`
   (`rotation_vector` / `accel_mag` / `none`) and `no_sensors_warning_ev`,
-  `calibration_toast_shown_ev`, `calibration_auto_triggered_ev` per day. A rising `none` or
-  calibration rate after a release is a sensor-fusion regression signal. Split by device model
-  (`mobileDeviceModel`) to find specific bad phones.
+  `compass_snackbar_shown_ev` per day (older builds log `calibration_toast_shown_ev` and
+  `calibration_auto_triggered_ev` instead). A rising `none` or low-accuracy rate after a
+  release is a sensor-fusion regression signal. Split by device model (`mobileDeviceModel`) to
+  find specific bad phones.
 - **Feature adoption** — `menu_item_pressed_ev` by `menu_item` (gallery, time travel,
   widgets, diagnostics, night mode…), `layer_toggled_ev` by `customEvent:layer_name`,
   `time_travel_used_ev` by `customEvent:travel_event`, `object_info_viewed_ev` by

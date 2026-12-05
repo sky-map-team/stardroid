@@ -247,11 +247,20 @@ class DataStoreSettings(
         dataStore.edit { it[VIEW_DIRECTION_MODE] = mode.name }
     }
 
-    override val dontShowCalibrationDialog: Flow<Boolean> =
-        boolean(DONT_SHOW_CALIBRATION_DIALOG, default = false)
+    override val compassRemindersStopped: Flow<Boolean> =
+        boolean(COMPASS_REMINDERS_STOPPED, default = false)
 
-    override suspend fun setDontShowCalibrationDialog(enabled: Boolean) {
-        dataStore.edit { it[DONT_SHOW_CALIBRATION_DIALOG] = enabled }
+    override suspend fun setCompassRemindersStopped(stopped: Boolean) {
+        dataStore.edit { it[COMPASS_REMINDERS_STOPPED] = stopped }
+    }
+
+    override val compassReminderDismissals: Flow<Int> =
+        safeData()
+            .map { it[COMPASS_REMINDER_DISMISSALS] ?: 0 }
+            .distinctUntilChanged()
+
+    override suspend fun setCompassReminderDismissals(count: Int) {
+        dataStore.edit { it[COMPASS_REMINDER_DISMISSALS] = count }
     }
 
     override val enableAnalytics: Flow<Boolean> =
@@ -418,8 +427,12 @@ class DataStoreSettings(
 
         private val VIEW_DIRECTION_MODE = stringPreferencesKey("view_direction_mode")
 
-        private val DONT_SHOW_CALIBRATION_DIALOG =
+        // The old page's "don't show again" key, kept so that opt-out survives (C4).
+        private val COMPASS_REMINDERS_STOPPED =
             booleanPreferencesKey("dont_show_calibration_dialog")
+
+        private val COMPASS_REMINDER_DISMISSALS =
+            intPreferencesKey("compass_reminder_dismissals")
 
         private val LAST_CALIBRATION_WARNING = longPreferencesKey("last_calibration_warning")
 

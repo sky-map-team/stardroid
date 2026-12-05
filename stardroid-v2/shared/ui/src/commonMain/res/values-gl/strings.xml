@@ -351,9 +351,7 @@
     <string name="app_name" translation_description="The application name, shown under the launcher icon and in the app switcher.">Sky Map</string>
     <string name="splash_version" translation_description="Version line under the app name on the launch splash. %1$s is the app version name, e.g. 1.2.3">v%1$s</string>
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Descartar</string>
-    <string name="snackbar_action_open" translation_description="Snackbar action button that opens the screen the snackbar refers to, e.g. the compass calibration screen">Abrir</string>
     <string name="settings_ok" translation_description="Confirm button in settings dialogs">Aceptar</string>
-    <string name="calibration_low_accuracy_toast" translation_description="Brief toast shown when compass accuracy is low and the user has disabled the calibration screen">O compás do teu teléfono está reportando baixa precisión</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">Este dispositivo non ten compás nin sensores de movemento, polo que Sky Map non pode seguir cara onde o apuntas. Arrastra o mapa á man no seu lugar.</string>
     <string name="no_sensor_warning_dismiss" translation_description="Button that dismisses the missing-sensors warning dialog.">Aceptar</string>
     <string name="hud_alignment_reset_message" translation_description="Snackbar confirming the sensor-alignment correction was cleared; shown with an Undo action.">Corrección de aliñamento restabelecida</string>

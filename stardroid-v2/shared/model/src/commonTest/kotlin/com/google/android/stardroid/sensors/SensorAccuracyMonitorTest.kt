@@ -93,19 +93,4 @@ class SensorAccuracyMonitorTest {
             assertThat(warnings).hasSize(1)
             job.cancel()
         }
-
-    @Test
-    fun `the old page opt-out no longer silences the warning`() =
-        runTest {
-            settings.dontShowCalibrationDialogState.value = true
-            val warnings = mutableListOf<Unit>()
-            val job = launch { monitor.warnings(readings).collect { warnings.add(it) } }
-            runCurrent()
-
-            readings.emit(reading(SensorAccuracy.UNRELIABLE))
-            runCurrent()
-
-            assertThat(warnings).hasSize(1)
-            job.cancel()
-        }
 }

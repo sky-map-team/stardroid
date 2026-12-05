@@ -58,6 +58,7 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.flowWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.render.api.LayerId
@@ -81,13 +82,11 @@ import com.google.android.stardroid.ui.resources.ar_permission_denied
 import com.google.android.stardroid.ui.resources.ar_permission_settings_action
 import com.google.android.stardroid.ui.resources.auto_level_off_toast
 import com.google.android.stardroid.ui.resources.auto_level_on_toast
-import com.google.android.stardroid.ui.resources.calibration_low_accuracy_toast
 import com.google.android.stardroid.ui.resources.hud_alignment_reset_message
 import com.google.android.stardroid.ui.resources.label_size_hint_action
 import com.google.android.stardroid.ui.resources.label_size_hint_message
 import com.google.android.stardroid.ui.resources.no_sensor_warning
 import com.google.android.stardroid.ui.resources.no_sensor_warning_dismiss
-import com.google.android.stardroid.ui.resources.snackbar_action_open
 import com.google.android.stardroid.ui.resources.snackbar_action_undo
 import com.google.android.stardroid.ui.resources.sun_wont_set_message
 import com.google.android.stardroid.ui.search.SearchControlBar
@@ -242,8 +241,6 @@ fun MapScreen(
 
     // The notices' text, read here: the snackbars are shown from effects and gesture callbacks,
     // outside composition, and should follow the app's language as the rest of the screen does.
-    val lowAccuracyMessage = stringResource(Res.string.calibration_low_accuracy_toast)
-    val openAction = stringResource(Res.string.snackbar_action_open)
     val undoAction = stringResource(Res.string.snackbar_action_undo)
     val alignmentAdjustedMessage = stringResource(Res.string.ar_alignment_adjusted_message)
     val labelSizeHintMessage = stringResource(Res.string.label_size_hint_message)
@@ -255,11 +252,7 @@ fun MapScreen(
     val alignmentResetMessage = stringResource(Res.string.hud_alignment_reset_message)
     val arAutoModeMessage = stringResource(Res.string.ar_auto_mode_snackbar)
 
-    // v1 ran SensorAccuracyMonitor for the life of the map activity. A badly calibrated
-    // compass gets a snackbar whose action opens the Compass screen; the screen never opens
-    // itself (compass-expectations.md C3/C5). Only over the bare map, so it never lands on a
-    // dialog or sheet the user is working in; the monitor's own throttle is persisted, so
-    // restarting it as they come and go doesn't re-nag.
+    // Only over the bare map, so the reminder never lands on a sheet the user is working in.
     val scope = rememberCoroutineScope()
     val lifecycleOwner = LocalLifecycleOwner.current
     var gracePeriodPassed by rememberSaveable { mutableStateOf(false) }
@@ -276,19 +269,29 @@ fun MapScreen(
     LaunchedEffect(mapIdle) { onIdleChanged(mapIdle) }
     LaunchedEffect(calibrationViewModel, lifecycleOwner, gracePeriodPassed && mapIdle) {
         if (gracePeriodPassed && mapIdle) {
-            calibrationViewModel.lowAccuracyWarnings
-                .flowWithLifecycle(lifecycleOwner.lifecycle, Lifecycle.State.STARTED)
-                .collect {
-                    launch {
-                        val result =
-                            snackbarHostState.showSnackbar(
-                                lowAccuracyMessage,
-                                actionLabel = openAction,
-                                duration = SnackbarDuration.Long,
-                            )
-                        if (result == SnackbarResult.ActionPerformed) onOpenCalibration()
-                    }
-                }
+            lifecycleOwner.repeatOnLifecycle(Lifecycle.State.STARTED) {
+                calibrationViewModel.monitorLowAccuracy()
+            }
+        }
+    }
+    // The reminder is the ViewModel's state, so it hides while something covers the map and
+    // comes back after; clearing it (recovery to High, or any of its buttons) cancels the
+    // showSnackbar call, which takes the snackbar down.
+    val compassReminder by calibrationViewModel.reminder.collectAsStateWithLifecycle()
+    val compassReminderVisuals =
+        rememberCompassReminderVisuals(
+            onShowMe = {
+                calibrationViewModel.showMeChosen()
+                onOpenCalibration()
+            },
+            onDismiss = calibrationViewModel::dismissReminder,
+            onStop = calibrationViewModel::stopReminders,
+        )
+    LaunchedEffect(compassReminder, mapIdle) {
+        val reminder = compassReminder
+        if (reminder != null && mapIdle) {
+            snackbarHostState.showSnackbar(compassReminderVisuals(reminder))
+            calibrationViewModel.reminderTimedOut()
         }
     }
 
@@ -885,18 +888,21 @@ private fun MapSnackbarHost(
             data.dismiss()
         }
     }
-    if (data != null) {
-        FlatSnackbar(data, modifier)
+    val visuals = data?.visuals
+    when {
+        visuals is CompassReminderVisuals -> CompassReminderSnackbar(visuals, modifier)
+        data != null -> FlatSnackbar(data, modifier)
     }
 }
 
 /** Keeps the snackbar a pill on wide windows, clear of the landscape action column. */
 private val SNACKBAR_MAX_WIDTH = 560.dp
 
+/** The M3 snackbar's container, flat like the rest of the map chrome. */
 @Composable
-private fun FlatSnackbar(
-    data: SnackbarData,
+internal fun MapSnackbarSurface(
     modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
 ) {
     Surface(
         shape = RoundedCornerShape(4.dp),
@@ -907,7 +913,16 @@ private fun FlatSnackbar(
                 .padding(12.dp)
                 .widthIn(max = SNACKBAR_MAX_WIDTH)
                 .fillMaxWidth(),
-    ) {
+        content = content,
+    )
+}
+
+@Composable
+private fun FlatSnackbar(
+    data: SnackbarData,
+    modifier: Modifier = Modifier,
+) {
+    MapSnackbarSurface(modifier) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(start = 16.dp, end = 8.dp),

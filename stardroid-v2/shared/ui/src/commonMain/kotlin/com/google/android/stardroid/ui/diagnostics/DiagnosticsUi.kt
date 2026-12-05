@@ -13,8 +13,10 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
@@ -26,6 +28,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -35,8 +38,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -58,9 +63,9 @@ import com.google.android.stardroid.ui.resources.diagnostics_accelerometer
 import com.google.android.stardroid.ui.resources.diagnostics_alignment_adjustment
 import com.google.android.stardroid.ui.resources.diagnostics_alignment_format
 import com.google.android.stardroid.ui.resources.diagnostics_app_lifecycle
-import com.google.android.stardroid.ui.resources.diagnostics_calibration_dialog
 import com.google.android.stardroid.ui.resources.diagnostics_cell
 import com.google.android.stardroid.ui.resources.diagnostics_compass
+import com.google.android.stardroid.ui.resources.diagnostics_compass_reminders
 import com.google.android.stardroid.ui.resources.diagnostics_connected
 import com.google.android.stardroid.ui.resources.diagnostics_connection
 import com.google.android.stardroid.ui.resources.diagnostics_dec_format
@@ -206,6 +211,7 @@ fun DiagnosticsScreen(
     val colors = statusColors(nightMode)
     val snapshot by viewModel.snapshots.collectAsStateWithLifecycle()
     val jitter by viewModel.pointingJitter.collectAsStateWithLifecycle()
+    val compassRemindersOn by viewModel.compassRemindersOn.collectAsStateWithLifecycle()
     val scope = rememberCoroutineScope()
     var forceFetchResult by remember { mutableStateOf<String?>(null) }
     // Bumped after a forced experiment fetch so the section is rebuilt with the new values.
@@ -217,7 +223,14 @@ fun DiagnosticsScreen(
             add(generalSection(platform))
             add(graphicsSection(platform, snapshot.rendererInfo))
             add(sensors)
-            add(orientationSettingsSection(snapshot, jitter))
+            add(
+                orientationSettingsSection(
+                    snapshot,
+                    jitter,
+                    compassRemindersOn,
+                    viewModel::setCompassRemindersOn,
+                ),
+            )
             add(mapSection(snapshot, colors))
             add(locationAndTimeSection(snapshot, colors))
             add(networkSection(snapshot))
@@ -281,7 +294,12 @@ fun DiagnosticsScreen(
                 for (section in sections) {
                     SectionHeader(section.title)
                     for (row in section.rows) {
-                        DiagnosticRow(row.label, row.value, row.valueColor)
+                        val onCheckedChange = row.onCheckedChange
+                        if (onCheckedChange != null) {
+                            DiagnosticSwitchRow(row.label, row.checked, onCheckedChange)
+                        } else {
+                            DiagnosticRow(row.label, row.value, row.valueColor)
+                        }
                     }
                     if (section === sensors && onOpenCalibration != null) {
                         Button(
@@ -454,10 +472,12 @@ private fun sensorsSection(
 private fun orientationSettingsSection(
     snapshot: DiagnosticsSnapshot,
     jitter: PointingJitterSnapshot?,
+    compassRemindersOn: Boolean?,
+    onCompassRemindersChange: (Boolean) -> Unit,
 ): DiagnosticsSection =
     DiagnosticsSection(
         stringResource(Res.string.diagnostics_section_orientation_settings),
-        listOf(
+        listOfNotNull(
             DiagnosticsRow(
                 stringResource(Res.string.diagnostics_gyro_mode),
                 stringResource(
@@ -492,10 +512,14 @@ private fun orientationSettingsSection(
                 stringResource(Res.string.diagnostics_view_direction_mode),
                 enumDisplayName(snapshot.viewDirectionMode),
             ),
-            DiagnosticsRow(
-                stringResource(Res.string.diagnostics_calibration_dialog),
-                onOffText(!snapshot.dontShowCalibrationDialog),
-            ),
+            compassRemindersOn?.let { on ->
+                DiagnosticsRow(
+                    stringResource(Res.string.diagnostics_compass_reminders),
+                    onOffText(on),
+                    checked = on,
+                    onCheckedChange = onCompassRemindersChange,
+                )
+            },
             DiagnosticsRow(
                 stringResource(Res.string.diagnostics_jitter_raw),
                 jitterText(jitter?.raw),
@@ -757,6 +781,29 @@ private fun DiagnosticRow(
             color = valueColor,
             modifier = Modifier.weight(0.6f),
         )
+    }
+}
+
+@Composable
+private fun DiagnosticSwitchRow(
+    label: String,
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .heightIn(min = 48.dp)
+            .toggleable(checked, role = Role.Switch, onValueChange = onCheckedChange)
+            .padding(vertical = 2.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            label,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.weight(1f).padding(end = 12.dp),
+        )
+        Switch(checked = checked, onCheckedChange = null)
     }
 }
 
