@@ -6,7 +6,9 @@ Oprindeligt udviklet som Google Sky Map, er den nu open source.
 ⭐ <b>Open Source:</b> <u><a href="https://github.com/sky-map-team/stardroid">Bidrag på GitHub</a></u>
 ⭐ <b>Bliv en del af fællesskabet:</b>
 &nbsp;&nbsp;&nbsp; • <u><a href="https://www.facebook.com/groups/stardroidapp/">Facebook @stardroidapp</a></u>
-&nbsp;&nbsp;&nbsp; • <u><a href="http://x.com/skymapdevs">X @skymapdevs</a></u>
+&nbsp;&nbsp;&nbsp; • <u><a href="https://x.com/skymapdevs">X @skymapdevs</a></u>
+&nbsp;&nbsp;&nbsp; • <u><a href="https://www.instagram.com/skymapdevs/">Instagram @skymapdevs</a></u>
+&nbsp;&nbsp;&nbsp; • <u><a href="https://www.tiktok.com/@sky.map.devs">TikTok @sky.map.devs</a></u>
 
 <h3>Apptilladelser:</h3>
 Sky Map har <b>ingen påkrævede tilladelser</b>. Hver tilladelse nedenfor er valgfri — du kan afvise enhver af dem og stadig bruge appen. Intet anmodes om ved opstart; hver anmodes kun om, når du først bruger den funktion, der kræver den, og hver kan trækkes tilbage separat i dine enhedsindstillinger.

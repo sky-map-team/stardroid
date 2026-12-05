@@ -28,6 +28,7 @@ the two ever drift.
 | [design/map-hud.md](design/map-hud.md) | The top-right map pointing readout — RA/Dec, Alt/Az, FOV, alignment correction | agreed D65, implemented D66 |
 | [design/camera-ar-mode.md](design/camera-ar-mode.md) | Through-camera (AR) mode, drag-to-align, share | D64, D67–D71 (flag-gated, D80) |
 | [design/share-object-card.md](design/share-object-card.md) | Info-card share, getskymap.app object pages, deep links | PROPOSED |
+| [design/social-sharing.md](design/social-sharing.md) | Captions, in-image branding and labels, social formats, video spike, event prompts, mirroring | PROPOSED |
 | [design/camera-ar-launch.md](design/camera-ar-launch.md) | Launching AR mode on Android and iOS together: iOS camera edge and share, Android loose ends, coordinated flag flip | PROPOSED |
 | [design/ios-platform-surfaces.md](design/ios-platform-surfaces.md) | iOS parity: Remote Config flags, satellites, notifications, widgets | flags, satellites, notifications and all three widgets built; announcements built (dialog and Tonight sheet only) |
 | [design/color-scheme-proposal.md](design/color-scheme-proposal.md) | The "Deep Space / Star Gold" brand palette — rationale and before/after | accepted and implemented, D73 |
@@ -49,6 +50,7 @@ the two ever drift.
 | [design/time-travel.md](design/time-travel.md) | Time-travel redesign — anchors (what stays still), the scrubber and fling-to-play, object trails as a standalone feature, the re-housed player and presets | proposed — D112, D113, D114 |
 | [design/info-card-live-content.md](design/info-card-live-content.md) | Info card "Now" facts and "Upcoming" events, replacing the per-object card slots; the card says at least what any widget or notification says (#1131, #1142) | built (D141 phases 1-4); follow-ups remain |
 | [design/sky-legibility.md](design/sky-legibility.md) | Decluttering the map: a sky-conditions threshold (presets, twilight, Moon, light pollution), a continuous star ramp and colour, core vs extended constellation lines, boundaries, the Milky Way and constellation art. Mockups in `design/mockups/sky-legibility.html` | proposed — L1–L14, after the AR launch |
+| [design/compass-expectations.md](design/compass-expectations.md) | Setting compass expectations in the warm welcome, a dismissible low-accuracy snackbar in place of the auto-opened page, a redesigned Compass screen, and moving Android's Calibrate entry to Diagnostics | proposed — C1–C9 |
 | [design/constellation-art-sources.md](design/constellation-art-sources.md) | Spike S1 for sky-legibility constellation art: which Bode *Uranographia* scans are legally usable and how much cleanup the plates need | spike result — conditional go on SLUB Dresden |
 
 ### Reference and living documents

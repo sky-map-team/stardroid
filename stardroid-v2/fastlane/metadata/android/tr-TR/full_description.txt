@@ -6,7 +6,9 @@ Aslen Google Sky Map olarak geliştirilmiştir, artık açık kaynaklıdır.
 ⭐ <b>Açık Kaynak:</b> <u><a href="https://github.com/sky-map-team/stardroid">GitHub'da Katkıda Bulun</a></u>
 ⭐ <b>Topluluğa Katılın:</b>
 &nbsp;&nbsp;&nbsp; • <u><a href="https://www.facebook.com/groups/stardroidapp/">Facebook @stardroidapp</a></u>
-&nbsp;&nbsp;&nbsp; • <u><a href="http://x.com/skymapdevs">X @skymapdevs</a></u>
+&nbsp;&nbsp;&nbsp; • <u><a href="https://x.com/skymapdevs">X @skymapdevs</a></u>
+&nbsp;&nbsp;&nbsp; • <u><a href="https://www.instagram.com/skymapdevs/">Instagram @skymapdevs</a></u>
+&nbsp;&nbsp;&nbsp; • <u><a href="https://www.tiktok.com/@sky.map.devs">TikTok @sky.map.devs</a></u>
 
 <h3>Uygulama İzinleri:</h3>
 Sky Map'ın <b>gerekli izni yoktur</b>. Aşağıdaki her izin isteğe bağlıdır — herhangi birini reddedebilir ve uygulamayı yine de kullanabilirsiniz. Başlangıçta hiçbir şey istenmez; her biri yalnızca o özelliği ilk kez kullandığınızda sorulur ve her biri cihaz ayarlarınızdan ayrı ayrı geri alınabilir.

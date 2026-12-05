@@ -8,6 +8,7 @@ import { useT } from '../i18n';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import links from '../data/links.json';
+import SocialLinks from '../components/SocialLinks.astro';
 
 interface Props { title?: string; description?: string; noindex?: boolean }
 const t = useT('en');
@@ -59,6 +60,9 @@ const ogImage = new URL('/og.png', Astro.site).href;
           <a href="/terms">{t('nav.terms')}</a>
           <a class="muted" href={links.penterakt}>{t('footer.more')}</a>
         </nav>
+        <nav aria-label={t('footer.social')}>
+          <SocialLinks />
+        </nav>
         <p class="muted">© Penterakt LLC. Sky Map is open source.</p>
       </div>
     </footer>
@@ -75,5 +79,6 @@ const ogImage = new URL('/og.png', Astro.site).href;
   nav a:hover { color: var(--link-hover); }
   footer { margin-top: 6rem; padding-block: 2.5rem; border-top: 1px solid var(--outline-variant); }
   .foot nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
+  .foot nav + nav { margin-top: .5rem; }
   .foot nav a { margin: 0; }
 </style>

@@ -103,6 +103,20 @@ Earth — which is why a total solar eclipse works at all, and you can watch it 
 Objects just above it may still be hidden by buildings, hills, or trees in practice.</blockquote>
     ]]></string>
 
+    <string name="help_sky_limit" translation_description="Help section: choosing how faint an object the sky map shows, and the star appearance options. Please do not change the markup"><![CDATA[
+<h2>Choosing How Faint to Go</h2>
+<p>A dark country sky shows thousands of stars; a city sky shows a few dozen. Sky Map lets you match the map to the sky you can actually see. Open the <b>Layers</b> sheet and look for the <b>Sky</b> section.</p>
+<br/>
+<p>• <b>How dark is your sky?</b> Pick <b>City</b>, <b>Suburb</b>, <b>Country</b> or <b>Dark</b> as a starting point.<br/>
+• <b>Faintest object:</b> drag the slider to hide anything fainter than the number you choose. It applies to stars, planets, deep-sky objects and their labels. Brightness is measured in <i>magnitudes</i> — bigger numbers are fainter, and about 6 is the limit of the unaided eye under a very dark sky. Under the slider, Sky Map shows roughly how many stars are above your horizon right now.<br/>
+• <b>Reveal fainter objects when zoomed in:</b> zooming in shows objects a little fainter than your limit, as a telescope or binoculars would.</p>
+<h3>Check my sky</h3>
+<p>Not sure which preset fits? Tap <b>Check my sky</b>. Sky Map shows charts of a well-known group of stars and asks you to tap the faintest group you can see, and it sets <b>Faintest object</b> for you. It tells you which way to face. It is only available after dark, when Sky Map knows your location and suitable stars are up.</p>
+<h3>A more natural sky</h3>
+<p>The Sky section also has options for how stars look: <b>Star colors</b> tints bright stars by their true color, <b>Dim toward the horizon</b> hides more objects where haze and glow wash them out, and <b>Bright star glow</b> adds a soft glow around the very brightest stars. Long press <b>Stars</b> in the Layers sheet to see its options.</p>
+<blockquote>If you search for an object that your limit is hiding, Sky Map still takes you to it and marks it \'too faint\'.</blockquote>
+    ]]></string>
+
     <string name="help_info_cards" translation_description="Help section: the object info cards. Please do not change the markup"><![CDATA[
 <h2>Info Cards</h2>
 <p>Tap a labeled celestial object on the sky map to bring up an info card — a panel with a photo and details about that object.
@@ -111,7 +125,8 @@ Info cards are available for hundreds of objects including stars, planets, the M
 <p>Each card shows:</p>
 <p>• A photograph or chart of the object<br/>
 • A short description and a fun fact<br/>
-• Scientific data such as distance, size, and object type</p>
+• Scientific data such as distance, size, and object type<br/>
+• For the Moon, planets and meteor showers, live facts such as current brightness and an <b>Upcoming</b> section</p>
 <p>Tap the image inside the card to view it fullscreen. Dismiss the card by tapping outside it or pressing <b>Back</b>.</p>
 <blockquote>Not all objects have info cards, but we\'re adding more all the time.</blockquote>
     ]]></string>
@@ -149,6 +164,19 @@ from the current moment.</p>
 • <i>When is the next good chance to spot Mercury?</i><br/>
 • <i>What did the sky look like the night I was born?</i></p>
 <p>Accuracy decreases for dates far from the present, mainly due to the gravitational influence of Jupiter.</p>
+    ]]></string>
+
+    <string name="help_tonight" translation_description="Help section: the Tonight sheet. Please do not change the markup"><![CDATA[
+<h2>Tonight</h2>
+<p>Open <b>Tonight</b> from the overflow menu (⋮) for a quick summary of what is worth looking at now:</p>
+<br/>
+<p>• The Moon and its phase<br/>
+• Planets that are well placed in the sky<br/>
+• Meteor showers peaking soon<br/>
+• Upcoming satellite passes, such as the International Space Station<br/>
+• Lunar and solar eclipses you can see from your location<br/>
+• Messages from the Sky Map team, when there are any</p>
+<p>On a quiet night it says so, and tells you when the next event is.</p>
     ]]></string>
 
     <string name="help_night_vision" translation_description="Help section: night vision mode. Please do not change the markup"><![CDATA[
@@ -191,8 +219,9 @@ on your home screen, choose <b>Widgets</b>, then find <b>Sky Map</b>.</p>
 <p>Sky Map can notify you about rare sky events — at most once a day, and never unless you turn it on:</p>
 <p>• <b>Meteor shower peaks:</b> an evening alert when a shower reaches its annual peak, with where to look and how much the Moon will interfere<br/>
 • <b>Tonight\'s sky digest:</b> one summary after sunset, skipped on quiet nights<br/>
-• <b>Lunar eclipses:</b> an alert before an eclipse begins<br/>
-• <b>Satellite passes:</b> an alert before the best visible pass of the night, and another as it begins</p>
+• <b>Eclipses:</b> an alert before a lunar or solar eclipse you can see<br/>
+• <b>Satellite passes:</b> an alert before the best visible pass of the night, and another as it begins<br/>
+• <b>Messages from Sky Map:</b> rare heads-ups, such as a strong aurora or a bright planet (on iPhone, shown when you open the app)</p>
 <p>Open <a href="skymap://settings"><b>Settings</b></a> to turn these alerts on or off. The shower, eclipse and satellite alerts can also be switched on from their layer\'s options in the Layers sheet.</p>
 <p>If you turned an alert on but nothing arrives, check that notifications are allowed for Sky Map in your <a href="skymap://app-settings">system settings</a>.</p>
     ]]></string>
@@ -228,6 +257,16 @@ device\'s <a href="skymap://app-settings"><b>App Settings → Permissions</b></a
     you what the phone is reporting to it.</blockquote>
     <br/>
     <p>See the <a href="skymap://help#troubleshooting">troubleshooting section</a> below for more help.</p>
+    ]]></string>
+
+    <string name="help_support" translation_description="Help section: support and feedback. Please do not change the markup"><![CDATA[
+<h2>Support and Feedback</h2>
+<p>Choose <b>Support Sky Map</b> from the overflow menu (⋮).</p>
+<br/>
+<p>• <b>Report a problem or suggest an idea:</b> open an issue on GitHub. You can also email us at <a href="mailto:skymapdevs@gmail.com">skymapdevs@gmail.com</a><br/>
+• <b>Privacy policy:</b> what Sky Map collects, and how to opt out<br/>
+• <b>Star us on GitHub, rate Sky Map, or tell a friend:</b> a review or a share helps other stargazers find us<br/>
+• <b>Leave a tip or buy us a coffee:</b> entirely optional. Sky Map is free and open source, and will stay that way</p>
     ]]></string>
 
     <string name="help_misc" translation_description="Help section: miscellaneous"><![CDATA[
