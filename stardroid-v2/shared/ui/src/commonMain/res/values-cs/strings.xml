@@ -430,9 +430,7 @@ Jas čar: normální, jasný nebo nejjasnější, pro soumrak, denní světlo ne
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6 500 světelných let</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">11 světelných let v průměru</string>
     <string name="warm_welcome_slide3_title">Senzory a kalibrace</string>
-    <string name="warm_welcome_slide3_desc">Sky Map používá senzory vašeho telefonu k zarovnání s hvězdami.</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[Zdá se, že vašemu zařízení chybí potřebné senzory pro automatické sledování. Nemusíte se bát—stále můžete prozkoumat celý vesmír v <b>manuálním režimu</b>!]]></string>
-    <string name="warm_welcome_slide3_compass_calib" translation_description="Compass calibration advice on the third Warm Welcome slide. Please do not change the &lt; and &gt; markup"><![CDATA[Pro zachování přesnosti, občas rychle zamávejte telefonem ve tvaru <b>osmičky</b>.]]></string>
     <string name="warm_welcome_skip">Přeskočit</string>
     <string name="warm_welcome_next">Další</string>
     <string name="warm_welcome_finish">Spustit!</string>

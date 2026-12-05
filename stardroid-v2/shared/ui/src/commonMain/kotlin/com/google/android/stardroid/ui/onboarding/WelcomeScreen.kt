@@ -36,10 +36,10 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -47,11 +47,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.BlendMode
@@ -59,6 +55,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalWindowInfo
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.catalog.CelestialObjectId
@@ -74,7 +71,9 @@ import com.google.android.stardroid.ui.resources.diagnostics_gyroscope
 import com.google.android.stardroid.ui.resources.ic_accelerometer
 import com.google.android.stardroid.ui.resources.ic_check_circle
 import com.google.android.stardroid.ui.resources.ic_compass
+import com.google.android.stardroid.ui.resources.ic_figure8
 import com.google.android.stardroid.ui.resources.ic_gyroscope
+import com.google.android.stardroid.ui.resources.ic_magnet
 import com.google.android.stardroid.ui.resources.ic_warning
 import com.google.android.stardroid.ui.resources.ic_welcome_indicator
 import com.google.android.stardroid.ui.resources.warm_welcome_card_description
@@ -82,23 +81,28 @@ import com.google.android.stardroid.ui.resources.warm_welcome_card_distance
 import com.google.android.stardroid.ui.resources.warm_welcome_card_fun_fact
 import com.google.android.stardroid.ui.resources.warm_welcome_card_name
 import com.google.android.stardroid.ui.resources.warm_welcome_card_size
+import com.google.android.stardroid.ui.resources.warm_welcome_compass_approx_desc
+import com.google.android.stardroid.ui.resources.warm_welcome_compass_approx_title
+import com.google.android.stardroid.ui.resources.warm_welcome_compass_figure8_desc
+import com.google.android.stardroid.ui.resources.warm_welcome_compass_figure8_title
+import com.google.android.stardroid.ui.resources.warm_welcome_compass_magnets_desc
+import com.google.android.stardroid.ui.resources.warm_welcome_compass_magnets_title
 import com.google.android.stardroid.ui.resources.warm_welcome_finish
 import com.google.android.stardroid.ui.resources.warm_welcome_next
+import com.google.android.stardroid.ui.resources.warm_welcome_no_gyroscope
 import com.google.android.stardroid.ui.resources.warm_welcome_sensor_missing
 import com.google.android.stardroid.ui.resources.warm_welcome_sensor_ok
+import com.google.android.stardroid.ui.resources.warm_welcome_sensors_ready
 import com.google.android.stardroid.ui.resources.warm_welcome_skip
 import com.google.android.stardroid.ui.resources.warm_welcome_slide1_desc
 import com.google.android.stardroid.ui.resources.warm_welcome_slide1_title
 import com.google.android.stardroid.ui.resources.warm_welcome_slide2_desc
 import com.google.android.stardroid.ui.resources.warm_welcome_slide2_info_desc
 import com.google.android.stardroid.ui.resources.warm_welcome_slide2_title
-import com.google.android.stardroid.ui.resources.warm_welcome_slide3_compass_calib
-import com.google.android.stardroid.ui.resources.warm_welcome_slide3_desc
 import com.google.android.stardroid.ui.resources.warm_welcome_slide3_no_sensors
 import com.google.android.stardroid.ui.resources.warm_welcome_slide3_title
 import com.google.android.stardroid.ui.theme.NightPhotoTint
 import com.google.android.stardroid.ui.theme.statusColors
-import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -106,9 +110,6 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 private const val SLIDE_COUNT = 3
-
-/** Delay between revealing each sensor's result in the slide-3 check (v1's 0.8 s cadence). */
-private const val SENSOR_CHECK_STEP_MS = 800L
 
 /**
  * The text panel's width when it sits beside the illustration in landscape. Chosen for the
@@ -142,13 +143,13 @@ private val PhotoScrim = Color(0x55000000)
 /**
  * v1 `WarmWelcomeActivity` as a Compose pager (screens-and-startup.md): the chrome tour over
  * a real map screenshot, a real info card over the Crab Nebula, and the sensor check +
- * calibration nudge over Iapetus — v1's three slides with v2's chrome and card (D61). Skip
+ * compass expectations over Iapetus — v1's three slides with v2's chrome and card (D61). Skip
  * and Launch! both complete the welcome — v1 marked it seen either way; [onSkip] vs
  * [onFinished] only distinguishes the analytics funnel (D49), and [onStarted]/[onSlideViewed]
  * feed the same.
  *
  * Shared by both apps (D134). The sensor check reports what the host found (Android's sensor
- * manager, iOS's Core Motion) and buzzes through each platform's haptics.
+ * manager, iOS's Core Motion).
  */
 @Composable
 fun WelcomeScreen(
@@ -186,9 +187,6 @@ fun WelcomeScreen(
                     1 -> InfoCardSlide(nightMode = nightMode)
                     else ->
                         SensorSlide(
-                            // The sensor check animates only once its slide is settled in
-                            // front of the user (v1 ran it from onSelected).
-                            active = pagerState.settledPage == page,
                             hasCompass = hasCompass,
                             hasAccelerometer = hasAccelerometer,
                             hasGyroscope = hasGyroscope,
@@ -420,10 +418,13 @@ private fun SampleInfoCard(nightMode: Boolean) {
     }
 }
 
-/** Slide 3: the sensor check and calibration nudge, over v1's Iapetus photo. */
+/**
+ * Slide 3: what to expect of the phone's compass (compass-expectations.md C1), over v1's
+ * Iapetus photo, with the sensor check collapsed to one chip that opens into per-sensor rows
+ * only when something is missing (C2).
+ */
 @Composable
 private fun SensorSlide(
-    active: Boolean,
     hasCompass: Boolean,
     hasAccelerometer: Boolean,
     hasGyroscope: Boolean,
@@ -443,23 +444,7 @@ private fun SensorSlide(
                 hasGyroscope,
             ),
         )
-    val buzz = rememberSensorCheckBuzz()
-    // How many sensors have finished "checking" and revealed their status. All spin at first;
-    // the check ticks them up one at a time (v1 revealed compass/accel/gyro at 0.8/1.6/2.4 s
-    // with a per-sensor buzz — a happy tap when present, a double-buzz when missing).
-    var revealed by remember { mutableIntStateOf(sensors.size) }
-    LaunchedEffect(active) {
-        if (!active) {
-            revealed = sensors.size
-            return@LaunchedEffect
-        }
-        revealed = 0
-        for ((index, sensor) in sensors.withIndex()) {
-            delay(SENSOR_CHECK_STEP_MS)
-            revealed = index + 1
-            buzz(sensor.present)
-        }
-    }
+    val state = sensorSlideState(hasCompass, hasAccelerometer, hasGyroscope)
 
     Box(Modifier.fillMaxSize()) {
         AssetBackdrop("celestial_images/planets/cassini_iapetus.webp", nightMode)
@@ -483,23 +468,30 @@ private fun SensorSlide(
             verticalArrangement = Arrangement.Center,
         ) {
             SlideTitle(Res.string.warm_welcome_slide3_title)
-            SlideBody(Res.string.warm_welcome_slide3_desc)
-            Spacer(Modifier.height(8.dp))
-            sensors.forEachIndexed { index, sensor ->
-                SensorRow(sensor, checking = index >= revealed, nightMode = nightMode)
-            }
-            Spacer(Modifier.height(16.dp))
-            // v1: the calibration nudge, or the manual-mode reassurance when the required
-            // sensors (compass + accelerometer) are missing — held back until the check
-            // finishes.
-            if (revealed >= sensors.size) {
-                SlideBody(
-                    if (hasCompass && hasAccelerometer) {
-                        Res.string.warm_welcome_slide3_compass_calib
-                    } else {
-                        Res.string.warm_welcome_slide3_no_sensors
-                    },
+            if (state != SensorSlideState.CannotTrack) {
+                ExpectationRow(
+                    Res.drawable.ic_compass,
+                    Res.string.warm_welcome_compass_approx_title,
+                    Res.string.warm_welcome_compass_approx_desc,
                 )
+                ExpectationRow(
+                    Res.drawable.ic_magnet,
+                    Res.string.warm_welcome_compass_magnets_title,
+                    Res.string.warm_welcome_compass_magnets_desc,
+                )
+                ExpectationRow(
+                    Res.drawable.ic_figure8,
+                    Res.string.warm_welcome_compass_figure8_title,
+                    Res.string.warm_welcome_compass_figure8_desc,
+                )
+            } else {
+                SlideBody(Res.string.warm_welcome_slide3_no_sensors)
+            }
+            Spacer(Modifier.height(8.dp))
+            when (state) {
+                SensorSlideState.Ready -> SensorsChip(ready = true, nightMode = nightMode)
+                SensorSlideState.NoGyroscope -> SensorsChip(ready = false, nightMode = nightMode)
+                SensorSlideState.CannotTrack -> sensors.forEach { SensorRow(it, nightMode) }
             }
         }
     }
@@ -510,6 +502,74 @@ private data class SensorCheckRow(
     val iconRes: DrawableResource,
     val present: Boolean,
 )
+
+/** An icon tile, a bold line and one sentence. */
+@Composable
+private fun ExpectationRow(
+    icon: DrawableResource,
+    title: StringResource,
+    body: StringResource,
+) {
+    Row(Modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.Top) {
+        Box(
+            Modifier
+                .size(40.dp)
+                .background(
+                    MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
+                    RoundedCornerShape(10.dp),
+                ),
+            contentAlignment = Alignment.Center,
+        ) {
+            Icon(
+                painterResource(icon),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(24.dp),
+            )
+        }
+        Spacer(Modifier.width(16.dp))
+        Column(Modifier.weight(1f)) {
+            Text(
+                stringResource(title),
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+            )
+            Text(stringResource(body), style = MaterialTheme.typography.bodyMedium)
+        }
+    }
+}
+
+@Composable
+private fun SensorsChip(
+    ready: Boolean,
+    nightMode: Boolean,
+) {
+    val colors = statusColors(nightMode)
+    Row(
+        Modifier
+            .background(PanelScrim, RoundedCornerShape(50))
+            .padding(horizontal = 12.dp, vertical = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(
+            painterResource(if (ready) Res.drawable.ic_check_circle else Res.drawable.ic_warning),
+            contentDescription = null,
+            tint = if (ready) colors.good else colors.warning,
+            modifier = Modifier.size(20.dp),
+        )
+        Spacer(Modifier.width(8.dp))
+        Text(
+            stringResource(
+                if (ready) {
+                    Res.string.warm_welcome_sensors_ready
+                } else {
+                    Res.string.warm_welcome_no_gyroscope
+                },
+            ),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+    }
+}
 
 /**
  * A full-bleed background image from the bundled assets (the photos share the info cards'
@@ -588,7 +648,6 @@ private fun SlideBody(resId: StringResource) {
 @Composable
 private fun SensorRow(
     sensor: SensorCheckRow,
-    checking: Boolean,
     nightMode: Boolean,
 ) {
     val colors = statusColors(nightMode)
@@ -606,9 +665,7 @@ private fun SensorRow(
         Spacer(Modifier.size(16.dp))
         Text(stringResource(sensor.labelRes), style = MaterialTheme.typography.bodyLarge)
         Spacer(Modifier.weight(1f))
-        if (checking) {
-            CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
-        } else if (sensor.present) {
+        if (sensor.present) {
             // v1's green check / warning triangle, described for TalkBack by the old text.
             Icon(
                 painterResource(Res.drawable.ic_check_circle),

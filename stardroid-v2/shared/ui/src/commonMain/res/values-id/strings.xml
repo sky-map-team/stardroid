@@ -427,11 +427,7 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6.500 tahun cahaya</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">Lebar 11 tahun cahaya</string>
     <string name="warm_welcome_slide3_title">Sensor &amp; Kalibrasi</string>
-    <string name="warm_welcome_slide3_desc">
-    Sky Map menggunakan sensor ponsel Anda untuk menyelaraskan dengan bintang-bintang.
-    </string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[Perangkat Anda tampaknya tidak memiliki sensor yang diperlukan untuk pelacakan otomatis. Jangan khawatir—Anda masih bisa menjelajahi seluruh kosmos dalam <b>Mode Manual</b>!]]></string>
-    <string name="warm_welcome_slide3_compass_calib" translation_description="Compass calibration advice on the third Warm Welcome slide. Please do not change the &lt; and &gt; markup"><![CDATA[Agar tetap akurat, goyangkan ponsel Anda dengan cepat membentuk <b>angka 8</b> sesekali.]]></string>
     <string name="warm_welcome_skip">Lewati</string>
     <string name="warm_welcome_next">Berikutnya</string>
     <string name="warm_welcome_finish">Mulai!</string>

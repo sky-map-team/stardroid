@@ -317,3 +317,5 @@ Nothing crashed — "broken" meant out-of-date and unguided versus v1. Rebuilt a
   result) with **per-sensor haptics** — a happy tap when present, a double-buzz when absent —
   porting v1's `WarmWelcomeActivity.buzz()` (`ui/onboarding/SensorCheckHaptics.kt`) behind a new
   `VIBRATE` permission.
+  *Superseded: the staged check and its haptics (and the permission) were removed by
+  [compass-expectations.md](compass-expectations.md) C2.*
