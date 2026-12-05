@@ -14,12 +14,12 @@ import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -43,6 +43,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -175,52 +176,52 @@ private fun FigureEight(modifier: Modifier) {
     val track = colors.outline
     val phoneFill = colors.surfaceVariant
     val phoneEdge = colors.primary
-    Canvas(
+    Spacer(
         modifier
             .clip(RoundedCornerShape(20.dp))
             .background(colors.background)
             .semantics {
                 contentDescription = description
                 role = Role.Image
-            },
-    ) {
-        val phoneSize = Size(18.dp.toPx(), 30.dp.toPx())
-        val margin = phoneSize.height / 2 + 4.dp.toPx()
-        // x spans ±a and y ±a/2, so the height allows twice as much a as the width.
-        val a = min(size.width / 2 - margin, (size.height / 2 - margin) * 2)
-        val centre = Offset(size.width / 2, size.height / 2)
+            }.drawWithCache {
+                // Rebuilt only when the size (or the palette) changes; each frame moves the phone.
+                val phoneSize = Size(18.dp.toPx(), 30.dp.toPx())
+                val margin = phoneSize.height / 2 + 4.dp.toPx()
+                // x spans ±a and y ±a/2, so the height allows twice as much a as the width.
+                val a = min(size.width / 2 - margin, (size.height / 2 - margin) * 2)
+                val centre = Offset(size.width / 2, size.height / 2)
 
-        fun pointAt(t: Float) = centre + Offset(a * sin(t), a * sin(t) * cos(t))
+                fun pointAt(t: Float) = centre + Offset(a * sin(t), a * sin(t) * cos(t))
 
-        val path =
-            Path().apply {
-                for (i in 0..TRACK_SEGMENTS) {
-                    val p = pointAt(2 * PI.toFloat() * i / TRACK_SEGMENTS)
-                    if (i == 0) moveTo(p.x, p.y) else lineTo(p.x, p.y)
+                val path =
+                    Path().apply {
+                        for (i in 0..TRACK_SEGMENTS) {
+                            val p = pointAt(2 * PI.toFloat() * i / TRACK_SEGMENTS)
+                            if (i == 0) moveTo(p.x, p.y) else lineTo(p.x, p.y)
+                        }
+                        close()
+                    }
+                val trackStroke =
+                    Stroke(
+                        width = 2.dp.toPx(),
+                        pathEffect =
+                            PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 6.dp.toPx())),
+                    )
+                val phoneStroke = Stroke(2.dp.toPx())
+                val corner = CornerRadius(4.dp.toPx())
+                onDrawBehind {
+                    drawPath(path, track, style = trackStroke)
+                    val t = 2 * PI.toFloat() * phase
+                    val at = pointAt(t)
+                    val headingDegrees = atan2(a * cos(2 * t), a * cos(t)) * 180 / PI.toFloat()
+                    val topLeft = at - Offset(phoneSize.width / 2, phoneSize.height / 2)
+                    rotate(headingDegrees, pivot = at) {
+                        drawRoundRect(phoneFill, topLeft, phoneSize, corner)
+                        drawRoundRect(phoneEdge, topLeft, phoneSize, corner, style = phoneStroke)
+                    }
                 }
-                close()
-            }
-        drawPath(
-            path,
-            track,
-            style =
-                Stroke(
-                    width = 2.dp.toPx(),
-                    pathEffect =
-                        PathEffect.dashPathEffect(floatArrayOf(4.dp.toPx(), 6.dp.toPx())),
-                ),
-        )
-
-        val t = 2 * PI.toFloat() * phase
-        val at = pointAt(t)
-        val headingDegrees = atan2(a * cos(2 * t), a * cos(t)) * 180 / PI.toFloat()
-        val topLeft = at - Offset(phoneSize.width / 2, phoneSize.height / 2)
-        val corner = CornerRadius(4.dp.toPx())
-        rotate(headingDegrees, pivot = at) {
-            drawRoundRect(phoneFill, topLeft, phoneSize, corner)
-            drawRoundRect(phoneEdge, topLeft, phoneSize, corner, style = Stroke(2.dp.toPx()))
-        }
-    }
+            },
+    )
 }
 
 /** "Your phone reports", the level in large type, and the 4-step meter. */
@@ -317,6 +318,18 @@ internal fun meterSteps(accuracy: SensorAccuracy?): Int =
         SensorAccuracy.NO_CONTACT, null -> 0
     }
 
+/** What the screen tells the user to do at a level. */
+internal enum class CompassInstruction { WAVE, NEARLY, NO_NEED }
+
+/** Good needs nothing, OK is nearly there, and anything less (or unknown) asks for a figure-8. */
+internal fun instructionFor(accuracy: SensorAccuracy?): CompassInstruction =
+    when (accuracy) {
+        SensorAccuracy.HIGH -> CompassInstruction.NO_NEED
+        SensorAccuracy.MEDIUM -> CompassInstruction.NEARLY
+        SensorAccuracy.LOW, SensorAccuracy.UNRELIABLE, SensorAccuracy.NO_CONTACT, null ->
+            CompassInstruction.WAVE
+    }
+
 private val METER_LABELS =
     listOf(
         Res.string.compass_level_uncalibrated,
@@ -332,11 +345,12 @@ private fun Instruction(
     demoVideoUrl: String,
 ) {
     val (title, body) =
-        when (accuracy) {
-            SensorAccuracy.HIGH -> Res.string.compass_good_title to Res.string.compass_good_body
-            SensorAccuracy.MEDIUM ->
+        when (instructionFor(accuracy)) {
+            CompassInstruction.NO_NEED ->
+                Res.string.compass_good_title to Res.string.compass_good_body
+            CompassInstruction.NEARLY ->
                 Res.string.compass_nearly_title to Res.string.compass_nearly_body
-            else -> Res.string.compass_wave_title to Res.string.compass_wave_body
+            CompassInstruction.WAVE -> Res.string.compass_wave_title to Res.string.compass_wave_body
         }
     val linkStyle =
         TextLinkStyles(

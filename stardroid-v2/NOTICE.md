@@ -5,8 +5,9 @@ Sky Map v2
 Copyright © 2026 Penterakt LLC and the Sky Map contributors.
 
 This module is licensed under the GNU General Public License v3 or later (see
-[`LICENSE.md`](LICENSE.md)). It carries no files inherited from **Sky Map v1** under the Apache
-License, Version 2.0; this file records what was, and what is not, inherited.
+[`LICENSE.md`](LICENSE.md)). It carries no Apache-licensed files inherited from **Sky Map v1**
+(the translations carried across from v1 are addressed below); this file records what was, and
+what is not, inherited.
 
 ---
 

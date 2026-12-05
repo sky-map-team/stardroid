@@ -32,4 +32,14 @@ class CompassMeterTest {
         assertEquals(0, meterSteps(null))
         assertEquals(0, meterSteps(SensorAccuracy.NO_CONTACT))
     }
+
+    @Test
+    fun `the instruction follows the level`() {
+        assertEquals(CompassInstruction.NO_NEED, instructionFor(SensorAccuracy.HIGH))
+        assertEquals(CompassInstruction.NEARLY, instructionFor(SensorAccuracy.MEDIUM))
+        assertEquals(CompassInstruction.WAVE, instructionFor(SensorAccuracy.LOW))
+        assertEquals(CompassInstruction.WAVE, instructionFor(SensorAccuracy.UNRELIABLE))
+        assertEquals(CompassInstruction.WAVE, instructionFor(SensorAccuracy.NO_CONTACT))
+        assertEquals(CompassInstruction.WAVE, instructionFor(null))
+    }
 }

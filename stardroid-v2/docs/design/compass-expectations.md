@@ -192,8 +192,9 @@ Deleted: `warm_welcome_slide3_compass_calib`, `calibration_heading_warning`,
 `calibration_low_accuracy_toast`, `calibration_complete_toast`, `warm_welcome_sensor_ok` /
 `_missing` if C2 drops the per-sensor rows' descriptions.
 
-The help text's calibrate section (`help_calibrate`) and the troubleshooting entry are reworded
-to match C5's language. All of this leaves every primary locale stale: propose a
+The help text's calibrate section (`help_calibrate`) is reworded to match C5's language. The
+troubleshooting entry was left as is: its wording (calibrated is not accurate; metal, dashboards
+and magnetic cases; move to an open area) already matches C5. All of this leaves every primary locale stale: propose a
 `tm translate --all-primary --include-stale` run in the PR rather than running it.
 
 The meter's four level labels may not fit at 11 sp in German or Russian. If they don't, drop
