@@ -104,7 +104,7 @@ class LayersViewModel(
     satelliteStatus: Flow<SatelliteUiStatus?> = flowOf(null),
     /** Null where there is no catalogue or location to count from; the Sky section then omits it. */
     visibleStars: VisibleStarCounter? = null,
-    /** Where the user is, for "Check my sky"; null while unknown, which hides that button. */
+    /** Where the user is, for "Check my sky"; null while unknown, which disables that button. */
     private val skyCheckLocation: () -> LatLong? = { null },
     private val skyCheckClock: () -> Instant = { Clock.System.now() },
 ) : ViewModel() {
@@ -186,9 +186,10 @@ class LayersViewModel(
         viewModelScope.launch { skySettings.commit(magnitude) }
     }
 
-    /** The asterism "Check my sky" would show right now, or null if none is well placed. */
-    fun skyCheckAsterism(): SkyCheck.Asterism? =
-        skyCheckLocation()?.let { SkyCheck.pick(it, skyCheckClock()) }
+    /** Whether "Check my sky" can run now; asked when the sheet opens and when it is pressed. */
+    fun skyCheckAvailability(): SkyCheck.Availability =
+        skyCheckLocation()?.let { SkyCheck.availability(it, skyCheckClock()) }
+            ?: SkyCheck.Availability.NoLocation
 
     /** A "Check my sky" answer: eases the limit there like a preset, and outlives the dialog. */
     fun applySkyCheck(magnitude: Double) {

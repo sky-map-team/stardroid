@@ -37,6 +37,7 @@ import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.asterism_little_dipper
 import com.google.android.stardroid.ui.resources.asterism_orion
 import com.google.android.stardroid.ui.resources.asterism_pleiades
+import com.google.android.stardroid.ui.resources.asterism_scorpius
 import com.google.android.stardroid.ui.resources.check_my_sky
 import com.google.android.stardroid.ui.resources.check_my_sky_cancel
 import com.google.android.stardroid.ui.resources.check_my_sky_diagram
@@ -103,6 +104,7 @@ private fun SkyCheck.AsterismId.nameRes() =
         SkyCheck.AsterismId.LITTLE_DIPPER -> Res.string.asterism_little_dipper
         SkyCheck.AsterismId.ORION -> Res.string.asterism_orion
         SkyCheck.AsterismId.PLEIADES -> Res.string.asterism_pleiades
+        SkyCheck.AsterismId.SCORPIUS -> Res.string.asterism_scorpius
     }
 
 /** Stars at the size and brightness the map draws them, so the chart is what the sky looks like. */

@@ -9,6 +9,9 @@
 
 package com.google.android.stardroid.settings
 
+import com.google.android.stardroid.astronomy.MeeusEphemeris
+import com.google.android.stardroid.astronomy.NAUTICAL_TWILIGHT_SUN_ALT_DEG
+import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.altitudeDeg
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
@@ -20,7 +23,7 @@ import kotlinx.datetime.Instant
  * can make out, and that group's limit becomes the Faintest object. No numbers reach the screen.
  */
 object SkyCheck {
-    enum class AsterismId { LITTLE_DIPPER, ORION, PLEIADES }
+    enum class AsterismId { LITTLE_DIPPER, ORION, PLEIADES, SCORPIUS }
 
     /** A star at [x], [y] degrees from the asterism's centre on a chart with east to the left. */
     class Star(
@@ -65,16 +68,38 @@ object SkyCheck {
     /** The limit for a user who saw [group] but not fainter ones, in the slider's own steps. */
     fun limitForGroup(group: Int): Double? = SkySettings.normalize(LIMITS[group])
 
-    /** The asterism highest in the sky, if one is at least [MIN_ALTITUDE_DEG] up. */
-    fun pick(
+    /** Whether the test can run now, and if not, why; the button shows the reason. */
+    sealed interface Availability {
+        data class Ready(
+            val asterism: Asterism,
+        ) : Availability
+
+        /** The Sun is too high for faint stars to show. */
+        data object NotDark : Availability
+
+        /** It is dark, but none of the asterisms is [MIN_ALTITUDE_DEG] up. */
+        data object NothingUp : Availability
+
+        data object NoLocation : Availability
+    }
+
+    /** The asterism highest in the sky, if it is dark and one is at least [MIN_ALTITUDE_DEG] up. */
+    fun availability(
         location: LatLong,
         time: Instant,
-    ): Asterism? =
-        ASTERISMS
-            .map { it to altitudeDeg(it.center, time, location) }
-            .filter { (_, altitude) -> altitude >= MIN_ALTITUDE_DEG }
-            .maxByOrNull { (_, altitude) -> altitude }
-            ?.first
+    ): Availability {
+        val sun = MeeusEphemeris.topocentricPosition(SolarSystemBody.SUN, time, location)
+        // Not astronomical twilight, but dark enough that the faint groups are a fair test.
+        if (altitudeDeg(sun, time, location) > NAUTICAL_TWILIGHT_SUN_ALT_DEG) {
+            return Availability.NotDark
+        }
+        val best =
+            ASTERISMS
+                .map { it to altitudeDeg(it.center, time, location) }
+                .filter { (_, altitude) -> altitude >= MIN_ALTITUDE_DEG }
+                .maxByOrNull { (_, altitude) -> altitude }
+        return best?.let { Availability.Ready(it.first) } ?: Availability.NothingUp
+    }
 
     // Positions are schematic: relative, in degrees, east to the left. Magnitudes are catalogue.
     val LITTLE_DIPPER =
@@ -132,5 +157,36 @@ object SkyCheck {
             ),
         )
 
-    val ASTERISMS = listOf(LITTLE_DIPPER, ORION, PLEIADES)
+    val SCORPIUS =
+        Asterism(
+            AsterismId.SCORPIUS,
+            RaDec(252.0, -32.0),
+            listOf(
+                Star(3.9, 5.6, 1.06),
+                Star(10.1, 9.4, 2.32),
+                Star(9.0, 12.2, 2.62),
+                Star(10.4, 5.9, 2.89),
+                Star(10.8, 2.8, 3.88),
+                Star(5.7, 6.4, 2.89),
+                Star(2.6, 3.8, 2.82),
+                Star(-0.5, -2.3, 2.29),
+                Star(-0.8, -6.0, 3.08),
+                Star(-1.3, -10.4, 3.62),
+                Star(-5.1, -11.2, 3.33),
+                Star(-10.5, -11.0, 1.87),
+                Star(-12.6, -8.1, 3.03),
+                Star(-11.6, -7.0, 2.41),
+                Star(-9.7, -5.1, 1.62),
+                Star(-9.1, -5.3, 2.69),
+                Star(-10.5, -5.0, 3.2),
+                Star(8.7, 11.3, 3.96),
+                Star(8.5, 12.5, 4.0),
+            ),
+            listOf(
+                2 to 1, 1 to 3, 1 to 5, 5 to 0, 0 to 6, 6 to 7, 7 to 8, 8 to 9, 9 to 10,
+                10 to 11, 11 to 12, 12 to 13, 13 to 14, 14 to 15,
+            ),
+        )
+
+    val ASTERISMS = listOf(LITTLE_DIPPER, ORION, PLEIADES, SCORPIUS)
 }

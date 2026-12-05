@@ -60,8 +60,8 @@ class LayersViewModelSkyTest {
         )
 
     @Test
-    fun `check my sky offers nothing without a location`() {
-        assertThat(viewModel().skyCheckAsterism()).isNull()
+    fun `check my sky says it needs a location without one`() {
+        assertThat(viewModel().skyCheckAvailability()).isEqualTo(SkyCheck.Availability.NoLocation)
     }
 
     @Test
@@ -73,9 +73,10 @@ class LayersViewModelSkyTest {
                 satellitesEnabled = false,
                 notificationsEnabled = false,
                 skyCheckLocation = { LatLong(50.0, 0.0) },
-                skyCheckClock = { Instant.parse("2027-05-15T21:00:00Z") },
+                skyCheckClock = { Instant.parse("2027-04-15T23:00:00Z") },
             )
-        assertThat(vm.skyCheckAsterism()?.id).isEqualTo(SkyCheck.AsterismId.LITTLE_DIPPER)
+        val ready = vm.skyCheckAvailability() as SkyCheck.Availability.Ready
+        assertThat(ready.asterism.id).isEqualTo(SkyCheck.AsterismId.LITTLE_DIPPER)
     }
 
     @Test
