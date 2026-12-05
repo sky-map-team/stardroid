@@ -72,6 +72,12 @@ object AnalyticsEvents {
     const val SUPPORT_OPENED_LABEL = "support_opened"
     const val TUTORIAL_OPENED_LABEL = "tutorial_opened"
     const val CALIBRATION_OPENED_LABEL = "calibration_opened"
+    const val TIME_TRAVEL_OPENED_LABEL = "time_travel_opened"
+    const val GALLERY_OPENED_LABEL = "gallery_opened"
+    const val TONIGHT_OPENED_LABEL = "tonight_opened"
+    const val LOCATION_OPENED_LABEL = "location_opened"
+    const val WIDGETS_OPENED_LABEL = "widgets_opened"
+    const val DIAGNOSTICS_OPENED_LABEL = "diagnostics_opened"
 
     // On the calibration_opened menu item. Not "source": that clashes with GA4's traffic source.
     const val CALIBRATION_SOURCE = "calibration_source"
@@ -80,12 +86,6 @@ object AnalyticsEvents {
 
     // Reserved for the low-accuracy snackbar (compass-expectations.md C3).
     const val CALIBRATION_SOURCE_SNACKBAR = "snackbar"
-    const val TIME_TRAVEL_OPENED_LABEL = "time_travel_opened"
-    const val GALLERY_OPENED_LABEL = "gallery_opened"
-    const val TONIGHT_OPENED_LABEL = "tonight_opened"
-    const val LOCATION_OPENED_LABEL = "location_opened"
-    const val WIDGETS_OPENED_LABEL = "widgets_opened"
-    const val DIAGNOSTICS_OPENED_LABEL = "diagnostics_opened"
 
     // Support screen: which way of helping was tapped. Counts only, no identifiers.
     const val SUPPORT_ACTION_EVENT = "support_action_ev"
