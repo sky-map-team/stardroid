@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 640" width="400" height="640"><rect width="100%" height="100%" fill="#0b1020"/>
+<circle cx="224" cy="417" r="1.8" fill="#dfe6f5"/>
+<circle cx="265" cy="541" r="1.6" fill="#dfe6f5"/>
+<circle cx="135" cy="100" r="1.6" fill="#dfe6f5"/>
+<circle cx="273" cy="208" r="1.1" fill="#dfe6f5"/>
+<circle cx="71" cy="100" r="1.1" fill="#dfe6f5"/>
+<circle cx="147" cy="394" r="1.0" fill="#dfe6f5"/>
+<circle cx="299" cy="16" r="1.0" fill="#dfe6f5"/>
+<polyline points="265,540 224,418 135,100" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Pyxis (before)</text></svg>
