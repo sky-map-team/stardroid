@@ -27,6 +27,14 @@ class OrionStarDataTest {
     }
 
     @Test
+    fun presetCountsAreThoseTheThumbnailsWereDesignedWith() {
+        assertEquals(
+            listOf(12, 27, 69, 126),
+            SkyPreset.entries.map { starsAtOrBrighter(it.magnitude) },
+        )
+    }
+
+    @Test
     fun starsAreBrightestFirstAndInsideTheBox() {
         assertEquals(0, ORION_STAR_DATA.size % 3)
         val magnitudes = ORION_STAR_DATA.indices.filter { it % 3 == 2 }.map { ORION_STAR_DATA[it] }

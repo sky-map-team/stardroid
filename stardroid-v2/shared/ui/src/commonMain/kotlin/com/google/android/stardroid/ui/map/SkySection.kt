@@ -10,7 +10,6 @@
 package com.google.android.stardroid.ui.map
 
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
@@ -53,8 +52,10 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -99,7 +100,6 @@ private const val SCRUB_CHROME_ALPHA = 0.1f
 /** The sheet's own fill while the slider is dragged, so the map shows through. */
 internal const val SCRUB_SHEET_ALPHA = 0.12f
 
-/** Fades everything except the slider out (and back) as [scrubbing] changes. */
 @Composable
 internal fun scrubChromeAlpha(scrubbing: Boolean): State<Float> =
     animateFloatAsState(
@@ -157,30 +157,31 @@ internal fun SkySection(
         }
     }
     val label = stringResource(Res.string.sky_faintest_star)
-    val chrome by scrubChromeAlpha(scrubbing)
+    val chrome = scrubChromeAlpha(scrubbing)
     if (showInfo) MagnitudeInfoDialog { showInfo = false }
-    val card by animateColorAsState(
-        if (scrubbing) {
-            MaterialTheme.colorScheme.surfaceContainerHigh
-        } else {
-            Color.Transparent
-        },
-        animationSpec = tween(durationMillis = 120),
-        label = "scrubCard",
-    )
-    val cardInset by animateDpAsState(
-        if (scrubbing) 8.dp else 0.dp,
-        animationSpec = tween(durationMillis = 120),
-        label = "scrubCardInset",
-    )
+    val card =
+        animateColorAsState(
+            if (scrubbing) {
+                MaterialTheme.colorScheme.surfaceContainerHigh
+            } else {
+                Color.Transparent
+            },
+            animationSpec = tween(durationMillis = 120),
+            label = "scrubCard",
+        )
     Column(Modifier.fillMaxWidth()) {
         // The title with its live readout, and the slider under it: the two things that stay
         // visible while dragging, on one solid card.
         Column(
             Modifier
                 .fillMaxWidth()
-                .background(card, RoundedCornerShape(12.dp))
-                .padding(horizontal = cardInset),
+                // Drawn, not laid out: the slider keeps its width as the card fades in.
+                .drawBehind {
+                    drawRoundRect(
+                        card.value,
+                        cornerRadius = CornerRadius(12.dp.toPx()),
+                    )
+                },
         ) {
             SkySummaryRow(label, valueText, expanded, { showInfo = true }) {
                 expanded = !expanded
@@ -203,13 +204,13 @@ internal fun SkySection(
             }
         }
         if (!expanded) return@Column
-        Box(Modifier.alpha(chrome)) {
+        Box(Modifier.graphicsLayer { alpha = chrome.value }) {
             SkyPresetChips(selectedPreset) {
                 dragging = null
                 onPreset(it)
             }
         }
-        Column(Modifier.alpha(chrome)) {
+        Column(Modifier.graphicsLayer { alpha = chrome.value }) {
             StarLegend()
             visibleStarCount?.let { count ->
                 Text(
@@ -244,7 +245,6 @@ internal fun SkySection(
     }
 }
 
-/** The slider with its one-line hint. */
 @Composable
 private fun FaintestSlider(
     position: Float,

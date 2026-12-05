@@ -2,7 +2,7 @@
 """Regenerates OrionStarData.kt: the catalogue stars in the preset thumbnails' Orion box.
 
 Run from stardroid-v2/:  python3 tools/gen_orion_thumbnail.py
-The box constants must match OrionStars in SkyPresetChips.kt.
+The box constants live only here; the thumbnail sees just the normalised 0..1 output.
 """
 import csv
 
