@@ -646,6 +646,20 @@ class MapViewModelTest {
         }
 
     @Test
+    fun `zoom reveals reaches the render state only while there is a limit and it is on`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            assertThat(vm.renderState.first().zoomReveals).isFalse()
+            skySettings.setZoomReveals(true)
+            // On, but the slider shows everything.
+            assertThat(vm.renderState.first().zoomReveals).isFalse()
+            skySettings.commit(4.0)
+            assertThat(vm.renderState.first().zoomReveals).isTrue()
+            skySettings.setZoomReveals(false)
+            assertThat(vm.renderState.first().zoomReveals).isFalse()
+        }
+
+    @Test
     fun `the horizon zenith follows a location change`() =
         testScope.runCurrentTest {
             val vm = viewModel()

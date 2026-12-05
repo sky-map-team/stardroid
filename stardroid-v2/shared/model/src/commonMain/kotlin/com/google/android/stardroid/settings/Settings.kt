@@ -140,7 +140,7 @@ interface Settings {
     suspend fun setShowSkyGradient(enabled: Boolean)
 
     /**
-     * The manual "Faintest star" limit (sky-legibility.md §1.7), or null for no limit. Read it
+     * The manual "Faintest object" limit (sky-legibility.md §1.7), or null for no limit. Read it
      * through [SkySettings], which also carries the live value while the slider is dragged.
      */
     val faintestStarMagnitude: Flow<Double?>
@@ -152,6 +152,11 @@ interface Settings {
     val dimTowardHorizon: Flow<Boolean>
 
     suspend fun setDimTowardHorizon(enabled: Boolean)
+
+    /** "Reveal fainter stars when zoomed in" (sky-legibility.md §1.8): default off. */
+    val zoomReveals: Flow<Boolean>
+
+    suspend fun setZoomReveals(enabled: Boolean)
 
     /** Whether bright stars are tinted by their B−V colour (sky-legibility.md §3). */
     val starColors: Flow<Boolean>

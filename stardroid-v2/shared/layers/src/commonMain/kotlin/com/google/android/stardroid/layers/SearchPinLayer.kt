@@ -10,6 +10,7 @@
 package com.google.android.stardroid.layers
 
 import com.google.android.stardroid.catalog.LayerKind
+import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.LabelStyle
@@ -18,57 +19,80 @@ import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.settings.HiddenObjects
-import com.google.android.stardroid.settings.PinnedStar
+import com.google.android.stardroid.settings.PinnedObject
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 
 /**
- * Draws the star being searched for when the magnitude limit would hide it, with its label, so
- * the search arrow never leads to empty sky (sky-legibility.md §1.9: search always wins). Empty
+ * Draws the star or deep-sky object being searched for when the magnitude limit would hide it,
+ * so the search arrow never leads to empty sky (sky-legibility.md §1.9: search always wins). It
+ * is labeled "too faint", so it is clear why it vanishes when the search ends. Empty
  * otherwise; the Stars layer draws the star itself whenever it is within the limit.
  *
  * Not user-toggleable: it is a part of search, not a layer of the sky.
  */
 class SearchPinLayer(
-    private val star: Flow<PinnedStar?>,
+    private val pinned: Flow<PinnedObject?>,
     private val magnitudeLimit: Flow<Double?>,
+    private val strings: Flow<LayerStrings>,
 ) : SkyLayer {
     override val id: LayerId = LAYER_ID
     override val depth: Int = DEPTH
 
     override fun scenes(): Flow<LayerScene> =
-        combine(star, magnitudeLimit) { pinned, limit -> sceneFor(pinned, limit) }
+        combine(
+            pinned,
+            magnitudeLimit,
+            strings,
+        ) { target, limit, str -> sceneFor(target, limit, str) }
 
     internal fun sceneFor(
-        pinned: PinnedStar?,
+        pinned: PinnedObject?,
         limit: Double?,
+        strings: LayerStrings,
     ): LayerScene {
         if (pinned == null || limit == null ||
-            !HiddenObjects.isHidden(LayerKind.STARS, pinned.magnitude, limit)
+            !HiddenObjects.isHidden(pinned.layerKind, pinned.magnitude, limit, pinned.sizeArcmin)
         ) {
             return LayerScene(depth = DEPTH)
         }
+        val deepSky = pinned.layerKind == LayerKind.DEEP_SKY
+        val appearance =
+            if (deepSky) {
+                // No magnitude: drawn at full strength, whatever the limit.
+                PointAppearance.Icon(
+                    CatalogLayers.iconFor(pinned.type ?: TypeCode("")),
+                    CatalogLayers.DSO_ICON_SIZE_DP,
+                    tint = SkyColors.DEEP_SKY_ICON,
+                )
+            } else {
+                // Drawn as the faintest star the limit still shows: full alpha, ordinary size.
+                PointAppearance.Stellar(magnitude = limit, colorIndex = pinned.colorIndex)
+            }
         return LayerScene(
             depth = DEPTH,
-            // Drawn as the faintest star the limit still shows: full alpha, ordinary size.
-            points =
-                listOf(
-                    PointPrimitive(
-                        pinned.direction,
-                        PointAppearance.Stellar(
-                            magnitude = limit,
-                            colorIndex = pinned.colorIndex,
-                        ),
-                    ),
-                ),
+            points = listOf(PointPrimitive(pinned.direction, appearance)),
             labels =
                 listOf(
                     LabelPrimitive(
                         pos = pinned.direction,
-                        text = pinned.name,
-                        style = LabelStyle(LabelSize.STANDARD, SkyColors.STAR_LABEL),
+                        text = strings.tooFaintLabel(pinned.name),
+                        style =
+                            if (deepSky) {
+                                LabelStyle(
+                                    LabelSize.MINOR,
+                                    SkyColors.DEEP_SKY_LABEL,
+                                    offsetDp = LABEL_OFFSET_DP,
+                                )
+                            } else {
+                                LabelStyle(
+                                    LabelSize.STANDARD,
+                                    SkyColors.STAR_LABEL,
+                                    offsetDp = LABEL_OFFSET_DP,
+                                )
+                            },
                         priority = PRIORITY,
-                        // Exempt from the zoom-dependent label depth gate: search wins.
+                        // Exempt from the label gates: search wins.
                         magnitudeForThresholding = null,
                     ),
                 ),
@@ -76,6 +100,9 @@ class SearchPinLayer(
     }
 
     companion object {
+        /** Clears the search reticle drawn over the object. */
+        internal const val LABEL_OFFSET_DP = 24.0
+
         val LAYER_ID = LayerId("search/pin")
 
         // Over the Stars layer (30), under the horizon furniture.

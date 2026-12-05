@@ -24,4 +24,6 @@ data class FakeLayerStrings(private val suffix: String = "") : LayerStrings {
     override val ecliptic = "Ecliptic$suffix"
 
     override fun bodyName(body: SolarSystemBody): String = "${body.name}$suffix"
+
+    override fun tooFaintLabel(name: String): String = "$name (too faint)"
 }

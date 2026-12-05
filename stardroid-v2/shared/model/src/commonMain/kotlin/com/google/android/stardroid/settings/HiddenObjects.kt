@@ -9,9 +9,12 @@
 
 package com.google.android.stardroid.settings
 
+import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.LayerKind
+import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.DeepSkyVisibility
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -19,36 +22,60 @@ import kotlinx.coroutines.flow.asStateFlow
 /** Sky-legibility.md §1.9: which objects the magnitude limit hides. */
 object HiddenObjects {
     /**
-     * Only stars are hidden by the limit. Planets, the Moon and the Sun are drawn as images the
-     * limit never touches, and deep-sky objects follow surface brightness (a later task).
+     * Stars by magnitude, deep-sky objects by [DeepSkyVisibility.effectiveMagnitude]. Solar-system
+     * bodies have no catalog layer: pass their live magnitude to [isMagnitudeHidden].
      */
     fun isHidden(
         layerKind: LayerKind?,
         magnitude: Double?,
         magnitudeLimit: Double?,
+        sizeArcmin: Double? = null,
     ): Boolean =
-        layerKind == LayerKind.STARS &&
-            magnitude != null &&
-            magnitudeLimit != null &&
-            magnitude > magnitudeLimit
+        when (layerKind) {
+            LayerKind.STARS -> isMagnitudeHidden(magnitude, magnitudeLimit)
+            LayerKind.DEEP_SKY ->
+                isMagnitudeHidden(
+                    DeepSkyVisibility.effectiveMagnitude(magnitude, sizeArcmin),
+                    magnitudeLimit,
+                )
+            else -> false
+        }
+
+    fun isMagnitudeHidden(
+        magnitude: Double?,
+        magnitudeLimit: Double?,
+    ): Boolean = magnitude != null && magnitudeLimit != null && magnitude > magnitudeLimit
 }
 
-/** A star being searched for, which the map must draw even when the limit would hide it. */
-data class PinnedStar(
+/** A star or deep-sky object being searched for, which the map draws even if the limit hides it. */
+data class PinnedObject(
     val direction: Vector3,
     val name: String,
     val magnitude: Double,
     val colorIndex: Double? = null,
-    /** Lets a tap on the pin open the star's card. */
+    /** Lets a tap on the pin open its card. */
     val id: CelestialObjectId? = null,
+    /** [LayerKind.DEEP_SKY] pins draw a type icon ([type]) instead of a star. */
+    val layerKind: LayerKind = LayerKind.STARS,
+    val type: TypeCode? = null,
+    val sizeArcmin: Double? = null,
 )
 
-/** The searched-for star, shared between the search bar that sets it and the map layer. */
+/**
+ * The searched-for object, shared between the search bar that sets it and the map layers: a star
+ * or deep-sky object as a [PinnedObject], or a solar-system [body], which its own layer draws.
+ */
 class SearchPin {
-    private val _star = MutableStateFlow<PinnedStar?>(null)
-    val star: StateFlow<PinnedStar?> = _star.asStateFlow()
+    private val _pinned = MutableStateFlow<PinnedObject?>(null)
+    val pinned: StateFlow<PinnedObject?> = _pinned.asStateFlow()
+    private val _body = MutableStateFlow<SolarSystemBody?>(null)
+    val body: StateFlow<SolarSystemBody?> = _body.asStateFlow()
 
-    fun pin(star: PinnedStar?) {
-        _star.value = star
+    fun pin(
+        pinned: PinnedObject?,
+        body: SolarSystemBody? = null,
+    ) {
+        _pinned.value = pinned
+        _body.value = body
     }
 }

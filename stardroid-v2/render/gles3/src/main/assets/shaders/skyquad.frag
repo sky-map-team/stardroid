@@ -5,6 +5,8 @@ in vec2 vDisc;
 
 uniform sampler2D uTexture;
 uniform bool uNightMode;
+// ObjectFade.alpha: the magnitude-limit fade, computed on the CPU.
+uniform float uAlpha;
 // Phase. uHasTerminator is false for anything not catching sunlight, and for the outer planets,
 // which never drop below full illumination seen from Earth.
 uniform bool uHasTerminator;
@@ -62,5 +64,5 @@ void main() {
         rgb *= eclipseTint(vDisc, uShadowRadii.x, uShadowRadii.y, uShadowCenter);
     }
 
-    fragColor = applyNightMode(vec4(rgb, texel.a), uNightMode);
+    fragColor = applyNightMode(vec4(rgb, texel.a * uAlpha), uNightMode);
 }

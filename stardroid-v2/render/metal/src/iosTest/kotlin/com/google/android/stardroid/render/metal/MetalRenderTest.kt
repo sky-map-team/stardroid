@@ -351,6 +351,23 @@ class MetalRenderTest {
         assertThat(centre(RenderState(horizonZenith = onHorizon))).isGreaterThan(20)
     }
 
+    @Test
+    fun zoomRevealsShowsAStarTheLimitAloneHidesOnlyWhenZoomedIn() {
+        // A magnitude 3 star under a 2.0 limit is hidden. Zoomed to 3 deg the limit rises 1.5, to
+        // 3.5, and it shows; at the 45 deg default, or with the switch off, it stays hidden.
+        val star = stellar(3.0)
+
+        fun centre(
+            state: RenderState,
+            fovDeg: Double,
+        ) = renderLineUnderStar(state, star, withLine = false, fovDeg = fovDeg).red(200, 200)
+        val on = RenderState(magnitudeLimit = 2.0, zoomReveals = true)
+        assertThat(centre(on, fovDeg = 45.0)).isEqualTo(0)
+        assertThat(centre(on, fovDeg = 3.0)).isGreaterThan(20)
+        assertThat(centre(RenderState(magnitudeLimit = 2.0), fovDeg = 3.0)).isEqualTo(0)
+        assertThat(centre(RenderState(zoomReveals = true), fovDeg = 3.0)).isGreaterThan(20)
+    }
+
     /** A sky with the Sun [altitudeDeg] up, its zenith straight ahead and the Sun out of frame. */
     private fun haloSky(altitudeDeg: Double): SkyGradient {
         val alt = altitudeDeg * DEGREES_TO_RADIANS
@@ -403,9 +420,10 @@ class MetalRenderTest {
         state: RenderState,
         appearance: PointAppearance,
         withLine: Boolean = true,
+        fovDeg: Double = TestScene.CAMERA_FOV_DEG,
     ): Frame {
         val renderer = MetalSkyRenderer(device, density = HALO_DENSITY)
-        renderer.setCamera(testCamera)
+        renderer.setCamera(testCamera.copy(fovDeg = fovDeg))
         renderer.setRenderState(state)
         val green = Rgba(0f, 1f, 0f)
         if (withLine) {

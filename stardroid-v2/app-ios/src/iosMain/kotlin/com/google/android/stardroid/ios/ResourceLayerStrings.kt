@@ -16,6 +16,7 @@ import com.google.android.stardroid.ui.resources.earth
 import com.google.android.stardroid.ui.resources.east
 import com.google.android.stardroid.ui.resources.ecliptic
 import com.google.android.stardroid.ui.resources.jupiter
+import com.google.android.stardroid.ui.resources.label_too_faint
 import com.google.android.stardroid.ui.resources.mars
 import com.google.android.stardroid.ui.resources.mercury
 import com.google.android.stardroid.ui.resources.moon
@@ -49,8 +50,11 @@ class ResourceLayerStrings private constructor(
     override val east: String,
     override val west: String,
     override val ecliptic: String,
+    private val tooFaintTemplate: String,
     private val bodies: Map<SolarSystemBody, String>,
 ) : LayerStrings {
+    override fun tooFaintLabel(name: String): String = tooFaintTemplate.replace("%1\$s", name)
+
     override fun bodyName(body: SolarSystemBody): String = bodies.getValue(body)
 
     companion object {
@@ -65,6 +69,7 @@ class ResourceLayerStrings private constructor(
                 east = getString(Res.string.east),
                 west = getString(Res.string.west),
                 ecliptic = getString(Res.string.ecliptic),
+                tooFaintTemplate = getString(Res.string.label_too_faint),
                 bodies =
                     SolarSystemBody.entries.associateWith {
                         getString(

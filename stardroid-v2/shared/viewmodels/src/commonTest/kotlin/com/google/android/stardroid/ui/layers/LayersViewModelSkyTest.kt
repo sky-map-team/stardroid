@@ -203,6 +203,18 @@ class LayersViewModelSkyTest {
         }
 
     @Test
+    fun `zoom reveals is off by default and the switch persists`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModel()
+            runCurrent()
+            assertThat(vm.zoomReveals.value).isFalse()
+            vm.setZoomReveals(true)
+            runCurrent()
+            assertThat(vm.zoomReveals.value).isTrue()
+            assertThat(settings.zoomRevealsState.value).isTrue()
+        }
+
+    @Test
     fun `star colors default on and the switch persists`() =
         runTest(dispatcher.scheduler) {
             val vm = viewModel()

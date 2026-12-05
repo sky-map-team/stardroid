@@ -215,4 +215,10 @@ class ShaderConstantParityTest {
         val composed = ShaderProgram.compose("// common", "void main() {}", fragment = true)
         assertThat(composed).contains("precision highp float;")
     }
+
+    @Test
+    fun `the image shader applies the CPU-side object fade to the alpha`() {
+        // ObjectFade.alpha is computed in Kotlin for both backends; the shader only multiplies.
+        assertThat(source("skyquad.frag")).contains("texel.a * uAlpha")
+    }
 }

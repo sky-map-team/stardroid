@@ -28,6 +28,7 @@ import com.google.android.stardroid.render.api.SizeFloor
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.Viewport
+import com.google.android.stardroid.render.api.ZoomReveal
 import java.nio.ByteBuffer
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -54,6 +55,7 @@ class LabelGlyph(
     val priority: Int,
     val magnitude: Double?,
     val obeysMagnitudeLimit: Boolean,
+    val skyLimitMagnitude: Double?,
     val color: Rgba,
     val hasDetail: Boolean,
     val offsetDp: Double,
@@ -243,6 +245,7 @@ object LabelDrawer {
                     priority = label.priority,
                     magnitude = label.magnitudeForThresholding,
                     obeysMagnitudeLimit = label.obeysMagnitudeLimit,
+                    skyLimitMagnitude = label.skyLimitMagnitude,
                     color = label.style.color,
                     hasDetail = label.hasDetail,
                     offsetDp = label.style.offsetDp,
@@ -294,6 +297,12 @@ object LabelDrawer {
         val dotThreshold = frustumDotThreshold(camera, viewport)
         val magLimit = LabelDeclutterer.magnitudeThreshold(camera.fovDeg)
         val horizonZenith = HorizonDimming.activeZenith(state)
+        val magnitudeLimit =
+            ZoomReveal.limit(
+                state.magnitudeLimit,
+                state.zoomReveals,
+                camera.fovDeg,
+            )
         val pxPerDeg = pixelsPerDegree(camera, viewport)
 
         candidates.clear()
@@ -337,11 +346,12 @@ object LabelDrawer {
                         glyph.magnitude,
                         magLimit,
                         glyph.obeysMagnitudeLimit,
-                        if (glyph.obeysMagnitudeLimit) {
-                            HorizonDimming.limit(state.magnitudeLimit, glyph.pos, horizonZenith)
+                        if (glyph.obeysMagnitudeLimit || glyph.skyLimitMagnitude != null) {
+                            HorizonDimming.limit(magnitudeLimit, glyph.pos, horizonZenith)
                         } else {
                             null
                         },
+                        glyph.skyLimitMagnitude,
                     ),
             )
         }
