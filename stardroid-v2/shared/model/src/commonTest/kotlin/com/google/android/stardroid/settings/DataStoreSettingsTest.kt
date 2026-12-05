@@ -9,6 +9,8 @@
 
 package com.google.android.stardroid.settings
 
+import androidx.datastore.preferences.core.booleanPreferencesKey
+import androidx.datastore.preferences.core.edit
 import com.google.android.stardroid.startup.DataStoreStartupState
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.CoroutineScope
@@ -174,6 +176,25 @@ class DataStoreSettingsTest {
                 )
             assertThat(reopened.rendererBackend.first()).isEqualTo(RendererBackend.GLES1)
             assertThat(defaultAsked).isFalse()
+        }
+
+    @Test
+    fun compassReminderDismissalsRoundTrip() =
+        runTest {
+            val settings =
+                DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
+            assertThat(settings.compassReminderDismissals.first()).isEqualTo(0)
+            settings.setCompassReminderDismissals(3)
+            assertThat(settings.compassReminderDismissals.first()).isEqualTo(3)
+        }
+
+    @Test
+    fun theOldDontShowCalibrationDialogOptOutReadsAsRemindersStopped() =
+        runTest {
+            val store = settingsDataStore(path, CoroutineScope(Dispatchers.IO))
+            store.edit { it[booleanPreferencesKey("dont_show_calibration_dialog")] = true }
+
+            assertThat(DataStoreSettings(store).compassRemindersStopped.first()).isTrue()
         }
 
     @Test

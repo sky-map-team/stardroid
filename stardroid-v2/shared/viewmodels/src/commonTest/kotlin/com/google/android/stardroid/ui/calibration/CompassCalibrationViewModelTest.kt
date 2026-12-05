@@ -119,6 +119,38 @@ class CompassCalibrationViewModelTest {
         }
 
     @Test
+    fun `a pending reminder is cleared when reminders are turned off elsewhere`() =
+        testScope.runTest {
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
+            runCurrent()
+            monitor.cancel()
+
+            // The Diagnostics switch, while the reminder waited behind the covered map.
+            settings.setCompassRemindersStopped(true)
+            runCurrent()
+
+            assertThat(viewModel.reminder.value).isNull()
+        }
+
+    @Test
+    fun `a high reading after the monitor restarts clears a waiting reminder`() =
+        testScope.runTest {
+            val monitor = monitor()
+            reportAccuracy(SensorAccuracy.LOW)
+            runCurrent()
+            monitor.cancel()
+
+            val restarted = monitor()
+            reportAccuracy(SensorAccuracy.HIGH)
+            runCurrent()
+
+            assertThat(viewModel.reminder.value).isNull()
+            assertThat(settings.compassReminderDismissalsState.value).isEqualTo(0)
+            restarted.cancel()
+        }
+
+    @Test
     fun `medium accuracy leaves a showing reminder up`() =
         testScope.runTest {
             val monitor = monitor()

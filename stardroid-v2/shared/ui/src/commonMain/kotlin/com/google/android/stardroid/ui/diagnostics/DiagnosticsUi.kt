@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.toggleable
@@ -471,12 +472,12 @@ private fun sensorsSection(
 private fun orientationSettingsSection(
     snapshot: DiagnosticsSnapshot,
     jitter: PointingJitterSnapshot?,
-    compassRemindersOn: Boolean,
+    compassRemindersOn: Boolean?,
     onCompassRemindersChange: (Boolean) -> Unit,
 ): DiagnosticsSection =
     DiagnosticsSection(
         stringResource(Res.string.diagnostics_section_orientation_settings),
-        listOf(
+        listOfNotNull(
             DiagnosticsRow(
                 stringResource(Res.string.diagnostics_gyro_mode),
                 stringResource(
@@ -511,12 +512,14 @@ private fun orientationSettingsSection(
                 stringResource(Res.string.diagnostics_view_direction_mode),
                 enumDisplayName(snapshot.viewDirectionMode),
             ),
-            DiagnosticsRow(
-                stringResource(Res.string.diagnostics_compass_reminders),
-                onOffText(compassRemindersOn),
-                checked = compassRemindersOn,
-                onCheckedChange = onCompassRemindersChange,
-            ),
+            compassRemindersOn?.let { on ->
+                DiagnosticsRow(
+                    stringResource(Res.string.diagnostics_compass_reminders),
+                    onOffText(on),
+                    checked = on,
+                    onCheckedChange = onCompassRemindersChange,
+                )
+            },
             DiagnosticsRow(
                 stringResource(Res.string.diagnostics_jitter_raw),
                 jitterText(jitter?.raw),
@@ -790,6 +793,7 @@ private fun DiagnosticSwitchRow(
     Row(
         Modifier
             .fillMaxWidth()
+            .heightIn(min = 48.dp)
             .toggleable(checked, role = Role.Switch, onValueChange = onCheckedChange)
             .padding(vertical = 2.dp),
         verticalAlignment = Alignment.CenterVertically,

@@ -300,11 +300,7 @@ interface Settings {
 
     suspend fun setViewDirectionMode(mode: ViewDirectionMode)
 
-    /**
-     * The user turned off the low-accuracy compass reminders (compass-expectations.md C4):
-     * Stop reminders on the snackbar, or the Diagnostics switch. Stored under the key of the old
-     * page's "don't show again" box, so that opt-out carries over.
-     */
+    /** Compass reminders off (C4); the old page's "don't show again" key, so that carries over. */
     val compassRemindersStopped: Flow<Boolean>
 
     suspend fun setCompassRemindersStopped(stopped: Boolean)

@@ -23,6 +23,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.onEach
@@ -39,13 +40,9 @@ enum class CompassReminder {
 }
 
 /**
- * The Compass screen's state (compass-expectations.md C5): the live magnetometer calibration
- * level; and the map's low-accuracy reminder (C3, C4), monitored while the map is visible as v1
- * ran its `SensorAccuracyMonitor` for the life of the map activity. Kept separate from
- * Diagnostics — the roadmap's device-calibration mode will grow this screen.
- *
- * One instance lives for the app session on both platforms, which is what makes a dismissal
- * snooze the reminder "for the rest of the session".
+ * The Compass screen's state (compass-expectations.md C5) and the map's low-accuracy reminder
+ * (C3, C4). Kept separate from Diagnostics — the roadmap's device-calibration mode will grow
+ * this screen. The snooze lasts as long as the instance: the activity on Android, the app on iOS.
  */
 class CompassCalibrationViewModel(
     private val sensorStatus: SensorStatusSource,
@@ -70,6 +67,13 @@ class CompassCalibrationViewModel(
 
     /** The snackbar the map should show; null for none. */
     val reminder: StateFlow<CompassReminder?> = currentReminder.asStateFlow()
+
+    init {
+        // Reminders turned off in Diagnostics while one waited behind it mustn't come back.
+        viewModelScope.launch {
+            settings.compassRemindersStopped.filter { it }.collect { currentReminder.value = null }
+        }
+    }
 
     /**
      * Watches the magnetometer until cancelled: raises [reminder] when the monitor warns, and

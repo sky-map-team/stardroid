@@ -19,8 +19,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material3.ButtonDefaults
@@ -30,7 +28,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarDefaults
 import androidx.compose.material3.SnackbarDuration
 import androidx.compose.material3.SnackbarVisuals
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -42,6 +39,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.ui.calibration.CompassReminder
@@ -71,8 +71,9 @@ internal class CompassReminderVisuals(
     val onDismiss: () -> Unit,
     val onStop: () -> Unit,
 ) : SnackbarVisuals {
-    override val actionLabel: String = showMeLabel
-    override val withDismissAction: Boolean = reminder == CompassReminder.STANDARD
+    // CompassReminderSnackbar draws its own buttons; the host reads only the duration.
+    override val actionLabel: String? = null
+    override val withDismissAction: Boolean = false
     override val duration: SnackbarDuration = SnackbarDuration.Long
 }
 
@@ -119,15 +120,9 @@ internal fun CompassReminderSnackbar(
     val swipeThreshold = with(LocalDensity.current) { SWIPE_DISMISS_DISTANCE.toPx() }
     var dragX by remember(visuals) { mutableFloatStateOf(0f) }
     val actionColors = ButtonDefaults.textButtonColors(contentColor = SnackbarDefaults.actionColor)
-    Surface(
-        shape = RoundedCornerShape(4.dp),
-        color = SnackbarDefaults.color,
-        contentColor = SnackbarDefaults.contentColor,
+    MapSnackbarSurface(
         modifier =
             modifier
-                .padding(12.dp)
-                .widthIn(max = SNACKBAR_MAX_WIDTH)
-                .fillMaxWidth()
                 .offset { IntOffset(dragX.roundToInt(), 0) }
                 .graphicsLayer {
                     alpha = 1f - (abs(dragX) / (2 * swipeThreshold)).coerceIn(0f, 0.6f)
@@ -163,7 +158,20 @@ internal fun CompassReminderSnackbar(
                     }
                 }
             CompassReminder.OFFER_STOP ->
-                Column(Modifier.padding(start = 16.dp, end = 8.dp)) {
+                Column(
+                    Modifier
+                        .padding(start = 16.dp, end = 8.dp)
+                        // No room for a close button (C4); screen readers still get one.
+                        .semantics {
+                            customActions =
+                                listOf(
+                                    CustomAccessibilityAction(visuals.closeDescription) {
+                                        visuals.onDismiss()
+                                        true
+                                    },
+                                )
+                        },
+                ) {
                     Text(
                         visuals.message,
                         style = MaterialTheme.typography.bodyMedium,

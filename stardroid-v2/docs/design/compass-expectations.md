@@ -121,8 +121,8 @@ changes its wording and actions:
 > 🧭 Your phone keeps reporting low compass accuracy. Want to stop these reminders?
 > **Stop reminders**  **Show me**
 
-**Stop reminders** sets the existing `dontShowCalibrationDialog` preference (renamed in code to
-match what it now does). It is not offered on the first warning, so new users don't turn the
+**Stop reminders** sets the existing "don't show again" preference, renamed in code to
+`compassRemindersStopped` to match what it now does. It is not offered on the first warning, so new users don't turn the
 reminder off before they know what it is for.
 
 A count is preferred over a separate "snooze forever" button: two actions plus a close button

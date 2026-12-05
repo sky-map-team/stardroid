@@ -252,11 +252,7 @@ fun MapScreen(
     val alignmentResetMessage = stringResource(Res.string.hud_alignment_reset_message)
     val arAutoModeMessage = stringResource(Res.string.ar_auto_mode_snackbar)
 
-    // v1 ran SensorAccuracyMonitor for the life of the map activity. A badly calibrated
-    // compass raises the reminder snackbar (compass-expectations.md C3, C4); the Compass screen
-    // never opens itself. Monitored only over the bare map, so it never lands on a dialog or
-    // sheet the user is working in; the monitor's own throttle is persisted, so restarting it
-    // as they come and go doesn't re-nag.
+    // Only over the bare map, so the reminder never lands on a sheet the user is working in.
     val scope = rememberCoroutineScope()
     val lifecycleOwner = LocalLifecycleOwner.current
     var gracePeriodPassed by rememberSaveable { mutableStateOf(false) }
@@ -900,12 +896,13 @@ private fun MapSnackbarHost(
 }
 
 /** Keeps the snackbar a pill on wide windows, clear of the landscape action column. */
-internal val SNACKBAR_MAX_WIDTH = 560.dp
+private val SNACKBAR_MAX_WIDTH = 560.dp
 
+/** The M3 snackbar's container, flat like the rest of the map chrome. */
 @Composable
-private fun FlatSnackbar(
-    data: SnackbarData,
+internal fun MapSnackbarSurface(
     modifier: Modifier = Modifier,
+    content: @Composable () -> Unit,
 ) {
     Surface(
         shape = RoundedCornerShape(4.dp),
@@ -916,7 +913,16 @@ private fun FlatSnackbar(
                 .padding(12.dp)
                 .widthIn(max = SNACKBAR_MAX_WIDTH)
                 .fillMaxWidth(),
-    ) {
+        content = content,
+    )
+}
+
+@Composable
+private fun FlatSnackbar(
+    data: SnackbarData,
+    modifier: Modifier = Modifier,
+) {
+    MapSnackbarSurface(modifier) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.padding(start = 16.dp, end = 8.dp),

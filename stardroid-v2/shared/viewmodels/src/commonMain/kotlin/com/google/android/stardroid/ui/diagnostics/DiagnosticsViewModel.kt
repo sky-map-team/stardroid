@@ -192,13 +192,13 @@ class DiagnosticsViewModel(
     }
 
     /**
-     * The "Compass accuracy reminders" switch (compass-expectations.md C4), read live rather
-     * than from the polled snapshot so the switch moves when tapped.
+     * The "Compass accuracy reminders" switch (C4), live rather than from the polled snapshot
+     * so it moves when tapped. Null until the stored value loads, so it never flashes on.
      */
-    val compassRemindersOn: StateFlow<Boolean> =
+    val compassRemindersOn: StateFlow<Boolean?> =
         settings.compassRemindersStopped
-            .map { !it }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+            .map<Boolean, Boolean?> { !it }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), null)
 
     /** Turning reminders back on restarts the count, so Stop reminders isn't offered at once. */
     fun setCompassRemindersOn(on: Boolean) {
