@@ -72,7 +72,10 @@ class SolarSystemLayer(
         flowOf(LayerParameter.DISC_SIZE_PARAMETER.defaultOption),
     /** The searched-for body, drawn at full strength even past the magnitude limit. */
     private val pinnedBody: Flow<SolarSystemBody?> = flowOf(null),
-    /** With [pinnedBody], decides whether the pinned body is hidden and so is marked. */
+    /**
+     * The limit as the map draws it now (zoom bonus included), which decides whether the pinned
+     * body is marked too faint.
+     */
     private val magnitudeLimit: Flow<Double?> = flowOf(null),
     private val mapContext: CoroutineContext = Dispatchers.Default,
 ) : SkyLayer {

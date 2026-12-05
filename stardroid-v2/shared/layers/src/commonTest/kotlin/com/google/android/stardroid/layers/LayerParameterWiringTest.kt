@@ -10,6 +10,7 @@
 package com.google.android.stardroid.layers
 
 import com.google.android.stardroid.astronomy.MeeusEphemeris
+import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.CatalogObject
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.LayerKind
@@ -53,6 +54,7 @@ class LayerParameterWiringTest {
     private fun registryOver(
         settings: FakeSettings,
         catalog: FakeCatalogRepository = FakeCatalogRepository(),
+        skySettings: SkySettings = SkySettings(settings),
     ) = LayerRegistry.create(
         catalog = catalog,
         locale = flowOf(LocaleSpec("en")),
@@ -61,7 +63,7 @@ class LayerParameterWiringTest {
         location = MutableStateFlow(london),
         ephemeris = MeeusEphemeris,
         settings = settings,
-        skySettings = SkySettings(settings),
+        skySettings = skySettings,
         satelliteElements =
             flowOf(
                 SatelliteElements(emptyList(), ElementFreshness.ABSENT, null, null),
@@ -146,6 +148,27 @@ class LayerParameterWiringTest {
                     else -> 0.0087
                 }
             assertThat(size).isWithin(expected * 0.1).of(expected)
+        }
+
+    @Test
+    fun `a pinned planet is judged by the zoomed limit the map draws`() =
+        runTest {
+            val settings = FakeSettings()
+            settings.faintestStarState.value = 4.5
+            settings.zoomRevealsState.value = true
+            val sky = SkySettings(settings)
+            // Zoomed in: the effective limit passes Uranus (about 5.7), the raw 4.5 does not.
+            sky.reportFov(3.0)
+            sky.searchPin.pin(null, SolarSystemBody.URANUS)
+            val layer =
+                registryOver(settings, skySettings = sky).layers.single {
+                    it.id == SolarSystemLayer.LAYER_ID
+                }
+
+            val labels = layer.scenes().first().labels.map { it.text }
+
+            assertThat(labels.filter { it.startsWith("URANUS") }).isNotEmpty()
+            assertThat(labels.none { it.contains("too faint") }).isTrue()
         }
 
     @Test

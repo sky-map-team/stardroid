@@ -1196,7 +1196,19 @@ fun LayersSheet(
     val selectedPreset by layersViewModel.selectedPreset.collectAsStateWithLifecycle()
     // Picked when the button is pressed, so the chart does not change under the user's finger.
     var checkReady by remember { mutableStateOf<SkyCheck.Availability.Ready?>(null) }
-    val skyCheck = remember(layersViewModel) { layersViewModel.skyCheckShown() }
+    // Computed synchronously: a null first frame would hide the row, and a sheet resize drops an
+    // expanded sheet to half height (#1122).
+    var skyCheck by remember(layersViewModel) {
+        mutableStateOf(layersViewModel.skyCheckAvailability())
+    }
+    // Saveable so a rotation, which recreates the composition, does not log the sheet open twice.
+    var skyCheckReported by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(layersViewModel) {
+        if (!skyCheckReported) {
+            layersViewModel.reportSkyCheckShown(skyCheck)
+            skyCheckReported = true
+        }
+    }
     val dimTowardHorizon by layersViewModel.dimTowardHorizon.collectAsStateWithLifecycle()
     val zoomReveals by layersViewModel.zoomReveals.collectAsStateWithLifecycle()
     val visibleStarCount by layersViewModel.visibleStarCount.collectAsStateWithLifecycle()
@@ -1284,7 +1296,13 @@ fun LayersSheet(
                 onPreset = layersViewModel::selectPreset,
                 skyCheck = skyCheck,
                 onCheckMySky = {
-                    checkReady = layersViewModel.openSkyCheck()
+                    val ready = layersViewModel.openSkyCheck()
+                    if (ready != null) {
+                        checkReady = ready
+                    } else {
+                        // No longer available: grey the button out with its reason.
+                        skyCheck = layersViewModel.skyCheckAvailability()
+                    }
                 },
                 onMagnitudeInfo = layersViewModel::magnitudeInfoOpened,
                 onPreview = layersViewModel::previewFaintestStar,

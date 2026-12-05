@@ -510,7 +510,8 @@ class ObjectInfoViewModel(
                     .map { TapCandidate(it.id, it.radiant.toGeocentricVector()) }
             val satelliteCandidates =
                 satellites().map { TapCandidate(it.info.id, it.position.toGeocentricVector()) }
-            // The pin is drawn exactly when the limit hides the star, so it is tappable then.
+            // A hidden object is drawn only as the pin, so the pin is tappable then. Otherwise the
+            // object's own catalog candidate already is.
             val pinId = pinned?.id
             val pinCandidates =
                 if (pinned != null && pinId != null && pinId in carded &&
