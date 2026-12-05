@@ -10,16 +10,22 @@
 package com.google.android.stardroid.ui.map
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.KeyboardArrowDown
+import androidx.compose.material.icons.filled.KeyboardArrowUp
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
@@ -30,6 +36,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -43,6 +50,8 @@ import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.layer_param_expand
+import com.google.android.stardroid.ui.resources.layers_group_sky
 import com.google.android.stardroid.ui.resources.sky_bright_star_glow
 import com.google.android.stardroid.ui.resources.sky_bright_star_glow_hint
 import com.google.android.stardroid.ui.resources.sky_dim_horizon
@@ -55,16 +64,15 @@ import com.google.android.stardroid.ui.resources.sky_star_colors
 import com.google.android.stardroid.ui.resources.sky_star_colors_hint
 import com.google.android.stardroid.ui.resources.sky_star_count
 import com.google.android.stardroid.ui.resources.sky_star_count_few
+import com.google.android.stardroid.ui.resources.sky_summary_all_stars
+import com.google.android.stardroid.ui.resources.sky_summary_faintest_star
 import com.google.android.stardroid.ui.resources.sky_zoom_reveals
 import com.google.android.stardroid.ui.resources.sky_zoom_reveals_hint
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The Layers sheet's Sky section (sky-legibility.md §1.7): the "Faintest object" slider, the only
- * place the magnitude number is shown, whose right end is "Everything", no limit; a legend of
- * what each magnitude looks like and the count of stars it leaves above the horizon; then the
- * "Dim toward the horizon" switch (§10.2, W7), disabled at "Everything"; then the "Star colors"
- * (§3) and "Bright star glow" (§2.3) switches.
+ * The Layers sheet's Sky section (sky-legibility.md §1.7): sky-wide controls behind one summary
+ * row, collapsed by default so per-layer options stay above the fold.
  */
 @Composable
 internal fun SkySection(
@@ -76,11 +84,8 @@ internal fun SkySection(
     zoomReveals: Boolean,
     onZoomReveals: (Boolean) -> Unit,
     visibleStarCount: Int? = null,
-    starColors: Boolean,
-    onStarColorsChange: (Boolean) -> Unit,
-    firstMagnitudeGlow: Boolean,
-    onFirstMagnitudeGlowChange: (Boolean) -> Unit,
 ) {
+    var expanded by rememberSaveable { mutableStateOf(false) }
     // The thumb follows the finger, not the stored value, which arrives rounded to tenths.
     var dragging by remember { mutableStateOf<Float?>(null) }
     val position = dragging ?: (faintestStar ?: SkySettings.MAX_FAINTEST_STAR).toFloat()
@@ -95,7 +100,15 @@ internal fun SkySection(
     val commitOnLeave by rememberUpdatedState { dragging?.let { onCommit(it.toDouble()) } }
     DisposableEffect(Unit) { onDispose { commitOnLeave() } }
     val label = stringResource(Res.string.sky_faintest_star)
+    val summary =
+        if (shown == null) {
+            stringResource(Res.string.sky_summary_all_stars)
+        } else {
+            formattedStringResource(Res.string.sky_summary_faintest_star, shown)
+        }
     Column(Modifier.fillMaxWidth()) {
+        SkySummaryRow(summary, expanded) { expanded = !expanded }
+        if (!expanded) return@Column
         // The slider announces both; these would make a linear swipe read them twice.
         Row(Modifier.fillMaxWidth()) {
             Text(
@@ -162,19 +175,64 @@ internal fun SkySection(
             onZoomReveals,
             enabled = shown != null,
         )
-        SwitchRow(
-            stringResource(Res.string.sky_star_colors),
-            stringResource(Res.string.sky_star_colors_hint),
-            starColors,
-            onStarColorsChange,
+    }
+}
+
+@Composable
+private fun SkySummaryRow(
+    summary: String,
+    expanded: Boolean,
+    onToggle: () -> Unit,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(role = Role.Button, onClick = onToggle)
+                .heightIn(min = 48.dp)
+                .padding(vertical = 8.dp),
+    ) {
+        Text(
+            summary,
+            style = MaterialTheme.typography.bodyLarge,
+            modifier = Modifier.weight(1f),
         )
-        SwitchRow(
-            stringResource(Res.string.sky_bright_star_glow),
-            stringResource(Res.string.sky_bright_star_glow_hint),
-            firstMagnitudeGlow,
-            onFirstMagnitudeGlowChange,
+        Icon(
+            imageVector =
+                if (expanded) Icons.Filled.KeyboardArrowUp else Icons.Filled.KeyboardArrowDown,
+            contentDescription =
+                formattedStringResource(
+                    Res.string.layer_param_expand,
+                    stringResource(Res.string.layers_group_sky),
+                ),
+            tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
+}
+
+@Composable
+internal fun StarsLayerOptions(
+    starColors: Boolean,
+    onStarColorsChange: (Boolean) -> Unit,
+    firstMagnitudeGlow: Boolean,
+    onFirstMagnitudeGlowChange: (Boolean) -> Unit,
+    enabled: Boolean,
+) {
+    SwitchRow(
+        stringResource(Res.string.sky_star_colors),
+        stringResource(Res.string.sky_star_colors_hint),
+        starColors,
+        onStarColorsChange,
+        enabled,
+    )
+    SwitchRow(
+        stringResource(Res.string.sky_bright_star_glow),
+        stringResource(Res.string.sky_bright_star_glow_hint),
+        firstMagnitudeGlow,
+        onFirstMagnitudeGlowChange,
+        enabled,
+    )
 }
 
 @Composable
