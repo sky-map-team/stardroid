@@ -39,8 +39,7 @@ class IconSprites private constructor(
         projection: SkyProjection,
         viewport: Viewport,
         out: SpriteInstances,
-        magnitudeLimit: Double? = null,
-        zenith: Vector3? = null,
+        limit: FrameLimit = FrameLimit.NONE,
     ) {
         if (sprites.isEmpty()) return
         val dotThreshold = ScreenSpace.frustumDotThreshold(camera, viewport)
@@ -51,7 +50,7 @@ class IconSprites private constructor(
         var activeRef = -1
         for (sprite in sprites) {
             if ((sprite.pos dot lookDir).toFloat() < dotThreshold) continue
-            val alpha = ObjectFade.alpha(sprite.magnitude, sprite.pos, magnitudeLimit, zenith)
+            val alpha = limit.fade(sprite.magnitude, sprite.pos)
             if (alpha <= 0f) continue
             val screen = projection.worldToScreen(sprite.pos) ?: continue
             if (sprite.refIndex != activeRef) {

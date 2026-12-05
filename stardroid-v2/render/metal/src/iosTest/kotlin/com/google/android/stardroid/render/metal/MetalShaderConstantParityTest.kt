@@ -151,6 +151,14 @@ class MetalShaderConstantParityTest {
     }
 
     @Test
+    fun theImageFadeIsReadFromTheSlotTheRendererWritesItTo() {
+        // ImageUniforms is six float4s, then fade.
+        assertThat(IMAGE_FADE_SLOT).isEqualTo(6 * 4)
+        assertThat(MetalShaderSource.SOURCE).contains("float4 fade;")
+        assertThat(MetalShaderSource.SOURCE).contains("texel.a * img.fade.x")
+    }
+
+    @Test
     fun theMoonShadingConstantsMatchTheirKotlinOriginals() {
         val expected =
             mapOf(

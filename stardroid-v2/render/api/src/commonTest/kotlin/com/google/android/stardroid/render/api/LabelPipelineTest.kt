@@ -96,9 +96,10 @@ class LabelPipelineTest {
             SkyProjection(camera, viewport),
             viewport,
             out,
-            magnitudeLimit,
-            horizonZenith,
-            zoomReveals,
+            FrameLimit(
+                ZoomReveal.limit(magnitudeLimit, zoomReveals, camera.fovDeg),
+                horizonZenith?.normalized(),
+            ),
         )
         fader.endFrame()
         return out
@@ -322,7 +323,7 @@ class LabelPipelineTest {
         ): Float {
             val out = SpriteInstances()
             fader.beginFrame(nowMillis)
-            frame.layout(built, fader, camera, projection, viewport, out, limit)
+            frame.layout(built, fader, camera, projection, viewport, out, FrameLimit(limit, null))
             fader.endFrame()
             return if (out.size == 0) 0f else instance(out, 0)[11]
         }
@@ -384,7 +385,7 @@ class LabelPipelineTest {
                 density = 1f,
             )
         val out = SpriteInstances()
-        icons.layout(camera, projection, viewport, out, magnitudeLimit = 4.0, zenith = null)
+        icons.layout(camera, projection, viewport, out, FrameLimit(4.0, null))
         // The magnitude-less icon is opaque, the 4.2 one is partway, the 9.0 one is gone.
         assertThat(out.size).isEqualTo(2)
         val faded = (0 until out.size).map { instance(out, it)[11] }.sorted()

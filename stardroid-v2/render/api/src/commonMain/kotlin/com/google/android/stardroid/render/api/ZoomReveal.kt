@@ -18,8 +18,8 @@ import kotlin.math.log10
  * through the existing limit uniform; there is no shader copy to keep in step.
  *
  * The raised limit is what every object is judged by (stars, planets, DSOs and their labels), via
- * [RenderState.revealedLimit]. Order: zoom bonus first, then [HorizonDimming] subtracts its per-direction penalty. With no
- * limit (slider at "show everything") neither applies.
+ * [RenderState.revealedLimit]. Order: zoom bonus first, then [HorizonDimming] subtracts its
+ * per-direction penalty. With no limit (slider at "show everything") neither applies.
  */
 object ZoomReveal {
     const val MAX_BONUS_MAGNITUDES = 1.5

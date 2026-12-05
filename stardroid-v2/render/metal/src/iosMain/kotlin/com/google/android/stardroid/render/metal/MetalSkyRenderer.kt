@@ -13,8 +13,8 @@ import com.google.android.stardroid.math.DEGREES_TO_RADIANS
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.FirstMagnitudeGlow
+import com.google.android.stardroid.render.api.FrameLimit
 import com.google.android.stardroid.render.api.GlyphRasterizer
-import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.IconSprites
 import com.google.android.stardroid.render.api.ImageCache
 import com.google.android.stardroid.render.api.ImagePrimitive
@@ -26,7 +26,6 @@ import com.google.android.stardroid.render.api.LabelFrame
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.LineStrips
-import com.google.android.stardroid.render.api.ObjectFade
 import com.google.android.stardroid.render.api.PointVertices
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.SkyCamera
@@ -243,7 +242,8 @@ class MetalSkyRenderer(
             encoder.drawPrimitives(MTLPrimitiveTypeTriangleStrip, 0u, 4u)
         }
 
-        val frame = frameUniforms(camera, state, viewport)
+        val limit = FrameLimit.of(state, camera.fovDeg)
+        val frame = frameUniforms(camera, state, viewport, limit)
         val projection = SkyProjection(camera, viewport)
         val nowMillis = (NSProcessInfo.processInfo.systemUptime * 1000.0).toLong()
         var animating = false
@@ -261,7 +261,7 @@ class MetalSkyRenderer(
             // Glow-only points under the images, so a planet hides its own glow wherever it is
             // drawn larger than it.
             drawPoints(encoder, gpu, frame, 0, gpu.glowCount)
-            drawImages(encoder, scene.images, frame, camera, viewport, state)
+            drawImages(encoder, scene.images, frame, camera, viewport, limit)
             drawPoints(encoder, gpu, frame, gpu.glowCount, (gpu.points?.count ?: 0) - gpu.glowCount)
 
             // Icons: one run per image, which the layer claimed when it was built.
@@ -271,8 +271,7 @@ class MetalSkyRenderer(
                 projection,
                 viewport,
                 sprites,
-                state.revealedLimit(camera.fovDeg),
-                HorizonDimming.activeZenith(state),
+                limit,
             )
             drawSprites(encoder, viewport, state, haloTexels = 0f) { ref ->
                 images[gpu.icons.refs[ref]]?.let { it to NO_TEXEL }
@@ -290,9 +289,7 @@ class MetalSkyRenderer(
                 projection,
                 viewport,
                 sprites,
-                state.magnitudeLimit,
-                HorizonDimming.activeZenith(state),
-                state.zoomReveals,
+                limit,
             )
             fader.endFrame()
             animating = animating || fader.animating
@@ -413,23 +410,16 @@ class MetalSkyRenderer(
         frame: FloatArray,
         camera: SkyCamera,
         viewport: Viewport,
-        state: RenderState,
+        limit: FrameLimit,
     ) {
         if (scene.isEmpty()) return
-        val zenith = HorizonDimming.activeZenith(state)
         encoder.setRenderPipelineState(pipelines.image)
         encoder.setVertexFloats(frame, 1)
         encoder.setFragmentFloats(frame, 1)
         for (image in scene) {
             val drawnDeg = ImageQuad.drawnDiameterDeg(image, camera, viewport) ?: continue
             val texture = images[image.image] ?: continue
-            val alpha =
-                ObjectFade.alpha(
-                    image.magnitude,
-                    image.center,
-                    state.revealedLimit(camera.fovDeg),
-                    zenith,
-                )
+            val alpha = limit.fade(image.magnitude, image.center)
             if (alpha <= 0f) continue
             val uniforms = imageUniforms(image, drawnDeg, alpha)
             encoder.setVertexFloats(uniforms, 2)
@@ -523,6 +513,7 @@ class MetalSkyRenderer(
         camera: SkyCamera,
         state: RenderState,
         viewport: Viewport,
+        limit: FrameLimit,
     ): FloatArray {
         val out = FloatArray(FRAME_UNIFORM_FLOATS)
         SkyProjection(camera, viewport).viewProjection.toFloatArray().copyInto(out)
@@ -531,11 +522,11 @@ class MetalSkyRenderer(
         out[18] = viewport.density
         out[19] = if (state.nightMode) 1f else 0f
         out[MAGNITUDE_LIMIT_SLOT] =
-            state.revealedLimit(camera.fovDeg)?.toFloat()
+            limit.limit?.toFloat()
                 ?: PointVertices.NO_MAGNITUDE_LIMIT
         out[HALO_STRENGTH_SLOT] = ChartHalo.strength(state)
         out[GLOW_STRENGTH_SLOT] = FirstMagnitudeGlow.strength(state)
-        HorizonDimming.activeZenith(state)?.let { zenith ->
+        limit.zenith?.let { zenith ->
             out[HORIZON_SLOT] = zenith.x.toFloat()
             out[HORIZON_SLOT + 1] = zenith.y.toFloat()
             out[HORIZON_SLOT + 2] = zenith.z.toFloat()
@@ -552,7 +543,7 @@ class MetalSkyRenderer(
     ): FloatArray {
         val axes = ImageQuad.halfAxes(image, drawnDeg)
         val out = FloatArray(IMAGE_UNIFORM_FLOATS)
-        out[24] = alpha
+        out[IMAGE_FADE_SLOT] = alpha
         out.putVector(0, image.center)
         out.putVector(4, axes.u)
         out.putVector(8, axes.v)
@@ -635,7 +626,7 @@ class MetalSkyRenderer(
         /** float4x4 + float4 viewport + float4 params + float4 horizon. */
         const val FRAME_UNIFORM_FLOATS = 28
 
-        /** Six float4s: centre, half-u, half-v, terminator, eclipse, shadow centre. */
+        /** Seven float4s: centre, half-u, half-v, terminator, eclipse, shadow centre, fade. */
         const val IMAGE_UNIFORM_FLOATS = 28
 
         /** ViewRay: three float4 basis vectors and a float4 of tangents. */
@@ -666,3 +657,6 @@ internal const val MAGNITUDE_LIMIT_SLOT = 20
 internal const val HALO_STRENGTH_SLOT = 21
 internal const val GLOW_STRENGTH_SLOT = 22
 internal const val HORIZON_SLOT = 24
+
+/** Float offset of `ImageUniforms.fade.x` in image.metal. */
+internal const val IMAGE_FADE_SLOT = 24

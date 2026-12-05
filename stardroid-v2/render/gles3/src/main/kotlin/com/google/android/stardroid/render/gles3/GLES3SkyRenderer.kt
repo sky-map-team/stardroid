@@ -14,10 +14,9 @@ import android.graphics.Bitmap
 import android.opengl.GLES30
 import android.opengl.GLSurfaceView
 import android.os.SystemClock
-import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.FirstMagnitudeGlow
-import com.google.android.stardroid.render.api.HorizonDimming
+import com.google.android.stardroid.render.api.FrameLimit
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.LabelDeclutterer
 import com.google.android.stardroid.render.api.LabelFader
@@ -114,7 +113,6 @@ class GLES3SkyRenderer(
     private class PointUniforms(
         val haloStrength: Float,
         val glowStrength: Float,
-        val horizonZenith: Vector3?,
     )
 
     private class PointCache(val scene: LayerScene, val mesh: Mesh, val glowCount: Int)
@@ -262,11 +260,11 @@ class GLES3SkyRenderer(
         }
 
         refreshDrawOrder()
+        val limit = FrameLimit.of(state, camera.fovDeg)
         val pointUniforms =
             PointUniforms(
                 haloStrength = ChartHalo.strength(state),
                 glowStrength = FirstMagnitudeGlow.strength(state),
-                horizonZenith = HorizonDimming.activeZenith(state),
             )
 
         val nowMillis = SystemClock.uptimeMillis()
@@ -299,14 +297,14 @@ class GLES3SkyRenderer(
             // night mode, so neither invalidates this buffer: they are uniforms.
             val points = cachedPoints(layerId, scene)
             drawPoints(
-                state,
+                state.nightMode,
                 points,
                 viewProj,
                 viewport.density,
                 pointUniforms,
+                limit,
                 0,
                 points.glowCount,
-                camera.fovDeg,
             )
             val imageGpu = cachedImage(layerId, scene)
             ImageDrawer.draw(
@@ -319,20 +317,19 @@ class GLES3SkyRenderer(
                 viewProj = viewProj,
                 nightMode = state.nightMode,
                 emptyVao = emptyVao,
-                magnitudeLimit = state.revealedLimit(camera.fovDeg),
-                zenith = HorizonDimming.activeZenith(state),
+                limit = limit,
             )
 
             // 3. Points.
             drawPoints(
-                state,
+                state.nightMode,
                 points,
                 viewProj,
                 viewport.density,
                 pointUniforms,
+                limit,
                 points.glowCount,
                 points.mesh.count - points.glowCount,
-                camera.fovDeg,
             )
 
             // 3b. Icon points: screen-space textured quads, above the plain dots.
@@ -346,8 +343,7 @@ class GLES3SkyRenderer(
                 projection = projection,
                 viewport = viewport,
                 nightMode = state.nightMode,
-                magnitudeLimit = state.revealedLimit(camera.fovDeg),
-                zenith = HorizonDimming.activeZenith(state),
+                limit = limit,
             )
 
             // 4. Labels.
@@ -364,6 +360,7 @@ class GLES3SkyRenderer(
                 projection = projection,
                 viewport = viewport,
                 state = state,
+                limit = limit,
             )
             fader.endFrame()
             animating = animating || fader.animating
@@ -432,25 +429,24 @@ class GLES3SkyRenderer(
     }
 
     private fun drawPoints(
-        state: RenderState,
+        nightMode: Boolean,
         points: PointCache,
         viewProj: FloatArray,
         density: Float,
         uniforms: PointUniforms,
+        limit: FrameLimit,
         first: Int,
         count: Int,
-        fovDeg: Double,
     ) = PointDrawer.draw(
         gl = gl,
         program = program("point"),
         mesh = points.mesh,
         viewProj = viewProj,
         density = density,
-        magnitudeLimit = state.revealedLimit(fovDeg),
-        nightMode = state.nightMode,
+        limit = limit,
+        nightMode = nightMode,
         haloStrength = uniforms.haloStrength,
         glowStrength = uniforms.glowStrength,
-        horizonZenith = uniforms.horizonZenith,
         first = first,
         count = count,
     )
