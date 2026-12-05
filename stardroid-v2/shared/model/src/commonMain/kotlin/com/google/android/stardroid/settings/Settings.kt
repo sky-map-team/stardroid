@@ -301,9 +301,8 @@ interface Settings {
     suspend fun setViewDirectionMode(mode: ViewDirectionMode)
 
     /**
-     * v1's `no calibration dialog`, the opt-out from the compass page opening itself. Nothing
-     * reads it now that the page only opens on request; compass-expectations.md C4 makes it the
-     * "stop reminders" switch.
+     * v1's `no calibration dialog`. Only Diagnostics shows it now the page never opens itself;
+     * it stays so C4's "stop reminders" can reuse its key and keep existing opt-outs.
      */
     val dontShowCalibrationDialog: Flow<Boolean>
 
