@@ -12,7 +12,10 @@ package com.google.android.stardroid.settings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.cancelAndJoin
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
@@ -155,6 +158,64 @@ class SkySettingsTest {
             inner.setFaintestStarMagnitude(magnitude)
         }
     }
+
+    /** Holds the first read of the stored limit until [gate] opens. */
+    private class SlowReadSettings(
+        private val inner: FakeSettings,
+    ) : Settings by inner {
+        val gate = CompletableDeferred<Unit>()
+
+        override val faintestStarMagnitude: Flow<Double?> =
+            flow {
+                gate.await()
+                emitAll(inner.faintestStarMagnitude)
+            }
+    }
+
+    @Test
+    fun aDragWhileTheAnimationReadsTheStoredLimitLeavesNoPresetSelected() =
+        runTest {
+            val slow = SlowReadSettings(settings)
+            val sky = SkySettings(slow)
+            val job = launch { sky.setLimit(3.5, animate = true) }
+            testScheduler.runCurrent()
+            sky.preview(5.2)
+            slow.gate.complete(Unit)
+            job.join()
+            assertThat(sky.selectedPreset.first()).isNull()
+            assertThat(sky.magnitudeLimit.first()).isEqualTo(5.2)
+        }
+
+    @Test
+    fun cancellingWhileTheAnimationReadsTheStoredLimitStillLandsOnTheTarget() =
+        runTest {
+            val slow = SlowReadSettings(settings)
+            val sky = SkySettings(slow)
+            val job = launch { sky.setLimit(3.5, animate = true) }
+            testScheduler.runCurrent()
+            job.cancel()
+            slow.gate.complete(Unit)
+            job.join()
+            assertThat(settings.faintestStarState.value).isEqualTo(3.5)
+        }
+
+    @Test
+    fun aNewAnimationStartedDuringTheFinalWriteKeepsItsPreset() =
+        runTest {
+            val gated = GatedSettings(settings)
+            val sky = SkySettings(gated)
+            val first = launch { sky.setLimit(3.5, animate = true) }
+            advanceTimeBy(SkySettings.TRANSITION_MILLIS + 100)
+            val second = launch { sky.setLimit(4.5, animate = true) }
+            testScheduler.runCurrent()
+            gated.gate.complete(Unit)
+            testScheduler.runCurrent()
+            assertThat(sky.selectedPreset.first()).isEqualTo(SkyPreset.SUBURB)
+            first.join()
+            second.join()
+            assertThat(settings.faintestStarState.value).isEqualTo(4.5)
+            assertThat(sky.selectedPreset.first()).isEqualTo(SkyPreset.SUBURB)
+        }
 
     @Test
     fun setLimitWithoutAnimationPersistsAtOnce() =
