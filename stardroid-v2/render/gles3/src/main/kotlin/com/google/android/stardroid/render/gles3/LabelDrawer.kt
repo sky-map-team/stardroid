@@ -15,7 +15,7 @@ import android.graphics.Paint
 import android.graphics.Typeface
 import android.opengl.GLES30
 import com.google.android.stardroid.math.Vector3
-import com.google.android.stardroid.render.api.HorizonDimming
+import com.google.android.stardroid.render.api.FrameLimit
 import com.google.android.stardroid.render.api.LabelAtlasPacker
 import com.google.android.stardroid.render.api.LabelDeclutterer
 import com.google.android.stardroid.render.api.LabelFader
@@ -28,7 +28,6 @@ import com.google.android.stardroid.render.api.SizeFloor
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.Viewport
-import com.google.android.stardroid.render.api.ZoomReveal
 import java.nio.ByteBuffer
 import kotlin.math.ceil
 import kotlin.math.floor
@@ -288,19 +287,13 @@ object LabelDrawer {
         projection: SkyProjection,
         viewport: Viewport,
         state: RenderState,
+        limit: FrameLimit,
     ) {
         if (gpu.pageTextureIds.isEmpty() || gpu.glyphs.isEmpty()) return
 
         val lookDir = camera.lineOfSight
         val dotThreshold = frustumDotThreshold(camera, viewport)
         val magLimit = LabelDeclutterer.magnitudeThreshold(camera.fovDeg)
-        val horizonZenith = HorizonDimming.activeZenith(state)
-        val magnitudeLimit =
-            ZoomReveal.limit(
-                state.magnitudeLimit,
-                state.zoomReveals,
-                camera.fovDeg,
-            )
         val pxPerDeg = pixelsPerDegree(camera, viewport)
 
         candidates.clear()
@@ -345,11 +338,7 @@ object LabelDrawer {
                         fovLimit = magLimit,
                         skyMagnitude = glyph.skyLimitMagnitude,
                         skyLimit =
-                            if (glyph.skyLimitMagnitude != null) {
-                                HorizonDimming.limit(magnitudeLimit, glyph.pos, horizonZenith)
-                            } else {
-                                null
-                            },
+                            glyph.skyLimitMagnitude?.let { limit.at(glyph.pos) },
                     ),
             )
         }

@@ -9,7 +9,6 @@
 
 package com.google.android.stardroid.render.api
 
-import com.google.android.stardroid.math.Vector3
 import kotlin.math.floor
 import kotlin.math.max
 import kotlin.math.min
@@ -40,16 +39,13 @@ class LabelFrame {
         projection: SkyProjection,
         viewport: Viewport,
         out: SpriteInstances,
-        magnitudeLimit: Double? = null,
-        horizonZenith: Vector3? = null,
-        zoomReveals: Boolean = false,
+        limit: FrameLimit,
     ) {
         if (atlas.glyphs.isEmpty()) return
         val lookDir = camera.lineOfSight
         val dotThreshold = ScreenSpace.frustumDotThreshold(camera, viewport)
         val magLimit = LabelDeclutterer.magnitudeThreshold(camera.fovDeg)
         val pxPerDeg = ScreenSpace.pixelsPerDegree(camera, viewport)
-        val limit = ZoomReveal.limit(magnitudeLimit, zoomReveals, camera.fovDeg)
         val shortSidePx = min(viewport.widthPx, viewport.heightPx)
 
         candidates.clear()
@@ -91,11 +87,7 @@ class LabelFrame {
                         fovLimit = magLimit,
                         skyMagnitude = label.skyLimitMagnitude,
                         skyLimit =
-                            if (label.skyLimitMagnitude != null) {
-                                HorizonDimming.limit(limit, glyph.pos, horizonZenith)
-                            } else {
-                                null
-                            },
+                            label.skyLimitMagnitude?.let { limit.at(glyph.pos) },
                     ),
             )
         }
