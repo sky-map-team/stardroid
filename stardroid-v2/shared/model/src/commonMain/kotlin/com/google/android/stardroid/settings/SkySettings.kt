@@ -10,10 +10,16 @@
 package com.google.android.stardroid.settings
 
 import com.google.android.stardroid.render.api.ZoomReveal
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.flow.updateAndGet
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 /**
@@ -34,6 +40,10 @@ class SkySettings(
 
     private val preview = MutableStateFlow<Preview?>(null)
 
+    // Bumped by every write that is not the running animation, which then stands down.
+    private val generation = MutableStateFlow(0)
+    private val animatingTo = MutableStateFlow<Preview?>(null)
+
     /** The star being searched for, drawn even past the limit (sky-legibility.md §1.9). */
     val searchPin = SearchPin()
 
@@ -41,6 +51,15 @@ class SkySettings(
     val faintestStarMagnitude: Flow<Double?> =
         combine(settings.faintestStarMagnitude, preview) { stored, live ->
             if (live != null) live.magnitude else stored
+        }.distinctUntilChanged()
+
+    /**
+     * The preset the limit is at (or animating to), null for none. Derived from the limit, so
+     * any other route (slider, calibration) that moves it off a preset clears this.
+     */
+    val selectedPreset: Flow<SkyPreset?> =
+        combine(settings.faintestStarMagnitude, preview, animatingTo) { stored, live, target ->
+            SkyPreset.matching(target?.magnitude ?: if (live != null) live.magnitude else stored)
         }.distinctUntilChanged()
 
     /** What `RenderState.magnitudeLimit` gets. Only the manual limit feeds it so far. */
@@ -87,11 +106,66 @@ class SkySettings(
             ZoomReveal.limit(limit, zoom, fov)
         }.distinctUntilChanged()
 
+    /** A drag: the map follows, nothing is written. Stops a running [setLimit] animation. */
     fun preview(magnitude: Double?) {
+        supersede()
+        previewNow(magnitude)
+    }
+
+    /** A drag's end: persists. Stops a running [setLimit] animation. */
+    suspend fun commit(magnitude: Double?) {
+        supersede()
+        commitNow(magnitude)
+    }
+
+    /**
+     * Sets the limit (null for none), persisted, for presets and calibration. With [animate] it
+     * eases from where the map is now over [TRANSITION_MILLIS], so stars visibly drain away or
+     * fill in. Any [preview], [commit] or later [setLimit] stops it where it is and wins. If the
+     * caller is cancelled midway (the screen goes away) the limit still lands on [magnitude].
+     */
+    suspend fun setLimit(
+        magnitude: Double?,
+        animate: Boolean = false,
+    ) {
+        val to = normalize(magnitude)
+        val mine = generation.updateAndGet { it + 1 }
+        animatingTo.value = null
+        if (!animate) return commitNow(to)
+        val from = preview.value?.magnitude ?: settings.faintestStarMagnitude.first()
+        animatingTo.value = Preview(to)
+        try {
+            for (frame in 1..FRAMES) {
+                delay(FRAME_MILLIS)
+                if (generation.value != mine) return
+                previewNow(
+                    SkyPreset.transition(
+                        from ?: MAX_FAINTEST_STAR,
+                        to ?: MAX_FAINTEST_STAR,
+                        frame / FRAMES.toDouble(),
+                    ),
+                )
+            }
+        } finally {
+            if (generation.value == mine) {
+                withContext(NonCancellable) {
+                    commitNow(to)
+                    animatingTo.value = null
+                }
+            }
+        }
+    }
+
+    private fun supersede() {
+        generation.update { it + 1 }
+        animatingTo.value = null
+    }
+
+    private fun previewNow(magnitude: Double?) {
         preview.value = Preview(normalize(magnitude))
     }
 
-    suspend fun commit(magnitude: Double?) {
+    private suspend fun commitNow(magnitude: Double?) {
         val value = Preview(normalize(magnitude))
         preview.value = value
         try {
@@ -105,6 +179,10 @@ class SkySettings(
     companion object {
         // Wider than ZoomReveal's onset, so no bonus until the map reports a field of view.
         private const val NO_ZOOM_FOV_DEG = 90.0
+
+        const val TRANSITION_MILLIS = 600L
+        private const val FRAME_MILLIS = 16L
+        private val FRAMES = (TRANSITION_MILLIS / FRAME_MILLIS).toInt()
 
         const val MIN_FAINTEST_STAR = 1.0
 

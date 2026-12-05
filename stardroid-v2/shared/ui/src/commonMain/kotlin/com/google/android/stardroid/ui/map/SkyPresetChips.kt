@@ -9,9 +9,6 @@
 
 package com.google.android.stardroid.ui.map
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
@@ -27,12 +24,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.Stable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -49,76 +40,7 @@ import com.google.android.stardroid.ui.resources.sky_preset_country
 import com.google.android.stardroid.ui.resources.sky_preset_dark
 import com.google.android.stardroid.ui.resources.sky_preset_group
 import com.google.android.stardroid.ui.resources.sky_preset_suburb
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Job
-import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
-
-/**
- * Runs a preset's 600 ms drain or fill through the same preview/commit path as a slider drag.
- * [value] is the in-flight limit, or null when idle, so the slider thumb can follow it.
- */
-@Stable
-internal class PresetAnimator(
-    private val scope: CoroutineScope,
-    private val onPreview: (Double?) -> Unit,
-    private val onCommit: (Double?) -> Unit,
-) {
-    var value by mutableStateOf<Double?>(null)
-        private set
-    var target by mutableStateOf<SkyPreset?>(null)
-        private set
-    private var job: Job? = null
-
-    fun start(
-        from: Double,
-        preset: SkyPreset,
-    ) {
-        job?.cancel()
-        target = preset
-        job =
-            scope.launch {
-                val progress = Animatable(0f)
-                progress.animateTo(1f, tween(SkyPreset.TRANSITION_MILLIS, easing = LinearEasing)) {
-                    val v = SkyPreset.transition(from, preset.magnitude, this.value.toDouble())
-                    this@PresetAnimator.value = v
-                    onPreview(v)
-                }
-                finish(preset)
-            }
-    }
-
-    /** A slider drag or a close takes over: stop, without committing the half-way value. */
-    fun cancel() {
-        job?.cancel()
-        job = null
-        value = null
-        target = null
-    }
-
-    /** A close mid-animation lands on the target rather than wherever the frame stopped. */
-    fun commitIfRunning() {
-        target?.let {
-            cancel()
-            onCommit(it.magnitude)
-        }
-    }
-
-    private fun finish(preset: SkyPreset) {
-        onCommit(preset.magnitude)
-        value = null
-        target = null
-    }
-}
-
-@Composable
-internal fun rememberPresetAnimator(
-    onPreview: (Double?) -> Unit,
-    onCommit: (Double?) -> Unit,
-): PresetAnimator {
-    val scope = rememberCoroutineScope()
-    return remember(scope) { PresetAnimator(scope, onPreview, onCommit) }
-}
 
 @Composable
 internal fun SkyPresetChips(

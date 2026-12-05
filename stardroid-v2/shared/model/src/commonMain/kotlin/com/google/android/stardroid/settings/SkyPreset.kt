@@ -32,8 +32,6 @@ enum class SkyPreset(
             return entries.firstOrNull { SkySettings.normalize(it.magnitude) == stored }
         }
 
-        const val TRANSITION_MILLIS = 600
-
         /** The limit [t] (0..1) of the way from [from] to [to], eased so it settles gently. */
         fun transition(
             from: Double,
