@@ -185,6 +185,7 @@ import com.google.android.stardroid.ui.resources.layer_help_options_grid
 import com.google.android.stardroid.ui.resources.layer_help_options_meteor_showers
 import com.google.android.stardroid.ui.resources.layer_help_options_satellites
 import com.google.android.stardroid.ui.resources.layer_help_options_solar_system
+import com.google.android.stardroid.ui.resources.layer_help_options_stars
 import com.google.android.stardroid.ui.resources.layer_help_satellites
 import com.google.android.stardroid.ui.resources.layer_help_sky_gradient
 import com.google.android.stardroid.ui.resources.layer_help_solar_system
@@ -1689,7 +1690,8 @@ private class LayerHelp(
 
 private fun layerHelp(id: LayerId): LayerHelp =
     when (id) {
-        CatalogLayers.STARS_LAYER_ID -> LayerHelp(Res.string.layer_help_stars)
+        CatalogLayers.STARS_LAYER_ID ->
+            LayerHelp(Res.string.layer_help_stars, Res.string.layer_help_options_stars)
         CatalogLayers.CONSTELLATIONS_LAYER_ID -> LayerHelp(Res.string.layer_help_constellations)
         CatalogLayers.DEEP_SKY_LAYER_ID -> LayerHelp(Res.string.layer_help_deep_sky)
         SolarSystemLayer.LAYER_ID ->
