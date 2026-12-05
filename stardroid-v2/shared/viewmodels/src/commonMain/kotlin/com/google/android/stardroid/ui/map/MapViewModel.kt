@@ -286,7 +286,7 @@ class MapViewModel(
             combine(settings.fontSize, settings.firstMagnitudeGlow, ::Pair),
             skyGradients(),
             _arMode,
-            combine(effectiveArScrim(), skySettings.zoomRevealsActive, ::Pair),
+            combine(effectiveArScrim(), settings.zoomReveals, ::Pair),
         ) { (night, limit, zenith), (font, glow), gradient, ar, (scrim, zoom) ->
             RenderState(
                 nightMode = night,

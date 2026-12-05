@@ -110,7 +110,7 @@ class SearchViewModel(
      */
     private val satelliteAliases: suspend (noradId: Int) -> List<String> = { emptyList() },
     /** Holds the searched star so the map draws it even when the magnitude limit hides it. */
-    private val searchPin: SearchPin = SearchPin(),
+    private val searchPin: SearchPin,
 ) : ViewModel() {
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
@@ -205,20 +205,23 @@ class SearchViewModel(
                 // A live satellite has a card even with no catalog row.
                 val objectId = hit.id.takeIf { isSatellite || info != null }
                 activate(SearchTarget(hit.name, direction, hit.searchFovDeg, trackedId, objectId))
-                val pinnable = info?.takeIf { it.layerKind in PINNABLE_KINDS }
-                searchPin.pin(
-                    pinnable?.magnitude?.let {
+                val pinned =
+                    info?.let { row ->
+                        val kind = row.layerKind.takeIf { it in PINNABLE_KINDS } ?: return@let null
+                        val magnitude = row.magnitude ?: return@let null
                         PinnedObject(
                             direction,
                             hit.name,
-                            it,
-                            pinnable.colorIndex,
-                            pinnable.id,
-                            pinnable.layerKind ?: LayerKind.STARS,
-                            pinnable.type,
-                            pinnable.sizeArcmin,
+                            magnitude,
+                            row.colorIndex,
+                            row.id,
+                            kind,
+                            row.type,
+                            row.sizeArcmin,
                         )
-                    },
+                    }
+                searchPin.pin(
+                    pinned,
                     SolarSystemIds.bodyFor(hit.id),
                 )
             } else {

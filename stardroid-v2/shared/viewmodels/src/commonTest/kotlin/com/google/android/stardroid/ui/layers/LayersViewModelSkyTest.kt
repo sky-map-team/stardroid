@@ -83,12 +83,13 @@ class LayersViewModelSkyTest {
     fun `a check my sky answer lands on the limit and selects a preset only when it equals one`() =
         runTest(dispatcher.scheduler) {
             val vm = viewModel()
+            val asterism = SkyCheck.ASTERISMS.first()
             runCurrent()
-            vm.applySkyCheck(4.5)
+            vm.completeSkyCheck(asterism, group = 2)
             advanceUntilIdle()
             assertThat(vm.faintestStar.value).isEqualTo(4.5)
             assertThat(vm.selectedPreset.value).isEqualTo(SkyPreset.SUBURB)
-            vm.applySkyCheck(SkyCheck.NOTHING_LIMIT)
+            vm.completeSkyCheck(asterism, group = null)
             advanceUntilIdle()
             assertThat(settings.faintestStarState.value).isEqualTo(SkyCheck.NOTHING_LIMIT)
             assertThat(vm.selectedPreset.value).isNull()

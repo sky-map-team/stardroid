@@ -66,12 +66,11 @@ import kotlin.math.max
  */
 @Composable
 internal fun CheckMySkyDialog(
-    asterism: SkyCheck.Asterism,
-    direction: SkyCheck.Direction,
+    ready: SkyCheck.Availability.Ready,
     onChoose: (group: Int?) -> Unit,
     onDismiss: () -> Unit,
-    northDown: Boolean = false,
 ) {
+    val asterism = ready.asterism
     val name = stringResource(asterism.id.nameRes())
     val chartDescription = formattedStringResource(Res.string.check_my_sky_diagram, name)
     AlertDialog(
@@ -86,21 +85,21 @@ internal fun CheckMySkyDialog(
                 Text(
                     formattedStringResource(
                         Res.string.check_my_sky_direction,
-                        stringResource(direction.compass.nameRes()),
-                        stringResource(direction.height.nameRes()),
+                        stringResource(ready.direction.compass.nameRes()),
+                        stringResource(ready.direction.height.nameRes()),
                     ),
                     style = MaterialTheme.typography.bodyMedium,
                 )
                 AsterismChart(
                     asterism,
-                    northDown = northDown,
+                    northDown = ready.northDown,
                     Modifier.fillMaxWidth().aspectRatio(1f).semantics {
                         contentDescription = chartDescription
                     },
                 )
                 FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     for (group in asterism.groups) {
-                        val letter = groupLetter(group)
+                        val letter = SkyCheck.groupLetter(group)
                         val label = formattedStringResource(Res.string.check_my_sky_group, letter)
                         FilledTonalButton(
                             onClick = { onChoose(group) },
@@ -120,8 +119,6 @@ internal fun CheckMySkyDialog(
         },
     )
 }
-
-internal fun groupLetter(group: Int): String = ('A' + group).toString()
 
 private fun SkyCheck.Compass.nameRes() =
     when (this) {
@@ -184,7 +181,7 @@ private fun AsterismChart(
                 max(radius, 1.5.dp.toPx()),
                 at,
             )
-            s.group?.let { drawLetter(measurer, labelStyle, groupLetter(it), at, radius) }
+            s.group?.let { drawLetter(measurer, labelStyle, SkyCheck.groupLetter(it), at, radius) }
         }
     }
 }

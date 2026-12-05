@@ -641,21 +641,18 @@ class MapViewModelTest {
             // Without Sky coloring too: the zenith does not ride on the gradient.
             settings.setShowSkyGradient(false)
             assertThat(vm.renderState.first().horizonZenith).isNotNull()
-            skySettings.setDimTowardHorizon(false)
+            settings.setDimTowardHorizon(false)
             assertThat(vm.renderState.first().horizonZenith).isNull()
         }
 
     @Test
-    fun `zoom reveals reaches the render state only while there is a limit and it is on`() =
+    fun `zoom reveals reaches the render state when it is on`() =
         testScope.runCurrentTest {
             val vm = viewModel()
             assertThat(vm.renderState.first().zoomReveals).isFalse()
-            skySettings.setZoomReveals(true)
-            // On, but the slider shows everything.
-            assertThat(vm.renderState.first().zoomReveals).isFalse()
-            skySettings.commit(4.0)
+            settings.setZoomReveals(true)
             assertThat(vm.renderState.first().zoomReveals).isTrue()
-            skySettings.setZoomReveals(false)
+            settings.setZoomReveals(false)
             assertThat(vm.renderState.first().zoomReveals).isFalse()
         }
 

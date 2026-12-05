@@ -34,7 +34,6 @@ class SkySettingsTest {
     @Test
     fun noLimitByDefault() =
         runTest {
-            assertThat(sky.faintestStarMagnitude.first()).isNull()
             assertThat(sky.magnitudeLimit.first()).isNull()
         }
 
@@ -56,41 +55,28 @@ class SkySettingsTest {
     @Test
     fun horizonDimmingIsOnByDefaultButInactiveWithoutALimit() =
         runTest {
-            assertThat(sky.dimTowardHorizon.first()).isTrue()
             assertThat(sky.horizonDimmingActive.first()).isFalse()
             sky.preview(4.0)
             assertThat(sky.horizonDimmingActive.first()).isTrue()
-            sky.setDimTowardHorizon(false)
-            assertThat(settings.dimTowardHorizonState.value).isFalse()
+            settings.dimTowardHorizonState.value = false
             assertThat(sky.horizonDimmingActive.first()).isFalse()
         }
 
     @Test
-    fun zoomRevealsIsOffByDefaultAndInactiveWithoutALimit() =
-        runTest {
-            assertThat(sky.zoomReveals.first()).isFalse()
-            sky.setZoomReveals(true)
-            assertThat(settings.zoomRevealsState.value).isTrue()
-            assertThat(sky.zoomRevealsActive.first()).isFalse()
-            sky.preview(4.0)
-            assertThat(sky.zoomRevealsActive.first()).isTrue()
-        }
-
-    @Test
-    fun theEffectiveLimitFollowsTheReportedFovOnlyWhileZoomRevealsIsActive() =
+    fun theEffectiveLimitFollowsTheReportedFovOnlyWhileZoomRevealsIsOn() =
         runTest {
             sky.preview(4.0)
             assertThat(sky.effectiveLimit.first()).isEqualTo(4.0)
-            sky.setZoomReveals(true)
+            settings.zoomRevealsState.value = true
             sky.reportFov(3.0)
             assertThat(sky.effectiveLimit.first()!!).isWithin(1e-9).of(5.5)
             sky.reportFov(45.0)
             assertThat(sky.effectiveLimit.first()).isEqualTo(4.0)
             sky.reportFov(3.0)
-            sky.setZoomReveals(false)
+            settings.zoomRevealsState.value = false
             assertThat(sky.effectiveLimit.first()).isEqualTo(4.0)
             sky.preview(null)
-            sky.setZoomReveals(true)
+            settings.zoomRevealsState.value = true
             assertThat(sky.effectiveLimit.first()).isNull()
         }
 
@@ -249,7 +235,7 @@ class SkySettingsTest {
     fun animatedSetLimitDrainsMonotonicallyOverTheTransitionThenPersists() =
         runTest {
             val seen = mutableListOf<Double?>()
-            val watcher = launch { sky.faintestStarMagnitude.collect { seen += it } }
+            val watcher = launch { sky.magnitudeLimit.collect { seen += it } }
             sky.setLimit(3.5, animate = true)
             advanceUntilIdle()
             watcher.cancel()
@@ -282,7 +268,7 @@ class SkySettingsTest {
             advanceTimeBy(200)
             sky.preview(5.2)
             job.join()
-            assertThat(sky.faintestStarMagnitude.first()).isEqualTo(5.2)
+            assertThat(sky.magnitudeLimit.first()).isEqualTo(5.2)
             assertThat(settings.faintestStarState.value).isNull()
             assertThat(sky.selectedPreset.first()).isNull()
         }

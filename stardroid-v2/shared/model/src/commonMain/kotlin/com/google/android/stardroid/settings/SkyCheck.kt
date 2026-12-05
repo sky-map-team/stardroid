@@ -67,7 +67,9 @@ object SkyCheck {
     }
 
     /** The limit for a user who saw [group] but not fainter ones, in the slider's own steps. */
-    fun limitForGroup(group: Int): Double? = SkySettings.normalize(LIMITS[group])
+    fun limitForGroup(group: Int): Double = LIMITS[group]
+
+    fun groupLetter(group: Int): String = ('A' + group).toString()
 
     /** Whether the test can run now, and if not, why; the button shows the reason. */
     sealed interface Availability {
