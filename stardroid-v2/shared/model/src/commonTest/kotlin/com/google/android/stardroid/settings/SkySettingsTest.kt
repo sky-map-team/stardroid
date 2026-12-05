@@ -9,6 +9,8 @@
 
 package com.google.android.stardroid.settings
 
+import com.google.android.stardroid.astronomy.SkyModel
+import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.cancelAndJoin
@@ -16,11 +18,13 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.advanceUntilIdle
 import kotlinx.coroutines.test.currentTime
 import kotlinx.coroutines.test.runTest
+import kotlinx.datetime.Instant
 import kotlin.test.Test
 
 class SkySettingsTest {
@@ -32,6 +36,21 @@ class SkySettingsTest {
         runTest {
             assertThat(sky.faintestStarMagnitude.first()).isNull()
             assertThat(sky.magnitudeLimit.first()).isNull()
+        }
+
+    @Test
+    fun horizonZenithsIsTheObserversUpOnlyWhileDimmingApplies() =
+        runTest {
+            val instant = Instant.fromEpochMilliseconds(1_800_000_000_000)
+            val london = LatLong(51.5, -0.1)
+            val zeniths = sky.horizonZeniths(flowOf(instant), flowOf(london))
+            // No limit: nothing for the horizon term to lower.
+            assertThat(zeniths.first()).isNull()
+            settings.faintestStarState.value = 4.0
+            val up = SkyModel.localFrame(instant, london).up.normalized()
+            assertThat(zeniths.first()).isEqualTo(up)
+            settings.dimTowardHorizonState.value = false
+            assertThat(zeniths.first()).isNull()
         }
 
     @Test

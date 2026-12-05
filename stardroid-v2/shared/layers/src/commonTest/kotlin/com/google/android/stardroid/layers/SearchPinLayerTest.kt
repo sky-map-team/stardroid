@@ -34,7 +34,13 @@ import kotlin.test.Test
 class SearchPinLayerTest {
     private val strings = FakeLayerStrings()
     private val layer =
-        SearchPinLayer(flowOf(null), flowOf(null), flowOf(true), flowOf(FakeLayerStrings()))
+        SearchPinLayer(
+            flowOf(null),
+            flowOf(null),
+            flowOf(null),
+            flowOf(true),
+            flowOf(FakeLayerStrings()),
+        )
     private val faint = PinnedObject(Vector3(1.0, 0.0, 0.0), "Faint", magnitude = 7.0)
 
     @Test
@@ -116,6 +122,7 @@ class SearchPinLayerTest {
                 SearchPinLayer(
                     flowOf(faint.copy(magnitude = 5.0)),
                     sky.effectiveLimit,
+                    flowOf(null),
                     flowOf(true),
                     flowOf(FakeLayerStrings()),
                 )
@@ -135,7 +142,8 @@ class SearchPinLayerTest {
         runTest {
             // The zoom bonus changes the limit every pinch frame; with no pin the scene is empty.
             val limit = MutableStateFlow<Double?>(4.0)
-            val idle = SearchPinLayer(flowOf(null), limit, flowOf(true), flowOf(strings))
+            val idle =
+                SearchPinLayer(flowOf(null), limit, flowOf(null), flowOf(true), flowOf(strings))
             val scenes = mutableListOf<LayerScene>()
             backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
                 idle.scenes().toList(scenes)
@@ -144,6 +152,26 @@ class SearchPinLayerTest {
             limit.value = 5.0
             assertThat(scenes).hasSize(1)
         }
+
+    @Test
+    fun `a star the horizon dims past the limit is labelled too faint`() {
+        // Rasalhague under a 2.2 limit: on the horizon, dimming takes 1.5 off the limit there,
+        // so the Stars layer drops its name and the pin must say why.
+        val rasalhague = faint.copy(magnitude = 2.08)
+
+        fun labels(zenith: Vector3?) =
+            layer.sceneFor(
+                rasalhague,
+                2.2,
+                starColors = true,
+                strings,
+                horizonZenith = zenith,
+            ).labels
+        assertThat(labels(zenith = Vector3.UNIT_Z)).hasSize(1)
+        // Overhead, or with dimming off, the Stars layer names it and the pin adds nothing.
+        assertThat(labels(zenith = Vector3.UNIT_X)).isEmpty()
+        assertThat(labels(zenith = null)).isEmpty()
+    }
 
     @Test
     fun `nothing is drawn with no search or no limit`() {

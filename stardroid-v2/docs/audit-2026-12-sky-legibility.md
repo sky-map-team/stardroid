@@ -76,8 +76,8 @@ drift: find each place by the quoted text, not by the number.
   write tests for GLES1 behaviour. Only fix its stale KDoc (N7).
 - **D2 = A.** DSO and planet labels hide at the limit, as star labels do (then S5).
 - **D3 = A.** While a search pin exists and a limit is set, always draw the pin; the
-  "too faint" label appears only when the object is hidden. This applies to stars and
-  deep-sky objects alike.
+  "too faint" label appears only where the map drops the object's own label (the limit as
+  lowered toward the horizon). This applies to stars and deep-sky objects alike.
 - **Simplifications:** approved, on condition that moving GLES3 onto the shared code costs no
   performance. X1 phases C–D need a before/after frame-time comparison on a device (the D19
   perf gate plus a manual pinch-and-pan check) before they merge.
@@ -184,11 +184,16 @@ fades by the raw limit and the pin's magnitude is the revealed one.
    new scene makes GLES3 rebuild the layer's buffers and label atlas.
 3. **D3 = A (decided):** return the pin point whenever `pinned != null && limit != null`, for
    stars and deep-sky objects alike, and add the "too faint" label only when
-   `HiddenObjects.isHidden(...)` is true. A DSO near the horizon is faded by `ObjectFade`'s
-   horizon term just as a star is, so it needs the pin too. With no limit (`limit == null`)
-   nothing is hidden or faded, so the layer stays empty. When the object is not hidden, add
-   **no** label: its own layer's label is already there when it is visible, and the pin's label
-   sits at a different offset (`LABEL_OFFSET_DP`), so it would show the name twice.
+   the object is hidden **at its position**: judged against the limit lowered toward the
+   horizon (`HorizonDimming.limit` with `SkySettings.horizonZeniths`), the rule the map's own
+   labels follow. A DSO near the horizon is faded by `ObjectFade`'s horizon term just as a star
+   is, so it needs the pin too. With no limit (`limit == null`) nothing is hidden or faded, so
+   the layer stays empty. Where the map still shows the object's own label, add **no** label:
+   the pin's label sits at a different offset (`LABEL_OFFSET_DP`), so it would show the name
+   twice.
+   *Found on device:* judging "hidden" by the plain limit left Rasalhague (2.08) near the
+   horizon under a 2.2 limit with a dot and no name at all. Horizon dimming had removed the
+   Stars layer's label, and the pin did not consider the star hidden.
 
 **Tests** (`shared/layers/src/commonTest/.../SearchPinLayerTest.kt`):
 - Update `a searched star past the limit is drawn at full strength with its label` to expect

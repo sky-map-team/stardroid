@@ -11,6 +11,8 @@ package com.google.android.stardroid.layers
 
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.TypeCode
+import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.LabelStyle
@@ -27,14 +29,17 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 
 /**
  * Draws the object being searched for whenever a limit is set, so the search arrow never leads to
- * empty sky (sky-legibility.md §1.9: search always wins). Labeled "too faint" only when the limit
- * hides it; otherwise the object's own layer supplies the label.
+ * empty sky (sky-legibility.md §1.9: search always wins). Labeled "too faint" exactly where the
+ * map drops the object's own label: past the limit as lowered toward the horizon, the rule
+ * `LabelFrame` applies.
  *
  * Not user-toggleable: it is a part of search, not a layer of the sky.
  */
 class SearchPinLayer(
     private val pinned: Flow<PinnedObject?>,
     private val magnitudeLimit: Flow<Double?>,
+    /** `SkySettings.horizonZeniths`: the zenith the renderer lowers labels' limit toward. */
+    private val horizonZenith: Flow<Vector3?>,
     private val starColors: Flow<Boolean>,
     private val strings: Flow<LayerStrings>,
 ) : SkyLayer {
@@ -45,9 +50,10 @@ class SearchPinLayer(
         combine(
             pinned,
             magnitudeLimit,
+            horizonZenith,
             starColors,
             strings,
-        ) { target, limit, colors, str -> sceneFor(target, limit, colors, str) }
+        ) { target, limit, zenith, colors, str -> sceneFor(target, limit, colors, str, zenith) }
             // Each new scene rebuilds the backend's buffers and label atlas.
             .distinctUntilChanged()
 
@@ -56,10 +62,17 @@ class SearchPinLayer(
         limit: Double?,
         starColors: Boolean,
         strings: LayerStrings,
+        horizonZenith: Vector3? = null,
     ): LayerScene {
         if (pinned == null || limit == null) return LayerScene(depth = DEPTH)
+        val labelLimit = HorizonDimming.limit(limit, pinned.direction, horizonZenith)
         val hidden =
-            HiddenObjects.isHidden(pinned.layerKind, pinned.magnitude, limit, pinned.sizeArcmin)
+            HiddenObjects.isHidden(
+                pinned.layerKind,
+                pinned.magnitude,
+                labelLimit,
+                pinned.sizeArcmin,
+            )
         val deepSky = pinned.layerKind == LayerKind.DEEP_SKY
         val appearance =
             if (deepSky) {
