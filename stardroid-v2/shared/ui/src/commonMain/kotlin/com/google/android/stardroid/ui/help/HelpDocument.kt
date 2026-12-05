@@ -29,7 +29,10 @@ import com.google.android.stardroid.ui.resources.help_notifications
 import com.google.android.stardroid.ui.resources.help_other
 import com.google.android.stardroid.ui.resources.help_pointer_mode
 import com.google.android.stardroid.ui.resources.help_search
+import com.google.android.stardroid.ui.resources.help_sky_limit
+import com.google.android.stardroid.ui.resources.help_support
 import com.google.android.stardroid.ui.resources.help_time_travel
+import com.google.android.stardroid.ui.resources.help_tonight
 import com.google.android.stardroid.ui.resources.help_troubleshooting
 import com.google.android.stardroid.ui.resources.help_widgets
 import org.jetbrains.compose.resources.StringResource
@@ -86,9 +89,11 @@ internal val HELP_DOCUMENT =
         HelpItem.Prose("navigating", Res.string.help_navigating),
         HelpItem.SymbolKey,
         HelpItem.Prose("layers", Res.string.help_layers),
+        HelpItem.Prose("sky_limit", Res.string.help_sky_limit),
         HelpItem.Prose("info_cards", Res.string.help_info_cards),
         HelpItem.Prose("search", Res.string.help_search),
         HelpItem.Prose("time_travel", Res.string.help_time_travel),
+        HelpItem.Prose("tonight", Res.string.help_tonight),
         HelpItem.Prose("night_vision", Res.string.help_night_vision),
         HelpItem.Prose("other", Res.string.help_other, divider = true),
         HelpItem.Prose("gallery", Res.string.help_gallery),
@@ -104,6 +109,7 @@ internal val HELP_DOCUMENT =
         HelpItem.Prose("permissions", permissionsNoticeResource),
         HelpItem.Prose("diagnostics", Res.string.help_diagnostics),
         HelpItem.Prose("calibrate", Res.string.help_calibrate),
+        HelpItem.Prose("support", Res.string.help_support),
         HelpItem.Prose("misc", Res.string.help_misc, divider = true),
         HelpItem.Prose("hardware", Res.string.help_hardware),
         HelpItem.Prose("troubleshooting", Res.string.help_troubleshooting),
