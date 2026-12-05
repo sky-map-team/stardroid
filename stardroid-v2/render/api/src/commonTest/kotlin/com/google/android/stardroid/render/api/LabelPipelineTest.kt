@@ -355,7 +355,7 @@ class LabelPipelineTest {
             )
         assertThat(icons.refs).containsExactly(galaxy, cluster).inOrder()
         val out = SpriteInstances()
-        icons.layout(camera, projection, viewport, out)
+        icons.layout(camera, projection, viewport, out, FrameLimit.NONE)
         // The behind-the-viewer cluster is culled; the stellar point is not an icon.
         assertThat(out.size).isEqualTo(3)
         assertThat(out.runCount).isEqualTo(2)

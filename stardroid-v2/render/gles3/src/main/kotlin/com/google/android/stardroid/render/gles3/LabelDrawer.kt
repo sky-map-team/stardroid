@@ -338,11 +338,7 @@ object LabelDrawer {
                         fovLimit = magLimit,
                         skyMagnitude = glyph.skyLimitMagnitude,
                         skyLimit =
-                            if (glyph.skyLimitMagnitude != null) {
-                                limit.at(glyph.pos)
-                            } else {
-                                null
-                            },
+                            glyph.skyLimitMagnitude?.let { limit.at(glyph.pos) },
                     ),
             )
         }

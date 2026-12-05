@@ -88,7 +88,7 @@ object IconDrawer {
         projection: SkyProjection,
         viewport: Viewport,
         nightMode: Boolean,
-        limit: FrameLimit = FrameLimit.NONE,
+        limit: FrameLimit,
     ) {
         if (gpu.sprites.isEmpty()) return
         val dotThreshold = frustumDotThreshold(camera, viewport)

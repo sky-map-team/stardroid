@@ -12,8 +12,8 @@ package com.google.android.stardroid.render.api
 import com.google.android.stardroid.math.Vector3
 
 /**
- * One frame's magnitude limit, resolved once from the state and camera so every drawer shares it
- * (sky-legibility §1.1) instead of re-deriving the limit and the zenith per layer.
+ * One frame's magnitude limit and horizon zenith, resolved once so every drawer shares them
+ * (sky-legibility §1.1).
  */
 class FrameLimit(
     /** [RenderState.revealedLimit] at this frame's field of view; null for no limit. */
@@ -24,7 +24,7 @@ class FrameLimit(
     /** The limit in [direction], lowered toward the horizon. */
     fun at(direction: Vector3): Double? = HorizonDimming.limit(limit, direction, zenith)
 
-    /** [ObjectFade.alpha] for an object of [magnitude] at [direction]. */
+    /** [ObjectFade.alpha] with this frame's limit. */
     fun fade(
         magnitude: Double?,
         direction: Vector3,
@@ -36,6 +36,6 @@ class FrameLimit(
         fun of(
             state: RenderState,
             fovDeg: Double,
-        ) = FrameLimit(state.revealedLimit(fovDeg), HorizonDimming.activeZenith(state))
+        ): FrameLimit = FrameLimit(state.revealedLimit(fovDeg), HorizonDimming.activeZenith(state))
     }
 }

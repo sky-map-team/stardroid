@@ -39,7 +39,7 @@ class IconSprites private constructor(
         projection: SkyProjection,
         viewport: Viewport,
         out: SpriteInstances,
-        limit: FrameLimit = FrameLimit.NONE,
+        limit: FrameLimit,
     ) {
         if (sprites.isEmpty()) return
         val dotThreshold = ScreenSpace.frustumDotThreshold(camera, viewport)

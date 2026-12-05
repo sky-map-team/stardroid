@@ -39,7 +39,7 @@ class LabelFrame {
         projection: SkyProjection,
         viewport: Viewport,
         out: SpriteInstances,
-        limit: FrameLimit = FrameLimit.NONE,
+        limit: FrameLimit,
     ) {
         if (atlas.glyphs.isEmpty()) return
         val lookDir = camera.lineOfSight
@@ -87,11 +87,7 @@ class LabelFrame {
                         fovLimit = magLimit,
                         skyMagnitude = label.skyLimitMagnitude,
                         skyLimit =
-                            if (label.skyLimitMagnitude != null) {
-                                limit.at(glyph.pos)
-                            } else {
-                                null
-                            },
+                            label.skyLimitMagnitude?.let { limit.at(glyph.pos) },
                     ),
             )
         }

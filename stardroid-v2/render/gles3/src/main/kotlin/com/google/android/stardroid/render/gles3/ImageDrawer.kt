@@ -103,7 +103,7 @@ object ImageDrawer {
         viewProj: FloatArray,
         nightMode: Boolean,
         emptyVao: Int,
-        limit: FrameLimit = FrameLimit.NONE,
+        limit: FrameLimit,
     ) {
         if (gpu.images.isEmpty()) return
         gl.useProgram(program)

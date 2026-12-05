@@ -152,9 +152,12 @@ class MetalShaderConstantParityTest {
 
     @Test
     fun theImageFadeIsReadFromTheSlotTheRendererWritesItTo() {
-        // ImageUniforms is six float4s, then fade.
-        assertThat(IMAGE_FADE_SLOT).isEqualTo(6 * 4)
-        assertThat(MetalShaderSource.SOURCE).contains("float4 fade;")
+        val struct =
+            MetalShaderSource.SOURCE
+                .substringAfter("struct ImageUniforms {")
+                .substringBefore("};")
+        val fields = Regex("""float4 (\w+);""").findAll(struct).map { it.groupValues[1] }.toList()
+        assertThat(fields.indexOf("fade") * 4).isEqualTo(IMAGE_FADE_SLOT)
         assertThat(MetalShaderSource.SOURCE).contains("texel.a * img.fade.x")
     }
 
