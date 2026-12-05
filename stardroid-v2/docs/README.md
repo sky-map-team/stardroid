@@ -28,6 +28,7 @@ the two ever drift.
 | [design/map-hud.md](design/map-hud.md) | The top-right map pointing readout — RA/Dec, Alt/Az, FOV, alignment correction | agreed D65, implemented D66 |
 | [design/camera-ar-mode.md](design/camera-ar-mode.md) | Through-camera (AR) mode, drag-to-align, share | D64, D67–D71 (flag-gated, D80) |
 | [design/share-object-card.md](design/share-object-card.md) | Info-card share, getskymap.app object pages, deep links | PROPOSED |
+| [design/social-sharing.md](design/social-sharing.md) | Captions, in-image branding and labels, social formats, video spike, event prompts, mirroring | PROPOSED |
 | [design/camera-ar-launch.md](design/camera-ar-launch.md) | Launching AR mode on Android and iOS together: iOS camera edge and share, Android loose ends, coordinated flag flip | PROPOSED |
 | [design/ios-platform-surfaces.md](design/ios-platform-surfaces.md) | iOS parity: Remote Config flags, satellites, notifications, widgets | flags, satellites, notifications and all three widgets built; announcements built (dialog and Tonight sheet only) |
 | [design/color-scheme-proposal.md](design/color-scheme-proposal.md) | The "Deep Space / Star Gold" brand palette — rationale and before/after | accepted and implemented, D73 |
