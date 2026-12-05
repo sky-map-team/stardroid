@@ -71,7 +71,7 @@ internal fun CheckMySkyDialog(
                 )
                 AsterismChart(
                     asterism,
-                    northDown,
+                    northDown = northDown,
                     Modifier.fillMaxWidth().aspectRatio(1f).semantics {
                         contentDescription = chartDescription
                     },
@@ -123,7 +123,8 @@ private fun AsterismChart(
     val labelStyle = MaterialTheme.typography.labelMedium.copy(color = star)
     Canvas(modifier) {
         drawRect(sky)
-        val frame = ChartFrame(asterism, northDown, size.width, size.height, 24.dp.toPx())
+        val frame =
+            ChartFrame(asterism, northDown = northDown, size.width, size.height, 24.dp.toPx())
         for ((a, b) in asterism.lines) {
             drawLine(
                 line,

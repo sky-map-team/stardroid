@@ -106,8 +106,8 @@ object SkyCheck {
     }
 
     /**
-     * True when [asterism] culminates north of the zenith, as Orion does from the south. Exact on
-     * the meridian; away from it the real sky is tilted, and this stays the nearer of the two.
+     * True when [asterism] culminates north of the zenith, as Orion does from the
+     * south. Approximate: off the meridian the real sky is tilted by some other angle.
      */
     fun northIsDown(
         asterism: Asterism,

@@ -121,6 +121,12 @@ class SkyCheckTest {
     }
 
     @Test
+    fun `an asterism exactly at the zenith stays north up`() {
+        val atZenith = SkyCheck.ORION.center.decDeg
+        assertThat(SkyCheck.northIsDown(SkyCheck.ORION, LatLong(atZenith, 0.0))).isFalse()
+    }
+
+    @Test
     fun `availability carries the orientation`() {
         val sydney = LatLong(-33.9, 151.2)
         val time = Instant.parse("2027-07-15T10:00:00Z")
