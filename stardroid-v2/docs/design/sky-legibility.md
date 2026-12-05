@@ -622,7 +622,7 @@ and ask before running `tm translate`.
 
 | # | Task | What it delivers | Notes |
 |---|---|---|---|
-| W13 | City / Suburb / Country / Dark presets | Four chips above the slider that set it (about 3.5 / 4.5 / 5.5 / 6.5), animated over ~600 ms. | No preset is selected by default (no limit). Orion thumbnails; "About N stars" line from W6. |
+| W13 | City / Suburb / Country / Dark presets | Four chips above the slider that set it (about 3.5 / 4.5 / 5.5 / 6.5), animated over ~600 ms. | No preset is selected by default (no limit). Orion thumbnails; "About N stars" line from W6. **In progress (PR draft).** `SkyPreset` in `:shared:model` (City 3.5, Suburb 4.5, Country 5.5, Dark 6.4: 6.5 is the slider's "Everything" end, so Dark sits just under it). Chips drive the existing preview/commit path over 600 ms. A preset is selected only while the stored limit equals it. |
 | W14 | "Check my sky" | Tap-the-faintest-group calibration that sets the limit in about 15 seconds. | §1.5; no numbers shown. |
 
 **Phase D: "Shapes you know" (constellation lines)**
