@@ -214,6 +214,9 @@ object AnalyticsEvents {
     const val CHECK_MY_SKY_REASON_NOTHING_UP = "nothing_up"
     const val CHECK_MY_SKY_REASON_NO_LOCATION = "no_location"
 
+    // The "About magnitude" popup opened from the Sky section's (i) button. No parameters.
+    const val MAGNITUDE_INFO_OPENED_EVENT = "magnitude_info_opened_ev"
+
     // Object info and the gallery.
     const val OBJECT_INFO_VIEWED_EVENT = "object_info_viewed_ev"
     const val OBJECT_INFO_ID = "object_id"

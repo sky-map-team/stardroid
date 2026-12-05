@@ -1286,6 +1286,7 @@ fun LayersSheet(
                 onCheckMySky = {
                     checkReady = layersViewModel.openSkyCheck()
                 },
+                onMagnitudeInfo = layersViewModel::magnitudeInfoOpened,
                 onPreview = layersViewModel::previewFaintestStar,
                 onCommit = layersViewModel::setFaintestStar,
                 dimTowardHorizon = dimTowardHorizon,

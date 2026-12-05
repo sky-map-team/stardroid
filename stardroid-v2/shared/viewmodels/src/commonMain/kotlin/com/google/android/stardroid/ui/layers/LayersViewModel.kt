@@ -194,6 +194,10 @@ class LayersViewModel(
         skyCheckLocation()?.let { SkyCheck.availability(it, skyCheckClock()) }
             ?: SkyCheck.Availability.NoLocation
 
+    fun magnitudeInfoOpened() {
+        analytics.trackEvent(AnalyticsEvents.MAGNITUDE_INFO_OPENED_EVENT, emptyMap())
+    }
+
     /** [skyCheckAvailability] for when the sheet opens; reports why the button is disabled. */
     fun skyCheckShown(): SkyCheck.Availability {
         val availability = skyCheckAvailability()
