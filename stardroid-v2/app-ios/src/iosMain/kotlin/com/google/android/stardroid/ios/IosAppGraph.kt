@@ -607,6 +607,7 @@ class IosAppGraph(
                         println("VisibleStarCounter: $message: $cause")
                     },
                 ),
+            skyCheckLocation = { locationController.locations.value },
         )
 
     /** Search over the catalog; [map] answers whether it is in manual mode, as on Android. */

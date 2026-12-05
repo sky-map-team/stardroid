@@ -18,9 +18,11 @@ import com.google.android.stardroid.data.satellites.ElementFreshness
 import com.google.android.stardroid.layers.LayerParameter
 import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.layers.SatelliteLayer
+import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.satellites.SatelliteUiStatus
 import com.google.android.stardroid.settings.Settings
+import com.google.android.stardroid.settings.SkyCheck
 import com.google.android.stardroid.settings.SkySettings
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -33,6 +35,8 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.datetime.Clock
+import kotlinx.datetime.Instant
 
 /**
  * How healthy a layer's underlying data is, shown as a corner badge on its glyph.
@@ -99,6 +103,9 @@ class LayersViewModel(
     satelliteStatus: Flow<SatelliteUiStatus?> = flowOf(null),
     /** Null where there is no catalogue or location to count from; the Sky section then omits it. */
     visibleStars: VisibleStarCounter? = null,
+    /** Where the user is, for "Check my sky"; null while unknown, which hides that button. */
+    private val skyCheckLocation: () -> LatLong? = { null },
+    private val skyCheckClock: () -> Instant = { Clock.System.now() },
 ) : ViewModel() {
     private val toggleableIds = LayerRegistry.toggleableIds(satellitesEnabled)
 
@@ -177,6 +184,10 @@ class LayersViewModel(
     fun setFaintestStar(magnitude: Double?) {
         viewModelScope.launch { skySettings.commit(magnitude) }
     }
+
+    /** The asterism "Check my sky" would show right now, or null if none is well placed. */
+    fun skyCheckAsterism(): SkyCheck.Asterism? =
+        skyCheckLocation()?.let { SkyCheck.pick(it, skyCheckClock()) }
 
     /** The Sky section's "Dim toward the horizon" switch. */
     val dimTowardHorizon: StateFlow<Boolean> =
