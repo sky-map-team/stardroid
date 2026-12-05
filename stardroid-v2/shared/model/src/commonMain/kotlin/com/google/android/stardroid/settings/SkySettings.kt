@@ -132,9 +132,11 @@ class SkySettings(
         val mine = generation.updateAndGet { it + 1 }
         animatingTo.value = null
         if (!animate) return commitNow(to)
-        val from = preview.value?.magnitude ?: settings.faintestStarMagnitude.first()
-        animatingTo.value = Preview(to)
         try {
+            val from = preview.value?.magnitude ?: settings.faintestStarMagnitude.first()
+            // The read above can suspend; a write that superseded us meanwhile must not be undone.
+            if (generation.value != mine) return
+            animatingTo.value = Preview(to)
             for (frame in 1..FRAMES) {
                 delay(FRAME_MILLIS)
                 if (generation.value != mine) return
@@ -149,8 +151,12 @@ class SkySettings(
         } finally {
             if (generation.value == mine) {
                 withContext(NonCancellable) {
-                    commitNow(to)
-                    animatingTo.value = null
+                    try {
+                        commitNow(to)
+                    } finally {
+                        // The write suspends; a newer setLimit may own animatingTo by now.
+                        if (generation.value == mine) animatingTo.value = null
+                    }
                 }
             }
         }
