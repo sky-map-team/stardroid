@@ -96,7 +96,7 @@ class SkyCheckTest {
 
     @Test
     fun `falls back to the Pleiades when Orion and the better-known groups are down`() {
-        // Hourly through the year at 30N, where the Little Dipper sets: whenever the Pleiades are chosen, the rest are below the gate.
+        // Sweep the year at 30N; wherever the Pleiades are chosen, the others must be below the gate.
         var pleiadesPicks = 0
         for (day in 0 until 365 step 5) {
             for (hour in 0 until 24) {
@@ -130,6 +130,9 @@ class SkyCheckTest {
             SkyCheck.availability(northern, winterNight) as SkyCheck.Availability.Ready
         val altitude = altitudeDeg(ready.asterism.center, winterNight, northern)
         assertThat(ready.direction.height).isEqualTo(SkyCheck.heightOf(altitude))
+        // Orion's belt is about 23 degrees west of the meridian at local midnight in early
+        // January, so due south-west at 50N.
+        assertThat(ready.direction.compass).isEqualTo(SkyCheck.Compass.SOUTH_WEST)
     }
 
     @Test

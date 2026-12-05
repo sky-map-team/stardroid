@@ -96,12 +96,12 @@ object SkyCheck {
     )
 
     /** The eight-point compass sector containing [azimuthDeg] (from north, eastward); wraps at 0. */
-    fun compassOf(azimuthDeg: Double): Compass {
+    internal fun compassOf(azimuthDeg: Double): Compass {
         val sector = ((azimuthDeg % 360.0 + 360.0) % 360.0 + 22.5) / 45.0
         return Compass.entries[sector.toInt() % Compass.entries.size]
     }
 
-    fun heightOf(altitudeDeg: Double): Height =
+    internal fun heightOf(altitudeDeg: Double): Height =
         when {
             altitudeDeg < 40.0 -> Height.LOW
             altitudeDeg < 60.0 -> Height.HALFWAY
@@ -119,15 +119,17 @@ object SkyCheck {
         if (altitudeDeg(sun, time, location) > NAUTICAL_TWILIGHT_SUN_ALT_DEG) {
             return Availability.NotDark
         }
-        val best =
-            FINDABILITY.firstOrNull { altitudeDeg(it.center, time, location) >= MIN_ALTITUDE_DEG }
-                ?: return Availability.NothingUp
-        val direction =
-            Direction(
-                compassOf(azimuthDeg(best.center, time, location)),
-                heightOf(altitudeDeg(best.center, time, location)),
-            )
-        return Availability.Ready(best, direction)
+        for (asterism in ASTERISMS) {
+            val altitude = altitudeDeg(asterism.center, time, location)
+            if (altitude < MIN_ALTITUDE_DEG) continue
+            val direction =
+                Direction(
+                    compassOf(azimuthDeg(asterism.center, time, location)),
+                    heightOf(altitude),
+                )
+            return Availability.Ready(asterism, direction)
+        }
+        return Availability.NothingUp
     }
 
     // Positions are schematic: relative, in degrees, east to the left. Magnitudes are catalogue.
@@ -217,11 +219,9 @@ object SkyCheck {
             ),
         )
 
-    val ASTERISMS = listOf(LITTLE_DIPPER, ORION, PLEIADES, SCORPIUS)
-
     /**
      * Easiest to find first. Orion's centre is its belt, the best-known sight in the sky; the
      * Pleiades are faint and small, so they are only the fallback.
      */
-    private val FINDABILITY = listOf(ORION, SCORPIUS, LITTLE_DIPPER, PLEIADES)
+    val ASTERISMS = listOf(ORION, SCORPIUS, LITTLE_DIPPER, PLEIADES)
 }
