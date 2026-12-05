@@ -74,9 +74,10 @@ object SkyCheck {
         data class Ready(
             val asterism: Asterism,
             val direction: Direction,
+        ) : Availability {
             // Facing north, so the chart is turned half way round: north down, east right.
-            val northDown: Boolean = northIsDown(direction.compass),
-        ) : Availability
+            val northDown: Boolean get() = northIsDown(direction.compass)
+        }
 
         /** The Sun is too high for faint stars to show. */
         data object NotDark : Availability
