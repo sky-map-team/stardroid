@@ -24,6 +24,19 @@ class AnalyticsEventsTest {
         userProperties.forEach { assertThat(it.length).isAtMost(24) }
     }
 
+    @Test
+    fun `calibration sources are the documented values`() {
+        assertThat(AnalyticsEvents.CALIBRATION_SOURCE).isEqualTo("calibration_source")
+        assertThat(
+            listOf(
+                AnalyticsEvents.CALIBRATION_SOURCE_MENU,
+                AnalyticsEvents.CALIBRATION_SOURCE_DIAGNOSTICS,
+                AnalyticsEvents.CALIBRATION_SOURCE_HELP,
+                AnalyticsEvents.CALIBRATION_SOURCE_SNACKBAR,
+            ),
+        ).containsExactly("menu", "diagnostics", "help", "snackbar").inOrder()
+    }
+
     private companion object {
         val USER_PROPERTY_FIELDS =
             setOf(

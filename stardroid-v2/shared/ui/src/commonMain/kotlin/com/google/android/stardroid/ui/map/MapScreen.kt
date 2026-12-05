@@ -161,7 +161,6 @@ fun MapScreen(
     onIdleChanged: (Boolean) -> Unit = {},
     // Whether the overflow sheet offers Calibrate. iOS keeps it in Diagnostics instead: an
     // iPhone's compass stays calibrated, so it isn't worth a menu row.
-    calibrationInMenu: Boolean = true,
     // The location sheet's map preview; null leaves the preview out.
     mapApiKey: String? = null,
     // Null leaves sharing out: the SHARE_SKY experiment is off, or the platform can't share yet.
@@ -649,16 +648,6 @@ fun MapScreen(
                     mapViewModel.logMenuItem(AnalyticsEvents.LOCATION_OPENED_LABEL)
                     showLocationSheet = true
                 },
-                onOpenCalibration =
-                    if (calibrationInMenu) {
-                        {
-                            showOverflowSheet = false
-                            mapViewModel.logMenuItem(AnalyticsEvents.CALIBRATION_OPENED_LABEL)
-                            onOpenCalibration(true)
-                        }
-                    } else {
-                        null
-                    },
                 onOpenTutorial = {
                     showOverflowSheet = false
                     mapViewModel.logMenuItem(AnalyticsEvents.TUTORIAL_OPENED_LABEL)

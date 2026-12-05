@@ -25,7 +25,7 @@ If they are missing or return auth errors, tell the user — don't try to work a
    `day_of_week`, `travel_event`, `image_name`, `value`, `enabled`; user prop `device_sensors_prop`.
    **Not registered** (so can't be split by; includes the Dec 2026 sky-control params `limit_mag`,
    `limit_source`, `limit_preset`, `check_step`, `check_asterism`, `check_group`, `check_reason` until added): `search_query`, `widget`, `pin_source`,
-   `pin_outcome`, `announcement_id`/`announcement_surface`, `fetch_outcome`, `error_type`,
+   `pin_outcome`, `calibration_source`, `announcement_id`/`announcement_surface`, `fetch_outcome`, `error_type`,
    `navigation_mode`, `layer_enabled`, `slide_number`, `object_name`, `mode`, `new_version`.
    Event *counts* for those events still work. If a deep dive needs one, say so and suggest
    registering it in GA4 Admin → Custom definitions (the property is not editable by us via
@@ -197,6 +197,11 @@ with the `search` count for the same term (gotcha 13).
   `calibration_toast_shown_ev`, `calibration_auto_triggered_ev` per day. A rising `none` or
   calibration rate after a release is a sensor-fusion regression signal. Split by device model
   (`mobileDeviceModel`) to find specific bad phones.
+- **Compass screen opens** — `menu_item_pressed_ev` with `menu_item == calibration_opened`.
+  From 2.5 it carries `calibration_source` (`menu` | `diagnostics` | `help` | `snackbar`), not
+  yet a registered custom dimension (gotcha 1): until it is, only the total count works. The
+  menu entry is gone on Android as of that release, so the total drops by design (see
+  `docs/design/compass-expectations.md` C7/C8).
 - **Feature adoption** — `menu_item_pressed_ev` by `menu_item` (gallery, time travel,
   widgets, diagnostics, night mode…), `layer_toggled_ev` by `customEvent:layer_name`,
   `time_travel_used_ev` by `customEvent:travel_event`, `object_info_viewed_ev` by
