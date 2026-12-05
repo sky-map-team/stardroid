@@ -38,6 +38,7 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Clock
 import kotlinx.datetime.Instant
+import kotlin.math.roundToInt
 
 /**
  * How healthy a layer's underlying data is, shown as a corner badge on its glyph.
@@ -159,6 +160,7 @@ class LayersViewModel(
         settings.showHud.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     fun setHudEnabled(enabled: Boolean) {
+        trackToggle("hud", enabled)
         viewModelScope.launch { settings.setShowHud(enabled) }
     }
 
@@ -183,6 +185,7 @@ class LayersViewModel(
 
     /** When the drag ends (or a tap or accessibility action sets the slider). */
     fun setFaintestStar(magnitude: Double?) {
+        trackLimit(magnitude, AnalyticsEvents.FAINTEST_LIMIT_SOURCE_SLIDER)
         viewModelScope.launch { skySettings.commit(magnitude) }
     }
 
@@ -191,9 +194,93 @@ class LayersViewModel(
         skyCheckLocation()?.let { SkyCheck.availability(it, skyCheckClock()) }
             ?: SkyCheck.Availability.NoLocation
 
+    /** [skyCheckAvailability] for when the sheet opens; reports why the button is disabled. */
+    fun skyCheckShown(): SkyCheck.Availability {
+        val availability = skyCheckAvailability()
+        val reason =
+            when (availability) {
+                is SkyCheck.Availability.Ready -> null
+                SkyCheck.Availability.NotDark -> AnalyticsEvents.CHECK_MY_SKY_REASON_NOT_DARK
+                SkyCheck.Availability.NothingUp -> AnalyticsEvents.CHECK_MY_SKY_REASON_NOTHING_UP
+                SkyCheck.Availability.NoLocation ->
+                    AnalyticsEvents.CHECK_MY_SKY_REASON_NO_LOCATION
+            }
+        if (reason != null) {
+            trackSkyCheck(
+                AnalyticsEvents.CHECK_MY_SKY_STEP_UNAVAILABLE,
+                AnalyticsEvents.CHECK_MY_SKY_REASON to reason,
+            )
+        }
+        return availability
+    }
+
+    /** The user pressed "Check my sky"; null if it is no longer available. */
+    fun openSkyCheck(): SkyCheck.Availability.Ready? {
+        val ready = skyCheckAvailability() as? SkyCheck.Availability.Ready ?: return null
+        trackSkyCheck(AnalyticsEvents.CHECK_MY_SKY_STEP_OPENED, asterismParam(ready.asterism))
+        return ready
+    }
+
+    fun cancelSkyCheck(asterism: SkyCheck.Asterism) {
+        trackSkyCheck(AnalyticsEvents.CHECK_MY_SKY_STEP_CANCELLED, asterismParam(asterism))
+    }
+
+    /** Null [group] is "I can't see any". */
+    fun completeSkyCheck(
+        asterism: SkyCheck.Asterism,
+        group: Int?,
+    ) {
+        if (group == null) {
+            trackSkyCheck(AnalyticsEvents.CHECK_MY_SKY_STEP_NONE_VISIBLE, asterismParam(asterism))
+            applySkyCheck(SkyCheck.NOTHING_LIMIT)
+        } else {
+            val limit = SkyCheck.limitForGroup(group) ?: return
+            trackSkyCheck(
+                AnalyticsEvents.CHECK_MY_SKY_STEP_COMPLETED,
+                asterismParam(asterism),
+                AnalyticsEvents.CHECK_MY_SKY_GROUP to ('A' + group).toString(),
+            )
+            applySkyCheck(limit)
+        }
+    }
+
     /** A "Check my sky" answer: eases the limit there like a preset, and outlives the dialog. */
     fun applySkyCheck(magnitude: Double) {
+        trackLimit(magnitude, AnalyticsEvents.FAINTEST_LIMIT_SOURCE_CHECK_MY_SKY)
         viewModelScope.launch { skySettings.setLimit(magnitude, animate = true) }
+    }
+
+    private fun asterismParam(asterism: SkyCheck.Asterism) =
+        AnalyticsEvents.CHECK_MY_SKY_ASTERISM to asterism.id.name.lowercase()
+
+    private fun trackSkyCheck(
+        step: String,
+        vararg params: Pair<String, String>,
+    ) {
+        analytics.trackEvent(
+            AnalyticsEvents.CHECK_MY_SKY_EVENT,
+            mapOf(AnalyticsEvents.CHECK_MY_SKY_STEP to step) + params,
+        )
+    }
+
+    private fun trackLimit(
+        magnitude: Double?,
+        source: String,
+        preset: SkyPreset? = null,
+    ) {
+        val mag =
+            if (magnitude == null || SkySettings.normalize(magnitude) == null) {
+                AnalyticsEvents.FAINTEST_LIMIT_ALL
+            } else {
+                ((magnitude * 2).roundToInt() / 2.0).toString()
+            }
+        val params =
+            mutableMapOf(
+                AnalyticsEvents.FAINTEST_LIMIT_MAG to mag,
+                AnalyticsEvents.FAINTEST_LIMIT_SOURCE to source,
+            )
+        preset?.let { params[AnalyticsEvents.FAINTEST_LIMIT_PRESET] = it.name.lowercase() }
+        analytics.trackEvent(AnalyticsEvents.FAINTEST_LIMIT_EVENT, params)
     }
 
     /** The preset the limit is at, or heading to; null once anything else moves it. */
@@ -202,6 +289,7 @@ class LayersViewModel(
 
     /** A preset chip: eases the limit there over 600 ms; it outlives the sheet closing. */
     fun selectPreset(preset: SkyPreset) {
+        trackLimit(preset.magnitude, AnalyticsEvents.FAINTEST_LIMIT_SOURCE_PRESET, preset)
         viewModelScope.launch { skySettings.setLimit(preset.magnitude, animate = true) }
     }
 
@@ -219,6 +307,7 @@ class LayersViewModel(
         settings.starColors.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     fun setStarColors(enabled: Boolean) {
+        trackToggle("star_colors", enabled)
         viewModelScope.launch { settings.setStarColors(enabled) }
     }
 
@@ -236,6 +325,7 @@ class LayersViewModel(
         settings.firstMagnitudeGlow.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     fun setFirstMagnitudeGlow(enabled: Boolean) {
+        trackToggle("bright_star_glow", enabled)
         viewModelScope.launch { settings.setFirstMagnitudeGlow(enabled) }
     }
 

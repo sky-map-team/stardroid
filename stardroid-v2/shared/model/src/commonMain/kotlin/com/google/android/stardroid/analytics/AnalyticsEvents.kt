@@ -187,6 +187,33 @@ object AnalyticsEvents {
     const val LAYER_PARAMETER_KEY = "parameter"
     const val LAYER_PARAMETER_VALUE = "value"
 
+    // Sky legibility. The limit is logged where it is committed (drag end, preset, Check my sky),
+    // never per frame, rounded to 0.5 mag. Param names avoid GA4's built-in "source".
+    const val FAINTEST_LIMIT_EVENT = "faintest_limit_set_ev"
+    const val FAINTEST_LIMIT_MAG = "limit_mag"
+    const val FAINTEST_LIMIT_ALL = "all"
+    const val FAINTEST_LIMIT_SOURCE = "limit_source"
+    const val FAINTEST_LIMIT_SOURCE_SLIDER = "slider"
+    const val FAINTEST_LIMIT_SOURCE_PRESET = "preset"
+    const val FAINTEST_LIMIT_SOURCE_CHECK_MY_SKY = "check_my_sky"
+    const val FAINTEST_LIMIT_PRESET = "limit_preset"
+
+    // "Check my sky" funnel: opened -> completed / cancelled / none_visible. Unavailable fires once
+    // per Layers sheet open when the button is disabled, with the reason.
+    const val CHECK_MY_SKY_EVENT = "check_my_sky_ev"
+    const val CHECK_MY_SKY_STEP = "check_step"
+    const val CHECK_MY_SKY_STEP_OPENED = "opened"
+    const val CHECK_MY_SKY_STEP_UNAVAILABLE = "unavailable"
+    const val CHECK_MY_SKY_STEP_COMPLETED = "completed"
+    const val CHECK_MY_SKY_STEP_CANCELLED = "cancelled"
+    const val CHECK_MY_SKY_STEP_NONE_VISIBLE = "none_visible"
+    const val CHECK_MY_SKY_ASTERISM = "check_asterism"
+    const val CHECK_MY_SKY_GROUP = "check_group"
+    const val CHECK_MY_SKY_REASON = "check_reason"
+    const val CHECK_MY_SKY_REASON_NOT_DARK = "not_dark"
+    const val CHECK_MY_SKY_REASON_NOTHING_UP = "nothing_up"
+    const val CHECK_MY_SKY_REASON_NO_LOCATION = "no_location"
+
     // Object info and the gallery.
     const val OBJECT_INFO_VIEWED_EVENT = "object_info_viewed_ev"
     const val OBJECT_INFO_ID = "object_id"

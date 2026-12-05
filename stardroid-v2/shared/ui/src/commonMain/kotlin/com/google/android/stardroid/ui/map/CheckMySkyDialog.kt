@@ -62,13 +62,13 @@ import kotlin.math.max
 
 /**
  * "Check my sky" (sky-legibility.md §1.5). Knows nothing about the Layers sheet or the presets: it
- * reports the chosen limit through [onChoose] and the caller applies it.
+ * reports the chosen group (null for "I can't see any") through [onChoose] and the caller applies it.
  */
 @Composable
 internal fun CheckMySkyDialog(
     asterism: SkyCheck.Asterism,
     direction: SkyCheck.Direction,
-    onChoose: (Double) -> Unit,
+    onChoose: (group: Int?) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val name = stringResource(asterism.id.nameRes())
@@ -101,12 +101,12 @@ internal fun CheckMySkyDialog(
                         val letter = groupLetter(group)
                         val label = formattedStringResource(Res.string.check_my_sky_group, letter)
                         FilledTonalButton(
-                            onClick = { SkyCheck.limitForGroup(group)?.let(onChoose) },
+                            onClick = { onChoose(group) },
                             modifier = Modifier.semantics { contentDescription = label },
                         ) { Text(letter) }
                     }
                 }
-                TextButton(onClick = { onChoose(SkyCheck.NOTHING_LIMIT) }) {
+                TextButton(onClick = { onChoose(null) }) {
                     Text(stringResource(Res.string.check_my_sky_none))
                 }
             }
