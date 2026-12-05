@@ -16,6 +16,7 @@ import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.settings.FakeSettings
+import com.google.android.stardroid.settings.SkyCheck
 import com.google.android.stardroid.settings.SkyPreset
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
@@ -57,6 +58,41 @@ class LayersViewModelSkyTest {
             satellitesEnabled = false,
             notificationsEnabled = false,
         )
+
+    @Test
+    fun `check my sky says it needs a location without one`() {
+        assertThat(viewModel().skyCheckAvailability()).isEqualTo(SkyCheck.Availability.NoLocation)
+    }
+
+    @Test
+    fun `check my sky offers a well placed asterism for the location and time`() {
+        val vm =
+            LayersViewModel(
+                settings,
+                skySettings,
+                satellitesEnabled = false,
+                notificationsEnabled = false,
+                skyCheckLocation = { LatLong(50.0, 0.0) },
+                skyCheckClock = { Instant.parse("2027-04-15T23:00:00Z") },
+            )
+        val ready = vm.skyCheckAvailability() as SkyCheck.Availability.Ready
+        assertThat(ready.asterism.id).isEqualTo(SkyCheck.AsterismId.LITTLE_DIPPER)
+    }
+
+    @Test
+    fun `a check my sky answer lands on the limit and selects a preset only when it equals one`() =
+        runTest(dispatcher.scheduler) {
+            val vm = viewModel()
+            runCurrent()
+            vm.applySkyCheck(4.5)
+            advanceUntilIdle()
+            assertThat(vm.faintestStar.value).isEqualTo(4.5)
+            assertThat(vm.selectedPreset.value).isEqualTo(SkyPreset.SUBURB)
+            vm.applySkyCheck(SkyCheck.NOTHING_LIMIT)
+            advanceUntilIdle()
+            assertThat(settings.faintestStarState.value).isEqualTo(SkyCheck.NOTHING_LIMIT)
+            assertThat(vm.selectedPreset.value).isNull()
+        }
 
     @Test
     fun `faintest star defaults to no limit`() =

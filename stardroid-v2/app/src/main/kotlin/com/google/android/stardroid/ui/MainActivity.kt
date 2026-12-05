@@ -259,6 +259,7 @@ class MainActivity : ComponentActivity() {
                                 Log.e("VisibleStarCounter", message, cause)
                             },
                         ),
+                    skyCheckLocation = { locationController.locations.value },
                 )
             }
         }

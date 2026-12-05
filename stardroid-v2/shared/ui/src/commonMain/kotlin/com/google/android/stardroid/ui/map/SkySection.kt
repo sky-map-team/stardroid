@@ -30,6 +30,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -47,10 +48,16 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.render.api.StellarRamps
+import com.google.android.stardroid.settings.SkyCheck
 import com.google.android.stardroid.settings.SkyPreset
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.check_my_sky
+import com.google.android.stardroid.ui.resources.check_my_sky_hint
+import com.google.android.stardroid.ui.resources.check_my_sky_unavailable_light
+import com.google.android.stardroid.ui.resources.check_my_sky_unavailable_location
+import com.google.android.stardroid.ui.resources.check_my_sky_unavailable_stars
 import com.google.android.stardroid.ui.resources.layer_param_expand
 import com.google.android.stardroid.ui.resources.layers_group_sky
 import com.google.android.stardroid.ui.resources.sky_bright_star_glow
@@ -80,6 +87,9 @@ internal fun SkySection(
     faintestStar: Double?,
     selectedPreset: SkyPreset?,
     onPreset: (SkyPreset) -> Unit,
+    // Null hides the whole row, for previews that have no location source.
+    skyCheck: SkyCheck.Availability? = null,
+    onCheckMySky: () -> Unit = {},
     onPreview: (Double?) -> Unit,
     onCommit: (Double?) -> Unit,
     dimTowardHorizon: Boolean,
@@ -116,6 +126,7 @@ internal fun SkySection(
             dragging = null
             onPreset(it)
         }
+        skyCheck?.let { CheckMySkyEntry(it, onCheckMySky) }
         // The slider announces both; these would make a linear swipe read them twice.
         Row(Modifier.fillMaxWidth()) {
             Text(
@@ -214,6 +225,32 @@ private fun SkySummaryRow(
                     stringResource(Res.string.layers_group_sky),
                 ),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun CheckMySkyEntry(
+    availability: SkyCheck.Availability,
+    onClick: () -> Unit,
+) {
+    val ready = availability is SkyCheck.Availability.Ready
+    Column(Modifier.fillMaxWidth()) {
+        TextButton(onClick = onClick, enabled = ready) {
+            Text(stringResource(Res.string.check_my_sky))
+        }
+        Text(
+            stringResource(
+                when (availability) {
+                    is SkyCheck.Availability.Ready -> Res.string.check_my_sky_hint
+                    SkyCheck.Availability.NotDark -> Res.string.check_my_sky_unavailable_light
+                    SkyCheck.Availability.NothingUp -> Res.string.check_my_sky_unavailable_stars
+                    SkyCheck.Availability.NoLocation ->
+                        Res.string.check_my_sky_unavailable_location
+                },
+            ),
+            style = MaterialTheme.typography.bodySmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

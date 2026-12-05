@@ -18,9 +18,11 @@ import com.google.android.stardroid.data.satellites.ElementFreshness
 import com.google.android.stardroid.layers.LayerParameter
 import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.layers.SatelliteLayer
+import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.satellites.SatelliteUiStatus
 import com.google.android.stardroid.settings.Settings
+import com.google.android.stardroid.settings.SkyCheck
 import com.google.android.stardroid.settings.SkyPreset
 import com.google.android.stardroid.settings.SkySettings
 import kotlinx.coroutines.flow.Flow
@@ -34,6 +36,8 @@ import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.datetime.Clock
+import kotlinx.datetime.Instant
 
 /**
  * How healthy a layer's underlying data is, shown as a corner badge on its glyph.
@@ -100,6 +104,9 @@ class LayersViewModel(
     satelliteStatus: Flow<SatelliteUiStatus?> = flowOf(null),
     /** Null where there is no catalogue or location to count from; the Sky section then omits it. */
     visibleStars: VisibleStarCounter? = null,
+    /** Where the user is, for "Check my sky"; null while unknown, which disables that button. */
+    private val skyCheckLocation: () -> LatLong? = { null },
+    private val skyCheckClock: () -> Instant = { Clock.System.now() },
 ) : ViewModel() {
     private val toggleableIds = LayerRegistry.toggleableIds(satellitesEnabled)
 
@@ -177,6 +184,16 @@ class LayersViewModel(
     /** When the drag ends (or a tap or accessibility action sets the slider). */
     fun setFaintestStar(magnitude: Double?) {
         viewModelScope.launch { skySettings.commit(magnitude) }
+    }
+
+    /** Whether "Check my sky" can run now; asked when the sheet opens and when it is pressed. */
+    fun skyCheckAvailability(): SkyCheck.Availability =
+        skyCheckLocation()?.let { SkyCheck.availability(it, skyCheckClock()) }
+            ?: SkyCheck.Availability.NoLocation
+
+    /** A "Check my sky" answer: eases the limit there like a preset, and outlives the dialog. */
+    fun applySkyCheck(magnitude: Double) {
+        viewModelScope.launch { skySettings.setLimit(magnitude, animate = true) }
     }
 
     /** The preset the limit is at, or heading to; null once anything else moves it. */
