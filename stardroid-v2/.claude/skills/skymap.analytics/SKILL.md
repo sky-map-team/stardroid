@@ -207,7 +207,8 @@ with the `search` count for the same term (gotcha 13).
   and `limit_preset`; `check_my_sky_ev` by `check_step` (opened → completed / cancelled /
   none_visible; `unavailable` carries `check_reason`), `check_asterism`, `check_group`. Sky switches
   (`zoom_reveals`, `dim_toward_horizon`, `star_colors`, `bright_star_glow`, `hud`) ride on
-  `layer_toggled_ev` by `layer_name`. Event counts work without registration.
+  `layer_toggled_ev` by `layer_name`. `magnitude_info_opened_ev` (no params) counts opens of the
+  "About magnitude" popup. Event counts work without registration.
 - **Widgets** — `widget_pin_requested_ev` vs `widget_added_ev` vs `widget_removed_ev` per day
   (see the caveat in `AnalyticsEvents.kt` about what each counts). Net adds = added − removed.
 - **Announcements** — `announcement_shown_ev` vs `announcement_dismissed_ev` per day after a

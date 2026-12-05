@@ -220,6 +220,15 @@ class LayersViewModelSkyAnalyticsTest {
     }
 
     @Test
+    fun `opening the magnitude info logs one parameterless event per tap`() {
+        val vm = viewModel()
+        vm.magnitudeInfoOpened()
+        assertThat(events(AnalyticsEvents.MAGNITUDE_INFO_OPENED_EVENT).single()).isEmpty()
+        vm.magnitudeInfoOpened()
+        assertThat(events(AnalyticsEvents.MAGNITUDE_INFO_OPENED_EVENT)).hasSize(2)
+    }
+
+    @Test
     fun `the other sky switches reuse the layer toggle event`() =
         runTest(dispatcher.scheduler) {
             val vm = viewModel()

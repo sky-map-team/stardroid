@@ -120,6 +120,7 @@ internal fun SkySection(
     // Null hides the whole row, for previews that have no location source.
     skyCheck: SkyCheck.Availability? = null,
     onCheckMySky: () -> Unit = {},
+    onMagnitudeInfo: () -> Unit = {},
     onPreview: (Double?) -> Unit,
     onCommit: (Double?) -> Unit,
     dimTowardHorizon: Boolean,
@@ -183,7 +184,10 @@ internal fun SkySection(
                     )
                 },
         ) {
-            SkySummaryRow(label, valueText, expanded, { showInfo = true }) {
+            SkySummaryRow(label, valueText, expanded, {
+                showInfo = true
+                onMagnitudeInfo()
+            }) {
                 expanded = !expanded
             }
             if (expanded) {
