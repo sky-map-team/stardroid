@@ -130,8 +130,7 @@ class SkyCheckTest {
             SkyCheck.availability(northern, winterNight) as SkyCheck.Availability.Ready
         val altitude = altitudeDeg(ready.asterism.center, winterNight, northern)
         assertThat(ready.direction.height).isEqualTo(SkyCheck.heightOf(altitude))
-        // Orion's belt is about 23 degrees west of the meridian at local midnight in early
-        // January, so due south-west at 50N.
+        // About 30 degrees west of south at 50N, which falls in the south-west sector.
         assertThat(ready.direction.compass).isEqualTo(SkyCheck.Compass.SOUTH_WEST)
     }
 
