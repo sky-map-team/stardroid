@@ -1246,6 +1246,7 @@ fun LayersSheet(
             checkReady?.let { ready ->
                 CheckMySkyDialog(
                     asterism = ready.asterism,
+                    direction = ready.direction,
                     northDown = ready.northDown,
                     onChoose = {
                         layersViewModel.applySkyCheck(it)

@@ -13,6 +13,7 @@ import com.google.android.stardroid.astronomy.MeeusEphemeris
 import com.google.android.stardroid.astronomy.NAUTICAL_TWILIGHT_SUN_ALT_DEG
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.altitudeDeg
+import com.google.android.stardroid.astronomy.azimuthDeg
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import kotlinx.datetime.Instant
@@ -72,9 +73,9 @@ object SkyCheck {
     sealed interface Availability {
         data class Ready(
             val asterism: Asterism,
-            // The asterism is north of the zenith, so the observer faces north and sees the chart
-            // turned half way round: north down, east right.
-            val northDown: Boolean = false,
+            val direction: Direction,
+            // Facing north, so the chart is turned half way round: north down, east right.
+            val northDown: Boolean = northIsDown(direction.compass),
         ) : Availability
 
         /** The Sun is too high for faint stars to show. */
@@ -86,7 +87,31 @@ object SkyCheck {
         data object NoLocation : Availability
     }
 
-    /** The asterism highest in the sky, if it is dark and one is at least [MIN_ALTITUDE_DEG] up. */
+    enum class Compass { NORTH, NORTH_EAST, EAST, SOUTH_EAST, SOUTH, SOUTH_WEST, WEST, NORTH_WEST }
+
+    enum class Height { LOW, HALFWAY, HIGH, OVERHEAD }
+
+    /** Where to face and how far up to look, in words that need no compass or sensors. */
+    data class Direction(
+        val compass: Compass,
+        val height: Height,
+    )
+
+    /** The eight-point compass sector containing [azimuthDeg] (from north, eastward); wraps at 0. */
+    internal fun compassOf(azimuthDeg: Double): Compass {
+        val sector = ((azimuthDeg % 360.0 + 360.0) % 360.0 + 22.5) / 45.0
+        return Compass.entries[sector.toInt() % Compass.entries.size]
+    }
+
+    internal fun heightOf(altitudeDeg: Double): Height =
+        when {
+            altitudeDeg < 40.0 -> Height.LOW
+            altitudeDeg < 60.0 -> Height.HALFWAY
+            altitudeDeg < 75.0 -> Height.HIGH
+            else -> Height.OVERHEAD
+        }
+
+    /** The most findable asterism that is at least [MIN_ALTITUDE_DEG] up, once it is dark. */
     fun availability(
         location: LatLong,
         time: Instant,
@@ -96,23 +121,22 @@ object SkyCheck {
         if (altitudeDeg(sun, time, location) > NAUTICAL_TWILIGHT_SUN_ALT_DEG) {
             return Availability.NotDark
         }
-        val best =
-            ASTERISMS
-                .map { it to altitudeDeg(it.center, time, location) }
-                .filter { (_, altitude) -> altitude >= MIN_ALTITUDE_DEG }
-                .maxByOrNull { (_, altitude) -> altitude }
-        return best?.let { Availability.Ready(it.first, northIsDown(it.first, location)) }
-            ?: Availability.NothingUp
+        for (asterism in ASTERISMS) {
+            val altitude = altitudeDeg(asterism.center, time, location)
+            if (altitude < MIN_ALTITUDE_DEG) continue
+            val direction =
+                Direction(
+                    compassOf(azimuthDeg(asterism.center, time, location)),
+                    heightOf(altitude),
+                )
+            return Availability.Ready(asterism, direction)
+        }
+        return Availability.NothingUp
     }
 
-    /**
-     * True when [asterism] culminates north of the zenith, as Orion does from the
-     * south. Approximate: off the meridian the real sky is tilted by some other angle.
-     */
-    fun northIsDown(
-        asterism: Asterism,
-        location: LatLong,
-    ): Boolean = asterism.center.decDeg > location.latitudeDeg
+    /** Facing north, the sky is turned half way round, as Orion is from the south. */
+    internal fun northIsDown(compass: Compass): Boolean =
+        compass == Compass.NORTH || compass == Compass.NORTH_EAST || compass == Compass.NORTH_WEST
 
     // Positions are schematic: relative, in degrees, east to the left. Magnitudes are catalogue.
     val LITTLE_DIPPER =
@@ -201,5 +225,9 @@ object SkyCheck {
             ),
         )
 
-    val ASTERISMS = listOf(LITTLE_DIPPER, ORION, PLEIADES, SCORPIUS)
+    /**
+     * Easiest to find first. Orion's centre is its belt, the best-known sight in the sky; the
+     * Pleiades are faint and small, so they are only the fallback.
+     */
+    val ASTERISMS = listOf(ORION, SCORPIUS, LITTLE_DIPPER, PLEIADES)
 }
