@@ -98,10 +98,18 @@ class SkySettings(
         direction: Vector3,
         time: Instant,
         location: LatLong,
-    ): Double? {
-        val zenith = if (horizonDimmingActive.first()) zenithAt(time, location) else null
-        return HorizonDimming.limit(effectiveLimit.first(), direction, zenith)
-    }
+    ): Double? =
+        HorizonDimming.limit(
+            effectiveLimit.first(),
+            direction,
+            horizonZenith(time, location),
+        )
+
+    /** What [horizonZeniths] gives at [time], read once. */
+    suspend fun horizonZenith(
+        time: Instant,
+        location: LatLong,
+    ): Vector3? = if (horizonDimmingActive.first()) zenithAt(time, location) else null
 
     private fun zenithAt(
         time: Instant,

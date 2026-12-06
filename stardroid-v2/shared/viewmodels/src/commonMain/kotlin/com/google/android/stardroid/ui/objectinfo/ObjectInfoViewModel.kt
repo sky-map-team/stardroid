@@ -46,6 +46,7 @@ import com.google.android.stardroid.layers.utcMonthDay
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
@@ -256,6 +257,7 @@ class ObjectInfoViewModel(
             withContext(computeContext) {
                 candidates(
                     skySettings.effectiveLimit.first(),
+                    skySettings.horizonZenith(now(), location()),
                     skySettings.searchPin.pinned.first(),
                     skySettings.searchPin.body.first(),
                 )
@@ -452,6 +454,8 @@ class ObjectInfoViewModel(
      */
     private suspend fun candidates(
         limit: Double?,
+        /** Hidden is judged by [limit] lowered toward the horizon, as the map draws it. */
+        zenith: Vector3?,
         pinned: PinnedObject?,
         pinnedBody: SolarSystemBody?,
     ): List<TapCandidate> =
@@ -495,7 +499,10 @@ class ObjectInfoViewModel(
                             ) to ephemeris.magnitude(body, time)
                         }.filterNot { (candidate, magnitude) ->
                             candidate.id != pinnedBodyId &&
-                                HiddenObjects.isMagnitudeHidden(magnitude, limit)
+                                HiddenObjects.isMagnitudeHidden(
+                                    magnitude,
+                                    HorizonDimming.limit(limit, candidate.direction, zenith),
+                                )
                         }
                             .map { it.first }
                     }
@@ -506,15 +513,17 @@ class ObjectInfoViewModel(
                     .filter { it.id in carded }
                     // Stars and deep-sky objects past the limit are hidden or fading out, so
                     // their patch of sky finds nothing.
-                    .filterNot {
-                        HiddenObjects.isHidden(
-                            it.layerKind,
-                            it.magnitude,
-                            limit,
-                            it.sizeArcmin,
-                        )
+                    .mapNotNull {
+                        val direction = it.position.toGeocentricVector()
+                        val hidden =
+                            HiddenObjects.isHidden(
+                                it.layerKind,
+                                it.magnitude,
+                                HorizonDimming.limit(limit, direction, zenith),
+                                it.sizeArcmin,
+                            )
+                        if (hidden) null else TapCandidate(it.id, direction)
                     }
-                    .map { TapCandidate(it.id, it.position.toGeocentricVector()) }
             val showerCandidates =
                 showerDeferred.await()
                     .filter { it.id in carded }
@@ -529,7 +538,7 @@ class ObjectInfoViewModel(
                     HiddenObjects.isHidden(
                         pinned.layerKind,
                         pinned.magnitude,
-                        limit,
+                        HorizonDimming.limit(limit, pinned.direction, zenith),
                         pinned.sizeArcmin,
                     )
                 ) {
