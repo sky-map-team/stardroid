@@ -10,11 +10,14 @@
 package com.google.android.stardroid.ui.onboarding
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -50,9 +53,15 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.CompositingStrategy
+import androidx.compose.ui.graphics.compositeOver
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.text.font.FontWeight
@@ -134,8 +143,16 @@ private const val PANEL_MAX_FRACTION = 0.45f
  */
 private val SENSOR_CONTENT_MAX_WIDTH: Dp = 480.dp
 
+/** Slide 3's landscape grid: two columns of roughly 400dp. */
+private val SENSOR_GRID_MAX_WIDTH: Dp = 840.dp
+
 /** v1's bottom text-panel scrim (`#DD0B0F19` in `fragment_welcome_slide_1.xml`). */
 private val PanelScrim = Color(0xDD0B0F19)
+
+/** The opaque base under slide 3's icon tiles: [PanelScrim] without its transparency. */
+private val TileBase = PanelScrim.copy(alpha = 1f)
+
+private val TileShape = RoundedCornerShape(10.dp)
 
 /** Legibility scrim over the slide-2/3 photos (v1 used `#55000000`). */
 private val PhotoScrim = Color(0x55000000)
@@ -326,7 +343,7 @@ private fun ChromeTourSlide(
     satellitesEnabled: Boolean,
 ) {
     SlideLayout(
-        backdrop = { AssetBackdrop("welcome/welcome_sky_bg.webp", nightMode, scrim = false) },
+        backdrop = { AssetBackdrop("welcome/welcome_sky_bg.webp", nightMode, scrim = null) },
         illustration = { modifier ->
             ChromeTourDemo(
                 active = active,
@@ -446,56 +463,144 @@ private fun SensorSlide(
         )
     val state = sensorSlideState(hasCompass, hasAccelerometer, hasGyroscope)
 
+    val landscape = isLandscape()
+    val grid = landscape && state != SensorSlideState.CannotTrack
+    val scroll = rememberScrollState()
+
     Box(Modifier.fillMaxSize()) {
         AssetBackdrop("celestial_images/planets/cassini_iapetus.webp", nightMode)
         Column(
             Modifier
                 .fillMaxHeight()
-                // This slide has no separate text panel to set beside anything, so landscape
-                // only needs its content held to a readable block rather than stretched the
+                // Landscape has width to spare and no height, so the rows go into a grid there;
+                // otherwise the content is held to a readable block rather than stretched the
                 // full width of the window (see SENSOR_CONTENT_MAX_WIDTH).
                 .then(
-                    if (isLandscape()) {
-                        Modifier.widthIn(max = SENSOR_CONTENT_MAX_WIDTH)
-                    } else {
-                        Modifier.fillMaxWidth()
+                    when {
+                        grid -> Modifier.widthIn(max = SENSOR_GRID_MAX_WIDTH)
+                        landscape -> Modifier.widthIn(max = SENSOR_CONTENT_MAX_WIDTH)
+                        else -> Modifier.fillMaxWidth()
                     },
                 )
                 .align(Alignment.Center)
                 .statusBarsPadding()
-                .verticalScroll(rememberScrollState())
+                .fadingEdges(scroll)
+                .verticalScroll(scroll)
                 .padding(24.dp),
             verticalArrangement = Arrangement.Center,
         ) {
-            SlideTitle(Res.string.warm_welcome_slide3_title)
-            if (state != SensorSlideState.CannotTrack) {
-                ExpectationRow(
-                    Res.drawable.ic_compass,
-                    Res.string.warm_welcome_compass_approx_title,
-                    Res.string.warm_welcome_compass_approx_desc,
-                )
-                ExpectationRow(
-                    Res.drawable.ic_magnet,
-                    Res.string.warm_welcome_compass_magnets_title,
-                    Res.string.warm_welcome_compass_magnets_desc,
-                )
-                ExpectationRow(
-                    Res.drawable.ic_figure8,
-                    Res.string.warm_welcome_compass_figure8_title,
-                    Res.string.warm_welcome_compass_figure8_desc,
-                )
+            if (grid) {
+                SensorGrid(ready = state == SensorSlideState.Ready, nightMode = nightMode)
             } else {
-                SlideBody(Res.string.warm_welcome_slide3_no_sensors)
-            }
-            Spacer(Modifier.height(8.dp))
-            when (state) {
-                SensorSlideState.Ready -> SensorsChip(ready = true, nightMode = nightMode)
-                SensorSlideState.NoGyroscope -> SensorsChip(ready = false, nightMode = nightMode)
-                SensorSlideState.CannotTrack -> sensors.forEach { SensorRow(it, nightMode) }
+                TextPanel {
+                    SlideTitle(Res.string.warm_welcome_slide3_title)
+                    if (state == SensorSlideState.CannotTrack) {
+                        SlideBody(Res.string.warm_welcome_slide3_no_sensors)
+                        sensors.forEach { SensorRow(it, nightMode) }
+                    } else {
+                        Expectations.forEach { ExpectationRow(it) }
+                    }
+                }
+                if (state != SensorSlideState.CannotTrack) {
+                    Spacer(Modifier.height(16.dp))
+                    SensorsChip(ready = state == SensorSlideState.Ready, nightMode = nightMode)
+                }
             }
         }
     }
 }
+
+/** Slide 3's text sits on its own panel: the photo is too bright and busy for a scrim alone. */
+@Composable
+private fun TextPanel(content: @Composable ColumnScope.() -> Unit) =
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(PanelScrim, RoundedCornerShape(16.dp))
+            .padding(horizontal = 20.dp, vertical = 16.dp),
+        content = content,
+    )
+
+/** Landscape slide 3: the title and sensor chip take the first cell, the three rows the rest. */
+@Composable
+private fun SensorGrid(
+    ready: Boolean,
+    nightMode: Boolean,
+) {
+    val (approx, magnets, figure8) = Expectations
+    TextPanel {
+        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+            Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
+                SlideTitle(Res.string.warm_welcome_slide3_title)
+                SensorsChip(ready = ready, nightMode = nightMode)
+            }
+            ExpectationRow(approx, Modifier.weight(1f))
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
+            ExpectationRow(magnets, Modifier.weight(1f))
+            ExpectationRow(figure8, Modifier.weight(1f))
+        }
+    }
+}
+
+/**
+ * Fades an edge that has more content past it, so a slide that doesn't fit visibly continues
+ * rather than looking cut off by the bottom bar.
+ */
+private fun Modifier.fadingEdges(
+    scroll: ScrollState,
+    length: Dp = 32.dp,
+): Modifier =
+    graphicsLayer { compositingStrategy = CompositingStrategy.Offscreen }
+        .drawWithContent {
+            drawContent()
+            val fade = length.toPx()
+            if (scroll.canScrollBackward) {
+                drawRect(
+                    Brush.verticalGradient(listOf(Color.Black, Color.Transparent), 0f, fade),
+                    size = size.copy(height = fade),
+                    blendMode = BlendMode.DstOut,
+                )
+            }
+            if (scroll.canScrollForward) {
+                val top = size.height - fade
+                drawRect(
+                    Brush.verticalGradient(
+                        listOf(Color.Transparent, Color.Black),
+                        top,
+                        size.height,
+                    ),
+                    topLeft = Offset(0f, top),
+                    size = size.copy(height = fade),
+                    blendMode = BlendMode.DstOut,
+                )
+            }
+        }
+
+private data class Expectation(
+    val icon: DrawableResource,
+    val title: StringResource,
+    val body: StringResource,
+)
+
+private val Expectations =
+    listOf(
+        Expectation(
+            Res.drawable.ic_compass,
+            Res.string.warm_welcome_compass_approx_title,
+            Res.string.warm_welcome_compass_approx_desc,
+        ),
+        Expectation(
+            Res.drawable.ic_magnet,
+            Res.string.warm_welcome_compass_magnets_title,
+            Res.string.warm_welcome_compass_magnets_desc,
+        ),
+        Expectation(
+            Res.drawable.ic_figure8,
+            Res.string.warm_welcome_compass_figure8_title,
+            Res.string.warm_welcome_compass_figure8_desc,
+        ),
+    )
 
 private data class SensorCheckRow(
     val labelRes: StringResource,
@@ -506,18 +611,18 @@ private data class SensorCheckRow(
 /** An icon tile, a bold line and one sentence. */
 @Composable
 private fun ExpectationRow(
-    icon: DrawableResource,
-    title: StringResource,
-    body: StringResource,
+    expectation: Expectation,
+    modifier: Modifier = Modifier,
 ) {
-    Row(Modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.Top) {
+    val (icon, title, body) = expectation
+    Row(modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.Top) {
+        val primary = MaterialTheme.colorScheme.primary
         Box(
             Modifier
                 .size(40.dp)
-                .background(
-                    MaterialTheme.colorScheme.primary.copy(alpha = 0.2f),
-                    RoundedCornerShape(10.dp),
-                ),
+                // Opaque, so the tile doesn't pick up the grey of whatever is behind the panel.
+                .background(primary.copy(alpha = 0.16f).compositeOver(TileBase), TileShape)
+                .border(1.dp, primary.copy(alpha = 0.45f), TileShape),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -534,7 +639,10 @@ private fun ExpectationRow(
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
             )
-            Text(stringResource(body), style = MaterialTheme.typography.bodyMedium)
+            Text(
+                annotatedStringFromHtml(stringResource(body), null, null),
+                style = MaterialTheme.typography.bodyMedium,
+            )
         }
     }
 }
@@ -580,7 +688,7 @@ private fun SensorsChip(
 private fun AssetBackdrop(
     assetPath: String,
     nightMode: Boolean,
-    scrim: Boolean = true,
+    scrim: Color? = PhotoScrim,
 ) {
     rememberAssetBitmap(assetPath)?.let {
         Image(
@@ -591,11 +699,11 @@ private fun AssetBackdrop(
             modifier = Modifier.fillMaxSize(),
         )
     }
-    if (scrim) {
+    if (scrim != null) {
         Box(
             Modifier
                 .fillMaxSize()
-                .background(PhotoScrim),
+                .background(scrim),
         )
     }
 }
