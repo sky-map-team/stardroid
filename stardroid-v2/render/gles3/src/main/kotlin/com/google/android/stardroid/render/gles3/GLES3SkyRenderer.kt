@@ -17,6 +17,7 @@ import android.os.SystemClock
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.FrameLimit
+import com.google.android.stardroid.render.api.IconSprites
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.LabelDeclutterer
 import com.google.android.stardroid.render.api.LabelFader
@@ -24,9 +25,11 @@ import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.RendererInfo
+import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.SkyRenderer
+import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.Viewport
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
@@ -103,6 +106,9 @@ class GLES3SkyRenderer(
      */
     private val candidates = LabelDeclutterer.Candidates()
 
+    /** This frame's icon quads, reused across frames and layers like [candidates]. */
+    private val sprites = SpriteInstances()
+
     /**
      * Per-layer fade state. Keyed per layer because label texts are only unique within one, and
      * because a layer being switched off should take its fades with it.
@@ -129,7 +135,7 @@ class GLES3SkyRenderer(
     private class IconLayerCache(
         val scene: LayerScene,
         val density: Float,
-        val gpuData: IconGpuData,
+        val icons: IconSprites,
     )
 
     private class LabelLayerCache(
@@ -332,18 +338,21 @@ class GLES3SkyRenderer(
                 points.mesh.count - points.glowCount,
             )
 
-            // 3b. Icon points: screen-space textured quads, above the plain dots.
-            val iconGpu = cachedIcon(layerId, scene, viewport.density)
-            IconDrawer.draw(
+            // 3b. Icon points: screen-space textured quads above the plain dots, laid out by the
+            // shared IconSprites and drawn one instanced call per image.
+            val icons = cachedIcon(layerId, scene, viewport.density)
+            sprites.clear()
+            icons.layout(camera, projection, viewport, sprites, limit)
+            batch.drawRuns(
                 gl = gl,
-                batch = batch,
-                gpu = iconGpu,
-                cache = textureCache,
-                camera = camera,
-                projection = projection,
-                viewport = viewport,
+                instances = sprites,
+                viewportWidthPx = viewport.widthPx.toFloat(),
+                viewportHeightPx = viewport.heightPx.toFloat(),
                 nightMode = state.nightMode,
-                limit = limit,
+                haloColor = Rgba.TRANSPARENT,
+                haloTexels = 0f,
+                textureId = { textureCache.textureId(icons.refs[it]) },
+                texelSize = { SpriteBatch.NO_TEXEL },
             )
 
             // 4. Labels.
@@ -405,7 +414,7 @@ class GLES3SkyRenderer(
         val version = scenesVersion.get()
         if (version == drawOrderVersion) return
         pruneCache(imageCache) { ImageDrawer.release(textureCache, it.gpuData) }
-        pruneCache(iconCache) { IconDrawer.release(textureCache, it.gpuData) }
+        pruneCache(iconCache) { releaseIcons(it.icons) }
         pruneCache(labelCache) { LabelDrawer.release(gl, it.gpuData) }
         pruneCache(pointCache) { it.mesh.release(gl) }
         pruneCache(lineCache) { it.mesh.release(gl) }
@@ -493,15 +502,22 @@ class GLES3SkyRenderer(
         layerId: LayerId,
         scene: LayerScene,
         density: Float,
-    ): IconGpuData {
+    ): IconSprites {
         val existing = iconCache[layerId]
         if (existing != null && existing.scene === scene && existing.density == density) {
-            return existing.gpuData
+            return existing.icons
         }
-        val gpu = IconDrawer.build(scene.points, textureCache, density)
-        existing?.let { IconDrawer.release(textureCache, it.gpuData) }
-        iconCache[layerId] = IconLayerCache(scene, density, gpu)
-        return gpu
+        // Claim the new icons' textures before releasing the old ones, so an image both use
+        // keeps its texture.
+        val icons = IconSprites.build(scene.points, density)
+        for (ref in icons.refs) textureCache.retain(ref)
+        existing?.let { releaseIcons(it.icons) }
+        iconCache[layerId] = IconLayerCache(scene, density, icons)
+        return icons
+    }
+
+    private fun releaseIcons(icons: IconSprites) {
+        for (ref in icons.refs) textureCache.release(ref)
     }
 
     private fun cachedLabel(

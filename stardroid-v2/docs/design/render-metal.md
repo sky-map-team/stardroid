@@ -39,10 +39,10 @@ counts), Xcode's build-time shader compilation, and contributors who know only S
 The vertex builders, `ImageQuad`, `ImageCache` and the label and icon pipeline are what
 "shared" means in practice: of labels, only turning text into pixels is platform code. The
 builders write plain `FloatArray`s rather than `java.nio` buffers, which iOS lacks. GLES3 copies
-`PointVertices` into a direct buffer and uses the shared `ScreenSpace` (sky-legibility audit X1,
-phases A–B). **Follow-up:** its icons and labels move onto `IconSprites` and `LabelFrame` (X1
-phases C–D), each with pixel-level verification on a device, since they change how Android
-draws.
+`PointVertices` into a direct buffer, uses the shared `ScreenSpace`, and draws `IconSprites`'
+`SpriteInstances` run by run (sky-legibility audit X1, phases A–C). **Follow-up:** its labels
+move onto `LabelAtlas` and `LabelFrame` (X1 phase D), with pixel-level verification on a
+device, since that changes how Android draws text.
 
 ## 3. Shaders
 

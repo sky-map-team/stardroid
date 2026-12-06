@@ -111,11 +111,70 @@ class SpriteBatch(private val program: ShaderProgram) {
         haloTexels: Float,
     ) {
         if (size == 0) return
+        begin(gl, viewportWidthPx, viewportHeightPx, nightMode, haloColor, haloTexels)
+        drawQueued(gl, textureId, texelSize, size)
+        clear()
+    }
+
+    /**
+     * Draws [instances] one run at a time, each with the texture [textureId] gives its run's
+     * texture index; a run whose texture is 0 (an unavailable image, D24) is skipped.
+     *
+     * GL ES 3.0 has no base-instance draw, so each run's slice is copied into this batch's buffer
+     * and uploaded on its own: the same uploads and draw calls as one [flush] per texture.
+     */
+    @Suppress("LongParameterList")
+    fun drawRuns(
+        gl: GlState,
+        instances: SpriteInstances,
+        viewportWidthPx: Float,
+        viewportHeightPx: Float,
+        nightMode: Boolean,
+        haloColor: Rgba,
+        haloTexels: Float,
+        textureId: (Int) -> Int,
+        texelSize: (Int) -> FloatArray,
+    ) {
+        check(size == 0) { "drawRuns() with quads still queued by add()" }
+        if (instances.size == 0) return
+        begin(gl, viewportWidthPx, viewportHeightPx, nightMode, haloColor, haloTexels)
+        for (run in 0 until instances.runCount) {
+            val texture = instances.runTexture[run]
+            val id = textureId(texture)
+            if (id == 0) continue
+            val count = instances.runSize[run]
+            reserve(count)
+            data.clear()
+            data.put(
+                instances.data,
+                instances.runFirst[run] * floatsPerInstance,
+                count * floatsPerInstance,
+            )
+            drawQueued(gl, id, texelSize(texture), count)
+        }
+        data.clear()
+    }
+
+    /** Room for [count] instances; what the buffer held is not kept. */
+    private fun reserve(count: Int) {
+        if (count <= capacity) return
+        capacity = maxOf(count, capacity * 2)
+        data = directFloatBuffer(capacity * floatsPerInstance)
+    }
+
+    @Suppress("LongParameterList")
+    private fun begin(
+        gl: GlState,
+        viewportWidthPx: Float,
+        viewportHeightPx: Float,
+        nightMode: Boolean,
+        haloColor: Rgba,
+        haloTexels: Float,
+    ) {
         ensureVao(gl)
         gl.useProgram(program)
         gl.blend(GlState.BlendMode.ALPHA)
         GLES30.glUniform2f(program.uniform("uViewportPx"), viewportWidthPx, viewportHeightPx)
-        GLES30.glUniform2f(program.uniform("uTexelSize"), texelSize[0], texelSize[1])
         GLES30.glUniform1i(program.uniform("uNightMode"), if (nightMode) 1 else 0)
         GLES30.glUniform4f(
             program.uniform("uHaloColor"),
@@ -126,21 +185,29 @@ class SpriteBatch(private val program: ShaderProgram) {
         )
         GLES30.glUniform1f(program.uniform("uHaloTexels"), haloTexels)
         GLES30.glUniform1i(program.uniform("uTexture"), 0)
-        if (textureId != 0) gl.bindTexture(textureId)
+    }
 
+    /** Uploads the first [count] instances in [data] and draws them with [textureId] bound. */
+    private fun drawQueued(
+        gl: GlState,
+        textureId: Int,
+        texelSize: FloatArray,
+        count: Int,
+    ) {
+        GLES30.glUniform2f(program.uniform("uTexelSize"), texelSize[0], texelSize[1])
+        if (textureId != 0) gl.bindTexture(textureId)
         data.position(0)
-        data.limit(size * floatsPerInstance)
+        data.limit(count * floatsPerInstance)
         gl.bindVertexArray(vao)
         GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, vbo)
         GLES30.glBufferData(
             GLES30.GL_ARRAY_BUFFER,
-            size * floatsPerInstance * FLOAT_BYTES,
+            count * floatsPerInstance * FLOAT_BYTES,
             data,
             GLES30.GL_DYNAMIC_DRAW,
         )
         data.limit(data.capacity())
-        GLES30.glDrawArraysInstanced(GLES30.GL_TRIANGLE_STRIP, 0, 4, size)
-        clear()
+        GLES30.glDrawArraysInstanced(GLES30.GL_TRIANGLE_STRIP, 0, 4, count)
     }
 
     // Binds through gl rather than raw GL calls — see PointDrawer.upload's KDoc for why. This
@@ -170,7 +237,7 @@ class SpriteBatch(private val program: ShaderProgram) {
     }
 
     companion object {
-        const val FLOATS_PER_INSTANCE = 13
+        const val FLOATS_PER_INSTANCE = SpriteInstances.FLOATS_PER_INSTANCE
         private const val INITIAL_CAPACITY = 128
 
         /** An RGBA texture modulated by a tint: deep-sky markers, shower radiants. */

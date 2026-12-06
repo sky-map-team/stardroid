@@ -11,8 +11,9 @@ end to end on both platforms, and compared the GLES3, Metal and GLES1 render pat
 
 **Progress:** B1–B3 (with D3, including the horizon-aware "too faint" label) in PR 1442.
 D2 + S5 in PR 1443. S1, S7, N3 in PR 1445. S2, S3, S4, X2, X3, N1, N2, N8 in PR 1446.
-S6, S8, S9, S10, S11, N4–N7, N9 in PR 1451. X1 phases A–B in PR 1454. Open: S7b (measure
-first), N10 (maintainer's call), X1 phases C–D (later, gated on the baseline under X1).
+S6, S8, S9, S10, S11, N4–N7, N9 in PR 1451. X1 phases A–B in PR 1454. X1 phase C in the
+phase C PR. Open: S7b (measure first), N10 (decided: Material's disabled colour), X1 phase D
+(gated on the baseline under X1).
 
 **No code was changed when this was written.** Line numbers are as of `0d153cc2` and will
 drift: find each place by the quoted text, not by the number.
@@ -369,6 +370,21 @@ X1, master, X1), GLES3 draw time:
 | X1 | 7.41 / 8.0 / 9.4 ms | 7.51 / 8.5 / 10.6 ms |
 | master | 7.39 / 8.2 / 9.6 ms | 7.50 / 9.2 / 10.5 ms |
 | X1 | 7.60 / 8.3 / 9.1 ms | 7.70 / 8.6 / 10.0 ms |
+
+**X1 C result:** pixel-identical, and faster. `IconRenderTest` renders icons offscreen (mixed
+images, the magnitude limit, night mode, and 289 icons over three images) and logs each frame's
+SHA-256. All four hashes matched master's. `RendererPerfTest`'s scene has no icons, so
+`SpritePerfTest` (opt-in: `-e glBenchmarks true`) times frames of 2,000 icons over eight images.
+Master and phase C alternated, three runs each:
+
+| Build | mean | p50 | p90 | p99 |
+|---|---|---|---|---|
+| master | 9.7–11.8 ms | 8.6–12.6 ms | 13.8–14.2 ms | 15.4–17.8 ms |
+| X1 C | 2.8–6.6 ms | 2.8–4.5 ms | 4.3–11.8 ms | 5.4–12.7 ms |
+
+The old drawer wrote each float into the direct buffer one `put` at a time, about 26,000 calls
+a frame here. `IconSprites` fills a `FloatArray`, and `SpriteBatch.drawRuns` bulk-copies each
+run.
 
 ### X2 — ObjectInfoViewModel and SearchViewModel take the shared limit state, not loose flows
 
