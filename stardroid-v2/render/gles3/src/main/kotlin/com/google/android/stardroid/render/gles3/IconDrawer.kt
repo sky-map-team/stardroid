@@ -15,6 +15,7 @@ import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.Rgba
+import com.google.android.stardroid.render.api.ScreenSpace
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.Viewport
@@ -91,7 +92,7 @@ object IconDrawer {
         limit: FrameLimit,
     ) {
         if (gpu.sprites.isEmpty()) return
-        val dotThreshold = frustumDotThreshold(camera, viewport)
+        val dotThreshold = ScreenSpace.frustumDotThreshold(camera, viewport)
         val lookDir = camera.lineOfSight
         val width = viewport.widthPx.toFloat()
         val height = viewport.heightPx.toFloat()
@@ -110,8 +111,8 @@ object IconDrawer {
             if (alpha <= 0f) continue
             val screen = projection.worldToScreen(sprite.pos) ?: continue
             // Flip to GL's bottom-left origin, and pixel-snap as GLES1 does to reduce aliasing.
-            val x = floor(screen.xPx) + PIXEL_SNAP
-            val y = floor(height - screen.yPx) + PIXEL_SNAP
+            val x = floor(screen.xPx) + ScreenSpace.PIXEL_SNAP
+            val y = floor(height - screen.yPx) + ScreenSpace.PIXEL_SNAP
             batch.add(
                 centerXPx = x,
                 centerYPx = y,
@@ -163,7 +164,4 @@ object IconDrawer {
     ) {
         for (ref in gpu.refs) cache.release(ref)
     }
-
-    /** v1's `MAGIC_OFFSET`: snapping to a half-open pixel centre reduces texture aliasing. */
-    const val PIXEL_SNAP = 0.25f
 }

@@ -71,6 +71,23 @@ class VertexBuildersTest {
     }
 
     @Test
+    fun points_withAFixedBrightnessAreNeverFadedByTheLimit() {
+        val built =
+            PointVertices.build(
+                listOf(PointPrimitive(Vector3.UNIT_X, PointAppearance.Fixed(red, sizeDp = 4.0))),
+            )
+        val magnitude = built.data[8].toDouble()
+        assertThat(StellarRamps.magnitudeAlpha(magnitude, -30.0)).isEqualTo(1f)
+    }
+
+    @Test
+    fun points_fromAnEmptySceneBuildNothing() {
+        val built = PointVertices.build(emptyList())
+        assertThat(built.vertexCount).isEqualTo(0)
+        assertThat(built.data.size).isEqualTo(0)
+    }
+
+    @Test
     fun lines_emitTwoSidesPerVertexWithNeighbours() {
         val a = Vector3.UNIT_X
         val b = Vector3(1.0, 0.01, 0.0).normalized()

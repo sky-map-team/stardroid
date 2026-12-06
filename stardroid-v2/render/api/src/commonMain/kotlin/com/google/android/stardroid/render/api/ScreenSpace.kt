@@ -19,8 +19,7 @@ import kotlin.math.tan
 /**
  * Screen-space arithmetic for the drawers that project sky positions on the CPU — icons and
  * labels — rather than letting a vertex shader do it. Shared so the two cannot drift (a label is
- * placed relative to the thing it names), and so every backend agrees (D128). Transcribed from
- * `:render:gles3`'s ScreenSpace.
+ * placed relative to the thing it names), and so every backend agrees (D128).
  */
 object ScreenSpace {
     /** v1's `MAGIC_OFFSET`: snapping to a half-open pixel centre reduces texture aliasing. */
