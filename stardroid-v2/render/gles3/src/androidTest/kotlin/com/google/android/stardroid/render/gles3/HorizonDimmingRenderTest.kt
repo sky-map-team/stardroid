@@ -21,14 +21,11 @@ import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.common.truth.Truth.assertThat
 import org.junit.After
-import org.junit.Assume.assumeTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.lang.reflect.Proxy
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import javax.microedition.khronos.opengles.GL10
 
 /**
  * "Dim toward the horizon" (sky-legibility.md §10.2, W7) through the whole GLES3 renderer, on a
@@ -36,52 +33,18 @@ import javax.microedition.khronos.opengles.GL10
  */
 @RunWith(AndroidJUnit4::class)
 class HorizonDimmingRenderTest {
-    private var gl: OffscreenGlContext? = null
-    private var fbo = 0
-    private var texture = 0
+    private lateinit var target: OffscreenTarget
 
-    // GLSurfaceView.Renderer takes a GL10 it never uses here: every call goes through GLES30.
-    private val gl10 =
-        Proxy.newProxyInstance(GL10::class.java.classLoader, arrayOf(GL10::class.java)) { _, _, _ ->
-            null
-        } as GL10
+    private val gl10 get() = target.gl10
 
     @Before
     fun setUp() {
-        gl = OffscreenGlContext.createOrNull()
-        assumeTrue("No GL ES 3.0 context available on this device", gl != null)
-        texture = genTexture()
-        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture)
-        GLES30.glTexImage2D(
-            GLES30.GL_TEXTURE_2D,
-            0,
-            GLES30.GL_RGBA8,
-            SIZE,
-            SIZE,
-            0,
-            GLES30.GL_RGBA,
-            GLES30.GL_UNSIGNED_BYTE,
-            null,
-        )
-        val names = IntArray(1)
-        GLES30.glGenFramebuffers(1, names, 0)
-        fbo = names[0]
-        GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
-        GLES30.glFramebufferTexture2D(
-            GLES30.GL_FRAMEBUFFER,
-            GLES30.GL_COLOR_ATTACHMENT0,
-            GLES30.GL_TEXTURE_2D,
-            texture,
-            0,
-        )
+        target = OffscreenTarget.createOrSkip(SIZE, SIZE)
     }
 
     @After
     fun tearDown() {
-        if (fbo != 0) GLES30.glDeleteFramebuffers(1, intArrayOf(fbo), 0)
-        if (texture != 0) deleteTextures(GlState(), intArrayOf(texture))
-        gl?.release()
-        gl = null
+        if (::target.isInitialized) target.release()
     }
 
     @Test
@@ -109,7 +72,7 @@ class HorizonDimmingRenderTest {
         renderer.setRenderState(state)
         val star = PointPrimitive(Vector3(0.0, 1.0, 0.0), PointAppearance.Stellar(4.0))
         renderer.submit(LayerId("stars"), LayerScene(30, points = listOf(star)))
-        GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
+        target.bind()
         renderer.onDrawFrame(gl10)
 
         val pixel = ByteBuffer.allocateDirect(4).order(ByteOrder.nativeOrder())
