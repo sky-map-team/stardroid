@@ -70,7 +70,9 @@ class SpriteBufferRingTest {
         repeat(9) { frame ->
             val commands = commandBuffer()
             ring.beginFrame(commands)
-            seen += ring.write(floatArrayOf(frame.toFloat()), 1)!!.first
+            val (buffer, at) = ring.write(floatArrayOf(frame.toFloat()), 1)!!
+            assertThat(at).isEqualTo(0)
+            seen += buffer
             finish(commands)
         }
 
@@ -92,6 +94,7 @@ class SpriteBufferRingTest {
         assertThat(floatsAt(grown, 0, 3)).isEqualTo(listOf(0f, 1f, 2f))
         assertThat(floatsAt(grown, (big.size - 1) * Float.SIZE_BYTES, 1))
             .isEqualTo(listOf(big.size - 1f))
+        assertThat(floatsAt(small, 0, 1)).isEqualTo(listOf(7f))
     }
 
     @Test

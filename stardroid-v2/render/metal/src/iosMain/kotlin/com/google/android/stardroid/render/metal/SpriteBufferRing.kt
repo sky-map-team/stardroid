@@ -24,9 +24,8 @@ import kotlin.concurrent.atomics.AtomicBoolean
 import kotlin.concurrent.atomics.ExperimentalAtomicApi
 
 /**
- * Per-frame sprite instance data, packed into one reused buffer per frame in flight instead of a
- * new buffer per draw (audit S7b). Each slot grows to its high-water mark, as GLES3's
- * SpriteBatch does.
+ * Per-frame sprite instance data, packed into one reused buffer per frame in flight. Each slot
+ * grows to its high-water mark.
  *
  * A slot is busy from [beginFrame] until that frame's command buffer completes. If the GPU still
  * holds the next slot, the frame falls back to one-off buffers rather than blocking.
@@ -55,8 +54,9 @@ internal class SpriteBufferRing(
     }
 
     /**
-     * Copies the first [floats] of [data] into this frame's buffer and returns it with the byte
-     * offset the copy starts at, or null if Metal could not allocate.
+     * Copies the first [floats] of [data] into this frame's buffer, or into a one-off buffer at
+     * offset 0 if the frame's slot was busy. Returns the buffer and the copy's byte offset, or
+     * null if Metal could not allocate.
      */
     fun write(
         data: FloatArray,
@@ -78,7 +78,7 @@ internal class SpriteBufferRing(
         var buffer = buffers[slot]
         if (buffer == null || offset + bytes > buffer.length.toInt()) {
             // Earlier draws this frame keep the old buffer alive: the command buffer retains it.
-            val capacity = maxOf(bytes, (buffer?.length?.toInt() ?: MIN_BYTES / 2) * 2)
+            val capacity = maxOf(bytes, MIN_BYTES, 2 * (buffer?.length?.toInt() ?: 0))
             buffer =
                 device.newBufferWithLength(capacity.toULong(), MTLResourceStorageModeShared)
                     ?: return null
