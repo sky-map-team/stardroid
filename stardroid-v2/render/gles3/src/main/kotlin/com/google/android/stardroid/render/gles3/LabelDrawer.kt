@@ -24,6 +24,7 @@ import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.Rgba
+import com.google.android.stardroid.render.api.ScreenSpace
 import com.google.android.stardroid.render.api.SizeFloor
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
@@ -292,9 +293,9 @@ object LabelDrawer {
         if (gpu.pageTextureIds.isEmpty() || gpu.glyphs.isEmpty()) return
 
         val lookDir = camera.lineOfSight
-        val dotThreshold = frustumDotThreshold(camera, viewport)
+        val dotThreshold = ScreenSpace.frustumDotThreshold(camera, viewport)
         val magLimit = LabelDeclutterer.magnitudeThreshold(camera.fovDeg)
-        val pxPerDeg = pixelsPerDegree(camera, viewport)
+        val pxPerDeg = ScreenSpace.pixelsPerDegree(camera, viewport)
 
         candidates.clear()
         for (glyphIndex in gpu.glyphs.indices) {
@@ -364,8 +365,8 @@ object LabelDrawer {
             val detailAlpha = if (glyph.hasDetail) 1f else NO_DETAIL_ALPHA
             // Pixel-snap to reduce texture aliasing (v1's MAGIC_OFFSET). floor, not toInt():
             // truncation toward zero would snap negative edge coordinates upward.
-            val snappedX = floor(candidates.screenX[i]) + IconDrawer.PIXEL_SNAP
-            val snappedY = floor(candidates.screenY[i]) + IconDrawer.PIXEL_SNAP
+            val snappedX = floor(candidates.screenX[i]) + ScreenSpace.PIXEL_SNAP
+            val snappedY = floor(candidates.screenY[i]) + ScreenSpace.PIXEL_SNAP
             batch.add(
                 centerXPx = snappedX,
                 centerYPx = snappedY,

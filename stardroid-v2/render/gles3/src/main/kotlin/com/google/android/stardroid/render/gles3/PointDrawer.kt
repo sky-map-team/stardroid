@@ -12,17 +12,17 @@ package com.google.android.stardroid.render.gles3
 import android.opengl.GLES30
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.FrameLimit
-import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
-import com.google.android.stardroid.render.api.StellarRamps
+import com.google.android.stardroid.render.api.PointVertices
+import com.google.android.stardroid.render.api.PointVertices.Companion.FLOATS_PER_VERTEX
 import java.nio.FloatBuffer
 
-/** One layer's points, interleaved as `(x, y, z, r, g, b, a, sizeDp, magnitude)` per vertex. */
+/** One layer's points in a direct buffer, laid out as [PointVertices] describes. */
 class PointBuffers(
     val data: FloatBuffer,
     val vertexCount: Int,
-    /** Glow-only points, first in [data]; see PointVertices. */
-    val glowCount: Int = 0,
+    /** Glow-only points, first in [data]; see [PointVertices]. */
+    val glowCount: Int,
 )
 
 /**
@@ -32,11 +32,9 @@ class PointBuffers(
  * because `glPointSize` is per-draw-call state there. Here size is a per-vertex shader output,
  * so the runs are gone.
  *
- * The split between what is baked and what is a uniform is the interesting part. Colour tint,
- * brightness and size depend only on the scene, so they are baked here. Alpha's dependence
- * on `RenderState.magnitudeLimit`, and the night-mode transform, are *not* — they go to the
- * shader as uniforms, which is why this buffer survives a magnitude-limit change or a night-mode
- * toggle that would rebuild every GLES1 point buffer in the scene.
+ * The vertices come from [PointVertices], which Metal draws too; its KDoc says what is baked and
+ * what is a uniform. Baking only scene-dependent style is why this buffer survives a
+ * magnitude-limit change or a night-mode toggle that would rebuild every GLES1 point buffer.
  *
  * Also gone with the fixed-function pipeline: `GL_POINT_SMOOTH`, which GL ES is permitted to
  * ignore. A field report on 2026-09-18 had a real Samsung device drawing hard-edged squares
@@ -44,57 +42,12 @@ class PointBuffers(
  * itself, so the disc is the same shape on every device.
  */
 object PointDrawer {
-    /** Floats per vertex: position 3, colour 4, size 1, magnitude 1. */
-    const val FLOATS_PER_VERTEX = 9
-
-    /**
-     * A magnitude no real object reaches, for points whose brightness is fixed rather than
-     * catalogued. `magnitudeAlpha` leaves these alone at any limit.
-     */
-    private const val NO_MAGNITUDE = -1e9f
-
-    /** Stands in for a `null` magnitude limit — nothing is ever fainter than this. */
-    const val NO_MAGNITUDE_LIMIT = 1e9f
-
-    /** Pure: interleaves [allPoints] into one vertex buffer. No GL, no [RenderState]. */
+    /** Pure: [PointVertices.build] copied into a direct buffer. No GL. */
     fun build(allPoints: List<PointPrimitive>): PointBuffers {
-        // Icon points are textured quads owned by IconDrawer; this drawer draws only the dots.
-        // Glow-only points first, drawn before the layer's images (PointVertices).
-        val (glows, others) =
-            allPoints
-                .filterNot { it.appearance is PointAppearance.Icon }
-                .partition { it.appearance is PointAppearance.Glow }
-        val points = glows + others
-        val data = directFloatBuffer(points.size * FLOATS_PER_VERTEX)
-        for (point in points) {
-            val pos = point.pos
-            data.put(pos.x.toFloat()).put(pos.y.toFloat()).put(pos.z.toFloat())
-            when (val appearance = point.appearance) {
-                is PointAppearance.Stellar -> {
-                    val color = StellarRamps.starColor(appearance.colorIndex, appearance.magnitude)
-                    data.put(color.r).put(color.g).put(color.b).put(color.a)
-                    data.put(StellarRamps.starSizeDp(appearance.magnitude))
-                    data.put(appearance.magnitude.toFloat())
-                }
-                is PointAppearance.Glow -> {
-                    // Alpha 0 hides the disc and ring; the glow takes its alpha elsewhere.
-                    val color = appearance.color
-                    data.put(color.r).put(color.g).put(color.b).put(0f)
-                    data.put(StellarRamps.starSizeDp(appearance.magnitude))
-                    data.put(appearance.magnitude.toFloat())
-                }
-                is PointAppearance.Fixed -> {
-                    val color = appearance.color
-                    data.put(color.r).put(color.g).put(color.b).put(color.a)
-                    data.put(appearance.sizeDp.toFloat())
-                    data.put(NO_MAGNITUDE)
-                }
-                is PointAppearance.Icon ->
-                    error("Icon points are textured quads drawn by IconDrawer, not styled dots")
-            }
-        }
-        data.rewind()
-        return PointBuffers(data, points.size, glows.size)
+        val vertices = PointVertices.build(allPoints)
+        val data = directFloatBuffer(vertices.data.size)
+        data.put(vertices.data).rewind()
+        return PointBuffers(data, vertices.vertexCount, vertices.glowCount)
     }
 
     /**
@@ -143,7 +96,7 @@ object PointDrawer {
         GLES30.glUniform1f(program.uniform("uDensity"), density)
         GLES30.glUniform1f(
             program.uniform("uMagnitudeLimit"),
-            limit.limit?.toFloat() ?: NO_MAGNITUDE_LIMIT,
+            limit.limit?.toFloat() ?: PointVertices.NO_MAGNITUDE_LIMIT,
         )
         GLES30.glUniform1i(program.uniform("uNightMode"), if (nightMode) 1 else 0)
         GLES30.glUniform1f(program.uniform("uHaloStrength"), haloStrength)

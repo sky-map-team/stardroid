@@ -11,9 +11,8 @@ end to end on both platforms, and compared the GLES3, Metal and GLES1 render pat
 
 **Progress:** B1–B3 (with D3, including the horizon-aware "too faint" label) in PR 1442.
 D2 + S5 in PR 1443. S1, S7, N3 in PR 1445. S2, S3, S4, X2, X3, N1, N2, N8 in PR 1446.
-S6, S8, S9, S10, S11, N4–N7, N9 in the cleanup PR. Open: X1 (phases A–B need a before/after
-RendererPerfTest on one device), S7b (measure first), N10 (maintainer's call), X1 phases C–D
-(later).
+S6, S8, S9, S10, S11, N4–N7, N9 in PR 1451. X1 phases A–B in PR 1454. Open: S7b (measure
+first), N10 (maintainer's call), X1 phases C–D (later, gated on the baseline under X1).
 
 **No code was changed when this was written.** Line numbers are as of `0d153cc2` and will
 drift: find each place by the quoted text, not by the number.
@@ -345,6 +344,31 @@ the same physical device before and after, and compare the frame-time percentile
 For D, also time `cachedLabel` (the atlas rebuild) with a trace section or log, on the star
 layer and on the planet layer, before and after. Attach the numbers to the PR. If p95 frame time
 or the rebuild time is worse by more than noise, stop and report; don't tune it in the same PR.
+
+**Baseline** (before X1; Pixel 9 Pro at 120 Hz, master `b8fcea5f`, three runs of
+`RendererPerfTest` on the fdroid debug build). Frame rate saturates at 120 fps on this panel,
+so compare the GLES3 draw time it reports:
+
+| GLES3 draw time | mean | p50 | p90 | p99 |
+|---|---|---|---|---|
+| Opaque | 7.38–7.42 ms | 7.3–7.4 ms | 8.0–8.4 ms | 8.9–10.0 ms |
+| Translucent | 7.44–7.47 ms | 7.4 ms | 8.2–8.5 ms | 9.7–10.1 ms |
+
+First frame after scene submission: 553–663 ms. Within one sitting, runs agree to about
+±0.3 ms at p90. Between sittings, though, master's opaque p90 moved from 8.0–8.4 ms to
+8.2–9.2 ms with no code change (the phone's temperature and load differ). So compare builds
+interleaved in one sitting, not against this table. On this phone the debug and release builds
+share a package name but not a signing key, so a run means uninstalling the installed app first.
+
+**X1 A–B result:** no regression. Master and the X1 branch alternated in one sitting (master,
+X1, master, X1), GLES3 draw time:
+
+| Run | Opaque mean / p90 / p99 | Translucent mean / p90 / p99 |
+|---|---|---|
+| master | 7.52 / 9.2 / 10.7 ms | 7.49 / 9.2 / 11.4 ms |
+| X1 | 7.41 / 8.0 / 9.4 ms | 7.51 / 8.5 / 10.6 ms |
+| master | 7.39 / 8.2 / 9.6 ms | 7.50 / 9.2 / 10.5 ms |
+| X1 | 7.60 / 8.3 / 9.1 ms | 7.70 / 8.6 / 10.0 ms |
 
 ### X2 — ObjectInfoViewModel and SearchViewModel take the shared limit state, not loose flows
 
