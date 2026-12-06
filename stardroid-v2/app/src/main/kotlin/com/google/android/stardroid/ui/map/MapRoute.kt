@@ -151,7 +151,7 @@ fun MapRoute(
                 if (stampOn) {
                     track += pointingBefore
                     launch {
-                        while (isActive) {
+                        while (isActive && track.size < STAMP_TRACK_MAX_SAMPLES) {
                             delay(STAMP_TRACK_INTERVAL_MS)
                             track += mapViewModel.arStampPointing()
                         }
@@ -186,6 +186,7 @@ fun MapRoute(
                     snackbarHostState.showSnackbar(shareFailedMessage)
                 }
             } finally {
+                sampler?.cancel()
                 // We own both captures (SkyShare never recycles what it is handed), and the
                 // null-still path falls back to shareSky, which takes its own capture.
                 map?.recycle()
@@ -251,6 +252,8 @@ fun MapRoute(
                         // The FOV maths needs the preview's real aspect: displayMetrics can
                         // exclude system bars the view still fills, skewing the map's FOV.
                         view.doOnLayout {
+                            // The layer may have been toggled off before the first layout.
+                            if (!view.isAttachedToWindow) return@doOnLayout
                             val long = maxOf(it.width, it.height).toDouble()
                             val short = minOf(it.width, it.height).toDouble()
                             arCamera.bind(
@@ -497,5 +500,6 @@ private suspend fun PointerInputScope.detectSkyGestures(
 /** Max distance between two taps that still counts as a double tap (in dp). */
 private const val DOUBLE_TAP_SLOP_DP = 32
 
-// TODO(ar-debug-stamp)
+// TODO(ar-debug-stamp): pose sampling through the exposure; capped so a hung capture can't grow it.
 private const val STAMP_TRACK_INTERVAL_MS = 250L
+private const val STAMP_TRACK_MAX_SAMPLES = 120

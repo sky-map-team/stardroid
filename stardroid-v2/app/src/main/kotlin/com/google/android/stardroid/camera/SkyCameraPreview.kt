@@ -96,6 +96,7 @@ class SkyCameraPreview(
     private var manualExposure: ArManualExposure? = null
 
     /** What the last [takeStill] did, for the share debug stamp (TODO(ar-debug-stamp)). */
+    @Volatile
     var lastStillReport: ArStillReport? = null
         private set
 
@@ -124,6 +125,8 @@ class SkyCameraPreview(
                 }
             }
         }
+
+    @Volatile
     private var lastCaptureInfo: CaptureInfo? = null
 
     /** Whether the device offers a vendor night mode (CameraX Extensions) for stills. */
@@ -327,7 +330,7 @@ class SkyCameraPreview(
      * the camera isn't running or the capture fails (the caller falls back to map-only).
      *
      * [StillMode.AUTO] keeps the user's exposure settings (manual ISO/shutter, compensation)
-     * while we tune; [StillMode.NIGHT] takes the vendor night capture when the device has one,
+     * while we tune (TODO(ar-debug-stamp)); [StillMode.NIGHT] takes the vendor night capture when the device has one,
      * and that session ignores them.
      *
      * Sized for sharing, not for the sensor: a full-resolution still is ~48 MB on a 12 MP
