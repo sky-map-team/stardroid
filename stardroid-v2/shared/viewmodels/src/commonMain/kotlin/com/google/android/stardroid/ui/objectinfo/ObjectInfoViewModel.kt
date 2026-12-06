@@ -293,9 +293,20 @@ class ObjectInfoViewModel(
 
     private suspend fun nowFactsFor(info: ObjectInfo): List<CardFact> =
         buildList {
-            val limit = skySettings.effectiveLimit.first()
+            val time = now()
+            val observer = location()
             val body = SolarSystemIds.bodyFor(info.id)
-            val liveMagnitude = body?.let { ephemeris.magnitude(it, now()) }
+            val liveMagnitude = body?.let { ephemeris.magnitude(it, time) }
+            // Judged by the limit the map draws there, horizon dimming included, so the card says
+            // "too faint" wherever the map has dropped the object.
+            val direction =
+                body?.let { ephemeris.topocentricPosition(it, time, observer) } ?: info.position
+            val limit =
+                if (direction != null) {
+                    skySettings.limitToward(direction.toGeocentricVector(), time, observer)
+                } else {
+                    skySettings.effectiveLimit.first()
+                }
             val hidden =
                 if (liveMagnitude != null) {
                     HiddenObjects.isMagnitudeHidden(liveMagnitude, limit)

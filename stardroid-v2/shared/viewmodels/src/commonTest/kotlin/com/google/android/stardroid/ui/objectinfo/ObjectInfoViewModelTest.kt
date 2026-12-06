@@ -13,6 +13,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.SatellitePass
+import com.google.android.stardroid.astronomy.SkyModel
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.Tle
 import com.google.android.stardroid.astronomy.dayOfCycle
@@ -579,6 +580,31 @@ class ObjectInfoViewModelTest {
             shown.show(SIRIUS_ID)
             runCurrent()
             assertThat(shown.live.value?.now.orEmpty()).doesNotContain(CardFact.TooFaint)
+        }
+
+    @Test
+    fun `the card of a star horizon dimming hides says it is too faint to see`() =
+        testScope.runCurrentTest {
+            // Within the 6.0 limit, but below the horizon dimming takes 1.5 off it.
+            val nadir = -SkyModel.localFrame(NOW, LONDON).up
+            repository.infos[SIRIUS_ID] =
+                objectInfo(SIRIUS_ID, "Low").copy(
+                    layerKind = LayerKind.STARS,
+                    magnitude = 5.5,
+                    position = RaDec.fromGeocentricVector(nadir),
+                )
+
+            fun card(dimming: Boolean): List<CardFact> {
+                val fake = FakeSettings()
+                fake.faintestStarState.value = 6.0
+                fake.dimTowardHorizonState.value = dimming
+                val vm = viewModel(skySettings = SkySettings(fake))
+                vm.show(SIRIUS_ID)
+                runCurrent()
+                return vm.live.value?.now.orEmpty()
+            }
+            assertThat(card(dimming = true)).contains(CardFact.TooFaint)
+            assertThat(card(dimming = false)).doesNotContain(CardFact.TooFaint)
         }
 
     @Test

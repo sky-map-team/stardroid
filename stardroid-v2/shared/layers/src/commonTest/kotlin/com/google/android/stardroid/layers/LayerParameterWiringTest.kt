@@ -156,6 +156,8 @@ class LayerParameterWiringTest {
             val settings = FakeSettings()
             settings.faintestStarState.value = 4.5
             settings.zoomRevealsState.value = true
+            // Uranus is low here, so dimming would mark it on its own; the test below covers that.
+            settings.dimTowardHorizonState.value = false
             val sky = SkySettings(settings)
             // Zoomed in: the effective limit passes Uranus (about 5.7), the raw 4.5 does not.
             sky.reportFov(3.0)
@@ -169,6 +171,28 @@ class LayerParameterWiringTest {
 
             assertThat(labels.filter { it.startsWith("URANUS") }).isNotEmpty()
             assertThat(labels.none { it.contains("too faint") }).isTrue()
+        }
+
+    @Test
+    fun `a pinned planet is judged by the limit horizon dimming lowers`() =
+        runTest {
+            suspend fun labelsWith(dimming: Boolean): List<String> {
+                val settings = FakeSettings()
+                settings.faintestStarState.value = 6.0
+                settings.dimTowardHorizonState.value = dimming
+                val sky = SkySettings(settings)
+                sky.searchPin.pin(null, SolarSystemBody.URANUS)
+                val layer =
+                    registryOver(settings, skySettings = sky).layers.single {
+                        it.id == SolarSystemLayer.LAYER_ID
+                    }
+                val labels = layer.scenes().first().labels.map { it.text }
+                return labels.filter { it.startsWith("URANUS") }
+            }
+            // Uranus (about 5.7) is within 6.0, but just below the horizon here, where dimming
+            // takes 1.5 off the limit.
+            assertThat(labelsWith(dimming = true).single()).contains("too faint")
+            assertThat("too faint" in labelsWith(dimming = false).single()).isFalse()
         }
 
     @Test

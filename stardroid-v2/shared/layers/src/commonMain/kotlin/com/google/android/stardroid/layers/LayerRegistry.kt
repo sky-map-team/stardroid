@@ -150,6 +150,7 @@ class LayerRegistry(
                             settings,
                             skySettings.searchPin.body,
                             skySettings.effectiveLimit,
+                            skySettings.horizonZeniths(clock, location),
                         ),
                     ),
             )
