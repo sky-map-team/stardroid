@@ -21,6 +21,10 @@ class ArCaptureViewModel : ViewModel() {
     // Night by default; takeStill falls back to auto where the device has no night mode.
     var stillMode by mutableStateOf(SkyCameraPreview.StillMode.NIGHT)
 
+    // TODO(ar-debug-stamp): temporary, with the share stamp. On by default; MapRoute only
+    // honours it where the stamp is available (debug builds or the beta flag).
+    var debugStamp by mutableStateOf(true)
+
     // Never recycled here: the layout sheet may still be drawing them (see SkyShare).
     var shareLayouts by mutableStateOf<SkyShare.ShareLayouts?>(null)
 }

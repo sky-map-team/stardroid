@@ -52,9 +52,11 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.core.view.doOnLayout
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.google.android.stardroid.BuildConfig
 import com.google.android.stardroid.R
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.camera.SkyCameraPreview
@@ -71,8 +73,10 @@ import com.google.android.stardroid.ui.objectinfo.WidgetPromoRow
 import com.google.android.stardroid.ui.search.SearchViewModel
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.isActive
 import kotlinx.coroutines.launch
 import kotlin.math.max
 import kotlin.math.min
@@ -117,6 +121,9 @@ fun MapRoute(
     // flips off mid-flight: the entry points simply stop being offered.
     val cameraArEnabled = experimentConfig.isEnabled(Experiment.CAMERA_AR)
     val shareEnabled = experimentConfig.isEnabled(Experiment.SHARE_SKY)
+    // The share stamp is a tuning aid: beta (via the flag) and debug builds only.
+    val debugStampAvailable =
+        BuildConfig.DEBUG || experimentConfig.isEnabled(Experiment.AR_DEBUG_STAMP)
     var showWidgetsSheet by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -135,17 +142,57 @@ fun MapRoute(
         mapViewModel.logMenuItem(AnalyticsEvents.SHARE_SKY_LABEL)
         scope.launch {
             val map = if (arModeOn) SkyShare.captureMap(glSurfaceView) else null
+            val pointingBefore = if (map != null) mapViewModel.arStampPointing() else null
+            // The one place the stamp's availability and the user's switch are combined.
+            val stampOn = debugStampAvailable && capture.debugStamp && pointingBefore != null
             var still: Bitmap? = null
+            val track = mutableListOf<ArStampPointing>()
+            // Samples the pose through the exposure so the stamp shows how the phone drifted.
+            val sampler =
+                if (stampOn) {
+                    track += pointingBefore
+                    launch {
+                        while (isActive && track.size < STAMP_TRACK_MAX_SAMPLES) {
+                            delay(STAMP_TRACK_INTERVAL_MS)
+                            track += mapViewModel.arStampPointing()
+                        }
+                    }
+                } else {
+                    null
+                }
             try {
-                still = if (map != null) arCamera.takeStill(capture.stillMode) else null
+                still =
+                    if (map != null) {
+                        arCamera.takeStill(capture.stillMode, diagnostics = stampOn)
+                    } else {
+                        null
+                    }
+                sampler?.cancel()
                 if (map != null && still != null) {
                     // The composites use the scrim exactly as rendered (night floor included).
                     val scrim = mapViewModel.renderState.first().cameraScrim
-                    capture.shareLayouts = SkyShare.arShareLayouts(context, map, still, scrim)
+                    val stamp =
+                        if (stampOn) {
+                            debugStampLines(
+                                context,
+                                mapViewModel,
+                                arCamera,
+                                pointingBefore,
+                                track,
+                                map,
+                                still,
+                                scrim,
+                            )
+                        } else {
+                            null
+                        }
+                    capture.shareLayouts =
+                        SkyShare.arShareLayouts(context, map, still, scrim, stamp)
                 } else if (!SkyShare.shareSky(context, glSurfaceView)) {
                     snackbarHostState.showSnackbar(shareFailedMessage)
                 }
             } finally {
+                sampler?.cancel()
                 // We own both captures (SkyShare never recycles what it is handed), and the
                 // null-still path falls back to shareSky, which takes its own capture.
                 map?.recycle()
@@ -186,7 +233,9 @@ fun MapRoute(
         hasArCamera = arCamera.hasCamera && cameraArEnabled,
         hasCameraPermission = hasCameraPermission,
         onRequestCameraPermission = onRequestCameraPermission,
-        arExtraControls = { StillModeControl(capture, arCamera, previewLuma, appliedScrim) },
+        arExtraControls = {
+            StillModeControl(capture, arCamera, previewLuma, appliedScrim, debugStampAvailable)
+        },
     ) { onTap, onDoubleTap ->
         // The camera layer's plumbing lives while the layer is on: the preview binds under the
         // GL surface, the view model's zoom/exposure decisions reach the hardware, and leaving
@@ -206,16 +255,21 @@ fun MapRoute(
             AndroidView(
                 factory = { viewContext ->
                     PreviewView(viewContext).also { view ->
-                        val metrics = viewContext.resources.displayMetrics
-                        val long = maxOf(metrics.widthPixels, metrics.heightPixels).toDouble()
-                        val short = minOf(metrics.widthPixels, metrics.heightPixels).toDouble()
-                        arCamera.bind(
-                            previewView = view,
-                            lifecycleOwner = lifecycleOwner,
-                            viewAspectLongOverShort = long / short,
-                            onPreviewLuma = mapViewModel::onArPreviewLuma,
-                            onReady = mapViewModel::onArCameraReady,
-                        )
+                        // The FOV maths needs the preview's real aspect: displayMetrics can
+                        // exclude system bars the view still fills, skewing the map's FOV.
+                        view.doOnLayout {
+                            // The layer may have been toggled off before the first layout.
+                            if (!view.isAttachedToWindow) return@doOnLayout
+                            val long = maxOf(it.width, it.height).toDouble()
+                            val short = minOf(it.width, it.height).toDouble()
+                            arCamera.bind(
+                                previewView = view,
+                                lifecycleOwner = lifecycleOwner,
+                                viewAspectLongOverShort = long / short,
+                                onPreviewLuma = mapViewModel::onArPreviewLuma,
+                                onReady = mapViewModel::onArCameraReady,
+                            )
+                        }
                     }
                 },
                 modifier = Modifier.matchParentSize(),
@@ -295,6 +349,7 @@ private fun StillModeControl(
     arCamera: SkyCameraPreview,
     previewLuma: Double,
     appliedScrim: Double,
+    debugStampAvailable: Boolean,
 ) {
     val night = capture.stillMode == SkyCameraPreview.StillMode.NIGHT
     Column(modifier = Modifier.padding(vertical = 4.dp)) {
@@ -317,6 +372,20 @@ private fun StillModeControl(
                 color = MaterialTheme.colorScheme.onSurface,
                 modifier = Modifier.padding(start = 10.dp),
             )
+        }
+        if (debugStampAvailable) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Switch(
+                    checked = capture.debugStamp,
+                    onCheckedChange = { capture.debugStamp = it },
+                )
+                Text(
+                    "Debug stamp on shared image",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(start = 10.dp),
+                )
+            }
         }
         Text(
             "Preview brightness ${(previewLuma * 100).roundToInt()}% " +
@@ -443,3 +512,7 @@ private suspend fun PointerInputScope.detectSkyGestures(
 
 /** Max distance between two taps that still counts as a double tap (in dp). */
 private const val DOUBLE_TAP_SLOP_DP = 32
+
+// TODO(ar-debug-stamp): pose sampling through the exposure; capped so a hung capture can't grow it.
+private const val STAMP_TRACK_INTERVAL_MS = 250L
+private const val STAMP_TRACK_MAX_SAMPLES = 120
