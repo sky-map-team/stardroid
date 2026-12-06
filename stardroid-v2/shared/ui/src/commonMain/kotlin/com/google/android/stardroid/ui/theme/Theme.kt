@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.ui.theme
 
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
@@ -106,6 +107,9 @@ data class DocumentColors(
 
 fun documentColors(nightMode: Boolean): DocumentColors =
     if (nightMode) NightDocumentColors else DayDocumentColors
+
+/** Material's disabled text and icon colour, the same as a disabled `Switch` or button draws. */
+val ColorScheme.disabledContent: Color get() = onSurface.copy(alpha = 0.38f)
 
 /** Bridges a renderer [Rgba] to a Compose [Color] so chrome can reuse the map's own palette. */
 fun Rgba.toComposeColor(): Color = Color(red = r, green = g, blue = b, alpha = a)

@@ -248,6 +248,7 @@ import com.google.android.stardroid.ui.resources.tonight_button
 import com.google.android.stardroid.ui.resources.tutorial_button
 import com.google.android.stardroid.ui.resources.whats_new_button
 import com.google.android.stardroid.ui.resources.widgets_button
+import com.google.android.stardroid.ui.theme.disabledContent
 import com.google.android.stardroid.ui.theme.statusColors
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -1554,8 +1555,7 @@ private fun LayerRowContent(
     onExpandToggle: () -> Unit,
     onLongClick: () -> Unit,
 ) {
-    val contentColor =
-        if (enabled) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+    val colors = MaterialTheme.colorScheme
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -1582,24 +1582,19 @@ private fun LayerRowContent(
         Icon(
             painterResource(icon),
             contentDescription = null,
-            tint = contentColor,
+            tint = if (enabled) colors.primary else colors.disabledContent,
         )
         Column(Modifier.weight(1f)) {
             Text(
                 stringResource(label),
                 style = MaterialTheme.typography.bodyLarge,
-                color =
-                    if (enabled) {
-                        MaterialTheme.colorScheme.onSurface
-                    } else {
-                        MaterialTheme.colorScheme.outline
-                    },
+                color = if (enabled) colors.onSurface else colors.disabledContent,
             )
             if (subtitle != null) {
                 Text(
                     stringResource(subtitle),
                     style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color = if (enabled) colors.onSurfaceVariant else colors.disabledContent,
                 )
             }
         }
