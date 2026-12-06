@@ -1217,8 +1217,8 @@ fun LayersSheet(
     // Reference elements are a fixed set; anything else (all object layers, and whatever
     // future layers land) stays in the object group in registry order.
     val (reference, objects) = toggles.partition { it.id in REFERENCE_LAYER_IDS }
-    // Customize opens the sheet full height: at half height the expanded layer is usually
-    // below the sheet's visible part, out of reach of the scroll that brings it into view.
+    // Full height when opened via Customize: at half height the expanded row is usually below
+    // the visible part, so scrolling can't reach it.
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = expandLayer != null)
     val scope = rememberCoroutineScope()
     // While the Faintest object slider is dragged the sheet turns see-through and everything
@@ -1427,11 +1427,14 @@ private fun LayerRow(
         LayerHelpDialog(icon = icon, label = label, help = help, onDismiss = { showHelp = false })
     }
     val bringIntoView = remember { BringIntoViewRequester() }
-    if (initiallyExpanded) {
+    // Once only: a rotation must not undo the user's own scrolling.
+    var scrolledIntoView by rememberSaveable(label) { mutableStateOf(false) }
+    if (initiallyExpanded && expanded && !scrolledIntoView) {
         LaunchedEffect(Unit) {
             // After the first layout, so the row has a position to scroll to.
             withFrameNanos {}
             bringIntoView.bringIntoView()
+            scrolledIntoView = true
         }
     }
     Column(Modifier.bringIntoViewRequester(bringIntoView)) {
