@@ -494,18 +494,16 @@ private fun SensorSlide(
             } else {
                 TextPanel {
                     SlideTitle(Res.string.warm_welcome_slide3_title)
-                    if (state != SensorSlideState.CannotTrack) {
-                        Expectations.forEach { ExpectationRow(it) }
-                    } else {
+                    if (state == SensorSlideState.CannotTrack) {
                         SlideBody(Res.string.warm_welcome_slide3_no_sensors)
+                        sensors.forEach { SensorRow(it, nightMode) }
+                    } else {
+                        Expectations.forEach { ExpectationRow(it) }
                     }
                 }
-                Spacer(Modifier.height(16.dp))
-                when (state) {
-                    SensorSlideState.Ready -> SensorsChip(ready = true, nightMode = nightMode)
-                    SensorSlideState.NoGyroscope ->
-                        SensorsChip(ready = false, nightMode = nightMode)
-                    SensorSlideState.CannotTrack -> sensors.forEach { SensorRow(it, nightMode) }
+                if (state != SensorSlideState.CannotTrack) {
+                    Spacer(Modifier.height(16.dp))
+                    SensorsChip(ready = state == SensorSlideState.Ready, nightMode = nightMode)
                 }
             }
         }
