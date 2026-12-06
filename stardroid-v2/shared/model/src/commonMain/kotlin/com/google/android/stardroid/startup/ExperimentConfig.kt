@@ -57,7 +57,7 @@ enum class Experiment(val key: String) {
 
     /**
      * The "Debug stamp" switch in the AR still controls, which prints capture diagnostics onto
-     * the shared image. Set for beta in Remote Config; debug builds always have it.
+     * the shared image. Debug builds always have it.
      */
     AR_DEBUG_STAMP("ar_debug_stamp_enabled"),
 }

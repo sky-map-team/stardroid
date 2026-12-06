@@ -142,11 +142,13 @@ fun MapRoute(
         scope.launch {
             val map = if (arModeOn) SkyShare.captureMap(glSurfaceView) else null
             val pointingBefore = if (map != null) mapViewModel.arStampPointing() else null
+            // The one place the stamp's availability and the user's switch are combined.
+            val stampOn = debugStampAvailable && capture.debugStamp && pointingBefore != null
             var still: Bitmap? = null
             val track = mutableListOf<ArStampPointing>()
             // Samples the pose through the exposure so the stamp shows how the phone drifted.
             val sampler =
-                if (debugStampAvailable && capture.debugStamp && pointingBefore != null) {
+                if (stampOn) {
                     track += pointingBefore
                     launch {
                         while (isActive) {
@@ -164,7 +166,7 @@ fun MapRoute(
                     // The composites use the scrim exactly as rendered (night floor included).
                     val scrim = mapViewModel.renderState.first().cameraScrim
                     val stamp =
-                        if (debugStampAvailable && capture.debugStamp && pointingBefore != null) {
+                        if (stampOn) {
                             debugStampLines(
                                 context,
                                 mapViewModel,
