@@ -12,8 +12,8 @@ end to end on both platforms, and compared the GLES3, Metal and GLES1 render pat
 **Progress:** B1–B3 (with D3, including the horizon-aware "too faint" label) in PR 1442.
 D2 + S5 in PR 1443. S1, S7, N3 in PR 1445. S2, S3, S4, X2, X3, N1, N2, N8 in PR 1446.
 S6, S8, S9, S10, S11, N4–N7, N9 in PR 1451. X1 phases A–B in PR 1454. N10 in PR 1456
-(Material's disabled colour everywhere). X1 phase C in PR 1458, phase D in PR 1460. Open:
-S7b (measure first).
+(Material's disabled colour everywhere). X1 phase C in PR 1458, phase D in PR 1460. S7b
+(measured, then fixed) in PR 1463. None open.
 
 **No code was changed when this was written.** Line numbers are as of `0d153cc2` and will
 drift: find each place by the quoted text, not by the number.
@@ -656,12 +656,39 @@ naming `ImageUniforms.fade.x` in `image.metal`), use it, and fix the KDoc to lis
 `MetalShaderConstantParityTest` checks the frame slots against `common.metal`, add the same
 check for this slot against `image.metal`.
 
-**S7b (optional, measure first).** `MetalSkyRenderer.drawSprites` allocates a new
-`MTLBuffer` (`newBufferWithBytes`) on every call. That is once per layer with icons or labels,
-every frame, where GLES3's `SpriteBatch` reuses one buffer grown to a high-water mark. Apple's
-guidance is to reuse buffers through a small ring, one per frame in flight. Only do this if
-Instruments shows the allocation in a pinch or pan trace. Today's cost is unmeasured, and a
-ring needs care because the GPU may still be reading the previous frame's buffer.
+**S7b (done: measured, then fixed in PR 1463).** `MetalSkyRenderer.drawSprites` allocated a
+new `MTLBuffer` (`newBufferWithBytes`) on every call. That is once per layer with icons or
+labels, every frame, where GLES3's `SpriteBatch` reuses one buffer grown to a high-water mark.
+Apple's guidance is to reuse buffers through a small ring, one per frame in flight, which needs
+care because the GPU may still be reading the previous frame's buffer.
+
+*Measured 2026-12-06.* No Instruments trace was taken: a pinch or pan trace
+needs a person at a device, and the simulator is enough to count allocations. Instead, a
+temporary probe (not committed) counted and timed every `newBufferWithBytes` call in
+`drawSprites`, and timed every `encode`. The iOS app (Debug build) was made to redraw at every
+display refresh on the iPhone 18 Pro simulator (iOS 27.2), showing its default view: Saturn,
+Neptune, Algenib, the grid and constellation lines. Each figure is an average over a 300-frame
+window, eight windows each:
+
+| | Before | After (ring) |
+|---|---|---|
+| Sprite buffers allocated per frame | 7 (3.1 KB in all, largest 1.5 KB) | 0 (3 in the first frames) |
+| CPU time writing sprite instances per frame | 0.94–1.08 ms | 0.017–0.019 ms |
+| CPU time in `encode` per frame | 2.07–2.35 ms | 1.14–1.36 ms |
+
+There is one allocation for each `drawSprites` call that has sprites, so the count follows how
+many layers show icons or labels, not how many labels there are: a label-heavy view adds bytes,
+not calls. The simulator runs Metal on the Mac's GPU through a translation layer, so an
+allocation there probably costs more than on an iPhone. Even so, allocation took nearly half
+of `encode`'s time, which was reason enough to build the ring without waiting for a device trace.
+
+`SpriteBufferRing` keeps one shared buffer for each frame in flight (three, CAMetalLayer's
+default drawable count). A frame packs all its sprite draws into its slot's buffer at
+increasing offsets, and the slot grows to its high-water mark. A slot stays busy until the
+command buffer of the frame that used it completes. If the GPU still holds the next slot, that
+frame falls back to one-off buffers (the old behaviour) rather than block the main thread.
+`SpriteBufferRingTest`, which runs on the iOS simulator, covers packing, reuse, growth and the
+busy fallback.
 
 ### S8 — SolarSystemLayer small duplications
 

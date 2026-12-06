@@ -35,8 +35,6 @@ import com.google.android.stardroid.render.api.SkyRenderer
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.Viewport
 import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.cinterop.addressOf
-import kotlinx.cinterop.usePinned
 import platform.Foundation.NSProcessInfo
 import platform.Metal.MTLBufferProtocol
 import platform.Metal.MTLClearColorMake
@@ -52,7 +50,6 @@ import platform.Metal.MTLPrimitiveTypeTriangleStrip
 import platform.Metal.MTLRenderCommandEncoderProtocol
 import platform.Metal.MTLRenderPassDescriptor
 import platform.Metal.MTLRenderPipelineStateProtocol
-import platform.Metal.MTLResourceStorageModeShared
 import platform.Metal.MTLTextureProtocol
 import platform.UIKit.UIImage
 import kotlin.concurrent.Volatile
@@ -120,6 +117,7 @@ class MetalSkyRenderer(
     private val faders = HashMap<LayerId, LabelFader>()
     private val labelFrame = LabelFrame()
     private val sprites = SpriteInstances()
+    private val spriteBuffers = SpriteBufferRing(device)
     private var drawOrderSource: Map<LayerId, LayerScene>? = null
     private var drawOrder: List<Pair<LayerId, LayerScene>> = emptyList()
 
@@ -190,6 +188,7 @@ class MetalSkyRenderer(
     ) {
         // Build what changed first: new layers stage their textures, and the copies into them
         // have to be encoded before the render pass that samples them.
+        spriteBuffers.beginFrame(commandBuffer)
         val order = refreshDrawOrder()
         val state = renderState
         for ((layerId, scene) in order) {
@@ -332,15 +331,9 @@ class MetalSkyRenderer(
         textureFor: (Int) -> Pair<MTLTextureProtocol, FloatArray>?,
     ) {
         if (sprites.size == 0) return
-        val bytes = sprites.size * INSTANCE_BYTES
-        val instances =
-            sprites.data.usePinned {
-                device.newBufferWithBytes(
-                    it.addressOf(0),
-                    bytes.toULong(),
-                    MTLResourceStorageModeShared,
-                )
-            } ?: return
+        val (instances, base) =
+            spriteBuffers.write(sprites.data, sprites.size * SpriteInstances.FLOATS_PER_INSTANCE)
+                ?: return
         encoder.setRenderPipelineState(pipelines.sprite)
         val halo = LabelFrame.HALO_COLOR
         for (run in 0 until sprites.runCount) {
@@ -351,7 +344,7 @@ class MetalSkyRenderer(
                     halo.r, halo.g, halo.b, halo.a,
                     haloTexels, if (state.nightMode) 1f else 0f, 0f, 0f,
                 )
-            val offset = sprites.runFirst[run] * INSTANCE_BYTES
+            val offset = base + sprites.runFirst[run] * INSTANCE_BYTES
             encoder.setVertexBuffer(instances, offset.toULong(), 0u)
             encoder.setVertexFloats(uniforms, 1)
             encoder.setFragmentFloats(uniforms, 1)

@@ -193,6 +193,39 @@ class MetalLabelTest {
     }
 
     @Test
+    fun anIconAndALabelShareOneFramesSpriteBuffer() {
+        // The icon sits above the frame's centre, clear of the label hanging below it.
+        val icon =
+            PointPrimitive(
+                Vector3(0.0, 1.0, 0.2).normalized(),
+                PointAppearance.Icon(square, 20.0, Rgba(0f, 1f, 0f)),
+            )
+        val renderer =
+            MetalSkyRenderer(
+                device,
+                density = 1f,
+                imageLoader = { if (it == square) whiteSquare() else null },
+                labelFadeMillis = 0,
+            )
+        renderer.setCamera(camera)
+        renderer.submit(
+            LayerId("labels"),
+            LayerScene(0, points = listOf(icon), labels = listOf(label())),
+        )
+        // The labels are written after the icons, at a non-zero offset; two frames use two slots.
+        repeat(2) {
+            val frame = renderOffscreen(device, renderer, size, size)
+            val iconBox = frame.bounds { r, g, b -> g > 200 && r < 30 && b < 30 }!!
+            assertThat(iconBox.width.toDouble()).isWithin(2.0).of(20.0)
+            assertThat(iconBox.bottom).isLessThan(200)
+            val labelBox = frame.bounds(bright)!!
+            assertThat(labelBox.top).isAtLeast(204)
+            assertThat(labelBox.top).isAtMost(210)
+            assertThat(abs((labelBox.left + labelBox.right) / 2 - 200)).isAtMost(3)
+        }
+    }
+
+    @Test
     fun anIconWithNoImageIsSkipped() {
         val icon = PointPrimitive(Vector3.UNIT_Y, PointAppearance.Icon(ImageRef("missing"), 20.0))
         val frame = render(LayerScene(0, points = listOf(icon)))
