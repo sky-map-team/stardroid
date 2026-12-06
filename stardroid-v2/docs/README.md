@@ -66,6 +66,7 @@ the two ever drift.
 | [design/ephemeris-accuracy.md](design/ephemeris-accuracy.md) §1–2 | Coordinate-frame audit and the residual error budget (precession fix, D84) |
 | [design/background-network-audit.md](design/background-network-audit.md) | Every request the app makes without the user present — host, trigger, frequency, gates, scale — and the findings from the CelesTrak incident (#1276) |
 | [user-testers.md](user-testers.md) | How testers join the internal/alpha/beta channels |
+| [archive/](archive/) | Finished plans, kept for history: the 2026-08 security and robustness audit, and the 2026-12 sky-legibility bug and simplification plan. Code comments cite their item IDs (e.g. `audit-2026-08 M5`) |
 
 ## Status
 
