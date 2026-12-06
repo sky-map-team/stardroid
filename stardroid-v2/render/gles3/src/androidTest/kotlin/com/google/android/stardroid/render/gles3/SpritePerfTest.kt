@@ -28,9 +28,9 @@ import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.common.truth.Truth.assertThat
-import org.junit.After
 import org.junit.Assume.assumeTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import kotlin.math.cos
@@ -49,9 +49,7 @@ import kotlin.math.sin
  */
 @RunWith(AndroidJUnit4::class)
 class SpritePerfTest {
-    private lateinit var target: OffscreenTarget
-
-    private val gl10 get() = target.gl10
+    @get:Rule val target = OffscreenTarget(WIDTH, HEIGHT)
 
     @Before
     fun setUp() {
@@ -59,12 +57,6 @@ class SpritePerfTest {
             "GL benchmarks are opt-in: -e glBenchmarks true",
             InstrumentationRegistry.getArguments().getString("glBenchmarks") == "true",
         )
-        target = OffscreenTarget.createOrSkip(WIDTH, HEIGHT)
-    }
-
-    @After
-    fun tearDown() {
-        if (::target.isInitialized) target.release()
     }
 
     @Test
@@ -117,7 +109,7 @@ class SpritePerfTest {
                 // A new scene instance, so the renderer cannot reuse the last atlas.
                 renderer.submit(LayerId("labels"), LayerScene(30, labels = labels.toList()))
                 val start = SystemClock.elapsedRealtimeNanos()
-                renderer.onDrawFrame(gl10)
+                renderer.onDrawFrame(target.gl10)
                 GLES30.glFinish()
                 SystemClock.elapsedRealtimeNanos() - start
             }
@@ -145,8 +137,8 @@ class SpritePerfTest {
     private fun renderer(): GLES3SkyRenderer {
         val assets = InstrumentationRegistry.getInstrumentation().context.assets
         val renderer = GLES3SkyRenderer(assets, DENSITY, imageLoader = { bitmap() })
-        renderer.onSurfaceCreated(gl10, null)
-        renderer.onSurfaceChanged(gl10, WIDTH, HEIGHT)
+        renderer.onSurfaceCreated(target.gl10, null)
+        renderer.onSurfaceChanged(target.gl10, WIDTH, HEIGHT)
         renderer.setCamera(SkyCamera(Vector3.UNIT_Y, Vector3.UNIT_Z, 60.0))
         return renderer
     }
@@ -155,12 +147,12 @@ class SpritePerfTest {
     private fun time(renderer: GLES3SkyRenderer): LongArray {
         target.bind()
         repeat(WARMUP_FRAMES) {
-            renderer.onDrawFrame(gl10)
+            renderer.onDrawFrame(target.gl10)
             GLES30.glFinish()
         }
         return LongArray(MEASURED_FRAMES) {
             val start = SystemClock.elapsedRealtimeNanos()
-            renderer.onDrawFrame(gl10)
+            renderer.onDrawFrame(target.gl10)
             val elapsed = SystemClock.elapsedRealtimeNanos() - start
             GLES30.glFinish()
             elapsed

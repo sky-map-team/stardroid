@@ -10,20 +10,24 @@
 package com.google.android.stardroid.render.gles3
 
 import android.opengl.GLES30
-import org.junit.Assume.assumeTrue
+import org.junit.AssumptionViolatedException
+import org.junit.rules.ExternalResource
 import java.lang.reflect.Proxy
 import javax.microedition.khronos.opengles.GL10
 
 /**
- * An [OffscreenGlContext] with an RGBA8 texture bound as the framebuffer's colour attachment,
- * which is bound on creation. Call [release] from `@After`.
+ * An [OffscreenGlContext] with an RGBA8 [width] x [height] texture as the bound framebuffer's
+ * colour attachment. Skips the test when the device has no GL ES 3.0 context.
  */
-class OffscreenTarget private constructor(
-    private val context: OffscreenGlContext,
-    private val fbo: Int,
-    private val texture: Int,
-) {
-    /** `GLSurfaceView.Renderer` takes a GL10 it never uses here: every call goes through GLES30. */
+class OffscreenTarget(
+    private val width: Int,
+    private val height: Int,
+) : ExternalResource() {
+    private var context: OffscreenGlContext? = null
+    private var fbo = 0
+    private var texture = 0
+
+    /** Inert GL10 for GLSurfaceView.Renderer callbacks; all drawing goes through GLES30. */
     val gl10: GL10 =
         Proxy.newProxyInstance(GL10::class.java.classLoader, arrayOf(GL10::class.java)) { _, _, _ ->
             null
@@ -31,23 +35,15 @@ class OffscreenTarget private constructor(
 
     fun bind() = GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
 
-    fun release() {
-        GLES30.glDeleteFramebuffers(1, intArrayOf(fbo), 0)
-        // A throwaway cache: nothing here binds through GlState, so there is nothing for the
-        // delete notification to correct.
-        deleteTextures(GlState(), intArrayOf(texture))
-        context.release()
-    }
-
-    companion object {
-        /** Skips the test (via an assumption) when the device has no GL ES 3.0 context. */
-        fun createOrSkip(
-            width: Int,
-            height: Int,
-        ): OffscreenTarget {
-            val context = OffscreenGlContext.createOrNull()
-            assumeTrue("No GL ES 3.0 context available on this device", context != null)
-            val texture = genTexture()
+    // ExternalResource skips after() when this throws, so release the context ourselves.
+    override fun before() {
+        context =
+            OffscreenGlContext.createOrNull()
+                ?: throw AssumptionViolatedException(
+                    "No GL ES 3.0 context available on this device",
+                )
+        try {
+            texture = genTexture()
             GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture)
             GLES30.glTexImage2D(
                 GLES30.GL_TEXTURE_2D,
@@ -62,8 +58,8 @@ class OffscreenTarget private constructor(
             )
             val names = IntArray(1)
             GLES30.glGenFramebuffers(1, names, 0)
-            val target = OffscreenTarget(context!!, names[0], texture)
-            target.bind()
+            fbo = names[0]
+            bind()
             GLES30.glFramebufferTexture2D(
                 GLES30.GL_FRAMEBUFFER,
                 GLES30.GL_COLOR_ATTACHMENT0,
@@ -71,7 +67,21 @@ class OffscreenTarget private constructor(
                 texture,
                 0,
             )
-            return target
+        } catch (e: Throwable) {
+            context?.release()
+            context = null
+            throw e
+        }
+    }
+
+    override fun after() {
+        try {
+            if (fbo != 0) GLES30.glDeleteFramebuffers(1, intArrayOf(fbo), 0)
+            // Throwaway GlState: required by the signature, nothing here binds through it.
+            if (texture != 0) deleteTextures(GlState(), intArrayOf(texture))
+        } finally {
+            context?.release()
+            context = null
         }
     }
 }

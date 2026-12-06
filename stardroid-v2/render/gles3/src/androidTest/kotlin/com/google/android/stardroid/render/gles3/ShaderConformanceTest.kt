@@ -22,8 +22,8 @@ import com.google.android.stardroid.render.api.PhaseGeometry
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.common.truth.Truth.assertThat
-import org.junit.After
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.nio.ByteBuffer
@@ -43,17 +43,11 @@ import java.nio.ByteOrder
  */
 @RunWith(AndroidJUnit4::class)
 class ShaderConformanceTest {
-    private lateinit var target: OffscreenTarget
+    @get:Rule val target = OffscreenTarget(SAMPLES, 1)
 
     @Before
     fun setUp() {
-        target = OffscreenTarget.createOrSkip(SAMPLES, 1)
         GLES30.glViewport(0, 0, SAMPLES, 1)
-    }
-
-    @After
-    fun tearDown() {
-        if (::target.isInitialized) target.release()
     }
 
     /**

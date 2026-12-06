@@ -27,8 +27,7 @@ import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.render.api.Viewport
 import com.google.common.truth.Truth.assertThat
-import org.junit.After
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.nio.ByteBuffer
@@ -45,22 +44,10 @@ import kotlin.math.floor
  */
 @RunWith(AndroidJUnit4::class)
 class IconRenderTest {
-    private lateinit var target: OffscreenTarget
-
-    private val gl10 get() = target.gl10
+    @get:Rule val target = OffscreenTarget(SIZE, SIZE)
 
     private val camera = SkyCamera(Vector3.UNIT_Y, Vector3.UNIT_Z, 45.0)
     private val projection = SkyProjection(camera, Viewport(SIZE, SIZE, DENSITY))
-
-    @Before
-    fun setUp() {
-        target = OffscreenTarget.createOrSkip(SIZE, SIZE)
-    }
-
-    @After
-    fun tearDown() {
-        if (::target.isInitialized) target.release()
-    }
 
     @Test
     fun anIconDrawsItsImageTintedAndTheRightWayUp() {
@@ -170,13 +157,13 @@ class IconRenderTest {
     ): Frame {
         val assets = InstrumentationRegistry.getInstrumentation().context.assets
         val renderer = GLES3SkyRenderer(assets, DENSITY, imageLoader = ::bitmapFor)
-        renderer.onSurfaceCreated(gl10, null)
-        renderer.onSurfaceChanged(gl10, SIZE, SIZE)
+        renderer.onSurfaceCreated(target.gl10, null)
+        renderer.onSurfaceChanged(target.gl10, SIZE, SIZE)
         renderer.setCamera(camera)
         renderer.setRenderState(state)
         renderer.submit(LayerId("icons"), LayerScene(30, points = icons))
         target.bind()
-        renderer.onDrawFrame(gl10)
+        renderer.onDrawFrame(target.gl10)
 
         val pixels = ByteBuffer.allocateDirect(SIZE * SIZE * 4).order(ByteOrder.nativeOrder())
         GLES30.glReadPixels(0, 0, SIZE, SIZE, GLES30.GL_RGBA, GLES30.GL_UNSIGNED_BYTE, pixels)
