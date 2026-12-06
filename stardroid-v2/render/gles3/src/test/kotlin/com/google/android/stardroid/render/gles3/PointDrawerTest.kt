@@ -34,8 +34,9 @@ class PointDrawerTest {
 
         assertThat(built.vertexCount).isEqualTo(expected.vertexCount)
         assertThat(built.glowCount).isEqualTo(expected.glowCount)
+        assertThat(built.data.isDirect).isTrue()
         assertThat(built.data.position()).isEqualTo(0)
         val actual = FloatArray(built.data.remaining()).also { built.data.get(it) }
-        assertThat(actual.toList()).containsExactlyElementsIn(expected.data.toList()).inOrder()
+        assertThat(actual).isEqualTo(expected.data)
     }
 }
