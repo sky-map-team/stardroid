@@ -96,7 +96,7 @@ class SolarSystemLayerTest {
             // renderer then drops the planet's name.
             val uranus = SolarSystemBody.URANUS
             val limit = ephemeris.magnitude(uranus, time) + 0.5
-            val up = ephemeris.topocentricPosition(uranus, time, LONDON).toGeocentricVector()
+            val uranusDir = ephemeris.topocentricPosition(uranus, time, LONDON).toGeocentricVector()
             val name = FakeLayerStrings().bodyName(uranus)
 
             fun label(zenith: Vector3?) =
@@ -108,9 +108,9 @@ class SolarSystemLayerTest {
                     limit = limit,
                     zenith = zenith?.normalized(),
                 ).labels.single { it.text.startsWith(name) }.text
-            assertThat(label(zenith = -up)).isEqualTo("$name (too faint)")
+            assertThat(label(zenith = -uranusDir)).isEqualTo("$name (too faint)")
             // Overhead, or with dimming off, it is within the limit.
-            assertThat(label(zenith = up)).isEqualTo(name)
+            assertThat(label(zenith = uranusDir)).isEqualTo(name)
             assertThat(label(zenith = null)).isEqualTo(name)
         }
 

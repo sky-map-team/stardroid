@@ -207,11 +207,12 @@ below 30°.
   in the real sky. Their labels go at the limit itself; only the dot, icon or image fades.
 - **Search always wins.** Searching for a hidden object draws it, with its label and the search
   arrow. Its info card adds one line: "Too faint to see from here without binoculars".
-- **Tap-to-identify ignores hidden objects.** Tapping empty sky never selects something you were
-  told isn't there.
+- **Tap-to-identify ignores hidden objects** past the plain limit. Tapping empty sky never
+  selects something you were told isn't there.
 - **Hidden is judged where the object is.** "Dim toward the horizon" (§1.1) lowers the limit by
   up to 1.5 mag, the full 1.5 below the horizon. The search label and the info card's "too
-  faint" line use that lowered limit, as the map does; taps still use the plain one.
+  faint" line use that lowered limit, as the map does. Taps do not, so an object only the
+  dimming hides can still be tapped, and its card says it is too faint.
 - **One limit applies to everything with a magnitude.** Planets, the Moon and the Sun use their
   live magnitude (`ephemeris.magnitude`), so Venus, Jupiter, the Moon and the Sun never drop out
   and need no exemption, while Uranus (~5.7) and Neptune (~7.8) hide like any faint star. Saturn

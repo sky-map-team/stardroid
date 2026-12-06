@@ -68,6 +68,7 @@ import kotlinx.datetime.Instant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TestTimeSource
 
@@ -605,6 +606,29 @@ class ObjectInfoViewModelTest {
             }
             assertThat(card(dimming = true)).contains(CardFact.TooFaint)
             assertThat(card(dimming = false)).doesNotContain(CardFact.TooFaint)
+        }
+
+    @Test
+    fun `a planet's card judges too faint by where the planet is now`() =
+        testScope.runCurrentTest {
+            val uranus = SolarSystemBody.URANUS
+            val uranusId = CelestialObjectId("planet/uranus")
+
+            fun altitudeSin(at: Instant) =
+                KeplerianEphemeris.topocentricPosition(uranus, at, LONDON).toGeocentricVector() dot
+                    SkyModel.localFrame(at, LONDON).up.normalized()
+            val below = (0 until 24).map { NOW + it.hours }.first { altitudeSin(it) < -0.2 }
+            // Its catalog position, overhead, must not count: Uranus itself is below the horizon.
+            val overhead = RaDec.fromGeocentricVector(SkyModel.localFrame(below, LONDON).up)
+            repository.infos[uranusId] = objectInfo(uranusId, "Uranus").copy(position = overhead)
+            val fake = FakeSettings()
+            fake.faintestStarState.value = KeplerianEphemeris.magnitude(uranus, below) + 0.5
+            val vm = viewModel(at = below, skySettings = SkySettings(fake))
+
+            vm.show(uranusId)
+            runCurrent()
+
+            assertThat(vm.live.value?.now.orEmpty()).contains(CardFact.TooFaint)
         }
 
     @Test

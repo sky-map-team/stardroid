@@ -10,6 +10,7 @@
 package com.google.android.stardroid.layers
 
 import com.google.android.stardroid.astronomy.MeeusEphemeris
+import com.google.android.stardroid.astronomy.SkyModel
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.CatalogObject
 import com.google.android.stardroid.catalog.CelestialObjectId
@@ -189,8 +190,11 @@ class LayerParameterWiringTest {
                 val labels = layer.scenes().first().labels.map { it.text }
                 return labels.filter { it.startsWith("URANUS") }
             }
-            // Uranus (about 5.7) is within 6.0, but just below the horizon here, where dimming
-            // takes 1.5 off the limit.
+            // Uranus (about 5.7) is within 6.0, but below the horizon here, where dimming takes
+            // 1.5 off the limit.
+            val uranus = MeeusEphemeris.topocentricPosition(SolarSystemBody.URANUS, time, london)
+            val up = SkyModel.localFrame(time, london).up
+            assertThat(uranus.toGeocentricVector() dot up).isLessThan(0.0)
             assertThat(labelsWith(dimming = true).single()).contains("too faint")
             assertThat("too faint" in labelsWith(dimming = false).single()).isFalse()
         }

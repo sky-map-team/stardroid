@@ -35,8 +35,10 @@ import com.google.android.stardroid.render.api.Terminator
 import com.google.android.stardroid.settings.HiddenObjects
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
@@ -78,7 +80,7 @@ class SolarSystemLayer(
      * body is marked too faint.
      */
     private val magnitudeLimit: Flow<Double?> = flowOf(null),
-    /** `SkySettings.horizonZeniths`, which the renderer and the pin both lower the limit toward. */
+    /** `SkySettings.horizonZeniths`; null when dimming is off. */
     private val horizonZenith: Flow<Vector3?> = flowOf(null),
     private val mapContext: CoroutineContext = Dispatchers.Default,
 ) : SkyLayer {
@@ -86,6 +88,7 @@ class SolarSystemLayer(
     override val depth = DEPTH
     override val parameters = PARAMETERS
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     override fun scenes(): Flow<LayerScene> =
         flow {
             var lastTime: Instant? = null
@@ -93,10 +96,16 @@ class SolarSystemLayer(
             var lastLocation: LatLong? = null
             var lastDiscSize: String? = null
             var lastPinned: Pin? = null
-            // No pin means the limit is irrelevant here, so dragging the slider never rebuilds.
+            // No pin means the limit and zenith are irrelevant here, so they are not even read.
             val pins =
-                combine(pinnedBody, magnitudeLimit, horizonZenith) { body, limit, zenith ->
-                    if (body == null) Pin(null, null, null) else Pin(body, limit, zenith)
+                pinnedBody.flatMapLatest { body ->
+                    if (body == null) {
+                        flowOf(Pin(null, null, null))
+                    } else {
+                        combine(magnitudeLimit, horizonZenith) { limit, zenith ->
+                            Pin(body, limit, zenith)
+                        }
+                    }
                 }
             combine(clock, strings, location, discSize, pins) { time, str, loc, size, pin ->
                 Scene(time, str, loc, size, pin)
@@ -169,9 +178,13 @@ class SolarSystemLayer(
             val magnitude = ephemeris.magnitude(body, time)
             // Search wins: the pinned body is exempt from the sky limit.
             val limitMagnitude = magnitude.takeIf { body != pinned }
-            // Judged where the body is, as the renderer fades it (horizon dimming included).
-            val pinLimit = HorizonDimming.limit(limit, pos, zenith)
-            val hiddenPin = body == pinned && HiddenObjects.isMagnitudeHidden(magnitude, pinLimit)
+            // By the limit the renderer fades it by, horizon dimming included.
+            val hiddenPin =
+                body == pinned &&
+                    HiddenObjects.isMagnitudeHidden(
+                        magnitude,
+                        HorizonDimming.limit(limit, pos, zenith),
+                    )
             val minScreen = minScreenFraction(body, time, discSize)
             imagePrimitives +=
                 ImagePrimitive(

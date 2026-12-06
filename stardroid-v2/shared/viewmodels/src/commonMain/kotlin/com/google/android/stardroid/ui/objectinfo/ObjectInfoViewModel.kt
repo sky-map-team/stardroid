@@ -297,14 +297,14 @@ class ObjectInfoViewModel(
             val observer = location()
             val body = SolarSystemIds.bodyFor(info.id)
             val liveMagnitude = body?.let { ephemeris.magnitude(it, time) }
-            // Judged by the limit the map draws there, horizon dimming included, so the card says
-            // "too faint" wherever the map has dropped the object.
+            // A planet's live position: its catalog one is stale.
             val direction =
                 body?.let { ephemeris.topocentricPosition(it, time, observer) } ?: info.position
             val limit =
                 if (direction != null) {
                     skySettings.limitToward(direction.toGeocentricVector(), time, observer)
                 } else {
+                    // Nowhere on the sky, so no horizon to lower the limit toward.
                     skySettings.effectiveLimit.first()
                 }
             val hidden =

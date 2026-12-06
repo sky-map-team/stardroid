@@ -87,23 +87,23 @@ class SkySettings(
     ): Flow<Vector3?> =
         horizonDimmingActive.flatMapLatest { active ->
             if (!active) return@flatMapLatest flowOf(null)
-            combine(time, location, ::zenith).distinctUntilChanged()
+            combine(time, location, ::zenithAt).distinctUntilChanged()
         }
 
     /**
-     * [effectiveLimit] toward [direction] as the map draws it at [time]: lowered toward the
-     * horizon while that term applies. For one-off checks, such as the info card's "too faint".
+     * [effectiveLimit] toward [direction] at [time], lowered toward the horizon while that term
+     * applies. [direction] is in the celestial frame of `SkyModel.localFrame(...).up`.
      */
     suspend fun limitToward(
         direction: Vector3,
         time: Instant,
         location: LatLong,
     ): Double? {
-        val zenith = if (horizonDimmingActive.first()) zenith(time, location) else null
+        val zenith = if (horizonDimmingActive.first()) zenithAt(time, location) else null
         return HorizonDimming.limit(effectiveLimit.first(), direction, zenith)
     }
 
-    private fun zenith(
+    private fun zenithAt(
         time: Instant,
         location: LatLong,
     ): Vector3 = SkyModel.localFrame(time, location).up.normalized()
