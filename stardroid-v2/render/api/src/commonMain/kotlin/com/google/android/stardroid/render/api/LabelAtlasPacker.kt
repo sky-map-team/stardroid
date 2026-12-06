@@ -34,7 +34,8 @@ object LabelAtlasPacker {
 
     /**
      * Packs [sizes] into pages of [pageWidthPx] × at most [maxPageHeightPx] pixels. Cells wider
-     * than the page or taller than the page cap are clamped to fit (the rasterizer clips their text).
+     * than the page or taller than the page cap are clamped to fit (the rasterizer clips their
+     * text).
      *
      * Cells are returned in input order with **non-decreasing page indices** — [LabelFrame]
      * relies on this to emit each page as one run, so each page texture is bound at most once.
