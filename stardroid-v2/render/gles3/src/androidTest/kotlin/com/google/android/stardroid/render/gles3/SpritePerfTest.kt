@@ -156,7 +156,11 @@ class SpritePerfTest {
                 GLES30.glFinish()
                 SystemClock.elapsedRealtimeNanos() - start
             }
-        report(label, nanos.copyOfRange(WARMUP_REBUILDS, nanos.size), MEASURED_REBUILDS)
+        report(
+            label,
+            nanos.copyOfRange(WARMUP_REBUILDS, nanos.size),
+            sampleCount = MEASURED_REBUILDS,
+        )
     }
 
     /** Star-name-like labels in the three sizes, half with info cards, spread across the view. */
@@ -201,9 +205,9 @@ class SpritePerfTest {
     private fun report(
         label: String,
         nanos: LongArray,
-        expected: Int = MEASURED_FRAMES,
+        sampleCount: Int = MEASURED_FRAMES,
     ) {
-        assertThat(nanos).hasLength(expected)
+        assertThat(nanos).hasLength(sampleCount)
         val sorted = nanos.sorted()
 
         fun ms(fraction: Double) = sorted[((sorted.size - 1) * fraction).toInt()] / 1e6

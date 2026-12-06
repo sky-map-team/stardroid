@@ -72,7 +72,7 @@ class AndroidGlyphRasterizer : GlyphRasterizer {
         bitmap.copyPixelsToBuffer(ByteBuffer.wrap(rows))
         bitmap.recycle()
         if (rowBytes == widthPx) return rows
-        // Rows padded for alignment: keep each row's first widthPx bytes.
+        // Defensive: if rows are ever padded past widthPx, keep each row's first widthPx bytes.
         val coverage = ByteArray(widthPx * heightPx)
         for (y in 0 until heightPx) {
             System.arraycopy(rows, y * rowBytes, coverage, y * widthPx, widthPx)

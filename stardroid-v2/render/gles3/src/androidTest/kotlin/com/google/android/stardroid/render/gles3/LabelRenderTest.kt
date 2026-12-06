@@ -16,6 +16,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ImageRef
+import com.google.android.stardroid.render.api.LabelFader
 import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.LabelStyle
@@ -118,12 +119,12 @@ class LabelRenderTest {
     fun theHaloOutlinesALabelOverABrightBackground() {
         val frame = render("mixed", RenderState(), mixedScene())
         // White text on the white icon would vanish; the halo is what is left of it. The box stays
-        // inside the icon (45 px each side of its centre), so the dark pixels can only be halo.
+        // inside the icon, so the dark pixels can only be halo.
         val insideIcon =
             frame.count(
                 OVER_ICON,
-                halfWidthPx = 40,
-                heightPx = 40,
+                halfWidthPx = INSIDE_ICON_PX,
+                heightPx = INSIDE_ICON_PX,
             ) { r, _, _ -> r < 128 }
         assertThat(insideIcon).isGreaterThan(20)
     }
@@ -349,8 +350,11 @@ class LabelRenderTest {
         const val IMAGE_PX = 16
         const val MAX_FRAMES = 40
 
-        /** Past LabelFader's 64 ms largest step, so each frame advances the fade fully. */
-        const val FRAME_GAP_MS = 70L
+        /** Past LabelFader's largest step, so each frame advances the fade fully. */
+        const val FRAME_GAP_MS = LabelFader.MAX_STEP_MILLIS + 6
+
+        /** A box this far each side of the icon's centre, and down from it, is inside the icon. */
+        const val INSIDE_ICON_PX = (ICON_DP * DENSITY / 2).toInt() - 5
         const val BOX_HALF_WIDTH_PX = 50
         const val BOX_HEIGHT_PX = 70
         const val PAGE_FILLER_LABELS = 1500

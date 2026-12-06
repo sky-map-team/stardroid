@@ -91,6 +91,9 @@ class GLES3SkyRenderer(
     private var spriteBatch: SpriteBatch? = null
     private var emptyVao = 0
 
+    /** `GL_MAX_TEXTURE_SIZE`, which caps the label atlas's pages. Read once per context. */
+    private var maxTextureSizePx = MIN_GLES3_TEXTURE_SIZE_PX
+
     private var drawOrder: List<Pair<LayerId, LayerScene>> = emptyList()
     private var drawOrderVersion = -1L
 
@@ -103,9 +106,8 @@ class GLES3SkyRenderer(
     private val labelCache = HashMap<LayerId, LabelLayerCache>()
 
     /**
-     * This frame's icon and label quads, and the label layout's declutter scratch: reused across
-     * frames and layers so a steady frame allocates nothing (audit-2026-08 M2). Layers are drawn
-     * one at a time, so one of each is safe.
+     * Per-frame scratch, reused so a steady frame allocates nothing (audit-2026-08 M2). Layers
+     * draw one at a time, so one of each is safe.
      */
     private val sprites = SpriteInstances()
     private val labelFrame = LabelFrame()
@@ -145,8 +147,9 @@ class GLES3SkyRenderer(
         val labelScaleFactor: Double,
         val density: Float,
         val atlas: LabelAtlas,
-        /** One `R8` texture per [LabelAtlas.pages] entry, and the size of one of its texels. */
+        /** One `R8` texture per [LabelAtlas.pages] entry. */
         val pageTextureIds: IntArray,
+        /** One texel's size in each page, which the halo taps step by. */
         val pageTexelSizes: List<FloatArray>,
     )
 
@@ -198,7 +201,10 @@ class GLES3SkyRenderer(
         GLES30.glEnable(GLES30.GL_BLEND)
         GLES30.glClearColor(0f, 0f, 0f, 1f)
 
-        onRendererInfo(queryRendererInfo())
+        val info = queryRendererInfo()
+        // Below 64 is a failed query, not a real limit.
+        maxTextureSizePx = info.maxTextureSizePx.takeIf { it >= 64 } ?: MIN_GLES3_TEXTURE_SIZE_PX
+        onRendererInfo(info)
     }
 
     private fun program(name: String): ShaderProgram =
@@ -546,7 +552,7 @@ class GLES3SkyRenderer(
                 state.labelScaleFactor,
                 density,
                 glyphRasterizer,
-                maxTextureSizePx(),
+                maxTextureSizePx,
             )
         val labels =
             LabelLayerCache(
@@ -554,23 +560,15 @@ class GLES3SkyRenderer(
                 state.labelScaleFactor,
                 density,
                 atlas,
-                IntArray(atlas.pages.size) { uploadR8Texture(atlas.pages[it]) },
+                // glTexImage2D reads the pixels during the call, so a heap buffer needs no copy.
+                IntArray(atlas.pages.size) {
+                    val page = atlas.pages[it]
+                    uploadR8Texture(page.widthPx, page.heightPx, ByteBuffer.wrap(page.coverage))
+                },
                 atlas.pages.map { floatArrayOf(1f / it.widthPx, 1f / it.heightPx) },
             )
         labelCache[layerId] = labels
         return labels
-    }
-
-    // glTexImage2D reads the pixels during the call, so a heap buffer needs no direct copy.
-    private fun uploadR8Texture(page: LabelAtlas.Page): Int =
-        uploadR8Texture(page.widthPx, page.heightPx, ByteBuffer.wrap(page.coverage))
-
-    /** `GL_MAX_TEXTURE_SIZE`, with a conservative fallback if the query returns nonsense. */
-    private fun maxTextureSizePx(): Int {
-        val result = IntArray(1)
-        GLES30.glGetIntegerv(GLES30.GL_MAX_TEXTURE_SIZE, result, 0)
-        // The GL ES 3.0 spec floor is 2048; anything below 64 is not credible.
-        return if (result[0] >= 64) result[0] else 2048
     }
 
     /** Releases resources for every [layerId] in [cache] that is no longer in [scenes]. */
@@ -589,6 +587,9 @@ class GLES3SkyRenderer(
     }
 
     companion object {
+        /** GL ES 3.0's guaranteed `GL_MAX_TEXTURE_SIZE`. */
+        private const val MIN_GLES3_TEXTURE_SIZE_PX = 2048
+
         /** Identifies this backend in [RendererInfo.backend] and in the diagnostics screen. */
         const val BACKEND_NAME = "gles3"
 
