@@ -13,7 +13,7 @@ end to end on both platforms, and compared the GLES3, Metal and GLES1 render pat
 D2 + S5 in PR 1443. S1, S7, N3 in PR 1445. S2, S3, S4, X2, X3, N1, N2, N8 in PR 1446.
 S6, S8, S9, S10, S11, N4–N7, N9 in PR 1451. X1 phases A–B in PR 1454. N10 in PR 1456
 (Material's disabled colour everywhere). X1 phase C in PR 1458, phase D in PR 1460. S7b
-(measured, then fixed) in this PR. None open.
+(measured, then fixed) in PR 1463. None open.
 
 **No code was changed when this was written.** Line numbers are as of `0d153cc2` and will
 drift: find each place by the quoted text, not by the number.
