@@ -54,6 +54,12 @@ enum class Experiment(val key: String) {
      * (docs/design/remote-announcements.md). The kill switch for the whole feature.
      */
     ANNOUNCEMENTS("announcements_enabled"),
+
+    /**
+     * The "Debug stamp" switch in the AR still controls, which prints capture diagnostics onto
+     * the shared image. Debug builds always have it.
+     */
+    AR_DEBUG_STAMP("ar_debug_stamp_enabled"),
 }
 
 /** The outcome of [ExperimentConfig.fetchNow]. */
@@ -114,6 +120,7 @@ fun interface ExperimentConfig {
                     Experiment.SATELLITES -> false
                     Experiment.GLES3_RENDERER -> true
                     Experiment.ANNOUNCEMENTS -> false
+                    Experiment.AR_DEBUG_STAMP -> false
                 }
             }
     }
