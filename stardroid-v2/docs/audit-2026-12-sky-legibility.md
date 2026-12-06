@@ -11,8 +11,8 @@ end to end on both platforms, and compared the GLES3, Metal and GLES1 render pat
 
 **Progress:** B1–B3 (with D3, including the horizon-aware "too faint" label) in PR 1442.
 D2 + S5 in PR 1443. S1, S7, N3 in PR 1445. S2, S3, S4, X2, X3, N1, N2, N8 in PR 1446.
-S6, S8, S9, S10, S11, N4–N7, N9 in PR 1451. X1 phases A–B in PR 1454. X1 phase C in the
-phase C PR. Open: S7b (measure first), N10 (decided: Material's disabled colour), X1 phase D
+S6, S8, S9, S10, S11, N4–N7, N9 in PR 1451. X1 phases A–B in PR 1454. X1 phase C in PR
+1458. Open: S7b (measure first), N10 (decided: Material's disabled colour), X1 phase D
 (gated on the baseline under X1).
 
 **No code was changed when this was written.** Line numbers are as of `0d153cc2` and will
