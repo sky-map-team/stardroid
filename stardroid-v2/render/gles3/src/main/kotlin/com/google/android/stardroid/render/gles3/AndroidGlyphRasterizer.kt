@@ -19,7 +19,10 @@ import com.google.android.stardroid.render.api.PlacedText
 import java.nio.ByteBuffer
 import kotlin.math.ceil
 
-/** [GlyphRasterizer] on Android's `Canvas`: one `ALPHA_8` bitmap per atlas page. Not thread-safe. */
+/**
+ * [GlyphRasterizer] on Android's `Canvas`, one `ALPHA_8` bitmap per atlas page. 
+ * Not thread-safe.
+ */
 class AndroidGlyphRasterizer : GlyphRasterizer {
     private val paint =
         Paint().apply {

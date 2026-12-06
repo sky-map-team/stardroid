@@ -365,7 +365,7 @@ class GLES3SkyRenderer(
                 texelSize = { SpriteBatch.NO_TEXEL },
             )
 
-            // 4. Labels: laid out, decluttered and faded by the shared LabelFrame; one run per page.
+            // 4. Labels: laid out, decluttered and faded by LabelFrame; one run per atlas page.
             val labels = cachedLabel(layerId, scene, state, viewport.density)
             val fader = faders.getOrPut(layerId) { LabelFader() }
             fader.beginFrame(nowMillis)
