@@ -28,13 +28,11 @@ import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.common.truth.Truth.assertThat
-import org.junit.After
 import org.junit.Assume.assumeTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.lang.reflect.Proxy
-import javax.microedition.khronos.opengles.GL10
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -51,14 +49,7 @@ import kotlin.math.sin
  */
 @RunWith(AndroidJUnit4::class)
 class SpritePerfTest {
-    private var gl: OffscreenGlContext? = null
-    private var fbo = 0
-    private var texture = 0
-
-    private val gl10 =
-        Proxy.newProxyInstance(GL10::class.java.classLoader, arrayOf(GL10::class.java)) { _, _, _ ->
-            null
-        } as GL10
+    @get:Rule val target = OffscreenTarget(WIDTH, HEIGHT)
 
     @Before
     fun setUp() {
@@ -66,40 +57,6 @@ class SpritePerfTest {
             "GL benchmarks are opt-in: -e glBenchmarks true",
             InstrumentationRegistry.getArguments().getString("glBenchmarks") == "true",
         )
-        gl = OffscreenGlContext.createOrNull()
-        assumeTrue("No GL ES 3.0 context available on this device", gl != null)
-        texture = genTexture()
-        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture)
-        GLES30.glTexImage2D(
-            GLES30.GL_TEXTURE_2D,
-            0,
-            GLES30.GL_RGBA8,
-            WIDTH,
-            HEIGHT,
-            0,
-            GLES30.GL_RGBA,
-            GLES30.GL_UNSIGNED_BYTE,
-            null,
-        )
-        val names = IntArray(1)
-        GLES30.glGenFramebuffers(1, names, 0)
-        fbo = names[0]
-        GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
-        GLES30.glFramebufferTexture2D(
-            GLES30.GL_FRAMEBUFFER,
-            GLES30.GL_COLOR_ATTACHMENT0,
-            GLES30.GL_TEXTURE_2D,
-            texture,
-            0,
-        )
-    }
-
-    @After
-    fun tearDown() {
-        if (fbo != 0) GLES30.glDeleteFramebuffers(1, intArrayOf(fbo), 0)
-        if (texture != 0) deleteTextures(GlState(), intArrayOf(texture))
-        gl?.release()
-        gl = null
     }
 
     @Test
@@ -146,13 +103,13 @@ class SpritePerfTest {
     ) {
         val renderer = renderer()
         val labels = labels(count)
-        GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
+        target.bind()
         val nanos =
             LongArray(WARMUP_REBUILDS + MEASURED_REBUILDS) {
                 // A new scene instance, so the renderer cannot reuse the last atlas.
                 renderer.submit(LayerId("labels"), LayerScene(30, labels = labels.toList()))
                 val start = SystemClock.elapsedRealtimeNanos()
-                renderer.onDrawFrame(gl10)
+                renderer.onDrawFrame(target.gl10)
                 GLES30.glFinish()
                 SystemClock.elapsedRealtimeNanos() - start
             }
@@ -180,22 +137,22 @@ class SpritePerfTest {
     private fun renderer(): GLES3SkyRenderer {
         val assets = InstrumentationRegistry.getInstrumentation().context.assets
         val renderer = GLES3SkyRenderer(assets, DENSITY, imageLoader = { bitmap() })
-        renderer.onSurfaceCreated(gl10, null)
-        renderer.onSurfaceChanged(gl10, WIDTH, HEIGHT)
+        renderer.onSurfaceCreated(target.gl10, null)
+        renderer.onSurfaceChanged(target.gl10, WIDTH, HEIGHT)
         renderer.setCamera(SkyCamera(Vector3.UNIT_Y, Vector3.UNIT_Z, 60.0))
         return renderer
     }
 
     /** CPU time of each measured `onDrawFrame`, in nanoseconds; the GPU is drained in between. */
     private fun time(renderer: GLES3SkyRenderer): LongArray {
-        GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
+        target.bind()
         repeat(WARMUP_FRAMES) {
-            renderer.onDrawFrame(gl10)
+            renderer.onDrawFrame(target.gl10)
             GLES30.glFinish()
         }
         return LongArray(MEASURED_FRAMES) {
             val start = SystemClock.elapsedRealtimeNanos()
-            renderer.onDrawFrame(gl10)
+            renderer.onDrawFrame(target.gl10)
             val elapsed = SystemClock.elapsedRealtimeNanos() - start
             GLES30.glFinish()
             elapsed

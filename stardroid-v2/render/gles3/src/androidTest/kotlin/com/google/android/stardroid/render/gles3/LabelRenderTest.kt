@@ -30,16 +30,12 @@ import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.Viewport
 import com.google.common.truth.Truth.assertThat
-import org.junit.After
-import org.junit.Assume.assumeTrue
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.lang.reflect.Proxy
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.security.MessageDigest
-import javax.microedition.khronos.opengles.GL10
 import kotlin.math.floor
 
 /**
@@ -52,55 +48,10 @@ import kotlin.math.floor
  */
 @RunWith(AndroidJUnit4::class)
 class LabelRenderTest {
-    private var gl: OffscreenGlContext? = null
-    private var fbo = 0
-    private var texture = 0
-
-    private val gl10 =
-        Proxy.newProxyInstance(GL10::class.java.classLoader, arrayOf(GL10::class.java)) { _, _, _ ->
-            null
-        } as GL10
+    @get:Rule val target = OffscreenTarget(SIZE, SIZE)
 
     private val camera = SkyCamera(Vector3.UNIT_Y, Vector3.UNIT_Z, 45.0)
     private val projection = SkyProjection(camera, Viewport(SIZE, SIZE, DENSITY))
-
-    @Before
-    fun setUp() {
-        gl = OffscreenGlContext.createOrNull()
-        assumeTrue("No GL ES 3.0 context available on this device", gl != null)
-        texture = genTexture()
-        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture)
-        GLES30.glTexImage2D(
-            GLES30.GL_TEXTURE_2D,
-            0,
-            GLES30.GL_RGBA8,
-            SIZE,
-            SIZE,
-            0,
-            GLES30.GL_RGBA,
-            GLES30.GL_UNSIGNED_BYTE,
-            null,
-        )
-        val names = IntArray(1)
-        GLES30.glGenFramebuffers(1, names, 0)
-        fbo = names[0]
-        GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
-        GLES30.glFramebufferTexture2D(
-            GLES30.GL_FRAMEBUFFER,
-            GLES30.GL_COLOR_ATTACHMENT0,
-            GLES30.GL_TEXTURE_2D,
-            texture,
-            0,
-        )
-    }
-
-    @After
-    fun tearDown() {
-        if (fbo != 0) GLES30.glDeleteFramebuffers(1, intArrayOf(fbo), 0)
-        if (texture != 0) deleteTextures(GlState(), intArrayOf(texture))
-        gl?.release()
-        gl = null
-    }
 
     @Test
     fun labelsDrawInTheirColoursAndACardlessOneIsDimmer() {
@@ -249,17 +200,17 @@ class LabelRenderTest {
                 imageLoader = ::bitmapFor,
                 onAnimating = { animating = true },
             )
-        renderer.onSurfaceCreated(gl10, null)
-        renderer.onSurfaceChanged(gl10, SIZE, SIZE)
+        renderer.onSurfaceCreated(target.gl10, null)
+        renderer.onSurfaceChanged(target.gl10, SIZE, SIZE)
         renderer.setCamera(camera)
         renderer.setRenderState(state)
         renderer.submit(LayerId("labels"), LayerScene(30, points = icons, labels = labels))
-        GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
+        target.bind()
         var frames = 0
         while (animating) {
             check(frames++ < MAX_FRAMES) { "labels were still fading after $MAX_FRAMES frames" }
             animating = false
-            renderer.onDrawFrame(gl10)
+            renderer.onDrawFrame(target.gl10)
             if (animating) Thread.sleep(FRAME_GAP_MS)
         }
 

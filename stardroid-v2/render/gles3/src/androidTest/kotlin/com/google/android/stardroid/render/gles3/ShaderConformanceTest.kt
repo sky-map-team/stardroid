@@ -22,9 +22,8 @@ import com.google.android.stardroid.render.api.PhaseGeometry
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.common.truth.Truth.assertThat
-import org.junit.After
-import org.junit.Assume.assumeTrue
 import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
 import java.nio.ByteBuffer
@@ -44,49 +43,11 @@ import java.nio.ByteOrder
  */
 @RunWith(AndroidJUnit4::class)
 class ShaderConformanceTest {
-    private var gl: OffscreenGlContext? = null
-    private var fbo = 0
-    private var texture = 0
+    @get:Rule val target = OffscreenTarget(SAMPLES, 1)
 
     @Before
     fun setUp() {
-        gl = OffscreenGlContext.createOrNull()
-        assumeTrue("No GL ES 3.0 context available on this device", gl != null)
-        texture = genTexture()
-        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture)
-        GLES30.glTexImage2D(
-            GLES30.GL_TEXTURE_2D,
-            0,
-            GLES30.GL_RGBA8,
-            SAMPLES,
-            1,
-            0,
-            GLES30.GL_RGBA,
-            GLES30.GL_UNSIGNED_BYTE,
-            null,
-        )
-        val names = IntArray(1)
-        GLES30.glGenFramebuffers(1, names, 0)
-        fbo = names[0]
-        GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
-        GLES30.glFramebufferTexture2D(
-            GLES30.GL_FRAMEBUFFER,
-            GLES30.GL_COLOR_ATTACHMENT0,
-            GLES30.GL_TEXTURE_2D,
-            texture,
-            0,
-        )
         GLES30.glViewport(0, 0, SAMPLES, 1)
-    }
-
-    @After
-    fun tearDown() {
-        if (fbo != 0) GLES30.glDeleteFramebuffers(1, intArrayOf(fbo), 0)
-        // A throwaway cache: this test never binds through GlState, so there is nothing for the
-        // delete notification to correct — it is here to satisfy the signature, not to track.
-        if (texture != 0) deleteTextures(GlState(), intArrayOf(texture))
-        gl?.release()
-        gl = null
     }
 
     /**

@@ -28,15 +28,11 @@ import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyGradient
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.common.truth.Truth.assertThat
-import org.junit.After
-import org.junit.Assume.assumeTrue
-import org.junit.Before
+import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import java.lang.reflect.Proxy
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
-import javax.microedition.khronos.opengles.GL10
 import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
@@ -48,53 +44,7 @@ import kotlin.math.sin
  */
 @RunWith(AndroidJUnit4::class)
 class ChartHaloRenderTest {
-    private var gl: OffscreenGlContext? = null
-    private var fbo = 0
-    private var texture = 0
-
-    // GLSurfaceView.Renderer takes a GL10 it never uses here: every call goes through GLES30.
-    private val gl10 =
-        Proxy.newProxyInstance(GL10::class.java.classLoader, arrayOf(GL10::class.java)) { _, _, _ ->
-            null
-        } as GL10
-
-    @Before
-    fun setUp() {
-        gl = OffscreenGlContext.createOrNull()
-        assumeTrue("No GL ES 3.0 context available on this device", gl != null)
-        texture = genTexture()
-        GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture)
-        GLES30.glTexImage2D(
-            GLES30.GL_TEXTURE_2D,
-            0,
-            GLES30.GL_RGBA8,
-            SIZE,
-            SIZE,
-            0,
-            GLES30.GL_RGBA,
-            GLES30.GL_UNSIGNED_BYTE,
-            null,
-        )
-        val names = IntArray(1)
-        GLES30.glGenFramebuffers(1, names, 0)
-        fbo = names[0]
-        GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
-        GLES30.glFramebufferTexture2D(
-            GLES30.GL_FRAMEBUFFER,
-            GLES30.GL_COLOR_ATTACHMENT0,
-            GLES30.GL_TEXTURE_2D,
-            texture,
-            0,
-        )
-    }
-
-    @After
-    fun tearDown() {
-        if (fbo != 0) GLES30.glDeleteFramebuffers(1, intArrayOf(fbo), 0)
-        if (texture != 0) deleteTextures(GlState(), intArrayOf(texture))
-        gl?.release()
-        gl = null
-    }
+    @get:Rule val target = OffscreenTarget(SIZE, SIZE)
 
     @Test
     fun aLinePassingUnderAStarStopsShortOfIt() {
@@ -332,8 +282,8 @@ class ChartHaloRenderTest {
     ): Frame {
         val assets = InstrumentationRegistry.getInstrumentation().context.assets
         val renderer = GLES3SkyRenderer(assets, DENSITY, imageLoader = { null })
-        renderer.onSurfaceCreated(gl10, null)
-        renderer.onSurfaceChanged(gl10, SIZE, SIZE)
+        renderer.onSurfaceCreated(target.gl10, null)
+        renderer.onSurfaceChanged(target.gl10, SIZE, SIZE)
         // Looking at RA 6h, Dec 0, so the celestial equator crosses the frame's middle.
         renderer.setCamera(SkyCamera(Vector3(0.0, 1.0, 0.0), Vector3(0.0, 0.0, 1.0), fovDeg))
         renderer.setRenderState(state)
@@ -349,8 +299,8 @@ class ChartHaloRenderTest {
         if (withLine) renderer.submit(LayerId("lines"), LayerScene(10, lines = listOf(equator)))
         val point = PointPrimitive(Vector3(0.0, 1.0, 0.0), appearance)
         renderer.submit(LayerId("stars"), LayerScene(30, points = listOf(point)))
-        GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
-        renderer.onDrawFrame(gl10)
+        target.bind()
+        renderer.onDrawFrame(target.gl10)
 
         val pixels = ByteBuffer.allocateDirect(SIZE * SIZE * 4).order(ByteOrder.nativeOrder())
         GLES30.glReadPixels(0, 0, SIZE, SIZE, GLES30.GL_RGBA, GLES30.GL_UNSIGNED_BYTE, pixels)
