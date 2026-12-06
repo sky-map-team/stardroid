@@ -450,11 +450,11 @@ class ObjectInfoViewModel(
      * *currently active* — an out-of-season radiant isn't drawn, so tapping its patch of sky must
      * find nothing. Hidden layers aren't tappable — you can't identify what isn't drawn. The
      * per-layer DB reads, the settings gates, and the carded-id lookup are independent I/O, so
-     * they run concurrently rather than queued one after another.
+     * they run concurrently rather than queued one after another. Hidden is judged by [limit]
+     * lowered toward [zenith], as the map draws it; the searched-for object stays tappable.
      */
     private suspend fun candidates(
         limit: Double?,
-        /** Hidden is judged by [limit] lowered toward the horizon, as the map draws it. */
         zenith: Vector3?,
         pinned: PinnedObject?,
         pinnedBody: SolarSystemBody?,

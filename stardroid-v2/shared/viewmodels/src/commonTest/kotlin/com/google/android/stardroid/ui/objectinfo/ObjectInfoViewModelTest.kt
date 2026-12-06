@@ -646,8 +646,9 @@ class ObjectInfoViewModelTest {
             fun tapped(
                 dimming: Boolean,
                 pin: PinnedObject? = null,
+                at: Instant = below,
             ): CelestialObjectId? {
-                val vm = viewModel(at = below, skySettings = limitOf(6.0, dimming), searchPin = pin)
+                val vm = viewModel(at = at, skySettings = limitOf(6.0, dimming), searchPin = pin)
                 vm.tapAtCenter()
                 runCurrent()
                 return vm.card.value?.id
@@ -656,6 +657,9 @@ class ObjectInfoViewModelTest {
             assertThat(tapped(dimming = false)).isEqualTo(SIRIUS_ID)
             val pin = PinnedObject(look, "Sirius", magnitude = 5.5, id = SIRIUS_ID)
             assertThat(tapped(dimming = true, pin = pin)).isEqualTo(SIRIUS_ID)
+            // High in the sky, past the dimming's 15°, the same star is tappable with it on.
+            val high = firstHour { altitudeSin(look, it) > 0.5 }
+            assertThat(tapped(dimming = true, at = high)).isEqualTo(SIRIUS_ID)
         }
 
     @Test
@@ -688,9 +692,16 @@ class ObjectInfoViewModelTest {
 
     /** The first hour from [NOW] at which [direction] is well below London's horizon. */
     private fun hourBelowHorizon(direction: (Instant) -> Vector3): Instant =
-        (0 until 24).map { NOW + it.hours }.first {
-            (direction(it).normalized() dot SkyModel.localFrame(it, LONDON).up.normalized()) < -0.2
-        }
+        firstHour { altitudeSin(direction(it), it) < -0.2 }
+
+    private fun firstHour(condition: (Instant) -> Boolean): Instant =
+        (0 until 24).map { NOW + it.hours }.firstOrNull(condition)
+            ?: error("no hour in the day after NOW meets the condition")
+
+    private fun altitudeSin(
+        direction: Vector3,
+        at: Instant,
+    ) = direction.normalized() dot SkyModel.localFrame(at, LONDON).up.normalized()
 
     private fun limitOf(
         limit: Double,
