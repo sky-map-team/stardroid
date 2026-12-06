@@ -132,6 +132,7 @@ import com.google.android.stardroid.ui.resources.settings_view_direction_summary
 import com.google.android.stardroid.ui.resources.settings_view_direction_telescope
 import com.google.android.stardroid.ui.resources.support_privacy_desc
 import com.google.android.stardroid.ui.resources.support_privacy_title
+import com.google.android.stardroid.ui.theme.disabledContent
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -530,7 +531,7 @@ private fun <T> ChoiceRow(
                 if (enabled) {
                     MaterialTheme.colorScheme.primary
                 } else {
-                    MaterialTheme.colorScheme.outline
+                    MaterialTheme.colorScheme.disabledContent
                 },
         )
     }
@@ -583,14 +584,17 @@ private fun PreferenceLabels(
     enabled: Boolean,
     modifier: Modifier = Modifier,
 ) {
-    val titleColor =
-        if (enabled) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.outline
+    val colors = MaterialTheme.colorScheme
     Column(modifier.padding(end = 16.dp)) {
-        Text(title, style = MaterialTheme.typography.bodyLarge, color = titleColor)
+        Text(
+            title,
+            style = MaterialTheme.typography.bodyLarge,
+            color = if (enabled) colors.onSurface else colors.disabledContent,
+        )
         Text(
             summary,
             style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (enabled) colors.onSurfaceVariant else colors.disabledContent,
         )
     }
 }
