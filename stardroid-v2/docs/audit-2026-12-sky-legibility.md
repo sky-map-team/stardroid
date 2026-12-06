@@ -656,14 +656,13 @@ naming `ImageUniforms.fade.x` in `image.metal`), use it, and fix the KDoc to lis
 `MetalShaderConstantParityTest` checks the frame slots against `common.metal`, add the same
 check for this slot against `image.metal`.
 
-**S7b (optional, measure first).** `MetalSkyRenderer.drawSprites` allocates a new
-`MTLBuffer` (`newBufferWithBytes`) on every call. That is once per layer with icons or labels,
-every frame, where GLES3's `SpriteBatch` reuses one buffer grown to a high-water mark. Apple's
-guidance is to reuse buffers through a small ring, one per frame in flight. Only do this if
-Instruments shows the allocation in a pinch or pan trace. Today's cost is unmeasured, and a
-ring needs care because the GPU may still be reading the previous frame's buffer.
+**S7b (done: measured, then fixed in PR 1463).** `MetalSkyRenderer.drawSprites` allocated a
+new `MTLBuffer` (`newBufferWithBytes`) on every call. That is once per layer with icons or
+labels, every frame, where GLES3's `SpriteBatch` reuses one buffer grown to a high-water mark.
+Apple's guidance is to reuse buffers through a small ring, one per frame in flight, which needs
+care because the GPU may still be reading the previous frame's buffer.
 
-*Measured (2026-12-06), then fixed.* No Instruments trace was taken: a pinch or pan trace
+*Measured 2026-12-06.* No Instruments trace was taken: a pinch or pan trace
 needs a person at a device, and the simulator is enough to count allocations. Instead, a
 temporary probe (not committed) counted and timed every `newBufferWithBytes` call in
 `drawSprites`, and timed every `encode`. The iOS app (Debug build) was made to redraw at every
@@ -673,7 +672,7 @@ window, eight windows each:
 
 | | Before | After (ring) |
 |---|---|---|
-| Sprite buffers allocated per frame | 7 (3.1 KB in all, largest 1.5 KB) | 0 (3 at startup) |
+| Sprite buffers allocated per frame | 7 (3.1 KB in all, largest 1.5 KB) | 0 (3 in the first frames) |
 | CPU time writing sprite instances per frame | 0.94–1.08 ms | 0.017–0.019 ms |
 | CPU time in `encode` per frame | 2.07–2.35 ms | 1.14–1.36 ms |
 
