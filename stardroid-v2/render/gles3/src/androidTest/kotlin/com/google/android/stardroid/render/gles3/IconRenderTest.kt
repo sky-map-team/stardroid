@@ -144,11 +144,13 @@ class IconRenderTest {
         // One image has more icons than SpriteBatch starts with room for, so drawRuns must grow.
         val positions = (0 until GRID * GRID).map(::gridPosition)
         val icons =
-            positions.mapIndexed {
-                    i,
-                    pos,
-                ->
-                icon(pos, gridImage(i), Rgba.WHITE, sizeDp = GRID_ICON_DP)
+            positions.indices.map {
+                icon(
+                    positions[it],
+                    gridImage(it),
+                    Rgba.WHITE,
+                    sizeDp = GRID_ICON_DP,
+                )
             }
         assertThat(positions.indices.count { gridImage(it) == SOLID }).isGreaterThan(128)
         val frame = render("many", RenderState(), icons)
@@ -179,7 +181,7 @@ class IconRenderTest {
         }
 
     private fun mixedScene(): List<PointPrimitive> =
-        // Images interleaved, so the drawer has to group them.
+        // Images interleaved, so IconSprites has to group them into runs.
         listOf(
             icon(MISSING, ImageRef("icon/missing"), Rgba.WHITE),
             icon(RED_HALF, HALF, Rgba(1f, 0f, 0f)),
@@ -295,7 +297,10 @@ class IconRenderTest {
         const val GRID_ICON_DP = 6.0
         const val GRID_QUARTER_PX = (GRID_ICON_DP * DENSITY / 4).toInt()
 
-        /** About 20 px at this field of view, against 18 px icons. */
+        /**
+         * About 20 px at this field of view, against 18 px icons; the grid then spans about 360 px,
+         * so it only fits a [SIZE] of 400.
+         */
         const val GRID_STEP = 0.042
         const val FADING_MAGNITUDE = 3.0
         const val WHITE = -0x1
