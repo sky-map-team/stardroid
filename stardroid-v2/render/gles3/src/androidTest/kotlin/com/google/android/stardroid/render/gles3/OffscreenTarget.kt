@@ -23,7 +23,7 @@ class OffscreenTarget(
     private val width: Int,
     private val height: Int,
 ) : ExternalResource() {
-    private var context: OffscreenGlContext? = null
+    private lateinit var context: OffscreenGlContext
     private var fbo = 0
     private var texture = 0
 
@@ -37,11 +37,12 @@ class OffscreenTarget(
 
     // ExternalResource skips after() when this throws, so release the context ourselves.
     override fun before() {
-        context =
+        val ctx =
             OffscreenGlContext.createOrNull()
                 ?: throw AssumptionViolatedException(
                     "No GL ES 3.0 context available on this device",
                 )
+        context = ctx
         try {
             texture = genTexture()
             GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, texture)
@@ -68,8 +69,7 @@ class OffscreenTarget(
                 0,
             )
         } catch (e: Throwable) {
-            context?.release()
-            context = null
+            ctx.release()
             throw e
         }
     }
@@ -80,8 +80,7 @@ class OffscreenTarget(
             // Throwaway GlState: required by the signature, nothing here binds through it.
             if (texture != 0) deleteTextures(GlState(), intArrayOf(texture))
         } finally {
-            context?.release()
-            context = null
+            context.release()
         }
     }
 }
