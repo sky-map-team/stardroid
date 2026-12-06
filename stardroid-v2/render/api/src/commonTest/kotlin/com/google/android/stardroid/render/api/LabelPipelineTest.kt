@@ -116,6 +116,20 @@ class LabelPipelineTest {
     // ---- LabelAtlas -------------------------------------------------------------------------
 
     @Test
+    fun atlasOfNoLabelsHasNoPages() {
+        val atlas =
+            LabelAtlas.build(
+                emptyList(),
+                1.0,
+                2f,
+                FakeRasterizer(),
+                maxTextureSizePx = 4096,
+            )
+        assertThat(atlas.pages.size).isEqualTo(0)
+        assertThat(atlas.glyphs.size).isEqualTo(0)
+    }
+
+    @Test
     fun atlasScalesFontsByDensityAndPreference() {
         val rasterizer = FakeRasterizer()
         LabelAtlas.build(

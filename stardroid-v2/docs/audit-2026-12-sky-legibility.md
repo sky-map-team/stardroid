@@ -12,8 +12,8 @@ end to end on both platforms, and compared the GLES3, Metal and GLES1 render pat
 **Progress:** B1–B3 (with D3, including the horizon-aware "too faint" label) in PR 1442.
 D2 + S5 in PR 1443. S1, S7, N3 in PR 1445. S2, S3, S4, X2, X3, N1, N2, N8 in PR 1446.
 S6, S8, S9, S10, S11, N4–N7, N9 in PR 1451. X1 phases A–B in PR 1454. N10 in PR 1456
-(Material's disabled colour everywhere). X1 phase C in PR 1458. Open: S7b (measure first),
-X1 phase D.
+(Material's disabled colour everywhere). X1 phase C in PR 1458, phase D in PR 1460. Open:
+S7b (measure first).
 
 **No code was changed when this was written.** Line numbers are as of `0d153cc2` and will
 drift: find each place by the quoted text, not by the number.
@@ -55,7 +55,7 @@ drift: find each place by the quoted text, not by the number.
 | D1 | GLES1 fallback ignores most of the new limit rules | Decision | — | maintainer |
 | D2 | DSO/planet labels outlive tappability by half a magnitude | Decision | — | maintainer |
 | D3 | Searched star faded by horizon dimming gets no pin | Decision | — | maintainer |
-| X1 | GLES3 keeps its own copies of the shared point/icon/label builders | Duplication | M→L | phases C–D later |
+| X1 | GLES3 keeps its own copies of the shared point/icon/label builders | Duplication | M→L | done: PRs 1454, 1458, 1460 |
 | X2 | Both apps wire three SkySettings flows into ObjectInfoViewModel by hand | Duplication | S | — |
 | X3 | Satellite search aliases written twice (Android lambda, iOS function) | Duplication | XS | — |
 | S1 | One per-frame `FrameLimit` instead of re-deriving limit + zenith everywhere | Simplify | M | — |
@@ -327,9 +327,8 @@ re-point the vertex attributes per run instead: it is more GL state for no gain.
 `UIKitGlyphRasterizer` does for iOS) and `LabelFrame`. The largest single deduplication
 available, but it changes text rendering on Android: pixel-compare on device.
 `GlyphRasterizer.rasterizePage` already draws a whole page at once, so Android keeps one
-`Canvas` per page. The one new cost is copying the `ALPHA_8` bitmap into a `ByteArray` and
-then into a direct buffer, about 1 MB per page, and it is paid only when a layer's labels are
-rebuilt.
+`Canvas` per page. The one new cost is copying the `ALPHA_8` bitmap into a `ByteArray`, about
+1 MB per page, and it is paid only when a layer's labels are rebuilt.
 
 **Performance (maintainer's condition: no regression).** Expected cost of each phase:
 
@@ -385,6 +384,31 @@ Master and phase C alternated, three runs each:
 The old drawer wrote each float into the direct buffer one `put` at a time, about 26,000 calls
 a frame here. `IconSprites` fills a `FloatArray`, and `SpriteBatch.drawRuns` bulk-copies each
 run.
+
+**X1 D result:** pixel-identical and faster per frame, but a large atlas rebuild is slower;
+the maintainer accepted that for the simplification. `LabelRenderTest` renders labels
+offscreen and logs each frame's SHA-256. Its six frames cover sizes and colours, the dimmer
+label without an info card, the halo over an icon, the sky limit, night mode, a larger font and
+1,500 labels over many pages. All six hashes matched master's. `SpritePerfTest` gained label
+frames (1,500 labels) and atlas rebuilds, timed as the first frame after a new label set.
+Master and D alternated, six runs each with the order swapped every round (average of the
+runs):
+
+| Benchmark | master | X1 D |
+|---|---|---|
+| Label frames, mean / p90 | 8.4 / 9.8 ms | 5.9 / 7.7 ms |
+| Rebuild, 10 labels, mean | 3.9 ms | 3.3 ms |
+| Rebuild, 1,500 labels (14 pages), mean | 77 ms | 96 ms |
+
+Timing each phase of the large rebuild (median of 90) found two causes. The shared
+`GlyphRasterizer` returns each page as a `ByteArray`, and copying an `ALPHA_8` bitmap into a
+heap array took 13.1 ms over 14 pages, against 7.8 ms into the direct buffer `LabelDrawer`
+used. `LabelAtlas` also scans every label once per page (+3.6 ms). Real layers are far smaller
+(324 named stars, probably about two pages) and rebuild rarely: on a locale or star-colour
+change, the font-size preference, and each new GL context (app start, rotation, returning to
+the app). If it ever matters: make `LabelAtlas` layout-only and let each backend rasterize and
+upload each page in its own memory. That would also stop the cached atlas holding every page's
+pixels, which iOS already does and Android now does.
 
 ### X2 — ObjectInfoViewModel and SearchViewModel take the shared limit state, not loose flows
 

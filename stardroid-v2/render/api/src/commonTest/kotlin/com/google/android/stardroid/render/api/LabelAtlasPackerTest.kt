@@ -115,7 +115,7 @@ class LabelAtlasPackerTest {
 
     @Test
     fun `page indices are non-decreasing in input order`() {
-        // LabelDrawer's single-pass draw loop relies on this to bind each page at most once.
+        // LabelFrame relies on this to emit each page as one run.
         val sizes = List(100) { Size(200 + it, 20) }
         val layout = LabelAtlasPacker.pack(sizes, 1024, 64)
         assertThat(layout.cells.map { it.page })

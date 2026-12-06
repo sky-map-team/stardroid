@@ -14,10 +14,10 @@ import android.opengl.GLES30
 /**
  * Remembers what is currently bound so redundant GL calls are skipped.
  *
- * This is the same discipline the GLES1 drawers already apply by hand — `LabelDrawer` caches the
- * active `glColor4f` and atlas page, `LineDrawer` the active `glLineWidth` — generalised, because
- * a programmable pipeline has more state to thrash and the whole point of the port is that a
- * layer becomes one draw call rather than dozens.
+ * This is the same discipline the GLES1 drawers already apply by hand — GLES1's `LabelDrawer`
+ * caches the active `glColor4f` and atlas page, `LineDrawer` the active `glLineWidth` —
+ * generalised, because a programmable pipeline has more state to thrash and the whole point of
+ * the port is that a layer becomes one draw call rather than dozens.
  *
  * GL-thread-only. [invalidate] must be called whenever the EGL context is recreated, since the
  * remembered names then refer to objects that no longer exist.
