@@ -55,6 +55,7 @@ import androidx.core.view.doOnLayout
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import com.google.android.stardroid.BuildConfig
 import com.google.android.stardroid.R
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.camera.SkyCameraPreview
@@ -119,6 +120,9 @@ fun MapRoute(
     // flips off mid-flight: the entry points simply stop being offered.
     val cameraArEnabled = experimentConfig.isEnabled(Experiment.CAMERA_AR)
     val shareEnabled = experimentConfig.isEnabled(Experiment.SHARE_SKY)
+    // The share stamp is a tuning aid: beta (via the flag) and debug builds only.
+    val debugStampAvailable =
+        BuildConfig.DEBUG || experimentConfig.isEnabled(Experiment.AR_DEBUG_STAMP)
     var showWidgetsSheet by rememberSaveable { mutableStateOf(false) }
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
@@ -142,7 +146,7 @@ fun MapRoute(
             val track = mutableListOf<ArStampPointing>()
             // Samples the pose through the exposure so the stamp shows how the phone drifted.
             val sampler =
-                if (capture.debugStamp && pointingBefore != null) {
+                if (debugStampAvailable && capture.debugStamp && pointingBefore != null) {
                     track += pointingBefore
                     launch {
                         while (isActive) {
@@ -160,7 +164,7 @@ fun MapRoute(
                     // The composites use the scrim exactly as rendered (night floor included).
                     val scrim = mapViewModel.renderState.first().cameraScrim
                     val stamp =
-                        if (capture.debugStamp && pointingBefore != null) {
+                        if (debugStampAvailable && capture.debugStamp && pointingBefore != null) {
                             debugStampLines(
                                 context,
                                 mapViewModel,
@@ -220,7 +224,9 @@ fun MapRoute(
         hasArCamera = arCamera.hasCamera && cameraArEnabled,
         hasCameraPermission = hasCameraPermission,
         onRequestCameraPermission = onRequestCameraPermission,
-        arExtraControls = { StillModeControl(capture, arCamera, previewLuma, appliedScrim) },
+        arExtraControls = {
+            StillModeControl(capture, arCamera, previewLuma, appliedScrim, debugStampAvailable)
+        },
     ) { onTap, onDoubleTap ->
         // The camera layer's plumbing lives while the layer is on: the preview binds under the
         // GL surface, the view model's zoom/exposure decisions reach the hardware, and leaving
@@ -325,6 +331,7 @@ private fun StillModeControl(
     arCamera: SkyCameraPreview,
     previewLuma: Double,
     appliedScrim: Double,
+    debugStampAvailable: Boolean,
 ) {
     val night = capture.stillMode == SkyCameraPreview.StillMode.NIGHT
     Column(modifier = Modifier.padding(vertical = 4.dp)) {
@@ -348,17 +355,19 @@ private fun StillModeControl(
                 modifier = Modifier.padding(start = 10.dp),
             )
         }
-        Row(verticalAlignment = Alignment.CenterVertically) {
-            Switch(
-                checked = capture.debugStamp,
-                onCheckedChange = { capture.debugStamp = it },
-            )
-            Text(
-                "Debug stamp on shared image",
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.padding(start = 10.dp),
-            )
+        if (debugStampAvailable) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Switch(
+                    checked = capture.debugStamp,
+                    onCheckedChange = { capture.debugStamp = it },
+                )
+                Text(
+                    "Debug stamp on shared image",
+                    style = MaterialTheme.typography.labelMedium,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    modifier = Modifier.padding(start = 10.dp),
+                )
+            }
         }
         Text(
             "Preview brightness ${(previewLuma * 100).roundToInt()}% " +
