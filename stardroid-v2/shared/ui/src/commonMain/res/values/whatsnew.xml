@@ -31,5 +31,8 @@
     ]]></string>
     <string name="beta_user_help_text" translation_description="Usually-empty HTML content shown to beta testers asking for feedback, appended in the What's new dialog and the Help screen. Please do not change the &lt; and &gt; markup."><![CDATA[<h2>Thanks for testing</h2>
 <p>This beta is about seeing the sky the way you see it. Open the <b>Layers</b> sheet and try the <b>Faintest object</b> presets (City, Suburb, Country, Dark) and the slider, then try <b>Check my sky</b> and tell us whether the result matches the stars you can really see. Also look at how stars now vary in size and colour, and thin out near the horizon. Tell us what feels right or wrong from the <b>Support</b> screen.</p>
+<h2>Help us tune through-camera mode</h2>
+<p>Turn on <b>Through-camera mode</b> in the Layers sheet, line the drawn sky up with the real one, and share a photo. Each shared photo has a strip of technical details along the bottom, including your phone model. We use it to calibrate the camera for different phones, so please don\'t crop it off.</p>
+<p>Send your photos to <a href="mailto:skymapdevs@gmail.com">skymapdevs@gmail.com</a>, or post them and tag us: <b>@skymapdevs</b> on X and Instagram, <b>@sky.map.devs</b> on TikTok, or the Sky Map group on Facebook. Photos where the stars don\'t line up are just as useful as the ones that do.</p>
     ]]></string>
 </resources>
