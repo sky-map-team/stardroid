@@ -164,7 +164,7 @@ class ArStampTest {
     }
 
     @Test
-    fun `track samples are shown relative to the start, evenly spaced`() {
+    fun `track samples are shown relative to the start and evenly spaced`() {
         val track =
             (0..8).map { i ->
                 pointing.copy(
