@@ -330,8 +330,8 @@ class SkyCameraPreview(
      * the camera isn't running or the capture fails (the caller falls back to map-only).
      *
      * [StillMode.AUTO] keeps the user's exposure settings (manual ISO/shutter, compensation)
-     * while we tune (TODO(ar-debug-stamp)); [StillMode.NIGHT] takes the vendor night capture when the device has one,
-     * and that session ignores them.
+     * while we tune (TODO(ar-debug-stamp)); [StillMode.NIGHT] takes the vendor night capture
+     * when the device has one, and that session ignores them.
      *
      * Sized for sharing, not for the sensor: a full-resolution still is ~48 MB on a 12 MP
      * rear camera, and it is only ever centre-cropped into a share composite that is a
@@ -404,7 +404,8 @@ class SkyCameraPreview(
         )
     }
 
-    // TODO(ar-debug-stamp): what the ISP did to the field of view, and what the FOV maths was given.
+    // TODO(ar-debug-stamp): what the ISP did to the field of view, and what the FOV maths
+    // was given.
     private fun resultExtras(result: TotalCaptureResult): String {
         fun fmt(value: Float?) = value?.let { String.format(Locale.ROOT, "%.3f", it) } ?: "-"
         val intrinsics = result.get(CaptureResult.LENS_INTRINSIC_CALIBRATION)
