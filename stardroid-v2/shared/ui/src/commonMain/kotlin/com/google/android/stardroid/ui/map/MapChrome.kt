@@ -43,6 +43,8 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -1215,7 +1217,9 @@ fun LayersSheet(
     // Reference elements are a fixed set; anything else (all object layers, and whatever
     // future layers land) stays in the object group in registry order.
     val (reference, objects) = toggles.partition { it.id in REFERENCE_LAYER_IDS }
-    val sheetState = rememberModalBottomSheetState()
+    // Customize opens the sheet full height: at half height the expanded layer is usually
+    // below the sheet's visible part, out of reach of the scroll that brings it into view.
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = expandLayer != null)
     val scope = rememberCoroutineScope()
     // While the Faintest object slider is dragged the sheet turns see-through and everything
     // but the slider fades, so the sky it is changing shows through.
@@ -1422,7 +1426,15 @@ private fun LayerRow(
     if (showHelp) {
         LayerHelpDialog(icon = icon, label = label, help = help, onDismiss = { showHelp = false })
     }
-    Column {
+    val bringIntoView = remember { BringIntoViewRequester() }
+    if (initiallyExpanded) {
+        LaunchedEffect(Unit) {
+            // After the first layout, so the row has a position to scroll to.
+            withFrameNanos {}
+            bringIntoView.bringIntoView()
+        }
+    }
+    Column(Modifier.bringIntoViewRequester(bringIntoView)) {
         LayerRowContent(
             icon = icon,
             label = label,
