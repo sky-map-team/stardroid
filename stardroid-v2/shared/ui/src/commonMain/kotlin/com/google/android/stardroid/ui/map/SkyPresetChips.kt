@@ -32,7 +32,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.settings.SkyPreset
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.sky_preset_city
@@ -128,14 +127,13 @@ private fun OrionThumbnail(
         for (i in data.indices step 3) {
             val magnitude = data[i + 2].toDouble()
             if (magnitude > limit) break
-            val diameter = StellarRamps.starSizeDp(magnitude) * THUMBNAIL_STAR_SCALE
-            val radius = maxOf(diameter.dp.toPx() / 2, THUMBNAIL_MIN_RADIUS.toPx())
-            val brightness = StellarRamps.starBrightness(magnitude).coerceIn(0.0f, 1.0f)
             val isNew = previousLimit != null && magnitude > previousLimit
-            drawCircle(
-                color = (if (isNew) added else star).copy(alpha = brightness),
-                radius = radius,
-                center = Offset(data[i] * size.width, data[i + 1] * size.height),
+            drawCatalogueStar(
+                magnitude,
+                Offset(data[i] * size.width, data[i + 1] * size.height),
+                if (isNew) added else star,
+                scale = THUMBNAIL_STAR_SCALE,
+                minRadius = THUMBNAIL_MIN_RADIUS,
             )
         }
     }

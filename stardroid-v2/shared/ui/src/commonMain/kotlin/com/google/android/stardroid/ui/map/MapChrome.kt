@@ -1307,8 +1307,11 @@ fun LayersSheet(
                 onScrubbingChange = { scrubbing = it },
             )
             Column(Modifier.alpha(chrome)) {
-                LayerGroupHeader(Res.string.layers_group_objects)
-                for (toggle in objects) {
+                @Composable
+                fun ToggleRow(
+                    toggle: LayerToggle,
+                    extraOptions: (@Composable () -> Unit)? = null,
+                ) {
                     LayerRow(
                         icon = layerIcon(toggle.id),
                         label = layerName(toggle.id),
@@ -1323,6 +1326,13 @@ fun LayersSheet(
                         help = layerHelp(toggle.id),
                         initiallyExpanded = toggle.id == expandLayer,
                         onExpandToggled = keepExpanded,
+                        extraOptions = extraOptions,
+                    )
+                }
+                LayerGroupHeader(Res.string.layers_group_objects)
+                for (toggle in objects) {
+                    ToggleRow(
+                        toggle,
                         extraOptions =
                             if (toggle.id == CatalogLayers.STARS_LAYER_ID) {
                                 {
@@ -1345,19 +1355,7 @@ fun LayersSheet(
                 }
                 LayerGroupHeader(Res.string.layers_group_reference)
                 for (toggle in reference) {
-                    LayerRow(
-                        icon = layerIcon(toggle.id),
-                        label = layerName(toggle.id),
-                        checked = toggle.enabled,
-                        onCheckedChange = { layersViewModel.setEnabled(toggle.id, it) },
-                        parameters = parameters.filter { it.id == toggle.id },
-                        onParameterChange = { key, option ->
-                            layersViewModel.setParameter(toggle.id, key, option)
-                        },
-                        help = layerHelp(toggle.id),
-                        initiallyExpanded = toggle.id == expandLayer,
-                        onExpandToggled = keepExpanded,
-                    )
+                    ToggleRow(toggle)
                 }
                 LayerGroupHeader(Res.string.layers_group_display)
                 LayerRow(

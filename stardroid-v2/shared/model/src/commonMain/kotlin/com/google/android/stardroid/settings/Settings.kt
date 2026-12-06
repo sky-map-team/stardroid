@@ -82,10 +82,10 @@ enum class OneEuroEaseOff {
  * next map launch, not immediately.
  */
 enum class RendererBackend {
-    /** The default: fixed-function, supported everywhere. */
+    /** Fixed-function fallback: devices without GL ES 3.0, and the kill switch's target. */
     GLES1,
 
-    /** Opt-in beta. Programmable pipeline; falls back to [GLES1] without GL ES 3.0. */
+    /** The default where supported. Programmable pipeline; falls back to [GLES1] without 3.0. */
     GLES3,
 }
 

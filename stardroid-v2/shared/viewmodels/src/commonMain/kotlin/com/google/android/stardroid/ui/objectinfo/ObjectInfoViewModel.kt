@@ -493,7 +493,8 @@ class ObjectInfoViewModel(
             val catalogCandidates =
                 layerDeferreds.awaitAll().flatten()
                     .filter { it.id in carded }
-                    // Stars and deep-sky objects past the limit are hidden or fading out, so their patch of sky finds nothing.
+                    // Stars and deep-sky objects past the limit are hidden or fading out, so
+                    // their patch of sky finds nothing.
                     .filterNot {
                         HiddenObjects.isHidden(
                             it.layerKind,

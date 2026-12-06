@@ -139,7 +139,7 @@ object StellarRamps {
         magnitude: Double,
     ): Rgba {
         if (colorIndex == null) return Rgba.WHITE
-        val saturation = smoothstep(TINT_FAINT_MAGNITUDE, TINT_FULL_MAGNITUDE, magnitude)
+        val saturation = smoothstep(TINT_FAINT_MAGNITUDE, TINT_FULL_MAGNITUDE, magnitude).toFloat()
         if (saturation == 0f) return Rgba.WHITE
         val tint = lerp(Rgba.WHITE, colorForIndex(colorIndex), saturation)
         val scale = minOf(1f, 1f / luminance(tint))
@@ -178,16 +178,6 @@ object StellarRamps {
 
     /** The red-cool end of the B−V ramp. */
     val RED_END = Rgba(1f, 0.6f, 0.26f)
-
-    // 0 at edge0, 1 at edge1, smooth between; edge0 > edge1 is allowed (GLSL's smoothstep).
-    private fun smoothstep(
-        edge0: Double,
-        edge1: Double,
-        x: Double,
-    ): Float {
-        val t = ((x - edge0) / (edge1 - edge0)).coerceIn(0.0, 1.0)
-        return (t * t * (3 - 2 * t)).toFloat()
-    }
 
     private fun lerp(
         a: Rgba,

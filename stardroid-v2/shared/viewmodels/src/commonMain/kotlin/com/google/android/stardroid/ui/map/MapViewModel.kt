@@ -276,30 +276,48 @@ class MapViewModel(
     /** What the render binder feeds `SkyRenderer.setRenderState`. */
     val renderState: Flow<RenderState> =
         combine(
-            combine(
-                settings.nightMode,
-                skySettings.magnitudeLimit,
-                // Same instant and location as [skyGradients]' zenith.
-                skySettings.horizonZeniths(timeFlow, locations),
-                ::Triple,
-            ),
-            combine(settings.fontSize, settings.firstMagnitudeGlow, ::Pair),
+            settings.nightMode,
+            settings.fontSize,
             skyGradients(),
-            _arMode,
-            combine(effectiveArScrim(), settings.zoomReveals, ::Pair),
-        ) { (night, limit, zenith), (font, glow), gradient, ar, (scrim, zoom) ->
+            arState(),
+            skyStyle(),
+        ) { night, font, gradient, ar, style ->
             RenderState(
                 nightMode = night,
-                magnitudeLimit = limit,
+                magnitudeLimit = style.limit,
                 labelScaleFactor = font.scale,
                 skyGradient = gradient,
-                transparentBackground = ar,
-                cameraScrim = if (ar) scrim else 0.0,
-                firstMagnitudeGlow = glow,
-                horizonZenith = zenith,
-                zoomReveals = zoom,
+                transparentBackground = ar.transparent,
+                cameraScrim = if (ar.transparent) ar.scrim else 0.0,
+                firstMagnitudeGlow = style.glow,
+                horizonZenith = style.horizonZenith,
+                zoomReveals = style.zoomReveals,
             )
         }
+
+    private data class SkyStyle(
+        val limit: Double?,
+        val horizonZenith: Vector3?,
+        val zoomReveals: Boolean,
+        val glow: Boolean,
+    )
+
+    private data class ArState(
+        val transparent: Boolean,
+        val scrim: Double,
+    )
+
+    private fun skyStyle(): Flow<SkyStyle> =
+        combine(
+            skySettings.magnitudeLimit,
+            // Same instant and location as [skyGradients]' zenith.
+            skySettings.horizonZeniths(timeFlow, locations),
+            settings.zoomReveals,
+            settings.firstMagnitudeGlow,
+            ::SkyStyle,
+        )
+
+    private fun arState(): Flow<ArState> = combine(_arMode, effectiveArScrim(), ::ArState)
 
     /**
      * The user's dimmer, raised as needed so a bright preview does not drown out the map
