@@ -444,7 +444,14 @@ class SkyCameraPreview(
     private fun resultExtras(result: TotalCaptureResult): String {
         fun fmt(value: Float?) = value?.let { String.format(Locale.ROOT, "%.3f", it) } ?: "-"
         val intrinsics = result.get(CaptureResult.LENS_INTRINSIC_CALIBRATION)
-        return "zoomRatio ${fmt(result.get(CaptureResult.CONTROL_ZOOM_RATIO))} " +
+        // CONTROL_ZOOM_RATIO is API 30; the stamp only needs a dash where it is missing.
+        val zoomRatio =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                result.get(CaptureResult.CONTROL_ZOOM_RATIO)
+            } else {
+                null
+            }
+        return "zoomRatio ${fmt(zoomRatio)} " +
             "vstab ${result.get(CaptureResult.CONTROL_VIDEO_STABILIZATION_MODE)} " +
             "ois ${result.get(CaptureResult.LENS_OPTICAL_STABILIZATION_MODE)} " +
             "distCorr ${result.get(CaptureResult.DISTORTION_CORRECTION_MODE)} " +
