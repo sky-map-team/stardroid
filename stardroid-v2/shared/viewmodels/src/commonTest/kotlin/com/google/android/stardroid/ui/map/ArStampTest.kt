@@ -30,8 +30,6 @@ class ArStampTest {
             magneticCorrection = true,
             correctionAzDeg = 0.0,
             correctionAltDeg = 0.0,
-            latitudeDeg = 53.2028,
-            longitudeDeg = -3.0691,
         )
 
     private val map =

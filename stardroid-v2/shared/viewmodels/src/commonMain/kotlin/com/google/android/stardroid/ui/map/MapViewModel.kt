@@ -702,8 +702,6 @@ class MapViewModel(
             magneticCorrection = useMagneticCorrection,
             correctionAzDeg = azimuthAdjustment.value,
             correctionAltDeg = altitudeAdjustment.value,
-            latitudeDeg = location.latitudeDeg,
-            longitudeDeg = location.longitudeDeg,
         )
     }
 

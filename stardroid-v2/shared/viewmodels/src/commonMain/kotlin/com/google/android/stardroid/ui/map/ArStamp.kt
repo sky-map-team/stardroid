@@ -36,8 +36,6 @@ data class ArStampPointing(
     val magneticCorrection: Boolean,
     val correctionAzDeg: Double,
     val correctionAltDeg: Double,
-    val latitudeDeg: Double,
-    val longitudeDeg: Double,
 )
 
 /** The map side of the overlay: the FOV it drew, the lens FOV it was locked to, the settings. */
@@ -125,8 +123,7 @@ object ArStampFormat {
             add("SKY MAP DEBUG $appVersion  $device")
             add(timeLine(before, still))
             add(
-                "loc ${fixed(before.latitudeDeg, 2)},${fixed(before.longitudeDeg, 2)}  " +
-                    "decl ${signed(before.declinationDeg, 1)} " +
+                "decl ${signed(before.declinationDeg, 1)} " +
                     if (before.magneticCorrection) "(on)" else "(off)",
             )
             add(

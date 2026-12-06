@@ -187,19 +187,24 @@ is drawn under both layouts by `SkyShare.appendStamp`. Code: `ArStamp.kt` (data 
 is marked `TODO(ar-debug-stamp)` for removal.
 
 Lines, top to bottom: app version and device; UTC and capture duration (plus `SKY TIME` if time
-travel shifts the sky clock); location rounded to 0.01° and declination; RA/Dec, Az/Alt, roll;
+travel shifts the sky clock); magnetic declination (no location); RA/Dec, Az/Alt, roll;
 drag-to-align offsets and sensor/manual frame; `moved dAz/dAlt` before→after (`MOVED` over
 0.5°); **`track`** (up to five pose samples through the capture, time:dAz/dAlt from the start);
 map FOV rendered, lens FOV at 1×, zoom, expected lens/zoom, bitmap size, px/deg; still path
-(`auto`, `night`, `night failed -> auto`, `auto (night unavailable)`) and extension mode;
+(`auto`, `auto (manual kept)`, `night`, `night failed -> auto`, `auto (night unavailable)`) and extension mode;
 source size, rotation, share size and the centre-crop (% of width kept); camera-reported zoom
 and EXIF **subject distance**; **`img cropRect`**; **`sensor->buffer`** transform;
 **`scaler crop`** (plain session only; "n/a (extension session)" for night); EXIF exposure
 line; lens/sensor summary; extension report; exposure index and manual ISO/shutter; scrim and
 preview luma.
 
-Privacy: the stamp prints location rounded to ~1 km. Fine while it is a temporary developer
-toggle; **it must be removed (or the privacy policy updated) before release.**
+Privacy: the stamp prints no location (az/alt, RA/Dec and UTC are enough for the FOV question),
+only app version, device model and pointing. Still temporary; remove it before the investigation
+ships.
+
+Diagnostics (EXIF read, result callback, result wait, the stamp report) and the
+"manual options kept on the still" behaviour run only while the stamp is on; with it off the
+plain still drops manual options and lets AE settle, as before.
 
 ## 7. Test plan (not yet done — cloudy night)
 

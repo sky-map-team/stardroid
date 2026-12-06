@@ -103,6 +103,10 @@ class SkyCameraPreview(
     private var lensSummary = "unknown"
     private var activeArray: Rect? = null
 
+    // Whether the current takeStill is collecting debug-stamp diagnostics.
+    @Volatile
+    private var diagnostics = false
+
     @Volatile
     private var lastStillCrop: Rect? = null
 
@@ -119,7 +123,9 @@ class SkyCameraPreview(
                 result: TotalCaptureResult,
             ) {
                 val intent = request.get(CaptureRequest.CONTROL_CAPTURE_INTENT)
-                if (intent == CameraMetadata.CONTROL_CAPTURE_INTENT_STILL_CAPTURE) {
+                if (diagnostics &&
+                    intent == CameraMetadata.CONTROL_CAPTURE_INTENT_STILL_CAPTURE
+                ) {
                     lastStillCrop = result.get(CaptureResult.SCALER_CROP_REGION)
                     lastResultExtras = resultExtras(result)
                 }
@@ -337,7 +343,11 @@ class SkyCameraPreview(
      * rear camera, and it is only ever centre-cropped into a share composite that is a
      * fraction of that (audit-2026-08 M5). The caller owns the result and recycles it.
      */
-    suspend fun takeStill(mode: StillMode): Bitmap? {
+    suspend fun takeStill(
+        mode: StillMode,
+        diagnostics: Boolean = false,
+    ): Bitmap? {
+        this.diagnostics = diagnostics
         val started = SystemClock.elapsedRealtime()
         lastCaptureInfo = null
         lastStillCrop = null
@@ -352,16 +362,41 @@ class SkyCameraPreview(
         } else if (mode == StillMode.NIGHT) {
             path = "auto (night unavailable)"
         }
-        if (still == null) still = takeAutoStill()
+        if (still == null) {
+            still = takeAutoStill()
+            if (diagnostics && manualExposure != null) path += " (manual kept)"
+        }
         // The still's capture result can land just after its image.
-        if (still != null && !usedNight && lastStillCrop == null) delay(RESULT_WAIT_MS)
+        if (diagnostics && still != null && !usedNight && lastStillCrop == null) {
+            delay(RESULT_WAIT_MS)
+        }
         lastStillReport =
-            still?.let { stillReport(path, usedNight, it, SystemClock.elapsedRealtime() - started) }
+            if (diagnostics) {
+                still?.let {
+                    stillReport(path, usedNight, it, SystemClock.elapsedRealtime() - started)
+                }
+            } else {
+                null
+            }
         return still
     }
 
-    /** The plain still keeps whatever manual options the live session has (tuning, for now). */
-    private suspend fun takeAutoStill(): Bitmap? = capture()
+    /**
+     * Manual options apply to stills too, so drop them and let AE settle before the shot. With
+     * the debug stamp on they are kept instead, so the still matches what the preview showed
+     * (TODO(ar-debug-stamp)).
+     */
+    private suspend fun takeAutoStill(): Bitmap? {
+        val manual = manualExposure
+        if (manual == null || diagnostics) return capture()
+        applyManualOptions(null)
+        try {
+            delay(AE_SETTLE_MS)
+            return capture()
+        } finally {
+            applyManualOptions(manual)
+        }
+    }
 
     private fun stillReport(
         path: String,
@@ -541,6 +576,17 @@ class SkyCameraPreview(
         }
     }
 
+    private fun captureInfo(image: ImageProxy) =
+        CaptureInfo(
+            sourceWidth = image.width,
+            sourceHeight = image.height,
+            rotationDegrees = image.imageInfo.rotationDegrees,
+            zoomReported = camera?.cameraInfo?.zoomState?.value?.zoomRatio?.toDouble(),
+            exif = readExif(image),
+            cropRect = image.cropRect.flattenToString(),
+            sensorToBuffer = matrixSummary(image.imageInfo.sensorToBufferTransformMatrix),
+        )
+
     private suspend fun capture(): Bitmap? {
         val capture = imageCapture ?: return null
         return suspendCancellableCoroutine { continuation ->
@@ -548,18 +594,7 @@ class SkyCameraPreview(
                 ContextCompat.getMainExecutor(context),
                 object : ImageCapture.OnImageCapturedCallback() {
                     override fun onCaptureSuccess(image: ImageProxy) {
-                        lastCaptureInfo =
-                            CaptureInfo(
-                                sourceWidth = image.width,
-                                sourceHeight = image.height,
-                                rotationDegrees = image.imageInfo.rotationDegrees,
-                                zoomReported =
-                                    camera?.cameraInfo?.zoomState?.value?.zoomRatio?.toDouble(),
-                                exif = readExif(image),
-                                cropRect = image.cropRect.flattenToString(),
-                                sensorToBuffer =
-                                    matrixSummary(image.imageInfo.sensorToBufferTransformMatrix),
-                            )
+                        lastCaptureInfo = if (diagnostics) captureInfo(image) else null
                         val bitmap =
                             image.use { proxy ->
                                 val decoded = proxy.toBitmap()
@@ -856,6 +891,7 @@ class SkyCameraPreview(
             )
 
         private const val RESULT_WAIT_MS = 250L
+        private const val AE_SETTLE_MS = 600L
         private const val MATRIX_VALUES = 9
         private const val LUMA_INTERVAL_MS = 250L
         private const val LUMA_GRID = 24

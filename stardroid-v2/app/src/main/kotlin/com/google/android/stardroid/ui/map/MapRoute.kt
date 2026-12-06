@@ -160,7 +160,12 @@ fun MapRoute(
                     null
                 }
             try {
-                still = if (map != null) arCamera.takeStill(capture.stillMode) else null
+                still =
+                    if (map != null) {
+                        arCamera.takeStill(capture.stillMode, diagnostics = stampOn)
+                    } else {
+                        null
+                    }
                 sampler?.cancel()
                 if (map != null && still != null) {
                     // The composites use the scrim exactly as rendered (night floor included).
