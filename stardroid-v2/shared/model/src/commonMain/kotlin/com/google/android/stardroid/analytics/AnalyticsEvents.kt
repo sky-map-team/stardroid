@@ -79,6 +79,12 @@ object AnalyticsEvents {
     const val WIDGETS_OPENED_LABEL = "widgets_opened"
     const val DIAGNOSTICS_OPENED_LABEL = "diagnostics_opened"
 
+    // On the calibration_opened menu item. Not "source": that clashes with GA4's traffic source.
+    const val CALIBRATION_SOURCE = "calibration_source"
+    const val CALIBRATION_SOURCE_DIAGNOSTICS = "diagnostics"
+    const val CALIBRATION_SOURCE_HELP = "help"
+    const val CALIBRATION_SOURCE_SNACKBAR = "snackbar"
+
     // Support screen: which way of helping was tapped. Counts only, no identifiers.
     const val SUPPORT_ACTION_EVENT = "support_action_ev"
     const val SUPPORT_ACTION_VALUE = "support_action"

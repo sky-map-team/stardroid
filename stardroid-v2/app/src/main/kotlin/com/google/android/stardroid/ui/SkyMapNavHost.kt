@@ -37,6 +37,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.google.android.stardroid.FlavorEdges
 import com.google.android.stardroid.R
+import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.camera.SkyCameraPreview
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.startup.Experiment
@@ -332,8 +333,12 @@ fun SkyMapNavHost(
                         HelpLink.Destination.SETTINGS -> navController.navigate(Routes.SETTINGS)
                         HelpLink.Destination.DIAGNOSTICS ->
                             navController.navigate(Routes.DIAGNOSTICS)
-                        HelpLink.Destination.CALIBRATE ->
+                        HelpLink.Destination.CALIBRATE -> {
+                            mapViewModel.logCalibrationOpened(
+                                AnalyticsEvents.CALIBRATION_SOURCE_HELP,
+                            )
                             navController.navigate(Routes.CALIBRATION)
+                        }
                         HelpLink.Destination.GALLERY -> navController.navigate(Routes.GALLERY)
                         HelpLink.Destination.TUTORIAL ->
                             navController.navigate(Routes.welcomeReplay())
@@ -385,6 +390,12 @@ fun SkyMapNavHost(
                 satellitesEnabled = experimentConfig.isEnabled(Experiment.SATELLITES),
                 experimentConfig = experimentConfig,
                 onBack = { navController.popBackStack() },
+                onOpenCalibration = {
+                    mapViewModel.logCalibrationOpened(
+                        AnalyticsEvents.CALIBRATION_SOURCE_DIAGNOSTICS,
+                    )
+                    navController.navigate(Routes.CALIBRATION)
+                },
             )
         }
 

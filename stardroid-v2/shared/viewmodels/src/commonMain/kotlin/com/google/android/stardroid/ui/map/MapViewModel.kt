@@ -696,6 +696,17 @@ class MapViewModel(
         )
     }
 
+    /** The Compass screen was opened by the user; [source] is a `CALIBRATION_SOURCE_*`. */
+    fun logCalibrationOpened(source: String) {
+        analytics.trackEvent(
+            AnalyticsEvents.MENU_ITEM_EVENT,
+            mapOf(
+                AnalyticsEvents.MENU_ITEM_EVENT_VALUE to AnalyticsEvents.CALIBRATION_OPENED_LABEL,
+                AnalyticsEvents.CALIBRATION_SOURCE to source,
+            ),
+        )
+    }
+
     /** One of the Support screen's ways to help was tapped; [action] is a `SUPPORT_ACTION_*`. */
     fun logSupportAction(action: String) {
         analytics.trackEvent(

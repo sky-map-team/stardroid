@@ -43,6 +43,7 @@ fun DiagnosticsRoute(
     satellitesEnabled: Boolean,
     experimentConfig: ExperimentConfig,
     onBack: () -> Unit,
+    onOpenCalibration: () -> Unit,
 ) {
     val context = LocalContext.current
     var satelliteState by remember { mutableStateOf<SatelliteDiagnosticsState?>(null) }
@@ -56,6 +57,7 @@ fun DiagnosticsRoute(
         experimentConfig = experimentConfig,
         platform = platform,
         onBack = onBack,
+        onOpenCalibration = onOpenCalibration,
         onSendReport = { subject, body -> DiagnosticsShare.send(context, subject, body) },
         recentLogLines = { withContext(Dispatchers.IO) { DiagnosticsLog.recentLines() } },
         satelliteSection = satelliteState?.let { satelliteDiagnosticsSection(it) },

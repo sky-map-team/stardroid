@@ -126,10 +126,8 @@ import com.google.android.stardroid.ui.layers.LayerParameterState
 import com.google.android.stardroid.ui.layers.LayerToggle
 import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.resources.Res
-import com.google.android.stardroid.ui.resources.compass_button
 import com.google.android.stardroid.ui.resources.gallery_button
 import com.google.android.stardroid.ui.resources.help_button
-import com.google.android.stardroid.ui.resources.ic_calibrate
 import com.google.android.stardroid.ui.resources.ic_compass
 import com.google.android.stardroid.ui.resources.ic_gallery
 import com.google.android.stardroid.ui.resources.ic_hand
@@ -1097,7 +1095,6 @@ fun OverflowSheet(
     // Hidden when no widget is offerable at all, rather than opening an empty sheet.
     widgetsEnabled: Boolean = true,
     onOpenLocation: (() -> Unit)?,
-    onOpenCalibration: (() -> Unit)?,
     onOpenTutorial: (() -> Unit)?,
     onOpenHelp: (() -> Unit)?,
     onOpenWhatsNew: (() -> Unit)?,
@@ -1129,7 +1126,6 @@ fun OverflowSheet(
             if (widgetsEnabled) {
                 OverflowRow(Res.drawable.ic_widgets, Res.string.widgets_button, onOpenWidgets)
             }
-            OverflowRow(Res.drawable.ic_calibrate, Res.string.compass_button, onOpenCalibration)
         }
     }
 }

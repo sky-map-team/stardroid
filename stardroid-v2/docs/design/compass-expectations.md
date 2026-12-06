@@ -174,7 +174,7 @@ as a link.
 
 ### C7. Android moves the entry from the overflow menu to Diagnostics
 
-Matching iOS (`calibrationInMenu = false` in `SkyMapScreen.kt`): the Compass screen is reached
+Matching iOS, which has no menu row: the Compass screen is reached
 from the snackbar, from Diagnostics → Sensors, and from Help. Diagnostics rather than Settings,
 because the screen is a live read-out, not a preference.
 
@@ -195,9 +195,10 @@ opens are invisible — which is why iOS shows none. Add a source parameter
 This changes analytics events, so `PRIVACY_POLICY.md` is updated in the same PR (see
 `stardroid-v2/AGENTS.md` → Privacy). The parameter carries no user data.
 
-*Implemented (snackbar part):* the three snackbar events are logged, `dismiss_count` carrying
-the running total after the dismissal, and the two retired events are gone. The `source`
-parameter on `calibration_opened` is not done yet, so Show me logs no `calibration_opened`.
+*Implemented:* the three snackbar events are logged, `dismiss_count` carrying the running
+total after the dismissal, and the two retired events are gone. `calibration_opened` carries
+`calibration_source` (`diagnostics` | `help` | `snackbar`; `menu` was dropped with the menu
+row) from every way in, including Show me.
 
 What to watch after launch: whether `calibration_opened` reappears under `diagnostics` and
 `snackbar` or simply disappears, the Show me rate on the snackbar, and how many users reach C4.

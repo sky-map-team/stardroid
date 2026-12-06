@@ -34,6 +34,7 @@ import androidx.compose.ui.viewinterop.UIKitInteropProperties
 import androidx.compose.ui.viewinterop.UIKitViewController
 import androidx.compose.ui.window.ComposeUIViewController
 import com.google.android.stardroid.analytics.Analytics
+import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.announcements.AnnouncementAction
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.ObjectInfo
@@ -245,8 +246,6 @@ private fun SkyMapScreen(
                 onOpenAppSettings = onOpenAppSettings,
                 covered = covered,
                 onIdleChanged = { mapIdle = it },
-                // Compass lives in Diagnostics (and Help links to it).
-                calibrationInMenu = false,
                 mapApiKey = GEOAPIFY_MAPS_API_KEY.takeUnless { it == "unset" || it.isEmpty() },
             ) { onTap, onDoubleTap ->
                 MetalSky(map, onTap, onDoubleTap)
@@ -277,7 +276,12 @@ private fun SkyMapScreen(
                             when (destination) {
                                 HelpLink.Destination.SETTINGS -> open(Page.SETTINGS)
                                 HelpLink.Destination.DIAGNOSTICS -> open(Page.DIAGNOSTICS)
-                                HelpLink.Destination.CALIBRATE -> open(Page.CALIBRATION)
+                                HelpLink.Destination.CALIBRATE -> {
+                                    mapViewModel.logCalibrationOpened(
+                                        AnalyticsEvents.CALIBRATION_SOURCE_HELP,
+                                    )
+                                    open(Page.CALIBRATION)
+                                }
                                 HelpLink.Destination.GALLERY -> open(Page.GALLERY)
                                 HelpLink.Destination.APP_SETTINGS -> onOpenAppSettings()
                                 HelpLink.Destination.TUTORIAL -> open(Page.TUTORIAL)
@@ -329,7 +333,12 @@ private fun SkyMapScreen(
                             sendDiagnosticsReport(supportEmail, subject, body)
                         },
                         satelliteSection = satelliteState?.let { satelliteDiagnosticsSection(it) },
-                        onOpenCalibration = { open(Page.CALIBRATION) },
+                        onOpenCalibration = {
+                            mapViewModel.logCalibrationOpened(
+                                AnalyticsEvents.CALIBRATION_SOURCE_DIAGNOSTICS,
+                            )
+                            open(Page.CALIBRATION)
+                        },
                     )
                 }
                 Page.CALIBRATION ->
