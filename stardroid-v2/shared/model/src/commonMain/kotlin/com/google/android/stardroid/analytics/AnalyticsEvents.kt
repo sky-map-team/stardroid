@@ -83,8 +83,6 @@ object AnalyticsEvents {
     const val CALIBRATION_SOURCE = "calibration_source"
     const val CALIBRATION_SOURCE_DIAGNOSTICS = "diagnostics"
     const val CALIBRATION_SOURCE_HELP = "help"
-
-    // Reserved for the low-accuracy snackbar (compass-expectations.md C3).
     const val CALIBRATION_SOURCE_SNACKBAR = "snackbar"
 
     // Support screen: which way of helping was tapped. Counts only, no identifiers.
@@ -231,9 +229,15 @@ object AnalyticsEvents {
     const val GALLERY_IMAGE_VIEWED_EVENT = "gallery_image_viewed_ev"
     const val GALLERY_IMAGE_NAME = "image_name"
 
-    // Sensor warnings and the calibration funnel.
+    // Sensor warnings.
     const val NO_SENSORS_WARNING_EVENT = "no_sensors_warning_ev"
-    const val CALIBRATION_TOAST_SHOWN_EVENT = "calibration_toast_shown_ev"
+
+    // The low-accuracy compass snackbar (compass-expectations.md C3, C4). Dismissed carries the
+    // user's running total of dismissals, across sessions.
+    const val COMPASS_SNACKBAR_SHOWN_EVENT = "compass_snackbar_shown_ev"
+    const val COMPASS_SNACKBAR_DISMISSED_EVENT = "compass_snackbar_dismissed_ev"
+    const val COMPASS_SNACKBAR_DISMISS_COUNT = "dismiss_count"
+    const val COMPASS_REMINDERS_STOPPED_EVENT = "compass_reminders_stopped_ev"
 
     // The warm-welcome funnel.
     const val WARM_WELCOME_STARTED_EVENT = "warm_welcome_started_ev"

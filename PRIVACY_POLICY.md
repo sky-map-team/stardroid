@@ -49,7 +49,9 @@ which anyone can read. If the categories change, we will update this policy.
   Searches are unlikely to contain personal information, but whatever you type is logged.
 - **Feature interactions**: which sky layers you toggle, which time travel events you select,
   which gallery images you view, whether you use manual or automatic sensor mode, which
-  announcements you see or dismiss, and which options you choose on the Support screen.
+  announcements you see or dismiss, which options you choose on the Support screen, and
+  whether the reminder about your phone's compass accuracy is shown, closed (with how many
+  times you have closed it) or turned off.
 - **Sky controls**: the "Faintest object" limit you settle on (rounded to half a magnitude)
   and whether it came from the slider, a preset (City, Suburb, Country, Dark) or "Check my
   sky"; the steps of "Check my sky" (opened, finished with which group, cancelled, "I can't see

@@ -300,13 +300,15 @@ interface Settings {
 
     suspend fun setViewDirectionMode(mode: ViewDirectionMode)
 
-    /**
-     * v1's `no calibration dialog`. Only Diagnostics shows it now the page never opens itself;
-     * it stays so C4's "stop reminders" can reuse its key and keep existing opt-outs.
-     */
-    val dontShowCalibrationDialog: Flow<Boolean>
+    /** Compass reminders off (C4); the old page's "don't show again" key, so that carries over. */
+    val compassRemindersStopped: Flow<Boolean>
 
-    suspend fun setDontShowCalibrationDialog(enabled: Boolean)
+    suspend fun setCompassRemindersStopped(stopped: Boolean)
+
+    /** How many times the user has dismissed the compass reminder, across sessions (C4). */
+    val compassReminderDismissals: Flow<Int>
+
+    suspend fun setCompassReminderDismissals(count: Int)
 
     /**
      * Whether usage statistics are collected (v1's `enable_analytics`). The default is

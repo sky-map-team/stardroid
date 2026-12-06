@@ -561,7 +561,6 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Balikkan Z magnet</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Koreksi magnetis</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Arah tampilan</string>
-    <string name="diagnostics_calibration_dialog" translation_description="Row label in the diagnostics screen for whether the compass-calibration screen may open automatically; value is On or Off">Prompt kalibrasi otomatis</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">Jitter (mentah)</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">Jitter (dihaluskan)</string>
     <!-- tm:omitted name="diagnostics_jitter_format" reason="identical_to_source" -->
@@ -607,9 +606,7 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     <!-- tm:omitted name="app_name" reason="identical_to_source" -->
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Tutup</string>
-    <string name="snackbar_action_open" translation_description="Snackbar action button that opens the screen the snackbar refers to, e.g. the compass calibration screen">Buka</string>
     <string name="settings_ok" translation_description="Confirm button in settings dialogs">OKE</string>
-    <string name="calibration_low_accuracy_toast">Kompas ponsel Anda melaporkan akurasi rendah</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">
     Perangkat ini tidak memiliki kompas atau sensor gerak, sehingga Sky Map tidak dapat mengikuti arah yang Anda tunjuk. Seret peta secara manual saja.
     </string>

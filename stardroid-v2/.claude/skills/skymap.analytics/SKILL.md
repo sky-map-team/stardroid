@@ -195,12 +195,13 @@ with the `search` count for the same term (gotcha 13).
   Shows how fast a new release rolls out and whether anything regressed after it.
 - **Sensor health** — `start_up_event_ev` by `customEvent:sensor_path`
   (`rotation_vector` / `accel_mag` / `none`) and `no_sensors_warning_ev`,
-  `calibration_toast_shown_ev`, `calibration_auto_triggered_ev` per day. A rising `none` or
-  calibration rate after a release is a sensor-fusion regression signal. Split by device model
-  (`mobileDeviceModel`) to find specific bad phones.
+  `compass_snackbar_shown_ev` per day (older builds log `calibration_toast_shown_ev` and
+  `calibration_auto_triggered_ev` instead). A rising `none` or low-accuracy rate after a
+  release is a sensor-fusion regression signal. Split by device model (`mobileDeviceModel`) to
+  find specific bad phones.
 - **Compass screen opens** — `menu_item_pressed_ev` with `menu_item == calibration_opened`.
   From the release after 2.5.0 that ships compass-expectations C7/C8, it carries
-  `calibration_source` (`diagnostics` | `help`, plus `snackbar` once C3 ships), not
+  `calibration_source` (`diagnostics` | `help` | `snackbar`), not
   yet a registered custom dimension (gotcha 1): until it is, only the total count works. The
   menu entry is gone on Android as of that release, so the total drops by design (see
   `docs/design/compass-expectations.md` C7/C8).

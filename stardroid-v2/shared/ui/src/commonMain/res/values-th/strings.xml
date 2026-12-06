@@ -529,7 +529,6 @@
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">สลับแกน Z แม่เหล็ก</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">การแก้ไขค่าแม่เหล็ก</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">ทิศทางการมอง</string>
-    <string name="diagnostics_calibration_dialog" translation_description="Row label in the diagnostics screen for whether the compass-calibration screen may open automatically; value is On or Off">แจ้งเตือนการปรับเทียบอัตโนมัติ</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">ความสั่น (ดิบ)</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">ความสั่น (ทำให้ราบรื่นแล้ว)</string>
     <!-- tm:omitted name="diagnostics_jitter_format" reason="identical_to_source" -->
@@ -575,9 +574,7 @@
     <!-- tm:omitted name="app_name" reason="identical_to_source" -->
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">ปิด</string>
-    <string name="snackbar_action_open" translation_description="Snackbar action button that opens the screen the snackbar refers to, e.g. the compass calibration screen">เปิด</string>
     <string name="settings_ok">ตกลง</string>
-    <string name="calibration_low_accuracy_toast">เข็มทิศโทรศัพท์ของคุณกำลังรายงานความแม่นยำต่ำ</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">
     อุปกรณ์นี้ไม่มีเข็มทิศหรือเซ็นเซอร์ตรวจจับการเคลื่อนไหว Sky Map จึงไม่สามารถติดตามทิศทางที่คุณชี้ได้ ให้ใช้วิธีลากแผนที่ด้วยมือแทน
     </string>
