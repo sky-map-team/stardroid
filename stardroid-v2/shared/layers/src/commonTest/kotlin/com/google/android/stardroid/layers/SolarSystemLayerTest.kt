@@ -90,6 +90,31 @@ class SolarSystemLayerTest {
         }
 
     @Test
+    fun `a searched-for body the horizon dims past the limit is labelled too faint`() =
+        runTest {
+            // Within the limit, but horizon dimming takes 1.5 off it below the horizon, where the
+            // renderer then drops the planet's name.
+            val uranus = SolarSystemBody.URANUS
+            val limit = ephemeris.magnitude(uranus, time) + 0.5
+            val uranusDir = ephemeris.topocentricPosition(uranus, time, LONDON).toGeocentricVector()
+            val name = FakeLayerStrings().bodyName(uranus)
+
+            fun label(zenith: Vector3?) =
+                layer().buildScene(
+                    time,
+                    FakeLayerStrings(),
+                    LONDON,
+                    pinned = uranus,
+                    limit = limit,
+                    zenith = zenith?.normalized(),
+                ).labels.single { it.text.startsWith(name) }.text
+            assertThat(label(zenith = -uranusDir)).isEqualTo("$name (too faint)")
+            // Overhead, or with dimming off, it is within the limit.
+            assertThat(label(zenith = uranusDir)).isEqualTo(name)
+            assertThat(label(zenith = null)).isEqualTo(name)
+        }
+
+    @Test
     fun `scene has an image and a label per body - ordered by descending Earth distance`() =
         runTest {
             val scene = layer().buildScene(time, FakeLayerStrings(), LONDON)

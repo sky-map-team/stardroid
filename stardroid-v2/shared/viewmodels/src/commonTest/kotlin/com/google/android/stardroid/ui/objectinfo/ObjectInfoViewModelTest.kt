@@ -13,6 +13,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.SatellitePass
+import com.google.android.stardroid.astronomy.SkyModel
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.Tle
 import com.google.android.stardroid.astronomy.dayOfCycle
@@ -67,6 +68,7 @@ import kotlinx.datetime.Instant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TestTimeSource
 
@@ -148,9 +150,15 @@ class ObjectInfoViewModelTest {
     ): ObjectInfoViewModel {
         require(skySettings == null || magnitudeLimit == null) { "set the limit on skySettings" }
         // Each view model gets its own limit; SkySettings reads 6.5 and fainter as no limit.
+        // Dimming is off: CAMERA looks below London's horizon at NOW, and [limitOf] tests it.
         val sky =
             skySettings
-                ?: SkySettings(FakeSettings().also { it.faintestStarState.value = magnitudeLimit })
+                ?: SkySettings(
+                    FakeSettings().also {
+                        it.faintestStarState.value = magnitudeLimit
+                        it.dimTowardHorizonState.value = false
+                    },
+                )
         sky.searchPin.pin(searchPin, searchPinBody)
         return ObjectInfoViewModel(
             catalog = { repository },
@@ -582,6 +590,130 @@ class ObjectInfoViewModelTest {
         }
 
     @Test
+    fun `the card of a star horizon dimming hides says it is too faint to see`() =
+        testScope.runCurrentTest {
+            // Within the 6.0 limit, but below the horizon dimming takes 1.5 off it.
+            val nadir = -SkyModel.localFrame(NOW, LONDON).up
+            repository.infos[SIRIUS_ID] =
+                objectInfo(SIRIUS_ID, "Low").copy(
+                    layerKind = LayerKind.STARS,
+                    magnitude = 5.5,
+                    position = RaDec.fromGeocentricVector(nadir),
+                )
+
+            fun card(dimming: Boolean): List<CardFact> {
+                val fake = FakeSettings()
+                fake.faintestStarState.value = 6.0
+                fake.dimTowardHorizonState.value = dimming
+                val vm = viewModel(skySettings = SkySettings(fake))
+                vm.show(SIRIUS_ID)
+                runCurrent()
+                return vm.live.value?.now.orEmpty()
+            }
+            assertThat(card(dimming = true)).contains(CardFact.TooFaint)
+            assertThat(card(dimming = false)).doesNotContain(CardFact.TooFaint)
+        }
+
+    @Test
+    fun `a planet's card judges too faint by where the planet is now`() =
+        testScope.runCurrentTest {
+            val uranus = SolarSystemBody.URANUS
+            val uranusId = CelestialObjectId("planet/uranus")
+            val below =
+                hourBelowHorizon {
+                    KeplerianEphemeris.topocentricPosition(uranus, it, LONDON).toGeocentricVector()
+                }
+            // Its catalog position, overhead, must not count: Uranus itself is below the horizon.
+            val overhead = RaDec.fromGeocentricVector(SkyModel.localFrame(below, LONDON).up)
+            repository.infos[uranusId] = objectInfo(uranusId, "Uranus").copy(position = overhead)
+            val limit = KeplerianEphemeris.magnitude(uranus, below) + 0.5
+            val vm = viewModel(at = below, skySettings = limitOf(limit, dimming = true))
+
+            vm.show(uranusId)
+            runCurrent()
+
+            assertThat(vm.live.value?.now.orEmpty()).contains(CardFact.TooFaint)
+        }
+
+    @Test
+    fun `a star horizon dimming hides can be tapped only when searched for`() =
+        testScope.runCurrentTest {
+            // Within the 6.0 limit, but below the horizon, where dimming takes 1.5 off it.
+            givenCardedStarAtLookDirection(magnitude = 5.5)
+            val look = RaDec(LOOK_RA, LOOK_DEC).toGeocentricVector()
+            val below = hourBelowHorizon { look }
+
+            fun tapped(
+                dimming: Boolean,
+                pin: PinnedObject? = null,
+                at: Instant = below,
+            ): CelestialObjectId? {
+                val vm = viewModel(at = at, skySettings = limitOf(6.0, dimming), searchPin = pin)
+                vm.tapAtCenter()
+                runCurrent()
+                return vm.card.value?.id
+            }
+            assertThat(tapped(dimming = true)).isNull()
+            assertThat(tapped(dimming = false)).isEqualTo(SIRIUS_ID)
+            val pin = PinnedObject(look, "Sirius", magnitude = 5.5, id = SIRIUS_ID)
+            assertThat(tapped(dimming = true, pin = pin)).isEqualTo(SIRIUS_ID)
+            // High in the sky, past the dimming's 15°, the same star is tappable with it on.
+            val high = firstHour { altitudeSin(look, it) > 0.5 }
+            assertThat(tapped(dimming = true, at = high)).isEqualTo(SIRIUS_ID)
+        }
+
+    @Test
+    fun `a planet horizon dimming hides can be tapped only when searched for`() =
+        testScope.runCurrentTest {
+            val uranus = SolarSystemBody.URANUS
+            val uranusId = SolarSystemIds.idFor(uranus)
+            repository.infos[uranusId] = objectInfo(uranusId, "Uranus")
+
+            fun position(at: Instant) =
+                KeplerianEphemeris.topocentricPosition(uranus, at, LONDON).toGeocentricVector()
+            val below = hourBelowHorizon(::position)
+            val limit = KeplerianEphemeris.magnitude(uranus, below) + 0.5
+            val camera = camera(RaDec.fromGeocentricVector(position(below)))
+
+            fun tapped(pinned: Boolean): CelestialObjectId? {
+                val vm =
+                    viewModel(
+                        at = below,
+                        skySettings = limitOf(limit, dimming = true),
+                        searchPinBody = uranus.takeIf { pinned },
+                    )
+                vm.tapAtCenter(camera = camera)
+                runCurrent()
+                return vm.card.value?.id
+            }
+            assertThat(tapped(pinned = false)).isNull()
+            assertThat(tapped(pinned = true)).isEqualTo(uranusId)
+        }
+
+    /** The first hour from [NOW] at which [direction] is well below London's horizon. */
+    private fun hourBelowHorizon(direction: (Instant) -> Vector3): Instant =
+        firstHour { altitudeSin(direction(it), it) < -0.2 }
+
+    private fun firstHour(condition: (Instant) -> Boolean): Instant =
+        (0 until 24).map { NOW + it.hours }.firstOrNull(condition)
+            ?: error("no hour in the day after NOW meets the condition")
+
+    private fun altitudeSin(
+        direction: Vector3,
+        at: Instant,
+    ) = direction.normalized() dot SkyModel.localFrame(at, LONDON).up.normalized()
+
+    private fun limitOf(
+        limit: Double,
+        dimming: Boolean,
+    ): SkySettings {
+        val fake = FakeSettings()
+        fake.faintestStarState.value = limit
+        fake.dimTowardHorizonState.value = dimming
+        return SkySettings(fake)
+    }
+
+    @Test
     fun `the pin drawn for a searched faint star can be tapped`() =
         testScope.runCurrentTest {
             // Past the limit, so the stars layer is told not to draw it; only the pin is there.
@@ -618,6 +750,7 @@ class ObjectInfoViewModelTest {
                 val fake = FakeSettings()
                 fake.faintestStarState.value = 4.0
                 fake.zoomRevealsState.value = zoomReveals
+                fake.dimTowardHorizonState.value = false
                 return SkySettings(fake).also { it.reportFov(fovDeg) }
             }
 
@@ -1255,12 +1388,13 @@ class ObjectInfoViewModelTest {
     private fun ObjectInfoViewModel.tapAtCenter(
         sensorFrame: Boolean = false,
         onMiss: () -> Unit = {},
+        camera: SkyCamera = CAMERA,
     ) = onSkyTap(
         xPx = WIDTH / 2f,
         yPx = HEIGHT / 2f,
         widthPx = WIDTH,
         heightPx = HEIGHT,
-        camera = CAMERA,
+        camera = camera,
         sensorFrame = sensorFrame,
         densityDpPerPx = DENSITY,
         onMiss = onMiss,

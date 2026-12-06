@@ -12,6 +12,7 @@ package com.google.android.stardroid.settings
 import com.google.android.stardroid.astronomy.SkyModel
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.ZoomReveal
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.NonCancellable
@@ -86,9 +87,34 @@ class SkySettings(
     ): Flow<Vector3?> =
         horizonDimmingActive.flatMapLatest { active ->
             if (!active) return@flatMapLatest flowOf(null)
-            combine(time, location) { t, l -> SkyModel.localFrame(t, l).up.normalized() }
-                .distinctUntilChanged()
+            combine(time, location, ::zenithAt).distinctUntilChanged()
         }
+
+    /**
+     * [effectiveLimit] toward [direction] at [time], lowered toward the horizon while that term
+     * applies. [direction] is in the celestial frame of `SkyModel.localFrame(...).up`.
+     */
+    suspend fun limitToward(
+        direction: Vector3,
+        time: Instant,
+        location: LatLong,
+    ): Double? =
+        HorizonDimming.limit(
+            effectiveLimit.first(),
+            direction,
+            horizonZenith(time, location),
+        )
+
+    /** What [horizonZeniths] gives at [time], read once. */
+    suspend fun horizonZenith(
+        time: Instant,
+        location: LatLong,
+    ): Vector3? = if (horizonDimmingActive.first()) zenithAt(time, location) else null
+
+    private fun zenithAt(
+        time: Instant,
+        location: LatLong,
+    ): Vector3 = SkyModel.localFrame(time, location).up.normalized()
 
     private val fovDeg = MutableStateFlow(NO_ZOOM_FOV_DEG)
 

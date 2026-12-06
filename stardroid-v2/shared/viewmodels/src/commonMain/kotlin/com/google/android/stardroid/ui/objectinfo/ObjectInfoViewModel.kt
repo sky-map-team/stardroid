@@ -46,6 +46,7 @@ import com.google.android.stardroid.layers.utcMonthDay
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
@@ -256,6 +257,7 @@ class ObjectInfoViewModel(
             withContext(computeContext) {
                 candidates(
                     skySettings.effectiveLimit.first(),
+                    skySettings.horizonZenith(now(), location()),
                     skySettings.searchPin.pinned.first(),
                     skySettings.searchPin.body.first(),
                 )
@@ -293,9 +295,20 @@ class ObjectInfoViewModel(
 
     private suspend fun nowFactsFor(info: ObjectInfo): List<CardFact> =
         buildList {
-            val limit = skySettings.effectiveLimit.first()
+            val time = now()
+            val observer = location()
             val body = SolarSystemIds.bodyFor(info.id)
-            val liveMagnitude = body?.let { ephemeris.magnitude(it, now()) }
+            val liveMagnitude = body?.let { ephemeris.magnitude(it, time) }
+            // A planet's live position: its catalog one is stale.
+            val direction =
+                body?.let { ephemeris.topocentricPosition(it, time, observer) } ?: info.position
+            val limit =
+                if (direction != null) {
+                    skySettings.limitToward(direction.toGeocentricVector(), time, observer)
+                } else {
+                    // Nowhere on the sky, so no horizon to lower the limit toward.
+                    skySettings.effectiveLimit.first()
+                }
             val hidden =
                 if (liveMagnitude != null) {
                     HiddenObjects.isMagnitudeHidden(liveMagnitude, limit)
@@ -437,10 +450,12 @@ class ObjectInfoViewModel(
      * *currently active* — an out-of-season radiant isn't drawn, so tapping its patch of sky must
      * find nothing. Hidden layers aren't tappable — you can't identify what isn't drawn. The
      * per-layer DB reads, the settings gates, and the carded-id lookup are independent I/O, so
-     * they run concurrently rather than queued one after another.
+     * they run concurrently rather than queued one after another. Hidden is judged by [limit]
+     * lowered toward [zenith], as the map draws it; the searched-for object stays tappable.
      */
     private suspend fun candidates(
         limit: Double?,
+        zenith: Vector3?,
         pinned: PinnedObject?,
         pinnedBody: SolarSystemBody?,
     ): List<TapCandidate> =
@@ -484,7 +499,10 @@ class ObjectInfoViewModel(
                             ) to ephemeris.magnitude(body, time)
                         }.filterNot { (candidate, magnitude) ->
                             candidate.id != pinnedBodyId &&
-                                HiddenObjects.isMagnitudeHidden(magnitude, limit)
+                                HiddenObjects.isMagnitudeHidden(
+                                    magnitude,
+                                    HorizonDimming.limit(limit, candidate.direction, zenith),
+                                )
                         }
                             .map { it.first }
                     }
@@ -495,15 +513,17 @@ class ObjectInfoViewModel(
                     .filter { it.id in carded }
                     // Stars and deep-sky objects past the limit are hidden or fading out, so
                     // their patch of sky finds nothing.
-                    .filterNot {
-                        HiddenObjects.isHidden(
-                            it.layerKind,
-                            it.magnitude,
-                            limit,
-                            it.sizeArcmin,
-                        )
+                    .mapNotNull {
+                        val direction = it.position.toGeocentricVector()
+                        val hidden =
+                            HiddenObjects.isHidden(
+                                it.layerKind,
+                                it.magnitude,
+                                HorizonDimming.limit(limit, direction, zenith),
+                                it.sizeArcmin,
+                            )
+                        if (hidden) null else TapCandidate(it.id, direction)
                     }
-                    .map { TapCandidate(it.id, it.position.toGeocentricVector()) }
             val showerCandidates =
                 showerDeferred.await()
                     .filter { it.id in carded }
@@ -518,7 +538,7 @@ class ObjectInfoViewModel(
                     HiddenObjects.isHidden(
                         pinned.layerKind,
                         pinned.magnitude,
-                        limit,
+                        HorizonDimming.limit(limit, pinned.direction, zenith),
                         pinned.sizeArcmin,
                     )
                 ) {
