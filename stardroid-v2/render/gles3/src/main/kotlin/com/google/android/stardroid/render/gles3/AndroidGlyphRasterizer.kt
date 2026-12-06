@@ -20,7 +20,7 @@ import java.nio.ByteBuffer
 import kotlin.math.ceil
 
 /**
- * [GlyphRasterizer] on Android's `Canvas`, one `ALPHA_8` bitmap per atlas page. 
+ * [GlyphRasterizer] on Android's `Canvas`, one `ALPHA_8` bitmap per atlas page.
  * Not thread-safe.
  */
 class AndroidGlyphRasterizer : GlyphRasterizer {
