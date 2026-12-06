@@ -42,6 +42,8 @@ import kotlin.math.sin
  *
  * Opt-in, because CI's emulators have died under heavy GL load (D140): install this module's
  * test APK and run it with `-e glBenchmarks true`, alternating the two builds in one sitting.
+ * `RendererPerfTest` is opt-out instead (`-PskipGlBenchmarks`), but that flag is `:app`'s and
+ * never reaches this module's tests.
  */
 @RunWith(AndroidJUnit4::class)
 class SpritePerfTest {

@@ -114,7 +114,7 @@ class IconRenderTest {
     fun anUnavailableImageSkipsOnlyItsOwnIcons() {
         val frame = render("mixed", RenderState(), mixedScene())
         for (channel in 0..2) assertThat(frame.at(MISSING, channel)).isEqualTo(0)
-        // Icons after it in the scene, of both images, still draw.
+        // Its image is the scene's first, so its run is skipped before both others are drawn.
         assertThat(frame.at(WHITE_FADING, 1)).isGreaterThan(200)
         assertThat(frame.above(BLUE_HALF, 2)).isGreaterThan(200)
     }
@@ -134,37 +134,56 @@ class IconRenderTest {
     @Test
     fun nightModeTakesTheGreenAndBlueOutOfIcons() {
         val frame = render("night", RenderState(nightMode = true), mixedScene())
+        // The clear colour is black and nothing but the icons is drawn.
         assertThat(frame.count { _, g, b -> g > 0 || b > 0 }).isEqualTo(0)
         assertThat(frame.at(GREEN_SOLID, 0)).isGreaterThan(0)
     }
 
     @Test
     fun manyIconsAcrossImagesAllDraw() {
-        // More icons than SpriteBatch's starting capacity, of three images in turn.
+        // One image has more icons than SpriteBatch starts with room for, so drawRuns must grow.
+        val positions = (0 until GRID * GRID).map(::gridPosition)
         val icons =
-            (0 until GRID * GRID).map { i ->
-                val x = (i % GRID - GRID / 2) * 0.02
-                val z = (i / GRID - GRID / 2) * 0.02
-                val image = listOf(SOLID, HALF, SOLID_SMALL)[i % 3]
-                icon(Vector3(x, 1.0, z), image, Rgba.WHITE, sizeDp = 4.0)
+            positions.mapIndexed {
+                    i,
+                    pos,
+                ->
+                icon(pos, gridImage(i), Rgba.WHITE, sizeDp = GRID_ICON_DP)
             }
+        assertThat(positions.indices.count { gridImage(it) == SOLID }).isGreaterThan(128)
         val frame = render("many", RenderState(), icons)
-        for (i in listOf(0, GRID * GRID / 2, GRID * GRID - 1)) {
-            val x = (i % GRID - GRID / 2) * 0.02
-            val z = (i / GRID - GRID / 2) * 0.02
-            val pos = Vector3(x, 1.0, z)
-            if (listOf(SOLID, HALF, SOLID_SMALL)[i % 3] != HALF) {
-                assertThat(frame.at(pos, 1)).isGreaterThan(200)
+        for (i in GRID * GRID / 2 until GRID * GRID / 2 + 4) {
+            val pos = positions[i]
+            when (gridImage(i)) {
+                HALF -> {
+                    assertThat(frame.above(pos, 1, GRID_QUARTER_PX)).isGreaterThan(200)
+                    assertThat(frame.below(pos, 1, GRID_QUARTER_PX)).isEqualTo(0)
+                }
+                else -> assertThat(frame.at(pos, 1)).isGreaterThan(200)
             }
         }
+        assertThat(frame.at(positions.first(), 1)).isGreaterThan(200)
+        assertThat(frame.at(positions.last(), 1)).isGreaterThan(200)
     }
+
+    /** Far enough apart that neighbouring icons do not overlap. */
+    private fun gridPosition(i: Int) =
+        Vector3((i % GRID - GRID / 2) * GRID_STEP, 1.0, (i / GRID - GRID / 2) * GRID_STEP)
+
+    /** Half the grid is SOLID; HALF and SOLID_SMALL take a quarter each. */
+    private fun gridImage(i: Int) =
+        when {
+            i % 2 == 0 -> SOLID
+            i % 4 == 1 -> HALF
+            else -> SOLID_SMALL
+        }
 
     private fun mixedScene(): List<PointPrimitive> =
         // Images interleaved, so the drawer has to group them.
         listOf(
+            icon(MISSING, ImageRef("icon/missing"), Rgba.WHITE),
             icon(RED_HALF, HALF, Rgba(1f, 0f, 0f)),
             icon(GREEN_SOLID, SOLID, Rgba(0f, 1f, 0f)),
-            icon(MISSING, ImageRef("icon/missing"), Rgba.WHITE),
             icon(BLUE_HALF, HALF, Rgba(0f, 0f, 1f)),
             icon(WHITE_FADING, SOLID, Rgba.WHITE, magnitude = FADING_MAGNITUDE),
             icon(WHITE_GONE, SOLID, Rgba.WHITE, magnitude = 5.0),
@@ -229,16 +248,18 @@ class IconRenderTest {
             channel: Int,
         ) = sample(pos, 0, channel)
 
-        /** [channel] a quarter of an icon above its anchor. */
+        /** [channel] [px] above the icon's anchor, a quarter of a mixed-scene icon by default. */
         fun above(
             pos: Vector3,
             channel: Int,
-        ) = sample(pos, QUARTER_ICON_PX, channel)
+            px: Int = QUARTER_ICON_PX,
+        ) = sample(pos, px, channel)
 
         fun below(
             pos: Vector3,
             channel: Int,
-        ) = sample(pos, -QUARTER_ICON_PX, channel)
+            px: Int = QUARTER_ICON_PX,
+        ) = sample(pos, -px, channel)
 
         fun count(predicate: (r: Int, g: Int, b: Int) -> Boolean): Int {
             var n = 0
@@ -270,7 +291,12 @@ class IconRenderTest {
         const val ICON_DP = 20.0
         const val QUARTER_ICON_PX = (ICON_DP * DENSITY / 4).toInt()
         const val IMAGE_PX = 16
-        const val GRID = 17
+        const val GRID = 18
+        const val GRID_ICON_DP = 6.0
+        const val GRID_QUARTER_PX = (GRID_ICON_DP * DENSITY / 4).toInt()
+
+        /** About 20 px at this field of view, against 18 px icons. */
+        const val GRID_STEP = 0.042
         const val FADING_MAGNITUDE = 3.0
         const val WHITE = -0x1
         const val CLEAR = 0

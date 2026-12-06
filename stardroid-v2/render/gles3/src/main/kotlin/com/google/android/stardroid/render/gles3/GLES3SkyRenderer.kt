@@ -338,8 +338,7 @@ class GLES3SkyRenderer(
                 points.mesh.count - points.glowCount,
             )
 
-            // 3b. Icon points: screen-space textured quads above the plain dots, laid out by the
-            // shared IconSprites and drawn one instanced call per image.
+            // 3b. Icon points: screen-space quads above the dots, one instanced draw per image.
             val icons = cachedIcon(layerId, scene, viewport.density)
             sprites.clear()
             icons.layout(camera, projection, viewport, sprites, limit)

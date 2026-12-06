@@ -15,26 +15,17 @@ import com.google.android.stardroid.render.api.SpriteInstances
 import java.nio.FloatBuffer
 
 /**
- * Screen-space quads, accumulated and drawn with one instanced call per texture.
+ * Screen-space quads drawn with one instanced call per texture; the quad's corners come from
+ * `gl_VertexID`, so there is no per-quad vertex data. Labels queue quads with [add] and [flush]
+ * each atlas page; icons arrive laid out in a [SpriteInstances] and go through [drawRuns].
  *
- * This is the single largest structural change in the port. GLES1 draws each icon and each label
- * with its own `glPushMatrix` / `glScalef` / `glDrawArrays`, and `LabelDrawer` carries a TODO
- * saying so — fine at tens of labels, not at the hundreds a catalog layer submits. Here a whole
- * atlas page's worth of labels is one `glDrawArraysInstanced`, and the quad geometry itself comes
- * from `gl_VertexID`, so there is no per-quad vertex data at all.
- *
- * Instances are screen-space and therefore rebuilt every frame, which is why the buffer is
- * `GL_DYNAMIC_DRAW` and why it grows to a high-water mark and is never shrunk: the alternative is
- * an allocation inside the draw loop, which on Android shows up as frame-time spikes rather than
- * a lower average (audit-2026-08 M2).
+ * Instances are rebuilt every frame, so the buffer is `GL_DYNAMIC_DRAW` and grows to a high-water
+ * mark rather than allocating in the draw loop (audit-2026-08 M2).
  *
  * GL-thread-only.
  */
 class SpriteBatch(private val program: ShaderProgram) {
-    /** Floats per instance: centre 2, size 2, uv0 2, uv1 2, tint 4, mode 1. */
-    private val floatsPerInstance = FLOATS_PER_INSTANCE
-
-    private var data: FloatBuffer = directFloatBuffer(INITIAL_CAPACITY * floatsPerInstance)
+    private var data: FloatBuffer = directFloatBuffer(INITIAL_CAPACITY * FLOATS_PER_INSTANCE)
     private var capacity = INITIAL_CAPACITY
     private var vao = 0
     private var vbo = 0
@@ -71,7 +62,7 @@ class SpriteBatch(private val program: ShaderProgram) {
         mode: Int,
     ) {
         grow(size + 1)
-        data.position(size * floatsPerInstance)
+        data.position(size * FLOATS_PER_INSTANCE)
         data.put(centerXPx).put(centerYPx)
         data.put(widthPx).put(heightPx)
         data.put(uv0[0]).put(uv0[1])
@@ -84,9 +75,9 @@ class SpriteBatch(private val program: ShaderProgram) {
     private fun grow(needed: Int) {
         if (needed <= capacity) return
         val newCapacity = maxOf(needed, capacity * 2)
-        val replacement = directFloatBuffer(newCapacity * floatsPerInstance)
+        val replacement = directFloatBuffer(newCapacity * FLOATS_PER_INSTANCE)
         data.position(0)
-        data.limit(size * floatsPerInstance)
+        data.limit(size * FLOATS_PER_INSTANCE)
         replacement.put(data)
         data.limit(data.capacity())
         data = replacement
@@ -121,7 +112,7 @@ class SpriteBatch(private val program: ShaderProgram) {
      * texture index; a run whose texture is 0 (an unavailable image, D24) is skipped.
      *
      * GL ES 3.0 has no base-instance draw, so each run's slice is copied into this batch's buffer
-     * and uploaded on its own: the same uploads and draw calls as one [flush] per texture.
+     * and uploaded on its own.
      */
     @Suppress("LongParameterList")
     fun drawRuns(
@@ -132,7 +123,7 @@ class SpriteBatch(private val program: ShaderProgram) {
         nightMode: Boolean,
         haloColor: Rgba,
         haloTexels: Float,
-        textureId: (Int) -> Int,
+        textureId: RunTexture,
         texelSize: (Int) -> FloatArray,
     ) {
         check(size == 0) { "drawRuns() with quads still queued by add()" }
@@ -140,26 +131,30 @@ class SpriteBatch(private val program: ShaderProgram) {
         begin(gl, viewportWidthPx, viewportHeightPx, nightMode, haloColor, haloTexels)
         for (run in 0 until instances.runCount) {
             val texture = instances.runTexture[run]
-            val id = textureId(texture)
+            val id = textureId.of(texture)
             if (id == 0) continue
             val count = instances.runSize[run]
             reserve(count)
             data.clear()
             data.put(
                 instances.data,
-                instances.runFirst[run] * floatsPerInstance,
-                count * floatsPerInstance,
+                instances.runFirst[run] * FLOATS_PER_INSTANCE,
+                count * FLOATS_PER_INSTANCE,
             )
             drawQueued(gl, id, texelSize(texture), count)
         }
-        data.clear()
+    }
+
+    /** The GL texture for a run's texture index, or 0 to skip the run. A primitive return. */
+    fun interface RunTexture {
+        fun of(texture: Int): Int
     }
 
     /** Room for [count] instances; what the buffer held is not kept. */
     private fun reserve(count: Int) {
         if (count <= capacity) return
         capacity = maxOf(count, capacity * 2)
-        data = directFloatBuffer(capacity * floatsPerInstance)
+        data = directFloatBuffer(capacity * FLOATS_PER_INSTANCE)
     }
 
     @Suppress("LongParameterList")
@@ -197,12 +192,12 @@ class SpriteBatch(private val program: ShaderProgram) {
         GLES30.glUniform2f(program.uniform("uTexelSize"), texelSize[0], texelSize[1])
         if (textureId != 0) gl.bindTexture(textureId)
         data.position(0)
-        data.limit(count * floatsPerInstance)
+        data.limit(count * FLOATS_PER_INSTANCE)
         gl.bindVertexArray(vao)
         GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, vbo)
         GLES30.glBufferData(
             GLES30.GL_ARRAY_BUFFER,
-            count * floatsPerInstance * FLOAT_BYTES,
+            count * FLOATS_PER_INSTANCE * FLOAT_BYTES,
             data,
             GLES30.GL_DYNAMIC_DRAW,
         )
@@ -220,12 +215,12 @@ class SpriteBatch(private val program: ShaderProgram) {
         GLES30.glBindBuffer(GLES30.GL_ARRAY_BUFFER, vbo)
         // Every attribute advances once per instance, not once per vertex: the four vertices of
         // the quad are gl_VertexID arithmetic and read no buffer at all.
-        Mesh.floatAttrib(program.attrib("aCenterPx"), 2, floatsPerInstance, 0, divisor = 1)
-        Mesh.floatAttrib(program.attrib("aSizePx"), 2, floatsPerInstance, 2, divisor = 1)
-        Mesh.floatAttrib(program.attrib("aUv0"), 2, floatsPerInstance, 4, divisor = 1)
-        Mesh.floatAttrib(program.attrib("aUv1"), 2, floatsPerInstance, 6, divisor = 1)
-        Mesh.floatAttrib(program.attrib("aTint"), 4, floatsPerInstance, 8, divisor = 1)
-        Mesh.floatAttrib(program.attrib("aMode"), 1, floatsPerInstance, 12, divisor = 1)
+        Mesh.floatAttrib(program.attrib("aCenterPx"), 2, FLOATS_PER_INSTANCE, 0, divisor = 1)
+        Mesh.floatAttrib(program.attrib("aSizePx"), 2, FLOATS_PER_INSTANCE, 2, divisor = 1)
+        Mesh.floatAttrib(program.attrib("aUv0"), 2, FLOATS_PER_INSTANCE, 4, divisor = 1)
+        Mesh.floatAttrib(program.attrib("aUv1"), 2, FLOATS_PER_INSTANCE, 6, divisor = 1)
+        Mesh.floatAttrib(program.attrib("aTint"), 4, FLOATS_PER_INSTANCE, 8, divisor = 1)
+        Mesh.floatAttrib(program.attrib("aMode"), 1, FLOATS_PER_INSTANCE, 12, divisor = 1)
         gl.bindVertexArray(0)
     }
 
@@ -237,6 +232,7 @@ class SpriteBatch(private val program: ShaderProgram) {
     }
 
     companion object {
+        /** Centre 2, size 2, uv0 2, uv1 2, tint 4, mode 1, as [SpriteInstances] lays them out. */
         const val FLOATS_PER_INSTANCE = SpriteInstances.FLOATS_PER_INSTANCE
         private const val INITIAL_CAPACITY = 128
 
