@@ -11,8 +11,9 @@ end to end on both platforms, and compared the GLES3, Metal and GLES1 render pat
 
 **Progress:** B1–B3 (with D3, including the horizon-aware "too faint" label) in PR 1442.
 D2 + S5 in PR 1443. S1, S7, N3 in PR 1445. S2, S3, S4, X2, X3, N1, N2, N8 in PR 1446.
-S6, S8, S9, S10, S11, N4–N7, N9 in PR 1451. X1 phases A–B in PR 1454. Open: S7b (measure
-first), N10 (maintainer's call), X1 phases C–D (later, gated on the baseline under X1).
+S6, S8, S9, S10, S11, N4–N7, N9 in PR 1451. X1 phases A–B in PR 1454. N10 in PR 1456
+(Material's disabled colour everywhere). Open: S7b (measure first), X1 phases C–D (later,
+gated on the baseline under X1).
 
 **No code was changed when this was written.** Line numbers are as of `0d153cc2` and will
 drift: find each place by the quoted text, not by the number.
@@ -713,7 +714,9 @@ eight arguments. Extract a local `@Composable fun ToggleRow(toggle: LayerToggle,
   5.6 dp) or keep the literal and say it must be at least that. Optional.
 - **N10** Disabled styling differs. `SwitchRow` greys a disabled title with `outline`, while
   `CheckMySkyEntry` uses `onSurface` at 38% (Material's disabled colour). This is a visual
-  choice: **ask before changing it.**
+  choice: **ask before changing it.** *Decided:* Material's colour everywhere. The same
+  `outline` pattern was also in Settings' preference rows and the Layers sheet's rows, so all
+  of them now use `ColorScheme.disabledContent`, for the title, the hint and the icon.
 
 ---
 

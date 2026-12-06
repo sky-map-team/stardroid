@@ -92,6 +92,7 @@ import com.google.android.stardroid.ui.resources.sky_star_count
 import com.google.android.stardroid.ui.resources.sky_star_count_few
 import com.google.android.stardroid.ui.resources.sky_zoom_reveals
 import com.google.android.stardroid.ui.resources.sky_zoom_reveals_hint
+import com.google.android.stardroid.ui.theme.disabledContent
 import org.jetbrains.compose.resources.stringResource
 
 /** What stays visible of everything but the slider while it is dragged. */
@@ -351,7 +352,7 @@ private fun CheckMySkyEntry(
 ) {
     val ready = availability is SkyCheck.Availability.Ready
     val colors = MaterialTheme.colorScheme
-    val reasonColor = if (ready) colors.onSurfaceVariant else colors.onSurface.copy(alpha = 0.38f)
+    val reasonColor = if (ready) colors.onSurfaceVariant else colors.disabledContent
     Column(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
         TextButton(
             onClick = onClick,
@@ -408,6 +409,7 @@ private fun SwitchRow(
     onCheckedChange: (Boolean) -> Unit,
     enabled: Boolean = true,
 ) {
+    val colors = MaterialTheme.colorScheme
     Row(
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -425,17 +427,12 @@ private fun SwitchRow(
             Text(
                 title,
                 style = MaterialTheme.typography.bodyLarge,
-                color =
-                    if (enabled) {
-                        MaterialTheme.colorScheme.onSurface
-                    } else {
-                        MaterialTheme.colorScheme.outline
-                    },
+                color = if (enabled) colors.onSurface else colors.disabledContent,
             )
             Text(
                 hint,
                 style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                color = if (enabled) colors.onSurfaceVariant else colors.disabledContent,
             )
         }
         // The row is the toggle; a second clickable here would be a second focus stop.
