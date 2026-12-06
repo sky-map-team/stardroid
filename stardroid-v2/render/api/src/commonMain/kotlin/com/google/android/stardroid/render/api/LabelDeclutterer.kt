@@ -226,8 +226,7 @@ object LabelDeclutterer {
         }
         // Insertion sort, which is stable: equal priorities keep input order, exactly as the
         // `sortedByDescending` this replaced did. Quadratic in the worst case, like the overlap
-        // scan below — see the batching TODO in LabelDrawer.draw for where both stop being
-        // adequate.
+        // scan below.
         for (i in 1 until count) {
             val index = order[i]
             val key = priority[index]

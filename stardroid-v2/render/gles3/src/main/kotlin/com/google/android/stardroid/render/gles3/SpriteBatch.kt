@@ -15,9 +15,9 @@ import com.google.android.stardroid.render.api.SpriteInstances
 import java.nio.FloatBuffer
 
 /**
- * Screen-space quads drawn with one instanced call per texture; the quad's corners come from
- * `gl_VertexID`, so there is no per-quad vertex data. Labels queue quads with [add] and [flush]
- * each atlas page; icons arrive laid out in a [SpriteInstances] and go through [drawRuns].
+ * Draws the screen-space quads of a [SpriteInstances] (icons, label glyphs and their underlines)
+ * with one instanced call per run, that is per texture. The quad's corners come from
+ * `gl_VertexID`, so there is no per-quad vertex data.
  *
  * Instances are rebuilt every frame, so the buffer is `GL_DYNAMIC_DRAW` and grows to a high-water
  * mark rather than allocating in the draw loop (audit-2026-08 M2).
@@ -30,86 +30,10 @@ class SpriteBatch(private val program: ShaderProgram) {
     private var vao = 0
     private var vbo = 0
 
-    /** Instances added since the last [clear]. */
-    var size: Int = 0
-        private set
-
-    fun clear() {
-        size = 0
-        data.clear()
-    }
-
-    /**
-     * Queues one quad.
-     *
-     * @param centerXPx centre in pixels, bottom-left viewport origin (GL's, and GLES1's for the
-     *   same screen-space passes).
-     * @param uv0 the texture coordinate at the quad's lower-left corner, [uv1] at its upper
-     *   right. Label atlases are uploaded without a vertical flip, so callers pass the *larger*
-     *   v in [uv0] — the same "negative crop height" convention `LabelDrawer` has always used.
-     * @param mode one of [MODE_ICON], [MODE_GLYPH] or [MODE_RULE].
-     */
-    @Suppress("LongParameterList")
-    fun add(
-        centerXPx: Float,
-        centerYPx: Float,
-        widthPx: Float,
-        heightPx: Float,
-        uv0: FloatArray,
-        uv1: FloatArray,
-        tint: Rgba,
-        alpha: Float,
-        mode: Int,
-    ) {
-        grow(size + 1)
-        data.position(size * FLOATS_PER_INSTANCE)
-        data.put(centerXPx).put(centerYPx)
-        data.put(widthPx).put(heightPx)
-        data.put(uv0[0]).put(uv0[1])
-        data.put(uv1[0]).put(uv1[1])
-        data.put(tint.r).put(tint.g).put(tint.b).put(tint.a * alpha)
-        data.put(mode.toFloat())
-        size++
-    }
-
-    private fun grow(needed: Int) {
-        if (needed <= capacity) return
-        val newCapacity = maxOf(needed, capacity * 2)
-        val replacement = directFloatBuffer(newCapacity * FLOATS_PER_INSTANCE)
-        data.position(0)
-        data.limit(size * FLOATS_PER_INSTANCE)
-        replacement.put(data)
-        data.limit(data.capacity())
-        data = replacement
-        capacity = newCapacity
-    }
-
-    /**
-     * Uploads the queued instances and draws them as one instanced call.
-     *
-     * [texelSize] is one texel of the bound texture, which the halo taps step by; pass zeroes
-     * for a mode that does not sample a texture.
-     */
-    @Suppress("LongParameterList")
-    fun flush(
-        gl: GlState,
-        textureId: Int,
-        viewportWidthPx: Float,
-        viewportHeightPx: Float,
-        texelSize: FloatArray,
-        nightMode: Boolean,
-        haloColor: Rgba,
-        haloTexels: Float,
-    ) {
-        if (size == 0) return
-        begin(gl, viewportWidthPx, viewportHeightPx, nightMode, haloColor, haloTexels)
-        drawQueued(gl, textureId, texelSize, size)
-        clear()
-    }
-
     /**
      * Draws [instances] one run at a time, each with the texture [textureId] gives its run's
-     * texture index; a run whose texture is 0 (an unavailable image, D24) is skipped.
+     * texture index and that texture's [texelSize], which the halo taps step by. A run whose
+     * texture is 0 (an unavailable image, D24) is skipped.
      *
      * GL ES 3.0 has no base-instance draw, so each run's slice is copied into this batch's buffer
      * and uploaded on its own.
@@ -126,7 +50,6 @@ class SpriteBatch(private val program: ShaderProgram) {
         textureId: RunTexture,
         texelSize: (Int) -> FloatArray,
     ) {
-        check(size == 0) { "drawRuns() with quads still queued by add()" }
         if (instances.size == 0) return
         begin(gl, viewportWidthPx, viewportHeightPx, nightMode, haloColor, haloTexels)
         for (run in 0 until instances.runCount) {
@@ -141,7 +64,7 @@ class SpriteBatch(private val program: ShaderProgram) {
                 instances.runFirst[run] * FLOATS_PER_INSTANCE,
                 count * FLOATS_PER_INSTANCE,
             )
-            drawQueued(gl, id, texelSize(texture), count)
+            drawBuffered(gl, id, texelSize(texture), count)
         }
     }
 
@@ -183,14 +106,14 @@ class SpriteBatch(private val program: ShaderProgram) {
     }
 
     /** Uploads the first [count] instances in [data] and draws them with [textureId] bound. */
-    private fun drawQueued(
+    private fun drawBuffered(
         gl: GlState,
         textureId: Int,
         texelSize: FloatArray,
         count: Int,
     ) {
         GLES30.glUniform2f(program.uniform("uTexelSize"), texelSize[0], texelSize[1])
-        if (textureId != 0) gl.bindTexture(textureId)
+        gl.bindTexture(textureId)
         data.position(0)
         data.limit(count * FLOATS_PER_INSTANCE)
         gl.bindVertexArray(vao)
@@ -228,7 +151,6 @@ class SpriteBatch(private val program: ShaderProgram) {
     fun onContextLost() {
         vao = 0
         vbo = 0
-        clear()
     }
 
     companion object {
@@ -236,20 +158,7 @@ class SpriteBatch(private val program: ShaderProgram) {
         const val FLOATS_PER_INSTANCE = SpriteInstances.FLOATS_PER_INSTANCE
         private const val INITIAL_CAPACITY = 128
 
-        /** An RGBA texture modulated by a tint: deep-sky markers, shower radiants. */
-        const val MODE_ICON = SpriteInstances.MODE_ICON
-
-        /** An R8 coverage mask: one label's glyph run, with a halo under it. */
-        const val MODE_GLYPH = SpriteInstances.MODE_GLYPH
-
-        /** A solid bar: the underline marking a label whose object has an info card. */
-        const val MODE_RULE = SpriteInstances.MODE_RULE
-
-        /** Full-texture coordinates, in the atlas's unflipped convention. */
-        val FULL_UV0 = floatArrayOf(0f, 1f)
-        val FULL_UV1 = floatArrayOf(1f, 0f)
-
-        /** No texture is bound, so the halo taps must not step anywhere. */
+        /** For runs drawn without a halo (icons), whose taps then never step. */
         val NO_TEXEL = floatArrayOf(0f, 0f)
     }
 }

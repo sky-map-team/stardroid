@@ -17,6 +17,9 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ImageRef
+import com.google.android.stardroid.render.api.LabelPrimitive
+import com.google.android.stardroid.render.api.LabelSize
+import com.google.android.stardroid.render.api.LabelStyle
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.PointAppearance
@@ -38,7 +41,8 @@ import kotlin.math.sin
 /**
  * The CPU cost of drawing a frame of screen-space sprites, for comparing two builds of
  * `:render:gles3` on one device (sky-legibility audit X1). `RendererPerfTest`'s scene has no
- * icons, so it cannot see a change to them. Logs percentiles under [TAG].
+ * icons, so it cannot see a change to them; labels are here too, with the atlas rebuild timed on
+ * its own. Logs percentiles under [TAG].
  *
  * Opt-in, because CI's emulators have died under heavy GL load (D140): install this module's
  * test APK and run it with `-e glBenchmarks true`, alternating the two builds in one sitting.
@@ -122,6 +126,53 @@ class SpritePerfTest {
         report("icons", time(renderer))
     }
 
+    @Test
+    fun labelFrames() {
+        val renderer = renderer()
+        renderer.submit(LayerId("labels"), LayerScene(30, labels = labels(LABELS)))
+        report("labels", time(renderer))
+    }
+
+    /** The first frame after a new label set: the atlas rebuild and upload, then one draw. */
+    @Test
+    fun labelRebuildLarge() = rebuild("rebuild-large", LABELS)
+
+    @Test
+    fun labelRebuildSmall() = rebuild("rebuild-small", SMALL_LABELS)
+
+    private fun rebuild(
+        label: String,
+        count: Int,
+    ) {
+        val renderer = renderer()
+        val labels = labels(count)
+        GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
+        val nanos =
+            LongArray(WARMUP_REBUILDS + MEASURED_REBUILDS) {
+                // A new scene instance, so the renderer cannot reuse the last atlas.
+                renderer.submit(LayerId("labels"), LayerScene(30, labels = labels.toList()))
+                val start = SystemClock.elapsedRealtimeNanos()
+                renderer.onDrawFrame(gl10)
+                GLES30.glFinish()
+                SystemClock.elapsedRealtimeNanos() - start
+            }
+        report(label, nanos.copyOfRange(WARMUP_REBUILDS, nanos.size), MEASURED_REBUILDS)
+    }
+
+    /** Star-name-like labels in the three sizes, half with info cards, spread across the view. */
+    private fun labels(count: Int): List<LabelPrimitive> =
+        (0 until count).map { i ->
+            val ra = i * GOLDEN_ANGLE
+            val dec = (i.toDouble() / count - 0.5) * ICON_SPREAD_RAD
+            LabelPrimitive(
+                pos = Vector3(cos(dec) * sin(ra) * 0.5, 1.0, sin(dec)).normalized(),
+                text = "Star ${i * 7919 % 100_000}",
+                style = LabelStyle(LabelSize.entries[i % LabelSize.entries.size], Rgba.WHITE),
+                priority = i % 5,
+                hasDetail = i % 2 == 0,
+            )
+        }
+
     private fun renderer(): GLES3SkyRenderer {
         val assets = InstrumentationRegistry.getInstrumentation().context.assets
         val renderer = GLES3SkyRenderer(assets, DENSITY, imageLoader = { bitmap() })
@@ -150,8 +201,9 @@ class SpritePerfTest {
     private fun report(
         label: String,
         nanos: LongArray,
+        expected: Int = MEASURED_FRAMES,
     ) {
-        assertThat(nanos).hasLength(MEASURED_FRAMES)
+        assertThat(nanos).hasLength(expected)
         val sorted = nanos.sorted()
 
         fun ms(fraction: Double) = sorted[((sorted.size - 1) * fraction).toInt()] / 1e6
@@ -177,6 +229,10 @@ class SpritePerfTest {
         const val MEASURED_FRAMES = 300
         const val GOLDEN_ANGLE = 2.39996
         const val ICON_SPREAD_RAD = 1.2
+        const val LABELS = 1500
+        const val SMALL_LABELS = 10
+        const val WARMUP_REBUILDS = 5
+        const val MEASURED_REBUILDS = 30
 
         val IMAGES = (1..8).map { ImageRef("icon/$it") }
     }

@@ -181,9 +181,9 @@ the label pipeline (`LabelAtlas`, `LabelAtlasPacker`, `LabelDeclutterer`, `Label
   label halos. It is Android's default while the `GLES3_RENDERER` flag is on and the device
   supports GLES 3. `createRendererBackend` (`app/.../render/RendererBackends.kt`) makes the
   choice and falls back to GLES1; Settings → Advanced → Graphics engine overrides it. The two GL
-  backends are siblings, and Konsist stops either importing the other. Points and icons come
-  from `:render:api`'s `PointVertices` and `IconSprites`, as on Metal; labels are still GLES3's
-  own `LabelDrawer` (sky-legibility audit X1 phase D).
+  backends are siblings, and Konsist stops either importing the other. Points, icons and labels
+  come from `:render:api`'s `PointVertices`, `IconSprites`, `LabelAtlas` and `LabelFrame`, as on
+  Metal; `AndroidGlyphRasterizer` is the one Android-specific label step.
 - **`:render:metal`** — `MetalSkyRenderer`, Kotlin/Native calling Metal, with labels rasterized
   by `UIKitGlyphRasterizer`. It draws everything `:render:gles3` does. Its shaders in
   `render/metal/shaders/*.metal` are hand-transcribed from `:render:gles3`'s GLSL, so a change

@@ -779,7 +779,7 @@ backend that is being retired, and the fixed pipeline has no way to do it per pi
   colour for parity, but an exponential falloff is one line there. The blocker is the
   *producer*: `HorizonLayer.glowMesh` builds eight rings for both backends, so collapsing it to
   two means changing what GLES1 receives. Cheap the day GLES1 goes (§7.2).
-- **A signed-distance-field atlas would pay for itself twice** (§8.15). `LabelDrawer` rasterizes
+- **A signed-distance-field atlas would pay for itself twice** (§8.15). `LabelAtlas` rasterizes
   at the exact pixel size and rebuilds the whole atlas whenever `labelScaleFactor` changes — so
   every step of the font-size preference is a full re-rasterize and re-upload. An SDF atlas
   would make the halo one tap instead of eight *and* make the size preference free, at the cost

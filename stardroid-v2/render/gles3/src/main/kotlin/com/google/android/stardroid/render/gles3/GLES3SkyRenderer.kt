@@ -19,8 +19,9 @@ import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.FrameLimit
 import com.google.android.stardroid.render.api.IconSprites
 import com.google.android.stardroid.render.api.ImageRef
-import com.google.android.stardroid.render.api.LabelDeclutterer
+import com.google.android.stardroid.render.api.LabelAtlas
 import com.google.android.stardroid.render.api.LabelFader
+import com.google.android.stardroid.render.api.LabelFrame
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.RenderState
@@ -31,6 +32,7 @@ import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.SkyRenderer
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.Viewport
+import java.nio.ByteBuffer
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 import javax.microedition.khronos.egl.EGLConfig
@@ -101,13 +103,13 @@ class GLES3SkyRenderer(
     private val labelCache = HashMap<LayerId, LabelLayerCache>()
 
     /**
-     * Declutter scratch, reused across frames and layers so the label path allocates nothing per
-     * frame (audit-2026-08 M2). Layers are drawn one at a time, so one buffer is safe.
+     * This frame's icon and label quads, and the label layout's declutter scratch: reused across
+     * frames and layers so a steady frame allocates nothing (audit-2026-08 M2). Layers are drawn
+     * one at a time, so one of each is safe.
      */
-    private val candidates = LabelDeclutterer.Candidates()
-
-    /** This frame's icon quads, reused across frames and layers like [candidates]. */
     private val sprites = SpriteInstances()
+    private val labelFrame = LabelFrame()
+    private val glyphRasterizer = AndroidGlyphRasterizer()
 
     /**
      * Per-layer fade state. Keyed per layer because label texts are only unique within one, and
@@ -142,7 +144,10 @@ class GLES3SkyRenderer(
         val scene: LayerScene,
         val labelScaleFactor: Double,
         val density: Float,
-        val gpuData: LabelGpuData,
+        val atlas: LabelAtlas,
+        /** One `R8` texture per [LabelAtlas.pages] entry, and the size of one of its texels. */
+        val pageTextureIds: IntArray,
+        val pageTexelSizes: List<FloatArray>,
     )
 
     // ---- SkyRenderer ------------------------------------------------------------------------
@@ -354,24 +359,25 @@ class GLES3SkyRenderer(
                 texelSize = { SpriteBatch.NO_TEXEL },
             )
 
-            // 4. Labels.
-            val labelGpu = cachedLabel(layerId, scene, state, viewport.density)
+            // 4. Labels: laid out, decluttered and faded by the shared LabelFrame; one run per page.
+            val labels = cachedLabel(layerId, scene, state, viewport.density)
             val fader = faders.getOrPut(layerId) { LabelFader() }
             fader.beginFrame(nowMillis)
-            LabelDrawer.draw(
-                gl = gl,
-                batch = batch,
-                candidates = candidates,
-                fader = fader,
-                gpu = labelGpu,
-                camera = camera,
-                projection = projection,
-                viewport = viewport,
-                state = state,
-                limit = limit,
-            )
+            sprites.clear()
+            labelFrame.layout(labels.atlas, fader, camera, projection, viewport, sprites, limit)
             fader.endFrame()
             animating = animating || fader.animating
+            batch.drawRuns(
+                gl = gl,
+                instances = sprites,
+                viewportWidthPx = viewport.widthPx.toFloat(),
+                viewportHeightPx = viewport.heightPx.toFloat(),
+                nightMode = state.nightMode,
+                haloColor = LabelFrame.HALO_COLOR,
+                haloTexels = LabelFrame.HALO_TEXELS,
+                textureId = { labels.pageTextureIds[it] },
+                texelSize = { labels.pageTexelSizes[it] },
+            )
         }
         if (!groundDrawn) drawGround(state, camera, viewport)
 
@@ -414,7 +420,7 @@ class GLES3SkyRenderer(
         if (version == drawOrderVersion) return
         pruneCache(imageCache) { ImageDrawer.release(textureCache, it.gpuData) }
         pruneCache(iconCache) { releaseIcons(it.icons) }
-        pruneCache(labelCache) { LabelDrawer.release(gl, it.gpuData) }
+        pruneCache(labelCache) { deleteTextures(gl, it.pageTextureIds) }
         pruneCache(pointCache) { it.mesh.release(gl) }
         pruneCache(lineCache) { it.mesh.release(gl) }
         faders.keys.retainAll(scenes.keys)
@@ -524,19 +530,47 @@ class GLES3SkyRenderer(
         scene: LayerScene,
         state: RenderState,
         density: Float,
-    ): LabelGpuData {
+    ): LabelLayerCache {
         val existing = labelCache[layerId]
         if (existing != null &&
             existing.scene === scene &&
             existing.labelScaleFactor == state.labelScaleFactor &&
             existing.density == density
         ) {
-            return existing.gpuData
+            return existing
         }
-        existing?.let { LabelDrawer.release(gl, it.gpuData) }
-        val gpu = LabelDrawer.build(scene.labels, state, density)
-        labelCache[layerId] = LabelLayerCache(scene, state.labelScaleFactor, density, gpu)
-        return gpu
+        existing?.let { deleteTextures(gl, it.pageTextureIds) }
+        val atlas =
+            LabelAtlas.build(
+                scene.labels,
+                state.labelScaleFactor,
+                density,
+                glyphRasterizer,
+                maxTextureSizePx(),
+            )
+        val labels =
+            LabelLayerCache(
+                scene,
+                state.labelScaleFactor,
+                density,
+                atlas,
+                IntArray(atlas.pages.size) { uploadR8Texture(atlas.pages[it]) },
+                atlas.pages.map { floatArrayOf(1f / it.widthPx, 1f / it.heightPx) },
+            )
+        labelCache[layerId] = labels
+        return labels
+    }
+
+    // glTexImage2D reads the pixels during the call, so a heap buffer needs no direct copy.
+    private fun uploadR8Texture(page: LabelAtlas.Page): Int =
+        uploadR8Texture(page.widthPx, page.heightPx, ByteBuffer.wrap(page.coverage))
+
+    /** `GL_MAX_TEXTURE_SIZE`, with a conservative fallback if the query returns nonsense. */
+    private fun maxTextureSizePx(): Int {
+        val result = IntArray(1)
+        GLES30.glGetIntegerv(GLES30.GL_MAX_TEXTURE_SIZE, result, 0)
+        // The GL ES 3.0 spec floor is 2048; anything below 64 is not credible.
+        return if (result[0] >= 64) result[0] else 2048
     }
 
     /** Releases resources for every [layerId] in [cache] that is no longer in [scenes]. */
