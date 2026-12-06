@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -59,7 +60,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.CompositingStrategy
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.ContentScale
@@ -143,17 +143,19 @@ private const val PANEL_MAX_FRACTION = 0.45f
  */
 private val SENSOR_CONTENT_MAX_WIDTH: Dp = 480.dp
 
-/** Slide 3's landscape grid: two columns, each about [SENSOR_CONTENT_MAX_WIDTH]'s measure. */
+/** Slide 3's landscape grid: two columns of roughly 400dp. */
 private val SENSOR_GRID_MAX_WIDTH: Dp = 840.dp
 
 /** v1's bottom text-panel scrim (`#DD0B0F19` in `fragment_welcome_slide_1.xml`). */
 private val PanelScrim = Color(0xDD0B0F19)
 
 /** The opaque base under slide 3's icon tiles: [PanelScrim] without its transparency. */
-private val TileBase = Color(0xFF0B0F19)
+private val TileBase = PanelScrim.copy(alpha = 1f)
+
+private val TileShape = RoundedCornerShape(10.dp)
 
 /** Legibility scrim over the slide-2/3 photos (v1 used `#55000000`). */
-private val PhotoScrim = SolidColor(Color(0x55000000))
+private val PhotoScrim = Color(0x55000000)
 
 /**
  * v1 `WarmWelcomeActivity` as a Compose pager (screens-and-startup.md): the chrome tour over
@@ -461,7 +463,8 @@ private fun SensorSlide(
         )
     val state = sensorSlideState(hasCompass, hasAccelerometer, hasGyroscope)
 
-    val grid = isLandscape() && state != SensorSlideState.CannotTrack
+    val landscape = isLandscape()
+    val grid = landscape && state != SensorSlideState.CannotTrack
     val scroll = rememberScrollState()
 
     Box(Modifier.fillMaxSize()) {
@@ -475,10 +478,11 @@ private fun SensorSlide(
                 .then(
                     when {
                         grid -> Modifier.widthIn(max = SENSOR_GRID_MAX_WIDTH)
-                        isLandscape() -> Modifier.widthIn(max = SENSOR_CONTENT_MAX_WIDTH)
+                        landscape -> Modifier.widthIn(max = SENSOR_CONTENT_MAX_WIDTH)
                         else -> Modifier.fillMaxWidth()
                     },
-                ).align(Alignment.Center)
+                )
+                .align(Alignment.Center)
                 .statusBarsPadding()
                 .fadingEdges(scroll)
                 .verticalScroll(scroll)
@@ -488,7 +492,7 @@ private fun SensorSlide(
             if (grid) {
                 SensorGrid(ready = state == SensorSlideState.Ready, nightMode = nightMode)
             } else {
-                Column(TextPanelModifier) {
+                TextPanel {
                     SlideTitle(Res.string.warm_welcome_slide3_title)
                     if (state != SensorSlideState.CannotTrack) {
                         Expectations.forEach { ExpectationRow(it) }
@@ -508,15 +512,16 @@ private fun SensorSlide(
     }
 }
 
-/**
- * Slide 3's text sits on the photo, whose bright, busy surface no flat scrim tames, so it gets
- * its own panel.
- */
-private val TextPanelModifier =
-    Modifier
-        .fillMaxWidth()
-        .background(PanelScrim, RoundedCornerShape(16.dp))
-        .padding(horizontal = 20.dp, vertical = 16.dp)
+/** Slide 3's text sits on its own panel: the photo is too bright and busy for a scrim alone. */
+@Composable
+private fun TextPanel(content: @Composable ColumnScope.() -> Unit) =
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .background(PanelScrim, RoundedCornerShape(16.dp))
+            .padding(horizontal = 20.dp, vertical = 16.dp),
+        content = content,
+    )
 
 /** Landscape slide 3: the title and sensor chip take the first cell, the three rows the rest. */
 @Composable
@@ -524,17 +529,18 @@ private fun SensorGrid(
     ready: Boolean,
     nightMode: Boolean,
 ) {
-    Column(TextPanelModifier) {
+    val (approx, magnets, figure8) = Expectations
+    TextPanel {
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
             Column(Modifier.weight(1f).padding(vertical = 8.dp)) {
                 SlideTitle(Res.string.warm_welcome_slide3_title)
                 SensorsChip(ready = ready, nightMode = nightMode)
             }
-            ExpectationRow(Expectations[0], Modifier.weight(1f))
+            ExpectationRow(approx, Modifier.weight(1f))
         }
         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
-            ExpectationRow(Expectations[1], Modifier.weight(1f))
-            ExpectationRow(Expectations[2], Modifier.weight(1f))
+            ExpectationRow(magnets, Modifier.weight(1f))
+            ExpectationRow(figure8, Modifier.weight(1f))
         }
     }
 }
@@ -613,13 +619,12 @@ private fun ExpectationRow(
     val (icon, title, body) = expectation
     Row(modifier.padding(vertical = 8.dp), verticalAlignment = Alignment.Top) {
         val primary = MaterialTheme.colorScheme.primary
-        val tileShape = RoundedCornerShape(10.dp)
         Box(
             Modifier
                 .size(40.dp)
                 // Opaque, so the tile doesn't pick up the grey of whatever is behind the panel.
-                .background(primary.copy(alpha = 0.16f).compositeOver(TileBase), tileShape)
-                .border(1.dp, primary.copy(alpha = 0.45f), tileShape),
+                .background(primary.copy(alpha = 0.16f).compositeOver(TileBase), TileShape)
+                .border(1.dp, primary.copy(alpha = 0.45f), TileShape),
             contentAlignment = Alignment.Center,
         ) {
             Icon(
@@ -685,7 +690,7 @@ private fun SensorsChip(
 private fun AssetBackdrop(
     assetPath: String,
     nightMode: Boolean,
-    scrim: Brush? = PhotoScrim,
+    scrim: Color? = PhotoScrim,
 ) {
     rememberAssetBitmap(assetPath)?.let {
         Image(
