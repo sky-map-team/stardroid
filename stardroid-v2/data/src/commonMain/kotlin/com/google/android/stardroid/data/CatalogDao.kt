@@ -136,6 +136,15 @@ interface CatalogDao {
         locales: List<String>,
     ): List<InfoCardEntity>
 
+    @Query("SELECT * FROM type_name WHERE code = :code AND locale IN (:locales)")
+    suspend fun typeNamesFor(
+        code: String,
+        locales: List<String>,
+    ): List<TypeNameEntity>
+
+    @Query("SELECT parent_code FROM object_type WHERE code = :code")
+    suspend fun parentTypeCode(code: String): String?
+
     /**
      * "See also" targets of an object in chip order. The inner JOIN silently drops links whose
      * target is not installed (cross-pack links are allowed to dangle — see CatalogEntities.kt).

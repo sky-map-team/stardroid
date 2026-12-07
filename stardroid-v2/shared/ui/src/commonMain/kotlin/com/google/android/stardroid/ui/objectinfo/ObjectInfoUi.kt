@@ -18,23 +18,30 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SuggestionChip
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.intl.LocaleList
+import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
 import com.google.android.stardroid.astronomy.LunarEclipseCircumstances
 import com.google.android.stardroid.astronomy.LunarEclipseType
 import com.google.android.stardroid.astronomy.LunarPhase
@@ -110,6 +117,7 @@ import com.google.android.stardroid.ui.resources.upcoming_shower_peak
 import com.google.android.stardroid.ui.resources.upcoming_well_placed
 import com.google.android.stardroid.ui.theme.NightPhotoTint
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
@@ -137,7 +145,12 @@ fun ObjectInfoCard(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(info.name) },
+        title = {
+            Column {
+                if (showKindLabel(info)) KindRow(info)
+                Text(info.name)
+            }
+        },
         text = {
             ObjectInfoBody(
                 info = info,
@@ -171,6 +184,36 @@ fun ObjectInfoCard(
                 null
             },
     )
+}
+
+/** Kind icon and uppercased type name; callers check [showKindLabel] first. */
+@Composable
+internal fun KindRow(
+    info: ObjectInfo,
+    modifier: Modifier = Modifier,
+) {
+    val typeName = info.typeName ?: return
+    val color = MaterialTheme.colorScheme.onSecondaryContainer
+    Row(
+        modifier = modifier.padding(bottom = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        kindIcon(info.type)?.let {
+            Icon(
+                painter = painterResource(it),
+                contentDescription = null,
+                tint = color,
+                modifier = Modifier.padding(end = 6.dp).size(14.dp),
+            )
+        }
+        Text(
+            text = typeName.toUpperCase(LocaleList.current),
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Medium,
+            letterSpacing = 1.2.sp,
+            color = color,
+        )
+    }
 }
 
 /**
