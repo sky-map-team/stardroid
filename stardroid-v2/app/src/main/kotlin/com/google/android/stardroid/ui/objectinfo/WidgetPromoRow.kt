@@ -14,7 +14,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -24,7 +23,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.R
 import com.google.android.stardroid.analytics.AnalyticsEvents
@@ -36,8 +34,8 @@ import com.google.android.stardroid.widget.MoonWidgetReceiver
  * the same widget; [sunCard] only changes the pitch and the analytics source. "Add" launches the
  * system one-tap pin dialog and never consumes the offer, so a cancelled pin keeps the row.
  *
- * Nothing dismisses it. Instead it recedes on its own: the compact icon, title, subtitle and
- * button pitch while no moon widget exists ([placed] false), then a single quiet "Add widget"
+ * Nothing dismisses it. Instead it recedes on its own: the icon, title, subtitle and button
+ * pitch while no moon widget exists ([placed] false), then a single quiet "Add widget"
  * line once one does — still there for a second widget, no longer selling the first.
  */
 @Composable
@@ -69,48 +67,44 @@ fun WidgetPromoRow(
                 .fillMaxWidth()
                 .padding(top = 12.dp),
     ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.padding(start = 14.dp, top = 12.dp, end = 12.dp, bottom = 12.dp),
+        Column(
+            modifier = Modifier.padding(start = 14.dp, top = 12.dp, end = 12.dp, bottom = 8.dp),
         ) {
-            Icon(
-                painter = painterResource(R.drawable.ic_widgets_promo),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.onSurface,
-            )
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    stringResource(
-                        if (sunCard) {
-                            R.string.sun_widget_promo_title
-                        } else {
-                            R.string.moon_widget_promo_title
-                        },
-                    ),
-                    style = MaterialTheme.typography.titleSmall,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
+            Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                Icon(
+                    painter = painterResource(R.drawable.ic_widgets_promo),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.onSurface,
                 )
-                Text(
-                    stringResource(
-                        if (sunCard) {
-                            R.string.sun_widget_promo_subtitle
-                        } else {
-                            R.string.moon_widget_promo_subtitle
-                        },
-                    ),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis,
-                )
+                Column(modifier = Modifier.weight(1f)) {
+                    Text(
+                        stringResource(
+                            if (sunCard) {
+                                R.string.sun_widget_promo_title
+                            } else {
+                                R.string.moon_widget_promo_title
+                            },
+                        ),
+                        style = MaterialTheme.typography.titleSmall,
+                    )
+                    Text(
+                        stringResource(
+                            if (sunCard) {
+                                R.string.sun_widget_promo_subtitle
+                            } else {
+                                R.string.moon_widget_promo_subtitle
+                            },
+                        ),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
-            // The button is measured first: uncapped, a long translation squeezes out the text.
+            // Below the text: the dialog is too narrow to hold both side by side.
             AddWidgetButton(
                 MoonWidgetReceiver::class.java,
                 source,
-                modifier = Modifier.widthIn(max = 140.dp),
+                modifier = Modifier.align(Alignment.End).padding(top = 4.dp),
                 outlined = true,
             )
         }
