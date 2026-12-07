@@ -99,7 +99,6 @@ object AnalyticsEvents {
     const val SUPPORT_ACTION_BMAC_WHATS_NEW = "bmac_whats_new"
     const val SUPPORT_ACTION_SUPPORT_WHATS_NEW = "support_whats_new"
 
-    // The What's New dialog came up: the exposure for that ask.
     const val WHATS_NEW_SHOWN_EVENT = "whats_new_shown_ev"
 
     const val MANUAL_MODE_TOGGLED_EVENT = "manual_mode_toggled_ev"

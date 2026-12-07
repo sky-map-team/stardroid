@@ -141,7 +141,7 @@ class StartupViewModelTest {
             dispatcher.scheduler.runCurrent()
 
             viewModel.whatsNewShown()
-            // A rotation recomposes the dialog; the exposure must still count once.
+            // A rotation re-enters the dialog; the exposure must still count once.
             viewModel.whatsNewShown()
             viewModel.whatsNewSupportAction(AnalyticsEvents.SUPPORT_ACTION_BMAC_WHATS_NEW)
 
