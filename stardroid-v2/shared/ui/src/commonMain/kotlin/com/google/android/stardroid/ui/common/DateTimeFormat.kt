@@ -31,3 +31,15 @@ internal expect fun rememberTimeFormatter(): (Instant) -> String
 /** A medium date ("Oct 5, 2026"), for events weeks away, where a bare time isn't enough. */
 @Composable
 internal expect fun rememberDateFormatter(): (Instant) -> String
+
+/** A calendar badge's month abbreviation and day number ("Dec" to "7"), not uppercased. */
+@Composable
+internal expect fun rememberBadgeDateFormatter(): (Instant) -> Pair<String, String>
+
+/** An abbreviated weekday ("Mon"). */
+@Composable
+internal expect fun rememberWeekdayFormatter(): (Instant) -> String
+
+/** An abbreviated weekday and a time on the user's clock ("Wed 1:52 AM"). */
+@Composable
+internal expect fun rememberWeekdayTimeFormatter(): (Instant) -> String

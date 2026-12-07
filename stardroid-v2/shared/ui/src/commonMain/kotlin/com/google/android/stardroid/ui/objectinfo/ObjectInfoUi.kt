@@ -54,21 +54,13 @@ import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.google.android.stardroid.astronomy.LunarEclipseCircumstances
-import com.google.android.stardroid.astronomy.LunarEclipseType
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.SatellitePass
-import com.google.android.stardroid.astronomy.SolarEclipseCircumstances
-import com.google.android.stardroid.astronomy.SolarEclipseType
-import com.google.android.stardroid.astronomy.isCentral
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.SearchHit
-import com.google.android.stardroid.events.DARK_MOON_FRACTION
-import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.ui.common.formatForLocale
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberCelestialImage
-import com.google.android.stardroid.ui.common.rememberDateFormatter
 import com.google.android.stardroid.ui.common.rememberDateTimeFormatter
 import com.google.android.stardroid.ui.common.rememberTimeFormatter
 import com.google.android.stardroid.ui.map.HudFormats
@@ -83,15 +75,8 @@ import com.google.android.stardroid.ui.resources.moon_phase_waning_gibbous
 import com.google.android.stardroid.ui.resources.moon_phase_waxing_crescent
 import com.google.android.stardroid.ui.resources.moon_phase_waxing_gibbous
 import com.google.android.stardroid.ui.resources.object_info_close
-import com.google.android.stardroid.ui.resources.object_info_eclipse_greatest
-import com.google.android.stardroid.ui.resources.object_info_eclipse_totality
 import com.google.android.stardroid.ui.resources.object_info_find_in_sky
 import com.google.android.stardroid.ui.resources.object_info_see_also
-import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_annularity
-import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_covered
-import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_greatest
-import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_safety
-import com.google.android.stardroid.ui.resources.object_info_upcoming
 import com.google.android.stardroid.ui.resources.satellite_no_pass
 import com.google.android.stardroid.ui.resources.satellite_pass_col_magnitude
 import com.google.android.stardroid.ui.resources.satellite_pass_col_peak
@@ -99,19 +84,6 @@ import com.google.android.stardroid.ui.resources.satellite_pass_col_rises
 import com.google.android.stardroid.ui.resources.satellite_pass_col_when
 import com.google.android.stardroid.ui.resources.satellite_pass_shadow
 import com.google.android.stardroid.ui.resources.satellite_pass_unknown
-import com.google.android.stardroid.ui.resources.tonight_dark_skies
-import com.google.android.stardroid.ui.resources.tonight_lunar_eclipse_partial
-import com.google.android.stardroid.ui.resources.tonight_lunar_eclipse_penumbral
-import com.google.android.stardroid.ui.resources.tonight_lunar_eclipse_total
-import com.google.android.stardroid.ui.resources.tonight_solar_eclipse_annular
-import com.google.android.stardroid.ui.resources.tonight_solar_eclipse_edge_annular
-import com.google.android.stardroid.ui.resources.tonight_solar_eclipse_edge_total
-import com.google.android.stardroid.ui.resources.tonight_solar_eclipse_partial
-import com.google.android.stardroid.ui.resources.tonight_solar_eclipse_total
-import com.google.android.stardroid.ui.resources.tonight_trailing_direction
-import com.google.android.stardroid.ui.resources.tonight_trailing_moon
-import com.google.android.stardroid.ui.resources.upcoming_shower_peak
-import com.google.android.stardroid.ui.resources.upcoming_well_placed
 import com.google.android.stardroid.ui.theme.NightPhotoTint
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
@@ -291,7 +263,7 @@ fun ObjectInfoBody(
             info.funFact?.let { FunFactBox(it) }
             TonightSection(info, live?.now.orEmpty())
             DetailsSection(info)
-            live?.upcoming?.let { UpcomingSection(it) }
+            live?.upcoming?.let { UpcomingSection(it, live.time) }
             promoRow?.invoke()
             if (info.links.isNotEmpty()) {
                 Text(
@@ -365,101 +337,6 @@ private fun CelestialImage(
 }
 
 /**
- * The card's "when to look" section (D141): one exhaustive rendering of [Upcoming], so a new
- * kind of object adds a case here rather than a parameter to the card. Pass events render as one
- * table ahead of the other events, which is only right while a card never mixes the two.
- */
-@Composable
-private fun UpcomingSection(upcoming: Upcoming) {
-    Text(
-        stringResource(Res.string.object_info_upcoming),
-        style = MaterialTheme.typography.titleSmall,
-        modifier = Modifier.padding(top = 12.dp),
-    )
-    when (upcoming) {
-        is Upcoming.Events -> {
-            val passes =
-                upcoming.events.filterIsInstance<SkyEvent.SatellitePassTonight>().map { it.pass }
-            if (passes.isNotEmpty()) SatellitePassRow(passes, passTimesReliable = true)
-            upcoming.events.forEach { event ->
-                when (event) {
-                    is SkyEvent.MoonPhaseTonight -> MoonPhaseRow(event)
-                    is SkyEvent.LunarEclipseUpcoming -> EclipseRow(event.circumstances)
-                    is SkyEvent.SolarEclipseUpcoming -> SolarEclipseRow(event.circumstances)
-                    is SkyEvent.ShowerPeak -> ShowerPeakRow(event)
-                    is SkyEvent.WellPlacedPlanet -> WellPlacedPlanetRow(event)
-                    // Passes are the table above; other events have no card row.
-                    else -> Unit
-                }
-            }
-        }
-        is Upcoming.NothingComing ->
-            when (upcoming.kind) {
-                UpcomingKind.SATELLITE_PASSES ->
-                    SatellitePassRow(emptyList(), passTimesReliable = true)
-            }
-        Upcoming.DataTooOld -> SatellitePassRow(emptyList(), passTimesReliable = false)
-    }
-}
-
-@Composable
-private fun ShowerPeakRow(event: SkyEvent.ShowerPeak) {
-    val formatter = rememberDateFormatter()
-    val moonNote =
-        if (event.moonIllumination < DARK_MOON_FRACTION) {
-            stringResource(Res.string.tonight_dark_skies)
-        } else {
-            formattedStringResource(
-                Res.string.tonight_trailing_moon,
-                (event.moonIllumination * PERCENT).roundToInt(),
-            )
-        }
-    UpcomingRow(
-        formattedStringResource(Res.string.upcoming_shower_peak, formatter(event.peakTime)),
-        moonNote,
-    )
-}
-
-@Composable
-private fun WellPlacedPlanetRow(event: SkyEvent.WellPlacedPlanet) {
-    val timeFormatter = rememberTimeFormatter()
-    val cardinals = stringArrayResource(Res.array.hud_cardinal_directions)
-    UpcomingRow(
-        formattedStringResource(Res.string.upcoming_well_placed, timeFormatter(event.from)),
-        formattedStringResource(
-            Res.string.tonight_trailing_direction,
-            cardinals[HudFormats.cardinalIndex(event.azimuthDeg)],
-            event.bestAltitudeDeg.roundToInt(),
-        ),
-    )
-}
-
-@Composable
-private fun UpcomingRow(
-    text: String,
-    trailing: String,
-) {
-    Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
-        Text(text, style = MaterialTheme.typography.bodySmall, modifier = Modifier.weight(1f))
-        Text(trailing, style = MaterialTheme.typography.bodySmall)
-    }
-}
-
-/** A full or new moon in the Moon's upcoming list. */
-@Composable
-private fun MoonPhaseRow(event: SkyEvent.MoonPhaseTonight) {
-    val formatter = rememberDateTimeFormatter()
-    Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
-        Text(
-            stringResource(event.phase.nameRes()),
-            style = MaterialTheme.typography.bodySmall,
-            modifier = Modifier.weight(1f),
-        )
-        Text(formatter(event.time), style = MaterialTheme.typography.bodySmall)
-    }
-}
-
-/**
  * The upcoming good passes, as a table on a satellite's info card (D92 phase 4b).
  *
  * This is the answer the design argues is the whole point of the feature: for a satellite,
@@ -472,7 +349,7 @@ private fun MoonPhaseRow(event: SkyEvent.MoonPhaseTonight) {
  * means "we could tell you, but the answer would be wrong".
  */
 @Composable
-private fun SatellitePassRow(
+internal fun SatellitePassRow(
     passes: List<SatellitePass>,
     passTimesReliable: Boolean,
 ) {
@@ -483,11 +360,15 @@ private fun SatellitePassRow(
             Text(
                 stringResource(Res.string.satellite_pass_unknown),
                 style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(vertical = 8.dp),
             )
         passes.isEmpty() ->
             Text(
                 stringResource(Res.string.satellite_no_pass),
                 style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(vertical = 8.dp),
             )
         else -> {
             val cardinals = stringArrayResource(Res.array.hud_cardinal_directions)
@@ -537,96 +418,6 @@ private fun PassTableRow(
         Text(magnitude, style = style, modifier = Modifier.weight(1f))
     }
 }
-
-/** The next lunar eclipse, on the Moon's info card (D106). */
-@Composable
-private fun EclipseRow(circumstances: LunarEclipseCircumstances) {
-    val typeRes =
-        when (circumstances.type) {
-            LunarEclipseType.TOTAL -> Res.string.tonight_lunar_eclipse_total
-            LunarEclipseType.PARTIAL -> Res.string.tonight_lunar_eclipse_partial
-            LunarEclipseType.PENUMBRAL -> Res.string.tonight_lunar_eclipse_penumbral
-            // nextLunarEclipse never returns a NONE-type result; nothing to render for one.
-            LunarEclipseType.NONE -> return
-        }
-    val dateFormatter = rememberDateFormatter()
-    val timeFormatter = rememberTimeFormatter()
-    val greatest = circumstances.greatestEclipse
-    Text(
-        formattedStringResource(
-            Res.string.object_info_eclipse_greatest,
-            stringResource(typeRes),
-            dateFormatter(greatest),
-            timeFormatter(greatest),
-        ),
-        style = MaterialTheme.typography.bodySmall,
-    )
-    val totalityBegin = circumstances.totalityBegin
-    val totalityEnd = circumstances.totalityEnd
-    if (totalityBegin != null && totalityEnd != null) {
-        Text(
-            formattedStringResource(
-                Res.string.object_info_eclipse_totality,
-                timeFormatter(totalityBegin),
-                timeFormatter(totalityEnd),
-            ),
-            style = MaterialTheme.typography.bodySmall,
-        )
-    }
-}
-
-/** The next solar eclipse seen from the user's location, on the Sun's info card. */
-@Composable
-private fun SolarEclipseRow(eclipse: SolarEclipseCircumstances) {
-    val typeRes =
-        when {
-            eclipse.nearPathEdge && eclipse.pathType == SolarEclipseType.TOTAL ->
-                Res.string.tonight_solar_eclipse_edge_total
-            eclipse.nearPathEdge -> Res.string.tonight_solar_eclipse_edge_annular
-            eclipse.type == SolarEclipseType.TOTAL -> Res.string.tonight_solar_eclipse_total
-            eclipse.type == SolarEclipseType.ANNULAR -> Res.string.tonight_solar_eclipse_annular
-            else -> Res.string.tonight_solar_eclipse_partial
-        }
-    val dateFormatter = rememberDateFormatter()
-    val timeFormatter = rememberTimeFormatter()
-    val style = MaterialTheme.typography.bodySmall
-    Text(
-        formattedStringResource(
-            Res.string.object_info_solar_eclipse_greatest,
-            stringResource(typeRes),
-            dateFormatter(eclipse.greatestEclipse),
-            timeFormatter(eclipse.greatestEclipse),
-        ),
-        style = style,
-    )
-    val centralBegin = eclipse.centralBegin
-    val centralEnd = eclipse.centralEnd
-    if (eclipse.isCentral && !eclipse.nearPathEdge && centralBegin != null && centralEnd != null) {
-        Text(
-            formattedStringResource(
-                if (eclipse.type == SolarEclipseType.TOTAL) {
-                    Res.string.object_info_eclipse_totality
-                } else {
-                    Res.string.object_info_solar_eclipse_annularity
-                },
-                timeFormatter(maxOf(centralBegin, eclipse.visibleBegin)),
-                timeFormatter(minOf(centralEnd, eclipse.visibleEnd)),
-            ),
-            style = style,
-        )
-    } else {
-        Text(
-            formattedStringResource(
-                Res.string.object_info_solar_eclipse_covered,
-                (eclipse.obscuration * PERCENT).roundToInt(),
-            ),
-            style = style,
-        )
-    }
-    Text(stringResource(Res.string.object_info_solar_eclipse_safety), style = style)
-}
-
-private const val PERCENT = 100
 
 // Tall enough to reach past a section gap to text; at most a third of a short landscape view.
 private val SCROLL_FADE_HEIGHT = 72.dp

@@ -12,6 +12,7 @@ package com.google.android.stardroid.ui.objectinfo
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.math.RaDec
+import kotlinx.datetime.Instant
 
 /** A live fact about the shown object at the map's time: one label/value row (D141 §3.1). */
 sealed interface CardFact {
@@ -56,4 +57,6 @@ data class CardLive(
     val upcoming: Upcoming? = null,
     /** A constellation's stick figure, J2000 polylines for the band; empty for anything else. */
     val figure: List<List<RaDec>> = emptyList(),
+    /** The map's time, which time travel moves; upcoming rows count days ("in 2 days") from it. */
+    val time: Instant? = null,
 )

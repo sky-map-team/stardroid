@@ -15,7 +15,9 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.datetime.Instant
 import java.text.DateFormat
+import java.text.SimpleDateFormat
 import java.util.Date
+import java.util.Locale
 
 @Composable
 internal actual fun rememberDateTimeFormatter(): (Instant) -> String {
@@ -57,3 +59,46 @@ internal actual fun rememberDateFormatter(): (Instant) -> String {
         formatter
     }
 }
+
+@Composable
+internal actual fun rememberBadgeDateFormatter(): (Instant) -> Pair<String, String> {
+    val configuration = LocalConfiguration.current
+    return remember(configuration) {
+        val locale = configuration.locales[0]
+        val month = skeletonFormat(locale, "MMM")
+        val day = skeletonFormat(locale, "d")
+        val formatter: (Instant) -> Pair<String, String> = {
+            val date = Date(it.toEpochMilliseconds())
+            month.format(date) to day.format(date)
+        }
+        formatter
+    }
+}
+
+@Composable
+internal actual fun rememberWeekdayFormatter(): (Instant) -> String {
+    val configuration = LocalConfiguration.current
+    return remember(configuration) { formatterOf(skeletonFormat(configuration.locales[0], "EEE")) }
+}
+
+@Composable
+internal actual fun rememberWeekdayTimeFormatter(): (Instant) -> String {
+    val configuration = LocalConfiguration.current
+    val is24Hour = rememberIs24HourClock()
+    return remember(configuration, is24Hour) {
+        val skeleton = if (is24Hour) "EEEHm" else "EEEhm"
+        formatterOf(skeletonFormat(configuration.locales[0], skeleton))
+    }
+}
+
+private fun skeletonFormat(
+    locale: Locale,
+    skeleton: String,
+): SimpleDateFormat =
+    SimpleDateFormat(
+        android.text.format.DateFormat.getBestDateTimePattern(locale, skeleton),
+        locale,
+    )
+
+private fun formatterOf(format: DateFormat): (Instant) -> String =
+    { format.format(Date(it.toEpochMilliseconds())) }

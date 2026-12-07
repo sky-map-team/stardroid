@@ -193,14 +193,17 @@ internal fun DetailsSection(info: ObjectInfo) {
 }
 
 @Composable
-private fun SectionHeading(text: String) {
+internal fun SectionHeading(
+    text: String,
+    modifier: Modifier = Modifier.padding(top = 20.dp, bottom = 6.dp),
+) {
     Text(
         text.toUpperCase(LocaleList.current),
         style = MaterialTheme.typography.labelSmall,
         fontWeight = FontWeight.Medium,
         letterSpacing = 1.2.sp,
         color = MaterialTheme.colorScheme.secondary,
-        modifier = Modifier.padding(top = 20.dp, bottom = 6.dp),
+        modifier = modifier,
     )
 }
 

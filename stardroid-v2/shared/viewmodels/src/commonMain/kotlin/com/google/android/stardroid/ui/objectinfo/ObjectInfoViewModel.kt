@@ -283,8 +283,8 @@ class ObjectInfoViewModel(
             viewModelScope.launch {
                 val figure = async { figureFor(info) }
                 // Now facts first: the upcoming search can take a moment.
-                val now = withContext(computeContext) { nowFactsFor(info) }
-                _live.value = CardLive(now, figure = figure.await())
+                val facts = withContext(computeContext) { nowFactsFor(info) }
+                _live.value = CardLive(facts, time = now(), figure = figure.await())
                 upcomingFor(info)?.let { upcoming ->
                     // The pass lambdas are caller-supplied and may not check for cancellation, so
                     // a card switched away from mid-search must not write under the new card.

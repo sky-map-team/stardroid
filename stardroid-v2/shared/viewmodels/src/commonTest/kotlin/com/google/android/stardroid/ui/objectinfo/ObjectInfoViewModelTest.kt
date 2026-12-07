@@ -574,6 +574,17 @@ class ObjectInfoViewModelTest {
         }
 
     @Test
+    fun `the live facts carry the map time the card counts days from`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
+            val vm = viewModel(at = NOW + 3.hours)
+
+            vm.show(SIRIUS_ID)
+            runCurrent()
+            assertThat(vm.live.value?.time).isEqualTo(NOW + 3.hours)
+        }
+
+    @Test
     fun `the card of a star the limit hides says it is too faint to see`() =
         testScope.runCurrentTest {
             repository.infos[SIRIUS_ID] =
@@ -1133,7 +1144,8 @@ class ObjectInfoViewModelTest {
 
             vm.show(ISS_ID)
             runCurrent()
-            assertThat(vm.live.value).isEqualTo(CardLive())
+            assertThat(vm.live.value?.now).isEqualTo(emptyList<CardFact>())
+            assertThat(vm.live.value?.upcoming).isNull()
 
             gate.complete(listOf(pass()))
             runCurrent()
