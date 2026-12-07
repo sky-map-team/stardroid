@@ -198,14 +198,12 @@ internal fun KindRow(
         modifier = modifier.padding(bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        kindIcon(info.type)?.let {
-            Icon(
-                painter = painterResource(it),
-                contentDescription = null,
-                tint = color,
-                modifier = Modifier.padding(end = 6.dp).size(14.dp),
-            )
-        }
+        Icon(
+            painter = painterResource(kindIcon(info.type)),
+            contentDescription = null,
+            tint = color,
+            modifier = Modifier.padding(end = 6.dp).size(14.dp),
+        )
         Text(
             text = typeName.toUpperCase(LocaleList.current),
             style = MaterialTheme.typography.labelSmall,
