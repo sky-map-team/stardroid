@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 325" width="400" height="325"><rect width="100%" height="100%" fill="#0b1020"/>
+<circle cx="60" cy="265" r="2.7" fill="#dfe6f5"/>
+<circle cx="234" cy="60" r="2.2" fill="#dfe6f5"/>
+<circle cx="340" cy="255" r="2.2" fill="#dfe6f5"/>
+<circle cx="155" cy="68" r="1.7" fill="#dfe6f5"/>
+<circle cx="294" cy="165" r="1.5" fill="#dfe6f5"/>
+<circle cx="378" cy="83" r="1.1" fill="#dfe6f5"/>
+<circle cx="126" cy="294" r="1.1" fill="#dfe6f5"/>
+<circle cx="55" cy="198" r="1.0" fill="#dfe6f5"/>
+<circle cx="225" cy="240" r="1.0" fill="#dfe6f5"/>
+<circle cx="89" cy="1" r="1.0" fill="#dfe6f5"/>
+<circle cx="108" cy="84" r="1.0" fill="#dfe6f5"/>
+<circle cx="85" cy="137" r="1.0" fill="#dfe6f5"/>
+<circle cx="257" cy="131" r="1.0" fill="#dfe6f5"/>
+<polyline points="60,265 234,60 294,165 340,256 60,265" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Triangulum Australe (after)</text></svg>

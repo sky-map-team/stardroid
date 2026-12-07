@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 380" width="400" height="380"><rect width="100%" height="100%" fill="#0b1020"/>
+<circle cx="38" cy="295" r="2.0" fill="#dfe6f5"/>
+<circle cx="34" cy="34" r="1.7" fill="#dfe6f5"/>
+<circle cx="70" cy="212" r="1.5" fill="#dfe6f5"/>
+<circle cx="230" cy="22" r="1.5" fill="#dfe6f5"/>
+<circle cx="107" cy="362" r="1.4" fill="#dfe6f5"/>
+<circle cx="374" cy="20" r="1.2" fill="#dfe6f5"/>
+<circle cx="44" cy="25" r="1.1" fill="#dfe6f5"/>
+<circle cx="289" cy="347" r="1.0" fill="#dfe6f5"/>
+<circle cx="354" cy="247" r="1.0" fill="#dfe6f5"/>
+<circle cx="366" cy="209" r="1.0" fill="#dfe6f5"/>
+<circle cx="24" cy="76" r="1.0" fill="#dfe6f5"/>
+<circle cx="383" cy="364" r="1.0" fill="#dfe6f5"/>
+<circle cx="354" cy="174" r="1.0" fill="#dfe6f5"/>
+<polyline points="34,34 354,174 366,209 354,247 289,347" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Horologium (after)</text></svg>
