@@ -59,7 +59,7 @@ internal fun LunarPhase.isWaxing(): Boolean =
         -> false
     }
 
-/** Half the terminator's width as a fraction of the disc's radius: 1 at new or full, 0 at a quarter. */
+/** Half the terminator's width, as a fraction of the radius: 1 at new or full, 0 at quarter. */
 internal fun terminatorHalfWidth(litFraction: Float): Float =
     abs(1f - 2f * litFraction.coerceIn(0f, 1f))
 
