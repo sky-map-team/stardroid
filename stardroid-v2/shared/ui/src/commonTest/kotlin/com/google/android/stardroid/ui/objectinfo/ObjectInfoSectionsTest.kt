@@ -1,0 +1,62 @@
+/*
+ * Copyright (c) 2026 Penterakt LLC.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.google.android.stardroid.ui.objectinfo
+
+import com.google.android.stardroid.astronomy.LunarPhase
+import kotlin.math.abs
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertFalse
+import kotlin.test.assertTrue
+
+class ObjectInfoSectionsTest {
+    @Test
+    fun `table label drops a trailing colon`() {
+        assertEquals("Distance", tableLabel("Distance:"))
+    }
+
+    @Test
+    fun `table label drops a trailing fullwidth colon`() {
+        assertEquals("距离", tableLabel("距离："))
+    }
+
+    @Test
+    fun `table label drops a colon followed by space`() {
+        assertEquals("Entfernung", tableLabel("Entfernung: "))
+    }
+
+    @Test
+    fun `table label keeps inner colons and strips only one`() {
+        assertEquals("a: b", tableLabel("a: b:"))
+        assertEquals("Mass", tableLabel("Mass"))
+    }
+
+    @Test
+    fun `waxing phases are lit on the right`() {
+        assertTrue(LunarPhase.WAXING_CRESCENT.isWaxing())
+        assertTrue(LunarPhase.FIRST_QUARTER.isWaxing())
+        assertTrue(LunarPhase.WAXING_GIBBOUS.isWaxing())
+    }
+
+    @Test
+    fun `waning phases are lit on the left`() {
+        assertFalse(LunarPhase.WANING_GIBBOUS.isWaxing())
+        assertFalse(LunarPhase.LAST_QUARTER.isWaxing())
+        assertFalse(LunarPhase.WANING_CRESCENT.isWaxing())
+    }
+
+    @Test
+    fun `terminator is straight at a quarter and round at new and full`() {
+        assertEquals(0f, terminatorHalfWidth(0.5f))
+        assertEquals(1f, terminatorHalfWidth(0f))
+        assertEquals(1f, terminatorHalfWidth(1f))
+        assertTrue(abs(terminatorHalfWidth(0.07f) - 0.86f) < 0.001f)
+    }
+}
