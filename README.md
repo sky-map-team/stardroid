@@ -49,6 +49,10 @@ I'm glad you asked! We have a section on that below.
 ---
 ## Support the Project
 
+> **Using a different app that sent you here?** Sky Map is open source, and other apps built from
+> its code may link to this page. We don't publish or support them, and can't help with their ads,
+> purchases, subscriptions or data. The official Sky Map is published by Penterakt LLC.
+
 <a href="https://www.buymeacoffee.com/skymapdevs?utm_source=github&utm_medium=readme&utm_campaign=readme_support" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/default-blue.png" alt="Buy Me A Coffee" height="41" width="174"></a>
 
 Sky Map is a labor of love maintained in our spare time by a couple of ex-Googlers here in Pittsburgh. It is free, open-source, ad-free and we don't track you or sell your data. 
