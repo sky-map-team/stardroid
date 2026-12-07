@@ -1,0 +1,790 @@
+# Detailed Design: Tonight Sheet Redesign
+
+**Status: APPROVED design, unbuilt.** Decision: **D151**. Issue: #1469. Builds on the Tonight
+sheet as it is today ([tonight-sheet.md](tonight-sheet.md), D149).
+
+Companion files:
+
+- [tonight-pick-pool.md](tonight-pick-pool.md): the objects that can be tonight's pick, with
+  their equipment, interest and drafted observing notes.
+- [mockups/tonight-sheet-redesign.html](mockups/tonight-sheet-redesign.html): three phone
+  screens. Open it in a browser from a checkout (it loads two images from `app/src/main/assets`).
+
+## 0. For implementers: read this first
+
+This doc is written so that each work item in §11 can be built from it alone. Before starting
+one:
+
+1. Read the repository's `AGENTS.md` and `stardroid-v2/AGENTS.md`. They set the rules that every
+   item here follows: a feature branch in a free worktree, the GPLv3 header on every new `.kt`
+   file, the 100-column limit, `./gradlew check` passing before any commit (run from
+   `stardroid-v2/`), and the privacy-policy rule for analytics.
+2. Read §1–§3 and §10 of this doc, then the sections your item names.
+3. **Strings:** new user-visible text goes in `shared/ui/src/commonMain/res/values/strings.xml`,
+   in US English, each with a `translation_description` attribute saying where it appears and
+   what each `%N$s`/`%N$d` placeholder is. Escape apostrophes as `\'`. Do **not** add the string
+   to any other locale and do **not** run `tm translate`: translations happen in the release
+   pass. Composables read strings as `stringResource(Res.string.<name>)`, or
+   `formattedStringResource(Res.string.<name>, args...)` for placeholders (both already used in
+   `TonightSheet.kt`).
+4. **Tests:** `:shared:ui` has no Compose UI test harness. Put every decision (what to show, where
+   a bar starts, which object is picked) in a plain function or a view-model field, and test that
+   in `commonTest` with `kotlin.test` plus `:core:testing`'s `assertThat`. Keep composables thin.
+   `shared/viewmodels/src/commonTest/kotlin/com/google/android/stardroid/ui/tonight/TonightViewModelTest.kt`
+   shows how the view model is tested with fakes.
+5. **Both apps:** the sheet is shared Compose code, but each app builds the view model and wires
+   its callbacks (§10). A change that adds a constructor parameter or a callback must be wired on
+   Android **and** iOS in the same PR.
+6. **Don't touch the widget or the digest.** Everything here is for the sheet only (D151a). Leave
+   `tonightSky`'s existing behaviour and the `TonightSky` fields the widget reads as they are; add
+   new functions next to them instead.
+7. Each item ends with acceptance criteria. Say in the PR description how each was met.
+
+## 1. Why
+
+The sheet shipped in Android 2.4.0 (from 2026-12-03) and iOS 2.1.3. On 2026-12-05 and 06, about
+**3.4% of Android 2.4.0 daily users opened it from the map menu** (472 of 13,918, then 698 of
+20,426), and about 5% on iOS 2.1.3 (21–24 users of about 435). Over its first days more Android
+users opened it than the gallery (1,455 against 973), though fewer than time travel (3,813).
+These count **menu opens only**: opens from the widget, the digest and notifications are not
+logged (fixed by §9).
+
+What it lacks:
+
+- **Nothing to act on.** A row opens the info card. Outdoors, people want the map pointed at the
+  object.
+- **Nothing on a quiet night** but "Quiet sky tonight" and the next countdown.
+- **No sense of when.** The sunset line is plain text with no icon; there is no sunrise, no
+  Moon, and no way to see when each highlight is up.
+- **Nothing to look forward to.** What's next only appears on a quiet night.
+
+## 2. Scope
+
+In the Tonight sheet only (D151a). How the sheet opens does not change (D149 §3).
+
+1. A header with icons: sunset, the dark-sky span, sunrise (§4).
+2. A **Find** button on each highlight (§4.4).
+3. A **night timeline** from sunset to sunrise, under the header (§5, D151d).
+4. **Tonight's pick**: one object, with its picture, that the user can really go and find tonight
+   (§6). The section is called "Tonight's pick".
+5. **Coming up**: the next three events (§7).
+6. Analytics for opens from every entry point and for what people tap (§9).
+
+Not in scope: weather, an observing log, the widget, the digest (§8).
+
+## 3. The sheet, top to bottom
+
+| # | Section | Shown when | Spec |
+|---|---|---|---|
+| 1 | Title "Tonight", with the date on the right | always | §4.1 |
+| 2 | Header: sunset, dark sky, sunrise, with icons | a location is known | §4 |
+| 3 | Night timeline | a location is known and the Sun sets | §5 |
+| 4 | "From the Sky Map team" and its notices | a notice is active (unchanged) | D149 §5 |
+| 5 | Highlights, each with Find | any highlight | §4.4 |
+| 5′ | "Quiet sky tonight" and "No planets or events stand out." | no highlights | §4.5 |
+| 6 | "Tonight's pick" heading and card | a pick qualifies | §6 |
+| 6′ | "Set your location to see tonight's pick" | no location | §6.6 |
+| 7 | "Coming up" heading and up to three rows | any event ahead | §7 |
+
+The sheet scrolls as now (`verticalScroll` in `TonightContent`). On a typical phone, sections 1–5
+and the pick's image are visible when the sheet opens; the pick's text is below the fold. The
+mockup's screen 1 shows that, screen 2 the sheet scrolled down, and screen 3 a quiet full-Moon
+night. The highlight wording in the mockup is illustrative: the rows keep today's wording from
+`NotificationText`, unchanged.
+
+Colours come only from `MaterialTheme.colorScheme`, so the night-mode scheme turns everything
+red. The highlight dot colours stay `highlightDot` and `WidgetColors`, as today.
+
+## 4. Header, highlights and the quiet state
+
+### 4.1 Title row
+
+"Tonight" (existing `tonight_sheet_title`, `titleLarge`) on the left. On the right, today's date
+in the device's short format (for example "Mon 7 Dec"), `bodyMedium`, `onSurfaceVariant`. Format
+it the way the widget formats `tonight_widget_header`'s date: the formatter goes in
+`TonightWords` beside `formatTime`, as `formatDate: (LocalDate) -> String`.
+
+### 4.2 The night window (engine)
+
+Add a pure function in `:core:events`, new file `NightWindow.kt`:
+
+```kotlin
+enum class NightKind { NORMAL, NO_FULL_DARKNESS, MIDNIGHT_SUN, POLAR_NIGHT }
+
+data class NightWindow(
+    val kind: NightKind,
+    /** Start and end of the span the timeline draws. */
+    val start: Instant,
+    val end: Instant,
+    val sunset: Instant?,
+    /** Sun 12° below the horizon (nautical), evening and morning. Null when it never gets there. */
+    val darkStart: Instant?,
+    val darkEnd: Instant?,
+    /** Sun 18° below (astronomical). Null when it never gets there. */
+    val astroStart: Instant?,
+    val astroEnd: Instant?,
+    val sunrise: Instant?,
+)
+
+fun nightWindow(
+    now: Instant,
+    location: LatLong,
+    ephemeris: Ephemeris = KeplerianEphemeris,
+): NightWindow
+```
+
+Algorithm (sample and bisect, which copes with polar latitudes better than the rise/set solver):
+
+1. Sun altitude `a(t) = altitudeDeg(ephemeris.topocentricPosition(SUN, t, location), t, location)`
+   (`altitudeDeg` is in `core/astronomy/.../RiseSet.kt`). "Set" means `a < -0.833°`, the same
+   horizon the rise/set code uses for the Sun.
+2. Sample `a` every 5 minutes over `[now − 18 h, now + 30 h]`.
+3. The night is the run of "set" samples that contains `now`; if `now` is in daylight, the first
+   such run that starts after `now`. Refine its two ends to the minute by bisection on `a`.
+   That gives `sunset` and `sunrise`, and `start = sunset`, `end = sunrise`.
+4. Inside the night, the runs below −12° and −18° give `darkStart`/`darkEnd` and
+   `astroStart`/`astroEnd`, refined the same way. No sample below −12°: `NO_FULL_DARKNESS`, both
+   null.
+5. No "set" sample at all: `MIDNIGHT_SUN`; `start`/`end` are `now`/`now + 24 h` and everything
+   else is null. Every sample "set" and none above: `POLAR_NIGHT`; `sunset`/`sunrise` are null,
+   `start`/`end` run from the local solar noon before `now` (highest sample) to the next one, and
+   the twilight fields come from the runs as above.
+
+Add `ASTRONOMICAL_TWILIGHT_SUN_ALT_DEG = -18.0` to `core/astronomy/.../RiseSet.kt` beside the
+civil and nautical constants, and use the existing constants for −12°.
+
+Opened at 23:00 this gives the night already under way; opened at 02:00, the same night; opened at
+10:00, the coming one. That is what the sheet wants. **Don't** use `TonightSky.sunset` for the
+sheet: it is the *next* sunset, which after dark is tomorrow's, and the widget relies on that.
+
+### 4.3 Header row
+
+One row, three items spread across the width (`Arrangement.SpaceBetween`), each a 22 dp icon and a
+two-line label (time in `titleSmall`, caption in `labelSmall`, `onSurfaceVariant`):
+
+| Item | Icon (§4.6) | Icon colour | Time | Caption string |
+|---|---|---|---|---|
+| Sunset | `SunsetIcon` | `colorScheme.primary` | `sunset` | `tonight_header_sunset` = "Sunset" |
+| Dark sky | `DarkSkyIcon` | `colorScheme.secondary` | `tonight_dark_span` = "%1$s – %2$s" with `darkStart`, `darkEnd` | `tonight_header_dark` = "Dark sky" |
+| Sunrise | `SunriseIcon` | `colorScheme.primary` | `sunrise` | `tonight_header_sunrise` = "Sunrise" |
+
+By `NightKind`:
+
+- `NORMAL`: all three.
+- `NO_FULL_DARKNESS`: sunset and sunrise only, and under the row, `tonight_no_darkness` = "No
+  full darkness tonight" (`bodySmall`, `onSurfaceVariant`).
+- `MIDNIGHT_SUN`: no row; one line, `tonight_midnight_sun` = "The Sun doesn\'t set tonight".
+- `POLAR_NIGHT`: the dark-sky item only, and `tonight_polar_night` = "The Sun doesn\'t rise
+  today".
+- No location: no header (as today).
+
+This replaces the `SunTimes` composable and its use of `tonight_widget_sun_times` and
+`tonight_widget_sunset_only` in the sheet. The widget keeps using those strings.
+
+### 4.4 Highlights and Find
+
+Rows keep today's look and wording (dot, `TonightRow.text`, `TonightRow.trailing`, tap opens the
+card). Each gains a trailing **Find** button:
+
+- An `OutlinedButton` at least 44 dp tall, the `FindIcon` (16 dp) and `tonight_find` = "Find",
+  in `colorScheme.primary`.
+- Tapping it closes the sheet and calls a new `TonightSheet` parameter
+  `onFind: (objectId: String) -> Unit` with the row's `targetId`. Tapping the rest of the row
+  still opens the card.
+- Every highlight's target can be found: planets, the Moon (`planet/moon`), the Sun (solar
+  eclipse), shower radiants and satellites. Satellites need the fix below.
+
+**The satellite fix.** Both apps will call `SearchViewModel.selectById(CelestialObjectId(id))`
+(`shared/viewmodels/.../ui/search/SearchViewModel.kt`). Today it loads `catalog().objectInfo(id)`
+and **returns silently when that is null, which it always is for a satellite**: satellites have
+no catalog rows. Change `selectById` so that when `objectInfo` is null and
+`SatelliteIds.noradIdFor(id) != null`, it builds a `SearchHit` for the satellite the same way
+`satelliteHits` does (name from the tracked satellite list, position from `satellitePosition`)
+and calls `select(hit)`. If the satellite isn't tracked, call `searchFailed(id.value)` as other
+failures do. Add a test beside the existing `SearchViewModel` tests.
+
+### 4.5 Quiet state
+
+When there are no highlights: `tonight_quiet` ("Quiet sky tonight", existing, `bodyLarge`) and
+under it `tonight_quiet_detail` = "No planets or events stand out." (`bodyMedium`,
+`onSurfaceVariant`). Drop the sheet's "Next: … in N days" line (`Quiet` composable,
+`tonight_quiet_next`): Coming up does that job now. The widget keeps that string.
+`TonightState.next` and `daysToNext` can go once nothing in the sheet reads them.
+
+### 4.6 Icons
+
+`material-icons-core` (the only icon set the project includes) has no sunset, sunrise or
+binoculars icons, and the extended set is too big to add for a few. Write them as `ImageVector`s
+in a new file `shared/ui/src/commonMain/kotlin/com/google/android/stardroid/ui/tonight/TonightIcons.kt`
+with `ImageVector.Builder` and `PathParser` (or `addPathNodes`). They are Kotlin code, so they
+need no `ASSET-LICENSES.txt` entry. All: 24×24 viewport, stroked with `SolidColor(Color.Black)`
+(tinted by `Icon(tint = ...)`), stroke width 1.8, round caps and joins, no fill unless stated.
+
+| Name | Path data |
+|---|---|
+| `SunsetIcon` | `M3 19h18` · `M7 19a5 5 0 0 1 10 0` · `M12 4v7` · `M9.5 8.5 12 11l2.5-2.5` |
+| `SunriseIcon` | `M3 19h18` · `M7 19a5 5 0 0 1 10 0` · `M12 11V4` · `M9.5 6.5 12 4l2.5 2.5` |
+| `DarkSkyIcon` | `M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z` · `M18 3v4M16 5h4` |
+| `FindIcon` (stroke 2) | circle at 12,12 r 6 (`M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0`) · `M12 2v4M12 18v4M2 12h4M18 12h4` |
+| `NakedEyeIcon` (stroke 2) | `M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z` · circle at 12,12 r 2.5 |
+| `BinocularsIcon` (stroke 2) | circles at 6.5,15 and 17.5,15 r 4 · `M10.5 15h3M5 11l2-6h3l1 4M19 11l-2-6h-3l-1 4` |
+| `TelescopeIcon` (stroke 2) | `M3 13l12-6 2 4-12 6z` · `M15 7l2.5-1.2 2 4L17 11` · `M10 15l-3 6M10 15l3 6` |
+| `BrightMoonIcon` (stroke 2) | circle at 12,12 r 7 |
+| `StarIcon` (filled) | `M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.2 6.6 19.2l1.3-6-4.5-4 6-.6z` |
+
+Decorative icons get `contentDescription = null`; the text beside them says the same.
+
+## 5. Night timeline
+
+A strip under the header that answers "when should I go out?" (D151d). Mockup screens 1 and 3.
+
+### 5.1 What it shows
+
+Inside a card (`surfaceContainer`, 16 dp corners, 12 dp padding), a `Canvas` the card's width and
+a fixed height: 16 dp band + 22 dp per lane + 20 dp hour labels.
+
+- **Span:** `NightWindow.start` to `.end` (§4.2). Not drawn for `MIDNIGHT_SUN` or without a
+  location.
+- **Sky band** (top 16 dp): coloured by Sun altitude across the span: civil twilight (0 to −6°),
+  nautical (−6 to −12°), astronomical (−12 to −18°), dark (below −18°). Four fixed shades from
+  `surfaceBright` (lightest) down to `surfaceContainerLowest` (darkest). The word
+  `tonight_timeline_dark` = "Dark" centred in the dark stretch, `labelSmall`.
+- **Moon lane:** a 6 dp rounded bar while the Moon is above the horizon, in `onSurface` with
+  alpha `0.3 + 0.6 × illumination`. Label above its start:
+  `tonight_timeline_moon` = "Moon %1$d%% · rises %2$s", or `tonight_timeline_moon_up` = "Moon
+  %1$d%% · up all night" when it is up for the whole span. No lane when the Moon is down all
+  night.
+- **One lane per highlight**, in the order the rows are listed, in the row's dot colour, labelled
+  with the object's name above the bar's start:
+  - `WellPlacedPlanet`: a bar at 40% alpha while the planet is above 10°, overlaid by a solid bar
+    while it is at or above 25° (`WELL_PLACED_MIN_ALT_DEG`).
+  - `SatellitePassTonight`: a 4 dp-radius dot (`TimelineMark.Point`) at `pass.culmination`,
+    labelled "Name hh:mm".
+  - `ShowerPeak`: a bar while the radiant is above 20° and the Sun below −12°.
+  - `MoonPhaseTonight`, `BrightMoon`, lunar and solar eclipses: no lane (the Moon lane covers the
+    Moon; eclipses have their own row text).
+- **Tonight's pick:** a lane in `colorScheme.secondary` over its window (§6.3), labelled with its
+  name. Added by W8.
+- **Hour ticks** every two hours on even local hours, labelled with the hour only ("18", "20"…,
+  or "6 PM" style in 12-hour locales, using the platform time format), `labelSmall`.
+- **Now:** a dashed 1 dp vertical line at `now` when it is inside the span, and the part of the
+  card before it dimmed (a 45% `surfaceContainerLow` overlay).
+
+At most five lanes: the Moon, three highlights, the pick.
+
+### 5.2 Model
+
+In `:core:events`, new file `NightTimeline.kt`, pure:
+
+```kotlin
+data class TimeSpan(val start: Instant, val end: Instant)
+
+sealed interface TimelineMark {
+    data class Bar(val spans: List<TimeSpan>, val strong: List<TimeSpan>) : TimelineMark
+    data class Point(val at: Instant) : TimelineMark
+}
+
+data class TimelineLane(val objectId: String, val mark: TimelineMark)
+
+data class SkyBand(val span: TimeSpan, val level: Int) // 0 civil .. 3 dark
+
+data class NightTimeline(
+    val window: NightWindow,
+    val bands: List<SkyBand>,
+    val moon: TimelineLane?,
+    val moonIllumination: Double,
+    val lanes: List<TimelineLane>,
+)
+
+fun nightTimeline(
+    window: NightWindow,
+    location: LatLong,
+    highlights: List<SkyEvent>,
+    pick: TonightPick? = null,
+    ephemeris: Ephemeris = KeplerianEphemeris,
+): NightTimeline
+```
+
+Sample every 5 minutes across the span and merge runs into spans. A planet's position comes from
+`ephemeris.topocentricPosition(body, t, location)`; a radiant's or a pick's from its fixed RA/Dec.
+The objectId is `targetObjectId` for highlights (from `shared/surfaces`, so either pass ids in
+from the caller or compute lanes in `:shared:viewmodels`; `:core:events` must not depend on
+`:shared:surfaces`).
+
+The view model maps it to drawing positions with one pure function, tested on its own:
+
+```kotlin
+fun timelineX(t: Instant, span: TimeSpan, widthPx: Float): Float
+```
+
+The composable only draws what it is given. Its `Modifier.semantics { contentDescription = ... }`
+gets one sentence built in the view model, for example "Dark from 17:58 to 05:42. Moon up from
+21:10." (`tonight_timeline_description_*` strings). Screen-reader gaps are nits for this app, so
+one summary sentence is enough.
+
+## 6. Tonight's pick
+
+One object a night, with its picture, that the user can **really find tonight, from where they
+are, with the eyes or equipment we name**. Mockup screens 2 and 3.
+
+### 6.1 The pool
+
+The curated list in [tonight-pick-pool.md](tonight-pick-pool.md): 87 objects (45 deep-sky, 19
+stars, 23 constellations), each with an image and an English card. Planets and the Moon are never
+picks: they are highlights. Constellations are in the pool (D151c) as the dependable naked-eye
+fallback, held back by the rotation rules in §6.4.
+
+Each candidate has a **kind**, used by the rotation rules and the Moon rule:
+
+| Kind | Which objects |
+|---|---|
+| `CONSTELLATION` | `constellation/*` |
+| `STAR` | `star/*` |
+| `CLUSTER` | types under `cluster` in `types.json`, and `asterism` |
+| `GALAXY_NEBULA` | types under `galaxy` and `nebula` |
+
+### 6.2 Data
+
+Through the existing catalog pipeline: `source-data/` → `:data:generateCatalogDb` (generator in
+`data/generator/`) → the Room catalog in `data/` → `CatalogRepository` in `:core:catalog`. Read
+[catalog-and-schema.md](catalog-and-schema.md) before changing the schema.
+
+**`source-data/objects.json`**: a `featured` block on each pool object, from the pool doc:
+
+```json
+"dso/m45": {
+  "image_ref": "deep_sky_objects/hubble_m45.webp",
+  "featured": { "equipment": "naked_eye", "interest": 1.0 }
+},
+"dso/m33": {
+  "image_ref": "(unchanged)",
+  "featured": { "equipment": "binoculars", "interest": 0.6, "needs_dark_sky": true }
+}
+```
+
+Keep each entry's other keys as they are. `equipment` is `naked_eye`, `binoculars` or
+`telescope`; `interest` is 0 to 1; `needs_dark_sky` is optional, default false.
+
+**`source-data/info_cards/en.json`**: an optional `observing_note` on each pool object's card,
+from the pool doc (D151e). It is info-card data, not pick data: any card may have one, and only
+cards with something useful to say get one. Add `"observing_note"` to
+`.tmconfig.toml`'s `info-cards` source, `translatable_fields`, so the release pass translates it.
+
+**Schema:**
+
+- `CelestialObjectEntity` gains `featured_equipment: String?`, `featured_interest: Double?`,
+  `featured_dark_sky: Boolean` (default false). `InfoCardEntity` gains
+  `observing_note: String?`.
+- Bump `CATALOG_SCHEMA_VERSION` in `data/.../SkyMapDatabase.kt` (a real schema change), and
+  regenerate the exported schema JSON under `data/schemas/`. The generator writes the new columns
+  (`SourceDataLoader.kt` reads them, `CatalogDbWriter.kt` writes them);
+  `CatalogDbGeneratorTest` covers a featured object and a card with a note.
+- `ObjectInfo` (`core/catalog/.../CatalogRepository.kt`) gains `observingNote: String?`, filled
+  by `RoomCatalogRepository.objectInfo`.
+- New in `:core:catalog`:
+
+  ```kotlin
+  enum class Equipment { NAKED_EYE, BINOCULARS, TELESCOPE }
+  enum class PickKind { CONSTELLATION, STAR, CLUSTER, GALAXY_NEBULA }
+
+  data class FeaturedCandidate(
+      val id: CelestialObjectId,
+      val name: String,
+      val position: RaDec,
+      val kind: PickKind,
+      val magnitude: Double?,
+      val equipment: Equipment,
+      val interest: Double,
+      val needsDarkSky: Boolean,
+      val imageRef: String,
+      val imageCredit: String?,
+      val observingNote: String?,
+      val description: String?,
+  )
+  ```
+
+  and `suspend fun featuredCandidates(locale: LocaleSpec): List<FeaturedCandidate>` on
+  `CatalogRepository`, implemented in `RoomCatalogRepository` with one DAO query over objects
+  whose `featured_equipment` is not null, names and cards resolved by the same locale fallback
+  `objectInfo` uses. A constellation's position is its label position, as search uses.
+- `MeteorShower` (`core/catalog/.../CatalogModel.kt`) gains
+  `constellationIds: List<CelestialObjectId>`, from the shower's `see_also` links (each
+  `shower/*` entry lists its radiant's constellation). Needed for the shower-radiant reason
+  (§6.5).
+
+**Info card:** in `ObjectInfoBody` (`shared/ui/.../objectinfo/ObjectInfoUi.kt`), after the fun
+fact, show `observingNote` when present as `object_info_observing_note` = "What you\'ll see:
+%1$s", styled like the fun fact.
+
+### 6.3 Who qualifies tonight
+
+Inputs: the night window (§4.2), the location, the Moon's position and illumination through the
+night, the user's faintest-star limit (`Settings.faintestStarMagnitude`, null when unset), and the
+candidates.
+
+The **dark window** is `darkStart`–`darkEnd` for most objects, and `astroStart`–`astroEnd` for
+`GALAXY_NEBULA`. Sample each candidate's altitude every 10 minutes across it.
+
+A candidate qualifies when all of these hold:
+
+1. **High enough for long enough.** At or above 30° (25° for `STAR` and `CONSTELLATION`) for at
+   least 60 minutes of its dark window. Its **window** is the longest such run.
+2. **Dark enough.** `GALAXY_NEBULA` needs an astronomical dark window (it is null on
+   `NO_FULL_DARKNESS` nights, so they never qualify then).
+3. **The Moon allows it.**
+   - `GALAXY_NEBULA`: not if the Moon is more than 40% lit and above the horizon for more than half
+     the window; not if it is more than 20% lit and within 30° of the object at the window's middle.
+   - Every kind: not within 5° of a Moon more than 50% lit (glare), except that the Moon is
+     *allowed* near a `CLUSTER`, `STAR` or `CONSTELLATION` for the "close to the Moon" reason in
+     §6.5 when it is 50% lit or less.
+4. **The sky allows it.** `needsDarkSky` objects are out when the faintest-star limit is set and
+   brighter (numerically lower) than 5.5, or when the Moon is more than 25% lit and up for any of
+   the window. `GALAXY_NEBULA` objects fainter than magnitude 5 are out when the limit is set and
+   4.5 or brighter. Without a limit, rule 4 only applies the Moon part.
+5. **No full darkness** (`NO_FULL_DARKNESS`): only `STAR` candidates of magnitude 1.5 or brighter,
+   at or above 20° at the darkest moment of the night.
+
+### 6.4 Choosing one
+
+1. Keep the qualifying candidates whose equipment is `NAKED_EYE` or `BINOCULARS`. Only if none
+   qualify, use the `TELESCOPE` ones (D151b).
+2. Score each:
+
+   `score = 0.45 × interest + 0.2 × (bestAltitude ÷ 90) + 0.15 × min(1, window ÷ darkWindow) + 0.2 × season + bonus`
+
+   `season` is 1 when the object crosses the meridian at the middle of the dark window, falling
+   linearly to 0 at six hours away. `bonus` is the topical reason's (§6.5). The weights are a
+   starting point; W7's simulation tunes them.
+3. **Rotation** (D151c). Repetition is the main risk, constellations above all. Apply in order,
+   relaxing a rule only when it would leave nothing:
+   1. skip anything picked on any of the previous **30** nights;
+   2. skip anything of the same **kind** as the previous night's pick;
+   3. skip a `CONSTELLATION` if one was picked in the previous **6** nights (at most one in any
+      seven).
+4. Highest score wins. Ties go to the lower value of a stable hash of `"<yyyy-MM-dd>|<id>"`
+   (write the hash yourself, for example FNV-1a, so it is the same on JVM and iOS; never
+   `String.hashCode` across platforms without checking).
+
+**Stateless history.** The picker stores nothing. To know the previous nights' picks, it works
+forward from 90 nights before tonight at the same location, picking each night in turn with the
+rules above. The answer then depends only on the date and the location: it doesn't change when
+the sheet reopens, and Android and iOS agree. 90 nights × 87 candidates × about 60 altitude
+samples is about half a million cheap evaluations: run it off the main thread (the view model
+already builds the sheet in a coroutine), and cache the result per night and location in the view
+model.
+
+### 6.5 Topical reasons
+
+Worked out, not hand-written, so there is nothing per date to translate. Each adds a bonus to
+the score and, for the winner, the chip under the note. If several apply, the one with the
+highest bonus is shown.
+
+| Reason | When | Bonus | String |
+|---|---|---|---|
+| Algol at minimum | `star/algol`, a minimum inside the window | 0.3 | `tonight_pick_algol` = "Fades to its dimmest around %1$s" |
+| Shower radiant | a `CONSTELLATION` in a shower's `constellationIds`, on that shower's peak night | 0.2 | `tonight_pick_radiant` = "Home of the %1$s, peaking tonight" |
+| Close to the Moon | `CLUSTER`, `STAR` or `CONSTELLATION` within 5° of the Moon at the window's middle, Moon 50% lit or less | 0.15 | `tonight_pick_near_moon` = "Close to the Moon tonight" |
+| At its best | crosses the meridian within an hour of the dark window's middle | 0.1 | `tonight_pick_best` = "At its best this month" |
+| Bright Moon | no other reason, and the Moon is more than 60% lit and up for over half the dark window | 0 | `tonight_pick_bright_moon` = "Bright Moon tonight, so a bright target" |
+
+The bright-Moon chip is approved (mockup 3). It explains why the pick is a cluster or a star
+rather than a galaxy.
+
+**Algol's minima** recur every 2.867 days. Take the epoch and period from a current published
+ephemeris (the GCVS entry for β Persei, or a recent timing paper), put them as constants in
+`:core:events` with a comment naming the source, and test the computed minima against two dated
+minima from a published table (for example Sky & Telescope's).
+
+Chip style: `StarIcon` on `tertiaryContainer` for every reason but the bright Moon, which uses
+`BrightMoonIcon` on `surfaceContainerHighest`. Text `labelMedium`.
+
+### 6.6 What the section shows
+
+Heading: `tonight_pick_heading` = "Tonight\'s pick" (`titleSmall`, `onSurfaceVariant`), like
+"Coming up". Then a card (`surfaceContainer`, 16 dp corners, content clipped):
+
+1. **Image**: the full card width, 16:9, `ContentScale.Crop`, centred a little above the middle
+   (the bundled pictures are 480 × 800 portrait). Decode with `rememberCelestialImage(imageRef)`
+   (`shared/ui/.../common/CelestialImages.kt`, as the info card does). Tapping it opens the card.
+2. **Credit** over the image's bottom-right corner, `labelSmall` on a 70% `surfaceContainerLowest`
+   pill. Required: several images are CC BY or CC BY-SA, which need credit wherever they are
+   shown.
+3. **Name** (`titleLarge`) with an **equipment chip** on the right (`secondaryContainer`, icon and
+   `tonight_equipment_naked_eye` = "Naked eye", `tonight_equipment_binoculars` = "Binoculars",
+   `tonight_equipment_telescope` = "Telescope").
+4. **Where and when** (`bodyMedium`, `onSurfaceVariant`): `tonight_pick_where` = "High in the %1$s
+   from %2$s · best around %3$s": the compass point at the window's start (the same 16 points
+   and strings the highlights use, `TextId.COMPASS_*`), the window's start, and when it crosses
+   the meridian (or the window's middle if that is outside it). If the window started before now:
+   `tonight_pick_where_now` = "High in the %1$s now · best around %2$s".
+5. **Note** (`bodyMedium`): `observingNote`, or the card's `description` when there is none.
+6. **Reason chip** (§6.5), when there is one.
+7. **Buttons**: a filled `Button` with `FindIcon` and `tonight_find` ("Find"), and a `TextButton`
+   `tonight_pick_more` = "More about it", which opens the card. Find works as in §4.4.
+
+No location: instead of the card, one line `tonight_pick_no_location` = "Set your location to see
+tonight\'s pick", opening the location screen (the map menu's location item does the same;
+reuse its callback). Nothing qualifies: no heading and no card.
+
+### 6.7 Simulation before UI
+
+Before the pick is shown anywhere, W7 runs the picker over **every night of 2027** at latitudes
+60°N, 51°N, 40°N, 20°N, 0°, 20°S, 35°S and 45°S (longitude 0, faintest-star limit unset), with
+the real pool from the generated catalog or `source-data/`.
+
+Put it in `:core:events`'s JVM tests behind a Gradle property, so `check` skips it:
+`./gradlew :core:events:jvmTest -PtonightPickSimulation`. It writes
+`docs/design/tonight-pick-simulation.md` with, per latitude:
+
+- nights with no pick, by month;
+- each object's pick count (and the objects never picked);
+- the share of constellations, by month;
+- how often each rotation rule had to be relaxed;
+- the shortest gap between two picks of the same object;
+- telescope picks;
+- picks by Moon phase (new, crescent, quarter, gibbous, full).
+
+**Stop and ask the maintainer to review the report before W8.** It will show whether the pool
+needs more southern or summer objects, and whether the weights need tuning.
+
+## 7. Coming up
+
+Heading `tonight_coming_up_heading` = "Coming up" (`titleSmall`, `onSurfaceVariant`). Up to three
+rows, soonest first. Each: a dot, the name (`bodyLarge`) over a detail line (`bodySmall`,
+`onSurfaceVariant`), and on the right `tonight_in_days` = "in %1$d days" (or `tonight_tomorrow`
+= "tomorrow" for 1). Tapping a row opens its object's card. No Find: none of them is in tonight's
+sky.
+
+| Event | Name | Detail | Dot | Opens |
+|---|---|---|---|---|
+| Shower peak, ZHR 20 or more, within 45 days | `countdown_shower_peak` ("%1$s peak") | date, plus `tonight_dark_skies` when the Moon is under 30% lit at the peak | gold | the shower |
+| Next new Moon | `countdown_new_moon` | date and `tonight_coming_up_new_moon_detail` = "Darkest skies of the month" | blue | `planet/moon` |
+| Next full Moon | `countdown_full_moon` | date | blue | `planet/moon` |
+| Lunar eclipse within 180 days, visible from the location | `tonight_lunar_eclipse_*` | date | gold | `planet/moon` |
+| Solar eclipse within 180 days, visible from the location (D150) | `tonight_solar_eclipse_*` | date | gold | `planet/sun` |
+
+Skip anything tonight (it is already a highlight or the quiet line). Dates in the device's short
+date format (`TonightWords.formatDate`, §4.1).
+
+Engine: in `:core:events`, next to the private `countdown` in `TonightSky.kt`:
+
+```kotlin
+sealed interface ComingUp {
+    val time: Instant
+    data class ShowerPeak(val shower: MeteorShower, override val time: Instant, val darkPeak: Boolean) : ComingUp
+    data class MoonPhase(val phase: LunarPhase, override val time: Instant) : ComingUp
+    data class LunarEclipse(val circumstances: LunarEclipseCircumstances) : ComingUp
+    data class SolarEclipse(val circumstances: SolarEclipseCircumstances) : ComingUp
+}
+
+fun comingUp(now: Instant, location: LatLong?, showers: List<MeteorShower>, zone: TimeZone, limit: Int = 3, ephemeris: Ephemeris = KeplerianEphemeris): List<ComingUp>
+```
+
+Reuse what `countdown` and the eclipse finders already use: `nextOccurrence` (make it `internal`),
+`nextLunarPhaseEvent`, `nextLunarEclipse`, `nextSolarEclipse(from, location,
+SOLAR_ECLIPSE_MIN_OBSCURATION)`. Without a location there are no eclipses (they depend on where
+you are) but showers and Moon phases still show. Day counts use the same calendar-day count as
+the countdown widget (`dayOffset` in `shared/surfaces/.../MoonWidgetSurface.kt`).
+
+## 8. Left for later
+
+Listed in #1469; not part of this design.
+
+- Tap the timeline to time-travel to that moment; "Show me at 21:00" for a pick not up yet.
+- Moon conjunctions as a highlight (changes `tonightSky`, so it reaches the widget and the
+  digest: needs its own decision).
+- The Milky Way core's window (seasonal; for photographers).
+- Share tonight as an image.
+- "I saw it", starting an observing log (#1468).
+- The pick in the widget or the digest.
+- Hand-written tie-ins for anniversaries and news.
+- Weather (#1468): a new network service and a privacy-policy change.
+
+## 9. Analytics
+
+Constants go in `shared/model/.../analytics/AnalyticsEvents.kt`; the view model logs through the
+`Analytics` interface (`shared/model/.../analytics/Analytics.kt`), passed in as a constructor
+parameter like other view models do.
+
+- **Opens:** `TONIGHT_SHEET_OPENED_EVENT = "tonight_sheet_opened_ev"` with
+  `TONIGHT_SOURCE = "source"`: `menu`, `widget`, `notification` (digest or announcement) or
+  `link` (iOS deep links, which can't yet tell the widget from the digest). `TonightViewModel.open`
+  takes the source and logs it. The menu keeps also logging
+  `menu_item_pressed_ev`/`tonight_opened` from `MapScreen`, so that series continues.
+  - Android: the widget's and the notifications' `PendingIntent`s that set `EXTRA_SHOW_TONIGHT`
+    also set a new `EXTRA_TONIGHT_SOURCE` string; `MainActivity` passes it to `open`.
+  - iOS: `DeepLinks` handling `<scheme>://tonight` passes `link`.
+- **Taps:** `TONIGHT_ACTION_EVENT = "tonight_action_ev"` with `TONIGHT_ACTION = "action"`:
+  `find`, `card`, `pick_find`, `pick_card`, `coming_up`; and `OBJECT_INFO_ID` (`"object_id"`,
+  already a registered GA4 dimension) for the object.
+- After release, the maintainer registers `source` and `action` as GA4 custom dimensions (they
+  are not backfilled).
+
+**Privacy** (AGENTS.md, Privacy): adding events means updating `PRIVACY_POLICY.md` in the same PR.
+Under "Feature interactions", add that the Tonight sheet records where it was opened from and
+which of its buttons you tap, with the object's id; change the `Last Updated` line. These carry
+no personal data. Say in the PR description that the policy, `TERMS.md` §3 and the iOS privacy
+manifest were checked.
+
+## 10. Where the code lives
+
+| What | Where |
+|---|---|
+| Events engine (`tonightSky`, `SkyEvent`, `countdown`) | `core/events/src/commonMain/kotlin/com/google/android/stardroid/events/TonightSky.kt` |
+| Rise/set, altitude, twilight constants | `core/astronomy/src/commonMain/kotlin/com/google/android/stardroid/astronomy/RiseSet.kt` |
+| Row targets (`SkyEvent.targetObjectId`), dot colours (`highlightDot`) | `shared/surfaces/src/commonMain/kotlin/com/google/android/stardroid/surfaces/TonightWidgetSurface.kt` |
+| Row wording (`NotificationText`) | `shared/surfaces/src/commonMain/kotlin/com/google/android/stardroid/surfaces/NotificationText.kt` |
+| View model and state | `shared/viewmodels/src/commonMain/kotlin/com/google/android/stardroid/ui/tonight/TonightViewModel.kt` |
+| Sheet UI | `shared/ui/src/commonMain/kotlin/com/google/android/stardroid/ui/tonight/TonightSheet.kt` |
+| Strings | `shared/ui/src/commonMain/res/values/strings.xml` |
+| Search (`selectById`, `select`) | `shared/viewmodels/src/commonMain/kotlin/com/google/android/stardroid/ui/search/SearchViewModel.kt` |
+| Catalog model and repository | `core/catalog/src/commonMain/kotlin/com/google/android/stardroid/catalog/` (`CatalogRepository.kt`, `CatalogModel.kt`) |
+| Room entities, DAO, repository | `data/src/commonMain/kotlin/com/google/android/stardroid/data/` |
+| Catalog generator | `data/generator/src/main/kotlin/com/google/android/stardroid/data/generator/` |
+| Android wiring | `app/src/main/kotlin/com/google/android/stardroid/ui/MainActivity.kt`: the `tonightViewModel` factory and the `TonightSheet(...)` call |
+| iOS wiring | `app-ios/src/iosMain/kotlin/com/google/android/stardroid/ios/IosAppGraph.kt` (`tonightViewModel()`) and `SkyMapScreen.kt` (the `TonightSheet(...)` call) |
+
+**Find on each app.** Model it on the info card's Find:
+
+- Android (`MainActivity`, in the `TonightSheet` call):
+  `onFind = { id -> navController.popBackStack(Routes.MAP, inclusive = false); searchViewModel.selectById(CelestialObjectId(id)) }`.
+- iOS (`SkyMapScreen`):
+  `onFind = { id -> pages = emptyList(); searchViewModel.selectById(CelestialObjectId(id)) }`.
+
+**New `TonightViewModel` inputs**, all plain suspend functions as today, so tests use fakes:
+`candidates: suspend () -> List<FeaturedCandidate>` (from `featuredCandidates(locale)`),
+`faintestLimit: suspend () -> Double?` (from `settings.faintestStarMagnitude.first()`), and
+`analytics: Analytics`. `TonightState` gains `window: NightWindow?`, `timeline: NightTimeline?`,
+`pick: PickState?`, `comingUp: List<ComingUpRow>` and `hasLocation: Boolean`, each built in
+`build()` inside its own `guarded { }` so one failure leaves the rest of the sheet.
+
+## 11. Work items
+
+Each is one PR. W1–W3 and W6 can start at once.
+
+### W1: Header with icons
+
+- §4.1–4.3, §4.6 (only the sun and dark-sky icons).
+- `nightWindow` and `ASTRONOMICAL_TWILIGHT_SUN_ALT_DEG` in core; `TonightState.window`; the new
+  header composable replacing `SunTimes`; `TonightWords.formatDate` on both apps.
+- **Accept when:** the header shows all three items at a mid-latitude; each `NightKind` shows its
+  wording; opening at 23:00 and at 02:00 shows the same night; the widget is unchanged.
+- **Tests:** `nightWindow` at 51°N in December and June, 70°N in June (midnight sun) and
+  December (polar night), 60°N in June (no full darkness), and at 23:00 vs 02:00 of the same night;
+  sunset and sunrise within 2 minutes of `nextRiseSetTime`.
+
+### W2: Find and analytics
+
+- §4.4 (including the satellite fix), §4.6 (`FindIcon`), §9, the privacy-policy update.
+- **Accept when:** every row has a Find button that closes the sheet and starts a search for
+  that object on both apps, the ISS row included; the two events are logged with the right
+  source and action; the policy is updated.
+- **Tests:** `selectById` with a satellite id; `TonightViewModel.open(source)` logs the event
+  (fake `Analytics`).
+
+### W3: Coming up and the quiet state
+
+- §4.5, §7.
+- **Accept when:** up to three events show soonest first, none of them tonight's; a quiet night
+  shows the two quiet lines and no "Next:" line; the widget still shows its "Next:" line.
+- **Tests:** `comingUp` ordering, the ZHR cut, the eclipse horizon, no eclipses without a
+  location, tonight's events skipped.
+
+### W4: Timeline model
+
+- §5.2. Depends on W1 (`nightWindow`).
+- **Accept when:** `nightTimeline` returns bands, the Moon lane and highlight lanes as specified,
+  and `timelineX` maps the span onto the width.
+- **Tests:** band boundaries match `nightWindow`'s times; Moon lane against Moon rise and set from
+  `nextRiseSetTime(MOON, ...)`; a planet's weak and strong spans; a pass's instant; a shower's span;
+  `timelineX` at start, end, middle and outside the span.
+
+### W5: Timeline in the sheet
+
+- §5.1. Depends on W4.
+- **Accept when:** the card draws as in mockups 1 and 3, in day and night mode; the now line and
+  dimming appear only when now is inside the span; nothing is drawn for midnight sun or without a
+  location.
+
+### W6: Pick data and the observing note on the card
+
+- §6.1–6.2, using [tonight-pick-pool.md](tonight-pick-pool.md) exactly. Independent of W1–W5.
+- **Accept when:** the generated catalog has the 87 `featured` objects and their notes;
+  `featuredCandidates` returns them with names in the requested locale; the info card shows
+  "What you'll see" for a pool object and nothing for others; `tools/check_asset_licenses.py`
+  and `./gradlew check` pass.
+- **Tests:** generator test for the new columns; a repository test for `featuredCandidates` and
+  `observingNote` (data tests in `data/src/commonTest` run as instrumented and iOS-simulator
+  tests).
+
+### W7: The picker and the simulation
+
+- §6.3–6.5, §6.7. Depends on W1 (`nightWindow`) and W6 (`FeaturedCandidate`).
+- `pickTonight(night: NightWindow, location, candidates, faintestLimit, showers, ephemeris): TonightPick?`
+  with `TonightPick(candidate, window: TimeSpan, bestAltitudeDeg, meridianTime, reason: PickReason?)`.
+- **Accept when:** the simulation report is committed; **the maintainer has reviewed it** and
+  any pool or weight changes it called for are made.
+- **Tests:** each rule in §6.3 alone; telescope only when nothing else; each rotation rule and
+  its relaxation; the same answer twice for the same date and place; each reason in §6.5;
+  Algol minima against two published times.
+
+### W8: The pick in the sheet
+
+- §6.6, and the pick's lane on the timeline (§5.1). Depends on W5 and W7.
+- **Accept when:** the section looks like mockups 2 and 3 on both apps; Find and More work; the
+  credit is always shown; the no-location line opens the location screen; nothing shows when no
+  pick qualifies.
+
+## 12. Strings added (English)
+
+All in `shared/ui/src/commonMain/res/values/strings.xml`. Text and meaning are given in the
+sections above; this is the checklist.
+
+| Name | Text | Item |
+|---|---|---|
+| `tonight_header_sunset` | Sunset | W1 |
+| `tonight_header_dark` | Dark sky | W1 |
+| `tonight_header_sunrise` | Sunrise | W1 |
+| `tonight_dark_span` | %1$s – %2$s | W1 |
+| `tonight_no_darkness` | No full darkness tonight | W1 |
+| `tonight_midnight_sun` | The Sun doesn\'t set tonight | W1 |
+| `tonight_polar_night` | The Sun doesn\'t rise today | W1 |
+| `tonight_find` | Find | W2 |
+| `tonight_quiet_detail` | No planets or events stand out. | W3 |
+| `tonight_coming_up_heading` | Coming up | W3 |
+| `tonight_in_days` | in %1$d days | W3 |
+| `tonight_tomorrow` | tomorrow | W3 |
+| `tonight_coming_up_new_moon_detail` | Darkest skies of the month | W3 |
+| `tonight_timeline_dark` | Dark | W5 |
+| `tonight_timeline_moon` | Moon %1$d%% · rises %2$s | W5 |
+| `tonight_timeline_moon_up` | Moon %1$d%% · up all night | W5 |
+| `tonight_timeline_description_*` | one summary sentence (W5 decides the set) | W5 |
+| `object_info_observing_note` | What you\'ll see: %1$s | W6 |
+| `tonight_pick_heading` | Tonight\'s pick | W8 |
+| `tonight_equipment_naked_eye` | Naked eye | W8 |
+| `tonight_equipment_binoculars` | Binoculars | W8 |
+| `tonight_equipment_telescope` | Telescope | W8 |
+| `tonight_pick_where` | High in the %1$s from %2$s · best around %3$s | W8 |
+| `tonight_pick_where_now` | High in the %1$s now · best around %2$s | W8 |
+| `tonight_pick_more` | More about it | W8 |
+| `tonight_pick_no_location` | Set your location to see tonight\'s pick | W8 |
+| `tonight_pick_algol` | Fades to its dimmest around %1$s | W8 |
+| `tonight_pick_radiant` | Home of the %1$s, peaking tonight | W8 |
+| `tonight_pick_near_moon` | Close to the Moon tonight | W8 |
+| `tonight_pick_best` | At its best this month | W8 |
+| `tonight_pick_bright_moon` | Bright Moon tonight, so a bright target | W8 |
+
+Plus `observing_note` for the 87 pool cards in `info_cards/en.json` (W6).
+
+## 13. Decisions
+
+- **D151a**: sheet only; the widget and the digest are unchanged.
+- **D151b**: telescope objects only when nothing else qualifies (§6.4).
+- **D151c**: constellations are in the pool, with rotation rules against repetition (§6.4).
+- **D151d**: the timeline sits directly under the header (§3).
+- **D151e**: `observing_note` is optional info-card data, shown on the card as well as in the
+  pick (§6.2).
+- **D151f**: the section is called "Tonight's pick", and the bright-Moon reason chip is shown
+  (§6.5).
+- **D151g**: the observing notes in the pool doc are drafts; the maintainer reviews them before
+  W6 merges (pool doc, "Fact checks").
