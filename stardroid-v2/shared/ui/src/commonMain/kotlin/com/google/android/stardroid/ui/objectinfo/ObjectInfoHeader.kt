@@ -67,15 +67,16 @@ private fun PhotoHeader(
 ) {
     val colors = MaterialTheme.colorScheme
     val fade = colors.surfaceContainerHigh
+    val image = rememberCelestialImage(imageRef)
     // A min height rather than a fixed one, so a title wrapped at a large font scale grows the
     // header instead of being clipped.
     Box(
         Modifier
             .fillMaxWidth()
             .heightIn(min = photoHeaderHeight())
-            .clickable(onClick = onTap),
+            .then(if (image != null) Modifier.clickable(onClick = onTap) else Modifier),
     ) {
-        rememberCelestialImage(imageRef)?.let { image ->
+        image?.let { image ->
             Image(
                 bitmap = image,
                 contentDescription = info.name,
@@ -118,6 +119,7 @@ private fun PhotoHeader(
             Modifier
                 .align(Alignment.BottomStart)
                 .padding(start = 20.dp, end = 20.dp, top = 56.dp, bottom = 2.dp),
+            overPhoto = true,
         )
     }
 }
@@ -137,6 +139,7 @@ private fun BandHeader(info: ObjectInfo) {
                 Modifier
                     .align(Alignment.BottomStart)
                     .padding(start = 20.dp, end = 20.dp, top = 20.dp, bottom = 14.dp),
+                overPhoto = false,
             )
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -147,15 +150,21 @@ private fun BandHeader(info: ObjectInfo) {
 private fun HeaderTitle(
     info: ObjectInfo,
     modifier: Modifier,
+    overPhoto: Boolean,
 ) {
     val colors = MaterialTheme.colorScheme
+    val density = LocalDensity.current
     val shadow =
-        with(LocalDensity.current) {
-            Shadow(
-                color = colors.surfaceContainerLowest.copy(alpha = SHADOW_ALPHA),
-                offset = Offset(0f, 1.dp.toPx()),
-                blurRadius = 4.dp.toPx(),
-            )
+        if (!overPhoto) {
+            null
+        } else {
+            with(density) {
+                Shadow(
+                    color = colors.surfaceContainerLowest.copy(alpha = SHADOW_ALPHA),
+                    offset = Offset(0f, 1.dp.toPx()),
+                    blurRadius = 4.dp.toPx(),
+                )
+            }
         }
     Column(modifier) {
         if (showKindLabel(info)) KindRow(info)
