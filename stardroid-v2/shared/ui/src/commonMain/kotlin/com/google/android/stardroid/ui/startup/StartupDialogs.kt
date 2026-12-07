@@ -51,9 +51,9 @@ private const val COFFEE_LINK = "${APP_LINK_SCHEME}coffee"
 expect fun appVersionName(): String
 
 /**
- * v1 `WhatsNewDialogFragment`: the beta-feedback note leads, then the support ask (a direct coffee
- * link where donation links are allowed), the per-release feature list, the iPhone announcement
- * and the release name. The ask sits up top because the dialog scrolls and the end goes unread.
+ * v1 `WhatsNewDialogFragment`: the beta-feedback note, then the support ask (high up, since the
+ * end of a scrolling dialog goes unread), the feature list, the iPhone announcement and the
+ * release name.
  * Shown on upgrades (never fresh installs — the warm welcome marks it seen). Any dismissal marks
  * the current version seen, as v1's single OK/close path did.
  */
@@ -98,10 +98,11 @@ fun WhatsNewDialog(
                 nightMode = nightMode,
                 onInternalLink = { url ->
                     when (url) {
-                        COFFEE_LINK -> {
-                            onSupportAction(AnalyticsEvents.SUPPORT_ACTION_BMAC_WHATS_NEW)
-                            uriHandler.openUri(bmacUrl("whats_new"))
-                        }
+                        COFFEE_LINK ->
+                            if (donationLinksAllowed) {
+                                onSupportAction(AnalyticsEvents.SUPPORT_ACTION_BMAC_WHATS_NEW)
+                                uriHandler.openUri(bmacUrl("whats_new"))
+                            }
                         SUPPORT_LINK -> {
                             onSupportAction(AnalyticsEvents.SUPPORT_ACTION_SUPPORT_WHATS_NEW)
                             onDismiss()

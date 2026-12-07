@@ -114,7 +114,12 @@ class StartupViewModel(
         viewModelScope.launch { router.markWhatsNewSeen() }
     }
 
+    // The dialog recomposes on rotation, so count one exposure per view model.
+    private var whatsNewShownLogged = false
+
     fun whatsNewShown() {
+        if (whatsNewShownLogged) return
+        whatsNewShownLogged = true
         analytics.trackEvent(AnalyticsEvents.WHATS_NEW_SHOWN_EVENT)
     }
 
