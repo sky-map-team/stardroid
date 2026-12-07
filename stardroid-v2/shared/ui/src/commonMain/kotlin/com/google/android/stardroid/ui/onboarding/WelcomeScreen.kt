@@ -43,6 +43,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -413,25 +414,21 @@ private fun SampleInfoCard(nightMode: Boolean) {
             imageCredit = "NASA/ESA/Hubble",
             searchSubtext = null,
         )
-    Card {
-        Column(
-            Modifier
-                .padding(16.dp)
-                .verticalScroll(rememberScrollState()),
-        ) {
-            Text(
-                info.name,
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(bottom = 4.dp),
-            )
-            ObjectInfoBody(
-                info = info,
-                live = null,
-                nightMode = nightMode,
-                onSeeAlso = {},
-                onImageTap = {},
-            )
-        }
+    // The real card's colour, which the photo header fades into.
+    Card(
+        colors =
+            CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            ),
+    ) {
+        ObjectInfoBody(
+            info = info,
+            live = null,
+            nightMode = nightMode,
+            onSeeAlso = {},
+            onImageTap = {},
+            modifier = Modifier.verticalScroll(rememberScrollState()).padding(bottom = 20.dp),
+        )
     }
 }
 

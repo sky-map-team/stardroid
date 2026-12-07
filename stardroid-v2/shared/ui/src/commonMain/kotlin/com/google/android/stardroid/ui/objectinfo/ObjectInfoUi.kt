@@ -11,6 +11,7 @@ package com.google.android.stardroid.ui.objectinfo
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -22,10 +23,13 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.BasicAlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SuggestionChip
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -123,15 +127,18 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 /**
- * v1's `ObjectInfoDialogFragment` as a Compose dialog: photo with credit, description, fun
- * fact, the scientific-data rows (each hidden when absent), and the see-also chips. [onFind]
+ * v1's `ObjectInfoDialogFragment` as a Compose dialog: photo header with credit, description,
+ * fun fact, the scientific-data rows (each hidden when absent), and the see-also chips. [onFind]
  * is non-null only when the object's direction is resolvable — it re-aims the search overlay
  * exactly like a search (D33/D45); v1's map dialog had no Find, so this is the v2 upgrade that
  * makes see-also browsing navigable. Tapping the photo expands it full-screen
  * ([ImageExpandOverlay], v1's `onImageClicked`). [live] carries the object-specific facts and
  * upcoming events (D141), such as the next rise/set at the observer's location (D51).
+ *
+ * A [BasicAlertDialog] rather than an `AlertDialog`, which pads its content and so keeps the
+ * photo off the card's edges (info-card-visual-refresh.md §6.5).
  */
-@OptIn(ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class, ExperimentalMaterial3Api::class)
 @Composable
 fun ObjectInfoCard(
     info: ObjectInfo,
@@ -143,47 +150,41 @@ fun ObjectInfoCard(
     onDismiss: () -> Unit,
     promoRow: (@Composable () -> Unit)? = null,
 ) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = {
+    BasicAlertDialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = MaterialTheme.shapes.extraLarge,
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        ) {
             Column {
-                if (showKindLabel(info)) KindRow(info)
-                Text(info.name)
-            }
-        },
-        text = {
-            ObjectInfoBody(
-                info = info,
-                live = live,
-                nightMode = nightMode,
-                onSeeAlso = onSeeAlso,
-                onImageTap = onImageTap,
-                modifier = Modifier.verticalScroll(rememberScrollState()),
-                promoRow = promoRow,
-            )
-        },
-        confirmButton = {
-            val label =
-                if (onFind != null) {
-                    Res.string.object_info_find_in_sky
-                } else {
-                    Res.string.object_info_close
-                }
-            TextButton(onClick = { if (onFind != null) onFind(info) else onDismiss() }) {
-                Text(stringResource(label))
-            }
-        },
-        dismissButton =
-            if (onFind != null) {
-                {
+                ObjectInfoBody(
+                    info = info,
+                    live = live,
+                    nightMode = nightMode,
+                    onSeeAlso = onSeeAlso,
+                    onImageTap = onImageTap,
+                    modifier =
+                        Modifier
+                            .weight(1f, fill = false)
+                            .verticalScroll(rememberScrollState()),
+                    promoRow = promoRow,
+                )
+                FlowRow(
+                    modifier = Modifier.fillMaxWidth().padding(24.dp),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.End),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
                     TextButton(onClick = onDismiss) {
                         Text(stringResource(Res.string.object_info_close))
                     }
+                    if (onFind != null) {
+                        Button(onClick = { onFind(info) }) {
+                            Text(stringResource(Res.string.object_info_find_in_sky))
+                        }
+                    }
                 }
-            } else {
-                null
-            },
-    )
+            }
+        }
+    }
 }
 
 /** Kind icon and uppercased type name; callers check [showKindLabel] first. */
@@ -217,9 +218,10 @@ internal fun KindRow(
 }
 
 /**
- * The card's content below the title: photo, description, fun fact, data rows, see-also
+ * The card's content above the buttons: header, description, fun fact, data rows, see-also
  * chips. Extracted from [ObjectInfoCard] so the warm welcome can show the same card with a
- * canned object (D61).
+ * canned object (D61). The header is full-bleed and the rest is padded here, so callers must
+ * not pad it.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -234,50 +236,57 @@ fun ObjectInfoBody(
     promoRow: (@Composable () -> Unit)? = null,
 ) {
     Column(modifier) {
-        info.imageRef?.let {
-            CelestialImage(
-                imageRef = it,
-                name = info.name,
-                credit = info.imageCredit,
-                nightMode = nightMode,
-                onTap = { onImageTap(info) },
-            )
-        }
-        info.description?.let {
-            Text(
-                it,
-                style = MaterialTheme.typography.bodyMedium,
-                modifier = Modifier.padding(top = 8.dp),
-            )
-        }
-        info.funFact?.let {
-            // Set apart by lower emphasis, not italics: iOS's text renderer slants italics more
-            // steeply than Android's, which read as too much on the card. The dialog's body text
-            // is already the secondary colour, so the fun fact takes it at reduced opacity.
-            Text(
-                formattedStringResource(Res.string.object_info_fun_fact, it),
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = FUN_FACT_ALPHA),
-                modifier = Modifier.padding(top = 8.dp),
-            )
-        }
-        OtherNames(info)
-        DataRows(info, live?.now.orEmpty())
-        live?.upcoming?.let { UpcomingSection(it) }
-        promoRow?.invoke()
-        if (info.links.isNotEmpty()) {
-            Text(
-                stringResource(Res.string.object_info_see_also),
-                style = MaterialTheme.typography.titleSmall,
-                modifier = Modifier.padding(top = 12.dp),
-            )
-            FlowRow {
-                for (link in info.links) {
-                    SuggestionChip(
-                        onClick = { onSeeAlso(link) },
-                        label = { Text(link.name) },
-                        modifier = Modifier.padding(end = 8.dp),
+        ObjectInfoHeader(info, nightMode, onImageTap)
+        Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp)) {
+            // An image that isn't the header (a chart) goes inset, first in the body.
+            if (headerStyle(info) == CardHeaderStyle.BAND) {
+                info.imageRef?.let {
+                    CelestialImage(
+                        imageRef = it,
+                        name = info.name,
+                        credit = info.imageCredit,
+                        nightMode = nightMode,
+                        onTap = { onImageTap(info) },
                     )
+                }
+            }
+            info.description?.let {
+                Text(
+                    it,
+                    style = MaterialTheme.typography.bodyMedium,
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            }
+            info.funFact?.let {
+                // Set apart by lower emphasis, not italics: iOS's text renderer slants italics
+                // more steeply than Android's, which read as too much on the card. The dialog's
+                // body text is already the secondary colour, so the fun fact takes it at reduced
+                // opacity.
+                Text(
+                    formattedStringResource(Res.string.object_info_fun_fact, it),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = FUN_FACT_ALPHA),
+                    modifier = Modifier.padding(top = 8.dp),
+                )
+            }
+            OtherNames(info)
+            DataRows(info, live?.now.orEmpty())
+            live?.upcoming?.let { UpcomingSection(it) }
+            promoRow?.invoke()
+            if (info.links.isNotEmpty()) {
+                Text(
+                    stringResource(Res.string.object_info_see_also),
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.padding(top = 12.dp),
+                )
+                FlowRow {
+                    for (link in info.links) {
+                        SuggestionChip(
+                            onClick = { onSeeAlso(link) },
+                            label = { Text(link.name) },
+                            modifier = Modifier.padding(end = 8.dp),
+                        )
+                    }
                 }
             }
         }
@@ -416,7 +425,8 @@ private fun DataRow(
 }
 
 /**
- * The card photo, decoded off the main thread from the bundled `celestial_images/` asset tree
+ * An image shown inset in the body rather than as the header (a constellation chart, see
+ * [headerStyle]), decoded off the main thread from the bundled `celestial_images/` asset tree
  * (v1's Coil `file:///android_asset/` load, without the dependency). A missing or corrupt
  * asset simply shows no image — the card's text is the content of record. Red-tinted in night
  * mode, like every photo (v1's `PorterDuff.MULTIPLY` filter).
