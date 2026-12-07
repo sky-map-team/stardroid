@@ -34,33 +34,9 @@ class CardHeaderStyleTest {
     }
 
     @Test
-    fun `a chart gets the band when charts are inset`() {
-        assertEquals(
-            CardHeaderStyle.BAND,
-            headerStyle(info("constellations/iau_orion.webp"), chartsInset = true),
-        )
-    }
-
-    @Test
-    fun `a chart gets the photo header when charts are not inset`() {
-        assertEquals(
-            CardHeaderStyle.PHOTO,
-            headerStyle(info("constellations/iau_orion.webp"), chartsInset = false),
-        )
-    }
-
-    @Test
-    fun `the chart flag leaves photos and imageless cards alone`() {
-        assertEquals(
-            CardHeaderStyle.PHOTO,
-            headerStyle(info("planets/hubble_jupiter.webp"), chartsInset = true),
-        )
-        assertEquals(
-            CardHeaderStyle.PHOTO,
-            headerStyle(info("planets/hubble_jupiter.webp"), chartsInset = false),
-        )
-        assertEquals(CardHeaderStyle.BAND, headerStyle(info(null), chartsInset = true))
-        assertEquals(CardHeaderStyle.BAND, headerStyle(info(null), chartsInset = false))
+    fun `photos get the photo header and imageless cards the band`() {
+        assertEquals(CardHeaderStyle.PHOTO, headerStyle(info("planets/hubble_jupiter.webp")))
+        assertEquals(CardHeaderStyle.BAND, headerStyle(info(null)))
     }
 
     @Test
