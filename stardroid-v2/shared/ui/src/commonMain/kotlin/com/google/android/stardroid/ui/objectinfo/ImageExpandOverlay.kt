@@ -12,7 +12,6 @@ package com.google.android.stardroid.ui.objectinfo
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -41,13 +40,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
-import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.changedToUp
@@ -66,8 +62,6 @@ import com.google.android.stardroid.ui.theme.NightPhotoTint
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
-private val FEATHER = 48.dp
-private val FEATHER_COLORS = listOf(Color.Black, Color.Transparent)
 private const val CREDIT_BACKGROUND_ALPHA = 0.75f
 
 // Keeps a long credit from spanning the screen: it wraps instead.
@@ -100,8 +94,8 @@ fun ImageExpandOverlay(
             hintVisible = false
         }
         val currentOnDismiss by rememberUpdatedState(onDismiss)
-        // The IAU charts are white diagrams: feathering smears their paper grey, so their bars
-        // take the paper's colour instead. TODO: use the card's isChart once the header PR lands.
+        // The IAU charts are white diagrams, so their bars take the paper's colour, not black.
+        // TODO: use the card's isChart once the header PR lands.
         val chart = imageRef.startsWith("constellations/")
         val paper = if (nightMode) NightPhotoTint else Color.White
         // BoxWithConstraints so the opening scale is known on the first frame: measuring with
@@ -174,11 +168,6 @@ fun ImageExpandOverlay(
                                     translationY = offset.y
                                 },
                     )
-                    if (!chart) {
-                        Canvas(Modifier.fillMaxSize()) {
-                            featherPhotoEdges(displayedPhotoRect(size, imageSize, scale, offset))
-                        }
-                    }
                 }
                 if (credit != null) CreditChip(credit, Modifier.align(Alignment.TopEnd))
                 AnimatedVisibility(
@@ -228,47 +217,4 @@ private fun CreditChip(
                     RoundedCornerShape(4.dp),
                 ).padding(horizontal = 6.dp, vertical = 2.dp),
     )
-}
-
-/**
- * Fades each edge of [photo] that lies inside the screen into the background. Black drawn over
- * the photo does the job of a mask because the background is black.
- */
-private fun DrawScope.featherPhotoEdges(photo: Rect) {
-    val visible = photo.intersect(Rect(Offset.Zero, size))
-    if (visible.isEmpty) return
-    val featherPx = FEATHER.toPx()
-
-    val left = edgeFeatherWidth(photo.left, photo.width, featherPx)
-    if (left > 0f) {
-        drawRect(
-            Brush.horizontalGradient(FEATHER_COLORS, photo.left, photo.left + left),
-            topLeft = Offset(photo.left, visible.top),
-            size = Size(left, visible.height),
-        )
-    }
-    val right = edgeFeatherWidth(size.width - photo.right, photo.width, featherPx)
-    if (right > 0f) {
-        drawRect(
-            Brush.horizontalGradient(FEATHER_COLORS, photo.right, photo.right - right),
-            topLeft = Offset(photo.right - right, visible.top),
-            size = Size(right, visible.height),
-        )
-    }
-    val top = edgeFeatherWidth(photo.top, photo.height, featherPx)
-    if (top > 0f) {
-        drawRect(
-            Brush.verticalGradient(FEATHER_COLORS, photo.top, photo.top + top),
-            topLeft = Offset(visible.left, photo.top),
-            size = Size(visible.width, top),
-        )
-    }
-    val bottom = edgeFeatherWidth(size.height - photo.bottom, photo.height, featherPx)
-    if (bottom > 0f) {
-        drawRect(
-            Brush.verticalGradient(FEATHER_COLORS, photo.bottom, photo.bottom - bottom),
-            topLeft = Offset(visible.left, photo.bottom - bottom),
-            size = Size(visible.width, bottom),
-        )
-    }
 }

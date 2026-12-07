@@ -10,7 +10,6 @@
 package com.google.android.stardroid.ui.objectinfo
 
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import kotlin.math.abs
 import kotlin.test.Test
@@ -55,10 +54,8 @@ class PhotoViewerScaleTest {
 
     @Test
     fun filledPhotoCoversTheScreen() {
-        val scale = initialPhotoScale(portrait, photo)
-        val rect = displayedPhotoRect(portrait, photo, scale, Offset.Zero)
-        assertTrue(rect.left <= 0f && rect.top <= 1e-3f)
-        assertTrue(rect.right >= portrait.width && rect.bottom >= portrait.height - 1e-3f)
+        val shown = fittedPhotoSize(portrait, photo) * initialPhotoScale(portrait, photo)
+        assertTrue(shown.width >= portrait.width && shown.height >= portrait.height - 1e-3f)
     }
 
     @Test
@@ -122,7 +119,6 @@ class PhotoViewerScaleTest {
     fun unknownSizesDoNotPan() {
         assertEquals(Offset.Zero, maxPhotoPan(Size.Zero, photo, 2f))
         assertEquals(Offset.Zero, maxPhotoPan(portrait, Size.Zero, 2f))
-        assertTrue(displayedPhotoRect(portrait, Size.Zero, 2f, Offset.Zero).isEmpty)
     }
 
     @Test
@@ -132,27 +128,5 @@ class PhotoViewerScaleTest {
         assertNear(Offset(180f, 0f), clampPhotoPan(Offset(500f, 40f), maxPan))
         assertNear(Offset(-180f, 0f), clampPhotoPan(Offset(-500f, -40f), maxPan))
         assertNear(Offset(90f, 0f), clampPhotoPan(Offset(90f, 0f), maxPan))
-    }
-
-    @Test
-    fun displayedRectFollowsScaleAndOffset() {
-        val rect = displayedPhotoRect(portrait, photo, 2f, Offset(100f, -50f))
-        // 2160×3600 centred on (640, 1150).
-        assertEquals(Rect(-440f, -650f, 1720f, 2950f), rect)
-    }
-
-    @Test
-    fun featherGrowsWithTheBar() {
-        assertEquals(0f, edgeFeatherWidth(-10f, 2000f, 100f))
-        assertEquals(0f, edgeFeatherWidth(0f, 2000f, 100f))
-        assertEquals(50f, edgeFeatherWidth(50f, 2000f, 100f))
-    }
-
-    @Test
-    fun featherIsCappedByItsWidthAndThePhotoSize() {
-        assertEquals(100f, edgeFeatherWidth(300f, 2000f, 100f))
-        // 8% of a 500 px photo.
-        assertNear(40f, edgeFeatherWidth(300f, 500f, 100f))
-        assertEquals(0f, edgeFeatherWidth(300f, 2000f, 0f))
     }
 }

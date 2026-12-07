@@ -10,7 +10,6 @@
 package com.google.android.stardroid.ui.objectinfo
 
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import kotlin.math.max
 import kotlin.math.min
@@ -86,32 +85,3 @@ internal fun clampPhotoPan(
     x = offset.x.coerceIn(-maxPan.x, maxPan.x),
     y = offset.y.coerceIn(-maxPan.y, maxPan.y),
 )
-
-/** Where the photo is drawn in the container, scaled about the centre and then offset. */
-internal fun displayedPhotoRect(
-    container: Size,
-    image: Size,
-    scale: Float,
-    offset: Offset,
-): Rect {
-    val fitted = fittedPhotoSize(container, image)
-    val center = Offset(container.width / 2f + offset.x, container.height / 2f + offset.y)
-    return Rect(
-        offset = center - Offset(scale * fitted.width / 2f, scale * fitted.height / 2f),
-        size = fitted * scale,
-    )
-}
-
-// Of the photo's displayed width or height, so a narrow landscape photo isn't mostly fade.
-internal const val FEATHER_FRACTION = 0.08f
-
-/**
- * The width of the fade on a photo edge [inset] px inside the screen. It grows with the bar up to
- * [featherPx], or [FEATHER_FRACTION] of the photo's [extent], so the edge is never hard and the
- * fade never pops in.
- */
-internal fun edgeFeatherWidth(
-    inset: Float,
-    extent: Float,
-    featherPx: Float,
-): Float = minOf(inset, featherPx, extent * FEATHER_FRACTION).coerceAtLeast(0f)
