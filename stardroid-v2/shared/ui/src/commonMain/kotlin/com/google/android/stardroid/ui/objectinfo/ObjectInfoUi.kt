@@ -179,7 +179,8 @@ fun ObjectInfoCard(
                             // no touches.
                             .drawWithContent {
                                 drawContent()
-                                val fadeHeight = SCROLL_FADE_HEIGHT.toPx().coerceAtMost(size.height)
+                                val fadeHeight =
+                                    SCROLL_FADE_HEIGHT.toPx().coerceAtMost(size.height / 3)
                                 drawRect(
                                     brush =
                                         Brush.verticalGradient(
@@ -759,4 +760,5 @@ private fun SolarEclipseRow(eclipse: SolarEclipseCircumstances) {
 private const val FUN_FACT_ALPHA = 0.74f
 private const val PERCENT = 100
 
-private val SCROLL_FADE_HEIGHT = 32.dp
+// Tall enough to reach past a section gap to text; at most a third of a short landscape view.
+private val SCROLL_FADE_HEIGHT = 72.dp
