@@ -67,17 +67,16 @@ import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
 private val FEATHER = 48.dp
-
-// Of the photo's displayed width or height, so a narrow landscape photo isn't mostly fade.
-private const val FEATHER_FRACTION = 0.08f
+private val FEATHER_COLORS = listOf(Color.Black, Color.Transparent)
 private const val CREDIT_BACKGROUND_ALPHA = 0.75f
 
+// Keeps a long credit from spanning the screen: it wraps instead.
+private val CREDIT_MIN_START_MARGIN = 48.dp
+
 /**
- * v1's `ImageExpandDialogFragment` as a Compose dialog: the full-resolution photo on black,
- * with a tap-to-close hint that fades after two seconds. It opens filling the screen (see
- * [initialPhotoScale]); pinch zooms between fit and 8× fit and drags, and any photo edge inside
- * the screen is feathered into the black. A tap anywhere closes, as in v1. Rendered as a
- * [Dialog] so it stacks above the info card's own dialog window.
+ * v1's `ImageExpandDialogFragment` as a Compose dialog. It opens filling the screen unless that
+ * crops too much ([initialPhotoScale]), and a tap closes it. A [Dialog] so it stacks above the
+ * info card's own dialog window.
  */
 @Composable
 fun ImageExpandOverlay(
@@ -102,7 +101,7 @@ fun ImageExpandOverlay(
         }
         val currentOnDismiss by rememberUpdatedState(onDismiss)
         // The IAU charts are white diagrams: feathering smears their paper grey, so their bars
-        // take the paper's colour instead. Same test as the card's isChart.
+        // take the paper's colour instead. TODO: use the card's isChart once the header PR lands.
         val chart = imageRef.startsWith("constellations/")
         val paper = if (nightMode) NightPhotoTint else Color.White
         // BoxWithConstraints so the opening scale is known on the first frame: measuring with
@@ -181,7 +180,7 @@ fun ImageExpandOverlay(
                         }
                     }
                 }
-                credit?.let { CreditChip(it, Modifier.align(Alignment.TopEnd)) }
+                if (credit != null) CreditChip(credit, Modifier.align(Alignment.TopEnd))
                 AnimatedVisibility(
                     hintVisible,
                     exit = fadeOut(tween(500)),
@@ -208,7 +207,6 @@ fun ImageExpandOverlay(
     }
 }
 
-/** The small credit label the card's photo header used to carry. */
 @Composable
 private fun CreditChip(
     credit: String,
@@ -224,7 +222,7 @@ private fun CreditChip(
                 .statusBarsPadding()
                 // Android's fullscreen theme can hide the status bar, leaving a notch uncleared.
                 .displayCutoutPadding()
-                .padding(start = 48.dp, top = 12.dp, end = 12.dp)
+                .padding(start = CREDIT_MIN_START_MARGIN, top = 12.dp, end = 12.dp)
                 .background(
                     colors.surfaceContainerLowest.copy(alpha = CREDIT_BACKGROUND_ALPHA),
                     RoundedCornerShape(4.dp),
@@ -237,39 +235,40 @@ private fun CreditChip(
  * the photo does the job of a mask because the background is black.
  */
 private fun DrawScope.featherPhotoEdges(photo: Rect) {
-    val across = minOf(FEATHER.toPx(), photo.width * FEATHER_FRACTION)
-    val down = minOf(FEATHER.toPx(), photo.height * FEATHER_FRACTION)
     val visible = photo.intersect(Rect(Offset.Zero, size))
     if (visible.isEmpty) return
+    val featherPx = FEATHER.toPx()
 
-    fun fade(alpha: Float) = listOf(Color.Black.copy(alpha = alpha), Color.Transparent)
-
-    edgeFeatherAlpha(photo.left, across).takeIf { it > 0f }?.let { alpha ->
+    val left = edgeFeatherWidth(photo.left, photo.width, featherPx)
+    if (left > 0f) {
         drawRect(
-            Brush.horizontalGradient(fade(alpha), photo.left, photo.left + across),
+            Brush.horizontalGradient(FEATHER_COLORS, photo.left, photo.left + left),
             topLeft = Offset(photo.left, visible.top),
-            size = Size(across, visible.height),
+            size = Size(left, visible.height),
         )
     }
-    edgeFeatherAlpha(size.width - photo.right, across).takeIf { it > 0f }?.let { alpha ->
+    val right = edgeFeatherWidth(size.width - photo.right, photo.width, featherPx)
+    if (right > 0f) {
         drawRect(
-            Brush.horizontalGradient(fade(alpha), photo.right, photo.right - across),
-            topLeft = Offset(photo.right - across, visible.top),
-            size = Size(across, visible.height),
+            Brush.horizontalGradient(FEATHER_COLORS, photo.right, photo.right - right),
+            topLeft = Offset(photo.right - right, visible.top),
+            size = Size(right, visible.height),
         )
     }
-    edgeFeatherAlpha(photo.top, down).takeIf { it > 0f }?.let { alpha ->
+    val top = edgeFeatherWidth(photo.top, photo.height, featherPx)
+    if (top > 0f) {
         drawRect(
-            Brush.verticalGradient(fade(alpha), photo.top, photo.top + down),
+            Brush.verticalGradient(FEATHER_COLORS, photo.top, photo.top + top),
             topLeft = Offset(visible.left, photo.top),
-            size = Size(visible.width, down),
+            size = Size(visible.width, top),
         )
     }
-    edgeFeatherAlpha(size.height - photo.bottom, down).takeIf { it > 0f }?.let { alpha ->
+    val bottom = edgeFeatherWidth(size.height - photo.bottom, photo.height, featherPx)
+    if (bottom > 0f) {
         drawRect(
-            Brush.verticalGradient(fade(alpha), photo.bottom, photo.bottom - down),
-            topLeft = Offset(visible.left, photo.bottom - down),
-            size = Size(visible.width, down),
+            Brush.verticalGradient(FEATHER_COLORS, photo.bottom, photo.bottom - bottom),
+            topLeft = Offset(visible.left, photo.bottom - bottom),
+            size = Size(visible.width, bottom),
         )
     }
 }

@@ -62,8 +62,7 @@ internal fun initialPhotoScale(
 ): Float {
     if (image == null || !container.isUsable() || !image.isUsable()) return MIN_PHOTO_SCALE
     val visible = fillVisibleFraction(container, image)
-    if (visible < MIN_FILL_VISIBLE_FRACTION) return MIN_PHOTO_SCALE
-    return (1f / visible).coerceIn(MIN_PHOTO_SCALE, MAX_PHOTO_SCALE)
+    return if (visible < MIN_FILL_VISIBLE_FRACTION) MIN_PHOTO_SCALE else 1f / visible
 }
 
 /** How far the photo may pan from centre on each axis without uncovering its own edge. */
@@ -103,11 +102,16 @@ internal fun displayedPhotoRect(
     )
 }
 
+// Of the photo's displayed width or height, so a narrow landscape photo isn't mostly fade.
+internal const val FEATHER_FRACTION = 0.08f
+
 /**
- * How strongly to feather a photo edge [inset] px inside the screen. It ramps up over the first
- * [featherPx] so the fade grows in as a bar opens instead of popping in at full strength.
+ * The width of the fade on a photo edge [inset] px inside the screen. It grows with the bar up to
+ * [featherPx], or [FEATHER_FRACTION] of the photo's [extent], so the edge is never hard and the
+ * fade never pops in.
  */
-internal fun edgeFeatherAlpha(
+internal fun edgeFeatherWidth(
     inset: Float,
+    extent: Float,
     featherPx: Float,
-): Float = if (featherPx <= 0f) 0f else (inset / featherPx).coerceIn(0f, 1f)
+): Float = minOf(inset, featherPx, extent * FEATHER_FRACTION).coerceAtLeast(0f)

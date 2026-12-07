@@ -38,6 +38,14 @@ class PhotoViewerScaleTest {
         assertNear(expected.y, actual.y)
     }
 
+    private fun assertNear(
+        expected: Size,
+        actual: Size,
+    ) {
+        assertNear(expected.width, actual.width)
+        assertNear(expected.height, actual.height)
+    }
+
     @Test
     fun portraitPhoneOpensFilled() {
         // Fit is width-bound (1080/480 = 2.25), cover is height-bound (2400/800 = 3).
@@ -60,6 +68,20 @@ class PhotoViewerScaleTest {
     }
 
     @Test
+    fun widePhotoOnPortraitPhoneOpensAtFit() {
+        // 800×480 fills by height: only 27% of its width would show.
+        assertEquals(MIN_PHOTO_SCALE, initialPhotoScale(portrait, Size(800f, 480f)))
+    }
+
+    @Test
+    fun fillGuardBoundary() {
+        val square = Size(1000f, 1000f)
+        // Exactly 70% visible still fills; just under opens at fit.
+        assertNear(1f / 0.7f, initialPhotoScale(Size(700f, 1000f), square))
+        assertEquals(MIN_PHOTO_SCALE, initialPhotoScale(Size(699f, 1000f), square))
+    }
+
+    @Test
     fun matchingAspectOpensAtFit() {
         assertEquals(1f, initialPhotoScale(Size(960f, 1600f), photo))
     }
@@ -74,7 +96,7 @@ class PhotoViewerScaleTest {
     @Test
     fun fittedSizeKeepsTheAspectInsideTheContainer() {
         assertEquals(Size(1080f, 1800f), fittedPhotoSize(portrait, photo))
-        assertEquals(Size(648f, 1080f), fittedPhotoSize(landscape, photo))
+        assertNear(Size(648f, 1080f), fittedPhotoSize(landscape, photo))
     }
 
     @Test
@@ -88,6 +110,19 @@ class PhotoViewerScaleTest {
         // Displayed 1440 wide on a 1080 screen: 180 px spare on each side, none vertically.
         assertNear(180f, maxPan.x)
         assertNear(0f, maxPan.y)
+    }
+
+    @Test
+    fun panAtMaxScale() {
+        // Fitted 1080×1800, so 8640×14400 at 8×.
+        assertNear(Offset(3780f, 6000f), maxPhotoPan(portrait, photo, MAX_PHOTO_SCALE))
+    }
+
+    @Test
+    fun unknownSizesDoNotPan() {
+        assertEquals(Offset.Zero, maxPhotoPan(Size.Zero, photo, 2f))
+        assertEquals(Offset.Zero, maxPhotoPan(portrait, Size.Zero, 2f))
+        assertTrue(displayedPhotoRect(portrait, Size.Zero, 2f, Offset.Zero).isEmpty)
     }
 
     @Test
@@ -107,10 +142,17 @@ class PhotoViewerScaleTest {
     }
 
     @Test
-    fun featherRampsInOverItsWidth() {
-        assertEquals(0f, edgeFeatherAlpha(-10f, 100f))
-        assertEquals(0f, edgeFeatherAlpha(0f, 100f))
-        assertEquals(0.5f, edgeFeatherAlpha(50f, 100f))
-        assertEquals(1f, edgeFeatherAlpha(300f, 100f))
+    fun featherGrowsWithTheBar() {
+        assertEquals(0f, edgeFeatherWidth(-10f, 2000f, 100f))
+        assertEquals(0f, edgeFeatherWidth(0f, 2000f, 100f))
+        assertEquals(50f, edgeFeatherWidth(50f, 2000f, 100f))
+    }
+
+    @Test
+    fun featherIsCappedByItsWidthAndThePhotoSize() {
+        assertEquals(100f, edgeFeatherWidth(300f, 2000f, 100f))
+        // 8% of a 500 px photo.
+        assertNear(40f, edgeFeatherWidth(300f, 500f, 100f))
+        assertEquals(0f, edgeFeatherWidth(300f, 2000f, 0f))
     }
 }
