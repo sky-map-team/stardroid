@@ -243,26 +243,18 @@
     <string name="time_travel_start_message" translation_description="Toast message when time travel starts toward a chosen destination. %1$s is the formatted destination date and time.">%1$s(으)로 시간 여행 중...</string>
     <string name="time_travel_close_message">현재로 돌아오기...</string>
     <string name="satellite_next_pass" translation_description="Heading above the table of upcoming good passes on a satellite\'s info card.">예정된 좋은 패스</string>
-    <string name="satellite_pass_col_when" translation_description="Column heading in the satellite pass table: the date and time the pass starts.">시간</string>
-    <string name="satellite_pass_col_rises" translation_description="Column heading in the satellite pass table: the compass direction where the satellite rises. Keep it short.">시작</string>
-    <string name="satellite_pass_col_peak" translation_description="Column heading in the satellite pass table: the highest angle above the horizon the satellite reaches. Keep it short.">최고 고도</string>
-    <string name="satellite_pass_col_magnitude" translation_description="Column heading in the satellite pass table: the satellite\'s brightness magnitude at its brightest. Keep it short.">등급</string>
     <string name="satellite_pass_shadow" translation_description="Tells the user the satellite will fade out mid-pass when it enters the Earth\'s shadow. %1$s is a time.">%1$s에 지구 그림자로 사라집니다</string>
     <string name="satellite_no_pass" translation_description="Shown on a satellite info card when no bright, high pass is coming up in the next few days.">며칠 내에 관측하기 좋은 패스가 없습니다</string>
     <string name="satellite_pass_unknown" translation_description="Shown on a satellite info card when the downloaded orbit data is too old to predict pass times reliably.">궤도 데이터가 너무 오래되어 통과 예측 불가</string>
     <string name="upcoming_well_placed" translation_description="Row in an object\'s Upcoming list: the planet is high enough to observe tonight; %1$s is the time from which it is well placed">%1$s부터 관측하기 좋습니다</string>
-    <string name="upcoming_shower_peak" translation_description="Row in a meteor shower\'s Upcoming list: when the shower next peaks; %1$s is a date">%1$s 극대기</string>
     <string name="object_info_upcoming" translation_description="Heading above the list of upcoming events (passes, eclipses, moon phases) on an object\'s info card.">예정된 이벤트</string>
     <string name="object_info_eclipse_title" translation_description="Heading above the next lunar eclipse details on the Moon\'s info card.">월식</string>
     <string name="object_info_no_eclipse" translation_description="Shown on the Moon\'s info card when no lunar eclipse is coming up in the searched time range.">가까운 시일 내 월식 없음</string>
-    <string name="object_info_eclipse_greatest" translation_description="The next lunar eclipse\'s type and the date and time of maximum eclipse (when it peaks). %1$s is a localized eclipse type like \'Total lunar eclipse\', %2$s a date, %3$s a time.">%1$s — %2$s %3$s 극대</string>
     <string name="object_info_eclipse_totality" translation_description="The start and end time of totality during a total lunar eclipse. %1$s and %2$s are times.">개기식 %1$s – %2$s</string>
-    <string name="object_info_solar_eclipse_greatest" translation_description="The next solar eclipse seen from the user\'s location: its type, date and the time it is deepest. %1$s is a localized eclipse type like \'Partial solar eclipse\', %2$s a date, %3$s a time.">%1$s — %2$s %3$s에 최대 식</string>
     <string name="object_info_solar_eclipse_covered" translation_description="How much of the Sun\'s area the Moon covers at the deepest point of a solar eclipse. %1$d is a percentage.">태양 면적의 %1$d%% 가려짐</string>
     <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">금환일식 %1$s – %2$s</string>
     <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">일식 안경 없이 절대 태양을 보지 마세요.</string>
     <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">이미지: %1$s</string>
-    <string name="object_info_fun_fact" translation_description="An interesting trivia line on the object info card; %1$s is the fact text">재미있는 사실: %1$s</string>
     <string name="object_info_distance" translation_description="Label for the object\'s distance from Earth on the info card">거리:</string>
     <string name="object_info_size" translation_description="Label for the object\'s physical or angular size on the info card">크기:</string>
     <string name="object_info_mass" translation_description="Label for the object\'s mass on the info card">질량:</string>
@@ -272,7 +264,6 @@
     <string name="object_info_sets" translation_description="Label on the info card for the time the object next sets below the horizon at the user\'s location">지는 시간:</string>
     <string name="object_info_always_above_horizon" translation_description="Info-card line shown for a circumpolar object that never sets at the user\'s location">현재 위치에서 항상 지평선 위에 있음</string>
     <string name="object_info_always_below_horizon" translation_description="Info-card line shown for an object that never rises at the user\'s location">현재 위치에서 항상 지평선 아래에 있음</string>
-    <string name="object_info_also_known_as" translation_description="Label on the info card above the object\'s alternative names (aliases and catalog designations), e.g. M31 and NGC 224">다른 이름:</string>
     <string name="object_info_see_also" translation_description="Heading above links to related celestial objects on the info card">관련 항목</string>
     <string name="object_info_find_in_sky">하늘에서 찾기</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">닫기</string>

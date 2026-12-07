@@ -35,11 +35,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.astronomy.LunarEclipseCircumstances
 import com.google.android.stardroid.astronomy.LunarEclipseType
+import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.SolarEclipseCircumstances
 import com.google.android.stardroid.astronomy.SolarEclipseType
 import com.google.android.stardroid.astronomy.isCentral
 import com.google.android.stardroid.events.DARK_MOON_FRACTION
 import com.google.android.stardroid.events.SkyEvent
+import com.google.android.stardroid.ui.common.formatForLocale
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberBadgeDateFormatter
 import com.google.android.stardroid.ui.common.rememberTimeFormatter
@@ -58,6 +60,10 @@ import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_safet
 import com.google.android.stardroid.ui.resources.object_info_today
 import com.google.android.stardroid.ui.resources.object_info_tomorrow
 import com.google.android.stardroid.ui.resources.object_info_upcoming
+import com.google.android.stardroid.ui.resources.satellite_no_pass
+import com.google.android.stardroid.ui.resources.satellite_pass_shadow
+import com.google.android.stardroid.ui.resources.satellite_pass_summary
+import com.google.android.stardroid.ui.resources.satellite_pass_unknown
 import com.google.android.stardroid.ui.resources.tonight_dark_skies
 import com.google.android.stardroid.ui.resources.tonight_lunar_eclipse_partial
 import com.google.android.stardroid.ui.resources.tonight_lunar_eclipse_penumbral
@@ -93,27 +99,20 @@ internal fun UpcomingSection(
 ) {
     // No empty panel when every event is one the card has no row for.
     if (upcoming is Upcoming.Events &&
-        upcoming.events.none { it is SkyEvent.SatellitePassTonight || badgeTime(it, time) != null }
+        upcoming.events.none { badgeTime(it, time) != null }
     ) {
         return
     }
     UpcomingPanel {
         when (upcoming) {
-            is Upcoming.Events -> {
-                // Pass events render as one table ahead of the rest; a card never mixes the two.
-                val passes =
-                    upcoming.events
-                        .filterIsInstance<SkyEvent.SatellitePassTonight>()
-                        .map { it.pass }
-                if (passes.isNotEmpty()) SatellitePassRow(passes, passTimesReliable = true)
-                EventRows(upcoming.events, time)
-            }
+            is Upcoming.Events -> EventRows(upcoming.events, time)
+            // Nothing coming is normal (passes come in seasons); stale data is not the same thing.
             is Upcoming.NothingComing ->
                 when (upcoming.kind) {
                     UpcomingKind.SATELLITE_PASSES ->
-                        SatellitePassRow(emptyList(), passTimesReliable = true)
+                        UpcomingNote(stringResource(Res.string.satellite_no_pass))
                 }
-            Upcoming.DataTooOld -> SatellitePassRow(emptyList(), passTimesReliable = false)
+            Upcoming.DataTooOld -> UpcomingNote(stringResource(Res.string.satellite_pass_unknown))
         }
     }
 }
@@ -135,7 +134,7 @@ internal fun badgeTime(
         is SkyEvent.SolarEclipseUpcoming -> event.circumstances.greatestEclipse
         is SkyEvent.ShowerPeak -> event.peakTime
         is SkyEvent.WellPlacedPlanet -> now
-        // Passes are the table above; other events have no card row.
+        is SkyEvent.SatellitePassTonight -> event.pass.start
         else -> null
     }
 
@@ -177,6 +176,7 @@ private fun EventRows(
             is SkyEvent.SolarEclipseUpcoming -> SolarEclipseRow(event.circumstances, badge, day)
             is SkyEvent.ShowerPeak -> ShowerPeakRow(event, badge, day)
             is SkyEvent.WellPlacedPlanet -> WellPlacedPlanetRow(event, badge)
+            is SkyEvent.SatellitePassTonight -> SatellitePassRow(event.pass, badge)
             else -> Unit
         }
     }
@@ -347,6 +347,42 @@ private fun WellPlacedPlanetRow(
             ),
         ),
     )
+}
+
+@Composable
+private fun UpcomingNote(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(vertical = 8.dp),
+    )
+}
+
+@Composable
+private fun SatellitePassRow(
+    pass: SatellitePass,
+    badge: Badge?,
+) {
+    val timeFormatter = rememberTimeFormatter()
+    val cardinals = stringArrayResource(Res.array.hud_cardinal_directions)
+    val summary =
+        formattedStringResource(
+            Res.string.satellite_pass_summary,
+            cardinals[HudFormats.cardinalIndex(pass.startAzimuthDeg)],
+            pass.maxAltitudeDeg.roundToInt(),
+            // One decimal and no more: the model is only good to about half a magnitude.
+            formatForLocale("%.1f", arrayOf(pass.peakMagnitude)),
+        )
+    val lines = mutableListOf(RowLine(summary))
+    pass.shadowEntry?.let { shadow ->
+        lines +=
+            RowLine(
+                formattedStringResource(Res.string.satellite_pass_shadow, timeFormatter(shadow)),
+                MaterialTheme.colorScheme.onSecondaryContainer,
+            )
+    }
+    EventRow(badge, timeFormatter(pass.start), lines)
 }
 
 private fun joinParts(vararg parts: String): String = parts.joinToString(" · ")

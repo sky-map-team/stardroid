@@ -253,24 +253,17 @@
 
     <!-- Пролёты спутников и ближайшие события -->
     <string name="satellite_next_pass">Ближайшие хорошие пролёты</string>
-    <string name="satellite_pass_col_when">Когда</string>
-    <string name="satellite_pass_col_rises">Восход</string>
-    <string name="satellite_pass_col_peak">Макс.</string>
-    <string name="satellite_pass_col_magnitude">Блеск</string>
     <string name="satellite_pass_shadow">Скроется в тени Земли в %1$s</string>
     <string name="satellite_no_pass">В ближайшие дни хороших пролётов не будет</string>
     <string name="satellite_pass_unknown">Данные об орбите слишком старые для прогноза пролётов</string>
     <string name="upcoming_well_placed">Хорошо виден с %1$s</string>
-    <string name="upcoming_shower_peak">Максимум %1$s</string>
 
     <!-- Карточка объекта -->
     <string name="object_info_upcoming">Ближайшие события</string>
     <string name="object_info_eclipse_title">Лунное затмение</string>
     <string name="object_info_no_eclipse">В ближайшее время лунных затмений не ожидается</string>
-    <string name="object_info_eclipse_greatest">%1$s — максимум %2$s в %3$s</string>
     <string name="object_info_eclipse_totality">Полная фаза: %1$s – %2$s</string>
     <string name="object_info_image_credit">Изображение: %1$s</string>
-    <string name="object_info_fun_fact">Интересный факт: %1$s</string>
     <string name="object_info_distance">Расстояние:</string>
     <string name="object_info_size">Размер:</string>
     <string name="object_info_mass">Масса:</string>
@@ -280,7 +273,6 @@
     <string name="object_info_sets">Заход:</string>
     <string name="object_info_always_above_horizon">Всегда над горизонтом в вашем местоположении</string>
     <string name="object_info_always_below_horizon">Всегда под горизонтом в вашем местоположении</string>
-    <string name="object_info_also_known_as">Другие названия:</string>
     <string name="object_info_see_also">Смотрите также</string>
     <string name="object_info_find_in_sky">Найти на небе</string>
     <string name="object_info_close">Закрыть</string>
