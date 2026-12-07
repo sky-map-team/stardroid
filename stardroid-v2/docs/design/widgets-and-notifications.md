@@ -126,7 +126,8 @@ The widgets shipped behind `moon_widget_enabled` / `tonight_widget_enabled` kill
   "Keep the moon on your home screen → Add widget" → `requestPinAppWidget` (one-tap
   system dialog; minSdk 28 ≥ API 26 so it's always available, but
   `isRequestPinAppWidgetSupported` still guards launchers that opt out — fallback is a
-  short instruction dialog). Dismissed once → never shown again (DataStore flag).
+  short instruction dialog). Never dismissed: once a widget is placed it shrinks to a quiet
+  "Add widget" button.
 - Settings → Widgets gallery row and the one-time what's-new card are phase-1-optional;
   the promo row is the primary path (mockup, Discovery section).
 

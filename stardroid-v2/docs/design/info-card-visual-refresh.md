@@ -87,8 +87,10 @@ look finished: header, other names, Tonight. The mockup's Almach card is that ca
   the radiant's times.
 - **V11. Moon phase panel.** At the top of the Moon's Tonight section: a drawn phase disc, the
   phase name, "Day 28" and a thin illumination bar over "7% illuminated".
-- **V12. Compact widget promo row.** An icon, the title, a one-line subtitle and an outlined
-  "Add" button in a `surfaceContainerHighest` box. `WidgetPromoRow` is in the `app` module.
+- **V12. Compact widget promo box.** An icon beside the title and subtitle, with an outlined
+  "Add widget" button below them, right-aligned, in a `surfaceContainerHighest` box. The text
+  wraps and is never cut off. Not one row: in the dialog that left the text about 80 dp wide on
+  a Pixel 5. `WidgetPromoRow` is in the `app` module.
 - **V13. Buttons.** "Find in sky" becomes a filled `Button`; "Close" stays a `TextButton`.
 
 ## 4. Anatomy
