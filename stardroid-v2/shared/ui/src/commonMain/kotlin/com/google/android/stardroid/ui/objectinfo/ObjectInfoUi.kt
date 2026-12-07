@@ -270,7 +270,7 @@ fun ObjectInfoBody(
     promoRow: (@Composable () -> Unit)? = null,
 ) {
     Column(modifier) {
-        ObjectInfoHeader(info, nightMode, onImageTap)
+        ObjectInfoHeader(info, live, nightMode, onImageTap)
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp)) {
             // An image that isn't the header (a chart) goes inset, first in the body.
             if (headerStyle(info) == CardHeaderStyle.BAND) {

@@ -54,7 +54,6 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -88,6 +87,7 @@ class ObjectInfoViewModelTest {
         /** Set to hold [objectInfo] mid-read, so a test can interleave a call against it. */
         var infoGate: CompletableDeferred<Unit>? = null
         val showers = MutableStateFlow<List<MeteorShower>>(emptyList())
+        val figures = MutableStateFlow<List<Figure>>(emptyList())
 
         override fun layerObjects(
             kind: LayerKind,
@@ -97,7 +97,7 @@ class ObjectInfoViewModelTest {
         override fun figures(
             kind: LayerKind,
             culture: String,
-        ): Flow<List<Figure>> = emptyFlow()
+        ): Flow<List<Figure>> = figures
 
         override suspend fun searchByPrefix(
             prefix: String,
@@ -1248,6 +1248,39 @@ class ObjectInfoViewModelTest {
             vm.show(SIRIUS_ID)
             runCurrent()
             assertThat(vm.live.value?.upcoming).isNull()
+        }
+
+    @Test
+    fun `a constellation card carries its own figure`() =
+        testScope.runCurrentTest {
+            val orion = CelestialObjectId("constellation/orion")
+            val strokes = listOf(listOf(RaDec(88.8, 7.4), RaDec(78.6, -8.2)))
+            val lyra = CelestialObjectId("constellation/lyra")
+            repository.figures.value =
+                listOf(Figure(lyra, listOf(listOf(RaDec(279.2, 38.8)))), Figure(orion, strokes))
+            repository.infos[orion] =
+                objectInfo(orion, "Orion").copy(
+                    type = TypeCode("constellation"),
+                    layerKind = LayerKind.CONSTELLATIONS,
+                )
+            val vm = viewModel()
+
+            vm.show(orion)
+            runCurrent()
+            assertThat(vm.live.value?.figure).isEqualTo(strokes)
+        }
+
+    @Test
+    fun `other cards carry no figure`() =
+        testScope.runCurrentTest {
+            repository.figures.value = listOf(Figure(SIRIUS_ID, listOf(listOf(SIRIUS_POSITION))))
+            repository.infos[SIRIUS_ID] =
+                objectInfo(SIRIUS_ID, "Sirius").copy(layerKind = LayerKind.STARS)
+            val vm = viewModel()
+
+            vm.show(SIRIUS_ID)
+            runCurrent()
+            assertThat(vm.live.value?.figure).isEmpty()
         }
 
     @Test

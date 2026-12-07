@@ -15,25 +15,28 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -42,18 +45,20 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.TypeCode
+import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.ui.common.rememberCelestialImage
 import com.google.android.stardroid.ui.theme.NightPhotoTint
-import org.jetbrains.compose.resources.painterResource
 
 /** The card's full-bleed top: the photo with the title on its faded foot, or a plain band. */
 @Composable
 internal fun ObjectInfoHeader(
     info: ObjectInfo,
+    live: CardLive?,
     nightMode: Boolean,
     onImageTap: (ObjectInfo) -> Unit,
 ) {
@@ -61,7 +66,7 @@ internal fun ObjectInfoHeader(
     if (imageRef != null && headerStyle(info) == CardHeaderStyle.PHOTO) {
         PhotoHeader(info, imageRef, nightMode, onTap = { onImageTap(info) })
     } else {
-        BandHeader(info, nightMode)
+        BandHeader(info, live, nightMode)
     }
 }
 
@@ -116,21 +121,30 @@ private fun PhotoHeader(
     }
 }
 
-/** Band for cards with no photo, or whose image is a chart (see [headerStyle]). */
+/**
+ * Band for cards with no photo, or whose image is a chart (see [headerStyle]). It is tall only
+ * when it has art specific to the object: a star's glow or a constellation's figure.
+ */
 @Composable
 private fun BandHeader(
     info: ObjectInfo,
+    live: CardLive?,
     nightMode: Boolean,
 ) {
+    val art = bandArt(info, live)
     Column {
         Box(
             Modifier
                 .fillMaxWidth()
-                .heightIn(min = BAND_HEIGHT)
+                .then(if (art == BandArt.NONE) Modifier else Modifier.heightIn(min = BAND_HEIGHT))
                 .clipToBounds()
                 .background(MaterialTheme.colorScheme.surfaceContainer),
         ) {
-            if (BAND_ART) BandArt(info, nightMode)
+            when (art) {
+                BandArt.STAR_GLOW -> StarGlow(info, nightMode)
+                BandArt.FIGURE -> FigureSketch(live?.figure.orEmpty())
+                BandArt.NONE -> Unit
+            }
             HeaderTitle(
                 info,
                 Modifier
@@ -143,47 +157,74 @@ private fun BandHeader(
     }
 }
 
-/** A faint kind icon, or for stars a glow in the star's B-V colour, at the band's right. */
+private enum class BandArt { NONE, STAR_GLOW, FIGURE }
+
+// A constellation keeps the tall band while its figure loads (live is null until then), so the
+// card doesn't jump when it arrives.
+private fun bandArt(
+    info: ObjectInfo,
+    live: CardLive?,
+): BandArt =
+    when {
+        info.type.isA(TypeCode("star")) -> BandArt.STAR_GLOW
+        info.layerKind == LayerKind.CONSTELLATIONS && (live == null || live.figure.isNotEmpty()) ->
+            BandArt.FIGURE
+        else -> BandArt.NONE
+    }
+
+/** A glow in the star's B-V colour at the band's right. */
 @Composable
-private fun BoxScope.BandArt(
+private fun BoxScope.StarGlow(
     info: ObjectInfo,
     nightMode: Boolean,
 ) {
-    if (info.type.isA(TypeCode("star"))) {
-        val color =
-            if (nightMode) {
-                MaterialTheme.colorScheme.onSurface
-            } else {
-                info.colorIndex?.let(StellarRamps::colorForIndex)?.toColor() ?: Color.White
-            }
-        Box(
-            Modifier
-                .align(Alignment.TopEnd)
-                .padding(top = GLOW_TOP, end = GLOW_END)
-                .size(GLOW_SIZE)
-                .background(
-                    Brush.radialGradient(
-                        0f to lerp(Color.White, color, GLOW_CORE_TINT),
-                        GLOW_MID to color,
-                        GLOW_EDGE to color.copy(alpha = 0f),
-                    ),
-                    CircleShape,
-                ),
-        )
-    } else {
-        kindIcon(info.type)?.let {
-            Icon(
-                painter = painterResource(it),
-                contentDescription = null,
-                tint = MaterialTheme.colorScheme.secondary.copy(alpha = ICON_ALPHA),
-                modifier =
-                    Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(top = ICON_TOP, end = ICON_END)
-                        .size(ICON_SIZE),
-            )
+    val color =
+        if (nightMode) {
+            MaterialTheme.colorScheme.onSurface
+        } else {
+            info.colorIndex?.let(StellarRamps::colorForIndex)?.toColor() ?: Color.White
         }
-    }
+    Box(
+        Modifier
+            .align(Alignment.TopEnd)
+            .padding(top = GLOW_TOP, end = GLOW_END)
+            .size(GLOW_SIZE)
+            .background(
+                Brush.radialGradient(
+                    0f to lerp(Color.White, color, GLOW_CORE_TINT),
+                    GLOW_MID to color,
+                    GLOW_EDGE to color.copy(alpha = 0f),
+                ),
+                CircleShape,
+            ),
+    )
+}
+
+/** The constellation's stick figure at the band's right, oriented as on the sky. Decorative. */
+@Composable
+private fun BoxScope.FigureSketch(strokes: List<List<RaDec>>) {
+    val color = MaterialTheme.colorScheme.secondary
+    Spacer(
+        Modifier
+            .align(Alignment.TopEnd)
+            .padding(top = FIGURE_TOP, end = FIGURE_END)
+            .size(FIGURE_SIZE)
+            // One translucent layer, so crossing lines and the vertex dots don't stack alpha.
+            .graphicsLayer { alpha = FIGURE_ALPHA }
+            .drawWithCache {
+                val sketch = sketchFigure(strokes, size.minDimension, FIGURE_INSET.toPx())
+                val lineWidth = FIGURE_LINE_WIDTH.toPx()
+                val dotRadius = FIGURE_DOT_RADIUS.toPx()
+                onDrawBehind {
+                    for (stroke in sketch) {
+                        stroke.zipWithNext { from, to ->
+                            drawLine(color, from, to, lineWidth, StrokeCap.Round)
+                        }
+                        for (vertex in stroke) drawCircle(color, dotRadius, vertex)
+                    }
+                }
+            },
+    )
 }
 
 private fun Rgba.toColor() = Color(r, g, b, a)
@@ -232,13 +273,15 @@ private val PHOTO_HEIGHT_SHORT = 140.dp
 private val SHORT_WINDOW = 480.dp
 private val BAND_HEIGHT = 150.dp
 
-// Design doc section 8: large band art (true) against the compact band (false). Pending the
-// device check; the losing branch is then deleted.
-private const val BAND_ART = true
-private val ICON_SIZE = 112.dp
-private val ICON_TOP = 18.dp
-private val ICON_END = 20.dp
-private const val ICON_ALPHA = 0.45f
+private val FIGURE_SIZE = 112.dp
+private val FIGURE_TOP = 18.dp
+private val FIGURE_END = 20.dp
+private const val FIGURE_ALPHA = 0.6f
+private val FIGURE_LINE_WIDTH = 1.5.dp
+private val FIGURE_DOT_RADIUS = 2.dp
+
+// Clears the dots and the round line caps at the box's edges.
+private val FIGURE_INSET = 3.dp
 private val GLOW_SIZE = 84.dp
 private val GLOW_TOP = 26.dp
 private val GLOW_END = 36.dp
