@@ -298,14 +298,11 @@
     <string name="sun_wont_set_message">Ο ήλιος δε θα δύσει μέσα στις επόμενες 24 ώρες στην τρέχουσα τοποθεσία σας.</string>
     <string name="time_travel_start_message" translation_description="Toast message when time travel starts toward a chosen destination. %1$s is the formatted destination date and time.">Ταξιδεύοντας στον χρόνο έως %1$s ...</string>
     <string name="time_travel_close_message">Πίσω στο παρόν ...</string>
-    <string name="satellite_next_pass" translation_description="Heading above the table of upcoming good passes on a satellite\'s info card.">Επερχόμενες καλές διελεύσεις</string>
     <string name="satellite_pass_shadow" translation_description="Tells the user the satellite will fade out mid-pass when it enters the Earth\'s shadow. %1$s is a time.">Εξασθενεί στη σκιά της Γης στις %1$s</string>
     <string name="satellite_no_pass" translation_description="Shown on a satellite info card when no bright, high pass is coming up in the next few days.">Δεν υπάρχουν καλές διελεύσεις τις επόμενες ημέρες</string>
     <string name="satellite_pass_unknown" translation_description="Shown on a satellite info card when the downloaded orbit data is too old to predict pass times reliably.">Τα δεδομένα τροχιάς είναι πολύ παλιά για να προβλεφθούν διελεύσεις</string>
     <string name="upcoming_well_placed" translation_description="Row in an object\'s Upcoming list: the planet is high enough to observe tonight; %1$s is the time from which it is well placed">Καλά τοποθετημένος από τις %1$s</string>
     <string name="object_info_upcoming" translation_description="Heading above the list of upcoming events (passes, eclipses, moon phases) on an object\'s info card.">Επερχόμενα</string>
-    <string name="object_info_eclipse_title" translation_description="Heading above the next lunar eclipse details on the Moon\'s info card.">Σεληνιακή έκλειψη</string>
-    <string name="object_info_no_eclipse" translation_description="Shown on the Moon\'s info card when no lunar eclipse is coming up in the searched time range.">Δεν αναμένεται σεληνιακή έκλειψη σύντομα</string>
     <string name="object_info_eclipse_totality" translation_description="The start and end time of totality during a total lunar eclipse. %1$s and %2$s are times.">Ολικότητα %1$s – %2$s</string>
     <string name="object_info_solar_eclipse_covered" translation_description="How much of the Sun\'s area the Moon covers at the deepest point of a solar eclipse. %1$d is a percentage.">Καλύπτεται το %1$d%% του Ήλιου</string>
     <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">Δακτύλιος φωτιάς %1$s – %2$s</string>

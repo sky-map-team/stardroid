@@ -252,7 +252,6 @@
     <string name="time_travel_close_message">Возвращаемся в настоящее…</string>
 
     <!-- Пролёты спутников и ближайшие события -->
-    <string name="satellite_next_pass">Ближайшие хорошие пролёты</string>
     <string name="satellite_pass_shadow">Скроется в тени Земли в %1$s</string>
     <string name="satellite_no_pass">В ближайшие дни хороших пролётов не будет</string>
     <string name="satellite_pass_unknown">Данные об орбите слишком старые для прогноза пролётов</string>
@@ -260,8 +259,6 @@
 
     <!-- Карточка объекта -->
     <string name="object_info_upcoming">Ближайшие события</string>
-    <string name="object_info_eclipse_title">Лунное затмение</string>
-    <string name="object_info_no_eclipse">В ближайшее время лунных затмений не ожидается</string>
     <string name="object_info_eclipse_totality">Полная фаза: %1$s – %2$s</string>
     <string name="object_info_image_credit">Изображение: %1$s</string>
     <string name="object_info_distance">Расстояние:</string>
