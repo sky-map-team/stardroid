@@ -96,10 +96,11 @@ fun WhatsNewDialog(
                 nightMode = nightMode,
                 onInternalLink = { url ->
                     when (url) {
-                        COFFEE_LINK -> {
-                            onSupportAction(AnalyticsEvents.SUPPORT_ACTION_BMAC_WHATS_NEW)
-                            uriHandler.openUri(bmacUrl("whats_new"))
-                        }
+                        COFFEE_LINK ->
+                            if (donationLinksAllowed) {
+                                onSupportAction(AnalyticsEvents.SUPPORT_ACTION_BMAC_WHATS_NEW)
+                                uriHandler.openUri(bmacUrl("whats_new"))
+                            }
                         SUPPORT_LINK -> {
                             onSupportAction(AnalyticsEvents.SUPPORT_ACTION_SUPPORT_WHATS_NEW)
                             onDismiss()
