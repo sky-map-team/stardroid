@@ -35,9 +35,9 @@ import com.google.android.stardroid.widget.MoonWidgetReceiver
  * the same widget; [sunCard] only changes the pitch and the analytics source. "Add" launches the
  * system one-tap pin dialog and never consumes the offer, so a cancelled pin keeps the row.
  *
- * Nothing dismisses it. Instead it recedes on its own: the full title-and-subtitle pitch
- * while no moon widget exists ([placed] false), then a single quiet "Add widget" line once
- * one does — still there for a second widget, no longer selling the first.
+ * Nothing dismisses it. Instead it recedes on its own: the compact icon, title, subtitle and
+ * button pitch while no moon widget exists ([placed] false), then a single quiet "Add widget"
+ * line once one does — still there for a second widget, no longer selling the first.
  */
 @Composable
 fun WidgetPromoRow(
@@ -88,6 +88,8 @@ fun WidgetPromoRow(
                         },
                     ),
                     style = MaterialTheme.typography.titleSmall,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
                 )
                 Text(
                     stringResource(

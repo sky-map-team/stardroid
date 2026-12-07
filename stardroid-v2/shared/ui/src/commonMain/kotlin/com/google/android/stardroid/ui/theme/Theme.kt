@@ -265,12 +265,12 @@ private val NightColors =
         background = Color.Black,
         onBackground = Color(0xFFB03030),
         surface = Color(0xFF150000),
-        // The container ramp steps up from surface in dark red; left unset, dialogs, sheets,
-        // cards and menus fall back to the baseline's grey and wreck dark adaptation.
+        // Container ramp steps up from surface in dark red; unset roles fall back to the
+        // baseline grey.
         surfaceDim = Color(0xFF0D0000),
         surfaceBright = Color(0xFF360000),
         surfaceContainerLowest = Color(0xFF080000),
-        surfaceContainerLow = Color(0xFF150000),
+        surfaceContainerLow = Color(0xFF180000),
         surfaceContainer = Color(0xFF1C0000),
         surfaceContainerHigh = Color(0xFF240000),
         surfaceContainerHighest = Color(0xFF2D0000),
