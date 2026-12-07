@@ -113,4 +113,16 @@ class StartupViewModel(
     fun dismissWhatsNew() {
         viewModelScope.launch { router.markWhatsNewSeen() }
     }
+
+    fun whatsNewShown() {
+        analytics.trackEvent(AnalyticsEvents.WHATS_NEW_SHOWN_EVENT)
+    }
+
+    /** A link in What's New's support ask was tapped; [action] is a `SUPPORT_ACTION_*`. */
+    fun whatsNewSupportAction(action: String) {
+        analytics.trackEvent(
+            AnalyticsEvents.SUPPORT_ACTION_EVENT,
+            mapOf(AnalyticsEvents.SUPPORT_ACTION_VALUE to action),
+        )
+    }
 }
