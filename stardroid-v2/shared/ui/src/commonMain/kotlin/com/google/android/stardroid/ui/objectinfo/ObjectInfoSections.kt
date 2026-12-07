@@ -57,7 +57,7 @@ private val LABEL_WIDTH = 128.dp
 private val METEOR_SHOWER = TypeCode("meteor_shower")
 
 /** A data label for the table: the strings end in a colon ("Distance:"), the column doesn't. */
-fun tableLabel(label: String): String =
+internal fun tableLabel(label: String): String =
     label.trimEnd().removeSuffix(":").removeSuffix("：").trimEnd()
 
 private sealed interface TableRow {
