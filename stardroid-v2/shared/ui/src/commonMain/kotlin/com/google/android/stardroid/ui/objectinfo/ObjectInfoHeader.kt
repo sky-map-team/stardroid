@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -37,10 +36,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.catalog.ObjectInfo
-import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberCelestialImage
-import com.google.android.stardroid.ui.resources.Res
-import com.google.android.stardroid.ui.resources.object_info_image_credit
 import com.google.android.stardroid.ui.theme.NightPhotoTint
 
 /** The card's full-bleed top: the photo with the title on its faded foot, or a plain band. */
@@ -99,21 +95,6 @@ private fun PhotoHeader(
                 ),
             ),
         )
-        info.imageCredit?.let { credit ->
-            Text(
-                formattedStringResource(Res.string.object_info_image_credit, credit),
-                style = MaterialTheme.typography.labelSmall,
-                color = colors.onSurfaceVariant,
-                modifier =
-                    Modifier
-                        .align(Alignment.TopEnd)
-                        .padding(start = 48.dp, top = 12.dp, end = 12.dp)
-                        .background(
-                            colors.surfaceContainerLowest.copy(alpha = CREDIT_BACKGROUND_ALPHA),
-                            RoundedCornerShape(4.dp),
-                        ).padding(horizontal = 6.dp, vertical = 2.dp),
-            )
-        }
         HeaderTitle(
             info,
             Modifier
@@ -194,5 +175,4 @@ private val BAND_HEIGHT = 150.dp
 private const val FADE_START = 0.3f
 private const val FADE_MID = 0.72f
 private const val FADE_MID_ALPHA = 0.88f
-private const val CREDIT_BACKGROUND_ALPHA = 0.75f
 private const val SHADOW_ALPHA = 0.8f

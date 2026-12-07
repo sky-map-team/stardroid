@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.ui.objectinfo
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -26,6 +27,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.BasicAlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SuggestionChip
@@ -36,8 +38,13 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
@@ -85,7 +92,6 @@ import com.google.android.stardroid.ui.resources.object_info_eclipse_greatest
 import com.google.android.stardroid.ui.resources.object_info_eclipse_totality
 import com.google.android.stardroid.ui.resources.object_info_find_in_sky
 import com.google.android.stardroid.ui.resources.object_info_fun_fact
-import com.google.android.stardroid.ui.resources.object_info_image_credit
 import com.google.android.stardroid.ui.resources.object_info_magnitude
 import com.google.android.stardroid.ui.resources.object_info_mass
 import com.google.android.stardroid.ui.resources.object_info_rises
@@ -127,7 +133,7 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 /**
- * v1's `ObjectInfoDialogFragment` as a Compose dialog: photo header with credit, description,
+ * v1's `ObjectInfoDialogFragment` as a Compose dialog: photo header, description,
  * fun fact, the scientific-data rows (each hidden when absent), and the see-also chips. [onFind]
  * is non-null only when the object's direction is resolvable — it re-aims the search overlay
  * exactly like a search (D33/D45); v1's map dialog had no Find, so this is the v2 upgrade that
@@ -151,9 +157,13 @@ fun ObjectInfoCard(
     promoRow: (@Composable () -> Unit)? = null,
 ) {
     BasicAlertDialog(onDismissRequest = onDismiss) {
+        val surface = MaterialTheme.colorScheme.surfaceContainerHigh
+        val scrollState = rememberScrollState()
+        // Alpha only, so nothing moves when the cue appears.
+        val moreBelow by animateFloatAsState(if (scrollState.canScrollForward) 1f else 0f)
         Surface(
             shape = MaterialTheme.shapes.extraLarge,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            color = surface,
         ) {
             Column {
                 ObjectInfoBody(
@@ -165,8 +175,31 @@ fun ObjectInfoCard(
                     modifier =
                         Modifier
                             .weight(1f, fill = false)
-                            .verticalScroll(rememberScrollState()),
+                            // Outside the scroll, so it sits at the viewport's foot and takes
+                            // no touches.
+                            .drawWithContent {
+                                drawContent()
+                                val fadeHeight = SCROLL_FADE_HEIGHT.toPx().coerceAtMost(size.height)
+                                drawRect(
+                                    brush =
+                                        Brush.verticalGradient(
+                                            colors =
+                                                listOf(
+                                                    surface.copy(alpha = 0f),
+                                                    surface.copy(alpha = moreBelow),
+                                                ),
+                                            startY = size.height - fadeHeight,
+                                            endY = size.height,
+                                        ),
+                                    topLeft = Offset(0f, size.height - fadeHeight),
+                                    size = Size(size.width, fadeHeight),
+                                )
+                            }.verticalScroll(scrollState),
                     promoRow = promoRow,
+                )
+                HorizontalDivider(
+                    modifier = Modifier.alpha(moreBelow),
+                    color = MaterialTheme.colorScheme.outlineVariant,
                 )
                 FlowRow(
                     modifier = Modifier.fillMaxWidth().padding(24.dp),
@@ -244,7 +277,6 @@ fun ObjectInfoBody(
                     CelestialImage(
                         imageRef = it,
                         name = info.name,
-                        credit = info.imageCredit,
                         nightMode = nightMode,
                         onTap = { onImageTap(info) },
                     )
@@ -435,7 +467,6 @@ private fun DataRow(
 private fun CelestialImage(
     imageRef: String,
     name: String,
-    credit: String?,
     nightMode: Boolean,
     onTap: () -> Unit,
 ) {
@@ -459,14 +490,6 @@ private fun CelestialImage(
                     .clip(RoundedCornerShape(8.dp))
                     .clickable(onClick = onTap),
         )
-        credit?.let {
-            Text(
-                formattedStringResource(Res.string.object_info_image_credit, it),
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = 2.dp),
-            )
-        }
     }
 }
 
@@ -735,3 +758,5 @@ private fun SolarEclipseRow(eclipse: SolarEclipseCircumstances) {
 /** The fun fact's emphasis against the description above it (Material's medium emphasis). */
 private const val FUN_FACT_ALPHA = 0.74f
 private const val PERCENT = 100
+
+private val SCROLL_FADE_HEIGHT = 32.dp
