@@ -8,8 +8,6 @@
 <p>Stars now vary smoothly in size, show their real colours, and thin out toward the horizon.</p>
 <h2>And more</h2>
 <p>Info cards show current magnitudes for planets, the Moon and the Sun, plus assorted enhancements and bug fixes.</p>
-<h2>About the release name</h2>
-<p><b>Curiosity</b> is the NASA rover that has explored Gale crater on Mars since 2012, studying whether the planet could once have supported microbial life.</p>
     ]]></string>
     <string name="whats_new_content_ios" translation_description="HTML content for the iPhone release, shown in the What's new screen and the post-update dialog in place of the longer release notes of earlier versions. Please do not change the &lt; and &gt; markup."><![CDATA[
 <h1>What\'s new on iPhone and iPad</h1>
@@ -18,18 +16,20 @@
 <li><b>A more natural sky:</b> stars vary smoothly in size, show their real colours, and thin out toward the horizon.</li>
 <li><b>And more:</b> current magnitudes on info cards, Sky Map follows your iOS per-app language setting, plus assorted enhancements and bug fixes.</li>
 </ul>
+    ]]></string>
+    <string name="whats_new_release_name" translation_description="HTML section closing the What's new dialog and screen, explaining the release's code name. Please do not change the &lt; and &gt; markup."><![CDATA[
 <h2>About the release name</h2>
 <p><b>Curiosity</b> is the NASA rover that has explored Gale crater on Mars since 2012, studying whether the planet could once have supported microbial life.</p>
     ]]></string>
     <string name="whats_new_ios_announcement" translation_description="HTML paragraph leading the What's new dialog and screen on Android, announcing the iPhone version. The link target must not change. Please do not change the &lt; and &gt; markup."><![CDATA[
-<h1>Sky Map is now on iPhone</h1>
+<h2>Sky Map is now on iPhone</h2>
 <p>Sky Map is now available for iPhone too. Know someone who would like it? Send them to <a href="https://getskymap.app">getskymap.app</a>, or share the app from the <b>Support</b> screen.</p>
     ]]></string>
     <string name="whats_new_support_link" translation_description="HTML paragraph in the What's new dialog pointing to the Support screen. The link target skymap://support must not change. Please do not change the &lt; and &gt; markup."><![CDATA[
 <h1>Support Sky Map</h1>
 <p>Sky Map is free and open source. <a href="skymap://support">Find out how you can help.</a></p>
     ]]></string>
-    <string name="beta_user_help_text" translation_description="Usually-empty HTML content shown to beta testers asking for feedback, appended in the What's new dialog and the Help screen. Please do not change the &lt; and &gt; markup."><![CDATA[<h2>Thanks for testing</h2>
+    <string name="beta_user_help_text" translation_description="Usually-empty HTML content shown to beta testers asking for feedback, appended in the What's new dialog and the Help screen. Please do not change the &lt; and &gt; markup."><![CDATA[<h1>Thanks for testing</h1>
 <p>This beta is about seeing the sky the way you see it. Open the <b>Layers</b> sheet and try the <b>Faintest object</b> presets (City, Suburb, Country, Dark) and the slider, then try <b>Check my sky</b> and tell us whether the result matches the stars you can really see. Also look at how stars now vary in size and colour, and thin out near the horizon. Tell us what feels right or wrong from the <b>Support</b> screen.</p>
 <h2>Help us tune through-camera mode</h2>
 <p>Turn on <b>Through-camera mode</b> in the Layers sheet, line the drawn sky up with the real one, and share a photo. Pick the <b>Side by side</b> layout, which is the most useful to us because it shows the camera photo and the drawn sky separately. Each shared photo has a strip of technical details along the bottom, including your phone model. We use it to calibrate the camera for different phones, so please don\'t crop it off.</p>

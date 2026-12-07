@@ -29,6 +29,7 @@ import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.ui.common.StyledHtml
 import com.google.android.stardroid.ui.common.betaHelpHtml
 import com.google.android.stardroid.ui.common.iosAnnouncementHtml
+import com.google.android.stardroid.ui.common.releaseNameHtml
 import com.google.android.stardroid.ui.common.topBarWindowInsets
 import com.google.android.stardroid.ui.common.whatsNewContentResource
 import com.google.android.stardroid.ui.resources.Res
@@ -72,12 +73,12 @@ fun WhatsNewScreen(
         // The "New in version X" heading is dropped for the 2.0 launch copy, which opens with
         // its own splash line instead — restore it for later point releases once the launch
         // announcement has aged out.
-        // The beta note leads for the same reason as in WhatsNewDialog: it shouldn't get
-        // buried below a long feature list.
+        // The beta note leads, as in WhatsNewDialog, so testers see the ask first.
         val html =
-            iosAnnouncementHtml() +
-                betaHelpHtml() +
+            betaHelpHtml() +
                 stringResource(whatsNewContentResource) +
+                iosAnnouncementHtml() +
+                releaseNameHtml() +
                 stringResource(Res.string.credits_body)
         StyledHtml(
             html,

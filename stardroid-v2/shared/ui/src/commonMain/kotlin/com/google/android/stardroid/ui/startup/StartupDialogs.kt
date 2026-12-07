@@ -25,6 +25,7 @@ import com.google.android.stardroid.ui.common.APP_LINK_SCHEME
 import com.google.android.stardroid.ui.common.StyledHtml
 import com.google.android.stardroid.ui.common.betaHelpHtml
 import com.google.android.stardroid.ui.common.iosAnnouncementHtml
+import com.google.android.stardroid.ui.common.releaseNameHtml
 import com.google.android.stardroid.ui.common.whatsNewContentResource
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.dialog_ok_button
@@ -43,8 +44,8 @@ private const val SUPPORT_LINK = "${APP_LINK_SCHEME}support"
 expect fun appVersionName(): String
 
 /**
- * v1 `WhatsNewDialogFragment`: the support ask and beta-feedback note lead, ahead of the
- * per-release feature list, so a long feature list can't push the support ask below the fold.
+ * v1 `WhatsNewDialogFragment`: the beta-feedback note leads, then the per-release feature list,
+ * the iPhone announcement, the release name and the support ask.
  * Shown on upgrades (never fresh installs — the warm welcome marks it seen). Any dismissal marks
  * the current version seen, as v1's single OK/close path did.
  */
@@ -67,10 +68,11 @@ fun WhatsNewDialog(
             // with its own splash line instead — restore it for later point releases once the
             // launch announcement has aged out.
             val html =
-                iosAnnouncementHtml() +
-                    stringResource(Res.string.whats_new_support_link) +
-                    betaHelpHtml() +
-                    stringResource(whatsNewContentResource)
+                betaHelpHtml() +
+                    stringResource(whatsNewContentResource) +
+                    iosAnnouncementHtml() +
+                    releaseNameHtml() +
+                    stringResource(Res.string.whats_new_support_link)
             StyledHtml(
                 html,
                 nightMode = nightMode,

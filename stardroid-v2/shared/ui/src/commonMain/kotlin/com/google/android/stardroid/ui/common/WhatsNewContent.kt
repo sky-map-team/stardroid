@@ -13,6 +13,7 @@ import androidx.compose.runtime.Composable
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.beta_user_help_text
 import com.google.android.stardroid.ui.resources.whats_new_ios_announcement
+import com.google.android.stardroid.ui.resources.whats_new_release_name
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -35,3 +36,6 @@ internal fun betaHelpHtml(): String =
 @Composable
 internal fun iosAnnouncementHtml(): String =
     if (iosAnnouncementShown) stringResource(Res.string.whats_new_ios_announcement) else ""
+
+@Composable
+internal fun releaseNameHtml(): String = stringResource(Res.string.whats_new_release_name)
