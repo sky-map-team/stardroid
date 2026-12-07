@@ -14,13 +14,16 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.R
 import com.google.android.stardroid.analytics.AnalyticsEvents
@@ -58,36 +61,49 @@ fun WidgetPromoRow(
         return
     }
     Surface(
-        color = MaterialTheme.colorScheme.surfaceVariant,
-        shape = MaterialTheme.shapes.medium,
+        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        shape = MaterialTheme.shapes.large,
         modifier =
             Modifier
                 .fillMaxWidth()
                 .padding(top = 12.dp),
     ) {
-        Column(modifier = Modifier.padding(start = 12.dp, top = 8.dp, bottom = 8.dp)) {
-            Text(
-                stringResource(
-                    if (sunCard) {
-                        R.string.sun_widget_promo_title
-                    } else {
-                        R.string.moon_widget_promo_title
-                    },
-                ),
-                style = MaterialTheme.typography.titleSmall,
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            modifier = Modifier.padding(start = 14.dp, top = 12.dp, end = 12.dp, bottom = 12.dp),
+        ) {
+            Icon(
+                painter = painterResource(R.drawable.ic_widgets_promo),
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.onSurface,
             )
-            Text(
-                stringResource(
-                    if (sunCard) {
-                        R.string.sun_widget_promo_subtitle
-                    } else {
-                        R.string.moon_widget_promo_subtitle
-                    },
-                ),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            AddWidgetButton(MoonWidgetReceiver::class.java, source)
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    stringResource(
+                        if (sunCard) {
+                            R.string.sun_widget_promo_title
+                        } else {
+                            R.string.moon_widget_promo_title
+                        },
+                    ),
+                    style = MaterialTheme.typography.titleSmall,
+                )
+                Text(
+                    stringResource(
+                        if (sunCard) {
+                            R.string.sun_widget_promo_subtitle
+                        } else {
+                            R.string.moon_widget_promo_subtitle
+                        },
+                    ),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 2,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+            AddWidgetButton(MoonWidgetReceiver::class.java, source, outlined = true)
         }
     }
 }
