@@ -55,8 +55,8 @@ sealed interface Upcoming {
 data class CardLive(
     val now: List<CardFact> = emptyList(),
     val upcoming: Upcoming? = null,
+    /** The map's time, which time travel moves; upcoming rows count days ("in 2 days") from it. */
+    val time: Instant,
     /** A constellation's stick figure, J2000 polylines for the band; empty for anything else. */
     val figure: List<List<RaDec>> = emptyList(),
-    /** The map's time, which time travel moves; upcoming rows count days ("in 2 days") from it. */
-    val time: Instant? = null,
 )

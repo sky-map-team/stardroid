@@ -282,10 +282,12 @@ class ObjectInfoViewModel(
         liveJob =
             viewModelScope.launch {
                 val figure = async { figureFor(info) }
+                // One map time for the whole card, so its sections cannot disagree.
+                val time = now()
                 // Now facts first: the upcoming search can take a moment.
-                val facts = withContext(computeContext) { nowFactsFor(info) }
-                _live.value = CardLive(facts, time = now(), figure = figure.await())
-                upcomingFor(info)?.let { upcoming ->
+                val facts = withContext(computeContext) { nowFactsFor(info, time) }
+                _live.value = CardLive(facts, time = time, figure = figure.await())
+                upcomingFor(info, time)?.let { upcoming ->
                     // The pass lambdas are caller-supplied and may not check for cancellation, so
                     // a card switched away from mid-search must not write under the new card.
                     ensureActive()
@@ -294,9 +296,11 @@ class ObjectInfoViewModel(
             }
     }
 
-    private suspend fun nowFactsFor(info: ObjectInfo): List<CardFact> =
+    private suspend fun nowFactsFor(
+        info: ObjectInfo,
+        time: Instant,
+    ): List<CardFact> =
         buildList {
-            val time = now()
             val observer = location()
             val body = SolarSystemIds.bodyFor(info.id)
             val liveMagnitude = body?.let { ephemeris.magnitude(it, time) }
@@ -318,10 +322,10 @@ class ObjectInfoViewModel(
                 }
             if (hidden) add(CardFact.TooFaint)
             if (liveMagnitude != null) add(CardFact.Magnitude(liveMagnitude))
-            riseSetFor(info)?.let { add(CardFact.RiseSet(it)) }
+            riseSetFor(info, time)?.let { add(CardFact.RiseSet(it)) }
             if (info.id == MOON_ID) {
                 // The widget's own model, so the card and the widget cannot disagree.
-                val moon = moonWidgetModel(now(), location = null)
+                val moon = moonWidgetModel(time, location = null)
                 val mirrored = location().latitudeDeg < 0.0
                 add(CardFact.MoonPhase(moon.phase, moon.illuminationPercent, mirrored))
                 add(CardFact.MoonAge(moon.dayOfCycle))
@@ -339,13 +343,16 @@ class ObjectInfoViewModel(
     }
 
     /** The card's upcoming section, `null` for objects with no source of one (D141 §3.2). */
-    private suspend fun upcomingFor(info: ObjectInfo): Upcoming? {
+    private suspend fun upcomingFor(
+        info: ObjectInfo,
+        time: Instant,
+    ): Upcoming? {
         val noradId = SatelliteIds.noradIdFor(info.id)
         return when {
             noradId != null -> upcomingPassesFor(noradId)
             // Before the target lookup, which would treat the Moon as a body with nothing to say.
-            info.id == MOON_ID -> moonUpcoming()
-            else -> eventTargetFor(info)?.let { upcomingForTarget(it) }
+            info.id == MOON_ID -> moonUpcoming(time)
+            else -> eventTargetFor(info)?.let { upcomingForTarget(it, time) }
         }
     }
 
@@ -362,9 +369,12 @@ class ObjectInfoViewModel(
 
     // Only a section when there is something to say: most planets are not well placed tonight,
     // and "not well placed" on every one of them would be noise.
-    private suspend fun upcomingForTarget(target: EventTarget): Upcoming? =
+    private suspend fun upcomingForTarget(
+        target: EventTarget,
+        time: Instant,
+    ): Upcoming? =
         withContext(computeContext) {
-            upcomingEvents(target, now(), location(), TimeZone.currentSystemDefault(), ephemeris)
+            upcomingEvents(target, time, location(), TimeZone.currentSystemDefault(), ephemeris)
         }.takeIf { it.isNotEmpty() }?.let { Upcoming.Events(it) }
 
     // An empty pass list means "nothing coming" or "too stale to say", and the card says which.
@@ -377,9 +387,8 @@ class ObjectInfoViewModel(
 
     // The eclipse uses MeeusEphemeris, not [ephemeris]: its timing needs the accurate,
     // precession-consistent Sun/Moon frame (D84). The phases use the widget's ephemeris.
-    private suspend fun moonUpcoming(): Upcoming =
+    private suspend fun moonUpcoming(time: Instant): Upcoming =
         withContext(computeContext) {
-            val time = now()
             val phases =
                 listOf(LunarPhase.FULL, LunarPhase.NEW).map { phase ->
                     val at = nextLunarPhaseEvent(phase, time, ephemeris)
@@ -400,11 +409,13 @@ class ObjectInfoViewModel(
      * else sits fixed at its catalog position; card-only objects have no line at all. When
      * neither event converges, the current altitude tells circumpolar from never-up.
      */
-    private fun riseSetFor(info: ObjectInfo): RiseSetState? {
+    private fun riseSetFor(
+        info: ObjectInfo,
+        after: Instant,
+    ): RiseSetState? {
         // A satellite's position is a snapshot, not fixed: it crosses the sky in minutes, so
         // solving rise/set from it is meaningless. The pass row says when to look instead.
         if (SatelliteIds.noradIdFor(info.id) != null) return null
-        val after = now()
         val observer = location()
         val body =
             SolarSystemIds.bodyFor(info.id)

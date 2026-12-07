@@ -71,7 +71,6 @@ import com.google.android.stardroid.ui.resources.tonight_trailing_direction
 import com.google.android.stardroid.ui.resources.tonight_trailing_moon
 import com.google.android.stardroid.ui.resources.upcoming_shower_peak_title
 import com.google.android.stardroid.ui.resources.upcoming_well_placed
-import kotlinx.datetime.Clock
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
@@ -90,13 +89,11 @@ private val BADGE_WIDTH = 44.dp
 @Composable
 internal fun UpcomingSection(
     upcoming: Upcoming,
-    time: Instant?,
+    time: Instant,
 ) {
-    val wallClock = remember { Clock.System.now() }
-    val now = time ?: wallClock
     // No empty panel when every event is one the card has no row for.
     if (upcoming is Upcoming.Events &&
-        upcoming.events.none { it is SkyEvent.SatellitePassTonight || badgeTime(it, now) != null }
+        upcoming.events.none { it is SkyEvent.SatellitePassTonight || badgeTime(it, time) != null }
     ) {
         return
     }
@@ -109,7 +106,7 @@ internal fun UpcomingSection(
                         .filterIsInstance<SkyEvent.SatellitePassTonight>()
                         .map { it.pass }
                 if (passes.isNotEmpty()) SatellitePassRow(passes, passTimesReliable = true)
-                EventRows(upcoming.events, now)
+                EventRows(upcoming.events, time)
             }
             is Upcoming.NothingComing ->
                 when (upcoming.kind) {

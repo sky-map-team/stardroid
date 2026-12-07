@@ -67,6 +67,7 @@ import kotlinx.datetime.Instant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TestTimeSource
@@ -581,7 +582,33 @@ class ObjectInfoViewModelTest {
 
             vm.show(SIRIUS_ID)
             runCurrent()
-            assertThat(vm.live.value?.time).isEqualTo(NOW + 3.hours)
+
+            val live = vm.live.value
+            assertThat(live?.time).isEqualTo(NOW + 3.hours)
+            assertThat(live).isEqualTo(CardLive(live?.now.orEmpty(), null, NOW + 3.hours))
+        }
+
+    @Test
+    fun `the card time is the travelled time and survives the upcoming update`() =
+        testScope.runCurrentTest {
+            val travelled = NOW + 400.days
+            val gate = CompletableDeferred<List<SatellitePass>>()
+            val vm =
+                viewModel(
+                    satellites = listOf(issAt(SIRIUS_POSITION)),
+                    passSearch = { gate.await() },
+                    at = travelled,
+                )
+
+            vm.show(ISS_ID)
+            runCurrent()
+            assertThat(vm.live.value).isEqualTo(CardLive(emptyList(), null, travelled))
+
+            gate.complete(listOf(pass()))
+            runCurrent()
+            val live = vm.live.value
+            assertThat(live?.upcoming).isInstanceOf(Upcoming.Events::class)
+            assertThat(live).isEqualTo(CardLive(emptyList(), live?.upcoming, travelled))
         }
 
     @Test
