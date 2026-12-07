@@ -134,6 +134,28 @@ class StartupViewModelTest {
         }
 
     @Test
+    fun `What's New logs its exposure and the support ask taps`() =
+        runTest(dispatcher.scheduler) {
+            val analytics = FakeAnalytics()
+            val viewModel = StartupViewModel(router, state, analytics)
+            dispatcher.scheduler.runCurrent()
+
+            viewModel.whatsNewShown()
+            viewModel.whatsNewSupportAction(AnalyticsEvents.SUPPORT_ACTION_BMAC_WHATS_NEW)
+
+            assertThat(analytics.eventNames())
+                .containsExactly(
+                    AnalyticsEvents.WHATS_NEW_SHOWN_EVENT,
+                    AnalyticsEvents.SUPPORT_ACTION_EVENT,
+                ).inOrder()
+            assertThat(analytics.events[1].params)
+                .containsEntry(
+                    AnalyticsEvents.SUPPORT_ACTION_VALUE,
+                    AnalyticsEvents.SUPPORT_ACTION_BMAC_WHATS_NEW,
+                )
+        }
+
+    @Test
     fun `skipping the warm welcome still marks it seen but logs the skip`() =
         runTest(dispatcher.scheduler) {
             val analytics = FakeAnalytics()
