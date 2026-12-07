@@ -51,6 +51,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.toUpperCase
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.android.stardroid.astronomy.LunarEclipseCircumstances
@@ -267,6 +268,16 @@ fun ObjectInfoBody(
                         name = info.name,
                         nightMode = nightMode,
                         onTap = { onImageTap(info) },
+                        topPadding =
+                            if (distinctOtherNames(
+                                    info.name,
+                                    info.otherNames,
+                                ).isEmpty()
+                            ) {
+                                0.dp
+                            } else {
+                                12.dp
+                            },
                     )
                 }
             }
@@ -327,6 +338,7 @@ private fun CelestialImage(
     name: String,
     nightMode: Boolean,
     onTap: () -> Unit,
+    topPadding: Dp,
 ) {
     val bitmap = rememberCelestialImage(imageRef)
     bitmap?.let { image ->
@@ -343,6 +355,7 @@ private fun CelestialImage(
                 },
             modifier =
                 Modifier
+                    .padding(top = topPadding)
                     .fillMaxWidth()
                     .height(180.dp)
                     .clip(RoundedCornerShape(8.dp))

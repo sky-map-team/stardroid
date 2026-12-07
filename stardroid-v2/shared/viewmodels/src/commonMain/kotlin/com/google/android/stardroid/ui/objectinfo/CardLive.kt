@@ -17,7 +17,12 @@ import com.google.android.stardroid.math.RaDec
 sealed interface CardFact {
     data class RiseSet(val state: RiseSetState) : CardFact
 
-    data class MoonPhase(val phase: LunarPhase, val illuminationPercent: Int) : CardFact
+    data class MoonPhase(
+        val phase: LunarPhase,
+        val illuminationPercent: Int,
+        /** True south of the equator, where the lit side is seen mirrored left to right. */
+        val mirrored: Boolean = false,
+    ) : CardFact
 
     /** Live apparent magnitude of a solar-system body; shown instead of the catalog row. */
     data class Magnitude(val value: Double) : CardFact

@@ -66,11 +66,23 @@ private sealed interface TableRow {
     data class FullWidth(val text: String) : TableRow
 }
 
+private fun nameKey(name: String): String = name.filter { it.isLetterOrDigit() }.lowercase()
+
+/** [names] minus any that match [name] or an earlier one, ignoring case and punctuation. */
+internal fun distinctOtherNames(
+    name: String,
+    names: List<String>,
+): List<String> {
+    val seen = mutableSetOf(nameKey(name))
+    return names.filter { seen.add(nameKey(it)) }
+}
+
 @Composable
 internal fun OtherNames(info: ObjectInfo) {
-    if (info.otherNames.isEmpty()) return
+    val names = distinctOtherNames(info.name, info.otherNames)
+    if (names.isEmpty()) return
     Text(
-        info.otherNames.joinToString(" · "),
+        names.joinToString(" · "),
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
         modifier = Modifier.padding(top = 8.dp),

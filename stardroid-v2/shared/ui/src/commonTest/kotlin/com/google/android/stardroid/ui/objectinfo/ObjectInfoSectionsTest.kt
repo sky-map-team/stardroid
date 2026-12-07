@@ -59,4 +59,26 @@ class ObjectInfoSectionsTest {
         assertEquals(1f, terminatorHalfWidth(1f))
         assertTrue(abs(terminatorHalfWidth(0.07f) - 0.86f) < 0.001f)
     }
+
+    @Test
+    fun `other names drop a punctuation-free repeat and keep the first spelling`() {
+        val names = listOf("Orion's Belt", "Orions Belt", "Three Marys")
+        assertEquals(
+            listOf("Orion's Belt", "Three Marys"),
+            distinctOtherNames("Orion", names),
+        )
+    }
+
+    @Test
+    fun `other names drop the card's own name and case variants`() {
+        assertEquals(
+            listOf("M 42"),
+            distinctOtherNames("Orion Nebula", listOf("ORION nebula", "M 42")),
+        )
+    }
+
+    @Test
+    fun `other names keep non Latin names apart`() {
+        assertEquals(listOf("猎户座", "オリオン"), distinctOtherNames("Orion", listOf("猎户座", "オリオン")))
+    }
 }
