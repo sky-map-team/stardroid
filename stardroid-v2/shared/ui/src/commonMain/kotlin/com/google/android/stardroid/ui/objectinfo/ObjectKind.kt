@@ -25,7 +25,7 @@ private val DEEP_SKY_TYPES =
 private val CONSTELLATION_TYPES = listOf("constellation", "asterism").map(::TypeCode)
 
 /** The layer icon for a type, shared with the map's layer list. */
-fun kindIcon(type: TypeCode): DrawableResource? =
+fun kindIcon(type: TypeCode): DrawableResource =
     when {
         type.isA(TypeCode("star")) -> Res.drawable.ic_layer_stars
         DEEP_SKY_TYPES.any(type::isA) -> Res.drawable.ic_layer_deep_sky
