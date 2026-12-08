@@ -83,7 +83,8 @@ fun nightWindow(
 
     val sunset = samples.crossing(night.first - 1, night.first, horizon)
     // A coming night that runs off the span (the Sun's last setting before polar night) stays
-    // open-ended.
+    // open-ended. Its twilight runs end before the span does: a Sun that stays below -12° at noon
+    // would already make the night under way POLAR_NIGHT.
     val sunrise =
         if (night.last == lastIndex) null else samples.crossing(night.last, night.last + 1, horizon)
     val end = sunrise ?: times[lastIndex]
