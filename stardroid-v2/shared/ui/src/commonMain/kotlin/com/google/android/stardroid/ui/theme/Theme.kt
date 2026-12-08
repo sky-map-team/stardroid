@@ -13,7 +13,9 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import com.google.android.stardroid.render.api.Rgba
 
 /**
@@ -38,6 +40,9 @@ fun SkyMapTheme(
  * must be red-shifted explicitly to preserve dark adaptation.
  */
 val NightPhotoTint = Color(0xFFB03030)
+
+fun nightPhotoFilter(nightMode: Boolean): ColorFilter? =
+    if (nightMode) ColorFilter.tint(NightPhotoTint, BlendMode.Modulate) else null
 
 /**
  * The two-tier status palette (AGENTS.md): day colors carry meaning by hue; the night set is
@@ -265,10 +270,18 @@ private val NightColors =
         background = Color.Black,
         onBackground = Color(0xFFB03030),
         surface = Color(0xFF150000),
-        // The sky box behind the Faintest object legend; unset it falls back to a non-red default.
+        // Container ramp steps up from surface in dark red; unset roles fall back to the
+        // baseline grey.
+        surfaceDim = Color(0xFF0D0000),
+        surfaceBright = Color(0xFF360000),
         surfaceContainerLowest = Color(0xFF080000),
+        surfaceContainerLow = Color(0xFF180000),
+        surfaceContainer = Color(0xFF1C0000),
+        surfaceContainerHigh = Color(0xFF240000),
+        surfaceContainerHighest = Color(0xFF2D0000),
         onSurface = Color(0xFFB03030),
         surfaceVariant = Color(0xFF200000),
         onSurfaceVariant = Color(0xFFA03030),
         outline = Color(0xFF702020),
+        outlineVariant = Color(0xFF401010),
     )

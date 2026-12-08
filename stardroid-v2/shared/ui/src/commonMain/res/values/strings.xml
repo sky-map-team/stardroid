@@ -308,7 +308,7 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="object_info_solar_eclipse_covered" translation_description="How much of the Sun\'s area the Moon covers at the deepest point of a solar eclipse. %1$d is a percentage.">%1$d%% of the Sun covered</string>
     <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">Ring of fire %1$s – %2$s</string>
     <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">Never look at the Sun without eclipse glasses.</string>
-    <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">Image: %1$s</string>
+    <string name="object_info_image_credit" translation_description="Attribution line in the full-screen view of the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">Image: %1$s</string>
     <string name="object_info_fun_fact_label" translation_description="Accessibility description of the lightbulb icon beside the fun fact on the object info card">Fun fact</string>
     <string name="object_info_tonight" translation_description="Small heading above tonight\'s facts about an object on its info card: when it rises and sets, and its brightness. Shown in capitals, so keep it short.">Tonight</string>
     <string name="object_info_details" translation_description="Small heading above an object\'s fixed facts on its info card: distance, size, mass. Shown in capitals, so keep it short.">Details</string>
