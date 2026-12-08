@@ -47,3 +47,18 @@ tasks.register<JavaExec>("exportNameCorpus") {
         CommandLineArgumentProvider { listOf(sourceDir, corpus.get().asFile.absolutePath) },
     )
 }
+
+// Tonight's-pick pool and the meteor showers, for :core:events's pick simulation
+// (tonight-sheet-redesign.md §6.7), which runs only on request.
+tasks.register<JavaExec>("exportPickPool") {
+    val sourceDir = sourceData
+    val outDir = layout.buildDirectory.dir("pick-pool")
+    classpath = sourceSets["main"].runtimeClasspath
+    mainClass.set("com.google.android.stardroid.data.generator.PickPoolExport")
+    inputs.dir(sourceDir).withPropertyName("sourceData")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    outputs.dir(outDir).withPropertyName("pickPool")
+    argumentProviders.add(
+        CommandLineArgumentProvider { listOf(sourceDir, outDir.get().asFile.absolutePath) },
+    )
+}
