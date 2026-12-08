@@ -147,6 +147,7 @@ class ObjectInfoViewModelTest {
         searchPin: PinnedObject? = null,
         skySettings: SkySettings? = null,
         searchPinBody: SolarSystemBody? = null,
+        observer: LatLong = LONDON,
     ): ObjectInfoViewModel {
         require(skySettings == null || magnitudeLimit == null) { "set the limit on skySettings" }
         // Each view model gets its own limit; SkySettings reads 6.5 and fainter as no limit.
@@ -167,7 +168,7 @@ class ObjectInfoViewModelTest {
             now = { at },
             settings = settings,
             skySettings = sky,
-            location = { LONDON },
+            location = { observer },
             computeContext = UnconfinedTestDispatcher(dispatcher.scheduler),
             moonWidgetPlaced = moonWidgetPlaced,
             satellites = { satellites },
@@ -1176,9 +1177,38 @@ class ObjectInfoViewModelTest {
             val now = vm.live.value?.now.orEmpty()
             assertThat(now.filterIsInstance<CardFact.RiseSet>()).isNotEmpty()
             assertThat(now.filterIsInstance<CardFact.MoonPhase>())
-                .isEqualTo(listOf(CardFact.MoonPhase(expected.phase, expected.illuminationPercent)))
+                .isEqualTo(
+                    listOf(
+                        CardFact.MoonPhase(
+                            expected.phase,
+                            expected.illuminationPercent,
+                            expected.waxing,
+                            mirrored = false,
+                        ),
+                    ),
+                )
             assertThat(now.filterIsInstance<CardFact.MoonAge>())
                 .isEqualTo(listOf(CardFact.MoonAge(expected.dayOfCycle)))
+        }
+
+    @Test
+    fun `the Moon phase is mirrored for a southern observer only`() =
+        testScope.runCurrentTest {
+            val moonId = SolarSystemIds.idFor(SolarSystemBody.MOON)
+            repository.infos[moonId] = objectInfo(moonId, "Moon")
+            val flags =
+                listOf(SYDNEY, LONDON, LatLong(0.0, 0.0)).map { place ->
+                    val vm = viewModel(observer = place)
+                    vm.show(moonId)
+                    runCurrent()
+                    vm.live.value
+                        ?.now
+                        .orEmpty()
+                        .filterIsInstance<CardFact.MoonPhase>()
+                        .single()
+                        .mirrored
+                }
+            assertThat(flags).isEqualTo(listOf(true, false, false))
         }
 
     @Test
@@ -1507,6 +1537,7 @@ class ObjectInfoViewModelTest {
     private companion object {
         val NOW = Instant.parse("2026-07-03T21:00:00Z")
         val LONDON = LatLong(51.51, -0.13)
+        val SYDNEY = LatLong(-33.87, 151.21)
 
         const val WIDTH = 1080
         const val HEIGHT = 2280

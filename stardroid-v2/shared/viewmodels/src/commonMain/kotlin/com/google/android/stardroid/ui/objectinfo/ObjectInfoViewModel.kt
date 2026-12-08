@@ -322,7 +322,15 @@ class ObjectInfoViewModel(
             if (info.id == MOON_ID) {
                 // The widget's own model, so the card and the widget cannot disagree.
                 val moon = moonWidgetModel(now(), location = null)
-                add(CardFact.MoonPhase(moon.phase, moon.illuminationPercent))
+                val mirrored = location().latitudeDeg < 0.0
+                add(
+                    CardFact.MoonPhase(
+                        moon.phase,
+                        moon.illuminationPercent,
+                        moon.waxing,
+                        mirrored,
+                    ),
+                )
                 add(CardFact.MoonAge(moon.dayOfCycle))
             }
         }

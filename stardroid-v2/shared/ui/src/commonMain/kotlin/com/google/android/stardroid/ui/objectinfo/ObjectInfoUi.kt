@@ -36,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -49,6 +50,7 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.toUpperCase
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.android.stardroid.astronomy.LunarEclipseCircumstances
@@ -79,29 +81,15 @@ import com.google.android.stardroid.ui.resources.moon_phase_waning_crescent
 import com.google.android.stardroid.ui.resources.moon_phase_waning_gibbous
 import com.google.android.stardroid.ui.resources.moon_phase_waxing_crescent
 import com.google.android.stardroid.ui.resources.moon_phase_waxing_gibbous
-import com.google.android.stardroid.ui.resources.moon_widget_age
-import com.google.android.stardroid.ui.resources.moon_widget_illumination
-import com.google.android.stardroid.ui.resources.object_info_also_known_as
-import com.google.android.stardroid.ui.resources.object_info_always_above_horizon
-import com.google.android.stardroid.ui.resources.object_info_always_below_horizon
 import com.google.android.stardroid.ui.resources.object_info_close
-import com.google.android.stardroid.ui.resources.object_info_distance
 import com.google.android.stardroid.ui.resources.object_info_eclipse_greatest
 import com.google.android.stardroid.ui.resources.object_info_eclipse_totality
 import com.google.android.stardroid.ui.resources.object_info_find_in_sky
-import com.google.android.stardroid.ui.resources.object_info_fun_fact
-import com.google.android.stardroid.ui.resources.object_info_magnitude
-import com.google.android.stardroid.ui.resources.object_info_mass
-import com.google.android.stardroid.ui.resources.object_info_rises
 import com.google.android.stardroid.ui.resources.object_info_see_also
-import com.google.android.stardroid.ui.resources.object_info_sets
-import com.google.android.stardroid.ui.resources.object_info_size
 import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_annularity
 import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_covered
 import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_greatest
 import com.google.android.stardroid.ui.resources.object_info_solar_eclipse_safety
-import com.google.android.stardroid.ui.resources.object_info_spectral_class
-import com.google.android.stardroid.ui.resources.object_info_too_faint
 import com.google.android.stardroid.ui.resources.object_info_upcoming
 import com.google.android.stardroid.ui.resources.satellite_no_pass
 import com.google.android.stardroid.ui.resources.satellite_pass_col_magnitude
@@ -263,6 +251,8 @@ fun ObjectInfoBody(
     Column(modifier) {
         ObjectInfoHeader(info, live, nightMode, onImageTap)
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp)) {
+            val otherNames = remember(info) { distinctOtherNames(info.name, info.otherNames) }
+            OtherNames(otherNames)
             // An image that isn't the header (a chart) goes inset, first in the body.
             if (headerStyle(info) == CardHeaderStyle.BAND) {
                 info.imageRef?.let {
@@ -271,6 +261,7 @@ fun ObjectInfoBody(
                         name = info.name,
                         nightMode = nightMode,
                         onTap = { onImageTap(info) },
+                        topPadding = if (otherNames.isEmpty()) 0.dp else 12.dp,
                     )
                 }
             }
@@ -281,20 +272,9 @@ fun ObjectInfoBody(
                     modifier = Modifier.padding(top = 8.dp),
                 )
             }
-            info.funFact?.let {
-                // Set apart by lower emphasis, not italics: iOS's text renderer slants italics
-                // more steeply than Android's, which read as too much on the card. So the fun
-                // fact steps down from the body's onSurface to onSurfaceVariant at reduced
-                // opacity.
-                Text(
-                    formattedStringResource(Res.string.object_info_fun_fact, it),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = FUN_FACT_ALPHA),
-                    modifier = Modifier.padding(top = 8.dp),
-                )
-            }
-            OtherNames(info)
-            DataRows(info, live?.now.orEmpty())
+            info.funFact?.let { FunFactBox(it) }
+            TonightSection(info, live?.now.orEmpty())
+            DetailsSection(info)
             live?.upcoming?.let { UpcomingSection(it) }
             promoRow?.invoke()
             if (info.links.isNotEmpty()) {
@@ -317,109 +297,7 @@ fun ObjectInfoBody(
     }
 }
 
-/**
- * The "also known as" section: the object's alternative searchable names (aliases and catalog
- * designations), joined into one line. Now that search matches every name but map labels show
- * only the primary, this tells a user who searched, say, "M31" why the card is titled "Andromeda
- * Galaxy". Hidden when the object has no other names.
- */
-@Composable
-private fun OtherNames(info: ObjectInfo) {
-    if (info.otherNames.isEmpty()) return
-    Column(Modifier.padding(top = 8.dp)) {
-        Text(
-            stringResource(Res.string.object_info_also_known_as),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Text(
-            info.otherNames.joinToString(", "),
-            style = MaterialTheme.typography.bodySmall,
-        )
-    }
-}
-
-/** The v1 scientific-data section: label/value rows, absent fields skipped. */
-@Composable
-private fun DataRows(
-    info: ObjectInfo,
-    facts: List<CardFact>,
-) {
-    Column(Modifier.padding(top = 8.dp)) {
-        DataRow(Res.string.object_info_distance, info.distance)
-        DataRow(Res.string.object_info_size, info.size)
-        DataRow(Res.string.object_info_mass, info.mass)
-        DataRow(Res.string.object_info_spectral_class, info.spectralClass)
-        val liveMagnitude = facts.filterIsInstance<CardFact.Magnitude>().firstOrNull()?.value
-        DataRow(
-            Res.string.object_info_magnitude,
-            (liveMagnitude ?: info.magnitude)?.let { formatForLocale("%.1f", arrayOf(it)) },
-        )
-        facts.forEach { fact ->
-            when (fact) {
-                is CardFact.Magnitude -> Unit
-                is CardFact.RiseSet -> RiseSetRows(fact.state)
-                is CardFact.MoonPhase -> MoonPhaseRows(fact)
-                CardFact.TooFaint ->
-                    Text(
-                        stringResource(Res.string.object_info_too_faint),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-                is CardFact.MoonAge ->
-                    Text(
-                        formattedStringResource(Res.string.moon_widget_age, fact.dayOfCycle),
-                        style = MaterialTheme.typography.bodySmall,
-                    )
-            }
-        }
-    }
-}
-
-/**
- * The rise/set line (D51): the next crossings as locale short times — always within a day, so
- * the hour alone reads naturally — or the single circumpolar/never-rises line when the object
- * doesn't cross the horizon at the observer's location.
- */
-@Composable
-private fun RiseSetRows(riseSet: RiseSetState) {
-    when (riseSet) {
-        is RiseSetState.Times -> {
-            val formatter = rememberTimeFormatter()
-            DataRow(
-                Res.string.object_info_rises,
-                riseSet.rise?.let { formatter(it) },
-            )
-            DataRow(
-                Res.string.object_info_sets,
-                riseSet.set?.let { formatter(it) },
-            )
-        }
-        RiseSetState.AlwaysAbove ->
-            Text(
-                stringResource(Res.string.object_info_always_above_horizon),
-                style = MaterialTheme.typography.bodySmall,
-            )
-        RiseSetState.AlwaysBelow ->
-            Text(
-                stringResource(Res.string.object_info_always_below_horizon),
-                style = MaterialTheme.typography.bodySmall,
-            )
-    }
-}
-
-@Composable
-private fun MoonPhaseRows(fact: CardFact.MoonPhase) {
-    Text(stringResource(fact.phase.nameRes()), style = MaterialTheme.typography.bodySmall)
-    Text(
-        formattedStringResource(
-            Res.string.moon_widget_illumination,
-            fact.illuminationPercent,
-        ),
-        style = MaterialTheme.typography.bodySmall,
-    )
-}
-
-private fun LunarPhase.nameRes(): StringResource =
+internal fun LunarPhase.nameRes(): StringResource =
     when (this) {
         LunarPhase.NEW -> Res.string.moon_phase_new
         LunarPhase.WAXING_CRESCENT -> Res.string.moon_phase_waxing_crescent
@@ -430,23 +308,6 @@ private fun LunarPhase.nameRes(): StringResource =
         LunarPhase.LAST_QUARTER -> Res.string.moon_phase_last_quarter
         LunarPhase.WANING_CRESCENT -> Res.string.moon_phase_waning_crescent
     }
-
-@Composable
-private fun DataRow(
-    label: StringResource,
-    value: String?,
-) {
-    if (value == null) return
-    Row(Modifier.fillMaxWidth()) {
-        Text(
-            stringResource(label),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            modifier = Modifier.padding(end = 8.dp),
-        )
-        Text(value, style = MaterialTheme.typography.bodySmall)
-    }
-}
 
 /**
  * An image shown inset in the body rather than as the header (a constellation chart, see
@@ -461,6 +322,7 @@ private fun CelestialImage(
     name: String,
     nightMode: Boolean,
     onTap: () -> Unit,
+    topPadding: Dp,
 ) {
     val bitmap = rememberCelestialImage(imageRef)
     bitmap?.let { image ->
@@ -472,6 +334,7 @@ private fun CelestialImage(
             colorFilter = nightPhotoFilter(nightMode),
             modifier =
                 Modifier
+                    .padding(top = topPadding)
                     .fillMaxWidth()
                     .height(180.dp)
                     .clip(RoundedCornerShape(8.dp))
@@ -742,8 +605,6 @@ private fun SolarEclipseRow(eclipse: SolarEclipseCircumstances) {
     Text(stringResource(Res.string.object_info_solar_eclipse_safety), style = style)
 }
 
-/** The fun fact's emphasis against the description above it (Material's medium emphasis). */
-private const val FUN_FACT_ALPHA = 0.74f
 private const val PERCENT = 100
 
 // Tall enough to reach past a section gap to text; at most a third of a short landscape view.

@@ -319,6 +319,11 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">Never look at the Sun without eclipse glasses.</string>
     <string name="object_info_image_credit" translation_description="Attribution line in the full-screen view of the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">Image: %1$s</string>
     <string name="object_info_fun_fact" translation_description="An interesting trivia line on the object info card; %1$s is the fact text">Fun fact: %1$s</string>
+    <string name="object_info_fun_fact_label" translation_description="Accessibility description of the lightbulb icon beside the fun fact on the object info card">Fun fact</string>
+    <string name="object_info_tonight" translation_description="Small heading above tonight\'s facts about an object on its info card: when it rises and sets, and its brightness. Shown in capitals, so keep it short.">Tonight</string>
+    <string name="object_info_details" translation_description="Small heading above an object\'s fixed facts on its info card: distance, size, mass. Shown in capitals, so keep it short.">Details</string>
+    <string name="object_info_radiant_rises" translation_description="Label on a meteor shower\'s info card for the time its radiant (the point in the sky the meteors seem to come from) next rises above the horizon. Ends with a colon.">Radiant rises:</string>
+    <string name="object_info_radiant_sets" translation_description="Label on a meteor shower\'s info card for the time its radiant (the point in the sky the meteors seem to come from) next sets below the horizon. Ends with a colon.">Radiant sets:</string>
     <string name="object_info_distance" translation_description="Label for the object\'s distance from Earth on the info card">Distance:</string>
     <string name="object_info_size" translation_description="Label for the object\'s physical or angular size on the info card">Size:</string>
     <string name="object_info_mass" translation_description="Label for the object\'s mass on the info card">Mass:</string>
