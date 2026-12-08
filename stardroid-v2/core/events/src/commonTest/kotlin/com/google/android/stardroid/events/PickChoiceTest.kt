@@ -86,6 +86,30 @@ class PickChoiceTest {
     }
 
     @Test
+    fun `a forced repeat brings back what was picked longest ago`() {
+        val top = option("dso/top", score = 2.0)
+        val rested = option("dso/rested")
+        val history = List(5) { null } + rested.copied() + List(9) { null } + top.copied() + null
+
+        val decision = choose(night(top, rested), history)
+
+        assertThat(decision.option?.candidate?.id?.value).isEqualTo("dso/rested")
+        assertThat(decision.relaxed).isEqualTo(setOf(RotationRule.RECENT_REPEAT))
+    }
+
+    @Test
+    fun `without a forced repeat the score decides however long ago each was picked`() {
+        val top = option("dso/top", score = 2.0)
+        val rested = option("dso/rested")
+        val history = listOf(rested.copied()) + List(20) { null } + top.copied() + List(40) { null }
+
+        val decision = choose(night(top, rested), history)
+
+        assertThat(decision.option?.candidate?.id?.value).isEqualTo("dso/top")
+        assertThat(decision.relaxed).isEmpty()
+    }
+
+    @Test
     fun `the previous night's kind is skipped`() {
         val star = option("star/top", PickKind.STAR, score = 2.0)
         val cluster = option("dso/c")
@@ -208,7 +232,7 @@ class PickChoiceTest {
 
     @Test
     fun `each night's replay remembers what the night before really showed`() {
-        // These 15 nights stay inside one block (2026-12-03 to 2027-03-02) on purpose: only within
+        // These 15 nights stay inside one block (2026-12-18 to 2027-12-17) on purpose: only within
         // a block does the replay agree with what the night before showed (§6.8).
         val picker = TonightPicker(GREENWICH, PICK_TEST_POOL, null, emptyList(), KeplerianEphemeris)
         val first = JAN_NIGHT_DATE.plus(-5, DateTimeUnit.DAY)
@@ -225,8 +249,8 @@ class PickChoiceTest {
 
     @Test
     fun `a block's first night replays from the new block and still picks`() {
-        val firstNight = LocalDate(2027, 3, 3)
-        assertThat(firstNight.toEpochDays() % 90).isEqualTo(0)
+        val firstNight = LocalDate(2027, 12, 18)
+        assertThat(firstNight.toEpochDays() % 365).isEqualTo(0)
         val picker = TonightPicker(GREENWICH, PICK_TEST_POOL, null, emptyList(), KeplerianEphemeris)
 
         val decision = picker.decide(picker.nightOn(firstNight))

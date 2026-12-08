@@ -59,15 +59,15 @@ class PickHistoryTest {
     @Test
     fun `a history from another block or place is not used`() {
         val january = nightWindow(Instant.parse("2027-01-05T22:00:00Z"), GREENWICH)
-        val march = nightWindow(Instant.parse("2027-03-10T22:00:00Z"), GREENWICH)
+        val nextBlock = nightWindow(Instant.parse("2027-12-20T22:00:00Z"), GREENWICH)
         val history = pickHistory(january, GREENWICH, PICK_TEST_POOL, null, emptyList())
 
-        assertThat(history.covers(march, GREENWICH)).isFalse()
+        assertThat(history.covers(nextBlock, GREENWICH)).isFalse()
         assertThat(history.covers(january, LatLong(40.0, 0.0))).isFalse()
         assertThat(
-            pickTonight(march, GREENWICH, PICK_TEST_POOL, null, emptyList(), history = history),
+            pickTonight(nextBlock, GREENWICH, PICK_TEST_POOL, null, emptyList(), history = history),
         )
-            .isEqualTo(pickTonight(march, GREENWICH, PICK_TEST_POOL, null, emptyList()))
+            .isEqualTo(pickTonight(nextBlock, GREENWICH, PICK_TEST_POOL, null, emptyList()))
     }
 
     @Test
@@ -135,19 +135,18 @@ class PickHistoryTest {
         )
 
     private companion object {
-        // The test pool is small, so the 30-night rule is relaxed and the Orion Nebula returns.
         val GOLDEN_PICKS: List<String?> =
             listOf(
-                "dso/m42",
-                "dso/m45",
-                "dso/m42",
-                "dso/m45",
-                "dso/m42",
+                "star/capella",
+                "dso/m35",
+                "star/betelgeuse",
+                "dso/m31",
                 "dso/double_cluster",
                 "dso/m42",
+                "constellation/ursa_major",
                 "dso/m44",
-                "constellation/orion",
-                "star/betelgeuse",
+                "star/polaris",
+                "dso/m45",
             )
 
         /** [PICK_TEST_POOL] plus bright stars for the far south and a northern summer night. */

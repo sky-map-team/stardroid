@@ -166,11 +166,14 @@ class TonightPickSimulation {
                 "Every night of 2027 at longitude 0, faintest-star limit unset, with the " +
                     "${pool.size}-object pool and ${showers.size} showers from `source-data/`, " +
                     "and the weights of [tonight-sheet-redesign.md](tonight-sheet-redesign.md) " +
-                    "§6.4 untuned. Each night is decided as `pickTonight` decides it, replaying " +
+                    "§6.4–6.5. Each night is decided as `pickTonight` decides it, replaying " +
                     "its own history (§6.8). A night belongs to the date of its evening.",
             )
             appendLine()
-            appendLine("**Status: for maintainer review before W8** (§6.7).")
+            appendLine(
+                "**Status:** reviewed by the maintainer; this run has the decisions D151h–j " +
+                    "(365-night blocks, longest-ago forced repeats, radiant bonus 0.4).",
+            )
             appendLine()
             appendLine("## Timing")
             appendLine()
@@ -180,11 +183,11 @@ class TonightPickSimulation {
             )
             appendLine()
             appendLine(
-                "- One `pickTonight` call without a history, replaying up to tonight " +
-                    "(90 to 180 nights): ${timing.uncached}.",
+                "- One `pickTonight` call without a history, replaying from the block's warm-up " +
+                    "up to tonight: ${timing.uncached}.",
             )
             appendLine(
-                "- One `pickHistory` call, replaying a whole block (180 nights), once per " +
+                "- One `pickHistory` call, replaying a whole block and its warm-up, once per " +
                     "block: ${timing.block}.",
             )
             appendLine(
@@ -196,11 +199,11 @@ class TonightPickSimulation {
             appendLine(
                 "| Latitude | Nights with no pick | Objects never picked | Constellation share | " +
                     "Relaxed: 30-night repeat / same kind / one constellation a week | " +
-                    "Shortest repeat gap | Telescope picks | " +
+                    "Shortest / median repeat gap | Telescope picks | Shower radiant reasons | " +
                     "Replay disagreed with the night before | " +
-                    "Repeats within 30 nights with the 30-night rule in force |",
+                    "Block-boundary repeats (within 30 nights, rule not relaxed) |",
             )
-            appendLine("|---|---|---|---|---|---|---|---|---|")
+            appendLine("|---|---|---|---|---|---|---|---|---|---|")
             results.forEach { r ->
                 val picks = r.nights.mapNotNull { it.pick }
                 val never = pool.count { c -> picks.none { it.candidate.id == c.id } }
@@ -212,8 +215,10 @@ class TonightPickSimulation {
                         RotationRule.entries.joinToString(" / ") { rule ->
                             relaxedCount(r, rule).toString()
                         } +
-                        " | ${gap?.let { "${it.first} nights" } ?: "none"} | " +
+                        " | ${gap?.let { "${it.first}" } ?: "none"} / " +
+                        "${medianGap(r)?.toString() ?: "none"} nights | " +
                         "${r.nights.count { it.decision?.telescope == true }} | " +
+                        "${r.nights.count { it.pick?.reason is PickReason.ShowerRadiant }} | " +
                         "${disagreements(r).size} | ${unforcedRepeats(r).size} |",
                 )
             }
@@ -290,7 +295,7 @@ class TonightPickSimulation {
             val under30 = gaps.count { it.first < 30 }
             appendLine(
                 "- Repeats: ${gaps.size}, of which $under30 within 30 nights. " +
-                    "Median gap ${gaps.map { it.first }.sorted()[gaps.size / 2]} nights.",
+                    "Median gap ${medianGap(r)} nights.",
             )
             val unforced = unforcedRepeats(r)
             appendLine(
@@ -438,6 +443,9 @@ class TonightPickSimulation {
     }
 
     private fun shortestGap(r: LatitudeResult) = repeatGaps(r).minByOrNull { it.first }
+
+    private fun medianGap(r: LatitudeResult) =
+        repeatGaps(r).map { it.first }.sorted().let { it.getOrNull(it.size / 2) }
 
     private fun loadPool(file: File): List<FeaturedCandidate> =
         file.readLines().filter { it.isNotBlank() }.map { line ->

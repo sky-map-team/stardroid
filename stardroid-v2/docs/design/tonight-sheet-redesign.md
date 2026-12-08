@@ -473,8 +473,8 @@ A candidate qualifies when all of these hold:
    `score = 0.45 × interest + 0.2 × (bestAltitude ÷ 90) + 0.15 × min(1, window ÷ darkWindow) + 0.2 × season + bonus`
 
    `season` is 1 when the object crosses the meridian at the middle of the dark window, falling
-   linearly to 0 at six hours away. `bonus` is the topical reason's (§6.5). The weights are a
-   starting point; W7's simulation tunes them.
+   linearly to 0 at six hours away. `bonus` is the topical reason's (§6.5). The maintainer set
+   the weights from W7's simulation (D151j).
 3. **Rotation** (D151c). Repetition is the main risk, constellations above all. Apply in order,
    relaxing a rule only when it would leave nothing:
    1. skip anything picked on any of the previous **30** nights;
@@ -485,15 +485,21 @@ A candidate qualifies when all of these hold:
    (write the hash yourself, for example FNV-1a, so it is the same on JVM and iOS; never
    `String.hashCode` across platforms without checking).
 
-**Stateless history.** The picker stores nothing. To know the previous nights' picks, it works
-forward from a fixed start at the same location, picking each night in turn with the rules above.
-The start is 90 nights before the first night of tonight's 90-night block (blocks counted from
-1970-01-01), not 90 nights before tonight: see §6.8. The answer then depends only on the date and
-the location: it doesn't change when the sheet reopens, and Android and iOS agree. 90 to 180 nights
-× 87 candidates × about 80 altitude samples is about a million cheap evaluations (tens of
-milliseconds on the JVM, §6.8): run it off the main thread (the view model already builds the
-sheet in a coroutine). `pickHistory` replays a whole block once; cache it per block and location
-in the view model and pass it to `pickTonight`, and cache the pick per night.
+   When rule 1 had to be relaxed, the object picked **longest ago** wins instead, so a forced
+   repeat brings back what has rested longest (D151i). Anything never picked in the replayed
+   history counts as longest ago, and among those the score decides as above.
+
+**Stateless history** (D151h). The picker stores nothing. To know the previous nights' picks, it
+works forward from a fixed start at the same location, picking each night in turn with the rules
+above. The start is 90 nights before the first night of tonight's **365-night block** (blocks
+counted from 1970-01-01), not 90 nights before tonight: see §6.8. The answer then depends only on
+the date and the location: it doesn't change when the sheet reopens, and Android and iOS agree.
+Up to 455 nights × 87 candidates × about 80 altitude samples is a few million cheap evaluations
+(about 100 ms on the JVM, more on a phone, §6.8): run it off the main thread (the view model
+already builds the sheet in a coroutine). `pickHistory` replays a whole block once; cache it in
+the view model keyed by block and by every other argument (location, pool, faintest-star limit,
+showers), pass it to `pickTonight`, and cache the pick per night. A history that doesn't cover
+the night is ignored and the replay is redone, silently.
 
 ### 6.5 Topical reasons
 
@@ -504,7 +510,7 @@ highest bonus is shown.
 | Reason | When | Bonus | String |
 |---|---|---|---|
 | Algol at minimum | `star/algol`, a minimum inside the window | 0.3 | `tonight_pick_algol` = "Fades to its dimmest around %1$s" |
-| Shower radiant | a `CONSTELLATION` in a shower's `constellationIds`, on that shower's peak night | 0.2 | `tonight_pick_radiant` = "Home of the %1$s, peaking tonight" |
+| Shower radiant | a `CONSTELLATION` in a shower's `constellationIds`, on that shower's peak night | 0.4 (D151j) | `tonight_pick_radiant` = "Home of the %1$s, peaking tonight" |
 | Close to the Moon | `CLUSTER`, `STAR` or `CONSTELLATION` within 5° of the Moon at the window's middle, Moon 50% lit or less | 0.15 | `tonight_pick_near_moon` = "Close to the Moon tonight" |
 | At its best | crosses the meridian within an hour of the dark window's middle | 0.1 | `tonight_pick_best` = "At its best this month" |
 | Bright Moon | no other reason, and the Moon is more than 60% lit and up for over half the dark window | 0 | `tonight_pick_bright_moon` = "Bright Moon tonight, so a bright target" |
@@ -583,35 +589,55 @@ are in `PickEvaluator.kt`, Algol in `AlgolMinima.kt`. Where W7 had to choose or 
 - **`TonightPick` has `windowStart` and `windowEnd`**, not `window: TimeSpan`: W4 defines
   `TimeSpan` in `NightTimeline.kt`, and the two branches were built in parallel. W8 can swap them
   for a `TimeSpan`.
-- **History replays from a fixed block start.** The doc's replay of the 90 nights before tonight
-  starts from an empty history on a different night each time, so its idea of yesterday's pick
-  was usually not what yesterday showed: the first simulation run had repeats a median 3 to 8
-  nights apart, with the 30-night rule in force. Now nights are grouped in 90-night blocks counted
-  from 1970-01-01, and every night of a block replays from 90 nights before the block's first
-  night. Within a block the replay always agrees with what was shown; only a block's first night
-  (four a year) can disagree with the night before. Cost: 90 to 180 replayed nights.
+- **History replays from a fixed block start** (D151h). The doc's first plan, replaying the 90
+  nights before tonight, starts from an empty history on a different night each time, so its
+  idea of yesterday's pick was usually not what yesterday showed: the first simulation run had
+  repeats a median 3 to 8 nights apart, with the 30-night rule in force. Now nights are grouped
+  in **365-night blocks** counted from 1970-01-01, and every night of a block replays from **90
+  nights** before the block's first night. Within a block the replay always agrees with what was
+  shown; only a block's first night (once a year; 2027-12-18 in the simulation) can disagree with
+  the night before.
 
-  Two replays that start apart never converge, so after each block change the new replay has
-  forgotten the old one's picks, and for a couple of weeks it repeats objects shown in the last
-  30 nights: 20 to 50 such repeats a year, by latitude, in the 2027 simulation. Longer blocks
-  trade speed for fewer repeats. Simulated over 2027 at the eight latitudes of §6.7; times on the
-  JVM with a warm JIT at 51°N, median (slowest), on a busy machine, so read them as relative:
+  Two replays that start apart never converge, so after a block change the new replay has
+  forgotten the old one's picks, and for its first month it repeats objects shown in the 30
+  nights before. Longer blocks mean fewer block changes. The first sweep, over 2027 at the eight
+  latitudes of §6.7 with the rules as first built (score order on relaxation, radiant bonus 0.2),
+  counted the repeats a year the 30-night rule should have stopped:
 
-  | Block | Warm-up | Repeats a year the 30-night rule should have stopped | `pickTonight` alone | `pickHistory`, once a block | `pickTonight` with that history |
+  | Block | Warm-up | Repeats a year | `pickTonight` alone | `pickHistory`, once a block | `pickTonight` with that history |
   |---|---|---|---|---|---|
   | 90 nights | none | 42–60 | 12 ms (29 ms) | 24 ms (26 ms) | 0.1 ms (0.4 ms) |
-  | **90 nights** | **90 nights (as built)** | **20–50** | **39 ms (57 ms)** | **47 ms (52 ms)** | **0.1 ms (0.4 ms)** |
+  | 90 nights | 90 nights | 20–50 | 39 ms (57 ms) | 47 ms (52 ms) | 0.1 ms (0.4 ms) |
   | 180 nights | none | 23–27 | 20 ms (39 ms) | 40 ms (40 ms) | 0.0 ms (0.3 ms) |
   | 180 nights | 90 nights | 9–22 | 40 ms (59 ms) | 58 ms (60 ms) | 0.1 ms (0.3 ms) |
   | 365 nights | none | 7–13 | 40 ms (78 ms) | 78 ms (80 ms) | 0.1 ms (0.3 ms) |
 
+  2027 holds only one 365-night boundary, so to choose the warm-up for 365-night blocks a
+  throwaway probe (not committed) counted, with the final rules, the repeats in the first 30
+  nights after each of 12 boundaries (2020–2031) at each of the eight latitudes:
+
+  | Block | Warm-up | Repeats per boundary, mean of 96 | `pickTonight` alone | `pickHistory`, once a block | `pickTonight` with that history |
+  |---|---|---|---|---|---|
+  | 365 nights | none | 14.4 | 40 ms (81 ms) | 80 ms (82 ms) | 0.06 ms (0.33 ms) |
+  | 365 nights | 30 nights | 11.1 | 46 ms (86 ms) | 85 ms (88 ms) | 0.05 ms (0.31 ms) |
+  | **365 nights** | **90 nights (as built)** | **10.3** | **59 ms (97 ms)** | **99 ms (105 ms)** | **0.05 ms (0.29 ms)** |
+
+  A 90-night warm-up cuts those repeats by about 30% for about 20% more replay, and it gives the
+  rules more than their 30 nights of memory at a block's first night, so it stays. About ten
+  repeats a year, all in the month after the block change, is the price of staying stateless.
+
+  **Timing caveat.** Every time here is on the JVM with a warm JIT at 51°N, median (slowest),
+  on a shared machine, so read them as relative. A phone will be several times slower, more so
+  in a cold process. W8 times `pickHistory` and `pickTonight` on a real Pixel before deciding
+  whether the view model also needs a disk cache of the block's history.
+
   `pickHistory` replays a whole block once, and `pickTonight(..., history = it)` then answers
-  each night of the block without replaying. With the view model caching that history, a longer
-  block costs one longer replay a block, not one a night.
+  each night of the block without replaying. With the view model caching that history, a block
+  costs one replay a year, not one a night.
 
   Storing the last 30 picks on the device would remove the repeats but make the pick depend on
-  what that device happened to show before, so two phones at the same place could disagree.
-  **Maintainer's choice**, with the simulation review.
+  what that device happened to show before, so two phones at the same place could disagree. The
+  maintainer chose to stay stateless (D151h).
 - **A night's date** is its evening's date in local mean time (longitude ÷ 15 hours from UT): the
   picker has no time zone. It is used for a shower's peak night and the tie-break hash.
 - **Sampling.** Every 10 minutes on a grid fixed to the epoch, inside the dark window. "At least
@@ -630,9 +656,16 @@ are in `PickEvaluator.kt`, Algol in `AlgolMinima.kt`. Where W7 had to choose or 
   epoch, Sky & Telescope's minimum of 2026-11-06 22:34 EST. GCVS's own epoch (HJD 2445641.5135)
   now predicts minima about four hours early. The tests check two other 2026 published minima.
 - **Tie-break:** 64-bit FNV-1a over the UTF-8 bytes of `"<yyyy-MM-dd>|<id>"`.
-- **Timing:** one `pickTonight` call without a history takes 20–60 ms on the JVM with a warm JIT
-  (median about 30–40 ms at 51°N), most of it the replayed nights' `nightWindow` calls. With a
-  cached `PickHistory` a night costs about 0.1 ms (table above).
+- **Timing:** one `pickTonight` call without a history takes about 20–100 ms on the JVM with a
+  warm JIT (median about 60 ms at 51°N), most of it the replayed nights' `nightWindow` calls.
+  With a cached `PickHistory` a night costs about 0.05 ms (tables above; same caveat).
+- **Forced repeats** (D151i): when the 30-night rule is relaxed, the object picked longest ago
+  in the replayed history wins, not the top scorer.
+- **Radiant bonus** (D151j): 0.4, up from 0.2. In the 2027 report the radiant reason still shows
+  only 0 to 2 times a year per latitude. On peak nights the radiant constellation is often the
+  top scorer but is filtered out first by a rotation rule (most often one constellation a week),
+  or it doesn't qualify (Gemini sits beside the full Moon at the 2027 Geminids). The bonus can
+  only act on what the rotation rules leave.
 
 ## 7. Coming up
 
@@ -813,9 +846,10 @@ Each is one PR. W1–W3 and W6 can start at once.
 ### W7: The picker and the simulation
 
 - §6.3–6.5, §6.7. Depends on W1 (`nightWindow`) and W6 (`FeaturedCandidate`).
-- `pickTonight(night: NightWindow, location, candidates, faintestLimit, showers, ephemeris): TonightPick?`
-  with `TonightPick(candidate, windowStart, windowEnd, bestAltitudeDeg, meridianTime, reason:
-  PickReason?)` (§6.8: `windowStart`/`windowEnd` stand in for W4's `TimeSpan`).
+- `pickTonight(night: NightWindow, location, candidates, faintestLimit, showers, ephemeris,
+  history: PickHistory? = null): TonightPick?` with `TonightPick(candidate, windowStart,
+  windowEnd, bestAltitudeDeg, meridianTime, reason: PickReason?)` (§6.8: `windowStart`/`windowEnd`
+  stand in for W4's `TimeSpan`), and `pickHistory(...)` with the same first six arguments.
 - **Accept when:** the simulation report is committed; **the maintainer has reviewed it** and
   any pool or weight changes it called for are made.
 - **Tests:** each rule in §6.3 alone; telescope only when nothing else; each rotation rule and
@@ -882,3 +916,10 @@ Plus `observing_note` for the 87 pool cards in `info_cards/en.json` (W6).
   (§6.5).
 - **D151g**: the observing notes in the pool doc are drafts; the maintainer reviews them before
   W6 merges (pool doc, "Fact checks").
+- **D151h**: the pick stays stateless: its history is replayed in 365-night blocks with a
+  90-night warm-up, and nothing is stored on the device (§6.4, §6.8). W8 times it on a Pixel
+  before deciding on any disk cache.
+- **D151i**: when the 30-night rule has to be relaxed, the object picked longest ago wins, not
+  the top scorer (§6.4).
+- **D151j**: the shower-radiant bonus is 0.4 (§6.5); the other weights and the pool are
+  unchanged.

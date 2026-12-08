@@ -11,6 +11,7 @@ package com.google.android.stardroid.events
 
 import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
+import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.Equipment
 import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.MeteorShower
@@ -60,7 +61,7 @@ internal val PickReason.bonus: Double
     get() =
         when (this) {
             is PickReason.AlgolMinimum -> 0.3
-            is PickReason.ShowerRadiant -> 0.2
+            is PickReason.ShowerRadiant -> 0.4
             PickReason.NearMoon -> 0.15
             PickReason.AtItsBest -> 0.1
             PickReason.BrightMoon -> 0.0
@@ -100,9 +101,11 @@ class PickHistory internal constructor(
  * turn from a fixed start (§6.8), so the answer depends only on the night and the place. Without
  * a [history] that costs tens of milliseconds, so call it off the main thread.
  *
- * [faintestLimit] is the user's faintest-star magnitude, null when unset. A [history] from
- * [pickHistory] with the same inputs skips the replay; one that doesn't [PickHistory.covers]
- * tonight is ignored.
+ * [faintestLimit] is the user's faintest-star magnitude, null when unset.
+ *
+ * @param history from [pickHistory] with the same arguments, it skips the replay. One that doesn't
+ *   [PickHistory.covers] tonight is ignored and the replay is redone silently, so key the cache by
+ *   block and by every other argument.
  */
 fun pickTonight(
     night: NightWindow,
@@ -129,7 +132,7 @@ fun pickHistory(
         .replayBlock(nightDateAt(night, location))
 
 internal const val HISTORY_NIGHTS = 90
-private const val REPLAY_BLOCK_NIGHTS = 90
+private const val REPLAY_BLOCK_NIGHTS = 365
 private const val REPEAT_NIGHTS = 30
 private const val CONSTELLATION_NIGHTS = 6
 
@@ -302,12 +305,19 @@ internal fun choose(
     }
 
     val day = night.date.toString()
-    val best =
-        pool.minWith(
-            compareByDescending<PickOption> { it.score }
-                .thenBy { tieBreakHash("$day|${it.candidate.id.value}") },
-        )
-    return PickDecision(night, best, relaxed, telescope)
+    val byScore =
+        compareByDescending<PickOption> { it.score }
+            .thenBy { tieBreakHash("$day|${it.candidate.id.value}") }
+    // A forced repeat brings back whatever has rested longest (D151i); never picked counts as -1.
+    val order =
+        if (RotationRule.RECENT_REPEAT in relaxed) {
+            val lastPicked = HashMap<CelestialObjectId, Int>()
+            history.forEachIndexed { i, pick -> pick?.let { lastPicked[it.candidate.id] = i } }
+            compareBy<PickOption> { lastPicked[it.candidate.id] ?: -1 }.then(byScore)
+        } else {
+            byScore
+        }
+    return PickDecision(night, pool.minWith(order), relaxed, telescope)
 }
 
 /**

@@ -270,7 +270,7 @@ class PickQualificationTest {
 
         assertThat(onPeak.reason).isEqualTo(PickReason.ShowerRadiant(shower))
         assertThat(dayAfter.reason).isNull()
-        assertThat(onPeak.score - dayAfter.score).isWithin(1e-9).of(0.2)
+        assertThat(onPeak.score - dayAfter.score).isWithin(1e-9).of(0.4)
     }
 
     @Test
