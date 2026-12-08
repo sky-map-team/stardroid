@@ -11,6 +11,9 @@ package com.google.android.stardroid.ui.tonight
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.android.stardroid.analytics.Analytics
+import com.google.android.stardroid.analytics.AnalyticsEvents
+import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.events.CountdownTarget
@@ -79,6 +82,7 @@ class TonightViewModel(
     private val words: suspend () -> TonightWords,
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
     private val limit: Int = SHEET_HIGHLIGHT_LIMIT,
+    private val analytics: Analytics = NoOpAnalytics,
 ) : ViewModel() {
     private companion object {
         val EMPTY = TonightState(null, null, emptyList(), emptyList(), null, 0)
@@ -92,7 +96,12 @@ class TonightViewModel(
 
     private var loading: Job? = null
 
-    fun open() {
+    /** [source] is one of `AnalyticsEvents.TONIGHT_SOURCE_*`. */
+    fun open(source: String) {
+        analytics.trackEvent(
+            AnalyticsEvents.TONIGHT_SHEET_OPENED_EVENT,
+            mapOf(AnalyticsEvents.TONIGHT_SOURCE to source),
+        )
         _visible.value = true
         _state.value = null
         loading?.cancel()
@@ -102,6 +111,20 @@ class TonightViewModel(
                 // rather than taking the app down.
                 _state.value = guarded { build() } ?: EMPTY
             }
+    }
+
+    /** A tap in the sheet; [action] is one of `AnalyticsEvents.TONIGHT_ACTION_*`. */
+    fun logAction(
+        action: String,
+        objectId: String,
+    ) {
+        analytics.trackEvent(
+            AnalyticsEvents.TONIGHT_ACTION_EVENT,
+            mapOf(
+                AnalyticsEvents.TONIGHT_ACTION to action,
+                AnalyticsEvents.OBJECT_INFO_ID to objectId,
+            ),
+        )
     }
 
     fun close() {
