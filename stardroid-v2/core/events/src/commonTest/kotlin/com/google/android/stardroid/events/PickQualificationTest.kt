@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.events
 
+import com.google.android.stardroid.astronomy.meanSiderealTimeDeg
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
@@ -177,6 +178,39 @@ class PickQualificationTest {
             )
 
         assertThat(options).isEmpty()
+    }
+
+    @Test
+    fun `a one-sample twilight span gives a finite score`() {
+        // Sunset and sunrise on the same 10-minute sample: the dark window has no length.
+        val at = Instant.parse("2027-06-21T23:00:00Z")
+        val location = LatLong(60.0, 0.0)
+        val night =
+            JAN_NIGHT.copy(
+                kind = NightKind.NO_FULL_DARKNESS,
+                start = at,
+                end = at,
+                sunset = at,
+                darkStart = null,
+                darkEnd = null,
+                astroStart = null,
+                astroEnd = null,
+                sunrise = at,
+            )
+        val overhead = RaDec(meanSiderealTimeDeg(at, 0.0), 60.0)
+
+        val option =
+            evaluate(
+                listOf(candidate("star/s", PickKind.STAR, overhead, magnitude = 0.0)),
+                night = night,
+                date = LocalDate(2027, 6, 21),
+                location = location,
+            ).single()
+
+        assertThat(option.score.isNaN()).isFalse()
+        assertThat(windowShare(0.minutes, 0.minutes)).isEqualTo(1.0)
+        assertThat(windowShare(2.hours, 4.hours)).isEqualTo(0.5)
+        assertThat(windowShare(5.hours, 4.hours)).isEqualTo(1.0)
     }
 
     @Test

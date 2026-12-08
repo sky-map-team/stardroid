@@ -490,9 +490,10 @@ forward from a fixed start at the same location, picking each night in turn with
 The start is 90 nights before the first night of tonight's 90-night block (blocks counted from
 1970-01-01), not 90 nights before tonight: see §6.8. The answer then depends only on the date and
 the location: it doesn't change when the sheet reopens, and Android and iOS agree. 90 to 180 nights
-× 87 candidates × about 80 altitude samples is about a million cheap evaluations (20–40 ms on the
-JVM, §6.8): run it off the main thread (the view model already builds the sheet in a coroutine),
-and cache the result per night and location in the view model.
+× 87 candidates × about 80 altitude samples is about a million cheap evaluations (tens of
+milliseconds on the JVM, §6.8): run it off the main thread (the view model already builds the
+sheet in a coroutine). `pickHistory` replays a whole block once; cache it per block and location
+in the view model and pass it to `pickTonight`, and cache the pick per night.
 
 ### 6.5 Topical reasons
 
@@ -576,8 +577,8 @@ through `:data:generator:exportPickPool` (the same loader that builds the catalo
 
 ### 6.8 As built (W7)
 
-`pickTonight` is in `core/events/.../TonightPick.kt`; the per-night rules are in
-`PickEvaluator.kt`, Algol in `AlgolMinima.kt`. Where W7 had to choose or depart:
+`pickTonight` and `pickHistory` are in `core/events/.../TonightPick.kt`; the per-night rules
+are in `PickEvaluator.kt`, Algol in `AlgolMinima.kt`. Where W7 had to choose or depart:
 
 - **`TonightPick` has `windowStart` and `windowEnd`**, not `window: TimeSpan`: W4 defines
   `TimeSpan` in `NightTimeline.kt`, and the two branches were built in parallel. W8 can swap them
@@ -593,20 +594,24 @@ through `:data:generator:exportPickPool` (the same loader that builds the catalo
   Two replays that start apart never converge, so after each block change the new replay has
   forgotten the old one's picks, and for a couple of weeks it repeats objects shown in the last
   30 nights: 20 to 50 such repeats a year, by latitude, in the 2027 simulation. Longer blocks
-  trade speed for fewer repeats (simulated over 2027 at the eight latitudes of §6.7; time per call
-  on the JVM, median and slowest):
+  trade speed for fewer repeats. Simulated over 2027 at the eight latitudes of §6.7; times on the
+  JVM with a warm JIT at 51°N, median (slowest), on a busy machine, so read them as relative:
 
-  | Block | Warm-up | Repeats a year the 30-night rule should have stopped | Time per call |
-  |---|---|---|---|
-  | 90 nights | none | 42–60 | 10 ms, 20 ms |
-  | **90 nights** | **90 nights (as built)** | **20–50** | **30 ms, 40 ms** |
-  | 180 nights | none | 23–27 | 22 ms, 41 ms |
-  | 180 nights | 90 nights | 9–22 | 41 ms, 61 ms |
-  | 365 nights | none | 7–13 | 41 ms, 80 ms |
+  | Block | Warm-up | Repeats a year the 30-night rule should have stopped | `pickTonight` alone | `pickHistory`, once a block | `pickTonight` with that history |
+  |---|---|---|---|---|---|
+  | 90 nights | none | 42–60 | 12 ms (29 ms) | 24 ms (26 ms) | 0.1 ms (0.4 ms) |
+  | **90 nights** | **90 nights (as built)** | **20–50** | **39 ms (57 ms)** | **47 ms (52 ms)** | **0.1 ms (0.4 ms)** |
+  | 180 nights | none | 23–27 | 20 ms (39 ms) | 40 ms (40 ms) | 0.0 ms (0.3 ms) |
+  | 180 nights | 90 nights | 9–22 | 40 ms (59 ms) | 58 ms (60 ms) | 0.1 ms (0.3 ms) |
+  | 365 nights | none | 7–13 | 40 ms (78 ms) | 78 ms (80 ms) | 0.1 ms (0.3 ms) |
+
+  `pickHistory` replays a whole block once, and `pickTonight(..., history = it)` then answers
+  each night of the block without replaying. With the view model caching that history, a longer
+  block costs one longer replay a block, not one a night.
 
   Storing the last 30 picks on the device would remove the repeats but make the pick depend on
-  what that device happened to show before, so two phones at the same place could disagree. **Maintainer's choice**, with
-  the simulation review.
+  what that device happened to show before, so two phones at the same place could disagree.
+  **Maintainer's choice**, with the simulation review.
 - **A night's date** is its evening's date in local mean time (longitude ÷ 15 hours from UT): the
   picker has no time zone. It is used for a shower's peak night and the tie-break hash.
 - **Sampling.** Every 10 minutes on a grid fixed to the epoch, inside the dark window. "At least
@@ -625,8 +630,9 @@ through `:data:generator:exportPickPool` (the same loader that builds the catalo
   epoch, Sky & Telescope's minimum of 2026-11-06 22:34 EST. GCVS's own epoch (HJD 2445641.5135)
   now predicts minima about four hours early. The tests check two other 2026 published minima.
 - **Tie-break:** 64-bit FNV-1a over the UTF-8 bytes of `"<yyyy-MM-dd>|<id>"`.
-- **Timing:** one `pickTonight` call takes 20–40 ms on the JVM with a warm JIT (median about
-  30 ms at 51°N), most of it the replayed nights' `nightWindow` calls.
+- **Timing:** one `pickTonight` call without a history takes 20–60 ms on the JVM with a warm JIT
+  (median about 30–40 ms at 51°N), most of it the replayed nights' `nightWindow` calls. With a
+  cached `PickHistory` a night costs about 0.1 ms (table above).
 
 ## 7. Coming up
 

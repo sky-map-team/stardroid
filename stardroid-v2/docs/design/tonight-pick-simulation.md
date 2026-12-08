@@ -8,7 +8,11 @@ Every night of 2027 at longitude 0, faintest-star limit unset, with the 87-objec
 
 ## Timing
 
-One cold `pickTonight` call at 51°N on the JVM (warmed-up JIT, 40 nights through 2027): median 30 ms, fastest 20 ms, slowest 39 ms. Most of it is the replayed nights' `nightWindow` calls (90 to 180 of them). Expect several times that on a phone.
+At 51°N on the JVM with a warmed-up JIT, over 40 nights through 2027. Expect several times these on a phone.
+
+- One `pickTonight` call without a history, replaying up to tonight (90 to 180 nights): median 31 ms, fastest 20 ms, slowest 41 ms.
+- One `pickHistory` call, replaying a whole block (180 nights), once per block: median 40 ms, fastest 38 ms, slowest 43 ms.
+- One `pickTonight` call given that history, once per night: median 0.05 ms, fastest 0.03 ms, slowest 0.29 ms.
 
 ## Summary
 

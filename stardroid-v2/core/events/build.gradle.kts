@@ -15,8 +15,9 @@ kotlin {
 
 // The tonight's-pick simulation (tonight-sheet-redesign.md §6.7) takes minutes and rewrites a
 // committed report, so `check` skips it. `./gradlew :core:events:jvmTest -PtonightPickSimulation`
-// runs it alone, on the pool :data:generator exports from source-data/.
-val pickSimulation = providers.gradleProperty("tonightPickSimulation").isPresent
+// runs it alone, on the pool :data:generator exports from source-data/. `=false` leaves it off.
+val pickSimulation =
+    providers.gradleProperty("tonightPickSimulation").orNull.let { it != null && it != "false" }
 val pickPool = rootProject.layout.projectDirectory.dir("data/generator/build/pick-pool")
 val simulationReport =
     rootProject.layout.projectDirectory.file("docs/design/tonight-pick-simulation.md")

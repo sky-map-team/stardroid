@@ -21,6 +21,7 @@ import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
+import kotlinx.datetime.daysUntil
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Duration.Companion.hours
@@ -40,39 +41,68 @@ data class TonightPick(
 
 /** Why tonight in particular (§6.5); worked out, never hand-written. */
 sealed interface PickReason {
-    val bonus: Double
-
     /** [time] is the minimum inside the pick's window. */
-    data class AlgolMinimum(val time: Instant) : PickReason {
-        override val bonus get() = 0.3
-    }
+    data class AlgolMinimum(val time: Instant) : PickReason
 
     /** A constellation holding [shower]'s radiant, on the shower's peak night. */
-    data class ShowerRadiant(val shower: MeteorShower) : PickReason {
-        override val bonus get() = 0.2
-    }
+    data class ShowerRadiant(val shower: MeteorShower) : PickReason
 
-    data object NearMoon : PickReason {
-        override val bonus get() = 0.15
-    }
+    data object NearMoon : PickReason
 
-    data object AtItsBest : PickReason {
-        override val bonus get() = 0.1
-    }
+    data object AtItsBest : PickReason
 
     /** Only when no other reason applies: explains a bright target over a faint one. */
-    data object BrightMoon : PickReason {
-        override val bonus get() = 0.0
+    data object BrightMoon : PickReason
+}
+
+/** The score bonus (§6.5); internal so the sheet can't come to depend on scoring. */
+internal val PickReason.bonus: Double
+    get() =
+        when (this) {
+            is PickReason.AlgolMinimum -> 0.3
+            is PickReason.ShowerRadiant -> 0.2
+            PickReason.NearMoon -> 0.15
+            PickReason.AtItsBest -> 0.1
+            PickReason.BrightMoon -> 0.0
+        }
+
+/**
+ * The replayed picks of one block of nights at one place (§6.4, §6.8). Every night in the block
+ * replays the same history, so a caller can build this once per block with [pickHistory] and hand
+ * it to [pickTonight] for each night of it. It is only valid for the inputs it was built with.
+ */
+class PickHistory internal constructor(
+    private val location: LatLong,
+    /** The first replayed night: [HISTORY_NIGHTS] before the block starts. */
+    private val first: LocalDate,
+    /** The block's last night. */
+    private val last: LocalDate,
+    internal val picks: List<PickOption?>,
+) {
+    /** Whether [night] at [location] falls in this block, so this history can serve it. */
+    fun covers(
+        night: NightWindow,
+        location: LatLong,
+    ): Boolean {
+        if (location != this.location) return false
+        val date = nightDateAt(night, location)
+        return date >= first.plus(HISTORY_NIGHTS, DateTimeUnit.DAY) && date <= last
     }
+
+    /** The picks of the nights before [date], oldest first. */
+    internal fun before(date: LocalDate): List<PickOption?> =
+        picks.subList(0, first.daysUntil(date))
 }
 
 /**
  * One object for tonight that can really be found from [location] (§6.3–6.4), or null when none
  * qualifies. Pure and stateless: the rotation rules' history is rebuilt by picking each night in
- * turn from a fixed start (see [TonightPicker.decide]), so the answer depends only on the night
- * and the place. That makes it slow enough (tens of milliseconds) to call off the main thread.
+ * turn from a fixed start (§6.8), so the answer depends only on the night and the place. Without
+ * a [history] that costs tens of milliseconds, so call it off the main thread.
  *
- * [faintestLimit] is the user's faintest-star magnitude, null when unset.
+ * [faintestLimit] is the user's faintest-star magnitude, null when unset. A [history] from
+ * [pickHistory] with the same inputs skips the replay; one that doesn't [PickHistory.covers]
+ * tonight is ignored.
  */
 fun pickTonight(
     night: NightWindow,
@@ -81,7 +111,22 @@ fun pickTonight(
     faintestLimit: Double?,
     showers: List<MeteorShower>,
     ephemeris: Ephemeris = KeplerianEphemeris,
-): TonightPick? = TonightPicker(location, candidates, faintestLimit, showers, ephemeris).pick(night)
+    history: PickHistory? = null,
+): TonightPick? =
+    TonightPicker(location, candidates, faintestLimit, showers, ephemeris)
+        .pick(night, history?.takeIf { it.covers(night, location) })
+
+/** The replayed history of [night]'s whole block, for [pickTonight] to reuse (§6.8). */
+fun pickHistory(
+    night: NightWindow,
+    location: LatLong,
+    candidates: List<FeaturedCandidate>,
+    faintestLimit: Double?,
+    showers: List<MeteorShower>,
+    ephemeris: Ephemeris = KeplerianEphemeris,
+): PickHistory =
+    TonightPicker(location, candidates, faintestLimit, showers, ephemeris)
+        .replayBlock(nightDateAt(night, location))
 
 internal const val HISTORY_NIGHTS = 90
 private const val REPLAY_BLOCK_NIGHTS = 90
@@ -132,20 +177,22 @@ internal class TonightPicker(
     candidates: List<FeaturedCandidate>,
     faintestLimit: Double?,
     showers: List<MeteorShower>,
-    ephemeris: Ephemeris,
+    private val ephemeris: Ephemeris,
 ) {
     private val evaluator =
         PickEvaluator(location, candidates, faintestLimit, showers, ephemeris)
-    private val ephemeris = ephemeris
     private val nights = HashMap<LocalDate, PickNight>()
 
-    fun pick(night: NightWindow): TonightPick? {
+    fun pick(
+        night: NightWindow,
+        history: PickHistory? = null,
+    ): TonightPick? {
         val tonight = evaluator.evaluate(nightDate(night), night)
         // Rotation only chooses between options, so one or none needs no history.
         return when (tonight.options.size) {
             0 -> null
             1 -> tonight.options.single().toPick()
-            else -> decide(tonight).option?.toPick()
+            else -> decide(tonight, history).option?.toPick()
         }
     }
 
@@ -154,47 +201,71 @@ internal class TonightPicker(
         nights.getOrPut(date) { evaluator.evaluate(date, windowOn(date)) }
 
     /**
-     * Tonight's choice after replaying the nights before it. The replay starts [HISTORY_NIGHTS]
-     * before the start of tonight's [REPLAY_BLOCK_NIGHTS]-night block, not before tonight: a replay
-     * sliding with tonight starts from an empty history on a different night each time, so what it
-     * thinks was picked yesterday is often not what yesterday showed, and the rotation rules stop
-     * holding (the 2027 simulation saw repeats a median 3 to 8 nights apart). With a fixed start,
-     * every night in a block replays the same nights the same way; only a block's first night can
-     * disagree with the one before.
+     * Tonight's choice after replaying the nights before it from its block's fixed start, so every
+     * night of a block remembers the same picks (§6.8).
      */
-    fun decide(tonight: PickNight): PickDecision {
-        val day = tonight.date.toEpochDays()
-        val blockStart = day - day.mod(REPLAY_BLOCK_NIGHTS)
-        val first = LocalDate.fromEpochDays(blockStart - HISTORY_NIGHTS)
-        val history = ArrayList<PickOption?>(HISTORY_NIGHTS + REPLAY_BLOCK_NIGHTS)
-        var date = first
-        while (date < tonight.date) {
-            history += choose(nightOn(date), history).option
-            date = date.plus(1, DateTimeUnit.DAY)
-        }
-        return choose(tonight, history).let {
-            PickDecision(it.night, it.option, it.relaxed, it.telescope, history.lastOrNull())
+    fun decide(
+        tonight: PickNight,
+        history: PickHistory? = null,
+    ): PickDecision {
+        val before = history?.before(tonight.date) ?: replay(blockFirst(tonight.date), tonight.date)
+        return choose(tonight, before).let {
+            PickDecision(it.night, it.option, it.relaxed, it.telescope, before.lastOrNull())
         }
     }
 
-    /**
-     * The date a night belongs to: its evening's, in local mean time. Six hours before the start
-     * keeps a sunset just past local midnight, and a polar night's noon start, on that date.
-     */
-    fun nightDate(night: NightWindow): LocalDate =
-        (night.start - 6.hours + localMeanTimeOffset()).toLocalDateTime(TimeZone.UTC).date
+    /** Every night of [date]'s block replayed, from [HISTORY_NIGHTS] before it to its last night. */
+    fun replayBlock(date: LocalDate): PickHistory {
+        val first = blockFirst(date)
+        val last = first.plus(HISTORY_NIGHTS + REPLAY_BLOCK_NIGHTS - 1, DateTimeUnit.DAY)
+        return PickHistory(location, first, last, replay(first, last.plus(1, DateTimeUnit.DAY)))
+    }
+
+    /** The picks of the nights from [first] up to, not including, [until]. */
+    private fun replay(
+        first: LocalDate,
+        until: LocalDate,
+    ): List<PickOption?> {
+        val picks = ArrayList<PickOption?>(HISTORY_NIGHTS + REPLAY_BLOCK_NIGHTS)
+        var date = first
+        while (date < until) {
+            picks += choose(nightOn(date), picks).option
+            date = date.plus(1, DateTimeUnit.DAY)
+        }
+        return picks
+    }
+
+    fun nightDate(night: NightWindow): LocalDate = nightDateAt(night, location)
 
     /** The night that holds the local mean midnight after [date], or null if there is none. */
-    private fun windowOn(date: LocalDate): NightWindow? {
+    fun windowOn(date: LocalDate): NightWindow? {
         val midnight =
-            date.plus(1, DateTimeUnit.DAY).atStartOfDayIn(TimeZone.UTC) - localMeanTimeOffset()
+            date.plus(1, DateTimeUnit.DAY).atStartOfDayIn(TimeZone.UTC) -
+                localMeanTimeOffset(location)
         val window = nightWindow(midnight, location, ephemeris)
         val holdsMidnight = midnight >= window.start && midnight <= window.end
         return window.takeIf { it.kind != NightKind.MIDNIGHT_SUN && holdsMidnight }
     }
-
-    private fun localMeanTimeOffset() = (location.longitudeDeg * SECONDS_PER_DEGREE).seconds
 }
+
+/** The first replayed night for [date]'s block: [HISTORY_NIGHTS] before the block starts. */
+private fun blockFirst(date: LocalDate): LocalDate {
+    val day = date.toEpochDays()
+    return LocalDate.fromEpochDays(day - day.mod(REPLAY_BLOCK_NIGHTS) - HISTORY_NIGHTS)
+}
+
+/**
+ * The date a night belongs to: its evening's, in local mean time. Six hours before the start
+ * keeps a sunset just past local midnight, and a polar night's noon start, on that date.
+ */
+internal fun nightDateAt(
+    night: NightWindow,
+    location: LatLong,
+): LocalDate =
+    (night.start - 6.hours + localMeanTimeOffset(location)).toLocalDateTime(TimeZone.UTC).date
+
+private fun localMeanTimeOffset(location: LatLong) =
+    (location.longitudeDeg * SECONDS_PER_DEGREE).seconds
 
 /**
  * Applies the equipment rule and the rotation rules (§6.4) to one night, given the picks of the

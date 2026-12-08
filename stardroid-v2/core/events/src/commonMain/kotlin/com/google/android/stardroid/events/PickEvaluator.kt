@@ -30,6 +30,7 @@ import kotlin.math.asin
 import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
@@ -176,7 +177,7 @@ internal class PickEvaluator(
             val darkMiddle = darkStart + (darkEnd - darkStart) / 2
             val hoursFromBest = abs((c.transitNear(darkMiddle) - darkMiddle) / 1.hours)
             val season = max(0.0, 1.0 - hoursFromBest / SEASON_HOURS)
-            val share = ((end - start) / (darkEnd - darkStart)).coerceAtMost(1.0)
+            val share = windowShare(end - start, darkEnd - darkStart)
 
             val reasons =
                 buildList {
@@ -291,6 +292,12 @@ internal class PickEvaluator(
     }
 }
 
+/** The window's share of the dark window; a one-sample dark window counts as filled. */
+internal fun windowShare(
+    window: Duration,
+    dark: Duration,
+): Double = if (dark.isPositive()) (window / dark).coerceAtMost(1.0) else 1.0
+
 /** Samples every [SAMPLE_STEP] across [from]..[to], on a grid fixed to the epoch. */
 private fun grid(
     from: Instant,
@@ -315,7 +322,7 @@ private fun longestRun(
         val inside = i <= range.last && ok(i)
         if (inside && start < 0) start = i
         if (!inside && start >= 0) {
-            if (best == null || i - start > best.count()) best = start until i
+            if (best == null || i - start > best.last - best.first + 1) best = start until i
             start = -1
         }
     }

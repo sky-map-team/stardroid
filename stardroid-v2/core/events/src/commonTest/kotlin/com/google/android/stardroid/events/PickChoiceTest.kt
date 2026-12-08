@@ -11,12 +11,11 @@ package com.google.android.stardroid.events
 
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.catalog.Equipment
-import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.PickKind
-import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.plus
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.hours
@@ -177,9 +176,30 @@ class PickChoiceTest {
 
     @Test
     fun `the same night and place give the same pick`() {
-        val first = pickTonight(nightAt("2027-01-10T23:00:00Z"), GREENWICH, POOL, null, emptyList())
-        val again = pickTonight(nightAt("2027-01-10T23:00:00Z"), GREENWICH, POOL, null, emptyList())
-        val later = pickTonight(nightAt("2027-01-11T02:00:00Z"), GREENWICH, POOL, null, emptyList())
+        val first =
+            pickTonight(
+                nightAt("2027-01-10T23:00:00Z"),
+                GREENWICH,
+                PICK_TEST_POOL,
+                null,
+                emptyList(),
+            )
+        val again =
+            pickTonight(
+                nightAt("2027-01-10T23:00:00Z"),
+                GREENWICH,
+                PICK_TEST_POOL,
+                null,
+                emptyList(),
+            )
+        val later =
+            pickTonight(
+                nightAt("2027-01-11T02:00:00Z"),
+                GREENWICH,
+                PICK_TEST_POOL,
+                null,
+                emptyList(),
+            )
 
         assertThat(first).isNotNull()
         assertThat(again).isEqualTo(first)
@@ -188,7 +208,9 @@ class PickChoiceTest {
 
     @Test
     fun `each night's replay remembers what the night before really showed`() {
-        val picker = TonightPicker(GREENWICH, POOL, null, emptyList(), KeplerianEphemeris)
+        // These 15 nights stay inside one block (2026-12-03 to 2027-03-02) on purpose: only within
+        // a block does the replay agree with what the night before showed (§6.8).
+        val picker = TonightPicker(GREENWICH, PICK_TEST_POOL, null, emptyList(), KeplerianEphemeris)
         val first = JAN_NIGHT_DATE.plus(-5, DateTimeUnit.DAY)
         val decisions =
             (0 until 15).map { picker.decide(picker.nightOn(first.plus(it, DateTimeUnit.DAY))) }
@@ -199,6 +221,18 @@ class PickChoiceTest {
         decisions.zipWithNext().forEach { (before, after) ->
             assertThat(after.option?.candidate?.id).isNotEqualTo(before.option?.candidate?.id)
         }
+    }
+
+    @Test
+    fun `a block's first night replays from the new block and still picks`() {
+        val firstNight = LocalDate(2027, 3, 3)
+        assertThat(firstNight.toEpochDays() % 90).isEqualTo(0)
+        val picker = TonightPicker(GREENWICH, PICK_TEST_POOL, null, emptyList(), KeplerianEphemeris)
+
+        val decision = picker.decide(picker.nightOn(firstNight))
+
+        assertThat(decision.option).isNotNull()
+        assertThat(decision.previous).isNotNull()
     }
 
     @Test
@@ -246,38 +280,4 @@ class PickChoiceTest {
     /** The same object as a past night's pick. */
     private fun PickOption.copied() =
         PickOption(candidate, windowStart, windowEnd, bestAltitudeDeg, meridianTime, reason, score)
-
-    private companion object {
-        /** A dozen bright winter and all-year objects, enough to rotate through a fortnight. */
-        val POOL: List<FeaturedCandidate> =
-            listOf(
-                candidate("dso/m45", position = RaDec(56.75, 24.12), interest = 1.0),
-                candidate("dso/m44", position = RaDec(130.1, 19.67), interest = 0.8),
-                candidate("dso/m35", position = RaDec(92.25, 24.33), interest = 0.65),
-                candidate("dso/double_cluster", position = RaDec(34.75, 57.13), interest = 0.9),
-                candidate("dso/m42", PickKind.GALAXY_NEBULA, RaDec(83.82, -5.39), interest = 1.0),
-                candidate("dso/m31", PickKind.GALAXY_NEBULA, RaDec(10.68, 41.27), interest = 0.95),
-                candidate("star/capella", PickKind.STAR, RaDec(79.17, 46.0), magnitude = 0.08),
-                candidate("star/betelgeuse", PickKind.STAR, RaDec(88.79, 7.41), magnitude = 0.5),
-                candidate("star/polaris", PickKind.STAR, RaDec(37.95, 89.26), magnitude = 2.0),
-                candidate(
-                    "constellation/orion",
-                    PickKind.CONSTELLATION,
-                    RaDec(83.0, 5.0),
-                    magnitude = null,
-                ),
-                candidate(
-                    "constellation/ursa_major",
-                    PickKind.CONSTELLATION,
-                    RaDec(165.0, 55.0),
-                    magnitude = null,
-                ),
-                candidate(
-                    "constellation/cassiopeia",
-                    PickKind.CONSTELLATION,
-                    RaDec(15.0, 60.0),
-                    magnitude = null,
-                ),
-            )
-    }
 }

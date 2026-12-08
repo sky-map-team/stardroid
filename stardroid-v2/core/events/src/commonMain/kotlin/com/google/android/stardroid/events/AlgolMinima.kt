@@ -14,15 +14,10 @@ import kotlin.math.ceil
 import kotlin.time.Duration.Companion.days
 
 /**
- * Algol's primary-minimum ephemeris (tonight-sheet-redesign.md §6.5).
- *
- * Period: 2.86730431 d, the GCVS linear ephemeris for β Per as used by Jetsu, "Say hello to
- * Algol's new companion candidates" (arXiv:2005.13360). GCVS's own epoch (HJD
- * 2445641.5135) now runs about four hours early: Algol's O−C has drifted since 1983 (third body,
- * mass transfer), which is why Sky & Telescope revised its prediction formula in December 2021.
- * So the epoch is a current published minimum instead: Sky & Telescope's "This Week's Sky at a
- * Glance", Friday November 6, 2026, "centered on 10:34 p.m. EST". Good to a few minutes for some
- * years either side; re-anchor it if published minima drift more than about 20 minutes from it.
+ * Algol's primary minima (tonight-sheet-redesign.md §6.5, §6.8). Period: GCVS, as used by Jetsu,
+ * arXiv:2005.13360. Epoch: Sky & Telescope's minimum of 2026-11-06, 10:34 p.m. EST, because the
+ * GCVS epoch now runs hours early. Re-anchor it if published minima drift more than about 20
+ * minutes from these.
  */
 internal val ALGOL_EPOCH: Instant = Instant.parse("2026-11-07T03:34:00Z")
 internal const val ALGOL_PERIOD_DAYS = 2.86730431

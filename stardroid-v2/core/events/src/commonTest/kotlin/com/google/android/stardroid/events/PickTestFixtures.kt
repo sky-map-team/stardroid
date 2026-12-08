@@ -140,3 +140,35 @@ internal fun evaluate(
     PickEvaluator(location, candidates, faintestLimit, showers, ephemeris)
         .evaluate(date, night)
         .options
+
+/** A dozen bright winter and all-year objects, enough to rotate through a fortnight. */
+internal val PICK_TEST_POOL: List<FeaturedCandidate> =
+    listOf(
+        candidate("dso/m45", position = RaDec(56.75, 24.12), interest = 1.0),
+        candidate("dso/m44", position = RaDec(130.1, 19.67), interest = 0.8),
+        candidate("dso/m35", position = RaDec(92.25, 24.33), interest = 0.65),
+        candidate("dso/double_cluster", position = RaDec(34.75, 57.13), interest = 0.9),
+        candidate("dso/m42", PickKind.GALAXY_NEBULA, RaDec(83.82, -5.39), interest = 1.0),
+        candidate("dso/m31", PickKind.GALAXY_NEBULA, RaDec(10.68, 41.27), interest = 0.95),
+        candidate("star/capella", PickKind.STAR, RaDec(79.17, 46.0), magnitude = 0.08),
+        candidate("star/betelgeuse", PickKind.STAR, RaDec(88.79, 7.41), magnitude = 0.5),
+        candidate("star/polaris", PickKind.STAR, RaDec(37.95, 89.26), magnitude = 2.0),
+        candidate(
+            "constellation/orion",
+            PickKind.CONSTELLATION,
+            RaDec(83.0, 5.0),
+            magnitude = null,
+        ),
+        candidate(
+            "constellation/ursa_major",
+            PickKind.CONSTELLATION,
+            RaDec(165.0, 55.0),
+            magnitude = null,
+        ),
+        candidate(
+            "constellation/cassiopeia",
+            PickKind.CONSTELLATION,
+            RaDec(15.0, 60.0),
+            magnitude = null,
+        ),
+    )

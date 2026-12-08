@@ -46,17 +46,22 @@ fun exportPickPool(
             .sortedBy { it.id }
             .map { o ->
                 val kind = requireNotNull(TypeCode(o.type).pickKind()) { "'${o.id}' has no kind" }
-                listOf(
+                val interest = requireNotNull(o.featuredInterest) { "'${o.id}' has no interest" }
+                val ra = requireNotNull(o.ra) { "'${o.id}' has no position" }
+                val dec = requireNotNull(o.dec) { "'${o.id}' has no position" }
+                // featuredDarkSky is a non-null Boolean (default false), so needs no check.
+                tsvLine(
+                    o.id,
                     o.id,
                     englishName[o.id] ?: o.id,
-                    o.ra,
-                    o.dec,
+                    ra,
+                    dec,
                     kind.name,
                     o.magnitude ?: "",
                     o.featuredEquipment,
-                    o.featuredInterest,
+                    interest,
                     o.featuredDarkSky,
-                ).joinToString("\t")
+                )
             }
     val objects = data.objects.associateBy { it.id }
     val showers =
@@ -68,20 +73,34 @@ fun exportPickPool(
                     .filter { it.linkedId.startsWith("constellation/") }
                     .sortedBy { it.seq }
                     .joinToString(",") { it.linkedId }
-            listOf(
+            tsvLine(
+                s.objectId,
                 s.objectId,
                 englishName[s.objectId] ?: s.objectId,
-                radiant.ra,
-                radiant.dec,
+                requireNotNull(radiant.ra) { "'${s.objectId}' has no radiant" },
+                requireNotNull(radiant.dec) { "'${s.objectId}' has no radiant" },
                 s.activeFrom,
                 s.peak,
                 s.activeTo,
                 s.peakZhr,
                 constellations,
-            ).joinToString("\t")
+            )
         }
     outDir.createDirectories()
     outDir.resolve("pool.tsv").writeText(pool.joinToString("") { "$it\n" })
     outDir.resolve("showers.tsv").writeText(showers.joinToString("") { "$it\n" })
     println("Wrote $outDir: ${pool.size} pool objects, ${showers.size} showers")
 }
+
+/** One TSV line for object [id]; fails if a field would break the line. */
+private fun tsvLine(
+    id: String,
+    vararg fields: Any?,
+): String =
+    fields.joinToString("\t") { field ->
+        val text = field.toString()
+        require(text.none { it == '\t' || it == '\n' || it == '\r' }) {
+            "'$id' has a tab or line break in '$text'"
+        }
+        text
+    }

@@ -86,7 +86,26 @@ class TonightPickSimulation {
         return LatitudeResult(latitude, nights)
     }
 
-    private class Timing(val medianMs: Double, val minMs: Double, val maxMs: Double, val runs: Int)
+    private class Spread(val medianMs: Double, val minMs: Double, val maxMs: Double) {
+        override fun toString() =
+            "median ${fmt(medianMs)} ms, fastest ${fmt(minMs)} ms, slowest ${fmt(maxMs)} ms"
+    }
+
+    private class Timing(
+        val uncached: Spread,
+        val block: Spread,
+        val cached: Spread,
+        val runs: Int,
+    )
+
+    private fun spread(times: List<Double>) =
+        times.sorted().let { Spread(it[it.size / 2], it.first(), it.last()) }
+
+    private fun timed(action: () -> Unit): Double {
+        val start = System.nanoTime()
+        action()
+        return (System.nanoTime() - start) / 1e6
+    }
 
     /** One cold [pickTonight] call, as the view model will make it, at 51°N. */
     private fun timePickTonight(
@@ -103,14 +122,23 @@ class TonightPickSimulation {
                 )
             }
         // Warm the JIT first; the device's ART interpreter will be slower than these figures.
-        repeat(2) { nights.forEach { pickTonight(it, location, pool, null, showers) } }
-        val times =
-            nights.map { night ->
-                val start = System.nanoTime()
-                pickTonight(night, location, pool, null, showers)
-                (System.nanoTime() - start) / 1e6
-            }.sorted()
-        return Timing(times[times.size / 2], times.first(), times.last(), times.size)
+        repeat(2) {
+            nights.forEach {
+                val history = pickHistory(it, location, pool, null, showers)
+                pickTonight(it, location, pool, null, showers, history = history)
+                pickTonight(it, location, pool, null, showers)
+            }
+        }
+        val uncached = nights.map { timed { pickTonight(it, location, pool, null, showers) } }
+        val histories = nights.associateWith { pickHistory(it, location, pool, null, showers) }
+        val block = nights.map { timed { pickHistory(it, location, pool, null, showers) } }
+        val cached =
+            nights.map {
+                timed {
+                    pickTonight(it, location, pool, null, showers, history = histories.getValue(it))
+                }
+            }
+        return Timing(spread(uncached), spread(block), spread(cached), nights.size)
     }
 
     private fun dates(): List<LocalDate> {
@@ -147,12 +175,20 @@ class TonightPickSimulation {
             appendLine("## Timing")
             appendLine()
             appendLine(
-                "One cold `pickTonight` call at 51°N on the JVM (warmed-up JIT, " +
-                    "${timing.runs} nights through 2027): median ${fmt(timing.medianMs)} ms, " +
-                    "fastest ${fmt(timing.minMs)} ms, slowest ${fmt(timing.maxMs)} ms. " +
-                    "Most of it " +
-                    "is the replayed nights' `nightWindow` calls (90 to 180 of them). Expect " +
-                    "several times that on a phone.",
+                "At 51°N on the JVM with a warmed-up JIT, over ${timing.runs} nights through " +
+                    "2027. Expect several times these on a phone.",
+            )
+            appendLine()
+            appendLine(
+                "- One `pickTonight` call without a history, replaying up to tonight " +
+                    "(90 to 180 nights): ${timing.uncached}.",
+            )
+            appendLine(
+                "- One `pickHistory` call, replaying a whole block (180 nights), once per " +
+                    "block: ${timing.block}.",
+            )
+            appendLine(
+                "- One `pickTonight` call given that history, once per night: ${timing.cached}.",
             )
             appendLine()
             appendLine("## Summary")
@@ -495,6 +531,15 @@ class TonightPickSimulation {
             whole: Int,
         ) = if (whole == 0) "–" else "${(100.0 * part / whole).roundToInt()}%"
 
-        fun fmt(ms: Double) = String.format(Locale.US, "%.0f", ms)
+        fun fmt(ms: Double) =
+            String.format(
+                Locale.US,
+                when {
+                    ms < 1 -> "%.2f"
+                    ms < 10 -> "%.1f"
+                    else -> "%.0f"
+                },
+                ms,
+            )
     }
 }
