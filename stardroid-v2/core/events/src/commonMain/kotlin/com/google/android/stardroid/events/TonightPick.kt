@@ -308,11 +308,15 @@ internal fun choose(
     val byScore =
         compareByDescending<PickOption> { it.score }
             .thenBy { tieBreakHash("$day|${it.candidate.id.value}") }
-    // A forced repeat brings back whatever has rested longest (D151i); never picked counts as -1.
+    // A forced repeat brings back whatever has rested longest (D151i).
     val order =
         if (RotationRule.RECENT_REPEAT in relaxed) {
             val lastPicked = HashMap<CelestialObjectId, Int>()
-            history.forEachIndexed { i, pick -> pick?.let { lastPicked[it.candidate.id] = i } }
+            history.takeLast(REPEAT_NIGHTS).forEachIndexed { i, pick ->
+                pick?.let { lastPicked[it.candidate.id] = i }
+            }
+            // Relaxing the 30-night rule means every candidate left was picked in those nights,
+            // so the lookup always hits; the fallback only satisfies the type.
             compareBy<PickOption> { lastPicked[it.candidate.id] ?: -1 }.then(byScore)
         } else {
             byScore

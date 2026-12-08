@@ -98,6 +98,21 @@ class PickChoiceTest {
     }
 
     @Test
+    fun `longest ago still decides when the same-kind rule is relaxed too`() {
+        val top = option("star/top", PickKind.STAR, score = 2.0)
+        val rested = option("star/rested", PickKind.STAR)
+        val history =
+            List(5) { null } + rested.copied() + List(9) { null } + top.copied() +
+                List(5) { null } + option("star/yesterday", PickKind.STAR)
+
+        val decision = choose(night(top, rested), history)
+
+        assertThat(decision.option?.candidate?.id?.value).isEqualTo("star/rested")
+        assertThat(decision.relaxed)
+            .isEqualTo(setOf(RotationRule.RECENT_REPEAT, RotationRule.SAME_KIND))
+    }
+
+    @Test
     fun `without a forced repeat the score decides however long ago each was picked`() {
         val top = option("dso/top", score = 2.0)
         val rested = option("dso/rested")
