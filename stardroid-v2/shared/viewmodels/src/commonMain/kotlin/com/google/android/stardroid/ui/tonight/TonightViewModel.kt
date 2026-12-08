@@ -11,6 +11,9 @@ package com.google.android.stardroid.ui.tonight
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.android.stardroid.analytics.Analytics
+import com.google.android.stardroid.analytics.AnalyticsEvents
+import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.events.CountdownTarget
@@ -21,16 +24,19 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.surfaces.NotificationText
 import com.google.android.stardroid.surfaces.targetObjectId
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.toLocalDateTime
+import kotlin.coroutines.CoroutineContext
 
 /**
  * How many highlights the sheet lists. Deliberately separate from the widget's and the digest's
@@ -54,7 +60,6 @@ data class TonightRow(
 )
 
 data class TonightState(
-    /** Today's date, for the title row. */
     val date: String?,
     val window: NightWindow?,
     val header: TonightHeader?,
@@ -86,6 +91,8 @@ class TonightViewModel(
     private val words: suspend () -> TonightWords,
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
     private val limit: Int = SHEET_HIGHLIGHT_LIMIT,
+    private val computeContext: CoroutineContext = Dispatchers.Default,
+    private val analytics: Analytics = NoOpAnalytics,
 ) : ViewModel() {
     private companion object {
         val EMPTY = TonightState(null, null, null, emptyList(), emptyList(), null, 0)
@@ -99,7 +106,12 @@ class TonightViewModel(
 
     private var loading: Job? = null
 
-    fun open() {
+    /** [source] is one of `AnalyticsEvents.TONIGHT_SOURCE_*`. */
+    fun open(source: String) {
+        analytics.trackEvent(
+            AnalyticsEvents.TONIGHT_SHEET_OPENED_EVENT,
+            mapOf(AnalyticsEvents.TONIGHT_SOURCE to source),
+        )
         _visible.value = true
         _state.value = null
         loading?.cancel()
@@ -109,6 +121,20 @@ class TonightViewModel(
                 // rather than taking the app down.
                 _state.value = guarded { build() } ?: EMPTY
             }
+    }
+
+    /** A tap in the sheet; [action] is one of `AnalyticsEvents.TONIGHT_ACTION_*`. */
+    fun logAction(
+        action: String,
+        objectId: String,
+    ) {
+        analytics.trackEvent(
+            AnalyticsEvents.TONIGHT_ACTION_EVENT,
+            mapOf(
+                AnalyticsEvents.TONIGHT_ACTION to action,
+                AnalyticsEvents.OBJECT_INFO_ID to objectId,
+            ),
+        )
     }
 
     fun close() {
@@ -133,7 +159,8 @@ class TonightViewModel(
         val format = wording.formatTime
         val today = at.toLocalDateTime(zone()).date
         // Not sky.sunset: after dark that is tomorrow's, and the sheet wants tonight's (D151 §4.2).
-        val window = where?.let { guarded { nightWindow(at, it) } }
+        val window =
+            where?.let { guarded { withContext(computeContext) { nightWindow(at, it) } } }
         return TonightState(
             date = wording.formatDate(today),
             window = window,

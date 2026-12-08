@@ -42,15 +42,14 @@ data class NightWindow(
 
 private val SAMPLE_STEP = 5.minutes
 
-// 30 h back rather than less: at 65°N in December a night lasts over 20 h, and opened near its
-// end it must still be found whole.
+// 30 h: a 65°N December night lasts over 20 h.
 private val LOOK_BACK = 30.hours
 private val LOOK_AHEAD = 30.hours
 private val REFINE_TO = 30.seconds
 
 /**
  * The night that contains [now], or the coming one when [now] is in daylight, sampled every five
- * minutes and refined to the minute by bisection — sturdier at polar latitudes than the rise/set
+ * minutes and refined to within 30 s by bisection — sturdier at polar latitudes than the rise/set
  * solver.
  */
 fun nightWindow(
@@ -61,30 +60,40 @@ fun nightWindow(
     val altitude = { t: Instant ->
         altitudeDeg(ephemeris.topocentricPosition(SolarSystemBody.SUN, t, location), t, location)
     }
-    val first = now - LOOK_BACK
-    val count = ((LOOK_BACK + LOOK_AHEAD) / SAMPLE_STEP).toInt() + 1
+    // On a grid fixed to the epoch, so opens a minute apart refine the same crossings.
+    val step = SAMPLE_STEP.inWholeSeconds
+    val lookBackStart = (now - LOOK_BACK).epochSeconds
+    val first = Instant.fromEpochSeconds(lookBackStart - lookBackStart.mod(step))
+    val count = ((LOOK_BACK + LOOK_AHEAD) / SAMPLE_STEP).toInt() + 2
     val times = List(count) { first + SAMPLE_STEP * it }
     val samples = Samples(times, times.map(altitude), altitude)
-    val nowIndex = (LOOK_BACK / SAMPLE_STEP).toInt()
+    val nowIndex = ((now - first) / SAMPLE_STEP).toInt()
+    val lastIndex = count - 1
     val horizon = horizonAltitudeDeg(SolarSystemBody.SUN)
 
-    val nights = samples.runsBelow(horizon, 0, count - 1)
+    val nights = samples.runsBelow(horizon, 0, lastIndex)
     val night =
         nights.firstOrNull { nowIndex in it } ?: nights.firstOrNull { it.first > nowIndex }
-    // No sunset ahead within a day: not tonight's. A night reaching either end of the sampled span
-    // has no sunset or sunrise to find: the Sun stays down.
+    // No sunset ahead within a day: not tonight's.
     if (night == null || times[night.first] - now > 24.hours) return midnightSun(now)
-    if (night.first == 0 || night.last == count - 1) return polarNight(samples, nowIndex)
+    // The night under way reaches an end of the sampled span: the Sun stays down.
+    if (nowIndex in night && (night.first == 0 || night.last == lastIndex)) {
+        return polarNight(samples, nowIndex)
+    }
 
     val sunset = samples.crossing(night.first - 1, night.first, horizon)
-    val sunrise = samples.crossing(night.last, night.last + 1, horizon)
-    val dark = samples.span(NAUTICAL_TWILIGHT_SUN_ALT_DEG, night.first, night.last, sunset, sunrise)
+    // A coming night that runs off the span (the Sun's last setting before polar night) stays
+    // open-ended.
+    val sunrise =
+        if (night.last == lastIndex) null else samples.crossing(night.last, night.last + 1, horizon)
+    val end = sunrise ?: times[lastIndex]
+    val dark = samples.span(NAUTICAL_TWILIGHT_SUN_ALT_DEG, night.first, night.last, sunset, end)
     val astro =
-        samples.span(ASTRONOMICAL_TWILIGHT_SUN_ALT_DEG, night.first, night.last, sunset, sunrise)
+        samples.span(ASTRONOMICAL_TWILIGHT_SUN_ALT_DEG, night.first, night.last, sunset, end)
     return NightWindow(
         kind = if (dark == null) NightKind.NO_FULL_DARKNESS else NightKind.NORMAL,
         start = sunset,
-        end = sunrise,
+        end = end,
         sunset = sunset,
         darkStart = dark?.first,
         darkEnd = dark?.second,
@@ -102,9 +111,8 @@ private fun polarNight(
     samples: Samples,
     nowIndex: Int,
 ): NightWindow {
-    val perDay = (24.hours / SAMPLE_STEP).toInt()
-    val noonBefore = samples.highest(nowIndex - perDay, nowIndex)
-    val noonAfter = samples.highest(nowIndex + 1, nowIndex + perDay)
+    val noonBefore = samples.peakFrom(nowIndex, -1)
+    val noonAfter = samples.peakFrom(nowIndex + 1, 1)
     val start = samples.times[noonBefore]
     val end = samples.times[noonAfter]
     val dark = samples.span(NAUTICAL_TWILIGHT_SUN_ALT_DEG, noonBefore, noonAfter, start, end)
@@ -148,8 +156,8 @@ private class Samples(
     }
 
     /**
-     * When the Sun is below [threshold] within samples [from]..[to], as refined instants. An end
-     * that reaches the range is clamped to [rangeStart]/[rangeEnd].
+     * The first time the Sun is below [threshold] within samples [from]..[to], as refined
+     * instants. An end that reaches the range is clamped to [rangeStart]/[rangeEnd].
      */
     fun span(
         threshold: Double,
@@ -158,10 +166,9 @@ private class Samples(
         rangeStart: Instant,
         rangeEnd: Instant,
     ): Pair<Instant, Instant>? {
-        val runs = runsBelow(threshold, from, to)
-        if (runs.isEmpty()) return null
-        val first = runs.first().first
-        val last = runs.last().last
+        val run = runsBelow(threshold, from, to).firstOrNull() ?: return null
+        val first = run.first
+        val last = run.last
         val start = if (first == from) rangeStart else crossing(first - 1, first, threshold)
         val end = if (last == to) rangeEnd else crossing(last, last + 1, threshold)
         return start to end
@@ -180,13 +187,23 @@ private class Samples(
             val mid = lo + (hi - lo) / 2
             if ((altitude(mid) < threshold) == loBelow) lo = mid else hi = mid
         }
-        val mid = lo + (hi - lo) / 2
-        return Instant.fromEpochSeconds(mid.epochSeconds)
+        return lo + (hi - lo) / 2
     }
 
-    /** Index of the highest sample in [from]..[to], clamped to the sampled span. */
-    fun highest(
+    /**
+     * The nearest local maximum (solar noon) from [from] stepping by [direction], or the span's end
+     * if there is none. Not the highest sample over a day: around polar night the Sun's noon height
+     * changes from day to day, so a day's edge can beat its noon.
+     */
+    fun peakFrom(
         from: Int,
-        to: Int,
-    ): Int = (from.coerceAtLeast(0)..to.coerceAtMost(times.lastIndex)).maxBy { altitudes[it] }
+        direction: Int,
+    ): Int {
+        var i = from.coerceIn(1, times.lastIndex - 1)
+        while (i in 1 until times.lastIndex) {
+            if (altitudes[i] >= altitudes[i - 1] && altitudes[i] >= altitudes[i + 1]) return i
+            i += direction
+        }
+        return i
+    }
 }

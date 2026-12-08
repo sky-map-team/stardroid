@@ -365,5 +365,7 @@ private fun openTonightSheet() =
     actionStartActivity<MainActivity>(
         actionParametersOf(
             ActionParameters.Key<Boolean>(MainActivity.EXTRA_SHOW_TONIGHT) to true,
+            ActionParameters.Key<String>(MainActivity.EXTRA_TONIGHT_SOURCE) to
+                AnalyticsEvents.TONIGHT_SOURCE_WIDGET,
         ),
     )

@@ -508,6 +508,7 @@ class IosAppGraph(
                     deviceShortDateFormat(),
                 )
             },
+            analytics = analytics,
         )
 
     /** Tells [onResult] whether a background refresh has anything to do now. */

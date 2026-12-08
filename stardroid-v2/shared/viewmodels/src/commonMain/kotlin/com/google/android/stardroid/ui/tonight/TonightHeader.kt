@@ -33,20 +33,21 @@ fun tonightHeader(
     val darkStart = window.darkStart
     val darkEnd = window.darkEnd
     // A polar night dark from noon to noon has no span worth a time.
+    val darkAllDay =
+        window.kind == NightKind.POLAR_NIGHT &&
+            darkStart == window.start &&
+            darkEnd == window.end
     val dark =
-        if (darkStart != null && darkEnd != null &&
-            !(darkStart == window.start && darkEnd == window.end)
-        ) {
+        if (darkStart != null && darkEnd != null && !darkAllDay) {
             DarkSpan(formatTime(darkStart), formatTime(darkEnd))
         } else {
             null
         }
-    val sunset = window.sunset?.let(formatTime)
-    val sunrise = window.sunrise?.let(formatTime)
-    return when (window.kind) {
-        NightKind.NORMAL -> TonightHeader(window.kind, sunset, dark, sunrise)
-        NightKind.NO_FULL_DARKNESS -> TonightHeader(window.kind, sunset, null, sunrise)
-        NightKind.MIDNIGHT_SUN -> TonightHeader(window.kind, null, null, null)
-        NightKind.POLAR_NIGHT -> TonightHeader(window.kind, null, dark, null)
-    }
+    // The engine leaves null what each kind of night doesn't have.
+    return TonightHeader(
+        window.kind,
+        window.sunset?.let(formatTime),
+        dark,
+        window.sunrise?.let(formatTime),
+    )
 }

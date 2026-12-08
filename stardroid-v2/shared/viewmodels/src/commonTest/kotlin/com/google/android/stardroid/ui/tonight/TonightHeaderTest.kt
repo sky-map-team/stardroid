@@ -72,6 +72,15 @@ class TonightHeaderTest {
     }
 
     @Test
+    fun `the last sunset before polar night shows sunset and dark sky but no sunrise`() {
+        val header = tonightHeader(window(NightKind.NORMAL).copy(sunrise = null), format)
+
+        assertThat(header).isEqualTo(
+            TonightHeader(NightKind.NORMAL, "0h", DarkSpan("2h", "12h"), null),
+        )
+    }
+
+    @Test
     fun `a polar night dark from noon to noon shows no dark span`() {
         val header =
             tonightHeader(

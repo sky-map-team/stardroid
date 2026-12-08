@@ -788,6 +788,33 @@ class SearchViewModelTest {
         }
 
     @Test
+    fun `selectById aims at a tracked satellite although it has no catalog row`() =
+        testScope.runCurrentTest {
+            trackedSatellites = listOf(ISS)
+            val vm = viewModel()
+            vm.selectById(ISS_HIT.id)
+            runCurrent()
+
+            val target = vm.target.value!!
+            assertThat(target.name).isEqualTo("ISS (ZARYA)")
+            assertThat(target.trackedId).isEqualTo(ISS_HIT.id)
+            assertThat(
+                target.direction.distanceTo(ISS_POSITION.toGeocentricVector()),
+            ).isLessThan(TOL)
+        }
+
+    @Test
+    fun `selectById with a satellite that is not tracked reports no results`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.selectById(ISS_HIT.id)
+            runCurrent()
+
+            assertThat(vm.target.value).isNull()
+            assertThat(vm.noResults.value).isTrue()
+        }
+
+    @Test
     fun `selecting a hit re-enables its hidden layer`() =
         testScope.runCurrentTest {
             repository.infos[SIRIUS_HIT.id] =
