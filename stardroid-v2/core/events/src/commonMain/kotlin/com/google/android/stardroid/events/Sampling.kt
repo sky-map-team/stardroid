@@ -14,7 +14,7 @@ import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
 // The sampler behind nightWindow and nightTimeline: a 5-minute grid fixed to the epoch, so opens a
-// minute apart refine the same crossings, and the timeline's edges match the window's exactly.
+// minute apart refine the same crossings.
 
 internal val SAMPLE_STEP = 5.minutes
 private val REFINE_TO = 30.seconds
