@@ -302,15 +302,15 @@ internal fun windowShare(
     dark: Duration,
 ): Double = if (dark.isPositive()) (window / dark).coerceAtMost(1.0) else 1.0
 
-/** Samples every [SAMPLE_STEP] across [from]..[to], on a grid fixed to the epoch. */
+/** Samples every [PICK_SAMPLE_STEP] across [from]..[to], on a grid fixed to the epoch. */
 private fun grid(
     from: Instant,
     to: Instant,
 ): List<Instant> {
-    val step = SAMPLE_STEP.inWholeSeconds
+    val step = PICK_SAMPLE_STEP.inWholeSeconds
     var first = (from.epochSeconds + step - 1).floorDiv(step) * step
     if (Instant.fromEpochSeconds(first) < from) first += step
-    return generateSequence(Instant.fromEpochSeconds(first)) { it + SAMPLE_STEP }
+    return generateSequence(Instant.fromEpochSeconds(first)) { it + PICK_SAMPLE_STEP }
         .takeWhile { it <= to }
         .toList()
 }
@@ -354,7 +354,7 @@ private fun minAltitudeDeg(kind: PickKind) =
 
 private val ALGOL_ID = CelestialObjectId("star/algol")
 
-private val SAMPLE_STEP = 10.minutes
+private val PICK_SAMPLE_STEP = 10.minutes
 private val MIN_WINDOW = 60.minutes
 
 private const val TWILIGHT_STAR_MIN_ALT_DEG = 20.0

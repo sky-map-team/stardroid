@@ -976,5 +976,7 @@ Plus `observing_note` for the 87 pool cards in `info_cards/en.json` (W6).
   unchanged.
 - **D151k**: on a shower's peak night, a constellation in its `constellationIds` is exempt from
   all three rotation rules; it must still qualify (§6.3) and win on score (§6.4, §6.5, §6.8).
+  That includes being the previous night's pick: a shower peak is a big enough event to show
+  the radiant two nights running (2 to 4 times a year per place).
 - **D151l**: ship with objects returning about monthly (median gap 31 nights); the pool grows
   later under #1493 (§6.8).
