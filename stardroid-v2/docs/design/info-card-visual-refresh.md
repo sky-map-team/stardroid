@@ -184,7 +184,7 @@ name. The generator already writes localized names into the `type_name` table
 
 - `enum class CardHeaderStyle { PHOTO, BAND }` and `fun headerStyle(info: ObjectInfo)` per V2.
   Also `fun isChart(imageRef: String) = imageRef.startsWith("constellations/")`.
-- `fun kindIcon(type: TypeCode): DrawableResource?` per §6.3.
+- `fun kindIcon(type: TypeCode): DrawableResource` per §6.3.
 - `fun showKindLabel(info): Boolean`: `typeName != null && !typeName.equals(name, ignoreCase = true)`.
 - `fun relativeDay(today: LocalDate, date: LocalDate): RelativeDay` (`Today`, `Tomorrow`,
   `InDays(n)`), using calendar days in the device time zone. `TonightViewModel` already does
