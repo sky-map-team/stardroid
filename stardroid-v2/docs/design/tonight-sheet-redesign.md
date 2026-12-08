@@ -136,19 +136,23 @@ fun nightWindow(
 Algorithm (sample and bisect, which copes with polar latitudes better than the rise/set solver):
 
 1. Sun altitude `a(t) = altitudeDeg(ephemeris.topocentricPosition(SUN, t, location), t, location)`
-   (`altitudeDeg` is in `core/astronomy/.../RiseSet.kt`). "Set" means `a < -0.833°`, the same
-   horizon the rise/set code uses for the Sun.
-2. Sample `a` every 5 minutes over `[now − 18 h, now + 30 h]`.
+   (`altitudeDeg` is in `core/astronomy/.../RiseSet.kt`). "Set" means
+   `a < horizonAltitudeDeg(SUN)` (−0.83°), the same horizon the rise/set code uses for the Sun.
+2. Sample `a` every 5 minutes over `[now − 30 h, now + 30 h]`. (30 h back, not less: at 65°N in
+   December a night lasts over 20 h, and opened near its end it must still be found whole.)
 3. The night is the run of "set" samples that contains `now`; if `now` is in daylight, the first
    such run that starts after `now`. Refine its two ends to the minute by bisection on `a`.
    That gives `sunset` and `sunrise`, and `start = sunset`, `end = sunrise`.
 4. Inside the night, the runs below −12° and −18° give `darkStart`/`darkEnd` and
    `astroStart`/`astroEnd`, refined the same way. No sample below −12°: `NO_FULL_DARKNESS`, both
    null.
-5. No "set" sample at all: `MIDNIGHT_SUN`; `start`/`end` are `now`/`now + 24 h` and everything
-   else is null. Every sample "set" and none above: `POLAR_NIGHT`; `sunset`/`sunrise` are null,
-   `start`/`end` run from the local solar noon before `now` (highest sample) to the next one, and
-   the twilight fields come from the runs as above.
+5. No night containing `now` and none starting within 24 h of it: `MIDNIGHT_SUN`; `start`/`end`
+   are `now`/`now + 24 h` and everything else is null. A night that reaches either end of the
+   sampled span (so it has no sunset or sunrise to refine, including every sample "set"):
+   `POLAR_NIGHT`; `sunset`/`sunrise` are null, `start`/`end` run from the local solar noon before
+   `now` (the highest sample in the 24 h before it) to the next one (the highest in the 24 h
+   after), and the twilight fields come from the runs as above. A twilight run that reaches
+   `start` or `end` is clamped to it.
 
 Add `ASTRONOMICAL_TWILIGHT_SUN_ALT_DEG = -18.0` to `core/astronomy/.../RiseSet.kt` beside the
 civil and nautical constants, and use the existing constants for −12°.
@@ -175,11 +179,18 @@ By `NightKind`:
   full darkness tonight" (`bodySmall`, `onSurfaceVariant`).
 - `MIDNIGHT_SUN`: no row; one line, `tonight_midnight_sun` = "The Sun doesn\'t set tonight".
 - `POLAR_NIGHT`: the dark-sky item only, and `tonight_polar_night` = "The Sun doesn\'t rise
-  today".
+  today". When the Sun stays below −12° from noon to noon (above about 78.5°N at midwinter) there
+  is no span worth a time, so the dark-sky item is dropped and only the line shows.
 - No location: no header (as today).
 
 This replaces the `SunTimes` composable and its use of `tonight_widget_sun_times` and
 `tonight_widget_sunset_only` in the sheet. The widget keeps using those strings.
+
+Which items show is decided in the view model, not the composable: `TonightState` carries
+`window: NightWindow?` and `header: TonightHeader?`, the latter built by
+`tonightHeader(window, formatTime)` (`shared/viewmodels/.../ui/tonight/TonightHeader.kt`) with
+its times already formatted, plus `date: String?` for the title row. `TonightState.sunset` and
+`darkness` are gone: only `SunTimes` read them.
 
 ### 4.4 Highlights and Find
 

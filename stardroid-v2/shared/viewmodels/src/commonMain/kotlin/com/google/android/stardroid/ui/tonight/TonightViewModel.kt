@@ -14,6 +14,8 @@ import androidx.lifecycle.viewModelScope
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.events.CountdownTarget
+import com.google.android.stardroid.events.NightWindow
+import com.google.android.stardroid.events.nightWindow
 import com.google.android.stardroid.events.tonightSky
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.surfaces.NotificationText
@@ -25,6 +27,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.toLocalDateTime
@@ -51,18 +54,22 @@ data class TonightRow(
 )
 
 data class TonightState(
-    val sunset: String?,
-    val darkness: String?,
+    /** Today's date, for the title row. */
+    val date: String?,
+    val window: NightWindow?,
+    val header: TonightHeader?,
     val notices: List<TonightNotice>,
     val rows: List<TonightRow>,
     val next: CountdownTarget?,
     val daysToNext: Int,
 )
 
-/** The platform's wording for the sheet: the shared sentences and its own clock format. */
+/** The platform's wording for the sheet: the shared sentences and its own clock and date. */
 class TonightWords(
     val text: NotificationText,
     val formatTime: (Instant) -> String,
+    /** A short date the way the widget's header shows it, like "Mon 7 Dec". */
+    val formatDate: (LocalDate) -> String,
 )
 
 /**
@@ -81,7 +88,7 @@ class TonightViewModel(
     private val limit: Int = SHEET_HIGHLIGHT_LIMIT,
 ) : ViewModel() {
     private companion object {
-        val EMPTY = TonightState(null, null, emptyList(), emptyList(), null, 0)
+        val EMPTY = TonightState(null, null, null, emptyList(), emptyList(), null, 0)
     }
 
     private val _visible = MutableStateFlow(false)
@@ -125,9 +132,12 @@ class TonightViewModel(
         val text = wording.text
         val format = wording.formatTime
         val today = at.toLocalDateTime(zone()).date
+        // Not sky.sunset: after dark that is tomorrow's, and the sheet wants tonight's (D151 §4.2).
+        val window = where?.let { guarded { nightWindow(at, it) } }
         return TonightState(
-            sunset = sky.sunset?.let(format),
-            darkness = sky.darknessStart?.let(format),
+            date = wording.formatDate(today),
+            window = window,
+            header = window?.let { tonightHeader(it, format) },
             // A bad announcement source must not hide the highlights.
             notices = guarded { notices() } ?: emptyList(),
             rows =

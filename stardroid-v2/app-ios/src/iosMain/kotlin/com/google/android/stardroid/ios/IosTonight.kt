@@ -10,7 +10,10 @@
 package com.google.android.stardroid.ios
 
 import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
+import platform.Foundation.NSCalendar
 import platform.Foundation.NSDate
+import platform.Foundation.NSDateComponents
 import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSDateFormatterNoStyle
 import platform.Foundation.NSDateFormatterShortStyle
@@ -28,5 +31,23 @@ internal fun deviceTimeFormat(): (Instant) -> String {
         formatter.stringFromDate(
             NSDate.dateWithTimeIntervalSince1970(time.toEpochMilliseconds() / MILLIS_PER_SECOND),
         )
+    }
+}
+
+/** A short date like the Tonight widget's header, "Mon 7 Dec", in the device's language. */
+internal fun deviceShortDateFormat(): (LocalDate) -> String {
+    val formatter = NSDateFormatter().apply { setLocalizedDateFormatFromTemplate("EEEdMMM") }
+    return { date ->
+        val components =
+            NSDateComponents().apply {
+                year = date.year.toLong()
+                month = date.monthNumber.toLong()
+                day = date.dayOfMonth.toLong()
+                // Noon, so no DST shift can move it to another day.
+                hour = 12
+            }
+        NSCalendar.currentCalendar.dateFromComponents(components)
+            ?.let { formatter.stringFromDate(it) }
+            .orEmpty()
     }
 }

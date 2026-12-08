@@ -16,6 +16,10 @@ import com.google.android.stardroid.text.TextId
 import com.google.android.stardroid.text.TextSource
 import com.google.android.stardroid.widget.formatTime
 import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.toJavaLocalDate
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 
 /** Maps the shared [TextId]s to this app's string resources, in the context's locale. */
 class AndroidTextSource(
@@ -110,3 +114,9 @@ fun notificationText(context: Context): NotificationText =
 
 /** The device's 12 or 24 hour clock format, as the notification and sheet wording wants it. */
 fun formatTimeFor(context: Context): (Instant) -> String = { formatTime(context, it) }
+
+/** A short date like the Tonight widget's header, "Mon 7 Dec", in the device's language. */
+fun formatShortDate(): (LocalDate) -> String {
+    val formatter = DateTimeFormatter.ofPattern("EEE d MMM", Locale.getDefault())
+    return { formatter.format(it.toJavaLocalDate()) }
+}

@@ -706,6 +706,13 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">Tonight</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">Tonight</string>
     <string name="tonight_announcements_heading" translation_description="Heading above messages from the Sky Map team in the Tonight sheet">From the Sky Map team</string>
+    <string name="tonight_header_sunset" translation_description="Tonight sheet header: small caption under the sunset time">Sunset</string>
+    <string name="tonight_header_dark" translation_description="Tonight sheet header: small caption under the span of time the sky is fully dark">Dark sky</string>
+    <string name="tonight_header_sunrise" translation_description="Tonight sheet header: small caption under the sunrise time">Sunrise</string>
+    <string name="tonight_dark_span" translation_description="Tonight sheet header: when the sky is fully dark tonight; %1$s is the time it gets dark, %2$s the time it stops being dark">%1$s – %2$s</string>
+    <string name="tonight_no_darkness" translation_description="Tonight sheet header: line shown when, at the user\'s latitude, the sky never gets fully dark tonight (short summer nights)">No full darkness tonight</string>
+    <string name="tonight_midnight_sun" translation_description="Tonight sheet header: line shown instead of sun times when the Sun stays above the horizon all night (midnight sun)">The Sun doesn\'t set tonight</string>
+    <string name="tonight_polar_night" translation_description="Tonight sheet header: line shown when the Sun stays below the horizon all day (polar night)">The Sun doesn\'t rise today</string>
     <string name="tonight_widget_header" translation_description="Small header label on the tonight widget; %1$s is a short date like \'Wed 30 Jul\'">Tonight · %1$s</string>
     <string name="tonight_widget_sun_times" translation_description="Header line on the tonight widget; %1$s is the sunset time, %2$s the time the sky becomes fully dark">sun sets %1$s · dark %2$s</string>
     <string name="tonight_widget_sunset_only" translation_description="Header fragment when only the sunset time is known; %1$s is the sunset time">sun sets %1$s</string>
