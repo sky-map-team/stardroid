@@ -36,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -43,9 +44,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -84,7 +83,7 @@ import com.google.android.stardroid.ui.resources.satellite_pass_col_rises
 import com.google.android.stardroid.ui.resources.satellite_pass_col_when
 import com.google.android.stardroid.ui.resources.satellite_pass_shadow
 import com.google.android.stardroid.ui.resources.satellite_pass_unknown
-import com.google.android.stardroid.ui.theme.NightPhotoTint
+import com.google.android.stardroid.ui.theme.nightPhotoFilter
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringArrayResource
@@ -92,13 +91,8 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 /**
- * v1's `ObjectInfoDialogFragment` as a Compose dialog: photo header, description,
- * fun fact, the scientific-data rows (each hidden when absent), and the see-also chips. [onFind]
- * is non-null only when the object's direction is resolvable — it re-aims the search overlay
- * exactly like a search (D33/D45); v1's map dialog had no Find, so this is the v2 upgrade that
- * makes see-also browsing navigable. Tapping the photo expands it full-screen
- * ([ImageExpandOverlay], v1's `onImageClicked`). [live] carries the object-specific facts and
- * upcoming events (D141), such as the next rise/set at the observer's location (D51).
+ * The object info card as a dialog. [onFind] is non-null only when the object's direction is
+ * resolvable (D33/D45). [live] carries the object-specific facts and upcoming events (D141).
  *
  * A [BasicAlertDialog] rather than an `AlertDialog`, which pads its content and so keeps the
  * photo off the card's edges (info-card-visual-refresh.md §6.5).
@@ -180,26 +174,24 @@ fun ObjectInfoCard(
     }
 }
 
-/** Kind icon and uppercased type name; callers check [showKindLabel] first. */
+/** Kind icon and uppercased type name; draws nothing when [showKindLabel] is false. */
 @Composable
 internal fun KindRow(
     info: ObjectInfo,
     modifier: Modifier = Modifier,
 ) {
-    val typeName = info.typeName ?: return
+    val typeName = info.typeName?.takeIf { showKindLabel(info) } ?: return
     val color = MaterialTheme.colorScheme.onSecondaryContainer
     Row(
         modifier = modifier.padding(bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        kindIcon(info.type)?.let {
-            Icon(
-                painter = painterResource(it),
-                contentDescription = null,
-                tint = color,
-                modifier = Modifier.padding(end = 6.dp).size(14.dp),
-            )
-        }
+        Icon(
+            painter = painterResource(kindIcon(info.type)),
+            contentDescription = null,
+            tint = color,
+            modifier = Modifier.padding(end = 6.dp).size(14.dp),
+        )
         Text(
             text = typeName.toUpperCase(LocaleList.current),
             style = MaterialTheme.typography.labelSmall,
@@ -231,7 +223,8 @@ fun ObjectInfoBody(
     Column(modifier) {
         ObjectInfoHeader(info, live, nightMode, onImageTap)
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp)) {
-            OtherNames(info)
+            val otherNames = remember(info) { distinctOtherNames(info.name, info.otherNames) }
+            OtherNames(otherNames)
             // An image that isn't the header (a chart) goes inset, first in the body.
             if (headerStyle(info) == CardHeaderStyle.BAND) {
                 info.imageRef?.let {
@@ -240,16 +233,7 @@ fun ObjectInfoBody(
                         name = info.name,
                         nightMode = nightMode,
                         onTap = { onImageTap(info) },
-                        topPadding =
-                            if (distinctOtherNames(
-                                    info.name,
-                                    info.otherNames,
-                                ).isEmpty()
-                            ) {
-                                0.dp
-                            } else {
-                                12.dp
-                            },
+                        topPadding = if (otherNames.isEmpty()) 0.dp else 12.dp,
                     )
                 }
             }
@@ -319,12 +303,7 @@ private fun CelestialImage(
             bitmap = image,
             contentDescription = name,
             contentScale = ContentScale.Crop,
-            colorFilter =
-                if (nightMode) {
-                    ColorFilter.tint(NightPhotoTint, BlendMode.Modulate)
-                } else {
-                    null
-                },
+            colorFilter = nightPhotoFilter(nightMode),
             modifier =
                 Modifier
                     .padding(top = topPadding)

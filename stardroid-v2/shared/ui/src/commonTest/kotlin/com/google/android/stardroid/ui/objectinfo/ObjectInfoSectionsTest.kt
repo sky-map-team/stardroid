@@ -9,11 +9,9 @@
 
 package com.google.android.stardroid.ui.objectinfo
 
-import com.google.android.stardroid.astronomy.LunarPhase
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class ObjectInfoSectionsTest {
@@ -36,20 +34,6 @@ class ObjectInfoSectionsTest {
     fun `table label keeps inner colons and strips only one`() {
         assertEquals("a: b", tableLabel("a: b:"))
         assertEquals("Mass", tableLabel("Mass"))
-    }
-
-    @Test
-    fun `waxing phases are lit on the right`() {
-        assertTrue(LunarPhase.WAXING_CRESCENT.isWaxing())
-        assertTrue(LunarPhase.FIRST_QUARTER.isWaxing())
-        assertTrue(LunarPhase.WAXING_GIBBOUS.isWaxing())
-    }
-
-    @Test
-    fun `waning phases are lit on the left`() {
-        assertFalse(LunarPhase.WANING_GIBBOUS.isWaxing())
-        assertFalse(LunarPhase.LAST_QUARTER.isWaxing())
-        assertFalse(LunarPhase.WANING_CRESCENT.isWaxing())
     }
 
     @Test
@@ -80,5 +64,15 @@ class ObjectInfoSectionsTest {
     @Test
     fun `other names keep non Latin names apart`() {
         assertEquals(listOf("猎户座", "オリオン"), distinctOtherNames("Orion", listOf("猎户座", "オリオン")))
+    }
+
+    @Test
+    fun `other names keep symbol-only names`() {
+        assertEquals(listOf("☿", "—"), distinctOtherNames("Mercury", listOf("☿", "—")))
+    }
+
+    @Test
+    fun `other names that differ only in vowel signs stay apart`() {
+        assertEquals(listOf("कला", "काल"), distinctOtherNames("Orion", listOf("कला", "काल")))
     }
 }

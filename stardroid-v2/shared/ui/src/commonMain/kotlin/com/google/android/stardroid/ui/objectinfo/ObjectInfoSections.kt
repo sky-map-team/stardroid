@@ -66,7 +66,14 @@ private sealed interface TableRow {
     data class FullWidth(val text: String) : TableRow
 }
 
-private fun nameKey(name: String): String = name.filter { it.isLetterOrDigit() }.lowercase()
+// Combining marks distinguish names in Indic and Thai scripts, so they count.
+private fun nameKey(name: String): String =
+    name
+        .filter {
+            it.isLetterOrDigit() ||
+                it.category == CharCategory.NON_SPACING_MARK ||
+                it.category == CharCategory.COMBINING_SPACING_MARK
+        }.lowercase()
 
 /** [names] minus any that match [name] or an earlier one, ignoring case and punctuation. */
 internal fun distinctOtherNames(
@@ -74,12 +81,12 @@ internal fun distinctOtherNames(
     names: List<String>,
 ): List<String> {
     val seen = mutableSetOf(nameKey(name))
-    return names.filter { seen.add(nameKey(it)) }
+    // A symbol-only name has an empty key, which matches nothing.
+    return names.filter { other -> nameKey(other).let { it.isEmpty() || seen.add(it) } }
 }
 
 @Composable
-internal fun OtherNames(info: ObjectInfo) {
-    val names = distinctOtherNames(info.name, info.otherNames)
+internal fun OtherNames(names: List<String>) {
     if (names.isEmpty()) return
     Text(
         names.joinToString(" · "),

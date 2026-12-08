@@ -59,7 +59,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
@@ -111,7 +110,7 @@ import com.google.android.stardroid.ui.resources.warm_welcome_slide2_info_desc
 import com.google.android.stardroid.ui.resources.warm_welcome_slide2_title
 import com.google.android.stardroid.ui.resources.warm_welcome_slide3_no_sensors
 import com.google.android.stardroid.ui.resources.warm_welcome_slide3_title
-import com.google.android.stardroid.ui.theme.NightPhotoTint
+import com.google.android.stardroid.ui.theme.nightPhotoFilter
 import com.google.android.stardroid.ui.theme.statusColors
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
@@ -704,9 +703,6 @@ private fun AssetBackdrop(
         )
     }
 }
-
-private fun nightPhotoFilter(nightMode: Boolean): ColorFilter? =
-    if (nightMode) ColorFilter.tint(NightPhotoTint, BlendMode.Modulate) else null
 
 /**
  * v1's text panel: title and body over the dark scrim. Sits under the illustration in

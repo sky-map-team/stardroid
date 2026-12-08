@@ -245,7 +245,7 @@ object FixtureCatalog {
                 ),
         )
 
-    private fun obj(
+    fun obj(
         id: String,
         layerKind: String?,
         type: String,

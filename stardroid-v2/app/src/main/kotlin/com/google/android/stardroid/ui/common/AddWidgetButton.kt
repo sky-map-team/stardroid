@@ -9,7 +9,10 @@
 
 package com.google.android.stardroid.ui.common
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -20,6 +23,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.R
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.widget.requestPinWidget
@@ -40,32 +44,39 @@ fun AddWidgetButton(
     receiver: Class<*>,
     source: String,
     modifier: Modifier = Modifier,
+    outlined: Boolean = false,
 ) {
     val context = LocalContext.current
     var showManualInstructions by remember { mutableStateOf(false) }
-    TextButton(
-        onClick = {
-            val pinSupported = requestPinWidget(context, receiver)
-            val outcome =
-                if (pinSupported) {
-                    AnalyticsEvents.WIDGET_PIN_DIALOG_SHOWN
-                } else {
-                    AnalyticsEvents.WIDGET_PIN_UNSUPPORTED
-                }
-            trackWidgetEventInBackground(
-                context,
-                AnalyticsEvents.WIDGET_PIN_REQUESTED_EVENT,
-                widgetTypeOf(receiver),
-                mapOf(
-                    AnalyticsEvents.WIDGET_PIN_SOURCE to source,
-                    AnalyticsEvents.WIDGET_PIN_OUTCOME to outcome,
-                ),
-            )
-            if (!pinSupported) showManualInstructions = true
-        },
-        modifier = modifier,
-    ) {
-        Text(stringResource(R.string.moon_widget_promo_add))
+    val onClick = {
+        val pinSupported = requestPinWidget(context, receiver)
+        val outcome =
+            if (pinSupported) {
+                AnalyticsEvents.WIDGET_PIN_DIALOG_SHOWN
+            } else {
+                AnalyticsEvents.WIDGET_PIN_UNSUPPORTED
+            }
+        trackWidgetEventInBackground(
+            context,
+            AnalyticsEvents.WIDGET_PIN_REQUESTED_EVENT,
+            widgetTypeOf(receiver),
+            mapOf(
+                AnalyticsEvents.WIDGET_PIN_SOURCE to source,
+                AnalyticsEvents.WIDGET_PIN_OUTCOME to outcome,
+            ),
+        )
+        if (!pinSupported) showManualInstructions = true
+    }
+    val label = stringResource(R.string.moon_widget_promo_add)
+    if (outlined) {
+        // Recent Material3 borders OutlinedButton with outlineVariant, too faint at night.
+        OutlinedButton(
+            onClick = onClick,
+            modifier = modifier,
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
+        ) { Text(label) }
+    } else {
+        TextButton(onClick = onClick, modifier = modifier) { Text(label) }
     }
     if (showManualInstructions) {
         AlertDialog(
