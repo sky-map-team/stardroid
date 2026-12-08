@@ -142,8 +142,8 @@ theme. The mockup's day hexes map as follows.
 | Solar eclipse safety line | `error` | |
 
 **Night mode.** `NightColors` in `ui/theme/Theme.kt` sets the `surfaceContainer*` ramp and
-`outlineVariant` in dark reds, so no role used here falls back to Material's purple-grey. Other
-rules for night:
+`outlineVariant` in dark reds. It does not yet set `error`, so the solar eclipse safety line
+would use Material's default colour at night. Other rules for night:
 - photos keep their `NightPhotoTint`;
 - the star glow uses `onSurface` instead of its B−V colour;
 - the band icon uses `secondary` as in day mode.
