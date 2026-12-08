@@ -38,7 +38,7 @@ class TimelineSentences(
 /**
  * The timeline's one-sentence summary, like "Dark from 17:58 to 05:42. Moon up from 21:10.", or
  * null when there is nothing to say. "Dark" is the band's dark stretch (Sun below −18°), as the
- * band's label marks it; the Moon is its first time up.
+ * band's label marks it.
  */
 fun timelineDescription(
     timeline: NightTimeline,
@@ -48,7 +48,8 @@ fun timelineDescription(
     val window = timeline.window
     val astroStart = window.astroStart
     val astroEnd = window.astroEnd
-    // Dark from noon to noon in a polar night has no span worth a time.
+    // Dark from noon to noon in a polar night has no span worth a time. Exact equality holds
+    // because nightWindow clamps a run reaching the window's ends to those very instants.
     val dark =
         if (astroStart != null && astroEnd != null &&
             !(astroStart == window.start && astroEnd == window.end)
@@ -57,6 +58,8 @@ fun timelineDescription(
         } else {
             null
         }
+    // Only the Moon's first time up: a second rise fits only in a long polar window, and one
+    // sentence is enough for a screen reader.
     val moonUp = (timeline.moon?.mark as? TimelineMark.Bar)?.spans?.firstOrNull()
     val moon =
         moonUp?.let {

@@ -19,7 +19,6 @@ import com.google.android.stardroid.astronomy.altitudeDeg
 import com.google.android.stardroid.astronomy.horizonAltitudeDeg
 import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.math.LatLong
-import com.google.android.stardroid.math.RaDec
 import kotlinx.datetime.Instant
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
@@ -27,10 +26,15 @@ import kotlin.time.Duration.Companion.seconds
 data class TimeSpan(
     val start: Instant,
     val end: Instant,
-)
+) {
+    operator fun contains(t: Instant): Boolean = t in start..end
+}
 
 sealed interface TimelineMark {
-    /** Drawn faint over [spans] and solid over [strong]. */
+    /**
+     * Drawn faint over [spans] and solid over [strong]. The Moon's [strong] is empty by design:
+     * its lane's alpha comes from [NightTimeline.moonIllumination].
+     */
     data class Bar(
         val spans: List<TimeSpan>,
         val strong: List<TimeSpan>,
@@ -61,7 +65,6 @@ data class NightTimeline(
     val lanes: List<TimelineLane>,
 )
 
-/** A planet's lane starts at this altitude, faint until [WELL_PLACED_MIN_ALT_DEG]. */
 private const val PLANET_LANE_MIN_ALT_DEG = 10.0
 private const val RADIANT_LANE_MIN_ALT_DEG = 20.0
 private const val MAX_HIGHLIGHT_LANES = 3
@@ -96,11 +99,6 @@ fun nightTimeline(
         t: Instant,
     ) = altitudeDeg(ephemeris.topocentricPosition(body, t, location), t, location)
 
-    fun fixedAltitude(
-        position: RaDec,
-        t: Instant,
-    ) = altitudeDeg(position, t, location)
-
     val sunAltitude = { t: Instant -> bodyAltitude(SolarSystemBody.SUN, t) }
     val bands =
         runs(span) { t -> twilightLevel(sunAltitude(t)) }
@@ -118,42 +116,36 @@ fun nightTimeline(
             )
         }
 
+    // Lazy, so highlights past the cap are never sampled.
     val lanes =
         highlights
+            .asSequence()
             .mapNotNull { event ->
-                val mark =
-                    when (event) {
-                        is SkyEvent.WellPlacedPlanet ->
-                            TimelineMark.Bar(
-                                spansWhere(span) {
-                                    bodyAltitude(event.body, it) > PLANET_LANE_MIN_ALT_DEG
-                                },
-                                spansWhere(span) {
-                                    bodyAltitude(event.body, it) >= WELL_PLACED_MIN_ALT_DEG
-                                },
-                            )
-                        is SkyEvent.SatellitePassTonight ->
-                            TimelineMark.Point(event.pass.culmination)
-                        is SkyEvent.ShowerPeak -> {
-                            val up =
-                                spansWhere(span) {
-                                    fixedAltitude(event.shower.radiant, it) >
-                                        RADIANT_LANE_MIN_ALT_DEG &&
-                                        sunAltitude(it) < NAUTICAL_TWILIGHT_SUN_ALT_DEG
-                                }
-                            // Not a faint-and-strong bar: the whole span is worth watching.
-                            TimelineMark.Bar(up, up)
-                        }
-                        is SkyEvent.MoonPhaseTonight,
-                        is SkyEvent.BrightMoon,
-                        is SkyEvent.LunarEclipseUpcoming,
-                        is SkyEvent.SolarEclipseUpcoming,
-                        -> null
+                when (event) {
+                    is SkyEvent.WellPlacedPlanet -> planetBar(span) { bodyAltitude(event.body, it) }
+                    is SkyEvent.SatellitePassTonight ->
+                        event.pass.culmination
+                            .takeIf { it in span }
+                            ?.let { TimelineMark.Point(it) }
+                    is SkyEvent.ShowerPeak -> {
+                        val up =
+                            spansWhere(span) {
+                                altitudeDeg(event.shower.radiant, it, location) >
+                                    RADIANT_LANE_MIN_ALT_DEG &&
+                                    sunAltitude(it) < NAUTICAL_TWILIGHT_SUN_ALT_DEG
+                            }
+                        // Not a faint-and-strong bar: the whole span is worth watching.
+                        TimelineMark.Bar(up, up)
                     }
-                mark
-                    ?.takeUnless { it is TimelineMark.Bar && it.spans.isEmpty() }
+                    is SkyEvent.MoonPhaseTonight,
+                    is SkyEvent.BrightMoon,
+                    is SkyEvent.LunarEclipseUpcoming,
+                    is SkyEvent.SolarEclipseUpcoming,
+                    -> null
+                }?.takeUnless { it is TimelineMark.Bar && it.spans.isEmpty() }
                     ?.let { TimelineLane(objectId(event), it) }
             }.take(MAX_HIGHLIGHT_LANES)
+            .toList()
 
     return NightTimeline(window, bands, moon, moonIllumination, lanes)
 }
@@ -166,14 +158,48 @@ private fun twilightLevel(sunAltitudeDeg: Double): Int =
         else -> 3
     }
 
+private enum class PlanetHeight { LOW, FAINT, STRONG }
+
+/** Faint above [PLANET_LANE_MIN_ALT_DEG], solid at or above [WELL_PLACED_MIN_ALT_DEG]. */
+private fun planetBar(
+    span: TimeSpan,
+    altitude: (Instant) -> Double,
+): TimelineMark.Bar {
+    val heights =
+        runs(span) {
+            val alt = altitude(it)
+            when {
+                alt >= WELL_PLACED_MIN_ALT_DEG -> PlanetHeight.STRONG
+                alt > PLANET_LANE_MIN_ALT_DEG -> PlanetHeight.FAINT
+                else -> PlanetHeight.LOW
+            }
+        }
+    val up =
+        heights
+            .filter { it.second != PlanetHeight.LOW }
+            .map { it.first }
+            .fold(emptyList<TimeSpan>()) { joined, next ->
+                val last = joined.lastOrNull()
+                if (last?.end == next.start) {
+                    joined.dropLast(1) + TimeSpan(last.start, next.end)
+                } else {
+                    joined + next
+                }
+            }
+    return TimelineMark.Bar(
+        up,
+        heights.filter { it.second == PlanetHeight.STRONG }.map { it.first },
+    )
+}
+
 private fun spansWhere(
     span: TimeSpan,
     condition: (Instant) -> Boolean,
 ): List<TimeSpan> = runs(span, condition).filter { it.second }.map { it.first }
 
 /**
- * [span] cut into runs of equal [classify], sampled every five minutes, with each change
- * bisected to [REFINE_TO] and rounded to the second, as [nightWindow] refines its times.
+ * [span] cut into runs of equal [classify], refined as [nightWindow] refines its times. A run
+ * shorter than one step can fall between two samples and be missed.
  */
 private fun <T> runs(
     span: TimeSpan,
@@ -189,6 +215,7 @@ private fun <T> runs(
     var runStart = span.start
     for (i in 1 until times.size) {
         if (classes[i] == classes[i - 1]) continue
+        // Assumes one change per step: a third class mid-step would converge on either edge.
         val change = refine(times[i - 1], times[i]) { classify(it) == classes[i - 1] }
         result += TimeSpan(runStart, change) to classes[i - 1]
         runStart = change
@@ -197,7 +224,7 @@ private fun <T> runs(
     return result
 }
 
-/** The instant between [from] (where [before] holds) and [to] (where it doesn't) it stops. */
+/** The instant in [from]..[to] where [before] stops holding, found by bisection. */
 private fun refine(
     from: Instant,
     to: Instant,

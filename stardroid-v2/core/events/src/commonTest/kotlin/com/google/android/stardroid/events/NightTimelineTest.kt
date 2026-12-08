@@ -76,6 +76,20 @@ class NightTimelineTest {
     }
 
     @Test
+    fun moonLane_inAPolarNight_risesSetsAndRisesAgain() {
+        // A noon-to-noon polar night at 70°N is longer than the Moon's day is short of 24 h.
+        val w = nightWindow(Instant.parse("2026-12-16T18:00:00Z"), ARCTIC)
+        val spans = (timeline(w, location = ARCTIC).moon!!.mark as TimelineMark.Bar).spans
+
+        assertThat(w.kind).isEqualTo(NightKind.POLAR_NIGHT)
+        assertThat(spans).hasSize(2)
+        assertNear(spans[0].start, moonEvent(spans[0].start, RiseSetIndicator.RISE, ARCTIC))
+        assertNear(spans[0].end, moonEvent(spans[0].end, RiseSetIndicator.SET, ARCTIC))
+        assertNear(spans[1].start, moonEvent(spans[1].start, RiseSetIndicator.RISE, ARCTIC))
+        assertThat(spans[1].end).isEqualTo(w.end)
+    }
+
+    @Test
     fun moonLane_isTheMoonsIdWithNoStrongPart() {
         // Two nights before the full moon of 24 December, so up for most of the night.
         val moon = timeline(nightWindow(Instant.parse("2026-12-22T12:00:00Z"), LONDON)).moon!!
@@ -116,26 +130,30 @@ class NightTimelineTest {
     @Test
     fun passLane_isAPointAtCulmination() {
         val culmination = window.start + 3.hours
-        val pass =
-            SkyEvent.SatellitePassTonight(
-                SatellitePass(
-                    satelliteName = "ISS (ZARYA)",
-                    noradId = 25544,
-                    start = culmination - 3.minutes,
-                    culmination = culmination,
-                    end = culmination + 3.minutes,
-                    maxAltitudeDeg = 68.0,
-                    startAzimuthDeg = 315.0,
-                    endAzimuthDeg = 110.0,
-                    peakMagnitude = -3.2,
-                    shadowEntry = null,
-                ),
-                quality = 0.8,
-            )
 
-        val lane = timeline(window, listOf(pass)).lanes.single()
+        val lane = timeline(window, listOf(pass(culmination))).lanes.single()
 
         assertThat(lane.mark).isEqualTo(TimelineMark.Point(culmination))
+    }
+
+    @Test
+    fun passOutsideTheWindow_getsNoLane() {
+        val before = pass(window.start - 1.hours)
+        val after = pass(window.end + 1.hours)
+
+        assertThat(timeline(window, listOf(before, after)).lanes).isEmpty()
+    }
+
+    @Test
+    fun moreThanThreeLanes_keepsTheFirstThreeInRowOrder() {
+        val bright = SkyEvent.BrightMoon(0.9, null, quality = 0.25)
+        val passes = (1..5).map { pass(window.start + it.hours) }
+
+        val lanes = timeline(window, listOf(bright) + passes).lanes
+
+        assertThat(lanes.map { it.objectId })
+            .containsExactlyElementsIn(passes.take(3).map(::idOf))
+            .inOrder()
     }
 
     @Test
@@ -200,8 +218,26 @@ class NightTimelineTest {
     private fun idOf(event: SkyEvent): String =
         when (event) {
             is SkyEvent.WellPlacedPlanet -> "id:${event.body}"
+            is SkyEvent.SatellitePassTonight -> "id:pass@${event.pass.culmination}"
             else -> "id:other"
         }
+
+    private fun pass(culmination: Instant) =
+        SkyEvent.SatellitePassTonight(
+            SatellitePass(
+                satelliteName = "ISS (ZARYA)",
+                noradId = 25544,
+                start = culmination - 3.minutes,
+                culmination = culmination,
+                end = culmination + 3.minutes,
+                maxAltitudeDeg = 68.0,
+                startAzimuthDeg = 315.0,
+                endAzimuthDeg = 110.0,
+                peakMagnitude = -3.2,
+                shadowEntry = null,
+            ),
+            quality = 0.8,
+        )
 
     private fun planet(body: SolarSystemBody) =
         SkyEvent.WellPlacedPlanet(body, window.start, 40.0, 120.0, quality = 0.66)
@@ -223,7 +259,8 @@ class NightTimelineTest {
     private fun moonEvent(
         near: Instant,
         indicator: RiseSetIndicator,
-    ): Instant = nextRiseSetTime(SolarSystemBody.MOON, near - 1.hours, LONDON, indicator)!!
+        at: LatLong = LONDON,
+    ): Instant = nextRiseSetTime(SolarSystemBody.MOON, near - 1.hours, at, indicator)!!
 
     private fun midpoint(span: TimeSpan) = span.start + (span.end - span.start) / 2
 
