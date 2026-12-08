@@ -139,6 +139,7 @@ theme. The mockup's day hexes map as follows.
 | Fun fact box / text and icon | `secondaryContainer` / `onSecondaryContainer` | `#1E3A4C` / `#9ED4EC` |
 | Kind label | `onSecondaryContainer` | `#CFE6F2` |
 | Today's badge / its text | `primaryContainer` / `onPrimaryContainer` | `#5A4200` / `#FFDF9C` |
+| "Add widget" button label | `primary` | `#FFC107` |
 | Widget promo box | `surfaceContainerHighest` | `#232C4C` |
 | Header fade | transparent → `surfaceContainerHigh` | |
 | Solar eclipse safety line | `error` | |
