@@ -135,8 +135,8 @@ effort spent on better planetary theory before closing it is spent on the wrong 
   `-10` are **not user-visible**. Low priority despite looking wrong.
 - Lunar `phaseAngleDeg` still runs the baseline's elongation approximation against the baseline's
   Keplerian Sun, so the drawn terminator is computed on a different model from the drawn Moon.
-  Within 1% of empty and full at new and full Moon, since the inherited ecliptic/equatorial frame
-  mismatch (up to 7% lit) was fixed. Meeus 48.2 would still be strictly better.
+  Within 1% of empty and full at the solver's new and full Moon times, since the inherited
+  ecliptic/equatorial frame mismatch (about 6% lit) was fixed. Meeus 48.2 would still be strictly better.
 - `earthDistanceAu` now returns a true Moon distance, but `angularSizeDeg(body)` is still fixed, so
   the Moon's 29.4′–33.5′ perigee/apogee variation is available and unused. Cheap win if a
   "supermoon" surface is ever wanted.

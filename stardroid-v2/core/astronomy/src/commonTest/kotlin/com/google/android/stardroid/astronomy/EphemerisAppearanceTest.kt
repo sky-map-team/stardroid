@@ -29,8 +29,7 @@ import kotlin.test.Test
  * loose enough to absorb Float→Double drift but tight enough to catch a real regression.
  *
  * Exception: the Moon's phase/illumination are the *corrected* values (~79% lit here, matching
- * v1's own disabled "real value" test). v1 returned the elongation as the phase angle (D25) and
- * mixed ecliptic and equatorial vectors in computing it.
+ * v1's own disabled "real value" test).
  */
 class EphemerisAppearanceTest {
     private val t = utc(2010, 12, 25, 12)

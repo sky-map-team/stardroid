@@ -218,11 +218,11 @@ aren't forgotten:
 
 | # | Issue | Where | Effect | Fix when revisited |
 |---|---|---|---|---|
-| 1 | **Lunar phase frame mismatch.** The anti-solar vector is left in ecliptic coordinates and dotted against the equatorial Moon vector (v1's `calculatePhaseAngle`). | `KeplerianEphemeris.lunarPhaseAngleDeg` | Phase-angle error up to the obliquity (~23.4°), feeding into `illuminatedFraction` and `lunarPhaseBucket`. | Rotate the anti-solar vector with `toEquatorialCoordinates` before dotting (or compute true elongation from ecliptic longitudes). |
+| 1 | ~~**Lunar phase frame mismatch.** The anti-solar vector was left in ecliptic coordinates and dotted against the equatorial Moon vector.~~ **Fixed**: it is rotated with `toEquatorialCoordinates` first. | `KeplerianEphemeris.lunarPhaseAngleDeg` | Was up to about 6% lit at new Moon. | — |
 | 2 | **Kepler true-anomaly singularity.** `2·atan(√((1+e)/(1−e))·tan(E/2))` blows up near `E = π` (aphelion). | `OrbitalElements.trueAnomaly` | Precision loss / potential overflow near aphelion; benign for the current low-`e` bodies but unsafe for high-`e` minor bodies (see extensibility section). | Use the numerically stable half-angle form: `v = atan2(√(1−e²)·sin E, cos E − e)`. |
 | 3 | ~~**Geocentric, not topocentric, Moon.** Observer position on Earth is ignored.~~ **Fixed (D54)**: `Ephemeris.topocentricPosition` applies the Almanac p. D22 horizontal-parallax correction from the observer `LatLong`; all observer-facing callers use it. | `KeplerianEphemeris.topocentricLunarPosition` | Was up to ~1° lunar-position error (lunar parallax). | — |
 | 4 | **Low-order lunar theory.** Only the largest Almanac (2008, p. D22) terms are kept. | `KeplerianEphemeris.lunarPosition` | Coarse lunar position/phase. | ELP2000. |
 | 5 | **Fixed magnitudes.** Saturn ignores ring geometry; Sun/Moon are constants. | `KeplerianEphemeris.magnitude` | Saturn magnitude wrong by up to ~1; Sun/Moon not phase-dependent. | Ring-aware Saturn model; phase-dependent lunar magnitude. |
 
-Items 1–2 were raised during review and confirmed real; they are held only to keep the v1 golden
-baseline intact for this pass (see D25, D27).
+Item 2 was raised during review and confirmed real; it is held only to keep the v1 golden baseline
+intact for this pass (see D27).
