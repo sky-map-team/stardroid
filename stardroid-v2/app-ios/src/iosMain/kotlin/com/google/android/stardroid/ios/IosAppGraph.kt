@@ -502,7 +502,7 @@ class IosAppGraph(
             },
             words = {
                 val format = deviceTimeFormat()
-                TonightWords(NotificationText(loadTextSource(), format), format)
+                TonightWords(NotificationText(loadTextSource(), format), format, deviceDateFormat())
             },
             analytics = analytics,
         )
