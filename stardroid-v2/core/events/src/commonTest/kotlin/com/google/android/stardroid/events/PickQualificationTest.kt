@@ -226,7 +226,8 @@ class PickQualificationTest {
 
     @Test
     fun `Algol with a minimum in its window gets the Algol reason`() {
-        // The night of 2026-11-06 at 51°N: Algol is high all night, and a minimum falls at 03:34 UT.
+        // The night of 2026-11-06 at 51°N: Algol is high all night, and ALGOL_EPOCH (03:42 UT)
+        // falls in it.
         val night =
             JAN_NIGHT.copy(
                 start = Instant.parse("2026-11-06T16:30:00Z"),

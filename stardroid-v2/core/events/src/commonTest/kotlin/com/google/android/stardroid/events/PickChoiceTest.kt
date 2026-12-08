@@ -117,13 +117,26 @@ class PickChoiceTest {
         val radiant =
             option("constellation/perseus", PickKind.CONSTELLATION, score = 2.0, peak = true)
         val star = option("star/s", PickKind.STAR)
-        // Picked 10 nights ago, a constellation 3 nights ago, and a constellation yesterday.
         val history =
-            List(5) { null } + radiant.copied() + List(6) { null } +
-                option("constellation/other", PickKind.CONSTELLATION) + null + null +
-                option("constellation/yesterday", PickKind.CONSTELLATION)
+            pickedAgo(
+                10 to radiant.copied(),
+                3 to option("constellation/other", PickKind.CONSTELLATION),
+                1 to option("constellation/yesterday", PickKind.CONSTELLATION),
+            )
 
         val decision = choose(night(radiant, star), history)
+
+        assertThat(decision.option?.candidate?.id?.value).isEqualTo("constellation/perseus")
+        assertThat(decision.relaxed).isEmpty()
+    }
+
+    @Test
+    fun `a radiant survives a same-kind rule that removes everything else`() {
+        val radiant = option("constellation/perseus", PickKind.CONSTELLATION, peak = true)
+        val other = option("constellation/orion", PickKind.CONSTELLATION, score = 3.0)
+        val history = pickedAgo(1 to option("constellation/yesterday", PickKind.CONSTELLATION))
+
+        val decision = choose(night(radiant, other), history)
 
         assertThat(decision.option?.candidate?.id?.value).isEqualTo("constellation/perseus")
         assertThat(decision.relaxed).isEmpty()
@@ -307,8 +320,9 @@ class PickChoiceTest {
 
     @Test
     fun `the computed Algol minima match two published times`() {
-        // Sky & Telescope Minima of Algol, checked by the maintainer: 2026-10-17 21:00 EST,
-        // seven cycles before the epoch, and 2026-11-04 06:53 UT, one cycle before.
+        // Sky & Telescope Minima of Algol, checked by the maintainer: seven and one cycles before
+        // the epoch. S&T's table prints Eastern Standard Time all year, the only reading under
+        // which its entries agree with the GCVS period: don't "correct" them to EDT.
         assertNearMinimum(Instant.parse("2026-10-18T02:00:00Z"))
         assertNearMinimum(Instant.parse("2026-11-04T06:53:00Z"))
     }
@@ -347,6 +361,13 @@ class PickChoiceTest {
         score = score,
         showerPeak = peak,
     )
+
+    /** A history in which each pick was made the given number of nights before tonight. */
+    private fun pickedAgo(vararg picks: Pair<Int, PickOption>): List<PickOption?> {
+        val history = MutableList<PickOption?>(picks.maxOf { it.first }) { null }
+        picks.forEach { (ago, pick) -> history[history.size - ago] = pick }
+        return history
+    }
 
     /** The same object as a past night's pick. */
     private fun PickOption.copied() =
