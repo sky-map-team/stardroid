@@ -36,6 +36,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -250,7 +251,8 @@ fun ObjectInfoBody(
     Column(modifier) {
         ObjectInfoHeader(info, live, nightMode, onImageTap)
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp)) {
-            OtherNames(info)
+            val otherNames = remember(info) { distinctOtherNames(info.name, info.otherNames) }
+            OtherNames(otherNames)
             // An image that isn't the header (a chart) goes inset, first in the body.
             if (headerStyle(info) == CardHeaderStyle.BAND) {
                 info.imageRef?.let {
@@ -259,16 +261,7 @@ fun ObjectInfoBody(
                         name = info.name,
                         nightMode = nightMode,
                         onTap = { onImageTap(info) },
-                        topPadding =
-                            if (distinctOtherNames(
-                                    info.name,
-                                    info.otherNames,
-                                ).isEmpty()
-                            ) {
-                                0.dp
-                            } else {
-                                12.dp
-                            },
+                        topPadding = if (otherNames.isEmpty()) 0.dp else 12.dp,
                     )
                 }
             }

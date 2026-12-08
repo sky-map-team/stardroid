@@ -1179,7 +1179,12 @@ class ObjectInfoViewModelTest {
             assertThat(now.filterIsInstance<CardFact.MoonPhase>())
                 .isEqualTo(
                     listOf(
-                        CardFact.MoonPhase(expected.phase, expected.illuminationPercent, false),
+                        CardFact.MoonPhase(
+                            expected.phase,
+                            expected.illuminationPercent,
+                            expected.waxing,
+                            mirrored = false,
+                        ),
                     ),
                 )
             assertThat(now.filterIsInstance<CardFact.MoonAge>())

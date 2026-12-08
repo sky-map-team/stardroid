@@ -20,8 +20,10 @@ sealed interface CardFact {
     data class MoonPhase(
         val phase: LunarPhase,
         val illuminationPercent: Int,
+        /** Not implied by [phase]: the new and full buckets span both sides. */
+        val waxing: Boolean,
         /** True south of the equator, where the lit side is seen mirrored left to right. */
-        val mirrored: Boolean = false,
+        val mirrored: Boolean,
     ) : CardFact
 
     /** Live apparent magnitude of a solar-system body; shown instead of the catalog row. */

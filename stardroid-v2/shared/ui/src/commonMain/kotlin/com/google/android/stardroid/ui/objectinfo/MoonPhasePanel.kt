@@ -35,7 +35,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.scale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.moon_widget_age
@@ -45,21 +44,6 @@ import kotlin.math.abs
 
 private const val PERCENT = 100f
 private const val HALF_TURN = 180f
-
-/** True while the lit limb is the western one in a northern-hemisphere view (lit on the right). */
-internal fun LunarPhase.isWaxing(): Boolean =
-    when (this) {
-        LunarPhase.NEW,
-        LunarPhase.WAXING_CRESCENT,
-        LunarPhase.FIRST_QUARTER,
-        LunarPhase.WAXING_GIBBOUS,
-        -> true
-        LunarPhase.FULL,
-        LunarPhase.WANING_GIBBOUS,
-        LunarPhase.LAST_QUARTER,
-        LunarPhase.WANING_CRESCENT,
-        -> false
-    }
 
 /** Half the terminator's width, as a fraction of the radius: 1 at new or full, 0 at quarter. */
 internal fun terminatorHalfWidth(litFraction: Float): Float =
@@ -120,21 +104,22 @@ private fun litPath(
     }
 }
 
-/** V11: the phase disc, name and day, and an illumination bar, at the top of the Moon's Tonight. */
+/** The phase disc, name and day, and an illumination bar, at the top of the Moon's Tonight. */
 @Composable
 internal fun MoonPhasePanel(
     phase: CardFact.MoonPhase,
     age: CardFact.MoonAge?,
 ) {
     val percent = phase.illuminationPercent
+    val litFraction = percent / PERCENT
     Row(
         modifier = Modifier.fillMaxWidth().padding(bottom = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
         PhaseDisc(
-            percent / PERCENT,
-            phase.phase.isWaxing(),
+            litFraction,
+            phase.waxing,
             phase.mirrored,
             Modifier.size(44.dp),
         )
@@ -159,7 +144,7 @@ internal fun MoonPhasePanel(
                     )
                 }
             }
-            IlluminationBar(percent / PERCENT)
+            IlluminationBar(litFraction)
             Text(
                 formattedStringResource(Res.string.moon_widget_illumination, percent),
                 style = MaterialTheme.typography.bodySmall,
