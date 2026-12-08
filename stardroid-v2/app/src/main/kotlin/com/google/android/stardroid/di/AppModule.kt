@@ -69,6 +69,7 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.Clock
 import java.io.File
 import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Singleton
 import kotlin.time.Duration.Companion.seconds
 
@@ -312,7 +313,7 @@ object AppModule {
     /**
      * The pick's background replay. Its inputs must be read as `MainActivity`'s
      * TonightViewModel reads them, or the sheet's lookup misses. On one thread at the lowest
-     * priority, so it never competes with the map.
+     * priority, so it never competes with the map, raised while the sheet waits on it.
      */
     @Provides
     @Singleton
@@ -321,8 +322,17 @@ object AppModule {
         settings: Settings,
         catalogAccess: CatalogAccess,
         localeSource: LocaleSource,
-    ): TonightPickWarmUp =
-        TonightPickWarmUp(
+    ): TonightPickWarmUp {
+        val thread = AtomicReference<Thread>()
+        val executor =
+            Executors.newSingleThreadExecutor { task ->
+                Thread(task, "tonight-pick-warm-up")
+                    .apply {
+                        priority = Thread.MIN_PRIORITY
+                        isDaemon = true
+                    }.also(thread::set)
+            }
+        return TonightPickWarmUp(
             pick = cache::pick,
             locations = settings.savedLocation,
             inputs = { where ->
@@ -335,16 +345,13 @@ object AppModule {
                 )
             },
             now = Clock.System::now,
-            context =
-                Executors
-                    .newSingleThreadExecutor { task ->
-                        Thread(task, "tonight-pick-warm-up").apply {
-                            priority = Thread.MIN_PRIORITY
-                            isDaemon = true
-                        }
-                    }.asCoroutineDispatcher(),
+            context = executor.asCoroutineDispatcher(),
             startDelay = TONIGHT_PICK_WARM_UP_DELAY,
+            setUrgent = { urgent ->
+                thread.get()?.priority = if (urgent) Thread.NORM_PRIORITY else Thread.MIN_PRIORITY
+            },
         )
+    }
 }
 
 // Long enough for the map's first frames and the catalog's first queries to go first.

@@ -108,6 +108,31 @@ class TonightPickWarmUpTest {
             assertThat(asked).isEmpty()
         }
 
+    @Test
+    fun `a waiting sheet raises its priority and the next run lowers it`() =
+        runTest {
+            val urgency = mutableListOf<Boolean>()
+            val locations = MutableStateFlow<LatLong?>(LONDON)
+            val warmUp =
+                TonightPickWarmUp(
+                    pick = { _, _ -> null },
+                    locations = locations,
+                    inputs = { PickInputs(it, emptyList(), null, emptyList()) },
+                    now = { NOON },
+                    context = StandardTestDispatcher(testScheduler),
+                    startDelay = 5.seconds,
+                    setUrgent = { urgency += it },
+                )
+            backgroundScope.launch { warmUp.run() }
+            advanceTimeBy(6.seconds)
+            runCurrent()
+            warmUp.hurry()
+            locations.value = PARIS
+            runCurrent()
+
+            assertThat(urgency).isEqualTo(listOf(false, true, false))
+        }
+
     private companion object {
         val NOON = Instant.parse("2024-08-12T12:00:00Z")
         val LONDON = LatLong(51.51, -0.13)

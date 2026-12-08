@@ -616,8 +616,9 @@ As built (W8):
   nothing qualifies), the timeline rebuilt with the pick's lane. While loading, the section shows
   its heading over an empty card of the image's 16:9 plus a typical text block's height, with no
   spinner, and the timeline keeps an empty lane for the pick, so the header, timeline and
-  highlights don't move when it arrives. A card whose text is much shorter or longer than the
-  placeholder moves "Coming up" a little; nothing above it moves.
+  highlights don't move when it arrives. The placeholder's text block is 206 dp, measured on a
+  card with a three-line note and no reason chip; other cards move "Coming up" a little, and
+  nothing above it moves.
 - **Cache.** `TonightPickCache` (same file) is one per app, shared by the view model (as its
   `pick` function) and the warm-up below. It keeps one `PickHistory` with the `PickInputs` it
   was built from (location, candidate list, faintest-star limit, showers) and reuses it while
@@ -632,7 +633,10 @@ As built (W8):
   `MainActivity.onCreate`, so a widget or worker process never starts it. iOS: held by
   `IosAppGraph`, on `Dispatchers.Default.limitedParallelism(1)` (one core; Kotlin can't set a
   QoS class there), started from `skyMapViewController`. The sheet opened while it is still
-  replaying waits on the cache's lock and then gets the result.
+  replaying waits on the cache's lock and then gets the result. On Android the sheet first calls
+  `hurry()`, which raises the warm-up's thread to normal priority until its next run: at the
+  lowest priority, a busy one-core emulator starved it behind the map's GL thread for over a
+  minute while the sheet waited.
 - **Where and when.** The compass points are the highlights' (`NotificationText.compassPoint`,
   `TextId.COMPASS_*`), which are abbreviations, so the line reads "High in the NE from 19:00 ·
   best around 23:30", not the mockup's "east". `tonight_pick_where_now` is used while now is

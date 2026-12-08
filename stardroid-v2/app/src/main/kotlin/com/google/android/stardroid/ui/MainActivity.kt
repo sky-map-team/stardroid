@@ -359,7 +359,10 @@ class MainActivity : ComponentActivity() {
                         )
                     },
                     analytics = analytics,
-                    pick = tonightPickCache::pick,
+                    pick = { night, inputs ->
+                        tonightPickWarmUp.hurry()
+                        tonightPickCache.pick(night, inputs)
+                    },
                 )
             }
         }

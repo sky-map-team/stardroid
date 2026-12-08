@@ -31,12 +31,12 @@ import kotlin.time.Duration
 /**
  * Works tonight's pick out in the background through [pick], the app's [TonightPickCache], so
  * the sheet's first open finds the block's history already replayed (D151m): a replay takes over
- * a second on a phone. Runs once
- * after [startDelay], so it doesn't compete with startup, and again whenever the saved location
- * changes. Nothing without a location.
+ * a second on a phone. Runs once after [startDelay], so it doesn't compete with startup, and
+ * again whenever the saved location changes. Nothing without a location.
  *
  * [context] should be off the main thread, and low priority where the platform allows it.
- * [inputs] must read what the sheet reads, or the sheet's lookup misses.
+ * [inputs] must read what the sheet reads, or the sheet's lookup misses. [setUrgent] raises
+ * [context]'s thread to normal priority (true) or back down (false); see [hurry].
  */
 class TonightPickWarmUp(
     private val pick: suspend (NightWindow, PickInputs) -> TonightPick?,
@@ -45,6 +45,7 @@ class TonightPickWarmUp(
     private val now: () -> Instant,
     private val context: CoroutineContext,
     private val startDelay: Duration,
+    private val setUrgent: (Boolean) -> Unit = {},
 ) {
     private var job: Job? = null
 
@@ -54,12 +55,22 @@ class TonightPickWarmUp(
         job = CoroutineScope(SupervisorJob() + context).launch { run() }
     }
 
+    /**
+     * The sheet is waiting for the pick. The cache's lock makes it wait for a replay already
+     * under way here, and at low priority that can starve behind the map's rendering: a
+     * one-core emulator took over a minute. Raised until the next warm-up run lowers it again.
+     */
+    fun hurry() = setUrgent(true)
+
     internal suspend fun run() {
         delay(startDelay)
         locations.filterNotNull().distinctUntilChanged().collectLatest { where ->
             try {
                 val night = nightWindow(now(), where)
-                if (night.kind != NightKind.MIDNIGHT_SUN) pick(night, inputs(where))
+                if (night.kind != NightKind.MIDNIGHT_SUN) {
+                    setUrgent(false)
+                    pick(night, inputs(where))
+                }
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {

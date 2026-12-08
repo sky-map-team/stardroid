@@ -63,9 +63,9 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val CREDIT_BACKGROUND_ALPHA = 0.7f
 
-// About a typical card's text, button row included: a short card or a long note moves Coming up
-// a little when the pick arrives, but the image and everything above stay put.
-private val PLACEHOLDER_BODY_HEIGHT = 240.dp
+// A card's text and buttons with a three-line note and no reason chip, as measured: other cards
+// move Coming up a little when the pick arrives, but the image and everything above stay put.
+private val PLACEHOLDER_BODY_HEIGHT = 206.dp
 
 // The bundled photos are portrait; a 16:9 crop just above the middle keeps the object in frame.
 private const val IMAGE_ASPECT = 16f / 9f
