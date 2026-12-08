@@ -15,11 +15,10 @@ import kotlin.time.Duration.Companion.days
 
 /**
  * Algol's primary minima (tonight-sheet-redesign.md §6.5, §6.8). Period: GCVS, as used by Jetsu,
- * arXiv:2005.13360. Epoch: Sky & Telescope's minimum of 2026-11-06, 10:34 p.m. EST, because the
- * GCVS epoch now runs hours early. Re-anchor it if published minima drift more than about 20
- * minutes from these.
+ * arXiv:2005.13360. Epoch: Sky & Telescope Minima of Algol, checked by the maintainer (2026-11-06
+ * 22:42 EST). Re-anchor it if published minima drift more than about 20 minutes from these.
  */
-internal val ALGOL_EPOCH: Instant = Instant.parse("2026-11-07T03:34:00Z")
+internal val ALGOL_EPOCH: Instant = Instant.parse("2026-11-07T03:42:00Z")
 internal const val ALGOL_PERIOD_DAYS = 2.86730431
 
 private val ALGOL_PERIOD = ALGOL_PERIOD_DAYS.days

@@ -113,6 +113,37 @@ class PickChoiceTest {
     }
 
     @Test
+    fun `a radiant constellation on its peak night skips all three rotation rules`() {
+        val radiant =
+            option("constellation/perseus", PickKind.CONSTELLATION, score = 2.0, peak = true)
+        val star = option("star/s", PickKind.STAR)
+        // Picked 10 nights ago, a constellation 3 nights ago, and a constellation yesterday.
+        val history =
+            List(5) { null } + radiant.copied() + List(6) { null } +
+                option("constellation/other", PickKind.CONSTELLATION) + null + null +
+                option("constellation/yesterday", PickKind.CONSTELLATION)
+
+        val decision = choose(night(radiant, star), history)
+
+        assertThat(decision.option?.candidate?.id?.value).isEqualTo("constellation/perseus")
+        assertThat(decision.relaxed).isEmpty()
+    }
+
+    @Test
+    fun `the exemption covers only the radiant and the score still decides`() {
+        val radiant = option("constellation/perseus", PickKind.CONSTELLATION, peak = true)
+        val other = option("constellation/orion", PickKind.CONSTELLATION, score = 3.0)
+        val cluster = option("dso/c", score = 2.0)
+        val history = listOf(option("constellation/yesterday", PickKind.CONSTELLATION))
+
+        val decision = choose(night(radiant, other, cluster), history)
+
+        // Orion is filtered out as yesterday's kind; the cluster outscores the radiant.
+        assertThat(decision.option?.candidate?.id?.value).isEqualTo("dso/c")
+        assertThat(decision.relaxed).isEmpty()
+    }
+
+    @Test
     fun `without a forced repeat the score decides however long ago each was picked`() {
         val top = option("dso/top", score = 2.0)
         val rested = option("dso/rested")
@@ -276,11 +307,10 @@ class PickChoiceTest {
 
     @Test
     fun `the computed Algol minima match two published times`() {
-        // Flagged for the maintainer to verify against the printed tables:
-        // Sky & Telescope, This Week's Sky at a Glance, Oct 16-25 2026: 9:52 p.m. EDT on Oct 17.
-        assertNearMinimum(Instant.parse("2026-10-18T01:52:00Z"))
-        // Astronomy, The Sky This Week, Sep 4-11 2026: 9:50 p.m. EDT on Sep 4.
-        assertNearMinimum(Instant.parse("2026-09-05T01:50:00Z"))
+        // Sky & Telescope Minima of Algol, checked by the maintainer: 2026-10-17 21:00 EST,
+        // seven cycles before the epoch, and 2026-11-04 06:53 UT, one cycle before.
+        assertNearMinimum(Instant.parse("2026-10-18T02:00:00Z"))
+        assertNearMinimum(Instant.parse("2026-11-04T06:53:00Z"))
     }
 
     @Test
@@ -293,7 +323,7 @@ class PickChoiceTest {
     private fun assertNearMinimum(published: Instant) {
         val computed = algolMinimumBetween(published - 12.hours, published + 12.hours)
         assertThat(computed).isNotNull()
-        assertThat(computed!! - published).isIn(-15.minutes..15.minutes)
+        assertThat(computed!! - published).isIn(-10.minutes..10.minutes)
     }
 
     private fun nightAt(iso: String) = nightWindow(Instant.parse(iso), GREENWICH)
@@ -306,6 +336,7 @@ class PickChoiceTest {
         kind: PickKind = PickKind.CLUSTER,
         score: Double = 1.0,
         equipment: Equipment = Equipment.BINOCULARS,
+        peak: Boolean = false,
     ) = PickOption(
         candidate = candidate(id, kind, equipment = equipment),
         windowStart = JAN_NIGHT.darkStart!!,
@@ -314,6 +345,7 @@ class PickChoiceTest {
         meridianTime = JAN_DARK_MIDDLE,
         reason = null,
         score = score,
+        showerPeak = peak,
     )
 
     /** The same object as a past night's pick. */

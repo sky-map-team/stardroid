@@ -179,15 +179,18 @@ internal class PickEvaluator(
             val season = max(0.0, 1.0 - hoursFromBest / SEASON_HOURS)
             val share = windowShare(end - start, darkEnd - darkStart)
 
+            val peakShower =
+                if (kind == PickKind.CONSTELLATION) {
+                    peakShowers.firstOrNull { c.candidate.id in it.constellationIds }
+                } else {
+                    null
+                }
             val reasons =
                 buildList {
                     if (c.candidate.id == ALGOL_ID) {
                         algolMinimumBetween(start, end)?.let { add(PickReason.AlgolMinimum(it)) }
                     }
-                    if (kind == PickKind.CONSTELLATION) {
-                        peakShowers.firstOrNull { c.candidate.id in it.constellationIds }
-                            ?.let { add(PickReason.ShowerRadiant(it)) }
-                    }
+                    peakShower?.let { add(PickReason.ShowerRadiant(it)) }
                     if (!galaxy && illumination <= GLARE_MIN_LIT && moonCos > COS_NEAR_MOON) {
                         add(PickReason.NearMoon)
                     }
@@ -212,6 +215,7 @@ internal class PickEvaluator(
                 meridianTime = c.transitNear(start + (end - start) / 2),
                 reason = reason,
                 score = score,
+                showerPeak = peakShower != null,
             )
         }
     }

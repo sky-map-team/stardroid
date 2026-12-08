@@ -269,8 +269,19 @@ class PickQualificationTest {
                 .single()
 
         assertThat(onPeak.reason).isEqualTo(PickReason.ShowerRadiant(shower))
+        assertThat(onPeak.showerPeak).isTrue()
         assertThat(dayAfter.reason).isNull()
+        assertThat(dayAfter.showerPeak).isFalse()
         assertThat(onPeak.score - dayAfter.score).isWithin(1e-9).of(0.4)
+    }
+
+    @Test
+    fun `a radiant constellation too low on its peak night still does not qualify`() {
+        val low =
+            candidate("constellation/low", PickKind.CONSTELLATION, culminating(maxAltDeg = 20.0))
+        val shower = shower(peak = MonthDay(1, 10), low.id)
+
+        assertThat(evaluate(listOf(low), showers = listOf(shower))).isEmpty()
     }
 
     @Test

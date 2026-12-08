@@ -148,6 +148,8 @@ internal class PickOption(
     val meridianTime: Instant,
     val reason: PickReason?,
     val score: Double,
+    /** A radiant constellation on its shower's peak night: exempt from rotation (D151k). */
+    val showerPeak: Boolean = false,
 ) {
     fun toPick() =
         TonightPick(candidate, windowStart, windowEnd, bestAltitudeDeg, meridianTime, reason)
@@ -295,7 +297,7 @@ internal fun choose(
         rule: RotationRule,
         keep: (PickOption) -> Boolean,
     ) {
-        val kept = pool.filter(keep)
+        val kept = pool.filter { it.showerPeak || keep(it) }
         if (kept.isEmpty()) relaxed += rule else pool = kept
     }
     apply(RotationRule.RECENT_REPEAT) { it.candidate.id !in recent }

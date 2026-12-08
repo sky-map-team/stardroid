@@ -481,6 +481,9 @@ A candidate qualifies when all of these hold:
    2. skip anything of the same **kind** as the previous night's pick;
    3. skip a `CONSTELLATION` if one was picked in the previous **6** nights (at most one in any
       seven).
+
+   On a shower's peak night, a `CONSTELLATION` in that shower's `constellationIds` is exempt from
+   all three rules (D151k). It must still qualify (§6.3), and it still has to win on score.
 4. Highest score wins. Ties go to the lower value of a stable hash of `"<yyyy-MM-dd>|<id>"`
    (write the hash yourself, for example FNV-1a, so it is the same on JVM and iOS; never
    `String.hashCode` across platforms without checking).
@@ -510,7 +513,7 @@ highest bonus is shown.
 | Reason | When | Bonus | String |
 |---|---|---|---|
 | Algol at minimum | `star/algol`, a minimum inside the window | 0.3 | `tonight_pick_algol` = "Fades to its dimmest around %1$s" |
-| Shower radiant | a `CONSTELLATION` in a shower's `constellationIds`, on that shower's peak night | 0.4 (D151j) | `tonight_pick_radiant` = "Home of the %1$s, peaking tonight" |
+| Shower radiant | a `CONSTELLATION` in a shower's `constellationIds`, on that shower's peak night; exempt from rotation that night (D151k) | 0.4 (D151j) | `tonight_pick_radiant` = "Home of the %1$s, peaking tonight" |
 | Close to the Moon | `CLUSTER`, `STAR` or `CONSTELLATION` within 5° of the Moon at the window's middle, Moon 50% lit or less | 0.15 | `tonight_pick_near_moon` = "Close to the Moon tonight" |
 | At its best | crosses the meridian within an hour of the dark window's middle | 0.1 | `tonight_pick_best` = "At its best this month" |
 | Bright Moon | no other reason, and the Moon is more than 60% lit and up for over half the dark window | 0 | `tonight_pick_bright_moon` = "Bright Moon tonight, so a bright target" |
@@ -518,10 +521,10 @@ highest bonus is shown.
 The bright-Moon chip is approved (mockup 3). It explains why the pick is a cluster or a star
 rather than a galaxy.
 
-**Algol's minima** recur every 2.867 days. Take the epoch and period from a current published
-ephemeris (the GCVS entry for β Persei, or a recent timing paper), put them as constants in
-`:core:events` with a comment naming the source, and test the computed minima against two dated
-minima from a published table (for example Sky & Telescope's).
+**Algol's minima** recur every 2.867 days. The period is GCVS's; the epoch, 2026-11-06 22:42 EST,
+is from Sky & Telescope's Minima of Algol, checked by the maintainer. Both are constants in
+`:core:events` (§6.8), and a test checks the computed minima against two more times from the
+same source.
 
 Chip style: `StarIcon` on `tertiaryContainer` for every reason but the bright Moon, which uses
 `BrightMoonIcon` on `surfaceContainerHighest`. Text `labelMedium`.
@@ -652,20 +655,33 @@ are in `PickEvaluator.kt`, Algol in `AlgolMinima.kt`. Where W7 had to choose or 
   at 20° or more at the darkest moment; its window is the run at 20° or more around that moment.
   The other Moon and sky rules still apply.
 - **Midnight sun:** no pick.
-- **Algol:** the GCVS period (2.86730431 d, as used by Jetsu, arXiv:2005.13360) with a current
-  epoch, Sky & Telescope's minimum of 2026-11-06 22:34 EST. GCVS's own epoch (HJD 2445641.5135)
-  now predicts minima about four hours early. The tests check two other 2026 published minima.
+- **Algol:** the period is GCVS's (2.86730431 d, as used by Jetsu, arXiv:2005.13360). The epoch
+  is 2026-11-07 03:42 UT (2026-11-06 22:42 EST), from Sky & Telescope Minima of Algol, checked
+  by the maintainer. The test checks two more minima from the same source, each to ±10 minutes:
+  2026-10-18 02:00 UT (2026-10-17 21:00 EST), seven cycles earlier, and 2026-11-04 06:53 UT, one
+  cycle earlier.
 - **Tie-break:** 64-bit FNV-1a over the UTF-8 bytes of `"<yyyy-MM-dd>|<id>"`.
 - **Timing:** one `pickTonight` call without a history takes about 20–100 ms on the JVM with a
   warm JIT (median about 60 ms at 51°N), most of it the replayed nights' `nightWindow` calls.
   With a cached `PickHistory` a night costs about 0.05 ms (tables above; same caveat).
 - **Forced repeats** (D151i): when the 30-night rule is relaxed, the object picked longest ago
   in the replayed history wins, not the top scorer.
-- **Radiant bonus** (D151j): 0.4, up from 0.2. In the 2027 report the radiant reason still shows
-  only 0 to 2 times a year per latitude. On peak nights the radiant constellation is often the
-  top scorer but is filtered out first by a rotation rule (most often one constellation a week),
-  or it doesn't qualify (Gemini sits beside the full Moon at the 2027 Geminids). The bonus can
-  only act on what the rotation rules leave.
+- **Radiant bonus** (D151j): 0.4, up from 0.2. With the bonus alone the 2027 report showed the
+  radiant reason only 0 to 2 times a year per latitude: on peak nights the radiant constellation
+  was often the top scorer but was filtered out first by a rotation rule, most often one
+  constellation a week.
+- **Shower peak exemption** (D151k): so on its shower's peak night a radiant constellation skips
+  all three rotation rules. The radiant reason now shows 3 to 8 times a year per latitude. Where
+  it still doesn't, the radiant isn't in the pool (Aquarius, Draco, Puppis, Vela), doesn't
+  qualify (Gemini sits beside the full Moon at the 2027 Geminids; northern radiants are too low
+  in the far south), or loses on score. The exemption can bring a constellation back sooner than
+  30 nights: Taurus, for instance, can be shown the night before the Southern Taurids peak, on
+  the peak, and again at the Northern Taurids six nights later. The report counts these
+  separately from block-boundary repeats.
+- **Monthly repeats** (D151l). With 87 objects the picker brings each favourite back as soon as
+  the 30-night rule allows: the median gap between two showings of the same object is 31 nights
+  at every latitude, and 18 to 44 objects are never picked. The maintainer chose to ship with
+  that; the pool grows later, with southern and summer objects first, under #1493.
 
 ## 7. Coming up
 
@@ -854,7 +870,7 @@ Each is one PR. W1–W3 and W6 can start at once.
   any pool or weight changes it called for are made.
 - **Tests:** each rule in §6.3 alone; telescope only when nothing else; each rotation rule and
   its relaxation; the same answer twice for the same date and place; each reason in §6.5;
-  Algol minima against two published times.
+  Algol minima against two published times (Sky & Telescope, checked by the maintainer).
 
 ### W8: The pick in the sheet
 
@@ -923,3 +939,7 @@ Plus `observing_note` for the 87 pool cards in `info_cards/en.json` (W6).
   the top scorer (§6.4).
 - **D151j**: the shower-radiant bonus is 0.4 (§6.5); the other weights and the pool are
   unchanged.
+- **D151k**: on a shower's peak night, a constellation in its `constellationIds` is exempt from
+  all three rotation rules; it must still qualify (§6.3) and win on score (§6.4, §6.5, §6.8).
+- **D151l**: ship with objects returning about monthly (median gap 31 nights); the pool grows
+  later under #1493 (§6.8).

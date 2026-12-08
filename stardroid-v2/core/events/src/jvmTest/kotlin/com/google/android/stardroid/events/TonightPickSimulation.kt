@@ -171,8 +171,9 @@ class TonightPickSimulation {
             )
             appendLine()
             appendLine(
-                "**Status:** reviewed by the maintainer; this run has the decisions D151h–j " +
-                    "(365-night blocks, longest-ago forced repeats, radiant bonus 0.4).",
+                "**Status:** reviewed by the maintainer; this run has the decisions D151h–l " +
+                    "(365-night blocks, longest-ago forced repeats, radiant bonus 0.4, shower " +
+                    "peak exemption, monthly repeats until the pool grows).",
             )
             appendLine()
             appendLine("## Timing")
@@ -201,7 +202,7 @@ class TonightPickSimulation {
                     "Relaxed: 30-night repeat / same kind / one constellation a week | " +
                     "Shortest / median repeat gap | Telescope picks | Shower radiant reasons | " +
                     "Replay disagreed with the night before | " +
-                    "Block-boundary repeats (within 30 nights, rule not relaxed) |",
+                    "Block-boundary repeats (within 30 nights, rule not relaxed, not a peak) |",
             )
             appendLine("|---|---|---|---|---|---|---|---|---|---|")
             results.forEach { r ->
@@ -298,9 +299,19 @@ class TonightPickSimulation {
                     "Median gap ${medianGap(r)} nights.",
             )
             val unforced = unforcedRepeats(r)
+            val peak = peakRepeats(r)
             appendLine(
-                "- Repeats within 30 nights on a night the 30-night rule was not relaxed (the " +
-                    "replay had forgotten the earlier pick): ${unforced.size}" +
+                "- Radiant constellations shown again within 30 nights on their shower's peak " +
+                    "night (exempt, D151k): ${peak.size}" +
+                    if (peak.isEmpty()) {
+                        "."
+                    } else {
+                        " (${peak.joinToString(", ") { "${it.second} on ${it.third}" }})."
+                    },
+            )
+            appendLine(
+                "- Repeats within 30 nights that no rule allowed (not relaxed, not a shower " +
+                    "peak: the replay had forgotten the earlier pick): ${unforced.size}" +
                     if (unforced.isEmpty()) {
                         "."
                     } else {
@@ -434,12 +445,21 @@ class TonightPickSimulation {
             night.date.takeIf { decision.previous?.candidate?.id != before.pick?.candidate?.id }
         }
 
+    /** Repeats within 30 nights that no rule allowed: neither relaxed nor a shower peak. */
     private fun unforcedRepeats(r: LatitudeResult): List<Triple<Int, String, LocalDate>> {
-        val relaxed =
+        val allowed =
             r.nights
-                .filter { RotationRule.RECENT_REPEAT in (it.decision?.relaxed ?: emptySet()) }
-                .mapTo(HashSet()) { it.date }
-        return repeatGaps(r).filter { it.first < 30 && it.third !in relaxed }
+                .filter {
+                    RotationRule.RECENT_REPEAT in (it.decision?.relaxed ?: emptySet()) ||
+                        it.pick?.showerPeak == true
+                }.mapTo(HashSet()) { it.date }
+        return repeatGaps(r).filter { it.first < 30 && it.third !in allowed }
+    }
+
+    /** Radiant constellations shown again within 30 nights on their peak night (D151k). */
+    private fun peakRepeats(r: LatitudeResult): List<Triple<Int, String, LocalDate>> {
+        val peaks = r.nights.filter { it.pick?.showerPeak == true }.mapTo(HashSet()) { it.date }
+        return repeatGaps(r).filter { it.first < 30 && it.third in peaks }
     }
 
     private fun shortestGap(r: LatitudeResult) = repeatGaps(r).minByOrNull { it.first }
