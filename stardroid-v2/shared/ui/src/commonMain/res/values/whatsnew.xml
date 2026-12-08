@@ -29,6 +29,10 @@
 <h1>Support Sky Map</h1>
 <p>Sky Map is free and open source. <a href="skymap://support">Find out how you can help.</a></p>
     ]]></string>
+    <string name="whats_new_support_coffee" translation_description="HTML paragraph in the What's new dialog on Android, asking for a small voluntary donation. Two links: one to the Buy Me a Coffee page and one to the Support screen. The link targets skymap://coffee and skymap://support must not change. Please do not change the &lt; and &gt; markup."><![CDATA[
+<h1>Support Sky Map</h1>
+<p>Sky Map is free and open source. <a href="skymap://coffee">Buy us a coffee</a> or <a href="skymap://support">see other ways to help</a>.</p>
+    ]]></string>
     <string name="beta_user_help_text" translation_description="Usually-empty HTML content shown to beta testers asking for feedback, appended in the What's new dialog and the Help screen. Please do not change the &lt; and &gt; markup."><![CDATA[<h1>Thanks for testing</h1>
 <p>This beta is about seeing the sky the way you see it. Open the <b>Layers</b> sheet and try the <b>Faintest object</b> presets (City, Suburb, Country, Dark) and the slider, then try <b>Check my sky</b> and tell us whether the result matches the stars you can really see. Also look at how stars now vary in size and colour, and thin out near the horizon. Tell us what feels right or wrong from the <b>Support</b> screen.</p>
 <h2>Help us tune through-camera mode</h2>

@@ -214,26 +214,24 @@ fun ObjectInfoCard(
     }
 }
 
-/** Kind icon and uppercased type name; callers check [showKindLabel] first. */
+/** Kind icon and uppercased type name; draws nothing when [showKindLabel] is false. */
 @Composable
 internal fun KindRow(
     info: ObjectInfo,
     modifier: Modifier = Modifier,
 ) {
-    val typeName = info.typeName ?: return
+    val typeName = info.typeName?.takeIf { showKindLabel(info) } ?: return
     val color = MaterialTheme.colorScheme.onSecondaryContainer
     Row(
         modifier = modifier.padding(bottom = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        kindIcon(info.type)?.let {
-            Icon(
-                painter = painterResource(it),
-                contentDescription = null,
-                tint = color,
-                modifier = Modifier.padding(end = 6.dp).size(14.dp),
-            )
-        }
+        Icon(
+            painter = painterResource(kindIcon(info.type)),
+            contentDescription = null,
+            tint = color,
+            modifier = Modifier.padding(end = 6.dp).size(14.dp),
+        )
         Text(
             text = typeName.toUpperCase(LocaleList.current),
             style = MaterialTheme.typography.labelSmall,

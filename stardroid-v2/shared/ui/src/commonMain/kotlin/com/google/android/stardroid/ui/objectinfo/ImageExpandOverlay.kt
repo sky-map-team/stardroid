@@ -19,11 +19,15 @@ import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.rememberTransformableState
 import androidx.compose.foundation.gestures.transformable
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -36,15 +40,14 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.changedToUp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import com.google.android.stardroid.ui.common.formattedStringResource
@@ -58,11 +61,15 @@ import com.google.android.stardroid.ui.theme.nightPhotoFilter
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
+private const val CREDIT_BACKGROUND_ALPHA = 0.75f
+
+// Keeps a long credit from spanning the screen: it wraps instead.
+private val CREDIT_MIN_START_MARGIN = 48.dp
+
 /**
- * v1's `ImageExpandDialogFragment` as a Compose dialog: the full-resolution photo on black,
- * with the credit line and a tap-to-close hint that fades after two seconds. The v2 upgrade
- * per screens-and-startup.md: pinch zooms and drags the photo. A tap anywhere closes, as in
- * v1. Rendered as a [Dialog] so it stacks above the info card's own dialog window.
+ * v1's `ImageExpandDialogFragment` as a Compose dialog. It opens filling the screen unless that
+ * crops too much ([initialPhotoScale]), and a tap closes it. A [Dialog] so it stacks above the
+ * info card's own dialog window.
  */
 @Composable
 fun ImageExpandOverlay(
@@ -78,43 +85,7 @@ fun ImageExpandOverlay(
             fullScreenDialogProperties(),
     ) {
         val bitmap = rememberCelestialImage(imageRef)
-        var scale by remember(imageRef) { mutableFloatStateOf(1f) }
-        var offset by remember(imageRef) { mutableStateOf(Offset.Zero) }
-        var containerSize by remember { mutableStateOf(IntSize.Zero) }
-        val transformState =
-            rememberTransformableState { zoomChange, panChange, _ ->
-                scale = (scale * zoomChange).coerceIn(1f, 8f)
-                // ContentScale.Fit letterboxes/pillarboxes, so the displayed image can be
-                // smaller than the container — bound the pan to its actual displayed size.
-                val image = bitmap
-                val (maxX, maxY) =
-                    if (image != null && containerSize.width > 0 && containerSize.height > 0) {
-                        val imageAspect = image.width.toFloat() / image.height
-                        val containerAspect =
-                            containerSize.width.toFloat() / containerSize.height
-                        val (displayedWidth, displayedHeight) =
-                            if (imageAspect > containerAspect) {
-                                containerSize.width.toFloat() to
-                                    containerSize.width / imageAspect
-                            } else {
-                                containerSize.height * imageAspect to
-                                    containerSize.height.toFloat()
-                            }
-                        (scale * displayedWidth - containerSize.width).coerceAtLeast(0f) / 2f to
-                            (scale * displayedHeight - containerSize.height).coerceAtLeast(0f) / 2f
-                    } else {
-                        0f to 0f
-                    }
-                offset =
-                    if (scale > 1f) {
-                        Offset(
-                            x = (offset.x + panChange.x).coerceIn(-maxX, maxX),
-                            y = (offset.y + panChange.y).coerceIn(-maxY, maxY),
-                        )
-                    } else {
-                        Offset.Zero
-                    }
-            }
+        val imageSize = bitmap?.let { Size(it.width.toFloat(), it.height.toFloat()) }
         var hintVisible by remember { mutableStateOf(true) }
         LaunchedEffect(Unit) {
             // v1: the hint starts fading after two seconds.
@@ -122,72 +93,93 @@ fun ImageExpandOverlay(
             hintVisible = false
         }
         val currentOnDismiss by rememberUpdatedState(onDismiss)
-        Box(
-            Modifier
-                .fillMaxSize()
-                .background(Color.Black)
-                .pointerInput(Unit) {
-                    // pointerInput is outer and transformable inner: the Main pass runs
-                    // inner-to-outer, so transformable consumes pan/pinch first and this tap
-                    // detector — checking isConsumed — sees it before firing. Only dismiss on
-                    // an unconsumed tap that never saw a second pointer (else lifting one
-                    // finger mid-pinch would dismiss).
-                    awaitEachGesture {
-                        val down = awaitFirstDown(requireUnconsumed = false)
-                        var isMultiTouch = false
-                        var up: PointerInputChange? = null
-                        while (up == null) {
-                            val event = awaitPointerEvent()
-                            if (event.changes.any { it.isConsumed }) break
-                            if (event.changes.size > 1) isMultiTouch = true
-                            up = event.changes.firstOrNull { it.changedToUp() }
-                        }
-                        val slop = viewConfiguration.touchSlop
-                        val isTap = up != null && (up.position - down.position).getDistance() < slop
-                        if (isTap && !isMultiTouch) {
-                            currentOnDismiss()
-                        }
-                    }
-                }
-                .transformable(transformState)
-                .onSizeChanged { containerSize = it },
+        // The IAU charts are white diagrams, so their bars take the paper's colour, not black.
+        val chart = isChart(imageRef)
+        val paper = if (nightMode) NightPhotoTint else Color.White
+        // BoxWithConstraints so the opening scale is known on the first frame: measuring with
+        // onSizeChanged would flash the photo at fit for a frame before it fills.
+        BoxWithConstraints(
+            Modifier.fillMaxSize().background(if (chart) paper else Color.Black),
         ) {
-            bitmap?.let { image ->
-                Image(
-                    bitmap = image,
-                    contentDescription = name,
-                    contentScale = ContentScale.Fit,
-                    colorFilter = nightPhotoFilter(nightMode),
-                    modifier =
-                        Modifier
-                            .fillMaxSize()
-                            .graphicsLayer {
-                                scaleX = scale
-                                scaleY = scale
-                                translationX = offset.x
-                                translationY = offset.y
-                            },
-                )
+            val container = Size(constraints.maxWidth.toFloat(), constraints.maxHeight.toFloat())
+            // Reset only when the photo or the screen changes (load, rotation), never mid-zoom.
+            var scale by remember(imageRef, imageSize, container) {
+                mutableFloatStateOf(initialPhotoScale(container, imageSize))
             }
-            Column(
+            var offset by remember(imageRef, imageSize, container) {
+                mutableStateOf(Offset.Zero)
+            }
+            val transformState =
+                rememberTransformableState { zoomChange, panChange, _ ->
+                    scale = (scale * zoomChange).coerceIn(MIN_PHOTO_SCALE, MAX_PHOTO_SCALE)
+                    val maxPan =
+                        imageSize?.let { maxPhotoPan(container, it, scale) } ?: Offset.Zero
+                    offset = clampPhotoPan(offset + panChange, maxPan)
+                }
+            Box(
                 Modifier
-                    .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
-                    .padding(16.dp),
+                    .fillMaxSize()
+                    .pointerInput(Unit) {
+                        // pointerInput is outer and transformable inner: the Main pass runs
+                        // inner-to-outer, so transformable consumes pan/pinch first and this tap
+                        // detector — checking isConsumed — sees it before firing. Only dismiss on
+                        // an unconsumed tap that never saw a second pointer (else lifting one
+                        // finger mid-pinch would dismiss).
+                        awaitEachGesture {
+                            val down = awaitFirstDown(requireUnconsumed = false)
+                            var isMultiTouch = false
+                            var up: PointerInputChange? = null
+                            while (up == null) {
+                                val event = awaitPointerEvent()
+                                if (event.changes.any { it.isConsumed }) break
+                                if (event.changes.size > 1) isMultiTouch = true
+                                up = event.changes.firstOrNull { it.changedToUp() }
+                            }
+                            val slop = viewConfiguration.touchSlop
+                            val isTap =
+                                up != null &&
+                                    (up.position - down.position).getDistance() < slop
+                            if (isTap && !isMultiTouch) {
+                                currentOnDismiss()
+                            }
+                        }
+                    }.transformable(transformState),
             ) {
-                val textColor = if (nightMode) NightPhotoTint else Color.White
-                credit?.let {
-                    Text(
-                        formattedStringResource(Res.string.object_info_image_credit, it),
-                        color = textColor,
-                        textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+                if (bitmap != null && imageSize != null) {
+                    Image(
+                        bitmap = bitmap,
+                        contentDescription = name,
+                        contentScale = ContentScale.Fit,
+                        colorFilter = nightPhotoFilter(nightMode),
+                        modifier =
+                            Modifier
+                                .fillMaxSize()
+                                .graphicsLayer {
+                                    scaleX = scale
+                                    scaleY = scale
+                                    translationX = offset.x
+                                    translationY = offset.y
+                                },
                     )
                 }
-                AnimatedVisibility(hintVisible, exit = fadeOut(tween(500))) {
+                if (credit != null) CreditChip(credit, Modifier.align(Alignment.TopEnd))
+                AnimatedVisibility(
+                    hintVisible,
+                    exit = fadeOut(tween(500)),
+                    modifier =
+                        Modifier
+                            .align(Alignment.BottomCenter)
+                            .navigationBarsPadding()
+                            .padding(16.dp),
+                ) {
                     Text(
                         stringResource(Res.string.object_info_tap_to_close),
-                        color = textColor,
+                        color =
+                            when {
+                                chart -> Color.Black
+                                nightMode -> NightPhotoTint
+                                else -> Color.White
+                            },
                         textAlign = TextAlign.Center,
                         modifier = Modifier.fillMaxWidth(),
                     )
@@ -195,4 +187,27 @@ fun ImageExpandOverlay(
             }
         }
     }
+}
+
+@Composable
+private fun CreditChip(
+    credit: String,
+    modifier: Modifier,
+) {
+    val colors = MaterialTheme.colorScheme
+    Text(
+        formattedStringResource(Res.string.object_info_image_credit, credit),
+        style = MaterialTheme.typography.labelSmall,
+        color = colors.onSurfaceVariant,
+        modifier =
+            modifier
+                .statusBarsPadding()
+                // Android's fullscreen theme can hide the status bar, leaving a notch uncleared.
+                .displayCutoutPadding()
+                .padding(start = CREDIT_MIN_START_MARGIN, top = 12.dp, end = 12.dp)
+                .background(
+                    colors.surfaceContainerLowest.copy(alpha = CREDIT_BACKGROUND_ALPHA),
+                    RoundedCornerShape(4.dp),
+                ).padding(horizontal = 6.dp, vertical = 2.dp),
+    )
 }

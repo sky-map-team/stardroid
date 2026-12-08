@@ -393,6 +393,8 @@ private fun SkyMapScreen(
                             nightMode = nightMode,
                             onDismiss = startup::dismissWhatsNew,
                             onOpenSupport = { open(Page.SUPPORT) },
+                            onShown = startup::whatsNewShown,
+                            onSupportAction = startup::whatsNewSupportAction,
                         )
                     }
                 }

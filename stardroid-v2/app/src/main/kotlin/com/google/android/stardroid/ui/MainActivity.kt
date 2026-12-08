@@ -759,6 +759,8 @@ class MainActivity : ComponentActivity() {
                         nightMode = nightMode,
                         onDismiss = startupViewModel::dismissWhatsNew,
                         onOpenSupport = { navController.navigate(Routes.SUPPORT) },
+                        onShown = startupViewModel::whatsNewShown,
+                        onSupportAction = startupViewModel::whatsNewSupportAction,
                     )
                 }
                 // Remote announcement interstitial: only once every startup gate has cleared,

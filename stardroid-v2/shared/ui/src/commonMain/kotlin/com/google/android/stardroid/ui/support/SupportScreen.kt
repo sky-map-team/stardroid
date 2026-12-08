@@ -42,6 +42,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.ui.common.StyledHtml
+import com.google.android.stardroid.ui.common.bmacUrl
 import com.google.android.stardroid.ui.common.donationLinksAllowed
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.topBarWindowInsets
@@ -68,8 +69,7 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val GITHUB_URL = "https://github.com/sky-map-team/stardroid"
 private const val ISSUES_URL = "$GITHUB_URL/issues"
-private const val BMAC_URL =
-    "https://buymeacoffee.com/skymapdevs?utm_source=skymap&utm_medium=app&utm_campaign=support"
+private val BMAC_URL = bmacUrl("support")
 
 /**
  * [onShareApp] is null where the host has no share sheet, [onRateApp] where there is no store

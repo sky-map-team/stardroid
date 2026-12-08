@@ -142,7 +142,7 @@ private fun HeaderTitle(
             }
         }
     Column(modifier) {
-        if (showKindLabel(info)) KindRow(info)
+        KindRow(info)
         Text(
             info.name,
             style = MaterialTheme.typography.headlineMedium.copy(shadow = shadow),
