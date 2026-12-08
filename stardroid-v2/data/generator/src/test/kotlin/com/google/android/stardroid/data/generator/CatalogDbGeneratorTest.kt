@@ -429,6 +429,7 @@ class CatalogDbGeneratorTest {
         fun featured(
             equipment: String?,
             interest: Double?,
+            darkSky: Boolean = false,
         ) = CatalogData(
             pack = PackRow("core", 1, null, null, builtin = true),
             types = listOf(TypeRow("star", null)),
@@ -448,6 +449,7 @@ class CatalogDbGeneratorTest {
                         imageRef = "stars/x.webp",
                         featuredEquipment = equipment,
                         featuredInterest = interest,
+                        featuredDarkSky = darkSky,
                     ),
                 ),
             names = emptyList(),
@@ -457,10 +459,28 @@ class CatalogDbGeneratorTest {
             vertices = emptyList(),
         )
         featured("naked_eye", 0.5).validate()
-        listOf("monocle" to 0.5, "naked_eye" to 1.5, "naked_eye" to null).forEach { (e, i) ->
-            val error = runCatching { featured(e, i).validate() }.exceptionOrNull()
-            assertThat(error).isInstanceOf(IllegalArgumentException::class.java)
-        }
+        listOf("monocle" to 0.5, "naked_eye" to 1.5, "naked_eye" to -0.1, "naked_eye" to null)
+            .forEach { (e, i) ->
+                val error = runCatching { featured(e, i).validate() }.exceptionOrNull()
+                assertThat(error).isInstanceOf(IllegalArgumentException::class.java)
+                assertThat(error).hasMessageThat().contains("star/x")
+            }
+    }
+
+    @Test
+    fun `needs_dark_sky without a featured block is rejected`() {
+        val data =
+            SourceDataLoader.load(sourceData).let { loaded ->
+                loaded.copy(
+                    objects =
+                        loaded.objects.map {
+                            if (it.id == "dso/m10") it.copy(featuredDarkSky = true) else it
+                        },
+                )
+            }
+        val error = runCatching { data.validate() }.exceptionOrNull()
+        assertThat(error).isInstanceOf(IllegalArgumentException::class.java)
+        assertThat(error).hasMessageThat().contains("dso/m10")
     }
 
     @Test

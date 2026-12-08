@@ -35,6 +35,7 @@ object SourceDataLoader {
     private const val DEEP_SKY_LAYER = "deep_sky"
     private const val CONSTELLATIONS_LAYER = "constellations"
     private const val METEOR_SHOWERS_LAYER = "meteor_showers"
+    private val FEATURED_KEYS = setOf("equipment", "interest", "needs_dark_sky")
 
     /** Universal-locale file name; its rows get locale `''` (designations match everywhere). */
     private const val UNIVERSAL = "universal"
@@ -158,8 +159,15 @@ object SourceDataLoader {
                     "(magnitude >= $BUNDLED_STAR_MAX_MAGNITUDE)"
             }
             val featured = meta["featured"]?.jsonObject
-            val featuredEquipment = featured?.getValue("equipment")?.jsonPrimitive?.content
-            val featuredInterest = featured?.getValue("interest")?.jsonPrimitive?.double
+            featured?.let { block ->
+                require(block.keys.all { it in FEATURED_KEYS }) {
+                    "objects.json entry '$id' has unknown featured keys " +
+                        "${block.keys - FEATURED_KEYS}, expected only $FEATURED_KEYS"
+                }
+            }
+            // Read leniently: CatalogData.validate reports a missing or bad value with the id.
+            val featuredEquipment = featured?.get("equipment")?.jsonPrimitive?.contentOrNull
+            val featuredInterest = featured?.get("interest")?.jsonPrimitive?.doubleOrNull
             val featuredDarkSky =
                 featured?.get("needs_dark_sky")?.jsonPrimitive?.boolean ?: false
             val existing = objects[id]

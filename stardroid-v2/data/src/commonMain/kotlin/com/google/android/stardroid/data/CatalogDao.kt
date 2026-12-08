@@ -73,6 +73,7 @@ interface CatalogDao {
                n.locale AS nameLocale, n.name, n.is_primary AS isPrimary
         FROM meteor_shower s
         JOIN celestial_object o ON o.id = s.object_id
+        -- constellation links only, in link order
         LEFT JOIN object_link l ON l.object_id = o.id
             AND EXISTS (
                 SELECT 1 FROM celestial_object c WHERE c.id = l.linked_id AND c.type = 'constellation'

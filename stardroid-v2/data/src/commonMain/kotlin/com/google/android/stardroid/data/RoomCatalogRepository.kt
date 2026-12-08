@@ -284,10 +284,11 @@ class RoomCatalogRepository(
                 val row = group.first()
                 val kind = TypeCode(row.type).pickKind() ?: return@mapNotNull null
                 val equipment = row.equipment.toEquipment() ?: return@mapNotNull null
+                val name = group.bestNameInChain(locale)?.name ?: return@mapNotNull null
                 val card = cards[id]
                 FeaturedCandidate(
                     id = CelestialObjectId(id),
-                    name = group.bestNameInChain(locale)?.name.orEmpty(),
+                    name = name,
                     position = RaDec(row.ra, row.dec),
                     kind = kind,
                     magnitude = row.magnitude,

@@ -71,7 +71,6 @@ data class ObjectInfo(
     val imageRef: String?,
     val imageCredit: String?,
     val searchSubtext: String?,
-    /** What the user really sees, with the equipment named; `null` for most objects. */
     val observingNote: String? = null,
     /** Resolved like [SearchHit.searchFovDeg] — lets the card re-aim exactly like a search. */
     val searchFovDeg: Double? = null,
