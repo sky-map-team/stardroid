@@ -21,16 +21,19 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.surfaces.NotificationText
 import com.google.android.stardroid.surfaces.targetObjectId
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.daysUntil
 import kotlinx.datetime.toLocalDateTime
+import kotlin.coroutines.CoroutineContext
 
 /**
  * How many highlights the sheet lists. Deliberately separate from the widget's and the digest's
@@ -54,7 +57,6 @@ data class TonightRow(
 )
 
 data class TonightState(
-    /** Today's date, for the title row. */
     val date: String?,
     val window: NightWindow?,
     val header: TonightHeader?,
@@ -86,6 +88,7 @@ class TonightViewModel(
     private val words: suspend () -> TonightWords,
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
     private val limit: Int = SHEET_HIGHLIGHT_LIMIT,
+    private val computeContext: CoroutineContext = Dispatchers.Default,
 ) : ViewModel() {
     private companion object {
         val EMPTY = TonightState(null, null, null, emptyList(), emptyList(), null, 0)
@@ -133,7 +136,8 @@ class TonightViewModel(
         val format = wording.formatTime
         val today = at.toLocalDateTime(zone()).date
         // Not sky.sunset: after dark that is tomorrow's, and the sheet wants tonight's (D151 §4.2).
-        val window = where?.let { guarded { nightWindow(at, it) } }
+        val window =
+            where?.let { guarded { withContext(computeContext) { nightWindow(at, it) } } }
         return TonightState(
             date = wording.formatDate(today),
             window = window,

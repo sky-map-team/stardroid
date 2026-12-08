@@ -69,6 +69,7 @@ class TonightViewModelTest {
             )
         },
         zone = { TimeZone.UTC },
+        computeContext = dispatcher,
     )
 
     @Test

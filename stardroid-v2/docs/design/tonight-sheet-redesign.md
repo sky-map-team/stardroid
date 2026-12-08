@@ -138,21 +138,30 @@ Algorithm (sample and bisect, which copes with polar latitudes better than the r
 1. Sun altitude `a(t) = altitudeDeg(ephemeris.topocentricPosition(SUN, t, location), t, location)`
    (`altitudeDeg` is in `core/astronomy/.../RiseSet.kt`). "Set" means
    `a < horizonAltitudeDeg(SUN)` (−0.83°), the same horizon the rise/set code uses for the Sun.
-2. Sample `a` every 5 minutes over `[now − 30 h, now + 30 h]`. (30 h back, not less: at 65°N in
-   December a night lasts over 20 h, and opened near its end it must still be found whole.)
+2. Sample `a` every 5 minutes over `[now − 30 h, now + 30 h]`, on a grid fixed to the epoch (a
+   multiple of 5 minutes since 1970), so two opens a minute apart refine the same crossings and
+   give the same times. (30 h back, not less: at 65°N in December a night lasts over 20 h, and
+   opened near its end it must still be found whole.)
 3. The night is the run of "set" samples that contains `now`; if `now` is in daylight, the first
-   such run that starts after `now`. Refine its two ends to the minute by bisection on `a`.
+   such run that starts after `now`. Refine its two ends to within 30 s by bisection on `a`.
    That gives `sunset` and `sunrise`, and `start = sunset`, `end = sunrise`.
-4. Inside the night, the runs below −12° and −18° give `darkStart`/`darkEnd` and
-   `astroStart`/`astroEnd`, refined the same way. No sample below −12°: `NO_FULL_DARKNESS`, both
-   null.
+4. Inside the night, the first run below −12° and the first below −18° give
+   `darkStart`/`darkEnd` and `astroStart`/`astroEnd`, refined the same way. No sample below −12°:
+   `NO_FULL_DARKNESS`, both null. Being sample-based, a dip below −12° shorter than 5 minutes
+   (near the latitude where the Sun only just reaches it) can be missed and read as
+   `NO_FULL_DARKNESS`.
 5. No night containing `now` and none starting within 24 h of it: `MIDNIGHT_SUN`; `start`/`end`
-   are `now`/`now + 24 h` and everything else is null. A night that reaches either end of the
-   sampled span (so it has no sunset or sunrise to refine, including every sample "set"):
-   `POLAR_NIGHT`; `sunset`/`sunrise` are null, `start`/`end` run from the local solar noon before
-   `now` (the highest sample in the 24 h before it) to the next one (the highest in the 24 h
-   after), and the twilight fields come from the runs as above. A twilight run that reaches
+   are `now`/`now + 24 h` and everything else is null. The night containing `now` reaches either
+   end of the sampled span (so it has no sunset or sunrise to refine, including every sample
+   "set"): `POLAR_NIGHT`; `sunset`/`sunrise` are null, `start`/`end` run from the local solar noon
+   before `now` to the next one (the nearest local maxima of `a`, not the highest sample over a
+   day: around polar night the noon height changes from day to day, so a day's edge can beat its
+   noon), and the twilight fields come from the runs as above. A twilight run that reaches
    `start` or `end` is clamped to it.
+6. A coming night (it starts after `now`) that runs off the end of the span is the Sun's last
+   setting before polar night: the Sun was up today. It keeps its `sunset`, has `sunrise = null`
+   and `end` = the last sample, and its kind follows the twilight rules in step 4. The header then
+   shows sunset and dark sky with no sunrise.
 
 Add `ASTRONOMICAL_TWILIGHT_SUN_ALT_DEG = -18.0` to `core/astronomy/.../RiseSet.kt` beside the
 civil and nautical constants, and use the existing constants for −12°.

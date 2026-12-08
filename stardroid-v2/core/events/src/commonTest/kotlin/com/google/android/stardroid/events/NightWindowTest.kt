@@ -30,10 +30,11 @@ class NightWindowTest {
         val night = nightWindow(now, LONDON)
 
         assertThat(night.kind).isEqualTo(NightKind.NORMAL)
-        assertWithinTwoMinutes(night.sunset!!, solver(now, LONDON, RiseSetIndicator.SET))
-        assertWithinTwoMinutes(
+        assertWithinMinutes(night.sunset!!, solver(now, LONDON, RiseSetIndicator.SET), 2)
+        assertWithinMinutes(
             night.sunrise!!,
             solver(night.sunset!!, LONDON, RiseSetIndicator.RISE),
+            2,
         )
         assertThat(night.start).isEqualTo(night.sunset)
         assertThat(night.end).isEqualTo(night.sunrise)
@@ -51,10 +52,11 @@ class NightWindowTest {
         val night = nightWindow(now, LONDON)
 
         assertThat(night.kind).isEqualTo(NightKind.NORMAL)
-        assertWithinTwoMinutes(night.sunset!!, solver(now, LONDON, RiseSetIndicator.SET))
-        assertWithinTwoMinutes(
+        assertWithinMinutes(night.sunset!!, solver(now, LONDON, RiseSetIndicator.SET), 2)
+        assertWithinMinutes(
             night.sunrise!!,
             solver(night.sunset!!, LONDON, RiseSetIndicator.RISE),
+            2,
         )
         assertThat(night.darkStart).isNotNull()
         assertThat(night.darkEnd).isNotNull()
@@ -96,8 +98,8 @@ class NightWindowTest {
         assertThat(night.sunset).isNull()
         assertThat(night.sunrise).isNull()
         // Local solar noon at 19°E is about 10:44 UTC.
-        assertWithinTwoMinutes(night.start, utc(2026, 12, 21, 10, 44), tolerance = 10)
-        assertWithinTwoMinutes(night.end, utc(2026, 12, 22, 10, 44), tolerance = 10)
+        assertWithinMinutes(night.start, utc(2026, 12, 21, 10, 44), 10)
+        assertWithinMinutes(night.end, utc(2026, 12, 22, 10, 44), 10)
         assertThat(night.start).isLessThan(night.darkStart!!)
         assertThat(night.darkStart!!).isLessThan(night.darkEnd!!)
         assertThat(night.darkEnd!!).isLessThan(night.end)
@@ -110,6 +112,53 @@ class NightWindowTest {
 
         assertThat(smallHours).isEqualTo(evening)
         assertThat(evening.sunset!!).isLessThan(utc(2026, 12, 7, 23))
+    }
+
+    @Test
+    fun anOffGridMinute_givesTheSameNightToTheSecond() {
+        assertThat(nightWindow(utc(2026, 12, 7, 23, 3), LONDON))
+            .isEqualTo(nightWindow(utc(2026, 12, 8, 2), LONDON))
+    }
+
+    @Test
+    fun justBeforeSunrise_givesTheEndingNight() {
+        // London sunrise on 2026-12-08 is about 07:55 UTC.
+        val now = utc(2026, 12, 8, 7, 45)
+        val night = nightWindow(now, LONDON)
+
+        assertThat(night).isEqualTo(nightWindow(utc(2026, 12, 7, 23), LONDON))
+        assertThat(night.sunrise!!).isGreaterThan(now)
+    }
+
+    @Test
+    fun southernWinter_isANormalNightMatchingTheRiseSetSolver() {
+        val now = utc(2026, 6, 21, 3)
+        val night = nightWindow(now, SYDNEY)
+
+        assertThat(night.kind).isEqualTo(NightKind.NORMAL)
+        assertWithinMinutes(night.sunset!!, solver(now, SYDNEY, RiseSetIndicator.SET), 2)
+        assertWithinMinutes(
+            night.sunrise!!,
+            solver(night.sunset!!, SYDNEY, RiseSetIndicator.RISE),
+            2,
+        )
+        // A June night at 34°S lasts about 14 h.
+        assertThat(night.sunrise!! - night.sunset!!).isGreaterThan(13.hours)
+        assertThat(night.astroStart).isNotNull()
+    }
+
+    @Test
+    fun theLastSunsetBeforePolarNight_isAnOpenEndedNight() {
+        // At 68°N the Sun last rises on 2026-12-09, from about 10:18 to 10:43 UTC.
+        val now = utc(2026, 12, 9, 10, 30)
+        val night = nightWindow(now, LatLong(68.0, 20.0))
+
+        assertThat(night.kind).isEqualTo(NightKind.NORMAL)
+        assertThat(night.sunset!!).isGreaterThan(now)
+        assertThat(night.sunrise).isNull()
+        assertThat(night.end).isGreaterThan(now + 29.hours)
+        assertThat(night.darkStart!!).isLessThan(night.darkEnd!!)
+        assertThat(night.darkEnd!!).isLessThan(night.end)
     }
 
     @Test
@@ -138,13 +187,12 @@ class NightWindowTest {
         indicator: RiseSetIndicator,
     ): Instant = nextRiseSetTime(SolarSystemBody.SUN, after, at, indicator)!!
 
-    private fun assertWithinTwoMinutes(
+    private fun assertWithinMinutes(
         actual: Instant,
         expected: Instant,
-        tolerance: Int = 2,
+        minutes: Int,
     ) {
-        assertThat(abs((actual - expected).inWholeSeconds))
-            .isAtMost(tolerance.minutes.inWholeSeconds)
+        assertThat(abs((actual - expected).inWholeSeconds)).isAtMost(minutes.minutes.inWholeSeconds)
     }
 
     private fun utc(
@@ -158,6 +206,7 @@ class NightWindowTest {
     private companion object {
         val LONDON = LatLong(51.5, -0.13)
         val HELSINKI = LatLong(60.17, 24.94)
+        val SYDNEY = LatLong(-33.9, 151.2)
         val ARCTIC = LatLong(70.0, 19.0)
     }
 }

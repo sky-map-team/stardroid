@@ -140,7 +140,6 @@ internal fun TonightContent(
     }
 }
 
-/** Sunset, the dark-sky span and sunrise, with whichever line the kind of night calls for. */
 @Composable
 private fun Header(header: TonightHeader) {
     val colors = MaterialTheme.colorScheme
