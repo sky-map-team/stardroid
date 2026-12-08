@@ -19,8 +19,6 @@ import com.google.android.stardroid.astronomy.horizonAltitudeDeg
 import com.google.android.stardroid.math.LatLong
 import kotlinx.datetime.Instant
 import kotlin.time.Duration.Companion.hours
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 
 enum class NightKind { NORMAL, NO_FULL_DARKNESS, MIDNIGHT_SUN, POLAR_NIGHT }
 
@@ -40,12 +38,9 @@ data class NightWindow(
     val sunrise: Instant?,
 )
 
-private val SAMPLE_STEP = 5.minutes
-
 // 30 h: a 65°N December night lasts over 20 h.
 private val LOOK_BACK = 30.hours
 private val LOOK_AHEAD = 30.hours
-private val REFINE_TO = 30.seconds
 
 /**
  * The night that contains [now], or the coming one when [now] is in daylight, sampled every five
@@ -60,10 +55,7 @@ fun nightWindow(
     val altitude = { t: Instant ->
         altitudeDeg(ephemeris.topocentricPosition(SolarSystemBody.SUN, t, location), t, location)
     }
-    // On a grid fixed to the epoch, so opens a minute apart refine the same crossings.
-    val step = SAMPLE_STEP.inWholeSeconds
-    val lookBackStart = (now - LOOK_BACK).epochSeconds
-    val first = Instant.fromEpochSeconds(lookBackStart - lookBackStart.mod(step))
+    val first = gridFloor(now - LOOK_BACK)
     val count = ((LOOK_BACK + LOOK_AHEAD) / SAMPLE_STEP).toInt() + 2
     val times = List(count) { first + SAMPLE_STEP * it }
     val samples = Samples(times, times.map(altitude), altitude)
@@ -140,20 +132,10 @@ private class Samples(
         threshold: Double,
         from: Int,
         to: Int,
-    ): List<IntRange> {
-        val runs = mutableListOf<IntRange>()
-        var runStart = -1
-        for (i in from..to) {
-            val below = altitudes[i] < threshold
-            if (below && runStart < 0) runStart = i
-            if (!below && runStart >= 0) {
-                runs += runStart until i
-                runStart = -1
-            }
-        }
-        if (runStart >= 0) runs += runStart..to
-        return runs
-    }
+    ): List<IntRange> =
+        indexRuns(altitudes.map { it < threshold }, from, to)
+            .filter { it.second }
+            .map { it.first }
 
     /**
      * The first time the Sun is below [threshold] within samples [from]..[to], as refined
@@ -180,14 +162,8 @@ private class Samples(
         b: Int,
         threshold: Double,
     ): Instant {
-        var lo = times[a]
-        var hi = times[b]
         val loBelow = altitudes[a] < threshold
-        while (hi - lo > REFINE_TO) {
-            val mid = lo + (hi - lo) / 2
-            if ((altitude(mid) < threshold) == loBelow) lo = mid else hi = mid
-        }
-        return lo + (hi - lo) / 2
+        return refine(times[a], times[b]) { (altitude(it) < threshold) == loBelow }
     }
 
     /**

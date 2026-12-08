@@ -33,16 +33,17 @@ class NightTimelineTest {
     private val window = nightWindow(Instant.parse("2026-12-07T12:00:00Z"), LONDON)
 
     @Test
-    fun bands_runThroughTwilightToDarkAndBack_atTheWindowsTimes() {
+    fun bands_runThroughTwilightToDarkAndBack_atExactlyTheWindowsTimes() {
         val bands = timeline(window).bands
 
         assertThat(bands.map { it.level }).containsExactly(0, 1, 2, 3, 2, 1, 0).inOrder()
         assertThat(bands.first().span.start).isEqualTo(window.start)
         assertThat(bands.last().span.end).isEqualTo(window.end)
-        assertNear(bands[2].span.start, window.darkStart!!)
-        assertNear(bands[3].span.start, window.astroStart!!)
-        assertNear(bands[3].span.end, window.astroEnd!!)
-        assertNear(bands[4].span.end, window.darkEnd!!)
+        // The same grid and bisection as nightWindow, so the same instants.
+        assertThat(bands[2].span.start).isEqualTo(window.darkStart)
+        assertThat(bands[3].span.start).isEqualTo(window.astroStart)
+        assertThat(bands[3].span.end).isEqualTo(window.astroEnd)
+        assertThat(bands[4].span.end).isEqualTo(window.darkEnd)
         bands.zipWithNext().forEach { (a, b) -> assertThat(a.span.end).isEqualTo(b.span.start) }
     }
 

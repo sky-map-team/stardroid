@@ -325,8 +325,9 @@ fun nightTimeline(
 ): NightTimeline
 ```
 
-Sample every 5 minutes across the span and merge runs into spans, each change bisected to the
-second as `nightWindow` does. A planet's position comes from
+Sample every 5 minutes across the span and merge runs into spans, each change bisected. Both
+`nightWindow` and `nightTimeline` use one internal sampler (`core/events/.../Sampling.kt`): a
+5-minute grid fixed to the epoch, so the bands' edges are exactly the window's times. A planet's position comes from
 `ephemeris.topocentricPosition(body, t, location)`; a radiant's or a pick's from its fixed RA/Dec.
 The caller passes `objectId = { it.targetObjectId }` (`targetObjectId` is in `shared/surfaces`,
 and `:core:events` must not depend on it); the Moon lane's id is `planet/moon` from

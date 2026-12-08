@@ -20,8 +20,6 @@ import com.google.android.stardroid.astronomy.horizonAltitudeDeg
 import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.math.LatLong
 import kotlinx.datetime.Instant
-import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
 
 data class TimeSpan(
     val start: Instant,
@@ -68,9 +66,6 @@ data class NightTimeline(
 private const val PLANET_LANE_MIN_ALT_DEG = 10.0
 private const val RADIANT_LANE_MIN_ALT_DEG = 20.0
 private const val MAX_HIGHLIGHT_LANES = 3
-
-private val TIMELINE_STEP = 5.minutes
-private val REFINE_TO = 30.seconds
 
 /**
  * Bands, the Moon lane and one lane per highlight across [window]. [objectId] names each
@@ -196,46 +191,3 @@ private fun spansWhere(
     span: TimeSpan,
     condition: (Instant) -> Boolean,
 ): List<TimeSpan> = runs(span, condition).filter { it.second }.map { it.first }
-
-/**
- * [span] cut into runs of equal [classify], refined as [nightWindow] refines its times. A run
- * shorter than one step can fall between two samples and be missed.
- */
-private fun <T> runs(
-    span: TimeSpan,
-    classify: (Instant) -> T,
-): List<Pair<TimeSpan, T>> {
-    if (span.end <= span.start) return emptyList()
-    val times =
-        generateSequence(span.start) { it + TIMELINE_STEP }
-            .takeWhile { it < span.end }
-            .toList() + span.end
-    val classes = times.map(classify)
-    val result = mutableListOf<Pair<TimeSpan, T>>()
-    var runStart = span.start
-    for (i in 1 until times.size) {
-        if (classes[i] == classes[i - 1]) continue
-        // Assumes one change per step: a third class mid-step would converge on either edge.
-        val change = refine(times[i - 1], times[i]) { classify(it) == classes[i - 1] }
-        result += TimeSpan(runStart, change) to classes[i - 1]
-        runStart = change
-    }
-    result += TimeSpan(runStart, span.end) to classes.last()
-    return result
-}
-
-/** The instant in [from]..[to] where [before] stops holding, found by bisection. */
-private fun refine(
-    from: Instant,
-    to: Instant,
-    before: (Instant) -> Boolean,
-): Instant {
-    var lo = from
-    var hi = to
-    while (hi - lo > REFINE_TO) {
-        val mid = lo + (hi - lo) / 2
-        if (before(mid)) lo = mid else hi = mid
-    }
-    val mid = lo + (hi - lo) / 2
-    return Instant.fromEpochSeconds(mid.epochSeconds)
-}
