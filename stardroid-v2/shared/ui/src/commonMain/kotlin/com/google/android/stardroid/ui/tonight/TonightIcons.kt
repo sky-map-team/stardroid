@@ -17,41 +17,13 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 
-// Drawn here because material-icons-core has none of them (D151 §4.6). Black strokes, tinted by
-// Icon(tint = ...).
+// Tonight sheet icons (tonight-sheet-redesign.md 4.6): the bundled icon set lacks these glyphs.
+// Tinted by `Icon(tint = ...)`, so the colour here is a placeholder.
 
-internal val SunsetIcon: ImageVector by lazy {
-    strokedIcon(
-        "Sunset",
-        "M3 19h18",
-        "M7 19a5 5 0 0 1 10 0",
-        "M12 4v7",
-        "M9.5 8.5 12 11l2.5-2.5",
-    )
-}
-
-internal val SunriseIcon: ImageVector by lazy {
-    strokedIcon(
-        "Sunrise",
-        "M3 19h18",
-        "M7 19a5 5 0 0 1 10 0",
-        "M12 11V4",
-        "M9.5 6.5 12 4l2.5 2.5",
-    )
-}
-
-internal val DarkSkyIcon: ImageVector by lazy {
-    strokedIcon(
-        "DarkSky",
-        "M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z",
-        "M18 3v4M16 5h4",
-    )
-}
-
-private fun strokedIcon(
+private fun strokeIcon(
     name: String,
+    strokeWidth: Float,
     vararg paths: String,
-    strokeWidth: Float = 1.8f,
 ): ImageVector =
     ImageVector
         .Builder(
@@ -71,3 +43,44 @@ private fun strokedIcon(
                 )
             }
         }.build()
+
+/** A crosshair: a circle with four ticks. */
+val FindIcon: ImageVector by lazy {
+    strokeIcon(
+        "Find",
+        2f,
+        "M6 12a6 6 0 1 0 12 0a6 6 0 1 0 -12 0",
+        "M12 2v4M12 18v4M2 12h4M18 12h4",
+    )
+}
+
+internal val SunsetIcon: ImageVector by lazy {
+    strokeIcon(
+        "Sunset",
+        1.8f,
+        "M3 19h18",
+        "M7 19a5 5 0 0 1 10 0",
+        "M12 4v7",
+        "M9.5 8.5 12 11l2.5-2.5",
+    )
+}
+
+internal val SunriseIcon: ImageVector by lazy {
+    strokeIcon(
+        "Sunrise",
+        1.8f,
+        "M3 19h18",
+        "M7 19a5 5 0 0 1 10 0",
+        "M12 11V4",
+        "M9.5 6.5 12 4l2.5 2.5",
+    )
+}
+
+internal val DarkSkyIcon: ImageVector by lazy {
+    strokeIcon(
+        "DarkSky",
+        1.8f,
+        "M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z",
+        "M18 3v4M16 5h4",
+    )
+}

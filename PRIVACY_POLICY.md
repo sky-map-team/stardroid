@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated:** 5 December 2026
+**Last Updated:** 8 December 2026
 
 This policy covers Sky Map on Android (Google Play and F-Droid), on iOS (the App Store), and this website, getskymap.app.
 
@@ -51,7 +51,9 @@ which anyone can read. If the categories change, we will update this policy.
   which gallery images you view, whether you use manual or automatic sensor mode, which
   announcements you see or dismiss, which options you choose on the Support screen, and
   whether the reminder about your phone's compass accuracy is shown, closed (with how many
-  times you have closed it) or turned off.
+  times you have closed it) or turned off, and where you opened the Tonight sheet from (the
+  menu, a widget, a notification or a link) and which of its buttons you tap, with the id of
+  the object concerned (for example "planet/mars").
 - **Sky controls**: the "Faintest object" limit you settle on (rounded to half a magnitude)
   and whether it came from the slider, a preset (City, Suburb, Country, Dark) or "Check my
   sky"; the steps of "Check my sky" (opened, finished with which group, cancelled, "I can't see
