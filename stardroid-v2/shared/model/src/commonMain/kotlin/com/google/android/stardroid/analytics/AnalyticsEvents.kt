@@ -94,6 +94,13 @@ object AnalyticsEvents {
     const val SUPPORT_ACTION_BMAC = "bmac"
     const val SUPPORT_ACTION_TIP = "tip"
     const val SUPPORT_ACTION_RATE = "rate"
+
+    // Taps on the What's New dialog's support ask, kept apart from the Support screen's own.
+    const val SUPPORT_ACTION_BMAC_WHATS_NEW = "bmac_whats_new"
+    const val SUPPORT_ACTION_SUPPORT_WHATS_NEW = "support_whats_new"
+
+    const val WHATS_NEW_SHOWN_EVENT = "whats_new_shown_ev"
+
     const val MANUAL_MODE_TOGGLED_EVENT = "manual_mode_toggled_ev"
     const val MANUAL_MODE_ENABLED = "enabled"
     const val HORIZON_LEVEL_TOGGLED_EVENT = "horizon_level_toggled_ev"
