@@ -10,6 +10,7 @@
 package com.google.android.stardroid.ui.objectinfo
 
 import com.google.android.stardroid.astronomy.LunarPhase
+import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.events.SkyEvent
 import kotlinx.datetime.Instant
@@ -83,6 +84,14 @@ class UpcomingDatesTest {
                 0.0,
             )
         assertEquals(now, badgeTime(event, now))
+    }
+
+    @Test
+    fun `a satellite pass is dated when it starts`() {
+        val start = now + 2.hours
+        val pass =
+            SatellitePass("ISS", 25544, start, start, start, 64.0, 250.0, 100.0, -3.4, null)
+        assertEquals(start, badgeTime(SkyEvent.SatellitePassTonight(pass, 1.0), now))
     }
 
     @Test

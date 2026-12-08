@@ -46,7 +46,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.toUpperCase
@@ -54,17 +53,10 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.google.android.stardroid.astronomy.LunarPhase
-import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.SearchHit
-import com.google.android.stardroid.ui.common.formatForLocale
-import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberCelestialImage
-import com.google.android.stardroid.ui.common.rememberDateTimeFormatter
-import com.google.android.stardroid.ui.common.rememberTimeFormatter
-import com.google.android.stardroid.ui.map.HudFormats
 import com.google.android.stardroid.ui.resources.Res
-import com.google.android.stardroid.ui.resources.hud_cardinal_directions
 import com.google.android.stardroid.ui.resources.moon_phase_first_quarter
 import com.google.android.stardroid.ui.resources.moon_phase_full
 import com.google.android.stardroid.ui.resources.moon_phase_last_quarter
@@ -76,19 +68,10 @@ import com.google.android.stardroid.ui.resources.moon_phase_waxing_gibbous
 import com.google.android.stardroid.ui.resources.object_info_close
 import com.google.android.stardroid.ui.resources.object_info_find_in_sky
 import com.google.android.stardroid.ui.resources.object_info_see_also
-import com.google.android.stardroid.ui.resources.satellite_no_pass
-import com.google.android.stardroid.ui.resources.satellite_pass_col_magnitude
-import com.google.android.stardroid.ui.resources.satellite_pass_col_peak
-import com.google.android.stardroid.ui.resources.satellite_pass_col_rises
-import com.google.android.stardroid.ui.resources.satellite_pass_col_when
-import com.google.android.stardroid.ui.resources.satellite_pass_shadow
-import com.google.android.stardroid.ui.resources.satellite_pass_unknown
 import com.google.android.stardroid.ui.theme.nightPhotoFilter
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
-import org.jetbrains.compose.resources.stringArrayResource
 import org.jetbrains.compose.resources.stringResource
-import kotlin.math.roundToInt
 
 /**
  * The object info card as a dialog. [onFind] is non-null only when the object's direction is
@@ -312,89 +295,6 @@ private fun CelestialImage(
                     .clip(RoundedCornerShape(8.dp))
                     .clickable(onClick = onTap),
         )
-    }
-}
-
-/**
- * The upcoming good passes, as a table on a satellite's info card (D92 phase 4b).
- *
- * This is the answer the design argues is the whole point of the feature: for a satellite,
- * "what is that?" is mostly *"and here is when to look again"*. Tapping it is where someone
- * already is when they want to know.
- *
- * Both empty cases render explicitly rather than collapsing the section, because they mean
- * different things: [passes] empty with fresh data is "nothing is coming, which is normal" —
- * visible passes cluster into multi-day seasons separated by multi-week gaps — while stale data
- * means "we could tell you, but the answer would be wrong".
- */
-@Composable
-internal fun SatellitePassRow(
-    passes: List<SatellitePass>,
-    passTimesReliable: Boolean,
-) {
-    val formatter = rememberDateTimeFormatter()
-    val timeFormatter = rememberTimeFormatter()
-    when {
-        !passTimesReliable ->
-            Text(
-                stringResource(Res.string.satellite_pass_unknown),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(vertical = 8.dp),
-            )
-        passes.isEmpty() ->
-            Text(
-                stringResource(Res.string.satellite_no_pass),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(vertical = 8.dp),
-            )
-        else -> {
-            val cardinals = stringArrayResource(Res.array.hud_cardinal_directions)
-            PassTableRow(
-                stringResource(Res.string.satellite_pass_col_when),
-                stringResource(Res.string.satellite_pass_col_rises),
-                stringResource(Res.string.satellite_pass_col_peak),
-                stringResource(Res.string.satellite_pass_col_magnitude),
-                MaterialTheme.typography.labelSmall,
-            )
-            passes.forEach { pass ->
-                PassTableRow(
-                    formatter(pass.start),
-                    cardinals[HudFormats.cardinalIndex(pass.startAzimuthDeg)],
-                    "${pass.maxAltitudeDeg.roundToInt()}°",
-                    // One decimal and no more: the model is only good to about half a magnitude.
-                    formatForLocale("%.1f", arrayOf(pass.peakMagnitude)),
-                    MaterialTheme.typography.bodySmall,
-                )
-                pass.shadowEntry?.let { shadow ->
-                    Text(
-                        formattedStringResource(
-                            Res.string.satellite_pass_shadow,
-                            timeFormatter(shadow),
-                        ),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun PassTableRow(
-    whenText: String,
-    rises: String,
-    peak: String,
-    magnitude: String,
-    style: TextStyle,
-) {
-    Row(Modifier.fillMaxWidth().padding(top = 4.dp)) {
-        Text(whenText, style = style, modifier = Modifier.weight(3f))
-        Text(rises, style = style, modifier = Modifier.weight(1f))
-        Text(peak, style = style, modifier = Modifier.weight(1f))
-        Text(magnitude, style = style, modifier = Modifier.weight(1f))
     }
 }
 
