@@ -34,12 +34,15 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.analytics.AnalyticsEvents
+import com.google.android.stardroid.events.NightKind
 import com.google.android.stardroid.surfaces.HighlightDot
 import com.google.android.stardroid.surfaces.WidgetColors
 import com.google.android.stardroid.surfaces.highlightDot
@@ -53,14 +56,20 @@ import com.google.android.stardroid.ui.resources.tonight_announcements_heading
 import com.google.android.stardroid.ui.resources.tonight_coming_up_heading
 import com.google.android.stardroid.ui.resources.tonight_coming_up_new_moon_detail
 import com.google.android.stardroid.ui.resources.tonight_dark_skies
+import com.google.android.stardroid.ui.resources.tonight_dark_span
 import com.google.android.stardroid.ui.resources.tonight_find
+import com.google.android.stardroid.ui.resources.tonight_header_dark
+import com.google.android.stardroid.ui.resources.tonight_header_sunrise
+import com.google.android.stardroid.ui.resources.tonight_header_sunset
 import com.google.android.stardroid.ui.resources.tonight_in_days
+import com.google.android.stardroid.ui.resources.tonight_midnight_sun
+import com.google.android.stardroid.ui.resources.tonight_no_darkness
+import com.google.android.stardroid.ui.resources.tonight_polar_night
 import com.google.android.stardroid.ui.resources.tonight_quiet
 import com.google.android.stardroid.ui.resources.tonight_quiet_detail
 import com.google.android.stardroid.ui.resources.tonight_sheet_title
 import com.google.android.stardroid.ui.resources.tonight_tomorrow
-import com.google.android.stardroid.ui.resources.tonight_widget_sun_times
-import com.google.android.stardroid.ui.resources.tonight_widget_sunset_only
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -121,12 +130,23 @@ internal fun TonightContent(
             .padding(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Text(
-            stringResource(Res.string.tonight_sheet_title),
-            style = MaterialTheme.typography.titleLarge,
-        )
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            Text(
+                stringResource(Res.string.tonight_sheet_title),
+                Modifier.alignByBaseline(),
+                style = MaterialTheme.typography.titleLarge,
+            )
+            state?.date?.let {
+                Text(
+                    it,
+                    Modifier.alignByBaseline(),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
         if (state == null) return@Column
-        SunTimes(state)
+        state.header?.let { Header(it) }
         if (state.notices.isNotEmpty()) {
             Text(
                 stringResource(Res.string.tonight_announcements_heading),
@@ -152,18 +172,65 @@ internal fun TonightContent(
 }
 
 @Composable
-private fun SunTimes(state: TonightState) {
-    val sunset = state.sunset ?: return
-    val dark = state.darkness
-    Text(
-        if (dark != null) {
-            formattedStringResource(Res.string.tonight_widget_sun_times, sunset, dark)
-        } else {
-            formattedStringResource(Res.string.tonight_widget_sunset_only, sunset)
-        },
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
+private fun Header(header: TonightHeader) {
+    val colors = MaterialTheme.colorScheme
+    val dark = header.dark
+    if (header.sunset != null || dark != null || header.sunrise != null) {
+        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
+            header.sunset?.let {
+                HeaderItem(SunsetIcon, colors.primary, it, Res.string.tonight_header_sunset)
+            }
+            dark?.let {
+                HeaderItem(
+                    DarkSkyIcon,
+                    colors.secondary,
+                    formattedStringResource(Res.string.tonight_dark_span, it.start, it.end),
+                    Res.string.tonight_header_dark,
+                )
+            }
+            header.sunrise?.let {
+                HeaderItem(SunriseIcon, colors.primary, it, Res.string.tonight_header_sunrise)
+            }
+        }
+    }
+    val note =
+        when (header.kind) {
+            NightKind.NORMAL -> null
+            NightKind.NO_FULL_DARKNESS -> Res.string.tonight_no_darkness
+            NightKind.MIDNIGHT_SUN -> Res.string.tonight_midnight_sun
+            NightKind.POLAR_NIGHT -> Res.string.tonight_polar_night
+        }
+    note?.let {
+        Text(
+            stringResource(it),
+            style = MaterialTheme.typography.bodySmall,
+            color = colors.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun HeaderItem(
+    icon: ImageVector,
+    tint: Color,
+    time: String,
+    caption: StringResource,
+) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        // Decorative: the caption beside it says the same.
+        Icon(icon, contentDescription = null, Modifier.size(22.dp), tint = tint)
+        Column {
+            Text(time, style = MaterialTheme.typography.titleSmall)
+            Text(
+                stringResource(caption),
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+    }
 }
 
 @Composable

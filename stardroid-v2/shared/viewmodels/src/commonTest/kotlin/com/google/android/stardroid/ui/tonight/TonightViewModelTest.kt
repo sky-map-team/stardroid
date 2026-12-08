@@ -17,6 +17,8 @@ import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
+import com.google.android.stardroid.events.NightKind
+import com.google.android.stardroid.events.nightWindow
 import com.google.android.stardroid.events.tonightSky
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
@@ -70,11 +72,12 @@ class TonightViewModelTest {
         words = {
             TonightWords(
                 NotificationText(TextSource { id, args -> "$id(${args.joinToString()})" }) { "t" },
-                { "t" },
-                { it.toString() },
+                formatTime = { "t" },
+                formatDate = { it.toString() },
             )
         },
         zone = { TimeZone.UTC },
+        computeContext = dispatcher,
         analytics = analytics,
     )
 
@@ -203,15 +206,31 @@ class TonightViewModelTest {
         }
 
     @Test
-    fun `without a location there are no sun times`() =
+    fun `without a location there is no header but there is a date`() =
         runTest(dispatcher) {
             val vm = viewModel(location = null)
             vm.open(SOURCE)
             runCurrent()
 
             val state = vm.state.value!!
-            assertThat(state.sunset).isNull()
-            assertThat(state.darkness).isNull()
+            assertThat(state.window).isNull()
+            assertThat(state.header).isNull()
+            assertThat(state.date).isEqualTo("2024-08-12")
+        }
+
+    @Test
+    fun `the header is tonight's night at the saved location`() =
+        runTest(dispatcher) {
+            val vm = viewModel()
+            vm.open(SOURCE)
+            runCurrent()
+
+            val state = vm.state.value!!
+            assertThat(state.window).isEqualTo(nightWindow(now, LONDON))
+            assertThat(state.header!!.kind).isEqualTo(NightKind.NORMAL)
+            assertThat(state.header!!.sunset).isEqualTo("t")
+            assertThat(state.header!!.dark).isEqualTo(DarkSpan("t", "t"))
+            assertThat(state.header!!.sunrise).isEqualTo("t")
         }
 
     @Test
