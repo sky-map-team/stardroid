@@ -486,8 +486,8 @@ A candidate qualifies when all of these hold:
    `String.hashCode` across platforms without checking).
 
    When rule 1 had to be relaxed, the object picked **longest ago** wins instead, so a forced
-   repeat brings back what has rested longest (D151i). Anything never picked in the replayed
-   history counts as longest ago, and among those the score decides as above.
+   repeat brings back what has rested longest (D151i). Ties between equally rested objects go
+   to the score as above.
 
 **Stateless history** (D151h). The picker stores nothing. To know the previous nights' picks, it
 works forward from a fixed start at the same location, picking each night in turn with the rules
