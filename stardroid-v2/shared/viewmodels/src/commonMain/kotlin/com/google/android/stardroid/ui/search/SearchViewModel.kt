@@ -161,8 +161,9 @@ class SearchViewModel(
 
     /**
      * A programmatic aim by stable catalog id — the time-travel presets' per-event target
-     * (v1 searched the layers by localized name after the travel transition). Unknown ids do
-     * nothing, an untracked satellite reports no results: the target is decoration on the travel, not a user search to fail loudly.
+     * (v1 searched the layers by localized name after the travel transition), and the Tonight
+     * sheet's Find. Unknown catalog ids do nothing: the target is decoration, not a user search
+     * to fail loudly. A satellite id that isn't tracked reports no results.
      */
     fun selectById(id: CelestialObjectId) {
         viewModelScope.launch {
@@ -170,14 +171,8 @@ class SearchViewModel(
             if (info == null) {
                 // Satellites have no catalog rows: aim at the tracked one, or say it's gone.
                 if (SatelliteIds.noradIdFor(id) != null) {
-                    val sat = satellitesSafely().firstOrNull { it.info.id == id }
-                    if (sat != null) {
-                        select(
-                            SearchHit(sat.info.id, sat.info.name, null, sat.position, null),
-                        )
-                    } else {
-                        searchFailed(id.value)
-                    }
+                    satellitesSafely().firstOrNull { it.info.id == id }?.let { select(it.toHit()) }
+                        ?: searchFailed(id.value)
                 }
                 return@launch
             }
@@ -360,16 +355,17 @@ class SearchViewModel(
                 (listOf(sat.info.name) + satelliteAliases(sat.tle.noradId)).any {
                     matchesWordPrefix(it, q)
                 }
-            }.map { sat ->
-                SearchHit(
-                    id = sat.info.id,
-                    name = sat.info.name,
-                    subtext = null,
-                    position = sat.position,
-                    searchFovDeg = null,
-                )
-            }
+            }.map { it.toHit() }
     }
+
+    private fun TrackedSatellite.toHit() =
+        SearchHit(
+            id = info.id,
+            name = info.name,
+            subtext = null,
+            position = position,
+            searchFovDeg = null,
+        )
 
     /**
      * Satellites are an optional extra: a failed lookup (entry point, repository I/O, SGP4)

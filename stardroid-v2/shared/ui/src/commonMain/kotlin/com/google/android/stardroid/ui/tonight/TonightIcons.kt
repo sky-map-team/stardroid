@@ -17,8 +17,8 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.addPathNodes
 import androidx.compose.ui.unit.dp
 
-// Tonight sheet icons (tonight-sheet-redesign.md, 4.6): the icon set the project includes has no
-// binoculars, sunsets and so on. Tinted by `Icon(tint = ...)`, so the colour here is a placeholder.
+// Tonight sheet icons (tonight-sheet-redesign.md 4.6): the bundled icon set lacks these glyphs.
+// Tinted by `Icon(tint = ...)`, so the colour here is a placeholder.
 
 private fun strokeIcon(
     name: String,
