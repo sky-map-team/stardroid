@@ -179,7 +179,10 @@ automatically, because it comes from the view model and not from the call site. 
 screen's canned card has no view model and passes `null`, as it passes `riseSet = null` today.
 
 **Time base.** The card uses the **map's** time, so it follows time travel, as rise/set, the
-eclipse row and the pass row already do. Widgets keep using the wall clock.
+eclipse row and the pass row already do. The card is computed once, at the map time when it
+opens, and every section uses that one instant (`CardLive.time`). Relative days ("today", "in N
+days") count from it, and day boundaries use the device time zone. Widgets keep using the wall
+clock.
 
 ## 5. Formatting and strings
 

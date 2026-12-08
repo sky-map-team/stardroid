@@ -35,6 +35,27 @@ internal actual fun rememberTimeFormatter(): (Instant) -> String =
 internal actual fun rememberDateFormatter(): (Instant) -> String =
     remember { formatterOf(NSDateFormatterMediumStyle, NSDateFormatterNoStyle) }
 
+@Composable
+internal actual fun rememberBadgeDateFormatter(): (Instant) -> Pair<String, String> =
+    remember {
+        val month = templateFormatter("MMM")
+        val day = templateFormatter("d")
+        val formatter: (Instant) -> Pair<String, String> = {
+            val date = it.toFoundationDate()
+            month.stringFromDate(date) to day.stringFromDate(date)
+        }
+        formatter
+    }
+
+@Composable
+internal actual fun rememberWeekdayFormatter(): (Instant) -> String =
+    remember { templateFormatter("EEE").asFunction() }
+
+// "j" is the locale's preferred hour, so the 12/24-hour choice follows the user's setting.
+@Composable
+internal actual fun rememberWeekdayTimeFormatter(): (Instant) -> String =
+    remember { templateFormatter("EEEjmm").asFunction() }
+
 // The locale's hour template: an AM/PM marker ("a") in it means a 12-hour clock.
 @Composable
 internal actual fun rememberIs24HourClock(): Boolean =
@@ -54,9 +75,19 @@ private fun formatterOf(
             this.timeStyle = timeStyle
             locale = NSLocale.currentLocale
         }
-    return { instant ->
-        format.stringFromDate(
-            NSDate.dateWithTimeIntervalSince1970(instant.toEpochMilliseconds() / 1000.0),
-        )
-    }
+    return format.asFunction()
 }
+
+private fun templateFormatter(template: String): NSDateFormatter =
+    NSDateFormatter().apply {
+        locale = NSLocale.currentLocale
+        setLocalizedDateFormatFromTemplate(template)
+    }
+
+private fun NSDateFormatter.asFunction(): (Instant) -> String =
+    {
+        stringFromDate(it.toFoundationDate())
+    }
+
+private fun Instant.toFoundationDate(): NSDate =
+    NSDate.dateWithTimeIntervalSince1970(toEpochMilliseconds() / 1000.0)

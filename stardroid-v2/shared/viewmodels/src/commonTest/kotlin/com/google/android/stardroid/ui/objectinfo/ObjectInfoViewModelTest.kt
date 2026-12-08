@@ -67,6 +67,7 @@ import kotlinx.datetime.Instant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.TestTimeSource
@@ -571,6 +572,43 @@ class ObjectInfoViewModelTest {
             runCurrent()
 
             assertThat(liveMagnitude(vm)).isIn(-13.0..-2.0)
+        }
+
+    @Test
+    fun `the live facts carry the map time the card counts days from`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
+            val vm = viewModel(at = NOW + 3.hours)
+
+            vm.show(SIRIUS_ID)
+            runCurrent()
+
+            val live = vm.live.value
+            assertThat(live?.time).isEqualTo(NOW + 3.hours)
+            assertThat(live).isEqualTo(CardLive(live?.now.orEmpty(), null, NOW + 3.hours))
+        }
+
+    @Test
+    fun `the card time is the travelled time and survives the upcoming update`() =
+        testScope.runCurrentTest {
+            val travelled = NOW + 400.days
+            val gate = CompletableDeferred<List<SatellitePass>>()
+            val vm =
+                viewModel(
+                    satellites = listOf(issAt(SIRIUS_POSITION)),
+                    passSearch = { gate.await() },
+                    at = travelled,
+                )
+
+            vm.show(ISS_ID)
+            runCurrent()
+            assertThat(vm.live.value).isEqualTo(CardLive(emptyList(), null, travelled))
+
+            gate.complete(listOf(pass()))
+            runCurrent()
+            val live = vm.live.value
+            assertThat(live?.upcoming).isInstanceOf(Upcoming.Events::class)
+            assertThat(live).isEqualTo(CardLive(emptyList(), live?.upcoming, travelled))
         }
 
     @Test
@@ -1133,7 +1171,8 @@ class ObjectInfoViewModelTest {
 
             vm.show(ISS_ID)
             runCurrent()
-            assertThat(vm.live.value).isEqualTo(CardLive())
+            assertThat(vm.live.value?.now).isEqualTo(emptyList<CardFact>())
+            assertThat(vm.live.value?.upcoming).isNull()
 
             gate.complete(listOf(pass()))
             runCurrent()
