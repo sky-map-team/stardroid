@@ -81,7 +81,8 @@ iterative Kepler solver, Almanac p. D22 lunar theory, Van Flandern–style magni
 — including the v1 shortcuts: fixed Saturn magnitude ignoring ring geometry, fixed Moon
 magnitude), but in `Double` and with `validRange` made explicit instead of silent. Known v1
 quirks preserved deliberately (they are the faithful-port baseline; golden tests pin them):
-phase-angle-based lunar elongation approximation. v1's geocentric-Moon quirk is fixed (D54):
+phase-angle-based lunar elongation approximation (but not v1's ecliptic/equatorial frame mismatch
+inside it, which is fixed). v1's geocentric-Moon quirk is fixed (D54):
 `topocentricPosition(body, time, observer)` applies the Almanac's diurnal-parallax correction
 for the Moon (a default falls through to `geocentricPosition` for every other body, whose
 parallax is below this model's accuracy), and observer-facing callers — the solar-system

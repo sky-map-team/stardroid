@@ -28,9 +28,9 @@ import kotlin.test.Test
  * port, not physical accuracy (v1's own comment: "don't trust these numbers"). Tolerances are
  * loose enough to absorb Float→Double drift but tight enough to catch a real regression.
  *
- * Exception: the Moon's phase/illumination are the *corrected* values (full moon = ~78% lit, not
- * v1's inverted ~22%). v1 returned the elongation as the phase angle; v2 returns the true phase
- * angle (0° = full), so these match v1's own disabled "real value" test (~79%). See D25.
+ * Exception: the Moon's phase/illumination are the *corrected* values (~79% lit here, matching
+ * v1's own disabled "real value" test). v1 returned the elongation as the phase angle (D25) and
+ * mixed ecliptic and equatorial vectors in computing it.
  */
 class EphemerisAppearanceTest {
     private val t = utc(2010, 12, 25, 12)
@@ -47,7 +47,7 @@ class EphemerisAppearanceTest {
     @Test
     fun illuminatedFraction() {
         // v1 reported percentages; v2 returns a fraction in [0, 1]. Moon corrected (v1: 0.217420).
-        assertThat(illum(MOON)).isWithin(fractionTol).of(0.782580)
+        assertThat(illum(MOON)).isWithin(fractionTol).of(0.789604)
         assertThat(illum(MERCURY)).isWithin(fractionTol).of(0.121317)
         assertThat(illum(VENUS)).isWithin(fractionTol).of(0.420389)
         assertThat(illum(MARS)).isWithin(fractionTol).of(0.996485)
@@ -55,8 +55,7 @@ class EphemerisAppearanceTest {
 
     @Test
     fun phaseAngle() {
-        // Corrected true phase angle = 180 - v1's elongation value (124.41341).
-        assertThat(phase(MOON)).isWithin(phaseTol).of(55.58659)
+        assertThat(phase(MOON)).isWithin(phaseTol).of(54.60658)
         assertThat(phase(MERCURY)).isWithin(phaseTol).of(139.23260)
         assertThat(phase(VENUS)).isWithin(phaseTol).of(99.16174)
         assertThat(phase(MARS)).isWithin(phaseTol).of(6.797830)

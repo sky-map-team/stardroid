@@ -41,8 +41,7 @@ fun lunarPhaseBucket(
 ): LunarPhase {
     // phaseAngleDeg is 0° at full moon and 180° at new moon, and decreases as the Moon waxes.
     // Thresholds are v1's elongation cut-points (22.5° / 67.5° / 112.5° / 150°) expressed as phase
-    // angle = 180° − elongation, so the bucket boundaries land exactly where v1's drawable choice
-    // did despite the low-precision approximation (a "full" moon only reaches ~30° here, not 0°).
+    // angle = 180° − elongation.
     val phase = ephemeris.phaseAngleDeg(SolarSystemBody.MOON, time)
     if (phase < 30.0) return LunarPhase.FULL
     if (phase > 157.5) return LunarPhase.NEW
