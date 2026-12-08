@@ -164,6 +164,16 @@ class TonightTimelineTest {
     }
 
     @Test
+    fun hourTicks_whenTheAutumnChangeRepeatsAnEvenHour_tickItOnce() {
+        // Central Europe goes back from 03:00 to 02:00, so 02:00 happens twice.
+        val berlin = TimeZone.of("Europe/Berlin")
+        val start = LocalDateTime(2026, 10, 25, 0, 0).toInstant(berlin)
+        val ticks = hourTicks(TimeSpan(start, start + 9.hours), berlin) { "$it" }
+
+        assertThat(ticks.map { it.label }).isEqualTo(listOf("0", "2", "4", "6", "8"))
+    }
+
+    @Test
     fun hourTicks_acrossTheSpringChange_skipTheMissingHour() {
         val ny = TimeZone.of("America/New_York")
         val start = LocalDateTime(2026, 3, 8, 0, 0).toInstant(ny)

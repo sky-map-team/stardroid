@@ -100,7 +100,8 @@ fun hourTicks(
     zone: TimeZone,
     formatHour: (Int) -> String,
 ): List<HourTick> {
-    // Half-hour steps so a 30-minute DST shift (Lord Howe) can't skip a local hour.
+    // Walks the span in instants, in half-hour steps so a 30-minute DST shift (Lord Howe) can't
+    // skip a local hour.
     val start = span.start.toLocalDateTime(zone)
     val first = LocalDateTime(start.date, LocalTime(start.hour, 0)).toInstant(zone)
     val ticks = mutableListOf<HourTick>()
@@ -207,7 +208,7 @@ fun timelineLabels(
     )
 }
 
-/** The darkest [com.google.android.stardroid.events.SkyBand] level. */
+/** The darkest sky band level: the Sun below −18°. */
 const val DARK_BAND_LEVEL = 3
 
 private const val MOON_ALPHA_MIN = 0.3f
