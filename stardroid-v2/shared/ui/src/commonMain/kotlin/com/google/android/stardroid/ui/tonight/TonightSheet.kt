@@ -15,15 +15,20 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -34,6 +39,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.surfaces.HighlightDot
 import com.google.android.stardroid.surfaces.WidgetColors
 import com.google.android.stardroid.surfaces.highlightDot
@@ -47,6 +53,7 @@ import com.google.android.stardroid.ui.resources.tonight_announcements_heading
 import com.google.android.stardroid.ui.resources.tonight_coming_up_heading
 import com.google.android.stardroid.ui.resources.tonight_coming_up_new_moon_detail
 import com.google.android.stardroid.ui.resources.tonight_dark_skies
+import com.google.android.stardroid.ui.resources.tonight_find
 import com.google.android.stardroid.ui.resources.tonight_in_days
 import com.google.android.stardroid.ui.resources.tonight_quiet
 import com.google.android.stardroid.ui.resources.tonight_quiet_detail
@@ -59,7 +66,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The Tonight sheet (D149): sun times, active announcements and every highlight, wrapped rather
  * than cut off. A row opens its object's card via [onOpenObject]; an announcement that carries a
- * search runs it via [onSearch].
+ * search runs it via [onSearch]. A row's Find button points the map at it via [onFind].
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -67,6 +74,7 @@ fun TonightSheet(
     viewModel: TonightViewModel,
     onOpenObject: (String) -> Unit,
     onSearch: (String) -> Unit,
+    onFind: (String) -> Unit,
 ) {
     val visible by viewModel.visible.collectAsState()
     val state by viewModel.state.collectAsState()
@@ -76,12 +84,23 @@ fun TonightSheet(
         TonightContent(
             state = state,
             onOpenObject = {
+                viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_CARD, it)
+                viewModel.close()
+                onOpenObject(it)
+            },
+            onOpenComingUp = {
+                viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_COMING_UP, it)
                 viewModel.close()
                 onOpenObject(it)
             },
             onSearch = {
                 viewModel.close()
                 onSearch(it)
+            },
+            onFind = {
+                viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_FIND, it)
+                viewModel.close()
+                onFind(it)
             },
         )
     }
@@ -91,7 +110,9 @@ fun TonightSheet(
 internal fun TonightContent(
     state: TonightState?,
     onOpenObject: (String) -> Unit,
+    onOpenComingUp: (String) -> Unit,
     onSearch: (String) -> Unit,
+    onFind: (String) -> Unit,
 ) {
     Column(
         Modifier
@@ -117,7 +138,7 @@ internal fun TonightContent(
         if (state.rows.isEmpty()) {
             Quiet()
         } else {
-            state.rows.forEach { Highlight(it, onOpenObject) }
+            state.rows.forEach { Highlight(it, onOpenObject, onFind) }
         }
         if (state.comingUp.isNotEmpty()) {
             Text(
@@ -125,7 +146,7 @@ internal fun TonightContent(
                 style = MaterialTheme.typography.titleSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            state.comingUp.forEach { ComingUpItem(it, onOpenObject) }
+            state.comingUp.forEach { ComingUpItem(it, onOpenComingUp) }
         }
     }
 }
@@ -171,6 +192,7 @@ private fun Notice(
 private fun Highlight(
     row: TonightRow,
     onOpenObject: (String) -> Unit,
+    onFind: (String) -> Unit,
 ) {
     Row(
         Modifier
@@ -195,6 +217,14 @@ private fun Highlight(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+        }
+        OutlinedButton(
+            onClick = { onFind(row.targetId) },
+            modifier = Modifier.heightIn(min = 44.dp),
+        ) {
+            Icon(FindIcon, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(Modifier.width(6.dp))
+            Text(stringResource(Res.string.tonight_find))
         }
     }
 }

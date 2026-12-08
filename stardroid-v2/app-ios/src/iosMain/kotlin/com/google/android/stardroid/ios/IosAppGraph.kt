@@ -504,6 +504,7 @@ class IosAppGraph(
                 val format = deviceTimeFormat()
                 TonightWords(NotificationText(loadTextSource(), format), format, deviceDateFormat())
             },
+            analytics = analytics,
         )
 
     /** Tells [onResult] whether a background refresh has anything to do now. */

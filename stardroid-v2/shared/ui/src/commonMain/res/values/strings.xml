@@ -710,6 +710,7 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="tonight_widget_sun_times" translation_description="Header line on the tonight widget; %1$s is the sunset time, %2$s the time the sky becomes fully dark">sun sets %1$s · dark %2$s</string>
     <string name="tonight_widget_sunset_only" translation_description="Header fragment when only the sunset time is known; %1$s is the sunset time">sun sets %1$s</string>
     <string name="tonight_quiet" translation_description="Tonight-widget line shown when nothing notable is visible tonight">Quiet sky tonight</string>
+    <string name="tonight_find" translation_description="Button on each Tonight-sheet highlight row that closes the sheet and points the sky map at that object">Find</string>
     <string name="tonight_quiet_next" translation_description="Tonight-widget line under the quiet-night message; %1$s is an event name, %2$d the days until it">Next: %1$s in %2$d days</string>
     <string name="tonight_quiet_detail" translation_description="Tonight sheet, under the quiet-night message: nothing is worth looking for tonight">No planets or events stand out.</string>
     <string name="tonight_coming_up_heading" translation_description="Heading above the list of the next few sky events in the Tonight sheet">Coming up</string>

@@ -9,6 +9,10 @@
 
 package com.google.android.stardroid.ui.tonight
 
+import com.google.android.stardroid.analytics.Analytics
+import com.google.android.stardroid.analytics.AnalyticsEvents
+import com.google.android.stardroid.analytics.FakeAnalytics
+import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.MeteorShower
@@ -56,6 +60,7 @@ class TonightViewModelTest {
         location: LatLong? = LONDON,
         passes: suspend (LatLong) -> List<SatellitePass> = { emptyList() },
         notices: suspend () -> List<TonightNotice> = { emptyList() },
+        analytics: Analytics = NoOpAnalytics,
     ) = TonightViewModel(
         now = { at },
         location = { location },
@@ -70,7 +75,40 @@ class TonightViewModelTest {
             )
         },
         zone = { TimeZone.UTC },
+        analytics = analytics,
     )
+
+    @Test
+    fun `opening logs where the sheet was opened from`() =
+        runTest(dispatcher) {
+            val analytics = FakeAnalytics()
+            val vm = viewModel(analytics = analytics)
+            vm.open(AnalyticsEvents.TONIGHT_SOURCE_WIDGET)
+            runCurrent()
+
+            val event = analytics.events.single()
+            assertThat(event.name).isEqualTo(AnalyticsEvents.TONIGHT_SHEET_OPENED_EVENT)
+            assertThat(event.params)
+                .isEqualTo(mapOf(AnalyticsEvents.TONIGHT_SOURCE to "widget"))
+        }
+
+    @Test
+    fun `a tap logs its action and the object`() =
+        runTest(dispatcher) {
+            val analytics = FakeAnalytics()
+            val vm = viewModel(analytics = analytics)
+            vm.logAction(AnalyticsEvents.TONIGHT_ACTION_FIND, "planet/mars")
+
+            val event = analytics.events.single()
+            assertThat(event.name).isEqualTo(AnalyticsEvents.TONIGHT_ACTION_EVENT)
+            assertThat(event.params)
+                .isEqualTo(
+                    mapOf(
+                        AnalyticsEvents.TONIGHT_ACTION to "find",
+                        AnalyticsEvents.OBJECT_INFO_ID to "planet/mars",
+                    ),
+                )
+        }
 
     @Test
     fun `it is hidden until opened and hidden again after closing`() =
@@ -78,7 +116,7 @@ class TonightViewModelTest {
             val vm = viewModel()
             assertThat(vm.visible.value).isFalse()
 
-            vm.open()
+            vm.open(SOURCE)
             runCurrent()
             assertThat(vm.visible.value).isTrue()
 
@@ -90,7 +128,7 @@ class TonightViewModelTest {
     fun `the rows are the highlights tonightSky ranks and each opens its object`() =
         runTest(dispatcher) {
             val vm = viewModel()
-            vm.open()
+            vm.open(SOURCE)
             runCurrent()
 
             val expected = tonightSky(now, LONDON, listOf(PERSEIDS), TimeZone.UTC)
@@ -104,7 +142,7 @@ class TonightViewModelTest {
         runTest(dispatcher) {
             // The Perseids peak tonight, so they are a highlight and not coming up.
             val vm = viewModel()
-            vm.open()
+            vm.open(SOURCE)
             runCurrent()
 
             val rows = vm.state.value!!.comingUp
@@ -117,7 +155,7 @@ class TonightViewModelTest {
     fun `a coming-up shower row carries its name and days and date and card`() =
         runTest(dispatcher) {
             val vm = viewModel(at = LocalDateTime(2024, 7, 20, 18, 0, 0).toInstant(TimeZone.UTC))
-            vm.open()
+            vm.open(SOURCE)
             runCurrent()
 
             val row = vm.state.value!!.comingUp.single { it.kind == ComingUpKind.SHOWER_PEAK }
@@ -132,7 +170,7 @@ class TonightViewModelTest {
         runTest(dispatcher) {
             val at = LocalDateTime(2024, 3, 20, 18, 0, 0).toInstant(TimeZone.UTC)
             val vm = viewModel(at = at, location = null)
-            vm.open()
+            vm.open(SOURCE)
             runCurrent()
 
             val rows = vm.state.value!!.comingUp
@@ -157,7 +195,7 @@ class TonightViewModelTest {
         runTest(dispatcher) {
             val at = LocalDateTime(2024, 3, 26, 18, 0, 0).toInstant(TimeZone.UTC)
             val vm = viewModel(at = at, location = DENVER)
-            vm.open()
+            vm.open(SOURCE)
             runCurrent()
 
             val eclipse = vm.state.value!!.comingUp.single { it.kind == ComingUpKind.ECLIPSE }
@@ -168,7 +206,7 @@ class TonightViewModelTest {
     fun `without a location there are no sun times`() =
         runTest(dispatcher) {
             val vm = viewModel(location = null)
-            vm.open()
+            vm.open(SOURCE)
             runCurrent()
 
             val state = vm.state.value!!
@@ -187,7 +225,7 @@ class TonightViewModelTest {
                         emptyList()
                     },
                 )
-            vm.open()
+            vm.open(SOURCE)
             runCurrent()
 
             assertThat(askedAt).isEqualTo(LONDON)
@@ -198,7 +236,7 @@ class TonightViewModelTest {
         runTest(dispatcher) {
             val notice = TonightNotice("Voyager", "A long body", searchQuery = "Voyager 1")
             val vm = viewModel(notices = { listOf(notice) })
-            vm.open()
+            vm.open(SOURCE)
             runCurrent()
 
             assertThat(vm.state.value!!.notices).isEqualTo(listOf(notice))
@@ -208,7 +246,7 @@ class TonightViewModelTest {
     fun `a failing announcement source leaves the highlights`() =
         runTest(dispatcher) {
             val vm = viewModel(notices = { error("remote config unavailable") })
-            vm.open()
+            vm.open(SOURCE)
             runCurrent()
 
             val state = vm.state.value!!
@@ -220,7 +258,7 @@ class TonightViewModelTest {
     fun `a failing build shows an empty sheet rather than crashing`() =
         runTest(dispatcher) {
             val vm = viewModel(passes = { error("elements unreadable") })
-            vm.open()
+            vm.open(SOURCE)
             runCurrent()
 
             assertThat(vm.state.value!!.rows).isEqualTo(emptyList<TonightRow>())
@@ -231,12 +269,12 @@ class TonightViewModelTest {
         runTest(dispatcher) {
             var announced = listOf(TonightNotice("First", "", null))
             val vm = viewModel(notices = { announced })
-            vm.open()
+            vm.open(SOURCE)
             runCurrent()
             vm.close()
 
             announced = listOf(TonightNotice("Second", "", null))
-            vm.open()
+            vm.open(SOURCE)
             assertThat(vm.state.value).isNull()
             runCurrent()
 
@@ -245,13 +283,14 @@ class TonightViewModelTest {
 
     private suspend fun TestScope.darkSkiesFor(at: LocalDateTime): Boolean {
         val vm = viewModel(at = at.toInstant(TimeZone.UTC))
-        vm.open()
+        vm.open(SOURCE)
         runCurrent()
         return vm.state.value!!.comingUp.single { it.kind == ComingUpKind.SHOWER_PEAK }.darkSkies
     }
 
     private companion object {
         val DENVER = LatLong(39.74, -104.99)
+        const val SOURCE = AnalyticsEvents.TONIGHT_SOURCE_MENU
         val LONDON = LatLong(51.51, -0.13)
         val PERSEIDS =
             MeteorShower(

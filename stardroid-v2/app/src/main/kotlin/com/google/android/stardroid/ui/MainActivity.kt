@@ -346,6 +346,7 @@ class MainActivity : ComponentActivity() {
                             formatDateFor(),
                         )
                     },
+                    analytics = analytics,
                 )
             }
         }
@@ -709,7 +710,9 @@ class MainActivity : ComponentActivity() {
                     onWelcomeSkipped = startupViewModel::skipWarmWelcome,
                     onWelcomeStarted = startupViewModel::warmWelcomeStarted,
                     onWelcomeSlideViewed = startupViewModel::warmWelcomeSlideViewed,
-                    onOpenTonight = tonightViewModel::open,
+                    onOpenTonight = {
+                        tonightViewModel.open(AnalyticsEvents.TONIGHT_SOURCE_MENU)
+                    },
                     onRequestLocationPermission = ::requestLocationPermission,
                     onRequestAutoLocation = ::requestAutoLocation,
                     onOpenAppSettings = ::openAppSettings,
@@ -730,6 +733,10 @@ class MainActivity : ComponentActivity() {
                         viewModel = tonightViewModel,
                         onOpenObject = { objectInfoViewModel.show(CelestialObjectId(it)) },
                         onSearch = ::runSearch,
+                        onFind = { id ->
+                            navController.popBackStack(Routes.MAP, inclusive = false)
+                            searchViewModel.selectById(CelestialObjectId(id))
+                        },
                     )
                 }
                 // The info card is a dialog window and would float above the EULA, so links
@@ -836,8 +843,12 @@ class MainActivity : ComponentActivity() {
         // The widget header or background, or a digest or announcement notification (D149).
         if (intent.getBooleanExtra(EXTRA_SHOW_TONIGHT, false)) {
             navController.popBackStack(Routes.MAP, inclusive = false)
-            tonightViewModel.open()
+            tonightViewModel.open(
+                intent.getStringExtra(EXTRA_TONIGHT_SOURCE)
+                    ?: AnalyticsEvents.TONIGHT_SOURCE_NOTIFICATION,
+            )
             intent.removeExtra(EXTRA_SHOW_TONIGHT)
+            intent.removeExtra(EXTRA_TONIGHT_SOURCE)
         }
         // An announcement notification or widget banner whose action is a search.
         intent.getStringExtra(EXTRA_ANNOUNCEMENT_SEARCH)?.let {
@@ -1062,6 +1073,9 @@ class MainActivity : ComponentActivity() {
     companion object {
         /** Intent extra: open the Tonight sheet (D149). */
         const val EXTRA_SHOW_TONIGHT = "extra_show_tonight"
+
+        /** Intent extra: where the Tonight sheet was asked for (`AnalyticsEvents.TONIGHT_SOURCE_*`). */
+        const val EXTRA_TONIGHT_SOURCE = "extra_tonight_source"
 
         private const val SAVED_SESSION_START_TIME_KEY = "saved_session_start_time"
 
