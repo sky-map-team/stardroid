@@ -704,6 +704,26 @@ are in `PickEvaluator.kt`, Algol in `AlgolMinima.kt`. Where W7 had to choose or 
   in a cold process. W8 times `pickHistory` and `pickTonight` on a real Pixel before deciding
   whether the view model also needs a disk cache of the block's history.
 
+  **On a Pixel 9 Pro (W8)**, 2026-12-08, with the bundled catalog's 87-object pool and its
+  showers, faintest-star limit unset, eight runs in one fresh process, median (slowest; the
+  slowest is the first, cold run). That night is the 356th of its block, so `pickTonight` alone
+  replays nearly a whole block, about as much as `pickHistory`:
+
+  | Place | `pickHistory` | `pickTonight` with that history | `pickTonight` alone |
+  |---|---|---|---|
+  | 51.5°N | 1,412 ms (2,264 ms) | 1.2 ms (1.9 ms) | 1,346 ms (1,513 ms) |
+  | 35°S | 1,359 ms (1,376 ms) | 0.8 ms (0.9 ms) | 1,358 ms (1,367 ms) |
+
+  The timings were taken in a temporary instrumented test in `:data`, whose test APK is
+  debuggable, as a debug build is: ART runs debuggable code less optimised than a release
+  build, so a release build will be faster. Even so, a sheet's first open after the app starts
+  (or after the location, pool, limit or showers change) waits well over a second for the
+  pick, off the main thread, and each later open in the same process takes about 1 ms. The sheet
+  holds back until its whole state is built (D149), so that first open shows the sheet itself
+  that much later; loading the pick after the rest of the sheet would hide it. The
+  doc's 300 ms bar for an uncached pick is exceeded. W8 doesn't add a disk cache: that is the
+  maintainer's call (D151h).
+
   `pickHistory` replays a whole block once, and `pickTonight(..., history = it)` then answers
   each night of the block without replaying. With the view model caching that history, a block
   costs one replay a year, not one a night.
