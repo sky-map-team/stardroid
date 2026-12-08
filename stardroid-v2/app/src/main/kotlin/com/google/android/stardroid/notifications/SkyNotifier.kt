@@ -23,6 +23,7 @@ import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
 import com.google.android.stardroid.R
+import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.announcements.AnnouncementText
 import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.events.TonightSky
@@ -148,6 +149,10 @@ object SkyNotifier {
             // The sheet carries the message in full and its search button (D149).
             Intent(context, MainActivity::class.java)
                 .putExtra(MainActivity.EXTRA_SHOW_TONIGHT, true)
+                .putExtra(
+                    MainActivity.EXTRA_TONIGHT_SOURCE,
+                    AnalyticsEvents.TONIGHT_SOURCE_NOTIFICATION,
+                )
         val notification =
             NotificationCompat
                 .Builder(context, CHANNEL_ANNOUNCEMENTS)
@@ -201,7 +206,13 @@ object SkyNotifier {
         val contentIntent =
             Intent(context, MainActivity::class.java).apply {
                 targetId?.let { putExtra(MoonWidget.EXTRA_SHOW_OBJECT_ID, it) }
-                if (showTonight) putExtra(MainActivity.EXTRA_SHOW_TONIGHT, true)
+                if (showTonight) {
+                    putExtra(MainActivity.EXTRA_SHOW_TONIGHT, true)
+                    putExtra(
+                        MainActivity.EXTRA_TONIGHT_SOURCE,
+                        AnalyticsEvents.TONIGHT_SOURCE_NOTIFICATION,
+                    )
+                }
             }
         return NotificationCompat
             .Builder(context, channelId)

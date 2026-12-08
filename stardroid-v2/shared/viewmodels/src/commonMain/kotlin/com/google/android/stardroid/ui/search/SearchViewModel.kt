@@ -162,11 +162,25 @@ class SearchViewModel(
     /**
      * A programmatic aim by stable catalog id — the time-travel presets' per-event target
      * (v1 searched the layers by localized name after the travel transition). Unknown ids do
-     * nothing: the target is decoration on the travel, not a user search to fail loudly.
+     * nothing, an untracked satellite reports no results: the target is decoration on the travel, not a user search to fail loudly.
      */
     fun selectById(id: CelestialObjectId) {
         viewModelScope.launch {
-            val info = catalog().objectInfo(id, locale.value) ?: return@launch
+            val info = catalog().objectInfo(id, locale.value)
+            if (info == null) {
+                // Satellites have no catalog rows: aim at the tracked one, or say it's gone.
+                if (SatelliteIds.noradIdFor(id) != null) {
+                    val sat = satellitesSafely().firstOrNull { it.info.id == id }
+                    if (sat != null) {
+                        select(
+                            SearchHit(sat.info.id, sat.info.name, null, sat.position, null),
+                        )
+                    } else {
+                        searchFailed(id.value)
+                    }
+                }
+                return@launch
+            }
             select(
                 SearchHit(
                     id = info.id,

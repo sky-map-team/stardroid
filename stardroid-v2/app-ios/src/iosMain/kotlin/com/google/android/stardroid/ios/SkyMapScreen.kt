@@ -204,7 +204,7 @@ private fun SkyMapScreen(
         DeepLinks.tonight.collect { asked ->
             if (asked) {
                 pages = emptyList()
-                tonightViewModel.open()
+                tonightViewModel.open(AnalyticsEvents.TONIGHT_SOURCE_LINK)
                 DeepLinks.consumeTonight()
             }
         }
@@ -238,7 +238,7 @@ private fun SkyMapScreen(
                 onOpenWhatsNew = { open(Page.WHATS_NEW) },
                 onOpenSupport = { open(Page.SUPPORT) },
                 onOpenWidgets = { showWidgetsExplainer = true },
-                onOpenTonight = tonightViewModel::open,
+                onOpenTonight = { tonightViewModel.open(AnalyticsEvents.TONIGHT_SOURCE_MENU) },
                 onOpenCalibration = { open(Page.CALIBRATION) },
                 // The system prompt, shown after the EULA, is iOS's rationale.
                 onRequestLocationPermission = null,
@@ -261,6 +261,10 @@ private fun SkyMapScreen(
                     onSearch = {
                         searchViewModel.setQuery(it)
                         searchViewModel.submit()
+                    },
+                    onFind = { id ->
+                        pages = emptyList()
+                        searchViewModel.selectById(CelestialObjectId(id))
                     },
                 )
             }
