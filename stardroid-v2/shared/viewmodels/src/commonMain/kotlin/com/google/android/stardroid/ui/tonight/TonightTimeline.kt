@@ -21,6 +21,7 @@ import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
+import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.minutes
 
 /** Where [t] falls across [widthPx] for [span], clamped to the edges. */
@@ -69,9 +70,8 @@ fun timelineDescription(
         }
     // Only the Moon's first time up: a second rise fits only in a long polar window, and one
     // sentence is enough for a screen reader.
-    val moonUp = (timeline.moon?.mark as? TimelineMark.Bar)?.spans?.firstOrNull()
     val moon =
-        moonUp?.let {
+        moonUpSpan(timeline)?.let {
             val rises = it.start > window.start
             val sets = it.end < window.end
             when {
@@ -83,6 +83,10 @@ fun timelineDescription(
         }
     return listOfNotNull(dark, moon).joinToString(" ").ifEmpty { null }
 }
+
+/** The Moon's first time up across the night, or null when it is down all night. */
+fun moonUpSpan(timeline: NightTimeline): TimeSpan? =
+    (timeline.moon?.mark as? TimelineMark.Bar)?.spans?.firstOrNull()
 
 /** An hour label under the timeline: [label] is the platform's own hour format. */
 data class HourTick(
@@ -96,14 +100,16 @@ fun hourTicks(
     zone: TimeZone,
     formatHour: (Int) -> String,
 ): List<HourTick> {
-    // Floored to the local hour; half-hour steps keep zones with a :30 offset aligned.
+    // Half-hour steps so a 30-minute DST shift (Lord Howe) can't skip a local hour.
     val start = span.start.toLocalDateTime(zone)
     val first = LocalDateTime(start.date, LocalTime(start.hour, 0)).toInstant(zone)
     val ticks = mutableListOf<HourTick>()
     var t = first
     while (t <= span.end) {
         val local = t.toLocalDateTime(zone)
-        if (t >= span.start && local.minute == 0 && local.hour % 2 == 0) {
+        // The autumn change repeats a local hour: one tick for it.
+        val repeated = ticks.lastOrNull()?.at?.toLocalDateTime(zone) == local
+        if (t >= span.start && local.minute == 0 && local.hour % 2 == 0 && !repeated) {
             ticks += HourTick(t, formatHour(local.hour))
         }
         t += 30.minutes
@@ -111,14 +117,24 @@ fun hourTicks(
     return ticks
 }
 
-/** The Moon lane's label. [time] is null for [MoonPhase.UP_ALL_NIGHT]. */
-data class MoonLabel(
-    val percent: Int,
-    val phase: MoonPhase,
-    val time: String?,
-)
+/** The Moon lane's label: how much is lit, and when it rises or sets. */
+sealed interface MoonLabel {
+    val percent: Int
 
-enum class MoonPhase { RISES, SETS, UP_ALL_NIGHT }
+    data class Rises(
+        override val percent: Int,
+        val time: String,
+    ) : MoonLabel
+
+    data class Sets(
+        override val percent: Int,
+        val time: String,
+    ) : MoonLabel
+
+    data class UpAllNight(
+        override val percent: Int,
+    ) : MoonLabel
+}
 
 /** One highlight lane's label and the quality that picks its row's dot colour. */
 data class LaneLabel(
@@ -142,13 +158,13 @@ fun moonLabel(
     timeline: NightTimeline,
     formatTime: (Instant) -> String,
 ): MoonLabel? {
-    val up = (timeline.moon?.mark as? TimelineMark.Bar)?.spans?.firstOrNull() ?: return null
+    val up = moonUpSpan(timeline) ?: return null
     val window = timeline.window
-    val percent = (timeline.moonIllumination * 100).toInt()
+    val percent = (timeline.moonIllumination * 100).roundToInt()
     return when {
-        up.start > window.start -> MoonLabel(percent, MoonPhase.RISES, formatTime(up.start))
-        up.end < window.end -> MoonLabel(percent, MoonPhase.SETS, formatTime(up.end))
-        else -> MoonLabel(percent, MoonPhase.UP_ALL_NIGHT, null)
+        up.start > window.start -> MoonLabel.Rises(percent, formatTime(up.start))
+        up.end < window.end -> MoonLabel.Sets(percent, formatTime(up.end))
+        else -> MoonLabel.UpAllNight(percent)
     }
 }
 
@@ -191,10 +207,12 @@ fun timelineLabels(
     )
 }
 
+/** The darkest [com.google.android.stardroid.events.SkyBand] level. */
+const val DARK_BAND_LEVEL = 3
+
 private const val MOON_ALPHA_MIN = 0.3f
 private const val MOON_ALPHA_RANGE = 0.6f
 
-/** The Moon bar's opacity: brighter with more of the disc lit. */
 fun moonAlpha(illumination: Double): Float =
     MOON_ALPHA_MIN + MOON_ALPHA_RANGE * illumination.coerceIn(0.0, 1.0).toFloat()
 
@@ -204,8 +222,6 @@ fun darkLabelCentre(timeline: NightTimeline): Instant? =
         .filter { it.level == DARK_BAND_LEVEL }
         .maxByOrNull { it.span.end - it.span.start }
         ?.let { it.span.start + (it.span.end - it.span.start) / 2 }
-
-private const val DARK_BAND_LEVEL = 3
 
 /** Where a label of [textWidthPx] starts: at [x], but pulled left to stay inside [widthPx]. */
 fun labelStartX(

@@ -125,7 +125,7 @@ fun formatShortDate(): (LocalDate) -> String {
 
 /** An hour of the day alone, "18" on a 24 hour clock and "6 PM" on a 12 hour one. */
 fun formatHourFor(context: Context): (Int) -> String {
-    val pattern = if (DateFormat.is24HourFormat(context)) "HH" else "h a"
+    val pattern = if (DateFormat.is24HourFormat(context)) "H" else "h a"
     val formatter = DateTimeFormatter.ofPattern(pattern, Locale.getDefault())
     return { formatter.format(LocalTime.of(it, 0)) }
 }

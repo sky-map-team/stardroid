@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
@@ -25,6 +26,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
@@ -37,7 +39,6 @@ import com.google.android.stardroid.events.NightTimeline
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.events.TimelineMark
 import com.google.android.stardroid.ui.common.formatForLocale
-import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.tonight_timeline_dark
 import com.google.android.stardroid.ui.resources.tonight_timeline_description_dark
@@ -48,6 +49,7 @@ import com.google.android.stardroid.ui.resources.tonight_timeline_description_mo
 import com.google.android.stardroid.ui.resources.tonight_timeline_moon
 import com.google.android.stardroid.ui.resources.tonight_timeline_moon_sets
 import com.google.android.stardroid.ui.resources.tonight_timeline_moon_up
+import kotlinx.datetime.Instant
 import org.jetbrains.compose.resources.stringResource
 
 private val BAND_HEIGHT = 16.dp
@@ -59,7 +61,6 @@ private val POINT_RADIUS = 4.dp
 private val TICK_HEIGHT = 4.dp
 private const val FAINT_ALPHA = 0.4f
 private const val DIM_ALPHA = 0.45f
-private const val LAST_BAND_LEVEL = 3f
 
 /** The night timeline (D151 §5.1): everything it draws comes from [timeline] and [labels]. */
 @Composable
@@ -71,34 +72,32 @@ internal fun TimelineCard(
     val measurer = rememberTextMeasurer()
     val labelStyle = MaterialTheme.typography.labelSmall
     val darkWord = stringResource(Res.string.tonight_timeline_dark)
+    val moonRises = stringResource(Res.string.tonight_timeline_moon)
+    val moonSets = stringResource(Res.string.tonight_timeline_moon_sets)
+    val moonUp = stringResource(Res.string.tonight_timeline_moon_up)
     val moonText =
-        labels.moon?.let {
-            when (it.phase) {
-                MoonPhase.RISES ->
-                    formattedStringResource(Res.string.tonight_timeline_moon, it.percent, it.time!!)
-                MoonPhase.SETS ->
-                    formattedStringResource(
-                        Res.string.tonight_timeline_moon_sets,
-                        it.percent,
-                        it.time!!,
-                    )
-                MoonPhase.UP_ALL_NIGHT ->
-                    formattedStringResource(Res.string.tonight_timeline_moon_up, it.percent)
+        remember(labels.moon, moonRises, moonSets, moonUp) {
+            when (val moon = labels.moon) {
+                is MoonLabel.Rises -> formatForLocale(moonRises, arrayOf(moon.percent, moon.time))
+                is MoonLabel.Sets -> formatForLocale(moonSets, arrayOf(moon.percent, moon.time))
+                is MoonLabel.UpAllNight -> formatForLocale(moonUp, arrayOf(moon.percent))
+                null -> null
             }
         }
-    val description = labels.describe(sentences())
+    val sentences = sentences()
+    val description = remember(labels, sentences) { labels.describe(sentences) }
     val laneCount = (if (timeline.moon != null) 1 else 0) + timeline.lanes.size
     val height = BAND_HEIGHT + LANE_HEIGHT * laneCount + AXIS_HEIGHT
-    val spanOf = TimeSpan(timeline.window.start, timeline.window.end)
+    val span = TimeSpan(timeline.window.start, timeline.window.end)
 
     val bandColors =
-        List(4) { lerp(colors.surfaceBright, colors.surfaceContainerLowest, it / LAST_BAND_LEVEL) }
-    val laneColors =
-        timeline.lanes.indices.map {
-            dotColor(
-                labels.lanes.getOrNull(it)?.quality ?: 0.0,
-            )
+        remember(colors.surfaceBright, colors.surfaceContainerLowest) {
+            List(DARK_BAND_LEVEL + 1) {
+                val fraction = it / DARK_BAND_LEVEL.toFloat()
+                lerp(colors.surfaceBright, colors.surfaceContainerLowest, fraction)
+            }
         }
+    val laneColors = remember(labels.lanes) { labels.lanes.map { dotColor(it.quality) } }
     val textColor = colors.onSurfaceVariant
     val barColor = colors.onSurface
     val dimColor = colors.surfaceContainerLow.copy(alpha = DIM_ALPHA)
@@ -116,17 +115,22 @@ internal fun TimelineCard(
             Modifier
                 .fillMaxWidth()
                 .height(height)
-                .semantics { contentDescription = description.orEmpty() },
+                .then(
+                    if (description != null) {
+                        Modifier.semantics { contentDescription = description }
+                    } else {
+                        Modifier
+                    },
+                ),
         ) {
             val w = size.width
-            val x = { t: kotlinx.datetime.Instant -> timelineX(t, spanOf, w) }
+            val x = { t: Instant -> timelineX(t, span, w) }
             val style = labelStyle.copy(color = textColor)
 
-            // Sky band.
             timeline.bands.forEach {
                 val left = x(it.span.start)
                 drawRect(
-                    bandColors[it.level.coerceIn(0, 3)],
+                    bandColors[it.level.coerceIn(0, DARK_BAND_LEVEL)],
                     Offset(left, 0f),
                     Size(x(it.span.end) - left, BAND_HEIGHT.toPx()),
                 )
@@ -141,10 +145,9 @@ internal fun TimelineCard(
                 )
             }
 
-            // Lanes: the Moon first, then the highlights.
-            var lane = 0
-
-            fun laneTop() = BAND_HEIGHT.toPx() + LANE_HEIGHT.toPx() * lane
+            // The Moon's lane comes first, then the highlights'.
+            fun laneTop(index: Int) = BAND_HEIGHT.toPx() + LANE_HEIGHT.toPx() * index
+            val firstHighlight = if (timeline.moon != null) 1 else 0
             timeline.moon?.let { moon ->
                 val bar = moon.mark as? TimelineMark.Bar
                 val alpha = moonAlpha(timeline.moonIllumination)
@@ -152,18 +155,18 @@ internal fun TimelineCard(
                     drawBars(
                         spans,
                         barColor.copy(alpha = alpha),
-                        laneTop() + LABEL_TO_BAR.toPx(),
+                        laneTop(0) + LABEL_TO_BAR.toPx(),
                         x,
                     )
                     moonText?.let {
-                        drawLabel(measurer, it, style, x(spans.first().start), laneTop(), w)
+                        drawLabel(measurer, it, style, x(spans.first().start), laneTop(0), w)
                     }
                 }
-                lane++
             }
             timeline.lanes.forEachIndexed { i, entry ->
+                val top = laneTop(firstHighlight + i)
                 val color = laneColors[i]
-                val barTop = laneTop() + LABEL_TO_BAR.toPx()
+                val barTop = top + LABEL_TO_BAR.toPx()
                 val start =
                     when (val mark = entry.mark) {
                         is TimelineMark.Bar -> {
@@ -172,23 +175,25 @@ internal fun TimelineCard(
                             mark.spans.firstOrNull()?.start
                         }
                         is TimelineMark.Point -> {
+                            val radius = POINT_RADIUS.toPx()
                             drawCircle(
                                 color,
-                                POINT_RADIUS.toPx(),
-                                Offset(x(mark.at), barTop + BAR_HEIGHT.toPx() / 2f),
+                                radius,
+                                Offset(
+                                    x(mark.at).coerceIn(radius, w - radius),
+                                    barTop + BAR_HEIGHT.toPx() / 2f,
+                                ),
                             )
                             mark.at
                         }
                     }
-                val label = labels.lanes.getOrNull(i)?.text.orEmpty()
+                val label = labels.lanes[i].text
                 start?.let {
-                    drawLabel(measurer, label, style.copy(color = color), x(it), laneTop(), w)
+                    drawLabel(measurer, label, style.copy(color = color), x(it), top, w)
                 }
-                lane++
             }
             val lanesBottom = BAND_HEIGHT.toPx() + LANE_HEIGHT.toPx() * laneCount
 
-            // Hour ticks and labels.
             labels.ticks.forEach {
                 val tx = x(it.at)
                 drawLine(
@@ -201,7 +206,6 @@ internal fun TimelineCard(
                 drawText(layout, topLeft = Offset(left, lanesBottom + TICK_HEIGHT.toPx()))
             }
 
-            // Now: only while it is inside the span.
             labels.now?.let {
                 val nx = x(it)
                 drawRect(
@@ -222,25 +226,26 @@ internal fun TimelineCard(
     }
 }
 
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawBars(
+private fun DrawScope.drawBars(
     spans: List<TimeSpan>,
     color: Color,
     top: Float,
-    x: (kotlinx.datetime.Instant) -> Float,
+    x: (Instant) -> Float,
 ) {
     val h = BAR_HEIGHT.toPx()
     spans.forEach {
-        val left = x(it.start)
+        val width = (x(it.end) - x(it.start)).coerceAtLeast(h)
+        // A short bar at the right edge slides in, so it isn't clipped.
         drawRoundRect(
             color,
-            Offset(left, top),
-            Size((x(it.end) - left).coerceAtLeast(h), h),
+            Offset(labelStartX(x(it.start), width, size.width), top),
+            Size(width, h),
             CornerRadius(h / 2f),
         )
     }
 }
 
-private fun androidx.compose.ui.graphics.drawscope.DrawScope.drawLabel(
+private fun DrawScope.drawLabel(
     measurer: TextMeasurer,
     text: String,
     style: TextStyle,

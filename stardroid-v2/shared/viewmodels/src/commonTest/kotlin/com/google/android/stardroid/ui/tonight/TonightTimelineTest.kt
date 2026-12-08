@@ -25,7 +25,9 @@ import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.text.TextId
 import com.google.android.stardroid.text.TextSource
 import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
 import kotlin.math.abs
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.hours
@@ -122,12 +124,68 @@ class TonightTimelineTest {
     fun moonLabel_risesSetsOrStaysUp() {
         val t = ::hourOf
         assertThat(moonLabel(timeline(moon = listOf(TimeSpan(at(21), span.end))), t))
-            .isEqualTo(MoonLabel(50, MoonPhase.RISES, "21"))
+            .isEqualTo(MoonLabel.Rises(50, "21"))
         assertThat(moonLabel(timeline(moon = listOf(TimeSpan(span.start, at(23)))), t))
-            .isEqualTo(MoonLabel(50, MoonPhase.SETS, "23"))
+            .isEqualTo(MoonLabel.Sets(50, "23"))
         assertThat(moonLabel(timeline(moon = listOf(span)), t))
-            .isEqualTo(MoonLabel(50, MoonPhase.UP_ALL_NIGHT, null))
+            .isEqualTo(MoonLabel.UpAllNight(50))
         assertThat(moonLabel(timeline(moon = null), t)).isNull()
+    }
+
+    @Test
+    fun moonLabel_settingExactlyAtTheWindowEnd_staysUp() {
+        val up = TimeSpan(at(21), span.end)
+        assertThat(moonLabel(timeline(moon = listOf(TimeSpan(span.start, span.end))), ::hourOf))
+            .isEqualTo(MoonLabel.UpAllNight(50))
+        assertThat(moonLabel(timeline(moon = listOf(up)), ::hourOf))
+            .isEqualTo(MoonLabel.Rises(50, "21"))
+    }
+
+    @Test
+    fun moonLabel_roundsThePercentToTheNearest() {
+        val lit = timeline(moon = listOf(span)).copy(moonIllumination = 0.786)
+
+        assertThat(moonLabel(lit, ::hourOf)).isEqualTo(MoonLabel.UpAllNight(79))
+        assertThat(moonLabel(lit.copy(moonIllumination = 0.994), ::hourOf))
+            .isEqualTo(MoonLabel.UpAllNight(99))
+    }
+
+    @Test
+    fun hourTicks_acrossTheAutumnChange_haveEachHourOnce() {
+        val ny = TimeZone.of("America/New_York")
+        val start = LocalDateTime(2026, 11, 1, 0, 0).toInstant(ny)
+        val ticks = hourTicks(TimeSpan(start, start + 9.hours), ny) { "$it" }
+
+        assertThat(ticks.map { it.label }).isEqualTo(listOf("0", "2", "4", "6", "8"))
+        val london = TimeZone.of("Europe/London")
+        val l = LocalDateTime(2026, 10, 25, 0, 0).toInstant(london)
+        val lt = hourTicks(TimeSpan(l, l + 9.hours), london) { "$it" }
+        assertThat(lt.map { it.label }).isEqualTo(listOf("0", "2", "4", "6", "8"))
+    }
+
+    @Test
+    fun hourTicks_acrossTheSpringChange_skipTheMissingHour() {
+        val ny = TimeZone.of("America/New_York")
+        val start = LocalDateTime(2026, 3, 8, 0, 0).toInstant(ny)
+        val ticks = hourTicks(TimeSpan(start, start + 7.hours), ny) { "$it" }
+
+        assertThat(ticks.map { it.label }).isEqualTo(listOf("0", "4", "6", "8"))
+    }
+
+    @Test
+    fun laneLabels_aLaneWithNoMatchingEventHasAnEmptyLabel() {
+        val lane = TimelineLane("planet/mars", TimelineMark.Bar(listOf(span), emptyList()))
+        val text = NotificationText(TextSource { id, _ -> "$id" }) { "t" }
+
+        val labels =
+            laneLabels(
+                timeline(moon = null).copy(lanes = listOf(lane)),
+                emptyList(),
+                text,
+                ::hourOf,
+            )
+
+        assertThat(labels).isEqualTo(listOf(LaneLabel("", 0.0)))
     }
 
     @Test
