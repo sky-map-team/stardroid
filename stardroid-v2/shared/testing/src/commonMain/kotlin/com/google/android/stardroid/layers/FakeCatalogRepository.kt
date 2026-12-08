@@ -32,6 +32,7 @@ class FakeCatalogRepository : CatalogRepository {
     val showers = MutableStateFlow<List<MeteorShower>>(emptyList())
     val figuresByKind =
         LayerKind.entries.associateWith { MutableStateFlow<List<Figure>>(emptyList()) }
+    val infoById = mutableMapOf<CelestialObjectId, ObjectInfo>()
     val requestedLocales = mutableListOf<LocaleSpec>()
     var figuresRequests = 0
         private set
@@ -66,7 +67,7 @@ class FakeCatalogRepository : CatalogRepository {
     override suspend fun objectInfo(
         id: CelestialObjectId,
         locale: LocaleSpec,
-    ): ObjectInfo? = null
+    ): ObjectInfo? = infoById[id]
 
     override suspend fun infoCardObjectIds(): Set<CelestialObjectId> = emptySet()
 

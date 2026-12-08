@@ -47,6 +47,8 @@ data class ObjectInfo(
      */
     val otherNames: List<String> = emptyList(),
     val type: TypeCode,
+    /** Localized name of [type] ("Spiral galaxy"), `null` when the catalog has none. */
+    val typeName: String? = null,
     /** The layer that renders this object, `null` if none does (card-only rows). */
     val layerKind: LayerKind? = null,
     /** Resolved like [SearchHit.position]; `null` for card-only objects. */

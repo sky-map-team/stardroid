@@ -175,6 +175,7 @@ class RoomCatalogRepository(
             dao.namesFor(listOf(entity.id) + linkRows.map { it.id }, chain)
                 .groupBy { it.objectId }
         val card = dao.infoCardsFor(listOf(entity.id), chain).pickByChain(locale) { it.locale }
+        val typeName = typeNameFor(entity.type, locale)
         val parent = entity.parentObjectId?.let { dao.objectById(it) }
         val linkSubtexts = resolveSearchSubtexts(linkRows.map { it.id }, locale)
         val displayName = names[entity.id].bestName(locale)
@@ -184,6 +185,7 @@ class RoomCatalogRepository(
             name = displayName,
             otherNames = names[entity.id].otherNames(locale, displayName),
             type = TypeCode(entity.type),
+            typeName = typeName,
             layerKind = LayerKind.entries.firstOrNull { it.dbCode == entity.layerKind },
             position = resolvePosition(entity.ra, entity.dec, parent?.ra, parent?.dec),
             parent = entity.parentObjectId?.let { CelestialObjectId(it) },
@@ -223,6 +225,21 @@ class RoomCatalogRepository(
                     )
                 },
         )
+    }
+
+    /** The type's name in the chain, else its nearest ancestor's ("galaxy.x" -> "Galaxy"). */
+    private suspend fun typeNameFor(
+        code: String,
+        locale: LocaleSpec,
+    ): String? {
+        val seen = mutableSetOf<String>()
+        var current: String? = code
+        while (current != null && seen.add(current)) {
+            val names = dao.typeNamesFor(current, locale.fallbackChain)
+            names.pickByChain(locale) { it.locale }?.let { return it.name }
+            current = dao.parentTypeCode(current)
+        }
+        return null
     }
 
     override suspend fun infoCardObjectIds(): Set<CelestialObjectId> =

@@ -355,6 +355,63 @@ class RoomCatalogRepositoryTest {
         }
 
     @Test
+    fun objectInfo_typeNameIsLocalizedWithChainFallback() =
+        runTest {
+            val m31 = CelestialObjectId("dso/m31")
+
+            assertThat(repository.objectInfo(m31, english)!!.typeName).isEqualTo("Spiral galaxy")
+            assertThat(repository.objectInfo(m31, spanish)!!.typeName)
+                .isEqualTo("Galaxia espiral")
+            // No French rows: the chain falls back to English.
+            assertThat(repository.objectInfo(m31, LocaleSpec("fr"))!!.typeName)
+                .isEqualTo("Spiral galaxy")
+        }
+
+    @Test
+    fun objectInfo_typeNameWalksUpToTheParentTypeWhenTheCodeHasNone() =
+        runTest {
+            val info = repository.objectInfo(CelestialObjectId("dso/leo-i"), spanish)!!
+
+            assertThat(info.type.path).isEqualTo("galaxy.dwarf")
+            assertThat(info.typeName).isEqualTo("Galaxia")
+        }
+
+    @Test
+    fun objectInfo_typeNameWalkStopsOnACycleInTheTypeTree() =
+        runTest {
+            database.packDao().applyPack(
+                FixtureCatalog.extraPack().copy(id = "loop"),
+                PackContents(
+                    types =
+                        listOf(
+                            ObjectTypeEntity("loop.a", "loop.b"),
+                            ObjectTypeEntity("loop.b", "loop.a"),
+                        ),
+                    objects =
+                        listOf(
+                            FixtureCatalog.obj("x/loop", null, "loop.a", null, packId = "loop"),
+                        ),
+                ),
+            )
+
+            assertThat(
+                repository.objectInfo(CelestialObjectId("x/loop"), english)!!.typeName,
+            ).isNull()
+        }
+
+    @Test
+    fun objectInfo_typeNameIsNullWhenNoTypeInTheAncestryIsNamed() =
+        runTest {
+            val info =
+                repository.objectInfo(
+                    CelestialObjectId("concept/celestial-equator"),
+                    english,
+                )!!
+
+            assertThat(info.typeName).isNull()
+        }
+
+    @Test
     fun objectInfo_localeFallbackIsWholeRow() =
         runTest {
             val info = repository.objectInfo(CelestialObjectId("dso/m31"), spanish)!!

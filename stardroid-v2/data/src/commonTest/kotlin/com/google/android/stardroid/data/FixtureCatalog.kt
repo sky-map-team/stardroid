@@ -52,6 +52,7 @@ object FixtureCatalog {
                     ObjectTypeEntity("star", null),
                     ObjectTypeEntity("galaxy", null),
                     ObjectTypeEntity("galaxy.spiral", "galaxy"),
+                    ObjectTypeEntity("galaxy.dwarf", "galaxy"),
                     ObjectTypeEntity("constellation", null),
                     ObjectTypeEntity("planet", null),
                     ObjectTypeEntity("moon", null),
@@ -60,7 +61,11 @@ object FixtureCatalog {
                 ),
             typeNames =
                 listOf(
+                    TypeNameEntity("galaxy", "en", "Galaxy"),
+                    TypeNameEntity("galaxy", "es", "Galaxia"),
                     TypeNameEntity("galaxy.spiral", "en", "Spiral galaxy"),
+                    TypeNameEntity("galaxy.spiral", "es", "Galaxia espiral"),
+                    TypeNameEntity("planet", "en", "Planet"),
                 ),
             objects =
                 listOf(
@@ -99,6 +104,8 @@ object FixtureCatalog {
                         searchFov = 2.0,
                         imageRef = "jupiter",
                     ),
+                    // Its type has no name of its own: the card falls back to "galaxy".
+                    obj("dso/leo-i", null, "galaxy.dwarf", null),
                     // No own position: search and cards resolve to Jupiter's position.
                     obj("moon/io", null, "moon", null, parent = "planet/jupiter"),
                     // No position, no parent: a card-only entry.
@@ -238,7 +245,7 @@ object FixtureCatalog {
                 ),
         )
 
-    private fun obj(
+    fun obj(
         id: String,
         layerKind: String?,
         type: String,
