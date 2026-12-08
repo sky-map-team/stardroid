@@ -377,6 +377,29 @@ class RoomCatalogRepositoryTest {
         }
 
     @Test
+    fun objectInfo_typeNameWalkStopsOnACycleInTheTypeTree() =
+        runTest {
+            database.packDao().applyPack(
+                FixtureCatalog.extraPack().copy(id = "loop"),
+                PackContents(
+                    types =
+                        listOf(
+                            ObjectTypeEntity("loop.a", "loop.b"),
+                            ObjectTypeEntity("loop.b", "loop.a"),
+                        ),
+                    objects =
+                        listOf(
+                            FixtureCatalog.obj("x/loop", null, "loop.a", null, packId = "loop"),
+                        ),
+                ),
+            )
+
+            assertThat(
+                repository.objectInfo(CelestialObjectId("x/loop"), english)!!.typeName,
+            ).isNull()
+        }
+
+    @Test
     fun objectInfo_typeNameIsNullWhenNoTypeInTheAncestryIsNamed() =
         runTest {
             val info =

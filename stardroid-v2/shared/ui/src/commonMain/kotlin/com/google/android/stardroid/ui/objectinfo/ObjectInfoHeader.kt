@@ -30,10 +30,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.graphicsLayer
@@ -52,7 +50,7 @@ import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.ui.common.rememberCelestialImage
-import com.google.android.stardroid.ui.theme.NightPhotoTint
+import com.google.android.stardroid.ui.theme.nightPhotoFilter
 
 /** The card's full-bleed top: the photo with the title on its faded foot, or a plain band. */
 @Composable
@@ -91,14 +89,10 @@ private fun PhotoHeader(
         image?.let { image ->
             Image(
                 bitmap = image,
-                contentDescription = info.name,
+                // The title already names it.
+                contentDescription = null,
                 contentScale = ContentScale.Crop,
-                colorFilter =
-                    if (nightMode) {
-                        ColorFilter.tint(NightPhotoTint, BlendMode.Modulate)
-                    } else {
-                        null
-                    },
+                colorFilter = nightPhotoFilter(nightMode),
                 modifier = Modifier.matchParentSize(),
             )
         }
@@ -250,7 +244,7 @@ private fun HeaderTitle(
             }
         }
     Column(modifier) {
-        if (showKindLabel(info)) KindRow(info)
+        KindRow(info)
         Text(
             info.name,
             style = MaterialTheme.typography.headlineMedium.copy(shadow = shadow),

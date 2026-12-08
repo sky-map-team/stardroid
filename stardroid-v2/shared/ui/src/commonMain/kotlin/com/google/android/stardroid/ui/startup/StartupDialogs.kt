@@ -17,24 +17,31 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.LocalWindowInfo
 import androidx.compose.ui.unit.dp
+import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.ui.common.APP_LINK_SCHEME
 import com.google.android.stardroid.ui.common.StyledHtml
 import com.google.android.stardroid.ui.common.betaHelpHtml
+import com.google.android.stardroid.ui.common.bmacUrl
+import com.google.android.stardroid.ui.common.donationLinksAllowed
 import com.google.android.stardroid.ui.common.iosAnnouncementHtml
 import com.google.android.stardroid.ui.common.releaseNameHtml
 import com.google.android.stardroid.ui.common.whatsNewContentResource
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.dialog_ok_button
 import com.google.android.stardroid.ui.resources.whats_new_dialog_title
+import com.google.android.stardroid.ui.resources.whats_new_support_coffee
 import com.google.android.stardroid.ui.resources.whats_new_support_link
 import org.jetbrains.compose.resources.stringResource
 
-// Must match the href in whats_new_support_link.
+// Must match the hrefs in whats_new_support_link and whats_new_support_coffee.
 private const val SUPPORT_LINK = "${APP_LINK_SCHEME}support"
+private const val COFFEE_LINK = "${APP_LINK_SCHEME}coffee"
 
 /**
  * The app's version name, for the What's New and Help headings (v1 `getVersionName`): the
@@ -44,8 +51,9 @@ private const val SUPPORT_LINK = "${APP_LINK_SCHEME}support"
 expect fun appVersionName(): String
 
 /**
- * v1 `WhatsNewDialogFragment`: the beta-feedback note leads, then the per-release feature list,
- * the iPhone announcement, the release name and the support ask.
+ * v1 `WhatsNewDialogFragment`: the beta-feedback note, then the support ask (high up, since the
+ * end of a scrolling dialog goes unread), the feature list, the iPhone announcement and the
+ * release name.
  * Shown on upgrades (never fresh installs — the warm welcome marks it seen). Any dismissal marks
  * the current version seen, as v1's single OK/close path did.
  */
@@ -54,7 +62,11 @@ fun WhatsNewDialog(
     nightMode: Boolean,
     onDismiss: () -> Unit,
     onOpenSupport: () -> Unit,
+    onShown: () -> Unit,
+    onSupportAction: (String) -> Unit,
 ) {
+    LaunchedEffect(Unit) { onShown() }
+    val uriHandler = LocalUriHandler.current
     // The default AlertDialog wraps its content width, so a release with a lot of text ends up
     // tall and narrow. Pin a fixed width and cap the height to a fraction of the screen so the
     // dialog keeps a pleasing aspect ratio and scrolls internally instead of stretching.
@@ -67,19 +79,35 @@ fun WhatsNewDialog(
             // The "New in version X" heading is dropped for the 2.0 launch copy, which opens
             // with its own splash line instead — restore it for later point releases once the
             // launch announcement has aged out.
+            val supportAsk =
+                stringResource(
+                    if (donationLinksAllowed) {
+                        Res.string.whats_new_support_coffee
+                    } else {
+                        Res.string.whats_new_support_link
+                    },
+                )
             val html =
                 betaHelpHtml() +
+                    supportAsk +
                     stringResource(whatsNewContentResource) +
                     iosAnnouncementHtml() +
-                    releaseNameHtml() +
-                    stringResource(Res.string.whats_new_support_link)
+                    releaseNameHtml()
             StyledHtml(
                 html,
                 nightMode = nightMode,
                 onInternalLink = { url ->
-                    if (url == SUPPORT_LINK) {
-                        onDismiss()
-                        onOpenSupport()
+                    when (url) {
+                        COFFEE_LINK ->
+                            if (donationLinksAllowed) {
+                                onSupportAction(AnalyticsEvents.SUPPORT_ACTION_BMAC_WHATS_NEW)
+                                uriHandler.openUri(bmacUrl("whats_new"))
+                            }
+                        SUPPORT_LINK -> {
+                            onSupportAction(AnalyticsEvents.SUPPORT_ACTION_SUPPORT_WHATS_NEW)
+                            onDismiss()
+                            onOpenSupport()
+                        }
                     }
                 },
                 modifier =
