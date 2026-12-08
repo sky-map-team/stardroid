@@ -1,8 +1,7 @@
 # Info card visual refresh
 
 **Status: PROPOSED.** The look is agreed in mockups and still needs a device check (§8). Build it
-in the order in §7, so that the two open questions in §8 can be decided on a device before
-anything is deleted.
+in the order in §7.
 
 Mockups: [`mockups/info-card-refresh.html`](mockups/info-card-refresh.html) (open it in a
 browser from this folder; it loads the real card images from `app/src/main/assets`). That file
@@ -56,8 +55,7 @@ look finished: header, other names, Tonight. The mockup's Almach card is that ca
   the image is not a chart; `BAND` otherwise. A chart is an `imageRef` starting with
   `constellations/`. A chart is then shown inset as the first body element, using the
   existing `CelestialImage` unchanged. Why: the IAU charts are white diagrams, and a title
-  over them cannot be made legible. Keep the rule in one function, so that if the device check
-  (§8) says charts are fine as headers, the change is to delete one condition.
+  over them cannot be made legible.
 - **V3. Title over the photo.** The photo fills the top of the card edge to edge. A vertical
   gradient fades it into the card colour, and the kind label and title sit on the faded part,
   with a soft text shadow. The card shows no image credit, on the photo or under an inset
@@ -67,12 +65,16 @@ look finished: header, other names, Tonight. The mockup's Almach card is that ca
   translated in `source-data/types.json` ("Spiral galaxy", "Meteor shower"). The icon is one
   of the app's own layer icons (§6.3). The label is hidden when it equals the title ignoring
   case, so the Moon card shows no "MOON" above "Moon".
-- **V5. Band header for cards without a photo.** A 150 dp strip in `surfaceContainer` with the
-  kind label and title at the bottom left, no text shadow, and an `outlineVariant` hairline
-  under it. It is not a tap target. On the right is a large faint kind icon, or, for
-  stars, a glow in the star's B−V colour. **Open (§8):** the maintainer is unsure about the
-  large icon, so also build the compact variant (no art, kind label + title only) behind a
-  private constant for comparison on a device.
+- **V5. Band header for cards without a photo.** A strip in `surfaceContainer` with the kind
+  label and title at the bottom left, no text shadow, and an `outlineVariant` hairline under
+  it. It is not a tap target. It has art only when the art is specific to the object, and is
+  then at least 150 dp tall:
+  - a star: a glow in its B−V colour on the right;
+  - a constellation: its own IAU stick figure on the right, oriented as seen looking up (north
+    up, east left), in `secondary` at 60% alpha. The view model passes it on `CardLive.figure`.
+
+  Everything else, including a constellation with no figure, gets the compact band: kind label
+  and title only. The device check rejected a large generic kind icon.
 - **V6. Fun fact in a tinted box** (`secondaryContainer`) with a lightbulb icon, not a second
   paragraph. Drop the "Fun fact: " prefix.
 - **V7. Facts as aligned two-column tables** under small uppercase section headings, **Tonight**
@@ -99,7 +101,7 @@ look finished: header, other names, Tonight. The mockup's Almach card is that ca
 
 ```
 ┌──────────────────────────────────────┐  Surface, 28 dp corners, surfaceContainerHigh
-│ [photo, full width, 220 dp]          │  PHOTO header, or a 150 dp BAND (V5)
+│ [photo, full width, 220 dp]          │  PHOTO header, or a BAND (V5)
 │ ░░░░░░░ fade to card colour ░░░░░░░░ │
 │ ◌ PLANET                             │  kind row: 14 dp icon + label
 │ Jupiter                              │  title, headlineMedium
@@ -135,7 +137,7 @@ theme. The mockup's day hexes map as follows.
 | Chip and "Add widget" button border | `outline` | `#5A6486` |
 | Body text | `onSurface` | `#E0E1DD` |
 | Labels, grey lines | `onSurfaceVariant` | `#A9B4D0` |
-| Section headings, badge month, band icon (45% alpha) | `secondary` | `#7EC8E3` |
+| Section headings, badge month, band figure (60% alpha) | `secondary` | `#7EC8E3` |
 | Fun fact box / text and icon | `secondaryContainer` / `onSecondaryContainer` | `#1E3A4C` / `#9ED4EC` |
 | Kind label | `onSecondaryContainer` | `#CFE6F2` |
 | Today's badge / its text | `primaryContainer` / `onPrimaryContainer` | `#5A4200` / `#FFDF9C` |
@@ -159,7 +161,7 @@ needs the locale. Badge month `labelSmall`, badge day `titleMedium`. Grey lines 
 Sizes:
 - Photo header 220 dp tall. Use 140 dp when the window is under 480 dp tall (landscape phones,
   via `LocalWindowInfo.current.containerSize` as `MapChrome.kt` does).
-- Band 150 dp. The band icon is 112 dp; the star glow is an 84 dp radial gradient.
+- Band with art 150 dp. The constellation figure fits a 112 dp box; the star glow is an 84 dp radial gradient.
 - Both header heights are minimums, so a title that wraps to three lines at a large font scale
   grows the header instead of being clipped.
 - Badge 44×48 dp with 10 dp corners. Panel corners 16 dp, fun fact box corners 12 dp.
@@ -315,30 +317,23 @@ Make three PRs. Each one runs `./gradlew check` and is tried on a device in day 
 
 1. **Data and helpers.** §6.1, §6.2, §6.4, plus their tests. No visible change.
 2. **Shell, header and sections.** §6.5 and §6.6, the night-colour check in §5, V12 and V13.
-   - Build both band variants (V5) behind one `private const val BAND_ART = true` in
-     `ObjectInfoUi.kt`.
-   - Build both chart placements (V2) behind `private const val CHARTS_INSET = true`.
+   - Build the band art (V5).
    - Put screenshots of the §8 cases in the PR description.
    - Upcoming may keep its current rendering in this PR.
 3. **Upcoming.** §6.7 and the strings in §6.8. Delete the dead strings and the old
    `PassTableRow`.
 
-After the maintainer decides §8, a small follow-up deletes the losing branch of each constant.
-
 In practice the work went out as seven stacked PRs: 1/7 kind label, 2/7 night colours and the
-widget promo row (V12), 3/7 shell and header (§6.5, V13), 4/7 the `BAND_ART` and
-`CHARTS_INSET` flags, 5/7 sections (§6.6), 6/7 Upcoming (§6.7) and 7/7 satellite passes and
+widget promo row (V12), 3/7 shell and header (§6.5, V13), 4/7 the band
+art, 5/7 sections (§6.6), 6/7 Upcoming (§6.7) and 7/7 satellite passes and
 the cleanup (§6.8). The full-screen photo viewer was a separate PR.
 
 ## 8. Device check (maintainer)
 
-Open questions:
-1. **Band art**, a large icon or star glow (`BAND_ART = true`), against the compact header
-   (`false`). Check a meteor shower, a star with no written card (Almach), a planet's moon with
-   no photo if any.
-2. **Constellation chart** shown inset (`CHARTS_INSET = true`) against behind the title.
+Decided: band art is the star glow and the constellation figure only (V5), and constellation
+charts stay inset (V2).
 
-Also check:
+Check:
 - The ISS: a bright photo all the way down. Is the title still legible?
 - The Sun with an eclipse coming, in night mode.
 - A long title wrapping to two lines (Large Magellanic Cloud).

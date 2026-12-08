@@ -281,9 +281,10 @@ class ObjectInfoViewModel(
         _card.value = info
         liveJob =
             viewModelScope.launch {
+                val figure = async { figureFor(info) }
                 // Now facts first: the upcoming search can take a moment.
                 val now = withContext(computeContext) { nowFactsFor(info) }
-                _live.value = CardLive(now)
+                _live.value = CardLive(now, figure = figure.await())
                 upcomingFor(info)?.let { upcoming ->
                     // The pass lambdas are caller-supplied and may not check for cancellation, so
                     // a card switched away from mid-search must not write under the new card.
@@ -325,6 +326,16 @@ class ObjectInfoViewModel(
                 add(CardFact.MoonAge(moon.dayOfCycle))
             }
         }
+
+    private suspend fun figureFor(info: ObjectInfo): List<List<RaDec>> {
+        if (info.layerKind != LayerKind.CONSTELLATIONS) return emptyList()
+        return catalog()
+            .figures(LayerKind.CONSTELLATIONS)
+            .first()
+            .firstOrNull { it.owner == info.id }
+            ?.strokes
+            .orEmpty()
+    }
 
     /** The card's upcoming section, `null` for objects with no source of one (D141 §3.2). */
     private suspend fun upcomingFor(info: ObjectInfo): Upcoming? {

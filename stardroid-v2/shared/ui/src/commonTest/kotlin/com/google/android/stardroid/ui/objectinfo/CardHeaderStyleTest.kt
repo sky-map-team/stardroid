@@ -34,6 +34,12 @@ class CardHeaderStyleTest {
     }
 
     @Test
+    fun `photos get the photo header and imageless cards the band`() {
+        assertEquals(CardHeaderStyle.PHOTO, headerStyle(info("planets/hubble_jupiter.webp")))
+        assertEquals(CardHeaderStyle.BAND, headerStyle(info(null)))
+    }
+
+    @Test
     fun `only images under constellations are charts`() {
         assertTrue(isChart("constellations/iau_orion.webp"))
         assertFalse(isChart("deep_sky_objects/hubble_m1.jpg"))

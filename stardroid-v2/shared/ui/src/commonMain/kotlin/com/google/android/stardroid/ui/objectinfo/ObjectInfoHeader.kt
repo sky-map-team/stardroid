@@ -13,19 +13,29 @@ import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalWindowInfo
@@ -33,14 +43,20 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.ObjectInfo
+import com.google.android.stardroid.catalog.TypeCode
+import com.google.android.stardroid.math.RaDec
+import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.ui.common.rememberCelestialImage
 import com.google.android.stardroid.ui.theme.nightPhotoFilter
+import com.google.android.stardroid.ui.theme.toComposeColor
 
 /** The card's full-bleed top: the photo with the title on its faded foot, or a plain band. */
 @Composable
 internal fun ObjectInfoHeader(
     info: ObjectInfo,
+    live: CardLive?,
     nightMode: Boolean,
     onImageTap: (ObjectInfo) -> Unit,
 ) {
@@ -48,7 +64,7 @@ internal fun ObjectInfoHeader(
     if (imageRef != null && headerStyle(info) == CardHeaderStyle.PHOTO) {
         PhotoHeader(info, imageRef, nightMode, onTap = { onImageTap(info) })
     } else {
-        BandHeader(info)
+        BandHeader(info, live, nightMode)
     }
 }
 
@@ -99,16 +115,30 @@ private fun PhotoHeader(
     }
 }
 
-/** Compact band for cards with no photo, or whose image is a chart (see [headerStyle]). */
+/**
+ * Band for cards with no photo, or whose image is a chart (see [headerStyle]). It is tall only
+ * when it has art specific to the object: a star's glow or a constellation's figure.
+ */
 @Composable
-private fun BandHeader(info: ObjectInfo) {
+private fun BandHeader(
+    info: ObjectInfo,
+    live: CardLive?,
+    nightMode: Boolean,
+) {
+    val art = bandArt(info, live)
     Column {
         Box(
             Modifier
                 .fillMaxWidth()
-                .heightIn(min = BAND_HEIGHT)
+                .then(if (art == BandArt.NONE) Modifier else Modifier.heightIn(min = BAND_HEIGHT))
+                .clipToBounds()
                 .background(MaterialTheme.colorScheme.surfaceContainer),
         ) {
+            when (art) {
+                BandArt.STAR_GLOW -> StarGlow(info, nightMode)
+                BandArt.FIGURE -> FigureSketch(live?.figure.orEmpty())
+                BandArt.NONE -> Unit
+            }
             HeaderTitle(
                 info,
                 Modifier
@@ -119,6 +149,76 @@ private fun BandHeader(info: ObjectInfo) {
         }
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
     }
+}
+
+private enum class BandArt { NONE, STAR_GLOW, FIGURE }
+
+// A constellation keeps the tall band while its figure loads (live is null until then), so the
+// card doesn't jump when it arrives.
+private fun bandArt(
+    info: ObjectInfo,
+    live: CardLive?,
+): BandArt =
+    when {
+        info.type.isA(TypeCode("star")) -> BandArt.STAR_GLOW
+        info.layerKind == LayerKind.CONSTELLATIONS && (live == null || live.figure.isNotEmpty()) ->
+            BandArt.FIGURE
+        else -> BandArt.NONE
+    }
+
+/** A glow in the star's B-V colour at the band's right. */
+@Composable
+private fun BoxScope.StarGlow(
+    info: ObjectInfo,
+    nightMode: Boolean,
+) {
+    val color =
+        if (nightMode) {
+            MaterialTheme.colorScheme.onSurface
+        } else {
+            info.colorIndex?.let(StellarRamps::colorForIndex)?.toComposeColor() ?: Color.White
+        }
+    Box(
+        Modifier
+            .align(Alignment.TopEnd)
+            .padding(top = GLOW_TOP, end = GLOW_END)
+            .size(GLOW_SIZE)
+            .background(
+                Brush.radialGradient(
+                    0f to lerp(Color.White, color, GLOW_CORE_TINT),
+                    GLOW_MID to color,
+                    GLOW_EDGE to color.copy(alpha = 0f),
+                ),
+                CircleShape,
+            ),
+    )
+}
+
+/** The constellation's stick figure at the band's right, oriented as on the sky. Decorative. */
+@Composable
+private fun BoxScope.FigureSketch(strokes: List<List<RaDec>>) {
+    val color = MaterialTheme.colorScheme.secondary
+    Spacer(
+        Modifier
+            .align(Alignment.TopEnd)
+            .padding(top = FIGURE_TOP, end = FIGURE_END)
+            .size(FIGURE_SIZE)
+            // One translucent layer, so crossing lines and the vertex dots don't stack alpha.
+            .graphicsLayer { alpha = FIGURE_ALPHA }
+            .drawWithCache {
+                val sketch = sketchFigure(strokes, size.minDimension, FIGURE_INSET.toPx())
+                val lineWidth = FIGURE_LINE_WIDTH.toPx()
+                val dotRadius = FIGURE_DOT_RADIUS.toPx()
+                onDrawBehind {
+                    for (stroke in sketch) {
+                        stroke.zipWithNext { from, to ->
+                            drawLine(color, from, to, lineWidth, StrokeCap.Round)
+                        }
+                        for (vertex in stroke) drawCircle(color, dotRadius, vertex)
+                    }
+                }
+            },
+    )
 }
 
 @Composable
@@ -164,6 +264,22 @@ private val PHOTO_HEIGHT = 220.dp
 private val PHOTO_HEIGHT_SHORT = 140.dp
 private val SHORT_WINDOW = 480.dp
 private val BAND_HEIGHT = 150.dp
+
+private val FIGURE_SIZE = 112.dp
+private val FIGURE_TOP = 18.dp
+private val FIGURE_END = 20.dp
+private const val FIGURE_ALPHA = 0.6f
+private val FIGURE_LINE_WIDTH = 1.5.dp
+private val FIGURE_DOT_RADIUS = 2.dp
+
+// Clears the dots and the round line caps at the box's edges.
+private val FIGURE_INSET = 3.dp
+private val GLOW_SIZE = 84.dp
+private val GLOW_TOP = 26.dp
+private val GLOW_END = 36.dp
+private const val GLOW_CORE_TINT = 0.15f
+private const val GLOW_MID = 0.28f
+private const val GLOW_EDGE = 0.7f
 
 // The mockup's fade: clear photo for the top 30%, nearly card colour by 72%.
 private const val FADE_START = 0.3f
