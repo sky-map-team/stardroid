@@ -13,6 +13,7 @@ import com.google.android.stardroid.events.NightTimeline
 import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.events.TimelineMark
+import com.google.android.stardroid.events.TonightPick
 import com.google.android.stardroid.surfaces.NotificationText
 import com.google.android.stardroid.surfaces.targetObjectId
 import kotlinx.datetime.Instant
@@ -199,14 +200,14 @@ fun timelineLabels(
     text: NotificationText,
     formatTime: (Instant) -> String,
     formatHour: (Int) -> String,
-    pickName: String? = null,
+    pick: TonightPick? = null,
 ): TimelineLabels {
     val span = TimeSpan(timeline.window.start, timeline.window.end)
     return TimelineLabels(
         ticks = hourTicks(span, zone, formatHour),
         moon = moonLabel(timeline, formatTime),
         lanes = laneLabels(timeline, highlights, text, formatTime),
-        pick = timeline.pick?.let { pickName.orEmpty() },
+        pick = pick?.candidate?.name?.takeIf { timeline.pick != null },
         now = now.takeIf { it in span },
         describe = { timelineDescription(timeline, formatTime, it) },
     )

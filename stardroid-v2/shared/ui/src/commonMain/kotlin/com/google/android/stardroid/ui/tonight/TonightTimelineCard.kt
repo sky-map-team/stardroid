@@ -67,6 +67,9 @@ private const val DIM_ALPHA = 0.45f
 internal fun TimelineCard(
     timeline: NightTimeline,
     labels: TimelineLabels,
+    // Keeps an empty lane for a pick still being worked out, so the card doesn't grow when it
+    // arrives (D151m).
+    pickPending: Boolean = false,
 ) {
     val colors = MaterialTheme.colorScheme
     val measurer = rememberTextMeasurer()
@@ -86,9 +89,10 @@ internal fun TimelineCard(
         }
     val sentences = sentences()
     val description = remember(labels, sentences) { labels.describe(sentences) }
-    val laneCount =
-        (if (timeline.moon != null) 1 else 0) + timeline.lanes.size +
-            (if (timeline.pick != null) 1 else 0)
+    // Lane order: the Moon, the highlights, then the pick.
+    val firstHighlight = if (timeline.moon != null) 1 else 0
+    val pickIndex = firstHighlight + timeline.lanes.size
+    val laneCount = pickIndex + if (timeline.pick != null || pickPending) 1 else 0
     val height = BAND_HEIGHT + LANE_HEIGHT * laneCount + AXIS_HEIGHT
     val span = TimeSpan(timeline.window.start, timeline.window.end)
 
@@ -148,9 +152,7 @@ internal fun TimelineCard(
                 )
             }
 
-            // The Moon's lane comes first, then the highlights', then the pick's.
             fun laneTop(index: Int) = BAND_HEIGHT.toPx() + LANE_HEIGHT.toPx() * index
-            val firstHighlight = if (timeline.moon != null) 1 else 0
             timeline.moon?.let { moon ->
                 val bar = moon.mark as? TimelineMark.Bar
                 val alpha = moonAlpha(timeline.moonIllumination)
@@ -196,7 +198,7 @@ internal fun TimelineCard(
                 }
             }
             timeline.pick?.let { lane ->
-                val top = laneTop(firstHighlight + timeline.lanes.size)
+                val top = laneTop(pickIndex)
                 val spans = (lane.mark as? TimelineMark.Bar)?.spans.orEmpty()
                 drawBars(spans, pickColor, top + LABEL_TO_BAR.toPx(), x)
                 val label = labels.pick

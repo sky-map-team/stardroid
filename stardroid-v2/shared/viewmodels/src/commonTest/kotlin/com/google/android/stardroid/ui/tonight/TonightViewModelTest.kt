@@ -21,7 +21,10 @@ import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.catalog.PickKind
 import com.google.android.stardroid.events.NightKind
+import com.google.android.stardroid.events.NightWindow
+import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.events.TimelineMark
+import com.google.android.stardroid.events.TonightPick
 import com.google.android.stardroid.events.nightWindow
 import com.google.android.stardroid.events.tonightSky
 import com.google.android.stardroid.math.LatLong
@@ -29,6 +32,7 @@ import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.surfaces.NotificationText
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.text.TextSource
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -44,7 +48,6 @@ import kotlinx.datetime.toInstant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
-import kotlin.time.Duration.Companion.minutes
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TonightViewModelTest {
@@ -68,8 +71,8 @@ class TonightViewModelTest {
         passes: suspend (LatLong) -> List<SatellitePass> = { emptyList() },
         notices: suspend () -> List<TonightNotice> = { emptyList() },
         analytics: Analytics = NoOpAnalytics,
-        // Empty unless a test is about the pick: a block's replay is slow on the iOS simulator.
-        candidates: List<FeaturedCandidate> = emptyList(),
+        // A fake: the real replay takes seconds on the iOS simulator; TonightPickStateTest has it.
+        pick: suspend (NightWindow, PickInputs) -> TonightPick? = { _, _ -> null },
     ) = TonightViewModel(
         now = { at },
         location = { location },
@@ -84,11 +87,12 @@ class TonightViewModelTest {
                 formatHour = { "h$it" },
             )
         },
-        candidates = { candidates },
-        faintestLimit = { null },
+        candidates = { listOf(VEGA) },
+        faintestLimit = { 5.5 },
         zone = { TimeZone.UTC },
         computeContext = dispatcher,
         analytics = analytics,
+        pick = pick,
     )
 
     @Test
@@ -372,12 +376,39 @@ class TonightViewModelTest {
         }
 
     @Test
-    fun `tonight's pick is a card with its credit and a lane on the timeline`() =
-        runTest(dispatcher, timeout = PICK_TIMEOUT) {
-            val vm = viewModel(candidates = listOf(VEGA))
+    fun `the sheet shows before the pick and keeps its place until it arrives`() =
+        runTest(dispatcher) {
+            val arrived = CompletableDeferred<TonightPick?>()
+            val vm = viewModel(pick = { _, _ -> arrived.await() })
             vm.open(SOURCE)
             runCurrent()
 
+            val first = vm.state.value!!
+            assertThat(first.pick).isEqualTo(PickState.Loading)
+            assertThat(first.header).isNotNull()
+            assertThat(first.timeline!!.pick).isNull()
+
+            arrived.complete(vegaPick(first.window!!))
+            runCurrent()
+
+            assertThat(vm.state.value!!.pick is PickState.Card).isTrue()
+        }
+
+    @Test
+    fun `tonight's pick is a card with its credit and a lane on the timeline`() =
+        runTest(dispatcher) {
+            var asked: PickInputs? = null
+            val vm =
+                viewModel(
+                    pick = { night, inputs ->
+                        asked = inputs
+                        vegaPick(night)
+                    },
+                )
+            vm.open(SOURCE)
+            runCurrent()
+
+            assertThat(asked).isEqualTo(PickInputs(LONDON, listOf(VEGA), 5.5, listOf(PERSEIDS)))
             val state = vm.state.value!!
             val card = state.pick as PickState.Card
             assertThat(card.objectId).isEqualTo("star/vega")
@@ -398,18 +429,26 @@ class TonightViewModelTest {
     @Test
     fun `without a location the pick asks for one`() =
         runTest(dispatcher) {
-            val vm = viewModel(location = null)
+            var asked = false
+            val vm =
+                viewModel(
+                    location = null,
+                    pick = { _, _ ->
+                        asked = true
+                        null
+                    },
+                )
             vm.open(SOURCE)
             runCurrent()
 
             assertThat(vm.state.value!!.pick).isEqualTo(PickState.NoLocation)
+            assertThat(asked).isFalse()
         }
 
     @Test
     fun `when nothing qualifies there is no pick and no pick lane`() =
-        runTest(dispatcher, timeout = PICK_TIMEOUT) {
-            // Never above London's horizon.
-            val vm = viewModel(candidates = listOf(VEGA.copy(position = RaDec(0.0, -80.0))))
+        runTest(dispatcher) {
+            val vm = viewModel()
             vm.open(SOURCE)
             runCurrent()
 
@@ -417,6 +456,18 @@ class TonightViewModelTest {
             assertThat(state.pick).isNull()
             assertThat(state.timeline!!.pick).isNull()
             assertThat(state.timelineLabels!!.pick).isNull()
+        }
+
+    @Test
+    fun `a failing pick leaves the rest of the sheet`() =
+        runTest(dispatcher) {
+            val vm = viewModel(pick = { _, _ -> error("catalog unreadable") })
+            vm.open(SOURCE)
+            runCurrent()
+
+            val state = vm.state.value!!
+            assertThat(state.pick).isNull()
+            assertThat(state.header).isNotNull()
         }
 
     @Test
@@ -435,6 +486,11 @@ class TonightViewModelTest {
                 )
         }
 
+    private fun vegaPick(night: NightWindow): TonightPick {
+        val dark = TimeSpan(night.darkStart!!, night.darkEnd!!)
+        return TonightPick(VEGA, dark, 80.0, dark.start + (dark.end - dark.start) / 2, null)
+    }
+
     private suspend fun TestScope.darkSkiesFor(at: LocalDateTime): Boolean {
         val vm = viewModel(at = at.toInstant(TimeZone.UTC))
         vm.open(SOURCE)
@@ -443,8 +499,6 @@ class TonightViewModelTest {
     }
 
     private companion object {
-        // A block's replay takes seconds on the iOS simulator, more on a loaded machine.
-        val PICK_TIMEOUT = 5.minutes
         val DENVER = LatLong(39.74, -104.99)
         const val SOURCE = AnalyticsEvents.TONIGHT_SOURCE_MENU
         val LONDON = LatLong(51.51, -0.13)

@@ -1,0 +1,70 @@
+/*
+ * Copyright (c) 2026 Penterakt LLC.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.google.android.stardroid.ui.tonight
+
+import com.google.android.stardroid.events.NightKind
+import com.google.android.stardroid.events.NightWindow
+import com.google.android.stardroid.events.TonightPick
+import com.google.android.stardroid.events.nightWindow
+import com.google.android.stardroid.math.LatLong
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.launch
+import kotlinx.datetime.Instant
+import kotlin.coroutines.CoroutineContext
+import kotlin.time.Duration
+
+/**
+ * Works tonight's pick out in the background through [pick], the app's [TonightPickCache], so
+ * the sheet's first open finds the block's history already replayed (D151m): a replay takes over
+ * a second on a phone. Runs once
+ * after [startDelay], so it doesn't compete with startup, and again whenever the saved location
+ * changes. Nothing without a location.
+ *
+ * [context] should be off the main thread, and low priority where the platform allows it.
+ * [inputs] must read what the sheet reads, or the sheet's lookup misses.
+ */
+class TonightPickWarmUp(
+    private val pick: suspend (NightWindow, PickInputs) -> TonightPick?,
+    private val locations: Flow<LatLong?>,
+    private val inputs: suspend (LatLong) -> PickInputs,
+    private val now: () -> Instant,
+    private val context: CoroutineContext,
+    private val startDelay: Duration,
+) {
+    private var job: Job? = null
+
+    /** Once per process: a recreated activity or a second call does nothing. Main thread only. */
+    fun start() {
+        if (job != null) return
+        job = CoroutineScope(SupervisorJob() + context).launch { run() }
+    }
+
+    internal suspend fun run() {
+        delay(startDelay)
+        locations.filterNotNull().distinctUntilChanged().collectLatest { where ->
+            try {
+                val night = nightWindow(now(), where)
+                if (night.kind != NightKind.MIDNIGHT_SUN) pick(night, inputs(where))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // Only a head start: the sheet works it out itself if this fails.
+            }
+        }
+    }
+}

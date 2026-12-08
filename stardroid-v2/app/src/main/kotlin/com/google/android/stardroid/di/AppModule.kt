@@ -18,6 +18,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.flowWithLifecycle
+import com.google.android.stardroid.CatalogAccess
 import com.google.android.stardroid.FlavorEdges
 import com.google.android.stardroid.analytics.Analytics
 import com.google.android.stardroid.announcements.AnnouncementSource
@@ -28,6 +29,7 @@ import com.google.android.stardroid.data.satellites.HttpUrlConnectionCelesTrakCl
 import com.google.android.stardroid.data.satellites.SatelliteElementsRepository
 import com.google.android.stardroid.data.satellites.TleStore
 import com.google.android.stardroid.data.satellites.validatedNetworkOf
+import com.google.android.stardroid.locale.LocaleSource
 import com.google.android.stardroid.location.LocationController
 import com.google.android.stardroid.math.Matrix3
 import com.google.android.stardroid.sensors.DisplayRotationBus
@@ -49,6 +51,9 @@ import com.google.android.stardroid.startup.ExperimentConfig
 import com.google.android.stardroid.startup.StartupRouter
 import com.google.android.stardroid.startup.StartupState
 import com.google.android.stardroid.time.TimeController
+import com.google.android.stardroid.ui.tonight.PickInputs
+import com.google.android.stardroid.ui.tonight.TonightPickCache
+import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -56,11 +61,16 @@ import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.datetime.Clock
 import java.io.File
+import java.util.concurrent.Executors
 import javax.inject.Singleton
+import kotlin.time.Duration.Companion.seconds
 
 private val Context.settingsDataStore by preferencesDataStore(name = "settings")
 
@@ -293,4 +303,49 @@ object AppModule {
     @Singleton
     fun sensorStatusSource(application: Application): SensorStatusSource =
         SensorManagerStatusSource(application.getSystemService(SensorManager::class.java))
+
+    /** One per app: the Tonight sheet and its warm-up share it (D151m). */
+    @Provides
+    @Singleton
+    fun tonightPickCache(): TonightPickCache = TonightPickCache()
+
+    /**
+     * The pick's background replay. Its inputs must be read as `MainActivity`'s
+     * TonightViewModel reads them, or the sheet's lookup misses. On one thread at the lowest
+     * priority, so it never competes with the map.
+     */
+    @Provides
+    @Singleton
+    fun tonightPickWarmUp(
+        cache: TonightPickCache,
+        settings: Settings,
+        catalogAccess: CatalogAccess,
+        localeSource: LocaleSource,
+    ): TonightPickWarmUp =
+        TonightPickWarmUp(
+            pick = cache::pick,
+            locations = settings.savedLocation,
+            inputs = { where ->
+                val catalog = catalogAccess.repository()
+                PickInputs(
+                    where,
+                    catalog.featuredCandidates(localeSource.current),
+                    settings.faintestStarMagnitude.first(),
+                    catalog.meteorShowers(localeSource.current).first(),
+                )
+            },
+            now = Clock.System::now,
+            context =
+                Executors
+                    .newSingleThreadExecutor { task ->
+                        Thread(task, "tonight-pick-warm-up").apply {
+                            priority = Thread.MIN_PRIORITY
+                            isDaemon = true
+                        }
+                    }.asCoroutineDispatcher(),
+            startDelay = TONIGHT_PICK_WARM_UP_DELAY,
+        )
 }
+
+// Long enough for the map's first frames and the catalog's first queries to go first.
+private val TONIGHT_PICK_WARM_UP_DELAY = 5.seconds

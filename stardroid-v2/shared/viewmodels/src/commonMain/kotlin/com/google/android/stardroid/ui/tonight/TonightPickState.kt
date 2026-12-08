@@ -30,6 +30,9 @@ sealed interface PickState {
     /** No saved location: the sheet asks for one instead. */
     data object NoLocation : PickState
 
+    /** Still being worked out: the sheet keeps the card's space so nothing jumps (D151m). */
+    data object Loading : PickState
+
     data class Card(
         val objectId: String,
         val name: String,
@@ -111,9 +114,10 @@ data class PickInputs(
 )
 
 /**
- * Tonight's pick, remembered so the sheet replays a block's history once a year rather than on
- * every open (§6.4, §6.8). A history is reused only for the [PickInputs] it was built with and
- * while it [PickHistory.covers] the night; the last night's pick is kept as well.
+ * Tonight's pick, remembered so a block's history is replayed once rather than on every open
+ * (§6.4, §6.8). A history is reused only for the [PickInputs] it was built with and while it
+ * [PickHistory.covers] the night; the last night's pick is kept as well. One per app, shared by
+ * the sheet and [TonightPickWarmUp] (D151m).
  */
 class TonightPickCache(
     private val replay: (NightWindow, PickInputs) -> PickHistory = { night, it ->
@@ -134,9 +138,9 @@ class TonightPickCache(
         val pick: TonightPick?,
     )
 
-    // A reopened sheet's build can overlap the cancelled one's, still computing. The replay
-    // doesn't check for cancellation, so the cancelled build still fills the cache before it
-    // returns, and the reopened one, waiting on the lock, then finds it there.
+    // A reopened sheet's build (or the sheet and the warm-up) can overlap another still
+    // computing. The replay doesn't check for cancellation, so even a cancelled caller fills the
+    // cache before it returns, and the one waiting on the lock then finds it there.
     private val lock = Mutex()
     private var replayed: Replayed? = null
     private var picked: Picked? = null

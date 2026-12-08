@@ -169,7 +169,9 @@ internal fun TonightContent(
         state.header?.let { Header(it) }
         val timeline = state.timeline
         val labels = state.timelineLabels
-        if (timeline != null && labels != null) TimelineCard(timeline, labels)
+        if (timeline != null && labels != null) {
+            TimelineCard(timeline, labels, pickPending = state.pick == PickState.Loading)
+        }
         if (state.notices.isNotEmpty()) {
             Text(
                 stringResource(Res.string.tonight_announcements_heading),

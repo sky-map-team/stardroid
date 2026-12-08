@@ -131,6 +131,8 @@ import com.google.android.stardroid.ui.startup.VersionBanner
 import com.google.android.stardroid.ui.startup.WhatsNewDialog
 import com.google.android.stardroid.ui.theme.SkyMapTheme
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
+import com.google.android.stardroid.ui.tonight.TonightPickCache
+import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
 import com.google.android.stardroid.ui.tonight.TonightSheet
 import com.google.android.stardroid.ui.tonight.TonightViewModel
 import com.google.android.stardroid.ui.tonight.TonightWords
@@ -198,6 +200,10 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var announcementState: AnnouncementState
 
     @Inject lateinit var catalogAccess: CatalogAccess
+
+    @Inject lateinit var tonightPickCache: TonightPickCache
+
+    @Inject lateinit var tonightPickWarmUp: TonightPickWarmUp
 
     @Inject lateinit var skySettings: SkySettings
 
@@ -353,6 +359,7 @@ class MainActivity : ComponentActivity() {
                         )
                     },
                     analytics = analytics,
+                    pick = tonightPickCache::pick,
                 )
             }
         }
@@ -675,6 +682,9 @@ class MainActivity : ComponentActivity() {
                 SatelliteScheduler.followInVisibleSession(applicationContext)
             }
         }
+
+        // Once per process (D151m): a recreated activity doesn't start it again.
+        tonightPickWarmUp.start()
 
         val appVersionName =
             runCatching { packageManager.getPackageInfo(packageName, 0).versionName }

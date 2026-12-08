@@ -113,6 +113,8 @@ fun skyMapViewController(
     val gallery = graph.galleryViewModel()
     val calibration = graph.calibrationViewModel()
     val tonight = graph.tonightViewModel()
+    // Once per process (D151m): it delays itself so it doesn't compete with startup.
+    graph.tonightPickWarmUp.start()
     return ComposeUIViewController {
         SkyMapScreen(
             map,

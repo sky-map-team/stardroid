@@ -97,6 +97,9 @@ red. The highlight dot colours stay `highlightDot` and `WidgetColors`, as today.
 
 ## 4. Header, highlights and the quiet state
 
+The header, timeline, highlights and "Coming up" show as soon as the sheet opens, as D149 has
+them; only the pick may still be loading (D151m, §6.6).
+
 ### 4.1 Title row
 
 "Tonight" (existing `tonight_sheet_title`, `titleLarge`) on the left. On the right, today's date
@@ -602,17 +605,34 @@ reuse its callback). Nothing qualifies: no heading and no card.
 
 As built (W8):
 
-- **State.** `TonightState.pick: PickState?`: `PickState.NoLocation`, `PickState.Card` (every
-  text already worded but the strings: compass point, formatted times, note, and a `PickChip`
-  for the reason), or null when nothing qualifies, on a midnight-sun night, or when the pick
-  fails. That covers §10's planned `hasLocation`, which isn't added. `pickCard(...)` in
-  `shared/viewmodels/.../ui/tonight/TonightPickState.kt` builds the card and is tested on its own.
-- **Cache.** `TonightPickCache` (same file) lives as long as the view model. It keeps one
-  `PickHistory` with the `PickInputs` it was built from (location, candidate list,
-  faintest-star limit, showers) and reuses it while those are equal and `covers` the night, and
-  it keeps the last night's pick, so reopening the sheet the same night costs nothing. A mutex
-  keeps a reopened sheet's build from racing the cancelled one's. The view model runs it on
-  `computeContext`.
+- **State.** `TonightState.pick: PickState?`: `PickState.NoLocation`, `PickState.Loading`,
+  `PickState.Card` (every text already worded but the strings: compass point, formatted times,
+  note, and a `PickChip` for the reason), or null when nothing qualifies, on a midnight-sun
+  night, or when the pick fails. That covers §10's planned `hasLocation`, which isn't added.
+  `pickCard(...)` in `shared/viewmodels/.../ui/tonight/TonightPickState.kt` builds the card and
+  is tested on its own.
+- **Shown first, pick after (D151m).** The view model emits the sheet with the pick section
+  `Loading`, then works the pick out and emits again with the card (or without the section when
+  nothing qualifies), the timeline rebuilt with the pick's lane. While loading, the section shows
+  its heading over an empty card of the image's 16:9 plus a typical text block's height, with no
+  spinner, and the timeline keeps an empty lane for the pick, so the header, timeline and
+  highlights don't move when it arrives. A card whose text is much shorter or longer than the
+  placeholder moves "Coming up" a little; nothing above it moves.
+- **Cache.** `TonightPickCache` (same file) is one per app, shared by the view model (as its
+  `pick` function) and the warm-up below. It keeps one `PickHistory` with the `PickInputs` it
+  was built from (location, candidate list, faintest-star limit, showers) and reuses it while
+  those are equal and `covers` the night, and it keeps the last night's pick, so reopening the
+  sheet the same night costs nothing. A mutex serialises callers: the replay doesn't check for
+  cancellation, so a cancelled caller still fills the cache, and the one waiting finds it there.
+- **Warm-up (D151m).** `TonightPickWarmUp` (`.../ui/tonight/TonightPickWarmUp.kt`) works the pick
+  out in the background 5 s after the app starts and again whenever the saved location changes,
+  with the same inputs as the sheet, so the first open usually finds it cached. Nothing without a
+  location; once per process (`start()` is idempotent), not on each resume. Android: a Hilt
+  singleton (`AppModule`) on its own thread at `Thread.MIN_PRIORITY`, started from
+  `MainActivity.onCreate`, so a widget or worker process never starts it. iOS: held by
+  `IosAppGraph`, on `Dispatchers.Default.limitedParallelism(1)` (one core; Kotlin can't set a
+  QoS class there), started from `skyMapViewController`. The sheet opened while it is still
+  replaying waits on the cache's lock and then gets the result.
 - **Where and when.** The compass points are the highlights' (`NotificationText.compassPoint`,
   `TextId.COMPASS_*`), which are abbreviations, so the line reads "High in the NE from 19:00 ·
   best around 23:30", not the mockup's "east". `tonight_pick_where_now` is used while now is
@@ -621,11 +641,14 @@ As built (W8):
 - **Credit.** The bare credit, as in the mockup (not the full-screen viewer's "Image: %1$s").
   The image box keeps its 16:9 size while the photo decodes or if it fails, and the credit
   shows over it either way. In night mode the photo gets `nightPhotoFilter`, as on the info
-  card: `TonightSheet` takes `nightMode`.
+  card: `TonightSheet` takes `nightMode`. `SourceDataLoaderTest` checks that every pool object
+  has an English credit.
 - **No location.** The heading stays and the line replaces the card. The location sheet belongs
   to the map, so the line calls `LocationViewModel.requestSheet()`, a flag `MapScreen` turns
   into the same `showLocationSheet = true` the menu item sets (Android pops back to the map
-  first, as Find does). It doesn't log the menu's `location_opened`.
+  first, as Find does). It doesn't log the menu's `location_opened`. `MapScreen` always clears the
+  flag when it sees it and drops it while something covers the map, so it can't open the sheet
+  later, out of context.
 - **Analytics:** "More about it" and the image log `pick_card`, Find logs `pick_find` (§9).
 
 ### 6.7 Simulation before UI
@@ -701,8 +724,7 @@ are in `PickEvaluator.kt`, Algol in `AlgolMinima.kt`. Where W7 had to choose or 
 
   **Timing caveat.** Every time here is on the JVM with a warm JIT at 51°N, median (slowest),
   on a shared machine, so read them as relative. A phone will be several times slower, more so
-  in a cold process. W8 times `pickHistory` and `pickTonight` on a real Pixel before deciding
-  whether the view model also needs a disk cache of the block's history.
+  in a cold process. W8 timed `pickHistory` and `pickTonight` on a real Pixel (below).
 
   **On a Pixel 9 Pro (W8)**, 2026-12-08, with the bundled catalog's 87-object pool and its
   showers, faintest-star limit unset, eight runs in one fresh process, median (slowest; the
@@ -718,15 +740,14 @@ are in `PickEvaluator.kt`, Algol in `AlgolMinima.kt`. Where W7 had to choose or 
   debuggable, as a debug build is: ART runs debuggable code less optimised than a release
   build, so a release build will be faster. Even so, a sheet's first open after the app starts
   (or after the location, pool, limit or showers change) waits well over a second for the
-  pick, off the main thread, and each later open in the same process takes about 1 ms. The sheet
-  holds back until its whole state is built (D149), so that first open shows the sheet itself
-  that much later; loading the pick after the rest of the sheet would hide it. The
-  doc's 300 ms bar for an uncached pick is exceeded. W8 doesn't add a disk cache: that is the
-  maintainer's call (D151h).
+  pick, off the main thread, and each later open in the same process takes about 1 ms. That is
+  over the doc's 300 ms bar for an uncached pick, so the maintainer chose D151m over a disk
+  cache: the sheet shows without waiting for the pick, and a background warm-up replays the
+  block soon after the app starts (§6.6), so the first open usually finds it cached.
 
   `pickHistory` replays a whole block once, and `pickTonight(..., history = it)` then answers
-  each night of the block without replaying. With the view model caching that history, a block
-  costs one replay a year, not one a night.
+  each night of the block without replaying. With the app caching that history, a block costs
+  one replay per process and location, not one per open.
 
   Storing the last 30 picks on the device would remove the repeats but make the pick depend on
   what that device happened to show before, so two phones at the same place could disagree. The
@@ -970,8 +991,10 @@ Each is one PR. W1–W3 and W6 can start at once.
   credit is always shown; the no-location line opens the location screen; nothing shows when no
   pick qualifies.
 - **Built.** Where it departs from the above, see "As built (W8)" in §5.1, §5.2 and §6.6, and
-  the Pixel timings in §6.8. New `TonightViewModel` inputs: `candidates` and `faintestLimit`
-  (§10), wired on both apps, plus `TonightSheet`'s `nightMode` and `onSetLocation`.
+  the Pixel timings in §6.8. New `TonightViewModel` inputs: `candidates`, `faintestLimit` and
+  `pick` (the app's `TonightPickCache`, §10), wired on both apps, plus `TonightSheet`'s
+  `nightMode` and `onSetLocation`. After review the sheet shows before the pick and a warm-up
+  replays the block in the background (D151m, §6.6).
 
 ## 12. Strings added (English)
 
@@ -1032,8 +1055,8 @@ Plus `observing_note` for the 87 pool cards in `info_cards/en.json` (W6).
 - **D151g**: the observing notes in the pool doc are drafts; the maintainer reviews them before
   W6 merges (pool doc, "Fact checks").
 - **D151h**: the pick stays stateless: its history is replayed in 365-night blocks with a
-  90-night warm-up, and nothing is stored on the device (§6.4, §6.8). W8 times it on a Pixel
-  before deciding on any disk cache.
+  90-night warm-up, and nothing is stored on the device (§6.4, §6.8). W8 timed it on a Pixel;
+  no disk cache (D151m).
 - **D151i**: when the 30-night rule has to be relaxed, the object picked longest ago wins, not
   the top scorer (§6.4).
 - **D151j**: the shower-radiant bonus is 0.4 (§6.5); the other weights and the pool are
@@ -1044,3 +1067,8 @@ Plus `observing_note` for the 87 pool cards in `info_cards/en.json` (W6).
   the radiant two nights running (2 to 4 times a year per place).
 - **D151l**: ship with objects returning about monthly (median gap 31 nights); the pool grows
   later under #1493 (§6.8).
+- **D151m**: the first pick of a block takes about 1.4 s on a Pixel 9 Pro (§6.8), so the sheet
+  no longer waits for it: it shows at once with the pick's space kept, and the pick fills in
+  when ready. This changes D149's "held back until loaded" for the pick only. An app-wide
+  `TonightPickCache` is warmed in the background after start-up and after a location change,
+  on both apps (§6.6). No disk cache.

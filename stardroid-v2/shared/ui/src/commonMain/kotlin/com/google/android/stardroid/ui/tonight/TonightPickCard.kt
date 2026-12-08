@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -62,6 +63,10 @@ import org.jetbrains.compose.resources.stringResource
 
 private const val CREDIT_BACKGROUND_ALPHA = 0.7f
 
+// About a typical card's text, button row included: a short card or a long note moves Coming up
+// a little when the pick arrives, but the image and everything above stay put.
+private val PLACEHOLDER_BODY_HEIGHT = 240.dp
+
 // The bundled photos are portrait; a 16:9 crop just above the middle keeps the object in frame.
 private const val IMAGE_ASPECT = 16f / 9f
 private val IMAGE_ALIGNMENT = BiasAlignment(0f, -0.2f)
@@ -93,7 +98,28 @@ internal fun PickSection(
                         .clickable(role = Role.Button, onClick = onSetLocation)
                         .padding(vertical = 12.dp),
             )
+        PickState.Loading -> PickPlaceholder()
         is PickState.Card -> PickCard(pick, nightMode, onOpenObject, onFind)
+    }
+}
+
+/** The card's space, empty, while the pick is worked out: the rest of the sheet doesn't move. */
+@Composable
+private fun PickPlaceholder() {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(colors.surfaceContainer),
+    ) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .aspectRatio(IMAGE_ASPECT)
+                .background(colors.surfaceContainerLowest),
+        )
+        Spacer(Modifier.height(PLACEHOLDER_BODY_HEIGHT))
     }
 }
 
