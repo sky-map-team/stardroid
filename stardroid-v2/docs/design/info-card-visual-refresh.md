@@ -130,7 +130,7 @@ theme. The mockup's day hexes map as follows.
 | Card | `surfaceContainerHigh` | `#1B2340` |
 | Upcoming panel, band header | `surfaceContainer` | `#141C36` |
 | Hairlines, panel border, badge border | `outlineVariant` | `#2A3355` |
-| Chip and "Add" button border | `outline` | `#5A6486` |
+| Chip and "Add widget" button border | `outline` | `#5A6486` |
 | Body text | `onSurface` | `#E0E1DD` |
 | Labels, grey lines | `onSurfaceVariant` | `#A9B4D0` |
 | Section headings, badge month, band icon (45% alpha) | `secondary` | `#7EC8E3` |
@@ -141,11 +141,9 @@ theme. The mockup's day hexes map as follows.
 | Header fade | transparent → `surfaceContainerHigh` | |
 | Solar eclipse safety line | `error` | |
 
-**Night mode check (do this first in step 3).** `NightColors` in `ui/theme/Theme.kt` sets no
-`surfaceContainer*` ramp and no `outlineVariant`, so those roles fall back to Material's
-baseline purple-grey. If the night card is grey rather than dark red, add the ramp and
-`outlineVariant` to `NightColors`, in dark reds stepping up from `surface` (`#150000`). Other
-rules for night:
+**Night mode.** `NightColors` in `ui/theme/Theme.kt` sets the `surfaceContainer*` ramp and
+`outlineVariant` in dark reds. It does not yet set `error`, so the solar eclipse safety line
+would use Material's default colour at night. Other rules for night:
 - photos keep their `NightPhotoTint`;
 - the star glow uses `onSurface` instead of its B−V colour;
 - the band icon uses `secondary` as in day mode.
