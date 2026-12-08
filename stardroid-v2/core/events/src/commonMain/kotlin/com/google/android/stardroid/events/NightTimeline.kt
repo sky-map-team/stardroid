@@ -99,6 +99,8 @@ fun nightTimeline(
         runs(span) { t -> twilightLevel(sunAltitude(t)) }
             .map { (s, level) -> SkyBand(s, level) }
 
+    // The rise/set horizon (refraction and the Moon's semi-diameter), not 0°, so the lane agrees
+    // with nextRiseSetTime.
     val moonSpans =
         spansWhere(span) { t ->
             bodyAltitude(SolarSystemBody.MOON, t) > horizonAltitudeDeg(SolarSystemBody.MOON)
