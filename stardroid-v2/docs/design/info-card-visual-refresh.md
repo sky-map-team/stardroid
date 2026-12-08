@@ -61,13 +61,15 @@ look finished: header, other names, Tonight. The mockup's Almach card is that ca
 - **V3. Title over the photo.** The photo fills the top of the card edge to edge. A vertical
   gradient fades it into the card colour, and the kind label and title sit on the faded part,
   with a soft text shadow. The card shows no image credit, on the photo or under an inset
-  chart; the expanded photo viewer carries it.
+  chart; the expanded photo viewer carries it. While the photo decodes, the header keeps its
+  height and shows the card colour, so the card doesn't jump when the photo arrives.
 - **V4. Kind label and icon on every card.** The label is the object's type name, already
   translated in `source-data/types.json` ("Spiral galaxy", "Meteor shower"). The icon is one
   of the app's own layer icons (§6.3). The label is hidden when it equals the title ignoring
   case, so the Moon card shows no "MOON" above "Moon".
 - **V5. Band header for cards without a photo.** A 150 dp strip in `surfaceContainer` with the
-  kind label and title at the bottom left. On the right is a large faint kind icon, or, for
+  kind label and title at the bottom left, no text shadow, and an `outlineVariant` hairline
+  under it. It is not a tap target. On the right is a large faint kind icon, or, for
   stars, a glow in the star's B−V colour. **Open (§8):** the maintainer is unsure about the
   large icon, so also build the compact variant (no art, kind label + title only) behind a
   private constant for comparison on a device.
@@ -157,6 +159,8 @@ Sizes:
 - Photo header 220 dp tall. Use 140 dp when the window is under 480 dp tall (landscape phones,
   via `LocalWindowInfo.current.containerSize` as `MapChrome.kt` does).
 - Band 150 dp. The band icon is 112 dp; the star glow is an 84 dp radial gradient.
+- Both header heights are minimums, so a title that wraps to three lines at a large font scale
+  grows the header instead of being clipped.
 - Badge 44×48 dp with 10 dp corners. Panel corners 16 dp, fun fact box corners 12 dp.
 - Table rows have 9 dp vertical padding. The label column is a fixed 128 dp, and long labels
   wrap; that keeps the columns aligned without measuring.
@@ -233,7 +237,9 @@ Add these beside `rememberDateFormatter`:
    `ObjectInfoBody`, so callers must not pad the body.
 3. `WelcomeScreen.SampleInfoCard` currently draws its own title `Text` and pads the body by
    16 dp. Remove both. Leave the sample's `typeName` null: it has no catalog row to read a
-   translated type name from, so its kind row is simply hidden.
+   translated type name from, so its kind row is simply hidden. Give its `Card`
+   `surfaceContainerHigh`, the real card's colour: the header fades into that, and the `Card`
+   default (`surfaceContainerHighest`) leaves a seam at the foot of the photo.
 4. Tapping the photo header still opens `ImageExpandOverlay`.
 5. **Scroll cue.** While more content is below, the foot of the scrolling area fades into the
    card colour and an `outlineVariant` divider shows above the buttons. Both change by alpha
@@ -317,6 +323,11 @@ Make three PRs. Each one runs `./gradlew check` and is tried on a device in day 
    `PassTableRow`.
 
 After the maintainer decides §8, a small follow-up deletes the losing branch of each constant.
+
+In practice the work went out as seven stacked PRs: 1/7 kind label, 2/7 night colours and the
+widget promo row (V12), 3/7 shell and header (§6.5, V13), 4/7 the `BAND_ART` and
+`CHARTS_INSET` flags, 5/7 sections (§6.6), 6/7 Upcoming (§6.7) and 7/7 satellite passes and
+the cleanup (§6.8). The full-screen photo viewer was a separate PR.
 
 ## 8. Device check (maintainer)
 

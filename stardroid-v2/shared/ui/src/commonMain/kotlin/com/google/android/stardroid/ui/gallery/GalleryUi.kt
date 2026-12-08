@@ -40,8 +40,6 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
@@ -54,7 +52,7 @@ import com.google.android.stardroid.ui.common.topBarWindowInsets
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.gallery_back
 import com.google.android.stardroid.ui.resources.gallery_title
-import com.google.android.stardroid.ui.theme.NightPhotoTint
+import com.google.android.stardroid.ui.theme.nightPhotoFilter
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.IO
 import kotlinx.coroutines.withContext
@@ -142,12 +140,7 @@ private fun GalleryTile(
                     bitmap = image,
                     contentDescription = item.name,
                     contentScale = ContentScale.Crop,
-                    colorFilter =
-                        if (nightMode) {
-                            ColorFilter.tint(NightPhotoTint, BlendMode.Modulate)
-                        } else {
-                            null
-                        },
+                    colorFilter = nightPhotoFilter(nightMode),
                     modifier = Modifier.fillMaxSize(),
                 )
             }

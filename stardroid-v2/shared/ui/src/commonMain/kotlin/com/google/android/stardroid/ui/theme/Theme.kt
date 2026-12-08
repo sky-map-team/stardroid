@@ -13,7 +13,9 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ColorFilter
 import com.google.android.stardroid.render.api.Rgba
 
 /**
@@ -38,6 +40,9 @@ fun SkyMapTheme(
  * must be red-shifted explicitly to preserve dark adaptation.
  */
 val NightPhotoTint = Color(0xFFB03030)
+
+fun nightPhotoFilter(nightMode: Boolean): ColorFilter? =
+    if (nightMode) ColorFilter.tint(NightPhotoTint, BlendMode.Modulate) else null
 
 /**
  * The two-tier status palette (AGENTS.md): day colors carry meaning by hue; the night set is

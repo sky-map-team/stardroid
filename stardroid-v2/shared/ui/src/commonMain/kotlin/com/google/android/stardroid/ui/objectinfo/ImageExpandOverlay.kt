@@ -41,9 +41,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.changedToUp
@@ -59,6 +57,7 @@ import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.object_info_image_credit
 import com.google.android.stardroid.ui.resources.object_info_tap_to_close
 import com.google.android.stardroid.ui.theme.NightPhotoTint
+import com.google.android.stardroid.ui.theme.nightPhotoFilter
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
@@ -95,8 +94,7 @@ fun ImageExpandOverlay(
         }
         val currentOnDismiss by rememberUpdatedState(onDismiss)
         // The IAU charts are white diagrams, so their bars take the paper's colour, not black.
-        // TODO: use the card's isChart once the header PR lands.
-        val chart = imageRef.startsWith("constellations/")
+        val chart = isChart(imageRef)
         val paper = if (nightMode) NightPhotoTint else Color.White
         // BoxWithConstraints so the opening scale is known on the first frame: measuring with
         // onSizeChanged would flash the photo at fit for a frame before it fills.
@@ -152,12 +150,7 @@ fun ImageExpandOverlay(
                         bitmap = bitmap,
                         contentDescription = name,
                         contentScale = ContentScale.Fit,
-                        colorFilter =
-                            if (nightMode) {
-                                ColorFilter.tint(NightPhotoTint, BlendMode.Modulate)
-                            } else {
-                                null
-                            },
+                        colorFilter = nightPhotoFilter(nightMode),
                         modifier =
                             Modifier
                                 .fillMaxSize()

@@ -43,6 +43,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -58,7 +59,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.ui.graphics.graphicsLayer
@@ -110,7 +110,7 @@ import com.google.android.stardroid.ui.resources.warm_welcome_slide2_info_desc
 import com.google.android.stardroid.ui.resources.warm_welcome_slide2_title
 import com.google.android.stardroid.ui.resources.warm_welcome_slide3_no_sensors
 import com.google.android.stardroid.ui.resources.warm_welcome_slide3_title
-import com.google.android.stardroid.ui.theme.NightPhotoTint
+import com.google.android.stardroid.ui.theme.nightPhotoFilter
 import com.google.android.stardroid.ui.theme.statusColors
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.DrawableResource
@@ -413,25 +413,21 @@ private fun SampleInfoCard(nightMode: Boolean) {
             imageCredit = "NASA/ESA/Hubble",
             searchSubtext = null,
         )
-    Card {
-        Column(
-            Modifier
-                .padding(16.dp)
-                .verticalScroll(rememberScrollState()),
-        ) {
-            Text(
-                info.name,
-                style = MaterialTheme.typography.titleLarge,
-                modifier = Modifier.padding(bottom = 4.dp),
-            )
-            ObjectInfoBody(
-                info = info,
-                live = null,
-                nightMode = nightMode,
-                onSeeAlso = {},
-                onImageTap = {},
-            )
-        }
+    // The real card's colour, which the photo header fades into.
+    Card(
+        colors =
+            CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+            ),
+    ) {
+        ObjectInfoBody(
+            info = info,
+            live = null,
+            nightMode = nightMode,
+            onSeeAlso = {},
+            onImageTap = {},
+            modifier = Modifier.verticalScroll(rememberScrollState()).padding(bottom = 20.dp),
+        )
     }
 }
 
@@ -707,9 +703,6 @@ private fun AssetBackdrop(
         )
     }
 }
-
-private fun nightPhotoFilter(nightMode: Boolean): ColorFilter? =
-    if (nightMode) ColorFilter.tint(NightPhotoTint, BlendMode.Modulate) else null
 
 /**
  * v1's text panel: title and body over the dark scrim. Sits under the illustration in
