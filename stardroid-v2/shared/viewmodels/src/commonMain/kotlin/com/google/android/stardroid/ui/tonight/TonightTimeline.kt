@@ -10,9 +10,18 @@
 package com.google.android.stardroid.ui.tonight
 
 import com.google.android.stardroid.events.NightTimeline
+import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.events.TimelineMark
+import com.google.android.stardroid.surfaces.NotificationText
+import com.google.android.stardroid.surfaces.targetObjectId
 import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDateTime
+import kotlinx.datetime.LocalTime
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.Duration.Companion.minutes
 
 /** Where [t] falls across [widthPx] for [span], clamped to the edges. */
 fun timelineX(
@@ -74,3 +83,133 @@ fun timelineDescription(
         }
     return listOfNotNull(dark, moon).joinToString(" ").ifEmpty { null }
 }
+
+/** An hour label under the timeline: [label] is the platform's own hour format. */
+data class HourTick(
+    val at: Instant,
+    val label: String,
+)
+
+/** Ticks at every even local hour inside [span], [formatHour] taking the hour 0..23. */
+fun hourTicks(
+    span: TimeSpan,
+    zone: TimeZone,
+    formatHour: (Int) -> String,
+): List<HourTick> {
+    // Floored to the local hour; half-hour steps keep zones with a :30 offset aligned.
+    val start = span.start.toLocalDateTime(zone)
+    val first = LocalDateTime(start.date, LocalTime(start.hour, 0)).toInstant(zone)
+    val ticks = mutableListOf<HourTick>()
+    var t = first
+    while (t <= span.end) {
+        val local = t.toLocalDateTime(zone)
+        if (t >= span.start && local.minute == 0 && local.hour % 2 == 0) {
+            ticks += HourTick(t, formatHour(local.hour))
+        }
+        t += 30.minutes
+    }
+    return ticks
+}
+
+/** The Moon lane's label. [time] is null for [MoonPhase.UP_ALL_NIGHT]. */
+data class MoonLabel(
+    val percent: Int,
+    val phase: MoonPhase,
+    val time: String?,
+)
+
+enum class MoonPhase { RISES, SETS, UP_ALL_NIGHT }
+
+/** One highlight lane's label and the quality that picks its row's dot colour. */
+data class LaneLabel(
+    val text: String,
+    val quality: Double,
+)
+
+/** Everything the timeline card needs besides the model itself, worded and placed. */
+data class TimelineLabels(
+    val ticks: List<HourTick>,
+    val moon: MoonLabel?,
+    /** One per [NightTimeline.lanes] entry, in the same order. */
+    val lanes: List<LaneLabel>,
+    /** The moment of opening when it is inside the span, else null: no now line, no dimming. */
+    val now: Instant?,
+    /** The screen-reader sentence, worded by the platform's sentences. */
+    val describe: (TimelineSentences) -> String?,
+)
+
+fun moonLabel(
+    timeline: NightTimeline,
+    formatTime: (Instant) -> String,
+): MoonLabel? {
+    val up = (timeline.moon?.mark as? TimelineMark.Bar)?.spans?.firstOrNull() ?: return null
+    val window = timeline.window
+    val percent = (timeline.moonIllumination * 100).toInt()
+    return when {
+        up.start > window.start -> MoonLabel(percent, MoonPhase.RISES, formatTime(up.start))
+        up.end < window.end -> MoonLabel(percent, MoonPhase.SETS, formatTime(up.end))
+        else -> MoonLabel(percent, MoonPhase.UP_ALL_NIGHT, null)
+    }
+}
+
+/**
+ * Labels for the lanes, matched to [highlights] by the object id the lanes were built with.
+ * A satellite's reads "Name hh:mm", with the time of its pass.
+ */
+fun laneLabels(
+    timeline: NightTimeline,
+    highlights: List<SkyEvent>,
+    text: NotificationText,
+    formatTime: (Instant) -> String,
+): List<LaneLabel> =
+    timeline.lanes.map { lane ->
+        val event = highlights.firstOrNull { it.targetObjectId == lane.objectId }
+        val name = event?.let { text.laneName(it) }.orEmpty()
+        val point = lane.mark as? TimelineMark.Point
+        LaneLabel(
+            if (point != null) "$name ${formatTime(point.at)}".trim() else name,
+            event?.quality ?: 0.0,
+        )
+    }
+
+fun timelineLabels(
+    timeline: NightTimeline,
+    highlights: List<SkyEvent>,
+    now: Instant,
+    zone: TimeZone,
+    text: NotificationText,
+    formatTime: (Instant) -> String,
+    formatHour: (Int) -> String,
+): TimelineLabels {
+    val span = TimeSpan(timeline.window.start, timeline.window.end)
+    return TimelineLabels(
+        ticks = hourTicks(span, zone, formatHour),
+        moon = moonLabel(timeline, formatTime),
+        lanes = laneLabels(timeline, highlights, text, formatTime),
+        now = now.takeIf { it in span },
+        describe = { timelineDescription(timeline, formatTime, it) },
+    )
+}
+
+private const val MOON_ALPHA_MIN = 0.3f
+private const val MOON_ALPHA_RANGE = 0.6f
+
+/** The Moon bar's opacity: brighter with more of the disc lit. */
+fun moonAlpha(illumination: Double): Float =
+    MOON_ALPHA_MIN + MOON_ALPHA_RANGE * illumination.coerceIn(0.0, 1.0).toFloat()
+
+/** The middle of the longest fully dark band, where "Dark" is written; null with none. */
+fun darkLabelCentre(timeline: NightTimeline): Instant? =
+    timeline.bands
+        .filter { it.level == DARK_BAND_LEVEL }
+        .maxByOrNull { it.span.end - it.span.start }
+        ?.let { it.span.start + (it.span.end - it.span.start) / 2 }
+
+private const val DARK_BAND_LEVEL = 3
+
+/** Where a label of [textWidthPx] starts: at [x], but pulled left to stay inside [widthPx]. */
+fun labelStartX(
+    x: Float,
+    textWidthPx: Float,
+    widthPx: Float,
+): Float = x.coerceAtMost(widthPx - textWidthPx).coerceAtLeast(0f)

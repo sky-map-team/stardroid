@@ -138,6 +138,9 @@ internal fun TonightContent(
         }
         if (state == null) return@Column
         state.header?.let { Header(it) }
+        val timeline = state.timeline
+        val labels = state.timelineLabels
+        if (timeline != null && labels != null) TimelineCard(timeline, labels)
         if (state.notices.isNotEmpty()) {
             Text(
                 stringResource(Res.string.tonight_announcements_heading),
@@ -309,7 +312,7 @@ private fun countdownName(next: CountdownTarget): String =
             )
     }
 
-private fun dotColor(quality: Double): Color =
+internal fun dotColor(quality: Double): Color =
     Color(
         when (highlightDot(quality)) {
             HighlightDot.GOLD -> WidgetColors.STAR_GOLD

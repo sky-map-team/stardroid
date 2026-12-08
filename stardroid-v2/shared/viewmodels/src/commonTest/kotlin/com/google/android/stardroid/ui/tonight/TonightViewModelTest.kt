@@ -32,6 +32,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
@@ -57,11 +58,12 @@ class TonightViewModelTest {
 
     private fun viewModel(
         location: LatLong? = LONDON,
+        at: Instant = now,
         passes: suspend (LatLong) -> List<SatellitePass> = { emptyList() },
         notices: suspend () -> List<TonightNotice> = { emptyList() },
         analytics: Analytics = NoOpAnalytics,
     ) = TonightViewModel(
-        now = { now },
+        now = { at },
         location = { location },
         showers = { listOf(PERSEIDS) },
         passes = passes,
@@ -71,6 +73,7 @@ class TonightViewModelTest {
                 NotificationText(TextSource { id, args -> "$id(${args.joinToString()})" }) { "t" },
                 formatTime = { "t" },
                 formatDate = { "date $it" },
+                formatHour = { "h$it" },
             )
         },
         zone = { TimeZone.UTC },
@@ -163,6 +166,67 @@ class TonightViewModelTest {
             assertThat(state.header!!.sunset).isEqualTo("t")
             assertThat(state.header!!.dark).isEqualTo(DarkSpan("t", "t"))
             assertThat(state.header!!.sunrise).isEqualTo("t")
+        }
+
+    @Test
+    fun `the timeline spans the night and carries its labels`() =
+        runTest(dispatcher) {
+            val vm = viewModel()
+            vm.open(SOURCE)
+            runCurrent()
+
+            val state = vm.state.value!!
+            val timeline = state.timeline!!
+            assertThat(timeline.window).isEqualTo(state.window)
+            assertThat(timeline.bands.isNotEmpty()).isTrue()
+            val labels = state.timelineLabels!!
+            assertThat(labels.ticks.isNotEmpty()).isTrue()
+            assertThat(labels.ticks.all { it.label.startsWith("h") }).isTrue()
+            assertThat(labels.lanes.size).isEqualTo(timeline.lanes.size)
+        }
+
+    @Test
+    fun `before sunset the now line is not drawn`() =
+        runTest(dispatcher) {
+            val vm = viewModel()
+            vm.open(SOURCE)
+            runCurrent()
+
+            assertThat(vm.state.value!!.timelineLabels!!.now).isNull()
+        }
+
+    @Test
+    fun `after dark the now line is the moment of opening`() =
+        runTest(dispatcher) {
+            val late = LocalDateTime(2024, 8, 12, 23, 0, 0).toInstant(TimeZone.UTC)
+            val vm = viewModel(at = late)
+            vm.open(SOURCE)
+            runCurrent()
+
+            assertThat(vm.state.value!!.timelineLabels!!.now).isEqualTo(late)
+        }
+
+    @Test
+    fun `without a location there is no timeline`() =
+        runTest(dispatcher) {
+            val vm = viewModel(location = null)
+            vm.open(SOURCE)
+            runCurrent()
+
+            assertThat(vm.state.value!!.timeline).isNull()
+            assertThat(vm.state.value!!.timelineLabels).isNull()
+        }
+
+    @Test
+    fun `a midnight sun has no timeline`() =
+        runTest(dispatcher) {
+            val noon = LocalDateTime(2024, 6, 21, 12, 0, 0).toInstant(TimeZone.UTC)
+            val vm = viewModel(location = LatLong(70.0, 25.0), at = noon)
+            vm.open(SOURCE)
+            runCurrent()
+
+            assertThat(vm.state.value!!.window!!.kind).isEqualTo(NightKind.MIDNIGHT_SUN)
+            assertThat(vm.state.value!!.timeline).isNull()
         }
 
     @Test

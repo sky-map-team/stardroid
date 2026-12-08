@@ -506,6 +506,7 @@ class IosAppGraph(
                     NotificationText(loadTextSource(), format),
                     format,
                     deviceShortDateFormat(),
+                    deviceHourFormat(),
                 )
             },
             analytics = analytics,

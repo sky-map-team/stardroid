@@ -292,6 +292,20 @@ a fixed height: 16 dp band + 22 dp per lane + 20 dp hour labels.
 
 At most five lanes: the Moon, three highlights, the pick.
 
+As built (W5):
+
+- The Moon's label has a third form, `tonight_timeline_moon_sets` ("Moon 40% · sets 23:10"),
+  for a Moon already up at sunset that sets during the night: neither "rises" nor "up all
+  night" is true then, and it is the common case for a waxing Moon.
+- `TonightState` carries `timeline: NightTimeline?` and `timelineLabels: TimelineLabels?`
+  (hour ticks, the Moon label's inputs, one label and dot-quality per lane, `now` when inside
+  the span, and the description as a function of the platform's sentences). Both are null for
+  `MIDNIGHT_SUN`, without a location, or when the build fails.
+- The hour labels come from a new `TonightWords.formatHour: (Int) -> String` ("18" or "6 PM"),
+  wired on both apps; `hourTicks` does the placement (every even local hour inside the span).
+- The description is built in the composable from `tonight_timeline_description_*`, because
+  the view model cannot read Compose resources.
+
 ### 5.2 Model
 
 In `:core:events`, new file `NightTimeline.kt`, pure:
@@ -794,7 +808,12 @@ sections above; this is the checklist.
 | `tonight_timeline_dark` | Dark | W5 |
 | `tonight_timeline_moon` | Moon %1$d%% · rises %2$s | W5 |
 | `tonight_timeline_moon_up` | Moon %1$d%% · up all night | W5 |
-| `tonight_timeline_description_*` | one summary sentence (W5 decides the set) | W5 |
+| `tonight_timeline_moon_sets` | Moon %1$d%% · sets %2$s | W5 |
+| `tonight_timeline_description_dark` | Dark from %1$s to %2$s. | W5 |
+| `tonight_timeline_description_moon_all_night` | Moon up all night. | W5 |
+| `tonight_timeline_description_moon_from` | Moon up from %1$s. | W5 |
+| `tonight_timeline_description_moon_until` | Moon up until %1$s. | W5 |
+| `tonight_timeline_description_moon_between` | Moon up from %1$s to %2$s. | W5 |
 | `object_info_observing_note` | What you\'ll see: %1$s | W6 |
 | `tonight_pick_heading` | Tonight\'s pick | W8 |
 | `tonight_equipment_naked_eye` | Naked eye | W8 |

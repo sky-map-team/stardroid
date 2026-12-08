@@ -51,3 +51,15 @@ internal fun deviceShortDateFormat(): (LocalDate) -> String {
             .orEmpty()
     }
 }
+
+/** An hour of the day alone, in the device's clock style: "18" or "6 PM". */
+internal fun deviceHourFormat(): (Int) -> String {
+    val formatter = NSDateFormatter().apply { setLocalizedDateFormatFromTemplate("j") }
+    return { hour ->
+        val components = NSDateComponents().apply { this.hour = hour.toLong() }
+        // The date part is the calendar's default and doesn't show in an hour-only format.
+        NSCalendar.currentCalendar.dateFromComponents(components)
+            ?.let { formatter.stringFromDate(it) }
+            .orEmpty()
+    }
+}

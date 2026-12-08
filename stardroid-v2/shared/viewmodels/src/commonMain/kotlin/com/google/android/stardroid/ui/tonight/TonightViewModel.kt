@@ -17,7 +17,10 @@ import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.events.CountdownTarget
+import com.google.android.stardroid.events.NightKind
+import com.google.android.stardroid.events.NightTimeline
 import com.google.android.stardroid.events.NightWindow
+import com.google.android.stardroid.events.nightTimeline
 import com.google.android.stardroid.events.nightWindow
 import com.google.android.stardroid.events.tonightSky
 import com.google.android.stardroid.math.LatLong
@@ -63,6 +66,8 @@ data class TonightState(
     val date: String?,
     val window: NightWindow?,
     val header: TonightHeader?,
+    val timeline: NightTimeline?,
+    val timelineLabels: TimelineLabels?,
     val notices: List<TonightNotice>,
     val rows: List<TonightRow>,
     val next: CountdownTarget?,
@@ -75,6 +80,8 @@ class TonightWords(
     val formatTime: (Instant) -> String,
     /** A short date the way the widget's header shows it, like "Mon 7 Dec". */
     val formatDate: (LocalDate) -> String,
+    /** An hour of the day, 0 to 23, the way the device's clock shows it: "18" or "6 PM". */
+    val formatHour: (Int) -> String,
 )
 
 /**
@@ -95,7 +102,7 @@ class TonightViewModel(
     private val analytics: Analytics = NoOpAnalytics,
 ) : ViewModel() {
     private companion object {
-        val EMPTY = TonightState(null, null, null, emptyList(), emptyList(), null, 0)
+        val EMPTY = TonightState(null, null, null, null, null, emptyList(), emptyList(), null, 0)
     }
 
     private val _visible = MutableStateFlow(false)
@@ -161,10 +168,41 @@ class TonightViewModel(
         // Not sky.sunset: after dark that is tomorrow's, and the sheet wants tonight's (D151 §4.2).
         val window =
             where?.let { guarded { withContext(computeContext) { nightWindow(at, it) } } }
+        val timeline =
+            if (where != null && window != null && window.kind != NightKind.MIDNIGHT_SUN) {
+                guarded {
+                    withContext(computeContext) {
+                        nightTimeline(
+                            window,
+                            where,
+                            sky.highlights,
+                            objectId = { it.targetObjectId },
+                        )
+                    }
+                }
+            } else {
+                null
+            }
+        val timelineLabels =
+            timeline?.let {
+                guarded {
+                    timelineLabels(
+                        it,
+                        sky.highlights,
+                        at,
+                        zone(),
+                        text,
+                        format,
+                        wording.formatHour,
+                    )
+                }
+            }
         return TonightState(
             date = wording.formatDate(today),
             window = window,
             header = window?.let { tonightHeader(it, format) },
+            timeline = timeline,
+            timelineLabels = timelineLabels,
             // A bad announcement source must not hide the highlights.
             notices = guarded { notices() } ?: emptyList(),
             rows =
