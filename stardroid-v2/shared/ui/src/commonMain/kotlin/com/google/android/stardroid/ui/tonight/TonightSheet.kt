@@ -147,6 +147,9 @@ internal fun TonightContent(
         }
         if (state == null) return@Column
         state.header?.let { Header(it) }
+        val timeline = state.timeline
+        val labels = state.timelineLabels
+        if (timeline != null && labels != null) TimelineCard(timeline, labels)
         if (state.notices.isNotEmpty()) {
             Text(
                 stringResource(Res.string.tonight_announcements_heading),
@@ -367,7 +370,7 @@ private fun comingUpDetail(row: ComingUpRow): String {
     return if (extra == null) row.date else "${row.date} · $extra"
 }
 
-private fun dotColor(quality: Double): Color = dotColor(highlightDot(quality))
+internal fun dotColor(quality: Double): Color = dotColor(highlightDot(quality))
 
 private fun dotColor(dot: HighlightDot): Color =
     Color(

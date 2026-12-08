@@ -39,6 +39,30 @@ class LunarPhaseTest {
     }
 
     @Test
+    fun illumination_matchesThePhaseAllYear() {
+        var time = utc(2027, 1, 1)
+
+        fun assertNext(
+            phase: LunarPhase,
+            lit: Double,
+            tolerance: Double,
+        ) {
+            time = nextLunarPhaseEvent(phase, time)
+            assertThat(KeplerianEphemeris.illuminatedFraction(SolarSystemBody.MOON, time))
+                .isWithin(tolerance)
+                .of(lit)
+            assertThat(lunarPhaseBucket(time)).isEqualTo(phase)
+        }
+        repeat(13) {
+            assertNext(LunarPhase.NEW, 0.0, 0.01)
+            // Looser: the quarters are solved on RA difference, not true elongation.
+            assertNext(LunarPhase.FIRST_QUARTER, 0.5, 0.08)
+            assertNext(LunarPhase.FULL, 1.0, 0.01)
+            assertNext(LunarPhase.LAST_QUARTER, 0.5, 0.08)
+        }
+    }
+
+    @Test
     fun nextLunarPhaseEvent_findsFullMoon() {
         val full = nextLunarPhaseEvent(LunarPhase.FULL, utc(2024, 1, 20))
         assertNear(full, utc(2024, 1, 25, 17, 54))
