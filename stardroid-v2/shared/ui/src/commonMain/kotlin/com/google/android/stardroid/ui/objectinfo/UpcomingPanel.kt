@@ -88,24 +88,21 @@ private const val PERCENT = 100
 private val BADGE_WIDTH = 44.dp
 
 /**
- * The card's "when to look" section (D141) as a bordered panel of calendar-badge rows (V9): one
- * exhaustive rendering of [Upcoming], so a new kind of object adds a case here rather than a
- * parameter to the card. [time] is the map's time, which the rows count days from.
+ * The card's "when to look" section (D141) as a bordered panel of calendar-badge rows (V9).
+ * [time] is the map's time, which the rows count days from.
  */
 @Composable
 internal fun UpcomingSection(
     upcoming: Upcoming,
     time: Instant,
 ) {
+    val events = (upcoming as? Upcoming.Events)?.events.orEmpty()
+    val dated = datedEvents(events, time)
     // No empty panel when every event is one the card has no row for.
-    if (upcoming is Upcoming.Events &&
-        upcoming.events.none { badgeTime(it, time) != null }
-    ) {
-        return
-    }
+    if (upcoming is Upcoming.Events && dated.isEmpty()) return
     UpcomingPanel {
         when (upcoming) {
-            is Upcoming.Events -> EventRows(upcoming.events, time)
+            is Upcoming.Events -> EventRows(dated, time)
             // Nothing coming is normal (passes come in seasons); stale data is not the same thing.
             is Upcoming.NothingComing ->
                 when (upcoming.kind) {
@@ -138,6 +135,15 @@ internal fun badgeTime(
         else -> null
     }
 
+/** The badge rows in date order, which [showBadge] relies on. */
+internal fun datedEvents(
+    events: List<SkyEvent>,
+    now: Instant,
+): List<Pair<SkyEvent, Instant>> =
+    events
+        .mapNotNull { event -> badgeTime(event, now)?.let { event to it } }
+        .sortedBy { (_, at) -> at }
+
 @Composable
 private fun UpcomingPanel(content: @Composable ColumnScope.() -> Unit) {
     val shape = RoundedCornerShape(16.dp)
@@ -159,12 +165,11 @@ private fun UpcomingPanel(content: @Composable ColumnScope.() -> Unit) {
 
 @Composable
 private fun EventRows(
-    events: List<SkyEvent>,
+    dated: List<Pair<SkyEvent, Instant>>,
     now: Instant,
 ) {
     val zone = remember { TimeZone.currentSystemDefault() }
     val today = now.toLocalDateTime(zone).date
-    val dated = events.mapNotNull { event -> badgeTime(event, now)?.let { event to it } }
     val dates = dated.map { (_, at) -> at.toLocalDateTime(zone).date }
     dated.forEachIndexed { index, (event, at) ->
         if (index > 0) HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -246,7 +251,6 @@ private fun LunarEclipseRow(
     EventRow(badge, stringResource(typeRes), lines)
 }
 
-/** The next solar eclipse seen from the user's location, on the Sun's info card. */
 @Composable
 private fun SolarEclipseRow(
     eclipse: SolarEclipseCircumstances,
