@@ -16,17 +16,25 @@ import com.google.android.stardroid.events.nightWindow
 import com.google.android.stardroid.math.LatLong
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Instant
 import kotlin.coroutines.CoroutineContext
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.seconds
+
+/** Long enough for the map's first frames and the catalog's first queries to go first. */
+val TONIGHT_PICK_WARM_UP_DELAY = 5.seconds
+
+private val LOCATION_DEBOUNCE = 1.seconds
 
 /**
  * Works tonight's pick out in the background through [pick], the app's [TonightPickCache], so
@@ -35,8 +43,8 @@ import kotlin.time.Duration
  * again whenever the saved location changes. Nothing without a location.
  *
  * [context] should be off the main thread, and low priority where the platform allows it.
- * [inputs] must read what the sheet reads, or the sheet's lookup misses. [setUrgent] raises
- * [context]'s thread to normal priority (true) or back down (false); see [hurry].
+ * [inputs] should be [pickInputs], as the sheet's are. [setUrgent] raises [context]'s thread to
+ * normal priority (true) or back down (false); see [hurry].
  */
 class TonightPickWarmUp(
     private val pick: suspend (NightWindow, PickInputs) -> TonightPick?,
@@ -44,7 +52,7 @@ class TonightPickWarmUp(
     private val inputs: suspend (LatLong) -> PickInputs,
     private val now: () -> Instant,
     private val context: CoroutineContext,
-    private val startDelay: Duration,
+    private val startDelay: Duration = TONIGHT_PICK_WARM_UP_DELAY,
     private val setUrgent: (Boolean) -> Unit = {},
 ) {
     private var job: Job? = null
@@ -58,24 +66,34 @@ class TonightPickWarmUp(
     /**
      * The sheet is waiting for the pick. The cache's lock makes it wait for a replay already
      * under way here, and at low priority that can starve behind the map's rendering: a
-     * one-core emulator took over a minute. Raised until the next warm-up run lowers it again.
+     * one-core emulator took over a minute. Lowered again when the replay finishes.
      */
     fun hurry() = setUrgent(true)
 
+    @OptIn(FlowPreview::class)
     internal suspend fun run() {
         delay(startDelay)
-        locations.filterNotNull().distinctUntilChanged().collectLatest { where ->
+        // The replay can't be cancelled, so a quick run of changes would queue one replay each.
+        locations
+            .filterNotNull()
+            .distinctUntilChanged()
+            .debounce(LOCATION_DEBOUNCE)
+            .collectLatest { warm(it) }
+    }
+
+    private suspend fun warm(where: LatLong) {
+        try {
+            val night = nightWindow(now(), where)
+            if (night.kind == NightKind.MIDNIGHT_SUN) return
             try {
-                val night = nightWindow(now(), where)
-                if (night.kind != NightKind.MIDNIGHT_SUN) {
-                    setUrgent(false)
-                    pick(night, inputs(where))
-                }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                // Only a head start: the sheet works it out itself if this fails.
+                pick(night, inputs(where))
+            } finally {
+                setUrgent(false)
             }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Only a head start: the sheet works it out itself if this fails.
         }
     }
 }

@@ -626,16 +626,19 @@ As built (W8):
   sheet the same night costs nothing. A mutex serialises callers: the replay doesn't check for
   cancellation, so a cancelled caller still fills the cache, and the one waiting finds it there.
 - **Warm-up (D151m).** `TonightPickWarmUp` (`.../ui/tonight/TonightPickWarmUp.kt`) works the pick
-  out in the background 5 s after the app starts and again whenever the saved location changes,
-  with the same inputs as the sheet, so the first open usually finds it cached. Nothing without a
+  out in the background 5 s after the app starts (`TONIGHT_PICK_WARM_UP_DELAY`, both apps) and
+  again whenever the saved location settles (debounced by 1 s, since a replay can't be
+  cancelled), so the first open usually finds it cached. The sheet and the warm-up both read the
+  pick's inputs through `pickInputs(...)` (`TonightPickState.kt`), so their cache keys can't
+  drift; a test checks they match. Nothing without a
   location; once per process (`start()` is idempotent), not on each resume. Android: a Hilt
   singleton (`AppModule`) on its own thread at `Thread.MIN_PRIORITY`, started from
   `MainActivity.onCreate`, so a widget or worker process never starts it. iOS: held by
   `IosAppGraph`, on `Dispatchers.Default.limitedParallelism(1)` (one core; Kotlin can't set a
   QoS class there), started from `skyMapViewController`. The sheet opened while it is still
   replaying waits on the cache's lock and then gets the result. On Android the sheet first calls
-  `hurry()`, which raises the warm-up's thread to normal priority until its next run: at the
-  lowest priority, a busy one-core emulator starved it behind the map's GL thread for over a
+  `hurry()`, which raises the warm-up's thread to normal priority until that replay finishes: at
+  the lowest priority, a busy one-core emulator starved it behind the map's GL thread for over a
   minute while the sheet waited.
 - **Where and when.** The compass points are the highlights' (`NotificationText.compassPoint`,
   `TextId.COMPASS_*`), which are abbreviations, so the line reads "High in the NE from 19:00 ·
@@ -747,7 +750,10 @@ are in `PickEvaluator.kt`, Algol in `AlgolMinima.kt`. Where W7 had to choose or 
   pick, off the main thread, and each later open in the same process takes about 1 ms. That is
   over the doc's 300 ms bar for an uncached pick, so the maintainer chose D151m over a disk
   cache: the sheet shows without waiting for the pick, and a background warm-up replays the
-  block soon after the app starts (§6.6), so the first open usually finds it cached.
+  block soon after the app starts (§6.6), so the first open usually finds it cached. Only
+  Android runs the warm-up at low priority. iOS has no thread-priority control from Kotlin: its
+  warm-up runs at normal priority on `Dispatchers.Default.limitedParallelism(1)`, one core of the
+  shared pool, so it needs no `hurry()`.
 
   `pickHistory` replays a whole block once, and `pickTonight(..., history = it)` then answers
   each night of the block without replaying. With the app caching that history, a block costs
@@ -995,8 +1001,9 @@ Each is one PR. W1–W3 and W6 can start at once.
   credit is always shown; the no-location line opens the location screen; nothing shows when no
   pick qualifies.
 - **Built.** Where it departs from the above, see "As built (W8)" in §5.1, §5.2 and §6.6, and
-  the Pixel timings in §6.8. New `TonightViewModel` inputs: `candidates`, `faintestLimit` and
-  `pick` (the app's `TonightPickCache`, §10), wired on both apps, plus `TonightSheet`'s
+  the Pixel timings in §6.8. New `TonightViewModel` inputs: `pickInputs` (the pool, the
+  faintest-star limit and the showers, through the shared `pickInputs(...)`) and `pick` (the
+  app's `TonightPickCache`, §10), wired on both apps, plus `TonightSheet`'s
   `nightMode` and `onSetLocation`. After review the sheet shows before the pick and a warm-up
   replays the block in the background (D151m, §6.6).
 

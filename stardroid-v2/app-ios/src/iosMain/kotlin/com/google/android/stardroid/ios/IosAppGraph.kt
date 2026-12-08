@@ -83,6 +83,7 @@ import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
 import com.google.android.stardroid.ui.tonight.TonightViewModel
 import com.google.android.stardroid.ui.tonight.TonightWords
 import com.google.android.stardroid.ui.tonight.loadTextSource
+import com.google.android.stardroid.ui.tonight.pickInputs
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -487,18 +488,13 @@ class IosAppGraph(
     /** One per app: the Tonight sheet and its warm-up share it (D151m). */
     private val tonightPickCache = TonightPickCache()
 
-    /** The pick's inputs, read as the sheet reads them, or the sheet's lookup misses. */
     private suspend fun tonightPickInputs(where: LatLong): PickInputs =
-        PickInputs(
-            where,
-            catalog().featuredCandidates(locale.value),
-            settings.faintestStarMagnitude.first(),
-            catalog().meteorShowers(locale.value).first(),
-        )
+        pickInputs(where, catalog(), settings, locale.value)
 
     /**
      * The pick's background replay; started from [skyMapViewController]. One thread, so it takes
-     * a single core of the shared pool while the map starts.
+     * a single core of the shared pool while the map starts. Kotlin can't lower its priority
+     * here, so it needs no `hurry()`.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     val tonightPickWarmUp: TonightPickWarmUp by lazy {
@@ -508,7 +504,6 @@ class IosAppGraph(
             inputs = ::tonightPickInputs,
             now = Clock.System::now,
             context = Dispatchers.Default.limitedParallelism(1),
-            startDelay = TONIGHT_PICK_WARM_UP_DELAY,
         )
     }
 
@@ -519,8 +514,7 @@ class IosAppGraph(
             location = { settings.savedLocation.first() },
             showers = { catalog().meteorShowers(locale.value).first() },
             passes = { tonightPasses(it) },
-            candidates = { catalog().featuredCandidates(locale.value) },
-            faintestLimit = { settings.faintestStarMagnitude.first() },
+            pickInputs = ::tonightPickInputs,
             notices = {
                 if (announcementsOn(experiments, settings)) {
                     tonightNotices(
@@ -819,6 +813,3 @@ private const val ANNOUNCEMENT_APP_VERSION = 0L
 
 /** Settling time, so a burst of changes (a setting, then the location) plans once. */
 private val NOTIFICATION_REPLAN_DELAY = 2.seconds
-
-// Long enough for the map's first frames and the catalog's first queries to go first.
-private val TONIGHT_PICK_WARM_UP_DELAY = 5.seconds

@@ -10,8 +10,10 @@
 package com.google.android.stardroid.ui.tonight
 
 import com.google.android.stardroid.astronomy.azimuthDeg
+import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.Equipment
 import com.google.android.stardroid.catalog.FeaturedCandidate
+import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.events.NightWindow
 import com.google.android.stardroid.events.PickHistory
@@ -20,7 +22,9 @@ import com.google.android.stardroid.events.TonightPick
 import com.google.android.stardroid.events.pickHistory
 import com.google.android.stardroid.events.pickTonight
 import com.google.android.stardroid.math.LatLong
+import com.google.android.stardroid.settings.Settings
 import com.google.android.stardroid.surfaces.NotificationText
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.datetime.Instant
@@ -112,6 +116,23 @@ data class PickInputs(
     val faintestLimit: Double?,
     val showers: List<MeteorShower>,
 )
+
+/**
+ * The pick's inputs at [where]. The sheet and the warm-up both read them here, so they agree on
+ * the cache's key: if they drifted, the warm-up would replay for nothing (D151m).
+ */
+suspend fun pickInputs(
+    where: LatLong,
+    catalog: CatalogRepository,
+    settings: Settings,
+    locale: LocaleSpec,
+): PickInputs =
+    PickInputs(
+        where,
+        catalog.featuredCandidates(locale),
+        settings.faintestStarMagnitude.first(),
+        catalog.meteorShowers(locale).first(),
+    )
 
 /**
  * Tonight's pick, remembered so a block's history is replayed once rather than on every open

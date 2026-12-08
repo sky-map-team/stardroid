@@ -17,7 +17,6 @@ import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.SolarSystemBody
-import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.events.ComingUp
@@ -121,10 +120,8 @@ class TonightViewModel(
     private val passes: suspend (LatLong) -> List<SatellitePass>,
     private val notices: suspend () -> List<TonightNotice>,
     private val words: suspend () -> TonightWords,
-    /** The pick's pool, in the app's language: `featuredCandidates`. */
-    private val candidates: suspend () -> List<FeaturedCandidate>,
-    /** The user's faintest-star magnitude, null when unset. */
-    private val faintestLimit: suspend () -> Double?,
+    /** [pickInputs], read as the warm-up reads them, so the two share the cache's key. */
+    private val pickInputs: suspend (LatLong) -> PickInputs,
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
     private val limit: Int = SHEET_HIGHLIGHT_LIMIT,
     private val computeContext: CoroutineContext = Dispatchers.Default,
@@ -274,7 +271,7 @@ class TonightViewModel(
             )
         if (where == null || night == null) return Built(state, null)
         return Built(state) {
-            val pick = guarded { tonightPick(night, where, showerList) }
+            val pick = guarded { tonightPick(night, where) }
             val withPick = if (pick == null) timeline else timelineWith(pick) ?: timeline
             state.copy(
                 timeline = withPick?.first,
@@ -287,11 +284,7 @@ class TonightViewModel(
     private suspend fun tonightPick(
         night: NightWindow,
         where: LatLong,
-        showers: List<MeteorShower>,
-    ): TonightPick? =
-        withContext(computeContext) {
-            pick(night, PickInputs(where, candidates(), faintestLimit(), showers))
-        }
+    ): TonightPick? = withContext(computeContext) { pick(night, pickInputs(where)) }
 
     private fun comingUpRow(
         event: ComingUp,

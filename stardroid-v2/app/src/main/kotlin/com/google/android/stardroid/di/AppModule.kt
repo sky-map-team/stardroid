@@ -51,9 +51,9 @@ import com.google.android.stardroid.startup.ExperimentConfig
 import com.google.android.stardroid.startup.StartupRouter
 import com.google.android.stardroid.startup.StartupState
 import com.google.android.stardroid.time.TimeController
-import com.google.android.stardroid.ui.tonight.PickInputs
 import com.google.android.stardroid.ui.tonight.TonightPickCache
 import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
+import com.google.android.stardroid.ui.tonight.pickInputs
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -64,14 +64,12 @@ import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Clock
 import java.io.File
 import java.util.concurrent.Executors
 import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Singleton
-import kotlin.time.Duration.Companion.seconds
 
 private val Context.settingsDataStore by preferencesDataStore(name = "settings")
 
@@ -335,24 +333,14 @@ object AppModule {
         return TonightPickWarmUp(
             pick = cache::pick,
             locations = settings.savedLocation,
-            inputs = { where ->
-                val catalog = catalogAccess.repository()
-                PickInputs(
-                    where,
-                    catalog.featuredCandidates(localeSource.current),
-                    settings.faintestStarMagnitude.first(),
-                    catalog.meteorShowers(localeSource.current).first(),
-                )
+            inputs = {
+                pickInputs(it, catalogAccess.repository(), settings, localeSource.current)
             },
             now = Clock.System::now,
             context = executor.asCoroutineDispatcher(),
-            startDelay = TONIGHT_PICK_WARM_UP_DELAY,
             setUrgent = { urgent ->
                 thread.get()?.priority = if (urgent) Thread.NORM_PRIORITY else Thread.MIN_PRIORITY
             },
         )
     }
 }
-
-// Long enough for the map's first frames and the catalog's first queries to go first.
-private val TONIGHT_PICK_WARM_UP_DELAY = 5.seconds

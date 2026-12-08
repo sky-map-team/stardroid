@@ -137,6 +137,7 @@ import com.google.android.stardroid.ui.tonight.TonightSheet
 import com.google.android.stardroid.ui.tonight.TonightViewModel
 import com.google.android.stardroid.ui.tonight.TonightWords
 import com.google.android.stardroid.ui.tonight.loadTextSource
+import com.google.android.stardroid.ui.tonight.pickInputs
 import com.google.android.stardroid.widget.MoonWidget
 import com.google.android.stardroid.widget.MoonWidgetReceiver
 import com.google.android.stardroid.widget.TonightWidget
@@ -330,10 +331,9 @@ class MainActivity : ComponentActivity() {
                         catalogAccess.repository().meteorShowers(localeSource.current).first()
                     },
                     passes = { tonightSatellitePasses(appContext, it) },
-                    candidates = {
-                        catalogAccess.repository().featuredCandidates(localeSource.current)
+                    pickInputs = {
+                        pickInputs(it, catalogAccess.repository(), settings, localeSource.current)
                     },
-                    faintestLimit = { settings.faintestStarMagnitude.first() },
                     notices = {
                         if (experimentConfig.isEnabled(Experiment.ANNOUNCEMENTS) &&
                             settings.announcementsEnabled.first()

@@ -17,6 +17,7 @@ import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.Equipment
 import com.google.android.stardroid.catalog.FeaturedCandidate
+import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.catalog.PickKind
@@ -27,16 +28,21 @@ import com.google.android.stardroid.events.TimelineMark
 import com.google.android.stardroid.events.TonightPick
 import com.google.android.stardroid.events.nightWindow
 import com.google.android.stardroid.events.tonightSky
+import com.google.android.stardroid.layers.FakeCatalogRepository
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
+import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.surfaces.NotificationText
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.text.TextSource
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -48,10 +54,22 @@ import kotlinx.datetime.toInstant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TonightViewModelTest {
     private val dispatcher = StandardTestDispatcher()
+    private val catalog =
+        FakeCatalogRepository().apply {
+            featured = listOf(VEGA)
+            showers.value = listOf(PERSEIDS)
+        }
+    private val settings = FakeSettings().apply { faintestStarState.value = 5.5 }
+
+    // As both apps wire the sheet and the warm-up.
+    private val inputs: suspend (LatLong) -> PickInputs = {
+        pickInputs(it, catalog, settings, LocaleSpec("en"))
+    }
 
     @BeforeTest
     fun setUp() {
@@ -87,8 +105,7 @@ class TonightViewModelTest {
                 formatHour = { "h$it" },
             )
         },
-        candidates = { listOf(VEGA) },
-        faintestLimit = { 5.5 },
+        pickInputs = inputs,
         zone = { TimeZone.UTC },
         computeContext = dispatcher,
         analytics = analytics,
@@ -424,6 +441,32 @@ class TonightViewModelTest {
             assertThat(lane.objectId).isEqualTo("star/vega")
             assertThat((lane.mark as TimelineMark.Bar).spans.isNotEmpty()).isTrue()
             assertThat(state.timelineLabels!!.pick).isEqualTo("Vega")
+        }
+
+    @Test
+    fun `the warm-up asks the cache with the same inputs as the sheet`() =
+        runTest(dispatcher) {
+            val asked = mutableListOf<PickInputs>()
+            val record: suspend (NightWindow, PickInputs) -> TonightPick? = { _, inputs ->
+                asked += inputs
+                null
+            }
+            viewModel(pick = record).open(SOURCE)
+            runCurrent()
+            backgroundScope.launch {
+                TonightPickWarmUp(
+                    pick = record,
+                    locations = flowOf(LONDON),
+                    inputs = inputs,
+                    now = { now },
+                    context = dispatcher,
+                ).run()
+            }
+            advanceTimeBy(10.seconds)
+            runCurrent()
+
+            assertThat(asked).hasSize(2)
+            assertThat(asked[1]).isEqualTo(asked[0])
         }
 
     @Test
