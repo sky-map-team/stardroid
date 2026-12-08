@@ -31,7 +31,7 @@ fun sketchFigure(
     // Vectors, not RA averages, so a figure across RA 0/360 doesn't wrap.
     val centre = all.reduce(Vector3::plus).normalized()
     if (centre == Vector3.ZERO) return emptyList()
-    val pole = if (abs(centre.z) > NEAR_POLE) Vector3(1.0, 0.0, 0.0) else Vector3(0.0, 0.0, 1.0)
+    val pole = if (abs(centre.z) > NEAR_POLE) Vector3.UNIT_X else Vector3.UNIT_Z
     val north = (pole - pole.projectOnto(centre)).normalized()
     val east = north cross centre
     // Constellations span well under 90 degrees, so every vertex is in front of the plane.

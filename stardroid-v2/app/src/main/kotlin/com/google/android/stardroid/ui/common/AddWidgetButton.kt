@@ -11,6 +11,7 @@ package com.google.android.stardroid.ui.common
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
@@ -73,6 +74,10 @@ fun AddWidgetButton(
         OutlinedButton(
             onClick = onClick,
             modifier = modifier,
+            colors =
+                ButtonDefaults.outlinedButtonColors(
+                    contentColor = MaterialTheme.colorScheme.primary,
+                ),
             border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline),
         ) { Text(label) }
     } else {

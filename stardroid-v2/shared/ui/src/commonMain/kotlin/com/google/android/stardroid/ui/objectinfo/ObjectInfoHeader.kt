@@ -47,10 +47,10 @@ import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.RaDec
-import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.ui.common.rememberCelestialImage
 import com.google.android.stardroid.ui.theme.nightPhotoFilter
+import com.google.android.stardroid.ui.theme.toComposeColor
 
 /** The card's full-bleed top: the photo with the title on its faded foot, or a plain band. */
 @Composable
@@ -176,7 +176,7 @@ private fun BoxScope.StarGlow(
         if (nightMode) {
             MaterialTheme.colorScheme.onSurface
         } else {
-            info.colorIndex?.let(StellarRamps::colorForIndex)?.toColor() ?: Color.White
+            info.colorIndex?.let(StellarRamps::colorForIndex)?.toComposeColor() ?: Color.White
         }
     Box(
         Modifier
@@ -220,8 +220,6 @@ private fun BoxScope.FigureSketch(strokes: List<List<RaDec>>) {
             },
     )
 }
-
-private fun Rgba.toColor() = Color(r, g, b, a)
 
 @Composable
 private fun HeaderTitle(
