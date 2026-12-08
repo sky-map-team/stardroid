@@ -12,6 +12,7 @@ package com.google.android.stardroid.layers
 import com.google.android.stardroid.catalog.CatalogObject
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.Figure
 import com.google.android.stardroid.catalog.GalleryItem
 import com.google.android.stardroid.catalog.LayerKind
@@ -33,6 +34,7 @@ class FakeCatalogRepository : CatalogRepository {
     val figuresByKind =
         LayerKind.entries.associateWith { MutableStateFlow<List<Figure>>(emptyList()) }
     val infoById = mutableMapOf<CelestialObjectId, ObjectInfo>()
+    var featured: List<FeaturedCandidate> = emptyList()
     val requestedLocales = mutableListOf<LocaleSpec>()
     var figuresRequests = 0
         private set
@@ -72,4 +74,6 @@ class FakeCatalogRepository : CatalogRepository {
     override suspend fun infoCardObjectIds(): Set<CelestialObjectId> = emptySet()
 
     override suspend fun galleryItems(locale: LocaleSpec): List<GalleryItem> = emptyList()
+
+    override suspend fun featuredCandidates(locale: LocaleSpec): List<FeaturedCandidate> = featured
 }

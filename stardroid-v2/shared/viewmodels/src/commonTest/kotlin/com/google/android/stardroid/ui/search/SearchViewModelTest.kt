@@ -22,6 +22,7 @@ import com.google.android.stardroid.astronomy.Tle
 import com.google.android.stardroid.catalog.CatalogObject
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.Figure
 import com.google.android.stardroid.catalog.GalleryItem
 import com.google.android.stardroid.catalog.LayerKind
@@ -111,6 +112,9 @@ class SearchViewModelTest {
         override fun meteorShowers(locale: LocaleSpec): Flow<List<MeteorShower>> = emptyFlow()
 
         override suspend fun galleryItems(locale: LocaleSpec): List<GalleryItem> = emptyList()
+
+        override suspend fun featuredCandidates(locale: LocaleSpec): List<FeaturedCandidate> =
+            emptyList()
     }
 
     @BeforeTest

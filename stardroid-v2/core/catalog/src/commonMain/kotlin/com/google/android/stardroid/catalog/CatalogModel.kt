@@ -140,6 +140,8 @@ data class MeteorShower(
     val peak: MonthDay,
     val activeTo: MonthDay,
     val peakZhr: Int,
+    /** The constellations the radiant lies in (the shower's `see_also` constellations). */
+    val constellationIds: List<CelestialObjectId> = emptyList(),
 ) {
     /**
      * Whether this shower is active on [date]. The window runs forward from [activeFrom] to

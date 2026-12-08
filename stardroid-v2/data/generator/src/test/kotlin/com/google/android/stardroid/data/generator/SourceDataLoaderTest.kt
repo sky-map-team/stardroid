@@ -12,6 +12,7 @@ package com.google.android.stardroid.data.generator
 import com.google.common.truth.Truth.assertThat
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.jsonObject
@@ -34,7 +35,7 @@ class SourceDataLoaderTest {
     private val gemini = "constellation/gemini"
 
     /** A copy of the real tree with [patch] applied to `objects.json`'s [gemini] entry. */
-    private fun loadWithGeminiPatch(patch: Map<String, JsonPrimitive>): CatalogData {
+    private fun loadWithGeminiPatch(patch: Map<String, JsonElement>): CatalogData {
         val dir = Files.createTempDirectory("source-data-test")
         try {
             sourceData.toFile().copyRecursively(dir.toFile())
@@ -75,6 +76,35 @@ class SourceDataLoaderTest {
             )
         assertThat(loaded.gemini().ra).isWithin(1e-6).of(103.00154)
         assertThat(loaded.gemini().dec).isWithin(1e-6).of(24.82)
+    }
+
+    @Test
+    fun `an unknown key inside a featured block is rejected`() {
+        val featured =
+            JsonObject(
+                mapOf(
+                    "equipment" to JsonPrimitive("naked_eye"),
+                    "interest" to JsonPrimitive(0.5),
+                    "needs_dark_skies" to JsonPrimitive(true),
+                ),
+            )
+        val error =
+            runCatching { loadWithGeminiPatch(mapOf("featured" to featured)) }.exceptionOrNull()
+        assertThat(error).isInstanceOf(IllegalArgumentException::class.java)
+        assertThat(error).hasMessageThat().contains("needs_dark_skies")
+        assertThat(error).hasMessageThat().contains(gemini)
+    }
+
+    @Test
+    fun `a featured block with an unknown equipment names the object`() {
+        val featured =
+            JsonObject(
+                mapOf("equipment" to JsonPrimitive("monocle"), "interest" to JsonPrimitive(0.5)),
+            )
+        val error =
+            runCatching { loadWithGeminiPatch(mapOf("featured" to featured)) }.exceptionOrNull()
+        assertThat(error).isInstanceOf(IllegalArgumentException::class.java)
+        assertThat(error).hasMessageThat().contains(gemini)
     }
 
     /** The shipped data declares no constellation FOV — the field stays opt-in. */

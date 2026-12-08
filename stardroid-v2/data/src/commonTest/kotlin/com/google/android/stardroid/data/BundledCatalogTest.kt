@@ -10,8 +10,10 @@
 package com.google.android.stardroid.data
 
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Equipment
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
+import com.google.android.stardroid.catalog.PickKind
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -212,5 +214,58 @@ class BundledCatalogTest {
             val info = repository.objectInfo(faintStar.id, english)
             assertThat(info).isNotNull()
             assertThat(info!!.description).isNull()
+        }
+
+    @Test
+    fun featuredCandidatesAreTheTonightPickPoolWithNotes() =
+        runTest {
+            val pool = repository.featuredCandidates(english)
+
+            assertThat(pool.size).isEqualTo(87)
+            assertThat(pool.count { it.kind == PickKind.CONSTELLATION }).isEqualTo(23)
+            assertThat(pool.count { it.kind == PickKind.STAR }).isEqualTo(19)
+            assertThat(pool.count { it.equipment == Equipment.TELESCOPE }).isEqualTo(10)
+            assertThat(pool.count { it.needsDarkSky }).isEqualTo(9)
+            assertThat(pool.all { it.name.isNotBlank() }).isTrue()
+            assertThat(pool.all { !it.observingNote.isNullOrBlank() }).isTrue()
+            assertThat(pool.all { it.imageRef.isNotEmpty() }).isTrue()
+            val m45 = pool.single { it.id.value == "dso/m45" }
+            assertThat(m45.name).isEqualTo("Pleiades")
+            assertThat(m45.kind).isEqualTo(PickKind.CLUSTER)
+            assertThat(m45.equipment).isEqualTo(Equipment.NAKED_EYE)
+            assertThat(m45.interest).isEqualTo(1.0)
+        }
+
+    @Test
+    fun featuredCandidatesAreNamedInTheRequestLocale() =
+        runTest {
+            val pool = repository.featuredCandidates(french)
+
+            assertThat(pool.size).isEqualTo(87)
+            assertThat(pool.single { it.id.value == "dso/m45" }.name).isNotEqualTo("Pleiades")
+        }
+
+    @Test
+    fun onlyPoolObjectsCarryAnObservingNote() =
+        runTest {
+            val m45 = repository.objectInfo(CelestialObjectId("dso/m45"), english)!!
+            val jupiter = repository.objectInfo(CelestialObjectId("planet/jupiter"), english)!!
+
+            assertThat(m45.observingNote).isNotNull()
+            assertThat(jupiter.observingNote).isNull()
+        }
+
+    @Test
+    fun meteorShowersKnowTheirRadiantConstellations() =
+        runTest {
+            val showers = repository.meteorShowers(english).first().associateBy { it.id.value }
+
+            assertThat(showers.getValue("shower/perseids").constellationIds)
+                .containsExactly(CelestialObjectId("constellation/perseus"))
+            assertThat(showers.getValue("shower/puppidvelids").constellationIds)
+                .containsExactly(
+                    CelestialObjectId("constellation/puppis"),
+                    CelestialObjectId("constellation/vela"),
+                ).inOrder()
         }
 }

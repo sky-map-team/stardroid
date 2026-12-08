@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.sp
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.ui.common.formatForLocale
+import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberTimeFormatter
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.ic_lightbulb
@@ -42,6 +43,7 @@ import com.google.android.stardroid.ui.resources.object_info_distance
 import com.google.android.stardroid.ui.resources.object_info_fun_fact_label
 import com.google.android.stardroid.ui.resources.object_info_magnitude
 import com.google.android.stardroid.ui.resources.object_info_mass
+import com.google.android.stardroid.ui.resources.object_info_observing_note
 import com.google.android.stardroid.ui.resources.object_info_radiant_rises
 import com.google.android.stardroid.ui.resources.object_info_radiant_sets
 import com.google.android.stardroid.ui.resources.object_info_rises
@@ -97,7 +99,10 @@ internal fun OtherNames(names: List<String>) {
 }
 
 @Composable
-internal fun FunFactBox(text: String) {
+internal fun FunFactBox(
+    text: String,
+    iconDescription: String? = stringResource(Res.string.object_info_fun_fact_label),
+) {
     Row(
         modifier =
             Modifier
@@ -111,7 +116,7 @@ internal fun FunFactBox(text: String) {
     ) {
         Icon(
             painter = painterResource(Res.drawable.ic_lightbulb),
-            contentDescription = stringResource(Res.string.object_info_fun_fact_label),
+            contentDescription = iconDescription,
             tint = MaterialTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier.padding(top = 1.dp).size(18.dp),
         )
@@ -121,6 +126,15 @@ internal fun FunFactBox(text: String) {
             color = MaterialTheme.colorScheme.onSecondaryContainer,
         )
     }
+}
+
+/** "What you'll see" for the few objects that carry an observing note; styled as the fun fact. */
+@Composable
+internal fun ObservingNoteBox(note: String) {
+    FunFactBox(
+        text = formattedStringResource(Res.string.object_info_observing_note, note),
+        iconDescription = null,
+    )
 }
 
 /** Rise and set (or the radiant's), magnitude and the full-width lines, under a Tonight heading. */

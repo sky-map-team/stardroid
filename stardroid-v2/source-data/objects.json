@@ -1,7 +1,11 @@
 {
  "objects": {
   "constellation/andromeda": {
-   "image_ref": "constellations/iau_andromeda.webp"
+   "image_ref": "constellations/iau_andromeda.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.4
+   }
   },
   "constellation/antlia": {
    "image_ref": "constellations/iau_antlia.webp"
@@ -13,7 +17,11 @@
    "image_ref": "constellations/iau_aquarius.webp"
   },
   "constellation/aquila": {
-   "image_ref": "constellations/iau_aquila.webp"
+   "image_ref": "constellations/iau_aquila.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.35
+   }
   },
   "constellation/ara": {
    "image_ref": "constellations/iau_ara.webp"
@@ -22,10 +30,18 @@
    "image_ref": "constellations/iau_aries.webp"
   },
   "constellation/auriga": {
-   "image_ref": "constellations/iau_auriga.webp"
+   "image_ref": "constellations/iau_auriga.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.35
+   }
   },
   "constellation/bootes": {
-   "image_ref": "constellations/iau_bootes.webp"
+   "image_ref": "constellations/iau_bootes.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.4
+   }
   },
   "constellation/caelum": {
    "image_ref": "constellations/iau_caelum.webp"
@@ -40,7 +56,11 @@
    "image_ref": "constellations/iau_canes_venatici.webp"
   },
   "constellation/canis_major": {
-   "image_ref": "constellations/iau_canis_major.webp"
+   "image_ref": "constellations/iau_canis_major.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.45
+   }
   },
   "constellation/canis_minor": {
    "image_ref": "constellations/iau_canis_minor.webp"
@@ -49,13 +69,25 @@
    "image_ref": "constellations/iau_capricornus.webp"
   },
   "constellation/carina": {
-   "image_ref": "constellations/iau_carina.webp"
+   "image_ref": "constellations/iau_carina.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.45
+   }
   },
   "constellation/cassiopeia": {
-   "image_ref": "constellations/iau_cassiopeia.webp"
+   "image_ref": "constellations/iau_cassiopeia.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.5
+   }
   },
   "constellation/centaurus": {
-   "image_ref": "constellations/iau_centaurus.webp"
+   "image_ref": "constellations/iau_centaurus.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.45
+   }
   },
   "constellation/cepheus": {
    "image_ref": "constellations/iau_cepheus.webp"
@@ -79,7 +111,11 @@
    "image_ref": "constellations/iau_corona_australis.webp"
   },
   "constellation/corona_borealis": {
-   "image_ref": "constellations/iau_corona_borealis.webp"
+   "image_ref": "constellations/iau_corona_borealis.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.35
+   }
   },
   "constellation/corvus": {
    "image_ref": "constellations/iau_corvus.webp"
@@ -88,10 +124,18 @@
    "image_ref": "constellations/iau_crater.webp"
   },
   "constellation/crux": {
-   "image_ref": "constellations/iau_crux.webp"
+   "image_ref": "constellations/iau_crux.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.55
+   }
   },
   "constellation/cygnus": {
-   "image_ref": "constellations/iau_cygnus.webp"
+   "image_ref": "constellations/iau_cygnus.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.5
+   }
   },
   "constellation/delphinus": {
    "image_ref": "constellations/iau_delphinus.webp"
@@ -112,13 +156,21 @@
    "image_ref": "constellations/iau_fornax.webp"
   },
   "constellation/gemini": {
-   "image_ref": "constellations/iau_gemini.webp"
+   "image_ref": "constellations/iau_gemini.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.4
+   }
   },
   "constellation/grus": {
    "image_ref": "constellations/iau_grus.webp"
   },
   "constellation/hercules": {
-   "image_ref": "constellations/iau_hercules.webp"
+   "image_ref": "constellations/iau_hercules.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.4
+   }
   },
   "constellation/horologium": {
    "image_ref": "constellations/iau_horologium.webp"
@@ -136,7 +188,11 @@
    "image_ref": "constellations/iau_lacerta.webp"
   },
   "constellation/leo": {
-   "image_ref": "constellations/iau_leo.webp"
+   "image_ref": "constellations/iau_leo.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.45
+   }
   },
   "constellation/leo_minor": {
    "image_ref": "constellations/iau_leo_minor.webp"
@@ -154,7 +210,11 @@
    "image_ref": "constellations/iau_lynx.webp"
   },
   "constellation/lyra": {
-   "image_ref": "constellations/iau_lyra.webp"
+   "image_ref": "constellations/iau_lyra.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.4
+   }
   },
   "constellation/mensa": {
    "image_ref": "constellations/iau_mensa.webp"
@@ -178,16 +238,28 @@
    "image_ref": "constellations/iau_ophiuchus.webp"
   },
   "constellation/orion": {
-   "image_ref": "constellations/iau_orion.webp"
+   "image_ref": "constellations/iau_orion.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.6
+   }
   },
   "constellation/pavo": {
    "image_ref": "constellations/iau_pavo.webp"
   },
   "constellation/pegasus": {
-   "image_ref": "constellations/iau_pegasus.webp"
+   "image_ref": "constellations/iau_pegasus.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.4
+   }
   },
   "constellation/perseus": {
-   "image_ref": "constellations/iau_perseus.webp"
+   "image_ref": "constellations/iau_perseus.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.4
+   }
   },
   "constellation/phoenix": {
    "image_ref": "constellations/iau_phoenix.webp"
@@ -214,10 +286,18 @@
    "image_ref": "constellations/iau_sagitta.webp"
   },
   "constellation/sagittarius": {
-   "image_ref": "constellations/iau_sagittarius.webp"
+   "image_ref": "constellations/iau_sagittarius.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.5
+   }
   },
   "constellation/scorpius": {
-   "image_ref": "constellations/iau_scorpius.webp"
+   "image_ref": "constellations/iau_scorpius.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.6
+   }
   },
   "constellation/sculptor": {
    "image_ref": "constellations/iau_sculptor.webp"
@@ -235,7 +315,11 @@
    "image_ref": "constellations/iau_sextans.webp"
   },
   "constellation/taurus": {
-   "image_ref": "constellations/iau_taurus.webp"
+   "image_ref": "constellations/iau_taurus.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.5
+   }
   },
   "constellation/telescopium": {
    "image_ref": "constellations/iau_telescopium.webp"
@@ -250,10 +334,18 @@
    "image_ref": "constellations/iau_tucana.webp"
   },
   "constellation/ursa_major": {
-   "image_ref": "constellations/iau_ursa_major.webp"
+   "image_ref": "constellations/iau_ursa_major.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.55
+   }
   },
   "constellation/ursa_minor": {
-   "image_ref": "constellations/iau_ursa_minor.webp"
+   "image_ref": "constellations/iau_ursa_minor.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.35
+   }
   },
   "constellation/vela": {
    "image_ref": "constellations/iau_vela.webp"
@@ -271,19 +363,35 @@
    "image_ref": "deep_sky_objects/hubble_blue_snowball.webp"
   },
   "dso/centaurus_a": {
-   "image_ref": "deep_sky_objects/eso_centaurus_a.webp"
+   "image_ref": "deep_sky_objects/eso_centaurus_a.webp",
+   "featured": {
+    "equipment": "telescope",
+    "interest": 0.5
+   }
   },
   "dso/coathanger": {
-   "image_ref": "deep_sky_objects/dss_coathanger.webp"
+   "image_ref": "deep_sky_objects/dss_coathanger.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.7
+   }
   },
   "dso/coma_star_cluster": {
-   "image_ref": "deep_sky_objects/eso_coma_star_cluster.webp"
+   "image_ref": "deep_sky_objects/eso_coma_star_cluster.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.55
+   }
   },
   "dso/cygnus_x_1": {
    "image_ref": "deep_sky_objects/cygnus_x_1.webp"
   },
   "dso/double_cluster": {
-   "image_ref": "deep_sky_objects/double_cluster.webp"
+   "image_ref": "deep_sky_objects/double_cluster.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.9
+   }
   },
   "dso/exposed_cranium_nebula": {
    "image_ref": "deep_sky_objects/webb_exposed_cranium_nebula.webp"
@@ -295,19 +403,40 @@
    "image_ref": "deep_sky_objects/hubble_ultra_deep_field.webp"
   },
   "dso/helix_nebula": {
-   "image_ref": "deep_sky_objects/hubble_helix_nebula.webp"
+   "image_ref": "deep_sky_objects/hubble_helix_nebula.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.45,
+    "needs_dark_sky": true
+   }
   },
   "dso/hyades": {
-   "image_ref": "deep_sky_objects/eso_hyades.webp"
+   "image_ref": "deep_sky_objects/eso_hyades.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.7
+   }
   },
   "dso/jewel_box": {
-   "image_ref": "deep_sky_objects/eso_jewel_box.webp"
+   "image_ref": "deep_sky_objects/eso_jewel_box.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.7
+   }
   },
   "dso/lmc": {
-   "image_ref": "deep_sky_objects/lmc.webp"
+   "image_ref": "deep_sky_objects/lmc.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.9
+   }
   },
   "dso/m1": {
-   "image_ref": "deep_sky_objects/hubble_m1.jpg"
+   "image_ref": "deep_sky_objects/hubble_m1.jpg",
+   "featured": {
+    "equipment": "telescope",
+    "interest": 0.6
+   }
   },
   "dso/m10": {
    "image_ref": "deep_sky_objects/hubble_m10.jpg"
@@ -316,7 +445,11 @@
    "image_ref": "deep_sky_objects/hubble_m101.webp"
   },
   "dso/m104": {
-   "image_ref": "deep_sky_objects/hubble_m104.webp"
+   "image_ref": "deep_sky_objects/hubble_m104.webp",
+   "featured": {
+    "equipment": "telescope",
+    "interest": 0.6
+   }
   },
   "dso/m106": {
    "image_ref": "deep_sky_objects/hubble_m106.webp"
@@ -325,7 +458,11 @@
    "image_ref": "deep_sky_objects/hubble_m109.webp"
   },
   "dso/m11": {
-   "image_ref": "deep_sky_objects/hubble_m11.webp"
+   "image_ref": "deep_sky_objects/hubble_m11.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.65
+   }
   },
   "dso/m110": {
    "image_ref": "deep_sky_objects/hubble_m110.jpg"
@@ -334,88 +471,185 @@
    "image_ref": "deep_sky_objects/hubble_m12.jpg"
   },
   "dso/m13": {
-   "image_ref": "deep_sky_objects/hubble_m13.jpg"
+   "image_ref": "deep_sky_objects/hubble_m13.jpg",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.85
+   }
   },
   "dso/m14": {
    "image_ref": "deep_sky_objects/hubble_m14.jpg"
   },
   "dso/m15": {
-   "image_ref": "deep_sky_objects/hubble_m15.jpg"
+   "image_ref": "deep_sky_objects/hubble_m15.jpg",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.5
+   }
   },
   "dso/m16": {
-   "image_ref": "deep_sky_objects/hubble_m16.webp"
+   "image_ref": "deep_sky_objects/hubble_m16.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.5
+   }
   },
   "dso/m17": {
-   "image_ref": "deep_sky_objects/hubble_m17.webp"
+   "image_ref": "deep_sky_objects/hubble_m17.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.6
+   }
   },
   "dso/m2": {
-   "image_ref": "deep_sky_objects/hubble_m2.jpg"
+   "image_ref": "deep_sky_objects/hubble_m2.jpg",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.45
+   }
   },
   "dso/m20": {
-   "image_ref": "deep_sky_objects/hubble_m20.webp"
+   "image_ref": "deep_sky_objects/hubble_m20.webp",
+   "featured": {
+    "equipment": "telescope",
+    "interest": 0.5,
+    "needs_dark_sky": true
+   }
   },
   "dso/m22": {
-   "image_ref": "deep_sky_objects/hubble_m22.jpg"
+   "image_ref": "deep_sky_objects/hubble_m22.jpg",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.75
+   }
   },
   "dso/m27": {
-   "image_ref": "deep_sky_objects/hubble_m27.webp"
+   "image_ref": "deep_sky_objects/hubble_m27.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.55
+   }
   },
   "dso/m3": {
-   "image_ref": "deep_sky_objects/hubble_m3.jpg"
+   "image_ref": "deep_sky_objects/hubble_m3.jpg",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.5
+   }
   },
   "dso/m31": {
-   "image_ref": "deep_sky_objects/kennett_m31.webp"
+   "image_ref": "deep_sky_objects/kennett_m31.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.95,
+    "needs_dark_sky": true
+   }
   },
   "dso/m32": {
    "image_ref": "deep_sky_objects/hubble_m32.jpg"
   },
   "dso/m33": {
-   "image_ref": "deep_sky_objects/hubble_m33.jpg"
+   "image_ref": "deep_sky_objects/hubble_m33.jpg",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.6,
+    "needs_dark_sky": true
+   }
   },
   "dso/m35": {
-   "image_ref": "deep_sky_objects/hubble_m35.webp"
+   "image_ref": "deep_sky_objects/hubble_m35.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.65
+   }
   },
   "dso/m4": {
-   "image_ref": "deep_sky_objects/hubble_m4.jpg"
+   "image_ref": "deep_sky_objects/hubble_m4.jpg",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.6
+   }
   },
   "dso/m42": {
-   "image_ref": "deep_sky_objects/hubble_orion.webp"
+   "image_ref": "deep_sky_objects/hubble_orion.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 1.0
+   }
   },
   "dso/m44": {
-   "image_ref": "deep_sky_objects/hubble_m44.webp"
+   "image_ref": "deep_sky_objects/hubble_m44.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.8
+   }
   },
   "dso/m45": {
-   "image_ref": "deep_sky_objects/hubble_m45.webp"
+   "image_ref": "deep_sky_objects/hubble_m45.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 1.0
+   }
   },
   "dso/m49": {
    "image_ref": "deep_sky_objects/hubble_m49.webp"
   },
   "dso/m5": {
-   "image_ref": "deep_sky_objects/hubble_m5.jpg"
+   "image_ref": "deep_sky_objects/hubble_m5.jpg",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.55
+   }
   },
   "dso/m51": {
-   "image_ref": "deep_sky_objects/hubble_m51a.webp"
+   "image_ref": "deep_sky_objects/hubble_m51a.webp",
+   "featured": {
+    "equipment": "telescope",
+    "interest": 0.6,
+    "needs_dark_sky": true
+   }
   },
   "dso/m53": {
    "image_ref": "deep_sky_objects/hubble_m53.jpg"
   },
   "dso/m57": {
-   "image_ref": "deep_sky_objects/hubble_m57.webp"
+   "image_ref": "deep_sky_objects/hubble_m57.webp",
+   "featured": {
+    "equipment": "telescope",
+    "interest": 0.75
+   }
   },
   "dso/m6": {
-   "image_ref": "deep_sky_objects/noao_m6.webp"
+   "image_ref": "deep_sky_objects/noao_m6.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.65
+   }
   },
   "dso/m64": {
-   "image_ref": "deep_sky_objects/hubble_m64.webp"
+   "image_ref": "deep_sky_objects/hubble_m64.webp",
+   "featured": {
+    "equipment": "telescope",
+    "interest": 0.45
+   }
   },
   "dso/m65": {
-   "image_ref": "deep_sky_objects/hubble_m65.webp"
+   "image_ref": "deep_sky_objects/hubble_m65.webp",
+   "featured": {
+    "equipment": "telescope",
+    "interest": 0.45,
+    "needs_dark_sky": true
+   }
   },
   "dso/m66": {
    "image_ref": "deep_sky_objects/hubble_m66.webp"
   },
   "dso/m7": {
-   "image_ref": "deep_sky_objects/hubble_m7.webp"
+   "image_ref": "deep_sky_objects/hubble_m7.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.8
+   }
   },
   "dso/m74": {
    "image_ref": "deep_sky_objects/hubble_m74.jpg"
@@ -427,10 +661,19 @@
    "image_ref": "deep_sky_objects/hubble_m78.webp"
   },
   "dso/m8": {
-   "image_ref": "deep_sky_objects/hubble_m8.webp"
+   "image_ref": "deep_sky_objects/hubble_m8.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.85
+   }
   },
   "dso/m81": {
-   "image_ref": "deep_sky_objects/hubble_m81.webp"
+   "image_ref": "deep_sky_objects/hubble_m81.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.65,
+    "needs_dark_sky": true
+   }
   },
   "dso/m82": {
    "image_ref": "deep_sky_objects/hubble_m82.webp"
@@ -442,7 +685,11 @@
    "image_ref": "deep_sky_objects/hubble_m87.webp"
   },
   "dso/m92": {
-   "image_ref": "deep_sky_objects/hubble_m92.jpg"
+   "image_ref": "deep_sky_objects/hubble_m92.jpg",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.45
+   }
   },
   "dso/m94": {
    "image_ref": "deep_sky_objects/hubble_m94.jpg"
@@ -451,34 +698,68 @@
    "image_ref": "deep_sky_objects/gemini_m97.webp"
   },
   "dso/n47_tucanae": {
-   "image_ref": "deep_sky_objects/eso_47_tucanae.webp"
+   "image_ref": "deep_sky_objects/eso_47_tucanae.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.9
+   }
   },
   "dso/ngc_2903": {
    "image_ref": "deep_sky_objects/hubble_ngc_2903.webp"
   },
   "dso/ngc_6543": {
-   "image_ref": "deep_sky_objects/hubble_catseyenebula.webp"
+   "image_ref": "deep_sky_objects/hubble_catseyenebula.webp",
+   "featured": {
+    "equipment": "telescope",
+    "interest": 0.5
+   }
   },
   "dso/north_america_nebula": {
-   "image_ref": "deep_sky_objects/north_america_nebula.webp"
+   "image_ref": "deep_sky_objects/north_america_nebula.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.55,
+    "needs_dark_sky": true
+   }
   },
   "dso/omega_centauri": {
-   "image_ref": "deep_sky_objects/hubble_omega_centauri.webp"
+   "image_ref": "deep_sky_objects/hubble_omega_centauri.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.95
+   }
   },
   "dso/saturn_nebula": {
-   "image_ref": "deep_sky_objects/hubble_saturn_nebula.webp"
+   "image_ref": "deep_sky_objects/hubble_saturn_nebula.webp",
+   "featured": {
+    "equipment": "telescope",
+    "interest": 0.45
+   }
   },
   "dso/sculptor_galaxy": {
-   "image_ref": "deep_sky_objects/eso_sculptor_galaxy.webp"
+   "image_ref": "deep_sky_objects/eso_sculptor_galaxy.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.55,
+    "needs_dark_sky": true
+   }
   },
   "dso/sgr_a_star": {
    "image_ref": "deep_sky_objects/sgr_a_star.webp"
   },
   "dso/smc": {
-   "image_ref": "deep_sky_objects/smc.webp"
+   "image_ref": "deep_sky_objects/smc.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.8
+   }
   },
   "dso/tarantula_nebula": {
-   "image_ref": "deep_sky_objects/eso_tarantula.webp"
+   "image_ref": "deep_sky_objects/eso_tarantula.webp",
+   "featured": {
+    "equipment": "binoculars",
+    "interest": 0.6
+   }
   },
   "dso/ton_618": {
    "image_ref": "deep_sky_objects/nasa_ton_618.webp"
@@ -985,10 +1266,18 @@
    ]
   },
   "star/achernar": {
-   "image_ref": "stars/eso_achernar.webp"
+   "image_ref": "stars/eso_achernar.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.45
+   }
   },
   "star/acrux": {
-   "image_ref": "stars/eso_acrux.webp"
+   "image_ref": "stars/eso_acrux.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.55
+   }
   },
   "star/adhara": {
    "image_ref": "stars/eso_adhara.webp"
@@ -997,7 +1286,11 @@
    "image_ref": "stars/eso_alcyone.webp"
   },
   "star/aldebaran": {
-   "image_ref": "stars/eso_aldebaran.webp"
+   "image_ref": "stars/eso_aldebaran.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.55
+   }
   },
   "star/alderamin": {
    "image_ref": "stars/eso_alderamin.webp"
@@ -1009,7 +1302,11 @@
    "image_ref": "stars/eso_algieba.webp"
   },
   "star/algol": {
-   "image_ref": "stars/eso_algol.webp"
+   "image_ref": "stars/eso_algol.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.75
+   }
   },
   "star/alhena": {
    "image_ref": "stars/eso_alhena.webp"
@@ -1039,37 +1336,69 @@
    "image_ref": "stars/eso_alpheratz.webp"
   },
   "star/altair": {
-   "image_ref": "stars/eso_altair.webp"
+   "image_ref": "stars/eso_altair.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.45
+   }
   },
   "star/ankaa": {
    "image_ref": "stars/eso_ankaa.webp"
   },
   "star/antares": {
-   "image_ref": "stars/eso_antares.webp"
+   "image_ref": "stars/eso_antares.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.7
+   }
   },
   "star/arcturus": {
-   "image_ref": "stars/eso_arcturus.webp"
+   "image_ref": "stars/eso_arcturus.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.55
+   }
   },
   "star/arneb": {
    "image_ref": "stars/eso_arneb.webp"
   },
   "star/betelgeuse": {
-   "image_ref": "stars/eso_betelgeuse.webp"
+   "image_ref": "stars/eso_betelgeuse.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.7
+   }
   },
   "star/canopus": {
-   "image_ref": "stars/iss_canopus.webp"
+   "image_ref": "stars/iss_canopus.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.6
+   }
   },
   "star/capella": {
-   "image_ref": "stars/eso_capella.webp"
+   "image_ref": "stars/eso_capella.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.45
+   }
   },
   "star/caph": {
    "image_ref": "stars/eso_caph.webp"
   },
   "star/castor": {
-   "image_ref": "stars/eso_castor.webp"
+   "image_ref": "stars/eso_castor.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.45
+   }
   },
   "star/deneb": {
-   "image_ref": "stars/eso_deneb.webp"
+   "image_ref": "stars/eso_deneb.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.5
+   }
   },
   "star/denebola": {
    "image_ref": "stars/eso_denebola.webp"
@@ -1087,7 +1416,11 @@
    "image_ref": "stars/eso_etamin.webp"
   },
   "star/fomalhaut": {
-   "image_ref": "stars/eso_fomalhaut.webp"
+   "image_ref": "stars/eso_fomalhaut.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.4
+   }
   },
   "star/hadar": {
    "image_ref": "stars/eso_hadar.webp"
@@ -1126,7 +1459,11 @@
    "image_ref": "stars/eso_phad.webp"
   },
   "star/polaris": {
-   "image_ref": "stars/hubble_polaris.webp"
+   "image_ref": "stars/hubble_polaris.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.5
+   }
   },
   "star/pollux": {
    "image_ref": "stars/eso_pollux.webp"
@@ -1138,10 +1475,18 @@
    "image_ref": "stars/eso_rasalhague.webp"
   },
   "star/regulus": {
-   "image_ref": "stars/eso_regulus.webp"
+   "image_ref": "stars/eso_regulus.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.45
+   }
   },
   "star/rigel": {
-   "image_ref": "stars/eso_rigel.webp"
+   "image_ref": "stars/eso_rigel.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.5
+   }
   },
   "star/saiph": {
    "image_ref": "stars/eso_saiph.webp"
@@ -1156,16 +1501,28 @@
    "image_ref": "stars/eso_shedir.webp"
   },
   "star/sirius": {
-   "image_ref": "stars/eso_sirius.webp"
+   "image_ref": "stars/eso_sirius.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.7
+   }
   },
   "star/spica": {
-   "image_ref": "stars/eso_spica.webp"
+   "image_ref": "stars/eso_spica.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.45
+   }
   },
   "star/unukalhai": {
    "image_ref": "stars/eso_unukalhai.webp"
   },
   "star/vega": {
-   "image_ref": "stars/eso_vega.webp"
+   "image_ref": "stars/eso_vega.webp",
+   "featured": {
+    "equipment": "naked_eye",
+    "interest": 0.55
+   }
   },
   "star/vindemiatrix": {
    "image_ref": "stars/eso_vindemiatrix.webp"

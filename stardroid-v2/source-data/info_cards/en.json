@@ -4,7 +4,8 @@
    "description": "Andromeda the Princess contains the Andromeda Galaxy (M31), the nearest large spiral galaxy to our Milky Way.",
    "fun_fact": "The Andromeda Galaxy is approaching us at 110 km/s and will merge with the Milky Way in about 4.5 billion years!",
    "size": "722 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Two lines of stars spreading from one corner of the Great Square of Pegasus. Use them to find the Andromeda Galaxy."
   },
   "constellation/antlia": {
    "description": "Antlia (the Air Pump) is a faint southern constellation created by Nicolas-Louis de Lacaille in the 18th century to honor the air pump invented by Robert Boyle.",
@@ -28,7 +29,8 @@
    "description": "Aquila the Eagle is a constellation on the celestial equator, containing the bright star Altair at its center.",
    "fun_fact": "Altair in Aquila is one of the fastest rotating stars known, spinning so fast it bulges at its equator!",
    "size": "652 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "An eagle in flight across the Milky Way, with bright Altair between two fainter stars."
   },
   "constellation/ara": {
    "description": "Ara (the Altar) is a southern constellation known since antiquity. In Greek mythology, it represents the altar on which the gods swore an oath before battling the Titans.",
@@ -46,13 +48,15 @@
    "description": "Auriga the Charioteer is a northern constellation featuring Capella, the sixth brightest star, and several open clusters.",
    "fun_fact": "Epsilon Aurigae is one of the strangest stars known, dimming for two years every 27 years due to a mysterious dark disk!",
    "size": "657 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "A pentagon of stars topped by bright yellow Capella."
   },
   "constellation/bootes": {
    "description": "Bootes the Herdsman is a constellation containing Arcturus, the fourth brightest star in the night sky.",
    "fun_fact": "Follow the arc of the Big Dipper's handle to \"arc to Arcturus\" - one of the most famous navigation tips!",
    "size": "907 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "A kite of stars rising from bright orange Arcturus."
   },
   "constellation/caelum": {
    "description": "Caelum (the Chisel) is one of the faintest constellations in the sky, created by Lacaille in the 18th century to represent an engraving tool.",
@@ -82,7 +86,8 @@
    "description": "Canis Major (the Great Dog) follows Orion across the sky and contains Sirius, the brightest star visible from Earth.",
    "fun_fact": "Ancient Egyptians based their calendar on the heliacal rising of Sirius, which coincided with the Nile's annual flood!",
    "size": "380 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Home of Sirius, the brightest star, with a stick-figure dog stretching below it."
   },
   "constellation/canis_minor": {
    "description": "Canis Minor (the Lesser Dog) is a small constellation notable for Procyon, the eighth brightest star in the sky.",
@@ -100,19 +105,22 @@
    "description": "Carina the Keel was part of the huge Argo Navis constellation, containing the brilliant star Canopus.",
    "fun_fact": "Eta Carinae in Carina is one of the most luminous stars known and may explode as a supernova in our lifetime!",
    "size": "494 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "The keel of a ship, with brilliant Canopus at one end and the Milky Way at its richest along it."
   },
   "constellation/cassiopeia": {
    "description": "Cassiopeia is a distinctive W-shaped constellation in the northern sky, named after a vain queen in Greek mythology.",
    "fun_fact": "Tycho Brahe's supernova of 1572 appeared in Cassiopeia, helping to prove that the heavens could change!",
    "size": "598 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "A bright W or M of five stars, on the far side of Polaris from the Big Dipper."
   },
   "constellation/centaurus": {
    "description": "Centaurus the Centaur is a large southern constellation containing Alpha Centauri, the nearest star system to our Sun.",
    "fun_fact": "Proxima Centauri in Centaurus is only 4.24 light-years away, making it the closest star to our solar system!",
    "size": "1,060 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "A large southern constellation holding Alpha Centauri, the nearest star system to the Sun. It and Hadar point to the Southern Cross."
   },
   "constellation/cepheus": {
    "description": "Cepheus the King is a northern constellation whose stars include Delta Cephei, the prototype for Cepheid variable stars.",
@@ -160,7 +168,8 @@
    "description": "Corona Borealis (the Northern Crown) is a small semicircular constellation representing Ariadne's crown from Greek mythology.",
    "fun_fact": "T Coronae Borealis is a recurrent nova that erupts roughly every 80 years - another eruption may happen soon!",
    "size": "179 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "A small, neat semicircle of stars like a crown, between Arcturus and Vega."
   },
   "constellation/corvus": {
    "description": "Corvus the Crow is a small quadrilateral constellation south of Virgo, representing Apollo's sacred bird.",
@@ -178,13 +187,15 @@
    "description": "Crux (the Southern Cross) is the smallest constellation but one of the most distinctive, used for navigation in the Southern Hemisphere.",
    "fun_fact": "Despite being the smallest constellation, Crux has more bright stars per unit area than any other constellation!",
    "size": "68 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "The Southern Cross: four bright stars in a small kite. Its long axis points toward the south pole of the sky."
   },
   "constellation/cygnus": {
    "description": "Cygnus the Swan flies along the Milky Way, containing the Northern Cross asterism and the bright star Deneb.",
    "fun_fact": "Cygnus X-1 in this constellation was the first widely accepted black hole, identified in the early 1970s!",
    "size": "804 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "A large cross of stars, the Northern Cross, flying along the Milky Way with Deneb at its tail."
   },
   "constellation/delphinus": {
    "description": "Delphinus the Dolphin is a small but distinctive constellation whose stars form the shape of a leaping dolphin.",
@@ -226,7 +237,8 @@
    "description": "Gemini the Twins features the bright stars Castor and Pollux, representing the twin brothers from Greek mythology.",
    "fun_fact": "Despite being called twins, Castor is actually six stars and Pollux is an orange giant - they look nothing alike!",
    "size": "514 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Two bright stars side by side, Castor and Pollux, at the heads of two long lines of stars: the twins."
   },
   "constellation/grus": {
    "description": "Grus the Crane is a southern constellation introduced in the late 16th century by European navigators.",
@@ -238,7 +250,8 @@
    "description": "Hercules is a large constellation representing the Greek hero, containing the great globular cluster M13.",
    "fun_fact": "Our solar system is moving toward a point in Hercules called the solar apex at about 20 km/s!",
    "size": "1,225 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Look for the Keystone, a lopsided square of four modest stars between Vega and Arcturus."
   },
   "constellation/horologium": {
    "description": "Horologium (the Pendulum Clock) was created by Lacaille to honor Christiaan Huygens' invention of the pendulum clock in 1656.",
@@ -274,7 +287,8 @@
    "description": "Leo the Lion is a zodiac constellation featuring Regulus at the heart of the lion and the distinctive Sickle asterism.",
    "fun_fact": "The Leonid meteor shower in November appears to radiate from Leo and can produce spectacular storms!",
    "size": "947 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "A backward question mark of stars marks the Lion's head, ending in bright Regulus, with a triangle of stars for its hindquarters."
   },
   "constellation/leo_minor": {
    "description": "Leo Minor (the Lesser Lion) is a faint constellation between Leo and Ursa Major, introduced by Hevelius in 1687.",
@@ -310,7 +324,8 @@
    "description": "Lyra the Lyre is a small but prominent constellation containing Vega, the fifth brightest star in the night sky.",
    "fun_fact": "Vega was the North Star around 12,000 BC and will be again in about 12,000 years due to Earth's precession!",
    "size": "286 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "A small parallelogram of faint stars hanging from brilliant Vega."
   },
   "constellation/mensa": {
    "description": "Mensa (Table Mountain) was created by Lacaille to honor Table Mountain in Cape Town, South Africa, where he made his observations of the southern sky.",
@@ -358,7 +373,8 @@
    "description": "Orion the Hunter is one of the most recognizable constellations, visible from both hemispheres with its distinctive Belt of three stars.",
    "fun_fact": "Orion's Belt points to Sirius (the brightest star) in one direction and Aldebaran (in Taurus) in the other!",
    "size": "594 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Look for three stars in a short, straight row, Orion's belt, inside a large box of four bright stars."
   },
   "constellation/pavo": {
    "description": "Pavo the Peacock is a southern constellation containing the bright star Peacock and several interesting galaxies.",
@@ -370,13 +386,15 @@
    "description": "Pegasus the Winged Horse is a large constellation featuring the Great Square of Pegasus, a prominent autumn asterism.",
    "fun_fact": "51 Pegasi b, discovered in 1995 in this constellation, was the first exoplanet found orbiting a Sun-like star!",
    "size": "1,121 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "The Great Square: four stars marking a big, almost empty square of sky."
   },
   "constellation/perseus": {
    "description": "Perseus the Hero is home to the famous variable star Algol and the Double Cluster, a stunning pair of open clusters.",
    "fun_fact": "Algol (the Demon Star) was considered evil in ancient times because it mysteriously dims every 2.87 days!",
    "size": "615 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "A curving chain of stars between Cassiopeia and the Pleiades, home of the Double Cluster and Algol."
   },
   "constellation/phoenix": {
    "description": "Phoenix is a southern constellation representing the mythical bird that rises from its own ashes.",
@@ -430,13 +448,15 @@
    "description": "Sagittarius the Archer points toward the center of our Milky Way galaxy, making it rich in nebulae and star clusters.",
    "fun_fact": "When you look at Sagittarius, you're looking toward Sagittarius A*, the supermassive black hole at our galaxy's center!",
    "size": "867 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Look for a teapot of eight stars. The Milky Way rises from its spout like steam; the center of our galaxy lies just beyond it."
   },
   "constellation/scorpius": {
    "description": "Scorpius is a prominent zodiac constellation with a distinctive curved tail, dominated by the red supergiant Antares.",
    "fun_fact": "In mythology, Scorpius was placed in the sky opposite Orion so the hunter would never be stung again!",
    "size": "497 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "A long, curving hook of stars, with red Antares at its heart and the sting at its tail."
   },
   "constellation/sculptor": {
    "description": "Sculptor (the Sculptor) was created by Lacaille, originally representing a sculptor's studio. It contains the south galactic pole.",
@@ -472,7 +492,8 @@
    "description": "Taurus the Bull is a zodiac constellation containing the Pleiades and Hyades star clusters, and the bright star Aldebaran.",
    "fun_fact": "The Crab Nebula in Taurus is the remnant of a supernova witnessed and recorded by Chinese astronomers in 1054 AD!",
    "size": "797 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Find the V of the Hyades with orange Aldebaran, then the Pleiades just beyond."
   },
   "constellation/telescopium": {
    "description": "Telescopium (the Telescope) was created by Lacaille to honor the invention of the refracting telescope. It lies south of Sagittarius and Corona Australis.",
@@ -502,13 +523,15 @@
    "description": "Ursa Major (the Great Bear) contains the Big Dipper asterism, one of the most recognized star patterns in the northern sky.",
    "fun_fact": "Five of the Big Dipper stars are physically related, moving through space together as the Ursa Major Moving Group!",
    "size": "1,280 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "The seven stars of the Big Dipper are the easiest pattern in the northern sky. Its two end stars point to Polaris."
   },
   "constellation/ursa_minor": {
    "description": "Ursa Minor (the Little Bear) contains the Little Dipper and Polaris, the current North Star marking Earth's celestial north pole.",
    "fun_fact": "Due to precession, Polaris won't always be the North Star - in 14,000 years, Vega will take its place!",
    "size": "256 square degrees",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "The Little Dipper, with Polaris at the end of its handle. Most of its stars are faint, so it needs a darker sky."
   },
   "constellation/vela": {
    "description": "Vela the Sails was once part of the great ship Argo Navis, located in a rich region of the Milky Way.",
@@ -546,21 +569,24 @@
    "fun_fact": "Centaurus A is one of the most powerful natural radio transmitters in the sky — its jets blast plasma outward at nearly the speed of light, and the full extent of its radio lobes spans an area equivalent to about 100 full moons laid end to end across the sky.",
    "distance": "~12 million light-years",
    "size": "~123,000 light-years across",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "A telescope shows a round glow cut across by a dark lane. From southern skies, binoculars show a faint smudge."
   },
   "dso/coathanger": {
    "description": "The Coathanger is a striking asterism of ten stars in Vulpecula that form an unmistakable shape: six stars in a straight line with four hanging below in a hook, exactly resembling an upside-down coathanger. It is one of the best binocular objects in the summer sky, fitting neatly in a typical binocular field of view.",
    "fun_fact": "Despite looking like a cluster, the Coathanger's stars are not physically related — they lie at very different distances and are simply a line-of-sight coincidence. Brocchi's Cluster was catalogued by Dalmiro Brocchi in the 1920s, and the first space telescope to image it was Hipparcos, which confirmed the stars are unrelated.",
    "distance": "~420 light-years (brightest star)",
    "size": "~1° across",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "In binoculars, an upside-down coat hanger: a straight row of six stars with a hook of four below it."
   },
   "dso/coma_star_cluster": {
    "description": "The Coma Berenices Star Cluster is a nearby open cluster of around 40 stars scattered loosely across nearly 5° of sky, easily visible to the naked eye as a soft haze in dark conditions. It is the third-nearest open cluster to the solar system and the source of the constellation Coma Berenices.",
    "fun_fact": "Ancient observers saw this cluster as the hair of Queen Berenice II of Egypt, who legendarily cut off her golden locks as an offering for her husband's safe return from war. Ptolemy III reportedly had the unusual constellation officially named in her honour around 245 BCE.",
    "distance": "288 light-years",
    "size": "~5° across",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "A loose scatter of faint stars about nine full Moons across, best under dark skies. Too big for a telescope: the eye and binoculars show it best."
   },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1 is a stellar-mass black hole about 7,200 light-years away in Cygnus, and one of the strongest X-ray sources in the sky. It forms a binary system with the blue supergiant star HDE 226868, orbiting each other every 5.6 days. The black hole strips gas from its companion, forming a superhot accretion disc that blazes in X-rays.",
@@ -574,7 +600,8 @@
    "fun_fact": "At only 14 million years old, the Double Cluster is extraordinarily young — so recently born that its most massive stars are still blazing blue supergiants, with a handful already evolved into rare, fiery red supergiants.",
    "distance": "~7,500 light-years",
    "size": "Each cluster ~70 light-years across; the pair separated by ~1,000 light-years",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "Two knots of stars side by side, each about the size of the full Moon. Easy in binoculars, even from a town."
   },
   "dso/eta_carinae_nebula": {
    "description": "The Eta Carinae Nebula (NGC 3372) is one of the largest and brightest nebulae in the sky, spanning over 300 light-years. At its heart sits Eta Carinae, one of the most massive and luminous stars known, weighing over 100 solar masses.",
@@ -608,35 +635,40 @@
    "fun_fact": "At the centre of the Helix Nebula lies one of the nearest known white dwarfs to Earth — an intensely hot stellar remnant about the size of Earth but with the mass of the Sun. This is the fate that awaits our own Sun in about five billion years.",
    "distance": "650 light-years",
    "size": "~3 light-years diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "One of the nearest planetary nebulae, but faint. From a dark site, binoculars show a pale round smudge about half the size of the full Moon."
   },
   "dso/hyades": {
    "description": "The Hyades is the nearest open star cluster to the solar system and one of the most studied in astronomy. Visible to the naked eye as the V-shaped pattern of stars forming the face of Taurus, it contains several hundred stars spread across about 5° of sky.",
    "fun_fact": "The brilliant orange star Aldebaran appears to sit within the Hyades but is actually a foreground object at half the distance — a coincidental alignment. The true cluster is about 153 light-years away and contains the first stars whose distances were measured by parallax from the Hipparcos satellite.",
    "distance": "153 light-years",
    "size": "~5° across",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "A V of stars that forms the face of Taurus, with orange Aldebaran at one tip. Binoculars fill with its stars."
   },
   "dso/jewel_box": {
    "description": "The Jewel Box (NGC 4755) is a young, brilliant open cluster in the constellation Crux, easily visible to the naked eye as a hazy fourth-magnitude patch just southeast of Mimosa. When viewed through a telescope, its stars blaze in vivid contrasting colours — deep blue supergiants alongside a striking red supergiant — earning it the name John Herschel gave it: a superb piece of fancy jewellery. At only 14–16 million years old, it is one of the youngest and most colourful clusters in the sky.",
    "fun_fact": "The cluster's standout red star, κ Crucis, is a red supergiant so luminous it outshines the Sun by more than 100,000 times — a vivid reminder that star clusters are not all the same colour.",
    "distance": "~6,500 light-years",
    "size": "~19 light-years across",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "Next to the Southern Cross, a small, bright knot of stars in binoculars. A telescope shows their colors, with one orange star among the blue-white."
   },
   "dso/lmc": {
    "description": "The Large Magellanic Cloud is an irregular satellite galaxy of the Milky Way, visible to the naked eye as a detached, glowing patch of sky. It is one of our closest galactic neighbors and one of the most active star-forming galaxies in the Local Group.",
    "fun_fact": "In 1987, a star in the LMC exploded as Supernova 1987A — the first naked-eye supernova seen since 1604. Neutrinos from the blast reached Earth three hours before the light, confirming our models of stellar core collapse.",
    "distance": "160,000 light-years",
    "size": "14,000 light-years across",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "A detached piece of the Milky Way, easy to the eye from dark southern skies. Sweep it with binoculars to find clusters and glowing clouds."
   },
   "dso/m1": {
    "description": "The Crab Nebula is a supernova remnant in Taurus, the result of a stellar explosion recorded by Chinese astronomers in 1054 AD.",
    "fun_fact": "The Crab Nebula contains a pulsar spinning 30 times per second, the collapsed core of the exploded star!",
    "distance": "6,500 light-years",
    "size": "11 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Near the tip of the Bull's southern horn, a telescope shows a faint oval glow: the wreck of a star seen exploding in 1054."
   },
   "dso/m10": {
    "description": "M10 is a bright globular cluster in Ophiuchus, one of the closer globular clusters to our solar system.",
@@ -673,7 +705,8 @@
    "fun_fact": "The Sombrero Galaxy has a supermassive black hole at its center estimated to be 1 billion solar masses!",
    "distance": "31 million light-years",
    "size": "50,000 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A telescope shows a small spindle of light and, with steady air and dark skies, a thin dark lane across it."
   },
   "dso/m105": {
    "description": "Messier 105 is an elliptical galaxy in Leo, the largest elliptical in the Messier catalogue outside the Virgo Cluster.",
@@ -711,7 +744,8 @@
    "fun_fact": "M11 contains nearly 3,000 stars packed into a small area, creating a spectacular view through telescopes!",
    "distance": "6,200 light-years",
    "size": "20 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "In binoculars, a small, bright, fan-shaped glow in a rich patch of Milky Way. A telescope shows hundreds of stars, like a flight of ducks."
   },
   "dso/m110": {
    "description": "M110 is a dwarf elliptical galaxy and satellite of the Andromeda Galaxy, the last object added to the Messier catalog.",
@@ -732,7 +766,8 @@
    "fun_fact": "In 1974, the Arecibo message was beamed toward M13 as an attempt to contact extraterrestrial intelligence!",
    "distance": "22,200 light-years",
    "size": "145 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "In binoculars, a fuzzy ball like an out-of-focus star, on one side of the Keystone of Hercules. A telescope begins to break its edge into stars."
   },
   "dso/m14": {
    "description": "M14 is a globular cluster in Ophiuchus containing several hundred thousand stars.",
@@ -746,21 +781,24 @@
    "fun_fact": "M15 may contain a central black hole of about 4,000 solar masses, though this is still debated!",
    "distance": "33,600 light-years",
    "size": "175 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Off the nose of Pegasus, a small fuzzy star in binoculars, with a bright, concentrated core in a telescope."
   },
   "dso/m16": {
    "description": "The Eagle Nebula is a star-forming nebula in Serpens, famous for the Pillars of Creation imaged by Hubble.",
    "fun_fact": "The Pillars of Creation in M16 are about 5 light-years tall and are being slowly eroded by radiation from nearby stars!",
    "distance": "7,000 light-years",
    "size": "70 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Binoculars show a small cluster of stars wrapped in faint haze. The famous Pillars of Creation inside are for photographs, not eyepieces."
   },
   "dso/m17": {
    "description": "The Omega Nebula (also Swan Nebula) is a star-forming region in Sagittarius, one of the brightest emission nebulae.",
    "fun_fact": "The Omega Nebula contains an open cluster of about 800 young stars hidden within its gas and dust!",
    "distance": "5,500 light-years",
    "size": "15 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A bright bar of glowing gas with a hook at one end, like a swan, in binoculars from a dark site."
   },
   "dso/m18": {
    "description": "Messier 18 is a small open cluster of young stars in Sagittarius, also known as the Black Swan Cluster.",
@@ -779,14 +817,16 @@
    "fun_fact": "M2 contains about 150,000 stars and has a diameter of 175 light-years, making it one of the largest globulars!",
    "distance": "37,500 light-years",
    "size": "175 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A fuzzy star in binoculars, in an empty part of Aquarius. A telescope shows a big, bright core."
   },
   "dso/m20": {
    "description": "The Trifid Nebula is a combination of emission, reflection, and dark nebulae in Sagittarius, divided by dark dust lanes.",
    "fun_fact": "The Trifid shows three distinct types of nebulae in one object: red emission, blue reflection, and dark absorption!",
    "distance": "5,200 light-years",
    "size": "20 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Just north of the Lagoon, a faint glow around a star. A telescope under dark skies shows dark lanes dividing it into three."
   },
   "dso/m21": {
    "description": "M21 is a compact open cluster in Sagittarius sitting just half a degree north of the Trifid Nebula (M20), making the two a striking binocular pairing. The cluster contains around 57 stars concentrated into a smaller field than many Messier clusters, with several bright blue-white stars as the dominant members.",
@@ -799,7 +839,8 @@
    "fun_fact": "M22 was one of the first globular clusters discovered, found by Abraham Ihle in 1665!",
    "distance": "10,600 light-years",
    "size": "70 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Just above the lid of Sagittarius's teapot, a bright, round glow in binoculars. A telescope resolves its edges into stars."
   },
   "dso/m23": {
    "description": "M23 is a rich open cluster in Sagittarius, embedded in the dense star fields of the summer Milky Way. About 150 stars are spread over a half-degree field in binoculars, making it a generous binocular object in the same region of sky as many other Messier gems.",
@@ -830,7 +871,8 @@
    "fun_fact": "The Dumbbell Nebula was discovered by Charles Messier in 1764, making it the first planetary nebula ever discovered!",
    "distance": "1,360 light-years",
    "size": "2.5 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "In binoculars, a faint, small, slightly square glow. A telescope shows its apple-core shape: the gas shed by a dying star."
   },
   "dso/m28": {
    "description": "M28 is a compact globular cluster in Sagittarius, located near the bright star Lambda Sagittarii in the rich summer star fields. At magnitude 6.9 it is a rewarding binocular target and is well-resolved in small telescopes, showing a bright condensed core surrounded by a moderate halo of stars.",
@@ -849,7 +891,8 @@
    "fun_fact": "M3 contains about 500,000 stars and is estimated to be 11.4 billion years old!",
    "distance": "33,900 light-years",
    "size": "180 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Halfway between Arcturus and Cor Caroli, binoculars show a small, round, fuzzy glow. A telescope begins to break it into stars."
   },
   "dso/m30": {
    "description": "M30 is a compact globular cluster in Capricornus — a fine object in small telescopes that shows a bright, condensed core and faint outlying star chains. At magnitude 7.5 it requires dark skies in binoculars and rewards a small telescope with its partially resolved outer halo.",
@@ -863,7 +906,8 @@
    "distance": "2.5 million light-years",
    "size": "220,000 light-years across",
    "mass": "1.5 trillion solar masses",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "From a dark site, a faint, elongated smudge to the eye. Binoculars show a bright core inside a long oval glow: light that left it 2.5 million years ago."
   },
   "dso/m32": {
    "description": "M32 is a compact dwarf elliptical galaxy and close satellite of the Andromeda Galaxy.",
@@ -877,7 +921,8 @@
    "fun_fact": "The Triangulum Galaxy may be gravitationally bound to the Andromeda Galaxy as a distant satellite!",
    "distance": "2.7 million light-years",
    "size": "60,000 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A large, very faint, round glow that needs a really dark sky. Look slightly to one side of it: the edge of your vision is more sensitive."
   },
   "dso/m34": {
    "description": "M34 is a bright, scattered open cluster in Perseus, easily seen in binoculars as a rich splash of stars against the winter Milky Way. Its roughly 400 stars cover an area nearly as wide as the full Moon, with a handful of wide double stars visible to careful binocular observers.",
@@ -890,7 +935,8 @@
    "fun_fact": "M35 contains about 200 stars and appears near a much older cluster NGC 2158 in the same field of view!",
    "distance": "2,800 light-years",
    "size": "24 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "At the feet of Gemini, binoculars show a rich cluster about the size of the full Moon."
   },
   "dso/m36": {
    "description": "M36 is the smallest and youngest of the three open clusters Messier catalogued in Auriga. Its roughly 60 stars are gathered into a tight, glittering field visible in binoculars and well-resolved into individual stars in a small telescope, dominated by hot blue-white stars.",
@@ -921,7 +967,8 @@
    "fun_fact": "M4 contains a white dwarf estimated to be 13 billion years old - one of the oldest known stars in the Milky Way!",
    "distance": "7,200 light-years",
    "size": "75 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A round, soft glow right beside red Antares, easy to find in binoculars. A telescope shows a bar of stars across its middle."
   },
   "dso/m40": {
    "description": "M40 is unique in the Messier catalogue — it is not a nebula, cluster, or galaxy, but a wide double star. Messier catalogued it in 1764 while searching for a nebula reported by Johann Hevelius in Ursa Major, found only this pair of stars, and recorded it so that future observers would not mistake it for something more interesting.",
@@ -940,7 +987,8 @@
    "fun_fact": "The Orion Nebula is a stellar nursery where new stars are being born right now. Over 700 stars are forming inside!",
    "distance": "1,344 light-years",
    "size": "24 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "The middle \"star\" of Orion's sword looks fuzzy to the eye. Binoculars show a glowing cloud; a small telescope shows four stars at its heart, the Trapezium."
   },
   "dso/m43": {
    "description": "De Mairan's Nebula is a detached portion of the great Orion Nebula complex, separated from M42 by a dark dust lane but belonging to the same vast molecular cloud. Named after French astronomer Jean-Jacques Dortous de Mairan, who noted it in 1731, it is an emission nebula ionized by the hot young star NU Orionis embedded at its centre.",
@@ -953,14 +1001,16 @@
    "fun_fact": "Ancient astronomers used the visibility of the Beehive Cluster to predict weather - if invisible, rain was coming!",
    "distance": "577 light-years",
    "size": "15 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A faint, misty patch to the eye under dark skies. Binoculars break it into a swarm of a few dozen stars, wider than the full Moon."
   },
   "dso/m45": {
    "description": "The Pleiades is an open star cluster in Taurus, also known as the Seven Sisters, visible to the naked eye since antiquity.",
    "fun_fact": "The Pleiades are among the nearest star clusters to Earth and have been recognized by virtually every ancient civilization!",
    "distance": "444 light-years",
    "size": "17 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A tiny, tight dipper of six or seven stars, easy to see even from town. Binoculars show dozens more, blue-white and sparkling."
   },
   "dso/m46": {
    "description": "M46 is a rich, dense open cluster in Puppis containing around 500 stars packed into a wide field, striking in binoculars and beautiful in small telescopes. A remarkable bonus floats at its northern edge: NGC 2438, a small planetary nebula that appears to be embedded in the cluster — a dramatic line-of-sight coincidence.",
@@ -992,7 +1042,8 @@
    "fun_fact": "M5 contains over 100,000 stars and has one of the highest numbers of known variable stars of any globular cluster!",
    "distance": "24,500 light-years",
    "size": "165 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A fuzzy star in binoculars. A telescope shows a bright core and a halo of stars."
   },
   "dso/m50": {
    "description": "M50 is a bright open cluster in Monoceros, containing around 200 stars packed into a striking compact field for binoculars and small telescopes. It is easily found on a line between Sirius and Procyon and contains a notable red giant — a warm orange beacon standing out vividly among the cluster's blue-white stars.",
@@ -1005,7 +1056,8 @@
    "fun_fact": "The Whirlpool was the first galaxy to be recognized as having spiral structure, discovered by Lord Rosse in 1845!",
    "distance": "23 million light-years",
    "size": "76,000 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Near the end of the Big Dipper's handle, a telescope shows two round glows of unequal size: the galaxy and its companion."
   },
   "dso/m52": {
    "description": "M52 is a rich open cluster in Cassiopeia, containing around 200 stars packed into a compact region of the northern Milky Way. It is a fine binocular cluster and shows a beautiful, dense stellar field in small telescopes, with a noticeably brighter orange star standing out near the cluster's southern edge.",
@@ -1043,7 +1095,8 @@
    "fun_fact": "The Ring Nebula is expanding at about 20 km/s and will eventually disperse into space over the next 10,000 years!",
    "distance": "2,300 light-years",
    "size": "1.3 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Between the two lower stars of Lyra's small parallelogram. A small telescope shows a tiny, pale smoke ring."
   },
   "dso/m58": {
    "description": "Messier 58 is a barred spiral galaxy in Virgo and one of the brightest members of the Virgo Cluster.",
@@ -1062,7 +1115,8 @@
    "fun_fact": "M6 is about 100 million years old and contains over 300 stars, including the orange giant BM Scorpii!",
    "distance": "1,600 light-years",
    "size": "25 light-years across",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "Close to M7, a smaller cluster that binoculars show as a group of stars shaped a little like a butterfly."
   },
   "dso/m60": {
    "description": "Messier 60 is a giant elliptical galaxy in Virgo, the third-brightest giant elliptical in the Virgo Cluster.",
@@ -1092,14 +1146,16 @@
    "fun_fact": "The outer regions of M64 rotate in the opposite direction from its inner regions, likely from a past galaxy merger!",
    "distance": "17 million light-years",
    "size": "70,000 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A telescope shows a bright oval glow; larger ones show a dark patch beside its core: the \"black eye\"."
   },
   "dso/m65": {
    "description": "M65 is a spiral galaxy in Leo, part of the famous Leo Triplet along with M66 and NGC 3628.",
    "fun_fact": "The Leo Triplet galaxies are gravitationally interacting, causing tidal tails and warped structures!",
    "distance": "35 million light-years",
    "size": "90,000 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Under Leo's hind leg, a telescope shows two faint ovals side by side, M65 and M66."
   },
   "dso/m66": {
    "description": "M66 is the largest member of the Leo Triplet, a spiral galaxy with asymmetric spiral arms.",
@@ -1131,7 +1187,8 @@
    "fun_fact": "M7 was first recorded by Ptolemy in 130 AD and has been observed for nearly 2,000 years!",
    "distance": "980 light-years",
    "size": "25 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A bright, scattered cluster near the Scorpion's tail, easy to the eye. Binoculars show dozens of stars against the Milky Way."
   },
   "dso/m70": {
    "description": "M70 is a compact globular cluster in Sagittarius, closely resembling its near-twin M69 in both appearance and distance. At magnitude 8.1 it is a fine small-telescope object that shows a compact core and hints of resolution in the outer halo. It sits just 2° from M69 and both can be swept up in the same binocular field.",
@@ -1199,7 +1256,8 @@
    "fun_fact": "The Lagoon Nebula contains Herschel 36, one of the most massive and luminous stars known!",
    "distance": "4,100 light-years",
    "size": "55 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Above the spout of Sagittarius's teapot, a hazy patch three full Moons long, with a little star cluster inside. Visible to the eye from a dark site."
   },
   "dso/m80": {
    "description": "M80 is one of the most densely packed globular clusters in the Milky Way, a compact, rich ball of several hundred thousand stars in Scorpius. At magnitude 7.2 it is a fine binocular target and reveals a brilliant, highly concentrated core in small telescopes.",
@@ -1212,7 +1270,8 @@
    "fun_fact": "M81 is gravitationally interacting with neighboring galaxy M82, triggering intense star formation in M82!",
    "distance": "12 million light-years",
    "size": "90,000 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Under dark skies, binoculars show a small oval glow, with the fainter, cigar-shaped M82 in the same view: two galaxies 12 million light-years away."
   },
   "dso/m82": {
    "description": "The Cigar Galaxy is a starburst galaxy in Ursa Major, known for its edge-on orientation and intense star formation.",
@@ -1286,7 +1345,8 @@
    "fun_fact": "M92 is one of the oldest globular clusters at about 14.2 billion years old - nearly as old as the universe!",
    "distance": "26,700 light-years",
    "size": "109 light-years across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Often overlooked beside M13 in Hercules: a smaller, round glow in binoculars."
   },
   "dso/m93": {
    "description": "M93 is a bright, compact open cluster in Puppis, sitting in the rich southern Milky Way and easily found in binoculars. Its roughly 80 stars are arranged in a striking wedge or butterfly shape and include several hot blue supergiants, making it one of the more attractive open clusters in the winter sky.",
@@ -1336,7 +1396,8 @@
    "fun_fact": "47 Tucanae is a cosmic pulsar factory: astronomers have found at least 35 millisecond pulsars spinning hundreds of times per second inside it — more than in any other known globular cluster — the result of stellar close encounters that recycle old neutron stars by spinning them up.",
    "distance": "~14,500 light-years",
    "size": "~120 light-years across",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Beside the Small Magellanic Cloud, a fuzzy star to the eye. Binoculars show a bright, concentrated ball of light."
   },
   "dso/ngc_2903": {
    "description": "NGC 2903 is a bright barred spiral galaxy in Leo, often called \"the Messier object that Messier missed\" — it is one of the most prominent galaxies in the sky not included in his famous catalogue. At magnitude 8.9 it is easily visible in binoculars and shows beautiful spiral structure in moderate telescopes.",
@@ -1350,35 +1411,40 @@
    "fun_fact": "In 1864, astronomer William Huggins turned a spectroscope on the Cat's Eye and found it was made of glowing gas rather than unresolved stars — the first time the nature of any planetary nebula was confirmed. This discovery founded the field of nebular spectroscopy and overturned the prevailing view that all nebulae were distant star clusters.",
    "distance": "~3,300 light-years",
    "size": "~0.5 light-years diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A small telescope shows a tiny blue-green disk, brighter than most planetary nebulae."
   },
   "dso/north_america_nebula": {
    "description": "The North America Nebula (NGC 7000) is a large emission nebula in Cygnus whose shape remarkably resembles the continent of North America, complete with a Gulf of Mexico region. Spanning about 120 arcminutes across — roughly four times the diameter of the full Moon — it lies around 2,600 light-years away and is over 100 light-years wide.",
    "fun_fact": "Despite its visual magnitude of 4, the nebula is too large and diffuse to see with the naked eye under most skies — yet it photographs beautifully, revealing the Cygnus Wall, a dense arc of intense star formation along its southern edge.",
    "distance": "~2,590 light-years",
    "size": "~140 light-years across",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "Near Deneb, a large, very faint glow shaped like North America that needs a really dark sky. It is too big for most telescopes."
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri is the largest and most massive globular cluster orbiting the Milky Way, containing roughly 10 million stars packed into a sphere about 150 light-years across. It is easily visible to the naked eye as a fuzzy star in Centaurus, and resolves into a breathtaking ball of stars through binoculars or any telescope.",
    "fun_fact": "Unlike typical globular clusters, Omega Centauri contains stars of many different ages and chemical compositions — a sign that it may be the stripped nucleus of a dwarf galaxy that was torn apart and swallowed by the Milky Way billions of years ago. It may even harbour a central intermediate-mass black hole.",
    "distance": "17,090 light-years",
    "size": "~150 light-years diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "The biggest globular cluster in the sky. To the eye a fuzzy star, in binoculars a large round glow, and in a telescope a mass of stars."
   },
   "dso/saturn_nebula": {
    "description": "The Saturn Nebula is a planetary nebula in Aquarius named for its resemblance to the planet Saturn — extensions called ansae protrude from either side like ring handles, visible in moderate telescopes. At magnitude 8.0 it is one of the brightest planetary nebulae in the sky and shows complex structure in larger instruments.",
    "fun_fact": "William Herschel discovered the Saturn Nebula in 1782 and noted the Saturn-like appearance. Modern observations reveal at least four distinct shells of gas surrounding the central white dwarf, reflecting multiple episodes of mass loss in the final stages of the star's life.",
    "distance": "~5,000 light-years",
    "size": "~1 light-year across",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "In a telescope, a small, bright, blue-green oval. Larger telescopes show the faint extensions that gave it its name."
   },
   "dso/sculptor_galaxy": {
    "description": "The Sculptor Galaxy is one of the brightest and most beautiful edge-on spiral galaxies visible from Earth, appearing as an elongated glow in the southern constellation Sculptor. It is one of the closest starburst galaxies — a galaxy undergoing an intense burst of star formation — visible to amateur astronomers with binoculars from dark skies.",
    "fun_fact": "The Sculptor Galaxy is one of the brightest members of the Sculptor Group — the galaxy group nearest to our own Local Group. Its central starburst region produces new stars at a rate several times higher than the Milky Way, driven by past interactions with neighbouring galaxies.",
    "distance": "11.4 million light-years",
    "size": "~90,000 light-years across",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "Under dark skies, binoculars show a faint, elongated streak. A telescope shows a long, mottled oval."
   },
   "dso/sgr_a_star": {
    "description": "Sagittarius A* (Sgr A*) is the supermassive black hole at the centre of the Milky Way, lying 26,000 light-years away in the direction of Sagittarius. With a mass of about 4 million solar masses compressed into a region smaller than our solar system, it is so dense that not even light can escape its event horizon.",
@@ -1392,7 +1458,8 @@
    "fun_fact": "By studying Cepheid variable stars in the SMC in 1908–12, Henrietta Swan Leavitt discovered the period-luminosity law — the breakthrough that first let astronomers measure distances across the universe!",
    "distance": "200,000 light-years",
    "size": "7,000 light-years across",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "A small cloud of light to the eye from dark southern skies: a neighboring galaxy about 200,000 light-years away."
   },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB) is a recurrent nova in Corona Borealis — a binary system of a red giant and a white dwarf. The white dwarf periodically accumulates enough hydrogen from its companion to trigger a thermonuclear explosion.",
@@ -1405,7 +1472,8 @@
    "fun_fact": "If the Tarantula Nebula were as close as the Orion Nebula, it would be bright enough to cast shadows at night and would span half the visible sky!",
    "distance": "163,000 light-years",
    "size": "600 light-years across",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "A fuzzy knot in the Large Magellanic Cloud, bright enough to see in binoculars though it lies in another galaxy."
   },
   "dso/ton_618": {
    "description": "TON 618 is a hyperluminous quasar near the border of Canes Venatici and Coma Berenices, powered by one of the most massive black holes known, estimated at about 40 billion solar masses. As gas falls in, the quasar shines with the light of roughly 140 trillion Suns.",
@@ -1739,7 +1807,8 @@
    "size": "7.3 solar radii",
    "mass": "6.7 solar masses",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "The end of the long river Eridanus, a bright blue-white star of the southern sky."
   },
   "star/acrux": {
    "description": "Acrux (Alpha Crucis) is the brightest star in the Southern Cross and the 13th brightest star in the sky.",
@@ -1748,7 +1817,8 @@
    "size": "7.8 solar radii",
    "mass": "18 solar masses",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "The foot of the Southern Cross and its brightest star. A small telescope splits it into two."
   },
   "star/adhara": {
    "description": "Adhara (Epsilon Canis Majoris) is the second-brightest star in Canis Major, after Sirius.",
@@ -1775,7 +1845,8 @@
    "size": "44 solar radii",
    "mass": "1.2 solar masses",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "The orange eye of Taurus, at one tip of the V-shaped Hyades."
   },
   "star/alderamin": {
    "description": "Alderamin is the brightest star in Cepheus (the King). Its name comes from Arabic meaning \"the right arm.\"",
@@ -1811,7 +1882,8 @@
    "size": "2.7 solar radii",
    "mass": "3.2 solar masses",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "The \"Demon Star\" in Perseus. Every 2 days and 21 hours it fades to a third of its brightness for a few hours, as a dimmer companion passes in front."
   },
   "star/alhena": {
    "description": "Alhena marks the foot of Pollux, one of the twins in Gemini. It's a bright white subgiant star and one of Gemini's most prominent stars.",
@@ -1901,7 +1973,8 @@
    "size": "1.8 solar radii",
    "mass": "1.8 solar masses",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "The southern corner of the Summer Triangle, with a fainter star close on each side."
   },
   "star/ankaa": {
    "description": "Ankaa is the brightest star in Phoenix, a constellation best seen from the Southern Hemisphere. Its name comes from the Arabic word for \"the phoenix.\"",
@@ -1919,7 +1992,8 @@
    "size": "~680 solar radii",
    "mass": "~12 solar masses",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "The red heart of the Scorpion. Its name means \"rival of Mars\", and it can look as red as the planet."
   },
   "star/arcturus": {
    "description": "Arcturus is the brightest star in the northern hemisphere, an orange giant in the constellation Boötes (the Herdsman).",
@@ -1928,7 +2002,8 @@
    "size": "26 solar radii",
    "mass": "1.1 solar masses",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Follow the curve of the Big Dipper's handle: \"arc to Arcturus\". Its warm orange color is easy to see."
   },
   "star/arneb": {
    "description": "Arneb is the brightest star in Lepus (the Hare), the constellation crouching beneath Orion's feet. It's a rare white supergiant.",
@@ -1946,7 +2021,8 @@
    "size": "~900 solar radii",
    "mass": "~12 solar masses",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "Orion's shoulder. Compare its orange-red with blue-white Rigel at the opposite corner of Orion."
   },
   "star/canopus": {
    "description": "Canopus is the second-brightest star in the night sky. It's visible mainly from the Southern Hemisphere.",
@@ -1955,7 +2031,8 @@
    "size": "72 solar radii",
    "mass": "8.0 solar masses",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "The second-brightest star in the night sky, a brilliant white, best seen from the southern hemisphere."
   },
   "star/capella": {
    "description": "Capella is the brightest star in Auriga and the sixth-brightest in the night sky. It's actually a system of four stars.",
@@ -1964,7 +2041,8 @@
    "size": "12 solar radii",
    "mass": "2.6 solar masses",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "A bright yellow star, the same color as the Sun, high overhead on winter evenings in the north."
   },
   "star/caph": {
    "description": "Caph is the second-brightest star in Cassiopeia, forming the rightmost point of the iconic W-shape. Its name means \"the palm\" in Arabic.",
@@ -1982,7 +2060,8 @@
    "size": "2.4 solar radii",
    "mass": "2.8 solar masses",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "One of Gemini's twins, beside brighter Pollux. A small telescope splits it into two close white stars."
   },
   "star/deneb": {
    "description": "Deneb marks the tail of Cygnus (the Swan). It's part of the Summer Triangle asterism along with Vega and Altair.",
@@ -1991,7 +2070,8 @@
    "size": "~200 solar radii",
    "mass": "~19 solar masses",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "The tail of Cygnus and the faintest corner of the Summer Triangle, yet tens of thousands of times brighter than the Sun. It only looks faint because it is so far away."
   },
   "star/denebola": {
    "description": "Denebola marks the tail of Leo (the Lion). Its name literally means \"tail of the lion\" in Arabic.",
@@ -2050,7 +2130,8 @@
    "size": "1.8 solar radii",
    "mass": "1.9 solar masses",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "A lone bright star low in the southern sky, with no bright neighbors, which makes it easy to recognize."
   },
   "star/hadar": {
    "description": "Hadar (Beta Centauri) is the second-brightest star in Centaurus and the 11th brightest in the night sky.",
@@ -2277,7 +2358,8 @@
    "size": "~44 solar radii",
    "mass": "~5.4 solar masses",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Follow the two end stars of the Big Dipper's bowl to find it. It barely moves all night while every other star circles around it."
   },
   "star/pollux": {
    "description": "Pollux is the brighter of the twin stars in Gemini. Unlike Castor, it's a single orange giant star.",
@@ -2313,7 +2395,8 @@
    "size": "4.4 solar radii",
    "mass": "3.8 solar masses",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "The bright star at the bottom of the backward question mark that forms the Lion's head."
   },
   "star/rigel": {
    "description": "Rigel is a blue supergiant star marking the foot of Orion. Despite being farther than Betelgeuse, it appears similarly bright.",
@@ -2322,7 +2405,8 @@
    "size": "~79 solar radii",
    "mass": "~23 solar masses",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Orion's blue-white foot. Compare its color with orange-red Betelgeuse across the constellation."
   },
   "star/rigil_kentaurus_a": {
    "description": "Alpha Centauri is the closest star system to the Sun, consisting of three stars including Proxima Centauri.",
@@ -2376,7 +2460,8 @@
    "size": "1.7 solar radii",
    "mass": "2.1 solar masses",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "The brightest star in the night sky. Low down, it twinkles in flashes of color as the air bends its light."
   },
   "star/spica": {
    "description": "Spica is the brightest star in Virgo and one of the 20 brightest stars in the night sky. It's a binary star system.",
@@ -2385,7 +2470,8 @@
    "size": "7.5 solar radii",
    "mass": "11 solar masses",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Follow the Big Dipper's handle to Arcturus, then \"speed on to Spica\", a blue-white star."
   },
   "star/unukalhai": {
    "description": "Unukalhai is the brightest star in Serpens Caput (the Serpent's Head). Its name means \"the neck of the serpent\" in Arabic.",
@@ -2403,7 +2489,8 @@
    "size": "2.4 solar radii",
    "mass": "2.1 solar masses",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "A brilliant blue-white star. Binoculars show the small parallelogram of Lyra just beside it."
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix is the third-brightest star in Virgo (the Maiden). Its name means \"the grape gatherer\" in Latin.",

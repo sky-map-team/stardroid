@@ -85,6 +85,15 @@ data class CelestialObjectEntity(
     @ColumnInfo(name = "parent_object_id") val parentObjectId: String?,
     /** Info-card photo key; mapping to a renderer `ImageRef` is app-side. */
     @ColumnInfo(name = "image_ref") val imageRef: String?,
+    /**
+     * Tonight's-pick pool membership (tonight-sheet-redesign.md §6.2): `naked_eye`,
+     * `binoculars` or `telescope`, or `null` when the object is not in the pool.
+     */
+    @ColumnInfo(name = "featured_equipment") val featuredEquipment: String? = null,
+    /** 0 to 1, set exactly when [featuredEquipment] is. */
+    @ColumnInfo(name = "featured_interest") val featuredInterest: Double? = null,
+    /** Low surface brightness: skipped under a bright sky or a lit Moon. */
+    @ColumnInfo(name = "featured_dark_sky") val featuredDarkSky: Boolean = false,
 )
 
 /** Non-hierarchical "see also" relation, rendered as info-card chips in [seq] order. */
@@ -172,6 +181,8 @@ data class InfoCardEntity(
     @ColumnInfo(name = "spectral_class") val spectralClass: String?,
     @ColumnInfo(name = "image_credit") val imageCredit: String?,
     @ColumnInfo(name = "search_subtext") val searchSubtext: String?,
+    /** What the user really sees through the stated equipment; shown on the card and the pick. */
+    @ColumnInfo(name = "observing_note") val observingNote: String? = null,
 )
 
 /**

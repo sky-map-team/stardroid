@@ -41,6 +41,9 @@ data class ObjectRow(
     val searchFov: Double?,
     val parentObjectId: String?,
     val imageRef: String?,
+    val featuredEquipment: String? = null,
+    val featuredInterest: Double? = null,
+    val featuredDarkSky: Boolean = false,
 )
 
 /** One `meteor_shower` sidecar row; dates are `"MM-DD"` ([MonthDay.parse]-compatible). */
@@ -72,6 +75,7 @@ data class CardRow(
     val spectralClass: String?,
     val imageCredit: String?,
     val searchSubtext: String?,
+    val observingNote: String? = null,
 )
 
 data class FigureRow(
@@ -89,6 +93,8 @@ data class VertexRow(
     val ra: Double,
     val dec: Double,
 )
+
+private val FEATURED_EQUIPMENT = setOf("naked_eye", "binoculars", "telescope")
 
 /** Everything one pack contributes, validated and ready to write. */
 data class CatalogData(
@@ -132,6 +138,21 @@ data class CatalogData(
             require(o.type in typeCodes) { "object '${o.id}' has unknown type '${o.type}'" }
             o.parentObjectId?.let { requireObject(it, "parent of '${o.id}'") }
             require((o.ra == null) == (o.dec == null)) { "'${o.id}' has half a position" }
+            if (o.featuredEquipment != null || o.featuredInterest != null) {
+                require(o.featuredEquipment in FEATURED_EQUIPMENT) {
+                    "'${o.id}' has featured equipment '${o.featuredEquipment}', " +
+                        "expected one of $FEATURED_EQUIPMENT"
+                }
+                require(o.featuredInterest != null && o.featuredInterest in 0.0..1.0) {
+                    "'${o.id}' has featured interest ${o.featuredInterest}, expected 0 to 1"
+                }
+                require(o.ra != null) { "featured '${o.id}' has no position" }
+                require(o.imageRef != null) { "featured '${o.id}' has no image_ref" }
+            } else {
+                require(!o.featuredDarkSky) {
+                    "'${o.id}' has needs_dark_sky but no featured block"
+                }
+            }
             o.ra?.let { require(it in 0.0..360.0) { "'${o.id}' ra out of range: $it" } }
             o.dec?.let { require(it in -90.0..90.0) { "'${o.id}' dec out of range: $it" } }
         }

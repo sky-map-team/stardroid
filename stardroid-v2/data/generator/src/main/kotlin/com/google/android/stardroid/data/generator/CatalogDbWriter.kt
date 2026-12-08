@@ -113,8 +113,9 @@ object CatalogDbWriter {
         }
         conn.batch(
             "INSERT INTO celestial_object (id, pack_id, layer_kind, type, ra, dec, magnitude, " +
-                "color_index, search_fov, parent_object_id, image_ref) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "color_index, search_fov, parent_object_id, image_ref, featured_equipment, " +
+                "featured_interest, featured_dark_sky) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             catalog.objects.sortedBy { it.id },
         ) { o ->
             setString(1, o.id)
@@ -128,6 +129,9 @@ object CatalogDbWriter {
             setNullableDouble(9, o.searchFov)
             setNullableString(10, o.parentObjectId)
             setNullableString(11, o.imageRef)
+            setNullableString(12, o.featuredEquipment)
+            setNullableDouble(13, o.featuredInterest)
+            setInt(14, if (o.featuredDarkSky) 1 else 0)
         }
         conn.batch(
             "INSERT INTO meteor_shower (object_id, active_from, peak, active_to, peak_zhr) " +
@@ -164,8 +168,8 @@ object CatalogDbWriter {
         }
         conn.batch(
             "INSERT INTO info_card (object_id, locale, description, fun_fact, distance, size, " +
-                "mass, spectral_class, image_credit, search_subtext) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "mass, spectral_class, image_credit, search_subtext, observing_note) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             catalog.cards.sortedWith(compareBy({ it.objectId }, { it.locale })),
         ) { c ->
             setString(1, c.objectId)
@@ -178,6 +182,7 @@ object CatalogDbWriter {
             setNullableString(8, c.spectralClass)
             setNullableString(9, c.imageCredit)
             setNullableString(10, c.searchSubtext)
+            setNullableString(11, c.observingNote)
         }
         conn.batch(
             "INSERT INTO figure (id, owner_object_id, layer_kind, kind, culture, pack_id) " +

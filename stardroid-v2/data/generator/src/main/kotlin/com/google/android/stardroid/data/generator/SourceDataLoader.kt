@@ -11,6 +11,7 @@ package com.google.android.stardroid.data.generator
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.double
 import kotlinx.serialization.json.doubleOrNull
@@ -34,6 +35,7 @@ object SourceDataLoader {
     private const val DEEP_SKY_LAYER = "deep_sky"
     private const val CONSTELLATIONS_LAYER = "constellations"
     private const val METEOR_SHOWERS_LAYER = "meteor_showers"
+    private val FEATURED_KEYS = setOf("equipment", "interest", "needs_dark_sky")
 
     /** Universal-locale file name; its rows get locale `''` (designations match everywhere). */
     private const val UNIVERSAL = "universal"
@@ -156,9 +158,24 @@ object SourceDataLoader {
                 "objects.json entry '$id' refers to a star excluded from the bundled pack " +
                     "(magnitude >= $BUNDLED_STAR_MAX_MAGNITUDE)"
             }
+            val featured = meta["featured"]?.jsonObject
+            featured?.let { block ->
+                require(block.keys.all { it in FEATURED_KEYS }) {
+                    "objects.json entry '$id' has unknown featured keys " +
+                        "${block.keys - FEATURED_KEYS}, expected only $FEATURED_KEYS"
+                }
+            }
+            // Read leniently: CatalogData.validate reports a missing or bad value with the id.
+            val featuredEquipment = featured?.get("equipment")?.jsonPrimitive?.contentOrNull
+            val featuredInterest = featured?.get("interest")?.jsonPrimitive?.doubleOrNull
+            val featuredDarkSky =
+                featured?.get("needs_dark_sky")?.jsonPrimitive?.boolean ?: false
             val existing = objects[id]
             objects[id] =
                 existing?.copy(
+                    featuredEquipment = featuredEquipment,
+                    featuredInterest = featuredInterest,
+                    featuredDarkSky = featuredDarkSky,
                     parentObjectId = string("parent") ?: existing.parentObjectId,
                     imageRef = string("image_ref") ?: existing.imageRef,
                     magnitude = existing.magnitude ?: meta["magnitude"]?.jsonPrimitive?.double,
@@ -181,6 +198,9 @@ object SourceDataLoader {
                     searchFov = meta["search_fov"]?.jsonPrimitive?.doubleOrNull,
                     parentObjectId = string("parent"),
                     imageRef = string("image_ref"),
+                    featuredEquipment = featuredEquipment,
+                    featuredInterest = featuredInterest,
+                    featuredDarkSky = featuredDarkSky,
                 )
             meta["see_also"]?.jsonArray?.forEachIndexed { seq, target ->
                 links += LinkRow(id, target.jsonPrimitive.content, seq)
@@ -229,6 +249,7 @@ object SourceDataLoader {
                         spectralClass = string("spectral_class"),
                         imageCredit = string("image_credit"),
                         searchSubtext = string("search_subtext"),
+                        observingNote = string("observing_note"),
                     )
             }
         }

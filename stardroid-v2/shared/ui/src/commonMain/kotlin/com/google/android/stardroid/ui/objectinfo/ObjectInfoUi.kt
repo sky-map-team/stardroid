@@ -228,6 +228,7 @@ fun ObjectInfoBody(
                 )
             }
             info.funFact?.let { FunFactBox(it) }
+            info.observingNote?.let { ObservingNoteBox(it) }
             TonightSection(info, live?.now.orEmpty())
             DetailsSection(info)
             live?.upcoming?.let { UpcomingSection(it, live.time) }

@@ -14,8 +14,12 @@ dependencies {
 
 // The generator test runs against the real checked-in inputs: the exported Room schema and
 // source-data/. Declared as inputs so edits to either re-run the reproducibility gate.
+// The newest schema, because the generator must write every column the app's Room expects.
 val schemaJson =
-    "${rootDir.absolutePath}/data/schemas/com.google.android.stardroid.data.SkyMapDatabase/1.json"
+    file("${rootDir.absolutePath}/data/schemas/com.google.android.stardroid.data.SkyMapDatabase")
+        .listFiles().orEmpty()
+        .mapNotNull { f -> f.nameWithoutExtension.toIntOrNull()?.let { it to f } }
+        .maxBy { it.first }.second.absolutePath
 val sourceData = "${rootDir.absolutePath}/source-data"
 
 tasks.withType<Test>().configureEach {
