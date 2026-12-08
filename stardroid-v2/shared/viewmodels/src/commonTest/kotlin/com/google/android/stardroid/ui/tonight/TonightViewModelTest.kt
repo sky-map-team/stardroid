@@ -28,6 +28,7 @@ import com.google.android.stardroid.text.TextSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -57,8 +58,8 @@ class TonightViewModelTest {
     private val now = LocalDateTime(2024, 8, 12, 18, 0, 0).toInstant(TimeZone.UTC)
 
     private fun viewModel(
-        location: LatLong? = LONDON,
         at: Instant = now,
+        location: LatLong? = LONDON,
         passes: suspend (LatLong) -> List<SatellitePass> = { emptyList() },
         notices: suspend () -> List<TonightNotice> = { emptyList() },
         analytics: Analytics = NoOpAnalytics,
@@ -72,7 +73,7 @@ class TonightViewModelTest {
             TonightWords(
                 NotificationText(TextSource { id, args -> "$id(${args.joinToString()})" }) { "t" },
                 formatTime = { "t" },
-                formatDate = { "date $it" },
+                formatDate = { it.toString() },
                 formatHour = { "h$it" },
             )
         },
@@ -141,6 +142,71 @@ class TonightViewModelTest {
         }
 
     @Test
+    fun `coming up lists the next events soonest first and leaves out tonight`() =
+        runTest(dispatcher) {
+            // The Perseids peak tonight, so they are a highlight and not coming up.
+            val vm = viewModel()
+            vm.open(SOURCE)
+            runCurrent()
+
+            val rows = vm.state.value!!.comingUp
+            assertThat(rows.size).isAtMost(3)
+            assertThat(rows.map { it.days }).isEqualTo(rows.map { it.days }.sorted())
+            assertThat(rows.any { it.targetId == "shower/perseids" }).isFalse()
+        }
+
+    @Test
+    fun `a coming-up shower row carries its name and days and date and card`() =
+        runTest(dispatcher) {
+            val vm = viewModel(at = LocalDateTime(2024, 7, 20, 18, 0, 0).toInstant(TimeZone.UTC))
+            vm.open(SOURCE)
+            runCurrent()
+
+            val row = vm.state.value!!.comingUp.single { it.kind == ComingUpKind.SHOWER_PEAK }
+            assertThat(row.title).isEqualTo("Perseids")
+            assertThat(row.days).isEqualTo(23)
+            assertThat(row.date).isEqualTo("2024-08-12")
+            assertThat(row.targetId).isEqualTo("shower/perseids")
+        }
+
+    @Test
+    fun `moon rows open the Moon and eclipse rows need a location`() =
+        runTest(dispatcher) {
+            val at = LocalDateTime(2024, 3, 20, 18, 0, 0).toInstant(TimeZone.UTC)
+            val vm = viewModel(at = at, location = null)
+            vm.open(SOURCE)
+            runCurrent()
+
+            val rows = vm.state.value!!.comingUp
+            assertThat(rows.any { it.kind == ComingUpKind.ECLIPSE }).isFalse()
+            rows.filter { it.kind != ComingUpKind.SHOWER_PEAK }
+                .forEach { assertThat(it.targetId).isEqualTo("planet/moon") }
+        }
+
+    @Test
+    fun `a shower peaking under a dark Moon is flagged as dark skies`() =
+        runTest(dispatcher) {
+            // New Moon 2023-08-16, so the 12th is a thin crescent; 2025-08-12 is nearly full.
+            val dark = darkSkiesFor(LocalDateTime(2023, 7, 20, 18, 0, 0))
+            val bright = darkSkiesFor(LocalDateTime(2025, 7, 20, 18, 0, 0))
+
+            assertThat(dark).isTrue()
+            assertThat(bright).isFalse()
+        }
+
+    @Test
+    fun `a solar eclipse row opens the Sun`() =
+        runTest(dispatcher) {
+            val at = LocalDateTime(2024, 3, 26, 18, 0, 0).toInstant(TimeZone.UTC)
+            val vm = viewModel(at = at, location = DENVER)
+            vm.open(SOURCE)
+            runCurrent()
+
+            val eclipse = vm.state.value!!.comingUp.single { it.kind == ComingUpKind.ECLIPSE }
+            assertThat(eclipse.targetId).isEqualTo("planet/sun")
+        }
+
+    @Test
     fun `without a location there is no header but there is a date`() =
         runTest(dispatcher) {
             val vm = viewModel(location = null)
@@ -150,7 +216,7 @@ class TonightViewModelTest {
             val state = vm.state.value!!
             assertThat(state.window).isNull()
             assertThat(state.header).isNull()
-            assertThat(state.date).isEqualTo("date 2024-08-12")
+            assertThat(state.date).isEqualTo("2024-08-12")
         }
 
     @Test
@@ -296,7 +362,15 @@ class TonightViewModelTest {
             assertThat(vm.state.value!!.notices.map { it.title }).isEqualTo(listOf("Second"))
         }
 
+    private suspend fun TestScope.darkSkiesFor(at: LocalDateTime): Boolean {
+        val vm = viewModel(at = at.toInstant(TimeZone.UTC))
+        vm.open(SOURCE)
+        runCurrent()
+        return vm.state.value!!.comingUp.single { it.kind == ComingUpKind.SHOWER_PEAK }.darkSkies
+    }
+
     private companion object {
+        val DENVER = LatLong(39.74, -104.99)
         const val SOURCE = AnalyticsEvents.TONIGHT_SOURCE_MENU
         val LONDON = LatLong(51.51, -0.13)
         val PERSEIDS =

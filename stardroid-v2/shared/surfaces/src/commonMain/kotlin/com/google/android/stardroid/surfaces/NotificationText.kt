@@ -216,7 +216,7 @@ class NotificationText(
         )
     }
 
-    private fun solarEclipseType(eclipse: SolarEclipseCircumstances): String =
+    fun solarEclipseType(eclipse: SolarEclipseCircumstances): String =
         texts.text(
             when {
                 eclipse.nearPathEdge && eclipse.pathType == SolarEclipseType.TOTAL ->
@@ -231,7 +231,7 @@ class NotificationText(
     private fun percentCovered(eclipse: SolarEclipseCircumstances): Int =
         (eclipse.obscuration * 100).roundToInt()
 
-    private fun eclipseType(eclipse: LunarEclipseCircumstances): String =
+    fun eclipseType(eclipse: LunarEclipseCircumstances): String =
         texts.text(
             when (eclipse.type) {
                 LunarEclipseType.TOTAL -> TextId.TONIGHT_LUNAR_ECLIPSE_TOTAL

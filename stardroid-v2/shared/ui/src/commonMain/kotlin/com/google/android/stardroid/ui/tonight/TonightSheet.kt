@@ -42,8 +42,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.analytics.AnalyticsEvents
-import com.google.android.stardroid.astronomy.LunarPhase
-import com.google.android.stardroid.events.CountdownTarget
 import com.google.android.stardroid.events.NightKind
 import com.google.android.stardroid.surfaces.HighlightDot
 import com.google.android.stardroid.surfaces.WidgetColors
@@ -55,17 +53,22 @@ import com.google.android.stardroid.ui.resources.countdown_new_moon
 import com.google.android.stardroid.ui.resources.countdown_shower_peak
 import com.google.android.stardroid.ui.resources.search_button
 import com.google.android.stardroid.ui.resources.tonight_announcements_heading
+import com.google.android.stardroid.ui.resources.tonight_coming_up_heading
+import com.google.android.stardroid.ui.resources.tonight_coming_up_new_moon_detail
+import com.google.android.stardroid.ui.resources.tonight_dark_skies
 import com.google.android.stardroid.ui.resources.tonight_dark_span
 import com.google.android.stardroid.ui.resources.tonight_find
 import com.google.android.stardroid.ui.resources.tonight_header_dark
 import com.google.android.stardroid.ui.resources.tonight_header_sunrise
 import com.google.android.stardroid.ui.resources.tonight_header_sunset
+import com.google.android.stardroid.ui.resources.tonight_in_days
 import com.google.android.stardroid.ui.resources.tonight_midnight_sun
 import com.google.android.stardroid.ui.resources.tonight_no_darkness
 import com.google.android.stardroid.ui.resources.tonight_polar_night
 import com.google.android.stardroid.ui.resources.tonight_quiet
-import com.google.android.stardroid.ui.resources.tonight_quiet_next
+import com.google.android.stardroid.ui.resources.tonight_quiet_detail
 import com.google.android.stardroid.ui.resources.tonight_sheet_title
+import com.google.android.stardroid.ui.resources.tonight_tomorrow
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -94,6 +97,11 @@ fun TonightSheet(
                 viewModel.close()
                 onOpenObject(it)
             },
+            onOpenComingUp = {
+                viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_COMING_UP, it)
+                viewModel.close()
+                onOpenObject(it)
+            },
             onSearch = {
                 viewModel.close()
                 onSearch(it)
@@ -111,6 +119,7 @@ fun TonightSheet(
 internal fun TonightContent(
     state: TonightState?,
     onOpenObject: (String) -> Unit,
+    onOpenComingUp: (String) -> Unit,
     onSearch: (String) -> Unit,
     onFind: (String) -> Unit,
 ) {
@@ -150,9 +159,17 @@ internal fun TonightContent(
             state.notices.forEach { Notice(it, onSearch) }
         }
         if (state.rows.isEmpty()) {
-            Quiet(state)
+            Quiet()
         } else {
             state.rows.forEach { Highlight(it, onOpenObject, onFind) }
+        }
+        if (state.comingUp.isNotEmpty()) {
+            Text(
+                stringResource(Res.string.tonight_coming_up_heading),
+                style = MaterialTheme.typography.titleSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            state.comingUp.forEach { ComingUpItem(it, onOpenComingUp) }
         }
     }
 }
@@ -283,38 +300,81 @@ private fun Highlight(
 }
 
 @Composable
-private fun Quiet(state: TonightState) {
+private fun Quiet() {
     Text(stringResource(Res.string.tonight_quiet), style = MaterialTheme.typography.bodyLarge)
-    val next = state.next ?: return
     Text(
-        formattedStringResource(
-            Res.string.tonight_quiet_next,
-            countdownName(next),
-            state.daysToNext,
-        ),
+        stringResource(Res.string.tonight_quiet_detail),
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
 }
 
 @Composable
-private fun countdownName(next: CountdownTarget): String =
-    when (next) {
-        is CountdownTarget.ToShowerPeak ->
-            formattedStringResource(Res.string.countdown_shower_peak, next.shower.name)
-        is CountdownTarget.ToMoonPhase ->
-            stringResource(
-                if (next.phase == LunarPhase.NEW) {
-                    Res.string.countdown_new_moon
-                } else {
-                    Res.string.countdown_full_moon
-                },
+private fun ComingUpItem(
+    row: ComingUpRow,
+    onOpenObject: (String) -> Unit,
+) {
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable { onOpenObject(row.targetId) }
+            .padding(vertical = 6.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        Box(
+            Modifier
+                .padding(top = 6.dp)
+                .size(8.dp)
+                .clip(CircleShape)
+                .background(dotColor(row.dot)),
+        )
+        Column(Modifier.weight(1f, fill = true)) {
+            Text(comingUpName(row), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                comingUpDetail(row),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+        Text(
+            if (row.days == 1) {
+                stringResource(Res.string.tonight_tomorrow)
+            } else {
+                formattedStringResource(Res.string.tonight_in_days, row.days)
+            },
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun comingUpName(row: ComingUpRow): String =
+    when (row.kind) {
+        ComingUpKind.SHOWER_PEAK ->
+            formattedStringResource(Res.string.countdown_shower_peak, row.title)
+        ComingUpKind.NEW_MOON -> stringResource(Res.string.countdown_new_moon)
+        ComingUpKind.FULL_MOON -> stringResource(Res.string.countdown_full_moon)
+        ComingUpKind.ECLIPSE -> row.title
     }
 
-internal fun dotColor(quality: Double): Color =
+@Composable
+private fun comingUpDetail(row: ComingUpRow): String {
+    val extra =
+        when {
+            row.kind == ComingUpKind.NEW_MOON ->
+                stringResource(Res.string.tonight_coming_up_new_moon_detail)
+            row.darkSkies -> stringResource(Res.string.tonight_dark_skies)
+            else -> null
+        }
+    return if (extra == null) row.date else "${row.date} · $extra"
+}
+
+internal fun dotColor(quality: Double): Color = dotColor(highlightDot(quality))
+
+private fun dotColor(dot: HighlightDot): Color =
     Color(
-        when (highlightDot(quality)) {
+        when (dot) {
             HighlightDot.GOLD -> WidgetColors.STAR_GOLD
             HighlightDot.BLUE -> WidgetColors.DOT_BLUE
             HighlightDot.DIM -> WidgetColors.DOT_DIM

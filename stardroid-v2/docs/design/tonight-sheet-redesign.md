@@ -613,10 +613,16 @@ sky.
 | Lunar eclipse within 180 days, visible from the location | `tonight_lunar_eclipse_*` | date | gold | `planet/moon` |
 | Solar eclipse within 180 days, visible from the location (D150) | `tonight_solar_eclipse_*` | date | gold | `planet/sun` |
 
-Skip anything tonight (it is already a highlight or the quiet line). Dates in the device's short
-date format (`TonightWords.formatDate`, §4.1).
+Only events from tomorrow on are listed (anything tonight is already a highlight or the quiet
+line): nothing on today's local date or already begun, no Moon phase within 24 hours (as
+`tonightSky` counts it), and nothing equal to an event in `shown`, the highlights the sheet lists,
+so a shower two days out isn't listed twice. The lunar eclipse is the first one from now with the
+Moon up for part of it where the user is; only the next eclipse of each kind is fetched, since they
+are about six months apart. Dates are in the device's short date format
+(`TonightWords.formatDate`, §4.1).
 
-Engine: in `:core:events`, next to the private `countdown` in `TonightSky.kt`:
+Engine: in `:core:events`, new file `ComingUp.kt`. The shower and Moon-phase finders it shares with
+`countdown` (`majorShowerPeaks`, `nextMoonExtremes`) are internal functions in `TonightSky.kt`:
 
 ```kotlin
 sealed interface ComingUp {
@@ -627,7 +633,7 @@ sealed interface ComingUp {
     data class SolarEclipse(val circumstances: SolarEclipseCircumstances) : ComingUp
 }
 
-fun comingUp(now: Instant, location: LatLong?, showers: List<MeteorShower>, zone: TimeZone, limit: Int = 3, ephemeris: Ephemeris = KeplerianEphemeris): List<ComingUp>
+fun comingUp(now: Instant, location: LatLong?, showers: List<MeteorShower>, zone: TimeZone, limit: Int = 3, ephemeris: Ephemeris = KeplerianEphemeris, shown: List<SkyEvent> = emptyList()): List<ComingUp>
 ```
 
 Reuse what `countdown` and the eclipse finders already use: `nextOccurrence` (make it `internal`),

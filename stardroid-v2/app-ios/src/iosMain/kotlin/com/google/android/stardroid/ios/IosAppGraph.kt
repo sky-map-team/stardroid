@@ -505,7 +505,7 @@ class IosAppGraph(
                 TonightWords(
                     NotificationText(loadTextSource(), format),
                     format,
-                    deviceShortDateFormat(),
+                    deviceDateFormat(),
                     deviceHourFormat(),
                 )
             },
