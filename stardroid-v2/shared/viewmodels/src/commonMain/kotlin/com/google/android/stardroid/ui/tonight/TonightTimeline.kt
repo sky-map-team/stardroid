@@ -149,6 +149,8 @@ data class TimelineLabels(
     val moon: MoonLabel?,
     /** One per [NightTimeline.lanes] entry, in the same order. */
     val lanes: List<LaneLabel>,
+    /** The pick lane's label, its object's name; null when [NightTimeline.pick] is. */
+    val pick: String?,
     /** The moment of opening when it is inside the span, else null: no now line, no dimming. */
     val now: Instant?,
     /** The screen-reader sentence, worded by the platform's sentences. */
@@ -197,12 +199,14 @@ fun timelineLabels(
     text: NotificationText,
     formatTime: (Instant) -> String,
     formatHour: (Int) -> String,
+    pickName: String? = null,
 ): TimelineLabels {
     val span = TimeSpan(timeline.window.start, timeline.window.end)
     return TimelineLabels(
         ticks = hourTicks(span, zone, formatHour),
         moon = moonLabel(timeline, formatTime),
         lanes = laneLabels(timeline, highlights, text, formatTime),
+        pick = timeline.pick?.let { pickName.orEmpty() },
         now = now.takeIf { it in span },
         describe = { timelineDescription(timeline, formatTime, it) },
     )

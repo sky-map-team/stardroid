@@ -128,8 +128,7 @@ class PickHistoryTest {
     private fun summary(option: PickOption) =
         listOf(
             option.candidate.id,
-            option.windowStart,
-            option.windowEnd,
+            option.window,
             option.score,
             option.reason,
         )

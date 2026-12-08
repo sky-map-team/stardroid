@@ -487,6 +487,8 @@ class IosAppGraph(
             location = { settings.savedLocation.first() },
             showers = { catalog().meteorShowers(locale.value).first() },
             passes = { tonightPasses(it) },
+            candidates = { catalog().featuredCandidates(locale.value) },
+            faintestLimit = { settings.faintestStarMagnitude.first() },
             notices = {
                 if (announcementsOn(experiments, settings)) {
                     tonightNotices(

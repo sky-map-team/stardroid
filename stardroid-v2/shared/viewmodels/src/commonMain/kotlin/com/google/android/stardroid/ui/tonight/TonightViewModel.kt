@@ -17,12 +17,14 @@ import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.SolarSystemBody
+import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.events.ComingUp
 import com.google.android.stardroid.events.NightKind
 import com.google.android.stardroid.events.NightTimeline
 import com.google.android.stardroid.events.NightWindow
+import com.google.android.stardroid.events.TonightPick
 import com.google.android.stardroid.events.comingUp
 import com.google.android.stardroid.events.nightTimeline
 import com.google.android.stardroid.events.nightWindow
@@ -76,6 +78,8 @@ data class TonightState(
     val timelineLabels: TimelineLabels?,
     val notices: List<TonightNotice>,
     val rows: List<TonightRow>,
+    /** Tonight's pick, or the no-location line; null when nothing qualifies (D151 §6.6). */
+    val pick: PickState?,
     val comingUp: List<ComingUpRow>,
 )
 
@@ -117,14 +121,20 @@ class TonightViewModel(
     private val passes: suspend (LatLong) -> List<SatellitePass>,
     private val notices: suspend () -> List<TonightNotice>,
     private val words: suspend () -> TonightWords,
+    /** The pick's pool, in the app's language: `featuredCandidates`. */
+    private val candidates: suspend () -> List<FeaturedCandidate>,
+    /** The user's faintest-star magnitude, null when unset. */
+    private val faintestLimit: suspend () -> Double?,
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
     private val limit: Int = SHEET_HIGHLIGHT_LIMIT,
     private val computeContext: CoroutineContext = Dispatchers.Default,
     private val analytics: Analytics = NoOpAnalytics,
+    // Outlives each open, so the pick's history is replayed once a block, not once an open.
+    private val pickCache: TonightPickCache = TonightPickCache(),
 ) : ViewModel() {
     private companion object {
         val EMPTY =
-            TonightState(null, null, null, null, null, emptyList(), emptyList(), emptyList())
+            TonightState(null, null, null, null, null, emptyList(), emptyList(), null, emptyList())
     }
 
     private val _visible = MutableStateFlow(false)
@@ -192,6 +202,12 @@ class TonightViewModel(
         // Not sky.sunset: after dark that is tomorrow's, and the sheet wants tonight's (D151 §4.2).
         val window =
             where?.let { guarded { withContext(computeContext) { nightWindow(at, it) } } }
+        val pick =
+            if (where != null && window != null && window.kind != NightKind.MIDNIGHT_SUN) {
+                guarded { tonightPick(window, where, showerList) }
+            } else {
+                null
+            }
         val timeline =
             if (where != null && window != null && window.kind != NightKind.MIDNIGHT_SUN) {
                 guarded {
@@ -201,6 +217,7 @@ class TonightViewModel(
                             where,
                             sky.highlights,
                             objectId = { it.targetObjectId },
+                            pick = pick,
                         )
                     }
                 }
@@ -218,6 +235,7 @@ class TonightViewModel(
                         text,
                         format,
                         wording.formatHour,
+                        pick?.candidate?.name,
                     )
                 }
             }
@@ -234,12 +252,27 @@ class TonightViewModel(
                     val line = text.highlight(it)
                     TonightRow(line.text, line.trailing, it.quality, it.targetObjectId)
                 },
+            pick =
+                when {
+                    where == null -> PickState.NoLocation
+                    pick == null -> null
+                    else -> guarded { pickCard(pick, at, where, text, format) }
+                },
             comingUp =
                 guarded {
                     comingUp(at, where, showerList, zone, shown = sky.highlights)
                         .map { comingUpRow(it, at, zone, text, wording.formatDate) }
                 } ?: emptyList(),
         )
+    }
+
+    private suspend fun tonightPick(
+        window: NightWindow,
+        where: LatLong,
+        showers: List<MeteorShower>,
+    ): TonightPick? {
+        val inputs = PickInputs(where, candidates(), faintestLimit(), showers)
+        return withContext(computeContext) { pickCache.pick(window, inputs) }
     }
 
     private fun comingUpRow(

@@ -209,8 +209,7 @@ internal class PickEvaluator(
                     (reason?.bonus ?: 0.0)
             return PickOption(
                 candidate = c.candidate,
-                windowStart = start,
-                windowEnd = end,
+                window = TimeSpan(start, end),
                 bestAltitudeDeg = bestAltitudeDeg,
                 meridianTime = c.transitNear(start + (end - start) / 2),
                 reason = reason,

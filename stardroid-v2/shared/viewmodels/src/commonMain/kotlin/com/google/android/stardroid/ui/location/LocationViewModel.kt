@@ -63,6 +63,23 @@ class LocationViewModel(
     /** v1's `showLocationToast`, minus the formatting: the UI owns the strings. */
     val toasts: SharedFlow<LocationToast> = _toasts.asSharedFlow()
 
+    private val _sheetRequested = MutableStateFlow(false)
+
+    /**
+     * Something outside the map (the Tonight sheet's no-location line) asked for the location
+     * sheet, which the map owns. A state rather than an event, so a map not yet composed still
+     * opens it.
+     */
+    val sheetRequested: StateFlow<Boolean> = _sheetRequested.asStateFlow()
+
+    fun requestSheet() {
+        _sheetRequested.value = true
+    }
+
+    fun sheetRequestHandled() {
+        _sheetRequested.value = false
+    }
+
     /** Last auto-announced place name; null after a manual entry or failed lookup. */
     private var lastAutoToastName: String? = null
 

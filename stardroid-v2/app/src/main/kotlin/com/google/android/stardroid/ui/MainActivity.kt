@@ -324,6 +324,10 @@ class MainActivity : ComponentActivity() {
                         catalogAccess.repository().meteorShowers(localeSource.current).first()
                     },
                     passes = { tonightSatellitePasses(appContext, it) },
+                    candidates = {
+                        catalogAccess.repository().featuredCandidates(localeSource.current)
+                    },
+                    faintestLimit = { settings.faintestStarMagnitude.first() },
                     notices = {
                         if (experimentConfig.isEnabled(Experiment.ANNOUNCEMENTS) &&
                             settings.announcementsEnabled.first()
@@ -733,11 +737,17 @@ class MainActivity : ComponentActivity() {
                 if (!gates.needsEula && !gates.needsWarmWelcome) {
                     TonightSheet(
                         viewModel = tonightViewModel,
+                        nightMode = nightMode,
                         onOpenObject = { objectInfoViewModel.show(CelestialObjectId(it)) },
                         onSearch = ::runSearch,
                         onFind = { id ->
                             navController.popBackStack(Routes.MAP, inclusive = false)
                             searchViewModel.selectById(CelestialObjectId(id))
+                        },
+                        // The map owns the location sheet, as for the menu's location item.
+                        onSetLocation = {
+                            navController.popBackStack(Routes.MAP, inclusive = false)
+                            locationViewModel.requestSheet()
                         },
                     )
                 }

@@ -61,6 +61,8 @@ data class NightTimeline(
     val moon: TimelineLane?,
     val moonIllumination: Double,
     val lanes: List<TimelineLane>,
+    /** Tonight's pick, solid over its window (§5.1); kept apart so it is drawn in its own colour. */
+    val pick: TimelineLane? = null,
 )
 
 private const val PLANET_LANE_MIN_ALT_DEG = 10.0
@@ -68,9 +70,9 @@ private const val RADIANT_LANE_MIN_ALT_DEG = 20.0
 private const val MAX_HIGHLIGHT_LANES = 3
 
 /**
- * Bands, the Moon lane and one lane per highlight across [window]. [objectId] names each
- * highlight's lane (the row's target, which lives above this module). Empty for a midnight sun:
- * the sheet draws no timeline then.
+ * Bands, the Moon lane, one lane per highlight and [pick]'s lane across [window]. [objectId] names
+ * each highlight's lane (the row's target, which lives above this module). Empty for a midnight
+ * sun: the sheet draws no timeline then.
  */
 fun nightTimeline(
     window: NightWindow,
@@ -78,6 +80,7 @@ fun nightTimeline(
     highlights: List<SkyEvent>,
     objectId: (SkyEvent) -> String,
     ephemeris: Ephemeris = KeplerianEphemeris,
+    pick: TonightPick? = null,
 ): NightTimeline {
     val span = TimeSpan(window.start, window.end)
     val moonIllumination =
@@ -144,7 +147,17 @@ fun nightTimeline(
             }.take(MAX_HIGHLIGHT_LANES)
             .toList()
 
-    return NightTimeline(window, bands, moon, moonIllumination, lanes)
+    val pickLane =
+        pick?.let { p ->
+            val start = maxOf(p.window.start, span.start)
+            val end = minOf(p.window.end, span.end)
+            val spans = if (start < end) listOf(TimeSpan(start, end)) else emptyList()
+            spans.takeIf { it.isNotEmpty() }?.let {
+                TimelineLane(p.candidate.id.value, TimelineMark.Bar(it, it))
+            }
+        }
+
+    return NightTimeline(window, bands, moon, moonIllumination, lanes, pickLane)
 }
 
 private fun twilightLevel(sunAltitudeDeg: Double): Int =

@@ -15,9 +15,13 @@ import com.google.android.stardroid.analytics.FakeAnalytics
 import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Equipment
+import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
+import com.google.android.stardroid.catalog.PickKind
 import com.google.android.stardroid.events.NightKind
+import com.google.android.stardroid.events.TimelineMark
 import com.google.android.stardroid.events.nightWindow
 import com.google.android.stardroid.events.tonightSky
 import com.google.android.stardroid.math.LatLong
@@ -40,6 +44,7 @@ import kotlinx.datetime.toInstant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.minutes
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TonightViewModelTest {
@@ -63,6 +68,8 @@ class TonightViewModelTest {
         passes: suspend (LatLong) -> List<SatellitePass> = { emptyList() },
         notices: suspend () -> List<TonightNotice> = { emptyList() },
         analytics: Analytics = NoOpAnalytics,
+        // Empty unless a test is about the pick: a block's replay is slow on the iOS simulator.
+        candidates: List<FeaturedCandidate> = emptyList(),
     ) = TonightViewModel(
         now = { at },
         location = { location },
@@ -77,6 +84,8 @@ class TonightViewModelTest {
                 formatHour = { "h$it" },
             )
         },
+        candidates = { candidates },
+        faintestLimit = { null },
         zone = { TimeZone.UTC },
         computeContext = dispatcher,
         analytics = analytics,
@@ -362,6 +371,70 @@ class TonightViewModelTest {
             assertThat(vm.state.value!!.notices.map { it.title }).isEqualTo(listOf("Second"))
         }
 
+    @Test
+    fun `tonight's pick is a card with its credit and a lane on the timeline`() =
+        runTest(dispatcher, timeout = PICK_TIMEOUT) {
+            val vm = viewModel(candidates = listOf(VEGA))
+            vm.open(SOURCE)
+            runCurrent()
+
+            val state = vm.state.value!!
+            val card = state.pick as PickState.Card
+            assertThat(card.objectId).isEqualTo("star/vega")
+            assertThat(card.name).isEqualTo("Vega")
+            assertThat(card.imageRef).isEqualTo("stars/vega.webp")
+            assertThat(card.credit).isEqualTo("NASA")
+            assertThat(card.equipment).isEqualTo(Equipment.NAKED_EYE)
+            assertThat(card.note).isEqualTo("A blue-white jewel.")
+            // Opened at 18:00 UTC, before dark: the line says from when.
+            assertThat(card.upNow).isFalse()
+
+            val lane = state.timeline!!.pick!!
+            assertThat(lane.objectId).isEqualTo("star/vega")
+            assertThat((lane.mark as TimelineMark.Bar).spans.isNotEmpty()).isTrue()
+            assertThat(state.timelineLabels!!.pick).isEqualTo("Vega")
+        }
+
+    @Test
+    fun `without a location the pick asks for one`() =
+        runTest(dispatcher) {
+            val vm = viewModel(location = null)
+            vm.open(SOURCE)
+            runCurrent()
+
+            assertThat(vm.state.value!!.pick).isEqualTo(PickState.NoLocation)
+        }
+
+    @Test
+    fun `when nothing qualifies there is no pick and no pick lane`() =
+        runTest(dispatcher, timeout = PICK_TIMEOUT) {
+            // Never above London's horizon.
+            val vm = viewModel(candidates = listOf(VEGA.copy(position = RaDec(0.0, -80.0))))
+            vm.open(SOURCE)
+            runCurrent()
+
+            val state = vm.state.value!!
+            assertThat(state.pick).isNull()
+            assertThat(state.timeline!!.pick).isNull()
+            assertThat(state.timelineLabels!!.pick).isNull()
+        }
+
+    @Test
+    fun `a pick tap logs its action and the object`() =
+        runTest(dispatcher) {
+            val analytics = FakeAnalytics()
+            val vm = viewModel(analytics = analytics)
+            vm.logAction(AnalyticsEvents.TONIGHT_ACTION_PICK_FIND, "star/vega")
+
+            assertThat(analytics.events.single().params)
+                .isEqualTo(
+                    mapOf(
+                        AnalyticsEvents.TONIGHT_ACTION to "pick_find",
+                        AnalyticsEvents.OBJECT_INFO_ID to "star/vega",
+                    ),
+                )
+        }
+
     private suspend fun TestScope.darkSkiesFor(at: LocalDateTime): Boolean {
         val vm = viewModel(at = at.toInstant(TimeZone.UTC))
         vm.open(SOURCE)
@@ -370,9 +443,26 @@ class TonightViewModelTest {
     }
 
     private companion object {
+        // A block's replay takes seconds on the iOS simulator, more on a loaded machine.
+        val PICK_TIMEOUT = 5.minutes
         val DENVER = LatLong(39.74, -104.99)
         const val SOURCE = AnalyticsEvents.TONIGHT_SOURCE_MENU
         val LONDON = LatLong(51.51, -0.13)
+        val VEGA =
+            FeaturedCandidate(
+                id = CelestialObjectId("star/vega"),
+                name = "Vega",
+                position = RaDec(279.23, 38.78),
+                kind = PickKind.STAR,
+                magnitude = 0.03,
+                equipment = Equipment.NAKED_EYE,
+                interest = 0.8,
+                needsDarkSky = false,
+                imageRef = "stars/vega.webp",
+                imageCredit = "NASA",
+                observingNote = "A blue-white jewel.",
+                description = "The fifth-brightest star.",
+            )
         val PERSEIDS =
             MeteorShower(
                 id = CelestialObjectId("shower/perseids"),

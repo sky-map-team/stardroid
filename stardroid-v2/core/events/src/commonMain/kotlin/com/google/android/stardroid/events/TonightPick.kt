@@ -32,8 +32,7 @@ import kotlin.time.Duration.Companion.seconds
 data class TonightPick(
     val candidate: FeaturedCandidate,
     /** The longest run of the dark window with the object high enough (§6.3, rule 1). */
-    val windowStart: Instant,
-    val windowEnd: Instant,
+    val window: TimeSpan,
     val bestAltitudeDeg: Double,
     /** The upper transit nearest the window's middle; it can fall outside the window. */
     val meridianTime: Instant,
@@ -142,8 +141,7 @@ internal enum class RotationRule { RECENT_REPEAT, SAME_KIND, CONSTELLATION_WEEK 
 /** A candidate that qualifies on a night, with everything its score and the card need. */
 internal class PickOption(
     val candidate: FeaturedCandidate,
-    val windowStart: Instant,
-    val windowEnd: Instant,
+    val window: TimeSpan,
     val bestAltitudeDeg: Double,
     val meridianTime: Instant,
     val reason: PickReason?,
@@ -151,8 +149,7 @@ internal class PickOption(
     /** A radiant constellation on its shower's peak night: exempt from rotation (D151k). */
     val showerPeak: Boolean = false,
 ) {
-    fun toPick() =
-        TonightPick(candidate, windowStart, windowEnd, bestAltitudeDeg, meridianTime, reason)
+    fun toPick() = TonightPick(candidate, window, bestAltitudeDeg, meridianTime, reason)
 }
 
 /** The night of [date] (its evening's local mean date) and who qualifies on it. */

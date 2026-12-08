@@ -200,6 +200,30 @@ class NightTimelineTest {
     }
 
     @Test
+    fun pickLane_isSolidOverThePicksWindow_apartFromTheHighlights() {
+        val dark = TimeSpan(window.darkStart!!, window.darkEnd!!)
+        val pick = TonightPick(candidate("dso/m45"), dark, 70.0, midpoint(dark), null)
+
+        val result = nightTimeline(window, LONDON, emptyList(), ::idOf, pick = pick)
+
+        assertThat(result.lanes).isEmpty()
+        assertThat(result.pick)
+            .isEqualTo(TimelineLane("dso/m45", TimelineMark.Bar(listOf(dark), listOf(dark))))
+    }
+
+    @Test
+    fun pickLane_isClampedToTheNight_andAbsentWithoutAPick() {
+        val late = TimeSpan(window.end - 1.hours, window.end + 3.hours)
+        val pick = TonightPick(candidate("star/vega"), late, 40.0, window.end, null)
+
+        val bar = nightTimeline(window, LONDON, emptyList(), ::idOf, pick = pick).pick!!.mark
+
+        assertThat((bar as TimelineMark.Bar).spans)
+            .containsExactly(TimeSpan(late.start, window.end))
+        assertThat(timeline(window).pick).isNull()
+    }
+
+    @Test
     fun midnightSun_hasNothingToDraw() {
         val sun = nightWindow(Instant.parse("2026-06-21T12:00:00Z"), ARCTIC)
 

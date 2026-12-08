@@ -86,7 +86,9 @@ internal fun TimelineCard(
         }
     val sentences = sentences()
     val description = remember(labels, sentences) { labels.describe(sentences) }
-    val laneCount = (if (timeline.moon != null) 1 else 0) + timeline.lanes.size
+    val laneCount =
+        (if (timeline.moon != null) 1 else 0) + timeline.lanes.size +
+            (if (timeline.pick != null) 1 else 0)
     val height = BAND_HEIGHT + LANE_HEIGHT * laneCount + AXIS_HEIGHT
     val span = TimeSpan(timeline.window.start, timeline.window.end)
 
@@ -103,6 +105,7 @@ internal fun TimelineCard(
     val dimColor = colors.surfaceContainerLow.copy(alpha = DIM_ALPHA)
     val tickColor = colors.outlineVariant
     val nowColor = colors.onSurface
+    val pickColor = colors.secondary
 
     Box(
         Modifier
@@ -145,7 +148,7 @@ internal fun TimelineCard(
                 )
             }
 
-            // The Moon's lane comes first, then the highlights'.
+            // The Moon's lane comes first, then the highlights', then the pick's.
             fun laneTop(index: Int) = BAND_HEIGHT.toPx() + LANE_HEIGHT.toPx() * index
             val firstHighlight = if (timeline.moon != null) 1 else 0
             timeline.moon?.let { moon ->
@@ -190,6 +193,16 @@ internal fun TimelineCard(
                 val label = labels.lanes[i].text
                 start?.let {
                     drawLabel(measurer, label, style.copy(color = color), x(it), top, w)
+                }
+            }
+            timeline.pick?.let { lane ->
+                val top = laneTop(firstHighlight + timeline.lanes.size)
+                val spans = (lane.mark as? TimelineMark.Bar)?.spans.orEmpty()
+                drawBars(spans, pickColor, top + LABEL_TO_BAR.toPx(), x)
+                val label = labels.pick
+                val start = spans.firstOrNull()?.start
+                if (label != null && start != null) {
+                    drawLabel(measurer, label, style.copy(color = pickColor), x(start), top, w)
                 }
             }
             val lanesBottom = BAND_HEIGHT.toPx() + LANE_HEIGHT.toPx() * laneCount

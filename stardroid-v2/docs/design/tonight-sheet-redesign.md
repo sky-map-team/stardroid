@@ -1,6 +1,6 @@
 # Detailed Design: Tonight Sheet Redesign
 
-**Status: APPROVED design, unbuilt.** Decision: **D151**. Issue: #1469. Builds on the Tonight
+**Status: APPROVED design, built (W1–W8).** Decision: **D151**. Issue: #1469. Builds on the Tonight
 sheet as it is today ([tonight-sheet.md](tonight-sheet.md), D149).
 
 Companion files:
@@ -306,6 +306,14 @@ As built (W5):
 - The description is built in the composable from `tonight_timeline_description_*`, because
   the view model cannot read Compose resources.
 
+As built (W8):
+
+- The pick's lane is `NightTimeline.pick`, not one of `lanes`, so it is drawn in
+  `colorScheme.secondary` rather than a dot colour and never counts against the three
+  highlight lanes. It is drawn last, solid over the pick's window clamped to the span, and
+  labelled with `TimelineLabels.pick` (the object's name). The screen-reader sentence doesn't
+  mention it: the card below says the same.
+
 ### 5.2 Model
 
 In `:core:events`, new file `NightTimeline.kt`, pure:
@@ -354,6 +362,11 @@ As built (W4):
   the middle of the span.
 - A highlight whose bar would be empty gets no lane, and at most three highlight lanes are kept.
 - For `MIDNIGHT_SUN` the timeline is empty (no bands, Moon or lanes): nothing is drawn.
+
+As built (W8): `nightTimeline` takes `pick: TonightPick? = null` last, after `ephemeris`, and
+returns its lane in a new field `NightTimeline.pick: TimelineLane?` (a `Bar` with
+`strong == spans`, like a shower's), with the object's catalog id. The view model works the
+pick out before the timeline so it can pass it in.
 
 The view model maps it to drawing positions with one pure function, tested on its own
 (`shared/viewmodels/.../ui/tonight/TonightTimeline.kt`), clamping times outside the span to
@@ -587,6 +600,34 @@ No location: instead of the card, one line `tonight_pick_no_location` = "Set you
 tonight\'s pick", opening the location screen (the map menu's location item does the same;
 reuse its callback). Nothing qualifies: no heading and no card.
 
+As built (W8):
+
+- **State.** `TonightState.pick: PickState?`: `PickState.NoLocation`, `PickState.Card` (every
+  text already worded but the strings: compass point, formatted times, note, and a `PickChip`
+  for the reason), or null when nothing qualifies, on a midnight-sun night, or when the pick
+  fails. That covers §10's planned `hasLocation`, which isn't added. `pickCard(...)` in
+  `shared/viewmodels/.../ui/tonight/TonightPickState.kt` builds the card and is tested on its own.
+- **Cache.** `TonightPickCache` (same file) lives as long as the view model. It keeps one
+  `PickHistory` with the `PickInputs` it was built from (location, candidate list,
+  faintest-star limit, showers) and reuses it while those are equal and `covers` the night, and
+  it keeps the last night's pick, so reopening the sheet the same night costs nothing. A mutex
+  keeps a reopened sheet's build from racing the cancelled one's. The view model runs it on
+  `computeContext`.
+- **Where and when.** The compass points are the highlights' (`NotificationText.compassPoint`,
+  `TextId.COMPASS_*`), which are abbreviations, so the line reads "High in the NE from 19:00 ·
+  best around 23:30", not the mockup's "east". `tonight_pick_where_now` is used while now is
+  inside the pick's window, with the compass point taken now rather than at the window's start;
+  opened after the window has ended, the line keeps the "from" form.
+- **Credit.** The bare credit, as in the mockup (not the full-screen viewer's "Image: %1$s").
+  The image box keeps its 16:9 size while the photo decodes or if it fails, and the credit
+  shows over it either way. In night mode the photo gets `nightPhotoFilter`, as on the info
+  card: `TonightSheet` takes `nightMode`.
+- **No location.** The heading stays and the line replaces the card. The location sheet belongs
+  to the map, so the line calls `LocationViewModel.requestSheet()`, a flag `MapScreen` turns
+  into the same `showLocationSheet = true` the menu item sets (Android pops back to the map
+  first, as Find does). It doesn't log the menu's `location_opened`.
+- **Analytics:** "More about it" and the image log `pick_card`, Find logs `pick_find` (§9).
+
 ### 6.7 Simulation before UI
 
 Before the pick is shown anywhere, W7 runs the picker over **every night of 2027** at latitudes
@@ -619,9 +660,8 @@ through `:data:generator:exportPickPool` (the same loader that builds the catalo
 `pickTonight` and `pickHistory` are in `core/events/.../TonightPick.kt`; the per-night rules
 are in `PickEvaluator.kt`, Algol in `AlgolMinima.kt`. Where W7 had to choose or depart:
 
-- **`TonightPick` has `windowStart` and `windowEnd`**, not `window: TimeSpan`: W4 defines
-  `TimeSpan` in `NightTimeline.kt`, and the two branches were built in parallel. W8 can swap them
-  for a `TimeSpan`.
+- **`TonightPick.window` is a `TimeSpan`.** W7 first had `windowStart` and `windowEnd`, because
+  W4's `TimeSpan` and W7 were built in parallel; W8 swapped them for W4's type.
 - **History replays from a fixed block start** (D151h). The doc's first plan, replaying the 90
   nights before tonight, starts from an empty history on a different night each time, so its
   idea of yesterday's pick was usually not what yesterday showed: the first simulation run had
@@ -893,9 +933,10 @@ Each is one PR. W1–W3 and W6 can start at once.
 
 - §6.3–6.5, §6.7. Depends on W1 (`nightWindow`) and W6 (`FeaturedCandidate`).
 - `pickTonight(night: NightWindow, location, candidates, faintestLimit, showers, ephemeris,
-  history: PickHistory? = null): TonightPick?` with `TonightPick(candidate, windowStart,
-  windowEnd, bestAltitudeDeg, meridianTime, reason: PickReason?)` (§6.8: `windowStart`/`windowEnd`
-  stand in for W4's `TimeSpan`), and `pickHistory(...)` with the same first six arguments.
+  history: PickHistory? = null): TonightPick?` with `TonightPick(candidate, window: TimeSpan,
+  bestAltitudeDeg, meridianTime, reason: PickReason?)` (W7 built it with `windowStart` and
+  `windowEnd`; W8 swapped them for W4's `TimeSpan`, §6.8), and `pickHistory(...)` with the same
+  first six arguments.
 - **Accept when:** the simulation report is committed; **the maintainer has reviewed it** and
   any pool or weight changes it called for are made.
 - **Tests:** each rule in §6.3 alone; telescope only when nothing else; each rotation rule and
@@ -908,6 +949,9 @@ Each is one PR. W1–W3 and W6 can start at once.
 - **Accept when:** the section looks like mockups 2 and 3 on both apps; Find and More work; the
   credit is always shown; the no-location line opens the location screen; nothing shows when no
   pick qualifies.
+- **Built.** Where it departs from the above, see "As built (W8)" in §5.1, §5.2 and §6.6, and
+  the Pixel timings in §6.8. New `TonightViewModel` inputs: `candidates` and `faintestLimit`
+  (§10), wired on both apps, plus `TonightSheet`'s `nightMode` and `onSetLocation`.
 
 ## 12. Strings added (English)
 
