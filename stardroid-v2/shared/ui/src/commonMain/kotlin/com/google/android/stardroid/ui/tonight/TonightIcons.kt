@@ -84,3 +84,53 @@ internal val DarkSkyIcon: ImageVector by lazy {
         "M18 3v4M16 5h4",
     )
 }
+
+internal val NakedEyeIcon: ImageVector by lazy {
+    strokeIcon(
+        "NakedEye",
+        2f,
+        "M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z",
+        "M9.5 12a2.5 2.5 0 1 0 5 0a2.5 2.5 0 1 0 -5 0",
+    )
+}
+
+internal val BinocularsIcon: ImageVector by lazy {
+    strokeIcon(
+        "Binoculars",
+        2f,
+        "M2.5 15a4 4 0 1 0 8 0a4 4 0 1 0 -8 0",
+        "M13.5 15a4 4 0 1 0 8 0a4 4 0 1 0 -8 0",
+        "M10.5 15h3M5 11l2-6h3l1 4M19 11l-2-6h-3l-1 4",
+    )
+}
+
+internal val TelescopeIcon: ImageVector by lazy {
+    strokeIcon(
+        "Telescope",
+        2f,
+        "M3 13l12-6 2 4-12 6z",
+        "M15 7l2.5-1.2 2 4L17 11",
+        "M10 15l-3 6M10 15l3 6",
+    )
+}
+
+internal val BrightMoonIcon: ImageVector by lazy {
+    strokeIcon("BrightMoon", 2f, "M5 12a7 7 0 1 0 14 0a7 7 0 1 0 -14 0")
+}
+
+internal val StarIcon: ImageVector by lazy {
+    ImageVector
+        .Builder(
+            name = "Star",
+            defaultWidth = 24.dp,
+            defaultHeight = 24.dp,
+            viewportWidth = 24f,
+            viewportHeight = 24f,
+        ).addPath(
+            pathData =
+                addPathNodes(
+                    "M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.2 6.6 19.2l1.3-6-4.5-4 6-.6z",
+                ),
+            fill = SolidColor(Color.Black),
+        ).build()
+}

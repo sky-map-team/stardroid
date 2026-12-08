@@ -121,6 +121,19 @@ class LocationViewModelTest {
     }
 
     @Test
+    fun `a request for the location sheet holds until the map handles it`() =
+        runTest(dispatcher.scheduler) {
+            val vm = LocationViewModel(controller(backgroundScope), geocoding)
+            assertThat(vm.sheetRequested.value).isFalse()
+
+            vm.requestSheet()
+            assertThat(vm.sheetRequested.value).isTrue()
+
+            vm.sheetRequestHandled()
+            assertThat(vm.sheetRequested.value).isFalse()
+        }
+
+    @Test
     fun `resolving a place fills the resolved coordinates`() =
         runTest(dispatcher.scheduler) {
             val paris = LatLong(48.85, 2.35)

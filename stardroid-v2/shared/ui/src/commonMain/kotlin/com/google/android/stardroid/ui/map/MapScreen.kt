@@ -197,6 +197,15 @@ fun MapScreen(
     var showSearchDialog by rememberSaveable { mutableStateOf(false) }
     var showLocationSheet by rememberSaveable { mutableStateOf(false) }
     var showManualLocationDialog by rememberSaveable { mutableStateOf(false) }
+    // The Tonight sheet's no-location line opens the same sheet as the menu's location item.
+    // Always consumed, and dropped while something covers the map, so it can't open later.
+    val locationSheetRequested by locationViewModel.sheetRequested.collectAsStateWithLifecycle()
+    LaunchedEffect(locationSheetRequested) {
+        if (locationSheetRequested) {
+            if (!covered) showLocationSheet = true
+            locationViewModel.sheetRequestHandled()
+        }
+    }
     // Saveable via its own imageRef/name/credit strings — ObjectInfo itself isn't parcelable
     // and the full card doesn't need to survive rotation, just what the overlay renders.
     var expandedImage by rememberSaveable(stateSaver = ExpandedImageSaver) {

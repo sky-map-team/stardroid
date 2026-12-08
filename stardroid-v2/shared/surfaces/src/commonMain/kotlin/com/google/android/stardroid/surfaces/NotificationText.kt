@@ -54,7 +54,7 @@ class NotificationText(
             location?.let {
                 texts.text(
                     TextId.NOTIF_SHOWER_DIRECTION,
-                    cardinal(azimuthDeg(peak.shower.radiant, peak.peakTime, it)),
+                    compassPoint(azimuthDeg(peak.shower.radiant, peak.peakTime, it)),
                 )
             }
         val moonLine =
@@ -86,7 +86,7 @@ class NotificationText(
                     ),
                     texts.text(
                         TextId.TONIGHT_TRAILING_DIRECTION,
-                        cardinal(event.azimuthDeg),
+                        compassPoint(event.azimuthDeg),
                         event.bestAltitudeDeg.roundToInt(),
                     ),
                 )
@@ -262,7 +262,8 @@ class NotificationText(
             else -> satelliteName
         }
 
-    private fun cardinal(azimuthDeg: Double): String =
+    /** The 16-point compass name for [azimuthDeg], as the rows and notifications word it. */
+    fun compassPoint(azimuthDeg: Double): String =
         texts.text(TextId.compass(compassPointIndex(azimuthDeg)))
 
     private fun bodyName(body: SolarSystemBody): String =

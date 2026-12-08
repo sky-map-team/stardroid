@@ -31,9 +31,9 @@ class PickQualificationTest {
     fun `an object high through the dark window qualifies with its longest run as the window`() {
         val option = evaluate(listOf(candidate("dso/a"))).single()
 
-        assertThat(option.windowStart).isAtLeast(JAN_NIGHT.darkStart!!)
-        assertThat(option.windowEnd).isAtMost(JAN_NIGHT.darkEnd!!)
-        assertThat(option.windowEnd - option.windowStart).isAtLeast(6.hours)
+        assertThat(option.window.start).isAtLeast(JAN_NIGHT.darkStart!!)
+        assertThat(option.window.end).isAtMost(JAN_NIGHT.darkEnd!!)
+        assertThat(option.window.end - option.window.start).isAtLeast(6.hours)
         assertThat(option.bestAltitudeDeg).isAtLeast(89.0)
         assertThat(option.meridianTime - JAN_DARK_MIDDLE).isIn(-1.minutes..1.minutes)
     }
@@ -67,8 +67,8 @@ class PickQualificationTest {
         assertThat(evaluate(listOf(galaxy), night = noAstro)).isEmpty()
         assertThat(evaluate(listOf(candidate("dso/c")), night = noAstro)).hasSize(1)
         val option = evaluate(listOf(galaxy)).single()
-        assertThat(option.windowStart).isAtLeast(JAN_NIGHT.astroStart!!)
-        assertThat(option.windowEnd).isAtMost(JAN_NIGHT.astroEnd!!)
+        assertThat(option.window.start).isAtLeast(JAN_NIGHT.astroStart!!)
+        assertThat(option.window.end).isAtMost(JAN_NIGHT.astroEnd!!)
     }
 
     // Rule 3: the Moon allows it.
@@ -158,8 +158,8 @@ class PickQualificationTest {
 
         val option = options.single()
         assertThat(option.candidate.id.value).isEqualTo("star/bright")
-        assertThat(option.windowStart).isAtLeast(night.start)
-        assertThat(option.windowEnd).isAtMost(night.end)
+        assertThat(option.window.start).isAtLeast(night.start)
+        assertThat(option.window.end).isAtMost(night.end)
     }
 
     @Test

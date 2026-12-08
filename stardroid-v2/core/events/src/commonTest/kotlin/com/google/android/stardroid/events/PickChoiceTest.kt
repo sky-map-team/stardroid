@@ -354,8 +354,7 @@ class PickChoiceTest {
         peak: Boolean = false,
     ) = PickOption(
         candidate = candidate(id, kind, equipment = equipment),
-        windowStart = JAN_NIGHT.darkStart!!,
-        windowEnd = JAN_NIGHT.darkEnd!!,
+        window = TimeSpan(JAN_NIGHT.darkStart!!, JAN_NIGHT.darkEnd!!),
         bestAltitudeDeg = 60.0,
         meridianTime = JAN_DARK_MIDDLE,
         reason = null,
@@ -374,5 +373,5 @@ class PickChoiceTest {
 
     /** The same object as a past night's pick. */
     private fun PickOption.copied() =
-        PickOption(candidate, windowStart, windowEnd, bestAltitudeDeg, meridianTime, reason, score)
+        PickOption(candidate, window, bestAltitudeDeg, meridianTime, reason, score)
 }

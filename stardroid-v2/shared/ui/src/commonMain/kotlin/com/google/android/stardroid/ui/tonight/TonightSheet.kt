@@ -73,17 +73,18 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The Tonight sheet (D149): sun times, active announcements and every highlight, wrapped rather
- * than cut off. A row opens its object's card via [onOpenObject]; an announcement that carries a
- * search runs it via [onSearch]. A row's Find button points the map at it via [onFind].
+ * The Tonight sheet (D149). [nightMode] is for the pick's photo, which needs the red tint
+ * explicitly; [onSetLocation] opens the map's location sheet, from the pick's no-location line.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TonightSheet(
     viewModel: TonightViewModel,
+    nightMode: Boolean,
     onOpenObject: (String) -> Unit,
     onSearch: (String) -> Unit,
     onFind: (String) -> Unit,
+    onSetLocation: () -> Unit,
 ) {
     val visible by viewModel.visible.collectAsState()
     val state by viewModel.state.collectAsState()
@@ -92,6 +93,7 @@ fun TonightSheet(
     ModalBottomSheet(onDismissRequest = viewModel::close) {
         TonightContent(
             state = state,
+            nightMode = nightMode,
             onOpenObject = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_CARD, it)
                 viewModel.close()
@@ -111,6 +113,20 @@ fun TonightSheet(
                 viewModel.close()
                 onFind(it)
             },
+            onOpenPick = {
+                viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_PICK_CARD, it)
+                viewModel.close()
+                onOpenObject(it)
+            },
+            onFindPick = {
+                viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_PICK_FIND, it)
+                viewModel.close()
+                onFind(it)
+            },
+            onSetLocation = {
+                viewModel.close()
+                onSetLocation()
+            },
         )
     }
 }
@@ -118,10 +134,14 @@ fun TonightSheet(
 @Composable
 internal fun TonightContent(
     state: TonightState?,
+    nightMode: Boolean,
     onOpenObject: (String) -> Unit,
     onOpenComingUp: (String) -> Unit,
     onSearch: (String) -> Unit,
     onFind: (String) -> Unit,
+    onOpenPick: (String) -> Unit,
+    onFindPick: (String) -> Unit,
+    onSetLocation: () -> Unit,
 ) {
     Column(
         Modifier
@@ -149,7 +169,9 @@ internal fun TonightContent(
         state.header?.let { Header(it) }
         val timeline = state.timeline
         val labels = state.timelineLabels
-        if (timeline != null && labels != null) TimelineCard(timeline, labels)
+        if (timeline != null && labels != null) {
+            TimelineCard(timeline, labels, pickPending = state.pick == PickState.Loading)
+        }
         if (state.notices.isNotEmpty()) {
             Text(
                 stringResource(Res.string.tonight_announcements_heading),
@@ -163,6 +185,7 @@ internal fun TonightContent(
         } else {
             state.rows.forEach { Highlight(it, onOpenObject, onFind) }
         }
+        state.pick?.let { PickSection(it, nightMode, onOpenPick, onFindPick, onSetLocation) }
         if (state.comingUp.isNotEmpty()) {
             Text(
                 stringResource(Res.string.tonight_coming_up_heading),

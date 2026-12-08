@@ -131,10 +131,13 @@ import com.google.android.stardroid.ui.startup.VersionBanner
 import com.google.android.stardroid.ui.startup.WhatsNewDialog
 import com.google.android.stardroid.ui.theme.SkyMapTheme
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
+import com.google.android.stardroid.ui.tonight.TonightPickCache
+import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
 import com.google.android.stardroid.ui.tonight.TonightSheet
 import com.google.android.stardroid.ui.tonight.TonightViewModel
 import com.google.android.stardroid.ui.tonight.TonightWords
 import com.google.android.stardroid.ui.tonight.loadTextSource
+import com.google.android.stardroid.ui.tonight.pickInputs
 import com.google.android.stardroid.widget.MoonWidget
 import com.google.android.stardroid.widget.MoonWidgetReceiver
 import com.google.android.stardroid.widget.TonightWidget
@@ -198,6 +201,10 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var announcementState: AnnouncementState
 
     @Inject lateinit var catalogAccess: CatalogAccess
+
+    @Inject lateinit var tonightPickCache: TonightPickCache
+
+    @Inject lateinit var tonightPickWarmUp: TonightPickWarmUp
 
     @Inject lateinit var skySettings: SkySettings
 
@@ -324,6 +331,9 @@ class MainActivity : ComponentActivity() {
                         catalogAccess.repository().meteorShowers(localeSource.current).first()
                     },
                     passes = { tonightSatellitePasses(appContext, it) },
+                    pickInputs = {
+                        pickInputs(it, catalogAccess.repository(), settings, localeSource.current)
+                    },
                     notices = {
                         if (experimentConfig.isEnabled(Experiment.ANNOUNCEMENTS) &&
                             settings.announcementsEnabled.first()
@@ -349,6 +359,10 @@ class MainActivity : ComponentActivity() {
                         )
                     },
                     analytics = analytics,
+                    pick = { night, inputs ->
+                        tonightPickWarmUp.hurry()
+                        tonightPickCache.pick(night, inputs)
+                    },
                 )
             }
         }
@@ -672,6 +686,9 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+        // Once per process (D151m): a recreated activity doesn't start it again.
+        tonightPickWarmUp.start()
+
         val appVersionName =
             runCatching { packageManager.getPackageInfo(packageName, 0).versionName }
                 .getOrNull()
@@ -733,11 +750,17 @@ class MainActivity : ComponentActivity() {
                 if (!gates.needsEula && !gates.needsWarmWelcome) {
                     TonightSheet(
                         viewModel = tonightViewModel,
+                        nightMode = nightMode,
                         onOpenObject = { objectInfoViewModel.show(CelestialObjectId(it)) },
                         onSearch = ::runSearch,
                         onFind = { id ->
                             navController.popBackStack(Routes.MAP, inclusive = false)
                             searchViewModel.selectById(CelestialObjectId(id))
+                        },
+                        // The map owns the location sheet, as for the menu's location item.
+                        onSetLocation = {
+                            navController.popBackStack(Routes.MAP, inclusive = false)
+                            locationViewModel.requestSheet()
                         },
                     )
                 }

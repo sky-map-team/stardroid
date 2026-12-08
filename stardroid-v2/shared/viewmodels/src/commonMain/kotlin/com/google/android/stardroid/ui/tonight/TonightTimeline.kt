@@ -13,6 +13,7 @@ import com.google.android.stardroid.events.NightTimeline
 import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.events.TimelineMark
+import com.google.android.stardroid.events.TonightPick
 import com.google.android.stardroid.surfaces.NotificationText
 import com.google.android.stardroid.surfaces.targetObjectId
 import kotlinx.datetime.Instant
@@ -149,6 +150,8 @@ data class TimelineLabels(
     val moon: MoonLabel?,
     /** One per [NightTimeline.lanes] entry, in the same order. */
     val lanes: List<LaneLabel>,
+    /** The pick lane's label, its object's name; null when [NightTimeline.pick] is. */
+    val pick: String?,
     /** The moment of opening when it is inside the span, else null: no now line, no dimming. */
     val now: Instant?,
     /** The screen-reader sentence, worded by the platform's sentences. */
@@ -197,12 +200,14 @@ fun timelineLabels(
     text: NotificationText,
     formatTime: (Instant) -> String,
     formatHour: (Int) -> String,
+    pick: TonightPick? = null,
 ): TimelineLabels {
     val span = TimeSpan(timeline.window.start, timeline.window.end)
     return TimelineLabels(
         ticks = hourTicks(span, zone, formatHour),
         moon = moonLabel(timeline, formatTime),
         lanes = laneLabels(timeline, highlights, text, formatTime),
+        pick = pick?.candidate?.name?.takeIf { timeline.pick != null },
         now = now.takeIf { it in span },
         describe = { timelineDescription(timeline, formatTime, it) },
     )

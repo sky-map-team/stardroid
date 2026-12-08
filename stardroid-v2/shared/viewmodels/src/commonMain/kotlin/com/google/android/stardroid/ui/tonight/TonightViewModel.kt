@@ -23,6 +23,7 @@ import com.google.android.stardroid.events.ComingUp
 import com.google.android.stardroid.events.NightKind
 import com.google.android.stardroid.events.NightTimeline
 import com.google.android.stardroid.events.NightWindow
+import com.google.android.stardroid.events.TonightPick
 import com.google.android.stardroid.events.comingUp
 import com.google.android.stardroid.events.nightTimeline
 import com.google.android.stardroid.events.nightWindow
@@ -76,6 +77,8 @@ data class TonightState(
     val timelineLabels: TimelineLabels?,
     val notices: List<TonightNotice>,
     val rows: List<TonightRow>,
+    /** Tonight's pick, or the no-location line; null when nothing qualifies (D151 §6.6). */
+    val pick: PickState?,
     val comingUp: List<ComingUpRow>,
 )
 
@@ -106,9 +109,9 @@ class TonightWords(
 )
 
 /**
- * The Tonight sheet (D149): tonight's highlights in full, the sun times and any active
- * announcements. Read-only; the wording is the shared [NotificationText], so it can't disagree
- * with the widget or the digest.
+ * The Tonight sheet (D149): tonight's highlights in full, the sun times, any active
+ * announcements and tonight's pick. Read-only; the wording is the shared [NotificationText], so
+ * it can't disagree with the widget or the digest.
  */
 class TonightViewModel(
     private val now: () -> Instant,
@@ -117,14 +120,18 @@ class TonightViewModel(
     private val passes: suspend (LatLong) -> List<SatellitePass>,
     private val notices: suspend () -> List<TonightNotice>,
     private val words: suspend () -> TonightWords,
+    /** [pickInputs], read as the warm-up reads them, so the two share the cache's key. */
+    private val pickInputs: suspend (LatLong) -> PickInputs,
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
     private val limit: Int = SHEET_HIGHLIGHT_LIMIT,
     private val computeContext: CoroutineContext = Dispatchers.Default,
     private val analytics: Analytics = NoOpAnalytics,
+    // The app's one TonightPickCache, which the warm-up also fills (D151m).
+    private val pick: suspend (NightWindow, PickInputs) -> TonightPick? = TonightPickCache()::pick,
 ) : ViewModel() {
     private companion object {
         val EMPTY =
-            TonightState(null, null, null, null, null, emptyList(), emptyList(), emptyList())
+            TonightState(null, null, null, null, null, emptyList(), emptyList(), null, emptyList())
     }
 
     private val _visible = MutableStateFlow(false)
@@ -148,7 +155,11 @@ class TonightViewModel(
             viewModelScope.launch {
                 // Opened from a notification tap: a catalog or I/O failure shows an empty sheet
                 // rather than taking the app down.
-                _state.value = guarded { build() } ?: EMPTY
+                val built = guarded { build() }
+                _state.value = built?.state ?: EMPTY
+                // The pick can take over a second the first time, so the sheet shows first.
+                val finish = built?.finish ?: return@launch
+                _state.value = guarded { finish() } ?: built.state.copy(pick = null)
             }
     }
 
@@ -171,7 +182,13 @@ class TonightViewModel(
         _visible.value = false
     }
 
-    private suspend fun build(): TonightState {
+    /** The sheet without its pick, and how to finish it once the pick is worked out (D151m). */
+    private class Built(
+        val state: TonightState,
+        val finish: (suspend () -> TonightState)?,
+    )
+
+    private suspend fun build(): Built {
         val at = now()
         val where = location()
         val showerList = showers()
@@ -192,55 +209,82 @@ class TonightViewModel(
         // Not sky.sunset: after dark that is tomorrow's, and the sheet wants tonight's (D151 §4.2).
         val window =
             where?.let { guarded { withContext(computeContext) { nightWindow(at, it) } } }
-        val timeline =
-            if (where != null && window != null && window.kind != NightKind.MIDNIGHT_SUN) {
+        // The timeline and the pick both need a night with darkness in it.
+        val night = window?.takeIf { it.kind != NightKind.MIDNIGHT_SUN }
+
+        suspend fun timelineWith(pick: TonightPick?): Pair<NightTimeline, TimelineLabels?>? {
+            if (where == null || night == null) return null
+            val timeline =
                 guarded {
                     withContext(computeContext) {
                         nightTimeline(
-                            window,
+                            night,
                             where,
                             sky.highlights,
                             objectId = { it.targetObjectId },
+                            pick = pick,
                         )
                     }
-                }
-            } else {
-                null
-            }
-        val timelineLabels =
-            timeline?.let {
+                } ?: return null
+            val labels =
                 guarded {
                     timelineLabels(
-                        it,
+                        timeline,
                         sky.highlights,
                         at,
-                        zone(),
+                        zone,
                         text,
                         format,
                         wording.formatHour,
+                        pick,
                     )
                 }
-            }
-        return TonightState(
-            date = wording.formatDate(today),
-            window = window,
-            header = window?.let { tonightHeader(it, format) },
-            timeline = timeline,
-            timelineLabels = timelineLabels,
-            // A bad announcement source must not hide the highlights.
-            notices = guarded { notices() } ?: emptyList(),
-            rows =
-                sky.highlights.map {
-                    val line = text.highlight(it)
-                    TonightRow(line.text, line.trailing, it.quality, it.targetObjectId)
-                },
-            comingUp =
-                guarded {
-                    comingUp(at, where, showerList, zone, shown = sky.highlights)
-                        .map { comingUpRow(it, at, zone, text, wording.formatDate) }
-                } ?: emptyList(),
-        )
+            return timeline to labels
+        }
+
+        val timeline = timelineWith(null)
+        val state =
+            TonightState(
+                date = wording.formatDate(today),
+                window = window,
+                header = window?.let { tonightHeader(it, format) },
+                timeline = timeline?.first,
+                timelineLabels = timeline?.second,
+                // A bad announcement source must not hide the highlights.
+                notices = guarded { notices() } ?: emptyList(),
+                rows =
+                    sky.highlights.map {
+                        val line = text.highlight(it)
+                        TonightRow(line.text, line.trailing, it.quality, it.targetObjectId)
+                    },
+                pick =
+                    when {
+                        where == null -> PickState.NoLocation
+                        night == null -> null
+                        else -> PickState.Loading
+                    },
+                comingUp =
+                    guarded {
+                        comingUp(at, where, showerList, zone, shown = sky.highlights)
+                            .map { comingUpRow(it, at, zone, text, wording.formatDate) }
+                    } ?: emptyList(),
+            )
+        if (where == null || night == null) return Built(state, null)
+        return Built(state) {
+            val pick = guarded { tonightPick(night, where) }
+            val withPick = if (pick == null) timeline else timelineWith(pick) ?: timeline
+            state.copy(
+                timeline = withPick?.first,
+                timelineLabels = withPick?.second,
+                pick = pick?.let { guarded { pickCard(it, at, where, text, format) } },
+            )
+        }
     }
+
+    private suspend fun tonightPick(
+        night: NightWindow,
+        where: LatLong,
+    ): TonightPick? = withContext(computeContext) { pick(night, pickInputs(where)) }
 
     private fun comingUpRow(
         event: ComingUp,

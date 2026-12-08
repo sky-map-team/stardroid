@@ -15,20 +15,34 @@ import com.google.android.stardroid.analytics.FakeAnalytics
 import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Equipment
+import com.google.android.stardroid.catalog.FeaturedCandidate
+import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
+import com.google.android.stardroid.catalog.PickKind
 import com.google.android.stardroid.events.NightKind
+import com.google.android.stardroid.events.NightWindow
+import com.google.android.stardroid.events.TimeSpan
+import com.google.android.stardroid.events.TimelineMark
+import com.google.android.stardroid.events.TonightPick
 import com.google.android.stardroid.events.nightWindow
 import com.google.android.stardroid.events.tonightSky
+import com.google.android.stardroid.layers.FakeCatalogRepository
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
+import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.surfaces.NotificationText
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.text.TextSource
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -40,10 +54,22 @@ import kotlinx.datetime.toInstant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TonightViewModelTest {
     private val dispatcher = StandardTestDispatcher()
+    private val catalog =
+        FakeCatalogRepository().apply {
+            featured = listOf(VEGA)
+            showers.value = listOf(PERSEIDS)
+        }
+    private val settings = FakeSettings().apply { faintestStarState.value = 5.5 }
+
+    // As both apps wire the sheet and the warm-up.
+    private val inputs: suspend (LatLong) -> PickInputs = {
+        pickInputs(it, catalog, settings, LocaleSpec("en"))
+    }
 
     @BeforeTest
     fun setUp() {
@@ -63,6 +89,8 @@ class TonightViewModelTest {
         passes: suspend (LatLong) -> List<SatellitePass> = { emptyList() },
         notices: suspend () -> List<TonightNotice> = { emptyList() },
         analytics: Analytics = NoOpAnalytics,
+        // A fake: the real replay takes seconds on the iOS simulator; TonightPickStateTest has it.
+        pick: suspend (NightWindow, PickInputs) -> TonightPick? = { _, _ -> null },
     ) = TonightViewModel(
         now = { at },
         location = { location },
@@ -77,9 +105,11 @@ class TonightViewModelTest {
                 formatHour = { "h$it" },
             )
         },
+        pickInputs = inputs,
         zone = { TimeZone.UTC },
         computeContext = dispatcher,
         analytics = analytics,
+        pick = pick,
     )
 
     @Test
@@ -362,6 +392,148 @@ class TonightViewModelTest {
             assertThat(vm.state.value!!.notices.map { it.title }).isEqualTo(listOf("Second"))
         }
 
+    @Test
+    fun `the sheet shows before the pick and keeps its place until it arrives`() =
+        runTest(dispatcher) {
+            val arrived = CompletableDeferred<TonightPick?>()
+            val vm = viewModel(pick = { _, _ -> arrived.await() })
+            vm.open(SOURCE)
+            runCurrent()
+
+            val first = vm.state.value!!
+            assertThat(first.pick).isEqualTo(PickState.Loading)
+            assertThat(first.header).isNotNull()
+            assertThat(first.timeline!!.pick).isNull()
+
+            arrived.complete(vegaPick(first.window!!))
+            runCurrent()
+
+            assertThat(vm.state.value!!.pick is PickState.Card).isTrue()
+        }
+
+    @Test
+    fun `tonight's pick is a card with its credit and a lane on the timeline`() =
+        runTest(dispatcher) {
+            var asked: PickInputs? = null
+            val vm =
+                viewModel(
+                    pick = { night, inputs ->
+                        asked = inputs
+                        vegaPick(night)
+                    },
+                )
+            vm.open(SOURCE)
+            runCurrent()
+
+            assertThat(asked).isEqualTo(PickInputs(LONDON, listOf(VEGA), 5.5, listOf(PERSEIDS)))
+            val state = vm.state.value!!
+            val card = state.pick as PickState.Card
+            assertThat(card.objectId).isEqualTo("star/vega")
+            assertThat(card.name).isEqualTo("Vega")
+            assertThat(card.imageRef).isEqualTo("stars/vega.webp")
+            assertThat(card.credit).isEqualTo("NASA")
+            assertThat(card.equipment).isEqualTo(Equipment.NAKED_EYE)
+            assertThat(card.note).isEqualTo("A blue-white jewel.")
+            // Opened at 18:00 UTC, before dark: the line says from when.
+            assertThat(card.upNow).isFalse()
+
+            val lane = state.timeline!!.pick!!
+            assertThat(lane.objectId).isEqualTo("star/vega")
+            assertThat((lane.mark as TimelineMark.Bar).spans.isNotEmpty()).isTrue()
+            assertThat(state.timelineLabels!!.pick).isEqualTo("Vega")
+        }
+
+    @Test
+    fun `the warm-up asks the cache with the same inputs as the sheet`() =
+        runTest(dispatcher) {
+            val asked = mutableListOf<PickInputs>()
+            val record: suspend (NightWindow, PickInputs) -> TonightPick? = { _, inputs ->
+                asked += inputs
+                null
+            }
+            viewModel(pick = record).open(SOURCE)
+            runCurrent()
+            backgroundScope.launch {
+                TonightPickWarmUp(
+                    pick = record,
+                    locations = flowOf(LONDON),
+                    inputs = inputs,
+                    now = { now },
+                    context = dispatcher,
+                ).run()
+            }
+            advanceTimeBy(10.seconds)
+            runCurrent()
+
+            assertThat(asked).hasSize(2)
+            assertThat(asked[1]).isEqualTo(asked[0])
+        }
+
+    @Test
+    fun `without a location the pick asks for one`() =
+        runTest(dispatcher) {
+            var asked = false
+            val vm =
+                viewModel(
+                    location = null,
+                    pick = { _, _ ->
+                        asked = true
+                        null
+                    },
+                )
+            vm.open(SOURCE)
+            runCurrent()
+
+            assertThat(vm.state.value!!.pick).isEqualTo(PickState.NoLocation)
+            assertThat(asked).isFalse()
+        }
+
+    @Test
+    fun `when nothing qualifies there is no pick and no pick lane`() =
+        runTest(dispatcher) {
+            val vm = viewModel()
+            vm.open(SOURCE)
+            runCurrent()
+
+            val state = vm.state.value!!
+            assertThat(state.pick).isNull()
+            assertThat(state.timeline!!.pick).isNull()
+            assertThat(state.timelineLabels!!.pick).isNull()
+        }
+
+    @Test
+    fun `a failing pick leaves the rest of the sheet`() =
+        runTest(dispatcher) {
+            val vm = viewModel(pick = { _, _ -> error("catalog unreadable") })
+            vm.open(SOURCE)
+            runCurrent()
+
+            val state = vm.state.value!!
+            assertThat(state.pick).isNull()
+            assertThat(state.header).isNotNull()
+        }
+
+    @Test
+    fun `a pick tap logs its action and the object`() =
+        runTest(dispatcher) {
+            val analytics = FakeAnalytics()
+            val vm = viewModel(analytics = analytics)
+            vm.logAction(AnalyticsEvents.TONIGHT_ACTION_PICK_FIND, "star/vega")
+
+            assertThat(analytics.events.single().params)
+                .isEqualTo(
+                    mapOf(
+                        AnalyticsEvents.TONIGHT_ACTION to "pick_find",
+                        AnalyticsEvents.OBJECT_INFO_ID to "star/vega",
+                    ),
+                )
+        }
+
+    private fun vegaPick(night: NightWindow): TonightPick {
+        val dark = TimeSpan(night.darkStart!!, night.darkEnd!!)
+        return TonightPick(VEGA, dark, 80.0, dark.start + (dark.end - dark.start) / 2, null)
+    }
+
     private suspend fun TestScope.darkSkiesFor(at: LocalDateTime): Boolean {
         val vm = viewModel(at = at.toInstant(TimeZone.UTC))
         vm.open(SOURCE)
@@ -373,6 +545,21 @@ class TonightViewModelTest {
         val DENVER = LatLong(39.74, -104.99)
         const val SOURCE = AnalyticsEvents.TONIGHT_SOURCE_MENU
         val LONDON = LatLong(51.51, -0.13)
+        val VEGA =
+            FeaturedCandidate(
+                id = CelestialObjectId("star/vega"),
+                name = "Vega",
+                position = RaDec(279.23, 38.78),
+                kind = PickKind.STAR,
+                magnitude = 0.03,
+                equipment = Equipment.NAKED_EYE,
+                interest = 0.8,
+                needsDarkSky = false,
+                imageRef = "stars/vega.webp",
+                imageCredit = "NASA",
+                observingNote = "A blue-white jewel.",
+                description = "The fifth-brightest star.",
+            )
         val PERSEIDS =
             MeteorShower(
                 id = CelestialObjectId("shower/perseids"),

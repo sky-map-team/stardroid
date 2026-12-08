@@ -18,6 +18,7 @@ import androidx.datastore.preferences.preferencesDataStore
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.ProcessLifecycleOwner
 import androidx.lifecycle.flowWithLifecycle
+import com.google.android.stardroid.CatalogAccess
 import com.google.android.stardroid.FlavorEdges
 import com.google.android.stardroid.analytics.Analytics
 import com.google.android.stardroid.announcements.AnnouncementSource
@@ -28,6 +29,7 @@ import com.google.android.stardroid.data.satellites.HttpUrlConnectionCelesTrakCl
 import com.google.android.stardroid.data.satellites.SatelliteElementsRepository
 import com.google.android.stardroid.data.satellites.TleStore
 import com.google.android.stardroid.data.satellites.validatedNetworkOf
+import com.google.android.stardroid.locale.LocaleSource
 import com.google.android.stardroid.location.LocationController
 import com.google.android.stardroid.math.Matrix3
 import com.google.android.stardroid.sensors.DisplayRotationBus
@@ -49,6 +51,9 @@ import com.google.android.stardroid.startup.ExperimentConfig
 import com.google.android.stardroid.startup.StartupRouter
 import com.google.android.stardroid.startup.StartupState
 import com.google.android.stardroid.time.TimeController
+import com.google.android.stardroid.ui.tonight.TonightPickCache
+import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
+import com.google.android.stardroid.ui.tonight.pickInputs
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -56,10 +61,14 @@ import dagger.hilt.components.SingletonComponent
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.asCoroutineDispatcher
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
+import kotlinx.datetime.Clock
 import java.io.File
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicReference
 import javax.inject.Singleton
 
 private val Context.settingsDataStore by preferencesDataStore(name = "settings")
@@ -293,4 +302,45 @@ object AppModule {
     @Singleton
     fun sensorStatusSource(application: Application): SensorStatusSource =
         SensorManagerStatusSource(application.getSystemService(SensorManager::class.java))
+
+    /** One per app: the Tonight sheet and its warm-up share it (D151m). */
+    @Provides
+    @Singleton
+    fun tonightPickCache(): TonightPickCache = TonightPickCache()
+
+    /**
+     * The pick's background replay. Its inputs must be read as `MainActivity`'s
+     * TonightViewModel reads them, or the sheet's lookup misses. On one thread at the lowest
+     * priority, so it never competes with the map, raised while the sheet waits on it.
+     */
+    @Provides
+    @Singleton
+    fun tonightPickWarmUp(
+        cache: TonightPickCache,
+        settings: Settings,
+        catalogAccess: CatalogAccess,
+        localeSource: LocaleSource,
+    ): TonightPickWarmUp {
+        val thread = AtomicReference<Thread>()
+        val executor =
+            Executors.newSingleThreadExecutor { task ->
+                Thread(task, "tonight-pick-warm-up")
+                    .apply {
+                        priority = Thread.MIN_PRIORITY
+                        isDaemon = true
+                    }.also(thread::set)
+            }
+        return TonightPickWarmUp(
+            pick = cache::pick,
+            locations = settings.savedLocation,
+            inputs = {
+                pickInputs(it, catalogAccess.repository(), settings, localeSource.current)
+            },
+            now = Clock.System::now,
+            context = executor.asCoroutineDispatcher(),
+            setUrgent = { urgent ->
+                thread.get()?.priority = if (urgent) Thread.NORM_PRIORITY else Thread.MIN_PRIORITY
+            },
+        )
+    }
 }

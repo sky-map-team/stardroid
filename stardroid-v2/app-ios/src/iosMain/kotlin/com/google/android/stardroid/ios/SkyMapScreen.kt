@@ -113,6 +113,8 @@ fun skyMapViewController(
     val gallery = graph.galleryViewModel()
     val calibration = graph.calibrationViewModel()
     val tonight = graph.tonightViewModel()
+    // Once per process (D151m): it delays itself so it doesn't compete with startup.
+    graph.tonightPickWarmUp.start()
     return ComposeUIViewController {
         SkyMapScreen(
             map,
@@ -257,6 +259,7 @@ private fun SkyMapScreen(
             if (!covered) {
                 TonightSheet(
                     viewModel = tonightViewModel,
+                    nightMode = nightMode,
                     onOpenObject = { objectInfoViewModel.show(CelestialObjectId(it)) },
                     onSearch = {
                         searchViewModel.setQuery(it)
@@ -265,6 +268,11 @@ private fun SkyMapScreen(
                     onFind = { id ->
                         pages = emptyList()
                         searchViewModel.selectById(CelestialObjectId(id))
+                    },
+                    // The map owns the location sheet, as for the menu's location item.
+                    onSetLocation = {
+                        pages = emptyList()
+                        locationViewModel.requestSheet()
                     },
                 )
             }
