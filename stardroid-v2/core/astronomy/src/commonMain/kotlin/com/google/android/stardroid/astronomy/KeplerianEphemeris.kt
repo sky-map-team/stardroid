@@ -195,7 +195,7 @@ object KeplerianEphemeris : Ephemeris {
     private fun lunarPhaseAngleDeg(time: Instant): Double {
         val moon = lunarGeocentricDirection(time)
         // Earth's heliocentric vector points Sun->Earth, i.e. at the anti-solar point. It is
-        // ecliptic, so rotate it into the Moon's equatorial frame (v1 didn't: up to 30° of error).
+        // ecliptic, so rotate it into the Moon's equatorial frame.
         val antiSolar =
             toEquatorialCoordinates(
                 heliocentricCoordinates(orbitalElementsFor(SolarSystemBody.EARTH, time)),
