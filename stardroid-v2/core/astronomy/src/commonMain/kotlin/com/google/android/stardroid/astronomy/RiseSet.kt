@@ -53,6 +53,9 @@ const val CIVIL_TWILIGHT_SUN_ALT_DEG: Double = -6.0
  */
 const val NAUTICAL_TWILIGHT_SUN_ALT_DEG: Double = -12.0
 
+/** The Sun altitude marking the end of astronomical twilight: no sunlight left in the sky. */
+const val ASTRONOMICAL_TWILIGHT_SUN_ALT_DEG: Double = -18.0
+
 /**
  * The horizon altitude at which [body] is considered risen/set: -0.83° accounts for refraction
  * plus the solar/lunar semidiameter (v1 `bodySize`, overridden only by Sun and Moon); every

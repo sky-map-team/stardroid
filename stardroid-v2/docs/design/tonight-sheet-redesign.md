@@ -136,19 +136,32 @@ fun nightWindow(
 Algorithm (sample and bisect, which copes with polar latitudes better than the rise/set solver):
 
 1. Sun altitude `a(t) = altitudeDeg(ephemeris.topocentricPosition(SUN, t, location), t, location)`
-   (`altitudeDeg` is in `core/astronomy/.../RiseSet.kt`). "Set" means `a < -0.833°`, the same
-   horizon the rise/set code uses for the Sun.
-2. Sample `a` every 5 minutes over `[now − 18 h, now + 30 h]`.
+   (`altitudeDeg` is in `core/astronomy/.../RiseSet.kt`). "Set" means
+   `a < horizonAltitudeDeg(SUN)` (−0.83°), the same horizon the rise/set code uses for the Sun.
+2. Sample `a` every 5 minutes over `[now − 30 h, now + 30 h]`, on a grid fixed to the epoch (a
+   multiple of 5 minutes since 1970), so two opens a minute apart refine the same crossings and
+   give the same times. (30 h back, not less: at 65°N in December a night lasts over 20 h, and
+   opened near its end it must still be found whole.)
 3. The night is the run of "set" samples that contains `now`; if `now` is in daylight, the first
-   such run that starts after `now`. Refine its two ends to the minute by bisection on `a`.
+   such run that starts after `now`. Refine its two ends to within 30 s by bisection on `a`.
    That gives `sunset` and `sunrise`, and `start = sunset`, `end = sunrise`.
-4. Inside the night, the runs below −12° and −18° give `darkStart`/`darkEnd` and
-   `astroStart`/`astroEnd`, refined the same way. No sample below −12°: `NO_FULL_DARKNESS`, both
-   null.
-5. No "set" sample at all: `MIDNIGHT_SUN`; `start`/`end` are `now`/`now + 24 h` and everything
-   else is null. Every sample "set" and none above: `POLAR_NIGHT`; `sunset`/`sunrise` are null,
-   `start`/`end` run from the local solar noon before `now` (highest sample) to the next one, and
-   the twilight fields come from the runs as above.
+4. Inside the night, the first run below −12° and the first below −18° give
+   `darkStart`/`darkEnd` and `astroStart`/`astroEnd`, refined the same way. No sample below −12°:
+   `NO_FULL_DARKNESS`, both null. Being sample-based, a dip below −12° shorter than 5 minutes
+   (near the latitude where the Sun only just reaches it) can be missed and read as
+   `NO_FULL_DARKNESS`.
+5. No night containing `now` and none starting within 24 h of it: `MIDNIGHT_SUN`; `start`/`end`
+   are `now`/`now + 24 h` and everything else is null. The night containing `now` reaches either
+   end of the sampled span (so it has no sunset or sunrise to refine, including every sample
+   "set"): `POLAR_NIGHT`; `sunset`/`sunrise` are null, `start`/`end` run from the local solar noon
+   before `now` to the next one (the nearest local maxima of `a`, not the highest sample over a
+   day: around polar night the noon height changes from day to day, so a day's edge can beat its
+   noon), and the twilight fields come from the runs as above. A twilight run that reaches
+   `start` or `end` is clamped to it.
+6. A coming night (it starts after `now`) that runs off the end of the span is the Sun's last
+   setting before polar night: the Sun was up today. It keeps its `sunset`, has `sunrise = null`
+   and `end` = the last sample, and its kind follows the twilight rules in step 4. The header then
+   shows sunset and dark sky with no sunrise.
 
 Add `ASTRONOMICAL_TWILIGHT_SUN_ALT_DEG = -18.0` to `core/astronomy/.../RiseSet.kt` beside the
 civil and nautical constants, and use the existing constants for −12°.
@@ -175,11 +188,18 @@ By `NightKind`:
   full darkness tonight" (`bodySmall`, `onSurfaceVariant`).
 - `MIDNIGHT_SUN`: no row; one line, `tonight_midnight_sun` = "The Sun doesn\'t set tonight".
 - `POLAR_NIGHT`: the dark-sky item only, and `tonight_polar_night` = "The Sun doesn\'t rise
-  today".
+  today". When the Sun stays below −12° from noon to noon (above about 78.5°N at midwinter) there
+  is no span worth a time, so the dark-sky item is dropped and only the line shows.
 - No location: no header (as today).
 
 This replaces the `SunTimes` composable and its use of `tonight_widget_sun_times` and
 `tonight_widget_sunset_only` in the sheet. The widget keeps using those strings.
+
+Which items show is decided in the view model, not the composable: `TonightState` carries
+`window: NightWindow?` and `header: TonightHeader?`, the latter built by
+`tonightHeader(window, formatTime)` (`shared/viewmodels/.../ui/tonight/TonightHeader.kt`) with
+its times already formatted, plus `date: String?` for the title row. `TonightState.sunset` and
+`darkness` are gone: only `SunTimes` read them.
 
 ### 4.4 Highlights and Find
 
@@ -563,10 +583,16 @@ sky.
 | Lunar eclipse within 180 days, visible from the location | `tonight_lunar_eclipse_*` | date | gold | `planet/moon` |
 | Solar eclipse within 180 days, visible from the location (D150) | `tonight_solar_eclipse_*` | date | gold | `planet/sun` |
 
-Skip anything tonight (it is already a highlight or the quiet line). Dates in the device's short
-date format (`TonightWords.formatDate`, §4.1).
+Only events from tomorrow on are listed (anything tonight is already a highlight or the quiet
+line): nothing on today's local date or already begun, no Moon phase within 24 hours (as
+`tonightSky` counts it), and nothing equal to an event in `shown`, the highlights the sheet lists,
+so a shower two days out isn't listed twice. The lunar eclipse is the first one from now with the
+Moon up for part of it where the user is; only the next eclipse of each kind is fetched, since they
+are about six months apart. Dates are in the device's short date format
+(`TonightWords.formatDate`, §4.1).
 
-Engine: in `:core:events`, next to the private `countdown` in `TonightSky.kt`:
+Engine: in `:core:events`, new file `ComingUp.kt`. The shower and Moon-phase finders it shares with
+`countdown` (`majorShowerPeaks`, `nextMoonExtremes`) are internal functions in `TonightSky.kt`:
 
 ```kotlin
 sealed interface ComingUp {
@@ -577,7 +603,7 @@ sealed interface ComingUp {
     data class SolarEclipse(val circumstances: SolarEclipseCircumstances) : ComingUp
 }
 
-fun comingUp(now: Instant, location: LatLong?, showers: List<MeteorShower>, zone: TimeZone, limit: Int = 3, ephemeris: Ephemeris = KeplerianEphemeris): List<ComingUp>
+fun comingUp(now: Instant, location: LatLong?, showers: List<MeteorShower>, zone: TimeZone, limit: Int = 3, ephemeris: Ephemeris = KeplerianEphemeris, shown: List<SkyEvent> = emptyList()): List<ComingUp>
 ```
 
 Reuse what `countdown` and the eclipse finders already use: `nextOccurrence` (make it `internal`),

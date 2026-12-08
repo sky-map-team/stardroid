@@ -707,12 +707,24 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">Tonight</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">Tonight</string>
     <string name="tonight_announcements_heading" translation_description="Heading above messages from the Sky Map team in the Tonight sheet">From the Sky Map team</string>
+    <string name="tonight_header_sunset" translation_description="Tonight sheet header: small caption under the sunset time">Sunset</string>
+    <string name="tonight_header_dark" translation_description="Tonight sheet header: small caption under the span of time the sky is fully dark">Dark sky</string>
+    <string name="tonight_header_sunrise" translation_description="Tonight sheet header: small caption under the sunrise time">Sunrise</string>
+    <string name="tonight_dark_span" translation_description="Tonight sheet header: when the sky is fully dark tonight; %1$s is the time it gets dark, %2$s the time it stops being dark">%1$s – %2$s</string>
+    <string name="tonight_no_darkness" translation_description="Tonight sheet header: line shown when, at the user\'s latitude, the sky never gets fully dark tonight (short summer nights)">No full darkness tonight</string>
+    <string name="tonight_midnight_sun" translation_description="Tonight sheet header: line shown instead of sun times when the Sun stays above the horizon all night (midnight sun)">The Sun doesn\'t set tonight</string>
+    <string name="tonight_polar_night" translation_description="Tonight sheet header: line shown when the Sun stays below the horizon all day (polar night)">The Sun doesn\'t rise today</string>
     <string name="tonight_widget_header" translation_description="Small header label on the tonight widget; %1$s is a short date like \'Wed 30 Jul\'">Tonight · %1$s</string>
     <string name="tonight_widget_sun_times" translation_description="Header line on the tonight widget; %1$s is the sunset time, %2$s the time the sky becomes fully dark">sun sets %1$s · dark %2$s</string>
     <string name="tonight_widget_sunset_only" translation_description="Header fragment when only the sunset time is known; %1$s is the sunset time">sun sets %1$s</string>
     <string name="tonight_quiet" translation_description="Tonight-widget line shown when nothing notable is visible tonight">Quiet sky tonight</string>
     <string name="tonight_find" translation_description="Button on each Tonight-sheet highlight row that closes the sheet and points the sky map at that object">Find</string>
     <string name="tonight_quiet_next" translation_description="Tonight-widget line under the quiet-night message; %1$s is an event name, %2$d the days until it">Next: %1$s in %2$d days</string>
+    <string name="tonight_quiet_detail" translation_description="Tonight sheet, under the quiet-night message: nothing is worth looking for tonight">No planets or events stand out.</string>
+    <string name="tonight_coming_up_heading" translation_description="Heading above the list of the next few sky events in the Tonight sheet">Coming up</string>
+    <string name="tonight_in_days" translation_description="Right-hand note on a Coming up row in the Tonight sheet: days until the event; %1$d is a number of days, 2 or more">in %1$d days</string>
+    <string name="tonight_tomorrow" translation_description="Right-hand note on a Coming up row in the Tonight sheet: the event is tomorrow">tomorrow</string>
+    <string name="tonight_coming_up_new_moon_detail" translation_description="Second line of the new Moon row in the Tonight sheet\'s Coming up list, after its date: a new Moon gives the darkest skies of the month">Darkest skies of the month</string>
     <string name="countdown_shower_peak" translation_description="Countdown-widget event name; %1$s is a meteor shower name">%1$s peak</string>
     <string name="countdown_new_moon" translation_description="Countdown-widget event name for the next new moon">New Moon</string>
     <string name="countdown_full_moon" translation_description="Countdown-widget event name for the next full moon">Full Moon</string>
