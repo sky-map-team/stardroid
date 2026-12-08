@@ -11,12 +11,19 @@ package com.google.android.stardroid.ui.tonight
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.SatellitePass
+import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.MeteorShower
-import com.google.android.stardroid.events.CountdownTarget
+import com.google.android.stardroid.catalog.SolarSystemIds
+import com.google.android.stardroid.events.ComingUp
+import com.google.android.stardroid.events.comingUp
 import com.google.android.stardroid.events.tonightSky
 import com.google.android.stardroid.math.LatLong
+import com.google.android.stardroid.surfaces.HighlightDot
+import com.google.android.stardroid.surfaces.MOON_OBJECT_ID
 import com.google.android.stardroid.surfaces.NotificationText
+import com.google.android.stardroid.surfaces.dayOffset
 import com.google.android.stardroid.surfaces.targetObjectId
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Job
@@ -25,8 +32,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.daysUntil
 import kotlinx.datetime.toLocalDateTime
 
 /**
@@ -55,14 +62,31 @@ data class TonightState(
     val darkness: String?,
     val notices: List<TonightNotice>,
     val rows: List<TonightRow>,
-    val next: CountdownTarget?,
-    val daysToNext: Int,
+    val comingUp: List<ComingUpRow>,
+)
+
+enum class ComingUpKind { SHOWER_PEAK, NEW_MOON, FULL_MOON, ECLIPSE }
+
+/**
+ * One "Coming up" entry (D151). [title] is the shower's name or the eclipse's wording, and empty
+ * for a Moon phase, whose name the sheet takes from its own strings. [days] counts local calendar
+ * days from today.
+ */
+data class ComingUpRow(
+    val kind: ComingUpKind,
+    val title: String,
+    val date: String,
+    val days: Int,
+    val darkSkies: Boolean,
+    val dot: HighlightDot,
+    val targetId: String,
 )
 
 /** The platform's wording for the sheet: the shared sentences and its own clock format. */
 class TonightWords(
     val text: NotificationText,
     val formatTime: (Instant) -> String,
+    val formatDate: (LocalDate) -> String,
 )
 
 /**
@@ -81,7 +105,7 @@ class TonightViewModel(
     private val limit: Int = SHEET_HIGHLIGHT_LIMIT,
 ) : ViewModel() {
     private companion object {
-        val EMPTY = TonightState(null, null, emptyList(), emptyList(), null, 0)
+        val EMPTY = TonightState(null, null, emptyList(), emptyList(), emptyList())
     }
 
     private val _visible = MutableStateFlow(false)
@@ -112,11 +136,12 @@ class TonightViewModel(
     private suspend fun build(): TonightState {
         val at = now()
         val where = location()
+        val showerList = showers()
         val sky =
             tonightSky(
                 at,
                 where,
-                showers(),
+                showerList,
                 zone = zone(),
                 passes = where?.let { passes(it) }.orEmpty(),
                 limit = limit,
@@ -124,7 +149,6 @@ class TonightViewModel(
         val wording = words()
         val text = wording.text
         val format = wording.formatTime
-        val today = at.toLocalDateTime(zone()).date
         return TonightState(
             sunset = sky.sunset?.let(format),
             darkness = sky.darknessStart?.let(format),
@@ -135,12 +159,68 @@ class TonightViewModel(
                     val line = text.highlight(it)
                     TonightRow(line.text, line.trailing, it.quality, it.targetObjectId)
                 },
-            next = sky.countdown,
-            daysToNext =
-                sky.countdown?.let {
-                    today.daysUntil(it.time.toLocalDateTime(zone()).date)
-                } ?: 0,
+            comingUp =
+                guarded {
+                    comingUp(at, where, showerList, zone(), shown = sky.highlights)
+                        .map { comingUpRow(it, at, text, wording.formatDate) }
+                } ?: emptyList(),
         )
+    }
+
+    private fun comingUpRow(
+        event: ComingUp,
+        at: Instant,
+        text: NotificationText,
+        formatDate: (LocalDate) -> String,
+    ): ComingUpRow {
+        val date = formatDate(event.time.toLocalDateTime(zone()).date)
+        val days = dayOffset(at, event.time, zone())
+        return when (event) {
+            is ComingUp.ShowerPeak ->
+                ComingUpRow(
+                    ComingUpKind.SHOWER_PEAK,
+                    event.shower.name,
+                    date,
+                    days,
+                    event.darkPeak,
+                    HighlightDot.GOLD,
+                    event.shower.id.value,
+                )
+            is ComingUp.MoonPhase ->
+                ComingUpRow(
+                    if (event.phase == LunarPhase.NEW) {
+                        ComingUpKind.NEW_MOON
+                    } else {
+                        ComingUpKind.FULL_MOON
+                    },
+                    "",
+                    date,
+                    days,
+                    false,
+                    HighlightDot.BLUE,
+                    MOON_OBJECT_ID,
+                )
+            is ComingUp.LunarEclipse ->
+                ComingUpRow(
+                    ComingUpKind.ECLIPSE,
+                    text.eclipseType(event.circumstances),
+                    date,
+                    days,
+                    false,
+                    HighlightDot.GOLD,
+                    MOON_OBJECT_ID,
+                )
+            is ComingUp.SolarEclipse ->
+                ComingUpRow(
+                    ComingUpKind.ECLIPSE,
+                    text.solarEclipseType(event.circumstances),
+                    date,
+                    days,
+                    false,
+                    HighlightDot.GOLD,
+                    SolarSystemIds.idFor(SolarSystemBody.SUN).value,
+                )
+        }
     }
 
     private suspend fun <T> guarded(block: suspend () -> T): T? =

@@ -260,10 +260,10 @@ fun solarEclipseQuality(eclipse: SolarEclipseCircumstances): Double =
     }
 
 /** How far ahead the countdown looks; showers beyond this fall to the next lunation. */
-private const val COUNTDOWN_HORIZON_DAYS = 45
+internal const val COUNTDOWN_HORIZON_DAYS = 45
 
 /** Minor showers (low ZHR) never make the countdown; they still highlight on their night. */
-private const val COUNTDOWN_MIN_ZHR = 20
+internal const val COUNTDOWN_MIN_ZHR = 20
 
 const val DEFAULT_HIGHLIGHT_LIMIT = 3
 
@@ -604,7 +604,7 @@ private fun countdown(
  * until" counts nights, and a peak date still counts as 0 all of that evening. Feb 29 rows
  * fall back to Feb 28 in non-leap years.
  */
-private fun nextOccurrence(
+internal fun nextOccurrence(
     day: MonthDay,
     now: Instant,
     zone: TimeZone,

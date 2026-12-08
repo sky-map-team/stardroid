@@ -26,6 +26,7 @@ import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
@@ -50,11 +51,12 @@ class TonightViewModelTest {
     private val now = LocalDateTime(2024, 8, 12, 18, 0, 0).toInstant(TimeZone.UTC)
 
     private fun viewModel(
+        at: Instant = now,
         location: LatLong? = LONDON,
         passes: suspend (LatLong) -> List<SatellitePass> = { emptyList() },
         notices: suspend () -> List<TonightNotice> = { emptyList() },
     ) = TonightViewModel(
-        now = { now },
+        now = { at },
         location = { location },
         showers = { listOf(PERSEIDS) },
         passes = passes,
@@ -62,7 +64,9 @@ class TonightViewModelTest {
         words = {
             TonightWords(
                 NotificationText(TextSource { id, args -> "$id(${args.joinToString()})" }) { "t" },
-            ) { "t" }
+                { "t" },
+                { it.toString() },
+            )
         },
         zone = { TimeZone.UTC },
     )
@@ -92,6 +96,48 @@ class TonightViewModelTest {
             val state = vm.state.value!!
             assertThat(state.rows.size).isEqualTo(expected.highlights.size)
             assertThat(state.rows.first().targetId).isEqualTo("shower/perseids")
+        }
+
+    @Test
+    fun `coming up lists the next events soonest first and leaves out tonight`() =
+        runTest(dispatcher) {
+            // The Perseids peak tonight, so they are a highlight and not coming up.
+            val vm = viewModel()
+            vm.open()
+            runCurrent()
+
+            val rows = vm.state.value!!.comingUp
+            assertThat(rows.size).isAtMost(3)
+            assertThat(rows.map { it.days }).isEqualTo(rows.map { it.days }.sorted())
+            assertThat(rows.any { it.targetId == "shower/perseids" }).isFalse()
+        }
+
+    @Test
+    fun `a coming-up shower row carries its name and days and date and card`() =
+        runTest(dispatcher) {
+            val vm = viewModel(at = LocalDateTime(2024, 7, 20, 18, 0, 0).toInstant(TimeZone.UTC))
+            vm.open()
+            runCurrent()
+
+            val row = vm.state.value!!.comingUp.single { it.kind == ComingUpKind.SHOWER_PEAK }
+            assertThat(row.title).isEqualTo("Perseids")
+            assertThat(row.days).isEqualTo(23)
+            assertThat(row.date).isEqualTo("2024-08-12")
+            assertThat(row.targetId).isEqualTo("shower/perseids")
+        }
+
+    @Test
+    fun `moon rows open the Moon and eclipse rows need a location`() =
+        runTest(dispatcher) {
+            val at = LocalDateTime(2024, 3, 20, 18, 0, 0).toInstant(TimeZone.UTC)
+            val vm = viewModel(at = at, location = null)
+            vm.open()
+            runCurrent()
+
+            val rows = vm.state.value!!.comingUp
+            assertThat(rows.any { it.kind == ComingUpKind.ECLIPSE }).isFalse()
+            rows.filter { it.kind != ComingUpKind.SHOWER_PEAK }
+                .forEach { assertThat(it.targetId).isEqualTo("planet/moon") }
         }
 
     @Test
