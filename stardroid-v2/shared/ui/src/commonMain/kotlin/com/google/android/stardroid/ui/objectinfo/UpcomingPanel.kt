@@ -374,15 +374,14 @@ private fun SatellitePassRow(
             // One decimal and no more: the model is only good to about half a magnitude.
             formatForLocale("%.1f", arrayOf(pass.peakMagnitude)),
         )
-    val lines = mutableListOf(RowLine(summary))
-    pass.shadowEntry?.let { shadow ->
-        lines +=
+    val shadowLine =
+        pass.shadowEntry?.let { shadow ->
             RowLine(
                 formattedStringResource(Res.string.satellite_pass_shadow, timeFormatter(shadow)),
                 MaterialTheme.colorScheme.onSecondaryContainer,
             )
-    }
-    EventRow(badge, timeFormatter(pass.start), lines)
+        }
+    EventRow(badge, timeFormatter(pass.start), listOfNotNull(RowLine(summary), shadowLine))
 }
 
 private fun joinParts(vararg parts: String): String = parts.joinToString(" · ")
