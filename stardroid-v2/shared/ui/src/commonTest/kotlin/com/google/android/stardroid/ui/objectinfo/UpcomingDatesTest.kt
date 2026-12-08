@@ -90,6 +90,17 @@ class UpcomingDatesTest {
         assertNull(badgeTime(SkyEvent.BrightMoon(0.9, null, 0.0), now))
     }
 
+    @Test
+    fun `badge rows are in date order and skip events with no row`() {
+        val later = SkyEvent.MoonPhaseTonight(LunarPhase.FULL, now + 9.days, 0.0)
+        val sooner = SkyEvent.MoonPhaseTonight(LunarPhase.NEW, now + 2.days, 0.0)
+        val noRow = SkyEvent.BrightMoon(0.9, null, 0.0)
+        assertEquals(
+            listOf(sooner, later),
+            datedEvents(listOf(later, noRow, sooner), now).map { it.first },
+        )
+    }
+
     private companion object {
         val now = Instant.parse("2026-12-07T20:00:00Z")
     }
