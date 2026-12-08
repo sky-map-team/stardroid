@@ -39,6 +39,21 @@ class LunarPhaseTest {
     }
 
     @Test
+    fun illumination_isEmptyAtNewAndWholeAtFull_allYear() {
+        var time = utc(2027, 1, 1)
+        repeat(13) {
+            time = nextLunarPhaseEvent(LunarPhase.NEW, time)
+            assertThat(KeplerianEphemeris.illuminatedFraction(SolarSystemBody.MOON, time))
+                .isWithin(0.01)
+                .of(0.0)
+            time = nextLunarPhaseEvent(LunarPhase.FULL, time)
+            assertThat(KeplerianEphemeris.illuminatedFraction(SolarSystemBody.MOON, time))
+                .isWithin(0.01)
+                .of(1.0)
+        }
+    }
+
+    @Test
     fun nextLunarPhaseEvent_findsFullMoon() {
         val full = nextLunarPhaseEvent(LunarPhase.FULL, utc(2024, 1, 20))
         assertNear(full, utc(2024, 1, 25, 17, 54))
