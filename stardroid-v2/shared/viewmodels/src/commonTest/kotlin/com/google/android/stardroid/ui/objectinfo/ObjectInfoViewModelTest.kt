@@ -23,6 +23,7 @@ import com.google.android.stardroid.astronomy.nextLunarPhaseEvent
 import com.google.android.stardroid.catalog.CatalogObject
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.Figure
 import com.google.android.stardroid.catalog.GalleryItem
 import com.google.android.stardroid.catalog.LayerKind
@@ -120,6 +121,9 @@ class ObjectInfoViewModelTest {
         override fun meteorShowers(locale: LocaleSpec): Flow<List<MeteorShower>> = showers
 
         override suspend fun galleryItems(locale: LocaleSpec): List<GalleryItem> = emptyList()
+
+        override suspend fun featuredCandidates(locale: LocaleSpec): List<FeaturedCandidate> =
+            emptyList()
     }
 
     @BeforeTest

@@ -87,7 +87,10 @@ celestial_object(
   magnitude REAL, color_index REAL,
   search_fov REAL,
   parent_object_id TEXT NULL,              -- moons/components/features → search fallback
-  image_ref TEXT NULL                      -- info-card photo key
+  image_ref TEXT NULL,                     -- info-card photo key
+  featured_equipment TEXT NULL,            -- tonight's pick pool: naked_eye | binoculars | telescope
+  featured_interest REAL NULL,             -- 0..1; set with featured_equipment
+  featured_dark_sky INT NOT NULL           -- low surface brightness (default 0)
 )                                          -- INDEX (layer_kind), (parent_object_id)
 
 object_link(                               -- non-hierarchical "see also" relations
@@ -106,7 +109,8 @@ info_card(
   object_id REFERENCES celestial_object, locale TEXT,
   description TEXT, fun_fact TEXT,
   distance TEXT, size TEXT, mass TEXT,     -- localized display strings, as in v1
-  spectral_class TEXT, image_credit TEXT, search_subtext TEXT
+  spectral_class TEXT, image_credit TEXT, search_subtext TEXT,
+  observing_note TEXT NULL                 -- what you really see; optional (D151e)
 )                                          -- PK (object_id, locale)
 
 figure(id TEXT PK, owner_object_id REFERENCES celestial_object,

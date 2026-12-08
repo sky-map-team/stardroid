@@ -69,9 +69,14 @@ interface CatalogDao {
         SELECT o.id, o.ra, o.dec,
                s.active_from AS activeFrom, s.peak, s.active_to AS activeTo,
                s.peak_zhr AS peakZhr,
+               l.linked_id AS constellationId, l.seq AS constellationSeq,
                n.locale AS nameLocale, n.name, n.is_primary AS isPrimary
         FROM meteor_shower s
         JOIN celestial_object o ON o.id = s.object_id
+        LEFT JOIN object_link l ON l.object_id = o.id
+            AND EXISTS (
+                SELECT 1 FROM celestial_object c WHERE c.id = l.linked_id AND c.type = 'constellation'
+            )
         LEFT JOIN object_name n ON n.object_id = o.id AND n.locale IN (:locales)
         WHERE o.ra IS NOT NULL AND o.dec IS NOT NULL
         """,
@@ -177,6 +182,21 @@ interface CatalogDao {
         """,
     )
     suspend fun galleryRows(locales: List<String>): List<GalleryRow>
+
+    /** Tonight's-pick pool with candidate names in the chain; cards come from [infoCardsFor]. */
+    @Query(
+        """
+        SELECT o.id, o.type, o.ra, o.dec, o.magnitude, o.image_ref AS imageRef,
+               o.featured_equipment AS equipment, o.featured_interest AS interest,
+               o.featured_dark_sky AS needsDarkSky,
+               n.locale AS nameLocale, n.name, n.is_primary AS isPrimary
+        FROM celestial_object o
+        LEFT JOIN object_name n ON n.object_id = o.id AND n.locale IN (:locales)
+        WHERE o.featured_equipment IS NOT NULL AND o.featured_interest IS NOT NULL
+          AND o.ra IS NOT NULL AND o.dec IS NOT NULL AND o.image_ref IS NOT NULL
+        """,
+    )
+    suspend fun featuredRows(locales: List<String>): List<FeaturedRow>
 }
 
 /**
@@ -228,6 +248,25 @@ data class MeteorShowerRow(
     val peak: String,
     val activeTo: String,
     val peakZhr: Int,
+    /** A `see_also` constellation of the shower; `null` when it has none. */
+    val constellationId: String?,
+    val constellationSeq: Int?,
+    override val nameLocale: String?,
+    override val name: String?,
+    override val isPrimary: Boolean?,
+) : NameCandidate
+
+/** One (pool object, candidate-name) pair; name fields `null` when no name in chain. */
+data class FeaturedRow(
+    val id: String,
+    val type: String,
+    val ra: Double,
+    val dec: Double,
+    val magnitude: Double?,
+    val imageRef: String,
+    val equipment: String,
+    val interest: Double,
+    val needsDarkSky: Boolean,
     override val nameLocale: String?,
     override val name: String?,
     override val isPrimary: Boolean?,

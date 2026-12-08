@@ -351,7 +351,117 @@ class CatalogDbGeneratorTest {
             .containsExactly("galaxy")
     }
 
+    // --- tonight's pick (tonight-sheet-redesign.md section 6.2) ---
+
+    @Test
+    fun `the 87 pool objects are featured with their equipment and interest`() {
+        assertThat(
+            queryInt("SELECT COUNT(*) FROM celestial_object WHERE featured_equipment IS NOT NULL"),
+        )
+            .isEqualTo(87)
+        assertThat(
+            queryInt(
+                "SELECT COUNT(*) FROM celestial_object WHERE featured_equipment IS NOT NULL " +
+                    "AND (featured_interest IS NULL OR image_ref IS NULL OR ra IS NULL)",
+            ),
+        ).isEqualTo(0)
+        assertThat(
+            queryStrings(
+                "SELECT featured_equipment || ' ' || featured_interest || ' ' || " +
+                    "featured_dark_sky FROM celestial_object WHERE id = 'dso/m45'",
+            ),
+        ).containsExactly("naked_eye 1.0 0")
+        assertThat(
+            queryStrings(
+                "SELECT featured_equipment || ' ' || featured_interest || ' ' || " +
+                    "featured_dark_sky FROM celestial_object WHERE id = 'dso/m33'",
+            ),
+        ).containsExactly("binoculars 0.6 1")
+        assertThat(
+            queryInt("SELECT COUNT(*) FROM celestial_object WHERE featured_dark_sky = 1"),
+        ).isEqualTo(9)
+        assertThat(
+            queryInt(
+                "SELECT COUNT(*) FROM celestial_object WHERE featured_equipment = 'telescope'",
+            ),
+        ).isEqualTo(10)
+    }
+
+    @Test
+    fun `objects outside the pool are not featured`() {
+        assertThat(
+            queryInt(
+                "SELECT COUNT(*) FROM celestial_object WHERE id = 'dso/m10' " +
+                    "AND featured_equipment IS NULL AND featured_dark_sky = 0",
+            ),
+        ).isEqualTo(1)
+    }
+
+    @Test
+    fun `the pool objects carry an english observing note and others none`() {
+        assertThat(
+            queryInt(
+                "SELECT COUNT(*) FROM info_card WHERE locale = 'en' " +
+                    "AND observing_note IS NOT NULL",
+            ),
+        ).isEqualTo(87)
+        assertThat(
+            queryInt(
+                "SELECT COUNT(*) FROM info_card c JOIN celestial_object o ON o.id = c.object_id " +
+                    "WHERE c.observing_note IS NOT NULL AND o.featured_equipment IS NULL",
+            ),
+        ).isEqualTo(0)
+        assertThat(
+            queryStrings(
+                "SELECT observing_note FROM info_card " +
+                    "WHERE object_id = 'dso/m13' AND locale = 'en'",
+            ),
+        ).containsExactly(
+            "In binoculars, a fuzzy ball like an out-of-focus star, on one side of the Keystone " +
+                "of Hercules. A telescope begins to break its edge into stars.",
+        )
+    }
+
     // --- validation ---
+
+    @Test
+    fun `featured data that is out of range is rejected`() {
+        fun featured(
+            equipment: String?,
+            interest: Double?,
+        ) = CatalogData(
+            pack = PackRow("core", 1, null, null, builtin = true),
+            types = listOf(TypeRow("star", null)),
+            typeNames = emptyList(),
+            objects =
+                listOf(
+                    ObjectRow(
+                        id = "star/x",
+                        layerKind = null,
+                        type = "star",
+                        ra = 1.0,
+                        dec = 1.0,
+                        magnitude = null,
+                        colorIndex = null,
+                        searchFov = null,
+                        parentObjectId = null,
+                        imageRef = "stars/x.webp",
+                        featuredEquipment = equipment,
+                        featuredInterest = interest,
+                    ),
+                ),
+            names = emptyList(),
+            links = emptyList(),
+            cards = emptyList(),
+            figures = emptyList(),
+            vertices = emptyList(),
+        )
+        featured("naked_eye", 0.5).validate()
+        listOf("monocle" to 0.5, "naked_eye" to 1.5, "naked_eye" to null).forEach { (e, i) ->
+            val error = runCatching { featured(e, i).validate() }.exceptionOrNull()
+            assertThat(error).isInstanceOf(IllegalArgumentException::class.java)
+        }
+    }
 
     @Test
     fun `internally inconsistent pack data is rejected`() {

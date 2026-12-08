@@ -18,7 +18,7 @@ import androidx.room.RoomDatabaseConstructor
  * The catalog's Room schema version: bump it only for a real schema change. Catalog *content*
  * changes need no bump; they are detected by the content version in [CatalogStamp].
  */
-internal const val CATALOG_SCHEMA_VERSION = 3
+internal const val CATALOG_SCHEMA_VERSION = 4
 
 /**
  * The catalog store (catalog-and-schema.md). Read-mostly and replaceable: user state never

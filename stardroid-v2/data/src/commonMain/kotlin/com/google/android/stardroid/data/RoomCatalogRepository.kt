@@ -12,6 +12,8 @@ package com.google.android.stardroid.data
 import com.google.android.stardroid.catalog.CatalogObject
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Equipment
+import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.Figure
 import com.google.android.stardroid.catalog.GalleryItem
 import com.google.android.stardroid.catalog.LayerKind
@@ -22,6 +24,7 @@ import com.google.android.stardroid.catalog.NameNormalizer
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.catalog.TypeCode
+import com.google.android.stardroid.catalog.pickKind
 import com.google.android.stardroid.math.RaDec
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.Dispatchers
@@ -83,6 +86,11 @@ class RoomCatalogRepository(
                         peak = MonthDay.parse(row.peak),
                         activeTo = MonthDay.parse(row.activeTo),
                         peakZhr = row.peakZhr,
+                        constellationIds =
+                            group.filter { it.constellationId != null }
+                                .distinctBy { it.constellationId }
+                                .sortedBy { it.constellationSeq }
+                                .map { CelestialObjectId(it.constellationId!!) },
                     )
                 }
             }
@@ -200,6 +208,7 @@ class RoomCatalogRepository(
             imageRef = entity.imageRef,
             imageCredit = card?.imageCredit,
             searchSubtext = card?.searchSubtext,
+            observingNote = card?.observingNote,
             searchFovDeg =
                 resolveSearchFov(entity.ra, entity.dec, entity.searchFov, parent?.searchFov),
             links =
@@ -262,6 +271,45 @@ class RoomCatalogRepository(
                 .sortedBy { it.name }
         }
     }
+
+    override suspend fun featuredCandidates(locale: LocaleSpec): List<FeaturedCandidate> {
+        val chain = locale.fallbackChain
+        val rows = dao.featuredRows(chain).groupBy { it.id }
+        if (rows.isEmpty()) return emptyList()
+        val cards =
+            dao.infoCardsFor(rows.keys.toList(), chain).groupBy { it.objectId }
+                .mapValues { (_, candidates) -> candidates.pickByChain(locale) { it.locale } }
+        return withContext(backgroundContext) {
+            rows.mapNotNull { (id, group) ->
+                val row = group.first()
+                val kind = TypeCode(row.type).pickKind() ?: return@mapNotNull null
+                val equipment = row.equipment.toEquipment() ?: return@mapNotNull null
+                val card = cards[id]
+                FeaturedCandidate(
+                    id = CelestialObjectId(id),
+                    name = group.bestNameInChain(locale)?.name.orEmpty(),
+                    position = RaDec(row.ra, row.dec),
+                    kind = kind,
+                    magnitude = row.magnitude,
+                    equipment = equipment,
+                    interest = row.interest,
+                    needsDarkSky = row.needsDarkSky,
+                    imageRef = row.imageRef,
+                    imageCredit = card?.imageCredit,
+                    observingNote = card?.observingNote,
+                    description = card?.description,
+                )
+            }.sortedBy { it.id.value }
+        }
+    }
+
+    private fun String.toEquipment(): Equipment? =
+        when (this) {
+            "naked_eye" -> Equipment.NAKED_EYE
+            "binoculars" -> Equipment.BINOCULARS
+            "telescope" -> Equipment.TELESCOPE
+            else -> null
+        }
 
     /** Subtext per object: the locale-chain-best info card's `search_subtext`. */
     private suspend fun resolveSearchSubtexts(

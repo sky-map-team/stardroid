@@ -11,6 +11,7 @@ package com.google.android.stardroid.data.generator
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.double
 import kotlinx.serialization.json.doubleOrNull
@@ -156,9 +157,17 @@ object SourceDataLoader {
                 "objects.json entry '$id' refers to a star excluded from the bundled pack " +
                     "(magnitude >= $BUNDLED_STAR_MAX_MAGNITUDE)"
             }
+            val featured = meta["featured"]?.jsonObject
+            val featuredEquipment = featured?.getValue("equipment")?.jsonPrimitive?.content
+            val featuredInterest = featured?.getValue("interest")?.jsonPrimitive?.double
+            val featuredDarkSky =
+                featured?.get("needs_dark_sky")?.jsonPrimitive?.boolean ?: false
             val existing = objects[id]
             objects[id] =
                 existing?.copy(
+                    featuredEquipment = featuredEquipment,
+                    featuredInterest = featuredInterest,
+                    featuredDarkSky = featuredDarkSky,
                     parentObjectId = string("parent") ?: existing.parentObjectId,
                     imageRef = string("image_ref") ?: existing.imageRef,
                     magnitude = existing.magnitude ?: meta["magnitude"]?.jsonPrimitive?.double,
@@ -181,6 +190,9 @@ object SourceDataLoader {
                     searchFov = meta["search_fov"]?.jsonPrimitive?.doubleOrNull,
                     parentObjectId = string("parent"),
                     imageRef = string("image_ref"),
+                    featuredEquipment = featuredEquipment,
+                    featuredInterest = featuredInterest,
+                    featuredDarkSky = featuredDarkSky,
                 )
             meta["see_also"]?.jsonArray?.forEachIndexed { seq, target ->
                 links += LinkRow(id, target.jsonPrimitive.content, seq)
@@ -229,6 +241,7 @@ object SourceDataLoader {
                         spectralClass = string("spectral_class"),
                         imageCredit = string("image_credit"),
                         searchSubtext = string("search_subtext"),
+                        observingNote = string("observing_note"),
                     )
             }
         }

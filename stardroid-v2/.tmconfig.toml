@@ -134,6 +134,8 @@ translatable_fields = [
     # A user-visible sentence fragment ("Moon of Neptune"), not a datum — it is the subtitle
     # under each search suggestion, so it has to be translated like the prose above it.
     "search_subtext",
+    # Optional: what the user really sees, on the card and in tonight's pick.
+    "observing_note",
 ]
 copy_fields = ["spectral_class", "image_credit"]
 indent = 1

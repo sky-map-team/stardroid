@@ -71,6 +71,8 @@ data class ObjectInfo(
     val imageRef: String?,
     val imageCredit: String?,
     val searchSubtext: String?,
+    /** What the user really sees, with the equipment named; `null` for most objects. */
+    val observingNote: String? = null,
     /** Resolved like [SearchHit.searchFovDeg] — lets the card re-aim exactly like a search. */
     val searchFovDeg: Double? = null,
     val links: List<SearchHit> = emptyList(),
@@ -146,4 +148,11 @@ interface CatalogRepository {
      * `ObjectInfoRegistry.getAllWithImages`).
      */
     suspend fun galleryItems(locale: LocaleSpec): List<GalleryItem>
+
+    /**
+     * Tonight's-pick pool (tonight-sheet-redesign.md §6.2): every object flagged `featured`,
+     * with its name and card text resolved for [locale]. Objects with no usable position or
+     * a type that fits no [PickKind] are left out.
+     */
+    suspend fun featuredCandidates(locale: LocaleSpec): List<FeaturedCandidate>
 }
