@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tonight sheet redesign: mockup</title>
+<!-- Static mockup for docs/design/tonight-sheet-redesign.md (D151). Example nights with
+     illustrative times; the real highlight wording comes from NotificationText. Images load
+     from the app's assets, so open this from a checkout. -->
+<style>
+body { margin: 0; padding: 32px; background: #1b1d24; font-family: Roboto, system-ui, sans-serif; color: #E0E1DD; }
+h1 { font-weight: 500; margin: 0 0 8px; }
+p.lede { margin: 0 0 24px; color: #A9B4D0; max-width: 900px; }
+.row { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 10px; width: 390px; }
+figcaption { font-size: 14px; color: #A9B4D0; min-height: 40px; }
+figure > div { border-radius: 24px; box-shadow: 0 8px 30px rgba(0,0,0,.5); }
+</style>
+</head>
+<body>
+<h1>Tonight sheet redesign</h1>
+<p class="lede">Design doc: tonight-sheet-redesign.md (D151, issue 1469). Example nights at about 51&deg;N in December; times are illustrative.</p>
+<div class="row">
+<figure>
+<figcaption>1. Opened: header, timeline, highlights with Find; the pick's image above the fold</figcaption>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #080C1C; font-family: Roboto, system-ui, sans-serif; color: #E0E1DD">
+<svg width="390" height="140" style="position: absolute; left: 0; top: 0" aria-hidden="true"><g fill="#E0E1DD"><circle cx="40" cy="30" r="1.2"/><circle cx="92" cy="72" r="0.8"/><circle cx="150" cy="22" r="1.6"/><circle cx="210" cy="90" r="1"/><circle cx="260" cy="40" r="0.8"/><circle cx="318" cy="64" r="1.4"/><circle cx="362" cy="18" r="0.9"/><circle cx="120" cy="110" r="0.7"/><circle cx="292" cy="112" r="1"/></g></svg>
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,0.4)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 118px; bottom: 0; background: #0E1428; border-radius: 28px 28px 0 0; overflow: hidden; display: flex; flex-direction: column; padding: 0 24px; box-sizing: border-box">
+<div style="width: 32px; height: 4px; border-radius: 2px; background: #5A6486; align-self: center; margin: 14px 0 18px"></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h1 style="margin: 0; font-size: 22px; font-weight: 500">Tonight</h1>
+<span style="font-size: 13px; color: #A9B4D0">Mon 7 Dec</span>
+</div>
+
+<div style="display: flex; justify-content: space-between; margin-top: 14px">
+<div style="display: flex; gap: 8px; align-items: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC107" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18"/><path d="M7 19a5 5 0 0 1 10 0"/><path d="M12 4v7"/><path d="M9.5 8.5 12 11l2.5-2.5"/></svg>
+<div style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 500">16:20</span><span style="font-size: 11px; color: #A9B4D0">Sunset</span></div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7EC8E3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/><path d="M18 3v4M16 5h4"/></svg>
+<div style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 500">17:58 – 05:42</span><span style="font-size: 11px; color: #A9B4D0">Dark sky</span></div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC107" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18"/><path d="M7 19a5 5 0 0 1 10 0"/><path d="M12 11V4"/><path d="M9.5 6.5 12 4l2.5 2.5"/></svg>
+<div style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 500">07:45</span><span style="font-size: 11px; color: #A9B4D0">Sunrise</span></div>
+</div>
+</div>
+
+<div style="margin-top: 16px; background: #141C36; border-radius: 16px; padding: 12px 12px 8px">
+<svg width="318" height="132" viewBox="0 0 318 132" role="img" aria-label="Tonight from sunset to sunrise. Dark from 17:58 to 05:42. Moon up from 21:10. Jupiter up all evening, best 19:30 to 04:30. ISS at 19:42. Pleiades high from 19:00 to 03:40." style="display: block; font-family: Roboto, sans-serif">
+<rect x="0" y="0" width="13.1" height="16" fill="#3A4A7A"/><rect x="13.1" y="0" width="20.6" height="16" fill="#26335E"/><rect x="33.7" y="0" width="13.1" height="16" fill="#18224A"/><rect x="46.8" y="0" width="215.8" height="16" fill="#060A1A"/><rect x="262.6" y="0" width="13.1" height="16" fill="#18224A"/><rect x="275.7" y="0" width="29.2" height="16" fill="#26335E"/><rect x="304.9" y="0" width="13.1" height="16" fill="#3A4A7A"/>
+<text x="154" y="11.5" font-size="9.5" fill="#A9B4D0" text-anchor="middle">Dark</text><text x="2" y="28" font-size="9" fill="#5A6486">Twilight</text>
+<rect x="0" y="16" width="80.8" height="100" fill="#0E1428" opacity="0.45"/>
+<text x="102" y="32" font-size="10" fill="#A9B4D0">Moon 78% · rises 21:10</text>
+<rect x="99.7" y="36" width="218.3" height="6" rx="3" fill="#A9B4D0" opacity="0.55"/>
+<text x="38" y="54" font-size="10" fill="#FFC107">Jupiter</text>
+<rect x="37.8" y="58" width="257.9" height="6" rx="3" fill="#FFC107" opacity="0.35"/><rect x="65.3" y="58" width="185.7" height="6" rx="3" fill="#FFC107"/>
+<text x="76" y="76" font-size="10" fill="#FFC107">ISS 19:42</text>
+<circle cx="69.4" cy="83" r="4" fill="#FFC107"/>
+<text x="55" y="98" font-size="10" fill="#7EC8E3">Pleiades</text>
+<rect x="55" y="102" width="178.8" height="6" rx="3" fill="#7EC8E3"/>
+<line x1="80.8" y1="0" x2="80.8" y2="116" stroke="#E0E1DD" stroke-width="1.2" stroke-dasharray="3 2"/>
+<g font-size="9.5" fill="#A9B4D0" text-anchor="middle"><text x="34.4" y="128">18</text><text x="75.6" y="128">20</text><text x="116.9" y="128">22</text><text x="158.1" y="128">00</text><text x="199.4" y="128">02</text><text x="240.6" y="128">04</text><text x="281.9" y="128">06</text></g>
+<g stroke="#2A3355"><line x1="34.4" y1="112" x2="34.4" y2="116"/><line x1="75.6" y1="112" x2="75.6" y2="116"/><line x1="116.9" y1="112" x2="116.9" y2="116"/><line x1="158.1" y1="112" x2="158.1" y2="116"/><line x1="199.4" y1="112" x2="199.4" y2="116"/><line x1="240.6" y1="112" x2="240.6" y2="116"/><line x1="281.9" y1="112" x2="281.9" y2="116"/></g>
+</svg>
+</div>
+
+<div style="display: flex; flex-direction: column; margin-top: 10px">
+<div style="display: flex; gap: 12px; align-items: center; min-height: 60px">
+<div style="width: 8px; height: 8px; border-radius: 50%; background: #FFC107; flex: none; align-self: flex-start; margin-top: 7px"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px">Jupiter is high in the east from 19:30</span><span style="font-size: 12px; color: #A9B4D0">Best around midnight</span></div>
+<button style="flex: none; height: 44px; padding: 0 12px; border: 1px solid #5A6486; border-radius: 22px; background: transparent; color: #FFC107; font: 500 13px Roboto, sans-serif; display: flex; gap: 6px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Find</button>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; min-height: 60px">
+<div style="width: 8px; height: 8px; border-radius: 50%; background: #FFC107; flex: none; align-self: flex-start; margin-top: 7px"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px">ISS passes at 19:42, very bright</span><span style="font-size: 12px; color: #A9B4D0">West to east, 6 minutes</span></div>
+<button style="flex: none; height: 44px; padding: 0 12px; border: 1px solid #5A6486; border-radius: 22px; background: transparent; color: #FFC107; font: 500 13px Roboto, sans-serif; display: flex; gap: 6px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Find</button>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; min-height: 60px">
+<div style="width: 8px; height: 8px; border-radius: 50%; background: #5A6486; flex: none; align-self: flex-start; margin-top: 7px"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px">Moon 78% lit, up from 21:10</span><span style="font-size: 12px; color: #A9B4D0">Washes out faint objects</span></div>
+<button style="flex: none; height: 44px; padding: 0 12px; border: 1px solid #5A6486; border-radius: 22px; background: transparent; color: #FFC107; font: 500 13px Roboto, sans-serif; display: flex; gap: 6px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Find</button>
+</div>
+</div>
+
+<h2 style="margin: 14px 0 8px; font-size: 14px; font-weight: 500; color: #A9B4D0">Tonight's pick</h2>
+<div style="background: #141C36; border-radius: 16px; overflow: hidden; flex: none">
+<img src="../../../app/src/main/assets/celestial_images/deep_sky_objects/hubble_m45.webp" alt="The Pleiades star cluster" style="display: block; width: 342px; height: 192px; object-fit: cover; object-position: 50% 40%">
+</div>
+</div>
+</div>
+</figure>
+<figure>
+<figcaption>2. Scrolled down: tonight's pick and Coming up</figcaption>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #080C1C; font-family: Roboto, system-ui, sans-serif; color: #E0E1DD">
+<div style="position: absolute; left: 0; right: 0; top: 24px; bottom: 0; background: #0E1428; border-radius: 28px 28px 0 0; overflow: hidden; display: flex; flex-direction: column; padding: 0 24px; box-sizing: border-box">
+<div style="width: 32px; height: 4px; border-radius: 2px; background: #5A6486; align-self: center; margin: 14px 0 8px; flex: none"></div>
+
+<div style="display: flex; gap: 12px; align-items: center; min-height: 60px; flex: none">
+<div style="width: 8px; height: 8px; border-radius: 50%; background: #5A6486; flex: none; align-self: flex-start; margin-top: 7px"></div>
+<div style="flex: 1; min-width: 0; display: flex; flex-direction: column"><span style="font-size: 15px; line-height: 20px">Moon 78% lit, up from 21:10</span><span style="font-size: 12px; color: #A9B4D0">Washes out faint objects</span></div>
+<button style="flex: none; height: 44px; padding: 0 12px; border: 1px solid #5A6486; border-radius: 22px; background: transparent; color: #FFC107; font: 500 13px Roboto, sans-serif; display: flex; gap: 6px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Find</button>
+</div>
+
+<h2 style="margin: 14px 0 8px; font-size: 14px; font-weight: 500; color: #A9B4D0">Tonight's pick</h2>
+<div style="background: #141C36; border-radius: 16px; overflow: hidden; flex: none">
+<div style="position: relative">
+<img src="../../../app/src/main/assets/celestial_images/deep_sky_objects/hubble_m45.webp" alt="The Pleiades star cluster" style="display: block; width: 342px; height: 192px; object-fit: cover; object-position: 50% 40%">
+<span style="position: absolute; right: 8px; bottom: 6px; font-size: 10px; color: #E0E1DD; background: rgba(5,8,19,0.7); padding: 2px 6px; border-radius: 4px">NASA/ESA/Hubble</span>
+</div>
+<div style="padding: 14px 16px 8px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 22px; font-weight: 500">Pleiades</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9ED4EC; background: #1E3A4C; border-radius: 8px; padding: 4px 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="2.5"/></svg>Naked eye</span>
+</div>
+<span style="font-size: 14px; color: #A9B4D0">High in the east from 19:00 · best around 23:30</span>
+<p style="margin: 4px 0 0; font-size: 14px; line-height: 20px">Look for a tiny, tight dipper of six or seven stars. Binoculars show dozens more, blue-white and sparkling.</p>
+<span style="align-self: flex-start; display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: #F5C77E; background: #4A3510; border-radius: 8px; padding: 4px 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3l2.6 5.6 6 .6-4.5 4 1.3 6L12 16.2 6.6 19.2l1.3-6-4.5-4 6-.6z"/></svg>At its best this month</span>
+<div style="display: flex; gap: 8px; margin-top: 8px">
+<button style="height: 44px; padding: 0 18px; border: none; border-radius: 22px; background: #FFC107; color: #231A00; font: 500 14px Roboto, sans-serif; display: flex; gap: 6px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Find</button>
+<button style="height: 44px; padding: 0 14px; border: none; border-radius: 22px; background: transparent; color: #FFC107; font: 500 14px Roboto, sans-serif">More about it</button>
+</div>
+</div>
+</div>
+
+<h2 style="margin: 20px 0 4px; font-size: 14px; font-weight: 500; color: #A9B4D0">Coming up</h2>
+<div style="display: flex; flex-direction: column">
+<div style="display: flex; gap: 12px; align-items: center; min-height: 52px">
+<div style="width: 8px; height: 8px; border-radius: 50%; background: #FFC107; flex: none"></div>
+<div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px">Geminids peak</span><span style="font-size: 12px; color: #A9B4D0">Mon 14 Dec · dark sky</span></div>
+<span style="font-size: 13px; color: #A9B4D0">in 7 days</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; min-height: 52px">
+<div style="width: 8px; height: 8px; border-radius: 50%; background: #7EC8E3; flex: none"></div>
+<div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px">New Moon</span><span style="font-size: 12px; color: #A9B4D0">Thu 17 Dec · darkest skies of the month</span></div>
+<span style="font-size: 13px; color: #A9B4D0">in 10 days</span>
+</div>
+<div style="display: flex; gap: 12px; align-items: center; min-height: 52px">
+<div style="width: 8px; height: 8px; border-radius: 50%; background: #7EC8E3; flex: none"></div>
+<div style="flex: 1; display: flex; flex-direction: column"><span style="font-size: 15px">Quadrantids peak</span><span style="font-size: 12px; color: #A9B4D0">Sun 3 Jan</span></div>
+<span style="font-size: 13px; color: #A9B4D0">in 27 days</span>
+</div>
+</div>
+</div>
+</div>
+</figure>
+<figure>
+<figcaption>3. A quiet night with a bright Moon: the pick says why it is a bright target</figcaption>
+<div style="width: 390px; height: 844px; position: relative; overflow: hidden; background: #080C1C; font-family: Roboto, system-ui, sans-serif; color: #E0E1DD">
+<div style="position: absolute; inset: 0; background: rgba(0,0,0,0.4)"></div>
+<div style="position: absolute; left: 0; right: 0; top: 70px; bottom: 0; background: #0E1428; border-radius: 28px 28px 0 0; overflow: hidden; display: flex; flex-direction: column; padding: 0 24px; box-sizing: border-box">
+<div style="width: 32px; height: 4px; border-radius: 2px; background: #5A6486; align-self: center; margin: 14px 0 18px; flex: none"></div>
+<div style="display: flex; align-items: baseline; justify-content: space-between">
+<h1 style="margin: 0; font-size: 22px; font-weight: 500">Tonight</h1>
+<span style="font-size: 13px; color: #A9B4D0">Wed 23 Dec</span>
+</div>
+
+<div style="display: flex; justify-content: space-between; margin-top: 14px">
+<div style="display: flex; gap: 8px; align-items: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC107" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18"/><path d="M7 19a5 5 0 0 1 10 0"/><path d="M12 4v7"/><path d="M9.5 8.5 12 11l2.5-2.5"/></svg>
+<div style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 500">16:24</span><span style="font-size: 11px; color: #A9B4D0">Sunset</span></div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#7EC8E3" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 14.5A7.5 7.5 0 0 1 9.5 5a7.5 7.5 0 1 0 9.5 9.5z"/><path d="M18 3v4M16 5h4"/></svg>
+<div style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 500">18:02 – 05:49</span><span style="font-size: 11px; color: #A9B4D0">Dark sky</span></div>
+</div>
+<div style="display: flex; gap: 8px; align-items: center">
+<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFC107" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 19h18"/><path d="M7 19a5 5 0 0 1 10 0"/><path d="M12 11V4"/><path d="M9.5 6.5 12 4l2.5 2.5"/></svg>
+<div style="display: flex; flex-direction: column"><span style="font-size: 15px; font-weight: 500">08:06</span><span style="font-size: 11px; color: #A9B4D0">Sunrise</span></div>
+</div>
+</div>
+
+<div style="margin-top: 16px; background: #141C36; border-radius: 16px; padding: 12px 12px 8px; flex: none">
+<svg width="318" height="88" viewBox="0 0 318 88" role="img" aria-label="Tonight from sunset to sunrise. Dark from 18:02 to 05:49. Moon up all night. Double Cluster high all night." style="display: block; font-family: Roboto, sans-serif">
+<rect x="0" y="0" width="13.1" height="16" fill="#3A4A7A"/><rect x="13.1" y="0" width="20.6" height="16" fill="#26335E"/><rect x="33.7" y="0" width="13.1" height="16" fill="#18224A"/><rect x="46.8" y="0" width="215.8" height="16" fill="#060A1A"/><rect x="262.6" y="0" width="13.1" height="16" fill="#18224A"/><rect x="275.7" y="0" width="29.2" height="16" fill="#26335E"/><rect x="304.9" y="0" width="13.1" height="16" fill="#3A4A7A"/>
+<text x="154" y="11.5" font-size="9.5" fill="#A9B4D0" text-anchor="middle">Dark</text>
+<rect x="0" y="16" width="96.3" height="56" fill="#0E1428" opacity="0.45"/>
+<text x="14" y="32" font-size="10" fill="#E0E1DD">Moon 96% · up all night</text>
+<rect x="13.1" y="36" width="304.9" height="6" rx="3" fill="#E0E1DD" opacity="0.85"/>
+<text x="34" y="54" font-size="10" fill="#7EC8E3">Double Cluster</text>
+<rect x="33.7" y="58" width="242" height="6" rx="3" fill="#7EC8E3"/>
+<line x1="96.3" y1="0" x2="96.3" y2="72" stroke="#E0E1DD" stroke-width="1.2" stroke-dasharray="3 2"/>
+<g font-size="9.5" fill="#A9B4D0" text-anchor="middle"><text x="34.4" y="84">18</text><text x="75.6" y="84">20</text><text x="116.9" y="84">22</text><text x="158.1" y="84">00</text><text x="199.4" y="84">02</text><text x="240.6" y="84">04</text><text x="281.9" y="84">06</text></g>
+</svg>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px; margin-top: 16px">
+<span style="font-size: 16px">Quiet sky tonight</span>
+<span style="font-size: 13px; color: #A9B4D0">No planets or events stand out.</span>
+</div>
+
+<h2 style="margin: 18px 0 8px; font-size: 14px; font-weight: 500; color: #A9B4D0">Tonight's pick</h2>
+<div style="background: #141C36; border-radius: 16px; overflow: hidden; flex: none">
+<div style="position: relative">
+<img src="../../../app/src/main/assets/celestial_images/deep_sky_objects/double_cluster.webp" alt="The Double Cluster in Perseus" style="display: block; width: 342px; height: 192px; object-fit: cover; object-position: 50% 45%">
+<span style="position: absolute; right: 8px; bottom: 6px; font-size: 10px; color: #E0E1DD; background: rgba(5,8,19,0.7); padding: 2px 6px; border-radius: 4px">Genuson/CC BY-SA 3.0</span>
+</div>
+<div style="padding: 14px 16px 8px; display: flex; flex-direction: column; gap: 6px">
+<div style="display: flex; align-items: center; justify-content: space-between">
+<span style="font-size: 22px; font-weight: 500">Double Cluster</span>
+<span style="display: flex; align-items: center; gap: 6px; font-size: 12px; color: #9ED4EC; background: #1E3A4C; border-radius: 8px; padding: 4px 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6.5" cy="15" r="4"/><circle cx="17.5" cy="15" r="4"/><path d="M10.5 15h3M5 11l2-6h3l1 4M19 11l-2-6h-3l-1 4"/></svg>Binoculars</span>
+</div>
+<span style="font-size: 14px; color: #A9B4D0">High in the northeast all night · best around 21:00</span>
+<p style="margin: 4px 0 0; font-size: 14px; line-height: 20px">Two knots of stars side by side, each about the size of the full Moon. Easy in binoculars, even from a town.</p>
+<span style="align-self: flex-start; display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 12px; color: #E0E1DD; background: #232C4C; border-radius: 8px; padding: 4px 10px"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="7"/></svg>Bright Moon tonight, so a bright target</span>
+<div style="display: flex; gap: 8px; margin-top: 8px">
+<button style="height: 44px; padding: 0 18px; border: none; border-radius: 22px; background: #FFC107; color: #231A00; font: 500 14px Roboto, sans-serif; display: flex; gap: 6px; align-items: center"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="6"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>Find</button>
+<button style="height: 44px; padding: 0 14px; border: none; border-radius: 22px; background: transparent; color: #FFC107; font: 500 14px Roboto, sans-serif">More about it</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</div>
+</body>
+</html>
