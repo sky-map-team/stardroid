@@ -65,11 +65,7 @@ class LocationViewModel(
 
     private val _sheetRequested = MutableStateFlow(false)
 
-    /**
-     * Something outside the map (the Tonight sheet's no-location line) asked for the location
-     * sheet, which the map owns. A state rather than an event, so a map not yet composed still
-     * opens it.
-     */
+    /** A state rather than an event, so a map not yet composed still opens it. */
     val sheetRequested: StateFlow<Boolean> = _sheetRequested.asStateFlow()
 
     fun requestSheet() {

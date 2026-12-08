@@ -163,6 +163,25 @@ class SourceDataLoaderTest {
         assertThat(loaded.names.filter { it.objectId == "star/p_eridani" }).isEmpty()
     }
 
+    /**
+     * Several pool images are CC BY or CC BY-SA, which need a credit wherever they appear, and
+     * the Tonight sheet's pick card shows the credit it is given (D151 §6.6).
+     */
+    @Test
+    fun `every tonight's-pick candidate credits its image in English`() {
+        val loaded = SourceDataLoader.load(sourceData)
+        val credited =
+            loaded.cards
+                .filter { it.locale == "en" && !it.imageCredit.isNullOrBlank() }
+                .map { it.objectId }
+                .toSet()
+
+        val featured = loaded.objects.filter { it.featuredEquipment != null }.map { it.id }
+
+        assertThat(featured).isNotEmpty()
+        assertThat(featured.filterNot { it in credited }).isEmpty()
+    }
+
     /** Cards of filtered-out stars are pruned too, so card text can lead the bundle. */
     @Test
     fun `info cards for excluded faint stars are pruned`() {

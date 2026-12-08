@@ -37,6 +37,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.catalog.Equipment
 import com.google.android.stardroid.ui.common.formattedStringResource
@@ -89,7 +90,7 @@ internal fun PickSection(
                     Modifier
                         .fillMaxWidth()
                         .heightIn(min = 44.dp)
-                        .clickable(onClick = onSetLocation)
+                        .clickable(role = Role.Button, onClick = onSetLocation)
                         .padding(vertical = 12.dp),
             )
         is PickState.Card -> PickCard(pick, nightMode, onOpenObject, onFind)
@@ -141,13 +142,7 @@ private fun PickCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = colors.onSurfaceVariant,
             )
-            card.note?.let {
-                Text(
-                    it,
-                    style = MaterialTheme.typography.bodyMedium,
-                    modifier = Modifier.padding(top = 4.dp),
-                )
-            }
+            card.note?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             card.reason?.let { ReasonChip(it) }
             Row(
                 Modifier.padding(top = 8.dp),
@@ -184,12 +179,13 @@ private fun PickImage(
 ) {
     val colors = MaterialTheme.colorScheme
     val bitmap = rememberCelestialImage(card.imageRef)
+    val moreLabel = stringResource(Res.string.tonight_pick_more)
     Box(
         Modifier
             .fillMaxWidth()
             .aspectRatio(IMAGE_ASPECT)
             .background(colors.surfaceContainerLowest)
-            .clickable(onClick = onTap),
+            .clickable(onClickLabel = moreLabel, role = Role.Button, onClick = onTap),
     ) {
         bitmap?.let {
             Image(
@@ -248,12 +244,10 @@ private fun ReasonChip(reason: PickChip) {
             PickChip.AtItsBest -> stringResource(Res.string.tonight_pick_best)
             PickChip.BrightMoon -> stringResource(Res.string.tonight_pick_bright_moon)
         }
-    Box(Modifier.padding(top = 4.dp)) {
-        if (reason == PickChip.BrightMoon) {
-            Chip(BrightMoonIcon, text, colors.surfaceContainerHighest, colors.onSurface)
-        } else {
-            Chip(StarIcon, text, colors.tertiaryContainer, colors.onTertiaryContainer)
-        }
+    if (reason == PickChip.BrightMoon) {
+        Chip(BrightMoonIcon, text, colors.surfaceContainerHighest, colors.onSurface)
+    } else {
+        Chip(StarIcon, text, colors.tertiaryContainer, colors.onTertiaryContainer)
     }
 }
 
@@ -272,7 +266,6 @@ private fun Chip(
         horizontalArrangement = Arrangement.spacedBy(6.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        // Decorative: the label beside it says the same.
         Icon(icon, contentDescription = null, Modifier.size(14.dp), tint = content)
         Text(text, style = MaterialTheme.typography.labelMedium, color = content)
     }

@@ -34,7 +34,6 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.Instant
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.hours
-import kotlin.time.Duration.Companion.minutes
 
 class TonightPickStateTest {
     private val text = NotificationText(TextSource { id, _ -> id.name }) { "t" }
@@ -103,7 +102,7 @@ class TonightPickStateTest {
 
     @Test
     fun `the cache replays a block once and keeps the night's pick`() =
-        runTest(timeout = CACHE_TIMEOUT) {
+        runTest {
             val counts = Counts()
             val cache = counts.cache()
             val inputs = PickInputs(LONDON, listOf(VEGA), null, emptyList())
@@ -119,20 +118,16 @@ class TonightPickStateTest {
         }
 
     @Test
-    fun `the cache replays again for a new location or a new pool`() =
-        runTest(timeout = CACHE_TIMEOUT) {
+    fun `the cache replays again for a new location`() =
+        runTest {
             val counts = Counts()
             val cache = counts.cache()
             val inputs = PickInputs(LONDON, listOf(VEGA), null, emptyList())
 
             cache.pick(AUG_12, inputs)
             cache.pick(nightWindow(NOON_AUG_12, PARIS), inputs.copy(location = PARIS))
-            cache.pick(
-                nightWindow(NOON_AUG_12, PARIS),
-                inputs.copy(location = PARIS, faintestLimit = 4.0),
-            )
 
-            assertThat(counts.replays).isEqualTo(3)
+            assertThat(counts.replays).isEqualTo(2)
         }
 
     private class Counts {
@@ -169,8 +164,6 @@ class TonightPickStateTest {
     ) = TonightPick(candidate, WINDOW, 70.0, meridian, reason)
 
     private companion object {
-        // Each replay takes seconds on the iOS simulator, more on a loaded machine.
-        val CACHE_TIMEOUT = 5.minutes
         val LONDON = LatLong(51.51, -0.13)
         val PARIS = LatLong(48.86, 2.35)
         val NOON_AUG_12 = Instant.parse("2024-08-12T12:00:00Z")

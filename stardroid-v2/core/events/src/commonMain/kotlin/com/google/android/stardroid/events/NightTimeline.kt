@@ -151,9 +151,11 @@ fun nightTimeline(
         pick?.let { p ->
             val start = maxOf(p.window.start, span.start)
             val end = minOf(p.window.end, span.end)
-            val spans = if (start < end) listOf(TimeSpan(start, end)) else emptyList()
-            spans.takeIf { it.isNotEmpty() }?.let {
-                TimelineLane(p.candidate.id.value, TimelineMark.Bar(it, it))
+            if (start < end) {
+                val bar = listOf(TimeSpan(start, end))
+                TimelineLane(p.candidate.id.value, TimelineMark.Bar(bar, bar))
+            } else {
+                null
             }
         }
 

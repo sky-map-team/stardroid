@@ -134,7 +134,9 @@ class TonightPickCache(
         val pick: TonightPick?,
     )
 
-    // A reopened sheet's build can overlap the cancelled one's, still computing.
+    // A reopened sheet's build can overlap the cancelled one's, still computing. The replay
+    // doesn't check for cancellation, so the cancelled build still fills the cache before it
+    // returns, and the reopened one, waiting on the lock, then finds it there.
     private val lock = Mutex()
     private var replayed: Replayed? = null
     private var picked: Picked? = null

@@ -73,11 +73,8 @@ import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
- * The Tonight sheet (D149): sun times, active announcements, every highlight (wrapped rather
- * than cut off) and tonight's pick. A row opens its object's card via [onOpenObject]; an
- * announcement that carries a search runs it via [onSearch]. A Find button points the map at its
- * object via [onFind]. Without a location, the pick's line opens the location sheet via
- * [onSetLocation]. [nightMode] red-tints the pick's photo, as everywhere else.
+ * The Tonight sheet (D149). [nightMode] is for the pick's photo, which needs the red tint
+ * explicitly; [onSetLocation] opens the map's location sheet, from the pick's no-location line.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
