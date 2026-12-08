@@ -36,9 +36,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.changedToUp
@@ -56,6 +54,7 @@ import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.object_info_image_credit
 import com.google.android.stardroid.ui.resources.object_info_tap_to_close
 import com.google.android.stardroid.ui.theme.NightPhotoTint
+import com.google.android.stardroid.ui.theme.nightPhotoFilter
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 
@@ -158,12 +157,7 @@ fun ImageExpandOverlay(
                     bitmap = image,
                     contentDescription = name,
                     contentScale = ContentScale.Fit,
-                    colorFilter =
-                        if (nightMode) {
-                            ColorFilter.tint(NightPhotoTint, BlendMode.Modulate)
-                        } else {
-                            null
-                        },
+                    colorFilter = nightPhotoFilter(nightMode),
                     modifier =
                         Modifier
                             .fillMaxSize()

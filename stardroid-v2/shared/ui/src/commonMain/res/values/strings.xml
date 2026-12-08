@@ -317,7 +317,7 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="object_info_solar_eclipse_covered" translation_description="How much of the Sun\'s area the Moon covers at the deepest point of a solar eclipse. %1$d is a percentage.">%1$d%% of the Sun covered</string>
     <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">Ring of fire %1$s – %2$s</string>
     <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">Never look at the Sun without eclipse glasses.</string>
-    <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">Image: %1$s</string>
+    <string name="object_info_image_credit" translation_description="Attribution line in the full-screen view of the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">Image: %1$s</string>
     <string name="object_info_fun_fact" translation_description="An interesting trivia line on the object info card; %1$s is the fact text">Fun fact: %1$s</string>
     <string name="object_info_distance" translation_description="Label for the object\'s distance from Earth on the info card">Distance:</string>
     <string name="object_info_size" translation_description="Label for the object\'s physical or angular size on the info card">Size:</string>

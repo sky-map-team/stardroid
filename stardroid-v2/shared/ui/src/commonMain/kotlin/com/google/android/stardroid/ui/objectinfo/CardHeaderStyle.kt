@@ -17,7 +17,9 @@ enum class CardHeaderStyle { PHOTO, BAND }
  * A chart can't carry the title: the IAU charts are white diagrams, so text over them is
  * illegible. They take a band and are shown inset in the body instead.
  */
-fun headerStyle(info: ObjectInfo): CardHeaderStyle =
-    if (info.imageRef?.let(::isChart) == false) CardHeaderStyle.PHOTO else CardHeaderStyle.BAND
+fun headerStyle(info: ObjectInfo): CardHeaderStyle {
+    val imageRef = info.imageRef ?: return CardHeaderStyle.BAND
+    return if (isChart(imageRef)) CardHeaderStyle.BAND else CardHeaderStyle.PHOTO
+}
 
 fun isChart(imageRef: String): Boolean = imageRef.startsWith("constellations/")

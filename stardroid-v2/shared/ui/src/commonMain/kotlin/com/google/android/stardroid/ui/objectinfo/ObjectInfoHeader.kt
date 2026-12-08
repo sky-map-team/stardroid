@@ -24,9 +24,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
@@ -37,7 +35,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.ui.common.rememberCelestialImage
-import com.google.android.stardroid.ui.theme.NightPhotoTint
+import com.google.android.stardroid.ui.theme.nightPhotoFilter
 
 /** The card's full-bleed top: the photo with the title on its faded foot, or a plain band. */
 @Composable
@@ -75,14 +73,10 @@ private fun PhotoHeader(
         image?.let { image ->
             Image(
                 bitmap = image,
-                contentDescription = info.name,
+                // The title already names it.
+                contentDescription = null,
                 contentScale = ContentScale.Crop,
-                colorFilter =
-                    if (nightMode) {
-                        ColorFilter.tint(NightPhotoTint, BlendMode.Modulate)
-                    } else {
-                        null
-                    },
+                colorFilter = nightPhotoFilter(nightMode),
                 modifier = Modifier.matchParentSize(),
             )
         }

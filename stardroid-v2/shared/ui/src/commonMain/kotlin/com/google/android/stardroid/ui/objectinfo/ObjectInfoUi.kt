@@ -43,9 +43,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -125,7 +123,7 @@ import com.google.android.stardroid.ui.resources.tonight_trailing_direction
 import com.google.android.stardroid.ui.resources.tonight_trailing_moon
 import com.google.android.stardroid.ui.resources.upcoming_shower_peak
 import com.google.android.stardroid.ui.resources.upcoming_well_placed
-import com.google.android.stardroid.ui.theme.NightPhotoTint
+import com.google.android.stardroid.ui.theme.nightPhotoFilter
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringArrayResource
@@ -133,13 +131,8 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 
 /**
- * v1's `ObjectInfoDialogFragment` as a Compose dialog: photo header, description,
- * fun fact, the scientific-data rows (each hidden when absent), and the see-also chips. [onFind]
- * is non-null only when the object's direction is resolvable — it re-aims the search overlay
- * exactly like a search (D33/D45); v1's map dialog had no Find, so this is the v2 upgrade that
- * makes see-also browsing navigable. Tapping the photo expands it full-screen
- * ([ImageExpandOverlay], v1's `onImageClicked`). [live] carries the object-specific facts and
- * upcoming events (D141), such as the next rise/set at the observer's location (D51).
+ * The object info card as a dialog. [onFind] is non-null only when the object's direction is
+ * resolvable (D33/D45). [live] carries the object-specific facts and upcoming events (D141).
  *
  * A [BasicAlertDialog] rather than an `AlertDialog`, which pads its content and so keeps the
  * photo off the card's edges (info-card-visual-refresh.md §6.5).
@@ -478,12 +471,7 @@ private fun CelestialImage(
             bitmap = image,
             contentDescription = name,
             contentScale = ContentScale.Crop,
-            colorFilter =
-                if (nightMode) {
-                    ColorFilter.tint(NightPhotoTint, BlendMode.Modulate)
-                } else {
-                    null
-                },
+            colorFilter = nightPhotoFilter(nightMode),
             modifier =
                 Modifier
                     .fillMaxWidth()
