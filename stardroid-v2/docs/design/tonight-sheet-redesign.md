@@ -486,12 +486,13 @@ A candidate qualifies when all of these hold:
    `String.hashCode` across platforms without checking).
 
 **Stateless history.** The picker stores nothing. To know the previous nights' picks, it works
-forward from 90 nights before tonight at the same location, picking each night in turn with the
-rules above. The answer then depends only on the date and the location: it doesn't change when
-the sheet reopens, and Android and iOS agree. 90 nights × 87 candidates × about 60 altitude
-samples is about half a million cheap evaluations: run it off the main thread (the view model
-already builds the sheet in a coroutine), and cache the result per night and location in the view
-model.
+forward from a fixed start at the same location, picking each night in turn with the rules above.
+The start is 90 nights before the first night of tonight's 90-night block (blocks counted from
+1970-01-01), not 90 nights before tonight: see §6.8. The answer then depends only on the date and
+the location: it doesn't change when the sheet reopens, and Android and iOS agree. 90 to 180 nights
+× 87 candidates × about 80 altitude samples is about a million cheap evaluations (20–40 ms on the
+JVM, §6.8): run it off the main thread (the view model already builds the sheet in a coroutine),
+and cache the result per night and location in the view model.
 
 ### 6.5 Topical reasons
 
@@ -566,6 +567,66 @@ Put it in `:core:events`'s JVM tests behind a Gradle property, so `check` skips 
 
 **Stop and ask the maintainer to review the report before W8.** It will show whether the pool
 needs more southern or summer objects, and whether the weights need tuning.
+
+The report is [tonight-pick-simulation.md](tonight-pick-simulation.md). It also lists the reasons
+shown, the shower peaks that missed the radiant reason, and how often a night's replayed history
+disagreed with what the night before really showed (§6.8). The pool comes from `source-data/`
+through `:data:generator:exportPickPool` (the same loader that builds the catalog), because
+`:core:events` cannot read `source-data/` itself.
+
+### 6.8 As built (W7)
+
+`pickTonight` is in `core/events/.../TonightPick.kt`; the per-night rules are in
+`PickEvaluator.kt`, Algol in `AlgolMinima.kt`. Where W7 had to choose or depart:
+
+- **`TonightPick` has `windowStart` and `windowEnd`**, not `window: TimeSpan`: W4 defines
+  `TimeSpan` in `NightTimeline.kt`, and the two branches were built in parallel. W8 can swap them
+  for a `TimeSpan`.
+- **History replays from a fixed block start.** The doc's replay of the 90 nights before tonight
+  starts from an empty history on a different night each time, so its idea of yesterday's pick
+  was usually not what yesterday showed: the first simulation run had repeats a median 3 to 8
+  nights apart, with the 30-night rule in force. Now nights are grouped in 90-night blocks counted
+  from 1970-01-01, and every night of a block replays from 90 nights before the block's first
+  night. Within a block the replay always agrees with what was shown; only a block's first night
+  (four a year) can disagree with the night before. Cost: 90 to 180 replayed nights.
+
+  Two replays that start apart never converge, so after each block change the new replay has
+  forgotten the old one's picks, and for a couple of weeks it repeats objects shown in the last
+  30 nights: 20 to 50 such repeats a year, by latitude, in the 2027 simulation. Longer blocks
+  trade speed for fewer repeats (simulated over 2027 at the eight latitudes of §6.7; time per call
+  on the JVM, median and slowest):
+
+  | Block | Warm-up | Repeats a year the 30-night rule should have stopped | Time per call |
+  |---|---|---|---|
+  | 90 nights | none | 42–60 | 10 ms, 20 ms |
+  | **90 nights** | **90 nights (as built)** | **20–50** | **30 ms, 40 ms** |
+  | 180 nights | none | 23–27 | 22 ms, 41 ms |
+  | 180 nights | 90 nights | 9–22 | 41 ms, 61 ms |
+  | 365 nights | none | 7–13 | 41 ms, 80 ms |
+
+  Storing the last 30 picks on the device would remove the repeats but make the pick depend on
+  what that device happened to show before, so two phones at the same place could disagree. **Maintainer's choice**, with
+  the simulation review.
+- **A night's date** is its evening's date in local mean time (longitude ÷ 15 hours from UT): the
+  picker has no time zone. It is used for a shower's peak night and the tie-break hash.
+- **Sampling.** Every 10 minutes on a grid fixed to the epoch, inside the dark window. "At least
+  60 minutes" means first to last sample of the run. The Moon's lit fraction is taken once, at
+  the middle of the night; "up" means above 0° altitude, as `tonightSky` counts it; distances to
+  the Moon are taken at the window's middle sample.
+- **Season and "at its best"** use the candidate's own dark window (the astronomical one for
+  galaxies and nebulae), measured to the upper transit nearest that window's middle.
+- **Rule 4:** a galaxy or nebula with no catalog magnitude counts as fainter than 5.
+- **Rule 5** (no full darkness) has no dark window to sample, so the stand-in is the part of the
+  night with the Sun below −6°, or the whole night when it never gets that low. A star qualifies
+  at 20° or more at the darkest moment; its window is the run at 20° or more around that moment.
+  The other Moon and sky rules still apply.
+- **Midnight sun:** no pick.
+- **Algol:** the GCVS period (2.86730431 d, as used by Jetsu, arXiv:2005.13360) with a current
+  epoch, Sky & Telescope's minimum of 2026-11-06 22:34 EST. GCVS's own epoch (HJD 2445641.5135)
+  now predicts minima about four hours early. The tests check two other 2026 published minima.
+- **Tie-break:** 64-bit FNV-1a over the UTF-8 bytes of `"<yyyy-MM-dd>|<id>"`.
+- **Timing:** one `pickTonight` call takes 20–40 ms on the JVM with a warm JIT (median about
+  30 ms at 51°N), most of it the replayed nights' `nightWindow` calls.
 
 ## 7. Coming up
 
@@ -747,7 +808,8 @@ Each is one PR. W1–W3 and W6 can start at once.
 
 - §6.3–6.5, §6.7. Depends on W1 (`nightWindow`) and W6 (`FeaturedCandidate`).
 - `pickTonight(night: NightWindow, location, candidates, faintestLimit, showers, ephemeris): TonightPick?`
-  with `TonightPick(candidate, window: TimeSpan, bestAltitudeDeg, meridianTime, reason: PickReason?)`.
+  with `TonightPick(candidate, windowStart, windowEnd, bestAltitudeDeg, meridianTime, reason:
+  PickReason?)` (§6.8: `windowStart`/`windowEnd` stand in for W4's `TimeSpan`).
 - **Accept when:** the simulation report is committed; **the maintainer has reviewed it** and
   any pool or weight changes it called for are made.
 - **Tests:** each rule in §6.3 alone; telescope only when nothing else; each rotation rule and
