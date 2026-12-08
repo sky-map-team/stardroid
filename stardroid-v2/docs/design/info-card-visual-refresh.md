@@ -60,8 +60,8 @@ look finished: header, other names, Tonight. The mockup's Almach card is that ca
   (§8) says charts are fine as headers, the change is to delete one condition.
 - **V3. Title over the photo.** The photo fills the top of the card edge to edge. A vertical
   gradient fades it into the card colour, and the kind label and title sit on the faded part,
-  with a soft text shadow. The image credit moves to a small label in the photo's top-right
-  corner.
+  with a soft text shadow. The card shows no image credit, on the photo or under an inset
+  chart; the expanded photo viewer carries it.
 - **V4. Kind label and icon on every card.** The label is the object's type name, already
   translated in `source-data/types.json` ("Spiral galaxy", "Meteor shower"). The icon is one
   of the app's own layer icons (§6.3). The label is hidden when it equals the title ignoring
@@ -97,7 +97,7 @@ look finished: header, other names, Tonight. The mockup's Almach card is that ca
 
 ```
 ┌──────────────────────────────────────┐  Surface, 28 dp corners, surfaceContainerHigh
-│ [photo, full width, 220 dp]   credit │  PHOTO header, or a 150 dp BAND (V5)
+│ [photo, full width, 220 dp]          │  PHOTO header, or a 150 dp BAND (V5)
 │ ░░░░░░░ fade to card colour ░░░░░░░░ │
 │ ◌ PLANET                             │  kind row: 14 dp icon + label
 │ Jupiter                              │  title, headlineMedium
@@ -132,13 +132,12 @@ theme. The mockup's day hexes map as follows.
 | Hairlines, panel border, badge border | `outlineVariant` | `#2A3355` |
 | Chip and "Add" button border | `outline` | `#5A6486` |
 | Body text | `onSurface` | `#E0E1DD` |
-| Labels, grey lines, credit text | `onSurfaceVariant` | `#A9B4D0` |
+| Labels, grey lines | `onSurfaceVariant` | `#A9B4D0` |
 | Section headings, badge month, band icon (45% alpha) | `secondary` | `#7EC8E3` |
 | Fun fact box / text and icon | `secondaryContainer` / `onSecondaryContainer` | `#1E3A4C` / `#9ED4EC` |
 | Kind label | `onSecondaryContainer` | `#CFE6F2` |
 | Today's badge / its text | `primaryContainer` / `onPrimaryContainer` | `#5A4200` / `#FFDF9C` |
 | Widget promo box | `surfaceContainerHighest` | `#232C4C` |
-| Credit label background | `surfaceContainerLowest` at 75% alpha | |
 | Header fade | transparent → `surfaceContainerHigh` | |
 | Solar eclipse safety line | `error` | |
 
@@ -238,6 +237,10 @@ Add these beside `rememberDateFormatter`:
    16 dp. Remove both. Leave the sample's `typeName` null: it has no catalog row to read a
    translated type name from, so its kind row is simply hidden.
 4. Tapping the photo header still opens `ImageExpandOverlay`.
+5. **Scroll cue.** While more content is below, the foot of the scrolling area fades into the
+   card colour and an `outlineVariant` divider shows above the buttons. Both change by alpha
+   only, so nothing moves, and the fade takes no touches. The fade is 72 dp, at most a third of the
+   scrolling area.
 
 ### 6.6 Sections
 
