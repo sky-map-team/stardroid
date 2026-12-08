@@ -21,6 +21,8 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 
+private const val MILLIS_PER_DAY = 86_400_000L
+
 /** Maps the shared [TextId]s to this app's string resources, in the context's locale. */
 class AndroidTextSource(
     private val context: Context,
@@ -115,13 +117,10 @@ fun notificationText(context: Context): NotificationText =
 /** The device's 12 or 24 hour clock format, as the notification and sheet wording wants it. */
 fun formatTimeFor(context: Context): (Instant) -> String = { formatTime(context, it) }
 
-/** A calendar date as the tonight widget's header writes it ("Wed 30 Jul"), in the device's locale. */
+/** A calendar date as the tonight widget header writes it ("Wed 30 Jul"), in the device locale. */
 fun formatDateFor(): (LocalDate) -> String =
     { date ->
-        // The date is a plain calendar day, so format its UTC midnight in UTC: no zone can shift it.
         SimpleDateFormat("EEE d MMM", Locale.getDefault())
             .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
             .format(Date(date.toEpochDays() * MILLIS_PER_DAY))
     }
-
-private const val MILLIS_PER_DAY = 86_400_000L

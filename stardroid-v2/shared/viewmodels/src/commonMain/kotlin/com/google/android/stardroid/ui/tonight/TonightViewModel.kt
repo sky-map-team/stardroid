@@ -137,12 +137,13 @@ class TonightViewModel(
         val at = now()
         val where = location()
         val showerList = showers()
+        val zone = zone()
         val sky =
             tonightSky(
                 at,
                 where,
                 showerList,
-                zone = zone(),
+                zone = zone,
                 passes = where?.let { passes(it) }.orEmpty(),
                 limit = limit,
             )
@@ -161,8 +162,8 @@ class TonightViewModel(
                 },
             comingUp =
                 guarded {
-                    comingUp(at, where, showerList, zone(), shown = sky.highlights)
-                        .map { comingUpRow(it, at, text, wording.formatDate) }
+                    comingUp(at, where, showerList, zone, shown = sky.highlights)
+                        .map { comingUpRow(it, at, zone, text, wording.formatDate) }
                 } ?: emptyList(),
         )
     }
@@ -170,55 +171,54 @@ class TonightViewModel(
     private fun comingUpRow(
         event: ComingUp,
         at: Instant,
+        zone: TimeZone,
         text: NotificationText,
         formatDate: (LocalDate) -> String,
     ): ComingUpRow {
-        val date = formatDate(event.time.toLocalDateTime(zone()).date)
-        val days = dayOffset(at, event.time, zone())
+        fun row(
+            kind: ComingUpKind,
+            targetId: String,
+            title: String = "",
+            darkSkies: Boolean = false,
+            dot: HighlightDot = HighlightDot.GOLD,
+        ) = ComingUpRow(
+            kind = kind,
+            title = title,
+            date = formatDate(event.time.toLocalDateTime(zone).date),
+            days = dayOffset(at, event.time, zone),
+            darkSkies = darkSkies,
+            dot = dot,
+            targetId = targetId,
+        )
         return when (event) {
             is ComingUp.ShowerPeak ->
-                ComingUpRow(
+                row(
                     ComingUpKind.SHOWER_PEAK,
-                    event.shower.name,
-                    date,
-                    days,
-                    event.darkPeak,
-                    HighlightDot.GOLD,
                     event.shower.id.value,
+                    title = event.shower.name,
+                    darkSkies = event.darkPeak,
                 )
             is ComingUp.MoonPhase ->
-                ComingUpRow(
+                row(
                     if (event.phase == LunarPhase.NEW) {
                         ComingUpKind.NEW_MOON
                     } else {
                         ComingUpKind.FULL_MOON
                     },
-                    "",
-                    date,
-                    days,
-                    false,
-                    HighlightDot.BLUE,
                     MOON_OBJECT_ID,
+                    dot = HighlightDot.BLUE,
                 )
             is ComingUp.LunarEclipse ->
-                ComingUpRow(
+                row(
                     ComingUpKind.ECLIPSE,
-                    text.eclipseType(event.circumstances),
-                    date,
-                    days,
-                    false,
-                    HighlightDot.GOLD,
                     MOON_OBJECT_ID,
+                    title = text.eclipseType(event.circumstances),
                 )
             is ComingUp.SolarEclipse ->
-                ComingUpRow(
+                row(
                     ComingUpKind.ECLIPSE,
-                    text.solarEclipseType(event.circumstances),
-                    date,
-                    days,
-                    false,
-                    HighlightDot.GOLD,
                     SolarSystemIds.idFor(SolarSystemBody.SUN).value,
+                    title = text.solarEclipseType(event.circumstances),
                 )
         }
     }

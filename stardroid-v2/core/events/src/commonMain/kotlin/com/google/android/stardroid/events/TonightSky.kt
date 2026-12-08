@@ -458,14 +458,19 @@ private fun planetEvents(
     }
 }
 
-/** Full or new moon within the next 24 hours; new moon outranks full (dark skies to use). */
+/** How far ahead a full or new Moon still counts as "tonight". */
+internal val MOON_PHASE_TONIGHT_WINDOW = 24.hours
+
+/** Full or new moon within the next [MOON_PHASE_TONIGHT_WINDOW]; new moon outranks full. */
 private fun moonPhaseTonight(
     now: Instant,
     ephemeris: Ephemeris,
 ): SkyEvent.MoonPhaseTonight? {
     for ((phase, quality) in listOf(LunarPhase.NEW to 0.5, LunarPhase.FULL to 0.45)) {
         val event = nextLunarPhaseEvent(phase, now, ephemeris)
-        if (event < now + 24.hours) return SkyEvent.MoonPhaseTonight(phase, event, quality)
+        if (event < now + MOON_PHASE_TONIGHT_WINDOW) {
+            return SkyEvent.MoonPhaseTonight(phase, event, quality)
+        }
     }
     return null
 }
@@ -574,30 +579,49 @@ private fun countdown(
     zone: TimeZone,
     ephemeris: Ephemeris,
 ): CountdownTarget? {
-    val today = now.toLocalDateTime(zone).date
     val shower =
-        showers
-            .filter { it.peakZhr >= COUNTDOWN_MIN_ZHR }
-            .map { it to nextOccurrence(it.peak, now, zone) }
-            .filter {
-                    (_, peak) ->
-                today.daysUntil(peak.toLocalDateTime(zone).date) <= COUNTDOWN_HORIZON_DAYS
-            }
+        majorShowerPeaks(now, showers, zone)
             .minByOrNull { (_, peak) -> peak }
             ?.let { (shower, peak) ->
                 CountdownTarget.ToShowerPeak(
                     shower = shower,
                     time = peak,
-                    darkPeak =
-                        ephemeris.illuminatedFraction(SolarSystemBody.MOON, peak) <
-                            DARK_MOON_FRACTION,
+                    darkPeak = isDarkPeak(peak, ephemeris),
                 )
             }
     if (shower != null) return shower
-    return listOf(LunarPhase.FULL, LunarPhase.NEW)
-        .map { CountdownTarget.ToMoonPhase(it, nextLunarPhaseEvent(it, now, ephemeris)) }
+    return nextMoonExtremes(now, ephemeris)
+        .map { (phase, time) -> CountdownTarget.ToMoonPhase(phase, time) }
         .minBy { it.time }
 }
+
+/** Showers of ZHR [COUNTDOWN_MIN_ZHR] or more, each with its next peak within the horizon. */
+internal fun majorShowerPeaks(
+    now: Instant,
+    showers: List<MeteorShower>,
+    zone: TimeZone,
+): List<Pair<MeteorShower, Instant>> {
+    val today = now.toLocalDateTime(zone).date
+    return showers
+        .filter { it.peakZhr >= COUNTDOWN_MIN_ZHR }
+        .map { it to nextOccurrence(it.peak, now, zone) }
+        .filter { (_, peak) ->
+            today.daysUntil(peak.toLocalDateTime(zone).date) <= COUNTDOWN_HORIZON_DAYS
+        }
+}
+
+/** Moon under [DARK_MOON_FRACTION] at [peak]: a dark-sky peak. */
+internal fun isDarkPeak(
+    peak: Instant,
+    ephemeris: Ephemeris,
+): Boolean = ephemeris.illuminatedFraction(SolarSystemBody.MOON, peak) < DARK_MOON_FRACTION
+
+/** The next full and new Moon, full first. */
+internal fun nextMoonExtremes(
+    now: Instant,
+    ephemeris: Ephemeris,
+): List<Pair<LunarPhase, Instant>> =
+    listOf(LunarPhase.FULL, LunarPhase.NEW).map { it to nextLunarPhaseEvent(it, now, ephemeris) }
 
 /**
  * The next occurrence of a year-agnostic [MonthDay] at 22:00 local — mid-evening, so "days

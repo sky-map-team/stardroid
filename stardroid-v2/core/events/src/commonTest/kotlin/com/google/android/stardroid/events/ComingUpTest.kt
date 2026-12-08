@@ -10,6 +10,7 @@
 package com.google.android.stardroid.events
 
 import com.google.android.stardroid.astronomy.LunarPhase
+import com.google.android.stardroid.astronomy.nextLunarEclipse
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
@@ -21,6 +22,8 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 
 class ComingUpTest {
     @Test
@@ -128,10 +131,74 @@ class ComingUpTest {
         assertThat(with.filterIsInstance<ComingUp.ShowerPeak>()).isEmpty()
     }
 
+    @Test
+    fun `an eclipse already in progress after local midnight is not listed`() {
+        // The 2025-03-14 total eclipse peaks at 06:58 UTC: 23:58 on the 13th in Phoenix (UTC-7).
+        val before = comingUp(utc(2025, 3, 12, 18), DENVER, emptyList(), PHOENIX, limit = 10)
+        val greatest = before.filterIsInstance<ComingUp.LunarEclipse>().single().time
+        val now = greatest + 1.hours
+        // The solver's start point shifts the instant by milliseconds.
+        val stillAhead = nextLunarEclipse(now)!!.greatestEclipse
+        assertThat((stillAhead - greatest).absoluteValue).isLessThan(1.minutes)
+
+        val after = comingUp(now, DENVER, emptyList(), PHOENIX, limit = 10)
+
+        assertThat(after.filterIsInstance<ComingUp.LunarEclipse>()).isEmpty()
+        after.forEach { assertThat(it.time).isGreaterThan(now) }
+    }
+
+    @Test
+    fun `a lunar eclipse with the Moon down is skipped for the next visible one`() {
+        // 2025-03-14's eclipse is at midday in Dhaka; 2025-09-07's is after midnight, 179 days on.
+        val now = utc(2025, 3, 12)
+        val list = comingUp(now, DHAKA, emptyList(), UTC, limit = 10)
+
+        val eclipse = list.filterIsInstance<ComingUp.LunarEclipse>().single()
+        assertThat(eclipse.time).isGreaterThan(utc(2025, 9, 7))
+        assertThat(eclipse.time).isLessThan(utc(2025, 9, 8))
+    }
+
+    @Test
+    fun `the same instant is tonight in Auckland but tomorrow in UTC`() {
+        // 2024-08-11 20:00 UTC is already the morning of the 12th in New Zealand.
+        val now = utc(2024, 8, 11, 20)
+
+        val inUtc = comingUp(now, null, listOf(PERSEIDS), UTC, limit = 10)
+        val inAuckland = comingUp(now, null, listOf(PERSEIDS), AUCKLAND, limit = 10)
+
+        assertThat(inUtc.filterIsInstance<ComingUp.ShowerPeak>()).hasSize(1)
+        assertThat(inAuckland.filterIsInstance<ComingUp.ShowerPeak>()).isEmpty()
+    }
+
+    @Test
+    fun `a lunar eclipse shown as a highlight is not listed twice`() {
+        val now = utc(2024, 3, 20, 18)
+        val eclipse =
+            comingUp(now, DENVER, emptyList(), UTC, limit = 10)
+                .filterIsInstance<ComingUp.LunarEclipse>()
+                .single()
+                .circumstances
+
+        val list =
+            comingUp(
+                now,
+                DENVER,
+                emptyList(),
+                UTC,
+                limit = 10,
+                shown = listOf(SkyEvent.LunarEclipseUpcoming(eclipse, 0.5)),
+            )
+
+        assertThat(list.filterIsInstance<ComingUp.LunarEclipse>()).isEmpty()
+    }
+
     private companion object {
         val UTC = TimeZone.UTC
         val LONDON = LatLong(51.51, -0.13)
         val DENVER = LatLong(39.74, -104.99)
+        val DHAKA = LatLong(23.81, 90.41)
+        val PHOENIX = TimeZone.of("America/Phoenix")
+        val AUCKLAND = TimeZone.of("Pacific/Auckland")
         val PERSEIDS =
             MeteorShower(
                 id = CelestialObjectId("shower/perseids"),

@@ -22,6 +22,7 @@ import com.google.android.stardroid.text.TextSource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.test.StandardTestDispatcher
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -141,6 +142,29 @@ class TonightViewModelTest {
         }
 
     @Test
+    fun `a shower peaking under a dark Moon is flagged as dark skies`() =
+        runTest(dispatcher) {
+            // New Moon 2023-08-16, so the 12th is a thin crescent; 2025-08-12 is nearly full.
+            val dark = darkSkiesFor(LocalDateTime(2023, 7, 20, 18, 0, 0))
+            val bright = darkSkiesFor(LocalDateTime(2025, 7, 20, 18, 0, 0))
+
+            assertThat(dark).isTrue()
+            assertThat(bright).isFalse()
+        }
+
+    @Test
+    fun `a solar eclipse row opens the Sun`() =
+        runTest(dispatcher) {
+            val at = LocalDateTime(2024, 3, 26, 18, 0, 0).toInstant(TimeZone.UTC)
+            val vm = viewModel(at = at, location = DENVER)
+            vm.open()
+            runCurrent()
+
+            val eclipse = vm.state.value!!.comingUp.single { it.kind == ComingUpKind.ECLIPSE }
+            assertThat(eclipse.targetId).isEqualTo("planet/sun")
+        }
+
+    @Test
     fun `without a location there are no sun times`() =
         runTest(dispatcher) {
             val vm = viewModel(location = null)
@@ -219,7 +243,15 @@ class TonightViewModelTest {
             assertThat(vm.state.value!!.notices.map { it.title }).isEqualTo(listOf("Second"))
         }
 
+    private suspend fun TestScope.darkSkiesFor(at: LocalDateTime): Boolean {
+        val vm = viewModel(at = at.toInstant(TimeZone.UTC))
+        vm.open()
+        runCurrent()
+        return vm.state.value!!.comingUp.single { it.kind == ComingUpKind.SHOWER_PEAK }.darkSkies
+    }
+
     private companion object {
+        val DENVER = LatLong(39.74, -104.99)
         val LONDON = LatLong(51.51, -0.13)
         val PERSEIDS =
             MeteorShower(

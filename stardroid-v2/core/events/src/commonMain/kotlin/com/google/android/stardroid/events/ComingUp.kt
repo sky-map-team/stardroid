@@ -15,15 +15,12 @@ import com.google.android.stardroid.astronomy.LunarEclipseCircumstances
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.MeeusEphemeris
 import com.google.android.stardroid.astronomy.SolarEclipseCircumstances
-import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.nextLunarEclipse
-import com.google.android.stardroid.astronomy.nextLunarPhaseEvent
 import com.google.android.stardroid.astronomy.nextSolarEclipse
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.math.LatLong
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.daysUntil
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
@@ -56,22 +53,18 @@ sealed interface ComingUp {
     }
 }
 
-/** How far ahead an eclipse is worth listing. */
 internal const val COMING_UP_ECLIPSE_HORIZON_DAYS = 180
 
 private const val COMING_UP_LIMIT = 3
-private const val LUNAR_ECLIPSE_SEARCHES = 4
 
 /**
- * The next few events to look forward to, soonest first: shower peaks of ZHR 20 or more within
- * 45 days, the next new and full Moon, and the next eclipses within 180 days that are visible from
- * [location]. Without a location there are no eclipses (they depend on where you stand); the rest
- * still list.
+ * The next few events to look forward to, soonest first: shower peaks, the next new and full Moon,
+ * and eclipses within 180 days seen from [location] (none without one). Shower and Moon
+ * timings follow [ephemeris]; the eclipse finders use their own.
  *
- * Anything tonight is left out, since it is already a highlight or the quiet line: whatever falls
- * on today's local date, a Moon phase in the next 24 hours (as [tonightSky] counts it), and
- * anything equal to an event in [shown] (the highlights the sheet lists, so a shower two days out
- * isn't listed twice).
+ * Only events from tomorrow on are listed: nothing on today's local date or already begun, no
+ * Moon phase in the [tonightSky] window, and nothing equal to an event in [shown] (the sheet's
+ * highlights, so a shower two days out isn't listed twice).
  */
 fun comingUp(
     now: Instant,
@@ -88,8 +81,8 @@ fun comingUp(
             moonPhases(now, ephemeris) +
             eclipses(now, location)
     return candidates
-        .filter { it.time.toLocalDateTime(zone).date != today }
-        .filter { it !is ComingUp.MoonPhase || it.time >= now + 24.hours }
+        .filter { it.time > now && it.time.toLocalDateTime(zone).date > today }
+        .filter { it !is ComingUp.MoonPhase || it.time >= now + MOON_PHASE_TONIGHT_WINDOW }
         .filterNot { upcoming -> shown.any { upcoming.isShownAs(it) } }
         .sortedBy { it.time }
         .take(limit)
@@ -100,61 +93,53 @@ private fun showerPeaks(
     showers: List<MeteorShower>,
     zone: TimeZone,
     ephemeris: Ephemeris,
-): List<ComingUp> {
-    val today = now.toLocalDateTime(zone).date
-    return showers
-        .filter { it.peakZhr >= COUNTDOWN_MIN_ZHR }
-        .map { it to nextOccurrence(it.peak, now, zone) }
-        .filter { (_, peak) ->
-            today.daysUntil(peak.toLocalDateTime(zone).date) <= COUNTDOWN_HORIZON_DAYS
-        }.map { (shower, peak) ->
-            ComingUp.ShowerPeak(
-                shower = shower,
-                time = peak,
-                darkPeak =
-                    ephemeris.illuminatedFraction(SolarSystemBody.MOON, peak) <
-                        DARK_MOON_FRACTION,
-            )
-        }
-}
+): List<ComingUp> =
+    majorShowerPeaks(now, showers, zone).map { (shower, peak) ->
+        ComingUp.ShowerPeak(shower, peak, isDarkPeak(peak, ephemeris))
+    }
 
 private fun moonPhases(
     now: Instant,
     ephemeris: Ephemeris,
 ): List<ComingUp> =
-    listOf(LunarPhase.NEW, LunarPhase.FULL).map {
-        ComingUp.MoonPhase(it, nextLunarPhaseEvent(it, now, ephemeris))
-    }
+    nextMoonExtremes(now, ephemeris).map { (phase, time) -> ComingUp.MoonPhase(phase, time) }
 
+/**
+ * Only the next eclipse of each kind is fetched, on purpose: eclipses are about six months
+ * apart, so a second one inside the horizon is rare and not worth a longer search.
+ */
 private fun eclipses(
     now: Instant,
     location: LatLong?,
 ): List<ComingUp> {
     if (location == null) return emptyList()
     val horizon = now + COMING_UP_ECLIPSE_HORIZON_DAYS.days
-    val lunar = nextVisibleLunarEclipse(now, location)?.let { ComingUp.LunarEclipse(it) }
+    val lunar = nextVisibleLunarEclipse(now, location, horizon)?.let { ComingUp.LunarEclipse(it) }
     val solar =
-        nextSolarEclipse(now, location, SOLAR_ECLIPSE_MIN_OBSCURATION)?.let {
-            ComingUp.SolarEclipse(it)
-        }
-    return listOfNotNull(lunar, solar).filter { it.time <= horizon }
+        nextSolarEclipse(now, location, SOLAR_ECLIPSE_MIN_OBSCURATION)
+            ?.takeIf { it.greatestEclipse <= horizon }
+            ?.let { ComingUp.SolarEclipse(it) }
+    return listOfNotNull(lunar, solar)
 }
 
-/** The first lunar eclipse from [after] with the Moon up for some of it where [location] is. */
+/**
+ * The first lunar eclipse from [after], up to [horizon], with the Moon up for some of it where
+ * [location] is. Each pass moves past the previous eclipse, so the horizon ends the search.
+ */
 private fun nextVisibleLunarEclipse(
     after: Instant,
     location: LatLong,
+    horizon: Instant,
 ): LunarEclipseCircumstances? {
     var from = after
-    repeat(LUNAR_ECLIPSE_SEARCHES) {
+    while (true) {
         val eclipse = nextLunarEclipse(from, MeeusEphemeris) ?: return null
+        if (eclipse.greatestEclipse > horizon) return null
         val begins = eclipse.penumbralBegin ?: eclipse.greatestEclipse
         val ends = eclipse.penumbralEnd ?: eclipse.greatestEclipse
-        if (begins > after + COMING_UP_ECLIPSE_HORIZON_DAYS.days) return null
         if (moonAboveHorizonBetween(begins, ends, location)) return eclipse
         from = ends + 1.hours
     }
-    return null
 }
 
 private fun ComingUp.isShownAs(event: SkyEvent): Boolean =
