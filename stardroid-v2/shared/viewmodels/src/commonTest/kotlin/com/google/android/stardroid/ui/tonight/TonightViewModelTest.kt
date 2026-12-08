@@ -393,6 +393,136 @@ class TonightViewModelTest {
         }
 
     @Test
+    fun `closing the card the sheet opened brings the sheet back`() =
+        runTest(dispatcher) {
+            val vm = viewModel()
+            vm.open(SOURCE)
+            runCurrent()
+
+            vm.leave(TonightExit.CARD)
+            assertThat(vm.visible.value).isFalse()
+            assertThat(vm.pendingReturn).isEqualTo(TonightExit.CARD)
+
+            vm.cardClosed()
+            runCurrent()
+            assertThat(vm.visible.value).isTrue()
+            assertThat(vm.pendingReturn).isNull()
+            assertThat(vm.state.value).isNotNull()
+        }
+
+    @Test
+    fun `back from a find the sheet started brings the sheet back`() =
+        runTest(dispatcher) {
+            val vm = viewModel()
+            vm.open(SOURCE)
+            runCurrent()
+            vm.leave(TonightExit.FIND)
+
+            // A card opened on the way, from the search bar or the sky, isn't the trip.
+            vm.cardClosed()
+            assertThat(vm.visible.value).isFalse()
+
+            vm.searchEnded(back = true)
+            assertThat(vm.visible.value).isTrue()
+            assertThat(vm.pendingReturn).isNull()
+        }
+
+    @Test
+    fun `cancelling the find drops the return`() =
+        runTest(dispatcher) {
+            val vm = viewModel()
+            vm.open(SOURCE)
+            runCurrent()
+            vm.leave(TonightExit.FIND)
+
+            vm.searchEnded(back = false)
+            assertThat(vm.visible.value).isFalse()
+            assertThat(vm.pendingReturn).isNull()
+
+            vm.searchEnded(back = true)
+            assertThat(vm.visible.value).isFalse()
+        }
+
+    @Test
+    fun `the returned sheet closes as normal the second time`() =
+        runTest(dispatcher) {
+            val vm = viewModel()
+            vm.open(SOURCE)
+            runCurrent()
+            vm.leave(TonightExit.CARD)
+            vm.cardClosed()
+            runCurrent()
+
+            vm.close()
+            vm.cardClosed()
+            assertThat(vm.visible.value).isFalse()
+        }
+
+    @Test
+    fun `cards and searches from elsewhere never open the sheet`() =
+        runTest(dispatcher) {
+            val vm = viewModel()
+            vm.cardClosed()
+            vm.searchEnded(back = true)
+            assertThat(vm.visible.value).isFalse()
+
+            vm.open(SOURCE)
+            runCurrent()
+            assertThat(vm.pendingReturn).isNull()
+            vm.close()
+            vm.cardClosed()
+            assertThat(vm.visible.value).isFalse()
+        }
+
+    @Test
+    fun `opening the sheet from elsewhere clears a pending return`() =
+        runTest(dispatcher) {
+            val vm = viewModel()
+            vm.open(SOURCE)
+            runCurrent()
+            vm.leave(TonightExit.CARD)
+
+            vm.open(AnalyticsEvents.TONIGHT_SOURCE_MENU)
+            runCurrent()
+            assertThat(vm.pendingReturn).isNull()
+        }
+
+    @Test
+    fun `a return is not logged as another open`() =
+        runTest(dispatcher) {
+            val analytics = FakeAnalytics()
+            val vm = viewModel(analytics = analytics)
+            vm.open(SOURCE)
+            runCurrent()
+            vm.leave(TonightExit.CARD)
+            vm.cardClosed()
+            runCurrent()
+
+            assertThat(analytics.events.size).isEqualTo(1)
+        }
+
+    @Test
+    fun `a returning sheet keeps its pick while it refreshes`() =
+        runTest(dispatcher) {
+            var arrived = CompletableDeferred<TonightPick?>()
+            val vm = viewModel(pick = { _, _ -> arrived.await() })
+            vm.open(SOURCE)
+            runCurrent()
+            arrived.complete(vegaPick(vm.state.value!!.window!!))
+            runCurrent()
+            vm.leave(TonightExit.CARD)
+
+            arrived = CompletableDeferred()
+            vm.cardClosed()
+            runCurrent()
+            assertThat(vm.state.value!!.pick is PickState.Card).isTrue()
+
+            arrived.complete(vegaPick(vm.state.value!!.window!!))
+            runCurrent()
+            assertThat(vm.state.value!!.pick is PickState.Card).isTrue()
+        }
+
+    @Test
     fun `the sheet shows before the pick and keeps its place until it arrives`() =
         runTest(dispatcher) {
             val arrived = CompletableDeferred<TonightPick?>()

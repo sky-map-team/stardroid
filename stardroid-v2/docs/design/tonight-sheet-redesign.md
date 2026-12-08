@@ -1,6 +1,6 @@
 # Detailed Design: Tonight Sheet Redesign
 
-**Status: APPROVED design, built (W1–W8).** Decision: **D151**. Issue: #1469. Builds on the Tonight
+**Status: APPROVED design, built (W1–W9).** Decision: **D151**. Issue: #1469. Builds on the Tonight
 sheet as it is today ([tonight-sheet.md](tonight-sheet.md), D149).
 
 Companion files:
@@ -85,6 +85,7 @@ Not in scope: weather, an observing log, the widget, the digest (§8).
 | 6 | "Tonight's pick" heading and card | a pick qualifies | §6 |
 | 6′ | "Set your location to see tonight's pick" | no location | §6.6 |
 | 7 | "Coming up" heading and up to three rows | any event ahead | §7 |
+| 8 | Add-widget row for the Tonight widget (D151o) | Android only | §7 |
 
 The sheet scrolls as now (`verticalScroll` in `TonightContent`). On a typical phone, sections 1–5
 and the pick's image are visible when the sheet opens; the pick's text is below the fold. The
@@ -214,6 +215,22 @@ card). Each gains a trailing **Find** button:
 - Tapping it closes the sheet and calls a new `TonightSheet` parameter
   `onFind: (objectId: String) -> Unit` with the row's `targetId`. Tapping the rest of the row
   still opens the card.
+- **Back returns to the sheet (W9, D151p).** The sheet's Find, the pick's Find, image and "More
+  about it", and a Coming up row close the sheet with `TonightViewModel.leave(TonightExit.FIND
+  or CARD)`, which remembers why. `MapScreen` reports the map's info card closing
+  (`onCardClosed`, any dismissal: Back, Close or a tap outside) and a search ending
+  (`onSearchEnded(back)`): back by Back, or by the search bar's cancel button. The view model
+  reopens the sheet when the closed card or the Back-ended search is the one it left for; the
+  cancel button drops the return instead, since the user is done with the arrow and wants the
+  sky, not the sheet. Opening the sheet any other way (`open`) or closing it (`close`, so a
+  second Back) clears the return, and a card or search that didn't start in the sheet never
+  opens it. A card opened during a Find (from the search bar's info button, or a sky tap)
+  doesn't count as the trip. The reopened sheet isn't logged as an open; it rebuilds, the pick
+  from the cache, and keeps what it showed until the rebuilt state is complete, so the pick
+  doesn't flash back to its placeholder. Both apps wire the two `MapScreen` callbacks to the
+  view model, so iOS gets the same: the info card and the search there are the same shared
+  composables over the map, and the sheet a `ModalBottomSheet` over them, so returning needs
+  nothing iOS-specific (Back is the edge swipe).
 - Every highlight's target can be found: planets, the Moon (`planet/moon`), the Sun (solar
   eclipse), shower radiants and satellites. Satellites need the fix below.
 
@@ -482,6 +499,14 @@ cards with something useful to say get one. Add `"observing_note"` to
 fact, show `observingNote` when present as `object_info_observing_note` = "What you\'ll see:
 %1$s", styled like the fun fact.
 
+W9 (D151n): the note's icon is the pick chip's, not the fun fact's lightbulb: the eye, the
+binoculars or the telescope for the object's `featured` equipment, with the equipment's name
+(`tonight_equipment_*`) as its content description. `ObjectInfo` gains `equipment: Equipment?`,
+filled from `featured_equipment` by `RoomCatalogRepository.objectInfo` (one repository for both
+apps). A note on an object outside the pool falls back to the eye. The mapping is
+`equipmentGlyph`/`observingNoteGlyph` in `shared/ui/.../ui/tonight/EquipmentGlyph.kt`, which the
+pick's chip uses too.
+
 ### 6.3 Who qualifies tonight
 
 Inputs: the night window (§4.2), the location, the Moon's position and illumination through the
@@ -597,7 +622,8 @@ Heading: `tonight_pick_heading` = "Tonight\'s pick" (`titleSmall`, `onSurfaceVar
 5. **Note** (`bodyMedium`): `observingNote`, or the card's `description` when there is none.
 6. **Reason chip** (§6.5), when there is one.
 7. **Buttons**: a filled `Button` with `FindIcon` and `tonight_find` ("Find"), and a `TextButton`
-   `tonight_pick_more` = "More about it", which opens the card. Find works as in §4.4.
+   `tonight_pick_more` = "More about it", which opens the card. Find works as in §4.4, and Back
+   from the card or the Find returns to the sheet (D151p, §4.4).
 
 No location: instead of the card, one line `tonight_pick_no_location` = "Set your location to see
 tonight\'s pick", opening the location screen (the map menu's location item does the same;
@@ -809,8 +835,23 @@ are in `PickEvaluator.kt`, Algol in `AlgolMinima.kt`. Where W7 had to choose or 
 Heading `tonight_coming_up_heading` = "Coming up" (`titleSmall`, `onSurfaceVariant`). Up to three
 rows, soonest first. Each: a dot, the name (`bodyLarge`) over a detail line (`bodySmall`,
 `onSurfaceVariant`), and on the right `tonight_in_days` = "in %1$d days" (or `tonight_tomorrow`
-= "tomorrow" for 1). Tapping a row opens its object's card. No Find: none of them is in tonight's
-sky.
+= "tomorrow" for 1). Tapping a row opens its object's card; closing the card returns to the sheet
+(D151p, §4.4). No Find: none of them is in tonight's sky.
+
+**The widget row (W9, D151o).** Last in the sheet, after Coming up, on Android only: the Moon
+and Sun cards' add-a-widget row, offering the Tonight widget (`TonightWidgetReceiver`). While no
+Tonight widget is placed it is the pitch (the widgets icon, `tonight_widget_promo_title` = "Keep
+tonight\'s sky on your home screen", `tonight_widget_promo_subtitle` = "Tonight\'s best sights at
+a glance, updated every day", and an outlined "Add widget"); once one is, a quiet "Add widget"
+button on the right. `TonightSheet` takes `widgetRow: (@Composable () -> Unit)?`, as `MapScreen`
+takes `widgetPromoRow`; Android passes `TonightWidgetRow` (`app/.../ui/tonight/`), which asks
+`WidgetScheduler.hasInstances` off the main thread each time the sheet opens and shows nothing
+until it answers (the row is last, so nothing moves). It shares its layout with the Moon row
+(`WidgetPitchRow` in `WidgetPromoRow.kt`). iOS passes null: it has no widgets to add from the app
+yet. The pin logs `widget_pin_requested_ev` with `pin_source` = `tonight_sheet`
+(`WIDGET_PIN_SOURCE_TONIGHT_SHEET`). Last rather than under the header: it's an offer, not
+tonight's sky, and it shouldn't push the pick below the fold. The widget itself is unchanged
+(D151a).
 
 | Event | Name | Detail | Dot | Opens |
 |---|---|---|---|---|
@@ -882,6 +923,9 @@ parameter like other view models do.
   already a registered GA4 dimension) for the object.
 - After release, the maintainer registers `source` and `action` as GA4 custom dimensions (they
   are not backfilled).
+- **Widget pins (W9):** the widget row's "Add widget" logs the existing
+  `widget_pin_requested_ev` with a new `pin_source` value, `tonight_sheet`. The privacy policy
+  doesn't list pin sources, so it needed no change. A return to the sheet (D151p) logs no open.
 
 **Privacy** (AGENTS.md, Privacy): adding events means updating `PRIVACY_POLICY.md` in the same PR.
 Under "Feature interactions", add that the Tonight sheet records where it was opened from and
@@ -1007,6 +1051,23 @@ Each is one PR. W1–W3 and W6 can start at once.
   `nightMode` and `onSetLocation`. After review the sheet shows before the pick and a warm-up
   replays the block in the background (D151m, §6.6).
 
+### W9: Follow-ups
+
+- Asked for by the maintainer after trying W8. Depends on W8.
+- The observing note's icon follows the object's equipment (§6.2, D151n); an add-widget row for
+  the Tonight widget at the bottom of the sheet, Android only (§7, D151o); Back from a card or a
+  Find started in the sheet returns to the sheet, on both apps (§4.4, D151p).
+- **Accept when:** a pool object's note shows the eye, binoculars or telescope its pick chip
+  shows, and other notes the eye; the sheet ends with the pitch while no Tonight widget is
+  placed and with a quiet "Add widget" once one is; Back from a card or a Find opened from the
+  sheet brings the sheet back, and a second Back closes it; a card or search not started in the
+  sheet never opens it.
+- **Tests:** the equipment-to-icon mapping and its fallback (`EquipmentGlyphTest`); the return
+  set by `leave`, consumed by the right card close or Back-ended search, dropped by the search's
+  cancel, `open` and `close`, never set from elsewhere, not logged, and keeping the pick while it
+  refreshes (`TonightViewModelTest`); `ObjectInfo.equipment` from the bundled catalog
+  (`BundledCatalogTest`).
+
 ## 12. Strings added (English)
 
 All in `shared/ui/src/commonMain/res/values/strings.xml`. Text and meaning are given in the
@@ -1050,6 +1111,8 @@ sections above; this is the checklist.
 | `tonight_pick_near_moon` | Close to the Moon tonight | W8 |
 | `tonight_pick_best` | At its best this month | W8 |
 | `tonight_pick_bright_moon` | Bright Moon tonight, so a bright target | W8 |
+| `tonight_widget_promo_title` | Keep tonight\'s sky on your home screen | W9 (in `app/src/main/res/values/strings.xml`, beside the Moon row's) |
+| `tonight_widget_promo_subtitle` | Tonight\'s best sights at a glance, updated every day | W9 (the same) |
 
 Plus `observing_note` for the 87 pool cards in `info_cards/en.json` (W6).
 
@@ -1083,3 +1146,12 @@ Plus `observing_note` for the 87 pool cards in `info_cards/en.json` (W6).
   when ready. This changes D149's "held back until loaded" for the pick only. An app-wide
   `TonightPickCache` is warmed in the background after start-up and after a location change,
   on both apps (§6.6). No disk cache.
+- **D151n**: the info card's "What you'll see" box shows the eye, binoculars or telescope of the
+  object's pick-pool equipment, as the pick's chip does, with the equipment's name as its
+  description; the eye when the object has a note but no equipment (§6.2).
+- **D151o**: the Tonight sheet ends with an add-widget row for the Tonight widget, on Android
+  only, following the Moon card's row: the pitch until one is placed, then a quiet "Add widget".
+  Pins log `pin_source` = `tonight_sheet` (§7, §9).
+- **D151p**: leaving the sheet for a card or a Find (highlights, the pick, Coming up) remembers
+  it, and Back (or any close of that card) brings the sheet back, once; the search bar's cancel
+  button drops it. Both apps, through `MapScreen`'s card and search callbacks (§4.4).

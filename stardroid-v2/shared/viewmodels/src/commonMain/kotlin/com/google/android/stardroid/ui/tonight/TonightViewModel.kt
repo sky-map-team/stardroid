@@ -99,6 +99,15 @@ data class ComingUpRow(
     val targetId: String,
 )
 
+/** How a tap left the sheet, so the sheet knows what to come back from (D151p). */
+enum class TonightExit {
+    /** An info card opened from a highlight, the pick or a Coming up row. */
+    CARD,
+
+    /** A Find from a highlight or the pick. */
+    FIND,
+}
+
 /** The platform's wording for the sheet: the shared sentences and its own clock and date. */
 class TonightWords(
     val text: NotificationText,
@@ -142,25 +151,66 @@ class TonightViewModel(
 
     private var loading: Job? = null
 
+    // Set when a tap in the sheet closed it; ending that trip brings the sheet back (D151p).
+    private var returnTo: TonightExit? = null
+
+    /** What the sheet is waiting to return from, if anything. */
+    val pendingReturn: TonightExit? get() = returnTo
+
     /** [source] is one of `AnalyticsEvents.TONIGHT_SOURCE_*`. */
     fun open(source: String) {
         analytics.trackEvent(
             AnalyticsEvents.TONIGHT_SHEET_OPENED_EVENT,
             mapOf(AnalyticsEvents.TONIGHT_SOURCE to source),
         )
-        _visible.value = true
+        returnTo = null
         _state.value = null
+        show()
+    }
+
+    private fun show() {
+        _visible.value = true
         loading?.cancel()
         loading =
             viewModelScope.launch {
                 // Opened from a notification tap: a catalog or I/O failure shows an empty sheet
                 // rather than taking the app down.
                 val built = guarded { build() }
-                _state.value = built?.state ?: EMPTY
+                // A returning sheet keeps what it showed until the finished state replaces it,
+                // so its pick doesn't flash back to the placeholder.
+                if (_state.value == null || built?.finish == null) {
+                    _state.value = built?.state ?: EMPTY
+                }
                 // The pick can take over a second the first time, so the sheet shows first.
                 val finish = built?.finish ?: return@launch
                 _state.value = guarded { finish() } ?: built.state.copy(pick = null)
             }
+    }
+
+    /** Closes the sheet for a card or a Find started in it; ending that reopens it (D151p). */
+    fun leave(exit: TonightExit) {
+        close()
+        returnTo = exit
+    }
+
+    /** An info card was dismissed: back to the sheet if the sheet opened it. */
+    fun cardClosed() {
+        if (returnTo == TonightExit.CARD) reopen()
+    }
+
+    /**
+     * A search ended: by Back ([back] true), which returns to the sheet if the sheet started it,
+     * or by its cancel button, which means the user is done with it.
+     */
+    fun searchEnded(back: Boolean) {
+        if (returnTo != TonightExit.FIND) return
+        if (back) reopen() else returnTo = null
+    }
+
+    // Not logged as an open: it is the same visit to the sheet.
+    private fun reopen() {
+        returnTo = null
+        show()
     }
 
     /** A tap in the sheet; [action] is one of `AnalyticsEvents.TONIGHT_ACTION_*`. */
@@ -179,6 +229,7 @@ class TonightViewModel(
 
     fun close() {
         loading?.cancel()
+        returnTo = null
         _visible.value = false
     }
 

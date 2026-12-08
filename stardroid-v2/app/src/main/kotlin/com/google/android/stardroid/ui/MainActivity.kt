@@ -135,6 +135,7 @@ import com.google.android.stardroid.ui.tonight.TonightPickCache
 import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
 import com.google.android.stardroid.ui.tonight.TonightSheet
 import com.google.android.stardroid.ui.tonight.TonightViewModel
+import com.google.android.stardroid.ui.tonight.TonightWidgetRow
 import com.google.android.stardroid.ui.tonight.TonightWords
 import com.google.android.stardroid.ui.tonight.loadTextSource
 import com.google.android.stardroid.ui.tonight.pickInputs
@@ -732,6 +733,8 @@ class MainActivity : ComponentActivity() {
                     onOpenTonight = {
                         tonightViewModel.open(AnalyticsEvents.TONIGHT_SOURCE_MENU)
                     },
+                    onCardClosed = tonightViewModel::cardClosed,
+                    onSearchEnded = tonightViewModel::searchEnded,
                     onRequestLocationPermission = ::requestLocationPermission,
                     onRequestAutoLocation = ::requestAutoLocation,
                     onOpenAppSettings = ::openAppSettings,
@@ -762,6 +765,7 @@ class MainActivity : ComponentActivity() {
                             navController.popBackStack(Routes.MAP, inclusive = false)
                             locationViewModel.requestSheet()
                         },
+                        widgetRow = { TonightWidgetRow() },
                     )
                 }
                 // The info card is a dialog window and would float above the EULA, so links

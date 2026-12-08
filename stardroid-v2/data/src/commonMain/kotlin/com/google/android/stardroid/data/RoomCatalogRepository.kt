@@ -209,6 +209,7 @@ class RoomCatalogRepository(
             imageCredit = card?.imageCredit,
             searchSubtext = card?.searchSubtext,
             observingNote = card?.observingNote,
+            equipment = entity.featuredEquipment?.toEquipment(),
             searchFovDeg =
                 resolveSearchFov(entity.ra, entity.dec, entity.searchFov, parent?.searchFov),
             links =

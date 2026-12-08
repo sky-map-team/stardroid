@@ -132,6 +132,9 @@ fun SkyMapNavHost(
     onWelcomeStarted: () -> Unit = {},
     onWelcomeSlideViewed: (Int) -> Unit = {},
     onOpenTonight: () -> Unit,
+    // Back to the Tonight sheet after a card or a search it started (D151p).
+    onCardClosed: () -> Unit,
+    onSearchEnded: (back: Boolean) -> Unit,
     onRequestLocationPermission: () -> Unit,
     onRequestAutoLocation: () -> Unit,
     onOpenAppSettings: () -> Unit,
@@ -173,6 +176,8 @@ fun SkyMapNavHost(
                 onRequestLocationPermission = onRequestLocationPermission,
                 onRequestAutoLocation = onRequestAutoLocation,
                 onOpenAppSettings = onOpenAppSettings,
+                onCardClosed = onCardClosed,
+                onSearchEnded = onSearchEnded,
                 arCamera = arCamera,
                 hasCameraPermission = hasCameraPermission,
                 onRequestCameraPermission = onRequestCameraPermission,

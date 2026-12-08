@@ -72,6 +72,8 @@ data class ObjectInfo(
     val imageCredit: String?,
     val searchSubtext: String?,
     val observingNote: String? = null,
+    /** The pick pool's equipment, for the note's icon; null outside the pool. */
+    val equipment: Equipment? = null,
     /** Resolved like [SearchHit.searchFovDeg] — lets the card re-aim exactly like a search. */
     val searchFovDeg: Double? = null,
     val links: List<SearchHit> = emptyList(),

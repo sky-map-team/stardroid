@@ -165,6 +165,10 @@ fun MapScreen(
     onOpenWidgets: (() -> Unit)? = null,
     // The object card's moon-widget promotion; null leaves it out.
     widgetPromoRow: (@Composable (placed: Boolean, sunCard: Boolean) -> Unit)? = null,
+    // After the map's info card closes, and after a search ends (back: by Back, not by its
+    // cancel button): the host returns to the Tonight sheet if that is where they came from.
+    onCardClosed: () -> Unit = {},
+    onSearchEnded: (back: Boolean) -> Unit = {},
     // Through-camera mode (camera-ar-mode.md/D64): whether the Layers sheet offers it (the
     // CAMERA_AR experiment folded in), and the permission hooks. The camera itself is the
     // host's, under its sky.
@@ -243,6 +247,7 @@ fun MapScreen(
     // v1: the hardware BACK key ends an active search (on iOS, the edge swipe).
     SystemBackHandler(enabled = searchTarget != null && !covered) {
         searchViewModel.cancelSearch()
+        onSearchEnded(true)
     }
 
     // The notices' text, read here: the snackbars are shown from effects and gesture callbacks,
@@ -461,7 +466,10 @@ fun MapScreen(
                 SearchControlBar(
                     targetName = target.name,
                     found = found,
-                    onCancel = { searchViewModel.cancelSearch() },
+                    onCancel = {
+                        searchViewModel.cancelSearch()
+                        onSearchEnded(false)
+                    },
                     onInfo = target.objectId?.let { id -> { objectInfoViewModel.show(id) } },
                     compact = screenSize.width > screenSize.height,
                 )
@@ -721,7 +729,10 @@ fun MapScreen(
                         expandedImage = ExpandedImage(imageRef, tapped.name, tapped.imageCredit)
                     }
                 },
-                onDismiss = { objectInfoViewModel.dismiss() },
+                onDismiss = {
+                    objectInfoViewModel.dismiss()
+                    onCardClosed()
+                },
                 promoRow =
                     widgetPromoRow
                         ?.takeIf { widgetPromo != WidgetPromo.HIDDEN }

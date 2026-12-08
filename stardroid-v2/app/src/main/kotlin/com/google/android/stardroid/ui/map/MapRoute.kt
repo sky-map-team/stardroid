@@ -110,6 +110,8 @@ fun MapRoute(
     onRequestLocationPermission: () -> Unit,
     onRequestAutoLocation: () -> Unit,
     onOpenAppSettings: () -> Unit,
+    onCardClosed: () -> Unit,
+    onSearchEnded: (back: Boolean) -> Unit,
     // Through-camera mode (camera-ar-mode.md/D64): the CameraX edge and permission hooks.
     arCamera: SkyCameraPreview,
     hasCameraPermission: () -> Boolean,
@@ -230,6 +232,8 @@ fun MapRoute(
         onShareSky = startShare.takeIf { shareEnabled },
         onOpenWidgets = { showWidgetsSheet = true },
         widgetPromoRow = { placed, sunCard -> WidgetPromoRow(placed, sunCard) },
+        onCardClosed = onCardClosed,
+        onSearchEnded = onSearchEnded,
         hasArCamera = arCamera.hasCamera && cameraArEnabled,
         hasCameraPermission = hasCameraPermission,
         onRequestCameraPermission = onRequestCameraPermission,
