@@ -219,7 +219,7 @@ private const val BRIGHT_PASS_MAGNITUDE = -2.0
 /** Still an easy naked-eye sight, but not one to reorder the evening around. */
 private const val ORDINARY_PASS_MAGNITUDE = GOOD_PASS_MAX_MAGNITUDE
 
-private const val WELL_PLACED_MIN_ALT_DEG = 25.0
+internal const val WELL_PLACED_MIN_ALT_DEG = 25.0
 private const val BRIGHT_MOON_FRACTION = 0.6
 const val DARK_MOON_FRACTION = 0.3
 
