@@ -132,7 +132,8 @@ class PickChoiceTest {
 
     @Test
     fun `a radiant survives a same-kind rule that removes everything else`() {
-        val radiant = option("constellation/perseus", PickKind.CONSTELLATION, peak = true)
+        val radiant =
+            option("constellation/perseus", PickKind.CONSTELLATION, score = 0.5, peak = true)
         val other = option("constellation/orion", PickKind.CONSTELLATION, score = 3.0)
         val history = pickedAgo(1 to option("constellation/yesterday", PickKind.CONSTELLATION))
 
@@ -364,6 +365,8 @@ class PickChoiceTest {
 
     /** A history in which each pick was made the given number of nights before tonight. */
     private fun pickedAgo(vararg picks: Pair<Int, PickOption>): List<PickOption?> {
+        require(picks.all { it.first >= 1 }) { "a past pick is at least one night ago" }
+        require(picks.map { it.first }.distinct().size == picks.size) { "one pick per night" }
         val history = MutableList<PickOption?>(picks.maxOf { it.first }) { null }
         picks.forEach { (ago, pick) -> history[history.size - ago] = pick }
         return history
