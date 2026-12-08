@@ -78,7 +78,6 @@ class SourceDataLoaderTest {
         assertThat(loaded.gemini().dec).isWithin(1e-6).of(24.82)
     }
 
-    /** The shipped data declares no constellation FOV — the field stays opt-in. */
     @Test
     fun `an unknown key inside a featured block is rejected`() {
         val featured =
@@ -108,6 +107,7 @@ class SourceDataLoaderTest {
         assertThat(error).hasMessageThat().contains(gemini)
     }
 
+    /** The shipped data declares no constellation FOV — the field stays opt-in. */
     @Test
     fun `constellations carry no search FOV by default`() {
         assertThat(SourceDataLoader.load(sourceData).gemini().searchFov).isNull()
