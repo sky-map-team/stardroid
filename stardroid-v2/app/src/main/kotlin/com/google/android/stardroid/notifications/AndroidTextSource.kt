@@ -17,9 +17,11 @@ import com.google.android.stardroid.text.TextSource
 import com.google.android.stardroid.widget.formatTime
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
-import kotlinx.datetime.toJavaLocalDate
-import java.time.format.DateTimeFormatter
+import java.text.SimpleDateFormat
+import java.util.Date
 import java.util.Locale
+
+private const val MILLIS_PER_DAY = 86_400_000L
 
 /** Maps the shared [TextId]s to this app's string resources, in the context's locale. */
 class AndroidTextSource(
@@ -115,8 +117,10 @@ fun notificationText(context: Context): NotificationText =
 /** The device's 12 or 24 hour clock format, as the notification and sheet wording wants it. */
 fun formatTimeFor(context: Context): (Instant) -> String = { formatTime(context, it) }
 
-/** A short date like the Tonight widget's header, "Mon 7 Dec", in the device's language. */
-fun formatShortDate(): (LocalDate) -> String {
-    val formatter = DateTimeFormatter.ofPattern("EEE d MMM", Locale.getDefault())
-    return { formatter.format(it.toJavaLocalDate()) }
-}
+/** A calendar date as the tonight widget header writes it ("Wed 30 Jul"), in the device locale. */
+fun formatDateFor(): (LocalDate) -> String =
+    { date ->
+        SimpleDateFormat("EEE d MMM", Locale.getDefault())
+            .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
+            .format(Date(date.toEpochDays() * MILLIS_PER_DAY))
+    }

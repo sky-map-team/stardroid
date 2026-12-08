@@ -76,7 +76,7 @@ import com.google.android.stardroid.location.AndroidGeocoding
 import com.google.android.stardroid.location.LocationController
 import com.google.android.stardroid.location.LocationSource
 import com.google.android.stardroid.location.LocationState
-import com.google.android.stardroid.notifications.formatShortDate
+import com.google.android.stardroid.notifications.formatDateFor
 import com.google.android.stardroid.notifications.formatTimeFor
 import com.google.android.stardroid.render.AssetImageLoader
 import com.google.android.stardroid.render.RenderBinder
@@ -343,7 +343,7 @@ class MainActivity : ComponentActivity() {
                         TonightWords(
                             NotificationText(loadTextSource(), format),
                             format,
-                            formatShortDate(),
+                            formatDateFor(),
                         )
                     },
                     analytics = analytics,

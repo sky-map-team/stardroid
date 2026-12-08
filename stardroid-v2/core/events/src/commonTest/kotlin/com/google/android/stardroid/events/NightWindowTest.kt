@@ -172,7 +172,8 @@ class NightWindowTest {
 
     @Test
     fun longArcticNight_openedNearItsEnd_isFoundWhole() {
-        // At 65°N in December the night lasts about 21 h, so its sunset is well over half a day back.
+        // At 65°N in December the night lasts about 21 h, so its sunset is well over half a day
+        // back.
         val now = utc(2026, 12, 21, 7)
         val night = nightWindow(now, LatLong(65.0, 25.5))
 
