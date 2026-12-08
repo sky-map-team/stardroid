@@ -194,13 +194,12 @@ object KeplerianEphemeris : Ephemeris {
 
     private fun lunarPhaseAngleDeg(time: Instant): Double {
         val moon = lunarGeocentricDirection(time)
-        // Earth's heliocentric vector points Sun->Earth, i.e. toward the anti-solar point as seen
-        // from Earth. v1 leaves it in ecliptic coords (no toEquatorialCoordinates) and dots it
-        // against the equatorial Moon vector: a deliberate part of the ~1% elongation
-        // approximation (D25), preserved here — not an accidental frame mismatch. v1's RaDec
-        // round-trip to unitize it is just a normalize, so call that directly.
+        // Earth's heliocentric vector points Sun->Earth, i.e. at the anti-solar point. It is
+        // ecliptic, so rotate it into the Moon's equatorial frame.
         val antiSolar =
-            heliocentricCoordinates(orbitalElementsFor(SolarSystemBody.EARTH, time)).normalized()
+            toEquatorialCoordinates(
+                heliocentricCoordinates(orbitalElementsFor(SolarSystemBody.EARTH, time)),
+            ).normalized()
         // acos(antiSolar·moon) is the Sun–Moon–Earth phase angle: 0° at full moon (Moon at the
         // anti-solar point), 180° at new moon — matching the interface contract and the planets.
         // v1 returned `180 - this` (the elongation), inverting illuminatedFraction into a 0%-lit
