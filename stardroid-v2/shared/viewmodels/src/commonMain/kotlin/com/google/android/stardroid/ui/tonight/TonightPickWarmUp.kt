@@ -66,7 +66,7 @@ class TonightPickWarmUp(
     /**
      * The sheet is waiting for the pick. The cache's lock makes it wait for a replay already
      * under way here, and at low priority that can starve behind the map's rendering: a
-     * one-core emulator took over a minute. Lowered again when the replay finishes.
+     * one-core emulator took over a minute. Lowered at the end of the next warm-up run.
      */
     fun hurry() = setUrgent(true)
 
@@ -74,6 +74,7 @@ class TonightPickWarmUp(
     internal suspend fun run() {
         delay(startDelay)
         // The replay can't be cancelled, so a quick run of changes would queue one replay each.
+        // The first run therefore starts about startDelay + 1 s after start().
         locations
             .filterNotNull()
             .distinctUntilChanged()
@@ -84,16 +85,13 @@ class TonightPickWarmUp(
     private suspend fun warm(where: LatLong) {
         try {
             val night = nightWindow(now(), where)
-            if (night.kind == NightKind.MIDNIGHT_SUN) return
-            try {
-                pick(night, inputs(where))
-            } finally {
-                setUrgent(false)
-            }
+            if (night.kind != NightKind.MIDNIGHT_SUN) pick(night, inputs(where))
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
             // Only a head start: the sheet works it out itself if this fails.
+        } finally {
+            setUrgent(false)
         }
     }
 }
