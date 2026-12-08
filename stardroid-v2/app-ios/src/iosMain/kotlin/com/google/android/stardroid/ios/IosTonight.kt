@@ -11,7 +11,9 @@ package com.google.android.stardroid.ios
 
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
+import platform.Foundation.NSCalendar
 import platform.Foundation.NSDate
+import platform.Foundation.NSDateComponents
 import platform.Foundation.NSDateFormatter
 import platform.Foundation.NSDateFormatterNoStyle
 import platform.Foundation.NSDateFormatterShortStyle
@@ -47,5 +49,17 @@ internal fun deviceDateFormat(): (LocalDate) -> String {
         formatter.stringFromDate(
             NSDate.dateWithTimeIntervalSince1970(date.toEpochDays() * SECONDS_PER_DAY),
         )
+    }
+}
+
+/** An hour of the day alone, in the device's clock style: "18" or "6 PM". */
+internal fun deviceHourFormat(): (Int) -> String {
+    val formatter = NSDateFormatter().apply { setLocalizedDateFormatFromTemplate("j") }
+    return { hour ->
+        val components = NSDateComponents().apply { this.hour = hour.toLong() }
+        // The date part is the calendar's default and doesn't show in an hour-only format.
+        NSCalendar.currentCalendar.dateFromComponents(components)
+            ?.let { formatter.stringFromDate(it) }
+            .orEmpty()
     }
 }

@@ -241,6 +241,16 @@ class NotificationText(
             },
         )
 
+    /** The short name a timeline lane carries; null for events that have no lane. */
+    fun laneName(event: SkyEvent): String? =
+        when (event) {
+            is SkyEvent.WellPlacedPlanet -> bodyName(event.body)
+            is SkyEvent.ShowerPeak -> event.shower.name
+            is SkyEvent.SatellitePassTonight ->
+                stationName(event.pass.noradId, event.pass.satelliteName)
+            else -> null
+        }
+
     /** The stations have translated names; anything else is named by its element set. */
     private fun stationName(
         noradId: Int,
