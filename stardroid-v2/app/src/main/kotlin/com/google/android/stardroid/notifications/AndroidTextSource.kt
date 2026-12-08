@@ -9,6 +9,7 @@
 package com.google.android.stardroid.notifications
 
 import android.content.Context
+import android.text.format.DateFormat
 import androidx.annotation.StringRes
 import com.google.android.stardroid.R
 import com.google.android.stardroid.surfaces.NotificationText
@@ -18,6 +19,8 @@ import com.google.android.stardroid.widget.formatTime
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import java.text.SimpleDateFormat
+import java.time.LocalTime
+import java.time.format.DateTimeFormatter
 import java.util.Date
 import java.util.Locale
 
@@ -124,3 +127,10 @@ fun formatDateFor(): (LocalDate) -> String =
             .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
             .format(Date(date.toEpochDays() * MILLIS_PER_DAY))
     }
+
+/** An hour of the day alone, "18" on a 24 hour clock and "6 PM" on a 12 hour one. */
+fun formatHourFor(context: Context): (Int) -> String {
+    val pattern = if (DateFormat.is24HourFormat(context)) "H" else "h a"
+    val formatter = DateTimeFormatter.ofPattern(pattern, Locale.getDefault())
+    return { formatter.format(LocalTime.of(it, 0)) }
+}

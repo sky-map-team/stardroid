@@ -292,6 +292,20 @@ a fixed height: 16 dp band + 22 dp per lane + 20 dp hour labels.
 
 At most five lanes: the Moon, three highlights, the pick.
 
+As built (W5):
+
+- The Moon's label has a third form, `tonight_timeline_moon_sets` ("Moon 40% · sets 23:10"),
+  for a Moon already up at sunset that sets during the night: neither "rises" nor "up all
+  night" is true then, and it is the common case for a waxing Moon.
+- `TonightState` carries `timeline: NightTimeline?` and `timelineLabels: TimelineLabels?`
+  (hour ticks, the Moon label's inputs, one label and dot-quality per lane, `now` when inside
+  the span, and the description as a function of the platform's sentences). Both are null for
+  `MIDNIGHT_SUN`, without a location, or when the build fails.
+- The hour labels come from a new `TonightWords.formatHour: (Int) -> String` ("18" or "6 PM"),
+  wired on both apps; `hourTicks` does the placement (every even local hour inside the span).
+- The description is built in the composable from `tonight_timeline_description_*`, because
+  the view model cannot read Compose resources.
+
 ### 5.2 Model
 
 In `:core:events`, new file `NightTimeline.kt`, pure:
@@ -320,27 +334,43 @@ fun nightTimeline(
     window: NightWindow,
     location: LatLong,
     highlights: List<SkyEvent>,
-    pick: TonightPick? = null,
+    objectId: (SkyEvent) -> String,
     ephemeris: Ephemeris = KeplerianEphemeris,
 ): NightTimeline
 ```
 
-Sample every 5 minutes across the span and merge runs into spans. A planet's position comes from
+Sample every 5 minutes across the span and merge runs into spans, each change bisected. Both
+`nightWindow` and `nightTimeline` use one internal sampler (`core/events/.../Sampling.kt`): a
+5-minute grid fixed to the epoch, so the bands' edges are exactly the window's times. A planet's position comes from
 `ephemeris.topocentricPosition(body, t, location)`; a radiant's or a pick's from its fixed RA/Dec.
-The objectId is `targetObjectId` for highlights (from `shared/surfaces`, so either pass ids in
-from the caller or compute lanes in `:shared:viewmodels`; `:core:events` must not depend on
-`:shared:surfaces`).
+The caller passes `objectId = { it.targetObjectId }` (`targetObjectId` is in `shared/surfaces`,
+and `:core:events` must not depend on it); the Moon lane's id is `planet/moon` from
+`SolarSystemIds`. W8 adds a `pick: TonightPick? = null` parameter when W7 has made the type.
 
-The view model maps it to drawing positions with one pure function, tested on its own:
+As built (W4):
+
+- A shower's `Bar` has `strong == spans`: it is drawn solid over its whole span, with no faint
+  part. The Moon's `Bar` has no `strong` spans; its alpha comes from `moonIllumination`, taken at
+  the middle of the span.
+- A highlight whose bar would be empty gets no lane, and at most three highlight lanes are kept.
+- For `MIDNIGHT_SUN` the timeline is empty (no bands, Moon or lanes): nothing is drawn.
+
+The view model maps it to drawing positions with one pure function, tested on its own
+(`shared/viewmodels/.../ui/tonight/TonightTimeline.kt`), clamping times outside the span to
+the edges:
 
 ```kotlin
 fun timelineX(t: Instant, span: TimeSpan, widthPx: Float): Float
 ```
 
 The composable only draws what it is given. Its `Modifier.semantics { contentDescription = ... }`
-gets one sentence built in the view model, for example "Dark from 17:58 to 05:42. Moon up from
-21:10." (`tonight_timeline_description_*` strings). Screen-reader gaps are nits for this app, so
-one summary sentence is enough.
+gets one sentence, for example "Dark from 17:58 to 05:42. Moon up from 21:10.", built by
+`timelineDescription(timeline, formatTime, sentences: TimelineSentences)` beside `timelineX`.
+"Dark" there is the band's dark stretch (`astroStart` to `astroEnd`, the stretch labelled
+"Dark"); the Moon part is "up all night", "up from", "up until" or "up from … to …" for its first
+time up. The wording comes in as `TimelineSentences`, so W5 adds the
+`tonight_timeline_description_*` strings and builds it from them. Screen-reader gaps are nits
+for this app, so one summary sentence is enough.
 
 ## 6. Tonight's pick
 
@@ -902,7 +932,12 @@ sections above; this is the checklist.
 | `tonight_timeline_dark` | Dark | W5 |
 | `tonight_timeline_moon` | Moon %1$d%% · rises %2$s | W5 |
 | `tonight_timeline_moon_up` | Moon %1$d%% · up all night | W5 |
-| `tonight_timeline_description_*` | one summary sentence (W5 decides the set) | W5 |
+| `tonight_timeline_moon_sets` | Moon %1$d%% · sets %2$s | W5 |
+| `tonight_timeline_description_dark` | Dark from %1$s to %2$s. | W5 |
+| `tonight_timeline_description_moon_all_night` | Moon up all night. | W5 |
+| `tonight_timeline_description_moon_from` | Moon up from %1$s. | W5 |
+| `tonight_timeline_description_moon_until` | Moon up until %1$s. | W5 |
+| `tonight_timeline_description_moon_between` | Moon up from %1$s to %2$s. | W5 |
 | `object_info_observing_note` | What you\'ll see: %1$s | W6 |
 | `tonight_pick_heading` | Tonight\'s pick | W8 |
 | `tonight_equipment_naked_eye` | Naked eye | W8 |
