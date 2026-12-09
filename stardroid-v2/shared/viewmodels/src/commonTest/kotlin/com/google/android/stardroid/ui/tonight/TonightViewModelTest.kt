@@ -479,6 +479,16 @@ class TonightViewModelTest {
         }
 
     @Test
+    fun `back from a search with no object never returns`() =
+        runTest(dispatcher) {
+            val vm = openedViewModel()
+            vm.leave(TonightExit.FIND, MARS)
+
+            vm.searchEnded(null, back = true)
+            assertThat(vm.visible.value).isFalse()
+        }
+
+    @Test
     fun `cancelling the find drops the return`() =
         runTest(dispatcher) {
             val vm = openedViewModel()

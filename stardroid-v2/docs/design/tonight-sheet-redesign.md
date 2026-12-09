@@ -219,14 +219,17 @@ card). Each gains a trailing **Find** button:
   about it", and a Coming up row close the sheet with `TonightViewModel.leave(TonightExit.FIND
   or CARD, objectId)`, which remembers the trip, keyed to the object. `MapScreen` reports, by
   object id, each card shown and each card gone (however it went: Back, Close, a tap outside or
-  a dismiss from code), and each search started and ended, with whether Back or the search
-  bar's cancel button ended it. The sheet comes back when the card it opened closes (after any
-  see-also chips in that card, which move the key along) or when its Find is ended by Back. A
-  different card shown before the sheet's own, or a search for any other object, ends the trip
-  without a return; so does the cancel button, since the user is done with the arrow and wants
-  the sky, not the sheet. `open` and `close` clear the trip too, so a second Back closes the
-  reopened sheet as normal. A card opened during a Find (the search bar's info button, a sky
-  tap) doesn't count. The reopened sheet isn't logged as an open; it rebuilds, the pick from the
+  a dismiss from code), and each search started and ended, with whether Back ended it. The
+  sheet comes back when the card it opened closes (after any see-also chips in that card, which
+  move the key along) or when its Find is ended by Back. A different card shown before the
+  sheet's own, or a search for any other object, ends the trip without a return; so does a
+  Find ending any other way (the cancel button, since the user is done with the arrow and wants
+  the sky, not the sheet, or a clear from code). `open` and `close` clear the trip too, so a
+  second Back closes the reopened sheet as normal. A card opened during a Find (the search bar's
+  info button, a sky tap) doesn't end it: closing that card doesn't bring the sheet back, and
+  Back from the Find still does. The trip is keyed by id alone, so the same object's card or
+  search from elsewhere would count as the sheet's, but only if the sheet's own went unreported.
+  The reopened sheet isn't logged as an open; it rebuilds, the pick from the
   cache, and keeps the old pick in place of the placeholder until the new one is in, so the pick
   doesn't flash while everything else is fresh. Both apps wire the `MapScreen` callbacks to the
   view model, so iOS gets the same: the info card and the search there are the same shared

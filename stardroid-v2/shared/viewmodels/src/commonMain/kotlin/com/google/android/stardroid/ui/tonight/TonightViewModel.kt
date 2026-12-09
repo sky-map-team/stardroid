@@ -151,6 +151,8 @@ class TonightViewModel(
 
     // Set when a tap in the sheet closed it; ending that trip brings the sheet back (D151p).
     // Keyed to the object, so a card or search started elsewhere meanwhile can't consume it.
+    // Only by id, though: the same object's card or search from elsewhere would; accepted, as it
+    // needs the sheet's own to have gone without ever being reported.
     private data class Trip(
         val exit: TonightExit,
         val objectId: String,
@@ -201,7 +203,10 @@ class TonightViewModel(
         trip = Trip(exit, objectId)
     }
 
-    /** A card appeared on the map: the sheet's own, its see-also, or another, which ends the trip. */
+    /**
+     * A card appeared on the map: the sheet's own, a see-also from it (which moves the key), or an
+     * unrelated one before the sheet's own appeared, which ends the trip.
+     */
     fun cardShown(objectId: String) {
         val t = trip?.takeIf { it.exit == TonightExit.CARD } ?: return
         trip =
@@ -226,7 +231,7 @@ class TonightViewModel(
 
     /**
      * A search ended: by Back ([back] true), which returns to the sheet if the sheet started it,
-     * or by its cancel button, which means the user is done with it.
+     * or any other way (its cancel button, or cleared by code), which ends the trip.
      */
     fun searchEnded(
         objectId: String?,

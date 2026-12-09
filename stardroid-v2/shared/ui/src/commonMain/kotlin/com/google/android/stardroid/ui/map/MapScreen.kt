@@ -252,9 +252,18 @@ fun MapScreen(
         searchViewModel.cancelSearch()
         onSearchEnded(ended, true)
     }
+    // A search that goes any other way (its cancel button, or cleared by code) ends without Back.
     val searchId = searchTarget?.objectId?.value
+    var searching by remember { mutableStateOf(false) }
+    var lastSearchId by remember { mutableStateOf<String?>(null) }
     LaunchedEffect(searchTarget != null, searchId) {
-        if (searchTarget != null) onSearchStarted(searchId)
+        if (searchTarget != null) {
+            onSearchStarted(searchId)
+        } else if (searching) {
+            onSearchEnded(lastSearchId, false)
+        }
+        searching = searchTarget != null
+        lastSearchId = searchId
     }
     // Every way a card goes counts as closing it, not just its own buttons.
     val cardId = objectInfoCard?.id?.value
@@ -485,10 +494,7 @@ fun MapScreen(
                 SearchControlBar(
                     targetName = target.name,
                     found = found,
-                    onCancel = {
-                        searchViewModel.cancelSearch()
-                        onSearchEnded(target.objectId?.value, false)
-                    },
+                    onCancel = searchViewModel::cancelSearch,
                     onInfo = target.objectId?.let { id -> { objectInfoViewModel.show(id) } },
                     compact = screenSize.width > screenSize.height,
                 )
