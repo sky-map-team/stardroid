@@ -165,10 +165,12 @@ fun MapScreen(
     onOpenWidgets: (() -> Unit)? = null,
     // The object card's moon-widget promotion; null leaves it out.
     widgetPromoRow: (@Composable (placed: Boolean, sunCard: Boolean) -> Unit)? = null,
-    // After the map's info card closes, and after a search ends (back: by Back, not by its
-    // cancel button): the host returns to the Tonight sheet if that is where they came from.
-    onCardClosed: () -> Unit = {},
-    onSearchEnded: (back: Boolean) -> Unit = {},
+    // The map's cards and searches coming and going, by object id, so the host can return to
+    // the Tonight sheet after the one it started (D151p). back: ended by Back, not by Cancel.
+    onCardShown: (String) -> Unit = {},
+    onCardClosed: (String) -> Unit = {},
+    onSearchStarted: (String?) -> Unit = {},
+    onSearchEnded: (objectId: String?, back: Boolean) -> Unit = { _, _ -> },
     // Through-camera mode (camera-ar-mode.md/D64): whether the Layers sheet offers it (the
     // CAMERA_AR experiment folded in), and the permission hooks. The camera itself is the
     // host's, under its sky.
@@ -246,8 +248,25 @@ fun MapScreen(
     }
     // v1: the hardware BACK key ends an active search (on iOS, the edge swipe).
     SystemBackHandler(enabled = searchTarget != null && !covered) {
+        val ended = searchTarget?.objectId?.value
         searchViewModel.cancelSearch()
-        onSearchEnded(true)
+        onSearchEnded(ended, true)
+    }
+    val searchId = searchTarget?.objectId?.value
+    LaunchedEffect(searchTarget != null, searchId) {
+        if (searchTarget != null) onSearchStarted(searchId)
+    }
+    // Every way a card goes counts as closing it, not just its own buttons.
+    val cardId = objectInfoCard?.id?.value
+    var lastCardId by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(cardId) {
+        val previous = lastCardId
+        lastCardId = cardId
+        if (cardId != null) {
+            onCardShown(cardId)
+        } else if (previous != null) {
+            onCardClosed(previous)
+        }
     }
 
     // The notices' text, read here: the snackbars are shown from effects and gesture callbacks,
@@ -468,7 +487,7 @@ fun MapScreen(
                     found = found,
                     onCancel = {
                         searchViewModel.cancelSearch()
-                        onSearchEnded(false)
+                        onSearchEnded(target.objectId?.value, false)
                     },
                     onInfo = target.objectId?.let { id -> { objectInfoViewModel.show(id) } },
                     compact = screenSize.width > screenSize.height,
@@ -729,10 +748,7 @@ fun MapScreen(
                         expandedImage = ExpandedImage(imageRef, tapped.name, tapped.imageCredit)
                     }
                 },
-                onDismiss = {
-                    objectInfoViewModel.dismiss()
-                    onCardClosed()
-                },
+                onDismiss = { objectInfoViewModel.dismiss() },
                 promoRow =
                     widgetPromoRow
                         ?.takeIf { widgetPromo != WidgetPromo.HIDDEN }

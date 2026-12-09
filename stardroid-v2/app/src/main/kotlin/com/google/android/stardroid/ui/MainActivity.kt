@@ -733,7 +733,9 @@ class MainActivity : ComponentActivity() {
                     onOpenTonight = {
                         tonightViewModel.open(AnalyticsEvents.TONIGHT_SOURCE_MENU)
                     },
+                    onCardShown = tonightViewModel::cardShown,
                     onCardClosed = tonightViewModel::cardClosed,
+                    onSearchStarted = tonightViewModel::searchStarted,
                     onSearchEnded = tonightViewModel::searchEnded,
                     onRequestLocationPermission = ::requestLocationPermission,
                     onRequestAutoLocation = ::requestAutoLocation,

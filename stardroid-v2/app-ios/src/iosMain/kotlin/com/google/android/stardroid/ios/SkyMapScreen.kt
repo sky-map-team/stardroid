@@ -249,8 +249,9 @@ private fun SkyMapScreen(
                 covered = covered,
                 onIdleChanged = { mapIdle = it },
                 mapApiKey = GEOAPIFY_MAPS_API_KEY.takeUnless { it == "unset" || it.isEmpty() },
-                // Back to the Tonight sheet after a card or a search it started (D151p).
+                onCardShown = tonightViewModel::cardShown,
                 onCardClosed = tonightViewModel::cardClosed,
+                onSearchStarted = tonightViewModel::searchStarted,
                 onSearchEnded = tonightViewModel::searchEnded,
             ) { onTap, onDoubleTap ->
                 MetalSky(map, onTap, onDoubleTap)
@@ -277,7 +278,6 @@ private fun SkyMapScreen(
                         pages = emptyList()
                         locationViewModel.requestSheet()
                     },
-                    // No widgets on iOS yet.
                     widgetRow = null,
                 )
             }

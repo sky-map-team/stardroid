@@ -215,33 +215,23 @@ card). Each gains a trailing **Find** button:
 - Tapping it closes the sheet and calls a new `TonightSheet` parameter
   `onFind: (objectId: String) -> Unit` with the row's `targetId`. Tapping the rest of the row
   still opens the card.
-- **Back returns to the sheet (W9, D151p).** The sheet's Find, the pick's Find, image and "More
+- **Back returns to the sheet (W9, D151p).** The sheet's Find, the pick's Find, image or "More
   about it", and a Coming up row close the sheet with `TonightViewModel.leave(TonightExit.FIND
-  or CARD)`, which remembers why. `MapScreen` reports the map's info card closing
-  (`onCardClosed`, any dismissal: Back, Close or a tap outside) and a search ending
-  (`onSearchEnded(back)`): back by Back, or by the search bar's cancel button. The view model
-  reopens the sheet when the closed card or the Back-ended search is the one it left for; the
-  cancel button drops the return instead, since the user is done with the arrow and wants the
-  sky, not the sheet. Opening the sheet any other way (`open`) or closing it (`close`, so a
-  second Back) clears the return, and a card or search that didn't start in the sheet never
-  opens it. A card opened during a Find (from the search bar's info button, or a sky tap)
-  doesn't count as the trip. The reopened sheet isn't logged as an open; it rebuilds, the pick
-  from the cache, and keeps what it showed until the rebuilt state is complete, so the pick
-  doesn't flash back to its placeholder. Both apps wire the two `MapScreen` callbacks to the
+  or CARD, objectId)`, which remembers the trip, keyed to the object. `MapScreen` reports, by
+  object id, each card shown and each card gone (however it went: Back, Close, a tap outside or
+  a dismiss from code), and each search started and ended, with whether Back or the search
+  bar's cancel button ended it. The sheet comes back when the card it opened closes (after any
+  see-also chips in that card, which move the key along) or when its Find is ended by Back. A
+  different card shown before the sheet's own, or a search for any other object, ends the trip
+  without a return; so does the cancel button, since the user is done with the arrow and wants
+  the sky, not the sheet. `open` and `close` clear the trip too, so a second Back closes the
+  reopened sheet as normal. A card opened during a Find (the search bar's info button, a sky
+  tap) doesn't count. The reopened sheet isn't logged as an open; it rebuilds, the pick from the
+  cache, and keeps the old pick in place of the placeholder until the new one is in, so the pick
+  doesn't flash while everything else is fresh. Both apps wire the `MapScreen` callbacks to the
   view model, so iOS gets the same: the info card and the search there are the same shared
   composables over the map, and the sheet a `ModalBottomSheet` over them, so returning needs
   nothing iOS-specific (Back is the edge swipe).
-- Every highlight's target can be found: planets, the Moon (`planet/moon`), the Sun (solar
-  eclipse), shower radiants and satellites. Satellites need the fix below.
-
-**The satellite fix.** Both apps will call `SearchViewModel.selectById(CelestialObjectId(id))`
-(`shared/viewmodels/.../ui/search/SearchViewModel.kt`). Today it loads `catalog().objectInfo(id)`
-and **returns silently when that is null, which it always is for a satellite**: satellites have
-no catalog rows. Change `selectById` so that when `objectInfo` is null and
-`SatelliteIds.noradIdFor(id) != null`, it builds a `SearchHit` for the satellite the same way
-`satelliteHits` does (name from the tracked satellite list, position from `satellitePosition`)
-and calls `select(hit)`. If the satellite isn't tracked, call `searchFailed(id.value)` as other
-failures do. Add a test beside the existing `SearchViewModel` tests.
 
 ### 4.5 Quiet state
 
@@ -1063,9 +1053,10 @@ Each is one PR. W1–W3 and W6 can start at once.
   sheet brings the sheet back, and a second Back closes it; a card or search not started in the
   sheet never opens it.
 - **Tests:** the equipment-to-icon mapping and its fallback (`EquipmentGlyphTest`); the return
-  set by `leave`, consumed by the right card close or Back-ended search, dropped by the search's
-  cancel, `open` and `close`, never set from elsewhere, not logged, and keeping the pick while it
-  refreshes (`TonightViewModelTest`); `ObjectInfo.equipment` from the bundled catalog
+  set by `leave`, consumed by the sheet's card closing (after a see-also too) or its Find ended
+  by Back, dropped by another card or search, the search's cancel, `open` and `close`, never set
+  from elsewhere, not logged, and keeping the pick while the rest refreshes
+  (`TonightViewModelTest`); `ObjectInfo.equipment` from the bundled catalog
   (`BundledCatalogTest`).
 
 ## 12. Strings added (English)
@@ -1153,5 +1144,6 @@ Plus `observing_note` for the 87 pool cards in `info_cards/en.json` (W6).
   only, following the Moon card's row: the pitch until one is placed, then a quiet "Add widget".
   Pins log `pin_source` = `tonight_sheet` (§7, §9).
 - **D151p**: leaving the sheet for a card or a Find (highlights, the pick, Coming up) remembers
-  it, and Back (or any close of that card) brings the sheet back, once; the search bar's cancel
-  button drops it. Both apps, through `MapScreen`'s card and search callbacks (§4.4).
+  it, keyed to the object, and Back (or any close of that card) brings the sheet back, once; the
+  search bar's cancel button, or another card or search, drops it. Both apps, through
+  `MapScreen`'s card and search callbacks (§4.4).

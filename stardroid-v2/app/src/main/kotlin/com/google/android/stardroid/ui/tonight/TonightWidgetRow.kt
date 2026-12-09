@@ -10,7 +10,6 @@
 package com.google.android.stardroid.ui.tonight
 
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -31,14 +30,16 @@ fun TonightWidgetRow() {
     val context = LocalContext.current.applicationContext
     // A Binder call to system_server: off the main thread. Nothing shows until it answers, and
     // the row is last in the sheet, so nothing below it moves.
-    val placed by produceState<Boolean?>(null, context) {
-        value =
-            withContext(Dispatchers.IO) {
-                WidgetScheduler.hasInstances(context, TonightWidgetReceiver::class.java)
-            }
-    }
+    val placed =
+        produceState<Boolean?>(null, context) {
+            value =
+                withContext(Dispatchers.IO) {
+                    WidgetScheduler.hasInstances(context, TonightWidgetReceiver::class.java)
+                }
+        }.value
+    if (placed == null) return
     WidgetPitchRow(
-        placed = placed ?: return,
+        placed = placed,
         receiver = TonightWidgetReceiver::class.java,
         source = AnalyticsEvents.WIDGET_PIN_SOURCE_TONIGHT_SHEET,
         title = stringResource(R.string.tonight_widget_promo_title),

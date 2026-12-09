@@ -69,13 +69,9 @@ fun WidgetPromoRow(
     )
 }
 
-/**
- * A widget pitch: icon, [title], [subtitle] and an outlined "Add widget" while no [receiver]
- * widget is placed, then just a quiet "Add widget" button once one is. Also the Tonight
- * sheet's row (D151o).
- */
+/** The pitch while no [receiver] widget is [placed], then a quiet "Add widget". */
 @Composable
-fun WidgetPitchRow(
+internal fun WidgetPitchRow(
     placed: Boolean,
     receiver: Class<*>,
     source: String,

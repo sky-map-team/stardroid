@@ -98,12 +98,12 @@ fun TonightSheet(
             nightMode = nightMode,
             onOpenObject = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_CARD, it)
-                viewModel.leave(TonightExit.CARD)
+                viewModel.leave(TonightExit.CARD, it)
                 onOpenObject(it)
             },
             onOpenComingUp = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_COMING_UP, it)
-                viewModel.leave(TonightExit.CARD)
+                viewModel.leave(TonightExit.CARD, it)
                 onOpenObject(it)
             },
             onSearch = {
@@ -112,17 +112,17 @@ fun TonightSheet(
             },
             onFind = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_FIND, it)
-                viewModel.leave(TonightExit.FIND)
+                viewModel.leave(TonightExit.FIND, it)
                 onFind(it)
             },
             onOpenPick = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_PICK_CARD, it)
-                viewModel.leave(TonightExit.CARD)
+                viewModel.leave(TonightExit.CARD, it)
                 onOpenObject(it)
             },
             onFindPick = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_PICK_FIND, it)
-                viewModel.leave(TonightExit.FIND)
+                viewModel.leave(TonightExit.FIND, it)
                 onFind(it)
             },
             onSetLocation = {
