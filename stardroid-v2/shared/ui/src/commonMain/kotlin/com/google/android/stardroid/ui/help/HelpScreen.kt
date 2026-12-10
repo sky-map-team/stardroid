@@ -99,8 +99,7 @@ import org.jetbrains.compose.resources.stringResource
  * link into the app, so it needs both a search box and named anchors to scroll to.
  *
  * [onNavigate] handles the links that leave Help. The two that don't — the widget catalogue
- * and in-document anchors — are handled here. [widgetsSheet] is the platform's own widget sheet:
- * Android's catalogue, or iOS's [com.google.android.stardroid.ui.widgets.WidgetsExplainerSheet].
+ * and in-document anchors — are handled here. [widgetsSheet] is the platform's own widget sheet.
  *
  * Shared by both apps (D134).
  */
