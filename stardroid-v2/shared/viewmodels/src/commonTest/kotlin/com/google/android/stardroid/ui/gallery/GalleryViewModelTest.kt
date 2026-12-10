@@ -218,8 +218,39 @@ class GalleryViewModelTest {
 
     private fun found(query: String) =
         GallerySearchIndex(searchable).matching(query).map {
-            it.id.value
+            it.item.id.value
         }
+
+    private fun otherNames(query: String) =
+        GallerySearchIndex(searchable).matching(query).map { it.otherName }
+
+    @Test
+    fun matching_reportsTheOtherNameOnlyWhenTheTitleDoesNotMatch() {
+        assertThat(otherNames("seven")).containsExactly("Seven Sisters")
+        assertThat(otherNames("pley")).containsExactly(null)
+    }
+
+    @Test
+    fun matching_reportsTheShortestOfSeveralMatchingNames() {
+        val index =
+            GallerySearchIndex(
+                listOf(item("dso/m45", "Pleiades", "Seven Little Sisters", "Seven Sisters")),
+            )
+
+        assertThat(index.matching("seven").single().otherName).isEqualTo("Seven Sisters")
+    }
+
+    @Test
+    fun matching_listsTitleMatchesFirst() {
+        val index =
+            GallerySearchIndex(
+                listOf(item("dso/m45", "Pleiades", "Seven Sisters"), item("star/s", "Sirius")),
+            )
+
+        assertThat(index.matching("si").map { it.item.name })
+            .containsExactly("Sirius", "Pleiades")
+            .inOrder()
+    }
 
     @Test
     fun matching_findsLocalizedAndEnglishNamesAndAliases() {
@@ -245,8 +276,9 @@ class GalleryViewModelTest {
 
     @Test
     fun matching_keepsEverythingInOrderForABlankQuery() {
-        assertThat(GallerySearchIndex(searchable).matching("")).isEqualTo(searchable)
-        assertThat(GallerySearchIndex(searchable).matching("  - ")).isEqualTo(searchable)
+        val all = searchable.map { GalleryMatch(it) }
+        assertThat(GallerySearchIndex(searchable).matching("")).isEqualTo(all)
+        assertThat(GallerySearchIndex(searchable).matching("  - ")).isEqualTo(all)
     }
 
     @Test
@@ -270,7 +302,7 @@ class GalleryViewModelTest {
 
             for (query in listOf("eei", "space stat")) {
                 assertThat(
-                    GallerySearchIndex(viewModel.items.value).matching(query).map { it.name },
+                    GallerySearchIndex(viewModel.items.value).matching(query).map { it.item.name },
                 )
                     .containsExactly("EEI")
             }

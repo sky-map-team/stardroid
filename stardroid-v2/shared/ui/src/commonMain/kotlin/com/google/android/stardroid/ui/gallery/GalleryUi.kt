@@ -203,9 +203,10 @@ fun GalleryScreen(
                     modifier = contentModifier,
                     contentPadding = PaddingValues(4.dp),
                 ) {
-                    items(shown, key = { it.id.value }) { item ->
+                    items(shown, key = { it.item.id.value }) { (item, otherName) ->
                         GalleryTile(
                             item,
+                            otherName,
                             nightMode,
                             decode,
                             onClick = {
@@ -269,6 +270,7 @@ private fun GallerySearchField(
 @Composable
 private fun GalleryTile(
     item: GalleryItem,
+    otherName: String?,
     nightMode: Boolean,
     decode: (imageRef: String) -> ImageBitmap?,
     onClick: () -> Unit,
@@ -316,8 +318,19 @@ private fun GalleryTile(
             modifier =
                 Modifier
                     .fillMaxWidth()
-                    .padding(top = 2.dp, bottom = 4.dp),
+                    .padding(top = 2.dp, bottom = if (otherName == null) 4.dp else 0.dp),
         )
+        if (otherName != null) {
+            Text(
+                otherName,
+                style = MaterialTheme.typography.labelSmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
+            )
+        }
     }
 }
 

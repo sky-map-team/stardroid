@@ -121,8 +121,9 @@ serves both the gallery and the map card.
 *Search (issue 1413)*: a search icon in the top bar opens a field that filters the grid in
 place as the user types; back closes it before leaving the gallery. It matches every name in
 the locale chain, aliases and English included (unlike catalog search, where a translation
-shadows the English names, D33), with the same accent-blind word-prefix rule. The typed text
-is not logged.
+shadows the English names, D33), with the same accent-blind word-prefix rule. Matches on the
+tile's title come first; a tile found only by another name shows that name under its title. The
+typed text is not logged.
 
 ## Onboarding (warm welcome)
 
