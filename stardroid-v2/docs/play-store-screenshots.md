@@ -107,7 +107,8 @@ replaces the seven-shot set the steps above describe. The sunset has the celesti
 ecliptic and deep-sky layers off.
 
 On the Pixel, the sunset was framed by hand using Time travel, then cropped to remove the time
-travel banner. The info card is padded at the sides to fit Play's 2:1 limit.
+travel banner. The Android close-up is the earlier Moon, Saturn and Neptune capture (step 8
+above), cropped to remove the same banner. The info card is padded at the sides to fit Play's 2:1 limit.
 
 ## iOS (iPhone and iPad)
 
