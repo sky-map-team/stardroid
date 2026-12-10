@@ -71,7 +71,7 @@ fun announcementPollWanted(
 
 /** Schedules the daily announcement refresh. Messages are authored a day ahead. */
 object AnnouncementScheduler {
-    private const val REFRESH_WORK = "announcement_refresh"
+    internal const val REFRESH_WORK = "announcement_refresh"
     private const val DEFERRED_WORK = "announcement_deferred"
     internal const val TAG = "SkyMapAnnouncements"
     internal const val KEY_REFRESH = "refresh"

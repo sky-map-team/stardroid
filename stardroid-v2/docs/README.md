@@ -33,7 +33,7 @@ the two ever drift.
 | [design/ios-platform-surfaces.md](design/ios-platform-surfaces.md) | iOS parity: Remote Config flags, satellites, notifications, widgets | flags, satellites, notifications and all three widgets built; announcements built (dialog and Tonight sheet only) |
 | [design/color-scheme-proposal.md](design/color-scheme-proposal.md) | The "Deep Space / Star Gold" brand palette — rationale and before/after | accepted and implemented, D73 |
 | [design/widgets-and-notifications.md](design/widgets-and-notifications.md) | Home-screen widgets, notification channels, events engine | phases 1–3, D75–D77 (flag-gated, D80); **phase 4 unbuilt** |
-| [design/remote-announcements.md](design/remote-announcements.md) | Remote Config messages on notification, widget, launch-dialog and Tonight-sheet surfaces | built on Android and iOS (iOS: dialog and sheet only), flag-gated (`ANNOUNCEMENTS`, default off) |
+| [design/remote-announcements.md](design/remote-announcements.md) | Remote Config messages on notification, widget, launch-dialog and Tonight-sheet surfaces | built on Android and iOS (iOS: dialog and sheet only), flag-gated (`ANNOUNCEMENTS`, on by default except on fdroid) |
 | [design/tonight-sheet.md](design/tonight-sheet.md) | One in-app Tonight sheet (both apps): highlights in full, announcements kept findable; opened by the widgets and the digest | built, D149 |
 | [design/lunar-eclipse.md](design/lunar-eclipse.md) | Shadow-cone astronomy, tonight/digest highlights, Moon info-card row, GLES1 map tinting, opt-in alert | D106, D107 |
 | [design/solar-eclipse.md](design/solar-eclipse.md) | Per-observer local circumstances, tonight/widget row, Sun info-card row, day-before and just-before alerts | D150 |

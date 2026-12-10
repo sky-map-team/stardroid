@@ -655,8 +655,7 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        // Fetches announcements and feature flags. Not done at process start, so that background
-        // wakes cost no Remote Config requests (#1498). The client throttles it to every 12 hours.
+        // Fetches announcements and feature flags here, not at process start (#1498).
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { announcementSource.refresh() }
         }
