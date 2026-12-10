@@ -100,6 +100,43 @@ which case some peripheral toast/background will get clipped instead.
 Output goes in `fastlane/metadata/android/en-US/images/phoneScreenshots/`, numbered so Play
 Console orders them as intended (`1_...png` through `7_...png`).
 
+## The current set
+
+Five shots, in store order: sunset, Orion, Saturn close-up, Saturn info card, night mode. This
+replaces the seven-shot set the steps above describe. The sunset has the celestial grid,
+ecliptic and deep-sky layers off.
+
+On the Pixel, the sunset was framed by hand using Time travel, then cropped to remove the time
+travel banner. The Android close-up is the earlier Moon, Saturn and Neptune capture (step 8
+above), cropped to remove the same banner. The info card is padded at the sides to fit Play's 2:1 limit.
+
+## iOS (iPhone and iPad)
+
+`StoreScreenshotTests` drives the simulator. It is skipped in normal test runs.
+
+```bash
+tools/ios_store_screenshots.sh <simulator-udid> testShots   # Orion, night, card, close-up
+tools/ios_store_screenshots.sh <simulator-udid> testSunset  # sunset
+tools/ios_store_screenshots.sh <simulator-udid> testMoonGrouping  # Moon, Saturn, Neptune
+```
+
+Use a 6.1" iPhone (1206×2622) and a 13" iPad Air (2048×2732). The script reinstalls the app, so
+layer settings start at their defaults. Attachments are exported to the folder it prints; copy
+the good ones to `fastlane/screenshots/ios/en-US/` as JPEG.
+
+- The sunset uses no time travel (its banner can't be cropped from an exact-size screenshot).
+  The script picks a longitude where it is twilight right now. Its solar time and the framing
+  were chosen for 10 December, so expect to adjust both at other times of year.
+- The other shots show the sky as it is when run, so planet positions and times will differ.
+- `testNight` retakes night mode alone.
+- The close-up is the Moon grouping (20 November 2026), which replaces the Saturn-only shot from
+  `testShots`. Crop off the time travel banner and scale back to size: from a 6.9" iPhone,
+  crop (0, 520, 1080, 2868) to 1206×2622; from the iPad Air, crop (108, 300, 1931, 2732) to
+  2048×2732.
+- A first launch can fail on the splash banner; run it again.
+- On iPad the status bar shows the debug build's name, "Sky Map Dev". It was edited out of the
+  current shots.
+
 ## Relationship to the Screengrab lane
 
 `fastlane/Screengrabfile` and the `screenshots` lane in the `deploy-play-store` skill already
