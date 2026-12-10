@@ -112,7 +112,10 @@ fun interface ExperimentConfig {
     suspend fun awaitFresh(): Boolean = if (canFetch) fetchNow() is FetchResult.Success else true
 
     companion object {
-        /** The shipped defaults, kept in sync with `remote_config_defaults.xml`. */
+        /**
+         * The shipped defaults, kept in sync with `remote_config_defaults.xml` except for
+         * [Experiment.ANNOUNCEMENTS], which that file turns on.
+         */
         val Static: ExperimentConfig =
             ExperimentConfig {
                 when (it) {
