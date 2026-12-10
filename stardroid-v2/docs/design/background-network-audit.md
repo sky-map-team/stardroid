@@ -19,8 +19,8 @@ built for install-scale traffic.
 
 | # | Request | Host | Trigger | Frequency | Gates (default) | Unused installs? | Scale |
 |---|---|---|---|---|---|---|---|
-| 1 | Remote Config fetch at process start (Android gms) | Firebase | `RemoteConfigExperimentConfig` init, built by Hilt in `SkyMapApplication.onCreate` | Once per process start, client-throttled to 12 h | None. Flavor gms only. F-Droid has no server | **Yes**: any process start, including reboot and widget/worker wake-ups | Yes |
-| 2 | Announcement refresh | Firebase (Remote Config) | `AnnouncementWorker`, periodic 12 h, `NetworkType.CONNECTED`, scheduled from `onCreate` | 12 h, and the SDK throttle makes it ≤1 fetch per 12 h, shared with #1 | `ANNOUNCEMENTS` flag (shipped default off) **and** `announcementsEnabled` (default on) | **Yes** once the flag is on: the job survives with no use | Yes |
+| 1 | Remote Config fetch on app open (Android gms) | Firebase | `MainActivity` started (at process start until #1498) | Once per app open, client-throttled to 12 h | None. Flavor gms only. F-Droid has no server | No: foreground only | Within the daily fetch limit only if use stays low (#1498) |
+| 2 | Announcement refresh | Firebase (Remote Config) | `AnnouncementWorker`, periodic 24 h, `NetworkType.CONNECTED`, scheduled from `onCreate` | Daily | `ANNOUNCEMENTS` flag (default on in gms), `announcementsEnabled` (default on) **and** a placed widget or an alert opt-in (default none) (#1498) | Only those with a widget or alert | **No**: 100,000 fetches a day on the Spark plan |
 | 3 | Remote Config fetch (iOS) | Firebase | Each foreground (`IosAppGraph`; until iOS announcements, `RootView` creation, once per process). Also carries the announcements payload | Once per app open, SDK-throttled to 12 h | None | No: foreground only. A `BGAppRefresh` launch only reads stored values (`prepare`) and does not fetch | Yes |
 | 4 | Firebase Analytics upload | Google (Firebase) | The SDK's own scheduler | SDK-controlled, batched | Settings opt-out (default on); pre-terms automatic events are covered in the policy's Analytics section | **Yes**: SDK uploads from any process | Yes |
 | 5 | Satellite download, Android | celestrak.org | `SatelliteRefreshWorker`, periodic 12 h, `CONNECTED`, 0–5 min jitter | ≥2 h per install via breaker; 12 h job | `SATELLITES` flag (default off, since 2.3.2), consent (gms default **true**, F-Droid false), Satellites layer (default off). All re-checked in the worker | Was **yes** (the incident). Now only if all three gates are on | **No** |
@@ -69,11 +69,9 @@ are scheduled from `onCreate` (announcements once their flag is on) before the t
 that any new non-Firebase network job must check. #1272 will need this for satellites. Build it
 once there and use it for any future third-party host.
 
-**4. Announcement worker keeps unused installs on the network (low).** Row 2. It is correct and
-cheap, since it goes to Firebase and the SDK throttle caps it at one fetch per 12 h, but it is the
-one job that makes an unused install keep calling out forever once `ANNOUNCEMENTS` is on. *Why fine:*
-Firebase is built for this and the throttle comment in `RemoteConfigAnnouncementSource` says not
-to lower it. *Guard:* it must never be pointed at a non-Firebase host without the finding-3 gate.
+**4. Announcement worker keeps unused installs on the network (resolved, #1498).** Row 2. A
+12-hour poll from every install made about 2.6M fetches a day against a limit of 100,000. It now
+runs daily, and only for installs with a widget or an alert on.
 
 **5. iOS background task re-arms itself even when it has nothing to do (low).** Row 6. The gates
 stop any request, so there is no network load, but the chain never ends and each wake loads the

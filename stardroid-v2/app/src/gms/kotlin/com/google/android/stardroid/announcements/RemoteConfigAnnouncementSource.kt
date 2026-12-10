@@ -19,8 +19,8 @@ import kotlin.coroutines.resume
  * [AnnouncementParser]). Defaults are seeded by `RemoteConfigExperimentConfig`, which shares
  * the same `FirebaseRemoteConfig` instance.
  *
- * Quota: [refresh] relies on the client's default 12-hour minimum fetch interval, so a worker
- * running twice a day costs the project about two requests per install per day. Do not lower it.
+ * Quota: [refresh] relies on the client's default 12-hour minimum fetch interval. Do not lower
+ * it, or add callers that run in the background: the project has a daily fetch limit (#1498).
  */
 class RemoteConfigAnnouncementSource : AnnouncementSource {
     private val remoteConfig = FirebaseRemoteConfig.getInstance()

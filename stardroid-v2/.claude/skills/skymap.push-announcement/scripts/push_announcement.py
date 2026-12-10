@@ -14,7 +14,7 @@ from datetime import datetime, timezone
 PROJECT = "sky-map-1286"
 URL = f"https://firebaseremoteconfig.googleapis.com/v1/projects/{PROJECT}/remoteConfig"
 KEY = "announcements"
-FLAG = "announcements_enabled"
+FLAG = "announcements_v2_enabled"
 SURFACES = {"notification", "widget", "interstitial"}
 MAX_MESSAGES = 3  # matches AnnouncementParser.MAX_MESSAGES
 SCHEMA_VERSION = 1

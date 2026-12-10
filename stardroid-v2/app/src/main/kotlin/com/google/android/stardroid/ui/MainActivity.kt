@@ -678,6 +678,11 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+        // Fetches announcements and feature flags here, not at process start (#1498).
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) { announcementSource.refresh() }
+        }
+
         // Satellite downloads are scheduled only here (#1272). Recording the visit first means
         // the 14-day window the gates check already includes this one.
         lifecycleScope.launch {

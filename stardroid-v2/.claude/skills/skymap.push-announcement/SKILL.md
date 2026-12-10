@@ -13,7 +13,8 @@ preview, then get an explicit go-ahead from the user before the real publish.
 
 ## Rules to apply before drafting
 
-- **Timing:** devices fetch about every 12 h, so a message needs a `start` at least a day
+- **Timing:** devices fetch at most every 12 h (in the background daily, and only with a widget
+  or alert on; others when next opened), so a message needs a `start` at least a day
   ahead of when it should matter, and an `end` after the event. Same-day urgency isn't
   supported — say so if the user asks for "right now".
 - **`id`:** unique and never reused (e.g. `2026-10-aurora-1`). A corrected message needs a new
@@ -55,12 +56,14 @@ Other commands:
 ... push_announcement.py list                      # what is currently published
 ... push_announcement.py remove <id> [--publish]   # withdraw one message
 ... push_announcement.py prune [--publish]         # drop messages whose end has passed
-... push_announcement.py enable [--publish]        # set announcements_enabled=true (the kill switch)
-... push_announcement.py disable [--publish]       # set announcements_enabled=false (stop everything)
+... push_announcement.py enable [--publish]        # set announcements_v2_enabled=true (the kill switch)
+... push_announcement.py disable [--publish]       # set announcements_v2_enabled=false (stop everything)
 ```
 
-`disable` is the emergency stop: devices pick it up on their next fetch (up to ~12 h) and all
-three surfaces go quiet. Withdrawing a single message uses `remove`.
+`disable` is the emergency stop: devices go quiet once they next fetch, which is within about a
+day for those that poll and at the next app open for the rest. Builds from before #1498 read
+`announcements_enabled`, which this script doesn't edit: turn it off in the console.
+Withdrawing a single message uses `remove`.
 
 ## Message format
 
@@ -85,7 +88,7 @@ three surfaces go quiet. Withdrawing a single message uses `remove`.
   access on `sky-map-1286` (check `gcloud auth list`; `skymapdevs@gmail.com` normally has it).
   If a call returns 401/403, tell the user to run `! gcloud auth login` and retry.
 - The script reads the live template, edits only the `announcements` (and, for
-  `enable`/`disable`, `announcements_enabled`) parameters, and PUTs the rest back unchanged.
+  `enable`/`disable`, `announcements_v2_enabled`) parameters, and PUTs the rest back unchanged.
   The API returns no ETag, so the PUT is unconditional; immediately before it the script
   re-reads the template and aborts if the version number moved (someone published in between).
   That narrows, but doesn't eliminate, the window for overwriting a concurrent console edit.

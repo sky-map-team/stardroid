@@ -13,6 +13,7 @@ import android.app.Application
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import com.google.android.stardroid.announcements.AnnouncementScheduler
+import com.google.android.stardroid.announcements.announcementPollWanted
 import com.google.android.stardroid.eclipses.EclipseAlertScheduler
 import com.google.android.stardroid.eclipses.SolarEclipseAlertScheduler
 import com.google.android.stardroid.layers.LayerParameter
@@ -114,13 +115,12 @@ class SkyMapApplication : Application(), ImageLoaderFactory {
                     }
                 }
         }
-        // Remote announcements: the 12h refresh runs only while the experiment is on and the user
-        // hasn't opted out.
+        // Remote announcements: the daily background refresh, for the installs that want it.
         CoroutineScope(SupervisorJob() + Dispatchers.Default).launch {
-            settings.announcementsEnabled.distinctUntilChanged().collect { optedIn ->
+            announcementPollWanted(settings, WidgetScheduler.anyWidgetPlaced).collect { wanted ->
                 AnnouncementScheduler.syncSchedule(
                     this@SkyMapApplication,
-                    enabled = optedIn && experimentConfig.isEnabled(Experiment.ANNOUNCEMENTS),
+                    enabled = wanted && experimentConfig.isEnabled(Experiment.ANNOUNCEMENTS),
                 )
             }
         }

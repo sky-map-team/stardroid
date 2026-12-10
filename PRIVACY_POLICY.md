@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated:** 8 December 2026
+**Last Updated:** 10 December 2026
 
 This policy covers Sky Map on Android (Google Play and F-Droid), on iOS (the App Store), and this website, getskymap.app.
 
@@ -131,12 +131,14 @@ at https://www.geoapify.com/privacy-policy for how it handles them.
 
 ## Other requests the app makes
 
-- **Remote configuration (Google Play and iOS versions):** about every 12 hours Sky Map fetches
-  settings and announcements from Firebase Remote Config (on iOS, when you open the app). If you
-  have turned on the satellite layer, it also checks Remote Config just before each satellite
-  download, which can happen in the background. That request goes to Google and carries the app
-  version, device details and a Firebase installation identifier. The usage statistics switch
-  does not turn it off.
+- **Remote configuration (Google Play and iOS versions):** when you open it, at most about every
+  12 hours, Sky Map fetches settings and announcements from Firebase Remote Config. The Google
+  Play version also does this about once a day in the background if you haven't turned
+  announcements off and you have a widget, or a meteor-shower, tonight, eclipse or
+  satellite-pass alert turned on. If you have turned on the satellite layer, Sky Map also checks
+  Remote Config just before each satellite download, which can happen in the background. That
+  request goes to Google and carries the app version, device details and a Firebase installation
+  identifier. The usage statistics switch does not turn it off.
 - **Satellite data (Android and iOS):** only if you turn on the satellite layer, which starts off,
   Sky Map downloads orbit data from CelesTrak (celestrak.org). On iOS this happens when you open
   the app and the data is several days old, or occasionally in the

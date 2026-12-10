@@ -14,10 +14,11 @@ import org.junit.jupiter.api.Test
 import java.io.File
 
 /**
- * The flag set lives in two places that must agree: [ExperimentConfig.Static] (the fdroid
- * answer and every unit test's default) and the gms `remote_config_defaults.xml` shipped to
- * Firebase. Adding an [Experiment] without its XML entry is silent — Remote Config answers
- * the static empty config for the unknown key — so pin the correspondence here.
+ * The flag set lives in two places that must agree, bar the exception below:
+ * [ExperimentConfig.Static] (the fdroid answer and every unit test's default) and the gms
+ * `remote_config_defaults.xml` shipped to Firebase. Adding an [Experiment] without its XML
+ * entry is silent — Remote Config answers the static empty config for the unknown key — so pin
+ * the correspondence here.
  */
 class ExperimentConfigTest {
     private val defaultsXml =
@@ -36,10 +37,17 @@ class ExperimentConfigTest {
 
     @Test
     fun `shipped defaults agree with the static config`() {
-        for (experiment in Experiment.entries) {
+        for (experiment in Experiment.entries - Experiment.ANNOUNCEMENTS) {
             assertThat(shippedDefaults[experiment.key])
                 .isEqualTo(ExperimentConfig.Static.isEnabled(experiment))
         }
+    }
+
+    // fdroid has no source of messages, so on there would only show a setting that does nothing.
+    @Test
+    fun `announcements are on in gms and off in the static config`() {
+        assertThat(shippedDefaults[Experiment.ANNOUNCEMENTS.key]).isTrue()
+        assertThat(ExperimentConfig.Static.isEnabled(Experiment.ANNOUNCEMENTS)).isFalse()
     }
 
     @Test
