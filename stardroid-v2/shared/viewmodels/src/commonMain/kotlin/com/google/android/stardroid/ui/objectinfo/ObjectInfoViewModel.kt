@@ -496,18 +496,11 @@ class ObjectInfoViewModel(
     )
 
     /**
-     * What a tap can hit, resolved against the live sky: every object on an *enabled* catalog
-     * layer that is labeled at this zoom or has a curated card (labeled or not), at its J2000
-     * position; every ephemeris body at its position now when the solar-system layer is on; the
-     * meteor-shower radiants that are *currently active* — an out-of-season radiant isn't drawn,
-     * so tapping its patch of sky must find nothing; and tracked satellites. Hidden layers aren't
-     * tappable — you can't identify what isn't drawn. The per-layer DB reads, the settings gates,
-     * and the carded-id lookup are independent I/O, so they run concurrently rather than queued
-     * one after another. Hidden is judged by [limit] lowered toward [zenith], as the map draws
+     * What a tap can hit: anything on an enabled layer that is labeled at this zoom or has a
+     * curated card, plus solar-system bodies, active shower radiants and satellites. What isn't
+     * drawn can't be tapped, except that a label dropped by the declutterer still counts (only
+     * the renderer knows). Hidden is judged by [limit] lowered toward [zenith], as the map draws
      * it; the searched-for object stays tappable.
-     *
-     * A label the declutterer dropped for overlapping another still counts: only the renderer
-     * knows that.
      */
     private suspend fun candidates(
         fovDeg: Double,
