@@ -71,6 +71,7 @@ class GalleryViewModelTest {
                     catalog = { repository },
                     locale = MutableStateFlow(locale),
                     satelliteLabel = { null },
+                    satelliteSearchNames = { emptyList() },
                 )
             runCurrent()
 
@@ -86,6 +87,7 @@ class GalleryViewModelTest {
                     catalog = { GalleryRepository(emptyList()) },
                     locale = MutableStateFlow(LocaleSpec("en")),
                     satelliteLabel = { null },
+                    satelliteSearchNames = { emptyList() },
                 )
 
             assertThat(viewModel.items.value).isEmpty()
@@ -108,6 +110,7 @@ class GalleryViewModelTest {
                     catalog = { repository },
                     locale = locale,
                     satelliteLabel = { null },
+                    satelliteSearchNames = { emptyList() },
                 )
             runCurrent()
             assertThat(viewModel.items.value.single().name).isEqualTo("Andromeda Galaxy")
@@ -143,6 +146,7 @@ class GalleryViewModelTest {
                             SpaceStations.TIANGONG_NORAD_ID to "CSS",
                         )[it]
                     },
+                    satelliteSearchNames = { emptyList() },
                 )
             runCurrent()
 
@@ -165,6 +169,7 @@ class GalleryViewModelTest {
                     catalog = { repository },
                     locale = locale,
                     satelliteLabel = { if (locale.value.tag == "ru") "МКС" else "ISS" },
+                    satelliteSearchNames = { emptyList() },
                 )
             runCurrent()
             assertThat(viewModel.items.value.single().name).isEqualTo("ISS")
@@ -189,6 +194,7 @@ class GalleryViewModelTest {
                     catalog = { repository },
                     locale = MutableStateFlow(LocaleSpec("en")),
                     satelliteLabel = { null },
+                    satelliteSearchNames = { emptyList() },
                 )
             runCurrent()
 
@@ -210,7 +216,10 @@ class GalleryViewModelTest {
             item("planet/jupiter", "Júpiter", "Jupiter"),
         )
 
-    private fun found(query: String) = searchable.matching(query).map { it.id.value }
+    private fun found(query: String) =
+        GallerySearchIndex(searchable).matching(query).map {
+            it.id.value
+        }
 
     @Test
     fun matching_findsLocalizedAndEnglishNamesAndAliases() {
@@ -236,8 +245,8 @@ class GalleryViewModelTest {
 
     @Test
     fun matching_keepsEverythingInOrderForABlankQuery() {
-        assertThat(searchable.matching("")).isEqualTo(searchable)
-        assertThat(searchable.matching("  - ")).isEqualTo(searchable)
+        assertThat(GallerySearchIndex(searchable).matching("")).isEqualTo(searchable)
+        assertThat(GallerySearchIndex(searchable).matching("  - ")).isEqualTo(searchable)
     }
 
     @Test
@@ -260,7 +269,9 @@ class GalleryViewModelTest {
             runCurrent()
 
             for (query in listOf("eei", "space stat")) {
-                assertThat(viewModel.items.value.matching(query).map { it.name })
+                assertThat(
+                    GallerySearchIndex(viewModel.items.value).matching(query).map { it.name },
+                )
                     .containsExactly("EEI")
             }
         }

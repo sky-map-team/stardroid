@@ -103,7 +103,8 @@ fun GalleryScreen(
     // Null while search is closed. Held here, not in the view model, so it lasts as long as this
     // visit to the gallery; the view model outlives it.
     var query by rememberSaveable { mutableStateOf<String?>(null) }
-    val shown = remember(items, query) { items.matching(query.orEmpty()) }
+    val index = remember(items) { GallerySearchIndex(items) }
+    val shown = remember(index, query) { index.matching(query.orEmpty()) }
     // Results get their own scroll position, so closing search returns to where the user was.
     val allGridState = rememberLazyGridState()
     val resultsGridState = rememberLazyGridState()
@@ -111,10 +112,15 @@ fun GalleryScreen(
         query = text
         resultsGridState.requestScrollToItem(0)
     }
-    SystemBackHandler(enabled = query != null) { query = null }
     val searchFocus = remember { FocusRequester() }
     val keyboard = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
+    val closeSearch = {
+        focusManager.clearFocus()
+        keyboard?.hide()
+        query = null
+    }
+    SystemBackHandler(enabled = query != null, onBack = closeSearch)
     Scaffold(
         topBar = {
             TopAppBar(
@@ -126,10 +132,10 @@ fun GalleryScreen(
                         GallerySearchField(text, searchFocus, onQueryChange = setQuery)
                     }
                 },
-                // No title: the bar has a trailing action.
+                // No title, as the bar has a trailing action (see topBarWindowInsets).
                 windowInsets = topBarWindowInsets(),
                 navigationIcon = {
-                    IconButton(onClick = { if (query == null) onBack() else query = null }) {
+                    IconButton(onClick = { if (query == null) onBack() else closeSearch() }) {
                         Icon(
                             Icons.AutoMirrored.Filled.ArrowBack,
                             contentDescription =
@@ -156,6 +162,7 @@ fun GalleryScreen(
                             onClick = {
                                 setQuery("")
                                 searchFocus.requestFocus()
+                                // The field may still have focus with the keyboard dismissed.
                                 keyboard?.show()
                             },
                         ) {
@@ -221,7 +228,8 @@ private fun GallerySearchField(
     onQueryChange: (String) -> Unit,
 ) {
     // As in SearchDialog: focus can only be requested once the field has been placed.
-    var hasRequestedFocus by remember { mutableStateOf(false) }
+    // Saveable, so a rotation doesn't bring back a keyboard the user dismissed.
+    var hasRequestedFocus by rememberSaveable { mutableStateOf(false) }
     val keyboard = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
     TextField(

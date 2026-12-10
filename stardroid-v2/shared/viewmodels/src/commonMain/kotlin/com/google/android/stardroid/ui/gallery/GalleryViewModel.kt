@@ -27,14 +27,14 @@ import kotlinx.coroutines.launch
  * requested locale (v1's `ImageGalleryActivity` over `ObjectInfoRegistry.getAllWithImages`).
  * Tapping a tile opens the object's info card, owned by `ObjectInfoViewModel` — this view
  * model only lists. Satellite tiles are labelled by [satelliteLabel] (by NORAD id, null to leave
- * a tile unnamed), as the catalog holds no names for them. It is read on every re-list, so the
- * labels follow a language switch, as do the [satelliteSearchNames] they are found by.
+ * a tile unnamed), as the catalog holds no names for them; [satelliteSearchNames] are what they
+ * are found by. Both are read on every re-list, so they follow a language switch.
  */
 class GalleryViewModel(
     private val catalog: suspend () -> CatalogRepository,
     private val locale: StateFlow<LocaleSpec>,
     private val satelliteLabel: suspend (noradId: Int) -> String?,
-    private val satelliteSearchNames: suspend (noradId: Int) -> List<String> = { emptyList() },
+    private val satelliteSearchNames: suspend (noradId: Int) -> List<String>,
 ) : ViewModel() {
     private val _items = MutableStateFlow<List<GalleryItem>>(emptyList())
     val items: StateFlow<List<GalleryItem>> = _items.asStateFlow()
@@ -61,17 +61,23 @@ class GalleryViewModel(
 }
 
 /**
- * The items with a name matching [query], in their existing order. Matches as catalog search
- * does: accent-blind, each typed word starting some word of one name. A blank query keeps all.
+ * Filters the gallery by name, by the rule of [CatalogRepository.searchByPrefix]: accent-blind,
+ * each typed word starting some word of one name.
  */
-fun List<GalleryItem>.matching(query: String): List<GalleryItem> {
-    val terms = words(query)
-    if (terms.isEmpty()) return this
-    return filter { item ->
-        (item.searchNames + item.name).any { name ->
-            val nameWords = words(name)
-            terms.all { term -> nameWords.any { it.startsWith(term) } }
-        }
+class GallerySearchIndex(private val items: List<GalleryItem>) {
+    // Normalized once per list rather than per keystroke, and not until the first search.
+    private val entries by lazy {
+        items.map { item -> item to (item.searchNames + item.name).distinct().map(::words) }
+    }
+
+    /** The items matching [query], in their existing order. A blank query keeps all. */
+    fun matching(query: String): List<GalleryItem> {
+        val terms = words(query)
+        if (terms.isEmpty()) return items
+        return entries
+            .filter { (_, names) ->
+                names.any { name -> terms.all { term -> name.any { it.startsWith(term) } } }
+            }.map { (item, _) -> item }
     }
 }
 

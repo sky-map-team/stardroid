@@ -91,8 +91,8 @@ data class GalleryItem(
     /** Photo key, same namespace as [ObjectInfo.imageRef] — never `null` here by definition. */
     val imageRef: String,
     /**
-     * Every name the gallery's filter matches: aliases and, unlike catalog search, the English
-     * names a translation shadows.
+     * Names the gallery's filter matches besides [name]: aliases and, unlike catalog search, the
+     * English names a translation shadows.
      */
     val searchNames: List<String> = emptyList(),
 )
