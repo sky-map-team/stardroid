@@ -18,24 +18,17 @@ import kotlin.coroutines.resume
 /**
  * [ExperimentConfig] over Firebase Remote Config — v1's gms `ExperimentConfigImpl`.
  *
- * Construction seeds the shipped defaults (`remote_config_defaults.xml`) and starts an
- * async fetch-and-activate. As in v1, nothing blocks on the fetch: a first
- * run answers from the defaults and a fetched flag applies from the next lookup on — for
- * the warm-welcome gate that in practice means the fetch from the previous process. The
- * client's default 12-hour fetch throttle applies.
+ * Construction seeds the shipped defaults (`remote_config_defaults.xml`) but does not fetch:
+ * every process start constructs this, background ones included, and fetches are limited
+ * (#1498). `MainActivity` and the announcement worker fetch through
+ * [com.google.android.stardroid.announcements.AnnouncementSource.refresh]. Nothing blocks on
+ * it: a first run answers from the defaults and a fetched flag applies from the next lookup on.
  */
 class RemoteConfigExperimentConfig : ExperimentConfig {
     private val remoteConfig = FirebaseRemoteConfig.getInstance()
 
     init {
         remoteConfig.setDefaultsAsync(R.xml.remote_config_defaults)
-        remoteConfig.fetchAndActivate().addOnCompleteListener { task ->
-            if (task.isSuccessful) {
-                Log.d(TAG, "Remote Config fetch successful. Updated: ${task.result}")
-            } else {
-                Log.e(TAG, "Remote Config fetch failed", task.exception)
-            }
-        }
     }
 
     override fun isEnabled(experiment: Experiment): Boolean {
@@ -65,7 +58,7 @@ class RemoteConfigExperimentConfig : ExperimentConfig {
     override suspend fun fetchNow(): FetchResult = fetchAndActivate(minimumIntervalSeconds = 0)
 
     /**
-     * A 15-minute floor, not 0: it skips the fetch the process just made at start-up. Only a
+     * A 15-minute floor, not 0: it skips a fetch just made, such as on app open. Only a
      * successful fetch counts as fresh. A throttled or failed one (including
      * `FirebaseRemoteConfigFetchThrottledException`) leaves the last-fetch time alone, so the
      * floor never blocks a retry and a throttled cached value is never read as fresh.

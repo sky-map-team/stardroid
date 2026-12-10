@@ -52,8 +52,11 @@ enum class Experiment(val key: String) {
     /**
      * Remotely authored announcements on the notification, widget and interstitial surfaces
      * (docs/design/remote-announcements.md). The kill switch for the whole feature.
+     *
+     * `announcements_enabled` is the old key: builds reading it poll from every install, so it
+     * can be turned off for them without affecting later builds (#1498).
      */
-    ANNOUNCEMENTS("announcements_enabled"),
+    ANNOUNCEMENTS("announcements_v2_enabled"),
 
     /**
      * The "Debug stamp" switch in the AR still controls, which prints capture diagnostics onto
