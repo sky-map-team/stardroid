@@ -1,7 +1,7 @@
 # Remote announcements
 
-Status: built on Android and iOS, flag-gated (`Experiment.ANNOUNCEMENTS`, on by default in the
-Android gms build, off elsewhere until Remote Config turns it on). iOS has
+Status: built on Android and iOS, flag-gated (`Experiment.ANNOUNCEMENTS`, on by default
+except on fdroid, which has no source of messages). iOS has
 the dialog and the Tonight sheet only (see [iOS](#ios)).
 
 Ad-hoc messages that cannot be baked into a release ("strong aurora tonight", "Saturn is
