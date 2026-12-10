@@ -111,6 +111,9 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Viser live-kameraet bak stjernekartet slik at det tegnede himmelrommet ligger oppå det ekte. Krever bevegelsessensorer.
     </string>
+    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
+    Stjernefarger: gi klare stjerner deres virkelige farge.\nGlød rundt klare stjerner: en myk glød rundt de klareste stjernene og planetene.
+    </string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
     Skivestørrelse: hvor store sola, månen og planetene tegnes.
 Formørkelsesvarsler: et varsel før en måne- eller solformørkelse.
@@ -134,6 +137,61 @@ Linjelysstyrke: normal, sterk eller sterkest, for skumring, dagslys eller lysfor
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Objekter</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Referanse</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">Visning</string>
+    <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">Himmel</string>
+    <string name="sky_preset_group" translation_description="Spoken label for the row of four buttons in the Layers sheet that set how dark the user's sky is.">Hvor mørk er himmelen din?</string>
+    <string name="sky_preset_city" translation_description="Short button label: a city sky, where only the brightest stars show through the glow.">By</string>
+    <string name="sky_preset_suburb" translation_description="Short button label: a suburban sky, with some light pollution.">Forstad</string>
+    <string name="sky_preset_country" translation_description="Short button label: a countryside sky, quite dark.">Landsbygd</string>
+    <string name="sky_preset_dark" translation_description="Short button label: a very dark sky far from any town, where the faintest stars show.">Mørk</string>
+    <string name="sky_faintest_star" translation_description="Label for the Layers-sheet slider that sets the faintest object drawn on the map.">Lyssvakeste objekt</string>
+    <string name="sky_faintest_star_hint" translation_description="Short explanation under the Faintest object slider. Magnitude is the astronomical brightness scale, where bigger numbers are fainter.">Skjuler alt som er lyssvakere. Høyere tall betyr lyssvakere.</string>
+    <string name="sky_faintest_star_all" translation_description="Value shown for the Faintest object slider at its far end, where nothing is hidden.">Alt</string>
+    <!-- tm:omitted name="sky_faintest_star_value" reason="identical_to_source" -->
+    <string name="sky_dim_horizon" translation_description="Switch in the Layers sheet's Sky section. When on, fewer stars are drawn near the horizon, as in the real sky.">Demp mot horisonten</string>
+    <string name="sky_dim_horizon_hint" translation_description="Short explanation under the Dim toward the horizon switch. Faintest object is the name of the slider above it.">
+    Skjuler flere objekter nær horisonten, der dis og lysskjær visker dem ut. Fungerer med en grense for Svakeste objekt.
+    </string>
+    <string name="sky_star_count" translation_description="Line under the Faintest object slider. %1$d is an approximate number of stars, such as 240, that are above the horizon and bright enough to be drawn.">Omtrent %1$d stjerner over horisonten akkurat nå</string>
+    <string name="sky_star_count_few" translation_description="Line under the Faintest object slider when fewer than ten stars are above the horizon and bright enough to be drawn.">Færre enn 10 stjerner over horisonten akkurat nå</string>
+    <string name="sky_magnitude_info_title" translation_description="Title of the popup opened by the info button next to Faintest object in the Layers sheet, and that button's spoken label.">Om magnitude</string>
+    <string name="sky_magnitude_info_body" translation_description="Body of the About magnitude popup. Magnitude is the astronomical brightness scale. The numbers are the magnitude limits of the City, Suburb, Country and Dark presets. Keep the line break.">
+    Størrelsesklasse er hvordan astronomer måler lysstyrke. Svakere objekter har høyere tall: de klareste stjernene er nær 0, og de svakeste du kan se med det blotte øye, er rundt 6. Svakeste objekt skjuler alt som er lyssvakere enn tallet du velger. Forhåndsinnstillingene er typiske grenser: By 3,5, Forstad 4,5, Landsbygd 5,5 og Mørk 6,4, en svært mørk himmel.
+    </string>
+    <string name="sky_star_colors" translation_description="Label for the Layers-sheet switch that tints bright stars by their true color (for example, Betelgeuse orange and Rigel blue-white).">Stjernefarger</string>
+    <string name="sky_star_colors_hint" translation_description="Short explanation under the Star colors switch. Faint stars look white to the eye, so only bright stars are tinted.">Gir lyssterke stjerner sin virkelige farge. Lyssvake stjerner forblir hvite.</string>
+    <string name="sky_zoom_reveals" translation_description="Switch in the Layers sheet's Sky section. When on, zooming in shows fainter objects.">Vis lyssvakere objekter når du zoomer inn</string>
+    <string name="sky_zoom_reveals_hint" translation_description="Short explanation under the zoom switch. Faintest object is the name of the slider above it.">Når du zoomer inn, vises objekter opptil 1,5 magnituder lyssvakere enn grensen.</string>
+    <string name="check_my_sky" translation_description="Button in the Layers sheet's Sky section that starts a short guided test of how dark the user's sky is.">Sjekk himmelen min</string>
+    <string name="check_my_sky_hint" translation_description="Short explanation under the Check my sky button. Faintest object is the name of the slider above it.">Fortell oss hvilke stjerner du kan se. Dette stiller inn Lyssvakeste objekt.</string>
+    <string name="check_my_sky_prompt" translation_description="Instruction in the Check my sky dialog. %1$s is a constellation or star cluster name, such as Orion.">
+    Se opp mot %1$s. Trykk på den lyssvakeste stjernegruppen, merket A, B, C og så videre, som du kan skimte. Lyssvakere grupper kommer lenger ut i alfabetet.
+    </string>
+    <string name="check_my_sky_direction" translation_description="Line in the Check my sky dialog telling the user which way to face. %1$s is a compass direction such as south-west, %2$s is how high to look, such as about halfway up the sky.">Se mot %1$s, %2$s.</string>
+    <string name="compass_north" translation_description="Compass direction, lower case, used mid-sentence after Face.">nord</string>
+    <string name="compass_north_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">nordøst</string>
+    <string name="compass_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">øst</string>
+    <string name="compass_south_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">sørøst</string>
+    <string name="compass_south" translation_description="Compass direction, lower case, used mid-sentence after Face.">sør</string>
+    <string name="compass_south_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">sørvest</string>
+    <string name="compass_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">vest</string>
+    <string name="compass_north_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">nordvest</string>
+    <string name="sky_height_low" translation_description="How high to look, following a compass direction: close to the horizon.">lavt på himmelen</string>
+    <string name="sky_height_halfway" translation_description="How high to look, following a compass direction: halfway between the horizon and straight up.">omtrent halvveis opp på himmelen</string>
+    <string name="sky_height_high" translation_description="How high to look, following a compass direction: well above halfway.">høyt på himmelen</string>
+    <string name="sky_height_overhead" translation_description="How high to look, following a compass direction: nearly straight up.">nesten rett over deg</string>
+    <string name="check_my_sky_none" translation_description="Button in the Check my sky dialog for someone who cannot see even the brightest group.">Jeg ser ingen av disse</string>
+    <string name="check_my_sky_cancel" translation_description="Button that closes the Check my sky dialog without changing anything.">Avbryt</string>
+    <string name="check_my_sky_group" translation_description="Spoken label of a button in the Check my sky dialog. %1$s is a letter such as A.">Gruppe %1$s</string>
+    <string name="check_my_sky_diagram" translation_description="Spoken description of the star chart in the Check my sky dialog. %1$s is a constellation or star cluster name.">Kart over %1$s med stjernegrupper merket med bokstav</string>
+    <string name="asterism_little_dipper" translation_description="Name of the Little Dipper, a small group of stars near the north celestial pole.">Lille bjørn</string>
+    <!-- tm:omitted name="asterism_orion" reason="identical_to_source" -->
+    <string name="asterism_pleiades" translation_description="Name of the Pleiades star cluster, with a definite article for use in a sentence.">Pleiadene</string>
+    <string name="asterism_scorpius" translation_description="Name of the constellation Scorpius, the scorpion, with a definite article if the language needs one in a sentence.">Skorpionen</string>
+    <string name="check_my_sky_unavailable_light" translation_description="Reason shown under the disabled Check my sky button when the sky is too bright for the test.">Tilgjengelig når det er mørkt.</string>
+    <string name="check_my_sky_unavailable_stars" translation_description="Reason shown under the disabled Check my sky button when no suitable star group is high enough in the sky.">Ingen egnede stjerner er oppe akkurat nå.</string>
+    <string name="check_my_sky_unavailable_location" translation_description="Reason shown under the disabled Check my sky button when the app does not know where the user is.">Trenger posisjonen din.</string>
+    <string name="sky_bright_star_glow" translation_description="Label for the Layers-sheet switch that draws a faint soft glow around the brightest stars and planets, so they stand out.">Glød rundt klare stjerner</string>
+    <string name="sky_bright_star_glow_hint" translation_description="Short explanation under the Bright star glow switch. Night mode is the dim red display mode.">En svak glød rundt de klareste stjernene og planetene. Av i nattmodus.</string>
     <string name="show_layers" translation_description="Accessibility description and label for the button opening the layer-visibility sheet, which holds the layers that do not fit on the rail plus display options.">Flere lag og alternativer</string>
     <string name="more_button" translation_description="Accessibility label and tooltip for the map-screen button (three vertical dots) opening the overflow menu of further destinations such as Gallery and Settings.">Flere alternativer</string>
     <string name="night_mode">Nattmodus</string>
@@ -161,6 +219,7 @@ Linjelysstyrke: normal, sterk eller sterkest, for skumring, dagslys eller lysfor
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">Sted</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">Himmelgalleri</string>
     <string name="settings_button">Innstillinger</string>
+    <string name="compass_button" translation_description="Name of the Compass screen, which shows how well the phone\'s compass is calibrated and how to calibrate it: its menu entry, its button in Diagnostics and its title bar">Kompass</string>
     <string name="help_button">Hjelp</string>
     <string name="tutorial_button">Veiledning</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">Hva er nytt</string>
@@ -327,6 +386,8 @@ Linjelysstyrke: normal, sterk eller sterkest, for skumring, dagslys eller lysfor
     <string name="object_info_find_in_sky">Finn på himmelen</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">Lukk</string>
     <string name="object_info_tap_to_close">Trykk for å lukke</string>
+    <string name="label_too_faint" translation_description="Map label for an object the user searched for but the Faintest object setting would hide, so the user knows why it vanishes when the search ends. %1$s is the object's name, such as Neptune.">%1$s · for lyssvak</string>
+    <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest object setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">For lyssvak til å ses herfra uten kikkert</string>
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">Total måneformørkelse</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">Delvis måneformørkelse</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">Halvskygge-måneformørkelse</string>
@@ -425,7 +486,19 @@ Linjelysstyrke: normal, sterk eller sterkest, for skumring, dagslys eller lysfor
     </string>
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6 500 lysår</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">11 lysår i diameter</string>
-    <string name="warm_welcome_slide3_title">Sensorer og kalibrering</string>
+    <string name="warm_welcome_slide3_title" translation_description="Title for the third slide of the Warm Welcome onboarding, which sets expectations about the phone's compass">Om kompasset på telefonen din</string>
+    <string name="warm_welcome_compass_approx_title" translation_description="Bold heading of the first row on the third Warm Welcome slide: the phone's compass is not exact">Det er omtrentlig</string>
+    <string name="warm_welcome_compass_approx_desc" translation_description="Sentence under the first row heading on the third Warm Welcome slide">
+    Kompassmaskinvaren i telefoner har ofte noen graders avvik, og telefoner varierer mye. Sky Map er bare så nøyaktig som telefonen din.
+    </string>
+    <string name="warm_welcome_compass_magnets_title" translation_description="Bold heading of the second row on the third Warm Welcome slide: magnets and metal disturb the compass">Magneter og metall forstyrrer det</string>
+    <string name="warm_welcome_compass_magnets_desc" translation_description="Sentence under the second row heading on the third Warm Welcome slide">
+    Magnetiske deksler, bilholdere, rekkverk og elektronikk i nærheten. Hvis himmelen ser feil ut, kan du prøve uten dekselet.
+    </string>
+    <string name="warm_welcome_compass_figure8_title" translation_description="Bold heading of the third row on the third Warm Welcome slide: the figure-8 wave gesture, only when the app asks for it">Lag et 8-tall når du blir bedt om det</string>
+    <string name="warm_welcome_compass_figure8_desc" translation_description="Sentence under the third row heading on the third Warm Welcome slide. The bold word is the point of the sentence: keep it bold. Please do not change the &lt; and &gt; markup"><![CDATA[Vifting tilbakestiller kompasset, men det <b>kan ikke</b> fikse forstyrrelser eller dårlig maskinvare.]]></string>
+    <string name="warm_welcome_no_gyroscope" translation_description="Gentle note on the third Warm Welcome slide when the device has a compass and accelerometer but no gyroscope, so the map still works but moves less smoothly">Uten gyroskop: himmelen beveger seg mindre jevnt</string>
+    <string name="warm_welcome_sensors_ready" translation_description="Single status line on the third Warm Welcome slide when the compass and motion sensors are all present">Kompass og bevegelsessensorer klare</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[Enheten din ser ut til å mangle de nødvendige sensorene for automatisk sporing. Ikke bekymre deg—du kan fortsatt utforske hele kosmos i <b>Manuell modus</b>!]]></string>
     <string name="warm_welcome_skip">Hopp over</string>
     <string name="warm_welcome_next">Neste</string>
@@ -561,6 +634,7 @@ Linjelysstyrke: normal, sterk eller sterkest, for skumring, dagslys eller lysfor
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Omvendt magnetisk Z</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Magnetisk korreksjon</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Visningsretning</string>
+    <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Påminnelser om kompassnøyaktighet</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">Risting (rå)</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">Risting (utjevnet)</string>
     <string name="diagnostics_jitter_format" translation_description="Row value in the diagnostics screen showing the standard deviation of azimuth and altitude over a trailing window, in degrees. \'az\' abbreviates azimuth, \'alt\' abbreviates altitude, the sigma character denotes standard deviation. %1$.2f is the azimuth standard deviation in degrees, %2$.2f is the altitude standard deviation in degrees.">as σ%1$.2f°, høyde σ%2$.2f°</string>
@@ -607,6 +681,36 @@ Linjelysstyrke: normal, sterk eller sterkest, for skumring, dagslys eller lysfor
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Lukk</string>
     <!-- tm:omitted name="settings_ok" reason="identical_to_source" -->
+    <string name="compass_phone_reports" translation_description="Small caption on the Compass screen above the compass calibration level the phone reports, e.g. Good">Telefonen rapporterer</string>
+    <string name="compass_level_unknown" translation_description="Compass calibration level on the Compass screen, before the phone has reported one. Shown in large type. Keep short">Ukjent</string>
+    <string name="compass_level_uncalibrated" translation_description="Lowest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Ukalibrert</string>
+    <string name="compass_level_poor" translation_description="Second of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Dårlig</string>
+    <!-- tm:omitted name="compass_level_ok" reason="identical_to_source" -->
+    <string name="compass_level_good" translation_description="Highest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">God</string>
+    <string name="compass_level_no_contact" translation_description="Compass calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness. Shown in large type. Keep short">Ingen kontakt</string>
+    <string name="compass_figure_eight_description" translation_description="Accessibility description of the animation on the Compass screen">En telefon som tegner et 8-tall</string>
+    <string name="compass_wave_title" translation_description="Instruction on the Compass screen when the compass is uncalibrated or poorly calibrated">Beveg telefonen i et 8-tall</string>
+    <string name="compass_wave_body" translation_description="Explains the figure-8 motion on the Compass screen, under Wave your phone in a figure-8">Tegn et stort, rolig 8-tall i luften noen ganger mens du vrir på håndleddet.</string>
+    <string name="compass_nearly_title" translation_description="Instruction on the Compass screen when the compass calibration is OK, one step below Good">Nesten i mål</string>
+    <string name="compass_nearly_body" translation_description="Shown on the Compass screen under Nearly there. Good is the highest calibration level">Noen flere rolige 8-tall bør få den opp til God.</string>
+    <string name="compass_good_title" translation_description="Shown on the Compass screen when the compass calibration is Good">Ingen grunn til å kalibrere</string>
+    <string name="compass_good_body" translation_description="Shown on the Compass screen under No need to calibrate">Telefonen er fornøyd med kompasset. Å veive mer vil ikke gjøre det bedre.</string>
+    <string name="compass_watch_how" translation_description="Link on the Compass screen to a video demonstrating the figure-8 calibration motion">Se hvordan</string>
+    <string name="compass_callout_title" translation_description="Heading of a callout on the Compass screen: a Good calibration level does not guarantee the compass points the right way">God betyr ikke alltid nøyaktig</string>
+    <string name="compass_callout_body" translation_description="Callout text on the Compass screen, followed by a short list of things that disturb the phone\'s compass">
+    Sky Map kan bare peke dit kompassmaskinvaren i telefonen din viser, og kan ikke korrigere det. Hvis himmelen fortsatt ser feil ut, er det sannsynligvis noe i nærheten som forstyrrer magnetfeltet:
+    </string>
+    <string name="compass_callout_case" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Ta den ut av magnetiske deksler eller holdere</string>
+    <string name="compass_callout_metal" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Gå litt unna biler, rekkverk og høyttalere</string>
+    <string name="compass_callout_indoors" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Innendørs kan stål i bygningen også påvirke det</string>
+    <string name="compass_done" translation_description="Button that closes the Compass screen">Ferdig</string>
+    <string name="compass_snackbar_message" translation_description="Notice at the bottom of the sky map when the phone reports low compass accuracy. A figure-8 is the motion of waving the phone to recalibrate its compass. Followed by a Show me button and a close button">Kompasset på telefonen kan vise feil. Et 8-tall kan hjelpe.</string>
+    <string name="compass_snackbar_repeat_message" translation_description="Notice at the bottom of the sky map shown instead of the usual low-accuracy notice once the user has closed it several times. Followed by the buttons Stop reminders and Show me">
+    Telefonen rapporterer stadig lav kompassnøyaktighet. Vil du slå av disse påminnelsene?
+    </string>
+    <string name="compass_snackbar_show_me" translation_description="Button on the low compass accuracy notice that opens the Compass screen, which explains how to calibrate. Keep short">Vis meg</string>
+    <string name="compass_snackbar_stop" translation_description="Button on the repeated low compass accuracy notice that turns these notices off for good. Keep short">Stopp påminnelser</string>
+    <string name="compass_snackbar_close" translation_description="Accessibility description of the X button that closes the low compass accuracy notice">Lukk</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">
     Denne enheten har ingen kompass eller bevegelsessensorer, så Sky Map kan ikke følge hvor du peker den. Dra kartet for hånd i stedet.
     </string>
@@ -701,6 +805,7 @@ Linjelysstyrke: normal, sterk eller sterkest, for skumring, dagslys eller lysfor
     </string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">Romstasjonen</string>
     <!-- tm:omitted name="satellite_name_tiangong" reason="identical_to_source" -->
+    <!-- tm:omitted name="gallery_label_iss" reason="identical_to_source" -->
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">Maks %1$d°, mag %2$.1f</string>
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">I kveld</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">I kveld</string>

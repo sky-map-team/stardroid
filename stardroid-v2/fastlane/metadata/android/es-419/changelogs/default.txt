@@ -1,1 +1,1 @@
-<b><font color="#F67E81">Novedades en la versión 2.4</font></b> Eclipses solares, un panel "Para esta noche", el nuevo motor gráfico por defecto, un widget de la Luna y el Sol, TON 618 y Voyager en el buscador, y reactivación gradual de los satélites.
+<b><font color="#F67E81">Novedades de 2.5</font></b> Elige lo tenue que se ve el cielo con ajustes predefinidos para tu ubicación y un control deslizante de Objeto más tenue, además de Comprobar mi cielo para ajustarlo a lo que puedes ver. Ahora las estrellas varían suavemente en tamaño y color. Mejoras y correcciones varias.

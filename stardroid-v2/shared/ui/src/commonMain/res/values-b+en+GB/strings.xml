@@ -71,6 +71,9 @@
     </string>
     <!-- tm:omitted name="layer_help_hud" reason="identical_to_source" -->
     <!-- tm:omitted name="layer_help_camera" reason="identical_to_source" -->
+    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
+    Star colours: tint bright stars by their true colour.\nBright star glow: a soft glow around the brightest stars and planets.
+    </string>
     <!-- tm:omitted name="layer_help_options_solar_system" reason="identical_to_source" -->
     <!-- tm:omitted name="layer_help_options_satellites" reason="identical_to_source" -->
     <!-- tm:omitted name="layer_help_options_meteor_showers" reason="identical_to_source" -->
@@ -91,6 +94,55 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="layers_group_objects" reason="identical_to_source" -->
     <!-- tm:omitted name="layers_group_reference" reason="identical_to_source" -->
     <!-- tm:omitted name="layers_group_display" reason="identical_to_source" -->
+    <!-- tm:omitted name="layers_group_sky" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_preset_group" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_preset_city" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_preset_suburb" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_preset_country" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_preset_dark" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_faintest_star" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_faintest_star_hint" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_faintest_star_all" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_faintest_star_value" reason="identical_to_source" -->
+    <string name="sky_dim_horizon" translation_description="Switch in the Layers sheet's Sky section. When on, fewer stars are drawn near the horizon, as in the real sky.">Dim towards the horizon</string>
+    <!-- tm:omitted name="sky_dim_horizon_hint" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_star_count" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_star_count_few" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_magnitude_info_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_magnitude_info_body" reason="identical_to_source" -->
+    <string name="sky_star_colors" translation_description="Label for the Layers-sheet switch that tints bright stars by their true color (for example, Betelgeuse orange and Rigel blue-white).">Star colours</string>
+    <string name="sky_star_colors_hint" translation_description="Short explanation under the Star colors switch. Faint stars look white to the eye, so only bright stars are tinted.">Tints bright stars by their true colour. Faint stars stay white.</string>
+    <!-- tm:omitted name="sky_zoom_reveals" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_zoom_reveals_hint" reason="identical_to_source" -->
+    <!-- tm:omitted name="check_my_sky" reason="identical_to_source" -->
+    <!-- tm:omitted name="check_my_sky_hint" reason="identical_to_source" -->
+    <!-- tm:omitted name="check_my_sky_prompt" reason="identical_to_source" -->
+    <!-- tm:omitted name="check_my_sky_direction" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_north" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_north_east" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_east" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_south_east" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_south" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_south_west" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_west" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_north_west" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_height_low" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_height_halfway" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_height_high" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_height_overhead" reason="identical_to_source" -->
+    <!-- tm:omitted name="check_my_sky_none" reason="identical_to_source" -->
+    <!-- tm:omitted name="check_my_sky_cancel" reason="identical_to_source" -->
+    <!-- tm:omitted name="check_my_sky_group" reason="identical_to_source" -->
+    <!-- tm:omitted name="check_my_sky_diagram" reason="identical_to_source" -->
+    <!-- tm:omitted name="asterism_little_dipper" reason="identical_to_source" -->
+    <!-- tm:omitted name="asterism_orion" reason="identical_to_source" -->
+    <!-- tm:omitted name="asterism_pleiades" reason="identical_to_source" -->
+    <!-- tm:omitted name="asterism_scorpius" reason="identical_to_source" -->
+    <!-- tm:omitted name="check_my_sky_unavailable_light" reason="identical_to_source" -->
+    <!-- tm:omitted name="check_my_sky_unavailable_stars" reason="identical_to_source" -->
+    <!-- tm:omitted name="check_my_sky_unavailable_location" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_bright_star_glow" reason="identical_to_source" -->
+    <!-- tm:omitted name="sky_bright_star_glow_hint" reason="identical_to_source" -->
     <!-- tm:omitted name="show_layers" reason="identical_to_source" -->
     <!-- tm:omitted name="more_button" reason="identical_to_source" -->
     <!-- tm:omitted name="night_mode" reason="identical_to_source" -->
@@ -118,6 +170,7 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="location_button" reason="identical_to_source" -->
     <!-- tm:omitted name="gallery_button" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_button" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_button" reason="identical_to_source" -->
     <!-- tm:omitted name="help_button" reason="identical_to_source" -->
     <!-- tm:omitted name="tutorial_button" reason="identical_to_source" -->
     <!-- tm:omitted name="whats_new_button" reason="identical_to_source" -->
@@ -263,6 +316,8 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="object_info_find_in_sky" reason="identical_to_source" -->
     <!-- tm:omitted name="object_info_close" reason="identical_to_source" -->
     <!-- tm:omitted name="object_info_tap_to_close" reason="identical_to_source" -->
+    <!-- tm:omitted name="label_too_faint" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_too_faint" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_lunar_eclipse_total" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_lunar_eclipse_partial" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_lunar_eclipse_penumbral" reason="identical_to_source" -->
@@ -352,6 +407,14 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="warm_welcome_card_distance" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_card_size" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_slide3_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="warm_welcome_compass_approx_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="warm_welcome_compass_approx_desc" reason="identical_to_source" -->
+    <!-- tm:omitted name="warm_welcome_compass_magnets_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="warm_welcome_compass_magnets_desc" reason="identical_to_source" -->
+    <!-- tm:omitted name="warm_welcome_compass_figure8_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="warm_welcome_compass_figure8_desc" reason="identical_to_source" -->
+    <!-- tm:omitted name="warm_welcome_no_gyroscope" reason="identical_to_source" -->
+    <!-- tm:omitted name="warm_welcome_sensors_ready" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_slide3_no_sensors" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_skip" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_next" reason="identical_to_source" -->
@@ -467,6 +530,7 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="diagnostics_reverse_magnetic_z" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_use_magnetic_correction_setting" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_view_direction_mode" reason="identical_to_source" -->
+    <!-- tm:omitted name="diagnostics_compass_reminders" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_jitter_raw" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_jitter_smoothed" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_jitter_format" reason="identical_to_source" -->
@@ -513,6 +577,32 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <!-- tm:omitted name="splash_dismiss" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_ok" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_phone_reports" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_level_unknown" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_level_uncalibrated" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_level_poor" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_level_ok" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_level_good" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_level_no_contact" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_figure_eight_description" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_wave_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_wave_body" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_nearly_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_nearly_body" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_good_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_good_body" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_watch_how" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_callout_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_callout_body" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_callout_case" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_callout_metal" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_callout_indoors" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_done" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_snackbar_message" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_snackbar_repeat_message" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_snackbar_show_me" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_snackbar_stop" reason="identical_to_source" -->
+    <!-- tm:omitted name="compass_snackbar_close" reason="identical_to_source" -->
     <!-- tm:omitted name="no_sensor_warning" reason="identical_to_source" -->
     <!-- tm:omitted name="no_sensor_warning_dismiss" reason="identical_to_source" -->
     <!-- tm:omitted name="hud_alignment_reset_message" reason="identical_to_source" -->
@@ -595,6 +685,7 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="notif_solar_eclipse_annular_text" reason="identical_to_source" -->
     <!-- tm:omitted name="satellite_name_iss" reason="identical_to_source" -->
     <!-- tm:omitted name="satellite_name_tiangong" reason="identical_to_source" -->
+    <!-- tm:omitted name="gallery_label_iss" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_trailing_pass_peak" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_sheet_title" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_button" reason="identical_to_source" -->

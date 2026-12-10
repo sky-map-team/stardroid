@@ -109,6 +109,9 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Dangos y camera fyw y tu ôl i Sky Map fel bod y awyr wedi\'i ddwyn yn gorgyffwrdd â\'r un go iawn. Mae angen synwyryddion symudiad.
     </string>
+    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
+    Lliwiau sêr: arlliwio sêr disglair yn ôl eu gwir liw.\nLlewyrch sêr disglair: llewyrch meddal o amgylch y sêr a\'r planedau disgleiriaf.
+    </string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
     Maint y ddisg: pa mor fawr y mae\'r Haul, y Lleuad a\'r planedau\'n cael eu darlunio.\nRhybuddion eclips: hysbysiad cyn eclips lleuad neu haul.
     </string>
@@ -131,6 +134,65 @@ Disgleirdeb llinellau: arferol, llachar neu fwyaf llachar, ar gyfer awyr cyfnos,
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Gwrthrychau</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Cyfeirnod</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">Arddangos</string>
+    <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">Awyr</string>
+    <string name="sky_preset_group" translation_description="Spoken label for the row of four buttons in the Layers sheet that set how dark the user's sky is.">Pa mor dywyll yw eich awyr?</string>
+    <string name="sky_preset_city" translation_description="Short button label: a city sky, where only the brightest stars show through the glow.">Dinas</string>
+    <string name="sky_preset_suburb" translation_description="Short button label: a suburban sky, with some light pollution.">Maestref</string>
+    <string name="sky_preset_country" translation_description="Short button label: a countryside sky, quite dark.">Cefn gwlad</string>
+    <string name="sky_preset_dark" translation_description="Short button label: a very dark sky far from any town, where the faintest stars show.">Tywyll</string>
+    <string name="sky_faintest_star" translation_description="Label for the Layers-sheet slider that sets the faintest object drawn on the map.">Gwrthrych gwanaf</string>
+    <string name="sky_faintest_star_hint" translation_description="Short explanation under the Faintest object slider. Magnitude is the astronomical brightness scale, where bigger numbers are fainter.">Yn cuddio popeth gwanach. Mae rhifau mwy yn wanach.</string>
+    <string name="sky_faintest_star_all" translation_description="Value shown for the Faintest object slider at its far end, where nothing is hidden.">Popeth</string>
+    <string name="sky_faintest_star_value" translation_description="Value shown for the Faintest object slider. %1$.1f is a magnitude, such as 4.5.">Magnitiwd %1$.1f</string>
+    <string name="sky_dim_horizon" translation_description="Switch in the Layers sheet's Sky section. When on, fewer stars are drawn near the horizon, as in the real sky.">Pylu tua\'r gorwel</string>
+    <string name="sky_dim_horizon_hint" translation_description="Short explanation under the Dim toward the horizon switch. Faintest object is the name of the slider above it.">
+    Yn cuddio mwy o wrthrychau ger y gorwel, lle mae tarth a llewyrch yn eu pylu. Yn gweithio gyda therfyn Gwrthrych pylaf.
+    </string>
+    <string name="sky_star_count" translation_description="Line under the Faintest object slider. %1$d is an approximate number of stars, such as 240, that are above the horizon and bright enough to be drawn.">Tua %1$d o sêr uwchben y gorwel ar hyn o bryd</string>
+    <string name="sky_star_count_few" translation_description="Line under the Faintest object slider when fewer than ten stars are above the horizon and bright enough to be drawn.">Llai na 10 seren uwchben y gorwel ar hyn o bryd</string>
+    <string name="sky_magnitude_info_title" translation_description="Title of the popup opened by the info button next to Faintest object in the Layers sheet, and that button's spoken label.">Ynglŷn â magnitiwd</string>
+    <string name="sky_magnitude_info_body" translation_description="Body of the About magnitude popup. Magnitude is the astronomical brightness scale. The numbers are the magnitude limits of the City, Suburb, Country and Dark presets. Keep the line break.">
+    Maintioli yw sut mae seryddwyr yn mesur disgleirdeb. Mae gan wrthrychau gwanach rifau mwy: mae\'r sêr disgleiriaf yn agos at 0, ac mae\'r rhai gwanaf y gallwch eu gweld â\'r llygad tua 6. Mae Gwrthrych gwanaf yn cuddio unrhyw beth llai disglair na\'r rhif rydych yn ei ddewis. Mae\'r rhagosodiadau yn derfynau nodweddiadol: Dinas 3.5, Maestref 4.5, Cefn gwlad 5.5 a Tywyll 6.4, sef awyr dywyll iawn.
+    </string>
+    <string name="sky_star_colors" translation_description="Label for the Layers-sheet switch that tints bright stars by their true color (for example, Betelgeuse orange and Rigel blue-white).">Lliwiau sêr</string>
+    <string name="sky_star_colors_hint" translation_description="Short explanation under the Star colors switch. Faint stars look white to the eye, so only bright stars are tinted.">Yn rhoi arlliw o\'u gwir liw i sêr llachar. Mae sêr gwan yn aros yn wyn.</string>
+    <string name="sky_zoom_reveals" translation_description="Switch in the Layers sheet's Sky section. When on, zooming in shows fainter objects.">Datgelu gwrthrychau gwanach wrth chwyddo i mewn</string>
+    <string name="sky_zoom_reveals_hint" translation_description="Short explanation under the zoom switch. Faintest object is the name of the slider above it.">
+    Mae chwyddo i mewn yn dangos gwrthrychau hyd at 1.5 magnitiwd yn wanach na\'r terfyn.
+    </string>
+    <string name="check_my_sky" translation_description="Button in the Layers sheet's Sky section that starts a short guided test of how dark the user's sky is.">Gwirio fy awyr</string>
+    <string name="check_my_sky_hint" translation_description="Short explanation under the Check my sky button. Faintest object is the name of the slider above it.">Dywedwch wrthym pa sêr y gallwch eu gweld. Mae\'n gosod Gwrthrych gwanaf.</string>
+    <string name="check_my_sky_prompt" translation_description="Instruction in the Check my sky dialog. %1$s is a constellation or star cluster name, such as Orion.">
+    Edrychwch i fyny at %1$s. Tapiwch y grŵp gwanaf o sêr, wedi\'i farcio ag A, B, C ac ati, y gallwch ei ganfod. Mae grwpiau gwanach yn dod yn ddiweddarach yn yr wyddor.
+    </string>
+    <string name="check_my_sky_direction" translation_description="Line in the Check my sky dialog telling the user which way to face. %1$s is a compass direction such as south-west, %2$s is how high to look, such as about halfway up the sky.">Wynebwch tua\'r %1$s, %2$s.</string>
+    <string name="compass_north" translation_description="Compass direction, lower case, used mid-sentence after Face.">gogledd</string>
+    <string name="compass_north_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">gogledd-ddwyrain</string>
+    <string name="compass_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">dwyrain</string>
+    <string name="compass_south_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">de-ddwyrain</string>
+    <string name="compass_south" translation_description="Compass direction, lower case, used mid-sentence after Face.">de</string>
+    <string name="compass_south_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">de-orllewin</string>
+    <string name="compass_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">gorllewin</string>
+    <string name="compass_north_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">gogledd-orllewin</string>
+    <string name="sky_height_low" translation_description="How high to look, following a compass direction: close to the horizon.">yn isel yn yr awyr</string>
+    <string name="sky_height_halfway" translation_description="How high to look, following a compass direction: halfway between the horizon and straight up.">tua hanner ffordd i fyny\'r awyr</string>
+    <string name="sky_height_high" translation_description="How high to look, following a compass direction: well above halfway.">yn uchel yn yr awyr</string>
+    <string name="sky_height_overhead" translation_description="How high to look, following a compass direction: nearly straight up.">bron uwch eich pen</string>
+    <string name="check_my_sky_none" translation_description="Button in the Check my sky dialog for someone who cannot see even the brightest group.">Ni allaf weld yr un o\'r rhain</string>
+    <string name="check_my_sky_cancel" translation_description="Button that closes the Check my sky dialog without changing anything.">Canslo</string>
+    <string name="check_my_sky_group" translation_description="Spoken label of a button in the Check my sky dialog. %1$s is a letter such as A.">Grŵp %1$s</string>
+    <string name="check_my_sky_diagram" translation_description="Spoken description of the star chart in the Check my sky dialog. %1$s is a constellation or star cluster name.">Siart %1$s gyda grwpiau o sêr wedi\'u marcio â llythyren</string>
+    <string name="asterism_little_dipper" translation_description="Name of the Little Dipper, a small group of stars near the north celestial pole.">yr Arth Leiaf</string>
+    <string name="asterism_orion" translation_description="Name of the constellation Orion, with a definite article for use in a sentence.">Orïon</string>
+    <string name="asterism_pleiades" translation_description="Name of the Pleiades star cluster, with a definite article for use in a sentence.">y Pleiades</string>
+    <string name="asterism_scorpius" translation_description="Name of the constellation Scorpius, the scorpion, with a definite article if the language needs one in a sentence.">Y Sgorpion</string>
+    <string name="check_my_sky_unavailable_light" translation_description="Reason shown under the disabled Check my sky button when the sky is too bright for the test.">Ar gael ar ôl iddi dywyllu.</string>
+    <string name="check_my_sky_unavailable_stars" translation_description="Reason shown under the disabled Check my sky button when no suitable star group is high enough in the sky.">Does dim sêr addas uwch y gorwel ar hyn o bryd.</string>
+    <string name="check_my_sky_unavailable_location" translation_description="Reason shown under the disabled Check my sky button when the app does not know where the user is.">Angen eich lleoliad.</string>
+    <string name="sky_bright_star_glow" translation_description="Label for the Layers-sheet switch that draws a faint soft glow around the brightest stars and planets, so they stand out.">Llewyrch sêr llachar</string>
+    <string name="sky_bright_star_glow_hint" translation_description="Short explanation under the Bright star glow switch. Night mode is the dim red display mode.">
+    Llewyrch meddal o amgylch y sêr a\'r planedau mwyaf llachar. Wedi\'i ddiffodd yn y modd nos.
+    </string>
     <string name="show_layers" translation_description="Accessibility description and label for the button opening the layer-visibility sheet, which holds the layers that do not fit on the rail plus display options.">Mwy o haenau ac opsiynau</string>
     <string name="more_button" translation_description="Accessibility label and tooltip for the map-screen button (three vertical dots) opening the overflow menu of further destinations such as Gallery and Settings.">Mwy o opsiynau</string>
     <string name="night_mode">Modd Nos</string>
@@ -158,6 +220,7 @@ Disgleirdeb llinellau: arferol, llachar neu fwyaf llachar, ar gyfer awyr cyfnos,
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">Lleoliad</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">Oriel yr awyr</string>
     <string name="settings_button">Gosodiadau</string>
+    <string name="compass_button" translation_description="Name of the Compass screen, which shows how well the phone\'s compass is calibrated and how to calibrate it: its menu entry, its button in Diagnostics and its title bar">Cwmpawd</string>
     <string name="help_button">Cymorth</string>
     <string name="tutorial_button">Tiwtorial</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">Beth sy\'n newydd</string>
@@ -323,6 +386,8 @@ Disgleirdeb llinellau: arferol, llachar neu fwyaf llachar, ar gyfer awyr cyfnos,
     <string name="object_info_find_in_sky">Canfod yn yr awyr</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">Cau</string>
     <string name="object_info_tap_to_close">Tapio i gau</string>
+    <string name="label_too_faint" translation_description="Map label for an object the user searched for but the Faintest object setting would hide, so the user knows why it vanishes when the search ends. %1$s is the object's name, such as Neptune.">%1$s · rhy wan</string>
+    <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest object setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">Rhy wan i\'w weld oddi yma heb finociwlars</string>
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">Diffyg lleuad llawn</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">Diffyg lleuad rhannol</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">Diffyg lleuad penwmbraidd</string>
@@ -429,7 +494,19 @@ cael ei osod.
     </string>
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6,500 blynyddoedd golau</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">11 blynyddoedd golau ar draws</string>
-    <string name="warm_welcome_slide3_title">Synwyryddion &amp; Calibriad</string>
+    <string name="warm_welcome_slide3_title" translation_description="Title for the third slide of the Warm Welcome onboarding, which sets expectations about the phone's compass">Ynghylch cwmpawd eich ffôn</string>
+    <string name="warm_welcome_compass_approx_title" translation_description="Bold heading of the first row on the third Warm Welcome slide: the phone's compass is not exact">Mae\'n fras</string>
+    <string name="warm_welcome_compass_approx_desc" translation_description="Sentence under the first row heading on the third Warm Welcome slide">
+    Mae caledwedd cwmpawd ffôn yn aml ychydig raddau\'n anghywir ac mae ffonau\'n amrywio llawer. Dim ond mor gywir â\'ch ffôn y bydd Sky Map.
+    </string>
+    <string name="warm_welcome_compass_magnets_title" translation_description="Bold heading of the second row on the third Warm Welcome slide: magnets and metal disturb the compass">Mae magnetau a metel yn amharu arno</string>
+    <string name="warm_welcome_compass_magnets_desc" translation_description="Sentence under the second row heading on the third Warm Welcome slide">
+    Casiau magnetig, deiliaid car, rheiliau ac electroneg gerllaw. Os yw\'r awyr yn edrych yn anghywir, rhowch gynnig arno allan o\'r cas.
+    </string>
+    <string name="warm_welcome_compass_figure8_title" translation_description="Bold heading of the third row on the third Warm Welcome slide: the figure-8 wave gesture, only when the app asks for it">Chwifiwch mewn ffigur 8 pan ofynnir</string>
+    <string name="warm_welcome_compass_figure8_desc" translation_description="Sentence under the third row heading on the third Warm Welcome slide. The bold word is the point of the sentence: keep it bold. Please do not change the &lt; and &gt; markup"><![CDATA[Mae chwifio yn ailosod y cwmpawd, ond <b>ni all</b> gywiro ymyrraeth na chaledwedd gwael.]]></string>
+    <string name="warm_welcome_no_gyroscope" translation_description="Gentle note on the third Warm Welcome slide when the device has a compass and accelerometer but no gyroscope, so the map still works but moves less smoothly">Dim gyrosgop: bydd yr awyr yn symud yn llai esmwyth</string>
+    <string name="warm_welcome_sensors_ready" translation_description="Single status line on the third Warm Welcome slide when the compass and motion sensors are all present">Cwmpawd a synwyryddion symud yn barod</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[Mae\'n ymddangos bod eich dyfais yn colli\'r synwyryddion angenrheidiol sydd eu hangen ar gyfer olrhain awtomatig. Peidiwch â phoeni—gallwch chi ddal i archwilio\'r holl gosmws yn <b>Modd Llaw</b>!]]></string>
     <string name="warm_welcome_skip">Hepgor</string>
     <string name="warm_welcome_next">Nesaf</string>
@@ -565,6 +642,7 @@ cael ei osod.
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Gwrthdroi Z magnetig</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Cywiriad magnetig</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Cyfeiriad golwg</string>
+    <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Nodiadau atgoffa am gywirdeb y cwmpawd</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">Siglen (crai)</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">Siglen (wedi\'i lyfnu)</string>
     <!-- tm:omitted name="diagnostics_jitter_format" reason="identical_to_source" -->
@@ -611,6 +689,38 @@ cael ei osod.
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Diystyru</string>
     <string name="settings_ok">Iawn</string>
+    <string name="compass_phone_reports" translation_description="Small caption on the Compass screen above the compass calibration level the phone reports, e.g. Good">Mae eich ffôn yn nodi</string>
+    <string name="compass_level_unknown" translation_description="Compass calibration level on the Compass screen, before the phone has reported one. Shown in large type. Keep short">Anhysbys</string>
+    <string name="compass_level_uncalibrated" translation_description="Lowest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Heb ei galibradu</string>
+    <string name="compass_level_poor" translation_description="Second of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Gwael</string>
+    <string name="compass_level_ok" translation_description="Third of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Iawn</string>
+    <string name="compass_level_good" translation_description="Highest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Da</string>
+    <string name="compass_level_no_contact" translation_description="Compass calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness. Shown in large type. Keep short">Dim cyswllt</string>
+    <string name="compass_figure_eight_description" translation_description="Accessibility description of the animation on the Compass screen">Ffôn yn olrhain ffigur 8</string>
+    <string name="compass_wave_title" translation_description="Instruction on the Compass screen when the compass is uncalibrated or poorly calibrated">Chwifiwch eich ffôn mewn ffigur 8</string>
+    <string name="compass_wave_body" translation_description="Explains the figure-8 motion on the Compass screen, under Wave your phone in a figure-8">
+    Olrheiniwch ffigur 8 mawr, araf ychydig o weithiau, gan droi eich arddwrn wrth fynd.
+    </string>
+    <string name="compass_nearly_title" translation_description="Instruction on the Compass screen when the compass calibration is OK, one step below Good">Bron yno</string>
+    <string name="compass_nearly_body" translation_description="Shown on the Compass screen under Nearly there. Good is the highest calibration level">Dylai ychydig mwy o ffigurau 8 araf ei gael i Da.</string>
+    <string name="compass_good_title" translation_description="Shown on the Compass screen when the compass calibration is Good">Dim angen calibradu</string>
+    <string name="compass_good_body" translation_description="Shown on the Compass screen under No need to calibrate">Mae eich ffôn yn fodlon ar ei gwmpawd. Ni fydd chwifio mwy yn ei wella.</string>
+    <string name="compass_watch_how" translation_description="Link on the Compass screen to a video demonstrating the figure-8 calibration motion">Gwyliwch sut</string>
+    <string name="compass_callout_title" translation_description="Heading of a callout on the Compass screen: a Good calibration level does not guarantee the compass points the right way">Nid yw Da bob amser yn golygu cywir</string>
+    <string name="compass_callout_body" translation_description="Callout text on the Compass screen, followed by a short list of things that disturb the phone\'s compass">
+    Dim ond lle mae caledwedd cwmpawd eich ffôn yn dweud y gall Sky Map bwyntio, ac ni all ei gywiro. Os yw\'r awyr yn dal i edrych yn anghywir, mae\'n debyg bod rhywbeth gerllaw yn plygu\'r maes magnetig:
+    </string>
+    <string name="compass_callout_case" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Tynnwch ef o gas neu ddeiliad magnetig</string>
+    <string name="compass_callout_metal" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Camwch i ffwrdd oddi wrth geir, rheiliau a seinyddion</string>
+    <string name="compass_callout_indoors" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Y tu mewn, gall dur yn yr adeilad wneud hynny hefyd</string>
+    <string name="compass_done" translation_description="Button that closes the Compass screen">Gorffen</string>
+    <string name="compass_snackbar_message" translation_description="Notice at the bottom of the sky map when the phone reports low compass accuracy. A figure-8 is the motion of waving the phone to recalibrate its compass. Followed by a Show me button and a close button">Gallai cwmpawd eich ffôn fod yn anghywir. Gall ffigur 8 helpu.</string>
+    <string name="compass_snackbar_repeat_message" translation_description="Notice at the bottom of the sky map shown instead of the usual low-accuracy notice once the user has closed it several times. Followed by the buttons Stop reminders and Show me">
+    Mae eich ffôn yn parhau i nodi cywirdeb cwmpawd isel. Hoffech chi atal y nodiadau atgoffa hyn?
+    </string>
+    <string name="compass_snackbar_show_me" translation_description="Button on the low compass accuracy notice that opens the Compass screen, which explains how to calibrate. Keep short">Dangoswch i mi</string>
+    <string name="compass_snackbar_stop" translation_description="Button on the repeated low compass accuracy notice that turns these notices off for good. Keep short">Atal nodiadau atgoffa</string>
+    <string name="compass_snackbar_close" translation_description="Accessibility description of the X button that closes the low compass accuracy notice">Cau</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">
     Nid oes gan y ddyfais hon unrhyw gwmpawd neu synwyryddion cynnig, felly ni all Sky Map ddilyn lle rydych chi\u0027n ei bwyntio. Llusgwch y map â llaw yn lle hynny.
     </string>
@@ -707,6 +817,7 @@ cael ei osod.
     </string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">Yr Orsaf Ofod</string>
     <!-- tm:omitted name="satellite_name_tiangong" reason="identical_to_source" -->
+    <!-- tm:omitted name="gallery_label_iss" reason="identical_to_source" -->
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">Uchafbwynt %1$d°, mag %2$.1f</string>
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">Heno</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">Heno</string>

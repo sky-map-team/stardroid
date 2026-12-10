@@ -87,6 +87,7 @@
     <string name="layer_help_sky_gradient" translation_description="Long-press explanation of the sky coloring toggle.">시간대에 맞춰 하늘 색상을 낮에는 밝고 밤에는 어둡게 음영 처리하고 지면 색상을 표현합니다.</string>
     <string name="layer_help_hud" translation_description="Long-press explanation of the pointing readout toggle.">휴대전화가 향하고 있는 방향: 나침반 방향과 고도를 표시합니다.</string>
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">실제 하늘 위에 그려진 밤하늘이 겹쳐 보이도록 밤하늘 뒤에 실시간 카메라 화면을 표시합니다. 모션 센서가 필요합니다.</string>
+    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">별 색상: 밝은 별에 실제 색상을 입힙니다.\n밝은 별 빛무리: 가장 밝은 별과 행성 주위에 은은한 빛을 더합니다.</string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">원반 크기: 태양, 달, 행성이 그려지는 크기입니다.\n일식/월식 알림: 월식 또는 일식 전에 알림을 받습니다.</string>
     <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">패스 알림: 매일 밤 가장 잘 보이는 패스 직전에 알림을 보냅니다.</string>
     <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">극대기 알림: 유성우가 연중 최고조에 달하는 저녁에 알림을 보냅니다.</string>
@@ -105,6 +106,59 @@
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">천체</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">참조</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">표시</string>
+    <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">하늘</string>
+    <string name="sky_preset_group" translation_description="Spoken label for the row of four buttons in the Layers sheet that set how dark the user's sky is.">하늘이 얼마나 어두운가요?</string>
+    <string name="sky_preset_city" translation_description="Short button label: a city sky, where only the brightest stars show through the glow.">도시</string>
+    <string name="sky_preset_suburb" translation_description="Short button label: a suburban sky, with some light pollution.">교외</string>
+    <string name="sky_preset_country" translation_description="Short button label: a countryside sky, quite dark.">시골</string>
+    <string name="sky_preset_dark" translation_description="Short button label: a very dark sky far from any town, where the faintest stars show.">어두움</string>
+    <string name="sky_faintest_star" translation_description="Label for the Layers-sheet slider that sets the faintest object drawn on the map.">가장 어두운 천체</string>
+    <string name="sky_faintest_star_hint" translation_description="Short explanation under the Faintest object slider. Magnitude is the astronomical brightness scale, where bigger numbers are fainter.">이보다 어두운 천체는 숨깁니다. 숫자가 클수록 더 어둡습니다.</string>
+    <string name="sky_faintest_star_all" translation_description="Value shown for the Faintest object slider at its far end, where nothing is hidden.">모두 표시</string>
+    <string name="sky_faintest_star_value" translation_description="Value shown for the Faintest object slider. %1$.1f is a magnitude, such as 4.5.">%1$.1f등급</string>
+    <string name="sky_dim_horizon" translation_description="Switch in the Layers sheet's Sky section. When on, fewer stars are drawn near the horizon, as in the real sky.">지평선 근처 어둡게</string>
+    <string name="sky_dim_horizon_hint" translation_description="Short explanation under the Dim toward the horizon switch. Faintest object is the name of the slider above it.">연무와 빛으로 희미해지는 지평선 근처 천체를 더 많이 숨깁니다. 가장 어두운 천체 제한과 함께 작동합니다.</string>
+    <string name="sky_star_count" translation_description="Line under the Faintest object slider. %1$d is an approximate number of stars, such as 240, that are above the horizon and bright enough to be drawn.">현재 지평선 위에 약 %1$d개의 별이 있습니다</string>
+    <string name="sky_star_count_few" translation_description="Line under the Faintest object slider when fewer than ten stars are above the horizon and bright enough to be drawn.">현재 지평선 위에 별이 10개 미만입니다</string>
+    <string name="sky_magnitude_info_title" translation_description="Title of the popup opened by the info button next to Faintest object in the Layers sheet, and that button's spoken label.">등급 안내</string>
+    <string name="sky_magnitude_info_body" translation_description="Body of the About magnitude popup. Magnitude is the astronomical brightness scale. The numbers are the magnitude limits of the City, Suburb, Country and Dark presets. Keep the line break.">
+    등급은 천문학자들이 밝기를 측정하는 방법입니다. 어두운 천체일수록 숫자가 커지며, 가장 밝은 별은 0에 가깝고 맨눈으로 볼 수 있는 가장 어두운 별은 약 6입니다. 가장 어두운 천체 설정은 선택한 숫자보다 어두운 천체를 숨깁니다. 프리셋은 일반적인 한계 등급으로, 도시 3.5, 교외 4.5, 시골 5.5, 그리고 매우 어두운 하늘인 어두움 6.4입니다.
+    </string>
+    <string name="sky_star_colors" translation_description="Label for the Layers-sheet switch that tints bright stars by their true color (for example, Betelgeuse orange and Rigel blue-white).">별 색상</string>
+    <string name="sky_star_colors_hint" translation_description="Short explanation under the Star colors switch. Faint stars look white to the eye, so only bright stars are tinted.">밝은 별에는 실제 색상을 입힙니다. 어두운 별은 흰색으로 유지됩니다.</string>
+    <string name="sky_zoom_reveals" translation_description="Switch in the Layers sheet's Sky section. When on, zooming in shows fainter objects.">확대 시 더 어두운 천체 표시</string>
+    <string name="sky_zoom_reveals_hint" translation_description="Short explanation under the zoom switch. Faintest object is the name of the slider above it.">확대하면 설정된 한계보다 최대 1.5등급 더 어두운 천체까지 표시됩니다.</string>
+    <string name="check_my_sky" translation_description="Button in the Layers sheet's Sky section that starts a short guided test of how dark the user's sky is.">내 하늘 확인</string>
+    <string name="check_my_sky_hint" translation_description="Short explanation under the Check my sky button. Faintest object is the name of the slider above it.">보이는 별을 알려주시면 \'가장 어두운 천체\'가 설정됩니다.</string>
+    <string name="check_my_sky_prompt" translation_description="Instruction in the Check my sky dialog. %1$s is a constellation or star cluster name, such as Orion.">
+    %1$s 쪽을 올려다보세요. A, B, C 등으로 표시된 별 무리 중 알아볼 수 있는 가장 희미한 무리를 탭하세요. 더 희미한 무리일수록 알파벳 순서상 뒤에 있습니다.
+    </string>
+    <string name="check_my_sky_direction" translation_description="Line in the Check my sky dialog telling the user which way to face. %1$s is a compass direction such as south-west, %2$s is how high to look, such as about halfway up the sky.">%1$s을 바라보고 %2$s에 시선을 두세요.</string>
+    <string name="compass_north" translation_description="Compass direction, lower case, used mid-sentence after Face.">북쪽</string>
+    <string name="compass_north_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">북동쪽</string>
+    <string name="compass_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">동쪽</string>
+    <string name="compass_south_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">남동쪽</string>
+    <string name="compass_south" translation_description="Compass direction, lower case, used mid-sentence after Face.">남쪽</string>
+    <string name="compass_south_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">남서쪽</string>
+    <string name="compass_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">서쪽</string>
+    <string name="compass_north_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">북서쪽</string>
+    <string name="sky_height_low" translation_description="How high to look, following a compass direction: close to the horizon.">하늘 낮은 곳</string>
+    <string name="sky_height_halfway" translation_description="How high to look, following a compass direction: halfway between the horizon and straight up.">하늘 중간 높이쯤</string>
+    <string name="sky_height_high" translation_description="How high to look, following a compass direction: well above halfway.">하늘 높은 곳</string>
+    <string name="sky_height_overhead" translation_description="How high to look, following a compass direction: nearly straight up.">거의 머리 위</string>
+    <string name="check_my_sky_none" translation_description="Button in the Check my sky dialog for someone who cannot see even the brightest group.">이 중 아무것도 보이지 않음</string>
+    <string name="check_my_sky_cancel" translation_description="Button that closes the Check my sky dialog without changing anything.">취소</string>
+    <string name="check_my_sky_group" translation_description="Spoken label of a button in the Check my sky dialog. %1$s is a letter such as A.">그룹 %1$s</string>
+    <string name="check_my_sky_diagram" translation_description="Spoken description of the star chart in the Check my sky dialog. %1$s is a constellation or star cluster name.">별 무리가 문자로 표시된 %1$s 성도</string>
+    <string name="asterism_little_dipper" translation_description="Name of the Little Dipper, a small group of stars near the north celestial pole.">작은국자자리</string>
+    <string name="asterism_orion" translation_description="Name of the constellation Orion, with a definite article for use in a sentence.">오리온자리</string>
+    <string name="asterism_pleiades" translation_description="Name of the Pleiades star cluster, with a definite article for use in a sentence.">플레이아데스 성단</string>
+    <string name="asterism_scorpius" translation_description="Name of the constellation Scorpius, the scorpion, with a definite article if the language needs one in a sentence.">전갈자리</string>
+    <string name="check_my_sky_unavailable_light" translation_description="Reason shown under the disabled Check my sky button when the sky is too bright for the test.">어두워진 후에 사용할 수 있습니다.</string>
+    <string name="check_my_sky_unavailable_stars" translation_description="Reason shown under the disabled Check my sky button when no suitable star group is high enough in the sky.">지금은 적절한 별이 떠 있지 않습니다.</string>
+    <string name="check_my_sky_unavailable_location" translation_description="Reason shown under the disabled Check my sky button when the app does not know where the user is.">위치 정보가 필요합니다.</string>
+    <string name="sky_bright_star_glow" translation_description="Label for the Layers-sheet switch that draws a faint soft glow around the brightest stars and planets, so they stand out.">밝은 별 빛무리</string>
+    <string name="sky_bright_star_glow_hint" translation_description="Short explanation under the Bright star glow switch. Night mode is the dim red display mode.">가장 밝은 별과 행성 주위의 은은한 빛무리. 야간 모드에서는 꺼집니다.</string>
     <string name="show_layers" translation_description="Accessibility description and label for the button opening the layer-visibility sheet, which holds the layers that do not fit on the rail plus display options.">더 많은 레이어 및 옵션</string>
     <string name="more_button" translation_description="Accessibility label and tooltip for the map-screen button (three vertical dots) opening the overflow menu of further destinations such as Gallery and Settings.">더 많은 옵션</string>
     <string name="night_mode" translation_description="Label for the toggle switching the display to a dim red night-vision-preserving mode.">야간 모드</string>
@@ -132,6 +186,7 @@
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">위치</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">하늘 갤러리</string>
     <string name="settings_button">설정</string>
+    <string name="compass_button" translation_description="Name of the Compass screen, which shows how well the phone\'s compass is calibrated and how to calibrate it: its menu entry, its button in Diagnostics and its title bar">나침반</string>
     <string name="help_button">도움말</string>
     <string name="tutorial_button" translation_description="Map-screen menu item that replays the warm welcome tutorial">튜토리얼</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">새로운 기능</string>
@@ -277,6 +332,8 @@
     <string name="object_info_find_in_sky">하늘에서 찾기</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">닫기</string>
     <string name="object_info_tap_to_close" translation_description="Hint shown on the expanded full-screen image telling the user a tap closes it">탭하여 닫기</string>
+    <string name="label_too_faint" translation_description="Map label for an object the user searched for but the Faintest object setting would hide, so the user knows why it vanishes when the search ends. %1$s is the object's name, such as Neptune.">%1$s · 너무 희미함</string>
+    <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest object setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">쌍안경 없이는 여기에서 보기에 너무 희미합니다</string>
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">개기월식</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">부분월식</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">반영월식</string>
@@ -367,7 +424,15 @@
     <string name="warm_welcome_card_fun_fact" translation_description="Fun fact about the Crab Nebula on the sample info card on the second Warm Welcome slide">게 성운에는 초당 30회 회전하는 펄서가 있는데, 이는 폭발한 별의 붕괴된 핵입니다!</string>
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6,500광년</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">11광년 너비</string>
-    <string name="warm_welcome_slide3_title" translation_description="Title for the third slide of the Warm Welcome onboarding">센서 및 보정</string>
+    <string name="warm_welcome_slide3_title" translation_description="Title for the third slide of the Warm Welcome onboarding, which sets expectations about the phone's compass">휴대전화 나침반 안내</string>
+    <string name="warm_welcome_compass_approx_title" translation_description="Bold heading of the first row on the third Warm Welcome slide: the phone's compass is not exact">대략적인 방향입니다</string>
+    <string name="warm_welcome_compass_approx_desc" translation_description="Sentence under the first row heading on the third Warm Welcome slide">휴대폰 나침반 하드웨어는 몇 도 정도 오차가 있는 경우가 많고, 기기마다 차이도 큽니다. Sky Map은 휴대폰의 성능만큼만 정확합니다.</string>
+    <string name="warm_welcome_compass_magnets_title" translation_description="Bold heading of the second row on the third Warm Welcome slide: magnets and metal disturb the compass">자석과 금속의 영향을 받습니다</string>
+    <string name="warm_welcome_compass_magnets_desc" translation_description="Sentence under the second row heading on the third Warm Welcome slide">자석 케이스, 차량용 거치대, 난간 및 주변 전자기기. 하늘이 이상하게 보이면 케이스를 벗기고 사용해 보세요.</string>
+    <string name="warm_welcome_compass_figure8_title" translation_description="Bold heading of the third row on the third Warm Welcome slide: the figure-8 wave gesture, only when the app asks for it">안내가 나오면 8자로 흔드세요</string>
+    <string name="warm_welcome_compass_figure8_desc" translation_description="Sentence under the third row heading on the third Warm Welcome slide. The bold word is the point of the sentence: keep it bold. Please do not change the &lt; and &gt; markup"><![CDATA[흔들면 나침반이 재설정되지만, 간섭이나 하드웨어 결함은 해결할 <b>수 없습니다</b>.]]></string>
+    <string name="warm_welcome_no_gyroscope" translation_description="Gentle note on the third Warm Welcome slide when the device has a compass and accelerometer but no gyroscope, so the map still works but moves less smoothly">자이로스코프 없음: 하늘 움직임이 덜 부드럽습니다</string>
+    <string name="warm_welcome_sensors_ready" translation_description="Single status line on the third Warm Welcome slide when the compass and motion sensors are all present">나침반 및 동작 센서 준비 완료</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[기기에 자동 추적에 필요한 센서가 없는 것 같습니다. 걱정하지 마세요. <b>수동 모드</b>에서 여전히 전체 우주를 탐험할 수 있습니다!]]></string>
     <string name="warm_welcome_skip" translation_description="Button to skip the Warm Welcome onboarding">건너뛰기</string>
     <string name="warm_welcome_next" translation_description="Button to go to the next Warm Welcome slide">다음</string>
@@ -491,6 +556,7 @@
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">자기 Z 반전</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">자기 보정</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">보기 방향</string>
+    <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">나침반 정확도 알림</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">떨림 (원본)</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">떨림 (보정됨)</string>
     <!-- tm:omitted name="diagnostics_jitter_format" reason="identical_to_source" -->
@@ -537,6 +603,34 @@
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">닫기</string>
     <string name="settings_ok" translation_description="Confirm button in settings dialogs">확인</string>
+    <string name="compass_phone_reports" translation_description="Small caption on the Compass screen above the compass calibration level the phone reports, e.g. Good">휴대전화 보고 상태</string>
+    <string name="compass_level_unknown" translation_description="Compass calibration level on the Compass screen, before the phone has reported one. Shown in large type. Keep short">알 수 없음</string>
+    <string name="compass_level_uncalibrated" translation_description="Lowest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">미보정</string>
+    <string name="compass_level_poor" translation_description="Second of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">나쁨</string>
+    <string name="compass_level_ok" translation_description="Third of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">보통</string>
+    <string name="compass_level_good" translation_description="Highest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">좋음</string>
+    <string name="compass_level_no_contact" translation_description="Compass calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness. Shown in large type. Keep short">접촉 없음</string>
+    <string name="compass_figure_eight_description" translation_description="Accessibility description of the animation on the Compass screen">8자를 그리는 휴대전화</string>
+    <string name="compass_wave_title" translation_description="Instruction on the Compass screen when the compass is uncalibrated or poorly calibrated">휴대전화를 8자 모양으로 흔드세요</string>
+    <string name="compass_wave_body" translation_description="Explains the figure-8 motion on the Compass screen, under Wave your phone in a figure-8">손목을 돌리면서 크고 천천히 8자를 몇 번 그리세요.</string>
+    <string name="compass_nearly_title" translation_description="Instruction on the Compass screen when the compass calibration is OK, one step below Good">거의 다 됐습니다</string>
+    <string name="compass_nearly_body" translation_description="Shown on the Compass screen under Nearly there. Good is the highest calibration level">천천히 8자를 몇 번 더 그리면 좋음 수준이 됩니다.</string>
+    <string name="compass_good_title" translation_description="Shown on the Compass screen when the compass calibration is Good">보정할 필요가 없습니다</string>
+    <string name="compass_good_body" translation_description="Shown on the Compass screen under No need to calibrate">휴대전화의 나침반 상태가 양호합니다. 더 흔들어도 개선되지 않습니다.</string>
+    <string name="compass_watch_how" translation_description="Link on the Compass screen to a video demonstrating the figure-8 calibration motion">방법 보기</string>
+    <string name="compass_callout_title" translation_description="Heading of a callout on the Compass screen: a Good calibration level does not guarantee the compass points the right way">좋음 상태여도 항상 정확하지는 않습니다</string>
+    <string name="compass_callout_body" translation_description="Callout text on the Compass screen, followed by a short list of things that disturb the phone\'s compass">
+    Sky Map은 휴대전화의 나침반 하드웨어가 알려주는 방향만 가리킬 수 있으며, 이를 보정할 수는 없습니다. 하늘의 위치가 여전히 맞지 않는다면 주변의 무언가가 자기장을 왜곡하고 있을 가능성이 높습니다:
+    </string>
+    <string name="compass_callout_case" translation_description="List item in the Compass screen\'s callout: a cause of compass error">자석 케이스나 거치대에서 분리하세요</string>
+    <string name="compass_callout_metal" translation_description="List item in the Compass screen\'s callout: a cause of compass error">자동차, 난간, 스피커에서 멀리 떨어지세요</string>
+    <string name="compass_callout_indoors" translation_description="List item in the Compass screen\'s callout: a cause of compass error">실내에서는 건물의 철골 구조물도 영향을 줄 수 있습니다</string>
+    <string name="compass_done" translation_description="Button that closes the Compass screen">완료</string>
+    <string name="compass_snackbar_message" translation_description="Notice at the bottom of the sky map when the phone reports low compass accuracy. A figure-8 is the motion of waving the phone to recalibrate its compass. Followed by a Show me button and a close button">휴대전화의 나침반이 정확하지 않을 수 있습니다. 8자로 흔들면 도움이 됩니다.</string>
+    <string name="compass_snackbar_repeat_message" translation_description="Notice at the bottom of the sky map shown instead of the usual low-accuracy notice once the user has closed it several times. Followed by the buttons Stop reminders and Show me">휴대전화에서 나침반 정확도가 낮다고 계속 알리고 있습니다. 이 알림을 중지할까요?</string>
+    <string name="compass_snackbar_show_me" translation_description="Button on the low compass accuracy notice that opens the Compass screen, which explains how to calibrate. Keep short">방법 보기</string>
+    <string name="compass_snackbar_stop" translation_description="Button on the repeated low compass accuracy notice that turns these notices off for good. Keep short">알림 중지</string>
+    <string name="compass_snackbar_close" translation_description="Accessibility description of the X button that closes the low compass accuracy notice">닫기</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">이 기기에는 나침반이나 모션 센서가 없으므로 Sky Map이 가리키는 방향을 따라갈 수 없습니다. 대신 지도를 직접 드래그하세요.</string>
     <string name="no_sensor_warning_dismiss" translation_description="Button that dismisses the missing-sensors warning dialog.">확인</string>
     <string name="hud_alignment_reset_message" translation_description="Snackbar confirming the sensor-alignment correction was cleared; shown with an Undo action.">정렬 보정 초기화됨</string>
@@ -619,6 +713,7 @@
     <string name="notif_solar_eclipse_annular_text" translation_description="Body of an annular (ring of fire) solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of the ring phase. The safety warning must be kept.">%1$s에 시작, 금환일식 %2$s–%3$s. 일식 안경을 착용하더라도 절대 태양을 맨눈으로 보지 마세요.</string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">국제 우주 정거장</string>
     <string name="satellite_name_tiangong" translation_description="Display name for the Chinese space station Tiangong.">톈궁</string>
+    <!-- tm:omitted name="gallery_label_iss" reason="identical_to_source" -->
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">최고 고도 %1$d°, 등급 %2$.1f</string>
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">오늘 밤</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">오늘 밤</string>

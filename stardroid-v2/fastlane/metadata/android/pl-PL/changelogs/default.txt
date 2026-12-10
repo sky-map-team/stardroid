@@ -1,1 +1,1 @@
-<b><font color="#F67E81">Nowości w wersji 2.4</font></b> Zaćmienia Słońca, karta Dzisiejszej nocy, nowy silnik graficzny jako domyślny, widżet Księżyca i Słońca, TON 618 i Voyager w wyszukiwarce oraz stopniowo włączane ponownie satelity.
+<b><font color="#F67E81">Nowości w wersji 2.5</font></b> Wybierz, jak słabe obiekty widać na niebie, dzięki gotowym ustawieniom dla Twojej lokalizacji i suwakowi „Najsłabszy obiekt” oraz funkcji „Sprawdź moje niebo”, aby dopasować widok do tego, co widzisz. Rozmiar i kolor gwiazd zmieniają się teraz płynnie. Różne ulepszenia i poprawki.

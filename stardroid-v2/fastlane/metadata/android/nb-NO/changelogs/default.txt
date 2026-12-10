@@ -1,1 +1,1 @@
-<b><font color="#F67E81">Nytt i 2.4</font></b> Solformørkelser, et «I kveld»-ark, den nye grafikkmotoren som standard, et Måne- og sol-widgets, TON 618 og Voyager i søket, og satelitter slås gradvis på igjen.
+<b><font color="#F67E81">Nytt i 2.5</font></b> Velg hvor lyssvak himmelen skal være med forhåndsinnstillinger for der du er og en glidebryter for svakeste objekt, pluss Sjekk himmelen min for å matche det du kan se. Stjernene varierer nå jevnt i størrelse og farge. Diverse forbedringer og feilrettinger.

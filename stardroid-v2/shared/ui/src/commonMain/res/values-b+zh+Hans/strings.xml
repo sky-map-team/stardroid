@@ -87,6 +87,7 @@
     <string name="layer_help_sky_gradient" translation_description="Long-press explanation of the sky coloring toggle.">根据时间为天空渲染明暗渐变（白天明亮、夜晚黑暗），并给地面着色。</string>
     <string name="layer_help_hud" translation_description="Long-press explanation of the pointing readout toggle.">显示手机指向的实时读数：罗盘方向和高度角。</string>
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">在星空图后方显示实时摄像头画面，让绘制的星空与真实天空重合。需要运动传感器支持。</string>
+    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">恒星颜色：按真实颜色为亮星着色。\n亮星光晕：在最亮的恒星和行星周围显示柔和光晕。</string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">圆盘大小：绘制太阳、月亮和行星的大小。
 日食/月食提醒：在日食或月食发生前发送通知。</string>
     <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">过境提醒：在每晚最佳可见过境前发送通知。</string>
@@ -104,6 +105,57 @@
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">天体</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">参考</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">显示</string>
+    <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">夜空</string>
+    <string name="sky_preset_group" translation_description="Spoken label for the row of four buttons in the Layers sheet that set how dark the user's sky is.">你的夜空有多暗？</string>
+    <string name="sky_preset_city" translation_description="Short button label: a city sky, where only the brightest stars show through the glow.">城市</string>
+    <string name="sky_preset_suburb" translation_description="Short button label: a suburban sky, with some light pollution.">郊区</string>
+    <string name="sky_preset_country" translation_description="Short button label: a countryside sky, quite dark.">乡村</string>
+    <string name="sky_preset_dark" translation_description="Short button label: a very dark sky far from any town, where the faintest stars show.">暗夜</string>
+    <string name="sky_faintest_star" translation_description="Label for the Layers-sheet slider that sets the faintest object drawn on the map.">最暗天体</string>
+    <string name="sky_faintest_star_hint" translation_description="Short explanation under the Faintest object slider. Magnitude is the astronomical brightness scale, where bigger numbers are fainter.">隐藏更暗的天体。数值越大越暗。</string>
+    <string name="sky_faintest_star_all" translation_description="Value shown for the Faintest object slider at its far end, where nothing is hidden.">全部</string>
+    <string name="sky_faintest_star_value" translation_description="Value shown for the Faintest object slider. %1$.1f is a magnitude, such as 4.5.">星等 %1$.1f</string>
+    <string name="sky_dim_horizon" translation_description="Switch in the Layers sheet's Sky section. When on, fewer stars are drawn near the horizon, as in the real sky.">地平线附近变暗</string>
+    <string name="sky_dim_horizon_hint" translation_description="Short explanation under the Dim toward the horizon switch. Faintest object is the name of the slider above it.">隐藏更多地平线附近的天体，那里的薄雾和光辉会使其难以辨认。可配合“最暗天体”限制使用。</string>
+    <string name="sky_star_count" translation_description="Line under the Faintest object slider. %1$d is an approximate number of stars, such as 240, that are above the horizon and bright enough to be drawn.">当前地平线上方约有 %1$d 颗恒星</string>
+    <string name="sky_star_count_few" translation_description="Line under the Faintest object slider when fewer than ten stars are above the horizon and bright enough to be drawn.">当前地平线上方不足 10 颗恒星</string>
+    <string name="sky_magnitude_info_title" translation_description="Title of the popup opened by the info button next to Faintest object in the Layers sheet, and that button's spoken label.">关于星等</string>
+    <string name="sky_magnitude_info_body" translation_description="Body of the About magnitude popup. Magnitude is the astronomical brightness scale. The numbers are the magnitude limits of the City, Suburb, Country and Dark presets. Keep the line break.">
+    星等是天文学家衡量亮度的方式。天体越暗，数值越大：最亮的恒星接近 0，而肉眼可见的最暗天体约为 6。“最暗天体”会隐藏比你所选数值更暗的所有天体。预设为常见的观测极限：城市 3.5、郊区 4.5、乡村 5.5 和黑暗 6.4（极暗夜空）。
+    </string>
+    <string name="sky_star_colors" translation_description="Label for the Layers-sheet switch that tints bright stars by their true color (for example, Betelgeuse orange and Rigel blue-white).">恒星颜色</string>
+    <string name="sky_star_colors_hint" translation_description="Short explanation under the Star colors switch. Faint stars look white to the eye, so only bright stars are tinted.">按真实颜色渲染亮星，暗星保持白色。</string>
+    <string name="sky_zoom_reveals" translation_description="Switch in the Layers sheet's Sky section. When on, zooming in shows fainter objects.">放大时显示更暗的天体</string>
+    <string name="sky_zoom_reveals_hint" translation_description="Short explanation under the zoom switch. Faintest object is the name of the slider above it.">放大后可显示比上限暗最多 1.5 等的天体。</string>
+    <string name="check_my_sky" translation_description="Button in the Layers sheet's Sky section that starts a short guided test of how dark the user's sky is.">检测我的夜空</string>
+    <string name="check_my_sky_hint" translation_description="Short explanation under the Check my sky button. Faintest object is the name of the slider above it.">告诉我们你能看到哪些星星，这会自动设置“最暗天体”。</string>
+    <string name="check_my_sky_prompt" translation_description="Instruction in the Check my sky dialog. %1$s is a constellation or star cluster name, such as Orion.">抬头望向%1$s。点击你能辨认出的最暗一组星（标有 A、B、C 等）。字母越靠后，星组越暗。</string>
+    <string name="check_my_sky_direction" translation_description="Line in the Check my sky dialog telling the user which way to face. %1$s is a compass direction such as south-west, %2$s is how high to look, such as about halfway up the sky.">面向%1$s，%2$s。</string>
+    <string name="compass_north" translation_description="Compass direction, lower case, used mid-sentence after Face.">正北</string>
+    <string name="compass_north_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">东北</string>
+    <string name="compass_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">正东</string>
+    <string name="compass_south_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">东南</string>
+    <string name="compass_south" translation_description="Compass direction, lower case, used mid-sentence after Face.">正南</string>
+    <string name="compass_south_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">西南</string>
+    <string name="compass_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">正西</string>
+    <string name="compass_north_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">西北</string>
+    <string name="sky_height_low" translation_description="How high to look, following a compass direction: close to the horizon.">视线靠近地平线</string>
+    <string name="sky_height_halfway" translation_description="How high to look, following a compass direction: halfway between the horizon and straight up.">视线约在半空</string>
+    <string name="sky_height_high" translation_description="How high to look, following a compass direction: well above halfway.">视线朝向高空</string>
+    <string name="sky_height_overhead" translation_description="How high to look, following a compass direction: nearly straight up.">几乎直视头顶</string>
+    <string name="check_my_sky_none" translation_description="Button in the Check my sky dialog for someone who cannot see even the brightest group.">这些我都看不到</string>
+    <string name="check_my_sky_cancel" translation_description="Button that closes the Check my sky dialog without changing anything.">取消</string>
+    <string name="check_my_sky_group" translation_description="Spoken label of a button in the Check my sky dialog. %1$s is a letter such as A.">第 %1$s 组</string>
+    <string name="check_my_sky_diagram" translation_description="Spoken description of the star chart in the Check my sky dialog. %1$s is a constellation or star cluster name.">以字母标出星组的%1$s星图</string>
+    <string name="asterism_little_dipper" translation_description="Name of the Little Dipper, a small group of stars near the north celestial pole.">小北斗</string>
+    <string name="asterism_orion" translation_description="Name of the constellation Orion, with a definite article for use in a sentence.">猎户座</string>
+    <string name="asterism_pleiades" translation_description="Name of the Pleiades star cluster, with a definite article for use in a sentence.">昴星团</string>
+    <string name="asterism_scorpius" translation_description="Name of the constellation Scorpius, the scorpion, with a definite article if the language needs one in a sentence.">天蝎座</string>
+    <string name="check_my_sky_unavailable_light" translation_description="Reason shown under the disabled Check my sky button when the sky is too bright for the test.">天黑后可用。</string>
+    <string name="check_my_sky_unavailable_stars" translation_description="Reason shown under the disabled Check my sky button when no suitable star group is high enough in the sky.">当前没有合适的星体升起。</string>
+    <string name="check_my_sky_unavailable_location" translation_description="Reason shown under the disabled Check my sky button when the app does not know where the user is.">需要您的位置。</string>
+    <string name="sky_bright_star_glow" translation_description="Label for the Layers-sheet switch that draws a faint soft glow around the brightest stars and planets, so they stand out.">亮星光晕</string>
+    <string name="sky_bright_star_glow_hint" translation_description="Short explanation under the Bright star glow switch. Night mode is the dim red display mode.">为最亮的恒星和行星添加柔和光晕。夜间模式下关闭。</string>
     <string name="show_layers" translation_description="Accessibility description and label for the button opening the layer-visibility sheet, which holds the layers that do not fit on the rail plus display options.">更多图层和选项</string>
     <string name="more_button" translation_description="Accessibility label and tooltip for the map-screen button (three vertical dots) opening the overflow menu of further destinations such as Gallery and Settings.">更多选项</string>
     <string name="night_mode">夜间模式</string>
@@ -131,6 +183,7 @@
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">位置</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">星空图库</string>
     <string name="settings_button">设置</string>
+    <string name="compass_button" translation_description="Name of the Compass screen, which shows how well the phone\'s compass is calibrated and how to calibrate it: its menu entry, its button in Diagnostics and its title bar">指南针</string>
     <string name="help_button">帮助</string>
     <string name="tutorial_button">教程</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">新功能</string>
@@ -276,6 +329,8 @@
     <string name="object_info_find_in_sky">在星空中查找</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">关闭</string>
     <string name="object_info_tap_to_close">点击关闭</string>
+    <string name="label_too_faint" translation_description="Map label for an object the user searched for but the Faintest object setting would hide, so the user knows why it vanishes when the search ends. %1$s is the object's name, such as Neptune.">%1$s · 太暗</string>
+    <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest object setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">在此处太暗，不使用双筒望远镜无法看到</string>
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">月全食</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">月偏食</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">半影月食</string>
@@ -364,7 +419,15 @@
     <string name="warm_welcome_card_fun_fact" translation_description="Fun fact about the Crab Nebula on the sample info card on the second Warm Welcome slide">蟹状星云包含一颗每秒旋转30次的脉冲星，它是那颗爆发恒星坍缩后的核心！</string>
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6,500 光年</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">宽 11 光年</string>
-    <string name="warm_welcome_slide3_title">传感器与校准</string>
+    <string name="warm_welcome_slide3_title" translation_description="Title for the third slide of the Warm Welcome onboarding, which sets expectations about the phone's compass">关于手机指南针</string>
+    <string name="warm_welcome_compass_approx_title" translation_description="Bold heading of the first row on the third Warm Welcome slide: the phone's compass is not exact">指向只是大概</string>
+    <string name="warm_welcome_compass_approx_desc" translation_description="Sentence under the first row heading on the third Warm Welcome slide">手机指南针硬件通常会有几度的偏差，而且不同手机之间的差异很大。Sky Map 的准确度仅能达到您手机的水平。</string>
+    <string name="warm_welcome_compass_magnets_title" translation_description="Bold heading of the second row on the third Warm Welcome slide: magnets and metal disturb the compass">磁铁和金属会造成干扰</string>
+    <string name="warm_welcome_compass_magnets_desc" translation_description="Sentence under the second row heading on the third Warm Welcome slide">磁吸保护壳、车载支架、栏杆和附近的电子设备。如果星空显示不对，请尝试取下保护壳。</string>
+    <string name="warm_welcome_compass_figure8_title" translation_description="Bold heading of the third row on the third Warm Welcome slide: the figure-8 wave gesture, only when the app asks for it">出现提示时再画“8”字晃动</string>
+    <string name="warm_welcome_compass_figure8_desc" translation_description="Sentence under the third row heading on the third Warm Welcome slide. The bold word is the point of the sentence: keep it bold. Please do not change the &lt; and &gt; markup"><![CDATA[挥动可重置指南针，但<b>无法</b>解决干扰或硬件故障。]]></string>
+    <string name="warm_welcome_no_gyroscope" translation_description="Gentle note on the third Warm Welcome slide when the device has a compass and accelerometer but no gyroscope, so the map still works but moves less smoothly">无陀螺仪：星空移动会不够流畅</string>
+    <string name="warm_welcome_sensors_ready" translation_description="Single status line on the third Warm Welcome slide when the compass and motion sensors are all present">指南针和动作传感器已就绪</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[您的设备似乎缺少自动跟踪所需的传感器。别担心—您仍然可以在<b>手动模式</b>下探索整个宇宙！]]></string>
     <string name="warm_welcome_skip">跳过</string>
     <string name="warm_welcome_next">下一步</string>
@@ -480,6 +543,7 @@
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">反转磁轴 Z</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">磁偏角校正</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">视线方向</string>
+    <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">指南针精度提醒</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">抖动（原始）</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">抖动（平滑后）</string>
     <string name="diagnostics_jitter_format" translation_description="Row value in the diagnostics screen showing the standard deviation of azimuth and altitude over a trailing window, in degrees. \'az\' abbreviates azimuth, \'alt\' abbreviates altitude, the sigma character denotes standard deviation. %1$.2f is the azimuth standard deviation in degrees, %2$.2f is the altitude standard deviation in degrees.">方位角 σ%1$.2f°，高度角 σ%2$.2f°</string>
@@ -526,6 +590,32 @@
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">关闭</string>
     <string name="settings_ok">确定</string>
+    <string name="compass_phone_reports" translation_description="Small caption on the Compass screen above the compass calibration level the phone reports, e.g. Good">手机报告</string>
+    <string name="compass_level_unknown" translation_description="Compass calibration level on the Compass screen, before the phone has reported one. Shown in large type. Keep short">未知</string>
+    <string name="compass_level_uncalibrated" translation_description="Lowest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">未校准</string>
+    <string name="compass_level_poor" translation_description="Second of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">较差</string>
+    <string name="compass_level_ok" translation_description="Third of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">一般</string>
+    <string name="compass_level_good" translation_description="Highest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">良好</string>
+    <string name="compass_level_no_contact" translation_description="Compass calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness. Shown in large type. Keep short">无接触</string>
+    <string name="compass_figure_eight_description" translation_description="Accessibility description of the animation on the Compass screen">正在画“8”字的手机</string>
+    <string name="compass_wave_title" translation_description="Instruction on the Compass screen when the compass is uncalibrated or poorly calibrated">将手机按“8”字形晃动</string>
+    <string name="compass_wave_body" translation_description="Explains the figure-8 motion on the Compass screen, under Wave your phone in a figure-8">慢速大幅度地画几次“8”字，同时转动手腕。</string>
+    <string name="compass_nearly_title" translation_description="Instruction on the Compass screen when the compass calibration is OK, one step below Good">快好了</string>
+    <string name="compass_nearly_body" translation_description="Shown on the Compass screen under Nearly there. Good is the highest calibration level">再慢速画几次“8”字应该就能达到“良好”。</string>
+    <string name="compass_good_title" translation_description="Shown on the Compass screen when the compass calibration is Good">无需校准</string>
+    <string name="compass_good_body" translation_description="Shown on the Compass screen under No need to calibrate">手机当前的指南针状态良好，继续晃动不会进一步提升精度。</string>
+    <string name="compass_watch_how" translation_description="Link on the Compass screen to a video demonstrating the figure-8 calibration motion">观看演示</string>
+    <string name="compass_callout_title" translation_description="Heading of a callout on the Compass screen: a Good calibration level does not guarantee the compass points the right way">“良好”并不总是代表准确</string>
+    <string name="compass_callout_body" translation_description="Callout text on the Compass screen, followed by a short list of things that disturb the phone\'s compass">Sky Map 只能指向手机指南针硬件指示的方向，且无法进行修正。如果星空看起来仍有偏差，可能是附近有物体干扰了磁场：</string>
+    <string name="compass_callout_case" translation_description="List item in the Compass screen\'s callout: a cause of compass error">取下磁性保护壳或支架</string>
+    <string name="compass_callout_metal" translation_description="List item in the Compass screen\'s callout: a cause of compass error">远离汽车、栏杆和扬声器</string>
+    <string name="compass_callout_indoors" translation_description="List item in the Compass screen\'s callout: a cause of compass error">在室内，建筑中的钢筋也会产生干扰</string>
+    <string name="compass_done" translation_description="Button that closes the Compass screen">完成</string>
+    <string name="compass_snackbar_message" translation_description="Notice at the bottom of the sky map when the phone reports low compass accuracy. A figure-8 is the motion of waving the phone to recalibrate its compass. Followed by a Show me button and a close button">手机指南针可能有偏差，画“8”字晃动或许能改善。</string>
+    <string name="compass_snackbar_repeat_message" translation_description="Notice at the bottom of the sky map shown instead of the usual low-accuracy notice once the user has closed it several times. Followed by the buttons Stop reminders and Show me">手机持续报告指南针精度较低。要停止这些提醒吗？</string>
+    <string name="compass_snackbar_show_me" translation_description="Button on the low compass accuracy notice that opens the Compass screen, which explains how to calibrate. Keep short">查看方法</string>
+    <string name="compass_snackbar_stop" translation_description="Button on the repeated low compass accuracy notice that turns these notices off for good. Keep short">停止提醒</string>
+    <string name="compass_snackbar_close" translation_description="Accessibility description of the X button that closes the low compass accuracy notice">关闭</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">这台设备没有指南针或运动传感器，所以 Sky Map 无法跟随您指向的方向。请手动拖动地图。</string>
     <string name="no_sensor_warning_dismiss">确定</string>
     <string name="hud_alignment_reset_message" translation_description="Snackbar confirming the sensor-alignment correction was cleared; shown with an Undo action.">校准已重置</string>
@@ -608,6 +698,7 @@
     <string name="notif_solar_eclipse_annular_text" translation_description="Body of an annular (ring of fire) solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of the ring phase. The safety warning must be kept.">%1$s开始，金环食%2$s–%3$s。即使戴着日食眼镜，也切勿在无防护的情况下直视太阳。</string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">国际空间站</string>
     <string name="satellite_name_tiangong" translation_description="Display name for the Chinese space station Tiangong.">天宫</string>
+    <string name="gallery_label_iss" translation_description="Short label under the International Space Station\'s photo in the image gallery. Use the abbreviation people in this language know, such as EEI in Spanish. Keep it to a few letters: it must fit under the photo.">国际空间站</string>
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">最高%1$d°，视星等%2$.1f</string>
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">今夜星空</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">今夜星空</string>

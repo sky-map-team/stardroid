@@ -87,6 +87,7 @@
     <string name="layer_help_sky_gradient" translation_description="Long-press explanation of the sky coloring toggle.">時刻に合わせて空の色を変化させ（昼は明るく夜は暗く）、地面の色も着色します。</string>
     <string name="layer_help_hud" translation_description="Long-press explanation of the pointing readout toggle.">スマートフォンが向いている方向（方位と高度）の読み取り値です。</string>
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">実際の空に星図を重ねて表示するため、スカイマップの背景にライブカメラを表示します。モーションセンサーが必要です。</string>
+    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">星の色：明るい星に本来の色味を付けます。\n明るい星の輝き：最も明るい星や惑星の周りに柔らかな輝きを表示します。</string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">円盤のサイズ：太陽、月、惑星を描画する大きさ。
 日食・月食アラート：日食または月食の前に通知を受け取ります。</string>
     <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">パスのアラート: 毎晩最もよく見えるパスの前に通知します。</string>
@@ -106,6 +107,59 @@
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">天体</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">基準</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">表示</string>
+    <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">夜空</string>
+    <string name="sky_preset_group" translation_description="Spoken label for the row of four buttons in the Layers sheet that set how dark the user's sky is.">夜空の暗さはどのくらいですか？</string>
+    <string name="sky_preset_city" translation_description="Short button label: a city sky, where only the brightest stars show through the glow.">都市部</string>
+    <string name="sky_preset_suburb" translation_description="Short button label: a suburban sky, with some light pollution.">郊外</string>
+    <string name="sky_preset_country" translation_description="Short button label: a countryside sky, quite dark.">田舎</string>
+    <string name="sky_preset_dark" translation_description="Short button label: a very dark sky far from any town, where the faintest stars show.">暗い空</string>
+    <string name="sky_faintest_star" translation_description="Label for the Layers-sheet slider that sets the faintest object drawn on the map.">最も暗い天体</string>
+    <string name="sky_faintest_star_hint" translation_description="Short explanation under the Faintest object slider. Magnitude is the astronomical brightness scale, where bigger numbers are fainter.">これより暗い天体を非表示にします。数値が大きいほど暗くなります。</string>
+    <string name="sky_faintest_star_all" translation_description="Value shown for the Faintest object slider at its far end, where nothing is hidden.">すべて</string>
+    <string name="sky_faintest_star_value" translation_description="Value shown for the Faintest object slider. %1$.1f is a magnitude, such as 4.5.">%1$.1f等級</string>
+    <string name="sky_dim_horizon" translation_description="Switch in the Layers sheet's Sky section. When on, fewer stars are drawn near the horizon, as in the real sky.">地平線付近を暗くする</string>
+    <string name="sky_dim_horizon_hint" translation_description="Short explanation under the Dim toward the horizon switch. Faintest object is the name of the slider above it.">もやや明かりで見えにくくなる地平線付近では、より多くの天体を非表示にします。「最も暗い天体」の制限と連動します。</string>
+    <string name="sky_star_count" translation_description="Line under the Faintest object slider. %1$d is an approximate number of stars, such as 240, that are above the horizon and bright enough to be drawn.">現在、地平線上に約%1$d個の星があります</string>
+    <string name="sky_star_count_few" translation_description="Line under the Faintest object slider when fewer than ten stars are above the horizon and bright enough to be drawn.">現在、地平線上の星は10個未満です</string>
+    <string name="sky_magnitude_info_title" translation_description="Title of the popup opened by the info button next to Faintest object in the Layers sheet, and that button's spoken label.">等級について</string>
+    <string name="sky_magnitude_info_body" translation_description="Body of the About magnitude popup. Magnitude is the astronomical brightness scale. The numbers are the magnitude limits of the City, Suburb, Country and Dark presets. Keep the line break.">
+    等級は、天文学で明るさを測る尺度です。暗い天体ほど数字が大きくなり、最も明るい星は0に近く、肉眼で見える最も暗い星は約6です。「最も暗い天体」では、選んだ数値より暗い天体がすべて非表示になります。プリセットは一般的な限界等級です：都市 3.5、郊外 4.5、田舎 5.5、暗夜 6.4（非常に暗い空）。
+    </string>
+    <string name="sky_star_colors" translation_description="Label for the Layers-sheet switch that tints bright stars by their true color (for example, Betelgeuse orange and Rigel blue-white).">星の色</string>
+    <string name="sky_star_colors_hint" translation_description="Short explanation under the Star colors switch. Faint stars look white to the eye, so only bright stars are tinted.">明るい星を本来の色で表示します。暗い星は白のままになります。</string>
+    <string name="sky_zoom_reveals" translation_description="Switch in the Layers sheet's Sky section. When on, zooming in shows fainter objects.">ズームイン時に暗い天体を表示</string>
+    <string name="sky_zoom_reveals_hint" translation_description="Short explanation under the zoom switch. Faintest object is the name of the slider above it.">ズームインすると、上限より最大1.5等級暗い天体まで表示されます。</string>
+    <string name="check_my_sky" translation_description="Button in the Layers sheet's Sky section that starts a short guided test of how dark the user's sky is.">空をチェック</string>
+    <string name="check_my_sky_hint" translation_description="Short explanation under the Check my sky button. Faintest object is the name of the slider above it.">見える星を教えてください。「最も暗い天体」を設定します。</string>
+    <string name="check_my_sky_prompt" translation_description="Instruction in the Check my sky dialog. %1$s is a constellation or star cluster name, such as Orion.">
+    %1$sを見上げてください。A、B、Cなどの記号が付いた星のグループのうち、見分けられる最も暗いものをタップしてください。暗いグループほどアルファベットの後の方になります。
+    </string>
+    <string name="check_my_sky_direction" translation_description="Line in the Check my sky dialog telling the user which way to face. %1$s is a compass direction such as south-west, %2$s is how high to look, such as about halfway up the sky.">%1$sを向いて、%2$sを見てください。</string>
+    <string name="compass_north" translation_description="Compass direction, lower case, used mid-sentence after Face.">北</string>
+    <string name="compass_north_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">北東</string>
+    <string name="compass_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">東</string>
+    <string name="compass_south_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">南東</string>
+    <string name="compass_south" translation_description="Compass direction, lower case, used mid-sentence after Face.">南</string>
+    <string name="compass_south_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">南西</string>
+    <string name="compass_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">西</string>
+    <string name="compass_north_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">北西</string>
+    <string name="sky_height_low" translation_description="How high to look, following a compass direction: close to the horizon.">空の低い位置</string>
+    <string name="sky_height_halfway" translation_description="How high to look, following a compass direction: halfway between the horizon and straight up.">空の中ほど</string>
+    <string name="sky_height_high" translation_description="How high to look, following a compass direction: well above halfway.">空の高い位置</string>
+    <string name="sky_height_overhead" translation_description="How high to look, following a compass direction: nearly straight up.">ほぼ真上</string>
+    <string name="check_my_sky_none" translation_description="Button in the Check my sky dialog for someone who cannot see even the brightest group.">どれも見えません</string>
+    <string name="check_my_sky_cancel" translation_description="Button that closes the Check my sky dialog without changing anything.">キャンセル</string>
+    <string name="check_my_sky_group" translation_description="Spoken label of a button in the Check my sky dialog. %1$s is a letter such as A.">グループ%1$s</string>
+    <string name="check_my_sky_diagram" translation_description="Spoken description of the star chart in the Check my sky dialog. %1$s is a constellation or star cluster name.">星のグループが文字で示された%1$sの星図</string>
+    <string name="asterism_little_dipper" translation_description="Name of the Little Dipper, a small group of stars near the north celestial pole.">小北斗七星</string>
+    <string name="asterism_orion" translation_description="Name of the constellation Orion, with a definite article for use in a sentence.">オリオン座</string>
+    <string name="asterism_pleiades" translation_description="Name of the Pleiades star cluster, with a definite article for use in a sentence.">プレアデス星団</string>
+    <string name="asterism_scorpius" translation_description="Name of the constellation Scorpius, the scorpion, with a definite article if the language needs one in a sentence.">さそり座</string>
+    <string name="check_my_sky_unavailable_light" translation_description="Reason shown under the disabled Check my sky button when the sky is too bright for the test.">暗くなってから利用できます。</string>
+    <string name="check_my_sky_unavailable_stars" translation_description="Reason shown under the disabled Check my sky button when no suitable star group is high enough in the sky.">現在、適した星が空に出ていません。</string>
+    <string name="check_my_sky_unavailable_location" translation_description="Reason shown under the disabled Check my sky button when the app does not know where the user is.">現在地が必要です。</string>
+    <string name="sky_bright_star_glow" translation_description="Label for the Layers-sheet switch that draws a faint soft glow around the brightest stars and planets, so they stand out.">明るい星の輝き</string>
+    <string name="sky_bright_star_glow_hint" translation_description="Short explanation under the Bright star glow switch. Night mode is the dim red display mode.">最も明るい星や惑星の周りに淡い輝きを表示します。ナイトモード時はオフになります。</string>
     <string name="show_layers" translation_description="Accessibility description and label for the button opening the layer-visibility sheet, which holds the layers that do not fit on the rail plus display options.">その他のレイヤーとオプション</string>
     <string name="more_button" translation_description="Accessibility label and tooltip for the map-screen button (three vertical dots) opening the overflow menu of further destinations such as Gallery and Settings.">その他のオプション</string>
     <string name="night_mode">ナイトモード</string>
@@ -133,6 +187,7 @@
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">位置情報</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">天体ギャラリー</string>
     <string name="settings_button">設定</string>
+    <string name="compass_button" translation_description="Name of the Compass screen, which shows how well the phone\'s compass is calibrated and how to calibrate it: its menu entry, its button in Diagnostics and its title bar">コンパス</string>
     <string name="help_button">ヘルプ</string>
     <string name="tutorial_button">チュートリアル</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">新機能</string>
@@ -278,6 +333,8 @@
     <string name="object_info_find_in_sky">Skyで検索</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">閉じる</string>
     <string name="object_info_tap_to_close">タップして閉じる</string>
+    <string name="label_too_faint" translation_description="Map label for an object the user searched for but the Faintest object setting would hide, so the user knows why it vanishes when the search ends. %1$s is the object's name, such as Neptune.">%1$s・暗すぎます</string>
+    <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest object setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">ここからでは暗すぎて双眼鏡なしでは見えません</string>
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">皆既月食</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">部分月食</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">半影月食</string>
@@ -368,7 +425,15 @@
     <string name="warm_welcome_card_fun_fact" translation_description="Fun fact about the Crab Nebula on the sample info card on the second Warm Welcome slide">かに星雲には、1秒間に30回自転するパルサー（爆発した星の崩壊した中心核）が含まれています！</string>
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6,500光年</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">直径11光年</string>
-    <string name="warm_welcome_slide3_title">センサーとキャリブレーション</string>
+    <string name="warm_welcome_slide3_title" translation_description="Title for the third slide of the Warm Welcome onboarding, which sets expectations about the phone's compass">スマートフォンのコンパスについて</string>
+    <string name="warm_welcome_compass_approx_title" translation_description="Bold heading of the first row on the third Warm Welcome slide: the phone's compass is not exact">方角はおおよそです</string>
+    <string name="warm_welcome_compass_approx_desc" translation_description="Sentence under the first row heading on the third Warm Welcome slide">スマートフォンのコンパスは数度ほどずれていることが多く、機種によっても大きく異なります。Sky Map の精度はお使いのスマートフォンに左右されます。</string>
+    <string name="warm_welcome_compass_magnets_title" translation_description="Bold heading of the second row on the third Warm Welcome slide: magnets and metal disturb the compass">磁石や金属でずれます</string>
+    <string name="warm_welcome_compass_magnets_desc" translation_description="Sentence under the second row heading on the third Warm Welcome slide">マグネット付きケース、車載ホルダー、手すり、近くの電子機器。星空の表示がおかしい場合は、ケースを外してみてください。</string>
+    <string name="warm_welcome_compass_figure8_title" translation_description="Bold heading of the third row on the third Warm Welcome slide: the figure-8 wave gesture, only when the app asks for it">指示が出たら8の字に振る</string>
+    <string name="warm_welcome_compass_figure8_desc" translation_description="Sentence under the third row heading on the third Warm Welcome slide. The bold word is the point of the sentence: keep it bold. Please do not change the &lt; and &gt; markup"><![CDATA[振るとコンパスはリセットされますが、干渉やハードウェアの不具合は解決<b>できません</b>。]]></string>
+    <string name="warm_welcome_no_gyroscope" translation_description="Gentle note on the third Warm Welcome slide when the device has a compass and accelerometer but no gyroscope, so the map still works but moves less smoothly">ジャイロスコープなし：星空の動きが滑らかになりません</string>
+    <string name="warm_welcome_sensors_ready" translation_description="Single status line on the third Warm Welcome slide when the compass and motion sensors are all present">コンパスとモーションセンサーの準備完了</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[お使いのデバイスには、自動追跡に必要なセンサーが搭載されていないようです。ご心配なく。<b>手動モード</b>で宇宙全体を探索できます！]]></string>
     <string name="warm_welcome_skip">スキップ</string>
     <string name="warm_welcome_next">次へ</string>
@@ -490,6 +555,7 @@
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">磁気Z軸を反転</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">磁気補正</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">視線方向</string>
+    <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">コンパス精度の通知</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">ジッター (生データ)</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">ジッター (スムージング済み)</string>
     <string name="diagnostics_jitter_format" translation_description="Row value in the diagnostics screen showing the standard deviation of azimuth and altitude over a trailing window, in degrees. \'az\' abbreviates azimuth, \'alt\' abbreviates altitude, the sigma character denotes standard deviation. %1$.2f is the azimuth standard deviation in degrees, %2$.2f is the altitude standard deviation in degrees.">az σ%1$.2f°、alt σ%2$.2f°</string>
@@ -536,6 +602,34 @@
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">閉じる</string>
     <!-- tm:omitted name="settings_ok" reason="identical_to_source" -->
+    <string name="compass_phone_reports" translation_description="Small caption on the Compass screen above the compass calibration level the phone reports, e.g. Good">端末からの報告</string>
+    <string name="compass_level_unknown" translation_description="Compass calibration level on the Compass screen, before the phone has reported one. Shown in large type. Keep short">不明</string>
+    <string name="compass_level_uncalibrated" translation_description="Lowest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">未調整</string>
+    <string name="compass_level_poor" translation_description="Second of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">低い</string>
+    <string name="compass_level_ok" translation_description="Third of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">普通</string>
+    <string name="compass_level_good" translation_description="Highest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">良好</string>
+    <string name="compass_level_no_contact" translation_description="Compass calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness. Shown in large type. Keep short">接続なし</string>
+    <string name="compass_figure_eight_description" translation_description="Accessibility description of the animation on the Compass screen">8の字を描くスマートフォン</string>
+    <string name="compass_wave_title" translation_description="Instruction on the Compass screen when the compass is uncalibrated or poorly calibrated">スマートフォンを8の字に振ってください</string>
+    <string name="compass_wave_body" translation_description="Explains the figure-8 motion on the Compass screen, under Wave your phone in a figure-8">手首をひねりながら、大きくゆっくりと8の字を数回描いてください。</string>
+    <string name="compass_nearly_title" translation_description="Instruction on the Compass screen when the compass calibration is OK, one step below Good">もう少しです</string>
+    <string name="compass_nearly_body" translation_description="Shown on the Compass screen under Nearly there. Good is the highest calibration level">あと数回ゆっくり8の字に振ると「良好」になります。</string>
+    <string name="compass_good_title" translation_description="Shown on the Compass screen when the compass calibration is Good">調整は不要です</string>
+    <string name="compass_good_body" translation_description="Shown on the Compass screen under No need to calibrate">コンパスは正常な状態です。これ以上振っても精度は上がりません。</string>
+    <string name="compass_watch_how" translation_description="Link on the Compass screen to a video demonstrating the figure-8 calibration motion">やり方を見る</string>
+    <string name="compass_callout_title" translation_description="Heading of a callout on the Compass screen: a Good calibration level does not guarantee the compass points the right way">「良好」でも正確とは限りません</string>
+    <string name="compass_callout_body" translation_description="Callout text on the Compass screen, followed by a short list of things that disturb the phone\'s compass">
+    Sky Map はスマートフォンのコンパスハードウェアが示す方向しか指すことができず、補正することはできません。それでも星空がずれて見える場合は、近くにある何かが磁場を歪めている可能性があります：
+    </string>
+    <string name="compass_callout_case" translation_description="List item in the Compass screen\'s callout: a cause of compass error">磁石付きのケースやマウントから外す</string>
+    <string name="compass_callout_metal" translation_description="List item in the Compass screen\'s callout: a cause of compass error">車、手すり、スピーカーから離れる</string>
+    <string name="compass_callout_indoors" translation_description="List item in the Compass screen\'s callout: a cause of compass error">屋内では建物の鉄骨も影響します</string>
+    <string name="compass_done" translation_description="Button that closes the Compass screen">完了</string>
+    <string name="compass_snackbar_message" translation_description="Notice at the bottom of the sky map when the phone reports low compass accuracy. A figure-8 is the motion of waving the phone to recalibrate its compass. Followed by a Show me button and a close button">コンパスがずれている可能性があります。8の字に振ると改善することがあります。</string>
+    <string name="compass_snackbar_repeat_message" translation_description="Notice at the bottom of the sky map shown instead of the usual low-accuracy notice once the user has closed it several times. Followed by the buttons Stop reminders and Show me">コンパスの精度が低い状態が続いています。この通知を停止しますか？</string>
+    <string name="compass_snackbar_show_me" translation_description="Button on the low compass accuracy notice that opens the Compass screen, which explains how to calibrate. Keep short">方法を見る</string>
+    <string name="compass_snackbar_stop" translation_description="Button on the repeated low compass accuracy notice that turns these notices off for good. Keep short">通知を停止</string>
+    <string name="compass_snackbar_close" translation_description="Accessibility description of the X button that closes the low compass accuracy notice">閉じる</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">このデバイスにはコンパスまたはモーションセンサーがないため、Sky Mapはデバイスを向けた方向に追従できません。代わりに、手動でマップをドラッグしてください。</string>
     <!-- tm:omitted name="no_sensor_warning_dismiss" reason="identical_to_source" -->
     <string name="hud_alignment_reset_message" translation_description="Snackbar confirming the sensor-alignment correction was cleared; shown with an Undo action.">調整補正をリセットしました</string>
@@ -618,6 +712,7 @@
     <string name="notif_solar_eclipse_annular_text" translation_description="Body of an annular (ring of fire) solar eclipse notification. %1$s is the start of the partial phase, %2$s and %3$s the start and end of the ring phase. The safety warning must be kept.">%1$s開始、リング・オブ・ファイア（金環食）は%2$s～%3$sです。日食グラスなしでは絶対に太陽を見ないでください（着用時も同様です）。</string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">宇宙ステーション</string>
     <string name="satellite_name_tiangong" translation_description="Display name for the Chinese space station Tiangong.">天宮</string>
+    <!-- tm:omitted name="gallery_label_iss" reason="identical_to_source" -->
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">最高高度 %1$d°、等級 %2$.1f</string>
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">今夜</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">今夜</string>

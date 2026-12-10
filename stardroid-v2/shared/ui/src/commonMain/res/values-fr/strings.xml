@@ -113,6 +113,9 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Affiche le flux vidéo en direct de la caméra derrière la carte du ciel pour que le ciel dessiné se superpose au vrai. Nécessite des capteurs de mouvement.
     </string>
+    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
+    Couleurs des étoiles : teinter les étoiles brillantes selon leur vraie couleur.\nLueur des étoiles brillantes : une douce lueur autour des étoiles les plus brillantes et des planètes.
+    </string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
     Taille des disques : la taille d\'affichage du Soleil, de la Lune et des planètes.\nAlertes d\'éclipse : une notification avant une éclipse lunaire ou solaire.
     </string>
@@ -138,6 +141,67 @@ Luminosité des lignes : normale, brillante ou très brillante, pour le crépusc
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Objets</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Référence</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">Affichage</string>
+    <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">Ciel</string>
+    <string name="sky_preset_group" translation_description="Spoken label for the row of four buttons in the Layers sheet that set how dark the user's sky is.">À quel point votre ciel est-il sombre ?</string>
+    <string name="sky_preset_city" translation_description="Short button label: a city sky, where only the brightest stars show through the glow.">Ville</string>
+    <string name="sky_preset_suburb" translation_description="Short button label: a suburban sky, with some light pollution.">Banlieue</string>
+    <string name="sky_preset_country" translation_description="Short button label: a countryside sky, quite dark.">Campagne</string>
+    <string name="sky_preset_dark" translation_description="Short button label: a very dark sky far from any town, where the faintest stars show.">Sombre</string>
+    <string name="sky_faintest_star" translation_description="Label for the Layers-sheet slider that sets the faintest object drawn on the map.">Objet le plus faible</string>
+    <string name="sky_faintest_star_hint" translation_description="Short explanation under the Faintest object slider. Magnitude is the astronomical brightness scale, where bigger numbers are fainter.">
+    Masque tout objet plus faible. Plus le nombre est grand, plus l\'objet est faible.
+    </string>
+    <string name="sky_faintest_star_all" translation_description="Value shown for the Faintest object slider at its far end, where nothing is hidden.">Tout</string>
+    <!-- tm:omitted name="sky_faintest_star_value" reason="identical_to_source" -->
+    <string name="sky_dim_horizon" translation_description="Switch in the Layers sheet's Sky section. When on, fewer stars are drawn near the horizon, as in the real sky.">Atténuer vers l\'horizon</string>
+    <string name="sky_dim_horizon_hint" translation_description="Short explanation under the Dim toward the horizon switch. Faintest object is the name of the slider above it.">
+    Masque plus d\'objets près de l\'horizon, où la brume et la lueur les estompent. Fonctionne avec une limite « Objet le plus faible ».
+    </string>
+    <string name="sky_star_count" translation_description="Line under the Faintest object slider. %1$d is an approximate number of stars, such as 240, that are above the horizon and bright enough to be drawn.">Environ %1$d étoiles au-dessus de l\'horizon en ce moment</string>
+    <string name="sky_star_count_few" translation_description="Line under the Faintest object slider when fewer than ten stars are above the horizon and bright enough to be drawn.">Moins de 10 étoiles au-dessus de l\'horizon en ce moment</string>
+    <string name="sky_magnitude_info_title" translation_description="Title of the popup opened by the info button next to Faintest object in the Layers sheet, and that button's spoken label.">À propos de la magnitude</string>
+    <string name="sky_magnitude_info_body" translation_description="Body of the About magnitude popup. Magnitude is the astronomical brightness scale. The numbers are the magnitude limits of the City, Suburb, Country and Dark presets. Keep the line break.">
+    La magnitude permet aux astronomes de mesurer la luminosité. Les objets moins lumineux ont des nombres plus élevés : les étoiles les plus brillantes sont proches de 0, et les plus faibles visibles à l\'œil nu avoisinent 6. Objet le plus faible masque tout ce qui est moins lumineux que le nombre choisi. Les préréglages sont des limites typiques : Ville 3,5, Banlieue 4,5, Campagne 5,5 et Sombre 6,4, un ciel très noir.
+    </string>
+    <string name="sky_star_colors" translation_description="Label for the Layers-sheet switch that tints bright stars by their true color (for example, Betelgeuse orange and Rigel blue-white).">Couleurs des étoiles</string>
+    <string name="sky_star_colors_hint" translation_description="Short explanation under the Star colors switch. Faint stars look white to the eye, so only bright stars are tinted.">
+    Teinte les étoiles brillantes selon leur couleur réelle. Les étoiles faibles restent blanches.
+    </string>
+    <string name="sky_zoom_reveals" translation_description="Switch in the Layers sheet's Sky section. When on, zooming in shows fainter objects.">Révéler des objets plus faibles en zoomant</string>
+    <string name="sky_zoom_reveals_hint" translation_description="Short explanation under the zoom switch. Faintest object is the name of the slider above it.">Zoomer révèle des objets jusqu\'à 1,5 magnitude plus faibles que la limite.</string>
+    <string name="check_my_sky" translation_description="Button in the Layers sheet's Sky section that starts a short guided test of how dark the user's sky is.">Tester mon ciel</string>
+    <string name="check_my_sky_hint" translation_description="Short explanation under the Check my sky button. Faintest object is the name of the slider above it.">Indiquez les étoiles que vous voyez. Cela règle Objet le plus faible.</string>
+    <string name="check_my_sky_prompt" translation_description="Instruction in the Check my sky dialog. %1$s is a constellation or star cluster name, such as Orion.">
+    Levez les yeux vers %1$s. Appuyez sur le groupe d\'étoiles le moins lumineux, noté A, B, C, etc., que vous pouvez distinguer. Les groupes moins lumineux sont plus loin dans l\'alphabet.
+    </string>
+    <string name="check_my_sky_direction" translation_description="Line in the Check my sky dialog telling the user which way to face. %1$s is a compass direction such as south-west, %2$s is how high to look, such as about halfway up the sky.">Regardez vers %1$s, %2$s.</string>
+    <string name="compass_north" translation_description="Compass direction, lower case, used mid-sentence after Face.">le nord</string>
+    <string name="compass_north_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">le nord-est</string>
+    <string name="compass_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">l\'est</string>
+    <string name="compass_south_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">le sud-est</string>
+    <string name="compass_south" translation_description="Compass direction, lower case, used mid-sentence after Face.">le sud</string>
+    <string name="compass_south_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">le sud-ouest</string>
+    <string name="compass_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">l\'ouest</string>
+    <string name="compass_north_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">le nord-ouest</string>
+    <string name="sky_height_low" translation_description="How high to look, following a compass direction: close to the horizon.">bas dans le ciel</string>
+    <string name="sky_height_halfway" translation_description="How high to look, following a compass direction: halfway between the horizon and straight up.">environ à mi-hauteur dans le ciel</string>
+    <string name="sky_height_high" translation_description="How high to look, following a compass direction: well above halfway.">haut dans le ciel</string>
+    <string name="sky_height_overhead" translation_description="How high to look, following a compass direction: nearly straight up.">presque à la verticale</string>
+    <string name="check_my_sky_none" translation_description="Button in the Check my sky dialog for someone who cannot see even the brightest group.">Je ne vois aucun de ces groupes</string>
+    <string name="check_my_sky_cancel" translation_description="Button that closes the Check my sky dialog without changing anything.">Annuler</string>
+    <string name="check_my_sky_group" translation_description="Spoken label of a button in the Check my sky dialog. %1$s is a letter such as A.">Groupe %1$s</string>
+    <string name="check_my_sky_diagram" translation_description="Spoken description of the star chart in the Check my sky dialog. %1$s is a constellation or star cluster name.">Carte montrant %1$s avec des groupes d\'étoiles marqués par une lettre</string>
+    <string name="asterism_little_dipper" translation_description="Name of the Little Dipper, a small group of stars near the north celestial pole.">la Petite Casserole</string>
+    <!-- tm:omitted name="asterism_orion" reason="identical_to_source" -->
+    <string name="asterism_pleiades" translation_description="Name of the Pleiades star cluster, with a definite article for use in a sentence.">les Pléiades</string>
+    <string name="asterism_scorpius" translation_description="Name of the constellation Scorpius, the scorpion, with a definite article if the language needs one in a sentence.">le Scorpion</string>
+    <string name="check_my_sky_unavailable_light" translation_description="Reason shown under the disabled Check my sky button when the sky is too bright for the test.">Disponible à la nuit tombée.</string>
+    <string name="check_my_sky_unavailable_stars" translation_description="Reason shown under the disabled Check my sky button when no suitable star group is high enough in the sky.">Aucune étoile adaptée n\'est visible pour le moment.</string>
+    <string name="check_my_sky_unavailable_location" translation_description="Reason shown under the disabled Check my sky button when the app does not know where the user is.">Nécessite votre position.</string>
+    <string name="sky_bright_star_glow" translation_description="Label for the Layers-sheet switch that draws a faint soft glow around the brightest stars and planets, so they stand out.">Lueur des étoiles brillantes</string>
+    <string name="sky_bright_star_glow_hint" translation_description="Short explanation under the Bright star glow switch. Night mode is the dim red display mode.">
+    Une douce lueur autour des étoiles et planètes les plus brillantes. Désactivée en mode nuit.
+    </string>
     <string name="show_layers" translation_description="Accessibility description and label for the button opening the layer-visibility sheet, which holds the layers that do not fit on the rail plus display options.">Plus de calques et d\'options</string>
     <string name="more_button" translation_description="Accessibility label and tooltip for the map-screen button (three vertical dots) opening the overflow menu of further destinations such as Gallery and Settings.">Plus d\'options</string>
     <string name="night_mode">Mode Nuit</string>
@@ -165,6 +229,7 @@ Luminosité des lignes : normale, brillante ou très brillante, pour le crépusc
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">Position</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">Galerie du ciel</string>
     <string name="settings_button">Paramètres</string>
+    <string name="compass_button" translation_description="Name of the Compass screen, which shows how well the phone\'s compass is calibrated and how to calibrate it: its menu entry, its button in Diagnostics and its title bar">Boussole</string>
     <string name="help_button">Aide</string>
     <string name="tutorial_button">Tutoriel</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">Nouveautés</string>
@@ -336,6 +401,8 @@ Luminosité des lignes : normale, brillante ou très brillante, pour le crépusc
     <string name="object_info_find_in_sky" tm_human="true">Trouver dans le ciel</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">Fermer</string>
     <string name="object_info_tap_to_close">Appuyer pour fermer</string>
+    <string name="label_too_faint" translation_description="Map label for an object the user searched for but the Faintest object setting would hide, so the user knows why it vanishes when the search ends. %1$s is the object's name, such as Neptune.">%1$s · trop faible</string>
+    <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest object setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">Trop faible pour être vu d\'ici sans jumelles</string>
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">Éclipse lunaire totale</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">Éclipse lunaire partielle</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">Éclipse lunaire pénombrale</string>
@@ -436,7 +503,19 @@ Luminosité des lignes : normale, brillante ou très brillante, pour le crépusc
     </string>
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6 500 années-lumière</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">11 années-lumière de diamètre</string>
-    <string name="warm_welcome_slide3_title">Capteurs et étalonnage</string>
+    <string name="warm_welcome_slide3_title" translation_description="Title for the third slide of the Warm Welcome onboarding, which sets expectations about the phone's compass">À propos de la boussole de votre téléphone</string>
+    <string name="warm_welcome_compass_approx_title" translation_description="Bold heading of the first row on the third Warm Welcome slide: the phone's compass is not exact">C\'est approximatif</string>
+    <string name="warm_welcome_compass_approx_desc" translation_description="Sentence under the first row heading on the third Warm Welcome slide">
+    La boussole des téléphones est souvent décalée de quelques degrés et cela varie beaucoup selon les appareils. Sky Map ne sera pas plus précis que votre téléphone.
+    </string>
+    <string name="warm_welcome_compass_magnets_title" translation_description="Bold heading of the second row on the third Warm Welcome slide: magnets and metal disturb the compass">Les aimants et le métal la perturbent</string>
+    <string name="warm_welcome_compass_magnets_desc" translation_description="Sentence under the second row heading on the third Warm Welcome slide">
+    Coques magnétiques, supports de voiture, rambardes et appareils électroniques à proximité. Si le ciel semble incorrect, essayez sans la coque.
+    </string>
+    <string name="warm_welcome_compass_figure8_title" translation_description="Bold heading of the third row on the third Warm Welcome slide: the figure-8 wave gesture, only when the app asks for it">Faites un 8 quand on vous le demande</string>
+    <string name="warm_welcome_compass_figure8_desc" translation_description="Sentence under the third row heading on the third Warm Welcome slide. The bold word is the point of the sentence: keep it bold. Please do not change the &lt; and &gt; markup"><![CDATA[Agiter l\'appareil réinitialise la boussole, mais cela <b>ne peut pas</b> corriger les interférences ou un matériel défectueux.]]></string>
+    <string name="warm_welcome_no_gyroscope" translation_description="Gentle note on the third Warm Welcome slide when the device has a compass and accelerometer but no gyroscope, so the map still works but moves less smoothly">Sans gyroscope : le ciel défilera moins fluidement</string>
+    <string name="warm_welcome_sensors_ready" translation_description="Single status line on the third Warm Welcome slide when the compass and motion sensors are all present">Boussole et capteurs de mouvement prêts</string>
     <string name="warm_welcome_slide3_no_sensors" tm_human="true" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[Votre appareil semble manquer des capteurs nécessaires pour le suivi automatique. Ne vous inquiétez pas, vous pouvez toujours explorer l\'intégralité du cosmos en <b>Mode Manuel</b> !]]></string>
     <string name="warm_welcome_skip">Ignorer</string>
     <string name="warm_welcome_next">Suivant</string>
@@ -578,6 +657,7 @@ Luminosité des lignes : normale, brillante ou très brillante, pour le crépusc
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Inverser Z magnétique</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Correction magnétique</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Direction de vue</string>
+    <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Rappels de précision de la boussole</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">Gigue (brute)</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">Gigue (lissée)</string>
     <!-- tm:omitted name="diagnostics_jitter_format" reason="identical_to_source" -->
@@ -624,6 +704,40 @@ Luminosité des lignes : normale, brillante ou très brillante, pour le crépusc
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Ignorer</string>
     <!-- tm:omitted name="settings_ok" reason="identical_to_source" -->
+    <string name="compass_phone_reports" translation_description="Small caption on the Compass screen above the compass calibration level the phone reports, e.g. Good">Votre téléphone indique</string>
+    <string name="compass_level_unknown" translation_description="Compass calibration level on the Compass screen, before the phone has reported one. Shown in large type. Keep short">Inconnu</string>
+    <string name="compass_level_uncalibrated" translation_description="Lowest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Non calibré</string>
+    <string name="compass_level_poor" translation_description="Second of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Faible</string>
+    <string name="compass_level_ok" translation_description="Third of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Correct</string>
+    <string name="compass_level_good" translation_description="Highest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Bon</string>
+    <string name="compass_level_no_contact" translation_description="Compass calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness. Shown in large type. Keep short">Aucun contact</string>
+    <string name="compass_figure_eight_description" translation_description="Accessibility description of the animation on the Compass screen">Un téléphone traçant un 8</string>
+    <string name="compass_wave_title" translation_description="Instruction on the Compass screen when the compass is uncalibrated or poorly calibrated">Faites un 8 avec votre téléphone</string>
+    <string name="compass_wave_body" translation_description="Explains the figure-8 motion on the Compass screen, under Wave your phone in a figure-8">Tracez lentement un grand 8 plusieurs fois tout en tournant le poignet.</string>
+    <string name="compass_nearly_title" translation_description="Instruction on the Compass screen when the compass calibration is OK, one step below Good">On y est presque</string>
+    <string name="compass_nearly_body" translation_description="Shown on the Compass screen under Nearly there. Good is the highest calibration level">Quelques autres 8 lents devraient suffire pour passer à Bon.</string>
+    <string name="compass_good_title" translation_description="Shown on the Compass screen when the compass calibration is Good">Inutile de calibrer</string>
+    <string name="compass_good_body" translation_description="Shown on the Compass screen under No need to calibrate">
+    Votre téléphone est satisfait de sa boussole. L\'agiter davantage ne l\'améliorera pas.
+    </string>
+    <string name="compass_watch_how" translation_description="Link on the Compass screen to a video demonstrating the figure-8 calibration motion">Voir comment faire</string>
+    <string name="compass_callout_title" translation_description="Heading of a callout on the Compass screen: a Good calibration level does not guarantee the compass points the right way">« Bon » ne veut pas toujours dire précis</string>
+    <string name="compass_callout_body" translation_description="Callout text on the Compass screen, followed by a short list of things that disturb the phone\'s compass">
+    Sky Map ne peut pointer que dans la direction indiquée par la boussole de votre téléphone et ne peut pas la corriger. Si le ciel semble toujours décalé, quelque chose à proximité perturbe probablement le champ magnétique :
+    </string>
+    <string name="compass_callout_case" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Retirez-le d\'une coque ou d\'un support magnétique</string>
+    <string name="compass_callout_metal" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Éloignez-vous des voitures, rambardes et enceintes</string>
+    <string name="compass_callout_indoors" translation_description="List item in the Compass screen\'s callout: a cause of compass error">À l\'intérieur, l\'acier du bâtiment peut aussi fausser la mesure</string>
+    <string name="compass_done" translation_description="Button that closes the Compass screen">Terminé</string>
+    <string name="compass_snackbar_message" translation_description="Notice at the bottom of the sky map when the phone reports low compass accuracy. A figure-8 is the motion of waving the phone to recalibrate its compass. Followed by a Show me button and a close button">
+    La boussole de votre téléphone est peut-être imprécise. Un mouvement en 8 peut aider.
+    </string>
+    <string name="compass_snackbar_repeat_message" translation_description="Notice at the bottom of the sky map shown instead of the usual low-accuracy notice once the user has closed it several times. Followed by the buttons Stop reminders and Show me">
+    Votre téléphone signale toujours une faible précision de la boussole. Voulez-vous arrêter ces rappels ?
+    </string>
+    <string name="compass_snackbar_show_me" translation_description="Button on the low compass accuracy notice that opens the Compass screen, which explains how to calibrate. Keep short">Me montrer</string>
+    <string name="compass_snackbar_stop" translation_description="Button on the repeated low compass accuracy notice that turns these notices off for good. Keep short">Arrêter les rappels</string>
+    <string name="compass_snackbar_close" translation_description="Accessibility description of the X button that closes the low compass accuracy notice">Fermer</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">
     Cet appareil n\'a pas de boussole ni de capteurs de mouvement, donc Sky Map ne peut pas suivre votre orientation. Faites glisser la carte manuellement à la place.
     </string>
@@ -722,6 +836,7 @@ Luminosité des lignes : normale, brillante ou très brillante, pour le crépusc
     </string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">La Station Spatiale</string>
     <!-- tm:omitted name="satellite_name_tiangong" reason="identical_to_source" -->
+    <!-- tm:omitted name="gallery_label_iss" reason="identical_to_source" -->
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">Max %1$d°, mag %2$.1f</string>
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">Ce soir</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">Ce soir</string>
