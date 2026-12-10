@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shipped Remote Config defaults, applied before the first fetch completes. Keys match
-     the Experiment enum; kept in sync with ExperimentConfig.Static's fdroid default. -->
+     the Experiment enum; kept in sync with ExperimentConfig.Static's fdroid default, except
+     announcements_v2_enabled: on here, off where there is no source of messages. -->
 <defaultsMap>
     <entry>
         <key>notifications_enabled</key>
@@ -24,7 +25,7 @@
     </entry>
     <entry>
         <key>announcements_v2_enabled</key>
-        <value>false</value>
+        <value>true</value>
     </entry>
     <entry>
         <key>ar_debug_stamp_enabled</key>
