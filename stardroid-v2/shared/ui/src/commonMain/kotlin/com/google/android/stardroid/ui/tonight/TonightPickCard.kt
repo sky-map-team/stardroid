@@ -44,9 +44,6 @@ import com.google.android.stardroid.catalog.Equipment
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberCelestialImage
 import com.google.android.stardroid.ui.resources.Res
-import com.google.android.stardroid.ui.resources.tonight_equipment_binoculars
-import com.google.android.stardroid.ui.resources.tonight_equipment_naked_eye
-import com.google.android.stardroid.ui.resources.tonight_equipment_telescope
 import com.google.android.stardroid.ui.resources.tonight_find
 import com.google.android.stardroid.ui.resources.tonight_pick_algol
 import com.google.android.stardroid.ui.resources.tonight_pick_best
@@ -243,15 +240,10 @@ private fun PickImage(
 
 @Composable
 private fun EquipmentChip(equipment: Equipment) {
-    val (icon, label) =
-        when (equipment) {
-            Equipment.NAKED_EYE -> NakedEyeIcon to Res.string.tonight_equipment_naked_eye
-            Equipment.BINOCULARS -> BinocularsIcon to Res.string.tonight_equipment_binoculars
-            Equipment.TELESCOPE -> TelescopeIcon to Res.string.tonight_equipment_telescope
-        }
+    val glyph = equipmentGlyph(equipment)
     Chip(
-        icon,
-        stringResource(label),
+        glyph.icon,
+        stringResource(glyph.label),
         MaterialTheme.colorScheme.secondaryContainer,
         MaterialTheme.colorScheme.onSecondaryContainer,
     )

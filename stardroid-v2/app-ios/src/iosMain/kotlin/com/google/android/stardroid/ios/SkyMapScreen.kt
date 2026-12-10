@@ -249,6 +249,10 @@ private fun SkyMapScreen(
                 covered = covered,
                 onIdleChanged = { mapIdle = it },
                 mapApiKey = GEOAPIFY_MAPS_API_KEY.takeUnless { it == "unset" || it.isEmpty() },
+                onCardShown = tonightViewModel::cardShown,
+                onCardClosed = tonightViewModel::cardClosed,
+                onSearchStarted = tonightViewModel::searchStarted,
+                onSearchEnded = tonightViewModel::searchEnded,
             ) { onTap, onDoubleTap ->
                 MetalSky(map, onTap, onDoubleTap)
             }
@@ -274,6 +278,7 @@ private fun SkyMapScreen(
                         pages = emptyList()
                         locationViewModel.requestSheet()
                     },
+                    widgetRow = null,
                 )
             }
             // The edge swipe closes a page, as Android's system back pops its destination.

@@ -24,11 +24,14 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.rememberVectorPainter
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.toUpperCase
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.google.android.stardroid.catalog.Equipment
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.ui.common.formatForLocale
@@ -52,6 +55,7 @@ import com.google.android.stardroid.ui.resources.object_info_size
 import com.google.android.stardroid.ui.resources.object_info_spectral_class
 import com.google.android.stardroid.ui.resources.object_info_tonight
 import com.google.android.stardroid.ui.resources.object_info_too_faint
+import com.google.android.stardroid.ui.tonight.observingNoteGlyph
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -101,6 +105,7 @@ internal fun OtherNames(names: List<String>) {
 @Composable
 internal fun FunFactBox(
     text: String,
+    icon: Painter = painterResource(Res.drawable.ic_lightbulb),
     iconDescription: String? = stringResource(Res.string.object_info_fun_fact_label),
 ) {
     Row(
@@ -115,7 +120,7 @@ internal fun FunFactBox(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Icon(
-            painter = painterResource(Res.drawable.ic_lightbulb),
+            painter = icon,
             contentDescription = iconDescription,
             tint = MaterialTheme.colorScheme.onSecondaryContainer,
             modifier = Modifier.padding(top = 1.dp).size(18.dp),
@@ -128,12 +133,20 @@ internal fun FunFactBox(
     }
 }
 
-/** "What you'll see" for the few objects that carry an observing note; styled as the fun fact. */
+/**
+ * "What you'll see" for the few objects that carry an observing note: styled as the fun fact,
+ * with the eye, binoculars or telescope the note assumes (D151n).
+ */
 @Composable
-internal fun ObservingNoteBox(note: String) {
+internal fun ObservingNoteBox(
+    note: String,
+    equipment: Equipment?,
+) {
+    val glyph = observingNoteGlyph(equipment)
     FunFactBox(
         text = formattedStringResource(Res.string.object_info_observing_note, note),
-        iconDescription = null,
+        icon = rememberVectorPainter(glyph.icon),
+        iconDescription = stringResource(glyph.label),
     )
 }
 

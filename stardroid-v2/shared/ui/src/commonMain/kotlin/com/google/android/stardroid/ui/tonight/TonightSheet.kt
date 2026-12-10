@@ -75,6 +75,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The Tonight sheet (D149). [nightMode] is for the pick's photo, which needs the red tint
  * explicitly; [onSetLocation] opens the map's location sheet, from the pick's no-location line.
+ * [widgetRow] offers the Tonight widget at the bottom (D151o); null where there are no widgets.
  */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -85,6 +86,7 @@ fun TonightSheet(
     onSearch: (String) -> Unit,
     onFind: (String) -> Unit,
     onSetLocation: () -> Unit,
+    widgetRow: (@Composable () -> Unit)? = null,
 ) {
     val visible by viewModel.visible.collectAsState()
     val state by viewModel.state.collectAsState()
@@ -96,12 +98,12 @@ fun TonightSheet(
             nightMode = nightMode,
             onOpenObject = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_CARD, it)
-                viewModel.close()
+                viewModel.leave(TonightExit.CARD, it)
                 onOpenObject(it)
             },
             onOpenComingUp = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_COMING_UP, it)
-                viewModel.close()
+                viewModel.leave(TonightExit.CARD, it)
                 onOpenObject(it)
             },
             onSearch = {
@@ -110,23 +112,24 @@ fun TonightSheet(
             },
             onFind = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_FIND, it)
-                viewModel.close()
+                viewModel.leave(TonightExit.FIND, it)
                 onFind(it)
             },
             onOpenPick = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_PICK_CARD, it)
-                viewModel.close()
+                viewModel.leave(TonightExit.CARD, it)
                 onOpenObject(it)
             },
             onFindPick = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_PICK_FIND, it)
-                viewModel.close()
+                viewModel.leave(TonightExit.FIND, it)
                 onFind(it)
             },
             onSetLocation = {
                 viewModel.close()
                 onSetLocation()
             },
+            widgetRow = widgetRow,
         )
     }
 }
@@ -142,6 +145,7 @@ internal fun TonightContent(
     onOpenPick: (String) -> Unit,
     onFindPick: (String) -> Unit,
     onSetLocation: () -> Unit,
+    widgetRow: (@Composable () -> Unit)? = null,
 ) {
     Column(
         Modifier
@@ -194,6 +198,7 @@ internal fun TonightContent(
             )
             state.comingUp.forEach { ComingUpItem(it, onOpenComingUp) }
         }
+        widgetRow?.invoke()
     }
 }
 

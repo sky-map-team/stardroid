@@ -49,23 +49,50 @@ fun WidgetPromoRow(
         } else {
             AnalyticsEvents.WIDGET_PIN_SOURCE_MOON_CARD
         }
+    WidgetPitchRow(
+        placed = placed,
+        receiver = MoonWidgetReceiver::class.java,
+        source = source,
+        title =
+            stringResource(
+                if (sunCard) R.string.sun_widget_promo_title else R.string.moon_widget_promo_title,
+            ),
+        subtitle =
+            stringResource(
+                if (sunCard) {
+                    R.string.sun_widget_promo_subtitle
+                } else {
+                    R.string.moon_widget_promo_subtitle
+                },
+            ),
+        modifier = Modifier.padding(top = 12.dp),
+    )
+}
+
+/** The pitch while no [receiver] widget is [placed], then a quiet "Add widget". */
+@Composable
+internal fun WidgetPitchRow(
+    placed: Boolean,
+    receiver: Class<*>,
+    source: String,
+    title: String,
+    subtitle: String,
+    modifier: Modifier = Modifier,
+) {
     if (placed) {
         Row(
             horizontalArrangement = Arrangement.End,
             verticalAlignment = Alignment.CenterVertically,
             modifier = Modifier.fillMaxWidth(),
         ) {
-            AddWidgetButton(MoonWidgetReceiver::class.java, source)
+            AddWidgetButton(receiver, source)
         }
         return
     }
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerHighest,
         shape = MaterialTheme.shapes.large,
-        modifier =
-            Modifier
-                .fillMaxWidth()
-                .padding(top = 12.dp),
+        modifier = modifier.fillMaxWidth(),
     ) {
         Column(
             modifier = Modifier.padding(start = 14.dp, top = 12.dp, end = 12.dp, bottom = 8.dp),
@@ -77,24 +104,9 @@ fun WidgetPromoRow(
                     tint = MaterialTheme.colorScheme.onSurface,
                 )
                 Column(modifier = Modifier.weight(1f)) {
+                    Text(title, style = MaterialTheme.typography.titleSmall)
                     Text(
-                        stringResource(
-                            if (sunCard) {
-                                R.string.sun_widget_promo_title
-                            } else {
-                                R.string.moon_widget_promo_title
-                            },
-                        ),
-                        style = MaterialTheme.typography.titleSmall,
-                    )
-                    Text(
-                        stringResource(
-                            if (sunCard) {
-                                R.string.sun_widget_promo_subtitle
-                            } else {
-                                R.string.moon_widget_promo_subtitle
-                            },
-                        ),
+                        subtitle,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -102,7 +114,7 @@ fun WidgetPromoRow(
             }
             // Below the text: the dialog is too narrow to hold both side by side.
             AddWidgetButton(
-                MoonWidgetReceiver::class.java,
+                receiver,
                 source,
                 modifier = Modifier.align(Alignment.End).padding(top = 4.dp),
                 outlined = true,

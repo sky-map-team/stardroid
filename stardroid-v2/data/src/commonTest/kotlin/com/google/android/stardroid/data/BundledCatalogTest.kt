@@ -256,6 +256,16 @@ class BundledCatalogTest {
         }
 
     @Test
+    fun poolObjectsCarryTheirEquipmentOnTheCard() =
+        runTest {
+            val m45 = repository.objectInfo(CelestialObjectId("dso/m45"), english)!!
+            val jupiter = repository.objectInfo(CelestialObjectId("planet/jupiter"), english)!!
+
+            assertThat(m45.equipment).isEqualTo(Equipment.NAKED_EYE)
+            assertThat(jupiter.equipment).isNull()
+        }
+
+    @Test
     fun meteorShowersKnowTheirRadiantConstellations() =
         runTest {
             val showers = repository.meteorShowers(english).first().associateBy { it.id.value }

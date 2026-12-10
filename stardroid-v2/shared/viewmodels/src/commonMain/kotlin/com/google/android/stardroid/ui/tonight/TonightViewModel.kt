@@ -99,6 +99,13 @@ data class ComingUpRow(
     val targetId: String,
 )
 
+/** How a tap left the sheet, so the sheet knows what to come back from (D151p). */
+enum class TonightExit {
+    /** An info card opened from a highlight, the pick or a Coming up row. */
+    CARD,
+    FIND,
+}
+
 /** The platform's wording for the sheet: the shared sentences and its own clock and date. */
 class TonightWords(
     val text: NotificationText,
@@ -142,25 +149,103 @@ class TonightViewModel(
 
     private var loading: Job? = null
 
+    // Set when a tap in the sheet closed it; ending that trip brings the sheet back (D151p).
+    // Keyed to the object, so a card or search started elsewhere meanwhile can't consume it.
+    // Only by id, though: the same object's card or search from elsewhere would; accepted, as it
+    // needs the sheet's own to have gone without ever being reported.
+    private data class Trip(
+        val exit: TonightExit,
+        val objectId: String,
+        // CARD only: the card has appeared, so a card change is its see-also and moves the key.
+        val shown: Boolean = false,
+    )
+
+    private var trip: Trip? = null
+
+    internal val pendingReturn: TonightExit? get() = trip?.exit
+
     /** [source] is one of `AnalyticsEvents.TONIGHT_SOURCE_*`. */
     fun open(source: String) {
         analytics.trackEvent(
             AnalyticsEvents.TONIGHT_SHEET_OPENED_EVENT,
             mapOf(AnalyticsEvents.TONIGHT_SOURCE to source),
         )
-        _visible.value = true
+        trip = null
         _state.value = null
+        show()
+    }
+
+    private fun show() {
+        _visible.value = true
         loading?.cancel()
         loading =
             viewModelScope.launch {
                 // Opened from a notification tap: a catalog or I/O failure shows an empty sheet
                 // rather than taking the app down.
                 val built = guarded { build() }
-                _state.value = built?.state ?: EMPTY
+                // A returning sheet keeps its last pick until the new one is in, so the pick
+                // doesn't flash back to the placeholder; the rest is fresh.
+                val oldPick = _state.value?.pick?.takeIf { built?.finish != null }
+                val fresh = built?.state ?: EMPTY
+                _state.value = if (oldPick != null) fresh.copy(pick = oldPick) else fresh
                 // The pick can take over a second the first time, so the sheet shows first.
                 val finish = built?.finish ?: return@launch
                 _state.value = guarded { finish() } ?: built.state.copy(pick = null)
             }
+    }
+
+    /** Closes the sheet for [objectId]'s card or Find; ending that reopens it (D151p). */
+    fun leave(
+        exit: TonightExit,
+        objectId: String,
+    ) {
+        hide()
+        trip = Trip(exit, objectId)
+    }
+
+    /**
+     * A card appeared on the map: the sheet's own, a see-also from it (which moves the key), or an
+     * unrelated one before the sheet's own appeared, which ends the trip.
+     */
+    fun cardShown(objectId: String) {
+        val t = trip?.takeIf { it.exit == TonightExit.CARD } ?: return
+        trip =
+            when {
+                t.shown -> t.copy(objectId = objectId)
+                t.objectId == objectId -> t.copy(shown = true)
+                else -> null
+            }
+    }
+
+    /** The map's card went, however it was closed: back to the sheet if the sheet opened it. */
+    fun cardClosed(objectId: String) {
+        val t = trip ?: return
+        if (t.exit == TonightExit.CARD && t.shown && t.objectId == objectId) reopen()
+    }
+
+    /** A search began; one for anything but the sheet's Find ends the trip. */
+    fun searchStarted(objectId: String?) {
+        val t = trip ?: return
+        if (t.exit == TonightExit.FIND && t.objectId != objectId) trip = null
+    }
+
+    /**
+     * A search ended: by Back ([back] true), which returns to the sheet if the sheet started it,
+     * or any other way (its cancel button, or cleared by code), which ends the trip.
+     */
+    fun searchEnded(
+        objectId: String?,
+        back: Boolean,
+    ) {
+        val t = trip ?: return
+        if (t.exit != TonightExit.FIND || t.objectId != objectId) return
+        if (back) reopen() else trip = null
+    }
+
+    // Not logged as an open: it is the same visit to the sheet.
+    private fun reopen() {
+        trip = null
+        show()
     }
 
     /** A tap in the sheet; [action] is one of `AnalyticsEvents.TONIGHT_ACTION_*`. */
@@ -178,6 +263,11 @@ class TonightViewModel(
     }
 
     fun close() {
+        hide()
+        trip = null
+    }
+
+    private fun hide() {
         loading?.cancel()
         _visible.value = false
     }
