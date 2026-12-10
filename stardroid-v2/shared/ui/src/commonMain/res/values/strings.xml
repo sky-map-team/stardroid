@@ -186,7 +186,7 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">What\'s new</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">Widgets</string>
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">Sky Map has widgets for your Home Screen and Lock Screen. iOS doesn\'t let apps add widgets for you, so you add them yourself.</string>
-    <!-- Widget names and descriptions: Android\'s widget picker, the iOS widget gallery
+    <!-- Widget names and descriptions: Android's widget picker, the iOS widget gallery
          (exportWidgetStrings) and the iOS explainer sheet. -->
     <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the widget picker or gallery and in the app\'s widget list. Keep it short">Moon &amp; Sun</string>
     <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown in the widget picker or gallery and in the app\'s widget list">The Moon\'s phase, illumination and rise and set times. At its wider size it adds sunrise, sunset and the length of the day.</string>
