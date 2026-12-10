@@ -263,11 +263,7 @@ class SearchViewModel(
         }
     }
 
-    /**
-     * The object [submit] would select for [query], without selecting it: an exact name, else a
-     * sole hit. Null for coordinates, no hits and several inexact hits, where a search has to
-     * show the user something instead.
-     */
+    /** The object [submit] would select for [query], without selecting it; else null. */
     suspend fun resolveObjectId(query: String): CelestialObjectId? {
         val q = query.trim()
         if (q.isEmpty() || CoordinateParser.parseCoordinates(q) != null) return null
@@ -276,8 +272,9 @@ class SearchViewModel(
 
     private fun chooseHit(
         hits: List<SearchHit>,
-        q: String,
-    ): SearchHit? = hits.firstOrNull { it.name.equals(q, ignoreCase = true) } ?: hits.singleOrNull()
+        query: String,
+    ): SearchHit? =
+        hits.firstOrNull { it.name.equals(query, ignoreCase = true) } ?: hits.singleOrNull()
 
     override fun onCleared() {
         searchPin.pin(null)

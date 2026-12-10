@@ -106,11 +106,7 @@ fun TonightSheet(
                 onOpenObject(it)
             },
             onNoticeFind = { viewModel.findForNotice(it, resolveQuery, onFind, onSearch) },
-            onFind = {
-                viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_FIND, it)
-                viewModel.leave(TonightExit.FIND, it)
-                onFind(it)
-            },
+            onFind = { viewModel.find(it, onFind) },
             onOpenPick = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_PICK_CARD, it)
                 viewModel.leave(TonightExit.CARD, it)
@@ -314,7 +310,7 @@ private fun Highlight(
     }
 }
 
-/** The one Find button: highlight rows, the pick and notices all use it. */
+// One style for every Find in the sheet (D151q).
 @Composable
 internal fun FindButton(onClick: () -> Unit) {
     OutlinedButton(onClick = onClick, modifier = Modifier.heightIn(min = 44.dp)) {

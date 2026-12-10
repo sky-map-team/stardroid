@@ -771,6 +771,17 @@ class SearchViewModelTest {
         }
 
     @Test
+    fun `resolving prefers an exact name over other hits`() =
+        testScope.runCurrentTest {
+            repository.hits =
+                listOf(
+                    SearchHit(CelestialObjectId("star/b"), "Mizar B", null, null, null),
+                    SearchHit(CelestialObjectId("star/a"), "Mizar", null, null, null),
+                )
+            assertThat(viewModel().resolveObjectId("mizar")).isEqualTo(CelestialObjectId("star/a"))
+        }
+
+    @Test
     fun `several inexact hits leave the list standing without a target`() =
         testScope.runCurrentTest {
             val one =

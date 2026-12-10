@@ -503,6 +503,37 @@ class TonightViewModelTest {
         }
 
     @Test
+    fun `a notice find still resolving is dropped when the sheet is dismissed`() =
+        runTest(dispatcher) {
+            val vm = openedViewModel()
+            val resolved = CompletableDeferred<String?>()
+            var found: String? = null
+            vm.findForNotice("mars", { resolved.await() }, { found = it }, {})
+            runCurrent()
+            vm.close()
+            resolved.complete(MARS)
+            runCurrent()
+
+            assertThat(found).isNull()
+            assertThat(vm.pendingReturn).isNull()
+        }
+
+    @Test
+    fun `a second tap on a notice find replaces the first`() =
+        runTest(dispatcher) {
+            val vm = openedViewModel()
+            val first = CompletableDeferred<String?>()
+            val found = mutableListOf<String>()
+            vm.findForNotice("mars", { first.await() }, { found += it }, {})
+            runCurrent()
+            vm.findForNotice("mars", { MARS }, { found += it }, {})
+            first.complete(MARS)
+            runCurrent()
+
+            assertThat(found).isEqualTo(listOf(MARS))
+        }
+
+    @Test
     fun `back from a different search leaves the sheet closed`() =
         runTest(dispatcher) {
             val vm = openedViewModel()
