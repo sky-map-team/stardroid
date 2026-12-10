@@ -79,7 +79,7 @@ Not in scope: weather, an observing log, the widget, the digest (§8).
 | 1 | Title "Tonight", with the date on the right | always | §4.1 |
 | 2 | Header: sunset, dark sky, sunrise, with icons | a location is known | §4 |
 | 3 | Night timeline | a location is known and the Sun sets | §5 |
-| 4 | "From the Sky Map team" and its notices | a notice is active (unchanged) | D149 §5 |
+| 4 | "From the Sky Map team" and its notices | a notice is active (its Search is now Find, D151q) | D149 §5, §4.4 |
 | 5 | Highlights, each with Find | any highlight | §4.4 |
 | 5′ | "Quiet sky tonight" and "No planets or events stand out." | no highlights | §4.5 |
 | 6 | "Tonight's pick" heading and card | a pick qualifies | §6 |
@@ -211,7 +211,8 @@ Rows keep today's look and wording (dot, `TonightRow.text`, `TonightRow.trailing
 card). Each gains a trailing **Find** button:
 
 - An `OutlinedButton` at least 44 dp tall, the `FindIcon` (16 dp) and `tonight_find` = "Find",
-  in `colorScheme.primary`.
+  in `colorScheme.primary`. It is one composable, `FindButton`, which the pick and a notice use
+  too (D151q).
 - Tapping it closes the sheet and calls a new `TonightSheet` parameter
   `onFind: (objectId: String) -> Unit` with the row's `targetId`. Tapping the rest of the row
   still opens the card.
@@ -235,6 +236,14 @@ card). Each gains a trailing **Find** button:
   view model, so iOS gets the same: the info card and the search there are the same shared
   composables over the map, and the sheet a `ModalBottomSheet` over them, so returning needs
   nothing iOS-specific (Back is the edge swipe).
+
+A notice with a search query (D149 §5) gets the same button, left-aligned under its text,
+replacing its old Search text button. A notice carries a free-text query, not an id, so
+`SearchViewModel.resolveObjectId` resolves it the way a submit would choose: an exact name, else
+a sole hit (coordinates and no or several inexact hits resolve to nothing). One object: it acts
+as a row's Find (logs `TONIGHT_ACTION_FIND` with the id, `leave(FIND, id)`, then `onFind(id)`), so
+Back returns to the sheet. Anything else runs the search as before and sets no return trip
+(`TonightViewModel.findForNotice`).
 
 ### 4.5 Quiet state
 
@@ -614,8 +623,8 @@ Heading: `tonight_pick_heading` = "Tonight\'s pick" (`titleSmall`, `onSurfaceVar
    `tonight_pick_where_now` = "High in the %1$s now · best around %2$s".
 5. **Note** (`bodyMedium`): `observingNote`, or the card's `description` when there is none.
 6. **Reason chip** (§6.5), when there is one.
-7. **Buttons**: a filled `Button` with `FindIcon` and `tonight_find` ("Find"), and a `TextButton`
-   `tonight_pick_more` = "More about it", which opens the card. Find works as in §4.4, and Back
+7. **Buttons**: the shared outlined `FindButton` (§4.4, D151q), and a `TextButton`
+   `tonight_pick_more` = "Read more", which opens the card. Find works as in §4.4, and Back
    from the card or the Find returns to the sheet (D151p, §4.4).
 
 No location: instead of the card, one line `tonight_pick_no_location` = "Set your location to see
@@ -675,7 +684,7 @@ As built (W8):
   first, as Find does). It doesn't log the menu's `location_opened`. `MapScreen` always clears the
   flag when it sees it and drops it while something covers the map, so it can't open the sheet
   later, out of context.
-- **Analytics:** "More about it" and the image log `pick_card`, Find logs `pick_find` (§9).
+- **Analytics:** "Read more" and the image log `pick_card`, Find logs `pick_find` (§9).
 
 ### 6.7 Simulation before UI
 
@@ -1098,7 +1107,7 @@ sections above; this is the checklist.
 | `tonight_equipment_telescope` | Telescope | W8 |
 | `tonight_pick_where` | High in the %1$s from %2$s · best around %3$s | W8 |
 | `tonight_pick_where_now` | High in the %1$s now · best around %2$s | W8 |
-| `tonight_pick_more` | More about it | W8 |
+| `tonight_pick_more` | Read more | W8 |
 | `tonight_pick_no_location` | Set your location to see tonight\'s pick | W8 |
 | `tonight_pick_algol` | Fades to its dimmest around %1$s | W8 |
 | `tonight_pick_radiant` | Home of the %1$s, peaking tonight | W8 |
@@ -1150,3 +1159,6 @@ Plus `observing_note` for the 87 pool cards in `info_cards/en.json` (W6).
   it, keyed to the object, and Back (or any close of that card) brings the sheet back, once; the
   search bar's cancel button, or another card or search, drops it. Both apps, through
   `MapScreen`'s card and search callbacks (§4.4).
+- **D151q**: one Find button style everywhere: the outlined `FindButton` on highlight rows, the
+  pick and notices (the pick's was filled, a notice's a plain Search text button). A notice's
+  Find resolves its query and acts like a row's Find when it names one object (§4.4).

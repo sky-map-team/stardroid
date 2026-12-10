@@ -23,9 +23,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -44,7 +42,6 @@ import com.google.android.stardroid.catalog.Equipment
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberCelestialImage
 import com.google.android.stardroid.ui.resources.Res
-import com.google.android.stardroid.ui.resources.tonight_find
 import com.google.android.stardroid.ui.resources.tonight_pick_algol
 import com.google.android.stardroid.ui.resources.tonight_pick_best
 import com.google.android.stardroid.ui.resources.tonight_pick_bright_moon
@@ -171,14 +168,7 @@ private fun PickCard(
                 Modifier.padding(top = 8.dp),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Button(
-                    onClick = { onFind(card.objectId) },
-                    modifier = Modifier.heightIn(min = 44.dp),
-                ) {
-                    Icon(FindIcon, contentDescription = null, modifier = Modifier.size(16.dp))
-                    Spacer(Modifier.width(6.dp))
-                    Text(stringResource(Res.string.tonight_find))
-                }
+                FindButton { onFind(card.objectId) }
                 TextButton(
                     onClick = { onOpenObject(card.objectId) },
                     modifier = Modifier.heightIn(min = 44.dp),

@@ -744,6 +744,44 @@ class SearchViewModelTest {
         }
 
     @Test
+    fun `resolving a query names the sole hit without selecting it`() =
+        testScope.runCurrentTest {
+            repository.hits = listOf(SIRIUS_HIT)
+            val vm = viewModel()
+            assertThat(vm.resolveObjectId("sir")).isEqualTo(SIRIUS_HIT.id)
+            assertThat(vm.target.value).isNull()
+        }
+
+    @Test
+    fun `resolving names nothing for no hits - several hits or coordinates`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            assertThat(vm.resolveObjectId("xyzzy")).isNull()
+            assertThat(vm.resolveObjectId("   ")).isNull()
+
+            repository.hits =
+                listOf(
+                    SearchHit(CelestialObjectId("star/a"), "Alpha One", null, null, null),
+                    SearchHit(CelestialObjectId("star/b"), "Alpha Two", null, null, null),
+                )
+            assertThat(vm.resolveObjectId("alpha")).isNull()
+
+            repository.hits = listOf(SIRIUS_HIT)
+            assertThat(vm.resolveObjectId("12h 30m +45")).isNull()
+        }
+
+    @Test
+    fun `resolving prefers an exact name over other hits`() =
+        testScope.runCurrentTest {
+            repository.hits =
+                listOf(
+                    SearchHit(CelestialObjectId("star/b"), "Mizar B", null, null, null),
+                    SearchHit(CelestialObjectId("star/a"), "Mizar", null, null, null),
+                )
+            assertThat(viewModel().resolveObjectId("mizar")).isEqualTo(CelestialObjectId("star/a"))
+        }
+
+    @Test
     fun `several inexact hits leave the list standing without a target`() =
         testScope.runCurrentTest {
             val one =

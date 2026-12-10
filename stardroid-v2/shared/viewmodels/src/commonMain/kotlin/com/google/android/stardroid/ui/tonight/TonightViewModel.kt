@@ -148,6 +148,7 @@ class TonightViewModel(
     val state: StateFlow<TonightState?> = _state.asStateFlow()
 
     private var loading: Job? = null
+    private var noticeFind: Job? = null
 
     // Set when a tap in the sheet closed it; ending that trip brings the sheet back (D151p).
     // Keyed to the object, so a card or search started elsewhere meanwhile can't consume it.
@@ -262,13 +263,49 @@ class TonightViewModel(
         )
     }
 
+    /** A highlight row's Find, or a notice's that resolved to [objectId]. */
+    fun find(
+        objectId: String,
+        onFind: (String) -> Unit,
+    ) {
+        logAction(AnalyticsEvents.TONIGHT_ACTION_FIND, objectId)
+        leave(TonightExit.FIND, objectId)
+        onFind(objectId)
+    }
+
+    /**
+     * A notice's Find. A query that resolves to one object goes the way a row's Find does, so
+     * Back returns to the sheet; any other query is a plain search, with no return trip.
+     */
+    fun findForNotice(
+        query: String,
+        resolve: suspend (String) -> String?,
+        onFind: (String) -> Unit,
+        onSearch: (String) -> Unit,
+    ) {
+        noticeFind?.cancel()
+        noticeFind =
+            viewModelScope.launch {
+                val id = guarded { resolve(query) }
+                noticeFind = null
+                if (id != null) {
+                    find(id, onFind)
+                } else {
+                    close()
+                    onSearch(query)
+                }
+            }
+    }
+
     fun close() {
         hide()
         trip = null
     }
 
+    // Also drops a notice's Find still resolving, so it can't act after the sheet has gone.
     private fun hide() {
         loading?.cancel()
+        noticeFind?.cancel()
         _visible.value = false
     }
 

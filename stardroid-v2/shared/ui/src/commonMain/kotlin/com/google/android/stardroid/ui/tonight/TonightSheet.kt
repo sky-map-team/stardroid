@@ -30,7 +30,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -51,7 +50,6 @@ import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.countdown_full_moon
 import com.google.android.stardroid.ui.resources.countdown_new_moon
 import com.google.android.stardroid.ui.resources.countdown_shower_peak
-import com.google.android.stardroid.ui.resources.search_button
 import com.google.android.stardroid.ui.resources.tonight_announcements_heading
 import com.google.android.stardroid.ui.resources.tonight_coming_up_heading
 import com.google.android.stardroid.ui.resources.tonight_coming_up_new_moon_detail
@@ -84,6 +82,7 @@ fun TonightSheet(
     nightMode: Boolean,
     onOpenObject: (String) -> Unit,
     onSearch: (String) -> Unit,
+    resolveQuery: suspend (String) -> String?,
     onFind: (String) -> Unit,
     onSetLocation: () -> Unit,
     widgetRow: (@Composable () -> Unit)? = null,
@@ -106,15 +105,8 @@ fun TonightSheet(
                 viewModel.leave(TonightExit.CARD, it)
                 onOpenObject(it)
             },
-            onSearch = {
-                viewModel.close()
-                onSearch(it)
-            },
-            onFind = {
-                viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_FIND, it)
-                viewModel.leave(TonightExit.FIND, it)
-                onFind(it)
-            },
+            onNoticeFind = { viewModel.findForNotice(it, resolveQuery, onFind, onSearch) },
+            onFind = { viewModel.find(it, onFind) },
             onOpenPick = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_PICK_CARD, it)
                 viewModel.leave(TonightExit.CARD, it)
@@ -140,7 +132,7 @@ internal fun TonightContent(
     nightMode: Boolean,
     onOpenObject: (String) -> Unit,
     onOpenComingUp: (String) -> Unit,
-    onSearch: (String) -> Unit,
+    onNoticeFind: (String) -> Unit,
     onFind: (String) -> Unit,
     onOpenPick: (String) -> Unit,
     onFindPick: (String) -> Unit,
@@ -182,7 +174,7 @@ internal fun TonightContent(
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            state.notices.forEach { Notice(it, onSearch) }
+            state.notices.forEach { Notice(it, onNoticeFind) }
         }
         if (state.rows.isEmpty()) {
             Quiet()
@@ -267,7 +259,7 @@ private fun HeaderItem(
 @Composable
 private fun Notice(
     notice: TonightNotice,
-    onSearch: (String) -> Unit,
+    onFind: (String) -> Unit,
 ) {
     Column(Modifier.fillMaxWidth()) {
         Text(
@@ -279,9 +271,7 @@ private fun Notice(
             Text(notice.body, style = MaterialTheme.typography.bodyMedium)
         }
         notice.searchQuery?.let { query ->
-            TextButton(onClick = { onSearch(query) }) {
-                Text(stringResource(Res.string.search_button))
-            }
+            FindButton { onFind(query) }
         }
     }
 }
@@ -316,14 +306,17 @@ private fun Highlight(
                 )
             }
         }
-        OutlinedButton(
-            onClick = { onFind(row.targetId) },
-            modifier = Modifier.heightIn(min = 44.dp),
-        ) {
-            Icon(FindIcon, contentDescription = null, modifier = Modifier.size(16.dp))
-            Spacer(Modifier.width(6.dp))
-            Text(stringResource(Res.string.tonight_find))
-        }
+        FindButton { onFind(row.targetId) }
+    }
+}
+
+// One style for every Find in the sheet (D151q).
+@Composable
+internal fun FindButton(onClick: () -> Unit) {
+    OutlinedButton(onClick = onClick, modifier = Modifier.heightIn(min = 44.dp)) {
+        Icon(FindIcon, contentDescription = null, modifier = Modifier.size(16.dp))
+        Spacer(Modifier.width(6.dp))
+        Text(stringResource(Res.string.tonight_find))
     }
 }
 
