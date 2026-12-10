@@ -10,7 +10,7 @@
 package com.google.android.stardroid.render.api
 
 /**
- * One frame's screen-space quads — icons, label glyph runs and their underlines — as the
+ * One frame's screen-space quads — icons and label glyph runs — as the
  * instance data a backend's sprite shader reads, grouped into **runs** that share a texture.
  * The backend uploads [data] once and issues one instanced draw per run, binding that run's
  * [runTexture] (an index the producer of the quads defines: an atlas page, an icon ref).
@@ -103,9 +103,6 @@ class SpriteInstances {
 
         /** An 8-bit coverage mask: one label's glyph run, with a halo under it. */
         const val MODE_GLYPH = 1
-
-        /** A solid bar: the underline marking a label whose object has an info card. */
-        const val MODE_RULE = 2
 
         private const val INITIAL_INSTANCES = 128
         private const val INITIAL_RUNS = 8

@@ -231,9 +231,6 @@ class SolarSystemLayer(
                     // the honest brightness order.
                     magnitudeForThresholding = null,
                     skyLimitMagnitude = limitMagnitude,
-                    // Every solar-system body ships an info card, so every one of these
-                    // labels is tappable.
-                    hasDetail = true,
                 )
         }
         return LayerScene(

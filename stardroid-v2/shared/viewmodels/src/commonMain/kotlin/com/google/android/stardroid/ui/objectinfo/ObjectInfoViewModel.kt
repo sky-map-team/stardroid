@@ -47,6 +47,7 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.HorizonDimming
+import com.google.android.stardroid.render.api.LabelDeclutterer
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
@@ -115,7 +116,7 @@ private val WIDGET_PROMO_CARD_IDS = setOf(SolarSystemIds.idFor(SolarSystemBody.M
  * Card content per id + locale, see-also links, tap-to-identify hit results
  * (layers-and-app.md). Ports v1's `education/`: `ObjectInfoRegistry` is the catalog's
  * `objectInfo` (the card rows shipped in the DB replace v1's JSON + string-resource join),
- * `CelestialHitTester` is [IdentifyGeometry] over the curated candidate set, and
+ * `CelestialHitTester` is [IdentifyGeometry] over everything labelled or carded, and
  * `ObjectInfoTapHandler`'s preference gates carry over — tap-to-identify is on by default,
  * including in the sensor frame (both gates default on; either can be switched off in
  * settings — the D45 opt-in became an opt-out on user feedback).
@@ -203,8 +204,9 @@ class ObjectInfoViewModel(
 
     /**
      * A sky tap (v1 `ObjectInfoTapHandler.handleTap`): if the feature gates allow, hit-test the
-     * tap against every curated object on an enabled layer and open the nearest card within
-     * [IdentifyGeometry.labelInclusiveTapThresholdDeg]. Calls [onMiss] when no card opens, so the
+     * tap against every [candidates] object and open the card of the nearest within
+     * [IdentifyGeometry.labelInclusiveTapThresholdDeg], favoring those with a curated card (see
+     * [TapCandidate.carded]). Calls [onMiss] when no card opens, so the
      * caller can give the tap its other meaning (the chrome toggle) only then: a tap that opens a
      * card is consumed by it.
      *
@@ -246,16 +248,26 @@ class ObjectInfoViewModel(
         if (sensorFrame && !settings.tapToIdentifyInAutoMode.first()) return false
         val tapDirection =
             IdentifyGeometry.screenToDirection(camera, widthPx, heightPx, xPx, yPx)
+        val shortSidePx = min(widthPx, heightPx)
+        val labelScale = settings.fontSize.first().scale
         val threshold =
             IdentifyGeometry.labelInclusiveTapThresholdDeg(
-                fovDeg = camera.fovDeg,
-                shortSidePx = min(widthPx, heightPx),
-                densityDpPerPx = densityDpPerPx,
-                labelScaleFactor = settings.fontSize.first().scale,
+                camera.fovDeg,
+                shortSidePx,
+                densityDpPerPx,
+                labelScale,
+            )
+        val uncardedPenalty =
+            IdentifyGeometry.labelReachDeg(
+                camera.fovDeg,
+                shortSidePx,
+                densityDpPerPx,
+                labelScale,
             )
         val hit =
             withContext(computeContext) {
                 candidates(
+                    camera.fovDeg,
                     skySettings.effectiveLimit.first(),
                     skySettings.horizonZenith(now(), location()),
                     skySettings.searchPin.pinned.first(),
@@ -265,7 +277,9 @@ class ObjectInfoViewModel(
                         it to IdentifyGeometry.angularSeparationDeg(tapDirection, it.direction)
                     }
                     .filter { (_, separation) -> separation < threshold }
-                    .minByOrNull { (_, separation) -> separation }
+                    .minByOrNull { (candidate, separation) ->
+                        if (candidate.carded) separation else separation + uncardedPenalty
+                    }
                     ?.first
             } ?: return false
         val info = cardFor(hit.id) ?: return false
@@ -471,19 +485,25 @@ class ObjectInfoViewModel(
             SolarSystemIds.bodyFor(info.id) != null ||
             info.parent?.let { SolarSystemIds.bodyFor(it) } != null
 
-    private data class TapCandidate(val id: CelestialObjectId, val direction: Vector3)
+    private data class TapCandidate(
+        val id: CelestialObjectId,
+        val direction: Vector3,
+        /**
+         * An uncarded object has to be nearer the tap than a carded one by a label's reach to
+         * win, so that a faint neighbor doesn't steal taps aimed at M42 or its name.
+         */
+        val carded: Boolean = true,
+    )
 
     /**
-     * v1's `supportedObjectIds` resolved against the live sky: curated (carded) objects from
-     * each *enabled* catalog layer at their J2000 positions, plus every ephemeris body at its
-     * position now when the solar-system layer is on, plus the meteor-shower radiants that are
-     * *currently active* — an out-of-season radiant isn't drawn, so tapping its patch of sky must
-     * find nothing. Hidden layers aren't tappable — you can't identify what isn't drawn. The
-     * per-layer DB reads, the settings gates, and the carded-id lookup are independent I/O, so
-     * they run concurrently rather than queued one after another. Hidden is judged by [limit]
-     * lowered toward [zenith], as the map draws it; the searched-for object stays tappable.
+     * What a tap can hit: anything on an enabled layer that is labeled at this zoom or has a
+     * curated card, plus solar-system bodies, active shower radiants and satellites. What isn't
+     * drawn can't be tapped, except that a label dropped by the declutterer still counts (only
+     * the renderer knows). Hidden is judged by [limit] lowered toward [zenith], as the map draws
+     * it; the searched-for object stays tappable.
      */
     private suspend fun candidates(
+        fovDeg: Double,
         limit: Double?,
         zenith: Vector3?,
         pinned: PinnedObject?,
@@ -538,9 +558,10 @@ class ObjectInfoViewModel(
                     }
                 }
             val carded = cardedDeferred.await()
+            val labelMagnitudeLimit = LabelDeclutterer.magnitudeThreshold(fovDeg)
             val catalogCandidates =
                 layerDeferreds.awaitAll().flatten()
-                    .filter { it.id in carded }
+                    .filter { it.id in carded || CatalogLayers.isLabeled(it, labelMagnitudeLimit) }
                     // Stars and deep-sky objects past the limit are hidden or fading out, so
                     // their patch of sky finds nothing.
                     .mapNotNull {
@@ -552,19 +573,19 @@ class ObjectInfoViewModel(
                                 HorizonDimming.limit(limit, direction, zenith),
                                 it.sizeArcmin,
                             )
-                        if (hidden) null else TapCandidate(it.id, direction)
+                        if (hidden) null else TapCandidate(it.id, direction, it.id in carded)
                     }
             val showerCandidates =
-                showerDeferred.await()
-                    .filter { it.id in carded }
-                    .map { TapCandidate(it.id, it.radiant.toGeocentricVector()) }
+                showerDeferred.await().map {
+                    TapCandidate(it.id, it.radiant.toGeocentricVector(), it.id in carded)
+                }
             val satelliteCandidates =
                 satellites().map { TapCandidate(it.info.id, it.position.toGeocentricVector()) }
             // A hidden object is drawn only as the pin, so the pin is tappable then. Otherwise the
             // object's own catalog candidate already is.
             val pinId = pinned?.id
             val pinCandidates =
-                if (pinned != null && pinId != null && pinId in carded &&
+                if (pinned != null && pinId != null &&
                     HiddenObjects.isHidden(
                         pinned.layerKind,
                         pinned.magnitude,
@@ -572,7 +593,7 @@ class ObjectInfoViewModel(
                         pinned.sizeArcmin,
                     )
                 ) {
-                    listOf(TapCandidate(pinId, pinned.direction))
+                    listOf(TapCandidate(pinId, pinned.direction, pinId in carded))
                 } else {
                     emptyList()
                 }

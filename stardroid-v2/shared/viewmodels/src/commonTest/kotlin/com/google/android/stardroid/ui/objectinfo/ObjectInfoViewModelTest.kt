@@ -116,7 +116,10 @@ class ObjectInfoViewModelTest {
             return infos[id]
         }
 
-        override suspend fun infoCardObjectIds(): Set<CelestialObjectId> = infos.keys
+        /** Set when some of [infos] are sparse cards, with no curated content. */
+        var cardedIds: Set<CelestialObjectId>? = null
+
+        override suspend fun infoCardObjectIds(): Set<CelestialObjectId> = cardedIds ?: infos.keys
 
         override fun meteorShowers(locale: LocaleSpec): Flow<List<MeteorShower>> = showers
 
@@ -406,16 +409,97 @@ class ObjectInfoViewModelTest {
         }
 
     @Test
-    fun `objects without a curated card are not tappable`() =
+    fun `a labeled star without a curated card opens its sparse card`() =
         testScope.runCurrentTest {
-            // In the stars layer, dead ahead — but not in the carded set.
-            repository.objectsByKind.getValue(LayerKind.STARS).value =
-                listOf(catalogObject(SIRIUS_ID, RaDec(LOOK_RA, LOOK_DEC)))
+            givenStars(star(TABIT_ID, offsetDeg = 0.0))
+            val vm = viewModel()
+
+            vm.tapAtCenter()
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(TABIT_ID)
+        }
+
+    @Test
+    fun `an uncarded star with only a secondary name is not tappable`() =
+        testScope.runCurrentTest {
+            givenStars(star(TABIT_ID, offsetDeg = 0.0).copy(nameIsPrimary = false))
             val vm = viewModel()
 
             vm.tapAtCenter()
             runCurrent()
             assertThat(vm.card.value).isNull()
+        }
+
+    @Test
+    fun `an uncarded star too faint to be labeled at this zoom is not tappable`() =
+        testScope.runCurrentTest {
+            // The label cutoff is about 3.7 at the camera's 60 degrees and 6.0 at 25.
+            givenStars(star(TABIT_ID, offsetDeg = 0.0).copy(magnitude = 5.0))
+            val vm = viewModel()
+
+            vm.tapAtCenter()
+            runCurrent()
+            assertThat(vm.card.value).isNull()
+
+            vm.tapAtCenter(
+                camera =
+                    SkyCamera(CAMERA.lineOfSight, CAMERA.up, fovDeg = 25.0),
+            )
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(TABIT_ID)
+        }
+
+    @Test
+    fun `a carded star is tappable even where it has no label`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
+            givenStars(
+                star(SIRIUS_ID, offsetDeg = 0.0).copy(magnitude = 5.0, nameIsPrimary = false),
+            )
+            val vm = viewModel()
+
+            vm.tapAtCenter()
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+        }
+
+    @Test
+    fun `a carded object beats an uncarded neighbor that is slightly nearer the tap`() =
+        testScope.runCurrentTest {
+            // A label's reach is about 3.2 degrees here.
+            repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
+            givenStars(star(TABIT_ID, offsetDeg = 0.0), star(SIRIUS_ID, offsetDeg = 2.0))
+            val vm = viewModel()
+
+            vm.tapAtCenter()
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+        }
+
+    @Test
+    fun `an uncarded star wins a tap clearly nearer to it than to a carded one`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
+            givenStars(star(TABIT_ID, offsetDeg = 0.0), star(SIRIUS_ID, offsetDeg = 5.0))
+            val vm = viewModel()
+
+            vm.tapAtCenter()
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(TABIT_ID)
+        }
+
+    @Test
+    fun `the nearer of two uncarded stars wins`() =
+        testScope.runCurrentTest {
+            val rival = CelestialObjectId("star/rival")
+            repository.infos[rival] = objectInfo(rival, "Rival").copy(description = null)
+            repository.cardedIds = emptySet()
+            givenStars(star(rival, offsetDeg = 2.0), star(TABIT_ID, offsetDeg = 0.5))
+            val vm = viewModel()
+
+            vm.tapAtCenter()
+            runCurrent()
+            assertThat(vm.card.value?.id).isEqualTo(TABIT_ID)
         }
 
     @Test
@@ -757,8 +841,9 @@ class ObjectInfoViewModelTest {
     }
 
     @Test
-    fun `the pin drawn for a searched faint star can be tapped`() =
+    fun `the pin drawn for a searched faint star can be tapped without a curated card`() =
         testScope.runCurrentTest {
+            repository.cardedIds = emptySet()
             // Past the limit, so the stars layer is told not to draw it; only the pin is there.
             repository.infos[SIRIUS_ID] =
                 objectInfo(SIRIUS_ID, "Faint").copy(layerKind = LayerKind.STARS, magnitude = 6.0)
@@ -894,15 +979,16 @@ class ObjectInfoViewModelTest {
         }
 
     @Test
-    fun `a shower without a curated card is not tappable`() =
+    fun `a shower without a curated card is tappable`() =
         testScope.runCurrentTest {
-            // Active and dead ahead, but absent from the carded set.
+            repository.infos[PERSEIDS_ID] = objectInfo(PERSEIDS_ID, "Perseids")
+            repository.cardedIds = emptySet()
             repository.showers.value = listOf(activeShower())
             val vm = viewModel()
 
             vm.tapAtCenter()
             runCurrent()
-            assertThat(vm.card.value).isNull()
+            assertThat(vm.card.value?.id).isEqualTo(PERSEIDS_ID)
         }
 
     @Test
@@ -1395,6 +1481,20 @@ class ObjectInfoViewModelTest {
             ?.firstOrNull()
             ?.value
 
+    private fun star(
+        id: CelestialObjectId,
+        offsetDeg: Double,
+    ) = catalogObject(id, RaDec(LOOK_RA, LOOK_DEC + offsetDeg))
+
+    /** Puts [stars] on the map; those not already in the repository get a sparse, uncarded card. */
+    private fun givenStars(vararg stars: CatalogObject) {
+        if (repository.cardedIds == null) repository.cardedIds = repository.infos.keys.toSet()
+        for (star in stars) {
+            repository.infos.getOrPut(star.id) { objectInfo(star.id, star.name) }
+        }
+        repository.objectsByKind.getValue(LayerKind.STARS).value = stars.toList()
+    }
+
     private fun givenCardedStarAtLookDirection(magnitude: Double = 1.0) {
         repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
         repository.objectsByKind.getValue(LayerKind.STARS).value =
@@ -1635,6 +1735,7 @@ class ObjectInfoViewModelTest {
             )
 
         val DSO_ID = CelestialObjectId("dso/test-galaxy")
+        val TABIT_ID = CelestialObjectId("star/tabit")
 
         fun catalogObject(
             id: CelestialObjectId,

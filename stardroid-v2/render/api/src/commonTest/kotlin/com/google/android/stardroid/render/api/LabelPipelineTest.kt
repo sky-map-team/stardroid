@@ -55,7 +55,6 @@ class LabelPipelineTest {
         text: String,
         pos: Vector3 = Vector3.UNIT_X,
         priority: Int = 1,
-        hasDetail: Boolean = false,
         size: LabelSize = LabelSize.STANDARD,
         magnitude: Double? = null,
         skyLimit: Double? = null,
@@ -65,7 +64,6 @@ class LabelPipelineTest {
         LabelStyle(size, white),
         priority,
         magnitudeForThresholding = magnitude,
-        hasDetail = hasDetail,
         skyLimitMagnitude = skyLimit,
     )
 
@@ -173,22 +171,7 @@ class LabelPipelineTest {
         assertThat(quad[1]).isEqualTo(floor(expectedY) + ScreenSpace.PIXEL_SNAP)
         assertThat(quad[2]).isEqualTo(36f)
         assertThat(quad[12]).isEqualTo(SpriteInstances.MODE_GLYPH.toFloat())
-        // No info card: dimmed.
-        assertThat(quad[11]).isWithin(1e-6f).of(LabelFrame.NO_DETAIL_ALPHA)
-    }
-
-    @Test
-    fun aLabelWithAnInfoCardIsUnderlinedAtFullStrength() {
-        val out = layout(atlas(label("Sirius", hasDetail = true)))
-        assertThat(out.size).isEqualTo(2)
-        val glyph = instance(out, 0)
-        val rule = instance(out, 1)
-        assertThat(glyph[11]).isEqualTo(1f)
-        assertThat(rule[12]).isEqualTo(SpriteInstances.MODE_RULE.toFloat())
-        assertThat(rule[2]).isWithin(1e-6f).of(36f * LabelFrame.UNDERLINE_WIDTH_FRACTION)
-        assertThat(rule[11]).isWithin(1e-6f).of(LabelFrame.UNDERLINE_ALPHA)
-        // Below the glyph.
-        assertThat(rule[1]).isLessThan(glyph[1])
+        assertThat(quad[11]).isEqualTo(1f)
     }
 
     @Test
@@ -345,7 +328,7 @@ class LabelPipelineTest {
         for (t in 0L..300L step 50L) alphaAt(t, limit = 2.5)
         val before = alphaAt(350L, limit = 2.5)
         val midway = alphaAt(400L, limit = 1.5)
-        assertThat(before).isWithin(1e-6f).of(LabelFrame.NO_DETAIL_ALPHA)
+        assertThat(before).isWithin(1e-6f).of(1f)
         assertThat(midway > 0f && midway < before).isTrue()
     }
 

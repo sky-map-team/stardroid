@@ -15,9 +15,8 @@ import kotlin.math.min
 
 /**
  * The per-frame half of a label drawer, shared by every backend (D128): cull, project, offset,
- * declutter, fade, and emit the survivors as [SpriteInstances] — one run per [LabelAtlas] page,
- * each glyph followed by its has-an-info-card underline. The backend only uploads the instances
- * and draws each run with its page.
+ * declutter, fade, and emit the survivors as [SpriteInstances] — one run per [LabelAtlas] page.
+ * The backend only uploads the instances and draws each run with its page.
  *
  * [LabelDeclutterer] still decides what is visible, on the CPU; [LabelFader] only softens the
  * transition. Owns reusable scratch, so a steady frame allocates nothing (audit-2026-08 M2); one
@@ -79,7 +78,7 @@ class LabelFrame {
                 screen.xPx,
                 viewport.heightPx - (screen.yPx + offsetPx.toFloat()),
                 glyph.widthPx,
-                glyph.heightPx + if (label.hasDetail) underlineAllowance(glyph) else 0,
+                glyph.heightPx,
                 label.priority,
                 eligible =
                     LabelDeclutterer.passesMagnitude(
@@ -106,8 +105,6 @@ class LabelFrame {
                 out.beginRun(glyph.page)
                 activePage = glyph.page
             }
-            val label = glyph.label
-            val detailAlpha = if (label.hasDetail) 1f else NO_DETAIL_ALPHA
             // Pixel-snap to reduce texture aliasing. floor, not toInt(): truncation toward zero
             // would snap negative edge coordinates upward.
             val x = floor(candidates.screenX[i]) + ScreenSpace.PIXEL_SNAP
@@ -121,46 +118,14 @@ class LabelFrame {
                 glyph.v0,
                 glyph.u1,
                 glyph.v1,
-                label.style.color,
-                alpha * detailAlpha,
+                glyph.label.style.color,
+                alpha,
                 SpriteInstances.MODE_GLYPH,
             )
-            if (label.hasDetail) {
-                // Under the cell, not through it: the cell's bottom edge already sits below the
-                // descender, so the rule clears the text without knowing the baseline.
-                val thickness = underlineThickness(glyph)
-                val gap = underlineGap(glyph)
-                out.add(
-                    x,
-                    y - glyph.heightPx * 0.5f - gap - thickness * 0.5f,
-                    glyph.widthPx * UNDERLINE_WIDTH_FRACTION,
-                    thickness,
-                    0f,
-                    1f,
-                    1f,
-                    0f,
-                    label.style.color,
-                    alpha * UNDERLINE_ALPHA,
-                    SpriteInstances.MODE_RULE,
-                )
-            }
         }
     }
 
-    private fun underlineThickness(glyph: LabelGlyph): Float =
-        max(1f, glyph.heightPx * UNDERLINE_THICKNESS_FRACTION)
-
-    private fun underlineGap(glyph: LabelGlyph): Float =
-        max(1f, glyph.heightPx * UNDERLINE_GAP_FRACTION)
-
-    /** Room the rule needs below the cell, which the declutterer keeps clear. */
-    private fun underlineAllowance(glyph: LabelGlyph): Int =
-        (underlineThickness(glyph) + underlineGap(glyph)).toInt()
-
     companion object {
-        /** Opacity of a label naming something with no info card behind it. */
-        const val NO_DETAIL_ALPHA = 0.7f
-
         /** Halo width in atlas texels — about one pixel of outline at the sizes labels draw. */
         const val HALO_TEXELS = 1.3f
 
@@ -169,20 +134,5 @@ class LabelFrame {
          * text sits on rather than a cartoon stroke around it.
          */
         val HALO_COLOR = Rgba(0.02f, 0.02f, 0.04f, 0.85f)
-
-        /**
-         * The info-card underline's thickness as a fraction of the label's cell height:
-         * proportional to the text, which keeps it a hairline and tracks the font-size preference.
-         */
-        const val UNDERLINE_THICKNESS_FRACTION = 1f / 16f
-
-        /** Gap between the bottom of the label's cell and the underline, same units. */
-        const val UNDERLINE_GAP_FRACTION = 1f / 14f
-
-        /** How much of the label's width the rule spans, centred: a tick, not a full rule. */
-        const val UNDERLINE_WIDTH_FRACTION = 0.6f
-
-        /** Opacity of the rule relative to its label. */
-        const val UNDERLINE_ALPHA = 0.45f
     }
 }

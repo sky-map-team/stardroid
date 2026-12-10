@@ -15,7 +15,7 @@ import com.google.android.stardroid.render.api.SpriteInstances
 import java.nio.FloatBuffer
 
 /**
- * Draws the screen-space quads of a [SpriteInstances] (icons, label glyphs and their underlines)
+ * Draws the screen-space quads of a [SpriteInstances] (icons and label glyphs)
  * with one instanced call per run, that is per texture. The quad's corners come from
  * `gl_VertexID`, so there is no per-quad vertex data.
  *

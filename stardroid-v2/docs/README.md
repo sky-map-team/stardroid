@@ -63,7 +63,7 @@ the two ever drift.
 | [code-overview.md](code-overview.md) | Top-down tour of the codebase as built — build machinery, subsystem pointers, doc-health table (the module list itself is in build-and-tooling.md) |
 | [improvements-over-v1.md](improvements-over-v1.md) | The full at-launch feature surface (unflagged only) plus the net-new-vs-v1 highlights drawn from it — the source for help text, store copy, screenshots, and release notes |
 | [ios-vs-android.md](ios-vs-android.md) | User-facing: how the iPhone and Android apps differ, and why. Update it when a feature lands on one platform, or one platform behaves differently |
-| [info-card-coverage.md](info-card-coverage.md) | Which labelled objects still lack info cards, why that blocks tap-to-identify, and how to write new ones |
+| [info-card-coverage.md](info-card-coverage.md) | Which labelled objects still lack curated info cards, how taps treat them, and how to write new ones |
 | [design/sensor-correction-model.md](design/sensor-correction-model.md) | Sensor error physics and why drag-to-align's az/alt correction matches them |
 | [design/ephemeris-accuracy.md](design/ephemeris-accuracy.md) §1–2 | Coordinate-frame audit and the residual error budget (precession fix, D84) |
 | [design/background-network-audit.md](design/background-network-audit.md) | Every request the app makes without the user present — host, trigger, frequency, gates, scale — and the findings from the CelesTrak incident (#1276) |
@@ -135,8 +135,8 @@ Implementation underway, following the porting order in
   the Compose info card with photo/credit/description/fun-fact/data rows, see-also chips
   that open linked cards plus a Find in Sky Map action that re-aims like a search (D33),
   and tap-to-identify — `IdentifyGeometry` inverts the shared projection and hit-tests
-  curated objects on enabled layers with v1's FOV-scaled threshold; v1's 254 celestial
-  photos ship as assets (D45).
+  curated objects on enabled layers with v1's FOV-scaled threshold (since issue 1496, every
+  labelled object too); v1's 254 celestial photos ship as assets (D45).
 
 - **Slice 13** — settings (porting-order step 5 continues): the `Settings` interface grows
   v1's ten remaining preference keys (typed, enums stored by name), the full-screen Compose

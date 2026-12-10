@@ -143,9 +143,8 @@ interface CatalogRepository {
     ): ObjectInfo?
 
     /**
-     * Every id with curated info-card content in any locale — the tap-to-identify candidate
-     * set (v1's `ObjectInfoRegistry.supportedObjectIds`): a sky tap resolves against curated
-     * objects only, never the thousands of card-less catalog rows.
+     * Every id with curated info-card content in any locale. Tap-to-identify favors these over
+     * uncarded neighbors, and offers them even where they have no label.
      */
     suspend fun infoCardObjectIds(): Set<CelestialObjectId>
 

@@ -15,6 +15,7 @@ import com.google.android.stardroid.catalog.Figure
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.RaDec
+import com.google.android.stardroid.render.api.LabelDeclutterer
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.testing.assertThat
 import kotlin.test.Test
@@ -39,6 +40,33 @@ class CatalogLayersTest {
         nameIsPrimary = nameIsPrimary,
         searchFovDeg = null,
     )
+
+    // ---- isLabeled -------------------------------------------------------------------
+
+    @Test
+    fun `isLabeled agrees with the labels each mapping draws`() {
+        val mappings =
+            mapOf(
+                LayerKind.STARS to CatalogLayers.StarsMapping(),
+                LayerKind.DEEP_SKY to CatalogLayers.DeepSkyMapping,
+                LayerKind.CONSTELLATIONS to CatalogLayers.ConstellationsMapping,
+            )
+        for ((kind, mapping) in mappings) {
+            for (magnitude in listOf(null, 1.0, 5.0)) {
+                for ((name, primary) in listOf("Name" to true, "Name" to false, "" to true)) {
+                    val candidate =
+                        obj("x/y", kind, "star", name, magnitude, nameIsPrimary = primary)
+                    val label = mapping.toScene(0, listOf(candidate), emptyList()).labels
+                    val drawn =
+                        label.any {
+                            LabelDeclutterer.passesMagnitude(it.magnitudeForThresholding, 4.0)
+                        }
+
+                    assertThat(CatalogLayers.isLabeled(candidate, 4.0)).isEqualTo(drawn)
+                }
+            }
+        }
+    }
 
     // ---- stars mapping ---------------------------------------------------------------
 

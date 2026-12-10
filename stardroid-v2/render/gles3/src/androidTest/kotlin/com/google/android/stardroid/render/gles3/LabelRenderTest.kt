@@ -39,9 +39,8 @@ import java.security.MessageDigest
 import kotlin.math.floor
 
 /**
- * Sky labels through the whole GLES3 renderer: sizes, colours, the info-card underline and the
- * dimmer card-less label, the halo, the sky limit, night mode, the font-size preference, and
- * enough labels to fill many atlas pages.
+ * Sky labels through the whole GLES3 renderer: sizes, colours, the halo, the sky limit, night
+ * mode, the font-size preference, and enough labels to fill many atlas pages.
  *
  * Each frame's SHA-256 is logged under [TAG], so a change meant to leave labels untouched can be
  * checked byte for byte against the build before it (`adb logcat -s LabelRenderTest`).
@@ -54,15 +53,14 @@ class LabelRenderTest {
     private val projection = SkyProjection(camera, Viewport(SIZE, SIZE, DENSITY))
 
     @Test
-    fun labelsDrawInTheirColoursAndACardlessOneIsDimmer() {
+    fun labelsDrawInTheirColoursAtFullStrength() {
         val frame = render("mixed", RenderState(), mixedScene())
-        assertThat(frame.peak(WHITE_CARDED, 1)).isGreaterThan(240)
+        assertThat(frame.peak(WHITE_TITLE, 1)).isGreaterThan(240)
         assertThat(frame.peak(GREEN_MINOR, 1)).isGreaterThan(200)
         // The halo is not quite black, so "none" allows it.
         assertThat(frame.peak(GREEN_MINOR, 0)).isLessThan(HALO_TRACE)
-        // No info card: drawn at NO_DETAIL_ALPHA.
-        assertThat(frame.peak(RED_CARDLESS, 0).toDouble()).isWithin(12.0).of(255 * 0.7)
-        assertThat(frame.peak(RED_CARDLESS, 1)).isLessThan(HALO_TRACE)
+        assertThat(frame.peak(RED_STANDARD, 0)).isGreaterThan(240)
+        assertThat(frame.peak(RED_STANDARD, 1)).isLessThan(HALO_TRACE)
         assertThat(frame.peak(BLUE_LIMITED, 2)).isGreaterThan(200)
     }
 
@@ -84,7 +82,7 @@ class LabelRenderTest {
     fun aLabelPastTheSkyLimitIsNotDrawn() {
         val frame = render("limit", RenderState(magnitudeLimit = 4.0), mixedScene())
         assertThat(frame.peak(BLUE_LIMITED, 2)).isLessThan(HALO_TRACE)
-        assertThat(frame.peak(WHITE_CARDED, 1)).isGreaterThan(240)
+        assertThat(frame.peak(WHITE_TITLE, 1)).isGreaterThan(240)
     }
 
     @Test
@@ -92,7 +90,7 @@ class LabelRenderTest {
         val frame = render("night", RenderState(nightMode = true), mixedScene(withIcon = false))
         // The clear colour is black and nothing but the labels is drawn.
         assertThat(frame.count { _, g, b -> g > HALO_TRACE || b > HALO_TRACE }).isEqualTo(0)
-        assertThat(frame.peak(WHITE_CARDED, 0)).isGreaterThan(0)
+        assertThat(frame.peak(WHITE_TITLE, 0)).isGreaterThan(0)
     }
 
     @Test
@@ -117,7 +115,7 @@ class LabelRenderTest {
                         PAGE_FILLER_LABELS - 1 -> LAST_PAGE
                         else -> behind
                     }
-                label(pos, "L$i", LabelSize.TITLE, Rgba.WHITE, hasDetail = true)
+                label(pos, "L$i", LabelSize.TITLE, Rgba.WHITE)
             }
         val frame = render("pages", RenderState(), labels)
         assertThat(frame.peak(FIRST_PAGE, 1)).isGreaterThan(240)
@@ -129,24 +127,17 @@ class LabelRenderTest {
     ): Pair<List<LabelPrimitive>, List<PointPrimitive>> {
         val labels =
             listOf(
-                label(WHITE_CARDED, "Sirius", LabelSize.TITLE, Rgba.WHITE, hasDetail = true),
-                label(
-                    RED_CARDLESS,
-                    "Vega",
-                    LabelSize.STANDARD,
-                    Rgba(1f, 0f, 0f),
-                    hasDetail = false,
-                ),
-                label(GREEN_MINOR, "Mizar", LabelSize.MINOR, Rgba(0f, 1f, 0f), hasDetail = true),
+                label(WHITE_TITLE, "Sirius", LabelSize.TITLE, Rgba.WHITE),
+                label(RED_STANDARD, "Vega", LabelSize.STANDARD, Rgba(1f, 0f, 0f)),
+                label(GREEN_MINOR, "Mizar", LabelSize.MINOR, Rgba(0f, 1f, 0f)),
                 label(
                     BLUE_LIMITED,
                     "Faint",
                     LabelSize.STANDARD,
                     Rgba(0f, 0f, 1f),
-                    hasDetail = true,
                     skyLimitMagnitude = 5.0,
                 ),
-                label(OVER_ICON, "Over", LabelSize.STANDARD, Rgba.WHITE, hasDetail = false),
+                label(OVER_ICON, "Over", LabelSize.STANDARD, Rgba.WHITE),
             )
         val icons =
             if (withIcon) {
@@ -167,14 +158,12 @@ class LabelRenderTest {
         text: String,
         size: LabelSize,
         color: Rgba,
-        hasDetail: Boolean,
         skyLimitMagnitude: Double? = null,
     ) = LabelPrimitive(
         pos = pos.normalized(),
         text = text,
         style = LabelStyle(size, color),
         priority = 0,
-        hasDetail = hasDetail,
         skyLimitMagnitude = skyLimitMagnitude,
     )
 
@@ -315,8 +304,8 @@ class LabelRenderTest {
 
         val SOLID = ImageRef("icon/solid")
 
-        val WHITE_CARDED = Vector3(-0.2, 1.0, 0.15)
-        val RED_CARDLESS = Vector3(0.2, 1.0, 0.15)
+        val WHITE_TITLE = Vector3(-0.2, 1.0, 0.15)
+        val RED_STANDARD = Vector3(0.2, 1.0, 0.15)
         val GREEN_MINOR = Vector3(-0.2, 1.0, -0.15)
         val BLUE_LIMITED = Vector3(0.2, 1.0, -0.15)
         val OVER_ICON = Vector3(0.0, 1.0, 0.0)

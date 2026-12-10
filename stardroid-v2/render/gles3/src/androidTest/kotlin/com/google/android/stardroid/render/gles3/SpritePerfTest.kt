@@ -120,7 +120,7 @@ class SpritePerfTest {
         )
     }
 
-    /** Star-name-like labels in the three sizes, half with info cards, spread across the view. */
+    /** Star-name-like labels in the three sizes, spread across the view. */
     private fun labels(count: Int): List<LabelPrimitive> =
         (0 until count).map { i ->
             val ra = i * GOLDEN_ANGLE
@@ -130,7 +130,6 @@ class SpritePerfTest {
                 text = "Star ${i * 7919 % 100_000}",
                 style = LabelStyle(LabelSize.entries[i % LabelSize.entries.size], Rgba.WHITE),
                 priority = i % 5,
-                hasDetail = i % 2 == 0,
             )
         }
 
