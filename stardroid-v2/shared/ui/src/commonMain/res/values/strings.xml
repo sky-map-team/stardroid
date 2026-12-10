@@ -590,6 +590,11 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="support_email" translation_description="The developers\' contact email address" translatable="false">skymapdevs@gmail.com</string>
     <string name="gallery_title" translation_description="Title of the screen showing a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">Sky gallery</string>
     <string name="gallery_back" translation_description="Content description for the back arrow leaving the gallery screen">Back</string>
+    <string name="gallery_search" translation_description="Accessibility label for the magnifying-glass button on the gallery screen that opens a text field for filtering the photos by object name">Search gallery</string>
+    <string name="gallery_search_hint" translation_description="Placeholder in the gallery screen\'s search box, which filters the photos of celestial objects by name as the user types">Search gallery</string>
+    <string name="gallery_search_clear" translation_description="Accessibility label for the button that clears the gallery screen\'s search box">Clear search</string>
+    <string name="gallery_search_close" translation_description="Accessibility label for the back arrow that closes the gallery screen\'s search box and shows all the photos again">Close search</string>
+    <string name="gallery_search_no_results" translation_description="Shown on the gallery screen when no photo\'s object name matches the search. %1$s is the text the user typed">No images match \u201C%1$s\u201D.</string>
     <string name="app_name" translation_description="The application name, shown under the launcher icon and in the app switcher.">Sky Map</string>
     <string name="splash_version" translation_description="Version line under the app name on the launch splash. %1$s is the app version name, e.g. 1.2.3">v%1$s</string>
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Dismiss</string>

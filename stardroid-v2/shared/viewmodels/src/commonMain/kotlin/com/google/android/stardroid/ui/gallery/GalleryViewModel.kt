@@ -14,6 +14,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.GalleryItem
 import com.google.android.stardroid.catalog.LocaleSpec
+import com.google.android.stardroid.catalog.NameNormalizer
 import com.google.android.stardroid.catalog.SatelliteIds
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -27,12 +28,13 @@ import kotlinx.coroutines.launch
  * Tapping a tile opens the object's info card, owned by `ObjectInfoViewModel` — this view
  * model only lists. Satellite tiles are labelled by [satelliteLabel] (by NORAD id, null to leave
  * a tile unnamed), as the catalog holds no names for them. It is read on every re-list, so the
- * labels follow a language switch.
+ * labels follow a language switch, as do the [satelliteSearchNames] they are found by.
  */
 class GalleryViewModel(
     private val catalog: suspend () -> CatalogRepository,
     private val locale: StateFlow<LocaleSpec>,
     private val satelliteLabel: suspend (noradId: Int) -> String?,
+    private val satelliteSearchNames: suspend (noradId: Int) -> List<String> = { emptyList() },
 ) : ViewModel() {
     private val _items = MutableStateFlow<List<GalleryItem>>(emptyList())
     val items: StateFlow<List<GalleryItem>> = _items.asStateFlow()
@@ -41,20 +43,40 @@ class GalleryViewModel(
     // switch triggers, so a once-only load would keep showing the old language's names.
     init {
         viewModelScope.launch {
-            locale.collectLatest { _items.value = withSatelliteLabels(catalog().galleryItems(it)) }
+            locale.collectLatest { _items.value = withSatelliteNames(catalog().galleryItems(it)) }
         }
     }
 
     // Satellite rows are nameless in the catalog (see SatelliteIds).
-    private suspend fun withSatelliteLabels(items: List<GalleryItem>): List<GalleryItem> =
+    private suspend fun withSatelliteNames(items: List<GalleryItem>): List<GalleryItem> =
         items
             .map { item ->
-                if (item.name.isNotEmpty()) return@map item
-                val label = SatelliteIds.noradIdFor(item.id)?.let { satelliteLabel(it) }
-                if (label != null) item.copy(name = label) else item
+                val noradId = SatelliteIds.noradIdFor(item.id) ?: return@map item
+                item.copy(
+                    name = item.name.ifEmpty { satelliteLabel(noradId).orEmpty() },
+                    searchNames = item.searchNames + satelliteSearchNames(noradId),
+                )
             }
             .sortedWith(compareBy(NaturalOrder) { it.name })
 }
+
+/**
+ * The items with a name matching [query], in their existing order. Matches as catalog search
+ * does: accent-blind, each typed word starting some word of one name. A blank query keeps all.
+ */
+fun List<GalleryItem>.matching(query: String): List<GalleryItem> {
+    val terms = words(query)
+    if (terms.isEmpty()) return this
+    return filter { item ->
+        (item.searchNames + item.name).any { name ->
+            val nameWords = words(name)
+            terms.all { term -> nameWords.any { it.startsWith(term) } }
+        }
+    }
+}
+
+private fun words(text: String): List<String> =
+    NameNormalizer.normalize(text).split(' ').filter { it.isNotEmpty() }
 
 // Compares runs of digits by value, so M2 sorts before M10 and M101 (issue 792).
 internal object NaturalOrder : Comparator<String> {

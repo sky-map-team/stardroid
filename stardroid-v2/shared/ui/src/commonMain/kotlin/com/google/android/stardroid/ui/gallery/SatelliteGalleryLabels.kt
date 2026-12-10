@@ -35,3 +35,15 @@ suspend fun satelliteSearchAliases(noradId: Int): List<String> =
             listOf(getString(Res.string.satellite_search_name_tiangong), TIANGONG_ABBREVIATION)
         else -> emptyList()
     }
+
+/**
+ * What the gallery's filter finds a station's tile by: [satelliteSearchAliases] plus the English
+ * names, which the string resources only give in the current language.
+ */
+suspend fun satelliteGallerySearchNames(noradId: Int): List<String> =
+    satelliteSearchAliases(noradId) +
+        when (noradId) {
+            SatelliteLayer.ISS_NORAD_ID -> listOf("ISS", "International Space Station")
+            SatelliteLayer.TIANGONG_NORAD_ID -> listOf("Tiangong Space Station")
+            else -> emptyList()
+        }

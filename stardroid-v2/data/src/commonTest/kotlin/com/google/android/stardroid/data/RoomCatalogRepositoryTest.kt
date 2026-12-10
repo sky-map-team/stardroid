@@ -531,4 +531,13 @@ class RoomCatalogRepositoryTest {
                 .containsExactly("Galaxia de Andrómeda", "Jupiter", "Sirius")
                 .inOrder()
         }
+
+    @Test
+    fun galleryItems_keepTheEnglishNamesATranslationShadows() =
+        runTest {
+            val m31 = repository.galleryItems(spanish).first { it.id.value.endsWith("m31") }
+
+            assertThat(m31.searchNames).contains("Galaxia de Andrómeda")
+            assertThat(m31.searchNames).contains("Andromeda Galaxy")
+        }
 }

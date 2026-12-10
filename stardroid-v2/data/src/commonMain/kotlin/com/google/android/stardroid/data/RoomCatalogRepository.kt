@@ -266,6 +266,7 @@ class RoomCatalogRepository(
                         id = CelestialObjectId(id),
                         name = name.orEmpty(),
                         imageRef = group.first().imageRef,
+                        searchNames = group.mapNotNull { it.name }.distinct(),
                     )
                 }
                 // v1 getAllWithImages: sorted by display name.

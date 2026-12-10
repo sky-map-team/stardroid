@@ -63,6 +63,7 @@ import com.google.android.stardroid.ui.calibration.CompassCalibrationViewModel
 import com.google.android.stardroid.ui.diagnostics.DiagnosticsViewModel
 import com.google.android.stardroid.ui.gallery.GalleryViewModel
 import com.google.android.stardroid.ui.gallery.satelliteGalleryLabel
+import com.google.android.stardroid.ui.gallery.satelliteGallerySearchNames
 import com.google.android.stardroid.ui.gallery.satelliteSearchAliases
 import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.layers.VisibleStarCounter
@@ -777,7 +778,7 @@ class IosAppGraph(
 
     /** The photo grid over the catalog, in the app's language. */
     fun galleryViewModel(): GalleryViewModel =
-        GalleryViewModel(::catalog, locale, ::satelliteGalleryLabel)
+        GalleryViewModel(::catalog, locale, ::satelliteGalleryLabel, ::satelliteGallerySearchNames)
 
     /** The location sheet and its dialogs, with Apple's geocoder behind manual entry. */
     fun locationViewModel(): LocationViewModel =

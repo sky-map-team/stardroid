@@ -111,6 +111,7 @@ import com.google.android.stardroid.ui.diagnostics.GpsStatus
 import com.google.android.stardroid.ui.diagnostics.NetworkStatus
 import com.google.android.stardroid.ui.gallery.GalleryViewModel
 import com.google.android.stardroid.ui.gallery.satelliteGalleryLabel
+import com.google.android.stardroid.ui.gallery.satelliteGallerySearchNames
 import com.google.android.stardroid.ui.gallery.satelliteSearchAliases
 import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.layers.VisibleStarCounter
@@ -442,6 +443,7 @@ class MainActivity : ComponentActivity() {
                     catalogAccess::repository,
                     localeSource.specs,
                     ::satelliteGalleryLabel,
+                    ::satelliteGallerySearchNames,
                 )
             }
         }
