@@ -1,27 +1,29 @@
 # Info-card coverage
 
-Which labelled objects still lack an info card, and why it matters. Written after the
-audit that produced the Tier 1 / Messier card batch; refresh the numbers with the query
-at the end rather than trusting them indefinitely.
+Which labelled objects still lack a curated info card. Written after the audit that produced
+the Tier 1 / Messier card batch; refresh the numbers with the query at the end rather than
+trusting them indefinitely.
 
-## Why coverage matters
+## What a missing card means
 
-A missing card is not merely a thinner card — it removes the object from tap-to-identify
-entirely. `ObjectInfoViewModel.candidates()` intersects the tap-candidate set with
-`repo.infoCardObjectIds()` (`SELECT DISTINCT object_id FROM info_card`), so an object with
-no card row is not a hit candidate at all. The label still draws; tapping it does nothing.
+Every labelled object is tappable. One without a curated card opens a sparse card: name, type
+and live facts such as rise and set, but no description, fun fact or photo. Search and see-also
+chips open the same sparse card.
 
-Search and see-also chips do **not** filter on card presence, so an uncarded object stays
-reachable by name — it just opens a sparse card with no description or fun fact.
+The map does not mark which labels have a curated card.
 
-Net effect of a missing card:
+### Taps in a crowded field
 
-| Path | Uncarded object |
-|---|---|
-| Map label | drawn |
-| Tap the label | **nothing happens** |
-| Search by name | works, opens a sparse card |
-| See-also chip | works, opens a sparse card |
+`ObjectInfoViewModel.candidates()` offers every object that is labelled at the current zoom
+(`CatalogLayers.isLabeled`) or has a card. The nearest to the tap wins, except that an uncarded
+object's distance is penalised by a label's reach (19 dp on screen, scaled by the font-size
+setting). So Hatysa, half a degree from M42, doesn't steal taps aimed at M42 or its name, and
+the Pleiades keep theirs over their uncarded members. Both neighbours are still tappable once
+zoomed in far enough to separate them (a field of view under about 10° for Hatysa).
+
+Carded objects are offered even where they have no label. An uncarded star whose label the
+declutterer dropped for overlapping another is still offered, because only the renderer knows
+that.
 
 ## Counting rules
 
@@ -68,7 +70,7 @@ The label declutterer only draws labels brighter than
 | Default (45° FOV) | 4.0 | 245 | **169** |
 | Zoomed in (≤20° FOV) | 6.5+ | 324 | **247** |
 
-At the default zoom roughly two in three labelled stars still do nothing when tapped.
+At the default zoom roughly two in three labelled stars open only a sparse card.
 
 ## Remaining work, by priority
 

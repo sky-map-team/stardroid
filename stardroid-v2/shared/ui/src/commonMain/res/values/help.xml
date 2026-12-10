@@ -119,16 +119,15 @@ Objects just above it may still be hidden by buildings, hills, or trees in pract
 
     <string name="help_info_cards" translation_description="Help section: the object info cards. Please do not change the markup"><![CDATA[
 <h2>Info Cards</h2>
-<p>Tap a labeled celestial object on the sky map to bring up an info card — a panel with a photo and details about that object.
-Info cards are available for hundreds of objects including stars, planets, the Moon, notable deep-sky objects, and constellations.</p>
+<p>Tap any labeled object on the sky map to bring up an info card — a panel with details about that object.</p>
 <br/>
-<p>Each card shows:</p>
+<p>Hundreds of objects, including planets, the Moon, deep-sky objects, constellations and well-known stars, have a full card that shows:</p>
 <p>• A photograph or chart of the object<br/>
 • A short description and a fun fact<br/>
 • Scientific data such as distance, size, and object type<br/>
 • For the Moon, planets and meteor showers, live facts such as current brightness and an <b>Upcoming</b> section</p>
 <p>Tap the image inside the card to view it fullscreen. Dismiss the card by tapping outside it or pressing <b>Back</b>.</p>
-<blockquote>Not all objects have info cards, but we\'re adding more all the time.</blockquote>
+<blockquote>Other cards show just the basics, such as when the object rises and sets. We\'re adding more all the time.</blockquote>
     ]]></string>
 
     <string name="help_search" translation_description="Help section: searching for objects in the sky. Please do not change the markup"><![CDATA[

@@ -183,7 +183,6 @@ class MetalShaderConstantParityTest {
             mapOf(
                 "MODE_ICON" to SpriteInstances.MODE_ICON,
                 "MODE_GLYPH" to SpriteInstances.MODE_GLYPH,
-                "MODE_RULE" to SpriteInstances.MODE_RULE,
             )
         for ((name, kotlinValue) in expected) {
             assertWithMessage(name).that(metalIntConstant(name)).isEqualTo(kotlinValue)

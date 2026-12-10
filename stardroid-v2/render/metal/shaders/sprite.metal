@@ -1,5 +1,5 @@
-// Instanced screen-space quads: icons, label glyph runs, and the info-card underline. One
-// shader, three modes, as GLES3's sprite.vert/sprite.frag, which it transcribes. Instances are
+// Instanced screen-space quads: icons and label glyph runs. One
+// shader, two modes, as GLES3's sprite.vert/sprite.frag, which it transcribes. Instances are
 // SpriteInstances (:render:api): positioned in bottom-left-origin pixels, as GL is.
 
 struct SpriteInstance {
@@ -29,7 +29,6 @@ struct SpriteOut {
 
 constant int MODE_ICON = 0;
 constant int MODE_GLYPH = 1;
-constant int MODE_RULE = 2;
 
 vertex SpriteOut sprite_vertex(
     uint vid [[vertex_id]],
@@ -76,10 +75,7 @@ fragment float4 sprite_fragment(
     constant SpriteUniforms& u [[buffer(1)]]
 ) {
     float4 color;
-    if (in.mode == MODE_RULE) {
-        // A solid bar: the underline beneath a label whose object has an info card.
-        color = in.tint;
-    } else if (in.mode == MODE_GLYPH) {
+    if (in.mode == MODE_GLYPH) {
         // A single-channel coverage mask, not colour.
         float fill = tex.sample(nearestClamp, in.uv).r;
         float halo = haloCoverage(tex, in.uv, u.viewport.zw, u.params.x);

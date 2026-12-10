@@ -19,7 +19,7 @@ import kotlin.math.tan
 
 /**
  * The pure math behind tap-to-identify (v1 `CelestialHitTester`): a screen pixel becomes a sky
- * direction, and the nearest curated object within an FOV-scaled angular threshold is the hit.
+ * direction, and the nearest candidate within an FOV-scaled angular threshold is the hit.
  *
  * [screenToDirection] is the exact inverse of the shared projection's pinhole model
  * (`Matrix4.perspective`): the FOV spans the *shorter* viewport side, so a tap on the drawn
@@ -45,6 +45,20 @@ object IdentifyGeometry {
      * [labelInclusiveTapThresholdDeg].
      */
     private const val LABEL_REACH_DP = 19.0
+
+    /** The angle a typical label's reach below its anchor subtends at the current zoom. */
+    fun labelReachDeg(
+        fovDeg: Double,
+        shortSidePx: Int,
+        densityDpPerPx: Float,
+        labelScaleFactor: Double,
+    ): Double {
+        if (shortSidePx <= 0 || densityDpPerPx <= 0f) return 0.0
+        // Degrees per pixel is not constant across a pinhole projection, but the label reach is
+        // a few percent of the viewport, so the small-angle ratio is accurate well inside the
+        // tolerance's own precision.
+        return fovDeg * (LABEL_REACH_DP * labelScaleFactor * densityDpPerPx / shortSidePx)
+    }
 
     /** v1's tolerance for the current zoom: proportional scaling with a floor. */
     fun tapThresholdDeg(fovDeg: Double): Double =
@@ -77,15 +91,9 @@ object IdentifyGeometry {
         shortSidePx: Int,
         densityDpPerPx: Float,
         labelScaleFactor: Double,
-    ): Double {
-        val base = tapThresholdDeg(fovDeg)
-        if (shortSidePx <= 0 || densityDpPerPx <= 0f) return base
-        val reachPx = LABEL_REACH_DP * labelScaleFactor * densityDpPerPx
-        // Degrees per pixel is not constant across a pinhole projection, but the label reach is
-        // a few percent of the viewport, so the small-angle ratio is accurate well inside the
-        // tolerance's own precision.
-        return base + fovDeg * (reachPx / shortSidePx)
-    }
+    ): Double =
+        tapThresholdDeg(fovDeg) +
+            labelReachDeg(fovDeg, shortSidePx, densityDpPerPx, labelScaleFactor)
 
     /**
      * The unit geocentric direction under screen pixel ([xPx], [yPx]), top-left origin. Inverts

@@ -664,27 +664,11 @@ has to ask whether a difference is a bug.
    a near-black outline under the fill, in the same draw call. This is the real fix for issue
    #1014; the sage-tint stopgap from PR #1018 stays in `SkyColors` because it is shared with
    GLES1, and can be reverted if GLES1 is ever retired (§8.15).
-3. **Labels say whether tapping them will do anything.** Tap-to-identify only offers objects
-   with an info card, so ~169 of the 245 star labels visible at the default FOV are untappable
-   with no visual hint (`info-card-coverage.md`). `LabelPrimitive.hasDetail` — fed from an
-   `EXISTS` on `info_card` in the layer query — draws carded labels at full alpha with a rule
-   under the text and dims the rest to 70%.
-
-   Two things had to be got wrong first, both worth recording.
-
-   A small filled dot beside the text is the same shape, the same colour and the same shader
-   path as a star, so in a star field it reads as one more star rather than as a mark on the
-   label. **A marker for a label has to be something the sky does not already contain** — a
-   rule, a glyph, a box — not a shape the renderer is already drawing thousands of.
-
-   Then the rule itself was too heavy. Its thickness was a dp value scaled by *both* the
-   display density and the font-size preference, which is four or five pixels under ten-point
-   text on a modern phone — a bar, not a hairline. It is now derived from the label's own cell
-   height, inset to 60% of the label width and drawn at 45% alpha. **The density of the mark
-   matters more than its presence**, because nearly every label that is worth drawing has a
-   card — every constellation does — so a full-strength rule under each one turns the sky into
-   a list rather than marking the few that differ. The dimming carries the signal; the rule
-   only confirms it.
+3. **Removed: labels no longer say whether they have an info card.** While tap-to-identify
+   offered only carded objects, carded labels were underlined and the rest dimmed to 70%. Every
+   labelled object is now tappable (issue 1496), so both cues went. One lesson survives: a
+   marker for a label has to be something the sky does not already contain, since a dot beside
+   the text reads as one more star.
 4. **Labels fade in and out.** `LabelFader` (pure, in `:render:api`, unit-tested) turns
    `LabelDeclutterer`'s per-frame boolean into an eased alpha. Two choices worth knowing: a
    fading-out label does **not** reserve screen space, so arrivals cross-fade over departures

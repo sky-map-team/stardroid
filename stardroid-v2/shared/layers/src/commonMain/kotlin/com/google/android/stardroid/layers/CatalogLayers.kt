@@ -17,6 +17,7 @@ import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.render.api.DeepSkyVisibility
 import com.google.android.stardroid.render.api.ImageRef
+import com.google.android.stardroid.render.api.LabelDeclutterer
 import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.LabelStyle
@@ -222,6 +223,23 @@ object CatalogLayers {
         )
 
     /**
+     * Whether the map names [obj] when the zoom's label cutoff is [fovMagnitudeLimit], setting
+     * aside the sky limit and decluttering. Only star labels have the zoom gate.
+     */
+    fun isLabeled(
+        obj: CatalogObject,
+        fovMagnitudeLimit: Double,
+    ): Boolean =
+        hasLabelName(obj) &&
+            (
+                obj.layerKind != LayerKind.STARS ||
+                    LabelDeclutterer.passesMagnitude(obj.magnitude, fovMagnitudeLimit)
+            )
+
+    private fun hasLabelName(obj: CatalogObject): Boolean =
+        obj.name.isNotEmpty() && obj.nameIsPrimary
+
+    /**
      * Unnamed objects get no label, and so do objects whose best name is a secondary
      * designation ("Alpha Cygni" — searchable, but not label-worthy); the declutterer ranks
      * the rest by [labelPriority].
@@ -238,7 +256,7 @@ object CatalogLayers {
         skyLimitMagnitude: Double? = null,
         offsetDp: Double = LabelStyle.DEFAULT_OFFSET_DP,
     ): LabelPrimitive? {
-        if (obj.name.isEmpty() || !obj.nameIsPrimary) return null
+        if (!hasLabelName(obj)) return null
         return LabelPrimitive(
             pos = obj.position.toGeocentricVector(),
             text = obj.name,
@@ -246,7 +264,6 @@ object CatalogLayers {
             priority = labelPriority(obj.magnitude),
             magnitudeForThresholding = fovMagnitude,
             skyLimitMagnitude = skyLimitMagnitude,
-            hasDetail = obj.hasInfoCard,
         )
     }
 

@@ -71,16 +71,13 @@ class MetalLabelTest {
         return renderOffscreen(device, renderer, size, size)
     }
 
-    private fun label(
-        text: String = "Sirius",
-        hasDetail: Boolean = false,
-    ) = LabelPrimitive(
-        Vector3.UNIT_Y,
-        text,
-        LabelStyle(LabelSize.STANDARD, Rgba.WHITE),
-        priority = 1,
-        hasDetail = hasDetail,
-    )
+    private fun label(text: String = "Sirius") =
+        LabelPrimitive(
+            Vector3.UNIT_Y,
+            text,
+            LabelStyle(LabelSize.STANDARD, Rgba.WHITE),
+            priority = 1,
+        )
 
     private val bright = { r: Int, g: Int, b: Int -> r + g + b > 300 }
 
@@ -124,17 +121,6 @@ class MetalLabelTest {
     }
 
     @Test
-    fun aLabelWithAnInfoCardIsUnderlined() {
-        val plain = render(LayerScene(0, labels = listOf(label())))
-        val carded = render(LayerScene(0, labels = listOf(label(hasDetail = true))))
-        carded.savePng("label-sirius-carded")
-        val plainBox = plain.bounds(bright)!!
-        val cardedBox = carded.bounds(bright)!!
-        // The rule sits under the cell, so the lit area reaches further down.
-        assertThat(cardedBox.bottom).isGreaterThan(plainBox.bottom + 1)
-    }
-
-    @Test
     fun theFontSizePreferenceScalesLabels() {
         val normal = render(LayerScene(0, labels = listOf(label()))).bounds(bright)!!
         val large =
@@ -166,9 +152,8 @@ class MetalLabelTest {
         val without = render(LayerScene(0), daySky)
         val with = render(LayerScene(0, labels = listOf(label())), daySky)
         with.savePng("label-halo-day")
-        // Relative to the sky itself: the outline is near-black at 0.85 alpha, times the 0.7 a
-        // label without an info card is drawn at, so it pulls the sky under it well below the
-        // darkest sky pixel.
+        // Relative to the sky itself: the outline is near-black at 0.85 alpha, so it pulls the sky
+        // under it well below the darkest sky pixel.
         var skyFloor = Int.MAX_VALUE
         for (y in 0 until size) {
             for (x in 0 until size) {

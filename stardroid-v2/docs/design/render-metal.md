@@ -31,8 +31,8 @@ counts), Xcode's build-time shader compilation, and contributors who know only S
 | `PointVertices`, `LineStrips` — each primitive type's vertex data, pure and tested; `GroundRamp`, `MoonShading` — the golden references the sky, ground and image shaders transcribe | `shaders/*.metal` — Metal Shading Language |
 | `ImageQuad` — an image's per-frame drawn size (FOV cull + `SizeFloor`), quad half-axes, and texture-space lit-limb and shadow vectors | `MetalTextures` — images decoded into staging buffers, copied into textures ahead of the frame's render pass |
 | `ImageCache` — reference-counted, byte-budgeted texture bookkeeping with the GPU calls passed in | `MetalInterop` — Kotlin arrays into Metal buffers |
-| `LabelAtlas` — measure, pack and rasterize a layer's labels into coverage pages; `LabelFrame` — per frame: cull, project, offset, declutter, fade, emit glyph and underline quads | `UIKitGlyphRasterizer` — the one label step that is platform code: UIKit string drawing into an alpha-only bitmap |
-| `IconSprites` — icon quads per frame, one run per image; `SpriteInstances` — the instance buffer, in runs; `ScreenSpace` — frustum and pixels-per-degree | `sprite.metal` — icons, glyphs with their halo, and underlines in one instanced shader |
+| `LabelAtlas` — measure, pack and rasterize a layer's labels into coverage pages; `LabelFrame` — per frame: cull, project, offset, declutter, fade, emit glyph quads | `UIKitGlyphRasterizer` — the one label step that is platform code: UIKit string drawing into an alpha-only bitmap |
+| `IconSprites` — icon quads per frame, one run per image; `SpriteInstances` — the instance buffer, in runs; `ScreenSpace` — frustum and pixels-per-degree | `sprite.metal` — icons and glyphs with their halo in one instanced shader |
 | `GlyphRasterizer` — the seam every backend implements; `StellarRamps`, `GreatCircleSubdivision`, `SizeFloor`, `LabelDeclutterer`, `LabelFader`, `LabelAtlasPacker` | |
 | `TestScene` (`:render:testscene`) — the seeded scene every backend's harness draws | |
 
@@ -122,11 +122,11 @@ device first.
 - **2d (built):** icons and labels. `GlyphRasterizer` (render-gles3.md §6.5) is the only
   platform step; UIKit's string drawing implements it in the system sans-serif face. So iOS
   labels are San Francisco where Android's are its own sans-serif, which is intended: each
-  platform's native face. Atlas building, per-frame layout, decluttering, fading, the halo and
-  the info-card underline are shared or transcribed. One instanced draw per atlas page or icon
+  platform's native face. Atlas building, per-frame layout, decluttering, fading and the halo
+  are shared or transcribed. One instanced draw per atlas page or icon
   image. The renderer takes `labelFadeMillis` (0 in tests, so one frame shows the declutter
   decision) and an `onAnimating` callback for hosts that render on demand. Tests check the
-  rasterizer's cell clipping, the label's hang below its anchor, the underline, font scaling,
+  rasterizer's cell clipping, the label's hang below its anchor, font scaling,
   night mode, the halo against a bright sky, and icon size, tint and missing images.
 - **2e:** the D19 perf gate (100k points at 30+ fps) on the oldest supported iPhone.
 
