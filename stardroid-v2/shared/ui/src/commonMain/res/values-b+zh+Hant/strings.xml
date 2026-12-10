@@ -136,12 +136,12 @@
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">最新消息</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">小工具</string>
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">Sky Map 提供了適用於主畫面和鎖定畫面的小工具。iOS 不允許應用程式自動新增小工具，因此需要由您自行新增。</string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">月亮與太陽</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">月相、照明度與月出月沒時間。中型尺寸會額外顯示日出、日落與晝長。</string>
-    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">今夜星空</string>
-    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">每日更新今夜最佳觀賞天象：位置良好的行星、流星雨與月球事件。</string>
-    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">星空倒數</string>
-    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">距離下次流星雨極大期或月球事件的天數。</string>
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">月亮與太陽</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">月相、亮面比例與月出月沒時間。在較寬的尺寸下，還會顯示日出、日落與晝長。</string>
+    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">今晚星空</string>
+    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">今晚最佳景觀：位置良好的行星、流星雨及月亮事件，每日更新。</string>
+    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">星空倒數</string>
+    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">距離下一個流星雨高峰或月相事件的天數。</string>
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">觸碰並按住主畫面上的空白處，直到圖示開始晃動。</string>
     <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">點擊左上角的「+」按鈕。</string>
     <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">搜尋 Sky Map，選擇小工具並點擊「加入小工具」。</string>

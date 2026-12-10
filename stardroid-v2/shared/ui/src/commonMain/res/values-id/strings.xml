@@ -167,16 +167,16 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map memiliki widget untuk Layar Beranda dan Layar Kunci. iOS tidak mengizinkan aplikasi menambahkan widget secara otomatis, jadi Anda harus menambahkannya sendiri.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Bulan &amp; Matahari</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
-    Fase, iluminasi, serta waktu terbit dan terbenam Bulan. Ukuran sedang menambahkan matahari terbit, matahari terbenam, dan durasi siang hari.
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Bulan &amp; Matahari</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
+    Fase, iluminasi, serta waktu terbit dan terbenam Bulan. Pada ukuran lebih lebar, ditambahkan matahari terbit, matahari terbenam, dan panjang hari.
     </string>
-    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Langit malam ini</string>
-    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
-    Pemandangan terbaik malam ini: planet yang tampak jelas, hujan meteor, dan peristiwa bulan, diperbarui setiap hari.
+    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">Langit malam ini</string>
+    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">
+    Pemandangan terbaik malam ini: planet yang berada di posisi baik, hujan meteor, dan peristiwa bulan, diperbarui setiap hari.
     </string>
-    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">Hitung mundur langit</string>
-    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">Hari hingga puncak hujan meteor atau peristiwa bulan berikutnya.</string>
+    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">Hitung mundur langit</string>
+    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">Hari hingga puncak hujan meteor atau peristiwa bulan berikutnya.</string>
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">Sentuh dan tahan ruang kosong di Layar Utama Anda hingga ikon mulai bergetar.</string>
     <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">Ketuk tombol + di kiri atas.</string>
     <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Cari Sky Map, pilih widget, lalu ketuk Tambah Widget.</string>

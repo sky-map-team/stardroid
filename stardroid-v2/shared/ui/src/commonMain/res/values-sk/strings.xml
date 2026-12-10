@@ -167,16 +167,16 @@
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map má widgety pre Plochu a Zamknutú obrazovku. iOS nedovoľuje aplikáciám pridávať widgety za vás, takže si ich pridáte sami.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Mesiac a Slnko</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
-    Fáza Mesiaca, osvetlenie a časy východu a západu. Stredná veľkosť pridáva východ Slnka, západ Slnka a dĺžku dňa.
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Mesiac a Slnko</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
+    Fáza Mesiaca, osvetlenie a časy východu a západu. Pri väčšej šírke pridáva východ slnka, západ slnka a dĺžku dňa.
     </string>
-    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Dnešná nočná obloha</string>
-    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
-    To najlepšie na dnešnej oblohe: dobre viditeľné planéty, meteorické roje a úkazy Mesiaca s dennou aktualizáciou.
+    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">Dnešná obloha</string>
+    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">
+    Najlepšie úkazy dnešnej noci: dobre umiestnené planéty, meteorické roje a mesačné udalosti, aktualizované denne.
     </string>
-    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">Odpočítavanie na oblohe</string>
-    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">Dni do maxima ďalšieho meteorického roja alebo úkazu Mesiaca.</string>
+    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">Odpočítavanie oblohy</string>
+    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">Dní do ďalšieho vrcholu meteorického roja alebo mesačnej udalosti.</string>
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">Podržte prst na prázdnom mieste na ploche, kým sa ikony nezačnú triasť.</string>
     <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">Klepnite na tlačidlo + vľavo hore.</string>
     <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Vyhľadajte Sky Map, vyberte widget a klepnite na Pridať widget.</string>

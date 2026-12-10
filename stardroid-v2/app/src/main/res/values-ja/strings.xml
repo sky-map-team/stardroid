@@ -70,8 +70,6 @@
     <string name="widgets_sheet_subtitle" translation_description="Subtitle of the widgets sheet, explaining what the listed widgets are for">今夜の空をホーム画面に表示しましょう。追加するウィジェットを選択してください。</string>
 
     <!-- Moon-phase home-screen widget (D69). -->
-    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">月と太陽</string>
-    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">月の満ち欠け、輝面比、月の出・月の入り時刻。幅の広いサイズでは、日の出・日の入り時刻と昼の長さも表示されます。</string>
     <!-- tm:omitted name="moon_widget_illumination_short" reason="identical_to_source" -->
     <string name="moon_widget_rise_time" translation_description="Widget fragment showing today\'s moonrise time; %1$s is a clock time like 17:42">%1$s に昇る</string>
     <string name="moon_widget_time_day_offset" translation_description="Compact suffix appended after a widget rise/set time that falls on a later day than today, so a reader doesn\'t mistake it for today\'s crossing; %1$d is the number of days ahead (almost always 1). Keep it short — the widget is very narrow. Note the leading space.">+%1$d日</string>
@@ -107,10 +105,6 @@
     <string name="moon_widget_preview_age" translation_description="Representative Moon-age line shown in the widget picker\'s preview of the moon-phase widget; a day of the lunar cycle, counting the day of new moon as day 1">11日目</string>
 
     <!-- Tonight's-sky and countdown home-screen widgets (D69 phase 2). -->
-    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">今夜の空</string>
-    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">今夜の見どころ：見やすい惑星、流星群、月のイベントを毎日更新。</string>
-    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">天体カウントダウン</string>
-    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">次の流星群のピークまたは月のイベントまでの日数。</string>
     <string name="countdown_days" translation_description="Unit label inside the countdown ring, under the number of days">日</string>
     <string name="countdown_tonight" translation_description="Shown inside the countdown ring when the event is tonight (zero days left)">今夜</string>
     <string name="countdown_new_moon_peak" translation_description="Countdown-widget note: the shower peaks near new moon, so skies will be dark">新月のピーク</string>

@@ -174,16 +174,16 @@ Luminosità delle linee: normale, luminosa o luminosissima, per il crepuscolo, l
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map ha widget per la schermata iniziale e la schermata di blocco. iOS non consente alle app di aggiungere widget automaticamente, quindi devi aggiungerli tu stesso.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Luna e Sole</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
-    La fase, l\'illuminazione e gli orari di sorgere e tramonto della Luna. Il formato medio aggiunge alba, tramonto e durata del giorno.
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Luna e Sole</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
+    Fase, illuminazione e orari di sorgere e tramonto della Luna. Nel formato più ampio aggiunge alba, tramonto e durata del giorno.
     </string>
-    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Cielo di stasera</string>
-    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
-    I migliori spettacoli di stasera: pianeti ben visibili, sciami di meteore ed eventi lunari, aggiornati quotidianamente.
+    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">Il cielo di stasera</string>
+    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">
+    Le migliori osservazioni di stasera: pianeti ben posizionati, sciami meteorici ed eventi lunari, aggiornati quotidianamente.
     </string>
-    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">Conto alla rovescia celeste</string>
-    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">Giorni rimanenti al prossimo picco di uno sciame meteorico o evento lunare.</string>
+    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">Conto alla rovescia celeste</string>
+    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">Giorni al prossimo picco di pioggia meteorica o evento lunare.</string>
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">
     Tieni premuto uno spazio vuoto nella schermata Home finché le icone non iniziano a muoversi.
     </string>

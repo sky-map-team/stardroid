@@ -99,8 +99,7 @@ import org.jetbrains.compose.resources.stringResource
  * link into the app, so it needs both a search box and named anchors to scroll to.
  *
  * [onNavigate] handles the links that leave Help. The two that don't — the widget catalogue
- * and in-document anchors — are handled here. [widgetsSheet] is the catalogue, which only
- * Android has: null (iOS) leaves its links inert rather than opening an empty sheet.
+ * and in-document anchors — are handled here. [widgetsSheet] is the platform's own widget sheet.
  *
  * Shared by both apps (D134).
  */
@@ -111,7 +110,7 @@ fun HelpScreen(
     onBack: () -> Unit,
     onNavigate: (HelpLink.Destination) -> Unit,
     experimentConfig: ExperimentConfig = ExperimentConfig.Static,
-    widgetsSheet: (@Composable (onDismiss: () -> Unit) -> Unit)? = null,
+    widgetsSheet: @Composable (onDismiss: () -> Unit) -> Unit,
 ) {
     val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
     var query by rememberSaveable { mutableStateOf("") }
@@ -126,7 +125,7 @@ fun HelpScreen(
         when (val link = parseHelpLink(url)) {
             // An unrecognised target is inert rather than fatal — see parseHelpLink.
             null -> Unit
-            is HelpLink.Widgets -> if (widgetsSheet != null) showWidgetsSheet = true
+            is HelpLink.Widgets -> showWidgetsSheet = true
             is HelpLink.Anchor -> {
                 // Anchored prose is only reachable in the unfiltered document, so clear the
                 // filter and look the target up in the rows that clearing it produces — the
@@ -195,7 +194,7 @@ fun HelpScreen(
                                     SymbolKeySection(nightMode, query, onLink)
                                 is HelpItem.Prose ->
                                     StyledHtml(
-                                        stringResource(row.section.item.html),
+                                        proseHtml(row.section.item),
                                         nightMode = nightMode,
                                         highlight = query,
                                         onInternalLink = onLink,
@@ -209,7 +208,7 @@ fun HelpScreen(
     }
 
     if (showWidgetsSheet) {
-        widgetsSheet?.invoke { showWidgetsSheet = false }
+        widgetsSheet { showWidgetsSheet = false }
     }
 }
 
@@ -328,9 +327,13 @@ private fun rememberHelpSections(experimentConfig: ExperimentConfig): List<HelpS
 }
 
 @Composable
+private fun proseHtml(item: HelpItem.Prose): String =
+    stringResource(item.html) + item.platformHtml?.let { stringResource(it) }.orEmpty()
+
+@Composable
 private fun searchableTextOf(item: HelpItem): String =
     when (item) {
-        is HelpItem.Prose -> annotatedStringFromHtml(stringResource(item.html), null, null).text
+        is HelpItem.Prose -> annotatedStringFromHtml(proseHtml(item), null, null).text
         is HelpItem.SymbolKey ->
             buildString {
                 appendLine(stringResource(Res.string.help_symbol_key_title))

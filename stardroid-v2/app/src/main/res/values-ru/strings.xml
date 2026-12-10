@@ -29,8 +29,6 @@
     <string name="widgets_sheet_subtitle">Небо этой ночи — на вашем домашнем экране. Выберите виджет, чтобы добавить его.</string>
 
     <!-- Виджет фазы Луны -->
-    <string name="moon_widget_label">Фаза Луны</string>
-    <string name="moon_widget_description">Фаза Луны, освещённость, время восхода и захода — обновляется ежедневно.</string>
     <string name="moon_widget_illumination_short">%1$d%%</string>
     <string name="moon_widget_rise_time">восход %1$s</string>
     <string name="moon_widget_time_day_offset">" +%1$d"</string>
@@ -43,10 +41,6 @@
     <string name="moon_widget_preview_illumination">освещено 83%</string>
 
     <!-- Виджет "Небо сегодня ночью" и отсчёт -->
-    <string name="tonight_widget_label">Небо этой ночью</string>
-    <string name="tonight_widget_description">Лучшее на небе этой ночью: планеты в удобном положении, метеорные потоки и лунные события — обновляется ежедневно.</string>
-    <string name="countdown_widget_label">Небесный отсчёт</string>
-    <string name="countdown_widget_description">Дни до следующего максимума метеорного потока или лунного события.</string>
     <string name="countdown_days">дн.</string>
     <string name="countdown_tonight">сейчас</string>
     <string name="countdown_new_moon_peak">Максимум в новолуние</string>

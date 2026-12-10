@@ -169,16 +169,16 @@ Tutulma uyarıları: Ay veya güneş tutulmasından önce bir bildirim.
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map uygulamasının Ana Ekran ve Kilit Ekranı için widget\'ları vardır. iOS, uygulamaların sizin için widget eklemesine izin vermez, bu yüzden bunları kendiniz eklersiniz.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Ay ve Güneş</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
-    Ay\'ın evresi, aydınlanması ile doğuş ve batış saatleri. Orta boyuta gün doğumu, gün batımı ve gün uzunluğu eklenir.
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Ay ve Güneş</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
+    Ay\'ın evresi, aydınlanması, doğuş ve batış saatleri. Daha geniş boyutunda gün doğumu, gün batımı ve gün uzunluğunu ekler.
     </string>
-    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Bu geceki gökyüzü</string>
-    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
-    Günlük güncellenen bu geceki en iyi manzaralar: iyi konumdaki gezegenler, meteor yağmurları ve ay olayları.
+    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">Bu geceki gökyüzü</string>
+    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">
+    Bu gecenin en iyi manzaraları: Günlük güncellenen iyi konumdaki gezegenler, meteor yağmurları ve ay olayları.
     </string>
-    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">Gökyüzü geri sayımı</string>
-    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">Bir sonraki meteor yağmuru zirvesine veya ay olayına kalan günler.</string>
+    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">Gökyüzü geri sayımı</string>
+    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">Sonraki meteor yağmuru zirvesine veya ay olayına kalan günler.</string>
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">Ana Ekranınızda boş bir alana, simgeler titreyene kadar basılı tutun.</string>
     <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">Sol üst köşedeki + düğmesine dokunun.</string>
     <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Sky Map uygulamasını arayın, bir widget seçin ve Widget Ekle\'ye dokunun.</string>
