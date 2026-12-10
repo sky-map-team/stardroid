@@ -82,14 +82,19 @@ data class ObjectInfo(
 )
 
 /**
- * One gallery thumbnail: an object with a photo, under its best locale-chain name. The grid
- * needs nothing else — tapping a tile opens the full [ObjectInfo] card by [id].
+ * One gallery thumbnail: an object with a photo, under its best locale-chain name. Tapping a
+ * tile opens the full [ObjectInfo] card by [id].
  */
 data class GalleryItem(
     val id: CelestialObjectId,
     val name: String,
     /** Photo key, same namespace as [ObjectInfo.imageRef] — never `null` here by definition. */
     val imageRef: String,
+    /**
+     * Names the gallery's filter matches besides [name]: aliases and, unlike catalog search, the
+     * English names a translation shadows.
+     */
+    val searchNames: List<String> = emptyList(),
 )
 
 /**

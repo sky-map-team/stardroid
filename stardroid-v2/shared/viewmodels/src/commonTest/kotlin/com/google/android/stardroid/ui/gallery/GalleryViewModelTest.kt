@@ -71,6 +71,7 @@ class GalleryViewModelTest {
                     catalog = { repository },
                     locale = MutableStateFlow(locale),
                     satelliteLabel = { null },
+                    satelliteSearchNames = { emptyList() },
                 )
             runCurrent()
 
@@ -86,6 +87,7 @@ class GalleryViewModelTest {
                     catalog = { GalleryRepository(emptyList()) },
                     locale = MutableStateFlow(LocaleSpec("en")),
                     satelliteLabel = { null },
+                    satelliteSearchNames = { emptyList() },
                 )
 
             assertThat(viewModel.items.value).isEmpty()
@@ -108,6 +110,7 @@ class GalleryViewModelTest {
                     catalog = { repository },
                     locale = locale,
                     satelliteLabel = { null },
+                    satelliteSearchNames = { emptyList() },
                 )
             runCurrent()
             assertThat(viewModel.items.value.single().name).isEqualTo("Andromeda Galaxy")
@@ -143,6 +146,7 @@ class GalleryViewModelTest {
                             SpaceStations.TIANGONG_NORAD_ID to "CSS",
                         )[it]
                     },
+                    satelliteSearchNames = { emptyList() },
                 )
             runCurrent()
 
@@ -165,6 +169,7 @@ class GalleryViewModelTest {
                     catalog = { repository },
                     locale = locale,
                     satelliteLabel = { if (locale.value.tag == "ru") "МКС" else "ISS" },
+                    satelliteSearchNames = { emptyList() },
                 )
             runCurrent()
             assertThat(viewModel.items.value.single().name).isEqualTo("ISS")
@@ -189,11 +194,85 @@ class GalleryViewModelTest {
                     catalog = { repository },
                     locale = MutableStateFlow(LocaleSpec("en")),
                     satelliteLabel = { null },
+                    satelliteSearchNames = { emptyList() },
                 )
             runCurrent()
 
             assertThat(viewModel.items.value.map { it.name })
                 .containsExactly("Jupiter", "M1", "M2", "M10", "M45", "M101", "Mars")
                 .inOrder()
+        }
+
+    private fun item(
+        id: String,
+        name: String,
+        vararg otherNames: String,
+    ) = GalleryItem(CelestialObjectId(id), name, "$id.webp", listOf(name, *otherNames))
+
+    private val searchable =
+        listOf(
+            item("dso/m31", "Galaxia de Andrómeda", "Andromeda Galaxy", "M31", "NGC 224"),
+            item("dso/m45", "Pléyades", "Pleiades", "Seven Sisters", "M45"),
+            item("planet/jupiter", "Júpiter", "Jupiter"),
+        )
+
+    private fun found(query: String) =
+        GallerySearchIndex(searchable).matching(query).map {
+            it.id.value
+        }
+
+    @Test
+    fun matching_findsLocalizedAndEnglishNamesAndAliases() {
+        assertThat(found("galaxia")).containsExactly("dso/m31")
+        assertThat(found("galaxy")).containsExactly("dso/m31")
+        assertThat(found("ngc 224")).containsExactly("dso/m31")
+        assertThat(found("seven sis")).containsExactly("dso/m45")
+    }
+
+    @Test
+    fun matching_ignoresCaseAccentsAndSurroundingSpace() {
+        assertThat(found("  ANDROMEDA ")).containsExactly("dso/m31")
+        assertThat(found("pleya")).containsExactly("dso/m45")
+        assertThat(found("júp")).containsExactly("planet/jupiter")
+    }
+
+    @Test
+    fun matching_needsEveryWordToStartAWordOfOneName() {
+        // Mid-word text, and words split across two names, don't match.
+        assertThat(found("dromeda")).isEmpty()
+        assertThat(found("pleiades sisters")).isEmpty()
+    }
+
+    @Test
+    fun matching_keepsEverythingInOrderForABlankQuery() {
+        assertThat(GallerySearchIndex(searchable).matching("")).isEqualTo(searchable)
+        assertThat(GallerySearchIndex(searchable).matching("  - ")).isEqualTo(searchable)
+    }
+
+    @Test
+    fun matching_findsSatelliteTilesByLabelAndSearchNames() =
+        runTest(dispatcher) {
+            val repository =
+                GalleryRepository(
+                    listOf(
+                        GalleryItem(CelestialObjectId("satellite/25544"), "", "iss.webp"),
+                        item("planet/jupiter", "Jupiter"),
+                    ),
+                )
+            val viewModel =
+                GalleryViewModel(
+                    catalog = { repository },
+                    locale = MutableStateFlow(LocaleSpec("es")),
+                    satelliteLabel = { "EEI" },
+                    satelliteSearchNames = { listOf("International Space Station") },
+                )
+            runCurrent()
+
+            for (query in listOf("eei", "space stat")) {
+                assertThat(
+                    GallerySearchIndex(viewModel.items.value).matching(query).map { it.name },
+                )
+                    .containsExactly("EEI")
+            }
         }
 }

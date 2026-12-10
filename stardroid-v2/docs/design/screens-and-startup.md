@@ -118,6 +118,12 @@ walk. Coil stayed out (D44 decodes assets directly; the grid adds downsampling +
 "find in sky" goes through the info card's Find button, and the zoomable expand overlay
 serves both the gallery and the map card.
 
+*Search (issue 1413)*: a search icon in the top bar opens a field that filters the grid in
+place as the user types; back closes it before leaving the gallery. It matches every name in
+the locale chain, aliases and English included (unlike catalog search, where a translation
+shadows the English names, D33), with the same accent-blind word-prefix rule. The typed text
+is not logged.
+
 ## Onboarding (warm welcome)
 
 v1's 436-line activity becomes a Compose pager: value proposition, sensor/location
