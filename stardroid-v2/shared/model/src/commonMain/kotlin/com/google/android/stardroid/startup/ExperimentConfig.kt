@@ -114,7 +114,7 @@ fun interface ExperimentConfig {
     companion object {
         /**
          * The shipped defaults, kept in sync with `remote_config_defaults.xml` except for
-         * [Experiment.ANNOUNCEMENTS], which that file turns on.
+         * [Experiment.ANNOUNCEMENTS], which that file turns on: fdroid has no messages to show.
          */
         val Static: ExperimentConfig =
             ExperimentConfig {

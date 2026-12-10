@@ -13,7 +13,8 @@ preview, then get an explicit go-ahead from the user before the real publish.
 
 ## Rules to apply before drafting
 
-- **Timing:** devices fetch about every 12 h, so a message needs a `start` at least a day
+- **Timing:** devices fetch at most every 12 h (in the background daily, and only with a widget
+  or alert on; others when next opened), so a message needs a `start` at least a day
   ahead of when it should matter, and an `end` after the event. Same-day urgency isn't
   supported — say so if the user asks for "right now".
 - **`id`:** unique and never reused (e.g. `2026-10-aurora-1`). A corrected message needs a new
@@ -59,8 +60,10 @@ Other commands:
 ... push_announcement.py disable [--publish]       # set announcements_v2_enabled=false (stop everything)
 ```
 
-`disable` is the emergency stop: devices pick it up on their next fetch (up to ~12 h) and all
-three surfaces go quiet. Withdrawing a single message uses `remove`.
+`disable` is the emergency stop: devices go quiet once they next fetch, which is within about a
+day for those that poll and at the next app open for the rest. Builds from before #1498 read
+`announcements_enabled`, which this script doesn't edit: turn it off in the console.
+Withdrawing a single message uses `remove`.
 
 ## Message format
 

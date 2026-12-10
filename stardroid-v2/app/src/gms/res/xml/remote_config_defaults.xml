@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Shipped Remote Config defaults, applied before the first fetch completes. Keys match
      the Experiment enum; kept in sync with ExperimentConfig.Static's fdroid default, except
-     announcements_v2_enabled: on here, off where there is no source of messages. -->
+     announcements_v2_enabled (see ExperimentConfig.Static). -->
 <defaultsMap>
     <entry>
         <key>notifications_enabled</key>

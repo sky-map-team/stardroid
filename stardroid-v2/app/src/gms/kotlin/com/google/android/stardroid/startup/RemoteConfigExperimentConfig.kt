@@ -18,11 +18,9 @@ import kotlin.coroutines.resume
 /**
  * [ExperimentConfig] over Firebase Remote Config — v1's gms `ExperimentConfigImpl`.
  *
- * Construction seeds the shipped defaults (`remote_config_defaults.xml`) but does not fetch:
- * every process start constructs this, background ones included, and fetches are limited
- * (#1498). `MainActivity` and the announcement worker fetch through
- * [com.google.android.stardroid.announcements.AnnouncementSource.refresh]. Nothing blocks on
- * it: a first run answers from the defaults and a fetched flag applies from the next lookup on.
+ * Construction seeds the shipped defaults (`remote_config_defaults.xml`) but does not fetch, as
+ * background process starts construct it too (#1498); see
+ * [com.google.android.stardroid.announcements.AnnouncementSource.refresh].
  */
 class RemoteConfigExperimentConfig : ExperimentConfig {
     private val remoteConfig = FirebaseRemoteConfig.getInstance()

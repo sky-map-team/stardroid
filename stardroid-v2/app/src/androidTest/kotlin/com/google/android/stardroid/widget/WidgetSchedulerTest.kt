@@ -74,6 +74,15 @@ class WidgetSchedulerTest {
     }
 
     @Test
+    fun placement_is_published_for_the_announcement_poll() {
+        WidgetScheduler.syncSchedule(context, anyPlaced = true)
+        assertThat(WidgetScheduler.anyWidgetPlaced.value).isTrue()
+
+        WidgetScheduler.syncSchedule(context, anyPlaced = false)
+        assertThat(WidgetScheduler.anyWidgetPlaced.value).isFalse()
+    }
+
+    @Test
     fun syncing_twice_does_not_duplicate_the_jobs() {
         WidgetScheduler.syncSchedule(context, anyPlaced = true)
         WidgetScheduler.syncSchedule(context, anyPlaced = true)

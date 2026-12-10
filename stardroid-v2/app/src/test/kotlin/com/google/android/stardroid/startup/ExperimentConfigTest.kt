@@ -14,10 +14,11 @@ import org.junit.jupiter.api.Test
 import java.io.File
 
 /**
- * The flag set lives in two places that must agree, bar the exception below: [ExperimentConfig.Static] (the fdroid
- * answer and every unit test's default) and the gms `remote_config_defaults.xml` shipped to
- * Firebase. Adding an [Experiment] without its XML entry is silent — Remote Config answers
- * the static empty config for the unknown key — so pin the correspondence here.
+ * The flag set lives in two places that must agree, bar the exception below:
+ * [ExperimentConfig.Static] (the fdroid answer and every unit test's default) and the gms
+ * `remote_config_defaults.xml` shipped to Firebase. Adding an [Experiment] without its XML
+ * entry is silent — Remote Config answers the static empty config for the unknown key — so pin
+ * the correspondence here.
  */
 class ExperimentConfigTest {
     private val defaultsXml =
