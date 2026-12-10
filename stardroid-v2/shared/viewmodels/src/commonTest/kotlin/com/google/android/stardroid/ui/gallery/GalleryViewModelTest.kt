@@ -231,6 +231,16 @@ class GalleryViewModelTest {
     }
 
     @Test
+    fun matching_reportsTheShortestOfSeveralMatchingNames() {
+        val index =
+            GallerySearchIndex(
+                listOf(item("dso/m45", "Pleiades", "Seven Little Sisters", "Seven Sisters")),
+            )
+
+        assertThat(index.matching("seven").single().otherName).isEqualTo("Seven Sisters")
+    }
+
+    @Test
     fun matching_listsTitleMatchesFirst() {
         val index =
             GallerySearchIndex(
