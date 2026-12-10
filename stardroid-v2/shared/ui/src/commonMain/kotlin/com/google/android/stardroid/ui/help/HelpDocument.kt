@@ -56,6 +56,8 @@ internal sealed interface HelpItem {
     data class Prose(
         override val anchor: String,
         val html: StringResource,
+        /** Rendered straight after [html], for the part of a section that differs by platform. */
+        val platformHtml: StringResource? = null,
         /**
          * An `<h1>` divider carrying no prose of its own. Hidden while a search is active: a
          * bare "Miscellaneous and Troubleshooting" heading above a filtered list titles
@@ -97,7 +99,7 @@ internal val HELP_DOCUMENT =
         HelpItem.Prose("night_vision", Res.string.help_night_vision),
         HelpItem.Prose("other", Res.string.help_other, divider = true),
         HelpItem.Prose("gallery", Res.string.help_gallery),
-        HelpItem.Prose("widgets", Res.string.help_widgets),
+        HelpItem.Prose("widgets", Res.string.help_widgets, platformHtml = addWidgetHelpResource),
         HelpItem.Prose(
             "notifications",
             Res.string.help_notifications,

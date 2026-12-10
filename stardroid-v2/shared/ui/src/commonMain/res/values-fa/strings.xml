@@ -167,16 +167,16 @@
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map دارای ابزارک‌هایی برای صفحه اصلی و صفحه قفل است. سیستم‌عامل iOS به برنامه‌ها اجازه نمی‌دهد که به طور خودکار ابزارک اضافه کنند، بنابراین باید آن‌ها را به صورت دستی اضافه کنید.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">ماه و خورشید</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
-    فاز ماه، میزان روشنایی و زمان طلوع و غروب آن. اندازه متوسط، طلوع و غروب خورشید و طول روز را نیز اضافه می‌کند.
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">ماه و خورشید</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
+    فاز، روشنایی و زمان طلوع و غروب ماه. در اندازه عریض‌تر، طلوع و غروب خورشید و طول روز هم اضافه می‌شود.
     </string>
-    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">آسمان امشب</string>
-    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
-    بهترین مناظر امشب: سیاره‌های در موقعیت مناسب، بارش‌های شهابی و رویدادهای ماه، به‌روزرسانی روزانه.
+    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">آسمان امشب</string>
+    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">
+    بهترین مناظر امشب: سیارات در موقعیت مناسب، بارش‌های شهابی و رویدادهای ماه، روزانه به‌روز می‌شود.
     </string>
-    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">شمارش معکوس آسمان</string>
-    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">روزهای باقیمانده تا اوج بارش شهابی بعدی یا رویداد ماه.</string>
+    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">شمارش معکوس آسمان</string>
+    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">روز تا اوج بارش شهابی بعدی یا رویداد ماه.</string>
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">
     فضای خالی روی صفحه اصلی خود را لمس کرده و نگه دارید تا آیکون‌ها شروع به لرزش کنند.
     </string>

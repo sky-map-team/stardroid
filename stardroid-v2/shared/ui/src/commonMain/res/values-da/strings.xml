@@ -168,16 +168,16 @@ Linjelysstyrke: normal, lys eller kraftigste, til skumring, dagslys eller lysfor
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map har widgets til din startskærm og låseskærm. iOS tillader ikke, at apps tilføjer widgets for dig, så du skal tilføje dem selv.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Måne og sol</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
-    Månens fase, belysning og op- og nedgangstider. Mellemstørrelsen tilføjer solopgang, solnedgang og dagens længde.
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Måne og sol</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
+    Månens fase, belysning samt op- og nedgangstider. I den bredere størrelse tilføjes solopgang, solnedgang og dagens længde.
     </string>
-    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Himlen i aften</string>
-    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
-    Aftenens bedste seværdigheder: velplacerede planeter, stjerneskud og månebegivenheder, opdateret dagligt.
+    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">Himlen i aften</string>
+    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">
+    Aftens bedste seværdigheder: velplacerede planeter, meteorsværme og månebegivenheder, opdateres dagligt.
     </string>
-    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">Himmel-nedtælling</string>
-    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">Dage til næste stjerneskudshøjde- eller månebegivenhed.</string>
+    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">Himmel-nedtælling</string>
+    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">Dage til næste meteorsværm-top eller månebegivenhed.</string>
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">Tryk på og hold et tomt område på startskærmen inde, indtil ikonerne ryster.</string>
     <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">Tryk på +-knappen øverst til venstre.</string>
     <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Søg efter Sky Map, vælg en widget, og tryk på Tilføj widget.</string>

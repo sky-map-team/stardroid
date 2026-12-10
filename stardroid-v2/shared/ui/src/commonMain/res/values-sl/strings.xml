@@ -161,16 +161,16 @@ Svetlost črt: običajna, svetla ali najsvetlejša, za mrak, dan ali svetlobno o
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map ponuja pripomočke za začetni in zaklenjeni zaslon. Ker iOS ne dovoljuje, da bi aplikacije samodejno dodajale pripomočke, jih morate dodati sami.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Luna in Sonce</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
-    Lunina mena, osvetljenost ter čas vzhoda in zahoda. Srednja velikost doda sončni vzhod, sončni zahod in dolžino dneva.
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Luna in Sonce</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
+    Lunina mena, osvetljenost ter časi vzhoda in zahoda. Pri širši velikosti doda sončni vzhod, sončni zahod in dolžino dneva.
     </string>
-    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Današnje nebo</string>
-    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
-    Najboljši pogledi nocoj: dobro vidni planeti, meteorski utrinki in lunini dogodki, posodobljeno dnevno.
+    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">Nebo nocoj</string>
+    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">
+    Nocojšnji najboljši pogledi: dobro postavljeni planeti, meteorski roji in lunarni dogodki, dnevno posodobljeno.
     </string>
-    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">Odštevalnik</string>
-    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">Dnevi do naslednjega vrha meteorskega roja ali luninega dogodka.</string>
+    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">Odštevanje neba</string>
+    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">Dnevi do naslednjega vrhunca meteorskega roja ali luninega dogodka.</string>
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">Pridržite prazen prostor na domačem zaslonu, dokler ikone ne začnejo tresti.</string>
     <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">Tapnite gumb + zgoraj levo.</string>
     <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Poiščite Sky Map, izberite gradnik in tapnite Dodaj gradnik.</string>

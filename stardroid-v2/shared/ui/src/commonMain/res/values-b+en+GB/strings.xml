@@ -123,12 +123,12 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="whats_new_button" reason="identical_to_source" -->
     <!-- tm:omitted name="widgets_button" reason="identical_to_source" -->
     <!-- tm:omitted name="widgets_explainer_intro" reason="identical_to_source" -->
-    <!-- tm:omitted name="widgets_explainer_moon_title" reason="identical_to_source" -->
-    <!-- tm:omitted name="widgets_explainer_moon_desc" reason="identical_to_source" -->
-    <!-- tm:omitted name="widgets_explainer_tonight_title" reason="identical_to_source" -->
-    <!-- tm:omitted name="widgets_explainer_tonight_desc" reason="identical_to_source" -->
-    <!-- tm:omitted name="widgets_explainer_countdown_title" reason="identical_to_source" -->
-    <!-- tm:omitted name="widgets_explainer_countdown_desc" reason="identical_to_source" -->
+    <!-- tm:omitted name="moon_widget_label" reason="identical_to_source" -->
+    <!-- tm:omitted name="moon_widget_description" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_widget_label" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_widget_description" reason="identical_to_source" -->
+    <!-- tm:omitted name="countdown_widget_label" reason="identical_to_source" -->
+    <!-- tm:omitted name="countdown_widget_description" reason="identical_to_source" -->
     <!-- tm:omitted name="widgets_explainer_step_1" reason="identical_to_source" -->
     <!-- tm:omitted name="widgets_explainer_step_2" reason="identical_to_source" -->
     <!-- tm:omitted name="widgets_explainer_step_3" reason="identical_to_source" -->

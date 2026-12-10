@@ -166,16 +166,16 @@
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map में आपकी होम स्क्रीन और लॉक स्क्रीन के लिए विजेट उपलब्ध हैं। iOS ऐप्स को खुद से विजेट जोड़ने की अनुमति नहीं देता है, इसलिए आपको इन्हें खुद जोड़ना होगा।
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">चन्द्रमा और सूर्य</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
-    चन्द्रमा की कला, रोशनी और उदय व अस्त का समय। मध्यम आकार में सूर्योदय, सूर्यास्त और दिन की अवधि भी शामिल होती है।
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">चन्द्रमा और सूर्य</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
+    चन्द्रमा की कला, रोशनी और उदय व अस्त का समय। चौड़े आकार में इसमें सूर्योदय, सूर्यास्त और दिन की अवधि भी जुड़ जाती है।
     </string>
-    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">आज रात का आकाश</string>
-    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
-    आज रात के सर्वोत्तम दृश्य: अच्छी स्थिति में ग्रह, उल्कापात और चन्द्रमा की घटनाएं, प्रतिदिन अपडेट किए जाते हैं।
+    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">आज रात का आकाश</string>
+    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">
+    आज रात के सबसे अच्छे नज़ारे: अच्छी स्थिति में ग्रह, उल्का वर्षा और चन्द्रमा की घटनाएँ, रोज़ाना अपडेट किया जाता है।
     </string>
-    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">आकाश उलटी गिनती</string>
-    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">अगले उल्कापात के चरम या चन्द्रमा की घटना तक के दिन।</string>
+    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">आकाश उलटी गिनती</string>
+    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">अगली उल्का वर्षा के चरम या चन्द्रमा की घटना तक के दिन।</string>
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">
     अपनी होम स्क्रीन पर किसी खाली जगह को तब तक छूकर और दबाकर रखें जब तक कि आइकन हिलने न लगें।
     </string>

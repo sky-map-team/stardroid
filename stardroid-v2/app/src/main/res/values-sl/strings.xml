@@ -72,10 +72,6 @@
     <string name="widgets_sheet_subtitle" translation_description="Subtitle of the widgets sheet, explaining what the listed widgets are for">Ohranite večerno nebo na začetnem zaslonu. Izberite enega za dodajanje.</string>
 
     <!-- Moon-phase home-screen widget (D69). -->
-    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Luna in Sonce</string>
-    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
-    Lunina mena, osvetljenost ter časi vzhoda in zahoda. Pri širši velikosti doda sončni vzhod, sončni zahod in dolžino dneva.
-    </string>
     <!-- tm:omitted name="moon_widget_illumination_short" reason="identical_to_source" -->
     <string name="moon_widget_rise_time" translation_description="Widget fragment showing today\'s moonrise time; %1$s is a clock time like 17:42">vzhaja %1$s</string>
     <string name="moon_widget_time_day_offset" translation_description="Compact suffix appended after a widget rise/set time that falls on a later day than today, so a reader doesn\'t mistake it for today\'s crossing; %1$d is the number of days ahead (almost always 1). Keep it short — the widget is very narrow. Note the leading space.">+%1$d</string>
@@ -113,12 +109,6 @@
     <string name="moon_widget_preview_age" translation_description="Representative Moon-age line shown in the widget picker\'s preview of the moon-phase widget; a day of the lunar cycle, counting the day of new moon as day 1">11. dan</string>
 
     <!-- Tonight's-sky and countdown home-screen widgets (D69 phase 2). -->
-    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">Nebo nocoj</string>
-    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">
-    Nocojšnji najboljši pogledi: dobro postavljeni planeti, meteorski roji in lunarni dogodki, dnevno posodobljeno.
-    </string>
-    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">Odštevanje neba</string>
-    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">Dnevi do naslednjega vrhunca meteorskega roja ali luninega dogodka.</string>
     <string name="countdown_days" translation_description="Unit label inside the countdown ring, under the number of days">dni</string>
     <string name="countdown_tonight" translation_description="Shown inside the countdown ring when the event is tonight (zero days left)">zdaj</string>
     <string name="countdown_new_moon_peak" translation_description="Countdown-widget note: the shower peaks near new moon, so skies will be dark">Vrhunec mlaja</string>

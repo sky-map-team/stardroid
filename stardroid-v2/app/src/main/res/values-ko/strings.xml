@@ -70,8 +70,6 @@
     <string name="widgets_sheet_subtitle" translation_description="Subtitle of the widgets sheet, explaining what the listed widgets are for">오늘 밤 하늘을 홈 화면에 유지하세요. 추가할 위젯을 선택하세요.</string>
 
     <!-- Moon-phase home-screen widget (D69). -->
-    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">달과 태양</string>
-    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">달의 위상, 밝기, 월출 및 월몰 시간을 표시합니다. 더 넓은 크기에서는 일출, 일몰 및 낮의 길이가 추가됩니다.</string>
     <!-- tm:omitted name="moon_widget_illumination_short" reason="identical_to_source" -->
     <string name="moon_widget_rise_time" translation_description="Widget fragment showing today\'s moonrise time; %1$s is a clock time like 17:42">%1$s에 뜸</string>
     <string name="moon_widget_time_day_offset" translation_description="Compact suffix appended after a widget rise/set time that falls on a later day than today, so a reader doesn\'t mistake it for today\'s crossing; %1$d is the number of days ahead (almost always 1). Keep it short — the widget is very narrow. Note the leading space.">+%1$d일</string>
@@ -107,10 +105,6 @@
     <string name="moon_widget_preview_age" translation_description="Representative Moon-age line shown in the widget picker\'s preview of the moon-phase widget; a day of the lunar cycle, counting the day of new moon as day 1">11일째</string>
 
     <!-- Tonight's-sky and countdown home-screen widgets (D69 phase 2). -->
-    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">오늘 밤 하늘</string>
-    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">오늘 밤 최고의 볼거리: 잘 보이는 행성, 유성우, 달 현상. 매일 업데이트됩니다.</string>
-    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">하늘 카운트다운</string>
-    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">다음 유성우 극대기 또는 달 이벤트까지 남은 일수.</string>
     <string name="countdown_days" translation_description="Unit label inside the countdown ring, under the number of days">일</string>
     <string name="countdown_tonight" translation_description="Shown inside the countdown ring when the event is tonight (zero days left)">지금</string>
     <string name="countdown_new_moon_peak" translation_description="Countdown-widget note: the shower peaks near new moon, so skies will be dark">신월 극대기</string>

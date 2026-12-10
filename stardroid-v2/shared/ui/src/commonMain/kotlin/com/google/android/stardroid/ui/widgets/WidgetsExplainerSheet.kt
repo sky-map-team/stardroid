@@ -23,19 +23,21 @@ import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.countdown_widget_description
+import com.google.android.stardroid.ui.resources.countdown_widget_label
+import com.google.android.stardroid.ui.resources.moon_widget_description
+import com.google.android.stardroid.ui.resources.moon_widget_label
+import com.google.android.stardroid.ui.resources.tonight_widget_description
+import com.google.android.stardroid.ui.resources.tonight_widget_label
 import com.google.android.stardroid.ui.resources.widgets_button
-import com.google.android.stardroid.ui.resources.widgets_explainer_countdown_desc
-import com.google.android.stardroid.ui.resources.widgets_explainer_countdown_title
 import com.google.android.stardroid.ui.resources.widgets_explainer_intro
 import com.google.android.stardroid.ui.resources.widgets_explainer_lock_screen
-import com.google.android.stardroid.ui.resources.widgets_explainer_moon_desc
-import com.google.android.stardroid.ui.resources.widgets_explainer_moon_title
 import com.google.android.stardroid.ui.resources.widgets_explainer_step_1
 import com.google.android.stardroid.ui.resources.widgets_explainer_step_2
 import com.google.android.stardroid.ui.resources.widgets_explainer_step_3
-import com.google.android.stardroid.ui.resources.widgets_explainer_tonight_desc
-import com.google.android.stardroid.ui.resources.widgets_explainer_tonight_title
+import com.google.android.stardroid.ui.resources.widgets_explainer_step_number
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -64,16 +66,16 @@ fun WidgetsExplainerSheet(onDismiss: () -> Unit) {
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             WidgetEntry(
-                Res.string.widgets_explainer_moon_title,
-                Res.string.widgets_explainer_moon_desc,
+                Res.string.moon_widget_label,
+                Res.string.moon_widget_description,
             )
             WidgetEntry(
-                Res.string.widgets_explainer_tonight_title,
-                Res.string.widgets_explainer_tonight_desc,
+                Res.string.tonight_widget_label,
+                Res.string.tonight_widget_description,
             )
             WidgetEntry(
-                Res.string.widgets_explainer_countdown_title,
-                Res.string.widgets_explainer_countdown_desc,
+                Res.string.countdown_widget_label,
+                Res.string.countdown_widget_description,
             )
             Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Step(1, Res.string.widgets_explainer_step_1)
@@ -110,7 +112,10 @@ private fun Step(
     text: StringResource,
 ) {
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        Text("$number.", style = MaterialTheme.typography.bodyMedium)
+        Text(
+            formattedStringResource(Res.string.widgets_explainer_step_number, number),
+            style = MaterialTheme.typography.bodyMedium,
+        )
         Text(
             stringResource(text),
             style = MaterialTheme.typography.bodyMedium,

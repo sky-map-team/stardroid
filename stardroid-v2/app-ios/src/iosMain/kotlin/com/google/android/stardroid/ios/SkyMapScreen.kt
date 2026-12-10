@@ -290,6 +290,7 @@ private fun SkyMapScreen(
                         nightMode = nightMode,
                         experimentConfig = experiments,
                         onBack = ::back,
+                        widgetsSheet = { onDismiss -> WidgetsExplainerSheet(onDismiss) },
                         onNavigate = { destination ->
                             when (destination) {
                                 HelpLink.Destination.SETTINGS -> open(Page.SETTINGS)

@@ -635,4 +635,10 @@
     <string name="east">ВОСТОК</string>
     <string name="west">ЗАПАД</string>
     <string name="ecliptic">Эклиптика</string>
+    <string name="moon_widget_label">Фаза Луны</string>
+    <string name="moon_widget_description">Фаза Луны, освещённость, время восхода и захода — обновляется ежедневно.</string>
+    <string name="tonight_widget_label">Небо этой ночью</string>
+    <string name="tonight_widget_description">Лучшее на небе этой ночью: планеты в удобном положении, метеорные потоки и лунные события — обновляется ежедневно.</string>
+    <string name="countdown_widget_label">Небесный отсчёт</string>
+    <string name="countdown_widget_description">Дни до следующего максимума метеорного потока или лунного события.</string>
 </resources>

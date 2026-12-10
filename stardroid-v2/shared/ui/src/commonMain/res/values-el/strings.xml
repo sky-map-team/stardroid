@@ -173,16 +173,16 @@
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Το Sky Map διαθέτει widget για την Αρχική οθόνη και την Οθόνη κλειδώματος. Το iOS δεν επιτρέπει στις εφαρμογές να προσθέτουν widget αυτόματα, οπότε πρέπει να τα προσθέσετε εσείς.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Σελήνη &amp; Ήλιος</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
-    Η φάση, ο φωτισμός και οι ώρες ανατολής και δύσης της Σελήνης. Το μεσαίο μέγεθος προσθέτει την ανατολή, τη δύση του ήλιου και τη διάρκεια της ημέρας.
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Σελήνη &amp; Ήλιος</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
+    Η φάση, ο φωτισμός και οι ώρες ανατολής και δύσης της Σελήνης. Σε μεγαλύτερο πλάτος προσθέτει την ανατολή, τη δύση του ηλίου και τη διάρκεια της ημέρας.
     </string>
-    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Ουρανός απόψε</string>
-    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
-    Τα καλύτερα θεάματα απόψε: πλανήτες σε καλή θέση, βροχές διαττόντων και σεληνιακά φαινόμενα, ενημερώνονται καθημερινά.
+    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">Ο ουρανός απόψε</string>
+    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">
+    Τα καλύτερα θεάματα απόψε: καλά τοποθετημένοι πλανήτες, βροχές μετεωριτών και σεληνιακά γεγονότα, ενημερώνονται καθημερινά.
     </string>
-    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">Αντίστροφη μέτρηση ουρανού</string>
-    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">Ημέρες μέχρι την επόμενη κορύφωση βροχής διαττόντων ή σεληνιακό φαινόμενο.</string>
+    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">Αντίστροφη μέτρηση ουρανού</string>
+    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">Ημέρες μέχρι την επόμενη κορύφωση βροχής μετεώρων ή σεληνιακό γεγονός.</string>
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">
     Αγγίξτε παρατεταμένα έναν κενό χώρο στην Οθόνη Αφετηρίας σας μέχρι να αρχίσουν να τρέμουν τα εικονίδια.
     </string>

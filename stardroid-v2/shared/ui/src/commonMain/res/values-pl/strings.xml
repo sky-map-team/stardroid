@@ -152,16 +152,16 @@ Jasność linii: normalna, jasna lub najjaśniejsza, odpowiednio do zmierzchu, d
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map ma widżety na ekran główny i ekran blokady. iOS nie pozwala aplikacjami dodawać widżetów automatycznie, więc musisz dodać je samodzielnie.
     </string>
-    <string name="widgets_explainer_moon_title" translation_description="Name of the moon and sun widget in the iOS widgets explainer sheet">Księżyc i Słońce</string>
-    <string name="widgets_explainer_moon_desc" translation_description="Description of the moon and sun widget in the iOS widgets explainer sheet; the medium size adds the Sun">
-    Faza, oświetlenie oraz godziny wschodu i zachodu Księżyca. Średni rozmiar dodaje wschód i zachód Słońca oraz długość dnia.
+    <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Księżyc i Słońce</string>
+    <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
+    Faza, oświetlenie oraz godziny wschodu i zachodu Księżyca. W szerszym rozmiarze dodaje wschód i zachód Słońca oraz długość dnia.
     </string>
-    <string name="widgets_explainer_tonight_title" translation_description="Name of the tonight\'s-sky widget in the iOS widgets explainer sheet">Niebo dzisiejszej nocy</string>
-    <string name="widgets_explainer_tonight_desc" translation_description="Description of the tonight\'s-sky widget in the iOS widgets explainer sheet">
-    Najlepsze widoki dzisiejszej nocy: dobrze widoczne planety, roje meteorów i zjawiska księżycowe, aktualizowane codziennie.
+    <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">Dzisiejsze niebo</string>
+    <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">
+    Najlepsze widoki dzisiejszej nocy: dobrze widoczne planety, roje meteorów i zjawiska Księżyca, aktualizowane codziennie.
     </string>
-    <string name="widgets_explainer_countdown_title" translation_description="Name of the countdown widget in the iOS widgets explainer sheet">Odliczanie astronomiczne</string>
-    <string name="widgets_explainer_countdown_desc" translation_description="Description of the countdown widget in the iOS widgets explainer sheet">Liczba dni do następnego maksimum roju meteorów lub zjawiska księżycowego.</string>
+    <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">Odliczanie nieba</string>
+    <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">Dni do następnego maksimum roju meteorów lub wydarzenia księżycowego.</string>
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">
     Dotknij i przytrzymaj wolne miejsce na ekranie początkowym, aż ikony zaczną drżeć.
     </string>

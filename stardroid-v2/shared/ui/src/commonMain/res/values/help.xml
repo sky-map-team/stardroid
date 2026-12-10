@@ -209,9 +209,20 @@ Use the <b>Find</b> button to locate that object in the sky.</p>
 • <b>Tonight\'s sky:</b> sunset and when the sky gets fully dark, plus tonight\'s best sights, such as well-placed planets, meteor showers and moon events<br/>
 • <b>Sky countdown:</b> the days until the next meteor shower peak or moon event</p>
 <p>Tap a widget to open Sky Map.</p>
+    ]]></string>
+
+    <string name="help_widgets_add" translation_description="Help section, continues help_widgets on Android: how to add a widget. Please do not change the markup"><![CDATA[
 <h3>Adding a widget</h3>
 <p><a href="skymap://widgets">Browse the widgets</a> and tap <b>Add widget</b> next to the one you want. Or touch and hold an empty space
 on your home screen, choose <b>Widgets</b>, then find <b>Sky Map</b>.</p>
+    ]]></string>
+
+    <string name="help_widgets_add_ios" translation_description="Help section, continues help_widgets on iPhone and iPad: how to add a widget. Use the iOS wording for jiggle mode, Add Widget and Customize. Please do not change the markup"><![CDATA[
+<h3>Adding a widget</h3>
+<p>Touch and hold an empty space on your Home Screen until the icons wiggle. Tap <b>Edit</b> at the top left, then
+<b>Add Widget</b> (before iOS 18, tap <b>+</b>). Search for <b>Sky Map</b>, choose a widget and tap <b>Add Widget</b>.</p>
+<p>For the Lock Screen, touch and hold it, tap <b>Customize</b>, then tap the area below the time.</p>
+<p><a href="skymap://widgets">Browse the widgets</a></p>
     ]]></string>
 
     <string name="help_notifications" translation_description="Help section: the optional sky-event notifications. Please do not change the markup"><![CDATA[
