@@ -15,8 +15,11 @@ import com.google.android.stardroid.startup.FlagSource
 import com.google.android.stardroid.startup.FlagSourceExperimentConfig
 
 // A flag is on by default only if its iOS surface exists.
+// Announcements differ from Static, which is off for fdroid's sake: it has no source of messages.
 private val IosDefaults: ExperimentConfig =
-    ExperimentConfig { ExperimentConfig.Static.isEnabled(it) }
+    ExperimentConfig {
+        it == Experiment.ANNOUNCEMENTS || ExperimentConfig.Static.isEnabled(it)
+    }
 
 // The flags the server may change on iOS: those with an iOS surface to switch. Add a flag here
 // with the feature that gives it one.
