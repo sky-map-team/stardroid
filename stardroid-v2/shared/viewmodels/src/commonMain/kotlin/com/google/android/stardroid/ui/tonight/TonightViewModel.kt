@@ -262,6 +262,29 @@ class TonightViewModel(
         )
     }
 
+    /**
+     * A notice's Find. A query that resolves to one object goes the way a row's Find does, so
+     * Back returns to the sheet; any other query is a plain search, with no return trip.
+     */
+    fun findForNotice(
+        query: String,
+        resolve: suspend (String) -> String?,
+        onFind: (String) -> Unit,
+        onSearch: (String) -> Unit,
+    ) {
+        viewModelScope.launch {
+            val id = resolve(query)
+            if (id != null) {
+                logAction(AnalyticsEvents.TONIGHT_ACTION_FIND, id)
+                leave(TonightExit.FIND, id)
+                onFind(id)
+            } else {
+                close()
+                onSearch(query)
+            }
+        }
+    }
+
     fun close() {
         hide()
         trip = null

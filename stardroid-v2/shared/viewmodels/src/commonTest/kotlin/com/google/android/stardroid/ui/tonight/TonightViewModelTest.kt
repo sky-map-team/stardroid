@@ -456,6 +456,53 @@ class TonightViewModelTest {
         }
 
     @Test
+    fun `a notice find on one match acts like a row's find`() =
+        runTest(dispatcher) {
+            val analytics = FakeAnalytics()
+            val vm = openedViewModel(analytics)
+            var found: String? = null
+            var searched: String? = null
+            vm.findForNotice("mars", { MARS }, { found = it }, { searched = it })
+            runCurrent()
+
+            assertThat(found).isEqualTo(MARS)
+            assertThat(searched).isNull()
+            assertThat(vm.visible.value).isFalse()
+            assertThat(vm.pendingReturn).isEqualTo(TonightExit.FIND)
+            val event = analytics.events.last()
+            assertThat(event.name).isEqualTo(AnalyticsEvents.TONIGHT_ACTION_EVENT)
+            assertThat(event.params)
+                .isEqualTo(
+                    mapOf(
+                        AnalyticsEvents.TONIGHT_ACTION to AnalyticsEvents.TONIGHT_ACTION_FIND,
+                        AnalyticsEvents.OBJECT_INFO_ID to MARS,
+                    ),
+                )
+
+            vm.searchStarted(MARS)
+            vm.searchEnded(MARS, back = true)
+            assertThat(vm.visible.value).isTrue()
+        }
+
+    @Test
+    fun `a notice find with no single match falls back to a search`() =
+        runTest(dispatcher) {
+            val analytics = FakeAnalytics()
+            val vm = openedViewModel(analytics)
+            val before = analytics.events.size
+            var found: String? = null
+            var searched: String? = null
+            vm.findForNotice("alpha", { null }, { found = it }, { searched = it })
+            runCurrent()
+
+            assertThat(found).isNull()
+            assertThat(searched).isEqualTo("alpha")
+            assertThat(vm.visible.value).isFalse()
+            assertThat(vm.pendingReturn).isNull()
+            assertThat(analytics.events.size).isEqualTo(before)
+        }
+
+    @Test
     fun `back from a different search leaves the sheet closed`() =
         runTest(dispatcher) {
             val vm = openedViewModel()
@@ -587,8 +634,8 @@ class TonightViewModelTest {
             assertThat(vm.state.value!!.pick is PickState.Card).isTrue()
         }
 
-    private fun TestScope.openedViewModel(): TonightViewModel {
-        val vm = viewModel()
+    private fun TestScope.openedViewModel(analytics: Analytics = NoOpAnalytics): TonightViewModel {
+        val vm = viewModel(analytics = analytics)
         vm.open(SOURCE)
         runCurrent()
         return vm

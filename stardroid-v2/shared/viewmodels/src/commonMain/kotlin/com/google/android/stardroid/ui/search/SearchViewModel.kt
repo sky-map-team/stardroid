@@ -254,8 +254,7 @@ class SearchViewModel(
         }
         viewModelScope.launch {
             val hits = searchByPrefixSafely(q, locale.value)
-            val chosen =
-                hits.firstOrNull { it.name.equals(q, ignoreCase = true) } ?: hits.singleOrNull()
+            val chosen = chooseHit(hits, q)
             if (chosen != null) {
                 select(chosen)
             } else if (hits.isEmpty()) {
@@ -263,6 +262,22 @@ class SearchViewModel(
             }
         }
     }
+
+    /**
+     * The object [submit] would select for [query], without selecting it: an exact name, else a
+     * sole hit. Null for coordinates, no hits and several inexact hits, where a search has to
+     * show the user something instead.
+     */
+    suspend fun resolveObjectId(query: String): CelestialObjectId? {
+        val q = query.trim()
+        if (q.isEmpty() || CoordinateParser.parseCoordinates(q) != null) return null
+        return chooseHit(searchByPrefixSafely(q, locale.value), q)?.id
+    }
+
+    private fun chooseHit(
+        hits: List<SearchHit>,
+        q: String,
+    ): SearchHit? = hits.firstOrNull { it.name.equals(q, ignoreCase = true) } ?: hits.singleOrNull()
 
     override fun onCleared() {
         searchPin.pin(null)

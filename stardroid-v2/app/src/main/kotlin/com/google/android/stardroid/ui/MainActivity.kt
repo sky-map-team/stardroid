@@ -758,6 +758,7 @@ class MainActivity : ComponentActivity() {
                         nightMode = nightMode,
                         onOpenObject = { objectInfoViewModel.show(CelestialObjectId(it)) },
                         onSearch = ::runSearch,
+                        resolveQuery = { searchViewModel.resolveObjectId(it)?.value },
                         onFind = { id ->
                             navController.popBackStack(Routes.MAP, inclusive = false)
                             searchViewModel.selectById(CelestialObjectId(id))

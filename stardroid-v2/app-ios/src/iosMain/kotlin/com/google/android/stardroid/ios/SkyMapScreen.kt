@@ -269,6 +269,7 @@ private fun SkyMapScreen(
                         searchViewModel.setQuery(it)
                         searchViewModel.submit()
                     },
+                    resolveQuery = { searchViewModel.resolveObjectId(it)?.value },
                     onFind = { id ->
                         pages = emptyList()
                         searchViewModel.selectById(CelestialObjectId(id))
