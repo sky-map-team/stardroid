@@ -624,7 +624,7 @@ Heading: `tonight_pick_heading` = "Tonight\'s pick" (`titleSmall`, `onSurfaceVar
 5. **Note** (`bodyMedium`): `observingNote`, or the card's `description` when there is none.
 6. **Reason chip** (§6.5), when there is one.
 7. **Buttons**: the shared outlined `FindButton` (§4.4, D151q), and a `TextButton`
-   `tonight_pick_more` = "More about it", which opens the card. Find works as in §4.4, and Back
+   `tonight_pick_more` = "Read more", which opens the card. Find works as in §4.4, and Back
    from the card or the Find returns to the sheet (D151p, §4.4).
 
 No location: instead of the card, one line `tonight_pick_no_location` = "Set your location to see
@@ -684,7 +684,7 @@ As built (W8):
   first, as Find does). It doesn't log the menu's `location_opened`. `MapScreen` always clears the
   flag when it sees it and drops it while something covers the map, so it can't open the sheet
   later, out of context.
-- **Analytics:** "More about it" and the image log `pick_card`, Find logs `pick_find` (§9).
+- **Analytics:** "Read more" and the image log `pick_card`, Find logs `pick_find` (§9).
 
 ### 6.7 Simulation before UI
 
@@ -1107,7 +1107,7 @@ sections above; this is the checklist.
 | `tonight_equipment_telescope` | Telescope | W8 |
 | `tonight_pick_where` | High in the %1$s from %2$s · best around %3$s | W8 |
 | `tonight_pick_where_now` | High in the %1$s now · best around %2$s | W8 |
-| `tonight_pick_more` | More about it | W8 |
+| `tonight_pick_more` | Read more | W8 |
 | `tonight_pick_no_location` | Set your location to see tonight\'s pick | W8 |
 | `tonight_pick_algol` | Fades to its dimmest around %1$s | W8 |
 | `tonight_pick_radiant` | Home of the %1$s, peaking tonight | W8 |
