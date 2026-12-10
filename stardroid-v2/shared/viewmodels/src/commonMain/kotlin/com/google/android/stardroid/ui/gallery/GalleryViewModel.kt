@@ -60,24 +60,54 @@ class GalleryViewModel(
             .sortedWith(compareBy(NaturalOrder) { it.name })
 }
 
+/** A search result. [otherName] is the name that matched, when the item's own name didn't. */
+data class GalleryMatch(
+    val item: GalleryItem,
+    val otherName: String? = null,
+)
+
 /**
  * Filters the gallery by name, by the rule of [CatalogRepository.searchByPrefix]: accent-blind,
  * each typed word starting some word of one name.
  */
 class GallerySearchIndex(private val items: List<GalleryItem>) {
-    // Normalized once per list rather than per keystroke, and not until the first search.
-    private val entries by lazy {
-        items.map { item -> item to (item.searchNames + item.name).distinct().map(::words) }
+    private class Name(val text: String) {
+        val words = words(text)
+
+        fun matches(terms: List<String>) = terms.all { term -> words.any { it.startsWith(term) } }
     }
 
-    /** The items matching [query], in their existing order. A blank query keeps all. */
-    fun matching(query: String): List<GalleryItem> {
+    private class Entry(val item: GalleryItem) {
+        val title = Name(item.name)
+
+        // Shortest first: it fits a tile best.
+        val others =
+            item.searchNames
+                .filter { it != item.name }
+                .sortedWith(compareBy<String> { it.length }.thenBy { it })
+                .map(::Name)
+    }
+
+    // Normalized once per list rather than per keystroke, and not until the first search.
+    private val entries by lazy { items.map(::Entry) }
+
+    /**
+     * The items matching [query]: those matching by their own name, then those matching by another,
+     * each in their existing order. A blank query keeps all.
+     */
+    fun matching(query: String): List<GalleryMatch> {
         val terms = words(query)
-        if (terms.isEmpty()) return items
+        if (terms.isEmpty()) return items.map { GalleryMatch(it) }
         return entries
-            .filter { (_, names) ->
-                names.any { name -> terms.all { term -> name.any { it.startsWith(term) } } }
-            }.map { (item, _) -> item }
+            .mapNotNull { entry ->
+                if (entry.title.matches(terms)) {
+                    GalleryMatch(entry.item)
+                } else {
+                    entry.others
+                        .firstOrNull { it.matches(terms) }
+                        ?.let { GalleryMatch(entry.item, it.text) }
+                }
+            }.sortedBy { it.otherName != null }
     }
 }
 
