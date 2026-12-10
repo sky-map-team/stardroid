@@ -156,6 +156,69 @@ final class StoreScreenshotTests: XCTestCase {
         if day.exists { day.tap() }
     }
 
+    /// The Moon above Saturn and Neptune, 20 November 2026. Run from 5°N 134.5°E, where the
+    /// group is rising at that moment, which stands it upright on a portrait screen.
+    func testMoonGrouping() {
+        continueAfterFailure = true
+        app.launch()
+        passStartup(app)
+        let keep = app.buttons["Keep Waiting"]
+        if keep.waitForExistence(timeout: 35) { keep.tap() }
+        showControls()
+        // It is afternoon there, and the shot wants a dark sky.
+        app.buttons["Sky coloring"].tap()
+
+        app.buttons["Time travel"].tap()
+        app.buttons["Set date"].tap()
+        let day = app.buttons["Friday, November 20, 2026"]
+        for _ in 0..<12 where !day.exists {
+            app.buttons["Change to previous month"].tap()
+            sleep(1)
+        }
+        day.tap()
+        app.buttons["OK"].tap()
+        sleep(1)
+        app.buttons["Set time"].tap()
+        sleep(1)
+        app.buttons["AM"].tap()
+        app.buttons["7 o'clock"].tap()
+        sleep(1)
+        app.buttons["50 minutes"].tap()
+        app.buttons["OK"].tap()
+        sleep(1)
+        app.buttons["Go"].tap()
+        sleep(6)
+        if app.buttons["Cancel"].exists { app.buttons["Cancel"].tap() }
+        sleep(2)
+
+        go("Saturn")
+        showControls()
+        let wide = app.frame.width > 600
+        zoom(to: wide ? 14 : 12)
+        // Saturn is centred; move it low so the Moon fits above it.
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).press(
+            forDuration: 0.1,
+            thenDragTo: app.coordinate(
+                withNormalizedOffset: CGVector(dx: wide ? 0.52 : 0.43, dy: 0.77)),
+            withVelocity: .slow, thenHoldForDuration: 0.3)
+        sleep(2)
+        showControls()
+        hideControls()
+        sleep(15)
+        hideControls()
+        capture(self, "16-moon-grouping")
+    }
+
+    private func zoom(to target: Double) {
+        for _ in 0..<8 {
+            guard let fov = readout("FOV"), abs(fov - target) > target * 0.12 else { return }
+            app.windows.firstMatch.pinch(
+                withScale: max(0.5, min(fov / target, 1.6)), velocity: fov < target ? -1 : 1)
+            sleep(2)
+            showControls()
+        }
+    }
+
     private func readout(_ name: String) -> Double? {
         let labels = app.staticTexts.allElementsBoundByIndex.map { $0.label }
         guard let i = labels.firstIndex(of: name), i + 1 < labels.count else { return nil }
