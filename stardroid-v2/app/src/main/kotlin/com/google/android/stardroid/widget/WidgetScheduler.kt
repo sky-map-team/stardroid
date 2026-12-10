@@ -22,6 +22,9 @@ import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.datetime.Clock
 import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.LocalTime
@@ -50,7 +53,13 @@ object WidgetScheduler {
             CountdownWidgetReceiver::class.java,
         )
 
+    private val _anyWidgetPlaced = MutableStateFlow(false)
+
+    /** As of the last scheduling call; process start makes one. */
+    val anyWidgetPlaced: StateFlow<Boolean> = _anyWidgetPlaced.asStateFlow()
+
     fun ensureScheduled(context: Context) {
+        _anyWidgetPlaced.value = true
         val workManager = WorkManager.getInstance(context)
         workManager.enqueueUniquePeriodicWork(
             PERIODIC_WORK_NAME,
@@ -89,6 +98,7 @@ object WidgetScheduler {
         if (anyPlaced) {
             ensureScheduled(context)
         } else {
+            _anyWidgetPlaced.value = false
             WorkManager.getInstance(context).cancelUniqueWork(PERIODIC_WORK_NAME)
             WorkManager.getInstance(context).cancelUniqueWork(MIDNIGHT_WORK_NAME)
         }

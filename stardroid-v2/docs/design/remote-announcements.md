@@ -8,11 +8,15 @@ unusually bright"), authored in Firebase Remote Config and shown on up to three 
 
 ## Decisions
 
-- **Delivery: Remote Config, ~12 h latency on Android** (iOS: see [iOS](#ios))**.** One WorkManager job (`AnnouncementWorker`) fetches
-  twice a day. The install base is ~5M, so request volume matters: at the client's 12 h throttle
-  that is roughly 60–120 requests/s averaged, with no per-project fetch cap and no cost, per
-  Firebase's published limits. Do not poll faster. Author messages a day ahead. FCM is the
-  upgrade path for same-hour alerts (see below).
+- **Delivery: Remote Config.** Author messages a day ahead. FCM is the upgrade path for
+  same-hour alerts (see below).
+- **Few installs poll in the background (#1498).** The Spark plan allows 100,000 fetches a day,
+  and a 12-hour poll from every install made about 2.6M. On Android `AnnouncementWorker` now
+  runs daily, and only for installs with a widget placed or an alert on (shower, tonight digest,
+  eclipse or satellite pass) that haven't opted out. Everyone else fetches when the app is
+  opened. A process start doesn't fetch by itself.
+- **So flags can be stale in the background.** An install that doesn't poll learns of a flag
+  change when next opened (or at its next satellite download, which checks first).
 - **gms and iOS only.** fdroid binds `AnnouncementSource.None` through `FlavorEdges`, so it makes no
   request and shows nothing.
 - **Localization: per-locale map in the payload.** The app walks `LocaleSpec.fallbackChain`
@@ -65,7 +69,8 @@ One RC string parameter, `announcements`:
 
 ## Controls
 
-- `Experiment.ANNOUNCEMENTS` is the remote kill switch.
+- `Experiment.ANNOUNCEMENTS` (`announcements_v2_enabled`) is the remote kill switch. Builds
+  before #1498 read `announcements_enabled`.
 - `Settings.announcementsEnabled` (default on) is the user's opt-out, in Settings → Other.
 
 ## iOS
@@ -87,7 +92,7 @@ scope (ios-platform-surfaces.md §5.4).
   just in the sheet. To interrupt on iOS it must list `interstitial`.
 - **Same key and flag as Android**, so whatever is live for Android applies to iOS from the
   first release with this code. To hold iOS back or word it differently, add a Remote Config
-  condition on Platform = iOS to `announcements_enabled` or `announcements`. The publishing
+  condition on Platform = iOS to `announcements_v2_enabled` or `announcements`. The publishing
   script edits only the default values, so a condition's value is edited in the console, and
   `disable` does not override one.
 - **`min_version` fails closed.** iOS build numbers restart with each release, so none compares
@@ -112,7 +117,7 @@ template of Firebase project `sky-map-1286`, which gms and iOS both read.
   refuses a message the app would drop, and refuses to go past 3 live messages.
 - Auth is `gcloud auth print-access-token`; the account needs Remote Config write access.
   The PUT is unconditional, so the script re-checks the template version just before it.
-- Devices fetch about every 12 h and can't be recalled, so set `start` a day ahead and use a
+- Devices fetch at most every 12 h (polling ones daily) and can't be recalled, so set `start` a day ahead and use a
   new `id` for any corrected text. `disable` is the emergency stop.
 - There is no targeting in the app. Region-specific messages need a Remote Config condition
   added by hand in the console.

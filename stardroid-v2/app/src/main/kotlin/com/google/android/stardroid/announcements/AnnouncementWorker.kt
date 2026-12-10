@@ -24,9 +24,16 @@ import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.notifications.SkyNotifier
+import com.google.android.stardroid.settings.Settings
+import com.google.android.stardroid.settings.eclipseAlertsEnabled
+import com.google.android.stardroid.settings.passAlertsEnabled
+import com.google.android.stardroid.settings.showerAlertsEnabled
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.widget.TonightWidget
 import com.google.android.stardroid.widget.widgetEntryPoint
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.datetime.Clock
 import kotlinx.datetime.DateTimeUnit
@@ -39,10 +46,30 @@ import kotlinx.datetime.toLocalDateTime
 import java.util.concurrent.TimeUnit
 
 /**
- * Schedules the announcement refresh. The period is 12 hours *because that is the Remote
- * Config client throttle*: the project has ~5M installs, and polling faster would only multiply
- * request volume without delivering anything sooner. Messages are authored a day ahead.
+ * Whether this install should poll in the background: not opted out, and with a widget placed or
+ * an alert on. The project has ~5M installs and a daily Remote Config fetch limit, so the rest
+ * only fetch when the app is opened (#1498).
  */
+fun announcementPollWanted(
+    settings: Settings,
+    widgetPlaced: Flow<Boolean>,
+): Flow<Boolean> {
+    val engaged =
+        combine(
+            listOf(
+                widgetPlaced,
+                settings.showerAlertsEnabled,
+                settings.tonightDigestEnabled,
+                settings.eclipseAlertsEnabled,
+                settings.passAlertsEnabled,
+            ),
+        ) { signals -> signals.any { it } }
+    return combine(settings.announcementsEnabled, engaged) { optedIn, isEngaged ->
+        optedIn && isEngaged
+    }.distinctUntilChanged()
+}
+
+/** Schedules the daily announcement refresh. Messages are authored a day ahead. */
 object AnnouncementScheduler {
     private const val REFRESH_WORK = "announcement_refresh"
     private const val DEFERRED_WORK = "announcement_deferred"
@@ -53,7 +80,7 @@ object AnnouncementScheduler {
     private val QUIET_START = LocalTime(22, 0)
     private val QUIET_END = LocalTime(8, 0)
 
-    /** Follows the experiment flag and the user's opt-out for the process lifetime. */
+    /** [enabled] is the experiment flag and [announcementPollWanted] together. */
     fun syncSchedule(
         context: Context,
         enabled: Boolean,
@@ -66,8 +93,9 @@ object AnnouncementScheduler {
         }
         workManager.enqueueUniquePeriodicWork(
             REFRESH_WORK,
-            ExistingPeriodicWorkPolicy.KEEP,
-            PeriodicWorkRequestBuilder<AnnouncementWorker>(12, TimeUnit.HOURS)
+            // UPDATE, so installs holding the old 12-hour job move to the new period.
+            ExistingPeriodicWorkPolicy.UPDATE,
+            PeriodicWorkRequestBuilder<AnnouncementWorker>(24, TimeUnit.HOURS)
                 .setConstraints(
                     Constraints.Builder().setRequiredNetworkType(NetworkType.CONNECTED).build(),
                 ).setInputData(Data.Builder().putBoolean(KEY_REFRESH, true).build())

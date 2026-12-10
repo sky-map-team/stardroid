@@ -655,6 +655,12 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+        // Fetches announcements and feature flags. Not done at process start, so that background
+        // wakes cost no Remote Config requests (#1498). The client throttles it to every 12 hours.
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) { announcementSource.refresh() }
+        }
+
         // Satellite downloads are scheduled only here (#1272). Recording the visit first means
         // the 14-day window the gates check already includes this one.
         lifecycleScope.launch {
