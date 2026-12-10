@@ -112,6 +112,9 @@ fun GalleryScreen(
         resultsGridState.requestScrollToItem(0)
     }
     SystemBackHandler(enabled = query != null) { query = null }
+    val searchFocus = remember { FocusRequester() }
+    val keyboard = LocalSoftwareKeyboardController.current
+    val focusManager = LocalFocusManager.current
     Scaffold(
         topBar = {
             TopAppBar(
@@ -120,7 +123,7 @@ fun GalleryScreen(
                     if (text == null) {
                         Text(stringResource(Res.string.gallery_title))
                     } else {
-                        GallerySearchField(text, onQueryChange = setQuery)
+                        GallerySearchField(text, searchFocus, onQueryChange = setQuery)
                     }
                 },
                 // No title: the bar has a trailing action.
@@ -149,7 +152,13 @@ fun GalleryScreen(
                             )
                         }
                     } else if (!query.isNullOrEmpty()) {
-                        IconButton(onClick = { setQuery("") }) {
+                        IconButton(
+                            onClick = {
+                                setQuery("")
+                                searchFocus.requestFocus()
+                                keyboard?.show()
+                            },
+                        ) {
                             Icon(
                                 Icons.Filled.Close,
                                 contentDescription =
@@ -188,7 +197,16 @@ fun GalleryScreen(
                     contentPadding = PaddingValues(4.dp),
                 ) {
                     items(shown, key = { it.id.value }) { item ->
-                        GalleryTile(item, nightMode, decode, onClick = { onItemClick(item) })
+                        GalleryTile(
+                            item,
+                            nightMode,
+                            decode,
+                            onClick = {
+                                // Else closing the info card brings the keyboard back.
+                                focusManager.clearFocus()
+                                onItemClick(item)
+                            },
+                        )
                     }
                 }
             }
@@ -199,9 +217,9 @@ fun GalleryScreen(
 @Composable
 private fun GallerySearchField(
     query: String,
+    focusRequester: FocusRequester,
     onQueryChange: (String) -> Unit,
 ) {
-    val focusRequester = remember { FocusRequester() }
     // As in SearchDialog: focus can only be requested once the field has been placed.
     var hasRequestedFocus by remember { mutableStateOf(false) }
     val keyboard = LocalSoftwareKeyboardController.current
