@@ -10,12 +10,7 @@
 package com.google.android.stardroid.time
 
 import com.google.android.stardroid.ui.resources.Res
-import com.google.android.stardroid.ui.resources.time_travel_geminids_2026
-import com.google.android.stardroid.ui.resources.time_travel_lunar_eclipse_2026
-import com.google.android.stardroid.ui.resources.time_travel_lunar_eclipse_aug_2026
-import com.google.android.stardroid.ui.resources.time_travel_lyrids_2026
 import com.google.android.stardroid.ui.resources.time_travel_now
-import com.google.android.stardroid.ui.resources.time_travel_perseids_2026
 import kotlinx.datetime.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -24,12 +19,8 @@ import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.days
 
 class TimeTravelEventsTest {
-    private val showerEvents =
-        setOf(
-            Res.string.time_travel_lyrids_2026,
-            Res.string.time_travel_perseids_2026,
-            Res.string.time_travel_geminids_2026,
-        )
+    private fun eventsOfType(type: TimeTravelEventType) =
+        TimeTravelEvents.ALL.filter { it.type == type }
 
     /**
      * Travelling to a shower must land where searching for it lands. Targeting the parent
@@ -37,27 +28,30 @@ class TimeTravelEventsTest {
      */
     @Test
     fun `shower events aim at the radiant - not the parent constellation`() {
-        val targets =
-            TimeTravelEvents.ALL
-                .filter { it.displayNameRes in showerEvents }
-                .map { it.searchTarget?.value }
         assertEquals(
-            setOf("shower/lyrids", "shower/perseids", "shower/geminids"),
-            targets.toSet(),
+            listOf("shower/lyrids", "shower/perseids", "shower/geminids"),
+            eventsOfType(TimeTravelEventType.NEXT_SHOWER_PEAK).map { it.searchTarget?.value },
         )
-        assertEquals(3, targets.size)
     }
 
     @Test
-    fun `the 2026 lunar eclipse events are chronological and target the Moon`() {
-        val eclipses =
-            TimeTravelEvents.ALL.filter {
-                it.displayNameRes == Res.string.time_travel_lunar_eclipse_2026 ||
-                    it.displayNameRes == Res.string.time_travel_lunar_eclipse_aug_2026
-            }
-        assertEquals(listOf("planet/moon", "planet/moon"), eclipses.map { it.searchTarget?.value })
-        val timestamps = eclipses.map { it.timestamp }
-        assertEquals(timestamps.sortedBy { it }, timestamps)
+    fun `eclipse events aim at the body being eclipsed`() {
+        assertEquals(
+            listOf("planet/moon"),
+            eventsOfType(TimeTravelEventType.NEXT_LUNAR_ECLIPSE).map { it.searchTarget?.value },
+        )
+        assertEquals(
+            listOf("planet/sun"),
+            eventsOfType(TimeTravelEventType.NEXT_SOLAR_ECLIPSE).map { it.searchTarget?.value },
+        )
+    }
+
+    @Test
+    fun `only historical events are pinned to a date`() {
+        val fixed = eventsOfType(TimeTravelEventType.FIXED)
+        assertEquals(4, fixed.size)
+        val shipped = Instant.parse("2026-01-01T00:00:00Z")
+        assertTrue(fixed.all { it.isPastAt(shipped) })
     }
 
     @Test

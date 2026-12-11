@@ -150,21 +150,12 @@ while nothing is imminent. So this follows D77's planner/poster shape, not D103'
   and D103's `CHANNEL_PASSES`; eclipses are rare enough (a few a year, fewer visible locally) that
   they don't need to compete for or share either.
 
-## 6. Time-travel picker — a static entry, pending a dynamic refactor
+## 6. Time-travel picker — the next eclipse, computed
 
-`TimeTravelEvents.kt`'s "popular events" list is a hand-maintained calendar of fixed timestamps,
-including a pre-existing "Total Lunar Eclipse, Mar 3, 2026" entry (verified against §1's solver:
-its epoch matches the computed greatest-eclipse instant to within 5 minutes, so the hand-entered
-value was correct, just no longer upcoming). Added the real next eclipse — a deep partial on
-2026-08-28 (umbral magnitude ≈0.93), computed via `nextLunarEclipse` rather than hand-entered like
-the rest of the list — as a new static `TimeTravelEvent`, in chronological position.
-
-**Explicitly not a dynamic computation**, per direct instruction: `TimeTravelEvents` is due a
-refactor to compute events like this (and, presumably, other recurring astronomical events
-currently hand-pinned to 2026 dates) rather than pin one year's calendar by hand. This entry is a
-placeholder in that sense — it will go stale again once 2026-08-28 passes, exactly as the March
-entry did — and is recorded here so that refactor has a concrete, already-solved case to build
-from: `nextLunarEclipse(now)` is already the right function to call.
+The picker's "Next lunar eclipse" entry resolves `nextLunarEclipse` from the app clock when it is
+picked and travels to greatest eclipse, aimed at the Moon. It takes whatever eclipse comes next,
+penumbral ones and ones below the local horizon included. It replaced the hand-dated 2026 entries
+(time-travel.md, slice 0).
 
 ## D107: object-info row abstraction — recorded, not built
 

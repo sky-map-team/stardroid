@@ -56,6 +56,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.android.stardroid.time.TimeTravelClock
 import com.google.android.stardroid.time.TimeTravelEvent
+import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelEvents
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberDateTimeFormatter
@@ -194,7 +195,7 @@ fun TimeTravelPlayer(viewModel: TimeTravelViewModel) {
 @Composable
 fun TimeTravelDialog(
     viewModel: TimeTravelViewModel,
-    onSunWontSet: () -> Unit,
+    onUnresolved: (TimeTravelEventType) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val zone = remember { TimeZone.currentSystemDefault() }
@@ -237,15 +238,15 @@ fun TimeTravelDialog(
                     selectedEvent = selectedEvent,
                     pastAt = viewModel.wallTime(),
                     onSelect = { event ->
-                        val resolved = viewModel.resolve(event.type, event.timestamp)
+                        val resolved =
+                            viewModel.resolve(event.type, event.timestamp, event.searchTarget)
                         if (resolved != null) {
                             selectedEvent = event
                             target = resolved
                             userModified = true
                         } else {
-                            // The polar day/night case: no sunrise/sunset within a day. The
-                            // destination stays put, as in v1.
-                            onSunWontSet()
+                            // Nothing to go to, so the destination stays put, as in v1.
+                            onUnresolved(event.type)
                         }
                     },
                 )
