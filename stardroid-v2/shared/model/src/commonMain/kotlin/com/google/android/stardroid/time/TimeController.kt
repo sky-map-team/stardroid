@@ -161,7 +161,7 @@ class TimeController(
             }
         }
 
-    // After the emit, so the sweep's last tick still reaches collectors while engaged.
+    // A collector may handle the landing tick after this clears; MapViewModel allows for that.
     private fun settleHome() =
         lock.withLock {
             if (_state.value == TimeTravelState.REAL_TIME &&
