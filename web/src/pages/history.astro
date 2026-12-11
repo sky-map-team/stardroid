@@ -1,13 +1,15 @@
 ---
 import Base from '../layouts/Base.astro';
 import quotes from '../data/quotes.json';
+import { useT } from '../i18n';
+const t = useT('en');
 const q = quotes.find((x) => x.placement === 'history')!;
 
-const timeline = [
-  { year: '2009', title: 'The Google era', body: 'Born as a 20% project at Google, Sky Map showed what a phone’s sensors could do.' },
-  { year: '2012', title: 'Open source', body: 'Sky Map was open-sourced and handed to the community.' },
-  { year: '2026', title: 'Version 2', body: 'A ground-up rebuild, with a new sky renderer and a new look.' },
-  { year: '2026', date: '7 November', title: 'Sky Map on iPhone', body: 'Sky Map came to iPhone as Open Sky Map, built on the same version 2 engine.' },
+const timeline: { year: string; n: 1 | 2 | 3 | 4; date?: 'history.4.date' }[] = [
+  { year: '2009', n: 1 },
+  { year: '2012', n: 2 },
+  { year: '2026', n: 3 },
+  { year: '2026', n: 4, date: 'history.4.date' },
 ];
 const videos = [
   { id: 'p6znyx0gjb4', title: 'Sky Map Introduction' },
@@ -15,18 +17,18 @@ const videos = [
   { id: 'F00nEiJ9wJs', title: 'Sky Map Droid Ad' },
 ];
 ---
-<Base title="A short history of Sky Map" description="Sky Map began as a Google 20% project in 2009, was open-sourced in 2012 and relaunched as version 2 in 2026.">
+<Base title={t('meta.history.title')} description={t('meta.history.description')}>
   <article class="wrap">
-    <h1 class="h">A short history</h1>
+    <h1 class="h">{t('history.title')}</h1>
     <ol class="timeline">
       {timeline.map((e) => (
-        <li><div><span class="year">{e.year}</span>{e.date && <span class="date">{e.date}</span>}</div><div><h2>{e.title}</h2><p class="muted">{e.body}</p></div></li>
+        <li><div><span class="year">{e.year}</span>{e.date && <span class="date">{t(e.date)}</span>}</div><div><h2>{t(`history.${e.n}.t`)}</h2><p class="muted">{t(`history.${e.n}.d`)}</p></div></li>
       ))}
     </ol>
 
     <blockquote class="aside"><p>“{q.text}”</p><footer>{q.label}</footer></blockquote>
 
-    <h2 class="vh">From the archive</h2>
+    <h2 class="vh">{t('history.archive')}</h2>
     <ul class="videos">
       {videos.map((v) => (
         <li>
@@ -35,7 +37,7 @@ const videos = [
               <img src={`https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`} alt="" loading="lazy" width="480" height="360" />
               <span>{v.title}</span>
             </summary>
-            <p class="muted">Loading the video connects to YouTube. <a href={`https://www.youtube.com/watch?v=${v.id}`}>Watch on YouTube</a></p>
+            <p class="muted">{t('history.video.note')} <a href={`https://www.youtube.com/watch?v=${v.id}`}>{t('history.video.watch')}</a></p>
           </details>
         </li>
       ))}

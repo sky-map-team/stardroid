@@ -33,7 +33,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
     {links.appStoreId && <meta name="apple-itunes-app" content={`app-id=${links.appStoreId}`} />}
     {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Sky Map" />
+    <meta property="og:site_name" content={t('site.name')} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
@@ -63,7 +63,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
         <nav aria-label={t('footer.social')}>
           <SocialLinks />
         </nav>
-        <p class="muted">© Penterakt LLC. Sky Map is open source.</p>
+        <p class="muted">{t('footer.copyright')}</p>
       </div>
     </footer>
     <!-- Cloudflare Web Analytics: cookieless, aggregate. Token is a public site id. -->

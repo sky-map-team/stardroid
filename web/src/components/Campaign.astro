@@ -1,14 +1,16 @@
 ---
 import campaign from '../data/campaign.json';
 import links from '../data/links.json';
+import { useT } from '../i18n';
 
 interface Props { cta?: boolean }
 const { cta = true } = Astro.props;
+const t = useT('en');
 ---
 <aside class="campaign" id="campaign" hidden data-until={campaign.until}>
   <p>
     {campaign.text} <a href={campaign.schoolUrl}>{campaign.school}</a>{campaign.textEnd}
-    {cta && <> <a href={links.support}>Buy a coffee →</a></>}
+    {cta && <> <a href={links.support}>{t('campaign.cta')}</a></>}
   </p>
 </aside>
 <script is:inline>
