@@ -139,8 +139,9 @@ class MapViewModel(
         _timeTravelAnchor.value = anchor
     }
 
-    // The frame the camera was last carried to; null until the first clock tick.
-    private var anchorFrame: LocalFrame? = null
+    // The last clock tick, and whether travel was engaged when it was handled.
+    private var anchorTime: Instant? = null
+    private var anchorTickEngaged = false
 
     val nightMode: StateFlow<Boolean> =
         settings.nightMode.stateIn(viewModelScope, SharingStarted.Eagerly, false)
@@ -1143,7 +1144,7 @@ class MapViewModel(
     /**
      * Carries a manual camera through a clock tick so it keeps its alt/az under the ground
      * anchor (time-travel.md, Part 1). The camera is rotated by whatever turns the last tick's
-     * local frame into this one, so any pan, zoom, fling or level the user made in between is
+     * local frame into this tick's, so any pan, zoom, fling or level the user made in between is
      * carried along rather than replaced, and `up` rides the same rotation — there is no
      * re-derivation from the zenith to go degenerate when looking straight up or down.
      *
@@ -1154,16 +1155,25 @@ class MapViewModel(
      * holds RA/Dec. Sensor mode re-resolves its camera from the new local frame by itself.
      */
     private fun reanchor(time: Instant) {
-        val to = SkyModel.localFrame(time, currentLocation)
-        val from = anchorFrame
-        anchorFrame = to
-        if (from == null ||
-            !timeTravelEngaged.value ||
+        val fromTime = anchorTime
+        // Keyed on the *previous* tick: the glide home's last tick can be handled after
+        // `engaged` has already cleared, and must still be carried; and the first tick of a
+        // trip only sets the base, so real-time drift since the last lazy tick is not applied.
+        val carrying = anchorTickEngaged
+        anchorTime = time
+        anchorTickEngaged = timeTravelEngaged.value
+        if (fromTime == null ||
+            !carrying ||
             _referenceFrame.value != ReferenceFrame.MANUAL ||
             _timeTravelAnchor.value != TimeTravelAnchor.GROUND
         ) {
             return
         }
+        // Both ends at the current location, so a location change only moves the camera
+        // through the time step and never jumps it.
+        val location = currentLocation
+        val from = SkyModel.localFrame(fromTime, location)
+        val to = SkyModel.localFrame(time, location)
         val cam = _camera.value
         val los = carry(cam.lineOfSight, from, to).normalized()
         val carriedUp = carry(cam.up, from, to)

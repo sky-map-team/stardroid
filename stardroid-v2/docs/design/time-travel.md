@@ -1,8 +1,9 @@
 # Detailed Design: Time Travel — anchors, scrubbing, and trails
 
-**Status: PROPOSED** — a redesign of the shipped time-travel feature (D42, polished in
-D50 and D53). Nothing here is implemented; the open questions are collected at the end
-and the decisions entry is reserved as **D112**.
+**Status: PROPOSED, anchors implemented** — a redesign of the shipped time-travel feature
+(D42, polished in D50 and D53). The ground and sky anchors (Part 1) are built; object
+anchors and everything else here are still proposed. The open questions are collected at
+the end and the decisions entry is reserved as **D112**.
 
 Four interactive mockups accompany this doc:
 
@@ -131,24 +132,26 @@ Two consequences:
 
 ### The implementation shape
 
-One function, three cases:
+One step per clock tick, `MapViewModel.reanchor(time)`, a sibling of
+`refreshLocalFrame(time)` in the existing `timeFlow` collector. No new timing machinery,
+and it inherits the phase-locking that keeps the dome, horizon, and layers agreeing under
+fast travel (D42).
 
-```
-reanchor(camera, fromTime, toTime) -> camera
-```
-
-- **Ground** — no-op. The camera is already stored per-frame in the local frame's terms
-  for sensor mode; manual mode caches alt/az at the last user interaction and rebuilds
-  `lineOfSight`/`up` through the new `localFrame`. This is the inverse of what
-  `resolveSensorCamera` already does.
+- **Ground** (manual mode) — rotate `lineOfSight` and `up` by whatever turns the previous
+  tick's true-north local frame into this tick's, both built at the current location.
+  Whatever pan, zoom, fling or levelling happened between ticks is carried along, and
+  because `up` rides the same rotation there is no degenerate case at the zenith. Sensor
+  mode needs nothing: `resolveSensorCamera` already rebuilds the camera from the new frame.
 - **Sky** — no-op on the stored geocentric vector. Today's accidental manual-mode behavior
   becomes the deliberate non-default.
-- **Object** — resolve the target at `toTime`, apply the stored offset rotation.
+- **Object** (not built yet) — resolve the target at the tick's time, apply the stored
+  offset rotation.
 
-It hangs off the existing clock bus: `MapViewModel` already collects `timeFlow` to call
-`refreshLocalFrame(time)`, and `reanchor` is a sibling call in that collector. No new
-timing machinery, and it inherits the phase-locking that keeps the dome, horizon, and
-layers agreeing under fast travel (D42).
+The step runs while `TimeController.engaged` is true: from Go until the glide home lands,
+which is longer than `TimeTravelState` stays off `REAL_TIME`, so a ground-anchored view
+comes home pointing where it left. It is keyed on the previous tick, so the landing tick
+is carried even if `engaged` clears before the map handles it, and a trip's first tick only
+sets the base, never applying the real-time drift since the last lazy tick.
 
 ## Part 2 — The scrubber, and how it absorbs the ladder
 
