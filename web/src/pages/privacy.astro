@@ -1,10 +1,12 @@
 ---
 import Base from '../layouts/Base.astro';
 import quotes from '../data/quotes.json';
+import { useT } from '../i18n';
 import { Content } from '../../../PRIVACY_POLICY.md';
+const t = useT('en');
 const q = quotes.find((x) => x.placement === 'privacy')!;
 ---
-<Base title="Privacy Policy — Sky Map" description="Privacy Policy for Sky Map.">
+<Base title={t('meta.privacy.title')} description={t('meta.privacy.description')}>
   <article class="wrap prose"><blockquote class="aside"><p>“{q.text}”</p><footer>{q.label}</footer></blockquote>
     <Content /></article>
 </Base>

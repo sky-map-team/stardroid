@@ -17,16 +17,16 @@ import stats from '../data/stats.json';
 
 const t = useT('en');
 const shown = [
-  stats.rating.verified && { k: `${stats.rating.value}★`, v: 'lifetime on Google Play' },
-  stats.v2Rating.verified && { k: `${stats.v2Rating.value}★`, v: 'on version 2' },
-  stats.downloads.verified && { k: String(stats.downloads.value), v: 'downloads' },
-  stats.githubStars.verified && { k: stats.githubStars.value.toLocaleString('en'), v: 'GitHub stars' },
+  stats.rating.verified && { k: `${stats.rating.value}★`, v: t('stats.rating') },
+  stats.v2Rating.verified && { k: `${stats.v2Rating.value}★`, v: t('stats.v2Rating') },
+  stats.downloads.verified && { k: String(stats.downloads.value), v: t('stats.downloads') },
+  stats.githubStars.verified && { k: stats.githubStars.value.toLocaleString('en'), v: t('stats.githubStars') },
 ].filter(Boolean) as { k: string; v: string }[];
 const features = [
-  { id: 'search', img: shotSearch, alt: 'Search the sky with a direction arrow' },
-  { id: 'info', img: shotInfo, alt: 'An object info card for the Orion Nebula' },
-  { id: 'time', img: shotTime, alt: 'Time travel controls' },
-  { id: 'night', img: shotNight, alt: 'Sky Map in red night mode' },
+  { id: 'search', img: shotSearch, alt: t('feat.search.alt') },
+  { id: 'info', img: shotInfo, alt: t('feat.info.alt') },
+  { id: 'time', img: shotTime, alt: t('feat.time.alt') },
+  { id: 'night', img: shotNight, alt: t('feat.night.alt') },
 ] as const;
 const v2 = [1, 2, 3, 4, 5, 6] as const;
 ---
@@ -50,10 +50,10 @@ const v2 = [1, 2, 3, 4, 5, 6] as const;
         <a href={links.fdroid} aria-label={t('cta.fdroid')}><Image src={fdroidBadge} alt="" height={64} /></a>
         {links.appstore
           ? <a href={links.appstore} aria-label={t('cta.appstore.live')}><img src={appStoreBadge.src} alt="" height="43" /></a>
-          : <span class="soon" role="img" aria-label={t('cta.appstore')}><img src={appStoreBadge.src} alt="" height="43" /><small>Coming soon</small></span>}
+          : <span class="soon" role="img" aria-label={t('cta.appstore')}><img src={appStoreBadge.src} alt="" height="43" /><small>{t('cta.appstore.soon')}</small></span>}
       </p>
     </div>
-    <Image class="shot" src={hero} alt="Sky Map showing constellations and planets overhead at night" widths={[360, 540, 720]} sizes="(min-width: 900px) 360px, 70vw" loading="eager" />
+    <Image class="shot" src={hero} alt={t('hero.alt')} widths={[360, 540, 720]} sizes="(min-width: 900px) 360px, 70vw" loading="eager" />
   </section>
 
   <section class="wrap features" aria-labelledby="feat">
@@ -84,7 +84,7 @@ const v2 = [1, 2, 3, 4, 5, 6] as const;
     </div>
   </section>
 
-  <section class="wrap quotes" aria-label="What people say">
+  <section class="wrap quotes" aria-label={t('quotes.label')}>
     <ul class="qlist" id="qlist">
       {quotes.filter((q) => q.placement === 'carousel').map((q) => (
         <li><blockquote><p>“{q.text}”</p><footer class="muted">{q.label}</footer></blockquote></li>

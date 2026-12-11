@@ -1,7 +1,10 @@
 ---
 import Base from '../layouts/Base.astro';
 import { Content } from '../../../TERMS.md';
+import { useT } from '../i18n';
+
+const t = useT('en');
 ---
-<Base title="Terms of Use — Sky Map" description="Terms of Use for Sky Map.">
+<Base title={t('meta.terms.title')} description={t('meta.terms.description')}>
   <article class="wrap prose"><Content /></article>
 </Base>
