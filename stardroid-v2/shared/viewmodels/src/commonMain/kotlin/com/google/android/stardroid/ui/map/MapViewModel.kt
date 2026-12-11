@@ -37,6 +37,7 @@ import com.google.android.stardroid.sensors.MagneticDeclinationSource
 import com.google.android.stardroid.sensors.OrientationSource
 import com.google.android.stardroid.settings.Settings
 import com.google.android.stardroid.settings.SkySettings
+import com.google.android.stardroid.time.TimeTravelTrip
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -110,8 +111,8 @@ class MapViewModel(
     private val ephemeris: Ephemeris,
     private val timeFlow: Flow<Instant>,
     private val now: () -> Instant,
-    // `TimeController.engaged`: off the wall clock, including both sweeps.
-    private val timeTravelEngaged: StateFlow<Boolean>,
+    // `TimeController.trip`: non-null while off the wall clock, including both sweeps.
+    private val timeTravelTrip: StateFlow<TimeTravelTrip?>,
     private val analytics: Analytics = NoOpAnalytics,
     // No default: the production ticker is the platform's display clock (Android's Choreographer),
     // which shared code cannot name.
@@ -495,8 +496,8 @@ class MapViewModel(
             }
         }
         viewModelScope.launch {
-            timeTravelEngaged.collect { engaged ->
-                if (engaged) _timeTravelAnchor.value = TimeTravelAnchor.GROUND
+            timeTravelTrip.collect { trip ->
+                if (trip != null) _timeTravelAnchor.value = TimeTravelAnchor.GROUND
             }
         }
         viewModelScope.launch {
@@ -1155,13 +1156,15 @@ class MapViewModel(
      * holds RA/Dec. Sensor mode re-resolves its camera from the new local frame by itself.
      */
     private fun reanchor(time: Instant) {
-        val fromTime = anchorTime
-        // Keyed on the *previous* tick: the glide home's last tick can be handled after
-        // `engaged` has already cleared, and must still be carried; and the first tick of a
-        // trip only sets the base, so real-time drift since the last lazy tick is not applied.
-        val carrying = anchorTickEngaged
+        val trip = timeTravelTrip.value
+        // A trip's first tick carries from the departure instant, not the last lazy real-time
+        // tick, which may be a minute stale. A tick after the trip has cleared is still carried
+        // if the previous one was on the trip: the glide home's last tick can be handled after
+        // `trip` has already gone null.
+        val fromTime = if (anchorTickEngaged) anchorTime else trip?.departure
+        val carrying = anchorTickEngaged || trip != null
         anchorTime = time
-        anchorTickEngaged = timeTravelEngaged.value
+        anchorTickEngaged = trip != null
         if (fromTime == null ||
             !carrying ||
             _referenceFrame.value != ReferenceFrame.MANUAL ||
