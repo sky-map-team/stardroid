@@ -9,5 +9,8 @@ const locale = currentLocale(Astro);
 const t = useT(locale);
 ---
 <Base title={t('meta.terms.title')} description={t('meta.terms.description')}>
-  <article class="wrap prose">{locale !== DEFAULT_LOCALE && <p class="muted">{t('legal.englishOnly')}</p>}{locale === DEFAULT_LOCALE ? <Content /> : <div lang="en"><Content /></div>}</article>
+  <article class="wrap prose">
+    {locale !== DEFAULT_LOCALE && <p class="muted">{t('legal.englishOnly')}</p>}
+    {locale === DEFAULT_LOCALE ? <Content /> : <div lang="en"><Content /></div>}
+  </article>
 </Base>

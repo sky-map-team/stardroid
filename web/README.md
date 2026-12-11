@@ -12,7 +12,8 @@ root `web/`).
   prefix, others get `/<code>/...`. Link with `localePath()`.
 - Locales: the list is `src/i18n/locales.ts` (Russian is excluded on purpose). A locale is built
   only once `src/i18n/<code>.json` exists (missing keys fall back to English), so adding the file
-  turns it on: pages, `hreflang` alternates, sitemap entries and the footer language switcher.
+  turns it on (it must cover 90% of the English keys or the build fails, so run `tm translate` after
+  adding English strings): pages, `hreflang` alternates, sitemap entries and the footer language switcher.
 - `/privacy`, `/terms` and `/help` bodies stay English in every locale, with a note.
 - Numbers and store links: `src/data/stats.json` (shown only when `verified`) and `links.json`.
 - Claims: `docs/claims.md`. Design reference: `docs/design/landing-mockup.html` (visual only;

@@ -17,7 +17,7 @@ for (const [path, catalog] of Object.entries(found)) {
     console.warn(`i18n: ignoring ${path}; "${code}" is not in LOCALES`);
     continue;
   }
-  const coverage = Object.keys(catalog).filter((k) => k in en).length / Object.keys(en).length;
+  const coverage = Object.entries(catalog).filter(([k, v]) => k in en && v).length / Object.keys(en).length;
   if (coverage < MIN_COVERAGE) {
     throw new Error(`i18n: ${path} covers ${Math.round(coverage * 100)}% of keys; need ${MIN_COVERAGE * 100}%`);
   }
@@ -30,9 +30,9 @@ export function isLocale(value: string | undefined): value is Locale {
   return (LOCALES as readonly string[]).includes(value ?? '');
 }
 
-// Falls back to English so a missing translation never renders a bare key.
+// Falls back to English so a missing or empty translation never renders a bare key.
 export function useT(locale: Locale = DEFAULT_LOCALE) {
-  return (key: Key): string => catalogs[locale]?.[key] ?? en[key];
+  return (key: Key): string => catalogs[locale]?.[key] || en[key];
 }
 
 // `/history` -> `/es/history`; the default locale has no prefix.

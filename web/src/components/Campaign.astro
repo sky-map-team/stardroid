@@ -6,6 +6,7 @@ import { useT, currentLocale, localePath, englishLang } from '../i18n';
 
 interface Props { cta?: boolean }
 const { cta = true } = Astro.props;
+// The campaign text is English-only, so the aside is lang=en; the link text is translated.
 const locale = currentLocale(Astro);
 const t = useT(locale);
 ---
