@@ -1,4 +1,5 @@
 ---
+import { DEFAULT_LOCALE } from '../../i18n/locales';
 import Base from '../../layouts/Base.astro';
 import links from '../../data/links.json';
 import { useT, currentLocale, staticLocalePaths } from '../../i18n';
@@ -18,8 +19,8 @@ const t = useT(locale);
       </ul>
       <p class="hint">{t('help.contact.include')}</p>
     </aside>
-    {locale !== 'en' && <p class="muted">{t('legal.englishOnly')}</p>}
-    <div lang="en"><Content /></div>
+    {locale !== DEFAULT_LOCALE && <p class="muted">{t('legal.englishOnly')}</p>}
+    {locale === DEFAULT_LOCALE ? <Content /> : <div lang="en"><Content /></div>}
   </article>
 </Base>
 <style>

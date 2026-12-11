@@ -5,7 +5,7 @@ import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
 import { useT, currentLocale, localePath, available } from '../i18n';
-import { NATIVE_NAMES } from '../i18n/locales';
+import { DEFAULT_LOCALE, NATIVE_NAMES } from '../i18n/locales';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import links from '../data/links.json';
@@ -17,11 +17,17 @@ const t = useT(locale);
 const { title = t('site.title'), description = t('site.description'), noindex = false } = Astro.props;
 // build.format 'file' makes pathname end in .html; the served URL doesn't.
 const cleanPath = Astro.url.pathname.replace(/(^|\/)index\.html$/, '/').replace(/\.html$/, '');
+// cleanPath keeps the trailing slash of a locale root (`/es/`); URLs are served without one.
 const pagePath = cleanPath.replace(/(.)\/$/, '$1');
 const canonical = new URL(pagePath, Astro.site).href;
 // Path without the locale prefix, to build the other locales' URLs.
-const bare = locale === 'en' ? pagePath : pagePath.slice(locale.length + 1) || '/';
+const prefix = `/${locale}`;
+const bare = locale === DEFAULT_LOCALE ? pagePath
+  : pagePath === prefix ? '/'
+  : pagePath.startsWith(`${prefix}/`) ? pagePath.slice(prefix.length)
+  : pagePath;
 const alternates = available.map((l) => ({ l, href: new URL(localePath(l, bare), Astro.site).href }));
+const xDefault = alternates.find((a) => a.l === DEFAULT_LOCALE)!;
 const ogImage = new URL('/og.png', Astro.site).href;
 ---
 <!doctype html>
@@ -34,7 +40,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <meta name="theme-color" content="#080c1c" />
     <link rel="canonical" href={canonical} />
     {!noindex && alternates.length > 1 && alternates.map((a) => <link rel="alternate" hreflang={a.l} href={a.href} />)}
-    {!noindex && alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={alternates[0].href} />}
+    {!noindex && alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={xDefault.href} />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -45,7 +51,6 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
-    <meta property="og:locale" content={locale} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
   </head>
@@ -72,7 +77,7 @@ const ogImage = new URL('/og.png', Astro.site).href;
         {alternates.length > 1 && (
           <nav aria-label={t('footer.language')}>
             {alternates.map((a) => (
-              <a href={localePath(a.l, bare)} lang={a.l} hreflang={a.l} aria-current={a.l === locale ? 'true' : undefined}>{NATIVE_NAMES[a.l]}</a>
+              <a href={localePath(a.l, bare)} lang={a.l} hreflang={a.l} aria-current={a.l === locale ? 'page' : undefined}>{NATIVE_NAMES[a.l]}</a>
             ))}
           </nav>
         )}
@@ -97,4 +102,5 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .foot nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
   .foot nav + nav { margin-top: .5rem; }
   .foot nav a { margin: 0; }
+  .foot nav a[aria-current] { color: var(--starlight); font-weight: 600; }
 </style>
