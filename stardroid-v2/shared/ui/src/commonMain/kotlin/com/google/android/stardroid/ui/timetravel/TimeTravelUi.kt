@@ -60,6 +60,7 @@ import com.google.android.stardroid.time.TimeTravelEvents
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberDateTimeFormatter
 import com.google.android.stardroid.ui.common.rememberIs24HourClock
+import com.google.android.stardroid.ui.map.TimeTravelAnchor
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.time_travel_10minute_speed
 import com.google.android.stardroid.ui.resources.time_travel_10minute_speed_back
@@ -105,8 +106,14 @@ import kotlin.time.ExperimentalTime
  * the surface turns `tertiaryContainer` while the clock sweeps, direction glyphs grow with
  * the speed step (v1's `<`/`>` labels), and the readout ticks in with a slide.
  */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-fun TimeTravelPlayer(viewModel: TimeTravelViewModel) {
+fun TimeTravelPlayer(
+    viewModel: TimeTravelViewModel,
+    anchor: TimeTravelAnchor,
+    anchorSelectable: Boolean,
+    onAnchorSelected: (TimeTravelAnchor) -> Unit,
+) {
     val currentTime by viewModel.currentTime.collectAsStateWithLifecycle()
     val rate by viewModel.rateSecondsPerSecond.collectAsStateWithLifecycle()
     val formatter = rememberDateTimeFormatter()
@@ -147,18 +154,33 @@ fun TimeTravelPlayer(viewModel: TimeTravelViewModel) {
             ) { readout ->
                 Text(readout, style = MaterialTheme.typography.titleSmall)
             }
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                if (sweeping) {
+            // Flowed so the pill drops below the rate label only when a long translation or a
+            // large font leaves no room beside it.
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    modifier = Modifier.align(Alignment.CenterVertically),
+                ) {
+                    if (sweeping) {
+                        Text(
+                            if (rate < 0) "◀◀" else "▶▶",
+                            style = MaterialTheme.typography.bodySmall,
+                            fontSize = (10 + 2 * speedStep(rate)).sp,
+                            modifier = Modifier.padding(end = 4.dp),
+                        )
+                    }
                     Text(
-                        if (rate < 0) "◀◀" else "▶▶",
+                        stringResource(rateLabel(rate)),
                         style = MaterialTheme.typography.bodySmall,
-                        fontSize = (10 + 2 * speedStep(rate)).sp,
-                        modifier = Modifier.padding(end = 4.dp),
                     )
                 }
-                Text(
-                    stringResource(rateLabel(rate)),
-                    style = MaterialTheme.typography.bodySmall,
+                TimeTravelAnchorControl(
+                    anchor = anchor,
+                    selectable = anchorSelectable,
+                    onSelect = onAnchorSelected,
+                    modifier = Modifier.align(Alignment.CenterVertically),
                 )
             }
             Row {
