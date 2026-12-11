@@ -811,6 +811,7 @@ class IosAppGraph(
             ephemeris = MeeusEphemeris,
             timeFlow = timeController.times,
             now = timeController::now,
+            timeTravelEngaged = timeController.engaged,
             frameTicker = DisplayLinkFrameTicker(),
             analytics = analytics,
         )
