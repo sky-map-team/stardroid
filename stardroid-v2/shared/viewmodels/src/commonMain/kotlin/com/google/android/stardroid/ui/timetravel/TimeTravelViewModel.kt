@@ -45,6 +45,9 @@ import kotlinx.coroutines.launch
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 
+/** About 20 years: places such as Tokyo can wait longer than the solver's default for one. */
+private const val SOLAR_ECLIPSE_NEW_MOONS_SEARCHED = 250
+
 /** A one-shot cue the map screen renders as v1's travel flash + toast. */
 sealed interface TravelEffect {
     /** Entering travel toward [destination] ("Traveling through time to %s ..."). */
@@ -116,7 +119,7 @@ class TimeTravelViewModel(
      *
      * Null when there is nothing to go to: the sun doesn't rise or set within a day at the
      * observer's [location] (v1's "sun will not set" toast), no eclipse is found within the
-     * solver's few-year search, or the shower isn't in the catalog (or it hasn't loaded yet).
+     * search window, or the shower isn't in the catalog (or it hasn't loaded yet).
      */
     fun resolve(
         type: TimeTravelEventType,
@@ -134,8 +137,12 @@ class TimeTravelViewModel(
             TimeTravelEventType.NEXT_LUNAR_ECLIPSE ->
                 nextLunarEclipse(timeController.now(), MeeusEphemeris)?.greatestEclipse
             TimeTravelEventType.NEXT_SOLAR_ECLIPSE ->
-                nextSolarEclipse(timeController.now(), location(), SOLAR_ECLIPSE_MIN_OBSCURATION)
-                    ?.greatestEclipse
+                nextSolarEclipse(
+                    timeController.now(),
+                    location(),
+                    SOLAR_ECLIPSE_MIN_OBSCURATION,
+                    SOLAR_ECLIPSE_NEW_MOONS_SEARCHED,
+                )?.greatestEclipse
             TimeTravelEventType.NEXT_SHOWER_PEAK -> nextShowerPeak(searchTarget)
             TimeTravelEventType.FIXED -> requireNotNull(timestamp) { "FIXED needs a timestamp" }
         }

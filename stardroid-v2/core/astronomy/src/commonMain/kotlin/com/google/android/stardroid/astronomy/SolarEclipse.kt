@@ -143,17 +143,19 @@ fun solarEclipseNear(
 
 /**
  * The solar eclipse seen from [location] that is under way at [after] or comes next, covering at
- * least [minObscuration] of the Sun, or null if none within [MAX_NEW_MOONS_SEARCHED] new moons.
+ * least [minObscuration] of the Sun, or null if none within [newMoonsSearched] new moons. The
+ * default is a little over three years, which some places go without a solar eclipse.
  * Seeded half a month back, like [nextLunarEclipse], so an eclipse already in progress is found.
  */
 fun nextSolarEclipse(
     after: Instant,
     location: LatLong,
     minObscuration: Double = 0.0,
+    newMoonsSearched: Int = MAX_NEW_MOONS_SEARCHED,
 ): SolarEclipseCircumstances? {
     var newMoon =
         nextLunarPhaseEvent(LunarPhase.NEW, after - HALF_SYNODIC_MONTH, MeeusEphemeris)
-    repeat(MAX_NEW_MOONS_SEARCHED) {
+    repeat(newMoonsSearched) {
         val eclipse = solarEclipseNear(newMoon, location)
         val wanted = eclipse != null && eclipse.obscuration >= minObscuration
         if (wanted && eclipse.visibleEnd >= after) return eclipse
