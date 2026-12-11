@@ -1,1 +1,1 @@
-<b><font color="#F67E81">Novo v 2.4</font></b> Sončni mrki, zaslon za nocoj, nov grafični pogon kot privzet, pripomoček za Luno in Sonce, TON 618 in Voyager v iskanju ter postopno vklopljeni sateliti.
+<b><font color="#F67E81">Novo v 2.5</font></b> Izberite, kako šibki objekti so vidni na nebu, s prednastavitvami za vašo lokacijo in drsnikom Najšibkejši objekt ter možnostjo Preveri moje nebo za prilagoditev temu, kar vidite. Zvezde se zdaj gladko razlikujejo po velikosti in barvi. Razne izboljšave in popravki.

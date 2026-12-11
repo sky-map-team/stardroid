@@ -1,1 +1,1 @@
-<b><font color="#F67E81">New in 2.4</font></b> Solar eclipses, a Tonight sheet, the new graphics engine as default, a Moon and Sun widget, TON 618 and Voyager in search, and satellites gradually switched back on.
+<b><font color="#F67E81">New in 2.5</font></b> Choose how faint the sky goes with presets for where you are and a Faintest object slider, plus Check my sky to match what you can see. Stars now vary smoothly in size and colour. Assorted enhancements and fixes.

@@ -101,6 +101,9 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     يعرض الكاميرا الحية خلف خريطة السماء بحيث تتراكب السماء المرسومة مع الحقيقية. يتطلب مستشعرات حركات.
     </string>
+    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
+    ألوان النجوم: تلوين النجوم الساطعة بلونها الحقيقي.\nتوهج النجوم الساطعة: توهج خفيف حول النجوم والكواكب الأكثر سطوعًا.
+    </string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
     حجم القرص: مدى ظهور الشمس والقمر والكواكب.
 تنبيهات الخسوف والكسوف: إشعار قبل حدوث خسوف القمر أو كسوف الشمس.
@@ -124,6 +127,61 @@
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">الأجرام</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">المراجع</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">العرض</string>
+    <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">السماء</string>
+    <string name="sky_preset_group" translation_description="Spoken label for the row of four buttons in the Layers sheet that set how dark the user's sky is.">ما مدى ظلام سمائك؟</string>
+    <string name="sky_preset_city" translation_description="Short button label: a city sky, where only the brightest stars show through the glow.">المدينة</string>
+    <string name="sky_preset_suburb" translation_description="Short button label: a suburban sky, with some light pollution.">الضواحي</string>
+    <string name="sky_preset_country" translation_description="Short button label: a countryside sky, quite dark.">الريف</string>
+    <string name="sky_preset_dark" translation_description="Short button label: a very dark sky far from any town, where the faintest stars show.">مظلمة</string>
+    <string name="sky_faintest_star" translation_description="Label for the Layers-sheet slider that sets the faintest object drawn on the map.">أخفت جرم</string>
+    <string name="sky_faintest_star_hint" translation_description="Short explanation under the Faintest object slider. Magnitude is the astronomical brightness scale, where bigger numbers are fainter.">يخفي أي جرم أخفت. الأرقام الأكبر تعني خفوتًا أشد.</string>
+    <string name="sky_faintest_star_all" translation_description="Value shown for the Faintest object slider at its far end, where nothing is hidden.">كل شيء</string>
+    <string name="sky_faintest_star_value" translation_description="Value shown for the Faintest object slider. %1$.1f is a magnitude, such as 4.5.">القدر %1$.1f</string>
+    <string name="sky_dim_horizon" translation_description="Switch in the Layers sheet's Sky section. When on, fewer stars are drawn near the horizon, as in the real sky.">تخفيت نحو الأفق</string>
+    <string name="sky_dim_horizon_hint" translation_description="Short explanation under the Dim toward the horizon switch. Faintest object is the name of the slider above it.">
+    يخفي المزيد من الأجرام قرب الأفق، حيث يطمسها الضباب والتوهج. يعمل مع حد أخفت جرم.
+    </string>
+    <string name="sky_star_count" translation_description="Line under the Faintest object slider. %1$d is an approximate number of stars, such as 240, that are above the horizon and bright enough to be drawn.">نحو %1$d من النجوم فوق الأفق الآن</string>
+    <string name="sky_star_count_few" translation_description="Line under the Faintest object slider when fewer than ten stars are above the horizon and bright enough to be drawn.">أقل من 10 نجوم فوق الأفق الآن</string>
+    <string name="sky_magnitude_info_title" translation_description="Title of the popup opened by the info button next to Faintest object in the Layers sheet, and that button's spoken label.">حول القدر</string>
+    <string name="sky_magnitude_info_body" translation_description="Body of the About magnitude popup. Magnitude is the astronomical brightness scale. The numbers are the magnitude limits of the City, Suburb, Country and Dark presets. Keep the line break.">
+    القدر هو مقياس الفلكيين لقياس السطوع. للأجرام الأخفت أرقام أكبر: فألمع النجوم قريبة من 0، وأخفت ما يمكنك رؤيته بالعين نحو 6. يُخفي «أخفت جرم» أي شيء أكثر خفوتًا من الرقم الذي تختاره. الإعدادات المسبقة هي حدود نموذجية: المدينة 3.5، الضاحية 4.5، الريف 5.5 ومظلم 6.4، وهي سماء شديدة الظلمة.
+    </string>
+    <string name="sky_star_colors" translation_description="Label for the Layers-sheet switch that tints bright stars by their true color (for example, Betelgeuse orange and Rigel blue-white).">ألوان النجوم</string>
+    <string name="sky_star_colors_hint" translation_description="Short explanation under the Star colors switch. Faint stars look white to the eye, so only bright stars are tinted.">يلوّن النجوم الساطعة بألوانها الحقيقية، بينما تبقى النجوم الخافتة بيضاء.</string>
+    <string name="sky_zoom_reveals" translation_description="Switch in the Layers sheet's Sky section. When on, zooming in shows fainter objects.">إظهار أجرام أخفت عند التكبير</string>
+    <string name="sky_zoom_reveals_hint" translation_description="Short explanation under the zoom switch. Faintest object is the name of the slider above it.">يُظهر التكبير أجرامًا أخفت بما يصل إلى 1.5 قدر من الحد المحدد.</string>
+    <string name="check_my_sky" translation_description="Button in the Layers sheet's Sky section that starts a short guided test of how dark the user's sky is.">فحص سمائي</string>
+    <string name="check_my_sky_hint" translation_description="Short explanation under the Check my sky button. Faintest object is the name of the slider above it.">أخبرنا أي النجوم يمكنك رؤيتها، وسيضبط ذلك خيار «أخفت جرم».</string>
+    <string name="check_my_sky_prompt" translation_description="Instruction in the Check my sky dialog. %1$s is a constellation or star cluster name, such as Orion.">
+    انظر إلى الأعلى نحو %1$s. اضغط على أخفت مجموعة نجوم يمكنك تمييزها، والمميزة بالحروف A وB وC وهكذا. تأتي المجموعات الأخفت لاحقًا في الترتيب الأبجدي.
+    </string>
+    <string name="check_my_sky_direction" translation_description="Line in the Check my sky dialog telling the user which way to face. %1$s is a compass direction such as south-west, %2$s is how high to look, such as about halfway up the sky.">اتجه نحو %1$s، %2$s.</string>
+    <string name="compass_north" translation_description="Compass direction, lower case, used mid-sentence after Face.">الشمال</string>
+    <string name="compass_north_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">الشمال الشرقي</string>
+    <string name="compass_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">الشرق</string>
+    <string name="compass_south_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">الجنوب الشرقي</string>
+    <string name="compass_south" translation_description="Compass direction, lower case, used mid-sentence after Face.">الجنوب</string>
+    <string name="compass_south_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">الجنوب الغربي</string>
+    <string name="compass_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">الغرب</string>
+    <string name="compass_north_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">الشمال الغربي</string>
+    <string name="sky_height_low" translation_description="How high to look, following a compass direction: close to the horizon.">على ارتفاع منخفض في السماء</string>
+    <string name="sky_height_halfway" translation_description="How high to look, following a compass direction: halfway between the horizon and straight up.">في منتصف ارتفاع السماء تقريبًا</string>
+    <string name="sky_height_high" translation_description="How high to look, following a compass direction: well above halfway.">على ارتفاع عالٍ في السماء</string>
+    <string name="sky_height_overhead" translation_description="How high to look, following a compass direction: nearly straight up.">فوق الرأس تقريبًا</string>
+    <string name="check_my_sky_none" translation_description="Button in the Check my sky dialog for someone who cannot see even the brightest group.">لا أستطيع رؤية أيٍّ منها</string>
+    <string name="check_my_sky_cancel" translation_description="Button that closes the Check my sky dialog without changing anything.">إلغاء</string>
+    <string name="check_my_sky_group" translation_description="Spoken label of a button in the Check my sky dialog. %1$s is a letter such as A.">المجموعة %1$s</string>
+    <string name="check_my_sky_diagram" translation_description="Spoken description of the star chart in the Check my sky dialog. %1$s is a constellation or star cluster name.">خريطة %1$s مع مجموعات من النجوم مميزة بحروف</string>
+    <string name="asterism_little_dipper" translation_description="Name of the Little Dipper, a small group of stars near the north celestial pole.">بنات نعش الصغرى</string>
+    <string name="asterism_orion" translation_description="Name of the constellation Orion, with a definite article for use in a sentence.">الجبار</string>
+    <string name="asterism_pleiades" translation_description="Name of the Pleiades star cluster, with a definite article for use in a sentence.">الثريا</string>
+    <string name="asterism_scorpius" translation_description="Name of the constellation Scorpius, the scorpion, with a definite article if the language needs one in a sentence.">العقرب</string>
+    <string name="check_my_sky_unavailable_light" translation_description="Reason shown under the disabled Check my sky button when the sky is too bright for the test.">متاح بعد حلول الظلام.</string>
+    <string name="check_my_sky_unavailable_stars" translation_description="Reason shown under the disabled Check my sky button when no suitable star group is high enough in the sky.">لا توجد نجوم مناسبة ظاهرة حاليًا.</string>
+    <string name="check_my_sky_unavailable_location" translation_description="Reason shown under the disabled Check my sky button when the app does not know where the user is.">يتطلب معرفة موقعك.</string>
+    <string name="sky_bright_star_glow" translation_description="Label for the Layers-sheet switch that draws a faint soft glow around the brightest stars and planets, so they stand out.">توهج النجوم اللامعة</string>
+    <string name="sky_bright_star_glow_hint" translation_description="Short explanation under the Bright star glow switch. Night mode is the dim red display mode.">توهج خفيف حول ألمع النجوم والكواكب. يتوقف في الوضع الليلي.</string>
     <string name="show_layers" translation_description="Accessibility description and label for the button opening the layer-visibility sheet, which holds the layers that do not fit on the rail plus display options.">المزيد من الطبقات والخيارات</string>
     <string name="more_button" translation_description="Accessibility label and tooltip for the map-screen button (three vertical dots) opening the overflow menu of further destinations such as Gallery and Settings.">المزيد من الخيارات</string>
     <string name="night_mode">وضع الليل</string>
@@ -151,6 +209,7 @@
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">الموقع</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">معرض السماء</string>
     <string name="settings_button">الإعدادات</string>
+    <string name="compass_button" translation_description="Name of the Compass screen, which shows how well the phone\'s compass is calibrated and how to calibrate it: its menu entry, its button in Diagnostics and its title bar">البوصلة</string>
     <string name="help_button">مساعدة</string>
     <string name="tutorial_button">البرنامج التعليمي</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">ما الجديد</string>
@@ -300,6 +359,8 @@
     <string name="object_info_find_in_sky">ابحث في السماء</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">إغلاق</string>
     <string name="object_info_tap_to_close">اضغط للإغلاق</string>
+    <string name="label_too_faint" translation_description="Map label for an object the user searched for but the Faintest object setting would hide, so the user knows why it vanishes when the search ends. %1$s is the object's name, such as Neptune.">%1$s · خافت جدًا</string>
+    <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest object setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">خافت جدًا بحيث لا يُرى من هنا دون منظار</string>
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">خسوف كلي للقمر</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">خسوف جزئي للقمر</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">خسوف شبه الظل للقمر</string>
@@ -396,7 +457,19 @@
     </string>
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6,500 سنة ضوئية</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">11 سنة ضوئية عرضاً</string>
-    <string name="warm_welcome_slide3_title">المستشعرات والمعايرة</string>
+    <string name="warm_welcome_slide3_title" translation_description="Title for the third slide of the Warm Welcome onboarding, which sets expectations about the phone's compass">حول بوصلة هاتفك</string>
+    <string name="warm_welcome_compass_approx_title" translation_description="Bold heading of the first row on the third Warm Welcome slide: the phone's compass is not exact">دقتها تقريبية</string>
+    <string name="warm_welcome_compass_approx_desc" translation_description="Sentence under the first row heading on the third Warm Welcome slide">
+    غالبًا ما تنحرف بوصلة الهاتف ببضع درجات، وتختلف الهواتف كثيرًا. ستكون دقة Sky Map بقدر دقة هاتفك فقط.
+    </string>
+    <string name="warm_welcome_compass_magnets_title" translation_description="Bold heading of the second row on the third Warm Welcome slide: magnets and metal disturb the compass">المغناطيس والمعادن تشوشها</string>
+    <string name="warm_welcome_compass_magnets_desc" translation_description="Sentence under the second row heading on the third Warm Welcome slide">
+    الأغطية المغناطيسية وحوامل السيارات والدرابزين والأجهزة الإلكترونية القريبة. إذا ظهرت السماء بشكل خاطئ، فجرّب إخراجه من الغطاء.
+    </string>
+    <string name="warm_welcome_compass_figure8_title" translation_description="Bold heading of the third row on the third Warm Welcome slide: the figure-8 wave gesture, only when the app asks for it">لوّح على شكل 8 عند الطلب</string>
+    <string name="warm_welcome_compass_figure8_desc" translation_description="Sentence under the third row heading on the third Warm Welcome slide. The bold word is the point of the sentence: keep it bold. Please do not change the &lt; and &gt; markup"><![CDATA[التلويح يعيد ضبط البوصلة، لكنه <b>لا يمكنه</b> إصلاح التداخل أو أعطال الجهاز.]]></string>
+    <string name="warm_welcome_no_gyroscope" translation_description="Gentle note on the third Warm Welcome slide when the device has a compass and accelerometer but no gyroscope, so the map still works but moves less smoothly">لا يوجد جيروسكوب: ستتحرك السماء بسلاسة أقل</string>
+    <string name="warm_welcome_sensors_ready" translation_description="Single status line on the third Warm Welcome slide when the compass and motion sensors are all present">البوصلة ومستشعرات الحركة جاهزة</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[يبدو أن جهازك يفتقر إلى المستشعرات المطلوبة للتتبع التلقائي. لا تقلق—لا يزال بإمكانك استكشاف الكون بأكمله في <b>الوضع اليدوي</b>!]]></string>
     <string name="warm_welcome_skip">تخطي</string>
     <string name="warm_welcome_next">التالي</string>
@@ -532,6 +605,7 @@
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">عكس المحور المغناطيسي Z</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">التصحيح المغناطيسي</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">اتجاه العرض</string>
+    <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">تذكيرات دقة البوصلة</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">الاهتزاز (خام)</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">الاهتزاز (ممنّع)</string>
     <string name="diagnostics_jitter_format" translation_description="Row value in the diagnostics screen showing the standard deviation of azimuth and altitude over a trailing window, in degrees. \'az\' abbreviates azimuth, \'alt\' abbreviates altitude, the sigma character denotes standard deviation. %1$.2f is the azimuth standard deviation in degrees, %2$.2f is the altitude standard deviation in degrees.">السمت σ%1$.2f°، الارتفاع σ%2$.2f°</string>
@@ -578,6 +652,34 @@
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">تجاهل</string>
     <string name="settings_ok">حسناً</string>
+    <string name="compass_phone_reports" translation_description="Small caption on the Compass screen above the compass calibration level the phone reports, e.g. Good">إفادة هاتفك</string>
+    <string name="compass_level_unknown" translation_description="Compass calibration level on the Compass screen, before the phone has reported one. Shown in large type. Keep short">غير معروف</string>
+    <string name="compass_level_uncalibrated" translation_description="Lowest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">غير معاير</string>
+    <string name="compass_level_poor" translation_description="Second of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">ضعيف</string>
+    <string name="compass_level_ok" translation_description="Third of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">مقبول</string>
+    <string name="compass_level_good" translation_description="Highest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">جيد</string>
+    <string name="compass_level_no_contact" translation_description="Compass calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness. Shown in large type. Keep short">لا يوجد اتصال</string>
+    <string name="compass_figure_eight_description" translation_description="Accessibility description of the animation on the Compass screen">هاتف يرسم شكل 8</string>
+    <string name="compass_wave_title" translation_description="Instruction on the Compass screen when the compass is uncalibrated or poorly calibrated">لوّح بهاتفك على شكل 8</string>
+    <string name="compass_wave_body" translation_description="Explains the figure-8 motion on the Compass screen, under Wave your phone in a figure-8">ارسم شكل 8 كبيرًا وببطء بضع مرات، مع تدوير معصمك أثناء الحركة.</string>
+    <string name="compass_nearly_title" translation_description="Instruction on the Compass screen when the compass calibration is OK, one step below Good">أوشكت على الانتهاء</string>
+    <string name="compass_nearly_body" translation_description="Shown on the Compass screen under Nearly there. Good is the highest calibration level">بضع حركات بطيئة أخرى على شكل 8 ستصل بها إلى مستوى «جيد».</string>
+    <string name="compass_good_title" translation_description="Shown on the Compass screen when the compass calibration is Good">لا حاجة للمعايرة</string>
+    <string name="compass_good_body" translation_description="Shown on the Compass screen under No need to calibrate">هاتفك راضٍ عن بوصلته. التلويح أكثر لن يحسّنها.</string>
+    <string name="compass_watch_how" translation_description="Link on the Compass screen to a video demonstrating the figure-8 calibration motion">شاهد الطريقة</string>
+    <string name="compass_callout_title" translation_description="Heading of a callout on the Compass screen: a Good calibration level does not guarantee the compass points the right way">«جيد» لا يعني دائمًا أنها دقيقة</string>
+    <string name="compass_callout_body" translation_description="Callout text on the Compass screen, followed by a short list of things that disturb the phone\'s compass">
+    يشير Sky Map فقط إلى الاتجاه الذي يحدده عتاد البوصلة في هاتفك، ولا يمكنه تصحيح ذلك. إذا كانت السماء لا تزال تبدو غير مضبوطة، فمن المحتمل وجود شيء قريب يحرف المجال المغناطيسي:
+    </string>
+    <string name="compass_callout_case" translation_description="List item in the Compass screen\'s callout: a cause of compass error">أخرجه من الغطاء أو الحامل المغناطيسي</string>
+    <string name="compass_callout_metal" translation_description="List item in the Compass screen\'s callout: a cause of compass error">ابتعد عن السيارات والدرابزين ومكبرات الصوت</string>
+    <string name="compass_callout_indoors" translation_description="List item in the Compass screen\'s callout: a cause of compass error">في الداخل، قد يؤثر الحديد في المبنى أيضًا</string>
+    <string name="compass_done" translation_description="Button that closes the Compass screen">تم</string>
+    <string name="compass_snackbar_message" translation_description="Notice at the bottom of the sky map when the phone reports low compass accuracy. A figure-8 is the motion of waving the phone to recalibrate its compass. Followed by a Show me button and a close button">قد تكون بوصلة هاتفك غير دقيقة. التلويح على شكل 8 قد يساعد.</string>
+    <string name="compass_snackbar_repeat_message" translation_description="Notice at the bottom of the sky map shown instead of the usual low-accuracy notice once the user has closed it several times. Followed by the buttons Stop reminders and Show me">يواصل هاتفك الإبلاغ عن انخفاض دقة البوصلة. هل تريد إيقاف هذه التذكيرات؟</string>
+    <string name="compass_snackbar_show_me" translation_description="Button on the low compass accuracy notice that opens the Compass screen, which explains how to calibrate. Keep short">أرني</string>
+    <string name="compass_snackbar_stop" translation_description="Button on the repeated low compass accuracy notice that turns these notices off for good. Keep short">إيقاف التذكيرات</string>
+    <string name="compass_snackbar_close" translation_description="Accessibility description of the X button that closes the low compass accuracy notice">إغلاق</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">
     هذا الجهاز لا يحتوي على بوصلة أو مستشعرات حركة، لذلك لا يمكن لـ Sky Map تتبع المكان الذي تشير إليه. اسحب الخريطة يدويًا بدلاً من ذلك.
     </string>
@@ -674,6 +776,7 @@
     </string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">محطة الفضاء</string>
     <!-- tm:omitted name="satellite_name_tiangong" reason="identical_to_source" -->
+    <!-- tm:omitted name="gallery_label_iss" reason="identical_to_source" -->
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">الذروة %1$d°، القدر %2$.1f</string>
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">الليلة</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">الليلة</string>
