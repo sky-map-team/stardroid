@@ -30,6 +30,7 @@ import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.FontSize
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
+import com.google.android.stardroid.time.TimeTravelTrip
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.cancel
@@ -60,6 +61,7 @@ import kotlin.test.Test
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MapViewModelTest {
@@ -73,8 +75,8 @@ class MapViewModelTest {
     /** The shared clock bus, driven by hand (D42). */
     private val times = MutableStateFlow(TIME)
 
-    /** `TimeController.engaged`, driven by hand. */
-    private val engaged = MutableStateFlow(false)
+    /** `TimeController.trip`, driven by hand. */
+    private val trip = MutableStateFlow<TimeTravelTrip?>(null)
 
     /**
      * Frames on virtual time: one [FRAME_MILLIS] tick per frame, timestamped from the same
@@ -126,7 +128,7 @@ class MapViewModelTest {
         ephemeris = KeplerianEphemeris,
         timeFlow = times,
         now = { times.value },
-        timeTravelEngaged = engaged,
+        timeTravelTrip = trip,
         frameTicker = TestFrameTicker(dispatcher.scheduler, frameMillis),
         wallClockMillis = wallClockMillis,
     ).also { createdViewModels += it }
@@ -1380,10 +1382,13 @@ class MapViewModelTest {
         assertThat(after.fovDeg).isEqualTo(before.fovDeg)
     }
 
-    /** What `TimeController` does on Go: engage, then the sweep's first tick. */
-    private fun TestScope.depart() {
-        engaged.value = true
-        times.value = DEPART
+    /** What `TimeController` does on Go: a new trip, then the sweep's first tick. */
+    private fun TestScope.depart(
+        departure: Instant = DEPART,
+        firstTick: Instant = DEPART,
+    ) {
+        trip.value = TimeTravelTrip(departure, (trip.value?.number ?: 0) + 1)
+        times.value = firstTick
         runCurrent()
     }
 
@@ -1509,7 +1514,7 @@ class MapViewModelTest {
             vm.setTimeTravelAnchor(TimeTravelAnchor.SKY)
             assertThat(vm.timeTravelAnchor.value).isEqualTo(TimeTravelAnchor.SKY)
 
-            engaged.value = false
+            trip.value = null
             runCurrent()
             depart()
 
@@ -1517,7 +1522,21 @@ class MapViewModelTest {
         }
 
     @Test
-    fun `the glide home's last tick is carried even when it arrives after engaged clears`() =
+    fun `a trip started during the glide home also starts at ground`() =
+        testScope.runCurrentTest {
+            val vm = viewModel(sensors = false)
+            runCurrent()
+            depart()
+            vm.setTimeTravelAnchor(TimeTravelAnchor.SKY)
+
+            // No null in between: the previous trip's glide home had not landed.
+            depart()
+
+            assertThat(vm.timeTravelAnchor.value).isEqualTo(TimeTravelAnchor.GROUND)
+        }
+
+    @Test
+    fun `the glide home's last tick is carried even when it arrives after the trip clears`() =
         testScope.runCurrentTest {
             val vm = viewModel(sensors = false)
             runCurrent()
@@ -1526,9 +1545,9 @@ class MapViewModelTest {
             runCurrent()
             val beforeLanding = vm.camera.value
 
-            // TimeController clears `engaged` in the same dispatch that emits the landing tick,
-            // so the map can see the flag drop before it handles that tick.
-            engaged.value = false
+            // TimeController clears the trip in the same dispatch that emits the landing tick,
+            // so the map can see it go before it handles that tick.
+            trip.value = null
             times.value = TIME + 2.hours
             runCurrent()
             assertAltAzHeld(beforeLanding, TIME + 30.days, vm.camera.value, TIME + 2.hours)
@@ -1541,15 +1560,18 @@ class MapViewModelTest {
         }
 
     @Test
-    fun `engaging travel does not apply the drift since the last real-time tick`() =
+    fun `a trip's first tick carries from the departure - not the last real-time tick`() =
         testScope.runCurrentTest {
             val vm = viewModel(sensors = false)
             runCurrent()
-            val before = vm.camera.value
+            // Real time holds RA/Dec, so this is the camera the user sees at departure.
+            val atDeparture = vm.camera.value
+            val departure = TIME + 40.seconds
 
-            depart()
+            // The sweep's first tick lands well into the trip.
+            depart(departure = departure, firstTick = TIME + 200.days)
 
-            assertThat(vm.camera.value).isEqualTo(before)
+            assertAltAzHeld(atDeparture, departure, vm.camera.value, TIME + 200.days)
         }
 
     @Test

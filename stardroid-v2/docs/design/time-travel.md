@@ -147,11 +147,11 @@ fast travel (D42).
 - **Object** (not built yet) — resolve the target at the tick's time, apply the stored
   offset rotation.
 
-The step runs while `TimeController.engaged` is true: from Go until the glide home lands,
-which is longer than `TimeTravelState` stays off `REAL_TIME`, so a ground-anchored view
-comes home pointing where it left. It is keyed on the previous tick, so the landing tick
-is carried even if `engaged` clears before the map handles it, and a trip's first tick only
-sets the base, never applying the real-time drift since the last lazy tick.
+The step runs while `TimeController.trip` is set, from Go until the glide home lands.
+That lasts longer than `TimeTravelState` stays off `REAL_TIME`, so a ground-anchored view
+comes home pointing where it left. A trip's first tick carries the camera from the trip's
+departure instant rather than from the last real-time tick, which can be a minute old. The
+glide home's last tick is still carried if the trip clears before the map handles it.
 
 ## Part 2 — The scrubber, and how it absorbs the ladder
 
