@@ -1,1 +1,1 @@
-<b><font color="#F67E81">Nytt i 2.4</font></b> Solförmörkelser, en "Ikväll"-vy, den nya grafikmotorn som standard, en widget för månen och solen, TON 618 och Voyager i sökningen samt satelliter som gradvis slås på igen.
+<b><font color="#F67E81">Nytt i 2.5</font></b> Välj hur ljussvag himmel som visas med förinställningar för var du är och reglaget Svagaste objekt, plus Kontrollera min himmel för att matcha det du kan se. Stjärnor varierar nu mjukt i storlek och färg. Diverse förbättringar och fixar.

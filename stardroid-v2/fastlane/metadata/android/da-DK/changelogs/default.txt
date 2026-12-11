@@ -1,1 +1,1 @@
-<b><font color="#F67E81">Nyt i 2.4</font></b> Solformørkelser, en "I nat"-oversigt, den nye grafikmotor som standard, en Måne- og Sol-widget, TON 618 og Voyager i søgning samt satellitter, der gradvist tændes igen.
+<b><font color="#F67E81">Nyt i 2.5</font></b> Vælg, hvor svage objekter himlen viser, med forudindstillinger for, hvor du er, og skyderen Svageste objekt samt Tjek min himmel for at matche det, du kan se. Stjerner varierer nu jævnt i størrelse og farve. Diverse forbedringer og fejlrettelser.

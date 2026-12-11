@@ -5,6 +5,27 @@ All notable changes to Sky Map are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## [2.5.0:Curiosity] (v2) - 2026-12-10
+
+<img src="stardroid-v2/assets/release-icons/2.5.0_curiosity_icon.png" width="80" alt="Curiosity" />
+
+### Added
+- Choose how faint the sky goes: presets from a bright city to a dark country night and a
+  "Faintest object" slider in the Layers sheet, plus "Check my sky" to set it from the stars you
+  can actually see.
+
+### Changed
+- Stars vary smoothly in size, show their real colours and thin out toward the horizon.
+- Info cards show current magnitudes for the planets, the Moon and the Sun.
+- The compass help is reworked: a clearer welcome slide, a redesigned Compass screen that no
+  longer opens by itself, and a dismissible warning when accuracy is low.
+- Announcements are on by default, and background Remote Config fetches are much less frequent.
+  (#1498)
+- iPhone: Sky Map follows the iOS per-app language setting.
+
+### Fixed
+- The Moon's phase angle compared the Sun and Moon in different coordinate frames. (#1485)
+
 ## [2.4.0:BepiColombo] (v2) - 2026-12-01
 
 <img src="stardroid-v2/assets/release-icons/2.4.0_bepicolombo_icon.png" width="80" alt="BepiColombo" />

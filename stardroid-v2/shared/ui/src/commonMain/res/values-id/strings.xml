@@ -107,6 +107,9 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Menampilkan kamera langsung di balik Sky Map sehingga langit yang digambarkan melapisi langit yang asli. Membutuhkan sensor gerak.
     </string>
+    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
+    Warna bintang: mewarnai bintang terang sesuai warna aslinya.\nPijar bintang terang: pijar lembut di sekitar bintang dan planet paling terang.
+    </string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
     Ukuran piringan: seberapa besar Matahari, Bulan, dan planet digambar.\nPemberitahuan gerhana: pemberitahuan sebelum gerhana matahari atau bulan.
     </string>
@@ -133,6 +136,65 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Objek</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Referensi</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">Tampilan</string>
+    <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">Langit</string>
+    <string name="sky_preset_group" translation_description="Spoken label for the row of four buttons in the Layers sheet that set how dark the user's sky is.">Seberapa gelap langit Anda?</string>
+    <string name="sky_preset_city" translation_description="Short button label: a city sky, where only the brightest stars show through the glow.">Kota</string>
+    <string name="sky_preset_suburb" translation_description="Short button label: a suburban sky, with some light pollution.">Pinggiran</string>
+    <string name="sky_preset_country" translation_description="Short button label: a countryside sky, quite dark.">Pedesaan</string>
+    <string name="sky_preset_dark" translation_description="Short button label: a very dark sky far from any town, where the faintest stars show.">Gelap</string>
+    <string name="sky_faintest_star" translation_description="Label for the Layers-sheet slider that sets the faintest object drawn on the map.">Objek paling redup</string>
+    <string name="sky_faintest_star_hint" translation_description="Short explanation under the Faintest object slider. Magnitude is the astronomical brightness scale, where bigger numbers are fainter.">Menyembunyikan objek yang lebih redup. Angka lebih besar berarti lebih redup.</string>
+    <string name="sky_faintest_star_all" translation_description="Value shown for the Faintest object slider at its far end, where nothing is hidden.">Semua</string>
+    <string name="sky_faintest_star_value" translation_description="Value shown for the Faintest object slider. %1$.1f is a magnitude, such as 4.5.">Magnitudo %1$.1f</string>
+    <string name="sky_dim_horizon" translation_description="Switch in the Layers sheet's Sky section. When on, fewer stars are drawn near the horizon, as in the real sky.">Redupkan ke arah cakrawala</string>
+    <string name="sky_dim_horizon_hint" translation_description="Short explanation under the Dim toward the horizon switch. Faintest object is the name of the slider above it.">
+    Menyembunyikan lebih banyak objek di dekat cakrawala, tempat kabut dan pendar cahaya memudarkannya. Berfungsi dengan batas Objek paling redup.
+    </string>
+    <string name="sky_star_count" translation_description="Line under the Faintest object slider. %1$d is an approximate number of stars, such as 240, that are above the horizon and bright enough to be drawn.">Sekitar %1$d bintang di atas cakrawala saat ini</string>
+    <string name="sky_star_count_few" translation_description="Line under the Faintest object slider when fewer than ten stars are above the horizon and bright enough to be drawn.">Kurang dari 10 bintang di atas cakrawala saat ini</string>
+    <string name="sky_magnitude_info_title" translation_description="Title of the popup opened by the info button next to Faintest object in the Layers sheet, and that button's spoken label.">Tentang magnitudo</string>
+    <string name="sky_magnitude_info_body" translation_description="Body of the About magnitude popup. Magnitude is the astronomical brightness scale. The numbers are the magnitude limits of the City, Suburb, Country and Dark presets. Keep the line break.">
+    Magnitudo adalah cara astronom mengukur kecerahan. Objek yang lebih redup memiliki angka yang lebih besar: bintang paling terang mendekati 0, dan yang paling redup yang bisa Anda lihat dengan mata sekitar 6. Objek paling redup menyembunyikan apa pun yang lebih redup dari angka yang Anda pilih. Presetnya adalah batas umum: Kota 3.5, Pinggiran Kota 4.5, Pedesaan 5.5, dan Gelap 6.4, langit yang sangat gelap.
+    </string>
+    <string name="sky_star_colors" translation_description="Label for the Layers-sheet switch that tints bright stars by their true color (for example, Betelgeuse orange and Rigel blue-white).">Warna bintang</string>
+    <string name="sky_star_colors_hint" translation_description="Short explanation under the Star colors switch. Faint stars look white to the eye, so only bright stars are tinted.">Mewarnai bintang terang sesuai warna aslinya. Bintang redup tetap putih.</string>
+    <string name="sky_zoom_reveals" translation_description="Switch in the Layers sheet's Sky section. When on, zooming in shows fainter objects.">Tampilkan objek lebih redup saat diperbesar</string>
+    <string name="sky_zoom_reveals_hint" translation_description="Short explanation under the zoom switch. Faintest object is the name of the slider above it.">
+    Memperbesar tampilan akan menampilkan objek hingga 1,5 magnitudo lebih redup dari batas.
+    </string>
+    <string name="check_my_sky" translation_description="Button in the Layers sheet's Sky section that starts a short guided test of how dark the user's sky is.">Periksa langit saya</string>
+    <string name="check_my_sky_hint" translation_description="Short explanation under the Check my sky button. Faintest object is the name of the slider above it.">Beri tahu kami bintang mana yang terlihat. Ini mengatur Objek paling redup.</string>
+    <string name="check_my_sky_prompt" translation_description="Instruction in the Check my sky dialog. %1$s is a constellation or star cluster name, such as Orion.">
+    Lihat ke arah %1$s. Ketuk kelompok bintang paling redup, bertanda A, B, C, dan seterusnya, yang masih bisa Anda lihat. Kelompok yang lebih redup berada di urutan abjad yang lebih belakang.
+    </string>
+    <string name="check_my_sky_direction" translation_description="Line in the Check my sky dialog telling the user which way to face. %1$s is a compass direction such as south-west, %2$s is how high to look, such as about halfway up the sky.">Hadap ke %1$s, %2$s.</string>
+    <string name="compass_north" translation_description="Compass direction, lower case, used mid-sentence after Face.">utara</string>
+    <string name="compass_north_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">timur laut</string>
+    <string name="compass_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">timur</string>
+    <string name="compass_south_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">tenggara</string>
+    <string name="compass_south" translation_description="Compass direction, lower case, used mid-sentence after Face.">selatan</string>
+    <string name="compass_south_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">barat daya</string>
+    <string name="compass_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">barat</string>
+    <string name="compass_north_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">barat laut</string>
+    <string name="sky_height_low" translation_description="How high to look, following a compass direction: close to the horizon.">rendah di langit</string>
+    <string name="sky_height_halfway" translation_description="How high to look, following a compass direction: halfway between the horizon and straight up.">sekitar setengah ketinggian langit</string>
+    <string name="sky_height_high" translation_description="How high to look, following a compass direction: well above halfway.">tinggi di langit</string>
+    <string name="sky_height_overhead" translation_description="How high to look, following a compass direction: nearly straight up.">hampir di atas kepala</string>
+    <string name="check_my_sky_none" translation_description="Button in the Check my sky dialog for someone who cannot see even the brightest group.">Saya tidak bisa melihat satu pun</string>
+    <string name="check_my_sky_cancel" translation_description="Button that closes the Check my sky dialog without changing anything.">Batal</string>
+    <string name="check_my_sky_group" translation_description="Spoken label of a button in the Check my sky dialog. %1$s is a letter such as A.">Kelompok %1$s</string>
+    <string name="check_my_sky_diagram" translation_description="Spoken description of the star chart in the Check my sky dialog. %1$s is a constellation or star cluster name.">Peta %1$s dengan kelompok bintang yang ditandai huruf</string>
+    <string name="asterism_little_dipper" translation_description="Name of the Little Dipper, a small group of stars near the north celestial pole.">Biduk Kecil</string>
+    <!-- tm:omitted name="asterism_orion" reason="identical_to_source" -->
+    <string name="asterism_pleiades" translation_description="Name of the Pleiades star cluster, with a definite article for use in a sentence.">Pleiades</string>
+    <!-- tm:omitted name="asterism_scorpius" reason="identical_to_source" -->
+    <string name="check_my_sky_unavailable_light" translation_description="Reason shown under the disabled Check my sky button when the sky is too bright for the test.">Tersedia setelah gelap.</string>
+    <string name="check_my_sky_unavailable_stars" translation_description="Reason shown under the disabled Check my sky button when no suitable star group is high enough in the sky.">Tidak ada bintang yang sesuai di langit saat ini.</string>
+    <string name="check_my_sky_unavailable_location" translation_description="Reason shown under the disabled Check my sky button when the app does not know where the user is.">Memerlukan lokasi Anda.</string>
+    <string name="sky_bright_star_glow" translation_description="Label for the Layers-sheet switch that draws a faint soft glow around the brightest stars and planets, so they stand out.">Pendar bintang terang</string>
+    <string name="sky_bright_star_glow_hint" translation_description="Short explanation under the Bright star glow switch. Night mode is the dim red display mode.">
+    Pendar lembut di sekitar bintang dan planet paling terang. Nonaktif di mode malam.
+    </string>
     <string name="show_layers" translation_description="Accessibility description and label for the button opening the layer-visibility sheet, which holds the layers that do not fit on the rail plus display options.">Lapisan dan opsi lainnya</string>
     <string name="more_button" translation_description="Accessibility label and tooltip for the map-screen button (three vertical dots) opening the overflow menu of further destinations such as Gallery and Settings.">Opsi lainnya</string>
     <string name="night_mode">Mode Malam</string>
@@ -160,6 +222,7 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">Lokasi</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">Galeri langit</string>
     <string name="settings_button">Pengaturan</string>
+    <string name="compass_button" translation_description="Name of the Compass screen, which shows how well the phone\'s compass is calibrated and how to calibrate it: its menu entry, its button in Diagnostics and its title bar">Kompas</string>
     <string name="help_button">Bantuan</string>
     <!-- tm:omitted name="tutorial_button" reason="identical_to_source" -->
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">Apa yang baru</string>
@@ -313,6 +376,8 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     <string name="object_info_find_in_sky">Temukan di langit</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">Tutup</string>
     <string name="object_info_tap_to_close">Ketuk untuk menutup</string>
+    <string name="label_too_faint" translation_description="Map label for an object the user searched for but the Faintest object setting would hide, so the user knows why it vanishes when the search ends. %1$s is the object's name, such as Neptune.">%1$s · terlalu redup</string>
+    <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest object setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">Terlalu redup untuk dilihat dari sini tanpa teropong</string>
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">Gerhana Bulan Total</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">Gerhana Bulan Sebagian</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">Gerhana Bulan Penumbra</string>
@@ -413,7 +478,19 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     </string>
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6.500 tahun cahaya</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">Lebar 11 tahun cahaya</string>
-    <string name="warm_welcome_slide3_title">Sensor &amp; Kalibrasi</string>
+    <string name="warm_welcome_slide3_title" translation_description="Title for the third slide of the Warm Welcome onboarding, which sets expectations about the phone's compass">Tentang kompas ponsel Anda</string>
+    <string name="warm_welcome_compass_approx_title" translation_description="Bold heading of the first row on the third Warm Welcome slide: the phone's compass is not exact">Hanya perkiraan</string>
+    <string name="warm_welcome_compass_approx_desc" translation_description="Sentence under the first row heading on the third Warm Welcome slide">
+    Perangkat keras kompas ponsel sering melenceng beberapa derajat dan tiap ponsel sangat berbeda. Sky Map hanya akan seakurat ponsel Anda.
+    </string>
+    <string name="warm_welcome_compass_magnets_title" translation_description="Bold heading of the second row on the third Warm Welcome slide: magnets and metal disturb the compass">Magnet dan logam mengganggunya</string>
+    <string name="warm_welcome_compass_magnets_desc" translation_description="Sentence under the second row heading on the third Warm Welcome slide">
+    Casing magnetik, dudukan mobil, pagar besi, dan perangkat elektronik di sekitar. Jika tampilan langit terlihat salah, coba lepas casingnya.
+    </string>
+    <string name="warm_welcome_compass_figure8_title" translation_description="Bold heading of the third row on the third Warm Welcome slide: the figure-8 wave gesture, only when the app asks for it">Gerakkan membentuk angka 8 saat diminta</string>
+    <string name="warm_welcome_compass_figure8_desc" translation_description="Sentence under the third row heading on the third Warm Welcome slide. The bold word is the point of the sentence: keep it bold. Please do not change the &lt; and &gt; markup"><![CDATA[Gerakan mengayun mengatur ulang kompas, tetapi <b>tidak dapat</b> memperbaiki gangguan atau kerusakan perangkat keras.]]></string>
+    <string name="warm_welcome_no_gyroscope" translation_description="Gentle note on the third Warm Welcome slide when the device has a compass and accelerometer but no gyroscope, so the map still works but moves less smoothly">Tanpa giroskop: langit akan bergerak kurang mulus</string>
+    <string name="warm_welcome_sensors_ready" translation_description="Single status line on the third Warm Welcome slide when the compass and motion sensors are all present">Kompas dan sensor gerak siap</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[Perangkat Anda tampaknya tidak memiliki sensor yang diperlukan untuk pelacakan otomatis. Jangan khawatir—Anda masih bisa menjelajahi seluruh kosmos dalam <b>Mode Manual</b>!]]></string>
     <string name="warm_welcome_skip">Lewati</string>
     <string name="warm_welcome_next">Berikutnya</string>
@@ -549,6 +626,7 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Balikkan Z magnet</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Koreksi magnetis</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Arah tampilan</string>
+    <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Pengingat akurasi kompas</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">Jitter (mentah)</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">Jitter (dihaluskan)</string>
     <!-- tm:omitted name="diagnostics_jitter_format" reason="identical_to_source" -->
@@ -595,6 +673,40 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Tutup</string>
     <string name="settings_ok" translation_description="Confirm button in settings dialogs">OKE</string>
+    <string name="compass_phone_reports" translation_description="Small caption on the Compass screen above the compass calibration level the phone reports, e.g. Good">Ponsel Anda melaporkan</string>
+    <string name="compass_level_unknown" translation_description="Compass calibration level on the Compass screen, before the phone has reported one. Shown in large type. Keep short">Tidak diketahui</string>
+    <string name="compass_level_uncalibrated" translation_description="Lowest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Belum dikalibrasi</string>
+    <string name="compass_level_poor" translation_description="Second of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Buruk</string>
+    <string name="compass_level_ok" translation_description="Third of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Cukup</string>
+    <string name="compass_level_good" translation_description="Highest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">Baik</string>
+    <string name="compass_level_no_contact" translation_description="Compass calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness. Shown in large type. Keep short">Tanpa kontak</string>
+    <string name="compass_figure_eight_description" translation_description="Accessibility description of the animation on the Compass screen">Ponsel bergerak membentuk pola angka 8</string>
+    <string name="compass_wave_title" translation_description="Instruction on the Compass screen when the compass is uncalibrated or poorly calibrated">Gerakkan ponsel membentuk angka 8</string>
+    <string name="compass_wave_body" translation_description="Explains the figure-8 motion on the Compass screen, under Wave your phone in a figure-8">
+    Buat gerakan angka 8 yang besar dan perlahan beberapa kali sambil memutar pergelangan tangan Anda.
+    </string>
+    <string name="compass_nearly_title" translation_description="Instruction on the Compass screen when the compass calibration is OK, one step below Good">Sedikit lagi</string>
+    <string name="compass_nearly_body" translation_description="Shown on the Compass screen under Nearly there. Good is the highest calibration level">Beberapa gerakan angka 8 perlahan lagi akan membawanya ke status Baik.</string>
+    <string name="compass_good_title" translation_description="Shown on the Compass screen when the compass calibration is Good">Tidak perlu kalibrasi</string>
+    <string name="compass_good_body" translation_description="Shown on the Compass screen under No need to calibrate">
+    Ponsel Anda sudah puas dengan kompasnya. Menggerakkannya lagi tidak akan meningkatkannya.
+    </string>
+    <string name="compass_watch_how" translation_description="Link on the Compass screen to a video demonstrating the figure-8 calibration motion">Lihat caranya</string>
+    <string name="compass_callout_title" translation_description="Heading of a callout on the Compass screen: a Good calibration level does not guarantee the compass points the right way">Baik tidak selalu berarti akurat</string>
+    <string name="compass_callout_body" translation_description="Callout text on the Compass screen, followed by a short list of things that disturb the phone\'s compass">
+    Sky Map hanya bisa menunjuk ke arah yang terbaca perangkat keras kompas ponsel Anda, dan tidak bisa mengoreksinya. Jika langit masih terlihat melenceng, kemungkinan ada sesuatu di sekitar yang membelokkan medan magnet:
+    </string>
+    <string name="compass_callout_case" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Lepas dari casing atau dudukan bermagnet</string>
+    <string name="compass_callout_metal" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Menjauhlah dari mobil, pagar besi, dan speaker</string>
+    <string name="compass_callout_indoors" translation_description="List item in the Compass screen\'s callout: a cause of compass error">Di dalam ruangan, baja pada bangunan juga bisa memengaruhinya</string>
+    <string name="compass_done" translation_description="Button that closes the Compass screen">Selesai</string>
+    <string name="compass_snackbar_message" translation_description="Notice at the bottom of the sky map when the phone reports low compass accuracy. A figure-8 is the motion of waving the phone to recalibrate its compass. Followed by a Show me button and a close button">Kompas ponsel Anda mungkin meleset. Gerakan angka 8 dapat membantu.</string>
+    <string name="compass_snackbar_repeat_message" translation_description="Notice at the bottom of the sky map shown instead of the usual low-accuracy notice once the user has closed it several times. Followed by the buttons Stop reminders and Show me">
+    Ponsel Anda terus melaporkan akurasi kompas rendah. Ingin menghentikan pengingat ini?
+    </string>
+    <string name="compass_snackbar_show_me" translation_description="Button on the low compass accuracy notice that opens the Compass screen, which explains how to calibrate. Keep short">Tunjukkan</string>
+    <string name="compass_snackbar_stop" translation_description="Button on the repeated low compass accuracy notice that turns these notices off for good. Keep short">Hentikan pengingat</string>
+    <string name="compass_snackbar_close" translation_description="Accessibility description of the X button that closes the low compass accuracy notice">Tutup</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">
     Perangkat ini tidak memiliki kompas atau sensor gerak, sehingga Sky Map tidak dapat mengikuti arah yang Anda tunjuk. Seret peta secara manual saja.
     </string>
@@ -691,6 +803,7 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     </string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">Stasiun Luar Angkasa</string>
     <!-- tm:omitted name="satellite_name_tiangong" reason="identical_to_source" -->
+    <!-- tm:omitted name="gallery_label_iss" reason="identical_to_source" -->
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">Puncak %1$d°, mag %2$.1f</string>
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">Malam Ini</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">Malam Ini</string>

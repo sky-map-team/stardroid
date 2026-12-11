@@ -1,1 +1,1 @@
-<b><font color="#F67E81">Nové vo verzii 2.4</font></b> Zatmenia Slnka, panel Dnes večer, nový grafický engine ako predvolený, widget Mesiaca a Slnka, TON 618 a Voyager vo vyhľadávaní a postupne opätovne zapnuté satelity.
+<b><font color="#F67E81">Novinky vo verzii 2.5</font></b> Zvoľte si, aké slabé objekty na oblohe uvidíte, pomocou predvolieb podľa toho, kde sa nachádzate, a posuvníka Najslabší objekt, a pomocou funkcie Skontrolovať moju oblohu zobrazenie prispôsobte tomu, čo vidíte. Hviezdy majú teraz plynulo odstupňovanú veľkosť a farbu. Rôzne vylepšenia a opravy.

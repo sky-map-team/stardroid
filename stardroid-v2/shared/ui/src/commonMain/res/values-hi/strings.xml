@@ -109,6 +109,9 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     आकाश मानचित्र के पीछे लाइव कैमरा दिखाता है ताकि खींचा गया आकाश वास्तविक आकाश के ऊपर दिखाई दे। गति सेंसर की आवश्यकता है।
     </string>
+    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
+    तारों के रंग: चमकीले तारों को उनके असली रंग में हल्का रंग दें।\nचमकीले तारों की चमक: सबसे चमकीले तारों और ग्रहों के चारों ओर हल्की चमक।
+    </string>
     <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
     बिम्ब का आकार: सूर्य, चन्द्रमा और ग्रहों को कितना बड़ा दिखाया जाता है।
 ग्रहण की सूचनाएं: चंद्र या सूर्य ग्रहण से पहले एक सूचना।
@@ -132,6 +135,61 @@
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">वस्तुएँ</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">संदर्भ</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">प्रदर्शन</string>
+    <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">आकाश</string>
+    <string name="sky_preset_group" translation_description="Spoken label for the row of four buttons in the Layers sheet that set how dark the user's sky is.">आपका आकाश कितना अंधेरा है?</string>
+    <string name="sky_preset_city" translation_description="Short button label: a city sky, where only the brightest stars show through the glow.">शहर</string>
+    <string name="sky_preset_suburb" translation_description="Short button label: a suburban sky, with some light pollution.">उपनगर</string>
+    <string name="sky_preset_country" translation_description="Short button label: a countryside sky, quite dark.">गाँव</string>
+    <string name="sky_preset_dark" translation_description="Short button label: a very dark sky far from any town, where the faintest stars show.">अंधेरा</string>
+    <string name="sky_faintest_star" translation_description="Label for the Layers-sheet slider that sets the faintest object drawn on the map.">सबसे मंद पिंड</string>
+    <string name="sky_faintest_star_hint" translation_description="Short explanation under the Faintest object slider. Magnitude is the astronomical brightness scale, where bigger numbers are fainter.">इससे मंद पिंड छिप जाते हैं। बड़ी संख्या का मतलब अधिक मंद है।</string>
+    <string name="sky_faintest_star_all" translation_description="Value shown for the Faintest object slider at its far end, where nothing is hidden.">सब कुछ</string>
+    <string name="sky_faintest_star_value" translation_description="Value shown for the Faintest object slider. %1$.1f is a magnitude, such as 4.5.">मैग्निट्यूड %1$.1f</string>
+    <string name="sky_dim_horizon" translation_description="Switch in the Layers sheet's Sky section. When on, fewer stars are drawn near the horizon, as in the real sky.">क्षितिज के पास मंद करें</string>
+    <string name="sky_dim_horizon_hint" translation_description="Short explanation under the Dim toward the horizon switch. Faintest object is the name of the slider above it.">
+    क्षितिज के पास अधिक पिंड छिपाता है, जहाँ धुंध और चमक उन्हें फीका कर देते हैं। सबसे मंद पिंड सीमा के साथ काम करता है।
+    </string>
+    <string name="sky_star_count" translation_description="Line under the Faintest object slider. %1$d is an approximate number of stars, such as 240, that are above the horizon and bright enough to be drawn.">अभी क्षितिज के ऊपर लगभग %1$d तारे</string>
+    <string name="sky_star_count_few" translation_description="Line under the Faintest object slider when fewer than ten stars are above the horizon and bright enough to be drawn.">अभी क्षितिज के ऊपर 10 से कम तारे</string>
+    <string name="sky_magnitude_info_title" translation_description="Title of the popup opened by the info button next to Faintest object in the Layers sheet, and that button's spoken label.">मैग्निट्यूड के बारे में</string>
+    <string name="sky_magnitude_info_body" translation_description="Body of the About magnitude popup. Magnitude is the astronomical brightness scale. The numbers are the magnitude limits of the City, Suburb, Country and Dark presets. Keep the line break.">
+    कांतिमान वह पैमाना है जिससे खगोलशास्त्री चमक मापते हैं। धुंधले पिंडों की संख्या बड़ी होती है: सबसे चमकीले तारे 0 के करीब होते हैं, और खुली आँख से दिखने वाले सबसे धुंधले तारे लगभग 6 के होते हैं। सबसे धुंधला पिंड विकल्प आपके द्वारा चुनी गई संख्या से कम चमक वाली किसी भी चीज़ को छिपा देता है। प्रीसेट इसकी सामान्य सीमाएँ हैं: शहर 3.5, उपनगर 4.5, ग्रामीण 5.5 और अंधेरा 6.4, जो बहुत ही अंधेरा आकाश है।
+    </string>
+    <string name="sky_star_colors" translation_description="Label for the Layers-sheet switch that tints bright stars by their true color (for example, Betelgeuse orange and Rigel blue-white).">तारों के रंग</string>
+    <string name="sky_star_colors_hint" translation_description="Short explanation under the Star colors switch. Faint stars look white to the eye, so only bright stars are tinted.">चमकीले तारों को उनके असली रंग में दिखाता है। मंद तारे सफ़ेद रहते हैं।</string>
+    <string name="sky_zoom_reveals" translation_description="Switch in the Layers sheet's Sky section. When on, zooming in shows fainter objects.">ज़ूम करने पर अधिक मंद पिंड दिखाएँ</string>
+    <string name="sky_zoom_reveals_hint" translation_description="Short explanation under the zoom switch. Faintest object is the name of the slider above it.">ज़ूम करने पर सीमा से 1.5 मैग्निट्यूड तक अधिक मंद पिंड दिखते हैं।</string>
+    <string name="check_my_sky" translation_description="Button in the Layers sheet's Sky section that starts a short guided test of how dark the user's sky is.">मेरा आकाश जाँचें</string>
+    <string name="check_my_sky_hint" translation_description="Short explanation under the Check my sky button. Faintest object is the name of the slider above it.">बताएँ कि आप कौन-से तारे देख सकते हैं। यह सबसे मंद पिंड सेट करता है।</string>
+    <string name="check_my_sky_prompt" translation_description="Instruction in the Check my sky dialog. %1$s is a constellation or star cluster name, such as Orion.">
+    %1$s की ओर ऊपर देखें। A, B, C आदि से चिह्नित तारों के उस सबसे कम चमकीले समूह पर टैप करें जिसे आप देख पा रहे हैं। कम चमकीले समूह वर्णमाला में बाद में आते हैं।
+    </string>
+    <string name="check_my_sky_direction" translation_description="Line in the Check my sky dialog telling the user which way to face. %1$s is a compass direction such as south-west, %2$s is how high to look, such as about halfway up the sky.">%1$s की ओर मुँह करें, %2$s।</string>
+    <string name="compass_north" translation_description="Compass direction, lower case, used mid-sentence after Face.">उत्तर</string>
+    <string name="compass_north_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">उत्तर-पूर्व</string>
+    <string name="compass_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">पूर्व</string>
+    <string name="compass_south_east" translation_description="Compass direction, lower case, used mid-sentence after Face.">दक्षिण-पूर्व</string>
+    <string name="compass_south" translation_description="Compass direction, lower case, used mid-sentence after Face.">दक्षिण</string>
+    <string name="compass_south_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">दक्षिण-पश्चिम</string>
+    <string name="compass_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">पश्चिम</string>
+    <string name="compass_north_west" translation_description="Compass direction, lower case, used mid-sentence after Face.">उत्तर-पश्चिम</string>
+    <string name="sky_height_low" translation_description="How high to look, following a compass direction: close to the horizon.">आकाश में नीचे</string>
+    <string name="sky_height_halfway" translation_description="How high to look, following a compass direction: halfway between the horizon and straight up.">आकाश में लगभग आधे ऊपर</string>
+    <string name="sky_height_high" translation_description="How high to look, following a compass direction: well above halfway.">आकाश में ऊपर</string>
+    <string name="sky_height_overhead" translation_description="How high to look, following a compass direction: nearly straight up.">लगभग सिर के ठीक ऊपर</string>
+    <string name="check_my_sky_none" translation_description="Button in the Check my sky dialog for someone who cannot see even the brightest group.">मुझे इनमें से कोई भी नहीं दिख रहा</string>
+    <string name="check_my_sky_cancel" translation_description="Button that closes the Check my sky dialog without changing anything.">रद्द करें</string>
+    <string name="check_my_sky_group" translation_description="Spoken label of a button in the Check my sky dialog. %1$s is a letter such as A.">समूह %1$s</string>
+    <string name="check_my_sky_diagram" translation_description="Spoken description of the star chart in the Check my sky dialog. %1$s is a constellation or star cluster name.">%1$s का चार्ट, जिसमें तारों के समूह अक्षरों से चिह्नित हैं</string>
+    <string name="asterism_little_dipper" translation_description="Name of the Little Dipper, a small group of stars near the north celestial pole.">लघु सप्तर्षि</string>
+    <string name="asterism_orion" translation_description="Name of the constellation Orion, with a definite article for use in a sentence.">कालपुरुष</string>
+    <string name="asterism_pleiades" translation_description="Name of the Pleiades star cluster, with a definite article for use in a sentence.">कृत्तिका</string>
+    <string name="asterism_scorpius" translation_description="Name of the constellation Scorpius, the scorpion, with a definite article if the language needs one in a sentence.">वृश्चिक</string>
+    <string name="check_my_sky_unavailable_light" translation_description="Reason shown under the disabled Check my sky button when the sky is too bright for the test.">अंधेरा होने के बाद उपलब्ध।</string>
+    <string name="check_my_sky_unavailable_stars" translation_description="Reason shown under the disabled Check my sky button when no suitable star group is high enough in the sky.">अभी कोई उपयुक्त तारे ऊपर नहीं हैं।</string>
+    <string name="check_my_sky_unavailable_location" translation_description="Reason shown under the disabled Check my sky button when the app does not know where the user is.">आपकी लोकेशन ज़रूरी है।</string>
+    <string name="sky_bright_star_glow" translation_description="Label for the Layers-sheet switch that draws a faint soft glow around the brightest stars and planets, so they stand out.">चमकीले तारों की चमक</string>
+    <string name="sky_bright_star_glow_hint" translation_description="Short explanation under the Bright star glow switch. Night mode is the dim red display mode.">सबसे चमकीले तारों और ग्रहों के चारों ओर हल्की चमक। नाइट मोड में बंद।</string>
     <string name="show_layers" translation_description="Accessibility description and label for the button opening the layer-visibility sheet, which holds the layers that do not fit on the rail plus display options.">अधिक परतें और विकल्प</string>
     <string name="more_button" translation_description="Accessibility label and tooltip for the map-screen button (three vertical dots) opening the overflow menu of further destinations such as Gallery and Settings.">अधिक विकल्प</string>
     <string name="night_mode">रात्रि मोड</string>
@@ -159,6 +217,7 @@
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">स्थान</string>
     <string name="gallery_button" translation_description="Map-screen menu item that opens a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">आकाश गैलरी</string>
     <string name="settings_button">सेटिंग्स</string>
+    <string name="compass_button" translation_description="Name of the Compass screen, which shows how well the phone\'s compass is calibrated and how to calibrate it: its menu entry, its button in Diagnostics and its title bar">कंपास</string>
     <string name="help_button">सहायता</string>
     <string name="tutorial_button">ट्यूटोरियल</string>
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">नया क्या है</string>
@@ -314,6 +373,8 @@
     <string name="object_info_find_in_sky">आकाश में खोजें</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">बंद करें</string>
     <string name="object_info_tap_to_close">बंद करने के लिए टैप करें</string>
+    <string name="label_too_faint" translation_description="Map label for an object the user searched for but the Faintest object setting would hide, so the user knows why it vanishes when the search ends. %1$s is the object's name, such as Neptune.">%1$s · बहुत मंद</string>
+    <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest object setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">यहाँ से बिना दूरबीन के देखने के लिए बहुत मंद</string>
     <string name="tonight_lunar_eclipse_total" translation_description="Tonight-widget row: a total lunar eclipse is starting soon or under way">पूर्ण चन्द्र ग्रहण</string>
     <string name="tonight_lunar_eclipse_partial" translation_description="Tonight-widget row: a partial lunar eclipse is starting soon or under way">आंशिक चन्द्र ग्रहण</string>
     <string name="tonight_lunar_eclipse_penumbral" translation_description="Tonight-widget row: a penumbral lunar eclipse is starting soon or under way">उपच्छाया चन्द्र ग्रहण</string>
@@ -414,7 +475,19 @@
     </string>
     <string name="warm_welcome_card_distance" translation_description="Distance to the Crab Nebula on the sample info card on the second Warm Welcome slide">6,500 प्रकाश-वर्ष</string>
     <string name="warm_welcome_card_size" translation_description="Size of the Crab Nebula on the sample info card on the second Warm Welcome slide">11 प्रकाश-वर्ष चौड़ा</string>
-    <string name="warm_welcome_slide3_title">सेंसर और कैलिब्रेशन</string>
+    <string name="warm_welcome_slide3_title" translation_description="Title for the third slide of the Warm Welcome onboarding, which sets expectations about the phone's compass">आपके फ़ोन के कंपास के बारे में</string>
+    <string name="warm_welcome_compass_approx_title" translation_description="Bold heading of the first row on the third Warm Welcome slide: the phone's compass is not exact">यह अनुमानित है</string>
+    <string name="warm_welcome_compass_approx_desc" translation_description="Sentence under the first row heading on the third Warm Welcome slide">
+    फ़ोन का कंपास हार्डवेयर अक्सर कुछ डिग्री गलत होता है और अलग-अलग फ़ोन में काफ़ी अंतर होता है। Sky Map केवल उतना ही सटीक होगा जितना आपका फ़ोन।
+    </string>
+    <string name="warm_welcome_compass_magnets_title" translation_description="Bold heading of the second row on the third Warm Welcome slide: magnets and metal disturb the compass">चुंबक और धातु इसे प्रभावित करते हैं</string>
+    <string name="warm_welcome_compass_magnets_desc" translation_description="Sentence under the second row heading on the third Warm Welcome slide">
+    चुंबकीय केस, कार माउंट, रेलिंग और आसपास के इलेक्ट्रॉनिक्स। अगर आसमान गलत दिखे, तो इसे केस से निकालकर देखें।
+    </string>
+    <string name="warm_welcome_compass_figure8_title" translation_description="Bold heading of the third row on the third Warm Welcome slide: the figure-8 wave gesture, only when the app asks for it">पूछे जाने पर 8 के आकार में घुमाएँ</string>
+    <string name="warm_welcome_compass_figure8_desc" translation_description="Sentence under the third row heading on the third Warm Welcome slide. The bold word is the point of the sentence: keep it bold. Please do not change the &lt; and &gt; markup"><![CDATA[हिलाने से कंपास रीसेट हो जाता है, लेकिन यह हस्तक्षेप या खराब हार्डवेयर को ठीक <b>नहीं कर सकता</b>।]]></string>
+    <string name="warm_welcome_no_gyroscope" translation_description="Gentle note on the third Warm Welcome slide when the device has a compass and accelerometer but no gyroscope, so the map still works but moves less smoothly">जायरोस्कोप नहीं है: आकाश कम सहजता से घूमेगा</string>
+    <string name="warm_welcome_sensors_ready" translation_description="Single status line on the third Warm Welcome slide when the compass and motion sensors are all present">कंपास और मोशन सेंसर तैयार हैं</string>
     <string name="warm_welcome_slide3_no_sensors" translation_description="Fallback message on the third Warm Welcome slide when sensors are missing. Please do not change the &lt; and &gt; markup"><![CDATA[आपके डिवाइस में स्वचालित ट्रैकिंग के लिए आवश्यक सेंसर नहीं हैं। चिंता न करें—आप अभी भी <b>मैनुअल मोड</b> में पूरे ब्रह्मांड का अन्वेषण कर सकते हैं!]]></string>
     <string name="warm_welcome_skip">छोड़ें</string>
     <string name="warm_welcome_next">अगला</string>
@@ -550,6 +623,7 @@
     <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">चुंबकीय Z उलटा करें</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">चुंबकीय सुधार</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">देखने की दिशा</string>
+    <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">कंपास सटीकता रिमाइंडर</string>
     <string name="diagnostics_jitter_raw" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles before smoothing is applied">जि़टर (रॉ)</string>
     <string name="diagnostics_jitter_smoothed" translation_description="Row label in the diagnostics screen for how much the sensor-derived pointing wobbles after smoothing is applied">जि़टर (स्मूद किया गया)</string>
     <!-- tm:omitted name="diagnostics_jitter_format" reason="identical_to_source" -->
@@ -596,6 +670,38 @@
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">खारिज करें</string>
     <string name="settings_ok">ठीक है</string>
+    <string name="compass_phone_reports" translation_description="Small caption on the Compass screen above the compass calibration level the phone reports, e.g. Good">आपका फ़ोन बताता है</string>
+    <string name="compass_level_unknown" translation_description="Compass calibration level on the Compass screen, before the phone has reported one. Shown in large type. Keep short">अज्ञात</string>
+    <string name="compass_level_uncalibrated" translation_description="Lowest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">कैलिब्रेट नहीं</string>
+    <string name="compass_level_poor" translation_description="Second of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">कमज़ोर</string>
+    <string name="compass_level_ok" translation_description="Third of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">ठीक</string>
+    <string name="compass_level_good" translation_description="Highest of four compass calibration levels on the Compass screen, shown in large type and as a label under a 4-step meter. Keep very short">अच्छा</string>
+    <string name="compass_level_no_contact" translation_description="Compass calibration level shown when the sensor has no contact - unlikely to appear in Sky Map but included for completeness. Shown in large type. Keep short">संपर्क नहीं</string>
+    <string name="compass_figure_eight_description" translation_description="Accessibility description of the animation on the Compass screen">8 का आकार बनाता हुआ फ़ोन</string>
+    <string name="compass_wave_title" translation_description="Instruction on the Compass screen when the compass is uncalibrated or poorly calibrated">अपने फ़ोन को 8 के आकार में घुमाएँ</string>
+    <string name="compass_wave_body" translation_description="Explains the figure-8 motion on the Compass screen, under Wave your phone in a figure-8">अपनी कलाई मोड़ते हुए, कुछ बार धीरे-धीरे 8 का बड़ा आकार बनाएँ।</string>
+    <string name="compass_nearly_title" translation_description="Instruction on the Compass screen when the compass calibration is OK, one step below Good">लगभग हो गया</string>
+    <string name="compass_nearly_body" translation_description="Shown on the Compass screen under Nearly there. Good is the highest calibration level">कुछ और बार धीरे-धीरे 8 के आकार में घुमाने से यह अच्छा स्तर पर आ जाएगा।</string>
+    <string name="compass_good_title" translation_description="Shown on the Compass screen when the compass calibration is Good">कैलिब्रेट करने की ज़रूरत नहीं है</string>
+    <string name="compass_good_body" translation_description="Shown on the Compass screen under No need to calibrate">आपका फ़ोन अपने कंपास से संतुष्ट है। और घुमाने से इसमें सुधार नहीं होगा।</string>
+    <string name="compass_watch_how" translation_description="Link on the Compass screen to a video demonstrating the figure-8 calibration motion">देखें कैसे</string>
+    <string name="compass_callout_title" translation_description="Heading of a callout on the Compass screen: a Good calibration level does not guarantee the compass points the right way">अच्छा होने का मतलब हमेशा सटीक होना नहीं होता</string>
+    <string name="compass_callout_body" translation_description="Callout text on the Compass screen, followed by a short list of things that disturb the phone\'s compass">
+    Sky Map केवल उसी दिशा में इशारा कर सकता है जो आपके फ़ोन का कंपास हार्डवेयर बताता है, और यह इसे ठीक नहीं कर सकता। अगर आसमान अब भी सही नहीं दिख रहा है, तो शायद आस-पास की कोई चीज़ चुंबकीय क्षेत्र को प्रभावित कर रही है:
+    </string>
+    <string name="compass_callout_case" translation_description="List item in the Compass screen\'s callout: a cause of compass error">इसे चुंबकीय केस या माउंट से बाहर निकालें</string>
+    <string name="compass_callout_metal" translation_description="List item in the Compass screen\'s callout: a cause of compass error">कारों, रेलिंग और स्पीकर से दूर हटें</string>
+    <string name="compass_callout_indoors" translation_description="List item in the Compass screen\'s callout: a cause of compass error">घर के अंदर, इमारत में लगा स्टील भी ऐसा कर सकता है</string>
+    <string name="compass_done" translation_description="Button that closes the Compass screen">हो गया</string>
+    <string name="compass_snackbar_message" translation_description="Notice at the bottom of the sky map when the phone reports low compass accuracy. A figure-8 is the motion of waving the phone to recalibrate its compass. Followed by a Show me button and a close button">
+    आपके फ़ोन का कंपास थोड़ा गलत हो सकता है। 8 के आकार में घुमाने से मदद मिल सकती है।
+    </string>
+    <string name="compass_snackbar_repeat_message" translation_description="Notice at the bottom of the sky map shown instead of the usual low-accuracy notice once the user has closed it several times. Followed by the buttons Stop reminders and Show me">
+    आपका फ़ोन लगातार कंपास की कम सटीकता बता रहा है। क्या आप ये रिमाइंडर बंद करना चाहते हैं?
+    </string>
+    <string name="compass_snackbar_show_me" translation_description="Button on the low compass accuracy notice that opens the Compass screen, which explains how to calibrate. Keep short">दिखाएँ</string>
+    <string name="compass_snackbar_stop" translation_description="Button on the repeated low compass accuracy notice that turns these notices off for good. Keep short">रिमाइंडर बंद करें</string>
+    <string name="compass_snackbar_close" translation_description="Accessibility description of the X button that closes the low compass accuracy notice">बंद करें</string>
     <string name="no_sensor_warning" translation_description="Warning shown when the device lacks the motion sensors needed to point the map at the sky automatically.">
     इस डिवाइस में कंपास या मोशन सेंसर नहीं हैं, इसलिए Sky Map यह ट्रैक नहीं कर सकता कि आप इसे कहाँ इंगित करते हैं। इसके बजाय, मैप को हाथ से खींचें।
     </string>
@@ -692,6 +798,7 @@
     </string>
     <string name="satellite_name_iss" translation_description="Display name for the International Space Station.">अंतरिक्ष स्टेशन</string>
     <string name="satellite_name_tiangong" translation_description="Display name for the Chinese space station Tiangong.">तियांगोंग</string>
+    <string name="gallery_label_iss" translation_description="Short label under the International Space Station\'s photo in the image gallery. Use the abbreviation people in this language know, such as EEI in Spanish. Keep it to a few letters: it must fit under the photo.">आईएसएस</string>
     <string name="tonight_trailing_pass_peak" translation_description="Small trailing note on a satellite pass row. %1$d is the peak altitude in degrees, %2$.1f is a brightness magnitude.">शीर्ष %1$d°, चमक %2$.1f</string>
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">आज रात</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">आज रात</string>
