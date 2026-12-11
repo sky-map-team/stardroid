@@ -439,6 +439,13 @@ comparison surface, not a design. The shipping shape:
 Expanded, the player is: **clock readout · anchor pill · rate pill**, with the scrubber
 beneath.
 
+**Built, ahead of the scrubber:** the bottom player and the chip. Until the scrubber lands, the
+expanded player's first row is the clock readout over the rate label, the anchor pill and a
+collapse button, and its second is the slower / pause / faster / Now buttons (~100 dp). It arrives
+expanded on every trip; collapsing it is never remembered. In landscape it is inset on both
+sides by the action column's width, so it stays centred. In portrait the layer rail moves up out
+of its way, shedding `ifroom` items on short screens.
+
 ### Why the expanded player moved to the bottom
 
 Three reasons, in order of weight:
@@ -467,13 +474,16 @@ the role the player plays today, in the place users already look.
 - **Anchor chips → one pill** showing the current anchor, opening a menu. Most users will
   never leave Ground, so the common case shows one short word.
 - **Hint row → onboarding.** Show it the first few times an anchor changes through the
-  existing `SnackbarHost` (D53), then never again.
+  existing `SnackbarHost` (D53), then never again. Built: the first three changes.
 
 ### Visibility
 
-The player rides the existing chrome `AnimatedVisibility` container, so it inherits
-tap-to-show, auto-hide on the `INITIAL_CHROME_FLASH_MS` linger, and hide-during-search with
-no new visibility state — the same argument `map-hud.md` makes for the HUD.
+The expanded player follows the chrome's visibility, so it inherits tap-to-show, auto-hide on
+the `INITIAL_CHROME_FLASH_MS` linger, and hide-during-search — the same argument `map-hud.md`
+makes for the HUD. Travel is never left without a status indicator: whenever the expanded player
+is hidden, the chip shows instead. Tapping the chip brings back the controls, ending a search if
+one is up, since the search bar owns the bottom edge. The one new piece of state is whether the
+user collapsed the player. It pops in and out rather than sliding with the chrome zones.
 
 ## Part 5 — Popular dates
 
