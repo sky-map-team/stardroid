@@ -21,6 +21,7 @@ import com.google.android.stardroid.math.Matrix3
 import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.RenderState
+import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.sensors.MagneticDeclinationSource
 import com.google.android.stardroid.sensors.OrientationSource
 import com.google.android.stardroid.sensors.SensorPath
@@ -56,6 +57,7 @@ import kotlin.math.sqrt
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.hours
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class MapViewModelTest {
@@ -68,6 +70,9 @@ class MapViewModelTest {
 
     /** The shared clock bus, driven by hand (D42). */
     private val times = MutableStateFlow(TIME)
+
+    /** `TimeController.engaged`, driven by hand. */
+    private val engaged = MutableStateFlow(false)
 
     /**
      * Frames on virtual time: one [FRAME_MILLIS] tick per frame, timestamped from the same
@@ -119,6 +124,7 @@ class MapViewModelTest {
         ephemeris = KeplerianEphemeris,
         timeFlow = times,
         now = { times.value },
+        timeTravelEngaged = engaged,
         frameTicker = TestFrameTicker(dispatcher.scheduler, frameMillis),
         wallClockMillis = wallClockMillis,
     ).also { createdViewModels += it }
@@ -1346,6 +1352,168 @@ class MapViewModelTest {
             assertThat(vm.arExposureIndex.value).isEqualTo(0)
         }
 
+    // ---- Time-travel anchors (time-travel.md, Part 1) -----------------------------------
+
+    /** [v]'s north/up/east components in the local frame at [time]: its alt/az, as a vector. */
+    private fun local(
+        v: Vector3,
+        time: Instant,
+    ): Vector3 {
+        val frame = SkyModel.localFrame(time, LocationController.DEFAULT_LOCATION)
+        return Vector3(v dot frame.trueNorth, v dot frame.up, v dot frame.trueEast)
+    }
+
+    private fun assertAltAzHeld(
+        before: SkyCamera,
+        beforeTime: Instant,
+        after: SkyCamera,
+        afterTime: Instant,
+    ) {
+        assertThat(
+            local(after.lineOfSight, afterTime).distanceTo(local(before.lineOfSight, beforeTime)),
+        )
+            .isLessThan(ANCHOR_TOL)
+        assertThat(local(after.up, afterTime).distanceTo(local(before.up, beforeTime)))
+            .isLessThan(ANCHOR_TOL)
+        assertThat(after.fovDeg).isEqualTo(before.fovDeg)
+    }
+
+    @Test
+    fun `the ground anchor holds alt-az in manual mode while travelling`() =
+        testScope.runCurrentTest {
+            val vm = viewModel(sensors = false)
+            runCurrent()
+            engaged.value = true
+            runCurrent()
+            assertThat(vm.timeTravelAnchor.value).isEqualTo(TimeTravelAnchor.GROUND)
+            val before = vm.camera.value
+
+            // A sweep in several ticks, then a single six-hour jump: both must land the same.
+            for (hours in 1..3) {
+                times.value = TIME + hours.hours
+                runCurrent()
+            }
+            times.value = TIME + 9.hours
+            runCurrent()
+
+            val after = vm.camera.value
+            assertAltAzHeld(before, TIME, after, TIME + 9.hours)
+            // The stars did move: RA/Dec was not held.
+            assertThat(after.lineOfSight.distanceTo(before.lineOfSight)).isGreaterThan(0.1)
+        }
+
+    @Test
+    fun `the sky anchor holds RA-Dec while travelling`() =
+        testScope.runCurrentTest {
+            val vm = viewModel(sensors = false)
+            runCurrent()
+            engaged.value = true
+            runCurrent()
+            vm.setTimeTravelAnchor(TimeTravelAnchor.SKY)
+            val before = vm.camera.value
+
+            times.value = TIME + 6.hours
+            runCurrent()
+
+            assertThat(vm.camera.value).isEqualTo(before)
+        }
+
+    @Test
+    fun `in real time manual mode still holds RA-Dec`() =
+        testScope.runCurrentTest {
+            val vm = viewModel(sensors = false)
+            runCurrent()
+            val before = vm.camera.value
+
+            times.value = TIME + 6.hours
+            runCurrent()
+
+            assertThat(vm.camera.value).isEqualTo(before)
+        }
+
+    @Test
+    fun `the ground anchor holds wherever a pan or zoom leaves the camera`() =
+        testScope.runCurrentTest {
+            val vm = viewModel(sensors = false)
+            runCurrent()
+            engaged.value = true
+            runCurrent()
+            times.value = TIME + 2.hours
+            runCurrent()
+
+            vm.onDrag(120f, -300f, screenShortSidePx = 1080)
+            vm.onStretch(2f)
+            vm.onRotate(15f)
+            val panned = vm.camera.value
+            times.value = TIME + 8.hours
+            runCurrent()
+
+            assertAltAzHeld(panned, TIME + 2.hours, vm.camera.value, TIME + 8.hours)
+        }
+
+    @Test
+    fun `the ground anchor survives looking straight up`() =
+        testScope.runCurrentTest {
+            val vm = viewModel(sensors = false)
+            runCurrent()
+            engaged.value = true
+            runCurrent()
+            vm.aimAt(SkyModel.localFrame(TIME, LocationController.DEFAULT_LOCATION).up)
+            advanceTimeBy(SLEW_SETTLE_MILLIS)
+            runCurrent()
+            val atZenith = vm.camera.value
+
+            times.value = TIME + 5.hours
+            runCurrent()
+
+            val after = vm.camera.value
+            assertAltAzHeld(atZenith, TIME, after, TIME + 5.hours)
+            assertThat(abs(after.lineOfSight dot after.up)).isLessThan(TOL)
+            assertThat(abs(after.up.length - 1.0)).isLessThan(TOL)
+        }
+
+    @Test
+    fun `sensor mode ignores the anchor control - and switching to manual mid-trip gives ground`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            runCurrent()
+            engaged.value = true
+            runCurrent()
+            vm.setReferenceFrame(ReferenceFrame.MANUAL)
+            vm.setTimeTravelAnchor(TimeTravelAnchor.SKY)
+            vm.setReferenceFrame(ReferenceFrame.SENSOR)
+            vm.setTimeTravelAnchor(TimeTravelAnchor.SKY)
+            orientations.emit(Matrix3.IDENTITY)
+            runCurrent()
+
+            vm.setReferenceFrame(ReferenceFrame.MANUAL)
+            runCurrent()
+            assertThat(vm.timeTravelAnchor.value).isEqualTo(TimeTravelAnchor.GROUND)
+            val handedOver = vm.camera.value
+            times.value = TIME + 4.hours
+            runCurrent()
+
+            assertAltAzHeld(handedOver, TIME, vm.camera.value, TIME + 4.hours)
+        }
+
+    @Test
+    fun `each new trip starts at ground`() =
+        testScope.runCurrentTest {
+            val vm = viewModel(sensors = false)
+            runCurrent()
+            engaged.value = true
+            runCurrent()
+            vm.setTimeTravelAnchor(TimeTravelAnchor.SKY)
+            assertThat(vm.timeTravelAnchor.value).isEqualTo(TimeTravelAnchor.SKY)
+
+            engaged.value = false
+            runCurrent()
+            engaged.value = true
+            runCurrent()
+
+            assertThat(vm.timeTravelAnchor.value).isEqualTo(TimeTravelAnchor.GROUND)
+        }
+
     /**
      * `runTest` on the shared scheduler, cancelling every created view model's scope before
      * `runTest`'s until-idle cleanup runs, so nothing the view model launched (a fling pump
@@ -1363,6 +1531,9 @@ class MapViewModelTest {
     companion object {
         private val TIME = Instant.parse("2026-07-03T21:00:00Z")
         private const val TOL = 1e-9
+
+        /** Frame-to-frame carrying compounds a little rounding per tick. */
+        private const val ANCHOR_TOL = 1e-7
 
         /** The fake display's frame interval: 60 Hz, so a frame is a round 16 ms. */
         private const val FRAME_MILLIS = 16L
