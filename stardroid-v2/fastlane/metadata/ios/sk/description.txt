@@ -1,0 +1,21 @@
+Bezplatná, s otvoreným zdrojovým kódom, bez reklám a bez účtu. Sky Map je pôvodná aplikácia na pozorovanie oblohy namierením telefónu: zdvihnite svoj iPhone alebo iPad a pozrite si hviezdy, planéty, súhvezdia a hmloviny priamo pred vami, vykreslené presne podľa vašej polohy.
+
+PRESKÚMAJTE OBLOHU
+• Namierte a objavujte: pohnite zariadením a obloha sa pohne s vami
+• Vyhľadajte ľubovoľný objekt a Sky Map vám ukáže smer
+• Ťuknutím na objekt zobrazíte podrobnosti, zaujímavosti a fotografiu
+• Cestovanie v čase: pozrite si oblohu tak, ako vyzerala alebo bude vyzerať v ľubovoľný dátum
+• Prispôsobte si zobrazenie svojej oblohe, od jasného mesta až po tmavú vidiecku noc, aby ste videli hviezdy, ktoré skutočne vidíte
+• Nočný režim udrží vaše oči prispôsobené tme
+
+ZISTITE, ČO VÁS ČAKÁ
+• Dnes večer: Mesiac, viditeľné planéty, meteorické roje a prelety satelitov na prvý pohľad
+• Voliteľné upozornenia na meteorické roje, zatmenia Mesiaca a Slnka a prelety Medzinárodnej vesmírnej stanice a čínskej vesmírnej stanice Tchien-kung
+• Widgety na plochu a zamknutú obrazovku zobrazujú fázu Mesiaca a nadchádzajúce udalosti
+
+NÁŠ PRÍBEH
+Google Sky Map vznikol v roku 2009 ako „20 % projekt“ v Google Pittsburgh. Bola to prvá aplikácia, ktorá vám ukázala, čo máte nad hlavou, len zdvihnutím telefónu. Dnes nesie názov Sky Map a už vyše desaťročia funguje ako nezávislý open-source projekt, o ktorý sa stále starajú aj niektorí z pôvodných vývojárov.
+
+Poloha je voliteľná: môžete ju povoliť alebo zadať miesto ručne. Štatistiky používania nie sú prepojené s vaším menom ani účtom a môžete ich vypnúť v Nastaveniach. Ak sa vám Sky Map páči, môžete na obrazovke Podpora zanechať dobrovoľný príspevok. Príspevky sú jedinými nákupmi v aplikácii a nič neodomykajú: každá funkcia je bezplatná.
+
+Sledujte @skymapdevs na X a Instagrame a @sky.map.devs na TikToku.

@@ -1,0 +1,5 @@
+• Izberite, koliko šibkih zvezd vidite: prednastavitve glede na to, kje ste, od svetlega mesta do temne podeželske noči, ter drsnik Najšibkejši objekt.
+• Preveri moje nebo: povejte nam, katere zvezde vidite, in samodejno vam nastavi drsnik.
+• Bolj naravno nebo: velikosti in barve zvezd so bolj realistične, proti obzorju pa se zvezde redčijo.
+• Kartice s podatki prikazujejo trenutne magnitude; Sky Map upošteva vašo nastavitev jezika za posamezno aplikacijo v sistemu iOS.
+• Različne izboljšave in popravki napak.

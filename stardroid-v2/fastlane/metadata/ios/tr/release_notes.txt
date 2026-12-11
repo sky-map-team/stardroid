@@ -1,0 +1,5 @@
+• Ne kadar sönük yıldız göreceğinizi seçin: aydınlık bir şehirden kırsalda karanlık bir geceye kadar bulunduğunuz yere göre hazır ayarlar ve En sönük nesne kaydırıcısı.
+• Gökyüzümü kontrol et: hangi yıldızları görebildiğinizi belirtin, kaydırıcıyı sizin için ayarlasın.
+• Daha doğal bir gökyüzü: yıldız boyutları ve renkleri artık daha gerçekçi, yıldızlar ufka doğru seyrekleşiyor.
+• Bilgi kartları güncel kadir değerlerini gösteriyor; Sky Map artık iOS uygulama bazlı dil ayarınızı takip ediyor.
+• Çeşitli iyileştirmeler ve hata düzeltmeleri.

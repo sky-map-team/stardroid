@@ -1,0 +1,5 @@
+• Velg hvor mange svake stjerner du ser: forhåndsinnstillinger for hvor du er, fra en lys by til en mørk natt på landet, samt en glidebryter for svakeste objekt.
+• Sjekk himmelen min: fortell oss hvilke stjerner du kan se, så stilles glidebryteren inn for deg.
+• En mer naturlig himmel: stjernestørrelser og -farger er mer realistiske, og stjernene tynnes ut mot horisonten.
+• Infokort viser aktuelle størrelsesklasser; Sky Map følger språkinnstillingen din per app i iOS.
+• Diverse forbedringer og feilrettinger.

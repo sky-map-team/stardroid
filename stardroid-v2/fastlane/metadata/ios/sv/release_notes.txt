@@ -1,0 +1,5 @@
+• Välj hur många ljussvaga stjärnor du ser: förinställningar för var du befinner dig, från en ljus stad till en mörk natt på landet, samt ett reglage för Svagaste objekt.
+• Kolla min himmel: berätta vilka stjärnor du kan se så ställer den in reglaget åt dig.
+• En mer naturlig himmel: stjärnornas storlekar och färger är mer realistiska, och stjärnorna tunnas ut mot horisonten.
+• Infokort visar aktuella magnituder; Sky Map följer din språkinställning per app i iOS.
+• Diverse förbättringar och buggfixar.

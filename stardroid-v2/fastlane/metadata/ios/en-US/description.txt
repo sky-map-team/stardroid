@@ -1,14 +1,21 @@
-Sky Map is the original point-your-phone-at-the-sky app. It began at Google in 2009 as Google Sky Map, the first app to show you what is overhead just by holding up a phone, and has been an independent open-source project for well over a decade. Now it is available on iPhone and iPad for the first time.
+Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.
 
-Hold your iPhone up and the sky follows your view: stars, planets, constellations, nebulae and more, drawn for where you are and when.
-
-• Point and find: move the phone and the sky moves with you
+EXPLORE THE SKY
+• Point and find: move your device and the sky moves with you
 • Search for any object and Sky Map points the way
+• Tap an object for its details, fun facts and a photo
 • Time travel: see the sky as it was or will be, at any date
-• Tap an object for its details and a photo
+• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see
 • Night mode keeps your eyes adapted in the dark
-• Free and open source, with no ads and no account
 
-Location is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. Sky Map is free; if you enjoy it, there are optional tips on the Support screen.
+KNOW WHAT'S COMING UP
+• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance
+• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station
+• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events
+
+OUR STORY
+Google Sky Map began in 2009 as a "20% project" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.
+
+Location is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.
 
 Follow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok.

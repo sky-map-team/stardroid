@@ -1,0 +1,5 @@
+• Wähle, wie viele lichtschwache Sterne du siehst: Voreinstellungen für deinen Standort, von einer hellen Stadt bis zu einer dunklen Nacht auf dem Land, sowie ein Regler für das schwächste Objekt.
+• Meinen Himmel prüfen: Sag uns, welche Sterne du siehst, und der Regler wird für dich eingestellt.
+• Ein natürlicherer Himmel: Sterngrößen und -farben sind realistischer, und zum Horizont hin lichten sich die Sterne.
+• Infokarten zeigen aktuelle Magnituden; Sky Map folgt deiner App-Spracheinstellung unter iOS.
+• Verschiedene Verbesserungen und Fehlerbehebungen.

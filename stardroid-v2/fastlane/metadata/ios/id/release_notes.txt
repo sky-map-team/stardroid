@@ -1,0 +1,5 @@
+• Pilih seberapa banyak bintang redup yang terlihat: prasetel sesuai lokasi Anda, dari kota terang hingga malam pedesaan yang gelap, ditambah penggeser Objek paling redup.
+• Periksa langit saya: beri tahu bintang mana saja yang dapat Anda lihat, dan penggeser akan diatur untuk Anda.
+• Langit yang lebih alami: ukuran dan warna bintang lebih realistis, serta bintang semakin jarang ke arah cakrawala.
+• Kartu info menampilkan magnitudo saat ini; Sky Map mengikuti pengaturan bahasa per aplikasi di iOS Anda.
+• Beragam penyempurnaan dan perbaikan bug.

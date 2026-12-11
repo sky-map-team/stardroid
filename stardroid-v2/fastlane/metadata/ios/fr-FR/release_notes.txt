@@ -1,0 +1,5 @@
+• Choisissez combien d'étoiles peu lumineuses vous voyez : des préréglages selon votre lieu, d'une ville éclairée à une nuit noire à la campagne, plus un curseur Objet le plus faible.
+• Vérifier mon ciel : indiquez-nous quelles étoiles vous voyez et il règle le curseur pour vous.
+• Un ciel plus naturel : la taille et la couleur des étoiles sont plus réalistes, et les étoiles se raréfient vers l'horizon.
+• Les fiches d'information affichent les magnitudes actuelles ; Sky Map suit votre réglage de langue par app dans iOS.
+• Améliorations diverses et corrections de bugs.

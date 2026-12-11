@@ -1,0 +1,21 @@
+Gratuit, open source, sans publicité ni compte. Sky Map est l'application originale pour pointer votre téléphone vers le ciel : levez votre iPhone ou iPad et observez les étoiles, planètes, constellations et nébuleuses face à vous, selon l'endroit où vous vous trouvez.
+
+EXPLOREZ LE CIEL
+• Pointez et trouvez : déplacez votre appareil et le ciel bouge avec vous
+• Recherchez n'importe quel objet et Sky Map vous indique la direction
+• Touchez un objet pour voir ses détails, des anecdotes et une photo
+• Voyage dans le temps : observez le ciel tel qu'il était ou sera, à n'importe quelle date
+• Adaptez l'affichage à votre ciel, d'une ville éclairée à une nuit noire à la campagne, pour ne voir que les étoiles réellement visibles
+• Le mode nuit préserve l'adaptation de vos yeux à l'obscurité
+
+SUIVEZ LES ÉVÉNEMENTS À VENIR
+• Ce soir : la Lune, les planètes visibles, les pluies de météores et les passages de satellites en un coup d'œil
+• Alertes facultatives pour les pluies de météores, les éclipses lunaires et solaires, ainsi que les passages de la Station spatiale internationale et de la station spatiale chinoise Tiangong
+• Des widgets pour votre écran d'accueil et votre écran verrouillé affichent la phase de la Lune et les événements à venir
+
+NOTRE HISTOIRE
+Google Sky Map a vu le jour en 2009 en tant que « projet 20 % » chez Google Pittsburgh. C'était la première application à vous montrer ce qui se trouve au-dessus de votre tête simplement en levant votre téléphone. Désormais appelée Sky Map, c'est un projet open source indépendant depuis bien plus d'une décennie, toujours maintenu par certains des développeurs d'origine.
+
+La localisation est facultative : autorisez-la ou saisissez un lieu manuellement. Les statistiques d'utilisation ne sont liées ni à votre nom ni à votre compte, et vous pouvez les désactiver dans les Réglages. Si vous appréciez Sky Map, vous pouvez laisser un pourboire facultatif sur l'écran Soutien. Les pourboires sont les seuls achats intégrés et ils ne débloquent rien : toutes les fonctionnalités sont gratuites.
+
+Suivez @skymapdevs sur X et Instagram, et @sky.map.devs sur TikTok.
