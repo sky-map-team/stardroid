@@ -135,9 +135,19 @@ class MapViewModel(
     /** What the manual camera holds while travelling; consulted only while travel is engaged. */
     val timeTravelAnchor: StateFlow<TimeTravelAnchor> = _timeTravelAnchor.asStateFlow()
 
+    /** The anchor just picked, for the first [ANCHOR_HINTS] changes ever, to be explained. */
+    val anchorHints = MutableSharedFlow<TimeTravelAnchor>(extraBufferCapacity = 1)
+
     fun setTimeTravelAnchor(anchor: TimeTravelAnchor) {
         if (_referenceFrame.value != ReferenceFrame.MANUAL) return
+        if (anchor == _timeTravelAnchor.value) return
         _timeTravelAnchor.value = anchor
+        viewModelScope.launch {
+            if (settings.anchorHintsShown.first() < ANCHOR_HINTS) {
+                settings.incrementAnchorHintsShown()
+                anchorHints.emit(anchor)
+            }
+        }
     }
 
     // The last clock tick, and whether travel was engaged when it was handled.
@@ -1289,6 +1299,9 @@ class MapViewModel(
          * them out, so the user sees them go rather than just finding them gone.
          */
         const val RAIL_LABEL_REVEALS = 3
+
+        /** How many anchor changes are explained before the app stops saying (time-travel.md). */
+        const val ANCHOR_HINTS = 3
 
         private const val MILLISECONDS_PER_DAY = 24L * 3600L * 1000L
 

@@ -24,7 +24,12 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
@@ -34,6 +39,8 @@ import androidx.compose.material3.ExposedDropdownMenuAnchorType
 import androidx.compose.material3.ExposedDropdownMenuBox
 import androidx.compose.material3.ExposedDropdownMenuDefaults
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
@@ -51,6 +58,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -65,8 +73,10 @@ import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.time_travel_10minute_speed
 import com.google.android.stardroid.ui.resources.time_travel_10minute_speed_back
 import com.google.android.stardroid.ui.resources.time_travel_cancel
+import com.google.android.stardroid.ui.resources.time_travel_collapse
 import com.google.android.stardroid.ui.resources.time_travel_day_speed
 import com.google.android.stardroid.ui.resources.time_travel_day_speed_back
+import com.google.android.stardroid.ui.resources.time_travel_expand
 import com.google.android.stardroid.ui.resources.time_travel_faster
 import com.google.android.stardroid.ui.resources.time_travel_from_now
 import com.google.android.stardroid.ui.resources.time_travel_go
@@ -100,11 +110,14 @@ import org.jetbrains.compose.resources.stringResource
 import kotlin.time.ExperimentalTime
 
 /**
- * The time-player bar shown while time travel is engaged (v1 `time_player_view`): the
- * simulated date/time readout, the playback-rate label, rate stepping, and the way home.
+ * The expanded time player, at the bottom of the map while time travel is engaged (v1
+ * `time_player_view`; time-travel.md, Part 4): the simulated date/time readout, the playback-rate
+ * label, the anchor, rate stepping, and the way home.
  * Travelling state is made unmistakable (UX feedback: the player read as a passive caption):
  * the surface turns `tertiaryContainer` while the clock sweeps, direction glyphs grow with
  * the speed step (v1's `<`/`>` labels), and the readout ticks in with a slide.
+ *
+ * Drags that start on it never reach the sky beneath: a Material `Surface` takes the touch.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -113,75 +126,79 @@ fun TimeTravelPlayer(
     anchor: TimeTravelAnchor,
     anchorSelectable: Boolean,
     onAnchorSelected: (TimeTravelAnchor) -> Unit,
+    onCollapse: () -> Unit,
 ) {
     val currentTime by viewModel.currentTime.collectAsStateWithLifecycle()
     val rate by viewModel.rateSecondsPerSecond.collectAsStateWithLifecycle()
     val formatter = rememberDateTimeFormatter()
     val sweeping = rate != 0.0
     Surface(
-        color =
-            if (sweeping) {
-                MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.9f)
-            } else {
-                MaterialTheme.colorScheme.surface.copy(alpha = 0.8f)
-            },
-        contentColor =
-            if (sweeping) {
-                MaterialTheme.colorScheme.onTertiaryContainer
-            } else {
-                MaterialTheme.colorScheme.onSurface
-            },
+        color = playerColor(sweeping),
+        contentColor = playerContentColor(sweeping),
         shape = MaterialTheme.shapes.medium,
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(8.dp),
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
         ) {
-            // The readout slides in per tick while sweeping so the motion itself is
-            // visible; frozen time produces one stable string and therefore no animation.
-            AnimatedContent(
-                targetState = formatter(currentTime),
-                transitionSpec = {
-                    (
-                        slideInVertically(tween(DATE_TICK_MS)) { it / 2 } +
-                            fadeIn(tween(DATE_TICK_MS))
-                    ).togetherWith(
-                        slideOutVertically(tween(DATE_TICK_MS)) { -it / 2 } +
-                            fadeOut(tween(DATE_TICK_MS)),
-                    )
-                },
-                label = "timeTravelDateTicker",
-            ) { readout ->
-                Text(readout, style = MaterialTheme.typography.titleSmall)
-            }
-            // Flowed so the pill drops below the rate label only when a long translation or a
-            // large font leaves no room beside it.
-            FlowRow(
-                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-            ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    modifier = Modifier.align(Alignment.CenterVertically),
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                // Flowed so the pill drops below the readout only when a narrow screen, a
+                // long translation or a large font leaves no room beside it.
+                FlowRow(
+                    horizontalArrangement =
+                        Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
+                    modifier = Modifier.weight(1f, fill = false),
                 ) {
-                    if (sweeping) {
-                        Text(
-                            if (rate < 0) "◀◀" else "▶▶",
-                            style = MaterialTheme.typography.bodySmall,
-                            fontSize = (10 + 2 * speedStep(rate)).sp,
-                            modifier = Modifier.padding(end = 4.dp),
-                        )
+                    Column(
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        modifier = Modifier.align(Alignment.CenterVertically),
+                    ) {
+                        // The readout slides in per tick while sweeping so the motion itself
+                        // is visible; frozen time produces one stable string and therefore no
+                        // animation.
+                        AnimatedContent(
+                            targetState = formatter(currentTime),
+                            transitionSpec = {
+                                (
+                                    slideInVertically(tween(DATE_TICK_MS)) { it / 2 } +
+                                        fadeIn(tween(DATE_TICK_MS))
+                                ).togetherWith(
+                                    slideOutVertically(tween(DATE_TICK_MS)) { -it / 2 } +
+                                        fadeOut(tween(DATE_TICK_MS)),
+                                )
+                            },
+                            label = "timeTravelDateTicker",
+                        ) { readout ->
+                            Text(readout, style = MaterialTheme.typography.titleSmall)
+                        }
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            if (sweeping) {
+                                Text(
+                                    directionGlyphs(rate),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    fontSize = (10 + 2 * speedStep(rate)).sp,
+                                    modifier = Modifier.padding(end = 4.dp),
+                                )
+                            }
+                            Text(
+                                stringResource(rateLabel(rate)),
+                                style = MaterialTheme.typography.bodySmall,
+                            )
+                        }
                     }
-                    Text(
-                        stringResource(rateLabel(rate)),
-                        style = MaterialTheme.typography.bodySmall,
+                    TimeTravelAnchorControl(
+                        anchor = anchor,
+                        selectable = anchorSelectable,
+                        onSelect = onAnchorSelected,
+                        modifier = Modifier.align(Alignment.CenterVertically),
                     )
                 }
-                TimeTravelAnchorControl(
-                    anchor = anchor,
-                    selectable = anchorSelectable,
-                    onSelect = onAnchorSelected,
-                    modifier = Modifier.align(Alignment.CenterVertically),
-                )
+                IconButton(onClick = onCollapse) {
+                    Icon(
+                        Icons.Filled.KeyboardArrowDown,
+                        contentDescription = stringResource(Res.string.time_travel_collapse),
+                    )
+                }
             }
             Row {
                 FilledTonalButton(
@@ -204,6 +221,59 @@ fun TimeTravelPlayer(
         }
     }
 }
+
+/** The collapsed player: the simulated time, and a tap to get the controls back. */
+@Composable
+fun TimeTravelChip(
+    viewModel: TimeTravelViewModel,
+    onClick: () -> Unit,
+) {
+    val currentTime by viewModel.currentTime.collectAsStateWithLifecycle()
+    val rate by viewModel.rateSecondsPerSecond.collectAsStateWithLifecycle()
+    val formatter = rememberDateTimeFormatter()
+    val sweeping = rate != 0.0
+    Surface(
+        onClick = onClick,
+        color = playerColor(sweeping),
+        contentColor = playerContentColor(sweeping),
+        shape = CircleShape,
+    ) {
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            modifier = Modifier.padding(start = 12.dp, end = 6.dp, top = 4.dp, bottom = 4.dp),
+        ) {
+            if (sweeping) {
+                Text(directionGlyphs(rate), style = MaterialTheme.typography.bodySmall)
+            }
+            Text(formatter(currentTime), style = MaterialTheme.typography.labelLarge)
+            Icon(
+                Icons.Filled.ArrowDropDown,
+                contentDescription = stringResource(Res.string.time_travel_expand),
+                modifier = Modifier.size(20.dp),
+            )
+        }
+    }
+}
+
+@Composable
+private fun playerColor(sweeping: Boolean): Color =
+    if (sweeping) {
+        MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = 0.9f)
+    } else {
+        MaterialTheme.colorScheme.surface.copy(alpha = 0.8f)
+    }
+
+@Composable
+private fun playerContentColor(sweeping: Boolean): Color =
+    if (sweeping) {
+        MaterialTheme.colorScheme.onTertiaryContainer
+    } else {
+        MaterialTheme.colorScheme.onSurface
+    }
+
+private fun directionGlyphs(rateSecondsPerSecond: Double): String =
+    if (rateSecondsPerSecond < 0) "◀◀" else "▶▶"
 
 /**
  * v1's time-travel dialog in Compose: pick a date, a time, or a popular event, then Go —

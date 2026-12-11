@@ -381,4 +381,9 @@ interface Settings {
     val railLabelReveals: Flow<Int>
 
     suspend fun incrementRailLabelReveals()
+
+    /** How many time-travel anchor changes have been explained with a hint. */
+    val anchorHintsShown: Flow<Int>
+
+    suspend fun incrementAnchorHintsShown()
 }

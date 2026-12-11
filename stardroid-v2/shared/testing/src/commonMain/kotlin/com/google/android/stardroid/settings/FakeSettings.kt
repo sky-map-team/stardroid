@@ -339,4 +339,12 @@ class FakeSettings : Settings {
     override suspend fun incrementRailLabelReveals() {
         railLabelRevealsState.value += 1
     }
+
+    val anchorHintsShownState = MutableStateFlow(0)
+
+    override val anchorHintsShown: Flow<Int> = anchorHintsShownState
+
+    override suspend fun incrementAnchorHintsShown() {
+        anchorHintsShownState.value += 1
+    }
 }

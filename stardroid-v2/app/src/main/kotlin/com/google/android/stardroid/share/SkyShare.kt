@@ -65,10 +65,14 @@ import kotlin.coroutines.resume
  * ordinary garbage instead, and bounded by [MAX_SHARE_EDGE_PX] to roughly 25 MB for the pair.
  */
 object SkyShare {
-    /** Map-only share (slice 3): capture, brand, and launch the chooser in one go. */
+    /**
+     * Map-only share (slice 3): capture, brand, and launch the chooser in one go.
+     * [timeLabel] says when the drawn sky is, while time travelling.
+     */
     suspend fun shareSky(
         context: Context,
         glSurfaceView: GLSurfaceView,
+        timeLabel: String? = null,
     ): Boolean {
         val map = captureMap(glSurfaceView) ?: return false
         val branded =
@@ -79,7 +83,7 @@ object SkyShare {
                 map.recycle()
                 val branding = branding(context)
                 try {
-                    appendFooter(overBlack, branding)
+                    appendFooter(withTimeLabel(overBlack, timeLabel, overBlack.width), branding)
                 } finally {
                     branding.recycle()
                 }
@@ -103,6 +107,7 @@ object SkyShare {
         map: Bitmap,
         cameraStill: Bitmap,
         scrim: Double,
+        timeLabel: String? = null,
         stampLines: List<String>? = null,
     ): ShareLayouts =
         withContext(Dispatchers.Default) {
@@ -110,17 +115,19 @@ object SkyShare {
             try {
                 ShareLayouts(
                     overlay =
-                        appendFooter(
-                            withStamp(overlayComposite(map, cameraStill, scrim), stampLines, map),
+                        finish(
+                            overlayComposite(map, cameraStill, scrim),
+                            timeLabel,
+                            stampLines,
+                            map,
                             branding,
                         ),
                     sideBySide =
-                        appendFooter(
-                            withStamp(
-                                sideBySideComposite(map, cameraStill, scrim),
-                                stampLines,
-                                map,
-                            ),
+                        finish(
+                            sideBySideComposite(map, cameraStill, scrim),
+                            timeLabel,
+                            stampLines,
+                            map,
                             branding,
                         ),
                 )
@@ -393,6 +400,60 @@ object SkyShare {
         }
     }
 
+    /** Adds everything that goes under an AR composite. **Recycles [composite]**. */
+    private fun finish(
+        composite: Bitmap,
+        timeLabel: String?,
+        stampLines: List<String>?,
+        map: Bitmap,
+        branding: Branding,
+    ): Bitmap =
+        appendFooter(
+            withStamp(withTimeLabel(composite, timeLabel, map.width), stampLines, map),
+            branding,
+        )
+
+    /**
+     * Appends the time-travel strip under [content]: the camera image is the present and the
+     * drawn sky is not, so the picture has to say when it shows (time-travel.md). Sized to one
+     * map column so both layouts read alike. **Recycles [content]** when there is a label.
+     */
+    private fun withTimeLabel(
+        content: Bitmap,
+        label: String?,
+        columnWidth: Int,
+    ): Bitmap {
+        if (label == null) return content
+        val paint =
+            Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                color = TITLE_COLOR
+                typeface = Typeface.create(Typeface.SANS_SERIF, Typeface.BOLD)
+                textAlign = Paint.Align.CENTER
+                textSize = minOf(columnWidth, content.height) * TIME_LABEL_TEXT_FRACTION
+                val available = content.width - 2 * textSize
+                val width = measureText(label)
+                if (width > available) textSize *= available / width
+            }
+        val stripHeight = (paint.textSize * 2).toInt()
+        val result =
+            Bitmap.createBitmap(
+                content.width,
+                content.height + stripHeight,
+                Bitmap.Config.ARGB_8888,
+            )
+        val canvas = Canvas(result)
+        canvas.drawColor(Color.BLACK)
+        canvas.drawBitmap(content, 0f, 0f, null)
+        canvas.drawText(
+            label,
+            content.width / 2f,
+            content.height + paint.textSize * 1.35f,
+            paint,
+        )
+        content.recycle()
+        return result
+    }
+
     // TODO(ar-debug-stamp): temporary, with the share "Debug stamp" switch.
     private fun withStamp(
         content: Bitmap,
@@ -519,6 +580,7 @@ object SkyShare {
 
     private const val TAG = "SkyShare"
     private const val STAMP_COLOR = 0xFFB8C4D0.toInt()
+    private const val TIME_LABEL_TEXT_FRACTION = 0.042f
 
     // A monospace glyph is ~0.6 em wide.
     private const val MONOSPACE_ADVANCE = 0.6f

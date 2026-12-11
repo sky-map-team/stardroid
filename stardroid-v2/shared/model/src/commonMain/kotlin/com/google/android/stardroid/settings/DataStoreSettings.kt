@@ -328,6 +328,15 @@ class DataStoreSettings(
         }
     }
 
+    override val anchorHintsShown: Flow<Int> =
+        safeData()
+            .map { it[ANCHOR_HINTS_SHOWN] ?: 0 }
+            .distinctUntilChanged()
+
+    override suspend fun incrementAnchorHintsShown() {
+        dataStore.edit { it[ANCHOR_HINTS_SHOWN] = (it[ANCHOR_HINTS_SHOWN] ?: 0) + 1 }
+    }
+
     private fun boolean(
         key: Preferences.Key<Boolean>,
         default: Boolean,
@@ -447,6 +456,7 @@ class DataStoreSettings(
         private val LABEL_SIZE_HINT_SHOWN = booleanPreferencesKey("label_size_hint_shown")
 
         private val RAIL_LABEL_REVEALS = intPreferencesKey("rail_label_reveals")
+        private val ANCHOR_HINTS_SHOWN = intPreferencesKey("anchor_hints_shown")
         private val RENDERER_BACKEND = stringPreferencesKey("renderer_backend")
     }
 }
