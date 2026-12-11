@@ -66,6 +66,16 @@ class TimeController(
     private val _state = MutableStateFlow(TimeTravelState.REAL_TIME)
     val state: StateFlow<TimeTravelState> = _state.asStateFlow()
 
+    private val _engaged = MutableStateFlow(false)
+
+    /**
+     * Whether the app clock is off the wall clock: true from [goTimeTravel] until the glide home
+     * lands. Unlike [state], which drops to [TimeTravelState.REAL_TIME] the moment the user heads
+     * home, this stays true through that 2.5 s sweep, so the map can keep its time-travel camera
+     * anchor until the sky is back where it started.
+     */
+    val engaged: StateFlow<Boolean> = _engaged.asStateFlow()
+
     private val _rateSecondsPerSecond = MutableStateFlow(0.0)
 
     /** The travel playback rate in simulated seconds per wall second; 0 while frozen. */
@@ -92,6 +102,7 @@ class TimeController(
                         // May flip state → flatMapLatest restarts this pacer under the new
                         // cadence rules; the loop below never sees a stale state.
                         promoteArrival()
+                        settleHome()
                         delay(
                             if (state == TimeTravelState.REAL_TIME &&
                                 clock.mode == TransitioningClock.Mode.REAL_TIME
@@ -111,6 +122,7 @@ class TimeController(
         lock.withLock {
             clock.goTimeTravel(target.toEpochMilliseconds())
             _rateSecondsPerSecond.value = travelClock.rateSecondsPerSecond
+            _engaged.value = true
             _state.value = TimeTravelState.TRANSITIONING
         }
 
@@ -146,6 +158,16 @@ class TimeController(
                 clock.mode == TransitioningClock.Mode.TIME_TRAVEL
             ) {
                 _state.value = TimeTravelState.TRAVELLING
+            }
+        }
+
+    // After the emit, so the sweep's last tick still reaches collectors while engaged.
+    private fun settleHome() =
+        lock.withLock {
+            if (_state.value == TimeTravelState.REAL_TIME &&
+                clock.mode == TransitioningClock.Mode.REAL_TIME
+            ) {
+                _engaged.value = false
             }
         }
 

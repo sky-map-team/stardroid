@@ -132,6 +132,32 @@ class TimeControllerTest {
         }
 
     @Test
+    fun `engaged holds from departure until the glide home lands`() =
+        runTest {
+            val controller = controller()
+            val times = mutableListOf<Instant>()
+            collectTimes(controller, times)
+            runCurrent()
+            assertThat(controller.engaged.value).isFalse()
+
+            controller.goTimeTravel(instantAt(5_000_000L))
+            assertThat(controller.engaged.value).isTrue()
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+            runCurrent()
+            assertThat(controller.engaged.value).isTrue()
+
+            controller.returnToRealTime()
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS / 2)
+            runCurrent()
+            assertThat(controller.state.value).isEqualTo(TimeTravelState.REAL_TIME)
+            assertThat(controller.engaged.value).isTrue()
+
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS + TimeController.TRAVEL_TICK_MS)
+            runCurrent()
+            assertThat(controller.engaged.value).isFalse()
+        }
+
+    @Test
     fun `wallNow ignores travel`() =
         runTest {
             val controller = controller()
