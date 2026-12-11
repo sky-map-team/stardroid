@@ -5,11 +5,11 @@ import { useT } from '../i18n';
 const t = useT('en');
 const q = quotes.find((x) => x.placement === 'history')!;
 
-const timeline = [
+const timeline: { year: string; n: 1 | 2 | 3 | 4; date?: 'history.4.date' }[] = [
   { year: '2009', n: 1 },
   { year: '2012', n: 2 },
   { year: '2026', n: 3 },
-  { year: '2026', n: 4, date: true },
+  { year: '2026', n: 4, date: 'history.4.date' },
 ];
 const videos = [
   { id: 'p6znyx0gjb4', title: 'Sky Map Introduction' },
@@ -22,7 +22,7 @@ const videos = [
     <h1 class="h">{t('history.title')}</h1>
     <ol class="timeline">
       {timeline.map((e) => (
-        <li><div><span class="year">{e.year}</span>{e.date && <span class="date">{t(`history.${e.n}.date` as any)}</span>}</div><div><h2>{t(`history.${e.n}.t` as any)}</h2><p class="muted">{t(`history.${e.n}.d` as any)}</p></div></li>
+        <li><div><span class="year">{e.year}</span>{e.date && <span class="date">{t(e.date)}</span>}</div><div><h2>{t(`history.${e.n}.t`)}</h2><p class="muted">{t(`history.${e.n}.d`)}</p></div></li>
       ))}
     </ol>
 

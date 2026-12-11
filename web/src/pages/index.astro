@@ -63,8 +63,8 @@ const v2 = [1, 2, 3, 4, 5, 6] as const;
         <figure>
           <Image src={f.img} alt={f.alt} widths={[240, 360, 480]} sizes="(min-width: 900px) 22vw, 45vw" />
           <figcaption>
-            <h3>{t(`feat.${f.id}.t` as any)}</h3>
-            <p class="muted">{t(`feat.${f.id}.d` as any)}</p>
+            <h3>{t(`feat.${f.id}.t`)}</h3>
+            <p class="muted">{t(`feat.${f.id}.d`)}</p>
           </figcaption>
         </figure>
       ))}
@@ -78,7 +78,7 @@ const v2 = [1, 2, 3, 4, 5, 6] as const;
       <p class="muted lede2">{t('v2.lede')}</p>
       <ul class="cards">
         {v2.map((n) => (
-          <li><h3>{t(`v2.${n}.t` as any)}</h3><p class="muted">{t(`v2.${n}.d` as any)}</p></li>
+          <li><h3>{t(`v2.${n}.t`)}</h3><p class="muted">{t(`v2.${n}.d`)}</p></li>
         ))}
       </ul>
     </div>
