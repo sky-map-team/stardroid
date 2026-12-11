@@ -231,17 +231,6 @@
     <string name="time_travel_next_sunrise">Ближайший утренний восход</string>
     <string name="time_travel_next_full_moon">Ближайшее полнолуние</string>
     <string name="time_travel_next_new_moon">Ближайшее новолуние</string>
-    <string name="time_travel_six_planet_parade_2026">Парад шести планет, 28 февраля 2026 г.</string>
-    <string name="time_travel_lunar_eclipse_2026">Полное лунное затмение, 3 марта 2026 г.</string>
-    <string name="time_travel_lyrids_2026">Метеорный поток Лириды, 22 апреля 2026 г.</string>
-    <string name="time_travel_venus_jupiter_2026">Соединение Венеры и Юпитера, 9 июня 2026 г.</string>
-    <string name="time_travel_mars_uranus_2026">Сближение Марса и Урана, 4 июля 2026 г.</string>
-    <string name="time_travel_solar_eclipse_2026">Полное солнечное затмение, 12 августа 2026 г.</string>
-    <string name="time_travel_perseids_2026">Метеорный поток Персеиды, 12–13 августа 2026 г.</string>
-    <string name="time_travel_lunar_eclipse_aug_2026">Частное лунное затмение, 28 августа 2026 г.</string>
-    <string name="time_travel_jupiter_occultation_2026">Покрытие Юпитера Луной, 6 октября 2026 г.</string>
-    <string name="time_travel_geminids_2026">Метеорный поток Геминиды, 13–14 декабря 2026 г.</string>
-    <string name="time_travel_supermoon_2026">Суперлуние в сочельник, 24 декабря 2026 г.</string>
     <string name="time_travel_mercury_transit_2016">Транзит Меркурия 9 мая 2016 г.</string>
     <string name="time_travel_solar_eclipse_2024">Солнечное затмение 8 апреля 2024 г.</string>
     <string name="time_travel_apollo_11">Высадка «Аполлона-11» на Луну</string>

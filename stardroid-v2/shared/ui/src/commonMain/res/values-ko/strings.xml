@@ -278,17 +278,6 @@
     <string name="time_travel_next_sunrise">다음 일출</string>
     <string name="time_travel_next_full_moon">다음 보름</string>
     <string name="time_travel_next_new_moon" translation_description="Name of a popular astronomical event in the time travel picker.">다음 신월</string>
-    <string name="time_travel_six_planet_parade_2026" translation_description="Name of an astronomical event in the time travel picker. A planet parade is when several planets are visible at once. Keep the date format suitable for your locale.">6행성 정렬, 2026년 2월 28일</string>
-    <string name="time_travel_lunar_eclipse_2026" translation_description="Name of an astronomical event in the time travel picker. Keep the date format suitable for your locale.">개기월식, 2026년 3월 3일</string>
-    <string name="time_travel_lyrids_2026" translation_description="Name of an astronomical event in the time travel picker. The Lyrids are an annual meteor shower. Keep the date format suitable for your locale.">거문고자리 유성우, 2026년 4월 22일</string>
-    <string name="time_travel_venus_jupiter_2026" translation_description="Name of an astronomical event in the time travel picker. A conjunction is when two planets appear very close together in the sky. Keep the date format suitable for your locale.">금성-목성 합, 2026년 6월 9일</string>
-    <string name="time_travel_mars_uranus_2026" translation_description="Name of an astronomical event in the time travel picker. A close approach is when two objects appear near each other in the sky. Keep the date format suitable for your locale.">화성-천왕성 근접, 2026년 7월 4일</string>
-    <string name="time_travel_solar_eclipse_2026" translation_description="Name of an astronomical event in the time travel picker. Keep the date format suitable for your locale.">개기일식, 2026년 8월 12일</string>
-    <string name="time_travel_perseids_2026" translation_description="Name of an astronomical event in the time travel picker. The Perseids are an annual meteor shower. Keep the date format suitable for your locale.">페르세우스자리 유성우, 2026년 8월 12-13일</string>
-    <string name="time_travel_lunar_eclipse_aug_2026" translation_description="Name of an astronomical event in the time travel picker. Keep the date format suitable for your locale.">부분월식, 2026년 8월 28일</string>
-    <string name="time_travel_jupiter_occultation_2026" translation_description="Name of an astronomical event in the time travel picker. A lunar occultation is when the Moon passes in front of a planet, briefly hiding it. Keep the date format suitable for your locale.">목성 엄폐, 2026년 10월 6일</string>
-    <string name="time_travel_geminids_2026" translation_description="Name of an astronomical event in the time travel picker. The Geminids are an annual meteor shower. Keep the date format suitable for your locale.">쌍둥이자리 유성우, 2026년 12월 13-14일</string>
-    <string name="time_travel_supermoon_2026" translation_description="Name of an astronomical event in the time travel picker. A supermoon is a full moon that occurs near the Moon\'s closest approach to Earth. Keep the date format suitable for your locale.">크리스마스 이브 슈퍼문, 2026년 12월 24일</string>
     <string name="time_travel_mercury_transit_2016">2016년 5월 9일 수성 태양면 통과</string>
     <string name="time_travel_solar_eclipse_2024">2024 4월 8일 일식</string>
     <string name="time_travel_apollo_11">아폴로 11호 달 착륙</string>

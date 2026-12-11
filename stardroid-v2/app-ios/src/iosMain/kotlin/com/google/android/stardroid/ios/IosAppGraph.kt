@@ -102,6 +102,7 @@ import kotlinx.coroutines.flow.collectLatest
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flow
@@ -707,6 +708,7 @@ class IosAppGraph(
         TimeTravelViewModel(
             timeController,
             MeeusEphemeris,
+            meteorShowers = flow { emitAll(catalog().meteorShowers(locale.value)) },
             location = { locationController.locations.value },
             analytics = analytics,
         )

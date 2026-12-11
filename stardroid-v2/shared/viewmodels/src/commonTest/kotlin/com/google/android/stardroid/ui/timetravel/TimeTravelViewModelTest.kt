@@ -16,7 +16,10 @@ import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.nextLunarPhaseEvent
 import com.google.android.stardroid.astronomy.nextRiseSetTime
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.MeteorShower
+import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.math.LatLong
+import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.time.TimeController
 import com.google.android.stardroid.time.TimeTravelEventType
@@ -24,6 +27,7 @@ import com.google.android.stardroid.time.TimeTravelState
 import com.google.android.stardroid.time.TransitioningClock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -33,10 +37,15 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
-import kotlin.time.Duration.Companion.days
+import kotlin.test.assertNotNull
+import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.minutes
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class TimeTravelViewModelTest {
@@ -63,7 +72,9 @@ class TimeTravelViewModelTest {
                 scope = backgroundScope,
             ),
             KeplerianEphemeris,
+            meteorShowers = flowOf(listOf(PERSEIDS)),
             location = { location },
+            zone = { TimeZone.UTC },
         )
 
     @Test
@@ -168,6 +179,145 @@ class TimeTravelViewModelTest {
         }
 
     @Test
+    fun `the next lunar eclipse resolves to its greatest eclipse`() =
+        testScope.runTest {
+            // The total lunar eclipse of 2026-03-03, greatest at about 11:34 UTC: night in
+            // Sydney.
+            val vm = viewModel(location = SYDNEY)
+            assertResolvesNear(
+                vm.resolve(TimeTravelEventType.NEXT_LUNAR_ECLIPSE, null),
+                Instant.parse("2026-03-03T11:34:00Z"),
+            )
+        }
+
+    @Test
+    fun `a lunar eclipse with the Moon down is passed over`() =
+        testScope.runTest {
+            // The Moon has set in London throughout the 2026-03-03 eclipse.
+            assertResolvesNear(
+                viewModel(location = LONDON).resolve(TimeTravelEventType.NEXT_LUNAR_ECLIPSE, null),
+                Instant.parse("2026-08-28T04:13:00Z"),
+            )
+        }
+
+    @Test
+    fun `picking a lunar eclipse again after travelling to it gives the following one`() =
+        testScope.runTest {
+            val vm = viewModel(location = LONDON)
+            val type = TimeTravelEventType.NEXT_LUNAR_ECLIPSE
+            val first = assertNotNull(vm.resolve(type, null))
+            travelTo(vm, first)
+            assertResolvesNear(vm.resolve(type, null), Instant.parse("2027-02-20T23:13:00Z"))
+        }
+
+    @Test
+    fun `picking a solar eclipse again after travelling to it gives the following one`() =
+        testScope.runTest {
+            val vm = viewModel(location = LONDON)
+            val type = TimeTravelEventType.NEXT_SOLAR_ECLIPSE
+            val first = assertNotNull(vm.resolve(type, null))
+            travelTo(vm, first)
+            val second = assertNotNull(vm.resolve(type, null))
+            assertThat(second.toLocalDateTime(TimeZone.UTC).date)
+                .isEqualTo(LocalDate(2027, 8, 2))
+        }
+
+    @Test
+    fun `picking a shower again after travelling to its peak gives next year's`() =
+        testScope.runTest {
+            val vm = viewModel()
+            runCurrent()
+            val type = TimeTravelEventType.NEXT_SHOWER_PEAK
+            val first = assertNotNull(vm.resolve(type, null, PERSEIDS.id))
+            travelTo(vm, first)
+            assertThat(vm.resolve(type, null, PERSEIDS.id))
+                .isEqualTo(Instant.parse("2027-08-12T22:00:00Z"))
+        }
+
+    @Test
+    fun `later on peak night the next shower is next year's`() =
+        testScope.runTest {
+            val vm =
+                viewModel(
+                    epochMillis = Instant.parse("2026-08-12T23:00:00Z").toEpochMilliseconds(),
+                )
+            runCurrent()
+            assertThat(vm.resolve(TimeTravelEventType.NEXT_SHOWER_PEAK, null, PERSEIDS.id))
+                .isEqualTo(Instant.parse("2027-08-12T22:00:00Z"))
+        }
+
+    @Test
+    fun `the next solar eclipse is the one seen from the observer's location`() =
+        testScope.runTest {
+            val type = TimeTravelEventType.NEXT_SOLAR_ECLIPSE
+            // From February 2026: London first sees 12 August 2026; Sydney's first is
+            // 22 July 2028.
+            assertResolvesNear(
+                viewModel(location = LONDON).resolve(type, null),
+                Instant.parse("2026-08-12T18:13:00Z"),
+            )
+            assertResolvesNear(
+                viewModel(location = SYDNEY).resolve(type, null),
+                Instant.parse("2028-07-22T04:00:00Z"),
+            )
+        }
+
+    @Test
+    fun `a solar eclipse more than three years off is still found`() =
+        testScope.runTest {
+            val vm =
+                viewModel(
+                    location = TOKYO,
+                    epochMillis = Instant.parse("2026-12-11T00:00:00Z").toEpochMilliseconds(),
+                )
+            val resolved = assertNotNull(vm.resolve(TimeTravelEventType.NEXT_SOLAR_ECLIPSE, null))
+            assertThat(resolved.toLocalDateTime(TimeZone.UTC).date)
+                .isEqualTo(LocalDate(2030, 6, 1))
+        }
+
+    @Test
+    fun `eclipses resolve forward from the visited time`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, Instant.parse("2025-03-01T00:00:00Z"))
+            assertResolvesNear(
+                vm.resolve(TimeTravelEventType.NEXT_LUNAR_ECLIPSE, null),
+                Instant.parse("2025-03-14T06:59:00Z"),
+            )
+        }
+
+    @Test
+    fun `a shower resolves to the evening of its next peak`() =
+        testScope.runTest {
+            val vm = viewModel()
+            runCurrent()
+            assertThat(vm.resolve(TimeTravelEventType.NEXT_SHOWER_PEAK, null, PERSEIDS.id))
+                .isEqualTo(Instant.parse("2026-08-12T22:00:00Z"))
+        }
+
+    @Test
+    fun `a shower whose peak has passed this year resolves to next year's`() =
+        testScope.runTest {
+            val vm =
+                viewModel(
+                    epochMillis = Instant.parse("2026-12-11T12:00:00Z").toEpochMilliseconds(),
+                )
+            runCurrent()
+            assertThat(vm.resolve(TimeTravelEventType.NEXT_SHOWER_PEAK, null, PERSEIDS.id))
+                .isEqualTo(Instant.parse("2027-08-12T22:00:00Z"))
+        }
+
+    @Test
+    fun `a shower resolves to null when the catalog doesn't have it`() =
+        testScope.runTest {
+            val vm = viewModel()
+            runCurrent()
+            val type = TimeTravelEventType.NEXT_SHOWER_PEAK
+            assertThat(vm.resolve(type, null, CelestialObjectId("shower/unknown"))).isNull()
+            assertThat(vm.resolve(type, null)).isNull()
+        }
+
+    @Test
     fun `sunset resolves to null under the midnight sun`() =
         testScope.runTest {
             // Tromsø at the June solstice: no sunset within a day → the v1 toast case.
@@ -234,6 +384,26 @@ class TimeTravelViewModelTest {
             readout.cancel()
         }
 
+    private fun TestScope.travelTo(
+        vm: TimeTravelViewModel,
+        target: Instant,
+    ) {
+        vm.goTo(target)
+        val readout = launchReadout(vm)
+        advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+        runCurrent()
+        assertThat(vm.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+        readout.cancel()
+    }
+
+    private fun assertResolvesNear(
+        actual: Instant?,
+        expected: Instant,
+    ) {
+        val error = (assertNotNull(actual) - expected).absoluteValue
+        assertTrue(error < ECLIPSE_TOLERANCE, "$actual is not within tolerance of $expected")
+    }
+
     /** Collects [TimeTravelViewModel.currentTime] so its `WhileSubscribed` pacer runs. */
     private fun TestScope.launchReadout(vm: TimeTravelViewModel) =
         backgroundScope.launch {
@@ -247,9 +417,21 @@ class TimeTravelViewModelTest {
         // 2026-06-20T12:00:00Z, deep in Tromsø's midnight sun.
         private const val MIDSUMMER_MILLIS = 1_781_956_800_000L
         private val TARGET = Instant.fromEpochMilliseconds(1_608_574_800_000L)
-        private val FAR_FUTURE = 1000.days
         private val LONDON = LatLong(51.51, -0.13)
         private val TROMSO = LatLong(69.65, 18.96)
         private val SUN_ID = CelestialObjectId("planet/sun")
+        private val SYDNEY = LatLong(-33.87, 151.21)
+        private val TOKYO = LatLong(35.68, 139.69)
+        private val ECLIPSE_TOLERANCE = 15.minutes
+        private val PERSEIDS =
+            MeteorShower(
+                id = CelestialObjectId("shower/perseids"),
+                name = "Perseids",
+                radiant = RaDec(48.0, 58.0),
+                activeFrom = MonthDay(7, 17),
+                peak = MonthDay(8, 12),
+                activeTo = MonthDay(8, 24),
+                peakZhr = 100,
+            )
     }
 }

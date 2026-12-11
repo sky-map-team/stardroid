@@ -147,8 +147,10 @@ import com.google.android.stardroid.widget.WidgetScheduler
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.runBlocking
 import kotlinx.datetime.Clock
@@ -280,6 +282,12 @@ class MainActivity : ComponentActivity() {
                 TimeTravelViewModel(
                     timeController = timeController,
                     ephemeris = MeeusEphemeris,
+                    meteorShowers =
+                        flow {
+                            emitAll(
+                                catalogAccess.repository().meteorShowers(localeSource.current),
+                            )
+                        },
                     analytics = analytics,
                     location = { locations.value },
                 )

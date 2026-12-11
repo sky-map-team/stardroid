@@ -333,17 +333,6 @@ Lijnhelderheid: normaal, helder of helderst, voor de schemering, daglicht of een
     <string name="time_travel_next_sunrise">Volgende zonsopgang</string>
     <string name="time_travel_next_full_moon">Volgende volle maan</string>
     <string name="time_travel_next_new_moon">Volgende nieuwe maan</string>
-    <string name="time_travel_six_planet_parade_2026">Zes-planetenparade, 28 februari 2026</string>
-    <string name="time_travel_lunar_eclipse_2026">Totale maansverduistering, 3 maart 2026</string>
-    <string name="time_travel_lyrids_2026">Lyriden-meteorenregen, 22 april 2026</string>
-    <string name="time_travel_venus_jupiter_2026">Venus-Jupiterconjunctie, 9 juni 2026</string>
-    <string name="time_travel_mars_uranus_2026">Mars-Uranusnadering, 4 juli 2026</string>
-    <string name="time_travel_solar_eclipse_2026">Totale zonsverduistering, 12 augustus 2026</string>
-    <string name="time_travel_perseids_2026">Perseïden-meteorenregen, 12-13 augustus 2026</string>
-    <string name="time_travel_lunar_eclipse_aug_2026" translation_description="Name of an astronomical event in the time travel picker. Keep the date format suitable for your locale.">Gedeeltelijke maansverduistering, 28 aug 2026</string>
-    <string name="time_travel_jupiter_occultation_2026">Maanbedekking van Jupiter, 6 oktober 2026</string>
-    <string name="time_travel_geminids_2026">Geminiden-meteorenregen, 13-14 december 2026</string>
-    <string name="time_travel_supermoon_2026">Kerstmis-supermaan, 24 december 2026</string>
     <string name="time_travel_mercury_transit_2016">Mercuriusovergang van 9 mei 2016</string>
     <string name="time_travel_solar_eclipse_2024">Zonsverduistering van 8 april 2024</string>
     <string name="time_travel_apollo_11">Maanlanding van de Apollo 11</string>

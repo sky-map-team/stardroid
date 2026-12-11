@@ -275,17 +275,6 @@
     <string name="time_travel_next_sunrise">次日日出</string>
     <string name="time_travel_next_full_moon">下次月圓</string>
     <string name="time_travel_next_new_moon">下一個新月</string>
-    <string name="time_travel_six_planet_parade_2026">六星連珠，2026年2月28日</string>
-    <string name="time_travel_lunar_eclipse_2026">月全食，2026年3月3日</string>
-    <string name="time_travel_lyrids_2026">天琴座流星雨，2026年4月22日</string>
-    <string name="time_travel_venus_jupiter_2026">金星-木星合相，2026年6月9日</string>
-    <string name="time_travel_mars_uranus_2026">火星-天王星接近, 2026年7月4日</string>
-    <string name="time_travel_solar_eclipse_2026">日全食, 2026年8月12日</string>
-    <string name="time_travel_perseids_2026">英仙座流星雨, 2026年8月12-13日</string>
-    <string name="time_travel_lunar_eclipse_aug_2026" translation_description="Name of an astronomical event in the time travel picker. Keep the date format suitable for your locale.">月偏食，2026年8月28日</string>
-    <string name="time_travel_jupiter_occultation_2026">月球掩木星, 2026年10月6日</string>
-    <string name="time_travel_geminids_2026">雙子座流星雨, 2026年12月13-14日</string>
-    <string name="time_travel_supermoon_2026">聖誕夜超級月亮, 2026年12月24日</string>
     <string name="time_travel_mercury_transit_2016">2016 年 5 月 9 日的水星凌日</string>
     <string name="time_travel_solar_eclipse_2024">2024 年 4 月 8 日的日食</string>
     <string name="time_travel_apollo_11">阿波羅 11 號登月</string>

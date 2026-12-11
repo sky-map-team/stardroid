@@ -12,25 +12,19 @@ package com.google.android.stardroid.time
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.time_travel_apollo_11
-import com.google.android.stardroid.ui.resources.time_travel_geminids_2026
-import com.google.android.stardroid.ui.resources.time_travel_jupiter_occultation_2026
 import com.google.android.stardroid.ui.resources.time_travel_jupiter_saturn_2020
-import com.google.android.stardroid.ui.resources.time_travel_lunar_eclipse_2026
-import com.google.android.stardroid.ui.resources.time_travel_lunar_eclipse_aug_2026
-import com.google.android.stardroid.ui.resources.time_travel_lyrids_2026
-import com.google.android.stardroid.ui.resources.time_travel_mars_uranus_2026
 import com.google.android.stardroid.ui.resources.time_travel_mercury_transit_2016
 import com.google.android.stardroid.ui.resources.time_travel_next_full_moon
+import com.google.android.stardroid.ui.resources.time_travel_next_geminids
+import com.google.android.stardroid.ui.resources.time_travel_next_lunar_eclipse
+import com.google.android.stardroid.ui.resources.time_travel_next_lyrids
 import com.google.android.stardroid.ui.resources.time_travel_next_new_moon
+import com.google.android.stardroid.ui.resources.time_travel_next_perseids
+import com.google.android.stardroid.ui.resources.time_travel_next_solar_eclipse
 import com.google.android.stardroid.ui.resources.time_travel_next_sunrise
 import com.google.android.stardroid.ui.resources.time_travel_next_sunset
 import com.google.android.stardroid.ui.resources.time_travel_now
-import com.google.android.stardroid.ui.resources.time_travel_perseids_2026
-import com.google.android.stardroid.ui.resources.time_travel_six_planet_parade_2026
 import com.google.android.stardroid.ui.resources.time_travel_solar_eclipse_2024
-import com.google.android.stardroid.ui.resources.time_travel_solar_eclipse_2026
-import com.google.android.stardroid.ui.resources.time_travel_supermoon_2026
-import com.google.android.stardroid.ui.resources.time_travel_venus_jupiter_2026
 import kotlinx.datetime.Instant
 import org.jetbrains.compose.resources.StringResource
 
@@ -55,9 +49,9 @@ data class TimeTravelEvent(
 }
 
 /**
- * The canonical picker contents, ported from v1 (same epoch timestamps, same order:
- * computed events first, then the fixed list). To add an event: a string in :shared:ui's
- * `strings.xml`, an entry here.
+ * The canonical picker contents: computed events first, then v1's historical ones (same epoch
+ * timestamps). Upcoming events must be computed, not pinned to a date that will pass. To add an
+ * event: a string in :shared:ui's `strings.xml`, an entry here.
  */
 object TimeTravelEvents {
     private val SUN = CelestialObjectId("planet/sun")
@@ -72,6 +66,15 @@ object TimeTravelEvents {
         TimeTravelEventType.FIXED,
         Instant.fromEpochMilliseconds(epochMillis),
         searchTarget,
+    )
+
+    private fun showerPeak(
+        displayNameRes: StringResource,
+        id: String,
+    ) = TimeTravelEvent(
+        displayNameRes,
+        TimeTravelEventType.NEXT_SHOWER_PEAK,
+        searchTarget = CelestialObjectId(id),
     )
 
     val ALL: List<TimeTravelEvent> =
@@ -97,50 +100,19 @@ object TimeTravelEvents {
                 TimeTravelEventType.NEXT_NEW_MOON,
                 searchTarget = MOON,
             ),
-            // 2026 events (chronological).
-            fixed(
-                Res.string.time_travel_six_planet_parade_2026,
-                1772321400000L,
-                CelestialObjectId("planet/saturn"),
+            TimeTravelEvent(
+                Res.string.time_travel_next_lunar_eclipse,
+                TimeTravelEventType.NEXT_LUNAR_ECLIPSE,
+                searchTarget = MOON,
             ),
-            fixed(Res.string.time_travel_lunar_eclipse_2026, 1772537400000L, MOON),
-            fixed(
-                Res.string.time_travel_lyrids_2026,
-                1776816000000L,
-                CelestialObjectId("shower/lyrids"),
+            TimeTravelEvent(
+                Res.string.time_travel_next_solar_eclipse,
+                TimeTravelEventType.NEXT_SOLAR_ECLIPSE,
+                searchTarget = SUN,
             ),
-            fixed(
-                Res.string.time_travel_venus_jupiter_2026,
-                1781035200000L,
-                CelestialObjectId("planet/venus"),
-            ),
-            fixed(
-                Res.string.time_travel_mars_uranus_2026,
-                1783206000000L,
-                CelestialObjectId("planet/mars"),
-            ),
-            fixed(Res.string.time_travel_solar_eclipse_2026, 1786558200000L, SUN),
-            fixed(
-                Res.string.time_travel_perseids_2026,
-                1786579200000L,
-                CelestialObjectId("shower/perseids"),
-            ),
-            // Greatest eclipse, computed from core/astronomy's nextLunarEclipse (D106) rather
-            // than hand-entered like the rest of this list — a deep partial (umbral magnitude
-            // ~0.93), not quite total. Static for now; TimeTravelEvents is due a refactor to
-            // compute events like this dynamically instead of pinning one year's calendar.
-            fixed(Res.string.time_travel_lunar_eclipse_aug_2026, 1787890374633L, MOON),
-            fixed(
-                Res.string.time_travel_jupiter_occultation_2026,
-                1791293400000L,
-                CelestialObjectId("planet/jupiter"),
-            ),
-            fixed(
-                Res.string.time_travel_geminids_2026,
-                1797206400000L,
-                CelestialObjectId("shower/geminids"),
-            ),
-            fixed(Res.string.time_travel_supermoon_2026, 1798149000000L, MOON),
+            showerPeak(Res.string.time_travel_next_lyrids, "shower/lyrids"),
+            showerPeak(Res.string.time_travel_next_perseids, "shower/perseids"),
+            showerPeak(Res.string.time_travel_next_geminids, "shower/geminids"),
             // Historical events.
             fixed(
                 Res.string.time_travel_mercury_transit_2016,

@@ -1,8 +1,8 @@
 # Lunar Eclipses
 
 **Status: IMPLEMENTED** (D106). Astronomy, tonight/digest events, the Moon info-card row, GLES1
-map rendering, an opt-in reminder notification, and a static time-travel entry for the next
-eclipse are all built and merged.
+map rendering, an opt-in reminder notification, and a time-travel preset for the next eclipse are
+all built.
 
 Closes a gap several earlier docs pointed at without filling: `solar-system-imagery.md` §8
 ("Adjacent opportunities") named lunar eclipse colouring as "one more `PhaseCompositor`
@@ -150,21 +150,15 @@ while nothing is imminent. So this follows D77's planner/poster shape, not D103'
   and D103's `CHANNEL_PASSES`; eclipses are rare enough (a few a year, fewer visible locally) that
   they don't need to compete for or share either.
 
-## 6. Time-travel picker — a static entry, pending a dynamic refactor
+## 6. Time-travel picker — the next eclipse, computed
 
-`TimeTravelEvents.kt`'s "popular events" list is a hand-maintained calendar of fixed timestamps,
-including a pre-existing "Total Lunar Eclipse, Mar 3, 2026" entry (verified against §1's solver:
-its epoch matches the computed greatest-eclipse instant to within 5 minutes, so the hand-entered
-value was correct, just no longer upcoming). Added the real next eclipse — a deep partial on
-2026-08-28 (umbral magnitude ≈0.93), computed via `nextLunarEclipse` rather than hand-entered like
-the rest of the list — as a new static `TimeTravelEvent`, in chronological position.
-
-**Explicitly not a dynamic computation**, per direct instruction: `TimeTravelEvents` is due a
-refactor to compute events like this (and, presumably, other recurring astronomical events
-currently hand-pinned to 2026 dates) rather than pin one year's calendar by hand. This entry is a
-placeholder in that sense — it will go stale again once 2026-08-28 passes, exactly as the March
-entry did — and is recorded here so that refactor has a concrete, already-solved case to build
-from: `nextLunarEclipse(now)` is already the right function to call.
+The picker's "Next lunar eclipse" entry resolves from the app clock when it is picked and travels
+to greatest eclipse, aimed at the Moon. It uses `nextVisibleLunarEclipse`, the same rule as the
+Tonight sheet's "Coming up": the Moon must be above the user's horizon for some of the eclipse,
+penumbral ones included, so it can still be down at greatest eclipse itself. Unlike Tonight, an
+eclipse the clock is already at (greatest eclipse not still ahead) is passed over, so picking the
+entry again moves to the following one. It replaced the hand-dated 2026 entries (time-travel.md,
+slice 0).
 
 ## D107: object-info row abstraction — recorded, not built
 
@@ -207,7 +201,7 @@ abstracting.
    `EclipseGeometryTest` (umbra reddening, penumbral dimming, shadow offset/direction), `TonightSkyTest`
    (Denver-vs-Dhaka visibility gating on the same real eclipse), `SolarSystemLayerTest` (eclipse
    shadow present/absent), `EclipseAlertSchedulerTest` (alert-time fallback ordering).
-3. On-device: time-travel to the new 2026-08-28 entry (or 2025-03-14) and confirm the Moon tints
+3. On-device: time-travel to "Next lunar eclipse" (or set the date to 2025-03-14) and confirm the Moon tints
    copper through the umbra and dims through the penumbra; open the Moon's card and confirm
    `EclipseRow` shows the right type/time; confirm the tonight widget surfaces the eclipse with
    correct quality-based ranking when it is within three days and visible from the saved location.

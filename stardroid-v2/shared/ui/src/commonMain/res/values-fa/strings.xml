@@ -334,17 +334,6 @@
     <string name="time_travel_next_sunrise">طلوع خورشید صبح بعدی</string>
     <string name="time_travel_next_full_moon">ماه کامل بعدی</string>
     <string name="time_travel_next_new_moon">ماه نو بعدی</string>
-    <string name="time_travel_six_planet_parade_2026">رژه شش سیاره، ۲۸ فوریه ۲۰۲۶</string>
-    <string name="time_travel_lunar_eclipse_2026">خسوف کل ماه، ۳ مارس ۲۰۲۶</string>
-    <string name="time_travel_lyrids_2026">بارش شهاب لیریدها، ۲۲ آوریل ۲۰۲۶</string>
-    <string name="time_travel_venus_jupiter_2026">اقتران ناهید و مشتری، ۹ ژوئن ۲۰۲۶</string>
-    <string name="time_travel_mars_uranus_2026">نزدیک شدن مریخ و اورانوس، ۴ ژوئیه ۲۰۲۶</string>
-    <string name="time_travel_solar_eclipse_2026">خسوف کل خورشید، ۱۲ آگوست ۲۰۲۶</string>
-    <string name="time_travel_perseids_2026">بارش شهاب پرسئیدها، ۱۲-۱۳ آگوست ۲۰۲۶</string>
-    <string name="time_travel_lunar_eclipse_aug_2026" translation_description="Name of an astronomical event in the time travel picker. Keep the date format suitable for your locale.">خسوف جزئی، ۲۸ اوت ۲۰۲۶</string>
-    <string name="time_travel_jupiter_occultation_2026">پوشش ماه بر مشتری، ۶ اکتبر ۲۰۲۶</string>
-    <string name="time_travel_geminids_2026">بارش شهاب جوزائیدها، ۱۳-۱۴ دسامبر ۲۰۲۶</string>
-    <string name="time_travel_supermoon_2026">ابرماه شب کریسمس، ۲۴ دسامبر ۲۰۲۶</string>
     <string name="time_travel_mercury_transit_2016">عبور عطارد از ۹ مه ۲۰۱۶</string>
     <string name="time_travel_solar_eclipse_2024">خورشیدگرفتگی خورشیدی آمریکای شمالی ۸ آوریل ۲۰۲۴</string>
     <string name="time_travel_apollo_11">فرود ماه آپولو ۱۱</string>
