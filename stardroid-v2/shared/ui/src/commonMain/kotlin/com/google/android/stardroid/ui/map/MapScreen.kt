@@ -636,7 +636,13 @@ fun MapScreen(
                     // it to step out of the way.
                     .onSizeChanged { timeTravelPlayerHeightPx = it.height },
             ) {
-                TimeTravelPlayer(timeTravelViewModel)
+                val anchor by mapViewModel.timeTravelAnchor.collectAsStateWithLifecycle()
+                TimeTravelPlayer(
+                    timeTravelViewModel,
+                    anchor = anchor,
+                    anchorSelectable = referenceFrame == ReferenceFrame.MANUAL,
+                    onAnchorSelected = mapViewModel::setTimeTravelAnchor,
+                )
             }
         }
 
