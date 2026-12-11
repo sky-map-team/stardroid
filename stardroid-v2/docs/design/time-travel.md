@@ -75,8 +75,10 @@ anything takes — where a planet rises, where it transits, whether it clears th
 The Sun and Moon are available as *camera* anchors. Note that the Sun is deliberately
 **not** offered as a *trail* frame — see Part 3 for why the two diverge.
 
-**Ground is the default in both modes.** It matches physical intuition and it is what
-sensor mode already does.
+**Ground is the default while time travelling**, in both manual and sensor mode. It matches
+physical intuition and it is what sensor mode already does. Outside time travel nothing
+changes: manual mode keeps holding RA/Dec as it does today, so an object you have zoomed in
+on does not drift off screen.
 
 ### Why sensor mode gets no choice
 
@@ -230,6 +232,16 @@ Chips select the span: **±3h / tonight / ±1d / ±1mo / ±1y** (the mockup uses
 ±1w / ±4mo to exercise the range). "Tonight" is the one worth calling out — not an instant
 like "next sunset" but a *window*, dusk → dawn, which is the single most common real
 question and is currently three interactions away.
+
+### Where the scrubber is centred
+
+On the time you travelled to. After a jump to 1969 the window sits around 1969; the "now"
+mark is drawn only when the present falls inside the window.
+
+### Whole-day playback
+
+At 1 day/sec and faster the sky must show whole-day steps, not a whirl. `TimeTravelClock`
+already does this; the new controls must keep it, including for a flung rate that fast.
 
 ## Part 3 — Trails
 
@@ -472,6 +484,24 @@ The player rides the existing chrome `AnimatedVisibility` container, so it inher
 tap-to-show, auto-hide on the `INITIAL_CHROME_FLASH_MS` linger, and hide-during-search with
 no new visibility state — the same argument `map-hud.md` makes for the HUD.
 
+## Time travel with AR mode
+
+The two must work together. The case to design for: point the camera at your house, travel
+to this evening, see where the Sun will go down, and photograph it.
+
+- **Anchor.** AR forces sensor mode, so the view is ground-anchored and the drawn sky moves
+  against the real scene. Nothing to choose.
+- **The shutter keeps its place at bottom centre, above whatever is below it.** With the
+  player expanded it sits above the player; collapsed to the top chip, it sits where it does
+  today. It is never hidden or covered. Snackbars stay above the shutter, and the AR panel's
+  height reserve includes the player. Check on a device that the stack does not cover too
+  much of the horizon; if it does, collapse the player by default in AR.
+- **A shared photo says what time it shows.** While travelling, the camera image is the
+  present and the drawn sky is not, so the shared image is labelled with the simulated date
+  and time.
+- **Gestures.** A one-finger drag on the sky stays drag-to-align; drags that start on the
+  player or scrubber never reach it.
+
 ## Part 5 — Popular dates
 
 The shipped picker is richer than a scrubber can replace and must not be lost: **19
@@ -485,9 +515,10 @@ time plus something to look at. That is why the scrubber does not subsume it.
 
 What changes:
 
-- **The dialog becomes a sheet**, sibling to the Layers and ⋮ sheets (D57), opened by
-  **tapping the date readout**. The readout is the affordance, so no button is spent on it
-  and presets cost no permanent pixels.
+- **The dialog becomes a sheet**, sibling to the Layers and ⋮ sheets (D57). It is the one
+  place to jump to a time: opened from today's time-travel entry point, and while travelling
+  by **tapping the date readout**, so no extra button is spent on it.
+- **Pick date and pick time stay**, at the top of the sheet, reusing the current pickers.
 - **Grouped by how you reach for them** — *Tonight* (computed, relative to where the clock
   already is), *Coming up* (dated, future), *From the past* (historical). The flat dropdown
   put a 1969 Moon landing adjacent to tonight's sunset.
@@ -535,59 +566,50 @@ independent ports of the math, not a live render.
 
 ## Slicing
 
-1. **Trails, horizon frame** — the frame rotation in `:core:astronomy`, polyline sampling
-   + cache, the info-card rows. **Needs none of the rest of this design**: it works in real
-   time, in sensor mode, and answers "where will this be tonight?" and "where does the Sun
-   set?" on its own. Promoted from last in the first draft, where it was wrongly gated
-   behind the scrubber.
-2. **Anchors** — `reanchor` in `MapViewModel`, ground default in manual mode, the anchor
-   pill + menu, sensor-mode greying, auto-level suppression for object anchors. Ships the
-   correctness fix (manual mode currently defaults to the wrong frame) independently of any
-   new UI surface. Adds the star frame to trails as a by-product.
-3. **The player re-housed** — bottom anchoring, collapse/expand, the chip. Pure chrome
-   work; no new time behavior. Resolves the HUD collision.
-4. **The scrubber** — track rendering (twilight bands, object-up strip, event marks),
-   drag-to-position, window zoom, fling-to-play, the ladder menu. The largest slice; the
-   velocity calibration above is the risk to retire first.
-5. **Presets re-housed** — the sheet, grouping, relative times, greyed past events,
-   window-zoom-on-arrival.
+Reuse what has been built since this design was drafted (shared UI, info card, Tonight
+sheet, event solvers) wherever it makes sense, rather than building to the mockups.
 
-Slices 1–3 are each independently shippable and each fixes or adds something on its own.
-Slice 4 depends on 3 (the scrubber wants the bottom real estate). Slice 1 gains its second
-frame from slice 2 but does not need it.
+0. **Events** — replace the hand-dated 2026 entries with computed ones.
+1. **Anchors, ground and sky** — `reanchor` in `MapViewModel`, ground default while
+   travelling, sensor-mode greying.
+2. **The player re-housed** — bottom anchoring, collapse/expand, the chip, and fitting it
+   with the AR shutter. The time label on shared photos goes with this.
+3. **The scrubber** (needs 1 and 2), in three parts:
+   a. drag-to-position, window zoom, centring;
+   b. twilight bands, object-up strip, event marks;
+   c. play/pause and the speed menu; then fling-to-play as a separate change, so it can be
+      tried on a device and dropped.
+4. **Jump-to sheet** (needs 0 and 3a) — date and time pickers, grouped presets,
+   window-zoom-on-arrival.
+5. **Object anchor** — "Track through time", auto-level suppression.
+6. **Trails**, last — frame math in `:core:astronomy`, drawing and info-card rows, then the
+   list in the Layers sheet and tap-to-remove.
 
 ## Open questions
 
-1. **Is fling-to-play too clever?** It is elegant and deletes a row, but it is a discovered
-   gesture, and playback is the thing v1 users already know how to do. The mitigation is
-   that they need never discover it — the rate pill's long-press menu offers the named
-   ladder and a short tap stops, so fling is the *fast* path, not the *only* path. The
-   conservative alternative is a single play/pause button beside the rate pill.
+1. **Fling-to-play** — undecided until it can be tried on a device (slice 3c).
 2. **Landscape.** The action cluster moves to a bottom-anchored right-edge column in
    landscape (D57), which a full-width bottom player would collide with. Likely answer: the
-   player insets its right edge by the cluster's width, as the rail budget handles the left.
-   Needs checking on a device before committing.
-3. **Does the anchor persist across sessions?** Leaning no — ground every launch, with the
-   anchor as a per-session choice, so nobody is stranded in a frame they set last week and
-   forgot.
-4. **Should returning to now be non-destructive?** Leaving travel currently forgets where
-   you were. A "back to 10pm" affordance after returning costs little and matches how people
-   compare — but it is a new surface, so it is listed rather than assumed.
-5. **The transition sweep.** The 2.5 s smoothstep (`TransitioningClock`) is right for a
-   six-hour jump and disorienting for a four-century one. Proposal: cap angular sky velocity
-   instead of duration — short jumps sweep, long jumps cross-fade. Worth fixing regardless
-   of the rest of this design.
-6. **Trail sample density** — fixed sample count per trail, or adaptive to the window span?
-   Fixed is simpler and probably sufficient given the cache; adaptive matters only if
-   month-scale trails visibly polygonize.
-7. *(Resolved — a Trails **list** in the Layers sheet, plus tap-the-trail. See
-   "Finding and clearing trails" in Part 3.)*
-8. *(Resolved — a trail's frame stays as set. See below.)*
+   player insets its right edge by the cluster's width. Needs checking on a device.
+3. **Trails**, to be settled when slice 6 starts: whether they survive a restart and how many
+   are allowed; how long each trail is per object and frame; whether satellites get them;
+   sample density (fixed or adaptive).
+
+### Decided 2026-12-11
+
+- **Ground is the default only while time travelling.**
+- **The scrubber centres on the time travelled to.**
+- **Nothing here persists across sessions**, the anchor included.
+- **No "back to 10pm"** after returning to now, for now.
+- **The 2.5 s transition sweep stays as it is.**
+- **Whole-day steps at 1 day/sec and faster stay.**
+- **Tap-to-travel from the Tonight timeline or an info card's Upcoming rows** is deferred.
+- **Trails are built last.**
 
 ### Resolved this round
 
 - **Trails are standalone**, not a time-travel sub-feature — they work in real time and in
-  sensor mode, and move to slice 1.
+  sensor mode, and are built last (slice 6).
 - **No Layers-sheet toggle.** A boolean cannot carry object-plus-frame, and a global
   off-switch for individually-created things is a control without a job.
 - **The Sun is cut as a trail frame** (it is below the horizon in use, its trail is
