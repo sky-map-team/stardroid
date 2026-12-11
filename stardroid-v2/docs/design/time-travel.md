@@ -623,3 +623,70 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
   rise?"), and silently re-framing it would change the answer without being asked. It also
   lets two trails hold different frames at once, which a follow-the-anchor rule could not
   express.
+
+## Build status (2026-12-11)
+
+Enough to pick this work up cold. Delete this section once the PRs have merged and the open
+items have moved into the design above.
+
+### Pull requests
+
+All three are drafts and pass review with nothing blocking.
+
+| Slice | PR | Branch | Base | Head reviewed |
+|---|---|---|---|---|
+| 0, computed events | #1512 | `feature/time-travel-computed-events` | `master` | `85c030c25` |
+| 1, ground and sky anchors | #1513 | `feature/time-travel-anchors` | `master` | `f817c1791` |
+| 2, player at the bottom | #1514 | `feature/time-travel-player` | #1513's branch | `01f6c066a` |
+
+Merge #1512, then #1513, then retarget #1514 to `master`. #1512 and #1514 conflict in the
+imports of `MapScreen.kt`; keep both sides.
+
+A build of all three was installed on a Pixel 5 on 2026-12-11. Device testing by the
+maintainer is still outstanding, including AR: whether the player plus shutter covers too
+much horizon (if so, start collapsed in AR), and landscape, where the layer rail may reach
+the player.
+
+Slices 3–6 are not started.
+
+### Decided during the build
+
+- "Next eclipse" and "Next shower" always move past the event the clock is already at.
+- "Next lunar eclipse" only picks eclipses with the Moon up here at some point during them.
+- The ground stays held during the sweep back to now.
+- Picking a new date mid-trip keeps the chosen anchor; it resets to ground after returning to
+  now. (As built; not yet confirmed.)
+- The player arrives expanded and collapses to a chip at top centre.
+- Planet parade, conjunction, occultation and supermoon presets were dropped: nothing computes
+  them.
+
+### Open
+
+1. **Time travel and search.** Presets with a target start search mode, which hides the
+   chrome, so the player arrives collapsed. The maintainer may rethink search altogether in
+   separate work. Proposed meanwhile, not agreed: in manual mode just slew to the object, with
+   no search UI; in sensor and AR mode keep only the arrow, with a dismissible label above the
+   player, and drop it once the object has been on screen for a moment.
+2. **Lunar eclipse arrival.** The preset goes to greatest eclipse, when the Moon may be below
+   the horizon even though it is up for part of the eclipse. Should it land on a moment when
+   the Moon is up?
+
+### Review findings on #1514 not yet fixed
+
+- `mockups/map-hud.html` still draws the player at the top.
+- The AR shutter covers the search bar's buttons during a search (predates the PR).
+- A photo shared during the 2.5 s glide home has no time label; label while a trip is active.
+- If an AR still fails, the map-only fallback keeps the label from the moment of the tap.
+- Anchor hints queue, so a stale hint can contradict the selected anchor.
+
+### Ideas raised, not yet agreed or scheduled
+
+Suggested order:
+
+- **More historical events:** discovery of Uranus (1781-03-13) and Neptune (1846-09-23), the
+  1919-05-29 eclipse that tested relativity, the 2012-06-06 transit of Venus. Check exact
+  times. Eclipses only look right from where they were visible.
+- **Remote Config events**, alongside the jump-to sheet (slice 4): one parameter listing date,
+  target and per-language title, like `remote-announcements.md`. fdroid gets none.
+- **Conjunction prediction:** find closest approaches between planets and the Moon, skipping
+  pairs too near the Sun. Its own PR; the Tonight sheet could use it too.
