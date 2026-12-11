@@ -11,8 +11,9 @@ package com.google.android.stardroid.time
 
 /**
  * What a time-travel preset resolves against: now, the next occurrence of something (sunset, lunar
- * phase, eclipse, meteor shower peak) from the app clock, or a fixed instant. The presets themselves, with their localized labels, are
- * `:app`'s `TimeTravelEvents`; the screen logic needs only this.
+ * phase, eclipse, meteor shower peak) from the app clock, or a fixed instant. The presets
+ * themselves, with their localized labels, are `:shared:ui`'s `TimeTravelEvents`; the screen
+ * logic needs only this.
  */
 enum class TimeTravelEventType {
     NOW,
