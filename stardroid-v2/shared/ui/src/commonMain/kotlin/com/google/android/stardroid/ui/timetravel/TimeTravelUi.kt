@@ -60,6 +60,7 @@ import com.google.android.stardroid.time.TimeTravelEvents
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberDateTimeFormatter
 import com.google.android.stardroid.ui.common.rememberIs24HourClock
+import com.google.android.stardroid.ui.map.TimeTravelAnchor
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.time_travel_10minute_speed
 import com.google.android.stardroid.ui.resources.time_travel_10minute_speed_back
@@ -106,7 +107,12 @@ import kotlin.time.ExperimentalTime
  * the speed step (v1's `<`/`>` labels), and the readout ticks in with a slide.
  */
 @Composable
-fun TimeTravelPlayer(viewModel: TimeTravelViewModel) {
+fun TimeTravelPlayer(
+    viewModel: TimeTravelViewModel,
+    anchor: TimeTravelAnchor,
+    anchorSelectable: Boolean,
+    onAnchorSelected: (TimeTravelAnchor) -> Unit,
+) {
     val currentTime by viewModel.currentTime.collectAsStateWithLifecycle()
     val rate by viewModel.rateSecondsPerSecond.collectAsStateWithLifecycle()
     val formatter = rememberDateTimeFormatter()
@@ -159,6 +165,12 @@ fun TimeTravelPlayer(viewModel: TimeTravelViewModel) {
                 Text(
                     stringResource(rateLabel(rate)),
                     style = MaterialTheme.typography.bodySmall,
+                )
+                TimeTravelAnchorControl(
+                    anchor = anchor,
+                    selectable = anchorSelectable,
+                    onSelect = onAnchorSelected,
+                    modifier = Modifier.padding(start = 8.dp),
                 )
             }
             Row {
