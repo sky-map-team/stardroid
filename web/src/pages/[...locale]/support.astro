@@ -1,8 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
-import Campaign from '../../components/Campaign.astro';
 import links from '../../data/links.json';
-import campaign from '../../data/campaign.json';
 import { useT, currentLocale, staticLocalePaths } from '../../i18n';
 
 export const getStaticPaths = staticLocalePaths;
@@ -10,24 +8,16 @@ const locale = currentLocale(Astro);
 const t = useT(locale);
 ---
 <Base title={t('meta.support.title')} description={t('meta.support.description')} noindex>
-  <Campaign cta={false} />
   <article class="wrap prose">
     <h1>{t('support.title')}</h1>
     <p>{t('support.body')}</p>
-    <p class="muted" id="campaign-note" hidden data-until={campaign.until}>
-      {t('support.campaignNote')}
-    </p>
     <p><a class="btn primary" id="go" href={links.supportExternal}>{t('support.continue')}</a></p>
     <p class="muted">{t('support.redirecting')}</p>
   </article>
   <!-- Visits to this page are the donation-intent count in Cloudflare Web Analytics. -->
   <script is:inline>
     (function () {
-      var note = document.getElementById('campaign-note');
-      var live = new Date() <= new Date(note.dataset.until + 'T23:59:59');
-      if (live) note.hidden = false;
-      // Longer delay during the campaign so the message can be read.
-      setTimeout(function () { location.replace(document.getElementById('go').href); }, live ? 6000 : 1500);
+      setTimeout(function () { location.replace(document.getElementById('go').href); }, 1500);
     })();
   </script>
 </Base>

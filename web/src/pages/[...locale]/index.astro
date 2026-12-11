@@ -9,7 +9,6 @@ import shotSearch from '../../assets/shot-search.png';
 import shotInfo from '../../assets/shot-info.png';
 import shotTime from '../../assets/shot-time.png';
 import shotNight from '../../assets/shot-night.png';
-import Campaign from '../../components/Campaign.astro';
 import { useT, currentLocale, englishLang, staticLocalePaths, localePath } from '../../i18n';
 import quotes from '../../data/quotes.json';
 import links from '../../data/links.json';
@@ -29,11 +28,13 @@ const features = [
   { id: 'info', img: shotInfo, alt: t('feat.info.alt') },
   { id: 'time', img: shotTime, alt: t('feat.time.alt') },
   { id: 'night', img: shotNight, alt: t('feat.night.alt') },
+  // No screenshots yet for these two, so they render as text.
+  { id: 'sats', img: undefined, alt: '' },
+  { id: 'sky', img: undefined, alt: '' },
 ] as const;
 const v2 = [1, 2, 3, 4, 5, 6] as const;
 ---
 <Base>
-  <Campaign />
   {links.appstore && (
     <a class="announce" href={links.appstore}>{t('banner.ios')} <span aria-hidden="true">→</span></a>
   )}
@@ -63,7 +64,7 @@ const v2 = [1, 2, 3, 4, 5, 6] as const;
     <div class="grid">
       {features.map((f) => (
         <figure>
-          <Image src={f.img} alt={f.alt} widths={[240, 360, 480]} sizes="(min-width: 900px) 22vw, 45vw" />
+          {f.img && <Image src={f.img} alt={f.alt} widths={[240, 360, 480]} sizes="(min-width: 900px) 30vw, 45vw" />}
           <figcaption>
             <h3>{t(`feat.${f.id}.t`)}</h3>
             <p class="muted">{t(`feat.${f.id}.d`)}</p>
@@ -128,9 +129,10 @@ const v2 = [1, 2, 3, 4, 5, 6] as const;
   .ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
   .shot { width: 100%; max-width: 360px; height: auto; justify-self: center; border-radius: 28px; border: 1px solid var(--outline-variant); }
   .features { padding-block: 3rem; }
-  .grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .grid { display: grid; gap: 2.5rem 2rem; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
   figure { margin: 0; }
-  figure img { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--outline-variant); }
+  figure img { width: 100%; max-width: 280px; display: block; margin-inline: auto; height: auto; border-radius: 20px; border: 1px solid var(--outline-variant); }
   figcaption h3 { margin: 1rem 0 .25rem; font-size: 1.15rem; }
   figcaption p { margin: 0; font-size: .95rem; }
   .band { background: var(--surface); border-block: 1px solid var(--outline-variant); padding-block: 4rem; margin-block: 3rem; }
