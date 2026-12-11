@@ -1,0 +1,5 @@
+• Vælg, hvor lyssvag himlen skal være: forudindstillinger til der, hvor du er, fra en oplyst by til en mørk nat på landet, plus en skyder til svageste objekt.
+• Tjek min himmel: fortæl os, hvilke stjerner du kan se, så indstiller den skyderen for dig.
+• En mere naturlig himmel: jævne stjernestørrelser og ægte farver, der tynder ud mod horisonten.
+• Infokort viser aktuelle størrelsesklasser; Sky Map følger din iOS-sprogindstilling for appen.
+• Diverse forbedringer og fejlrettelser.

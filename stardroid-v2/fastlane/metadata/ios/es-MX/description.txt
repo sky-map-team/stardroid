@@ -1,0 +1,21 @@
+Gratis, de código abierto y sin anuncios ni cuenta. Sky Map es la app original de apuntar con el teléfono al cielo: levanta tu iPhone o iPad y mira las estrellas, planetas, constelaciones y nebulosas que tienes delante, dibujados según tu ubicación.
+
+EXPLORA EL CIELO
+• Apunta y encuentra: mueve tu dispositivo y el cielo se mueve contigo
+• Busca cualquier objeto y Sky Map te indica el camino
+• Toca un objeto para ver sus detalles, datos curiosos y una foto
+• Viaja en el tiempo: observa el cielo tal como fue o será en cualquier fecha
+• Ajústalo a tu cielo, desde una ciudad iluminada hasta una noche oscura en el campo, para que veas las estrellas que realmente puedes ver
+• El modo noche mantiene tus ojos adaptados a la oscuridad
+
+ENTÉRATE DE LO QUE VIENE
+• Esta noche: la Luna, los planetas visibles, las lluvias de meteoros y los pasos de satélites de un vistazo
+• Alertas opcionales de lluvias de meteoros, eclipses lunares y solares, y pasos de la Estación Espacial Internacional y de la estación espacial china Tiangong
+• Los widgets para tu pantalla de inicio y pantalla de bloqueo muestran la fase de la Luna y los próximos eventos
+
+NUESTRA HISTORIA
+Google Sky Map nació en 2009 como un "proyecto del 20 %" en Google Pittsburgh. Fue la primera app en mostrarte lo que hay sobre tu cabeza con solo levantar el teléfono. Ahora llamada Sky Map, lleva más de una década como proyecto independiente de código abierto, aún mantenido por algunos de sus desarrolladores originales.
+
+La ubicación es opcional: puedes concederla o introducir un lugar manualmente. Las estadísticas de uso no se vinculan a tu nombre ni a tu cuenta, y puedes desactivarlas en Ajustes. Si disfrutas de Sky Map, puedes dejar una propina opcional en la pantalla de Soporte. Las propinas son las únicas compras dentro de la app y no desbloquean nada: todas las funciones son gratuitas.
+
+Sigue a @skymapdevs en X e Instagram, y a @sky.map.devs en TikTok.

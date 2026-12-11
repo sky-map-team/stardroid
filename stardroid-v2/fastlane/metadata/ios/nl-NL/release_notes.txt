@@ -1,0 +1,5 @@
+• Kies hoe zwak de sterrenhemel wordt: voorinstellingen voor waar je bent, van een verlichte stad tot een donkere nacht op het platteland, plus een schuifregelaar voor Zwakste object.
+• Controleer mijn hemel: geef aan welke sterren je kunt zien en de app stelt de schuifregelaar voor je in.
+• Een natuurlijkere hemel: vloeiende stergroottes en echte kleuren, die richting de horizon uitdunnen.
+• Infokaarten tonen actuele magnituden; Sky Map volgt je iOS-taalinstelling per app.
+• Diverse verbeteringen en bugfixes.

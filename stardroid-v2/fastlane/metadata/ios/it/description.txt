@@ -1,0 +1,21 @@
+Gratis, open source, senza pubblicità né account. Sky Map è l'app originale per puntare il telefono verso il cielo: solleva il tuo iPhone o iPad per vedere stelle, pianeti, costellazioni e nebulose davanti a te, disegnati in base a dove ti trovi.
+
+ESPLORA IL CIELO
+• Punta e trova: muovi il dispositivo e il cielo si muove con te
+• Cerca qualsiasi oggetto e Sky Map ti indica la direzione
+• Tocca un oggetto per vederne dettagli, curiosità e una foto
+• Viaggia nel tempo: osserva il cielo com'era o come sarà, in qualsiasi data
+• Adatta il cielo al luogo in cui ti trovi, da una città illuminata a una notte buia in campagna, per mostrarti le stelle che puoi vedere davvero
+• La modalità notte mantiene i tuoi occhi abituati al buio
+
+SCOPRI I PROSSIMI EVENTI
+• Stasera: la Luna, i pianeti visibili, gli sciami meteorici e i passaggi dei satelliti a colpo d'occhio
+• Avvisi facoltativi per sciami meteorici, eclissi lunari e solari, e passaggi della Stazione Spaziale Internazionale e della stazione spaziale cinese Tiangong
+• Widget per la schermata Home e la schermata di blocco mostrano la fase lunare e i prossimi eventi
+
+LA NOSTRA STORIA
+Google Sky Map è nata nel 2009 come "progetto 20%" presso Google Pittsburgh. È stata la prima app a mostrarti cosa c'è sopra la tua testa semplicemente sollevando il telefono. Oggi si chiama Sky Map ed è un progetto open source indipendente da oltre un decennio, ancora mantenuto da alcuni degli sviluppatori originali.
+
+La posizione è facoltativa: puoi consentirne l'accesso oppure inserire un luogo manualmente. Le statistiche d'uso non sono collegate al tuo nome o al tuo account e puoi disattivarle nelle Impostazioni. Se Sky Map ti piace, puoi lasciare una mancia facoltativa nella schermata Supporto. Le mance sono gli unici acquisti in-app e non sbloccano nulla: tutte le funzioni sono gratuite.
+
+Segui @skymapdevs su X e Instagram, e @sky.map.devs su TikTok.

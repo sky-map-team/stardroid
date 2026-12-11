@@ -154,3 +154,17 @@ names_field = "names"
 type = "fastlane"
 name = "playstore"
 path = "fastlane/metadata/android"
+
+# App Store listing. name.txt is the brand and stays English-only, so it is left out of files.
+[[sources]]
+type = "fastlane"
+name = "appstore"
+store = "appstore"
+path = "fastlane/metadata/ios"
+files = [
+    "description.txt",
+    "subtitle.txt",
+    "keywords.txt",
+    "promotional_text.txt",
+    "release_notes.txt",
+]

@@ -1,0 +1,21 @@
+Darmowa, open source, bez reklam i bez konta. Sky Map to oryginalna aplikacja typu „skieruj telefon na niebo”: unieś iPhone'a lub iPada i zobacz przed sobą gwiazdy, planety, gwiazdozbiory oraz mgławice widoczne z miejsca, w którym jesteś.
+
+ODKRYWAJ NIEBO
+• Skieruj i znajdź: poruszaj urządzeniem, a niebo będzie poruszać się razem z Tobą
+• Wyszukaj dowolny obiekt, a Sky Map wskaże Ci kierunek
+• Stuknij obiekt, aby zobaczyć szczegóły, ciekawostki i zdjęcie
+• Podróże w czasie: zobacz niebo takie, jakie było lub będzie w dowolnym dniu
+• Dopasuj widok do swojego nieba – od jasnego miasta po ciemną wiejską noc – aby widzieć tylko te gwiazdy, które naprawdę możesz dostrzec
+• Tryb nocny zachowuje adaptację wzroku do ciemności
+
+SPRAWDŹ, CO NADCHODZI
+• Dziś w nocy: Księżyc, widoczne planety, roje meteorów i przeloty satelitów w skrócie
+• Opcjonalne powiadomienia o rojach meteorów, zaćmieniach Księżyca i Słońca oraz przelotach Międzynarodowej Stacji Kosmicznej i chińskiej stacji kosmicznej Tiangong
+• Widżety na ekran główny i ekran blokady pokazują fazę Księżyca oraz nadchodzące zjawiska
+
+NASZA HISTORIA
+Aplikacja Google Sky Map powstała w 2009 roku jako projekt „20%” w biurze Google w Pittsburghu. Była to pierwsza aplikacja pokazująca, co znajduje się nad Twoją głową, po prostu po uniesieniu telefonu. Dziś nosi nazwę Sky Map i od ponad dekady jest niezależnym projektem open source, wciąż rozwijanym przez część pierwotnych twórców.
+
+Lokalizacja jest opcjonalna: możesz na nią zezwolić albo wpisać miejsce ręcznie. Statystyki użycia nie są powiązane z Twoim imieniem ani kontem i możesz je wyłączyć w Ustawieniach. Jeśli podoba Ci się Sky Map, możesz zostawić dobrowolny napiwek na ekranie Wsparcia. Napiwki to jedyne zakupy w aplikacji i niczego nie odblokowują – każda funkcja jest darmowa.
+
+Obserwuj @skymapdevs na platformach X i Instagram oraz @sky.map.devs na TikToku.

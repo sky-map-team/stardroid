@@ -9143,6 +9143,26 @@ keys = [
     "satellite/25544:size",
 ]
 
+[same_as_parent.appstore."subtitle.txt".en-GB]
+keys = [
+    "subtitle.txt",
+]
+
+[same_as_parent.appstore."keywords.txt".en-GB]
+keys = [
+    "keywords.txt",
+]
+
+[same_as_parent.appstore."description.txt".en-GB]
+keys = [
+    "description.txt",
+]
+
+[same_as_parent.appstore."promotional_text.txt".en-GB]
+keys = [
+    "promotional_text.txt",
+]
+
 [human_translated.object-types."types.json".fr]
 keys = [
     "constellation",
@@ -85691,3 +85711,393 @@ star = "Star"
 "star.double" = "Double star"
 "star.nova" = "Recurrent nova"
 star_cloud = "Star cloud"
+
+[source_snapshot.appstore."subtitle.txt".sk]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".ar]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".en-GB]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".zh-Hant]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".zh-Hans]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".cs]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".da]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".de]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".el]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".es]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".fr]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".hi]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".id]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".it]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".ja]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".ko]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".ms]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".nb]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".nl]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".pl]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".pt]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".sl]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".sv]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".th]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".tr]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."subtitle.txt".uk]
+"subtitle.txt" = "Ad-Free Planetarium & Star Map"
+
+[source_snapshot.appstore."keywords.txt".sk]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".ar]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".en-GB]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".zh-Hant]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".zh-Hans]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".cs]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".da]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".de]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".el]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".es]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".fr]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".hi]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".id]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".it]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".ja]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".ko]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".ms]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".nb]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".nl]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".pl]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".pt]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".sl]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".sv]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".th]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".tr]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."keywords.txt".uk]
+"keywords.txt" = "stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse"
+
+[source_snapshot.appstore."description.txt".sk]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".ar]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".en-GB]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".zh-Hant]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".zh-Hans]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".cs]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".da]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".de]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".el]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".es]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".fr]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".hi]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".id]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".it]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".ja]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".ko]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".ms]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".nb]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".nl]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".pl]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".pt]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".sl]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".sv]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".th]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".tr]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."description.txt".uk]
+"description.txt" = "Free, open source, and no ads or account. Sky Map is the original point-your-phone-at-the-sky app: hold up your iPhone or iPad and see the stars, planets, constellations and nebulae in front of you, drawn for where you are.\n\nEXPLORE THE SKY\n• Point and find: move your device and the sky moves with you\n• Search for any object and Sky Map points the way\n• Tap an object for its details, fun facts and a photo\n• Time travel: see the sky as it was or will be, at any date\n• Match your own sky, from a bright city to a dark country night, so you see the stars you can really see\n• Night mode keeps your eyes adapted in the dark\n\nKNOW WHAT'S COMING UP\n• Tonight: the Moon, visible planets, meteor showers and satellite passes at a glance\n• Optional alerts for meteor showers, lunar and solar eclipses, and passes of the International Space Station and China's Tiangong space station\n• Widgets for your Home Screen and Lock Screen show the Moon's phase and upcoming events\n\nOUR STORY\nGoogle Sky Map began in 2009 as a \"20% project\" at Google Pittsburgh. It was the first app to show you what is overhead just by holding up a phone. Now called Sky Map, it has been an independent open-source project for well over a decade, still maintained by some of the original developers.\n\nLocation is optional: allow it, or enter a place yourself. Usage statistics are not linked to your name or account, and you can turn them off in Settings. If you enjoy Sky Map, you can leave an optional tip on the Support screen. Tips are the only in-app purchases, and they don't unlock anything: every feature is free.\n\nFollow @skymapdevs on X and Instagram, and @sky.map.devs on TikTok."
+
+[source_snapshot.appstore."promotional_text.txt".sk]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".ar]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".en-GB]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".zh-Hant]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".zh-Hans]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".cs]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".da]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".de]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".el]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".es]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".fr]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".hi]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".id]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".it]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".ja]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".ko]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".ms]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".nb]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".nl]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".pl]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".pt]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".sl]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".sv]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".th]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".tr]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."promotional_text.txt".uk]
+"promotional_text.txt" = "The original Sky Map, now on iPhone and iPad. Point your device at the sky and find out what you're looking at. Free, open source, no ads."
+
+[source_snapshot.appstore."release_notes.txt".sk]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".ar]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".en-GB]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".zh-Hant]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".zh-Hans]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".cs]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".da]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".de]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".el]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".es]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".fr]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".hi]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".id]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".it]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".ja]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".ko]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".ms]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".nb]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".nl]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".pl]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".pt]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".sl]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".sv]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".th]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".tr]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."
+
+[source_snapshot.appstore."release_notes.txt".uk]
+"release_notes.txt" = "• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.\n• Check my sky: tell us which stars you can see and it sets the slider for you.\n• A more natural sky: smooth star sizes and real colors, thinning toward the horizon.\n• Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.\n• Assorted enhancements and bug fixes."

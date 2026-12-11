@@ -1,0 +1,5 @@
+• Choisissez la limite de visibilité du ciel : des préréglages selon votre lieu, d'une ville lumineuse à une nuit noire à la campagne, ainsi qu'un curseur Objet le plus faible.
+• Vérifier mon ciel : indiquez quelles étoiles vous voyez et il règle le curseur pour vous.
+• Un ciel plus naturel : des tailles d'étoiles progressives et des couleurs réelles, se raréfiant vers l'horizon.
+• Les fiches d'info affichent les magnitudes actuelles ; Sky Map suit le réglage de langue par application d'iOS.
+• Améliorations diverses et corrections de bogues.

@@ -1,0 +1,21 @@
+Gratis, öppen källkod och utan reklam eller konto. Sky Map är originalappen där du riktar mobilen mot himlen: håll upp din iPhone eller iPad och se stjärnorna, planeterna, stjärnbilderna och nebulosorna framför dig, ritade för platsen där du är.
+
+UTFORSKA HIMLEN
+• Peka och hitta: rör på din enhet så följer himlen med
+• Sök efter valfritt objekt så visar Sky Map vägen
+• Tryck på ett objekt för att se detaljer, roliga fakta och ett foto
+• Tidsresor: se himlen som den såg ut eller kommer att se ut, vilket datum som helst
+• Anpassa efter din egen himmel, från en ljus stad till en mörk natt på landet, så att du ser de stjärnor som verkligen syns
+• Nattläge gör att dina ögon håller sig anpassade till mörkret
+
+SE VAD SOM ÄR PÅ GÅNG
+• I kväll: månen, synliga planeter, meteorregn och satellitpassager i en snabb överblick
+• Valfria notiser om meteorregn, mån- och solförmörkelser samt passager av Internationella rymdstationen och Kinas rymdstation Tiangong
+• Widgetar för hemskärmen och låsskärmen visar månens fas och kommande händelser
+
+VÅR HISTORIA
+Google Sky Map började 2009 som ett "20 %-projekt" på Google i Pittsburgh. Det var den första appen som visade vad som finns ovanför dig bara genom att du höll upp mobilen. Nu heter den Sky Map och har varit ett oberoende projekt med öppen källkod i långt över ett decennium, som fortfarande underhålls av några av de ursprungliga utvecklarna.
+
+Platsåtkomst är valfri: tillåt den eller ange en plats själv. Användningsstatistik kopplas inte till ditt namn eller konto, och du kan stänga av den i Inställningar. Om du gillar Sky Map kan du lämna valfri dricks på skärmen Stöd. Dricks är det enda köpet i appen och låser inte upp någonting: alla funktioner är gratis.
+
+Följ @skymapdevs på X och Instagram, och @sky.map.devs på TikTok.

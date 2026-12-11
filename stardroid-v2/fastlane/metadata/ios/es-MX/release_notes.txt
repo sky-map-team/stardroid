@@ -1,0 +1,5 @@
+• Elige hasta qué objetos tenues muestra el cielo: ajustes predefinidos según dónde estés, desde una ciudad iluminada hasta una noche oscura en el campo, además de un control deslizante de Objeto más tenue.
+• Comprobar mi cielo: indícanos qué estrellas puedes ver y ajustará el control deslizante por ti.
+• Un cielo más natural: tamaños de estrellas graduales y colores reales, que se atenúan hacia el horizonte.
+• Las tarjetas de información muestran las magnitudes actuales; Sky Map sigue tu ajuste de idioma por app de iOS.
+• Mejoras varias y corrección de errores.

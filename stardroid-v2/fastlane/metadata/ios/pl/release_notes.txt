@@ -1,0 +1,5 @@
+• Wybierz, jak słabe obiekty widać na niebie: gotowe ustawienia dla miejsca, w którym jesteś — od jasnego miasta po ciemną noc na wsi — oraz suwak „Najsłabszy obiekt”.
+• Sprawdź moje niebo: wskaż, które gwiazdy widzisz, a aplikacja ustawi suwak za Ciebie.
+• Bardziej naturalne niebo: płynne rozmiary i prawdziwe kolory gwiazd, przerzedzających się ku horyzoncie.
+• Karty informacyjne pokazują aktualne wielkości gwiazdowe; Sky Map uwzględnia indywidualne ustawienie języka aplikacji w systemie iOS.
+• Różne ulepszenia i poprawki błędów.

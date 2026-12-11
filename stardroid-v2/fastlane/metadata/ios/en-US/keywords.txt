@@ -1,1 +1,1 @@
-stargazing,astronomy,constellations,stars,planets,telescope,satellite,ISS,moon,night,star finder
+stargazing,astronomy,constellation,planets,telescope,satellite,ISS,moon,night,finder,meteor,eclipse

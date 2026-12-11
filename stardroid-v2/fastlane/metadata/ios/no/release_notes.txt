@@ -1,0 +1,5 @@
+• Velg hvor lyssvake objekter som vises: forhåndsinnstillinger for hvor du er, fra en opplyst by til en mørk natt på landet, pluss en glidebryter for lyssvakeste objekt.
+• Sjekk himmelen min: fortell oss hvilke stjerner du kan se, så stiller den inn glidebryteren for deg.
+• En mer naturlig himmel: jevne stjernestørrelser og ekte farger som tynnes ut mot horisonten.
+• Infokort viser gjeldende magnituder; Sky Map følger språkinnstillingen for appen i iOS.
+• Diverse forbedringer og feilrettinger.
