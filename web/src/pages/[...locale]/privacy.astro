@@ -1,0 +1,24 @@
+---
+import { DEFAULT_LOCALE } from '../../i18n/locales';
+import Base from '../../layouts/Base.astro';
+import quotes from '../../data/quotes.json';
+import { useT, currentLocale, englishLang, staticLocalePaths } from '../../i18n';
+import { Content } from '../../../../PRIVACY_POLICY.md';
+export const getStaticPaths = staticLocalePaths;
+const locale = currentLocale(Astro);
+const t = useT(locale);
+const q = quotes.find((x) => x.placement === 'privacy')!;
+---
+<Base title={t('meta.privacy.title')} description={t('meta.privacy.description')}>
+  <article class="wrap prose">
+    {locale !== DEFAULT_LOCALE && <p class="muted">{t('legal.englishOnly')}</p>}
+    <blockquote class="aside" lang={englishLang(locale)}><p>“{q.text}”</p><footer>{q.label}</footer></blockquote>
+    {locale === DEFAULT_LOCALE ? <Content /> : <div lang="en"><Content /></div>}
+  </article>
+</Base>
+
+<style>
+  .aside { margin: 0 0 2rem; padding: 1rem 1.25rem; border-left: 3px solid var(--star-gold); background: var(--surface); }
+  .aside p { margin: 0 0 .5rem; }
+  .aside footer { font: 500 .8rem var(--data); color: var(--muted); }
+</style>

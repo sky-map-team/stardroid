@@ -4,22 +4,34 @@ import '@fontsource/ibm-plex-sans/400.css';
 import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import '../styles/global.css';
-import { useT } from '../i18n';
+import { useT, currentLocale, localePath, available } from '../i18n';
+import { DEFAULT_LOCALE, NATIVE_NAMES } from '../i18n/locales';
 import { Image } from 'astro:assets';
 import logo from '../assets/logo.png';
 import links from '../data/links.json';
 import SocialLinks from '../components/SocialLinks.astro';
 
 interface Props { title?: string; description?: string; noindex?: boolean }
-const t = useT('en');
+const locale = currentLocale(Astro);
+const t = useT(locale);
 const { title = t('site.title'), description = t('site.description'), noindex = false } = Astro.props;
 // build.format 'file' makes pathname end in .html; the served URL doesn't.
 const cleanPath = Astro.url.pathname.replace(/(^|\/)index\.html$/, '/').replace(/\.html$/, '');
-const canonical = new URL(cleanPath, Astro.site).href;
+// cleanPath keeps the trailing slash of a locale root (`/es/`); URLs are served without one.
+const pagePath = cleanPath.replace(/(.)\/$/, '$1');
+const canonical = new URL(pagePath, Astro.site).href;
+// Path without the locale prefix, to build the other locales' URLs.
+const prefix = `/${locale}`;
+const bare = locale === DEFAULT_LOCALE ? pagePath
+  : pagePath === prefix ? '/'
+  : pagePath.startsWith(`${prefix}/`) ? pagePath.slice(prefix.length)
+  : pagePath;
+const alternates = available.map((l) => ({ l, href: new URL(localePath(l, bare), Astro.site).href }));
+const xDefault = alternates.find((a) => a.l === DEFAULT_LOCALE)!;
 const ogImage = new URL('/og.png', Astro.site).href;
 ---
 <!doctype html>
-<html lang="en">
+<html lang={locale}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -27,6 +39,8 @@ const ogImage = new URL('/og.png', Astro.site).href;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#080c1c" />
     <link rel="canonical" href={canonical} />
+    {!noindex && alternates.length > 1 && alternates.map((a) => <link rel="alternate" hreflang={a.l} href={a.href} />)}
+    {!noindex && alternates.length > 1 && <link rel="alternate" hreflang="x-default" href={xDefault.href} />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -43,10 +57,10 @@ const ogImage = new URL('/og.png', Astro.site).href;
   <body>
     <header class="top">
       <div class="wrap bar">
-        <a class="brand" href="/"><Image src={logo} alt="" width={32} height={32} />{t('site.name')}</a>
+        <a class="brand" href={localePath(locale, '/')}><Image src={logo} alt="" width={32} height={32} />{t('site.name')}</a>
         <nav aria-label="Main">
-          <a href="/history">{t('nav.history')}</a>
-          <a href="/help">{t('nav.help')}</a>
+          <a href={localePath(locale, '/history')}>{t('nav.history')}</a>
+          <a href={localePath(locale, '/help')}>{t('nav.help')}</a>
         </nav>
       </div>
     </header>
@@ -55,11 +69,18 @@ const ogImage = new URL('/og.png', Astro.site).href;
       <div class="wrap foot">
         <nav aria-label="Footer">
           <a href={links.github}>{t('footer.github')}</a>
-          <a href={links.support}>{t('footer.support')}</a>
-          <a href="/privacy">{t('nav.privacy')}</a>
-          <a href="/terms">{t('nav.terms')}</a>
+          <a href={localePath(locale, links.support)}>{t('footer.support')}</a>
+          <a href={localePath(locale, '/privacy')}>{t('nav.privacy')}</a>
+          <a href={localePath(locale, '/terms')}>{t('nav.terms')}</a>
           <a class="muted" href={links.penterakt}>{t('footer.more')}</a>
         </nav>
+        {alternates.length > 1 && (
+          <nav aria-label={t('footer.language')}>
+            {alternates.map((a) => (
+              <a href={localePath(a.l, bare)} lang={a.l} hreflang={a.l} aria-current={a.l === locale ? 'page' : undefined}>{NATIVE_NAMES[a.l]}</a>
+            ))}
+          </nav>
+        )}
         <nav aria-label={t('footer.social')}>
           <SocialLinks />
         </nav>
@@ -81,4 +102,5 @@ const ogImage = new URL('/og.png', Astro.site).href;
   .foot nav { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; }
   .foot nav + nav { margin-top: .5rem; }
   .foot nav a { margin: 0; }
+  .foot nav a[aria-current] { color: var(--starlight); font-weight: 600; }
 </style>

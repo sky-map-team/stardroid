@@ -92,5 +92,7 @@
   "history.4.date": "7 November",
   "history.archive": "From the archive",
   "history.video.note": "Loading the video connects to YouTube.",
-  "history.video.watch": "Watch on YouTube"
+  "history.video.watch": "Watch on YouTube",
+  "footer.language": "Language",
+  "legal.englishOnly": "This page is available in English only."
 }

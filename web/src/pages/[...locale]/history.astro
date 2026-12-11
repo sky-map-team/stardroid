@@ -1,8 +1,10 @@
 ---
-import Base from '../layouts/Base.astro';
-import quotes from '../data/quotes.json';
-import { useT } from '../i18n';
-const t = useT('en');
+import Base from '../../layouts/Base.astro';
+import quotes from '../../data/quotes.json';
+import { useT, currentLocale, englishLang, staticLocalePaths } from '../../i18n';
+export const getStaticPaths = staticLocalePaths;
+const locale = currentLocale(Astro);
+const t = useT(locale);
 const q = quotes.find((x) => x.placement === 'history')!;
 
 const timeline: { year: string; n: 1 | 2 | 3 | 4; date?: 'history.4.date' }[] = [
@@ -26,7 +28,7 @@ const videos = [
       ))}
     </ol>
 
-    <blockquote class="aside"><p>“{q.text}”</p><footer>{q.label}</footer></blockquote>
+    <blockquote class="aside" lang={englishLang(locale)}><p>“{q.text}”</p><footer>{q.label}</footer></blockquote>
 
     <h2 class="vh">{t('history.archive')}</h2>
     <ul class="videos">

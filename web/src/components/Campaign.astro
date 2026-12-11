@@ -1,16 +1,19 @@
 ---
 import campaign from '../data/campaign.json';
 import links from '../data/links.json';
-import { useT } from '../i18n';
+import { DEFAULT_LOCALE } from '../i18n/locales';
+import { useT, currentLocale, localePath, englishLang } from '../i18n';
 
 interface Props { cta?: boolean }
 const { cta = true } = Astro.props;
-const t = useT('en');
+// The campaign text is English-only, so the aside is lang=en; the link text is translated.
+const locale = currentLocale(Astro);
+const t = useT(locale);
 ---
-<aside class="campaign" id="campaign" hidden data-until={campaign.until}>
+<aside class="campaign" id="campaign" hidden data-until={campaign.until} lang={englishLang(locale)}>
   <p>
     {campaign.text} <a href={campaign.schoolUrl}>{campaign.school}</a>{campaign.textEnd}
-    {cta && <> <a href={links.support}>{t('campaign.cta')}</a></>}
+    {cta && <> <a href={localePath(locale, links.support)} lang={locale === DEFAULT_LOCALE ? undefined : locale}>{t('campaign.cta')}</a></>}
   </p>
 </aside>
 <script is:inline>

@@ -1,10 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
-import links from '../data/links.json';
-import { useT } from '../i18n';
-import { Content } from '../../../troubleshooting.md';
+import { DEFAULT_LOCALE } from '../../i18n/locales';
+import Base from '../../layouts/Base.astro';
+import links from '../../data/links.json';
+import { useT, currentLocale, staticLocalePaths } from '../../i18n';
+import { Content } from '../../../../troubleshooting.md';
 
-const t = useT('en');
+export const getStaticPaths = staticLocalePaths;
+const locale = currentLocale(Astro);
+const t = useT(locale);
 ---
 <Base title={t('meta.help.title')} description={t('meta.help.description')}>
   <article class="wrap prose">
@@ -16,7 +19,8 @@ const t = useT('en');
       </ul>
       <p class="hint">{t('help.contact.include')}</p>
     </aside>
-    <Content />
+    {locale !== DEFAULT_LOCALE && <p class="muted">{t('legal.englishOnly')}</p>}
+    {locale === DEFAULT_LOCALE ? <Content /> : <div lang="en"><Content /></div>}
   </article>
 </Base>
 <style>

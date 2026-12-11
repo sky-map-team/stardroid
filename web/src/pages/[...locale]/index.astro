@@ -1,26 +1,28 @@
 ---
 import { Image } from 'astro:assets';
-import Base from '../layouts/Base.astro';
-import playBadge from '../assets/play.png';
-import fdroidBadge from '../assets/fdroid.png';
-import appStoreBadge from '../assets/appstore.svg';
-import hero from '../assets/hero.png';
-import shotSearch from '../assets/shot-search.png';
-import shotInfo from '../assets/shot-info.png';
-import shotTime from '../assets/shot-time.png';
-import shotNight from '../assets/shot-night.png';
-import Campaign from '../components/Campaign.astro';
-import { useT } from '../i18n';
-import quotes from '../data/quotes.json';
-import links from '../data/links.json';
-import stats from '../data/stats.json';
+import Base from '../../layouts/Base.astro';
+import playBadge from '../../assets/play.png';
+import fdroidBadge from '../../assets/fdroid.png';
+import appStoreBadge from '../../assets/appstore.svg';
+import hero from '../../assets/hero.png';
+import shotSearch from '../../assets/shot-search.png';
+import shotInfo from '../../assets/shot-info.png';
+import shotTime from '../../assets/shot-time.png';
+import shotNight from '../../assets/shot-night.png';
+import Campaign from '../../components/Campaign.astro';
+import { useT, currentLocale, englishLang, staticLocalePaths, localePath } from '../../i18n';
+import quotes from '../../data/quotes.json';
+import links from '../../data/links.json';
+import stats from '../../data/stats.json';
 
-const t = useT('en');
+export const getStaticPaths = staticLocalePaths;
+const locale = currentLocale(Astro);
+const t = useT(locale);
 const shown = [
   stats.rating.verified && { k: `${stats.rating.value}★`, v: t('stats.rating') },
   stats.v2Rating.verified && { k: `${stats.v2Rating.value}★`, v: t('stats.v2Rating') },
   stats.downloads.verified && { k: String(stats.downloads.value), v: t('stats.downloads') },
-  stats.githubStars.verified && { k: stats.githubStars.value.toLocaleString('en'), v: t('stats.githubStars') },
+  stats.githubStars.verified && { k: stats.githubStars.value.toLocaleString(locale), v: t('stats.githubStars') },
 ].filter(Boolean) as { k: string; v: string }[];
 const features = [
   { id: 'search', img: shotSearch, alt: t('feat.search.alt') },
@@ -87,7 +89,7 @@ const v2 = [1, 2, 3, 4, 5, 6] as const;
   <section class="wrap quotes" aria-label={t('quotes.label')}>
     <ul class="qlist" id="qlist">
       {quotes.filter((q) => q.placement === 'carousel').map((q) => (
-        <li><blockquote><p>“{q.text}”</p><footer class="muted">{q.label}</footer></blockquote></li>
+        <li><blockquote lang={englishLang(locale)}><p>“{q.text}”</p><footer class="muted">{q.label}</footer></blockquote></li>
       ))}
     </ul>
   </section>
@@ -96,8 +98,8 @@ const v2 = [1, 2, 3, 4, 5, 6] as const;
     <h2>{t('story.title')}</h2>
     <p class="prose">{t('story.d')}</p>
     <p class="ctas">
-      <a class="btn" href="/history">{t('story.history')}</a>
-      <a class="btn" href={links.support}>{t('footer.support')}</a>
+      <a class="btn" href={localePath(locale, '/history')}>{t('story.history')}</a>
+      <a class="btn" href={localePath(locale, links.support)}>{t('footer.support')}</a>
     </p>
   </section>
   <script is:inline>
