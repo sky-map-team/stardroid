@@ -474,10 +474,11 @@ no new visibility state — the same argument `map-hud.md` makes for the HUD.
 
 ## Part 5 — Popular dates
 
-The shipped picker is richer than a scrubber can replace and must not be lost: **19
-events** — 5 computed (`NOW`, next sunset, next sunrise, next full moon, next new moon),
-10 dated 2026 events, and 4 historical (Apollo 11, the 2024 North American eclipse, the
-2016 Mercury transit, the 2020 Jupiter–Saturn conjunction).
+The shipped picker is richer than a scrubber can replace and must not be lost: **14
+events** — 10 computed (`NOW`, next sunset, next sunrise, next full moon, next new moon,
+next lunar eclipse, next solar eclipse, and the next Lyrids, Perseids and Geminids peaks)
+and 4 historical (Apollo 11, the 2024 North American eclipse, the 2016 Mercury transit,
+the 2020 Jupiter–Saturn conjunction).
 
 Crucially **each carries a `searchTarget`** (D50): the Perseids entry aims the map at the
 radiant, Apollo 11 at the Moon. A preset is not a timestamp, it is a **destination** — a

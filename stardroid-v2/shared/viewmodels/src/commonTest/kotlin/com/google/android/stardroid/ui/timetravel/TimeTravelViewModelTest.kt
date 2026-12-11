@@ -37,7 +37,9 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kotlinx.datetime.Instant
+import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -204,6 +206,19 @@ class TimeTravelViewModelTest {
         }
 
     @Test
+    fun `a solar eclipse more than three years off is still found`() =
+        testScope.runTest {
+            val vm =
+                viewModel(
+                    location = TOKYO,
+                    epochMillis = Instant.parse("2026-12-11T00:00:00Z").toEpochMilliseconds(),
+                )
+            val resolved = assertNotNull(vm.resolve(TimeTravelEventType.NEXT_SOLAR_ECLIPSE, null))
+            assertThat(resolved.toLocalDateTime(TimeZone.UTC).date)
+                .isEqualTo(LocalDate(2030, 6, 1))
+        }
+
+    @Test
     fun `eclipses resolve forward from the visited time`() =
         testScope.runTest {
             val vm = viewModel()
@@ -341,6 +356,7 @@ class TimeTravelViewModelTest {
         private val TROMSO = LatLong(69.65, 18.96)
         private val SUN_ID = CelestialObjectId("planet/sun")
         private val SYDNEY = LatLong(-33.87, 151.21)
+        private val TOKYO = LatLong(35.68, 139.69)
         private val ECLIPSE_TOLERANCE = 15.minutes
         private val PERSEIDS =
             MeteorShower(
