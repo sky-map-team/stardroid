@@ -1,1 +1,0 @@
-<b><font color="#F67E81">Novità nella 2.5</font></b> Scegli il livello di visibilità del cielo con le preimpostazioni per la tua posizione e un cursore Oggetto più debole, oltre a Controlla il mio cielo per adattarlo a ciò che riesci a vedere. Ora le stelle variano in modo fluido per dimensioni e colore. Vari miglioramenti e correzioni.
