@@ -316,9 +316,10 @@ fun MapChrome(
     // Null hides the HUD — the warm-welcome tour renders this chrome with canned state and
     // no live pointing to show.
     hudState: HudState? = null,
-    // Extra top offset for the HUD, so the host can push it below the time-travel player
-    // when both occupy the top band (portrait).
+    // Extra top offset for the HUD, so the host can push it below the time-travel chip.
     hudTopClearance: Dp = 0.dp,
+    // The expanded time-travel player's height, for what has to make room above it; 0 without.
+    playerHeight: Dp = 0.dp,
     onResetAlignment: () -> Unit = {},
     // Null hides the AR exposure/dimmer panel (camera layer off, and always in the tour).
     arUi: ArUiState? = null,
@@ -356,11 +357,11 @@ fun MapChrome(
             actionColumnHeightPx > 0 &&
             hudTopPx + topEndHeightPx + gapPx <= roomAboveActionColumnPx
     val topEndMargin = if (fitsAboveActionColumn) 8.dp else ACTION_COLUMN_CLEARANCE
-    // The AR panel scrolls rather than reach the portrait shutter's band; unbounded until
-    // measured.
+    // The AR panel scrolls rather than reach the portrait shutter's band or the time-travel
+    // player; unbounded until measured.
     val arPanelMaxHeight =
         with(LocalDensity.current) {
-            val reserve = if (landscape) 8.dp else AR_PANEL_BOTTOM_RESERVE
+            val reserve = arPanelBottomReserve(landscape, playerHeight)
             if (chromeHeightPx > 0) {
                 (chromeHeightPx.toDp() - 8.dp - hudTopClearance - reserve).coerceAtLeast(0.dp)
             } else {
@@ -375,7 +376,7 @@ fun MapChrome(
             .windowInsetsPadding(WindowInsets.safeDrawing.exclude(WindowInsets.ime))
             .onSizeChanged { chromeHeightPx = it.height },
     ) {
-        // Top-right (D65): top-centre belongs to the time-travel player, the rail owns the
+        // Top-right (D65): top-centre belongs to the time-travel chip, the rail owns the
         // left edge in landscape, and the action cluster owns the centre of the right edge.
         // While the camera layer is on, the AR panel takes the HUD's slot (the HUD's alignment
         // correction rides along inside it). Both sit above the action column when
@@ -442,7 +443,10 @@ fun MapChrome(
         ChromeZone(
             visible,
             ChromeEdge.START,
-            Modifier.align(Alignment.CenterStart).fillMaxHeight(),
+            Modifier
+                .align(Alignment.CenterStart)
+                .fillMaxHeight()
+                .padding(bottom = railBottomReserve(landscape, playerHeight)),
         ) {
             LayerRail(
                 toggles = toggles,
@@ -1017,11 +1021,6 @@ private fun ActionCluster(
 @Composable
 internal fun isLandscapeWindow(): Boolean =
     LocalWindowInfo.current.containerSize.let { it.width > it.height }
-
-internal val SHUTTER_SIZE: Dp = 56.dp
-
-/** The bottom edge belongs to the shutter now, chrome up or not. */
-internal fun shutterBottomPadding(landscape: Boolean): Dp = if (landscape) 8.dp else 16.dp
 
 /** The in-AR share shutter: a camera-style ring, tinted through the theme for night. */
 @Composable
@@ -1931,9 +1930,3 @@ private fun SatelliteEmptyStateCard() {
         )
     }
 }
-
-/** Right inset that clears the action column: 8 dp edge + 48 dp button + 8 dp gap. */
-private val ACTION_COLUMN_CLEARANCE: Dp = 64.dp
-
-/** Portrait room kept below the AR panel: the shutter, as placed by [shutterBottomPadding]. */
-private val AR_PANEL_BOTTOM_RESERVE: Dp = 136.dp
