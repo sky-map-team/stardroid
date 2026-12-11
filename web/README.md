@@ -7,8 +7,13 @@ root `web/`).
 - `npm run dev` / `npm run build` / `npm run preview`
 - `/privacy`, `/terms` and `/help` are rendered at build time from the repo root's
   `PRIVACY_POLICY.md`, `TERMS.md` and `troubleshooting.md`; edit those, not the pages.
-- Copy lives in `src/i18n/en.json`; use `useT()`. Locale routing is configured in `astro.config.mjs`
-  (English only for now, no prefix).
+- Copy lives in `src/i18n/en.json`; use `useT(locale)` with `currentLocale(Astro)`. Pages sit in
+  `src/pages/[...locale]/` and export `getStaticPaths = staticLocalePaths`; English has no URL
+  prefix, others get `/<code>/...`. Link with `localePath()`.
+- Locales: the list is `src/i18n/locales.ts` (Russian is excluded on purpose). A locale is built
+  only once `src/i18n/<code>.json` exists (missing keys fall back to English), so adding the file
+  turns it on: pages, `hreflang` alternates, sitemap entries and the footer language switcher.
+- `/privacy`, `/terms` and `/help` bodies stay English in every locale, with a note.
 - Numbers and store links: `src/data/stats.json` (shown only when `verified`) and `links.json`.
 - Claims: `docs/claims.md`. Design reference: `docs/design/landing-mockup.html` (visual only;
   its copy contains claims that are false).

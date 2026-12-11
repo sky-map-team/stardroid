@@ -1,16 +1,17 @@
 ---
 import campaign from '../data/campaign.json';
 import links from '../data/links.json';
-import { useT } from '../i18n';
+import { useT, currentLocale, localePath } from '../i18n';
 
 interface Props { cta?: boolean }
 const { cta = true } = Astro.props;
-const t = useT('en');
+const locale = currentLocale(Astro);
+const t = useT(locale);
 ---
-<aside class="campaign" id="campaign" hidden data-until={campaign.until}>
+<aside class="campaign" id="campaign" hidden data-until={campaign.until} lang={locale === 'en' ? undefined : 'en'}>
   <p>
     {campaign.text} <a href={campaign.schoolUrl}>{campaign.school}</a>{campaign.textEnd}
-    {cta && <> <a href={links.support}>{t('campaign.cta')}</a></>}
+    {cta && <> <a href={localePath(locale, links.support)} lang={locale === 'en' ? undefined : locale}>{t('campaign.cta')}</a></>}
   </p>
 </aside>
 <script is:inline>

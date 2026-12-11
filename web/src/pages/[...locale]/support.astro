@@ -1,11 +1,13 @@
 ---
-import Base from '../layouts/Base.astro';
-import Campaign from '../components/Campaign.astro';
-import links from '../data/links.json';
-import campaign from '../data/campaign.json';
-import { useT } from '../i18n';
+import Base from '../../layouts/Base.astro';
+import Campaign from '../../components/Campaign.astro';
+import links from '../../data/links.json';
+import campaign from '../../data/campaign.json';
+import { useT, currentLocale, staticLocalePaths } from '../../i18n';
 
-const t = useT('en');
+export const getStaticPaths = staticLocalePaths;
+const locale = currentLocale(Astro);
+const t = useT(locale);
 ---
 <Base title={t('meta.support.title')} description={t('meta.support.description')} noindex>
   <Campaign cta={false} />

@@ -1,11 +1,40 @@
 import en from './en.json';
+import { DEFAULT_LOCALE, LOCALES, type Locale } from './locales';
 
-export type Locale = 'en';
+export type { Locale };
 export type Key = keyof typeof en;
+type Catalog = Partial<Record<Key, string>>;
 
-const catalogs: Record<Locale, Record<string, string>> = { en };
+const found = import.meta.glob<Catalog>('./*.json', { eager: true, import: 'default' });
+const catalogs: Partial<Record<Locale, Catalog>> = {};
+for (const [path, catalog] of Object.entries(found)) {
+  const code = path.slice(2, -'.json'.length);
+  if ((LOCALES as readonly string[]).includes(code)) catalogs[code as Locale] = catalog;
+}
+
+// English plus every locale that has a catalog file.
+export const available: Locale[] = LOCALES.filter((l) => l === DEFAULT_LOCALE || catalogs[l]);
+
+export function isLocale(value: string | undefined): value is Locale {
+  return (LOCALES as readonly string[]).includes(value ?? '');
+}
 
 // Falls back to English so a missing translation never renders a bare key.
-export function useT(locale: Locale = 'en') {
+export function useT(locale: Locale = DEFAULT_LOCALE) {
   return (key: Key): string => catalogs[locale]?.[key] ?? en[key];
+}
+
+// `/history` -> `/es/history`; the default locale has no prefix.
+export function localePath(locale: Locale, path: string): string {
+  if (locale === DEFAULT_LOCALE || !path.startsWith('/')) return path;
+  return path === '/' ? `/${locale}` : `/${locale}${path}`;
+}
+
+// For `[...locale]` pages: one path per built locale, with no param for the default.
+export function staticLocalePaths() {
+  return available.map((l) => ({ params: { locale: l === DEFAULT_LOCALE ? undefined : l } }));
+}
+
+export function currentLocale(astro: { currentLocale?: string }): Locale {
+  return isLocale(astro.currentLocale) ? astro.currentLocale : DEFAULT_LOCALE;
 }
