@@ -282,7 +282,7 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="time_travel_next_sunrise" translation_description="Name of a popular astronomical event in the time travel picker.">Next morning sunrise</string>
     <string name="time_travel_next_full_moon" translation_description="Name of a popular astronomical event in the time travel picker.">Next full moon</string>
     <string name="time_travel_next_new_moon" translation_description="Name of a popular astronomical event in the time travel picker.">Next new moon</string>
-    <string name="time_travel_next_lunar_eclipse" translation_description="Name of a popular astronomical event in the time travel picker.">Next lunar eclipse</string>
+    <string name="time_travel_next_lunar_eclipse" translation_description="Name of a popular astronomical event in the time travel picker. The next lunar eclipse visible from the user\'s location.">Next lunar eclipse</string>
     <string name="time_travel_next_solar_eclipse" translation_description="Name of a popular astronomical event in the time travel picker. The next solar eclipse visible from the user\'s location.">Next solar eclipse</string>
     <string name="time_travel_next_lyrids" translation_description="Name of a popular astronomical event in the time travel picker. The Lyrids are an annual meteor shower; this entry goes to its next peak.">Next Lyrids meteor shower</string>
     <string name="time_travel_next_perseids" translation_description="Name of a popular astronomical event in the time travel picker. The Perseids are an annual meteor shower; this entry goes to its next peak.">Next Perseids meteor shower</string>

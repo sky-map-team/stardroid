@@ -181,12 +181,69 @@ class TimeTravelViewModelTest {
     @Test
     fun `the next lunar eclipse resolves to its greatest eclipse`() =
         testScope.runTest {
-            val vm = viewModel()
-            // The total lunar eclipse of 2026-03-03, greatest at about 11:34 UTC.
+            // The total lunar eclipse of 2026-03-03, greatest at about 11:34 UTC: night in
+            // Sydney.
+            val vm = viewModel(location = SYDNEY)
             assertResolvesNear(
                 vm.resolve(TimeTravelEventType.NEXT_LUNAR_ECLIPSE, null),
                 Instant.parse("2026-03-03T11:34:00Z"),
             )
+        }
+
+    @Test
+    fun `a lunar eclipse with the Moon down is passed over`() =
+        testScope.runTest {
+            // The Moon has set in London throughout the 2026-03-03 eclipse.
+            assertResolvesNear(
+                viewModel(location = LONDON).resolve(TimeTravelEventType.NEXT_LUNAR_ECLIPSE, null),
+                Instant.parse("2026-08-28T04:13:00Z"),
+            )
+        }
+
+    @Test
+    fun `picking a lunar eclipse again after travelling to it gives the following one`() =
+        testScope.runTest {
+            val vm = viewModel(location = LONDON)
+            val type = TimeTravelEventType.NEXT_LUNAR_ECLIPSE
+            val first = assertNotNull(vm.resolve(type, null))
+            travelTo(vm, first)
+            assertResolvesNear(vm.resolve(type, null), Instant.parse("2027-02-20T23:13:00Z"))
+        }
+
+    @Test
+    fun `picking a solar eclipse again after travelling to it gives the following one`() =
+        testScope.runTest {
+            val vm = viewModel(location = LONDON)
+            val type = TimeTravelEventType.NEXT_SOLAR_ECLIPSE
+            val first = assertNotNull(vm.resolve(type, null))
+            travelTo(vm, first)
+            val second = assertNotNull(vm.resolve(type, null))
+            assertThat(second.toLocalDateTime(TimeZone.UTC).date)
+                .isEqualTo(LocalDate(2027, 8, 2))
+        }
+
+    @Test
+    fun `picking a shower again after travelling to its peak gives next year's`() =
+        testScope.runTest {
+            val vm = viewModel()
+            runCurrent()
+            val type = TimeTravelEventType.NEXT_SHOWER_PEAK
+            val first = assertNotNull(vm.resolve(type, null, PERSEIDS.id))
+            travelTo(vm, first)
+            assertThat(vm.resolve(type, null, PERSEIDS.id))
+                .isEqualTo(Instant.parse("2027-08-12T22:00:00Z"))
+        }
+
+    @Test
+    fun `later on peak night the next shower is next year's`() =
+        testScope.runTest {
+            val vm =
+                viewModel(
+                    epochMillis = Instant.parse("2026-08-12T23:00:00Z").toEpochMilliseconds(),
+                )
+            runCurrent()
+            assertThat(vm.resolve(TimeTravelEventType.NEXT_SHOWER_PEAK, null, PERSEIDS.id))
+                .isEqualTo(Instant.parse("2027-08-12T22:00:00Z"))
         }
 
     @Test
@@ -222,15 +279,11 @@ class TimeTravelViewModelTest {
     fun `eclipses resolve forward from the visited time`() =
         testScope.runTest {
             val vm = viewModel()
-            vm.goTo(Instant.parse("2025-03-01T00:00:00Z"))
-            val readout = launchReadout(vm)
-            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
-            runCurrent()
+            travelTo(vm, Instant.parse("2025-03-01T00:00:00Z"))
             assertResolvesNear(
                 vm.resolve(TimeTravelEventType.NEXT_LUNAR_ECLIPSE, null),
                 Instant.parse("2025-03-14T06:59:00Z"),
             )
-            readout.cancel()
         }
 
     @Test
@@ -330,6 +383,18 @@ class TimeTravelViewModelTest {
             assertThat(targets).isEmpty()
             readout.cancel()
         }
+
+    private fun TestScope.travelTo(
+        vm: TimeTravelViewModel,
+        target: Instant,
+    ) {
+        vm.goTo(target)
+        val readout = launchReadout(vm)
+        advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+        runCurrent()
+        assertThat(vm.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+        readout.cancel()
+    }
 
     private fun assertResolvesNear(
         actual: Instant?,
