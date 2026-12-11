@@ -333,17 +333,6 @@ Jas čar: normální, jasný nebo nejjasnější, pro soumrak, denní světlo ne
     <string name="time_travel_next_sunrise">Další východ slunce</string>
     <string name="time_travel_next_full_moon">Další úplněk</string>
     <string name="time_travel_next_new_moon">Příští nový měsíc</string>
-    <string name="time_travel_six_planet_parade_2026">Přehlídka šesti planet, 28. února 2026</string>
-    <string name="time_travel_lunar_eclipse_2026">Úplné zatmění Měsíce, 3. března 2026</string>
-    <string name="time_travel_lyrids_2026">Meteorický roj Lyridy, 22. dubna 2026</string>
-    <string name="time_travel_venus_jupiter_2026">Konjunkce Venuše a Jupitera, 9. června 2026</string>
-    <string name="time_travel_mars_uranus_2026">Blízké přiblížení Marsu a Uranu, 4. července 2026</string>
-    <string name="time_travel_solar_eclipse_2026">Úplné zatmění Slunce, 12. srpna 2026</string>
-    <string name="time_travel_perseids_2026">Meteorický roj Perseid, 12.–13. srpna 2026</string>
-    <string name="time_travel_lunar_eclipse_aug_2026" translation_description="Name of an astronomical event in the time travel picker. Keep the date format suitable for your locale.">Částečné zatmění Měsíce, 28. srpna 2026</string>
-    <string name="time_travel_jupiter_occultation_2026">Zákryt Jupitera Měsícem, 6. října 2026</string>
-    <string name="time_travel_geminids_2026">Meteorický roj Geminidy, 13.–14. prosince 2026</string>
-    <string name="time_travel_supermoon_2026">Supermoon na Štědrý den, 24. prosince 2026</string>
     <string name="time_travel_mercury_transit_2016">Tranzit Merkuru 09 Května 2016</string>
     <string name="time_travel_solar_eclipse_2024">Zatmění slunce 8 Duben 2024</string>
     <string name="time_travel_apollo_11">Přistání lodi Apollo 11 na Měsíci</string>

@@ -304,17 +304,6 @@
     <string name="time_travel_next_sunrise">พระอาทิตย์ขึ้นในเช้าวันถัดไป</string>
     <string name="time_travel_next_full_moon">พระจันทร์เต็มดวงครั้งถัดไป</string>
     <string name="time_travel_next_new_moon">พระจันทร์ค่ำครั้งถัดไป</string>
-    <string name="time_travel_six_planet_parade_2026">ดาวหกดวงเรียงแถว 28 กุมภาพันธ์ 2026</string>
-    <string name="time_travel_lunar_eclipse_2026">สุริยุปราคาเต็มดวง 3 มีนาคม 2026</string>
-    <string name="time_travel_lyrids_2026">ฝนดาวแสดรรค์ 22 เมษายน 2026</string>
-    <string name="time_travel_venus_jupiter_2026">ความสัมพันธ์ระหว่างดาวศุกร์และดาวพฤหัสบดี 9 มิถุนายน 2026</string>
-    <string name="time_travel_mars_uranus_2026">การเข้าใกล้ระหว่างดาวอังคารและดาวยูเรนัส 4 กรกฎาคม 2026</string>
-    <string name="time_travel_solar_eclipse_2026">สุริยุปราคาเต็มดวง 12 สิงหาคม 2026</string>
-    <string name="time_travel_perseids_2026">ฝนดาวแสดรรค์เพอร์เซอิด 12-13 สิงหาคม 2026</string>
-    <string name="time_travel_lunar_eclipse_aug_2026" translation_description="Name of an astronomical event in the time travel picker. Keep the date format suitable for your locale.">จันทรุปราคาบางส่วน, 28 สิงหาคม 2026</string>
-    <string name="time_travel_jupiter_occultation_2026">ดวงจันทร์บดบังดาวพฤหัสบดี 6 ตุลาคม 2026</string>
-    <string name="time_travel_geminids_2026">ฝนดาวแสดรรค์เจมินิด 13-14 ธันวาคม 2026</string>
-    <string name="time_travel_supermoon_2026">ดวงจันทร์เต็มดวงวันคริสต์มาส 24 ธันวาคม 2026</string>
     <string name="time_travel_mercury_transit_2016">ดาวพุธผ่านหน้าดวงอาทิตย์ 9 พฤษภาคม 2016</string>
     <string name="time_travel_solar_eclipse_2024">สุริยุปราคาเหนือทวีปอเมริกาเหนือ 8 เมษายน 2024</string>
     <string name="time_travel_apollo_11">การลงจอดบนดวงจันทร์ของอพอลโล 11</string>

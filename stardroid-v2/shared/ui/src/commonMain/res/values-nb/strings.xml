@@ -332,17 +332,6 @@ Linjelysstyrke: normal, sterk eller sterkest, for skumring, dagslys eller lysfor
     <string name="time_travel_next_sunrise">Neste soloppgang</string>
     <string name="time_travel_next_full_moon">Neste fullmåne</string>
     <string name="time_travel_next_new_moon">Neste nymåne</string>
-    <string name="time_travel_six_planet_parade_2026">Seks-planetparade, 28. februar 2026</string>
-    <string name="time_travel_lunar_eclipse_2026">Total måneforkjølelse, 3. mars 2026</string>
-    <string name="time_travel_lyrids_2026">Lyrider-meteorsverm, 22. april 2026</string>
-    <string name="time_travel_venus_jupiter_2026">Venus-Jupiter-konjunksjon, 9. juni 2026</string>
-    <string name="time_travel_mars_uranus_2026">Mars-Uranus nærmeste tilnærming, 4. juli 2026</string>
-    <string name="time_travel_solar_eclipse_2026">Total solformørkelse, 12. august 2026</string>
-    <string name="time_travel_perseids_2026">Perseidene meteorsverm, 12.-13. august 2026</string>
-    <string name="time_travel_lunar_eclipse_aug_2026" translation_description="Name of an astronomical event in the time travel picker. Keep the date format suitable for your locale.">Delvis måneformørkelse, 28. aug. 2026</string>
-    <string name="time_travel_jupiter_occultation_2026">Månens okkultasjon av Jupiter, 6. oktober 2026</string>
-    <string name="time_travel_geminids_2026">Geminidene meteorsverm, 13.-14. desember 2026</string>
-    <string name="time_travel_supermoon_2026">Julaftens supermåne, 24. desember 2026</string>
     <string name="time_travel_mercury_transit_2016">Merkurpassasje 9. mai 2016</string>
     <string name="time_travel_solar_eclipse_2024">Nord-Amerikansk solformørkelse 8. apr 2024</string>
     <string name="time_travel_apollo_11">Apollo 11 månelanding</string>

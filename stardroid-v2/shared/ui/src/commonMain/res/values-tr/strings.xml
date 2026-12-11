@@ -334,17 +334,6 @@ Tutulma uyarıları: Ay veya güneş tutulmasından önce bir bildirim.
     <string name="time_travel_next_sunrise">Sonraki sabah gün doğumu</string>
     <string name="time_travel_next_full_moon">Sonraki dolunay</string>
     <string name="time_travel_next_new_moon">Sonraki yeni ay</string>
-    <string name="time_travel_six_planet_parade_2026">Altı Gezegen Geçidi, 28 Şub 2026</string>
-    <string name="time_travel_lunar_eclipse_2026">Toplam Ay Tutulması, 3 Mar 2026</string>
-    <string name="time_travel_lyrids_2026">Lyrids Meteor Yağmuru, 22 Nis 2026</string>
-    <string name="time_travel_venus_jupiter_2026">Venüs-Jüpiter Birleşimi, 9 Haz 2026</string>
-    <string name="time_travel_mars_uranus_2026">Mars-Uranüs Yakın Yaklaşması, 4 Tem 2026</string>
-    <string name="time_travel_solar_eclipse_2026">Toplam Güneş Tutulması, 12 Ağu 2026</string>
-    <string name="time_travel_perseids_2026">Perseid Meteor Yağmuru, 12-13 Ağustos 2026</string>
-    <string name="time_travel_lunar_eclipse_aug_2026" translation_description="Name of an astronomical event in the time travel picker. Keep the date format suitable for your locale.">Parçalı Ay Tutulması, 28 Ağu 2026</string>
-    <string name="time_travel_jupiter_occultation_2026">Jüpiter\'in Ay Tarafından Örtülmesi, 6 Ekim 2026</string>
-    <string name="time_travel_geminids_2026">Geminid Meteor Shower, 13-14 Aralık 2026</string>
-    <string name="time_travel_supermoon_2026">Noel Arifesi Süper Ay, 24 Aralık 2026</string>
     <string name="time_travel_mercury_transit_2016">09 Mayıs 2016 Merkür Geçişi</string>
     <string name="time_travel_solar_eclipse_2024">8 Nisan 2024 Güneş Tutulması</string>
     <string name="time_travel_apollo_11">Apollo 11 Ay İnişi</string>

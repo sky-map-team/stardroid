@@ -345,17 +345,6 @@ Luminosité des lignes : normale, brillante ou très brillante, pour le crépusc
     <string name="time_travel_next_sunrise">Prochain lever de soleil</string>
     <string name="time_travel_next_full_moon">Prochaine pleine lune</string>
     <string name="time_travel_next_new_moon">Prochaine nouvelle lune</string>
-    <string name="time_travel_six_planet_parade_2026" tm_human="true">Parade de six planètes, 28 février 2026</string>
-    <string name="time_travel_lunar_eclipse_2026">Éclipse lunaire totale, 3 mars 2026</string>
-    <string name="time_travel_lyrids_2026">Pluie de météores des Lyrides, 22 avril 2026</string>
-    <string name="time_travel_venus_jupiter_2026">Conjonction Vénus-Jupiter, 9 juin 2026</string>
-    <string name="time_travel_mars_uranus_2026">Rapprochement Mars-Uranus, 4 juillet 2026</string>
-    <string name="time_travel_solar_eclipse_2026">Éclipse solaire totale, 12 août 2026</string>
-    <string name="time_travel_perseids_2026">Pluie de météores des Perséides, 12-13 août 2026</string>
-    <string name="time_travel_lunar_eclipse_aug_2026" translation_description="Name of an astronomical event in the time travel picker. Keep the date format suitable for your locale.">Éclipse lunaire partielle, 28 août 2026</string>
-    <string name="time_travel_jupiter_occultation_2026">Occultation lunaire de Jupiter, 6 octobre 2026</string>
-    <string name="time_travel_geminids_2026">Pluie de météores des Géminides, 13-14 décembre 2026</string>
-    <string name="time_travel_supermoon_2026">Super Lune du réveillon de Noël, 24 décembre 2026</string>
     <string name="time_travel_mercury_transit_2016" tm_human="true">Transit de Mercure du 9 mai 2016</string>
     <string name="time_travel_solar_eclipse_2024">Éclipse solaire du 8 avril 2024</string>
     <string name="time_travel_apollo_11">Alunissage d\'Apollo 11</string>
