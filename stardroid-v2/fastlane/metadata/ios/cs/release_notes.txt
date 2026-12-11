@@ -1,5 +1,5 @@
-• Zvolte, jak slabé objekty se na obloze zobrazí: předvolby podle toho, kde se nacházíte, od jasného města po tmavou venkovskou noc, a navíc posuvník Nejslabší objekt.
+• Vyberte si, kolik slabých hvězd uvidíte: předvolby podle místa, kde se nacházíte, od jasného města po temnou venkovskou noc, a navíc posuvník Nejslabší objekt.
 • Zkontrolovat mou oblohu: řekněte nám, které hvězdy vidíte, a posuvník se nastaví za vás.
-• Přirozenější obloha: plynulé velikosti hvězd a skutečné barvy, které směrem k obzoru řídnou.
-• Informační karty zobrazují aktuální magnitudy; Sky Map se řídí nastavením jazyka pro tuto aplikaci v iOS.
+• Přirozenější obloha: velikosti a barvy hvězd jsou realističtější a směrem k obzoru hvězd ubývá.
+• Informační karty zobrazují aktuální magnitudy; Sky Map se řídí nastavením jazyka pro jednotlivé aplikace v iOS.
 • Různá vylepšení a opravy chyb.

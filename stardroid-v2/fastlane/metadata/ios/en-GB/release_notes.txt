@@ -1,5 +1,5 @@
-• Choose how faint the sky goes: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.
+• Choose how many faint stars you see: presets for where you are, from a bright city to a dark country night, plus a Faintest object slider.
 • Check my sky: tell us which stars you can see and it sets the slider for you.
-• A more natural sky: smooth star sizes and real colours, thinning towards the horizon.
+• A more natural sky: star sizes and colours are more realistic, and stars thin out towards the horizon.
 • Info cards show current magnitudes; Sky Map follows your iOS per-app language setting.
 • Assorted enhancements and bug fixes.

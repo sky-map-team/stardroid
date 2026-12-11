@@ -1,5 +1,5 @@
-• Escolha o quão tênues os astros aparecem: predefinições para o local onde você está, de uma cidade iluminada a uma noite escura no campo, além do controle deslizante Objeto mais tênue.
-• Verificar meu céu: diga-nos quais estrelas você consegue ver e ele ajusta o controle deslizante para você.
-• Um céu mais natural: tamanhos suaves de estrelas e cores reais, rareando em direção ao horizonte.
+• Escolha quantas estrelas fracas deseja ver: predefinições para o local onde você está, de uma cidade iluminada a uma noite escura no campo, além de um controle deslizante para Objeto mais fraco.
+• Verificar meu céu: informe quais estrelas você consegue ver e ele ajusta o controle deslizante para você.
+• Um céu mais natural: os tamanhos e as cores das estrelas estão mais realistas, e as estrelas ficam mais esparsas em direção ao horizonte.
 • Os cartões de informações mostram as magnitudes atuais; o Sky Map segue a configuração de idioma por aplicativo do iOS.
-• Diversas melhorias e correções de erros.
+• Melhorias diversas e correções de erros.

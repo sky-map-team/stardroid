@@ -1,5 +1,5 @@
-• Scegli quanto deboli mostrare gli oggetti del cielo: preimpostazioni in base a dove ti trovi, da una città illuminata a una notte buia in campagna, più un cursore Oggetto più debole.
-• Controlla il mio cielo: dicci quali stelle riesci a vedere e imposta il cursore per te.
-• Un cielo più naturale: dimensioni graduali delle stelle e colori reali, che si diradano verso l'orizzonte.
+• Scegli quante stelle deboli vedere: preimpostazioni per dove ti trovi, da una città illuminata a una notte buia in campagna, più un cursore Oggetto più debole.
+• Controlla il mio cielo: dicci quali stelle riesci a vedere e imposterà il cursore per te.
+• Un cielo più naturale: dimensioni e colori delle stelle sono più realistici e le stelle si diradano verso l'orizzonte.
 • Le schede informative mostrano le magnitudini attuali; Sky Map segue l'impostazione della lingua per singola app di iOS.
 • Miglioramenti vari e correzioni di bug.
