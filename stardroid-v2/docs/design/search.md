@@ -247,9 +247,9 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
    hours, otherwise "Below the horizon".
 6. **Recent:** the last eight searches, coordinates included, kept on the device, with a
    **Clear** link.
-7. **Analytics:** the `search` event gains a `source` parameter: `typed`, `recent`,
-   `browse`, `up_now`, `saved` or `did_you_mean`. Fixed values, no user text; `PRIVACY_POLICY.md`
-   changes with it. It is what will show whether the failed-search rate (#1199) drops.
+7. **Analytics:** the `search` event gains a `search_source` parameter: `typed`, `recent`, `browse`,
+   `up_now`, `saved` or `did_you_mean`. Not a bare `source`, which reads as GA4's traffic
+   source. Fixed values, no user text; `PRIVACY_POLICY.md` changes with it. It is what will show whether the failed-search rate (#1199) drops.
    As built, a search that doesn't come from the search view (a time-travel preset,
    Tonight's Find, a card's see-also or Find outside the view, a deep link) has no `source`,
    so those searches can be told apart from typed ones.
@@ -263,7 +263,7 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
    view's empty state shows a **Saved** section above Recent (frame 1): result rows with
    the visibility line, so it doubles as "is anything I saved up?", the first few and
    then **All n**.
-   Kept on the device, like Recent. Picking one logs `search` with `source` `saved`;
+   Kept on the device, like Recent. Picking one logs `search` with `search_source` `saved`;
    adding or removing logs `bookmark_set_ev` (`object_name`, `on`), with the privacy-policy change.
 
 ## Open questions
@@ -327,19 +327,19 @@ A, B and C are built (see Build status). D–F follow, decided above.
   11); result rows with type glyph, matched part bold, matched alias, what it is, and the
   visibility line and dot (decision 5; at the travelled time when travelling, with frame
   11's band); ⓘ opens the card without going there; typed coordinates as a result row
-  with **Near there**. Adds `search`'s `source` parameter (`typed` here) and the
+  with **Near there**. Adds `search`'s `search_source` parameter (`typed` here) and the
   privacy-policy change for all its values (decision 7). Leaves slots for E's empty state
   and F's near misses.
 - **E. Find, part 2** (stacked on D): the empty state (frame 1): Recent (#40, decision
   6), Up now (decision 1), the browse chips (decision 4), the coordinates tip; the
-  Search button's empty-field behaviour (decision 2). `source` values `recent`, `up_now`,
+  Search button's empty-field behaviour (decision 2). `search_source` values `recent`, `up_now`,
   `browse`.
 - **E2. Saved** (decision 9; stacked on E): the info card's bookmark button (and
-  `info-card.md`), the store, the Saved section and its **All n** list, `source` `saved`
+  `info-card.md`), the store, the Saved section and its **All n** list, `search_source` `saved`
   and `bookmark_set_ev`.
 - **F. Matching** (from master, in parallel): fuzzy did-you-mean over the catalog's
   names, substring matching (#971), the #1199 aliases; works on both platforms' catalog.
-  Then, on top of D, frame 3's near-miss section (decision 8) and `source`
+  Then, on top of D, frame 3's near-miss section (decision 8) and `search_source`
   `did_you_mean`.
 
 B and C both edit the search block of `MapScreen.kt` and `SearchGeometry`; whichever

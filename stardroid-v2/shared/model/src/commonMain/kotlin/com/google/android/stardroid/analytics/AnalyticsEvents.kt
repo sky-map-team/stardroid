@@ -191,7 +191,7 @@ object AnalyticsEvents {
     // Where in the search view the target was picked (search.md, decision 7). Fixed values, no
     // user text. Absent when no search view was involved: a time-travel preset, Tonight's Find,
     // an info card's see-also.
-    const val SEARCH_SOURCE = "source"
+    const val SEARCH_SOURCE = "search_source"
     const val SEARCH_SOURCE_TYPED = "typed"
     const val SEARCH_SOURCE_RECENT = "recent"
     const val SEARCH_SOURCE_BROWSE = "browse"

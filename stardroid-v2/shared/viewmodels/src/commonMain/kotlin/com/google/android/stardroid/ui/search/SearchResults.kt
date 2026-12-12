@@ -46,7 +46,7 @@ data class CoordinateRow(
 
 /**
  * Where in the search view a search was picked (search.md, decision 7), the `search` event's
- * `source`.
+ * `search_source`.
  */
 enum class SearchSource(
     val analyticsValue: String,
