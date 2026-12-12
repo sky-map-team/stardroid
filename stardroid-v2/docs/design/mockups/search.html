@@ -129,7 +129,9 @@
   .bchip { flex: none; height: 32px; padding: 0 12px; border-radius: 8px; display: flex;
            align-items: center; gap: 6px; font-size: 13px; color: #cfd8ea;
            border: 1px solid #3a4569; }
-  .bchip b { color: #ffd489; font-weight: 400; }
+  .bchip b { color: #ffd489; font-weight: 400; display: flex; font-size: 16px; }
+  .bchip.sel { background: #3a3220; border-color: #ffd489; color: #fff; }
+  .svh .more { float: right; color: #ffd489; font-weight: 400; }
   .svbody { flex: 1; overflow: hidden; padding: 0 14px; }
   .svh { font-size: 12.5px; color: #A9B4D0; margin: 14px 0 4px; font-weight: 500; }
   .recents { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -140,8 +142,9 @@
   .ico { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
          background: #1A2342; font-size: 15px; flex: none; }
   .ico.planet { color: #ffd489; } .ico.star { color: #e8edf7; } .ico.con { color: #7EC8E3; }
-  .ico.dso { color: #f0a6d0; font-size: 20px; } .ico.shower { color: #9ad08a; } .ico.coord { color: #ffd489; }
+  .ico.dso { color: #f0a6d0; } .ico.shower { color: #9ad08a; } .ico.coord { color: #ffd489; }
   .ico.sat { color: #b8c7ff; }
+  .ico svg { width: 20px; height: 20px; }
   .rt { flex: 1; min-width: 0; }
   .rn { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .rn b { font-weight: 600; color: #fff; }
@@ -158,6 +161,17 @@
   .dym { margin-top: 12px; padding: 4px 12px; border-radius: 14px; background: #141C36;
          border: 1px solid #3a4569; }
   .dymhead { font-size: 12.5px; color: #A9B4D0; padding-top: 8px; }
+  .favbench { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 16px 0 40px; }
+  .favopt p { font-size: 13.5px; color: var(--muted); }
+  .favopt p b { color: var(--text); }
+  .verdict { font-size: 12px; padding: 1px 8px; border-radius: 10px; margin-left: 4px; }
+  .favopt.no .verdict { background: #4a2430; color: #f3a9b8; }
+  .favopt.maybe .verdict { background: #3a3220; color: #ffd489; }
+  .favopt.yes .verdict { background: #1f3a2a; color: #8fd6a8; }
+  .favcard { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 16px;
+             background: #141C36; border: 1px solid #3a4569; }
+  .favglyph { width: 24px; height: 24px; color: #ffd489; flex: none; }
+  .favsec { font-size: 12.5px; color: #A9B4D0; margin: 10px 4px 0; font-weight: 500; }
   .tip { font-size: 12px; color: #7d89a8; margin-top: 12px; }
   .tip b { color: #A9B4D0; font-weight: 500; }
   .kb { flex: none; height: 252px; background: #1c2130; padding: 8px 4px 0;
@@ -298,6 +312,30 @@
     whether you can see it now, and a mistyped name or coordinates produce a result
     rather than a dead end.</p>
   <div class="frames" id="f-find"></div>
+
+  <h2 class="sec">Saved objects: which icon? (decided: bookmark)</h2>
+  <p class="lede">The button in an info card's header that saves an object (decision 9).
+    Each option is shown next to a star's card, where the clash would be worst.</p>
+  <div class="favbench">
+    <div class="favopt no">
+      <div class="favcard"><span class="ico star"></span><div class="rt"><div class="rn">Betelgeuse</div>
+        <div class="rs">Star in Orion</div></div><svg class="favglyph" viewBox="0 0 24 24"><path fill="currentColor" d="M22 9.24l-7.19-.62L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21 12 17.27 18.18 21l-1.63-7.03L22 9.24zM12 15.4l-3.76 2.27 1-4.28-3.32-2.88 4.38-.38L12 6.1l1.71 4.04 4.38.38-3.32 2.88 1 4.28L12 15.4z"/></svg></div>
+      <div class="favsec">Favorites</div>
+      <p><b>Hollow star</b> <span class="verdict">Ruled out</span><br>The platform default, but in a star map it reads as "this is a star". The Stars layer icon was drawn to avoid it (D83), and Support already uses a star for GitHub.</p>
+    </div>
+    <div class="favopt maybe">
+      <div class="favcard"><span class="ico star"></span><div class="rt"><div class="rn">Betelgeuse</div>
+        <div class="rs">Star in Orion</div></div><svg class="favglyph" viewBox="0 0 24 24"><path fill="currentColor" d="M16.5 3c-1.74 0-3.41.81-4.5 2.09C10.91 3.81 9.24 3 7.5 3 4.42 3 2 5.42 2 8.5c0 3.78 3.4 6.86 8.55 11.54L12 21.35l1.45-1.32C18.6 15.36 22 12.28 22 8.5 22 5.42 19.58 3 16.5 3zm-4.4 15.55l-.1.1-.1-.1C7.14 14.24 4 11.39 4 8.5 4 6.5 5.5 5 7.5 5c1.54 0 3.04.99 3.57 2.36h1.87C13.46 5.99 14.96 5 16.5 5c2 0 3.5 1.5 3.5 3.5 0 2.89-3.14 5.74-7.9 10.05z"/></svg></div>
+      <div class="favsec">Favorites</div>
+      <p><b>Heart</b> <span class="verdict">Possible</span><br>Clear and has no astronomical meaning. But Support uses a heart for Buy Me a Coffee, so on a card it could read as "like" or "support".</p>
+    </div>
+    <div class="favopt yes">
+      <div class="favcard"><span class="ico star"></span><div class="rt"><div class="rn">Betelgeuse</div>
+        <div class="rs">Star in Orion</div></div><svg class="favglyph" viewBox="0 0 24 24"><path fill="currentColor" d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"/></svg></div>
+      <div class="favsec">Saved</div>
+      <p><b>Bookmark</b> <span class="verdict">Chosen</span><br>Not used anywhere in the app, and nothing in the sky looks like it. It pairs with <b>Saved</b> (as in Google Maps) rather than Favorites.</p>
+    </div>
+  </div>
 
   <h2 class="sec">Go to: sensor mode, the ring</h2>
   <p class="secnote">Picking a result closes the search view and starts guiding you to the
@@ -825,14 +863,26 @@ function kb(goLabel) {
     <div class="kr"><span class="w">⇧</span>${'zxcvbnm'.split('').map(k => `<span>${k}</span>`).join('')}<span class="w">⌫</span></div>
     <div class="kr"><span class="w">?123</span><span>,</span><span class="sp"></span><span>.</span><span class="go">${goLabel || '⌕'}</span></div></div>`;
 }
-const BROWSE = `<div class="browse"><span class="bchip"><b>●</b>Planets</span><span class="bchip"><b>✧</b>Constellations</span>
-  <span class="bchip"><b>◌</b>Deep sky</span><span class="bchip"><b>⌖</b>Satellites</span><span class="bchip"><b>☄</b>Meteor showers</span></div>`;
-const res = (ico, cls, name, sub, vis) => `<div class="res"><span class="ico ${cls}">${ico}</span><div class="rt">
+// The app's layer icons (shared/ui res/drawable/ic_layer_*.xml), so chips and rows match the rail.
+const LAYER_ICON = {
+  planet: '<svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M6.6 12.0a5.4 5.4 0 1 0 10.8 0a5.4 5.4 0 1 0 -10.8 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M21.40 8.58A10 2.6 -20 0 1 2.60 15.42A10 2.6 -20 0 1 5.50 12.19M17.10 7.97A10 2.6 -20 0 1 21.40 8.58" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  con: '<svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M3.4 14.6L7 16.4L10.4 16L13.2 13L12 9L17.2 7.6L18.4 11.6L13.2 13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.4 14.6m-1.6 0a1.6 1.6 0 1 0 3.2 0a1.6 1.6 0 1 0 -3.2 0" fill="currentColor"/><path d="M7 16.4m-1.05 0a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0" fill="currentColor"/><path d="M10.4 16m-1.3 0a1.3 1.3 0 1 0 2.6 0a1.3 1.3 0 1 0 -2.6 0" fill="currentColor"/><path d="M13.2 13m-1.05 0a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0" fill="currentColor"/><path d="M12 9m-1.2 0a1.2 1.2 0 1 0 2.4 0a1.2 1.2 0 1 0 -2.4 0" fill="currentColor"/><path d="M17.2 7.6m-1.4 0a1.4 1.4 0 1 0 2.8 0a1.4 1.4 0 1 0 -2.8 0" fill="currentColor"/><path d="M18.4 11.6m-1.7 0a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0 -3.4 0" fill="currentColor"/></svg>',
+  dso: '<svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M10 12a2 2 0 1 0 4 0a2 2 0 1 0 -4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M14 12c0 -4 -2.5 -6 -6.5 -6M10 12c0 4 2.5 6 6.5 6M12 14c-4 0 -6 2.2 -6 5.5M12 10c4 0 6 -2.2 6 -5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+  star: '<svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M13.4 2.5L14.76 6.13L18.63 6.3L15.6 8.71L16.63 12.45L13.4 10.31L10.17 12.45L11.2 8.71L8.17 6.3L12.04 6.13z" fill="currentColor"/><path d="M6 13.1L6.79 15.21L9.04 15.31L7.28 16.72L7.88 18.89L6 17.64L4.12 18.89L4.72 16.72L2.96 15.31L5.21 15.21z" fill="currentColor"/><path d="M17.5 14.8L18.12 16.45L19.88 16.53L18.5 17.62L18.97 19.32L17.5 18.35L16.03 19.32L16.5 17.62L15.12 16.53L16.88 16.45z" fill="currentColor"/></svg>',
+  shower: '<svg viewBox="0 0 24 24" width="1em" height="1em"><path d="M16.5 7.5m-2 0a2 2 0 1 1 4 0a2 2 0 1 1 -4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12.8 11.2L6.2 17.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M11.8 7L7.5 9.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M17 12.2L14.6 16.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  sat: '<svg viewBox="0 0 24 24" width="1em" height="1em"><g transform="rotate(-30 12 12)"><path d="M2.5,10.2h6.2v3.6h-6.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M15.3,10.2h6.2v3.6h-6.2z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M10.4,9.6h3.2v4.8h-3.2z" fill="currentColor"/><path d="M8.7,12h1.7M13.6,12h1.7" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></g><path d="M4.2,20.4L8.4,17.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-opacity="0.55"/></svg>',
+};
+const CHIPS = [['planet', 'Planets'], ['con', 'Constellations'], ['dso', 'Deep sky'], ['sat', 'Satellites'], ['shower', 'Meteor showers']];
+const browse = sel => `<div class="browse">${CHIPS.filter(([, n]) => !sel || n === sel)
+  .map(([g, n]) => `<span class="bchip${n === sel ? ' sel' : ''}">${n === sel ? '✓' : `<b>${LAYER_ICON[g]}</b>`}${n}</span>`).join('')}</div>`;
+const BROWSE = browse();
+document.querySelectorAll('.favcard .ico.star').forEach(e => { e.innerHTML = LAYER_ICON.star; });
+const res = (ico, cls, name, sub, vis) => `<div class="res"><span class="ico ${cls}">${LAYER_ICON[cls] || ico}</span><div class="rt">
   <div class="rn">${name}</div><div class="rs"><span class="dot ${vis || ''}"></span>${sub}</div></div><span class="rinfo"></span></div>`;
 function svFrame(host, caption, field, body, opts = {}) {
   figure(host, caption, `<div class="screen sv">
     <div class="svbar"><span class="ic">←</span><span class="field">${field}</span><span class="ic">${field.includes('ph') ? '' : '✕'}</span></div>
-    ${opts.band || ''}${opts.browse === false ? '' : BROWSE}<div class="svbody">${body}</div>${kb()}</div>`);
+    ${opts.band || ''}${opts.browse === false ? '' : opts.filter ? browse(opts.filter) : BROWSE}<div class="svbody">${body}</div>${kb()}</div>`);
 }
 
 // today
@@ -842,10 +892,13 @@ skyFrame('f-today', '<b>0b. Today, found.</b> The ring expands away from the tar
   { cam: { az: 105, alt: 42 }, target: 'jupiter', style: 'v1', foundSince: 0, since: 600 });
 
 // find
-svFrame('f-find', '<b>1. Opened, nothing typed yet.</b> Browse chips, recent searches (issue 40), and what is up now, so the view is useful before you type. Coordinates move from the supporting text to a tip.',
+svFrame('f-find', '<b>1. Opened, nothing typed yet.</b> Browse chips, your saved objects with whether they are up, recent searches (issue 40), and what is up now, so the view is useful before you type. Coordinates move from the supporting text to a tip. Objects are saved with the bookmark on the info card (see below).',
   '<span class="ph">Planets, stars, constellations…</span><span class="caret"></span>',
-  `<div class="svh">Recent</div><div class="recents"><span class="rchip"><i>↺</i>Jupiter</span>
-   <span class="rchip"><i>↺</i>ISS</span><span class="rchip"><i>↺</i>Andromeda Galaxy</span><span class="rchip"><i>↺</i>M13</span></div>
+  `<div class="svh">Saved<span class="more">All 7</span></div>
+   ${res('◌', 'dso', 'Andromeda Galaxy <em>M31</em>', 'Galaxy · high in the north-east', 'up')}
+   ${res('◌', 'dso', 'Ring Nebula <em>M57</em>', 'Nebula · rises at 23:10', '')}
+   <div class="svh">Recent</div><div class="recents"><span class="rchip"><i>↺</i>Jupiter</span>
+   <span class="rchip"><i>↺</i>ISS</span><span class="rchip"><i>↺</i>M13</span></div>
    <div class="svh">Up now</div>
    ${res('●', 'planet', 'Jupiter', 'Planet · high in the east', 'up')}
    ${res('⌖', 'sat', 'ISS', 'Passes at 19:42 · in 12 min', 'soon')}
@@ -856,17 +909,22 @@ svFrame('f-find', '<b>2. Typing “ori”.</b> Every row says what the object is
    ${res('◌', 'dso', '<b>Ori</b>on Nebula <em>M42</em>', 'Nebula in Orion · binoculars', 'up')}
    ${res('✧', 'con', '<b>Ori</b>on’s Belt', 'Star pattern in Orion', 'up')}
    ${res('✦', 'star', 'Betelgeuse <em>α <b>Ori</b>onis</em>', 'Star in Orion · high in the south-east', 'up')}
-   ${res('☄', 'shower', '<b>Ori</b>onids', 'Meteor shower · next peak 21 Oct 2027', '')}`, { browse: false });
+   ${res('☄', 'shower', '<b>Ori</b>onids', 'Meteor shower · next peak 21 Oct 2027', '')}`);
+svFrame('f-find', '<b>2b. A browse chip is a filter.</b> With nothing typed it lists the category, what is up first. Type and it narrows the results; tap ✓ to clear it.',
+  'm3<span class="caret"></span>',
+  `${res('◌', 'dso', 'Globular cluster <em><b>M3</b></em>', 'Cluster in Canes Venatici · rises at 01:20', '')}
+   ${res('◌', 'dso', 'Andromeda Galaxy <em><b>M3</b>1</em>', 'Galaxy · high in the north-east', 'up')}
+   ${res('◌', 'dso', 'Triangulum Galaxy <em><b>M3</b>3</em>', 'Galaxy · binoculars · high in the east', 'up')}`, { filter: 'Deep sky' });
 svFrame('f-find', '<b>3. A near miss.</b> Today a typo is a dead end, and #1199 puts v2\'s failed-search rate at about 46%. A close spelling gets offered instead.',
   'betelguese<span class="caret"></span>',
   `<div class="dym"><div class="dymhead">No match for “betelguese”. Did you mean:</div>
-   ${res('✦', 'star', 'Betelgeuse', 'Star in Orion · high in the south-east', 'up')}</div>`, { browse: false });
+   ${res('✦', 'star', 'Betelgeuse', 'Star in Orion · high in the south-east', 'up')}</div>`);
 svFrame('f-find', '<b>4. Coordinates.</b> Typed coordinates become a result rather than a hint, with what is nearby.',
   '5h35m -5<span class="caret"></span>',
   `${res('⊕', 'coord', 'RA 05h 35m, Dec −5° 00′', 'Coordinates · in Orion, up now', 'up')}
    <div class="svh">Near there</div>
    ${res('◌', 'dso', 'Orion Nebula <em>M42</em>', 'Nebula · 0.4° away', 'up')}
-   ${res('✦', 'star', 'Hatysa <em>ι Orionis</em>', 'Star · 0.6° away', 'up')}`, { browse: false });
+   ${res('✦', 'star', 'Hatysa <em>ι Orionis</em>', 'Star · 0.6° away', 'up')}`);
 
 // go to
 skyFrame('f-go', '<b>5. Looking: v1\'s ring, no dim.</b> The ring and arrow stay in the centre, tinted amber (near) to blue (far), with the angle under them. Nothing is dimmed and the chrome stays. The chip gives the direction in words, with ⓘ and ✕.',
@@ -893,7 +951,7 @@ svFrame('f-other', '<b>11. Searching while travelling.</b> A band says which sky
   'pers<span class="caret"></span>',
   `${res('☄', 'shower', '<b>Pers</b>eids', 'Meteor shower · peak tonight · radiant high in the NE', 'up')}
    ${res('✧', 'con', '<b>Pers</b>eus', 'Constellation · high in the north-east', 'up')}`,
-  { browse: false, band: '<div class="ttband">⏱ Searching the sky on Thu 12 Aug 2027, 02:00</div>' });
+  { band: '<div class="ttband">⏱ Searching the sky on Thu 12 Aug 2027, 02:00</div>' });
 skyFrame('f-other', '<b>12. AR.</b> The same ring over the camera image. The shutter keeps its place, which also fixes the time-travel review finding where the search bar covered it, and the centred buttons stay up.',
   { cam: { az: 190, alt: 14 }, target: 'jupiter', ar: true, chrome: true });
 skyFrame('f-other', '<b>12b. For comparison: buttons bottom-anchored.</b> Frame 10 with the button column at the bottom. The chip has to squeeze left of it, and the column has to ride up on the player.',

@@ -15,8 +15,11 @@ import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.Viewport
 import com.google.android.stardroid.testing.assertThat
+import com.google.android.stardroid.ui.search.TargetStatus.Kind
 import kotlin.math.PI
 import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.sin
 import kotlin.test.Test
 
 class SearchGeometryTest {
@@ -155,6 +158,80 @@ class SearchGeometryTest {
         x: Float,
         y: Float,
     ) = ScreenPoint(x, y, depth = 0.5f)
+
+    // Offsets from the look direction (+x): right is -y, up is +z.
+    private fun offset(
+        rightDeg: Double,
+        upDeg: Double,
+    ): Vector3 {
+        val h = rightDeg * PI / 180.0
+        val v = upDeg * PI / 180.0
+        return Vector3(cos(v) * cos(h), -cos(v) * sin(h), sin(v))
+    }
+
+    private fun status(
+        target: Vector3,
+        zenith: Vector3? = Vector3.UNIT_Z,
+        inView: Boolean = false,
+    ) = SearchGeometry.targetStatus(camera, target, zenith, inView)
+
+    @Test
+    fun `status names the direction and rounds the angle`() {
+        val s = status(offset(rightDeg = -50.0, upDeg = 50.0))
+        assertThat(s.kind).isEqualTo(Kind.UP_LEFT)
+        // acos(cos 50° · cos 50°) ≈ 66.4°.
+        assertThat(s.separationDeg).isEqualTo(66)
+    }
+
+    @Test
+    fun `status covers the diagonals and the axes`() {
+        assertThat(status(offset(40.0, 40.0)).kind).isEqualTo(Kind.UP_RIGHT)
+        assertThat(status(offset(-40.0, 0.0)).kind).isEqualTo(Kind.LEFT)
+        assertThat(status(offset(60.0, 0.0)).kind).isEqualTo(Kind.RIGHT)
+        assertThat(status(offset(0.0, 45.0)).kind).isEqualTo(Kind.UP)
+        // No zenith, so nothing here counts as below the horizon.
+        assertThat(status(offset(0.0, -45.0), zenith = null).kind).isEqualTo(Kind.DOWN)
+        assertThat(status(offset(30.0, -45.0), zenith = null).kind).isEqualTo(Kind.DOWN_RIGHT)
+        assertThat(status(offset(-30.0, -45.0), zenith = null).kind).isEqualTo(Kind.DOWN_LEFT)
+    }
+
+    @Test
+    fun `status within ten degrees each way is almost there`() {
+        assertThat(status(offset(5.0, 5.0)).kind).isEqualTo(Kind.ALMOST_THERE)
+        assertThat(status(offset(0.0, 0.0)).separationDeg).isEqualTo(0)
+    }
+
+    @Test
+    fun `status says behind you past 135 degrees`() {
+        val behind = offset(160.0, 0.0)
+        assertThat(status(behind).kind).isEqualTo(Kind.BEHIND)
+        assertThat(status(behind).separationDeg).isEqualTo(160)
+        assertThat(status(offset(130.0, 0.0)).kind).isEqualTo(Kind.RIGHT)
+    }
+
+    @Test
+    fun `status in view beats direction but carries no angle`() {
+        val s = status(offset(5.0, 5.0), inView = true)
+        assertThat(s.kind).isEqualTo(Kind.IN_VIEW)
+        assertThat(s.separationDeg).isNull()
+    }
+
+    @Test
+    fun `status below the horizon wins over in view and direction`() {
+        val target = offset(-50.0, 20.0)
+        // The zenith is behind the viewer, so the target (ahead) is on the far side of it.
+        val belowZenith = Vector3(-1.0, 0.0, 0.0)
+        assertThat(status(target, zenith = belowZenith).kind).isEqualTo(Kind.BELOW_HORIZON)
+        assertThat(status(target, zenith = belowZenith, inView = true).kind)
+            .isEqualTo(Kind.BELOW_HORIZON)
+        assertThat(status(target, zenith = Vector3.UNIT_Z).kind).isEqualTo(Kind.UP_LEFT)
+    }
+
+    @Test
+    fun `status with an unknown zenith is never below the horizon`() {
+        assertThat(status(Vector3(0.0, 0.0, -1.0), zenith = null).kind)
+            .isEqualTo(Kind.DOWN)
+    }
 
     private companion object {
         const val TOL = 1e-9

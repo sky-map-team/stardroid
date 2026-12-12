@@ -196,9 +196,6 @@
     <string name="search_cancel">Отмена</string>
     <string name="search_no_results">Ничего не найдено. Возможно, объект сейчас не виден.</string>
     <string name="search_standing_on_earth">Вы на ней стоите!</string>
-    <string name="search_target_looking_message">Ищем: %1$s</string>
-    <string name="search_target_found_message">Найдено: %1$s</string>
-    <string name="search_overlay_prompt">Поверните телефон в сторону стрелки</string>
 
     <!-- Путешествие во времени -->
     <string name="time_travel_title">Путешествие во времени</string>

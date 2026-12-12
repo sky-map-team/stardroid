@@ -270,9 +270,9 @@ private fun BottomBar(
  * Landscape is the orientation with width to spare and none of the height, and the two halves
  * want opposite things: the panel is height-cheap (it scrolls), while the illustration is
  * width-cheap and height-hungry — [ChromeTourDemo] renders the real `MapChrome`, whose layer
- * rail and action cluster are edge-anchored columns in landscape. Stacked, they were sharing
+ * rail and action cluster are edge-anchored columns. Stacked, they were sharing
  * a window height that neither could live in: the panel took its half and the chrome
- * overflowed what was left, clipping the rail and the last of the bottom-right actions off
+ * overflowed what was left, clipping the rail and the last of the right-edge actions off
  * the slide entirely.
  *
  * The panel is capped both by measure ([PANEL_MAX_WIDTH]) and by share

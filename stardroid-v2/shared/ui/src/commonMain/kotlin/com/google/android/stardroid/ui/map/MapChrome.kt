@@ -101,6 +101,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
@@ -232,7 +233,6 @@ import com.google.android.stardroid.ui.resources.layer_stars
 import com.google.android.stardroid.ui.resources.layers_group_display
 import com.google.android.stardroid.ui.resources.layers_group_objects
 import com.google.android.stardroid.ui.resources.layers_group_reference
-import com.google.android.stardroid.ui.resources.layers_group_sky
 import com.google.android.stardroid.ui.resources.layers_sheet_title
 import com.google.android.stardroid.ui.resources.location_button
 import com.google.android.stardroid.ui.resources.more_button
@@ -285,8 +285,8 @@ sealed interface ChromeTourTarget {
 
 /**
  * The three-zone map chrome (ux-polish item 1, D56): the layer rail on the left edge, the
- * primary actions at bottom-right (a right-edge column in landscape), and the ⋮ overflow
- * entry. Night mode re-tints all of it through the red scheme (D46). State is hoisted
+ * primary actions in a column centred on the right edge, and the ⋮ overflow entry. Night
+ * mode re-tints all of it through the red scheme (D46). State is hoisted
  * ([toggles]/[onToggleLayer]) so the warm welcome can render the same chrome with canned
  * state (D61); [tourTargetModifier] lets the tour tag each control to track its position,
  * and defaults to a no-op for the real map.
@@ -328,6 +328,8 @@ fun MapChrome(
     onArIsoFractionChange: (Double) -> Unit = {},
     onArShutterFractionChange: (Double) -> Unit = {},
     arExtraControls: (@Composable () -> Unit)? = null,
+    // Told where Zone B is, so the search chip can sit above it.
+    bottomEdge: BottomEdgeTracker? = null,
     // Rail Display group; null hides the item (no camera, or CAMERA_AR off).
     skyGradientOn: Boolean? = null,
     onSetSkyGradient: (Boolean) -> Unit = {},
@@ -346,18 +348,20 @@ fun MapChrome(
     var topEndHeightPx by remember { mutableIntStateOf(0) }
     var actionColumnHeightPx by remember { mutableIntStateOf(0) }
     val gapPx = with(LocalDensity.current) { 8.dp.roundToPx() }
+    // Centred, so the free space above the column is half the height it doesn't use.
+    val roomAboveActionColumnPx = (chromeHeightPx - actionColumnHeightPx) / 2
+    val hudTopPx = with(LocalDensity.current) { (8.dp + hudTopClearance).roundToPx() }
     val fitsAboveActionColumn =
         topEndHeightPx > 0 &&
             actionColumnHeightPx > 0 &&
-            topEndHeightPx + gapPx + actionColumnHeightPx <= chromeHeightPx
-    val topEndMargin = if (landscape && !fitsAboveActionColumn) ACTION_COLUMN_CLEARANCE else 8.dp
-    // The AR panel scrolls rather than reach the landscape action column, or the portrait
-    // shutter's band; unbounded until the column has been measured.
+            hudTopPx + topEndHeightPx + gapPx <= roomAboveActionColumnPx
+    val topEndMargin = if (fitsAboveActionColumn) 8.dp else ACTION_COLUMN_CLEARANCE
+    // The AR panel scrolls rather than reach the portrait shutter's band; unbounded until
+    // measured.
     val arPanelMaxHeight =
         with(LocalDensity.current) {
-            val reserve =
-                if (landscape) (actionColumnHeightPx + gapPx).toDp() else AR_PANEL_BOTTOM_RESERVE
-            if (chromeHeightPx > 0 && (!landscape || actionColumnHeightPx > 0)) {
+            val reserve = if (landscape) 8.dp else AR_PANEL_BOTTOM_RESERVE
+            if (chromeHeightPx > 0) {
                 (chromeHeightPx.toDp() - 8.dp - hudTopClearance - reserve).coerceAtLeast(0.dp)
             } else {
                 Dp.Unspecified
@@ -372,10 +376,10 @@ fun MapChrome(
             .onSizeChanged { chromeHeightPx = it.height },
     ) {
         // Top-right (D65): top-centre belongs to the time-travel player, the rail owns the
-        // left edge in landscape, and the action cluster owns the bottom/right-edge corner.
+        // left edge in landscape, and the action cluster owns the centre of the right edge.
         // While the camera layer is on, the AR panel takes the HUD's slot (the HUD's alignment
-        // correction rides along inside it). In landscape both sit above the action column
-        // when the screen is tall enough for the two, and step left of it when not.
+        // correction rides along inside it). Both sit above the action column when
+        // the room above it is tall enough, and step left of it when not.
         if (arUi != null) {
             ChromeZone(visible, ChromeEdge.TOP, Modifier.align(Alignment.TopEnd)) {
                 ArControls(
@@ -452,15 +456,8 @@ fun MapChrome(
                 modifier = Modifier.fillMaxHeight().padding(start = 8.dp),
             )
         }
-        // In landscape the cluster is a right-edge column, so it leaves sideways; in portrait
-        // it is a bottom row and drops through the bottom edge.
-        ChromeZone(
-            visible,
-            if (landscape) ChromeEdge.END else ChromeEdge.BOTTOM,
-            Modifier.align(Alignment.BottomEnd),
-        ) {
+        ChromeZone(visible, ChromeEdge.END, Modifier.align(Alignment.CenterEnd)) {
             ActionCluster(
-                landscape = landscape,
                 nightMode = nightMode,
                 referenceFrame = referenceFrame,
                 sensorsAvailable = sensorsAvailable,
@@ -473,7 +470,9 @@ fun MapChrome(
                 modifier =
                     Modifier
                         .onSizeChanged { actionColumnHeightPx = it.height }
-                        .padding(end = 8.dp, bottom = 8.dp),
+                        .padding(end = 8.dp)
+                        // After the padding, so the claim is the buttons, not their margin.
+                        .claimsBottomEdge(bottomEdge),
             )
         }
     }
@@ -923,12 +922,11 @@ private fun dataStatusColor(
 /**
  * Zone B: the four actions used while looking at the sky, plus overflow, in a deliberate
  * three-step hierarchy — Search is the sole filled-primary button (the marquee action),
- * Time travel / Night / Auto-Manual are tonal, and ⋮ is bare. In landscape the cluster is a
- * bottom-anchored column on the right edge (roughly v1's right panel position).
+ * Time travel / Night / Auto-Manual and ⋮ are tonal. A column centred on the right edge in
+ * both orientations, mirroring the layer rail and clear of the bottom edge.
  */
 @Composable
 private fun ActionCluster(
-    landscape: Boolean,
     nightMode: Boolean,
     referenceFrame: ReferenceFrame,
     sensorsAvailable: Boolean,
@@ -1008,19 +1006,11 @@ private fun ActionCluster(
             }
         }
     }
-    if (landscape) {
-        Column(
-            verticalArrangement = Arrangement.spacedBy(4.dp),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = modifier,
-        ) { buttons() }
-    } else {
-        Row(
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            modifier = modifier,
-        ) { buttons() }
-    }
+    Column(
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        modifier = modifier,
+    ) { buttons() }
 }
 
 /** Android's ORIENTATION_LANDSCAPE, for a window that fills the screen: wider than tall. */
@@ -1030,16 +1020,8 @@ internal fun isLandscapeWindow(): Boolean =
 
 internal val SHUTTER_SIZE: Dp = 56.dp
 
-/** Clears the portrait action row while the chrome is up; sits low once it is hidden. */
-internal fun shutterBottomPadding(
-    landscape: Boolean,
-    chromeShown: Boolean,
-): Dp =
-    when {
-        landscape -> 8.dp
-        chromeShown -> 68.dp
-        else -> 16.dp
-    }
+/** The bottom edge belongs to the shutter now, chrome up or not. */
+internal fun shutterBottomPadding(landscape: Boolean): Dp = if (landscape) 8.dp else 16.dp
 
 /** The in-AR share shutter: a camera-style ring, tinted through the theme for night. */
 @Composable
@@ -1073,7 +1055,7 @@ private fun ActionTooltip(
 ) {
     TooltipBox(
         positionProvider =
-            TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Above),
+            TooltipDefaults.rememberTooltipPositionProvider(TooltipAnchorPosition.Start),
         tooltip = { PlainTooltip { Text(label) } },
         state = rememberTooltipState(),
     ) {
@@ -1258,20 +1240,18 @@ fun LayersSheet(
         contentColor = MaterialTheme.colorScheme.onSurface,
         scrimColor = Color.Black.copy(alpha = SHEET_SCRIM_ALPHA * sheetAlpha),
     ) {
+        val sheetTitle = stringResource(Res.string.layers_sheet_title)
         // Scrollable: in landscape the rows are taller than the sheet. Always full height, so
         // opening a section never resizes the sheet — a resize makes Material drop an expanded
         // sheet back to half height (#1122), and the restore below shows as a visible dip.
         Column(
             Modifier
                 .fillMaxHeight()
+                // The title is not drawn, only announced.
+                .semantics { paneTitle = sheetTitle }
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 8.dp),
         ) {
-            Text(
-                stringResource(Res.string.layers_sheet_title),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(bottom = 4.dp).alpha(chrome),
-            )
             checkReady?.let { ready ->
                 CheckMySkyDialog(
                     ready = ready,
@@ -1285,8 +1265,8 @@ fun LayersSheet(
                     },
                 )
             }
-            Box(Modifier.alpha(chrome)) { LayerGroupHeader(Res.string.layers_group_sky) }
-            // First, because it decides which stars every layer below shows.
+            Box(Modifier.alpha(chrome)) { LayerGroupHeader(Res.string.layers_group_objects) }
+            // First, because it decides which objects every layer below shows.
             SkySection(
                 faintestStar = faintestStar,
                 selectedPreset = selectedPreset,
@@ -1334,7 +1314,6 @@ fun LayersSheet(
                         extraOptions = extraOptions,
                     )
                 }
-                LayerGroupHeader(Res.string.layers_group_objects)
                 for (toggle in objects) {
                     ToggleRow(
                         toggle,
@@ -1953,7 +1932,7 @@ private fun SatelliteEmptyStateCard() {
     }
 }
 
-/** Landscape right inset that clears the action column: 8 dp edge + 48 dp button + 8 dp gap. */
+/** Right inset that clears the action column: 8 dp edge + 48 dp button + 8 dp gap. */
 private val ACTION_COLUMN_CLEARANCE: Dp = 64.dp
 
 /** Portrait room kept below the AR panel: the shutter, as placed by [shutterBottomPadding]. */

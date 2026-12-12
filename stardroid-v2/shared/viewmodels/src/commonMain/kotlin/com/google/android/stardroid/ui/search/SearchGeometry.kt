@@ -17,6 +17,8 @@ import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.Viewport
 import kotlin.math.acos
 import kotlin.math.atan2
+import kotlin.math.hypot
+import kotlin.math.roundToInt
 
 /**
  * The pure math behind the search ring (search.md, layers-and-app.md): the arrow's screen
@@ -108,6 +110,61 @@ object SearchGeometry {
     fun tintFraction(separationDeg: Double): Float =
         ((separationDeg - TINT_NEAR_DEG) / TINT_SPAN_DEG).coerceIn(0.0, 1.0).toFloat()
 
+    /**
+     * What the search chip says about [target], in words. Below the horizon wins, then in view
+     * ([inView]: the caller's own test, so the ring slice can swap its stricter one in), then
+     * which way to turn: a direction needs more than [DIRECTION_THRESHOLD_DEG] off-axis each
+     * way, and past [BEHIND_DEG] it is just "behind you". [zenith] is the observer's up in the
+     * same frame as [target]; null (unknown) never counts as below the horizon.
+     */
+    fun targetStatus(
+        camera: SkyCamera,
+        target: Vector3,
+        zenith: Vector3?,
+        inView: Boolean,
+    ): TargetStatus {
+        val t = target.normalized()
+        if (zenith != null && (t dot zenith.normalized()) < 0.0) {
+            return TargetStatus(TargetStatus.Kind.BELOW_HORIZON)
+        }
+        if (inView) return TargetStatus(TargetStatus.Kind.IN_VIEW)
+
+        val forward = camera.lineOfSight.normalized()
+        val right = (forward cross camera.up).normalized()
+        val separationDeg = separationDeg(camera, t)
+        val degrees = separationDeg.roundToInt()
+        if (separationDeg > BEHIND_DEG) return TargetStatus(TargetStatus.Kind.BEHIND, degrees)
+
+        val dx = t dot right
+        val dy = t dot camera.up
+        val dz = t dot forward
+        val horizontalDeg = atan2(dx, dz) * RADIANS_TO_DEGREES
+        val verticalDeg = atan2(dy, hypot(dx, dz)) * RADIANS_TO_DEGREES
+        val rightward = horizontalDeg > DIRECTION_THRESHOLD_DEG
+        val leftward = horizontalDeg < -DIRECTION_THRESHOLD_DEG
+        val upward = verticalDeg > DIRECTION_THRESHOLD_DEG
+        val downward = verticalDeg < -DIRECTION_THRESHOLD_DEG
+        val kind =
+            when {
+                upward && leftward -> TargetStatus.Kind.UP_LEFT
+                upward && rightward -> TargetStatus.Kind.UP_RIGHT
+                downward && leftward -> TargetStatus.Kind.DOWN_LEFT
+                downward && rightward -> TargetStatus.Kind.DOWN_RIGHT
+                leftward -> TargetStatus.Kind.LEFT
+                rightward -> TargetStatus.Kind.RIGHT
+                upward -> TargetStatus.Kind.UP
+                downward -> TargetStatus.Kind.DOWN
+                else -> TargetStatus.Kind.ALMOST_THERE
+            }
+        return TargetStatus(kind, degrees)
+    }
+
+    /** Past this angle from the look direction the chip says "Behind you". */
+    const val BEHIND_DEG = 135.0
+
+    /** Off-axis angle, each way, before the chip names a direction. */
+    const val DIRECTION_THRESHOLD_DEG = 10.0
+
     private const val TINT_NEAR_DEG = 20.0
     private const val TINT_SPAN_DEG = 110.0
 
@@ -118,6 +175,27 @@ object SearchGeometry {
     private const val CLEAR_BOTTOM_FRACTION = 0.08f
     private const val CLEAR_BOTTOM_GAP_DP = 16f
     private const val ON_SCREEN_MARGIN_DP = 26f
+}
+
+/** The chip's status line: a [kind] and, for the kinds that carry one, the angle to the target. */
+data class TargetStatus(
+    val kind: Kind,
+    val separationDeg: Int? = null,
+) {
+    enum class Kind {
+        IN_VIEW,
+        BELOW_HORIZON,
+        BEHIND,
+        UP_LEFT,
+        UP_RIGHT,
+        DOWN_LEFT,
+        DOWN_RIGHT,
+        LEFT,
+        RIGHT,
+        UP,
+        DOWN,
+        ALMOST_THERE,
+    }
 }
 
 /**

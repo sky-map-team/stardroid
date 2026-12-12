@@ -57,7 +57,7 @@ to be user-chosen, per-row pins in the Layers sheet controlling rail membership 
 cleanly on top of this design (same rail, same sheet, one pin per row); deliberately not
 built now.
 
-### Zone B — primary actions (bottom-right)
+### Zone B — primary actions (right edge, centred)
 
 The four actions used *while looking at the sky*, as icon buttons, plus overflow:
 
@@ -68,9 +68,10 @@ The four actions used *while looking at the sky*, as icon buttons, plus overflow
 - **⋮ More** — a plain `IconButton` opening the overflow sheet. Three-step visual
   hierarchy: filled → tonal → bare.
 
-In **landscape** the cluster moves to the right edge as a bottom-anchored column (roughly
-where v1's right panel sat); the rail stays on the left. Both edges use the existing
-safe-drawing/cutout padding.
+The cluster is a column centred vertically on the right edge in both orientations,
+mirroring the rail on the left and leaving the bottom edge for the search chip, the
+time-travel player and the AR shutter (see [search.md](search.md)). Both edges use the
+existing safe-drawing/cutout padding.
 
 ### Zone C — the overflow sheet (⋮)
 
