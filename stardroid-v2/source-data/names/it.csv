@@ -99,7 +99,6 @@ dso/cygnus_x_1,Binaria di buchi neri,1
 dso/cygnus_x_1,Buco nero stellare,0
 dso/double_cluster,Ammasso Doppio,1
 dso/double_cluster,h e χ Persei,0
-dso/double_cluster,NGC 869 & NGC 884,0
 dso/eta_carinae_nebula,Nebulosa di Eta Carinae,1
 dso/eta_carinae_nebula,Nebulosa della Carena,0
 dso/exposed_cranium_nebula,Nebulosa del Cranio Esposto,1
@@ -120,7 +119,6 @@ dso/m102,Galassia del Fuso,1
 dso/m104,Galassia Sombrero,1
 dso/m11,Ammasso Anatra Selvatica,1
 dso/m13,Ammasso globulare di Ercole,1
-dso/m13,Ammasso Globulare di Ercole,0
 dso/m16,Nebulosa Aquila,1
 dso/m20,Nebulosa Trifida,1
 dso/m24,Nube Stellare del Sagittario,1
@@ -156,7 +154,6 @@ dso/n47_tucanae,47 Tucanae,1
 dso/ngc_6543,Nebulosa Occhio di gatto,1
 dso/north_america_nebula,Nebulosa dell'America Settentrionale,1
 dso/omega_centauri,Ammasso globulare Omega Centauri,1
-dso/omega_centauri,ω Centauri,0
 dso/saturn_nebula,Nebulosa di Saturno,1
 dso/sculptor_galaxy,Galassia dello Scultore,1
 dso/sculptor_galaxy,Galassia del Dollaro d'Argento,0
@@ -169,7 +166,6 @@ dso/smc,Nubecula Minor,0
 dso/t_crb,T Coronae Borealis,1
 dso/t_crb,Stella Fiammeggiante,0
 dso/tarantula_nebula,Nebulosa Tarantola,1
-dso/tarantula_nebula,30 Doradus,0
 dso/willman_1,Willman 1,1
 dso/willman_1,Galassia di Beth Willman,0
 moon/ariel,Ariele,1

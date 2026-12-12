@@ -99,7 +99,6 @@ dso/cygnus_x_1,Δυαδικό Σύστημα Μαύρης Τρύπας,1
 dso/cygnus_x_1,Αστρική Μαύρη Τρύπα,0
 dso/double_cluster,Διπλό Σμήνος,1
 dso/double_cluster,h και χ Περσέα,0
-dso/double_cluster,NGC 869 & NGC 884,0
 dso/eta_carinae_nebula,Νεφέλωμα Eta Carinae,1
 dso/eta_carinae_nebula,Νεφέλωμα Carina,0
 dso/exposed_cranium_nebula,Νεφέλωμα του Εκτεθειμένου Κρανίου,1
@@ -152,7 +151,6 @@ dso/n47_tucanae,47 Τουκάνας,1
 dso/ngc_6543,Νεφέλωμα Μάτι της Γάτας,1
 dso/north_america_nebula,Νεφέλωμα της Βόρειας Αμερικής,1
 dso/omega_centauri,Σφαιρωτό Σμήνος Ωμέγα Κενταύρου,1
-dso/omega_centauri,ω Centauri,0
 dso/saturn_nebula,Νεφέλωμα του Κρόνου,1
 dso/sculptor_galaxy,Γαλαξία του Γλύπτη,1
 dso/sculptor_galaxy,Γαλαξίας Ασημένιου Δολαρίου,0
@@ -165,7 +163,6 @@ dso/smc,Νεφέλωμα Μικρό,0
 dso/t_crb,T Βόρειου Στέφανου,1
 dso/t_crb,Blaze Star,0
 dso/tarantula_nebula,Νεφέλωμα Tarantula,1
-dso/tarantula_nebula,30 Doradus,0
 dso/willman_1,Willman 1,1
 dso/willman_1,Γαλαξία Beth Willman,0
 moon/ariel,Αριέλ,1

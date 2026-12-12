@@ -100,7 +100,6 @@ dso/cygnus_x_1,ブラックホール連星,0
 dso/cygnus_x_1,恒星質量ブラックホール,0
 dso/double_cluster,二重星団,1
 dso/double_cluster,h・χペルセイ,0
-dso/double_cluster,NGC 869 & NGC 884,0
 dso/eta_carinae_nebula,イータ・カリーナ星雲,1
 dso/eta_carinae_nebula,カリーナ星雲,0
 dso/exposed_cranium_nebula,露出した頭蓋骨星雲,1
@@ -154,7 +153,6 @@ dso/ngc_6543,キャッツアイ星雲,1
 dso/north_america_nebula,北米星雲,1
 dso/north_america_nebula,カルドウェル 20,0
 dso/omega_centauri,オメガケンタウリ球状星団,1
-dso/omega_centauri,ω Centauri,0
 dso/saturn_nebula,土星星雲,1
 dso/sculptor_galaxy,彫刻家銀河,1
 dso/sculptor_galaxy,銀色のドル銀河,0
@@ -168,7 +166,6 @@ dso/smc,Nubecula Minor,0
 dso/t_crb,かんむり座T,1
 dso/t_crb,ブレイズスター,0
 dso/tarantula_nebula,タランチュラ星雲,1
-dso/tarantula_nebula,30 Doradus,0
 dso/ton_618,TON 618,1
 dso/ton_618,Hyperluminous Quasar,0
 dso/willman_1,ウィルマン1,1
