@@ -20,20 +20,22 @@ Status: `verified` (source checked on the date), `unverified` (do not publish), 
 | "Works offline" | any | unverified | True today (whole catalogue ships); will change with base-catalog-only packs | |
 | Terrain-aware horizon | any | **false** | Horizon is a flat line today; real horizon is a future feature | |
 | "100,000+ stars" | any | unverified | Count from the shipped catalogue DB | |
-| Satellites: ISS and Tiangong on the map, pass table, optional pass alerts | feature card | verified, rollout assumed complete | CHANGELOG 2.3.0 and 2.4.0. Gradual rollout via Remote Config `satellites_v2_enabled`: confirm it is at 100% before this ships | 2026-12-11 |
-| Languages count | features | unverified | `tm languages` (28 core) | |
+| Satellites: ISS and Tiangong on the map, pass table, optional pass alerts | feature card | unverified (flip to verified when `satellites_v2_enabled` is at 100%) | CHANGELOG 2.3.0 and 2.4.0. Gradual rollout via Remote Config `satellites_v2_enabled`: confirm it is at 100% before this ships | 2026-12-11 |
+| Languages count (28) | v2 band | verified | `stardroid-v2/docs/improvements-over-v1.md` (28 core languages at 100% since 2.0.0-beta07). Recheck with `tm languages` | 2026-12-11 |
 | v2 band cards: new sky renderer, Tonight sheet, sky alerts, widgets (Moon & Sun, Tonight), richer info cards, 28 languages | v2 band | verified | CHANGELOG 2.2.0 to 2.5.0 (renderer default in 2.4.0, star colours in 2.5.0; Tonight and widgets 2.4.0; live info-card facts 2.3.0, magnitudes 2.5.0). Renderer wording is platform-neutral on purpose | 2026-12-11 |
 | Faintest-object slider, sky presets, "Check my sky" | feature card | verified | CHANGELOG 2.5.0 | 2026-12-11 |
 | 1600–3000 time travel, 8 layers | features | verified-in-doc | same file | 2026-11-01 |
-| Camera / AR mode, share | any | **flagged off** | Do not mention until announced and enabled | |
-| Widgets, sky alerts and notifications | v2 band | verified | Shipped and announced (CHANGELOG 2.2.0, 2.4.0). Alerts are opt-in or opt-out in Settings; the copy says "choose which" | 2026-12-11 |
+| Camera / AR mode, share | any | planned | Flagged off. Do not mention until announced and enabled | |
+| Widgets (Moon & Sun, Tonight), resizable | v2 band | verified | CHANGELOG 2.3.0 (1×1 Moon widget) and 2.4.0 (resizable Moon & Sun and Tonight widgets) | 2026-12-11 |
+| Sky alerts: meteor shower peaks and the nightly digest are on by default; eclipse and satellite-pass alerts are optional | v2 band | verified | CHANGELOG 2.2.0, 2.4.0. The copy says only "choose which in Settings" | 2026-12-11 |
+| Tonight sheet: sunset, sunrise, dark-sky window, timeline, Find buttons (the redesign) | feature card, screenshot | **unreleased: ships with 2.6.0** | Merged 2026-12-10 (PRs 1486 to 1499); in `v2.6.0-beta`, not in `v2.5.0`. Do not publish the card or its screenshot until 2.6.0 is in production | 2026-12-11 |
+| Info card "What you'll see" tips | screenshot | **unreleased: ships with 2.6.0** | In `v2.6.0-beta`, not `v2.5.0`. The Orion Nebula screenshot shows one | 2026-12-11 |
 | "Maintained as a passion project by those who created it" | story | owner-approved | Wording chosen by maintainer 2026-11-01 | 2026-11-01 |
 | Ten 5★ review quotes (verbatim, anonymous) | quotes | verified | Play Console 2026 review export; owner approved all ten 2026-11-01 | 2026-11-01 |
 | 2009 Google 20% project; 2012 open-sourced; 2026 v2 | history | verified (from the old site) | Text from skymapforandroid.com bundle; owner to add detail | 2026-11-01 |
 | App Store 5★ review quote (verbatim, anonymous) | quotes | verified | First App Store review, supplied by owner 2026-11-20 | 2026-11-20 |
 | Nine Buy Me a Coffee supporter notes (verbatim, anonymous, no PII) | quotes | verified | BMC `get-recent-supports` pages 1–5; owner approved 2026-11-01 | 2026-11-01 |
 | Team wording | about | rule | One maintainer. Never imply a team | |
-| Camera / AR mode | features | planned | Not on the site until launched | |
 | iOS App Store | CTAs, banner, history | verified | Live; link in `links.json` | 2026-12-11 |
 
 Store-listing text, quotes and numbers must come from this file's verified rows.
