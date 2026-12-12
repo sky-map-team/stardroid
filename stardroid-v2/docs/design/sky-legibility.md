@@ -182,6 +182,13 @@ was long-pressed, so:
 
 Settings, persistence and `SkySettings` are unchanged; this is a UI move.
 
+**Decided: no "Sky" header and no sheet title; the summary row sits under "Objects".** The sheet
+title ("Layers") and the "Sky" group header took about 200 px above the first toggle, so only four
+rows showed at half height. The faintest-object limit decides which stars *and deep-sky objects*
+show, so its summary row is the first row of the **Objects** group, above the Stars toggle, and the
+"Sky" header is gone. The title is dropped too (the sheet is self-evident); it stays as the
+sheet's accessibility pane title. The other groups (Reference, Display) keep their headers.
+
 - A **"Faintest object" slider** (mag 1–6.5, or deeper with a deep pack) with a graded-disc legend
   under it. This is the only place the magnitude number appears. Its default is "show
   everything", which is today's behaviour.

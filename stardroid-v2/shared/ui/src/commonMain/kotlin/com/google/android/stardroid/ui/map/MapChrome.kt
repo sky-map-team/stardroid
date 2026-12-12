@@ -101,6 +101,7 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.toggleableState
@@ -232,7 +233,6 @@ import com.google.android.stardroid.ui.resources.layer_stars
 import com.google.android.stardroid.ui.resources.layers_group_display
 import com.google.android.stardroid.ui.resources.layers_group_objects
 import com.google.android.stardroid.ui.resources.layers_group_reference
-import com.google.android.stardroid.ui.resources.layers_group_sky
 import com.google.android.stardroid.ui.resources.layers_sheet_title
 import com.google.android.stardroid.ui.resources.location_button
 import com.google.android.stardroid.ui.resources.more_button
@@ -1261,17 +1261,15 @@ fun LayersSheet(
         // Scrollable: in landscape the rows are taller than the sheet. Always full height, so
         // opening a section never resizes the sheet — a resize makes Material drop an expanded
         // sheet back to half height (#1122), and the restore below shows as a visible dip.
+        val sheetTitle = stringResource(Res.string.layers_sheet_title)
         Column(
             Modifier
                 .fillMaxHeight()
+                // No visible title: the sheet is self-evident. Screen readers still get one.
+                .semantics { paneTitle = sheetTitle }
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 8.dp),
         ) {
-            Text(
-                stringResource(Res.string.layers_sheet_title),
-                style = MaterialTheme.typography.titleMedium,
-                modifier = Modifier.padding(bottom = 4.dp).alpha(chrome),
-            )
             checkReady?.let { ready ->
                 CheckMySkyDialog(
                     ready = ready,
@@ -1285,7 +1283,7 @@ fun LayersSheet(
                     },
                 )
             }
-            Box(Modifier.alpha(chrome)) { LayerGroupHeader(Res.string.layers_group_sky) }
+            Box(Modifier.alpha(chrome)) { LayerGroupHeader(Res.string.layers_group_objects) }
             // First, because it decides which stars every layer below shows.
             SkySection(
                 faintestStar = faintestStar,
@@ -1334,7 +1332,6 @@ fun LayersSheet(
                         extraOptions = extraOptions,
                     )
                 }
-                LayerGroupHeader(Res.string.layers_group_objects)
                 for (toggle in objects) {
                     ToggleRow(
                         toggle,
