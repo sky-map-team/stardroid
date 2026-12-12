@@ -263,9 +263,9 @@ runs `battle-of-the-bots` on it.
 
 | Slice | Agent (model) | Worktree | Branch | PR |
 |---|---|---|---|---|
-| A. Zone B centred | `zoneb` (Sonnet) | `.worktrees/stardroid-gamma` | `feature/zone-b-centred` | — |
-| B. The ring + haptics | `searchring` (Opus) | `.worktrees/stardroid-eta` | `feature/search-ring` | — |
-| C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | — |
+| A. Zone B centred | `zoneb` (Sonnet) | `.worktrees/stardroid-gamma` | `feature/zone-b-centred` | #1521 |
+| B. The ring + haptics | `searchring` (Opus) | `.worktrees/stardroid-eta` | `feature/search-ring` | #1523 |
+| C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | #1522 |
 
 To resume after losing context: `herdr agent list` shows the agents if the tab still
 exists; otherwise check each branch and its PR (`gh pr list --head <branch>`), and pick up
