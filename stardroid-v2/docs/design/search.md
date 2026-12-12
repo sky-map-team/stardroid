@@ -210,6 +210,8 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
    on a tap. Deep sky is the Messier objects and the curated objects when browsing, the
    whole catalog when filtering a query. The Satellites chip shows only when the
    satellites flag is on.
+   The chips, and the type glyphs on result rows, use the layer icons from the rail and
+   Layers sheet (`ic_layer_*`), so a category looks the same everywhere.
 5. **Below the horizon:** a row reads "Rises at 21:14" when the object rises within 24
    hours, otherwise "Below the horizon".
 6. **Recent:** the last eight searches, coordinates included, kept on the device, with a
@@ -218,17 +220,22 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
    `browse`, `up_now`, `favorite` or `did_you_mean`. Fixed values, no user text; `PRIVACY_POLICY.md`
    changes with it. It is what will show whether the failed-search rate (#1199) drops.
 8. **Did you mean** shows only when nothing matches (frame 3), not under real matches.
-9. **Favorites** (added by the maintainer). A star in the info card's header adds or
-   removes an object; that is the only place to change it. The search view's empty state
+9. **Favorites** (added by the maintainer). A button in the info card's header adds or
+   removes an object; that is the only place to change it. Its icon is open question 2. The search view's empty state
    shows a **Favorites** section above Recent (frame 1): result rows with the visibility
    line, so it doubles as "are my favorites up?", the first few and then **All n**.
    Kept on the device, like Recent. Picking one logs `search` with `source` `favorite`;
-   starring logs `favorite_set_ev` (`object_name`, `on`), with the privacy-policy change.
+   adding or removing logs `favorite_set_ev` (`object_name`, `on`), with the privacy-policy change.
 
 ## Open questions
 
 1. **Zone B in landscape:** check that five centred buttons fit beside the rail's D57
    budget on short screens.
+2. **The favorites icon** (mockup, "Favorites: which icon?"). Not a star: in a star map
+   a hollow star reads as "this is a star", the Stars layer icon was drawn to dodge it
+   (D83), and Support uses a star for GitHub. A heart is clear, but Support uses one for
+   Buy Me a Coffee. Recommended: a **bookmark**, unused in the app and unlike anything in
+   the sky, with the section named **Saved** rather than Favorites.
 
 ## Release plan (2026-12-12)
 
@@ -277,7 +284,7 @@ A, B and C are built (see Build status). D–F follow, decided above.
   6), Up now (decision 1), the browse chips (decision 4), the coordinates tip; the
   Search button's empty-field behaviour (decision 2). `source` values `recent`, `up_now`,
   `browse`.
-- **E2. Favorites** (decision 9; stacked on E): the info card's star, the store, the
+- **E2. Favorites** (decision 9; stacked on E): the info card's button, the store, the
   Favorites section and its **All n** list, `source` `favorite` and `favorite_set_ev`.
 - **F. Matching** (from master, in parallel): fuzzy did-you-mean over the catalog's
   names, substring matching (#971), the #1199 aliases; works on both platforms' catalog.
