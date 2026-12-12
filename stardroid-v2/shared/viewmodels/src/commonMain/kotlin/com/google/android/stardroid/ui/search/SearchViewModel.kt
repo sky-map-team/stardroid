@@ -57,6 +57,8 @@ import kotlin.math.roundToInt
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
 import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TimeMark
+import kotlin.time.TimeSource
 
 /**
  * The active search target: a **static celestial snapshot**, exactly as v1's `SearchHelper`
@@ -64,6 +66,8 @@ import kotlin.time.Duration.Companion.seconds
  * refreshed while the search lasts. [fovDeg] is the catalog's `search_level`, `null` for
  * coordinates and objects without one. [objectId] is the catalog entry the target came from, so
  * the search bar can open its card; `null` for coordinates and ids the catalog doesn't know.
+ * [session] tells one search from the next, even for the same object, and survives [direction]
+ * updates, so the guide ring can key on it.
  */
 data class SearchTarget(
     val name: String,
@@ -71,6 +75,7 @@ data class SearchTarget(
     val fovDeg: Double?,
     val trackedId: CelestialObjectId? = null,
     val objectId: CelestialObjectId? = null,
+    val session: Int = 0,
 )
 
 /**
@@ -111,6 +116,8 @@ class SearchViewModel(
     private val satelliteAliases: suspend (noradId: Int) -> List<String> = { emptyList() },
     /** Holds the searched star so the map draws it even when the magnitude limit hides it. */
     private val searchPin: SearchPin,
+    // Times a search from pick to landing; not the sky clock, which time travel moves.
+    private val timeSource: TimeSource = TimeSource.Monotonic,
 ) : ViewModel() {
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
@@ -127,6 +134,13 @@ class SearchViewModel(
     private val _target = MutableStateFlow<SearchTarget?>(null)
     val target: StateFlow<SearchTarget?> = _target.asStateFlow()
     private var trackingJob: Job? = null
+    private var activatedAt: TimeMark? = null
+    private var reachedLogged = false
+    private var sessions = 0
+
+    /** Whether to give haptic feedback, for the ring landing (the app-wide switch). */
+    val hapticFeedback: StateFlow<Boolean> =
+        settings.hapticFeedback.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     /**
      * Ranked as-you-type hits, one query per typing pause rather than one per keystroke.
@@ -301,19 +315,43 @@ class SearchViewModel(
             AnalyticsEvents.OBJECT_LOCKED_EVENT,
             mapOf(
                 AnalyticsEvents.OBJECT_LOCKED_NAME to target.name,
-                AnalyticsEvents.OBJECT_LOCKED_MODE to
-                    if (isManualMode()) {
-                        AnalyticsEvents.OBJECT_LOCKED_MODE_MANUAL
-                    } else {
-                        AnalyticsEvents.OBJECT_LOCKED_MODE_AUTO
-                    },
+                AnalyticsEvents.OBJECT_LOCKED_MODE to frameMode(),
             ),
         )
+        activatedAt = timeSource.markNow()
+        reachedLogged = false
         trackingJob?.cancel()
-        _target.value = target
+        _target.value = target.copy(session = ++sessions)
         target.trackedId?.let { trackingJob = viewModelScope.launch { track(it) } }
         setQuery("")
     }
+
+    /**
+     * The guide ring has landed on the target. Logged once per search: looking away and
+     * landing again doesn't count, a new search does.
+     */
+    fun targetReached() {
+        val target = _target.value ?: return
+        val since = activatedAt ?: return
+        if (reachedLogged) return
+        reachedLogged = true
+        analytics.trackEvent(
+            AnalyticsEvents.SEARCH_TARGET_REACHED_EVENT,
+            mapOf(
+                AnalyticsEvents.OBJECT_LOCKED_NAME to target.name,
+                AnalyticsEvents.OBJECT_LOCKED_MODE to frameMode(),
+                AnalyticsEvents.SEARCH_TARGET_REACHED_SECONDS to
+                    since.elapsedNow().inWholeSeconds.toString(),
+            ),
+        )
+    }
+
+    private fun frameMode(): String =
+        if (isManualMode()) {
+            AnalyticsEvents.OBJECT_LOCKED_MODE_MANUAL
+        } else {
+            AnalyticsEvents.OBJECT_LOCKED_MODE_AUTO
+        }
 
     private suspend fun track(id: CelestialObjectId) {
         while (true) {

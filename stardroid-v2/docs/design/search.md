@@ -115,13 +115,15 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
   sits under the ring, and the tint runs from the accent amber (near) to blue (far).
   Today's `SearchUi.kt` already draws the ring in v1's red↔blue; the change is the
   colours, removing the dim and the control bar. Night mode stays flat red, as today, so
-  there the angle carries the distance.
+  there the angle carries the distance. v1 sized the ring at a fifth of the short screen
+  side; it is now a fixed 58 dp with the mockup's narrower arrow, so it doesn't grow on a
+  tablet.
 - **Not yet** (frame 6): a target that is on screen but near an edge doesn't count. The
   ring stays in the centre and points at it.
 - **Arrival** (frames 7, 7b): once the target is *clearly* in view, the ring leaves the
   centre and flies to it, shrinking from 58 to about 20 dp over about 650 ms and picking
-  up v1's crosshair ticks as it lands. One haptic tick on landing. It pulses for about
-  2.5 s, then holds still. This replaces today's ring that expands *away* from the target.
+  up v1's crosshair ticks as it lands. One haptic tick on landing, and the first landing
+  of a search is logged (open question 5). It pulses for about 2.5 s, then holds still. This replaces today's ring that expands *away* from the target.
 - **"Clearly in view"** is a smaller box than the screen: the mockup uses the middle 56%
   of the width, and from 15% below the top to clear of the chip. Losing the target is
   judged against the whole screen, so a target drifting outwards doesn't make the ring
@@ -202,7 +204,11 @@ stays expanded (frame 10) and the AR shutter stays clear (frame 12).
    Probably later work.
 5. **Analytics:** `search` / `object_locked` events change shape (e.g. a "did you mean"
    accepted, the browse chip used). Any change must update `PRIVACY_POLICY.md` per
-   AGENTS.md.
+   AGENTS.md. Decided for slice B (2026-12-12): `object_locked` stays as it is, fired when a
+   target is picked. A new `search_target_reached_ev` fires when the ring first lands, with
+   `object_name` and `mode` (as `object_locked`) and `seconds_to_reach`, the whole seconds
+   from the pick to the landing. It fires at most once per search: looking away and landing
+   again doesn't count, a new search does. `PRIVACY_POLICY.md` says so.
 
 ## Slicing
 
@@ -219,9 +225,15 @@ the search view (frames 1–4, 11).
   it is clearly in view and lands with the crosshair ticks; flies back when the target
   leaves the screen; pulse about 2.5 s after landing, then still. The "clearly in view"
   and "lost" tests (with hysteresis) are pure functions in `SearchGeometry`, unit-tested;
-  they replace `isTargetFound`. A haptic tick on landing (`LocalHapticFeedback`, common
-  code), behind a new **Haptic feedback** setting, on by default. Expose the guidance
-  phase (seeking, landing, held, settled) so the chip can compact.
+  they replace `isTargetFound`. The ring's timing is a pure state machine
+  (`RingGuidance`), also unit-tested. v1's pulsing crosshair no longer sits on the target
+  while seeking: the ring becomes it on landing. A haptic tick on landing
+  (`LocalHapticFeedback`, common code; Compose's iOS host maps it to UIKit's feedback
+  generators), behind a new **Haptic feedback** setting, on by default. Landing also logs
+  `search_target_reached_ev` (open question 5). Expose the guidance phase (seeking,
+  landing, held, settled) so the chip can compact; it is `SearchRingState.phase`, hoisted
+  to `MapScreen` and keyed on the search's `SearchTarget.session`, so a new search of the
+  same object starts afresh.
 - **C. The chip; the chrome stays.** `SearchControlBar` gives way to the chip (crosshair
   glyph, name, status in words, ⓘ, ✕; compact once settled). Searching no longer hides
   the chrome, and the chip does not auto-hide with it. The chip sits above whatever owns
@@ -239,8 +251,10 @@ the search view (frames 1–4, 11).
 B and C both edit the search block of `MapScreen.kt` and `SearchGeometry`; whichever
 merges second resolves the conflict and wires B's guidance phase into C's `compact`
 (until then C compacts after about 2.5 s on screen). A and C meet at the bottom edge the
-same way. New strings are English only; translations happen at release. Analytics events
-keep their shape, so `PRIVACY_POLICY.md` is unchanged.
+same way. B's overlay takes the bottom edge's owner as `bottomInsetPx` (today the search
+bar's measured top), so C passes the chip's instead. New strings are English only;
+translations happen at release. The existing analytics events keep their shape; B adds
+one, `search_target_reached_ev`, and updates `PRIVACY_POLICY.md` for it.
 
 The time-travel rebuild (time-travel.md, Build status: #1512–#1514) goes out after this
 work and rebases onto it: its open question 1 is answered by C.

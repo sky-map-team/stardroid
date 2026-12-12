@@ -90,6 +90,8 @@ import com.google.android.stardroid.ui.resources.settings_font_size_large
 import com.google.android.stardroid.ui.resources.settings_font_size_medium
 import com.google.android.stardroid.ui.resources.settings_font_size_small
 import com.google.android.stardroid.ui.resources.settings_font_size_summary
+import com.google.android.stardroid.ui.resources.settings_haptic_feedback
+import com.google.android.stardroid.ui.resources.settings_haptic_feedback_summary
 import com.google.android.stardroid.ui.resources.settings_magnetic_correction
 import com.google.android.stardroid.ui.resources.settings_magnetic_correction_summary
 import com.google.android.stardroid.ui.resources.settings_notifications_blocked
@@ -199,6 +201,12 @@ fun SettingsScreen(
                     summary = stringResource(Res.string.settings_auto_level_horizon_summary),
                     checked = state.autoLevelHorizon,
                     onCheckedChange = viewModel::setAutoLevelHorizon,
+                )
+                SwitchRow(
+                    title = stringResource(Res.string.settings_haptic_feedback),
+                    summary = stringResource(Res.string.settings_haptic_feedback_summary),
+                    checked = state.hapticFeedback,
+                    onCheckedChange = viewModel::setHapticFeedback,
                 )
 
                 SectionHeader(Res.string.settings_section_appearance)

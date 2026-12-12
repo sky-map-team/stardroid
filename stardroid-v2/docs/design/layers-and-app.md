@@ -95,10 +95,11 @@ show-sky-gradient preference simply leaves it null. If a future feature needs re
 
 ### Search arrow and crosshair
 
-The whole search overlay — dim, crosshair, and arrow — is *screen-space 2D UI*: one Compose
-Canvas above the GL surface, recomputed per camera update (implemented per D43). It uses the
-**same pure `SkyProjection` the backend uses** (D21, G2): `worldToScreen(target)` places the
-crosshair and decides on-screen vs. off-screen, and the camera's right/up axes give the arrow
+The whole search overlay — the guide ring, its arrow, and the crosshair it lands as
+(search.md, "Go to") — is *screen-space 2D UI*: one Compose Canvas above the GL surface,
+recomputed per camera update (implemented per D43). It uses the **same pure `SkyProjection`
+the backend uses** (D21, G2): `worldToScreen(target)` places the landed ring and decides
+whether the target is clearly in view or lost, and the camera's right/up axes give the arrow
 bearing — one projection implementation, so the overlay and the rendered sky never disagree.
 No GL involvement (the projection is CPU-side), trivially previewable, and the night-mode
 tint is applied directly. v1's `SearchArrow`/`CrosshairOverlay` GL specials are deleted, per
@@ -107,7 +108,8 @@ the render-api doc.
 An earlier sketch here made the crosshair a sky-anchored one-icon overlay `LayerScene`; D43
 rejected that — v1's 1 Hz crosshair pulse would need ~30 Hz scene resubmission and an icon
 tint the render API deliberately lacks, while the Canvas already redraws with every camera
-frame.
+frame. The ring's flight and pulse step on the frame clock while they run, and a still ring
+waits for the camera to move.
 
 ## `:app` decomposition
 

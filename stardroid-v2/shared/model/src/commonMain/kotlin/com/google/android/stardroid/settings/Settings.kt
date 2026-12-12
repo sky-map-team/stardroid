@@ -223,6 +223,14 @@ interface Settings {
 
     suspend fun setAutoLevelHorizon(enabled: Boolean)
 
+    /**
+     * Whether the app may give haptic feedback (on by default). One switch for every haptic in
+     * the app, so later ones share it; the first is the search ring landing (search.md).
+     */
+    val hapticFeedback: Flow<Boolean>
+
+    suspend fun setHapticFeedback(enabled: Boolean)
+
     /** Sky-label size; drives `RenderState.labelScaleFactor` (v1's `font_size`). */
     val fontSize: Flow<FontSize>
 

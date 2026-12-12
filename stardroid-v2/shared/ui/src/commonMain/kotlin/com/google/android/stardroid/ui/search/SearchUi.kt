@@ -9,20 +9,18 @@
 
 package com.google.android.stardroid.ui.search
 
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.animateFloat
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
-import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
@@ -33,11 +31,18 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.Stable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
+import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -49,15 +54,19 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.math.RADIANS_TO_DEGREES
+import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
-import com.google.android.stardroid.render.api.Viewport
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.search_cancel
@@ -71,16 +80,35 @@ import com.google.android.stardroid.ui.resources.search_standing_on_earth
 import com.google.android.stardroid.ui.resources.search_target_found_message
 import com.google.android.stardroid.ui.resources.search_target_info
 import com.google.android.stardroid.ui.resources.search_target_looking_message
+import kotlinx.coroutines.flow.first
 import org.jetbrains.compose.resources.stringResource
-import kotlin.math.PI
-import kotlin.math.min
 import kotlin.math.roundToInt
-import kotlin.math.sin
 
 /**
- * The search overlay, v1's `OverlayManager` in Compose: a 60% dim over the sky, the pulsing
- * crosshair on the target, and — until the target centers — the guide circle with the
- * directional arrow, morphing into an expanding "found" circle over v1's one-second fade.
+ * The guide ring's state, hoisted so the screen can follow its [phase]: the search chip
+ * compacts once the ring has settled on the target (search.md, slice C).
+ */
+@Stable
+class SearchRingState {
+    internal var guidance by mutableStateOf(RingGuidance())
+
+    // The frame clock at the last step; time only moves the ring while it animates.
+    internal var frameMs by mutableLongStateOf(0L)
+
+    val phase: GuidancePhase get() = guidance.phase
+}
+
+/** A fresh ring for each search: key it on [SearchTarget.session]. */
+@Composable
+fun rememberSearchRingState(session: Int?): SearchRingState =
+    remember(session) { SearchRingState() }
+
+/**
+ * The search guide (search.md, "Go to"): v1's centre ring and arrow, with no dim. The ring is
+ * tinted amber (near) to blue (far), flat red at night, with the angle to the target under it.
+ * Once the target is clearly in view the ring flies to it and lands as v1's crosshair, calling
+ * [onLanded]; it flies back when the target leaves the screen. [bottomInsetPx] is the strip
+ * owned by whatever sits on the bottom edge, where a target counts as hidden.
  *
  * Projects through the same [SkyProjection] as the GL backend (D21); why this is a Canvas
  * rather than a scene layer is in D43.
@@ -90,110 +118,181 @@ fun SearchOverlay(
     camera: SkyCamera,
     target: SearchTarget,
     nightMode: Boolean,
-    found: Boolean,
+    state: SearchRingState,
+    bottomInsetPx: Int,
+    onLanded: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // v1 CrosshairOverlay: intensity = 0.7 + 0.3·sin(2πt), period one second.
-    val pulsePhase by rememberInfiniteTransition(label = "crosshairPulse")
-        .animateFloat(
-            initialValue = 0f,
-            targetValue = 1f,
-            animationSpec =
-                infiniteRepeatable(tween(PULSE_PERIOD_MILLIS, easing = LinearEasing)),
-            label = "crosshairPulsePhase",
-        )
-    // v1 SearchHelper: the seeking↔found transition sweeps 0..1 in about a second.
-    val transition by animateFloatAsState(
-        targetValue = if (found) 1f else 0f,
-        animationSpec = tween(TRANSITION_MILLIS, easing = LinearEasing),
-        label = "searchFocusTransition",
-    )
+    val density = LocalDensity.current.density
+    var screen by remember { mutableStateOf(IntSize.Zero) }
+    val currentCamera by rememberUpdatedState(camera)
+    val currentDirection by rememberUpdatedState(target.direction)
+    val currentInset by rememberUpdatedState(bottomInsetPx)
+    val currentOnLanded by rememberUpdatedState(onLanded)
 
-    Canvas(modifier) {
-        // v1 OverlayManager's mDarkQuad: dim the whole sky while searching.
-        drawRect(Color.Black.copy(alpha = DIM_ALPHA))
-        if (size.width < 1f || size.height < 1f) return@Canvas
-
-        val projection =
-            SkyProjection(
-                camera,
-                Viewport(size.width.roundToInt(), size.height.roundToInt(), density),
-            )
-        val center = Offset(size.width / 2f, size.height / 2f)
-        val focusRadius = min(size.width, size.height) - SearchGeometry.FOCUS_RADIUS_INSET_PX
-
-        projection.worldToScreen(target.direction)?.let { point ->
-            val intensity = 0.7f + 0.3f * sin(2f * PI.toFloat() * pulsePhase)
-            val color =
-                if (nightMode) {
-                    Color(intensity, 0f, 0f, CROSSHAIR_ALPHA)
-                } else {
-                    Color(intensity, intensity, 0f, CROSSHAIR_ALPHA)
-                }
-            drawCrosshair(Offset(point.xPx, point.yPx), CROSSHAIR_RADIUS_DP.dp.toPx(), color)
+    // Steps the ring once per frame while it animates; otherwise only when what it sees
+    // changes, so a still ring costs no frames.
+    LaunchedEffect(state, density) {
+        var stepped: Any? = null
+        while (true) {
+            if (!state.guidance.isAnimating(state.frameMs)) {
+                snapshotFlow { RingInputs(currentCamera, currentDirection, screen, currentInset) }
+                    .first { it != stepped }
+            }
+            withFrameMillis { now ->
+                val inputs = RingInputs(currentCamera, currentDirection, screen, currentInset)
+                stepped = inputs
+                val bounds =
+                    GuidanceBounds(screen.width, screen.height, density, inputs.bottomInsetPx)
+                val point = SearchGeometry.project(inputs.camera, inputs.direction, bounds)
+                val before = state.guidance
+                val pose = before.pose(now, screen.width / 2f, screen.height / 2f, point, density)
+                val after =
+                    before.step(
+                        now,
+                        SearchGeometry.isClearlyInView(point, bounds),
+                        SearchGeometry.isLost(point, bounds),
+                        pose,
+                    )
+                state.guidance = after
+                state.frameMs = now
+                if (after.phase.onTarget && !before.phase.onTarget) currentOnLanded()
+            }
         }
+    }
 
-        val guideRadius = GUIDE_CIRCLE_FRACTION * focusRadius
-        if (transition == 0f) {
-            // Seeking: v1's red-near → blue-far tint on the guide circle and arrow.
-            val distance =
-                SearchGeometry.normalizedSeparation(camera, target.direction).toFloat()
-            val color =
-                if (nightMode) Color(0.6f, 0f, 0f) else Color(1f - distance, 0f, distance)
-            drawCircle(color, guideRadius, center, style = Stroke(RING_STROKE_DP.dp.toPx()))
+    val separationDeg = SearchGeometry.separationDeg(camera, target.direction)
+    val color = ringColor(nightMode, separationDeg)
+    val showAngle by remember(state) {
+        derivedStateOf { state.guidance.showsAngle(state.frameMs) }
+    }
+
+    Box(modifier.onSizeChanged { screen = it }) {
+        Canvas(Modifier.matchParentSize()) {
+            if (screen.width < 1 || screen.height < 1) return@Canvas
+            val bounds = GuidanceBounds(screen.width, screen.height, density, bottomInsetPx)
+            val point = SearchGeometry.project(camera, target.direction, bounds)
+            val pose =
+                state.guidance.pose(
+                    state.frameMs,
+                    size.width / 2f,
+                    size.height / 2f,
+                    point,
+                    density,
+                )
             val bearingDeg =
                 SearchGeometry.screenBearingRad(camera, target.direction) * RADIANS_TO_DEGREES
-            rotate(degrees = bearingDeg.toFloat(), pivot = center) {
-                drawArrow(center, guideRadius, ARROW_FRACTION * min(size.width, size.height), color)
+            if (pose.arrowAlpha > 0f) {
+                rotate(degrees = bearingDeg.toFloat(), pivot = Offset(pose.x, pose.y)) {
+                    drawArrow(pose, color)
+                }
             }
-        } else {
-            // Locking on: v1's expanding orange circle (red in night mode), no arrow.
-            val color = if (nightMode) Color(1f, 0f, 0f) else Color(1f, 0.5f, 0f)
-            val radius = guideRadius + (0.5f * focusRadius - guideRadius) * transition
-            drawCircle(
-                color.copy(alpha = FOUND_CIRCLE_ALPHA),
-                radius,
-                center,
-                style = Stroke(RING_STROKE_DP.dp.toPx()),
+            drawRing(pose, color)
+        }
+        if (showAngle) {
+            Text(
+                "${separationDeg.roundToInt()}°",
+                color = color,
+                style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold),
+                modifier =
+                    Modifier
+                        .align(Alignment.Center)
+                        .offset(y = (RingGuidance.RING_RADIUS_DP + ANGLE_LABEL_GAP_DP).dp)
+                        .background(
+                            if (nightMode) NIGHT_LABEL_BACKGROUND else LABEL_BACKGROUND,
+                            RoundedCornerShape(50),
+                        ).padding(horizontal = 7.dp, vertical = 2.dp),
             )
         }
     }
 }
 
-/** v1's 40 px crosshair texture as strokes: a ring with four ticks, in dp for today's density. */
-private fun DrawScope.drawCrosshair(
-    at: Offset,
-    radius: Float,
+/** What a ring step reads, so a still ring waits for one of them to change. */
+private data class RingInputs(
+    val camera: SkyCamera,
+    val direction: Vector3,
+    val size: IntSize,
+    val bottomInsetPx: Int,
+)
+
+/** Amber near, blue far (the mockup's tint()); flat red at night, as before. */
+private fun ringColor(
+    nightMode: Boolean,
+    separationDeg: Double,
+): Color {
+    if (nightMode) return NIGHT_RING
+    val k = SearchGeometry.tintFraction(separationDeg)
+    return Color(
+        red = lerp(NEAR_RING.red, FAR_RING.red, k),
+        green = lerp(NEAR_RING.green, FAR_RING.green, k),
+        blue = lerp(NEAR_RING.blue, FAR_RING.blue, k),
+    )
+}
+
+// In sRGB, as the mockup's tint() mixes it.
+private fun lerp(
+    a: Float,
+    b: Float,
+    t: Float,
+) = a + (b - a) * t
+
+/** The ring, with v1's crosshair ticks growing in as it lands, over a soft dark halo. */
+private fun DrawScope.drawRing(
+    pose: RingPose,
     color: Color,
 ) {
-    val stroke = Stroke(RING_STROKE_DP.dp.toPx())
-    drawCircle(color, radius * 0.6f, at, style = stroke)
+    val width = RING_STROKE_DP.dp.toPx()
+    drawRingStrokes(
+        pose,
+        HALO.copy(alpha = HALO.alpha * pose.ringAlpha),
+        width + HALO_EXTRA_DP.dp.toPx(),
+    )
+    drawRingStrokes(pose, color.copy(alpha = pose.ringAlpha), width)
+}
+
+private fun DrawScope.drawRingStrokes(
+    pose: RingPose,
+    color: Color,
+    width: Float,
+) {
+    drawCircle(color, pose.radiusPx, Offset(pose.x, pose.y), style = Stroke(width))
+    if (pose.ticks <= 0f) return
+    val tickColor = color.copy(alpha = color.alpha * pose.ticks)
     for ((dx, dy) in CROSSHAIR_TICK_DIRECTIONS) {
         drawLine(
-            color,
-            start = Offset(at.x + dx * radius * 0.6f, at.y + dy * radius * 0.6f),
-            end = Offset(at.x + dx * radius, at.y + dy * radius),
-            strokeWidth = stroke.width,
+            tickColor,
+            start = Offset(pose.x + dx * pose.radiusPx, pose.y + dy * pose.radiusPx),
+            end =
+                Offset(
+                    pose.x + dx * pose.radiusPx * TICK_REACH,
+                    pose.y + dy * pose.radiusPx * TICK_REACH,
+                ),
+            strokeWidth = width,
         )
     }
 }
 
-/** A solid triangle just outside the guide circle, pointing +x (the rotation supplies bearing). */
+/** The mockup's narrow arrow just outside the ring, pointing +x (the rotation supplies bearing). */
 private fun DrawScope.drawArrow(
-    center: Offset,
-    circleRadius: Float,
-    length: Float,
+    pose: RingPose,
     color: Color,
 ) {
-    val base = center.x + circleRadius + ARROW_GAP_DP.dp.toPx()
+    val base = pose.x + pose.radiusPx + ARROW_GAP_DP.dp.toPx()
+    val tip = base + ARROW_LENGTH_DP.dp.toPx()
+    val halfWidth = ARROW_HALF_WIDTH_DP.dp.toPx()
     val path =
         Path().apply {
-            moveTo(base + length, center.y)
-            lineTo(base, center.y - length / 2f)
-            lineTo(base, center.y + length / 2f)
+            moveTo(tip, pose.y)
+            lineTo(base, pose.y - halfWidth)
+            lineTo(base, pose.y + halfWidth)
             close()
         }
-    drawPath(path, color)
+    drawPath(
+        path,
+        HALO.copy(alpha = HALO.alpha * pose.arrowAlpha),
+        style = Stroke(HALO_EXTRA_DP.dp.toPx()),
+    )
+    drawPath(path, color.copy(alpha = pose.arrowAlpha))
 }
 
 /**
@@ -390,25 +489,25 @@ private fun SuggestionRow(
     }
 }
 
-/** v1 OverlayManager: 60% black dim behind the overlay. */
-private const val DIM_ALPHA = 0.6f
+private val NEAR_RING = Color(255, 212, 137)
+private val FAR_RING = Color(96, 168, 255)
+private val NIGHT_RING = Color(0.6f, 0f, 0f)
 
-/** v1 CrosshairOverlay: one-second pulse, fixed 0.7 alpha, 40 px (here dp) across. */
-private const val PULSE_PERIOD_MILLIS = 1000
-private const val CROSSHAIR_ALPHA = 0.7f
-private const val CROSSHAIR_RADIUS_DP = 20
+/** A soft dark edge so the ring reads over a bright sky or the camera image. */
+private val HALO = Color.Black.copy(alpha = 0.35f)
+private const val HALO_EXTRA_DP = 2f
+
+private val LABEL_BACKGROUND = Color(14, 20, 40).copy(alpha = 0.85f)
+private val NIGHT_LABEL_BACKGROUND = Color.Black.copy(alpha = 0.85f)
+private const val ANGLE_LABEL_GAP_DP = 22f
+
+private const val RING_STROKE_DP = 2.5f
 private val CROSSHAIR_TICK_DIRECTIONS = listOf(1f to 0f, -1f to 0f, 0f to 1f, 0f to -1f)
 
-/** v1 SearchHelper's ±0.001/ms transition factor: a one-second seeking↔found fade. */
-private const val TRANSITION_MILLIS = 1000
+/** v1's crosshair: ticks run from the ring out to 1.6 times its radius. */
+private const val TICK_REACH = 1.6f
 
-/** v1 SearchArrow: CIRCLE_SIZE 0.4 of the focus diameter → 0.2 of it as a radius. */
-private const val GUIDE_CIRCLE_FRACTION = 0.2f
-
-/** v1 SearchArrow: ARROW_SIZE 0.1 of the short screen side. */
-private const val ARROW_FRACTION = 0.1f
-private const val ARROW_GAP_DP = 4
-private const val RING_STROKE_DP = 3
-
-/** v1 SearchArrow's expandFactor path draws the found circle at 0.7 alpha. */
-private const val FOUND_CIRCLE_ALPHA = 0.7f
+/** The mockup's drawArrow: from 6 to 34 dp out from the ring, 18 dp across. */
+private const val ARROW_GAP_DP = 6f
+private const val ARROW_LENGTH_DP = 28f
+private const val ARROW_HALF_WIDTH_DP = 9f

@@ -300,6 +300,14 @@ class FakeSettings : Settings {
         tonightDigestEnabledState.value = enabled
     }
 
+    val hapticFeedbackState = MutableStateFlow(true)
+
+    override val hapticFeedback: Flow<Boolean> = hapticFeedbackState
+
+    override suspend fun setHapticFeedback(enabled: Boolean) {
+        hapticFeedbackState.value = enabled
+    }
+
     val announcementsEnabledState = MutableStateFlow(true)
 
     override val announcementsEnabled: Flow<Boolean> = announcementsEnabledState
