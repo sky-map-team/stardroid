@@ -506,7 +506,7 @@ fun MapScreen(
         }
 
         // The chrome shows only when tapped up; a search leaves it alone.
-        // The three-zone chrome (D56): layer rail left, primary actions bottom-right, ⋮
+        // The three-zone chrome (D56): layer rail left, primary actions centred right, ⋮
         // overflow. The sheets live outside this container so the auto-hide timer can't
         // dismiss an open sheet.
         //
@@ -838,26 +838,26 @@ fun MapScreen(
                     Modifier
                         .align(Alignment.BottomCenter)
                         .navigationBarsPadding()
-                        .padding(bottom = shutterBottomPadding(landscape, chromeShown))
+                        .padding(bottom = shutterBottomPadding(landscape))
                         .claimsBottomEdge(bottomEdge),
             )
         }
 
         // One host for every transient notice on the map (the six v1 toast sites).
-        // Anchored above the chrome row, and above the AR shutter, so a snackbar never covers
-        // the buttons.
+        // Above the AR shutter when it is up, so a snackbar never covers it.
         MapSnackbarHost(
             snackbarHostState,
             modifier =
                 Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
+                    .padding(horizontal = SNACKBAR_SIDE_CLEARANCE)
                     .padding(
                         bottom =
                             if (shutterShown) {
-                                shutterBottomPadding(landscape, chromeShown) + SHUTTER_SIZE + 8.dp
+                                shutterBottomPadding(landscape) + SHUTTER_SIZE + 8.dp
                             } else {
-                                56.dp
+                                16.dp
                             },
                     ).claimsBottomEdge(bottomEdge),
         )
@@ -930,8 +930,11 @@ private fun MapSnackbarHost(
     }
 }
 
-/** Keeps the snackbar a pill on wide windows, clear of the landscape action column. */
+/** Keeps the snackbar a pill on wide windows, clear of the right-edge action column. */
 private val SNACKBAR_MAX_WIDTH = 560.dp
+
+/** Each side, so the snackbar stays centred and clear of the right-edge column (8 + 48). */
+private val SNACKBAR_SIDE_CLEARANCE = 56.dp
 
 /** The M3 snackbar's container, flat like the rest of the map chrome. */
 @Composable

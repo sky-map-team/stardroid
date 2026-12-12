@@ -639,7 +639,9 @@ All three are drafts and pass review with nothing blocking.
 | 1, ground and sky anchors | #1513 | `feature/time-travel-anchors` | `master` | `f817c1791` |
 | 2, player at the bottom | #1514 | `feature/time-travel-player` | #1513's branch | `01f6c066a` |
 
-Merge #1512, then #1513, then retarget #1514 to `master`. #1512 and #1514 conflict in the
+**Hold all three until the search release branch is cut** (search.md, Release plan): time
+travel ships in the release after search. Then merge #1512, then #1513, then retarget #1514
+to `master`. #1512 and #1514 conflict in the
 imports of `MapScreen.kt`; keep both sides.
 
 A build of all three was installed on a Pixel 5 on 2026-12-11. Device testing by the

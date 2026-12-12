@@ -75,7 +75,6 @@ import com.google.android.stardroid.ui.resources.check_my_sky_unavailable_locati
 import com.google.android.stardroid.ui.resources.check_my_sky_unavailable_stars
 import com.google.android.stardroid.ui.resources.dialog_ok_button
 import com.google.android.stardroid.ui.resources.layer_param_expand
-import com.google.android.stardroid.ui.resources.layers_group_sky
 import com.google.android.stardroid.ui.resources.sky_bright_star_glow
 import com.google.android.stardroid.ui.resources.sky_bright_star_glow_hint
 import com.google.android.stardroid.ui.resources.sky_dim_horizon
@@ -337,7 +336,7 @@ private fun SkySummaryRow(
             contentDescription =
                 formattedStringResource(
                     Res.string.layer_param_expand,
-                    stringResource(Res.string.layers_group_sky),
+                    stringResource(Res.string.sky_faintest_star),
                 ),
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
         )
