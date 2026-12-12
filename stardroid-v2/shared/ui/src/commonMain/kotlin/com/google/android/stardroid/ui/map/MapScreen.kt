@@ -50,8 +50,12 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
@@ -89,13 +93,14 @@ import com.google.android.stardroid.ui.resources.no_sensor_warning
 import com.google.android.stardroid.ui.resources.no_sensor_warning_dismiss
 import com.google.android.stardroid.ui.resources.snackbar_action_undo
 import com.google.android.stardroid.ui.resources.sun_wont_set_message
+import com.google.android.stardroid.ui.search.GuidancePhase
 import com.google.android.stardroid.ui.search.SearchChip
 import com.google.android.stardroid.ui.search.SearchDialog
 import com.google.android.stardroid.ui.search.SearchGeometry
 import com.google.android.stardroid.ui.search.SearchOverlay
 import com.google.android.stardroid.ui.search.SearchViewModel
 import com.google.android.stardroid.ui.search.TargetStatus
-import com.google.android.stardroid.ui.search.rememberChipCompact
+import com.google.android.stardroid.ui.search.rememberSearchRingState
 import com.google.android.stardroid.ui.timetravel.TimeTravelDialog
 import com.google.android.stardroid.ui.timetravel.TimeTravelFlash
 import com.google.android.stardroid.ui.timetravel.TimeTravelPlayer
@@ -105,6 +110,7 @@ import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.stringResource
+import kotlin.math.roundToInt
 
 /** What [ImageExpandOverlay] needs from an [ObjectInfo] — small enough to survive rotation. */
 private data class ExpandedImage(val imageRef: String, val name: String, val credit: String?)
@@ -188,6 +194,11 @@ fun MapScreen(
     val timeTravelState by timeTravelViewModel.state.collectAsStateWithLifecycle()
     val camera by mapViewModel.camera.collectAsStateWithLifecycle()
     val searchTarget by searchViewModel.target.collectAsStateWithLifecycle()
+    // The guide ring's phase, here so the search chip can follow it (search.md, slice B).
+    val searchRing = rememberSearchRingState(searchTarget?.session)
+    var searchBarTopPx by remember { mutableIntStateOf(0) }
+    val hapticFeedbackOn by searchViewModel.hapticFeedback.collectAsStateWithLifecycle()
+    val haptics = LocalHapticFeedback.current
     val objectInfoCard by objectInfoViewModel.card.collectAsStateWithLifecycle()
     val objectLive by objectInfoViewModel.live.collectAsStateWithLifecycle()
     val widgetPromo by objectInfoViewModel.widgetPromo.collectAsStateWithLifecycle()
@@ -473,33 +484,52 @@ fun MapScreen(
         // The search overlay draws above the sky but never intercepts touch: the sky stays
         // draggable mid-search, as in v1. Only Back or the chip's ✕ end a search.
         searchTarget?.let { target ->
-            val found =
-                SearchGeometry.isTargetFound(
-                    camera,
-                    screenSize.width,
-                    screenSize.height,
-                    target.direction,
-                )
             SearchOverlay(
                 camera = camera,
                 target = target,
                 nightMode = nightMode,
-                found = found,
+                state = searchRing,
+                // Seam for slice C: the strip below the chip's top, once the chip replaces the bar.
+                bottomInsetPx =
+                    if (searchBarTopPx in 1 until screenSize.height) {
+                        screenSize.height - searchBarTopPx
+                    } else {
+                        0
+                    },
+                onLanded = {
+                    if (hapticFeedbackOn) {
+                        // Clicks on every Android API level (Confirm needs 30, the ticks 34);
+                        // a light impact on iOS.
+                        haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                    }
+                    searchViewModel.targetReached()
+                },
                 modifier = Modifier.matchParentSize(),
             )
             // Not part of the chrome, so it stays when the chrome hides. It sits above whatever
             // owns the bottom edge (Zone B, the AR shutter, a snackbar), measured not assumed.
             val localFrame by mapViewModel.localFrame.collectAsStateWithLifecycle()
             val status =
-                SearchGeometry.targetStatus(camera, target.direction, localFrame.up, found)
+                SearchGeometry.targetStatus(
+                    camera,
+                    target.direction,
+                    localFrame.up,
+                    searchRing.phase.onTarget,
+                )
             // Below the horizon never compacts: the words are the point.
-            val compact = rememberChipCompact(target.name, status.kind == TargetStatus.Kind.IN_VIEW)
+            val compact =
+                searchRing.phase == GuidancePhase.SETTLED &&
+                    status.kind == TargetStatus.Kind.IN_VIEW
             AboveBottomEdge(bottomEdge) {
                 SearchChip(
                     name = target.name,
                     status = status,
                     compact = compact,
                     onClear = searchViewModel::cancelSearch,
+                    modifier =
+                        Modifier.onGloballyPositioned {
+                            searchBarTopPx = it.positionInRoot().y.roundToInt()
+                        },
                     onInfo = target.objectId?.let { id -> { objectInfoViewModel.show(id) } },
                 )
             }

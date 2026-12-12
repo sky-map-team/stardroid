@@ -470,6 +470,8 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="settings_tap_in_auto_mode_summary" translation_description="Preference summary for auto mode info cards">Also show info cards when tapping objects in automatic (sensor) mode</string>
     <string name="settings_auto_level_horizon" translation_description="Preference title for the auto-level horizon feature in manual mode">Auto-level horizon</string>
     <string name="settings_auto_level_horizon_summary" translation_description="Summary for the auto-level horizon preference">In manual mode, the horizon gradually returns to horizontal after you lift your fingers</string>
+    <string name="settings_haptic_feedback" translation_description="Preference title: whether the app may make the phone vibrate briefly as feedback">Haptic feedback</string>
+    <string name="settings_haptic_feedback_summary" translation_description="Summary for the haptic feedback preference. The example is the search guide ring arriving on the object the user searched for.">A short vibration, for example when search finds what you\'re looking for</string>
     <string name="settings_font_size" translation_description="Preference title: change the size of the text labels naming stars and other objects drawn on the sky">Sky label size</string>
     <string name="settings_font_size_summary" translation_description="Help to go along with the sky label size preference. Explains that this size is fixed and does not change as the user zooms the map in or out.">Label text stays this size at any zoom</string>
     <string name="settings_font_size_small" translation_description="Smallest font size">Small</string>

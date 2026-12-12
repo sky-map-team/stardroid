@@ -41,6 +41,7 @@ data class SettingsUiState(
     val tapToIdentify: Boolean = true,
     val tapToIdentifyInAutoMode: Boolean = true,
     val autoLevelHorizon: Boolean = true,
+    val hapticFeedback: Boolean = true,
     val fontSize: FontSize = FontSize.MEDIUM,
     val autoDimness: AutoDimness = AutoDimness.SYSTEM,
     val disableGyro: Boolean = false,
@@ -68,6 +69,7 @@ private data class ControlsPrefs(
     val tapToIdentify: Boolean,
     val tapToIdentifyInAutoMode: Boolean,
     val autoLevelHorizon: Boolean,
+    val hapticFeedback: Boolean,
 )
 
 private data class AppearancePrefs(
@@ -190,6 +192,7 @@ class SettingsViewModel(
                 settings.tapToIdentify,
                 settings.tapToIdentifyInAutoMode,
                 settings.autoLevelHorizon,
+                settings.hapticFeedback,
                 ::ControlsPrefs,
             ),
             combine(
@@ -225,6 +228,7 @@ class SettingsViewModel(
                 tapToIdentify = controls.tapToIdentify,
                 tapToIdentifyInAutoMode = controls.tapToIdentifyInAutoMode,
                 autoLevelHorizon = controls.autoLevelHorizon,
+                hapticFeedback = controls.hapticFeedback,
                 fontSize = appearance.fontSize,
                 autoDimness = appearance.autoDimness,
                 disableGyro = sensors.disableGyro,
@@ -258,6 +262,11 @@ class SettingsViewModel(
     fun setAutoLevelHorizon(enabled: Boolean) {
         trackChange("auto_level_horizon", enabled)
         viewModelScope.launch { settings.setAutoLevelHorizon(enabled) }
+    }
+
+    fun setHapticFeedback(enabled: Boolean) {
+        trackChange("haptic_feedback", enabled)
+        viewModelScope.launch { settings.setHapticFeedback(enabled) }
     }
 
     fun setFontSize(size: FontSize) {

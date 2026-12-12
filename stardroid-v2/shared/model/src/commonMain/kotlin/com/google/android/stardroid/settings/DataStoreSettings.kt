@@ -293,6 +293,12 @@ class DataStoreSettings(
         dataStore.edit { it[TONIGHT_DIGEST_ENABLED] = enabled }
     }
 
+    override val hapticFeedback: Flow<Boolean> = boolean(HAPTIC_FEEDBACK, default = true)
+
+    override suspend fun setHapticFeedback(enabled: Boolean) {
+        dataStore.edit { it[HAPTIC_FEEDBACK] = enabled }
+    }
+
     override val announcementsEnabled: Flow<Boolean> =
         boolean(ANNOUNCEMENTS_ENABLED, default = true)
 
@@ -443,6 +449,8 @@ class DataStoreSettings(
         private val TONIGHT_DIGEST_ENABLED = booleanPreferencesKey("tonight_digest_enabled")
 
         private val ANNOUNCEMENTS_ENABLED = booleanPreferencesKey("announcements_enabled")
+
+        private val HAPTIC_FEEDBACK = booleanPreferencesKey("haptic_feedback")
 
         private val LABEL_SIZE_HINT_SHOWN = booleanPreferencesKey("label_size_hint_shown")
 

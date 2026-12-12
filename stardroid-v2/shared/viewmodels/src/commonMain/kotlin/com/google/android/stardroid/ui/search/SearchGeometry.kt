@@ -11,21 +11,19 @@ package com.google.android.stardroid.ui.search
 
 import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.ScreenPoint
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.Viewport
-import kotlin.math.PI
 import kotlin.math.acos
 import kotlin.math.atan2
 import kotlin.math.hypot
-import kotlin.math.min
 import kotlin.math.roundToInt
 
 /**
- * The pure math behind the search overlay (layers-and-app.md): the arrow's screen bearing and
- * the seeking-color distance, derived from the same [SkyCamera] the renderer projects with. The
- * on-screen/off-screen decision itself uses `SkyProjection.worldToScreen` in the overlay — this
- * object covers the directions that projection can't give (targets beside or behind the eye).
+ * The pure math behind the search ring (search.md, layers-and-app.md): the arrow's screen
+ * bearing, the tint's distance, and when the ring may leave the centre or must come back,
+ * derived from the same [SkyCamera] the renderer projects with.
  */
 object SearchGeometry {
     /**
@@ -46,39 +44,71 @@ object SearchGeometry {
     }
 
     /**
-     * Great-circle angle between the look direction and the target, normalized to 0..1 (0 =
-     * dead ahead, 1 = directly behind). Drives v1's red-near → blue-far arrow tint; v1 used a
-     * phi/theta metric normalized by √2·π — same endpoints, and monotonic like this one.
+     * Where [target] lands on a [bounds]-sized screen, or null when it is at or behind the eye
+     * plane. The same projection the GL backend draws with (D21).
      */
-    fun normalizedSeparation(
+    fun project(
+        camera: SkyCamera,
+        target: Vector3,
+        bounds: GuidanceBounds,
+    ): ScreenPoint? {
+        if (bounds.widthPx <= 0 || bounds.heightPx <= 0) return null
+        return SkyProjection(camera, Viewport(bounds.widthPx, bounds.heightPx, bounds.density))
+            .worldToScreen(target)
+    }
+
+    /**
+     * Whether the ring may leave the centre for [point]: inside a box smaller than the screen
+     * (search.md, "Clearly in view"), so a target near an edge is still pointed at.
+     */
+    fun isClearlyInView(
+        point: ScreenPoint?,
+        bounds: GuidanceBounds,
+    ): Boolean {
+        if (point == null) return false
+        val w = bounds.widthPx.toFloat()
+        val h = bounds.heightPx.toFloat()
+        val left = w * CLEAR_SIDE_FRACTION
+        val top = h * CLEAR_TOP_FRACTION
+        val bottom =
+            h - bounds.bottomInsetPx - CLEAR_BOTTOM_GAP_DP * bounds.density -
+                h * CLEAR_BOTTOM_FRACTION
+        return point.xPx > left && point.xPx < w - left && point.yPx > top && point.yPx < bottom
+    }
+
+    /**
+     * Whether a landed ring has lost [point]: judged against the whole screen, not the
+     * [isClearlyInView] box, so a target drifting outwards doesn't make the ring flicker.
+     */
+    fun isLost(
+        point: ScreenPoint?,
+        bounds: GuidanceBounds,
+    ): Boolean {
+        if (point == null) return true
+        val margin = ON_SCREEN_MARGIN_DP * bounds.density
+        val w = bounds.widthPx.toFloat()
+        val bottom = bounds.heightPx - bounds.bottomInsetPx - margin
+        return point.xPx < margin || point.xPx > w - margin || point.yPx < margin ||
+            point.yPx > bottom
+    }
+
+    /**
+     * Great-circle angle from the look direction to [target], degrees: 0 dead ahead, 180 behind.
+     * v1 tinted its arrow by a phi/theta metric instead, with the same endpoints.
+     */
+    fun separationDeg(
         camera: SkyCamera,
         target: Vector3,
     ): Double =
-        acos((camera.lineOfSight.normalized() dot target.normalized()).coerceIn(-1.0, 1.0)) /
-            PI
+        acos((camera.lineOfSight.normalized() dot target.normalized()).coerceIn(-1.0, 1.0)) *
+            RADIANS_TO_DEGREES
 
     /**
-     * v1 `SearchHelper.targetInFocusRadiusImpl`: found when the target projects within half of
-     * the focus radius — `min(W, H) − 20` px — of screen center; behind the eye is never found.
+     * How far along the ring's amber (near) → blue (far) tint [separationDeg] is, 0..1: all
+     * amber within 20°, all blue past 130° (the mockup's tint()).
      */
-    fun isTargetFound(
-        camera: SkyCamera,
-        widthPx: Int,
-        heightPx: Int,
-        target: Vector3,
-    ): Boolean {
-        if (widthPx <= 0 || heightPx <= 0) return false
-        // Density only scales dp-sized primitives; the projection matrix ignores it.
-        val point =
-            SkyProjection(camera, Viewport(widthPx, heightPx, density = 1f))
-                .worldToScreen(target)
-                ?: return false
-        val dx = point.xPx - widthPx / 2f
-        val dy = point.yPx - heightPx / 2f
-        val focusRadius = min(widthPx, heightPx) - FOCUS_RADIUS_INSET_PX
-        val threshold = 0.5f * focusRadius
-        return dx * dx + dy * dy < threshold * threshold
-    }
+    fun tintFraction(separationDeg: Double): Float =
+        ((separationDeg - TINT_NEAR_DEG) / TINT_SPAN_DEG).coerceIn(0.0, 1.0).toFloat()
 
     /**
      * What the search chip says about [target], in words. Below the horizon wins, then in view
@@ -101,7 +131,7 @@ object SearchGeometry {
 
         val forward = camera.lineOfSight.normalized()
         val right = (forward cross camera.up).normalized()
-        val separationDeg = normalizedSeparation(camera, t) * 180.0
+        val separationDeg = separationDeg(camera, t)
         val degrees = separationDeg.roundToInt()
         if (separationDeg > BEHIND_DEG) return TargetStatus(TargetStatus.Kind.BEHIND, degrees)
 
@@ -135,8 +165,16 @@ object SearchGeometry {
     /** Off-axis angle, each way, before the chip names a direction. */
     const val DIRECTION_THRESHOLD_DEG = 10.0
 
-    /** v1 `OverlayManager.resize`: the focus radius is the short screen side less this inset. */
-    const val FOCUS_RADIUS_INSET_PX = 20f
+    private const val TINT_NEAR_DEG = 20.0
+    private const val TINT_SPAN_DEG = 110.0
+
+    // The mockup's box (search.md): the middle 56% of the width, from 15% below the top to
+    // clear of whatever owns the bottom edge.
+    private const val CLEAR_SIDE_FRACTION = 0.22f
+    private const val CLEAR_TOP_FRACTION = 0.15f
+    private const val CLEAR_BOTTOM_FRACTION = 0.08f
+    private const val CLEAR_BOTTOM_GAP_DP = 16f
+    private const val ON_SCREEN_MARGIN_DP = 26f
 }
 
 /** The chip's status line: a [kind] and, for the kinds that carry one, the angle to the target. */
@@ -159,3 +197,14 @@ data class TargetStatus(
         ALMOST_THERE,
     }
 }
+
+/**
+ * The screen the ring guides across, px. [bottomInsetPx] is the strip owned by whatever sits on
+ * the bottom edge (the search bar, the navigation bar under it); a target there counts as hidden.
+ */
+data class GuidanceBounds(
+    val widthPx: Int,
+    val heightPx: Int,
+    val density: Float,
+    val bottomInsetPx: Int = 0,
+)

@@ -201,6 +201,12 @@ object AnalyticsEvents {
     const val OBJECT_LOCKED_MODE_AUTO = "auto"
     const val OBJECT_LOCKED_MODE_MANUAL = "manual"
 
+    // The search ring first landing on its target (search.md), at most once per search. It
+    // shares OBJECT_LOCKED_NAME and OBJECT_LOCKED_MODE on purpose, so GA4 reports join the two;
+    // seconds_to_reach counts from the target being picked.
+    const val SEARCH_TARGET_REACHED_EVENT = "search_target_reached_ev"
+    const val SEARCH_TARGET_REACHED_SECONDS = "seconds_to_reach"
+
     // Time travel.
     const val TIME_TRAVEL_USED_EVENT = "time_travel_used_ev"
     const val TIME_TRAVEL_EVENT_KEY = "travel_event"

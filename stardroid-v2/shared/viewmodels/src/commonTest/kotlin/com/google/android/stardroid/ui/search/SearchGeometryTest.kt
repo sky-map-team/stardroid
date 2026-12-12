@@ -10,6 +10,7 @@
 package com.google.android.stardroid.ui.search
 
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.ScreenPoint
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.Viewport
@@ -25,6 +26,7 @@ class SearchGeometryTest {
     // Looking down +x with celestial north up; screen-right is then -y (gluLookAt's s-axis).
     private val camera = SkyCamera(Vector3(1.0, 0.0, 0.0), Vector3.UNIT_Z, 45.0)
     private val viewport = Viewport(1000, 2000, density = 1f)
+    private val bounds = GuidanceBounds(1000, 2000, density = 1f, bottomInsetPx = 200)
 
     @Test
     fun `bearing points right for a target right of the view`() {
@@ -70,48 +72,92 @@ class SearchGeometryTest {
     }
 
     @Test
-    fun `normalized separation runs from ahead 0 to behind 1`() {
-        assertThat(SearchGeometry.normalizedSeparation(camera, Vector3(1.0, 0.0, 0.0)))
-            .isWithin(TOL)
+    fun `a target dead ahead projects to the centre and is clearly in view`() {
+        val point = SearchGeometry.project(camera, Vector3(1.0, 0.0, 0.0), bounds)!!
+        assertThat(point.xPx.toDouble()).isWithin(PX_TOL).of(500.0)
+        assertThat(point.yPx.toDouble()).isWithin(PX_TOL).of(1000.0)
+        assertThat(SearchGeometry.isClearlyInView(point, bounds)).isTrue()
+        assertThat(SearchGeometry.isLost(point, bounds)).isFalse()
+    }
+
+    @Test
+    fun `a target behind the viewer doesn't project and is lost`() {
+        val point = SearchGeometry.project(camera, Vector3(-1.0, 0.0, 0.0), bounds)
+        assertThat(point).isNull()
+        assertThat(SearchGeometry.isClearlyInView(point, bounds)).isFalse()
+        assertThat(SearchGeometry.isLost(point, bounds)).isTrue()
+    }
+
+    @Test
+    fun `a zero-sized surface projects nothing`() {
+        assertThat(SearchGeometry.project(camera, Vector3(1.0, 0.0, 0.0), GuidanceBounds(0, 0, 1f)))
+            .isNull()
+    }
+
+    @Test
+    fun `clearly in view is the middle 56 percent of the width`() {
+        assertThat(SearchGeometry.isClearlyInView(at(230f, 1000f), bounds)).isTrue()
+        assertThat(SearchGeometry.isClearlyInView(at(210f, 1000f), bounds)).isFalse()
+        assertThat(SearchGeometry.isClearlyInView(at(770f, 1000f), bounds)).isTrue()
+        assertThat(SearchGeometry.isClearlyInView(at(790f, 1000f), bounds)).isFalse()
+    }
+
+    @Test
+    fun `clearly in view starts 15 percent below the top and stops clear of the bottom`() {
+        assertThat(SearchGeometry.isClearlyInView(at(500f, 290f), bounds)).isFalse()
+        assertThat(SearchGeometry.isClearlyInView(at(500f, 310f), bounds)).isTrue()
+        // 2000 − 200 inset − 16 dp gap − 8% of the height = 1624.
+        assertThat(SearchGeometry.isClearlyInView(at(500f, 1620f), bounds)).isTrue()
+        assertThat(SearchGeometry.isClearlyInView(at(500f, 1630f), bounds)).isFalse()
+    }
+
+    @Test
+    fun `the box scales its dp gap with density`() {
+        val dense = bounds.copy(density = 3f)
+        // 2000 − 200 − 48 − 160 = 1592.
+        assertThat(SearchGeometry.isClearlyInView(at(500f, 1600f), dense)).isFalse()
+        assertThat(SearchGeometry.isClearlyInView(at(500f, 1580f), dense)).isTrue()
+    }
+
+    @Test
+    fun `lost is judged against the whole screen and not the clear box`() {
+        // Between the two: not clear enough to land, not far enough out to lose.
+        for (point in listOf(at(100f, 1000f), at(500f, 100f), at(500f, 1700f))) {
+            assertThat(SearchGeometry.isClearlyInView(point, bounds)).isFalse()
+            assertThat(SearchGeometry.isLost(point, bounds)).isFalse()
+        }
+        assertThat(SearchGeometry.isLost(at(20f, 1000f), bounds)).isTrue()
+        assertThat(SearchGeometry.isLost(at(980f, 1000f), bounds)).isTrue()
+        assertThat(SearchGeometry.isLost(at(500f, 20f), bounds)).isTrue()
+        // Under whatever owns the bottom edge counts as off screen: 2000 − 200 − 26 = 1774.
+        assertThat(SearchGeometry.isLost(at(500f, 1770f), bounds)).isFalse()
+        assertThat(SearchGeometry.isLost(at(500f, 1780f), bounds)).isTrue()
+    }
+
+    @Test
+    fun `the tint runs amber within 20 degrees to blue past 130`() {
+        assertThat(SearchGeometry.tintFraction(0.0).toDouble()).isWithin(TOL).of(0.0)
+        assertThat(SearchGeometry.tintFraction(20.0).toDouble()).isWithin(TOL).of(0.0)
+        assertThat(SearchGeometry.tintFraction(75.0).toDouble()).isWithin(1e-6).of(0.5)
+        assertThat(SearchGeometry.tintFraction(130.0).toDouble()).isWithin(TOL).of(1.0)
+        assertThat(SearchGeometry.tintFraction(180.0).toDouble()).isWithin(TOL).of(1.0)
+    }
+
+    @Test
+    fun `separation runs from 0 ahead to 180 behind`() {
+        assertThat(SearchGeometry.separationDeg(camera, Vector3(1.0, 0.0, 0.0)))
+            .isWithin(1e-9)
             .of(0.0)
-        assertThat(SearchGeometry.normalizedSeparation(camera, Vector3.UNIT_Z))
-            .isWithin(TOL)
-            .of(0.5)
-        assertThat(SearchGeometry.normalizedSeparation(camera, Vector3(-1.0, 0.0, 0.0)))
-            .isWithin(TOL)
-            .of(1.0)
+        assertThat(SearchGeometry.separationDeg(camera, Vector3.UNIT_Z)).isWithin(1e-9).of(90.0)
+        assertThat(SearchGeometry.separationDeg(camera, Vector3(-1.0, 0.0, 0.0)))
+            .isWithin(1e-9)
+            .of(180.0)
     }
 
-    @Test
-    fun `target dead ahead is found`() {
-        assertThat(
-            SearchGeometry.isTargetFound(camera, 1000, 2000, Vector3(1.0, 0.0, 0.0)),
-        ).isTrue()
-    }
-
-    @Test
-    fun `target behind the viewer is never found`() {
-        assertThat(
-            SearchGeometry.isTargetFound(camera, 1000, 2000, Vector3(-1.0, 0.0, 0.0)),
-        ).isFalse()
-    }
-
-    @Test
-    fun `target outside half the focus radius is not found`() {
-        // Just inside the screen edge horizontally: distance from center ≈ 490 px, which is
-        // just within half the focus radius ((1000 − 20) / 2 = 490) — nudge further out via a
-        // target that projects past it vertically instead.
-        assertThat(
-            SearchGeometry.isTargetFound(camera, 1000, 2000, Vector3(1.0, 0.0, 0.45)),
-        ).isFalse()
-    }
-
-    @Test
-    fun `zero-sized surface is never found`() {
-        assertThat(
-            SearchGeometry.isTargetFound(camera, 0, 0, Vector3(1.0, 0.0, 0.0)),
-        ).isFalse()
-    }
+    private fun at(
+        x: Float,
+        y: Float,
+    ) = ScreenPoint(x, y, depth = 0.5f)
 
     // Offsets from the look direction (+x): right is -y, up is +z.
     private fun offset(
@@ -190,5 +236,6 @@ class SearchGeometryTest {
     private companion object {
         const val TOL = 1e-9
         const val BEARING_TOL = 1e-6
+        const val PX_TOL = 1e-3
     }
 }

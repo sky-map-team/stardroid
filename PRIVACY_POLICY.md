@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated:** 10 December 2026
+**Last Updated:** 12 December 2026
 
 This policy covers Sky Map on Android (Google Play and F-Droid), on iOS (the App Store), and this website, getskymap.app.
 
@@ -43,10 +43,12 @@ which anyone can read. If the categories change, we will update this policy.
 - **Usage patterns**: when you launch the app (hour of day, day of week), how long each
   session lasts, and which features you open (gallery, time travel, settings, etc.). For the
   compass screen this includes which part of the app you reached it from.
-- **Search terms**: the text you type when you search, the name of the object you pick, and
-  whether the search succeeded. We use searches that find nothing to learn what people are
-  looking for, which is how we found out that Sky Map needed to understand "the big dipper".
-  Searches are unlikely to contain personal information, but whatever you type is logged.
+- **Search terms**: the text you type when you search, the name of the object you pick,
+  whether the search succeeded, and, when the on-screen guide reaches the object, how many
+  seconds that took and whether the map was following your phone or moved by hand. We use
+  searches that find nothing to learn what people are looking for, which is how we found
+  out that Sky Map needed to understand "the big dipper". Searches are unlikely to contain
+  personal information, but whatever you type is logged.
 - **Feature interactions**: which sky layers you toggle, which time travel events you select,
   which gallery images you view, whether you use manual or automatic sensor mode, which
   announcements you see or dismiss, which options you choose on the Support screen, and

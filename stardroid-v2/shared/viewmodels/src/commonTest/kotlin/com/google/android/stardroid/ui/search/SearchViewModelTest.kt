@@ -60,6 +60,9 @@ import kotlinx.datetime.Instant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
+import kotlin.time.TestTimeSource
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class SearchViewModelTest {
@@ -67,6 +70,7 @@ class SearchViewModelTest {
     private val testScope = TestScope(dispatcher)
     private val repository = FakeSearchRepository()
     private val settings = FakeSettings()
+    private val timeSource = TestTimeSource()
 
     private class FakeSearchRepository : CatalogRepository {
         var hits = listOf<SearchHit>()
@@ -155,6 +159,7 @@ class SearchViewModelTest {
             analytics = analytics,
             isManualMode = { manualMode },
             searchPin = searchPin,
+            timeSource = timeSource,
             satelliteAliases = { aliases[it].orEmpty() },
             satellites = {
                 satelliteLookups++
@@ -500,6 +505,82 @@ class SearchViewModelTest {
                     AnalyticsEvents.OBJECT_LOCKED_MODE,
                     AnalyticsEvents.OBJECT_LOCKED_MODE_MANUAL,
                 )
+        }
+
+    @Test
+    fun `reaching the target logs once per search with the seconds since the pick`() =
+        testScope.runCurrentTest {
+            repository.hits = listOf(SIRIUS_HIT)
+            val vm = viewModel()
+            vm.select(SIRIUS_HIT)
+            runCurrent()
+            timeSource += 7.seconds + 600.milliseconds
+            vm.targetReached()
+            // Looking away and landing again is the same search.
+            timeSource += 3.seconds
+            vm.targetReached()
+
+            val reached =
+                analytics.events.filter {
+                    it.name == AnalyticsEvents.SEARCH_TARGET_REACHED_EVENT
+                }
+            assertThat(reached).hasSize(1)
+            assertThat(reached[0].params)
+                .containsExactly(
+                    AnalyticsEvents.OBJECT_LOCKED_NAME,
+                    "Sirius",
+                    AnalyticsEvents.OBJECT_LOCKED_MODE,
+                    AnalyticsEvents.OBJECT_LOCKED_MODE_AUTO,
+                    AnalyticsEvents.SEARCH_TARGET_REACHED_SECONDS,
+                    "7",
+                )
+
+            // A new search counts again, timed from its own pick.
+            val firstSession = vm.target.value!!.session
+            manualMode = true
+            vm.select(SIRIUS_HIT)
+            runCurrent()
+            assertThat(vm.target.value!!.session).isNotEqualTo(firstSession)
+            timeSource += 2.seconds
+            vm.targetReached()
+            val again =
+                analytics.events.filter {
+                    it.name == AnalyticsEvents.SEARCH_TARGET_REACHED_EVENT
+                }
+            assertThat(again).hasSize(2)
+            assertThat(again[1].params)
+                .containsEntry(AnalyticsEvents.SEARCH_TARGET_REACHED_SECONDS, "2")
+            assertThat(again[1].params)
+                .containsEntry(
+                    AnalyticsEvents.OBJECT_LOCKED_MODE,
+                    AnalyticsEvents.OBJECT_LOCKED_MODE_MANUAL,
+                )
+        }
+
+    @Test
+    fun `reaching nothing logs nothing`() =
+        testScope.runCurrentTest {
+            repository.hits = listOf(SIRIUS_HIT)
+            val vm = viewModel()
+            vm.targetReached()
+            vm.select(SIRIUS_HIT)
+            runCurrent()
+            vm.cancelSearch()
+            vm.targetReached()
+
+            assertThat(analytics.eventNames())
+                .doesNotContain(AnalyticsEvents.SEARCH_TARGET_REACHED_EVENT)
+        }
+
+    @Test
+    fun `haptic feedback follows the setting`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            runCurrent()
+            assertThat(vm.hapticFeedback.value).isTrue()
+            settings.setHapticFeedback(false)
+            runCurrent()
+            assertThat(vm.hapticFeedback.value).isFalse()
         }
 
     @Test
