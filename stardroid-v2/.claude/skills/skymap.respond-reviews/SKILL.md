@@ -1,13 +1,13 @@
 ---
 name: skymap.respond-reviews
-description: Use when asked to respond to, reply to, or draft replies for Google Play Store reviews for Sky Map. Triggers on "respond to reviews", "reply to reviews", "draft review replies", or any request to handle user feedback from the Play Store.
+description: Use when asked to respond to, reply to, or draft replies for Google Play Store or Apple App Store reviews for Sky Map. Triggers on "respond to reviews", "reply to reviews", "draft review replies", or any request to handle user feedback from the Play Store or App Store.
 ---
 
-# Sky Map — Respond to Play Store Reviews
+# Sky Map — Respond to Play Store and App Store Reviews
 
 ## Overview
 
-This skill fetches unanswered Google Play reviews, drafts empathetic replies grounded in the
+This skill fetches unanswered Google Play and App Store reviews, drafts empathetic replies grounded in the
 troubleshooting guide, presents them for approval, then posts the approved replies.
 
 **Never post a reply without explicit user approval.**
@@ -19,11 +19,25 @@ build is currently live in production — don't assume from this skill's locatio
 are about v2 specifically. This is a copy of v1's `skymap.respond-reviews` skill kept in sync in
 both module trees since the review stream and troubleshooting docs are shared, not per-module.
 
+App Store: bundle ID `io.penterakt.skymap` (iOS, v2 only). Unless the user names one store, do
+both and keep the two lists separate.
+
 ---
 
 ## Step 1 — Fetch reviews
 
-### Live reviews (default)
+### App Store reviews
+
+Run `python3 -I .claude/skills/skymap.respond-reviews/asc_reviews.py list` (from `stardroid-v2/`;
+add `--all` to include answered ones). It uses the same ASC API key as the Fastfile
+(`~/.appstoreconnect/private_keys/`, or `APP_STORE_CONNECT_KEY_PATH`) and prints JSON with `id`,
+`rating`, `title`, `body`, `reviewer`, `territory` and `date`. There are no server-side filters;
+filter client-side. Treat the reviewer's `title` as part of the review. Territory is a 3-letter
+country code, not a language, so infer the reply language from the text.
+
+### Google Play reviews
+
+#### Live reviews (default)
 
 Use `mcp__google-play-reviews__list_reviews` with `unansweredOnly: true`.
 
@@ -36,7 +50,7 @@ Apply any filters the user provides:
 - **Language** — pass as `language` (BCP-47 code)
 - **Date range** — pass as `startDate`/`endDate` for historical reviews; filter client-side by `review.lastModified` for live reviews
 
-### Historical reviews (GCS bucket)
+#### Historical reviews (GCS bucket)
 
 If the user asks for reviews **older than what the Play API returns** (typically ~7 days), or
 explicitly references "historical" / "old" reviews, fetch the monthly CSV exports from the Play
@@ -144,7 +158,7 @@ Show each proposed reply in this format:
 
 ```
 ---
-Review #N  ★★★☆☆  [language]  [date]
+Review #N  [Play|App Store]  ★★★☆☆  [language]  [date]
 Reviewer: <name>
 Original: "<review text>"
 [English translation of review: "<translation>" — only if original is not English]
@@ -166,8 +180,13 @@ specific ones by number, or ask me to revise any."**
 
 ## Step 5 — Post approved replies
 
-Only after the user approves (all or specific ones), use `mcp__google-play-reviews__reply_to_review`
-to post each approved reply.
+Only after the user approves (all or specific ones), post each approved reply:
+
+- **Play:** `mcp__google-play-reviews__reply_to_review`.
+- **App Store:** `python3 -I .claude/skills/skymap.respond-reviews/asc_reviews.py reply <id> "<text>"`.
+  Replies go live after Apple's moderation (state `PENDING_PUBLISH`), which is normal. Apple's
+  limit is far above 350 characters but keep the same short length. A reply can't be edited later
+  without deleting it, so get the text right first.
 
 Confirm how many replies were posted when done.
 
@@ -180,5 +199,7 @@ Confirm how many replies were posted when done.
   troubleshooting.md, say so honestly and offer the Diagnostics + email fallback.
 - **Do not translate the user's approved edits** — if the user rewrites a reply in English, post
   their version as-is.
+- App Store reviews can't be sent through the Play tool, and vice versa — match the store to the
+  review.
 - Historical CSV reviews can be replied to — the CSV contains the full review ID, which is all
   `reply_to_review` needs alongside the package name.

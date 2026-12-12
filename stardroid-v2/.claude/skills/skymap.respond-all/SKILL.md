@@ -7,7 +7,7 @@ description: Run skymap.respond-reviews then skymap.respond-supporters from one 
 
 Runs both response workflows back to back from one command.
 
-1. Invoke the `skymap.respond-reviews` skill (Play Store reviews) via the Skill tool and follow
+1. Invoke the `skymap.respond-reviews` skill (Play Store and App Store reviews) via the Skill tool and follow
    it through to its approval step.
 2. Invoke the `skymap.respond-supporters` skill (Buy Me a Coffee) via the Skill tool and follow
    it the same way.
