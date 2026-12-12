@@ -668,8 +668,9 @@ Slices 3–6 are not started.
    no search UI; in sensor and AR mode keep only the arrow, with a dismissible label above the
    player, and drop it once the object has been on screen for a moment.
    *2026-12-12:* answered by [`search.md`](search.md) (mockups in `mockups/search.html`):
-   searching no longer hides the chrome. Its slices A–C are being built and go out first;
-   #1512–#1514 rebase onto them.
+   searching no longer hides the chrome (slice C), so a preset's player stays expanded.
+   #1512–#1514 rebase onto it. When the player moves to the bottom it must call
+   `Modifier.claimsBottomEdge` so the search chip sits above it.
 2. **Lunar eclipse arrival.** The preset goes to greatest eclipse, when the Moon may be below
    the horizon even though it is up for part of the eclipse. Should it land on a moment when
    the Moon is up?

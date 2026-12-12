@@ -89,11 +89,13 @@ import com.google.android.stardroid.ui.resources.no_sensor_warning
 import com.google.android.stardroid.ui.resources.no_sensor_warning_dismiss
 import com.google.android.stardroid.ui.resources.snackbar_action_undo
 import com.google.android.stardroid.ui.resources.sun_wont_set_message
-import com.google.android.stardroid.ui.search.SearchControlBar
+import com.google.android.stardroid.ui.search.SearchChip
 import com.google.android.stardroid.ui.search.SearchDialog
 import com.google.android.stardroid.ui.search.SearchGeometry
 import com.google.android.stardroid.ui.search.SearchOverlay
 import com.google.android.stardroid.ui.search.SearchViewModel
+import com.google.android.stardroid.ui.search.TargetStatus
+import com.google.android.stardroid.ui.search.rememberChipCompact
 import com.google.android.stardroid.ui.timetravel.TimeTravelDialog
 import com.google.android.stardroid.ui.timetravel.TimeTravelFlash
 import com.google.android.stardroid.ui.timetravel.TimeTravelPlayer
@@ -234,6 +236,7 @@ fun MapScreen(
         }
     }
     var screenSize by remember { mutableStateOf(IntSize.Zero) }
+    val bottomEdge = remember { BottomEdgeTracker() }
     var timeTravelPlayerHeightPx by remember { mutableIntStateOf(0) }
     // Identify needs px-per-dp to size its label-inclusive tap tolerance.
     val tapDensity = LocalDensity.current.density
@@ -468,7 +471,7 @@ fun MapScreen(
         )
 
         // The search overlay draws above the sky but never intercepts touch: the sky stays
-        // draggable mid-search, as in v1 (only BACK or the cancel button end search mode).
+        // draggable mid-search, as in v1. Only Back or the chip's ✕ end a search.
         searchTarget?.let { target ->
             val found =
                 SearchGeometry.isTargetFound(
@@ -484,25 +487,25 @@ fun MapScreen(
                 found = found,
                 modifier = Modifier.matchParentSize(),
             )
-            // The chrome row hides during a search, so the bar owns the bottom edge.
-            Box(
-                Modifier
-                    .align(Alignment.BottomCenter)
-                    .navigationBarsPadding()
-                    .padding(bottom = 16.dp),
-            ) {
-                SearchControlBar(
-                    targetName = target.name,
-                    found = found,
-                    onCancel = searchViewModel::cancelSearch,
+            // Not part of the chrome, so it stays when the chrome hides. It sits above whatever
+            // owns the bottom edge (Zone B, the AR shutter, a snackbar), measured not assumed.
+            val localFrame by mapViewModel.localFrame.collectAsStateWithLifecycle()
+            val status =
+                SearchGeometry.targetStatus(camera, target.direction, localFrame.up, found)
+            // Seam for the ring slice: replace `found` with its settled phase.
+            val compact = rememberChipCompact(target.name, status.kind == TargetStatus.Kind.IN_VIEW)
+            AboveBottomEdge(bottomEdge) {
+                SearchChip(
+                    name = target.name,
+                    status = status,
+                    compact = compact,
+                    onClear = searchViewModel::cancelSearch,
                     onInfo = target.objectId?.let { id -> { objectInfoViewModel.show(id) } },
-                    compact = screenSize.width > screenSize.height,
                 )
             }
         }
 
-        // The chrome shows only when tapped up (and never during a search, where it would
-        // fight the search control bar for the bottom edge — v1 hid its panels the same way).
+        // The chrome shows only when tapped up; a search leaves it alone.
         // The three-zone chrome (D56): layer rail left, primary actions bottom-right, ⋮
         // overflow. The sheets live outside this container so the auto-hide timer can't
         // dismiss an open sheet.
@@ -512,7 +515,7 @@ fun MapScreen(
         // the chrome stays composed long enough to animate away and is then dropped — keeping
         // the HUD flow cold while hidden (WhileSubscribed). The visible/hidden *look* is
         // MapChrome's per-zone `visible` below.
-        val chromeShown = chromeVisible && searchTarget == null
+        val chromeShown = chromeVisible
         AnimatedVisibility(
             visible = chromeShown,
             enter = EnterTransition.None,
@@ -617,6 +620,7 @@ fun MapScreen(
                     showLayersSheet = true
                 },
                 onOpenOverflow = { showOverflowSheet = true },
+                bottomEdge = bottomEdge,
             )
         }
 
@@ -834,7 +838,8 @@ fun MapScreen(
                     Modifier
                         .align(Alignment.BottomCenter)
                         .navigationBarsPadding()
-                        .padding(bottom = shutterBottomPadding(landscape, chromeShown)),
+                        .padding(bottom = shutterBottomPadding(landscape, chromeShown))
+                        .claimsBottomEdge(bottomEdge),
             )
         }
 
@@ -854,7 +859,7 @@ fun MapScreen(
                             } else {
                                 56.dp
                             },
-                    ),
+                    ).claimsBottomEdge(bottomEdge),
         )
     }
 }
