@@ -1,7 +1,7 @@
 # Detailed Design: Search rework — find, go to, hold
 
 **Status: "go to" and "hold" built (#1521–#1523); "find" (the search view) reviewed
-2026-12-12, building next.**
+2026-12-12, its first part (slice D) built; E, E2 and F next.**
 Tracks issue #1183 ("Field testing the search functionality": do not build until there is
 a proper UX design). No decision number is reserved yet. Progress is in
 [Build status](#build-status) at the end.
@@ -35,9 +35,9 @@ reflects them.
 - **The ring is tinted amber (near) to blue (far)**, the accent colour, not v1's
   red↔blue: v1's red is garish without the dim, and the ring alone keeps enough of v1.
 
-## What ships today
+## What shipped before this rework
 
-Search is v1's design, ported closely. Almost every constant in
+Search was v1's design, ported closely. (The dialog below is gone since slice D.) Almost every constant in
 `shared/ui/.../ui/search/SearchUi.kt` is annotated "v1 …".
 
 1. **`SearchDialog`**: an `AlertDialog` with a text field, an RA/Dec format hint as
@@ -100,12 +100,32 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
   matched (e.g. "α Orionis"), what the object is, and a **visibility line with a status
   dot**. The visibility states are: up now / passes soon / below the horizon / too
   faint (#1402).
-- **ⓘ on each row** opens the card without going to the object.
+- **As built (slice D):**
+  - *What it is* is the card's curated subtext where there is one ("Moon of Jupiter"),
+    else the type's name ("Diffuse nebula"). The mockup's "in Orion" is dropped: the
+    catalog has no constellation membership. Equipment ("binoculars") is not shown.
+  - *Up* gives the way to face and how high: "Low in the west" (under 20°), "In the
+    south-east" (under 50°), "High in the north" (under 75°), "Overhead". *Too faint* is
+    "Up, but too faint for your sky", judged by the map's own limit toward the object
+    (`SkySettings.limitToward`), as the card and the search pin judge it. *Below* is "Rises
+    at 21:14" or "Below the horizon" (decision 5). A satellite gives its next good pass,
+    "Passes at 19:42" within a day or "Next pass Wed 7:42 PM", and no line when no pass is
+    known (the elements may be too old to time one).
+  - The dot is green for up, amber for a pass coming and grey otherwise; night mode's
+    status palette keeps "up" the brightest.
+  - The visibility logic is pure common code (`SearchVisibility`, unit-tested); the
+    matched-part bold is `SearchMatch`, which matches word starts as the catalog does.
+  - The view is not a dialog: it is drawn in the map's own composition, so the list can be
+    lazy without the #1104 crash.
+- **ⓘ on each row** opens the card without going to the object. A card opened from the
+  search view offers **Find**, which goes there.
 - **Near misses** show "No match for 'betelguese'. Did you mean:" with the close
   spelling. This needs fuzzy matching in the catalog query; today it is FTS prefix
   matching only.
 - **Typed coordinates** become a result row ("RA 05h 35m, Dec −5°"), followed by **Near
-  there** objects.
+  there** objects. As built, the row is labelled as the chip names the target ("5h 35m,
+  -5.0°"), and Near there lists the named stars and deep-sky objects within 5°, nearest five
+  first, each with its distance.
 - **While time travelling:** a band reads "Searching the sky on <date>", and visibility
   is computed for that time.
 
@@ -230,6 +250,9 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
 7. **Analytics:** the `search` event gains a `source` parameter: `typed`, `recent`,
    `browse`, `up_now`, `saved` or `did_you_mean`. Fixed values, no user text; `PRIVACY_POLICY.md`
    changes with it. It is what will show whether the failed-search rate (#1199) drops.
+   As built, a search that doesn't come from the search view (a time-travel preset,
+   Tonight's Find, a card's see-also or Find outside the view, a deep link) has no `source`,
+   so those searches can be told apart from typed ones.
 8. **Did you mean** shows only when nothing matches (frame 3), not under real matches.
 9. **Saved objects (favorites)** (added by the maintainer). A **bookmark** button in the
    info card's header adds or removes an object; that is the only place to change it.
@@ -300,7 +323,7 @@ A, B and C are built (see Build status). D–F follow, decided above.
   and ✕ end the search; nothing else does. Manual mode slews to the target (the glide
   time travel uses). Time-travel presets must arrive with the player expanded, and the
   AR shutter must stay clear.
-- **D. Find, part 1:** the full-screen search view replacing `SearchDialog` (frames 2, 4,
+- **D. Find, part 1** (built, see Build status): the full-screen search view replacing `SearchDialog` (frames 2, 4,
   11); result rows with type glyph, matched part bold, matched alias, what it is, and the
   visibility line and dot (decision 5; at the travelled time when travelling, with frame
   11's band); ⓘ opens the card without going there; typed coordinates as a result row
@@ -391,6 +414,9 @@ AR and sharing forced on.
 - **Test build:** the maintainer device-tested a local merge of all three PRs (with AR and
   sharing forced on) on the Pixel 5; done, and the worktree was reset on 2026-12-12. #1523
   carries the same B/C resolution, plus ktlint fixes.
+- **#1528 (D):** merged with master after #1527 (F), resolving the seam above as in the
+  test build. Device-tested on the Pixel 5 (portrait, landscape, light, night, time travel);
+  satellites untested on the device (flag off in that build).
 - **To revisit:** whether search should carry an ARR brand glyph (the chip's crosshair is
   v1's design drawn in code, so GPL); the maintainer will come back to this.
 

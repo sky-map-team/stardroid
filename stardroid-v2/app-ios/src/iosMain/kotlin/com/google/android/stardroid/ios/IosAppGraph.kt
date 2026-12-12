@@ -659,6 +659,8 @@ class IosAppGraph(
             location = { locationController.locations.value },
             satellites = ::searchableSatellites,
             satelliteAliases = ::satelliteSearchAliases,
+            satellitePasses = ::upcomingSatellitePasses,
+            limitToward = skySettings::limitToward,
             analytics = analytics,
         )
 

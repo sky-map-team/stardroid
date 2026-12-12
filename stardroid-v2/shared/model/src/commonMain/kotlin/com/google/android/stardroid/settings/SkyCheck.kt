@@ -101,7 +101,7 @@ object SkyCheck {
     )
 
     /** The eight-point compass sector containing [azimuthDeg] (from north, eastward); wraps at 0. */
-    internal fun compassOf(azimuthDeg: Double): Compass {
+    fun compassOf(azimuthDeg: Double): Compass {
         val sector = ((azimuthDeg % 360.0 + 360.0) % 360.0 + 22.5) / 45.0
         return Compass.entries[sector.toInt() % Compass.entries.size]
     }

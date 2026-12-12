@@ -258,8 +258,13 @@ class RoomCatalogRepository(
         rows: List<SearchNameRow>,
         locale: LocaleSpec,
     ): List<SearchHit> {
-        val subtexts = resolveSearchSubtexts(rows.map { it.objectId }, locale)
+        val ids = rows.map { it.objectId }
+        val subtexts = resolveSearchSubtexts(ids, locale)
+        // Each hit's display name, so a row matched by an alias can show it (search.md, frame 2).
+        val allNames = dao.namesFor(ids, locale.fallbackChain).groupBy { it.objectId }
+        val typeNames = rows.map { it.type }.distinct().associateWith { typeNameFor(it, locale) }
         return rows.map { row ->
+            val displayName = allNames[row.objectId].bestName(locale)
             SearchHit(
                 id = CelestialObjectId(row.objectId),
                 name = row.name,
@@ -272,6 +277,14 @@ class RoomCatalogRepository(
                         row.searchFov,
                         row.parentSearchFov,
                     ),
+                primaryName =
+                    displayName.takeIf {
+                        it.isNotEmpty() && !it.equals(row.name, ignoreCase = true)
+                    },
+                type = TypeCode(row.type),
+                typeName = typeNames[row.type],
+                layerKind = LayerKind.entries.firstOrNull { it.dbCode == row.layerKind },
+                magnitude = row.magnitude,
             )
         }
     }

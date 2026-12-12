@@ -1,0 +1,60 @@
+/*
+ * Copyright (c) 2026 Penterakt LLC.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.google.android.stardroid.ui.search
+
+import com.google.android.stardroid.analytics.AnalyticsEvents
+import com.google.android.stardroid.catalog.SearchHit
+import com.google.android.stardroid.math.RaDec
+import kotlinx.datetime.Instant
+
+/**
+ * What the search view lists for [query] (search.md, "Find"): name matches in [rows], or for
+ * typed coordinates a [coordinates] row followed by the objects [nearThere]. Visibility is
+ * worked out for [at], the map's time, so it follows time travel. [query] is the trimmed text
+ * these answer, so the view can tell "no matches" from "not searched yet".
+ */
+data class SearchResults(
+    val query: String = "",
+    val at: Instant? = null,
+    val rows: List<SearchRow> = emptyList(),
+    val coordinates: CoordinateRow? = null,
+    val nearThere: List<SearchRow> = emptyList(),
+) {
+    val isEmpty: Boolean get() = rows.isEmpty() && coordinates == null
+}
+
+/** One result: the hit, whether it can be seen (null when unknown), and for Near there how far. */
+data class SearchRow(
+    val hit: SearchHit,
+    val visibility: Visibility?,
+    val separationDeg: Double? = null,
+)
+
+/** Typed coordinates as a result: [label] is what the chip will show. */
+data class CoordinateRow(
+    val raDec: RaDec,
+    val label: String,
+    val visibility: Visibility,
+)
+
+/**
+ * Where in the search view a search was picked (search.md, decision 7), the `search` event's
+ * `source`.
+ */
+enum class SearchSource(
+    val analyticsValue: String,
+) {
+    TYPED(AnalyticsEvents.SEARCH_SOURCE_TYPED),
+    RECENT(AnalyticsEvents.SEARCH_SOURCE_RECENT),
+    BROWSE(AnalyticsEvents.SEARCH_SOURCE_BROWSE),
+    UP_NOW(AnalyticsEvents.SEARCH_SOURCE_UP_NOW),
+    SAVED(AnalyticsEvents.SEARCH_SOURCE_SAVED),
+    DID_YOU_MEAN(AnalyticsEvents.SEARCH_SOURCE_DID_YOU_MEAN),
+}

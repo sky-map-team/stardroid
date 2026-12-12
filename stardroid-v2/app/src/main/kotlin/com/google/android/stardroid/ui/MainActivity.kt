@@ -317,6 +317,10 @@ class MainActivity : ComponentActivity() {
                     // Read on every search so the names follow a language switch: the view model
                     // outlives the activity whose context would be frozen at its creation locale.
                     satelliteAliases = ::satelliteSearchAliases,
+                    satellitePasses = { norad ->
+                        upcomingGoodPasses(appContext, norad, locations.value, time.now())
+                    },
+                    limitToward = skySettings::limitToward,
                 )
             }
         }
