@@ -4,7 +4,8 @@
 <h1>Welcome to Sky Map</h1>
 <p>To get you stargazing, please review this quick summary of our terms.</p>
 <h2>Privacy</h2>
-<p><b>We don\'t know who you are.</b> We collect anonymous usage data to help us fix bugs and improve features. You can opt out of this at any time in the Settings menu.</p>
+<p><b>Sky Map has no accounts and never asks for your name.</b> The Google Play and iOS versions send usage statistics to Firebase Analytics (Google) to help us fix bugs and improve features. They are not linked to your name or account, though Google works out your approximate country or city from your IP address. You can turn this off at any time in Settings. The F-Droid version sends none.</p>
+<p>Your location is used on your device to draw the sky. The location screen\'s map picture sends a rounded version of it to Geoapify, a map service. The full privacy policy has the details.</p>
 <h2>Safety &amp; Liability</h2>
 <p>Sky Map is provided \"as is.\" Use it safely—we aren\'t responsible for any damages or injuries (like neck ache!) resulting from your use of the app.</p>
 <h2>Open Source</h2>
@@ -42,7 +43,8 @@ any time under <b>Settings → Apps → Sky Map → Permissions</b> on your devi
 location to draw the correct sky.</p>
 <p><b>If you refuse:</b> you can type in a place name or coordinates instead, and the whole app
 keeps working.</p>
-<blockquote>Your location is used on your device to draw the sky. It is never sent to us.</blockquote>
+<blockquote>Your location is used on your device to draw the sky. The location screen\'s map picture
+sends a rounded version of it to Geoapify, a map service (see the privacy policy).</blockquote>
 <h3>Camera — optional</h3>
 <p><b>What is accessed:</b> the camera preview.</p>
 <p><b>Why:</b> through-camera mode draws the sky on top of the live camera view, so you can match
