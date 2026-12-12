@@ -913,18 +913,21 @@ Constants go in `shared/model/.../analytics/AnalyticsEvents.kt`; the view model 
 parameter like other view models do.
 
 - **Opens:** `TONIGHT_SHEET_OPENED_EVENT = "tonight_sheet_opened_ev"` with
-  `TONIGHT_SOURCE = "source"`: `menu`, `widget`, `notification` (digest or announcement) or
-  `link` (iOS deep links, which can't yet tell the widget from the digest). `TonightViewModel.open`
-  takes the source and logs it. The menu keeps also logging
+  `TONIGHT_SOURCE = "tonight_source"`: `menu`, `widget`, `notification` (digest or announcement)
+  or `link` (iOS deep links, which can't yet tell the widget from the digest).
+  `TonightViewModel.open` takes the source and logs it. The menu keeps also logging
   `menu_item_pressed_ev`/`tonight_opened` from `MapScreen`, so that series continues.
   - Android: the widget's and the notifications' `PendingIntent`s that set `EXTRA_SHOW_TONIGHT`
     also set a new `EXTRA_TONIGHT_SOURCE` string; `MainActivity` passes it to `open`.
   - iOS: `DeepLinks` handling `<scheme>://tonight` passes `link`.
-- **Taps:** `TONIGHT_ACTION_EVENT = "tonight_action_ev"` with `TONIGHT_ACTION = "action"`:
-  `find`, `card`, `pick_find`, `pick_card`, `coming_up`; and `OBJECT_INFO_ID` (`"object_id"`,
-  already a registered GA4 dimension) for the object.
-- After release, the maintainer registers `source` and `action` as GA4 custom dimensions (they
-  are not backfilled).
+- **Taps:** `TONIGHT_ACTION_EVENT = "tonight_action_ev"` with
+  `TONIGHT_ACTION = "tonight_action"`: `find`, `card`, `pick_find`, `pick_card`, `coming_up`; and
+  `OBJECT_INFO_ID` (`"object_id"`, already a registered GA4 dimension) for the object.
+- Both parameters are prefixed. A bare `source` reads as GA4's traffic source and would share
+  one custom dimension with other events' sources; a bare `action` is as vague. 2.6.0's betas
+  sent `source` and `action` until the rename was cherry-picked to `release/2.6.0`.
+- After release, the maintainer registers `tonight_source` and `tonight_action` as GA4 custom
+  dimensions (they are not backfilled).
 - **Widget pins (W9):** the widget row's "Add widget" logs the existing
   `widget_pin_requested_ev` with a new `pin_source` value, `tonight_sheet`. The privacy policy
   doesn't list pin sources, so it needed no change. A return to the sheet (D151p) logs no open.
