@@ -242,6 +242,9 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="layer_param_expand">Show options for %1$s</string>
     <string name="search_hint" translation_description="Placeholder text in the search field showing example search targets.">e.g. Mars or M31</string>
     <string name="search_coordinates_tip" translation_description="Tip at the bottom of the search page, before anything is typed. %1$s is an example of sky coordinates (right ascension then declination), such as 5h35m −5, and stays as it is.">Tip: you can also type coordinates, like %1$s</string>
+    <string name="search_saved" translation_description="Heading in the search page above the objects the user saved with the bookmark button on their info cards. Same word as Google Maps\' Saved list, not Favorites.">Saved</string>
+    <string name="search_saved_all" translation_description="Link beside the Saved heading in the search page that lists every saved object. %1$d is how many there are, always more than three.">All %1$d</string>
+    <string name="search_saved_hint" translation_description="Shown under the Saved heading in the search page before the user has saved anything: the bookmark button is in the header of every object\'s info card.">Tap the bookmark on any info card to save it here.</string>
     <string name="search_recent" translation_description="Heading in the search page above the user\'s recent searches.">Recent</string>
     <string name="search_recent_clear" translation_description="Link beside the Recent heading in the search page that forgets every recent search.">Clear</string>
     <string name="search_up_now" translation_description="Heading in the search page above the best things in the sky right now, from the Tonight sheet\'s highlights.">Up now</string>
@@ -376,6 +379,8 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="object_info_see_also" translation_description="Heading above links to related celestial objects on the info card">See also</string>
     <string name="object_info_find_in_sky" translation_description="Button on the info card that points the sky map toward this object (v1\'s gallery search button wording)">Find in sky</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">Close</string>
+    <string name="object_info_save" translation_description="Spoken label of the bookmark button in the info card\'s header, when the object is not saved: tapping it adds the object to the Saved list in search">Save</string>
+    <string name="object_info_unsave" translation_description="Spoken label of the bookmark button in the info card\'s header, when the object is already saved: tapping it removes the object from the Saved list in search">Remove from Saved</string>
     <string name="object_info_tap_to_close" translation_description="Hint shown on the expanded full-screen image telling the user a tap closes it">Tap to close</string>
     <string name="label_too_faint" translation_description="Map label for an object the user searched for but the Faintest object setting would hide, so the user knows why it vanishes when the search ends. %1$s is the object's name, such as Neptune.">%1$s · too faint</string>
     <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest object setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">Too faint to see from here without binoculars</string>

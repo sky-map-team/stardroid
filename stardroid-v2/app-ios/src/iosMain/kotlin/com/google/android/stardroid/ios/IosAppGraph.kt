@@ -667,6 +667,7 @@ class IosAppGraph(
             limitToward = skySettings::limitToward,
             analytics = analytics,
             recentSearches = searchLists.recent,
+            savedObjects = searchLists.saved,
             tonightPasses = ::tonightPasses,
             satellitesEnabled = { satellitesEnabled },
         )
@@ -735,6 +736,7 @@ class IosAppGraph(
                 currentElements().mayShowPassTimes
             },
             upcomingPasses = ::upcomingSatellitePasses,
+            savedObjects = searchLists.saved,
             analytics = analytics,
         )
 

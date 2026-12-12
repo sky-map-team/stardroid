@@ -75,6 +75,7 @@ import com.google.android.stardroid.ui.location.LocationStateDialogs
 import com.google.android.stardroid.ui.location.LocationViewModel
 import com.google.android.stardroid.ui.location.ManualLocationEntryDialog
 import com.google.android.stardroid.ui.location.rememberLocationSetMessage
+import com.google.android.stardroid.ui.objectinfo.Bookmark
 import com.google.android.stardroid.ui.objectinfo.ImageExpandOverlay
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoCard
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoViewModel
@@ -202,6 +203,7 @@ fun MapScreen(
     val haptics = LocalHapticFeedback.current
     val objectInfoCard by objectInfoViewModel.card.collectAsStateWithLifecycle()
     val objectLive by objectInfoViewModel.live.collectAsStateWithLifecycle()
+    val objectSaved by objectInfoViewModel.saved.collectAsStateWithLifecycle()
     val widgetPromo by objectInfoViewModel.widgetPromo.collectAsStateWithLifecycle()
     val widgetPromoIsSun by objectInfoViewModel.widgetPromoIsSun.collectAsStateWithLifecycle()
     val locationState by locationViewModel.state.collectAsStateWithLifecycle()
@@ -821,6 +823,7 @@ fun MapScreen(
                     }
                 },
                 onDismiss = { objectInfoViewModel.dismiss() },
+                bookmark = Bookmark(objectSaved, objectInfoViewModel::toggleSaved),
                 promoRow =
                     widgetPromoRow
                         ?.takeIf { widgetPromo != WidgetPromo.HIDDEN }
