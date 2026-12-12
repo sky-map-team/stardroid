@@ -87,13 +87,13 @@ object AnalyticsEvents {
 
     // The Tonight sheet (D151): where it was opened from, and which of its buttons are tapped.
     const val TONIGHT_SHEET_OPENED_EVENT = "tonight_sheet_opened_ev"
-    const val TONIGHT_SOURCE = "source"
+    const val TONIGHT_SOURCE = "tonight_source"
     const val TONIGHT_SOURCE_MENU = "menu"
     const val TONIGHT_SOURCE_WIDGET = "widget"
     const val TONIGHT_SOURCE_NOTIFICATION = "notification"
     const val TONIGHT_SOURCE_LINK = "link"
     const val TONIGHT_ACTION_EVENT = "tonight_action_ev"
-    const val TONIGHT_ACTION = "action"
+    const val TONIGHT_ACTION = "tonight_action"
     const val TONIGHT_ACTION_FIND = "find"
     const val TONIGHT_ACTION_CARD = "card"
     const val TONIGHT_ACTION_PICK_FIND = "pick_find"
