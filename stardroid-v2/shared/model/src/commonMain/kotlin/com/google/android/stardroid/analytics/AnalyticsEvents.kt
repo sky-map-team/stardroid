@@ -187,6 +187,17 @@ object AnalyticsEvents {
     const val SEARCH_TERM = "search_term"
     const val SEARCH_QUERY = "search_query"
     const val SEARCH_SUCCESS = "search_success"
+
+    // Where in the search view the target was picked (search.md, decision 7). Fixed values, no
+    // user text. Absent when no search view was involved: a time-travel preset, Tonight's Find,
+    // an info card's see-also.
+    const val SEARCH_SOURCE = "source"
+    const val SEARCH_SOURCE_TYPED = "typed"
+    const val SEARCH_SOURCE_RECENT = "recent"
+    const val SEARCH_SOURCE_BROWSE = "browse"
+    const val SEARCH_SOURCE_UP_NOW = "up_now"
+    const val SEARCH_SOURCE_SAVED = "saved"
+    const val SEARCH_SOURCE_DID_YOU_MEAN = "did_you_mean"
     const val SEARCH_FAILED_EVENT = "search_failed_ev"
 
     // A caught exception from the catalog query itself (issue #1003), distinct from

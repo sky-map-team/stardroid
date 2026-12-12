@@ -121,10 +121,10 @@ class RoomCatalogRepository(
         // displays — the English rows that its own translation shadows. Universal designations
         // ("M31") stay matchable everywhere. The full row set decides the winner, not just the
         // matched rows: "Seven Sisters" must lose to a French translation that "sev" never hit.
-        val winners =
+        val allNames =
             dao.namesFor(candidates.map { it.objectId }.distinct(), locale.fallbackChain)
                 .groupBy { it.objectId }
-                .mapValues { (_, names) -> names.winningLocale(locale) { it.locale } }
+        val winners = allNames.mapValues { (_, names) -> names.winningLocale(locale) { it.locale } }
         val rows = candidates.filter { it.locale.isEmpty() || it.locale == winners[it.objectId] }
         if (rows.isEmpty()) return emptyList()
 
@@ -154,8 +154,10 @@ class RoomCatalogRepository(
         val ranked = bestPerObject.sortedWith(rankedOrder).take(limit)
 
         val subtexts = resolveSearchSubtexts(ranked.map { it.objectId }, locale)
+        val typeNames = ranked.map { it.type }.distinct().associateWith { typeNameFor(it, locale) }
         return ranked.map { row ->
             val position = resolvePosition(row.ra, row.dec, row.parentRa, row.parentDec)
+            val displayName = allNames[row.objectId].bestName(locale)
             SearchHit(
                 id = CelestialObjectId(row.objectId),
                 name = row.name,
@@ -168,6 +170,11 @@ class RoomCatalogRepository(
                         row.searchFov,
                         row.parentSearchFov,
                     ),
+                primaryName = displayName.takeIf { it.isNotEmpty() && it != row.name },
+                type = TypeCode(row.type),
+                typeName = typeNames[row.type],
+                layerKind = LayerKind.entries.firstOrNull { it.dbCode == row.layerKind },
+                magnitude = row.magnitude,
             )
         }
     }

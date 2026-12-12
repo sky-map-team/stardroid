@@ -241,12 +241,33 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="layer_param_disc_size_auto">Steady</string>
     <string name="layer_param_disc_size_auto_desc">Holds a fixed size on screen as you zoom, then switches to real size.</string>
     <string name="layer_param_expand">Show options for %1$s</string>
-    <string name="search_label" translation_description="Title of the sky search dialog.">Search the Sky</string>
     <string name="search_hint" translation_description="Placeholder text in the search field showing example search targets.">e.g. Mars or M31</string>
     <string name="search_coordinates_hint" translation_description="Helper text under the search field showing that celestial coordinates (right ascension and declination) can be typed directly, with two example formats.">Or enter coordinates: 12h 30m, +45° or 187.5 -45.2</string>
-    <string name="search_go" translation_description="Button that starts navigating the sky map toward the typed search target.">Go</string>
-    <string name="search_cancel" translation_description="Button that dismisses the search dialog or ends the current search.">Cancel</string>
-    <string name="search_no_results" translation_description="Message shown when a sky search returns no results, suggesting the object may not currently be visible.">No results were found. Perhaps the object is not visible at this time.</string>
+    <string name="search_close_description" translation_description="Accessibility label for the back arrow at the start of the search field, which closes the search page and returns to the sky map.">Close search</string>
+    <string name="search_clear_description" translation_description="Accessibility label for the button at the end of the search field that clears the typed text.">Clear search text</string>
+    <string name="search_result_info_description" translation_description="Accessibility label for the info button on a search result, which opens the object\'s info card without going to it.">Open info card</string>
+    <string name="search_no_match" translation_description="Shown in the search page when nothing matches what the user typed. %1$s is the typed text. Curly quotes are the English ones; use the language\'s own quotation marks.">No match for “%1$s”</string>
+    <string name="search_near_there" translation_description="Heading in the search page above the objects close to coordinates the user typed.">Near there</string>
+    <string name="search_coordinates_kind" translation_description="What a search result is, when the user typed sky coordinates (right ascension and declination) rather than a name.">Coordinates</string>
+    <string name="search_row_detail" translation_description="The second line of a search result: what the object is, then whether it can be seen. %1$s is the kind of object, such as Spiral galaxy. %2$s is a phrase such as High in the south-east or Rises at 21:14.">%1$s · %2$s</string>
+    <string name="search_separation" translation_description="How far a search result is from the coordinates the user typed, in degrees across the sky. %1$.1f is the angle, such as 0.4.">%1$.1f° away</string>
+    <string name="search_travel_band" translation_description="Band at the top of the search page while time travel is on, saying the results are for the sky at another time. %1$s is a date and time, such as Aug 12, 2027, 2:00 AM.">Searching the sky on %1$s</string>
+    <string name="search_visibility_overhead" translation_description="Search result: the object is above the horizon and nearly straight up.">Overhead</string>
+    <string name="search_visibility_high" translation_description="Search result: the object is high in the sky, more than halfway up. %1$s is a compass direction such as south-east.">High in the %1$s</string>
+    <string name="search_visibility_midway" translation_description="Search result: the object is well clear of the horizon but less than halfway up. %1$s is a compass direction such as south-east.">In the %1$s</string>
+    <string name="search_visibility_low" translation_description="Search result: the object is above the horizon but low, where trees and buildings may hide it. %1$s is a compass direction such as south-east.">Low in the %1$s</string>
+    <string name="search_visibility_too_faint" translation_description="Search result: the object is above the horizon, but fainter than the Faintest object setting lets the map show.">Up, but too faint for your sky</string>
+    <string name="search_visibility_rises" translation_description="Search result: the object is below the horizon and rises within a day. %1$s is a time of day, such as 21:14 or 9:14 PM.">Rises at %1$s</string>
+    <string name="search_visibility_passes_at" translation_description="Search result for a satellite such as the International Space Station: when its next good pass over the user starts, within a day. %1$s is a time of day, such as 19:42 or 7:42 PM.">Passes at %1$s</string>
+    <string name="search_visibility_next_pass" translation_description="Search result for a satellite: when its next good pass starts, more than a day away. %1$s is a weekday and time, such as Wed 7:42 PM.">Next pass %1$s</string>
+    <string name="search_direction_north" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">north</string>
+    <string name="search_direction_north_east" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">north-east</string>
+    <string name="search_direction_east" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">east</string>
+    <string name="search_direction_south_east" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">south-east</string>
+    <string name="search_direction_south" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">south</string>
+    <string name="search_direction_south_west" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">south-west</string>
+    <string name="search_direction_west" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">west</string>
+    <string name="search_direction_north_west" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">north-west</string>
     <string name="search_standing_on_earth" translation_description="Friendly message shown when the user searches for Earth, which cannot be pointed at because they are standing on it.">You\'re standing on it!</string>
     <string name="search_status_up_left" translation_description="Search chip status: the object being looked for is above and to the left of where the phone points.">Up and to the left</string>
     <string name="search_status_up_right" translation_description="Search chip status: the object being looked for is above and to the right of where the phone points.">Up and to the right</string>

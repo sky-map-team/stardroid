@@ -301,12 +301,8 @@
     Διατηρεί σταθερό μέγεθος στην οθόνη καθώς κάνετε ζουμ, και μετά αλλάζει σε πραγματικό μέγεθος.
     </string>
     <string name="layer_param_expand">Εμφάνιση επιλογών για %1$s</string>
-    <string name="search_label">Αναζήτηση</string>
     <string name="search_hint" translation_description="Placeholder text in the search field showing example search targets.">π.χ. Άρης ή M31</string>
     <string name="search_coordinates_hint" translation_description="Helper text under the search field showing that celestial coordinates (right ascension and declination) can be typed directly, with two example formats.">Ή εισαγάγετε συντεταγμένες: 12h 30m, +45° ή 187.5 -45.2</string>
-    <string name="search_go" translation_description="Button that starts navigating the sky map toward the typed search target.">Μετάβαση</string>
-    <string name="search_cancel">Ακύρωση</string>
-    <string name="search_no_results">Δεν βρέθηκαν αποτελέσματα. Ίσως το αντικείμενο δεν είναι ορατό αυτή τη στιγμή.</string>
     <string name="search_standing_on_earth" translation_description="Friendly message shown when the user searches for Earth, which cannot be pointed at because they are standing on it.">Στέκεστε πάνω της!</string>
     <string name="time_travel_title">Ταξίδι στο χρόνο</string>
     <string name="time_travel_visiting" translation_description="Readout in the time travel dialog showing the currently chosen destination date and time. %1$s is the formatted date and time.">Επίσκεψη: %1$s</string>

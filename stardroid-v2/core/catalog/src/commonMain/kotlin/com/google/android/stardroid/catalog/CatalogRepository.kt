@@ -21,13 +21,21 @@ import kotlinx.coroutines.flow.Flow
  */
 data class SearchHit(
     val id: CelestialObjectId,
-    /** Display name for the requested locale. */
+    /** Display name for the requested locale: for a search, the name the query matched. */
     val name: String,
     /** Disambiguation line under the name ("Orbits Jupiter", "Galaxy in Andromeda"). */
     val subtext: String?,
     val position: RaDec?,
     /** Target FOV in degrees when navigating to this hit. */
     val searchFovDeg: Double?,
+    /** The object's display name when [name] is another of its names ("α Orionis"); else null. */
+    val primaryName: String? = null,
+    val type: TypeCode? = null,
+    /** Localized name of [type] ("Spiral galaxy"): what the object is, on a result row. */
+    val typeName: String? = null,
+    /** The layer that draws it, `null` for none (as [ObjectInfo.layerKind]). */
+    val layerKind: LayerKind? = null,
+    val magnitude: Double? = null,
 )
 
 /**

@@ -92,6 +92,37 @@ class BundledCatalogTest {
         }
 
     @Test
+    fun aSearchHitSaysWhatItIsAndWhichNameItMatched() =
+        runTest {
+            // Matched by a designation: the row shows the name and the alias it matched.
+            val byAlias =
+                repository.searchByPrefix("alpha ori", english, 10)
+                    .single { it.id.value == "star/betelgeuse" }
+            assertThat(byAlias.name).isEqualTo("Alpha Orionis")
+            assertThat(byAlias.primaryName).isEqualTo("Betelgeuse")
+            assertThat(byAlias.typeName).isEqualTo("Star")
+            assertThat(byAlias.layerKind).isEqualTo(LayerKind.STARS)
+            assertThat(byAlias.magnitude).isNotNull()
+
+            // Matched by its own name: nothing to add.
+            val byName =
+                repository.searchByPrefix("betelg", english, 10)
+                    .single { it.id.value == "star/betelgeuse" }
+            assertThat(byName.primaryName).isNull()
+
+            // Unlayered objects carry their type too, for the row's icon and words.
+            val mars =
+                repository.searchByPrefix(
+                    "mars",
+                    english,
+                    10,
+                ).first { it.id.value == "planet/mars" }
+            assertThat(mars.type?.path).isEqualTo("planet")
+            assertThat(mars.typeName).isEqualTo("Planet")
+            assertThat(mars.layerKind).isNull()
+        }
+
+    @Test
     fun constellationFiguresCoverTheWholeSky() =
         runTest {
             val figures = repository.figures(LayerKind.CONSTELLATIONS).first()
