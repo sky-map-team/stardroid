@@ -8,8 +8,9 @@ import hero from '../../assets/hero.png';
 import shotSearch from '../../assets/shot-search.png';
 import shotInfo from '../../assets/shot-info.png';
 import shotTime from '../../assets/shot-time.png';
-import shotNight from '../../assets/shot-night.png';
-import Campaign from '../../components/Campaign.astro';
+import shotTonight from '../../assets/shot-tonight.png';
+import shotSky from '../../assets/shot-sky.png';
+import shotIss from '../../assets/shot-iss.png';
 import { useT, currentLocale, englishLang, staticLocalePaths, localePath } from '../../i18n';
 import quotes from '../../data/quotes.json';
 import links from '../../data/links.json';
@@ -28,12 +29,13 @@ const features = [
   { id: 'search', img: shotSearch, alt: t('feat.search.alt') },
   { id: 'info', img: shotInfo, alt: t('feat.info.alt') },
   { id: 'time', img: shotTime, alt: t('feat.time.alt') },
-  { id: 'night', img: shotNight, alt: t('feat.night.alt') },
+  { id: 'tonight', img: shotTonight, alt: t('feat.tonight.alt') },
+  { id: 'sats', img: shotIss, alt: t('feat.sats.alt') },
+  { id: 'sky', img: shotSky, alt: t('feat.sky.alt') },
 ] as const;
 const v2 = [1, 2, 3, 4, 5, 6] as const;
 ---
 <Base>
-  <Campaign />
   {links.appstore && (
     <a class="announce" href={links.appstore}>{t('banner.ios')} <span aria-hidden="true">→</span></a>
   )}
@@ -50,9 +52,7 @@ const v2 = [1, 2, 3, 4, 5, 6] as const;
       <p class="ctas badges">
         <a href={links.play} aria-label={t('cta.play')}><Image src={playBadge} alt="" height={64} /></a>
         <a href={links.fdroid} aria-label={t('cta.fdroid')}><Image src={fdroidBadge} alt="" height={64} /></a>
-        {links.appstore
-          ? <a href={links.appstore} aria-label={t('cta.appstore.live')}><img src={appStoreBadge.src} alt="" height="43" /></a>
-          : <span class="soon" role="img" aria-label={t('cta.appstore')}><img src={appStoreBadge.src} alt="" height="43" /><small>{t('cta.appstore.soon')}</small></span>}
+        {links.appstore && <a href={links.appstore} aria-label={t('cta.appstore.live')}><img src={appStoreBadge.src} alt="" height="43" /></a>}
       </p>
     </div>
     <Image class="shot" src={hero} alt={t('hero.alt')} widths={[360, 540, 720]} sizes="(min-width: 900px) 360px, 70vw" loading="eager" />
@@ -63,7 +63,7 @@ const v2 = [1, 2, 3, 4, 5, 6] as const;
     <div class="grid">
       {features.map((f) => (
         <figure>
-          <Image src={f.img} alt={f.alt} widths={[240, 360, 480]} sizes="(min-width: 900px) 22vw, 45vw" />
+          <Image src={f.img} alt={f.alt} widths={[280, 420, 560]} sizes="(max-width: 620px) 45vw, 280px" />
           <figcaption>
             <h3>{t(`feat.${f.id}.t`)}</h3>
             <p class="muted">{t(`feat.${f.id}.d`)}</p>
@@ -128,9 +128,11 @@ const v2 = [1, 2, 3, 4, 5, 6] as const;
   .ctas { display: flex; flex-wrap: wrap; gap: .75rem; }
   .shot { width: 100%; max-width: 360px; height: auto; justify-self: center; border-radius: 28px; border: 1px solid var(--outline-variant); }
   .features { padding-block: 3rem; }
-  .grid { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+  .grid { display: grid; gap: 2.5rem 2rem; grid-template-columns: 1fr; }
+  @media (min-width: 480px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 900px) { .grid { grid-template-columns: repeat(3, 1fr); } }
   figure { margin: 0; }
-  figure img { width: 100%; height: auto; border-radius: 20px; border: 1px solid var(--outline-variant); }
+  figure img { width: 100%; max-width: 280px; display: block; margin-inline: auto; height: auto; border-radius: 20px; border: 1px solid var(--outline-variant); }
   figcaption h3 { margin: 1rem 0 .25rem; font-size: 1.15rem; }
   figcaption p { margin: 0; font-size: .95rem; }
   .band { background: var(--surface); border-block: 1px solid var(--outline-variant); padding-block: 4rem; margin-block: 3rem; }
@@ -150,7 +152,4 @@ const v2 = [1, 2, 3, 4, 5, 6] as const;
   .badges a, .badges img { display: block; }
   .announce { display: block; padding: .6rem 1rem; text-align: center; background: var(--outline-variant); color: var(--starlight); text-decoration: none; font-weight: 600; }
   .announce:hover { color: var(--link-hover); }
-  .soon { position: relative; display: block; margin-left: .5rem; }
-  .soon img { opacity: .5; filter: grayscale(1); }
-  .soon small { position: absolute; top: 100%; left: 0; right: 0; text-align: center; white-space: nowrap; font: 500 .7rem var(--data); color: var(--muted); }
 </style>
