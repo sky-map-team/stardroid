@@ -92,7 +92,7 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
 - **Empty state:**
   - a row of browse chips: Planets, Constellations, Deep sky, Satellites, Meteor
     showers;
-  - **Favorites**, as result rows with their visibility line (decision 9);
+  - **Saved** objects, as result rows with their visibility line (decision 9);
   - **Recent** searches (#40);
   - **Up now**, from the Tonight highlights (D151; decision 1 below);
   - a one-line coordinates tip, which replaces today's supporting-text hint.
@@ -217,25 +217,24 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
 6. **Recent:** the last eight searches, coordinates included, kept on the device, with a
    **Clear** link.
 7. **Analytics:** the `search` event gains a `source` parameter: `typed`, `recent`,
-   `browse`, `up_now`, `favorite` or `did_you_mean`. Fixed values, no user text; `PRIVACY_POLICY.md`
+   `browse`, `up_now`, `saved` or `did_you_mean`. Fixed values, no user text; `PRIVACY_POLICY.md`
    changes with it. It is what will show whether the failed-search rate (#1199) drops.
 8. **Did you mean** shows only when nothing matches (frame 3), not under real matches.
-9. **Favorites** (added by the maintainer). A button in the info card's header adds or
-   removes an object; that is the only place to change it. Its icon is open question 2. The search view's empty state
-   shows a **Favorites** section above Recent (frame 1): result rows with the visibility
-   line, so it doubles as "are my favorites up?", the first few and then **All n**.
-   Kept on the device, like Recent. Picking one logs `search` with `source` `favorite`;
-   adding or removing logs `favorite_set_ev` (`object_name`, `on`), with the privacy-policy change.
+9. **Saved objects (favorites)** (added by the maintainer). A **bookmark** button in the
+   info card's header adds or removes an object; that is the only place to change it.
+   Not a star: in a star map a hollow star reads as "this is a star", the Stars layer
+   icon was drawn to dodge it (D83), and Support uses a star for GitHub. Not a heart:
+   Support uses one for Buy Me a Coffee. The bookmark is unused in the app and unlike
+   anything in the sky, and it names the section: **Saved**, not Favorites. The search view's empty state
+   shows a **Saved** section above Recent (frame 1): result rows with the visibility
+   line, so it doubles as "is anything I saved up?", the first few and then **All n**.
+   Kept on the device, like Recent. Picking one logs `search` with `source` `saved`;
+   adding or removing logs `bookmark_set_ev` (`object_name`, `on`), with the privacy-policy change.
 
 ## Open questions
 
 1. **Zone B in landscape:** check that five centred buttons fit beside the rail's D57
    budget on short screens.
-2. **The favorites icon** (mockup, "Favorites: which icon?"). Not a star: in a star map
-   a hollow star reads as "this is a star", the Stars layer icon was drawn to dodge it
-   (D83), and Support uses a star for GitHub. A heart is clear, but Support uses one for
-   Buy Me a Coffee. Recommended: a **bookmark**, unused in the app and unlike anything in
-   the sky, with the section named **Saved** rather than Favorites.
 
 ## Release plan (2026-12-12)
 
@@ -284,8 +283,9 @@ A, B and C are built (see Build status). D–F follow, decided above.
   6), Up now (decision 1), the browse chips (decision 4), the coordinates tip; the
   Search button's empty-field behaviour (decision 2). `source` values `recent`, `up_now`,
   `browse`.
-- **E2. Favorites** (decision 9; stacked on E): the info card's button, the store, the
-  Favorites section and its **All n** list, `source` `favorite` and `favorite_set_ev`.
+- **E2. Saved** (decision 9; stacked on E): the info card's bookmark button (and
+  `info-card.md`), the store, the Saved section and its **All n** list, `source` `saved`
+  and `bookmark_set_ev`.
 - **F. Matching** (from master, in parallel): fuzzy did-you-mean over the catalog's
   names, substring matching (#971), the #1199 aliases; works on both platforms' catalog.
   Then, on top of D, frame 3's near-miss section (decision 8) and `source`

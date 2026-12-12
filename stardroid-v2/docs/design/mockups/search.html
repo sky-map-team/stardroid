@@ -313,8 +313,8 @@
     rather than a dead end.</p>
   <div class="frames" id="f-find"></div>
 
-  <h2 class="sec">Favorites: which icon?</h2>
-  <p class="lede">The button in an info card's header that adds an object to Favorites (decision 9).
+  <h2 class="sec">Saved objects: which icon? (decided: bookmark)</h2>
+  <p class="lede">The button in an info card's header that saves an object (decision 9).
     Each option is shown next to a star's card, where the clash would be worst.</p>
   <div class="favbench">
     <div class="favopt no">
@@ -333,7 +333,7 @@
       <div class="favcard"><span class="ico star"></span><div class="rt"><div class="rn">Betelgeuse</div>
         <div class="rs">Star in Orion</div></div><svg class="favglyph" viewBox="0 0 24 24"><path fill="currentColor" d="M17 3H7c-1.1 0-1.99.9-1.99 2L5 21l7-3 7 3V5c0-1.1-.9-2-2-2zm0 15l-5-2.18L7 18V5h10v13z"/></svg></div>
       <div class="favsec">Saved</div>
-      <p><b>Bookmark</b> <span class="verdict">Recommended</span><br>Not used anywhere in the app, and nothing in the sky looks like it. It pairs with <b>Saved</b> (as in Google Maps) rather than Favorites.</p>
+      <p><b>Bookmark</b> <span class="verdict">Chosen</span><br>Not used anywhere in the app, and nothing in the sky looks like it. It pairs with <b>Saved</b> (as in Google Maps) rather than Favorites.</p>
     </div>
   </div>
 
@@ -892,9 +892,9 @@ skyFrame('f-today', '<b>0b. Today, found.</b> The ring expands away from the tar
   { cam: { az: 105, alt: 42 }, target: 'jupiter', style: 'v1', foundSince: 0, since: 600 });
 
 // find
-svFrame('f-find', '<b>1. Opened, nothing typed yet.</b> Browse chips, your favorites with whether they are up, recent searches (issue 40), and what is up now, so the view is useful before you type. Coordinates move from the supporting text to a tip. Favorites are added from the info card (icon: see below).',
+svFrame('f-find', '<b>1. Opened, nothing typed yet.</b> Browse chips, your saved objects with whether they are up, recent searches (issue 40), and what is up now, so the view is useful before you type. Coordinates move from the supporting text to a tip. Objects are saved with the bookmark on the info card (see below).',
   '<span class="ph">Planets, stars, constellations…</span><span class="caret"></span>',
-  `<div class="svh">Favorites<span class="more">All 7</span></div>
+  `<div class="svh">Saved<span class="more">All 7</span></div>
    ${res('◌', 'dso', 'Andromeda Galaxy <em>M31</em>', 'Galaxy · high in the north-east', 'up')}
    ${res('◌', 'dso', 'Ring Nebula <em>M57</em>', 'Nebula · rises at 23:10', '')}
    <div class="svh">Recent</div><div class="recents"><span class="rchip"><i>↺</i>Jupiter</span>
