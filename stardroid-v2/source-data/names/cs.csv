@@ -99,7 +99,6 @@ dso/cygnus_x_1,Binární černá díra,1
 dso/cygnus_x_1,Hvězdná černá díra,0
 dso/double_cluster,Dvojitá hvězdokupa,1
 dso/double_cluster,h a χ Persei,0
-dso/double_cluster,NGC 869 & NGC 884,0
 dso/eta_carinae_nebula,Mlhovina Eta Carinae,1
 dso/eta_carinae_nebula,Mlhovina v Kýlu,0
 dso/exposed_cranium_nebula,Mlhovina Exponovaná lebka,1
@@ -152,7 +151,6 @@ dso/n47_tucanae,47 Tucanae,1
 dso/ngc_6543,Mlhovina Kočičí oko,1
 dso/north_america_nebula,Mlhovina Severní Amerika,1
 dso/omega_centauri,Kulová hvězdokupa Omega Centauri,1
-dso/omega_centauri,ω Centauri,0
 dso/saturn_nebula,Saturnova mlhovina,1
 dso/sculptor_galaxy,Galaxie Sochař,1
 dso/sculptor_galaxy,Galaxie Stříbrného dolaru,0
@@ -165,7 +163,6 @@ dso/smc,Nubecula Minor,0
 dso/t_crb,T Coronae Borealis,1
 dso/t_crb,Hvězda Blaze,0
 dso/tarantula_nebula,Mlhovina Tarantule,1
-dso/tarantula_nebula,30 Doradus,0
 dso/willman_1,Willman 1,1
 dso/willman_1,Galaxie Beth Willmanové,0
 moon/ariel,Ariel,1

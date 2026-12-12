@@ -15,6 +15,7 @@ import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.PickKind
 import com.google.android.stardroid.testing.assertThat
+import com.google.android.stardroid.testing.assertWithMessage
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlin.test.AfterTest
@@ -107,6 +108,84 @@ class BundledCatalogTest {
         runTest {
             val hits = repository.searchByPrefix("siri", english, 10)
             assertThat(hits.map { it.id.value }).contains("star/sirius")
+        }
+
+    @Test
+    fun commonlyFailedObjectSearchesResolveToAPosition() =
+        runTest {
+            // Issue 1288's catalog gaps, by failed-search count.
+            val expected =
+                mapOf(
+                    "milky way" to "dso/milky_way",
+                    "proxima centauri" to "dso/proxima_centauri",
+                    "stephenson 2-18" to "dso/stephenson_2_18",
+                    "uy scuti" to "dso/uy_scuti",
+                    "phoenix a" to "dso/phoenix_a",
+                    "horsehead nebula" to "dso/horsehead_nebula",
+                    "barnard 33" to "dso/horsehead_nebula",
+                    "barnard's star" to "dso/barnards_star",
+                    "rosette nebula" to "dso/rosette_nebula",
+                    "pillars of creation" to "dso/m16",
+                    "trappist-1" to "dso/trappist_1",
+                    "r136a1" to "dso/r136a1",
+                    "vy canis majoris" to "dso/vy_canis_majoris",
+                    "wolf 359" to "dso/wolf_359",
+                    "veil nebula" to "dso/veil_nebula",
+                )
+            for ((query, id) in expected) {
+                val hit = repository.searchByPrefix(query, english, 5).first()
+                assertWithMessage(query).that(hit.id.value).isEqualTo(id)
+                assertWithMessage(query).that(hit.position).isNotNull()
+            }
+        }
+
+    @Test
+    fun newObjectsDoNotOutrankTheNamesTheyExtend() =
+        runTest {
+            val expected =
+                mapOf(
+                    "alpha centauri" to "star/rigil_kentaurus_a",
+                    "phoenix" to "constellation/phoenix",
+                    "barnard" to "dso/barnards_star",
+                )
+            for ((query, id) in expected) {
+                val hit = repository.searchByPrefix(query, english, 5).first()
+                assertWithMessage(query).that(hit.id.value).isEqualTo(id)
+            }
+        }
+
+    @Test
+    fun newObjectsLinkBothWays() =
+        runTest {
+            val pairs =
+                listOf(
+                    "dso/milky_way" to "dso/sgr_a_star",
+                    "dso/proxima_centauri" to "star/rigil_kentaurus_a",
+                    "dso/r136a1" to "dso/tarantula_nebula",
+                )
+            for ((a, b) in pairs) {
+                for ((from, to) in listOf(a to b, b to a)) {
+                    val links = repository.objectInfo(CelestialObjectId(from), english)!!.links
+                    assertWithMessage(from).that(links.map { it.id.value }).contains(to)
+                }
+            }
+        }
+
+    @Test
+    fun milkyWaySearchFramesTheBandAroundTheGalacticCentre() =
+        runTest {
+            val hit = repository.searchByPrefix("milky way", english, 1).single()
+            assertThat(hit.searchFovDeg).isEqualTo(90.0)
+        }
+
+    @Test
+    fun r136a1ShowsTheTarantulaNebulaItSitsIn() =
+        runTest {
+            val tarantula = repository.searchByPrefix("tarantula", english, 1).single()
+            val r136a1 = repository.searchByPrefix("r136a1", english, 1).single()
+            val info = repository.objectInfo(CelestialObjectId("dso/r136a1"), english)!!
+            assertThat(info.parent).isEqualTo(CelestialObjectId("dso/tarantula_nebula"))
+            assertThat(r136a1.position).isEqualTo(tarantula.position)
         }
 
     @Test

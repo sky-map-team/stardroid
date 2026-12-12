@@ -253,10 +253,16 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
    type names and list objects of that type; send them to E's browse chips; or special
    answers (a line for "white hole"). Undecided.
 
-Also from slice F (2026-12-12): the Milky Way (#1292) becomes a search-only object centred
-on the galactic centre with a wide search field of view (manual mode zooms to it); fixed
-catalog gaps (#1288) go in one catalog PR; foreign-language names ("chand", "bumi") are
-being sized in GA4 before choosing aliases.
+Also from slice F (2026-12-12): the Milky Way (#1292) is a search-only object
+(`dso/milky_way`) centred on the galactic centre with a 90° search field of view, the widest
+manual mode allows; #1525 covers framing regions properly. Fixed catalog gaps (#1288) are added
+in failed-search order; exoplanets are left out, as the catalog has no exoplanet type.
+
+Foreign-language failures, sized in GA4 the same day: #1201 fixed what it targeted. What
+remains is mostly local names missing from locale files, and romanized Indian names typed on
+English devices (which want an `en-in` file, not `en.csv`). Two causes are not aliases:
+announcement searches carry an English name, so they fail in every translated locale, and
+D33 hides English names typed on non-English devices.
 
 ## Release plan (2026-12-12)
 
