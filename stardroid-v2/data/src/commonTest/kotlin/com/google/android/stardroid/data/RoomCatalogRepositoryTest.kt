@@ -329,6 +329,114 @@ class RoomCatalogRepositoryTest {
             assertThat(repository.searchByPrefix("   ", english, limit = 10)).isEmpty()
         }
 
+    @Test
+    fun search_matchesInsideAWord() =
+        runTest {
+            // No word starts with "ius" (#971).
+            val hits = repository.searchByPrefix("ius", english, limit = 10)
+
+            assertThat(hits.map { it.name }).containsExactly("Sirius", "Little Sirius").inOrder()
+        }
+
+    @Test
+    fun search_wordStartMatchesRankAboveMatchesInsideAWord() =
+        runTest {
+            // A secondary name that starts with the query beats primary names that only hold it
+            // mid-word; among those, the usual order (the unlayered planet first) applies.
+            val hits = repository.searchByPrefix("ars", english, limit = 10)
+
+            assertThat(hits.map { it.name }).containsExactly("Ars 1", "Mars", "Marsic").inOrder()
+            assertThat(repository.searchByPrefix("ars", english, limit = 1).single().name)
+                .isEqualTo("Ars 1")
+        }
+
+    @Test
+    fun search_ignoresWordBreaks() =
+        runTest {
+            assertThat(repository.searchByPrefix("ngc224", english, limit = 10).single().name)
+                .isEqualTo("NGC 224")
+            assertThat(repository.searchByPrefix("hd4891", english, limit = 10).single().name)
+                .isEqualTo("HD 48915")
+        }
+
+    @Test
+    fun search_twoLetterQueriesDoNotMatchInsideAWord() =
+        runTest {
+            // "ar" is inside Mars, Marsic and Altair: too short to mean anything there.
+            assertThat(repository.searchByPrefix("ar", english, limit = 10).map { it.name })
+                .containsExactly("Ars 1")
+        }
+
+    @Test
+    fun search_insideAWordKeepsTheLocaleRules() =
+        runTest {
+            // "laxy" is inside the en name only, which the es translation shadows.
+            assertThat(repository.searchByPrefix("laxy", english, limit = 10)).hasSize(1)
+            assertThat(repository.searchByPrefix("laxy", spanish, limit = 10)).isEmpty()
+            assertThat(repository.searchByPrefix("laxia", spanish, limit = 10).single().name)
+                .isEqualTo("Galaxia de Andrómeda")
+        }
+
+    // --- didYouMean ---
+
+    @Test
+    fun didYouMean_offersCloseSpellingsClosestFirst() =
+        runTest {
+            val hits = repository.didYouMean("siruis", english, limit = 10)
+
+            // The whole name first, then the same misspelling of a later word.
+            assertThat(hits.map { it.name }).containsExactly("Sirius", "Little Sirius").inOrder()
+            assertThat(repository.didYouMean("siruis", english, limit = 1).single().name)
+                .isEqualTo("Sirius")
+        }
+
+    @Test
+    fun didYouMean_equallyCloseObjectsRankLikeSearch() =
+        runTest {
+            // One edit from both whole names; the unlayered planet leads, as in search, and
+            // a limit keeps the better-ranked one rather than whichever was scored first.
+            assertThat(repository.didYouMean("marsc", english, limit = 10).map { it.name })
+                .containsExactly("Mars", "Marsic")
+                .inOrder()
+            assertThat(repository.didYouMean("marsc", english, limit = 1).single().name)
+                .isEqualTo("Mars")
+        }
+
+    @Test
+    fun didYouMean_hitsResolveLikeSearchHits() =
+        runTest {
+            val jupiter = repository.didYouMean("jupitr", english, limit = 10).single()
+
+            assertThat(jupiter.id).isEqualTo(CelestialObjectId("planet/jupiter"))
+            assertThat(jupiter.position)
+                .isEqualTo(
+                    RaDec(FixtureCatalog.JUPITER_POS.first, FixtureCatalog.JUPITER_POS.second),
+                )
+            assertThat(jupiter.searchFovDeg).isEqualTo(2.0)
+        }
+
+    @Test
+    fun didYouMean_keepsTheLocaleRules() =
+        runTest {
+            assertThat(repository.didYouMean("andromeda galaxi", english, limit = 10).single().id)
+                .isEqualTo(CelestialObjectId("dso/m31"))
+            // Shadowed by the es translation...
+            assertThat(repository.didYouMean("andromeda galaxi", spanish, limit = 10)).isEmpty()
+            // ...which is itself matchable, as are universal designations.
+            assertThat(repository.didYouMean("galaxia de andromda", spanish, 10).single().name)
+                .isEqualTo("Galaxia de Andrómeda")
+            assertThat(repository.didYouMean("ngc 225", spanish, limit = 10).single().name)
+                .isEqualTo("NGC 224")
+        }
+
+    @Test
+    fun didYouMean_shortOrFarQueriesGetNothing() =
+        runTest {
+            assertThat(repository.didYouMean("vga", english, limit = 10)).isEmpty()
+            assertThat(repository.didYouMean("xyzzyq", english, limit = 10)).isEmpty()
+            assertThat(repository.didYouMean("siruis", english, limit = 0)).isEmpty()
+        }
+
     // --- objectInfo ---
 
     @Test

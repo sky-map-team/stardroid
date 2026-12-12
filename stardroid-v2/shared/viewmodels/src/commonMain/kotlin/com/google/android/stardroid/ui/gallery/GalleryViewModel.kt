@@ -67,8 +67,8 @@ data class GalleryMatch(
 )
 
 /**
- * Filters the gallery by name, by the rule of [CatalogRepository.searchByPrefix]: accent-blind,
- * each typed word starting some word of one name.
+ * Filters the gallery by name, by the word-start rule of [CatalogRepository.searchByPrefix]
+ * (not its in-word matches): accent-blind, each typed word starting some word of one name.
  */
 class GallerySearchIndex(private val items: List<GalleryItem>) {
     private class Name(val text: String) {
