@@ -124,7 +124,7 @@ interface CatalogRepository {
     /**
      * Name search, filtered by the locale chain and ranked by [NameMatch]: exact name, whole-name
      * prefix, word prefix ("gal" matches "Andromeda Galaxy"), then matches that ignore word
-     * breaks ("ton618") or sit inside a word ("geuse" matches "Betelgeuse", #971); within a
+     * breaks ("ton618") or sit inside a word ("geuse" matches "Betelgeuse"); within a
      * tier by primary-name status and magnitude. [SearchHit.name] is the name that matched.
      */
     suspend fun searchByPrefix(

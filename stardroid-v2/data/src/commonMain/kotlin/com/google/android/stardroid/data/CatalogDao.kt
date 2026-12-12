@@ -139,14 +139,18 @@ interface CatalogDao {
                n.is_primary AS isPrimary,
                o.magnitude, o.layer_kind AS layerKind, o.ra, o.dec, o.search_fov AS searchFov,
                p.ra AS parentRa, p.dec AS parentDec, p.search_fov AS parentSearchFov
-        FROM object_name n
+        FROM (
+            SELECT object_id, locale, name, name_normalized, is_primary,
+                   replace(name_normalized, ' ', '') AS joined
+            FROM object_name
+            WHERE locale IN (:locales)
+        ) n
         JOIN celestial_object o ON o.id = n.object_id
         LEFT JOIN celestial_object p ON p.id = o.parent_object_id
-        WHERE n.locale IN (:locales)
-          AND instr(replace(n.name_normalized, ' ', ''), :joinedQuery) > 0
-          AND (:anywhere OR instr(replace(n.name_normalized, ' ', ''), :joinedQuery) = 1)
-        ORDER BY replace(n.name_normalized, ' ', '') = :joinedQuery DESC,
-                 instr(replace(n.name_normalized, ' ', ''), :joinedQuery) = 1 DESC,
+        WHERE instr(n.joined, :joinedQuery) > 0
+          AND (:anywhere OR instr(n.joined, :joinedQuery) = 1)
+        ORDER BY n.joined = :joinedQuery DESC,
+                 instr(n.joined, :joinedQuery) = 1 DESC,
                  n.is_primary DESC,
                  o.layer_kind IS NULL DESC,
                  o.magnitude IS NULL, o.magnitude
@@ -161,18 +165,19 @@ interface CatalogDao {
     ): List<SearchNameRow>
 
     /**
-     * Every normalized name in the locale chain, for "did you mean" to score in memory
-     * (RoomCatalogRepository.didYouMean): a few thousand rows, so only the columns scoring
-     * needs, with no joins. The few closest objects then load in full through [nameRowsFor].
+     * Every name in the locale chain, for "did you mean" to score in memory
+     * (RoomCatalogRepository.didYouMean): a few thousand rows, so no joins and no display
+     * columns. The closest objects then load in full through [nameRowsFor].
      */
     @Query(
         """
-        SELECT object_id AS objectId, name_normalized AS nameNormalized
+        SELECT object_id AS objectId, locale, name_normalized AS nameNormalized,
+               is_primary AS isPrimary
         FROM object_name
         WHERE locale IN (:locales)
         """,
     )
-    suspend fun normalizedNamesInChain(locales: List<String>): List<NormalizedNameRow>
+    suspend fun nameKeysInChain(locales: List<String>): List<NameKeyRow>
 
     /** Every name row in the chain of [objectIds], shaped like [searchNameRows]'s. */
     @Query(
@@ -352,9 +357,11 @@ data class SearchNameRow(
 )
 
 /** A name as did-you-mean first scores it, before the closest objects load in full. */
-data class NormalizedNameRow(
+data class NameKeyRow(
     val objectId: String,
+    val locale: String,
     val nameNormalized: String,
+    val isPrimary: Boolean,
 )
 
 /** One (object, candidate-name) pair for the gallery; name fields `null` when no name. */

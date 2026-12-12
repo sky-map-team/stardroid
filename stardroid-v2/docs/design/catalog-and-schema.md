@@ -277,12 +277,14 @@ Notes:
 - **"Did you mean"** (`didYouMean`, search.md slice F) scores every name in the locale chain
   with `FuzzyNameMatcher`: optimal-string-alignment edits (a swapped pair is one edit), against
   the whole name or the start of any word, 1 edit from 4 characters and 2 from 6, nothing
-  below 4. Closest first, then search's ranking. It reads the names on every call (object id
-  and normalized name only; the closest few hundred objects then load in full), so it is never
-  stale and needs no invalidation. Measured 2026-12-12 over the ~5,000 en names, debug
-  builds: about 25 ms on the iOS simulator, 100–130 ms on a Pixel 5. Scoring is 5–7 ms of
-  that; the rest is the fetch and thread hops. Loading whole rows for every name doubled the
-  fetch. A cache would need a long-lived Room invalidation collector: add one only if release
+  below 4. The lengths suit alphabetic scripts; CJK queries are rarely long enough to get
+  suggestions. Closest first, then search's ranking. It reads every chain name on every call
+  (object, locale, normalized name and primary flag only, no joins), applies D33 and scores
+  there, and loads full rows only for the objects that can still make the cut (the `limit`
+  closest, plus ties), so it is never stale and needs no invalidation. Measured 2026-12-12 over the ~5,000 en names, debug
+  builds: 50–60 ms on the iOS simulator, 50–110 ms on a Pixel 5. Scoring is 5–7 ms of
+  that and the D33 winner pass about 10 ms; the rest is the fetch and thread hops. Loading
+  whole rows (or joining `celestial_object`) for every name doubled the fetch. A cache would need a long-lived Room invalidation collector: add one only if release
   builds show it matters. The in-word scan adds nothing measurable to search (15–45 ms on the
   Pixel 5 either way).
 - **Alternative constellation cultures** (planned feature) are `figure.culture` values plus

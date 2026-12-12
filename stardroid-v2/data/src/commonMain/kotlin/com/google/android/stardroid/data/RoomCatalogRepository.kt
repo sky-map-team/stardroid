@@ -122,8 +122,8 @@ class RoomCatalogRepository(
                 query,
                 locale,
             )
-        // Matches inside a word (#971) only fill what the word-start ones leave, and always rank
-        // below them, so the scan is skipped whenever it could not change the answer.
+        // In-word matches only fill what the word-start ones leave, and always rank below them,
+        // so the scan is skipped whenever it could not change the answer.
         val ranked =
             if (wordStarts.size >= limit) {
                 wordStarts
@@ -137,6 +137,8 @@ class RoomCatalogRepository(
                         locales = chain,
                         candidateLimit = candidateLimit,
                     ).filter { it.objectId !in found }
+                // Re-sorted, not appended: under a tight candidate limit the scan can return a
+                // name prefix that FTS cut.
                 (wordStarts + rankByNameMatch(inner, query, locale)).sortedWith(rankedOrder())
             }
         return toSearchHits(ranked.take(limit).map { it.row }, locale)
@@ -175,40 +177,41 @@ class RoomCatalogRepository(
         val matcher = FuzzyNameMatcher(NameNormalizer.normalize(query))
         if (matcher.maxDistance < 0 || limit <= 0) return emptyList()
         val chain = locale.fallbackChain
-        // Every name in the chain, scored in memory: a few thousand rows, a few milliseconds.
-        // Loading them whole, joins included, took several times longer than the scoring
-        // (measured on a Pixel 5), so only the closest objects load in full, bounded like
-        // search's candidates and for the same 999-variable reason.
-        val names = dao.normalizedNamesInChain(chain)
-        val closestIds =
+        // Names only, no joins; full rows load for the closest objects alone.
+        val keys = dao.nameKeysInChain(chain)
+        val (winners, closestIds) =
             withContext(backgroundContext) {
-                val best = HashMap<String, FuzzyMatch>()
-                for (name in names) {
-                    val match = matcher.match(name.nameNormalized) ?: continue
-                    val previous = best[name.objectId]
-                    if (previous == null || match < previous) best[name.objectId] = match
+                // Every chain name of each object is here, so this decides D33's winning locale
+                // exactly as search's namesFor lookup does.
+                val winners =
+                    keys.groupBy { it.objectId }
+                        .mapValues { (_, names) -> names.winningLocale(locale) { it.locale } }
+                // The head of rankedOrder; the rest of it needs the full rows.
+                val head =
+                    compareBy<Pair<FuzzyMatch, Boolean>> { it.first }
+                        .thenByDescending { it.second }
+                val best = HashMap<String, Pair<FuzzyMatch, Boolean>>()
+                for (key in keys) {
+                    if (key.locale.isNotEmpty() && key.locale != winners[key.objectId]) continue
+                    val candidate = (matcher.match(key.nameNormalized) ?: continue) to key.isPrimary
+                    val previous = best[key.objectId]
+                    if (previous == null || head.compare(candidate, previous) < 0) {
+                        best[key.objectId] = candidate
+                    }
                 }
-                best.entries.sortedBy { it.value }
-                    .take(limit * SEARCH_CANDIDATE_OVERFETCH)
-                    .map { it.key }
+                // Keep everything tied with the limit-th object: the full order may reorder ties.
+                val cutoff = best.values.sortedWith(head).getOrNull(limit - 1)
+                winners to
+                    best.filterValues { cutoff == null || head.compare(it, cutoff) <= 0 }.keys
             }
         if (closestIds.isEmpty()) return emptyList()
-        val rows = dao.nameRowsFor(closestIds, chain)
         val closest =
-            withContext(backgroundContext) {
-                // These are every chain name of each object, so they decide the winner as
-                // search's namesFor lookup does.
-                val winners =
-                    rows.groupBy { it.objectId }
-                        .mapValues { (_, names) -> names.winningLocale(locale) { it.locale } }
-                rows
-                    .filter { it.isSearchable(winners) }
-                    .mapNotNull { row ->
-                        matcher.match(row.nameNormalized)?.let { Scored(row, it) }
-                    }
-                    .bestPerObject(locale)
-                    .take(limit)
-            }
+            closestIds.chunked(MAX_IDS_PER_QUERY)
+                .flatMap { dao.nameRowsFor(it, chain) }
+                .filter { it.isSearchable(winners) }
+                .mapNotNull { row -> matcher.match(row.nameNormalized)?.let { Scored(row, it) } }
+                .bestPerObject(locale)
+                .take(limit)
         return toSearchHits(closest.map { it.row }, locale)
     }
 
@@ -235,9 +238,9 @@ class RoomCatalogRepository(
     }
 
     /**
-     * Search's ranking: how well the name matched (for [NameMatch], an exact name first, else
-     * "M1" loses to M10-M19 when M1 has a primary common name; then whole-name prefix, word
-     * prefix, and the in-word tiers), then primary-name status, then the tiebreaks below.
+     * Search's ranking: how well the name matched ([NameMatch] puts an exact name first, so "M1"
+     * beats M10-M19 even when M1 has a primary common name), then primary-name status, then the
+     * tiebreaks below.
      */
     private fun <S : Comparable<S>> rankedOrder(): Comparator<Scored<S>> =
         compareBy<Scored<S>> { it.score }
@@ -552,6 +555,9 @@ class RoomCatalogRepository(
          * is 400 — raise either number together with a chunked lookup, not on its own.
          */
         const val SEARCH_CANDIDATE_OVERFETCH = 20
+
+        /** Ids per `IN` list, clear of SQLite's 999-variable ceiling with the locale chain. */
+        const val MAX_IDS_PER_QUERY = 900
     }
 }
 

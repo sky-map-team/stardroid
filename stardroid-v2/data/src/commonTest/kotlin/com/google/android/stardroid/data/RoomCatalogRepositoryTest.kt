@@ -391,6 +391,18 @@ class RoomCatalogRepositoryTest {
         }
 
     @Test
+    fun didYouMean_equallyCloseObjectsRankLikeSearch() =
+        runTest {
+            // One edit from both whole names; the unlayered planet leads, as in search, and
+            // a limit keeps the better-ranked one rather than whichever was scored first.
+            assertThat(repository.didYouMean("marsc", english, limit = 10).map { it.name })
+                .containsExactly("Mars", "Marsic")
+                .inOrder()
+            assertThat(repository.didYouMean("marsc", english, limit = 1).single().name)
+                .isEqualTo("Mars")
+        }
+
+    @Test
     fun didYouMean_hitsResolveLikeSearchHits() =
         runTest {
             val jupiter = repository.didYouMean("jupitr", english, limit = 10).single()

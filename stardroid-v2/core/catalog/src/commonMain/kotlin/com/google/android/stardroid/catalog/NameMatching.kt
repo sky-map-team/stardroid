@@ -11,7 +11,7 @@ package com.google.android.stardroid.catalog
 
 /**
  * How a catalog name matches a search query, best first: search ranks every hit by this before
- * anything else, so prefix and word-start matches always lead (#971). Both arguments are
+ * anything else, so prefix and word-start matches always lead. Both arguments are
  * [NameNormalizer] output.
  */
 enum class NameMatch {
@@ -93,11 +93,10 @@ data class FuzzyMatch(
 
 /**
  * "Did you mean" for one [query] (a [NameNormalizer]-normalized string): how close each catalog
- * name comes to it, in optimal-string-alignment edits — insert, delete, substitute, or swap two
- * neighbours, so "betelguese" is one edit from Betelgeuse. The query is compared with each
- * name, and each word onward, as typed so far: it can be a misspelled start of the name
- * ("betelgue"). Queries under [MIN_QUERY_LENGTH] get no suggestions; longer ones allow
- * [maxDistance] edits.
+ * name, or its tail from any word on, comes to it in optimal-string-alignment edits (a swapped
+ * pair is one edit, so "betelguese" is one from Betelgeuse). The query may be a misspelled
+ * start ("betelgue"). Lengths count UTF-16 units and suit alphabetic scripts: a CJK query is
+ * rarely four characters long, so it seldom gets suggestions.
  *
  * Holds scratch buffers, so one instance serves one thread.
  */
@@ -158,7 +157,8 @@ class FuzzyNameMatcher(private val query: String) {
                 row[j] = d
                 if (d < rowMin) rowMin = d
             }
-            // Every later cell derives from one of the last two rows, plus edits.
+            // Every later cell derives from one of the last two rows, so if both are over budget,
+            // nothing later can come back under it.
             if (rowMin > maxDistance && previousRowMin > maxDistance) return null
             previousRowMin = rowMin
             val recycled = twoRowsBack
