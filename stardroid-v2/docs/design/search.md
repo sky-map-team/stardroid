@@ -1,7 +1,7 @@
 # Detailed Design: Search rework — find, go to, hold
 
 **Status: "go to" and "hold" built (#1521–#1523); "find" (the search view) reviewed
-2026-12-12, its first part (slice D) built, the empty state (slice E) in review; E2 and F
+2026-12-12, its first part (slice D) built, the empty state (slice E) in review (#1533); E2 and F
 next.**
 Tracks issue #1183 ("Field testing the search functionality": do not build until there is
 a proper UX design). No decision number is reserved yet. Progress is in
@@ -404,7 +404,7 @@ runs `battle-of-the-bots` on it.
 | B. The ring + haptics | `searchring` (Opus) | `.worktrees/stardroid-eta` | `feature/search-ring` | #1523 |
 | C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | #1522 |
 | D. The search view | `searchview` (Opus) | `.worktrees/stardroid-lambda` | `feature/search-view` | #1528 |
-| E. Empty state, chips | `searchempty` (Opus) | `.worktrees/stardroid-gamma` | `feature/search-empty-state` | (PR pending) |
+| E. Empty state, chips | `searchempty` (Opus) | `.worktrees/stardroid-gamma` | `feature/search-empty-state` | #1533 |
 | E2. Saved | not started; stacks on E | | | |
 | F. Matching | `matching` (Opus) | `.worktrees/stardroid-mu` | `feature/search-matching` | #1527 |
 
