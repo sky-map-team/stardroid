@@ -1,6 +1,7 @@
 # Detailed Design: Search rework — find, go to, hold
 
-**Status: BUILDING "go to" and "hold"; "find" (the search view) not yet reviewed.**
+**Status: "go to" and "hold" built (#1521–#1523); "find" (the search view) reviewed
+2026-12-12, building next.**
 Tracks issue #1183 ("Field testing the search functionality": do not build until there is
 a proper UX design). No decision number is reserved yet. Progress is in
 [Build status](#build-status) at the end.
@@ -92,7 +93,7 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
   - a row of browse chips: Planets, Constellations, Deep sky, Satellites, Meteor
     showers;
   - **Recent** searches (#40);
-  - **Up now**, which should reuse the Tonight highlights (D151) and is open question 4;
+  - **Up now**, from the Tonight highlights (D151; decision 1 below);
   - a one-line coordinates tip, which replaces today's supporting-text hint.
 - **Each result row:** a type glyph, the name with the matched part bold, any alias it
   matched (e.g. "α Orionis"), what the object is, and a **visibility line with a status
@@ -190,24 +191,47 @@ stays expanded (frame 10) and the AR shutter stays clear (frame 12).
 - The pulse continues until the target settles.
 - Zone B centred on the right echoes v1's single right-hand button.
 
+## The search view: decided (2026-12-12)
+
+The maintainer reviewed frames 1–4 and 11 and took these recommendations.
+
+1. **Up now** reuses the Tonight highlights (D151), capped at about four rows. Tonight's
+   **Find** opens the same go-to.
+2. **The Search button while a target is held** opens the view with an empty field; the
+   held target is first in Recent. A new search replaces it.
+3. **Constellations and asterisms** (the catalog has asterisms, e.g. the Summer Triangle)
+   go to their centre point. "Frame this region" (Milky Way #1292, sky-legibility §4.4,
+   §6.2) is later work.
+4. **Browse chips** list that category, what is up now first, then by brightness. Deep
+   sky is the Messier objects and the curated objects, not the whole catalog. The
+   Satellites chip shows only when the satellites flag is on.
+5. **Below the horizon:** a row reads "Rises at 21:14" when the object rises within 24
+   hours, otherwise "Below the horizon".
+6. **Recent:** the last eight searches, coordinates included, kept on the device, with a
+   **Clear** link.
+7. **Analytics:** the `search` event gains a `source` parameter: `typed`, `recent`,
+   `browse`, `up_now` or `did_you_mean`. Fixed values, no user text; `PRIVACY_POLICY.md`
+   changes with it. It is what will show whether the failed-search rate (#1199) drops.
+8. **Did you mean** shows only when nothing matches (frame 3), not under real matches.
+
 ## Open questions
 
 1. **Zone B in landscape:** check that five centred buttons fit beside the rail's D57
    budget on short screens.
-2. **Up now source** (search view, later): Tonight highlights (D151) or a separate up-now
-   list? Tonight's **Find** should open this same go-to.
-3. **The Search button while a target is held:** reopen with the target's name or empty?
-4. **Things that aren't points:** Milky Way (#1292), asterisms and constellations
-   (sky-legibility §4.4, §6.2) need a "frame this region" target, not a point.
-   Probably later work.
-5. **Analytics:** `search` / `object_locked` events change shape (e.g. a "did you mean"
-   accepted, the browse chip used). Any change must update `PRIVACY_POLICY.md` per
-   AGENTS.md.
+
+## Release plan (2026-12-12)
+
+Dawn (2.6.0) is in beta from `release/2.6.0` and frozen except for minor fixes, which are
+cherry-picked from master. Search merges to master as it is built and ships as the next
+release, cut from master once D–F are in. The time-travel rebuild (#1512–#1514) stays
+unmerged until that release branch is cut, then merges for the release after. No feature
+flags: both rework existing UI, so a flag would mean keeping two versions in `MapScreen`.
+If F lags, it can move to the time-travel release without one (it changes matching, not
+the screens).
 
 ## Slicing
 
-A, B and C are being built now (see Build status). D–F wait for the maintainer to review
-the search view (frames 1–4, 11).
+A, B and C are built (see Build status). D–F follow, decided above.
 
 - **A. Zone B centred.** `ActionCluster` becomes a vertically centred right-edge column in
   both orientations, mirroring the rail. Move whatever kept clear of the old bottom row
@@ -231,16 +255,27 @@ the search view (frames 1–4, 11).
   and ✕ end the search; nothing else does. Manual mode slews to the target (the glide
   time travel uses). Time-travel presets must arrive with the player expanded, and the
   AR shutter must stay clear.
-- **D. Find, part 1:** the search view, result rows with visibility (at the travelled time
-  when travelling), ⓘ, coordinates as a result.
-- **E. Find, part 2:** recents (#40), Up now, browse chips.
-- **F. Matching:** did-you-mean / fuzzy matching, substrings (#971), and the #1199 aliases.
+- **D. Find, part 1:** the full-screen search view replacing `SearchDialog` (frames 2, 4,
+  11); result rows with type glyph, matched part bold, matched alias, what it is, and the
+  visibility line and dot (decision 5; at the travelled time when travelling, with frame
+  11's band); ⓘ opens the card without going there; typed coordinates as a result row
+  with **Near there**. Adds `search`'s `source` parameter (`typed` here) and the
+  privacy-policy change for all its values (decision 7). Leaves slots for E's empty state
+  and F's near misses.
+- **E. Find, part 2** (stacked on D): the empty state (frame 1): Recent (#40, decision
+  6), Up now (decision 1), the browse chips (decision 4), the coordinates tip; the
+  Search button's empty-field behaviour (decision 2). `source` values `recent`, `up_now`,
+  `browse`.
+- **F. Matching** (from master, in parallel): fuzzy did-you-mean over the catalog's
+  names, substring matching (#971), the #1199 aliases; works on both platforms' catalog.
+  Then, on top of D, frame 3's near-miss section (decision 8) and `source`
+  `did_you_mean`.
 
 B and C both edit the search block of `MapScreen.kt` and `SearchGeometry`; whichever
 merges second resolves the conflict and wires B's guidance phase into C's `compact`
 (until then C compacts after about 2.5 s on screen). A and C meet at the bottom edge the
-same way. New strings are English only; translations happen at release. Analytics events
-keep their shape, so `PRIVACY_POLICY.md` is unchanged.
+same way. New strings are English only; translations happen at release. A–C keep the
+analytics events' shape; D changes it (decision 7).
 
 The time-travel rebuild (time-travel.md, Build status: #1512–#1514) goes out after this
 work and rebases onto it: its open question 1 is answered by C.
