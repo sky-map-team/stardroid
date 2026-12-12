@@ -27,6 +27,7 @@ import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.SatelliteIds
 import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.catalog.SolarSystemIds
+import com.google.android.stardroid.catalog.toSearchHit
 import com.google.android.stardroid.layers.CatalogLayers
 import com.google.android.stardroid.layers.MeteorShowerLayer
 import com.google.android.stardroid.layers.SatelliteLayer
@@ -228,7 +229,8 @@ class SearchViewModel(
                 observer = observer,
                 horizonDeg = horizonAltitudeDeg(body),
                 tooFaint = { position ->
-                    // Only the body itself: a moon of Jupiter is far fainter than its planet.
+                    // Only the body itself. A moon has no magnitude of its own and isn't drawn:
+                    // its line says where its planet is, which is where Find goes.
                     SolarSystemIds.bodyFor(hit.id) != null &&
                         HiddenObjects.isMagnitudeHidden(
                             ephemeris.magnitude(body, at),
@@ -280,18 +282,7 @@ class SearchViewModel(
                 .take(NEAR_THERE_LIMIT)
                 .mapNotNull { (obj, separation) ->
                     val info = repo.objectInfo(obj.id, spec) ?: return@mapNotNull null
-                    val hit =
-                        SearchHit(
-                            id = info.id,
-                            name = info.name,
-                            subtext = info.searchSubtext,
-                            position = info.position,
-                            searchFovDeg = info.searchFovDeg,
-                            type = info.type,
-                            typeName = info.typeName,
-                            layerKind = info.layerKind,
-                            magnitude = info.magnitude,
-                        )
+                    val hit = info.toSearchHit()
                     SearchRow(hit, visibility(hit, at, observer), separation)
                 }
         } catch (e: CancellationException) {
@@ -328,15 +319,7 @@ class SearchViewModel(
                 }
                 return@launch
             }
-            select(
-                SearchHit(
-                    id = info.id,
-                    name = info.name,
-                    subtext = info.searchSubtext,
-                    position = info.position,
-                    searchFovDeg = info.searchFovDeg,
-                ),
-            )
+            select(info.toSearchHit())
         }
     }
 
@@ -678,7 +661,6 @@ class SearchViewModel(
         /** Ranked-list length; v1's suggestion cursor was unbounded, the FTS query is not. */
         private const val SUGGESTION_LIMIT = 20
 
-        /** Near there: how far from typed coordinates to look, and how many to list. */
         private const val NEAR_THERE_RADIUS_DEG = 5.0
         private const val NEAR_THERE_LIMIT = 5
         private val NEAR_THERE_KINDS = listOf(LayerKind.DEEP_SKY, LayerKind.STARS)

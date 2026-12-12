@@ -42,7 +42,7 @@ sealed interface Visibility {
     /** Below the horizon, and not rising within [SearchVisibility.RISE_WINDOW]. */
     data object BelowHorizon : Visibility
 
-    /** A satellite's next good pass starts [at]; [withinDay] tells "at 19:42" from "Wed 19:42". */
+    /** A satellite's next good pass starts [at]; [withinDay] says whether to show its weekday. */
     data class Passes(
         val at: Instant,
         val withinDay: Boolean,

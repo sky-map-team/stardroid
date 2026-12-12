@@ -30,7 +30,7 @@ data class SearchResults(
     val isEmpty: Boolean get() = rows.isEmpty() && coordinates == null
 }
 
-/** One result: the hit, whether it can be seen (null when that's unknown), and for Near there, how far. */
+/** One result: the hit, whether it can be seen (null when unknown), and for Near there how far. */
 data class SearchRow(
     val hit: SearchHit,
     val visibility: Visibility?,
@@ -46,7 +46,7 @@ data class CoordinateRow(
 
 /**
  * Where in the search view a search was picked (search.md, decision 7), the `search` event's
- * `source`. Only [TYPED] is reachable until the empty state and the near misses are built.
+ * `source`.
  */
 enum class SearchSource(
     val analyticsValue: String,

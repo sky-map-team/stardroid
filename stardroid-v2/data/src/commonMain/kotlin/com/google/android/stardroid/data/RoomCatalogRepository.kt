@@ -170,7 +170,10 @@ class RoomCatalogRepository(
                         row.searchFov,
                         row.parentSearchFov,
                     ),
-                primaryName = displayName.takeIf { it.isNotEmpty() && it != row.name },
+                primaryName =
+                    displayName.takeIf {
+                        it.isNotEmpty() && !it.equals(row.name, ignoreCase = true)
+                    },
                 type = TypeCode(row.type),
                 typeName = typeNames[row.type],
                 layerKind = LayerKind.entries.firstOrNull { it.dbCode == row.layerKind },

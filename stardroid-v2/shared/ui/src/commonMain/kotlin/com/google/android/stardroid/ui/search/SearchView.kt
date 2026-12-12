@@ -46,6 +46,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -154,6 +155,10 @@ fun SearchView(
     val standingOnEarth by viewModel.standingOnEarth.collectAsStateWithLifecycle()
     // The map's time when the view opened, for the band until the first results carry theirs.
     val openedAt = remember { viewModel.skyTime() }
+    // After process death the field is restored but the view model starts empty: catch it up.
+    LaunchedEffect(Unit) {
+        if (viewModel.query.value != field.text) viewModel.setQuery(field.text)
+    }
     val focusManager = LocalFocusManager.current
     // Dragging the list puts the keyboard away, as a search page should.
     val hideKeyboardOnDrag =
@@ -302,14 +307,16 @@ private fun titleOf(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
             fontSize = MaterialTheme.typography.bodyMedium.fontSize,
         )
-    return buildAnnotatedString {
-        val primary = hit.primaryName
-        if (primary == null) {
-            appendMatched(hit.name, query, bold)
-        } else {
-            append(primary)
-            append("  ")
-            withStyle(aliasStyle) { appendMatched(hit.name, query, bold) }
+    return remember(hit, query, bold, aliasStyle) {
+        buildAnnotatedString {
+            val primary = hit.primaryName
+            if (primary == null) {
+                appendMatched(hit.name, query, bold)
+            } else {
+                append(primary)
+                append("  ")
+                withStyle(aliasStyle) { appendMatched(hit.name, query, bold) }
+            }
         }
     }
 }
@@ -545,7 +552,7 @@ private fun StatusDot(
     Box(Modifier.size(DOT_SIZE).background(color, CircleShape))
 }
 
-/** The layer icon from the rail and Layers sheet (decision 4), so a kind looks the same everywhere. */
+/** The rail's layer icon (decision 4), so a kind looks the same everywhere. */
 @Composable
 private fun KindIcon(hit: SearchHit) {
     Icon(

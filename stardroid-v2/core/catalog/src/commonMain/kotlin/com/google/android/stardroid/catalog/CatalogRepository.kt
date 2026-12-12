@@ -89,6 +89,20 @@ data class ObjectInfo(
     val sizeArcmin: Double? = null,
 )
 
+/** This object as a search hit, as if found by its display name. */
+fun ObjectInfo.toSearchHit(): SearchHit =
+    SearchHit(
+        id = id,
+        name = name,
+        subtext = searchSubtext,
+        position = position,
+        searchFovDeg = searchFovDeg,
+        type = type,
+        typeName = typeName,
+        layerKind = layerKind,
+        magnitude = magnitude,
+    )
+
 /**
  * One gallery thumbnail: an object with a photo, under its best locale-chain name. Tapping a
  * tile opens the full [ObjectInfo] card by [id].

@@ -127,6 +127,8 @@ class SearchVisibilityTest {
     @Test
     fun `a satellite with no pass known has no visibility line - past passes don't count`() {
         assertThat(SearchVisibility.ofSatellite(null, emptyList(), NOW, equator)).isNull()
+        val overhead = RaDec(meridianRa, 0.0)
+        assertThat(SearchVisibility.ofSatellite(overhead, emptyList(), NOW, equator)).isNull()
         val over = pass(start = NOW - 20.minutes)
         assertThat(SearchVisibility.ofSatellite(null, listOf(over), NOW, equator)).isNull()
     }
