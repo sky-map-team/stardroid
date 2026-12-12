@@ -69,7 +69,7 @@ on the CPU.
 
 ### 1.2 The control (L2)
 
-**One "Sky" row at the top of the Layers sheet**, because it is the most important filter the
+**One "Sky" row at the top of the Layers sheet** (now the first row under Objects, §1.7), because it is the most important filter the
 app has. It opens a half-height sheet. The map stays visible above it and updates live as you
 choose.
 
@@ -155,7 +155,8 @@ stars.
 ### 1.7 Customize (power users)
 
 **Where it lives.** The manual controls are built first, before presets. They go in a **"Sky"
-section of the existing Layers sheet**, with the "Faintest object" slider first. When presets
+section of the existing Layers sheet** (now the first row under Objects; see the end of this
+section), with the "Faintest object" slider first. When presets
 arrive, that section grows into the half-height sheet of §1.2, with the presets above and these
 controls under "Customize". The limit is global, not a property of one layer, so it is **not** a
 `LayerParameter` on the Stars layer. It is a small shared sky-settings object feeding
@@ -189,6 +190,13 @@ Settings, persistence and `SkySettings` are unchanged; this is a UI move.
 - **Reveal fainter stars when zoomed in** (default **off**, see L7).
 - **Show hidden objects as faint outlines** (default off): stars below the limit drawn as hollow
   rings at 30% alpha, like a chart's "fainter than" key.
+
+**Decided: no "Sky" header and no sheet title; the summary row sits under "Objects".** The title
+("Layers") and the "Sky" group header took about 200 px above the first toggle on a Pixel, so only
+four rows showed at half height. The faintest-object limit decides which stars *and deep-sky
+objects* show, so its summary row is the first row of the **Objects** group, above the Stars
+toggle, and the "Sky" header is gone. The title is dropped too; it stays as the sheet's
+accessibility pane title. The other groups (Reference, Display) keep their headers.
 
 ### 1.8 Zoom and the threshold (L7)
 
