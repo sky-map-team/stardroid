@@ -224,7 +224,7 @@ private fun DrawScope.drawSpotlight(
     val ringRadius = max(bounds.width, bounds.height) / 2f + 8.dp.toPx()
 
     // Everything hangs off the direction from the control toward the canvas center, so rail
-    // items point right, the bottom-right action cluster points up-left, and so on.
+    // items point right, the right-edge action cluster points left, and so on.
     val toCenter = Offset(size.width / 2f, size.height / 2f) - ringCenter
     val length = sqrt(toCenter.x * toCenter.x + toCenter.y * toCenter.y)
     val dir = if (length < 1f) Offset(1f, 0f) else toCenter / length

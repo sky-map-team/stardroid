@@ -159,7 +159,7 @@ the ring returns to the centre and points.
 
 The mockup moves Zone B (Search, Time travel, Night, Auto/Manual, ⋮) from the bottom
 edge to a column on the right edge, **centred vertically** to mirror the layer rail.
-Today it is a bottom-right row in portrait and a bottom-anchored right column in
+It used to be a bottom-right row in portrait and a bottom-anchored right column in
 landscape (`ActionCluster` in `MapChrome.kt`; placement in `map-hud.md`).
 
 - The bottom edge is then left for whatever is happening now: the search chip, the
@@ -170,8 +170,9 @@ landscape (`ActionCluster` in `MapChrome.kt`; placement in `map-hud.md`).
 - Cost: the columns take about 110 dp from the middle band of a portrait screen, where
   labels near the edges can fall under them. The chrome auto-hides, which softens it.
 - The HUD stays top-right; the centred column doesn't reach it.
-- Needs a landscape check: the rail already uses most of the height there (D57's
-  budget), and Zone B's five buttons are about 250 dp.
+- Landscape: the rail uses most of the height on the left edge (D57's budget), but Zone B's
+  five buttons (about 256 dp) sit on the other edge. Only the HUD and AR panel contend for
+  the room above the column, and they step left of it when it is short.
 
 It is a chrome change in its own right: `map-hud.md`'s placement section (noted there)
 and `shutterBottomPadding` change with it.
@@ -225,16 +226,17 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
    Not a star: in a star map a hollow star reads as "this is a star", the Stars layer
    icon was drawn to dodge it (D83), and Support uses a star for GitHub. Not a heart:
    Support uses one for Buy Me a Coffee. The bookmark is unused in the app and unlike
-   anything in the sky, and it names the section: **Saved**, not Favorites. The search view's empty state
-   shows a **Saved** section above Recent (frame 1): result rows with the visibility
+   anything in the sky, and it names the section: **Saved**, not Favorites. The search
+   view's empty state shows a **Saved** section above Recent (frame 1): result rows with the visibility
    line, so it doubles as "is anything I saved up?", the first few and then **All n**.
    Kept on the device, like Recent. Picking one logs `search` with `source` `saved`;
    adding or removing logs `bookmark_set_ev` (`object_name`, `on`), with the privacy-policy change.
 
 ## Open questions
 
-1. **Zone B in landscape:** check that five centred buttons fit beside the rail's D57
-   budget on short screens.
+1. ~~**Zone B in landscape**~~ Resolved in slice A: the column is about 256 dp, and the rail
+   is on the other edge, so the two never meet. On short screens the HUD and AR panel step
+   left of the column when the room above it is too small (`map-hud.md`, Placement).
 
 ## Release plan (2026-12-12)
 

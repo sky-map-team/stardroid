@@ -47,11 +47,13 @@ lessons). Rationale by elimination:
 - Left edge belongs to the layer rail, which is vertically centred and, on short landscape
   screens, consumes nearly the full height (the D57 rail budget) — a top-left HUD would
   collide there.
-- Zone B occupies the bottom-right in portrait but moves to a bottom-anchored right-edge
-  column in landscape, leaving the top-right corner free in **both** orientations.
-  *2026-12-12:* Zone B is to become a vertically centred right-edge column in both
-  orientations, mirroring the rail ([`search.md`](search.md), not yet built). The
-  top-right corner stays free.
+- Zone B is a vertically centred column on the right edge in both orientations, mirroring
+  the rail ([`search.md`](search.md)), so the top-right corner is free in both.
+
+If the HUD (plus the time-travel player's height while travelling) would reach the centred
+column, it steps left of it by 64 dp rather than overlap. That is the case on short
+landscape screens, where five 48 dp buttons (about 256 dp) leave little room above. The
+AR panel takes the HUD's slot and does the same.
 
 ## Visual treatment
 
