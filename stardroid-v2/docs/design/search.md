@@ -157,7 +157,7 @@ the ring returns to the centre and points.
 
 The mockup moves Zone B (Search, Time travel, Night, Auto/Manual, ⋮) from the bottom
 edge to a column on the right edge, **centred vertically** to mirror the layer rail.
-Today it is a bottom-right row in portrait and a bottom-anchored right column in
+It used to be a bottom-right row in portrait and a bottom-anchored right column in
 landscape (`ActionCluster` in `MapChrome.kt`; placement in `map-hud.md`).
 
 - The bottom edge is then left for whatever is happening now: the search chip, the

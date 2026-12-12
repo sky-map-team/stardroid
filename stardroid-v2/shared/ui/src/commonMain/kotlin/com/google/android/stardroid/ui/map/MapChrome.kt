@@ -285,7 +285,8 @@ sealed interface ChromeTourTarget {
 
 /**
  * The three-zone map chrome (ux-polish item 1, D56): the layer rail on the left edge, the
- * primary actions in a column centred on the right edge, and the ⋮ overflow entry. Night mode re-tints all of it through the red scheme (D46). State is hoisted
+ * primary actions in a column centred on the right edge, and the ⋮ overflow entry. Night
+ * mode re-tints all of it through the red scheme (D46). State is hoisted
  * ([toggles]/[onToggleLayer]) so the warm welcome can render the same chrome with canned
  * state (D61); [tourTargetModifier] lets the tour tag each control to track its position,
  * and defaults to a no-op for the real map.
@@ -345,7 +346,7 @@ fun MapChrome(
     var topEndHeightPx by remember { mutableIntStateOf(0) }
     var actionColumnHeightPx by remember { mutableIntStateOf(0) }
     val gapPx = with(LocalDensity.current) { 8.dp.roundToPx() }
-    // The column is centred, so the room above it is half of what it leaves over.
+    // Centred, so the free space above the column is half the height it doesn't use.
     val roomAboveActionColumnPx = (chromeHeightPx - actionColumnHeightPx) / 2
     val hudTopPx = with(LocalDensity.current) { (8.dp + hudTopClearance).roundToPx() }
     val fitsAboveActionColumn =
@@ -353,8 +354,8 @@ fun MapChrome(
             actionColumnHeightPx > 0 &&
             hudTopPx + topEndHeightPx + gapPx <= roomAboveActionColumnPx
     val topEndMargin = if (fitsAboveActionColumn) 8.dp else ACTION_COLUMN_CLEARANCE
-    // When the AR panel steps left of the column it scrolls rather than reach the portrait
-    // shutter's band; unbounded until measured.
+    // The AR panel scrolls rather than reach the portrait shutter's band; unbounded until
+    // measured.
     val arPanelMaxHeight =
         with(LocalDensity.current) {
             val reserve = if (landscape) 8.dp else AR_PANEL_BOTTOM_RESERVE

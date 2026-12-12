@@ -503,7 +503,7 @@ fun MapScreen(
 
         // The chrome shows only when tapped up (and never during a search, where it would
         // fight the search control bar for the bottom edge — v1 hid its panels the same way).
-        // The three-zone chrome (D56): layer rail left, primary actions bottom-right, ⋮
+        // The three-zone chrome (D56): layer rail left, primary actions centred right, ⋮
         // overflow. The sheets live outside this container so the auto-hide timer can't
         // dismiss an open sheet.
         //
@@ -846,8 +846,7 @@ fun MapScreen(
                 Modifier
                     .align(Alignment.BottomCenter)
                     .navigationBarsPadding()
-                    // Symmetric, so it stays centred and clear of the right-edge column.
-                    .padding(horizontal = 56.dp)
+                    .padding(horizontal = SNACKBAR_SIDE_CLEARANCE)
                     .padding(
                         bottom =
                             if (shutterShown) {
@@ -928,6 +927,9 @@ private fun MapSnackbarHost(
 
 /** Keeps the snackbar a pill on wide windows, clear of the right-edge action column. */
 private val SNACKBAR_MAX_WIDTH = 560.dp
+
+/** Each side, so the snackbar stays centred and clear of the right-edge column (8 + 48). */
+private val SNACKBAR_SIDE_CLEARANCE = 56.dp
 
 /** The M3 snackbar's container, flat like the rest of the map chrome. */
 @Composable
