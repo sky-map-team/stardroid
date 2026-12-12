@@ -69,7 +69,7 @@ on the CPU.
 
 ### 1.2 The control (L2)
 
-**One "Sky" row at the top of the Layers sheet**, because it is the most important filter the
+**One "Sky" row at the top of the Layers sheet** (now the first row under Objects, §1.7), because it is the most important filter the
 app has. It opens a half-height sheet. The map stays visible above it and updates live as you
 choose.
 
