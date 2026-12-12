@@ -93,9 +93,6 @@
     <string name="search_go" translation_description="Button that starts navigating the sky map toward the typed search target.">Ir</string>
     <string name="search_cancel" translation_description="Button that dismisses the search dialog or ends the current search.">Cancelar</string>
     <string name="search_no_results" translation_description="Message shown when a sky search returns no results, suggesting the object may not currently be visible.">Non houbo resultados. Quizais o obxecto non é visible neste momento.</string>
-    <string name="search_target_looking_message" translation_description="Status shown while the user is being guided toward a search target. %1$s is the object name.">Buscando: %1$s</string>
-    <string name="search_target_found_message" translation_description="Status shown when the search target has been found and is centered on screen. %1$s is the object name.">Atopado: %1$s</string>
-    <string name="search_overlay_prompt" translation_description="Instruction telling the user to physically point their phone in the direction of the on-screen arrow to find the search target.">Apunta o teu teléfono cara á frecha</string>
     <string name="time_travel_title" translation_description="Title of the time travel dialog.">Viaxe no tempo</string>
     <string name="time_travel_visiting" translation_description="Readout in the time travel dialog showing the currently chosen destination date and time. %1$s is the formatted date and time.">Visitando: %1$s</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">Establecer data</string>

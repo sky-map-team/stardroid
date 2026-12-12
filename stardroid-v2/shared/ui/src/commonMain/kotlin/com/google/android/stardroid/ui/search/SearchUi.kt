@@ -9,30 +9,41 @@
 
 package com.google.android.stardroid.ui.search
 
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -61,16 +72,28 @@ import com.google.android.stardroid.render.api.Viewport
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.search_cancel
+import com.google.android.stardroid.ui.resources.search_chip_info_description
+import com.google.android.stardroid.ui.resources.search_chip_stop_description
 import com.google.android.stardroid.ui.resources.search_coordinates_hint
 import com.google.android.stardroid.ui.resources.search_go
 import com.google.android.stardroid.ui.resources.search_hint
 import com.google.android.stardroid.ui.resources.search_label
 import com.google.android.stardroid.ui.resources.search_no_results
-import com.google.android.stardroid.ui.resources.search_overlay_prompt
 import com.google.android.stardroid.ui.resources.search_standing_on_earth
-import com.google.android.stardroid.ui.resources.search_target_found_message
-import com.google.android.stardroid.ui.resources.search_target_info
-import com.google.android.stardroid.ui.resources.search_target_looking_message
+import com.google.android.stardroid.ui.resources.search_status_almost_there
+import com.google.android.stardroid.ui.resources.search_status_behind
+import com.google.android.stardroid.ui.resources.search_status_below_horizon
+import com.google.android.stardroid.ui.resources.search_status_down
+import com.google.android.stardroid.ui.resources.search_status_down_left
+import com.google.android.stardroid.ui.resources.search_status_down_right
+import com.google.android.stardroid.ui.resources.search_status_in_view
+import com.google.android.stardroid.ui.resources.search_status_left
+import com.google.android.stardroid.ui.resources.search_status_right
+import com.google.android.stardroid.ui.resources.search_status_up
+import com.google.android.stardroid.ui.resources.search_status_up_left
+import com.google.android.stardroid.ui.resources.search_status_up_right
+import com.google.android.stardroid.ui.resources.search_status_with_angle
+import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.PI
 import kotlin.math.min
@@ -197,81 +220,128 @@ private fun DrawScope.drawArrow(
 }
 
 /**
- * v1's `search_control_bar`: the Looking for / Found status, the point-your-phone prompt while
- * seeking, and the cancel button. [onInfo] adds a button that opens the target's card, for
- * objects (a probe, say) that draw nothing on the sky to tap. In [compact] mode the prompt is
- * omitted and the status and buttons share one row.
+ * The search chip: what is being looked for and where it is, in words, with ⓘ and ✕. Tapping
+ * the body or ⓘ calls [onInfo] (null for a target with no card, which drops both). [compact]
+ * keeps only the name once the target has settled in view. Ends only through [onClear].
  */
 @Composable
-fun SearchControlBar(
-    targetName: String,
-    found: Boolean,
-    onCancel: () -> Unit,
+fun SearchChip(
+    name: String,
+    status: TargetStatus,
+    compact: Boolean,
+    onClear: () -> Unit,
+    modifier: Modifier = Modifier,
     onInfo: (() -> Unit)? = null,
-    compact: Boolean = false,
 ) {
+    val accent = MaterialTheme.colorScheme.primary
     Surface(
-        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.8f),
-        // The translucent surface color is not an exact M3 role, so contentColorFor() can't
-        // derive a readable foreground and Text falls back to black. Set it explicitly.
+        modifier = modifier,
+        shape = CircleShape,
+        color = MaterialTheme.colorScheme.surface.copy(alpha = CHIP_ALPHA),
+        // The translucent colour is not an exact M3 role, so contentColorFor() can't derive a
+        // readable foreground. Set it explicitly.
         contentColor = MaterialTheme.colorScheme.onSurface,
-        shape = MaterialTheme.shapes.medium,
+        border = BorderStroke(1.dp, accent.copy(alpha = CHIP_BORDER_ALPHA)),
+        shadowElevation = 4.dp,
     ) {
-        val status =
-            formattedStringResource(
-                if (found) {
-                    Res.string.search_target_found_message
-                } else {
-                    Res.string.search_target_looking_message
-                },
-                targetName,
-            )
-        if (compact) {
-            // Landscape: one short row, so it doesn't cover the guide arrow below the target.
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.padding(start = 12.dp, end = 4.dp),
+        Row(
+            verticalAlignment = Alignment.CenterVertically,
+            modifier = Modifier.animateContentSize(),
+        ) {
+            if (!compact) {
+                Canvas(Modifier.padding(start = 14.dp).size(CHIP_GLYPH_SIZE)) {
+                    drawCrosshair(center, size.minDimension / 2f, accent)
+                }
+            }
+            Column(
+                verticalArrangement = Arrangement.Center,
+                modifier =
+                    Modifier
+                        .weight(1f, fill = false)
+                        .then(
+                            if (onInfo != null) Modifier.clickable(onClick = onInfo) else Modifier,
+                        )
+                        .padding(start = if (compact) 16.dp else 8.dp, end = 4.dp)
+                        .heightIn(min = CHIP_MIN_HEIGHT),
             ) {
                 Text(
-                    status,
+                    name,
                     style = MaterialTheme.typography.titleSmall,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
-                    modifier = Modifier.weight(1f, fill = false),
                 )
-                onInfo?.let { InfoButton(it) }
-                TextButton(onClick = onCancel) {
-                    Text(stringResource(Res.string.search_cancel))
-                }
-            }
-        } else {
-            Column(
-                horizontalAlignment = Alignment.CenterHorizontally,
-                modifier = Modifier.padding(8.dp),
-            ) {
-                Text(status, style = MaterialTheme.typography.titleSmall)
-                if (!found) {
+                if (!compact) {
                     Text(
-                        stringResource(Res.string.search_overlay_prompt),
-                        style = MaterialTheme.typography.bodySmall,
+                        status.text(),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
                     )
                 }
-                Row {
-                    onInfo?.let { InfoButton(it) }
-                    TextButton(onClick = onCancel) {
-                        Text(stringResource(Res.string.search_cancel))
-                    }
+            }
+            if (onInfo != null) {
+                IconButton(onClick = onInfo) {
+                    Icon(
+                        Icons.Outlined.Info,
+                        stringResource(Res.string.search_chip_info_description),
+                    )
                 }
+            }
+            IconButton(onClick = onClear) {
+                Icon(Icons.Default.Close, stringResource(Res.string.search_chip_stop_description))
             }
         }
     }
 }
 
 @Composable
-private fun InfoButton(onClick: () -> Unit) {
-    TextButton(onClick = onClick) {
-        Text(stringResource(Res.string.search_target_info))
+private fun TargetStatus.text(): String {
+    val words =
+        stringResource(
+            when (kind) {
+                TargetStatus.Kind.IN_VIEW -> Res.string.search_status_in_view
+                TargetStatus.Kind.BELOW_HORIZON -> Res.string.search_status_below_horizon
+                TargetStatus.Kind.BEHIND -> Res.string.search_status_behind
+                TargetStatus.Kind.UP_LEFT -> Res.string.search_status_up_left
+                TargetStatus.Kind.UP_RIGHT -> Res.string.search_status_up_right
+                TargetStatus.Kind.DOWN_LEFT -> Res.string.search_status_down_left
+                TargetStatus.Kind.DOWN_RIGHT -> Res.string.search_status_down_right
+                TargetStatus.Kind.LEFT -> Res.string.search_status_left
+                TargetStatus.Kind.RIGHT -> Res.string.search_status_right
+                TargetStatus.Kind.UP -> Res.string.search_status_up
+                TargetStatus.Kind.DOWN -> Res.string.search_status_down
+                TargetStatus.Kind.ALMOST_THERE -> Res.string.search_status_almost_there
+            },
+        )
+    val degrees = separationDeg
+    return if (degrees == null) {
+        words
+    } else {
+        formattedStringResource(Res.string.search_status_with_angle, words, degrees)
     }
+}
+
+/**
+ * True once [inView] has held for [SETTLE_MILLIS]. [target] is the target's name, so a tracked
+ * satellite's moving position doesn't restart it. This is the stand-in for the ring's settled
+ * phase: replace it when that lands.
+ */
+@Composable
+fun rememberChipCompact(
+    target: String,
+    inView: Boolean,
+): Boolean {
+    var settled by remember { mutableStateOf(false) }
+    LaunchedEffect(target, inView) {
+        settled = false
+        if (inView) {
+            delay(SETTLE_MILLIS)
+            settled = true
+        }
+    }
+    // The effect runs a frame after inView drops; don't compact in that gap.
+    return settled && inView
 }
 
 /**
@@ -389,6 +459,14 @@ private fun SuggestionRow(
         }
     }
 }
+
+private const val CHIP_ALPHA = 0.88f
+private const val CHIP_BORDER_ALPHA = 0.45f
+private val CHIP_MIN_HEIGHT = 48.dp
+private val CHIP_GLYPH_SIZE = 18.dp
+
+/** How long the target stays in view before the chip compacts. */
+private const val SETTLE_MILLIS = 2500L
 
 /** v1 OverlayManager: 60% black dim behind the overlay. */
 private const val DIM_ALPHA = 0.6f

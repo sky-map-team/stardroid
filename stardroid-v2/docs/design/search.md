@@ -154,6 +154,13 @@ the ring returns to the centre and points.
   That is nothing (18 dp up), the expanded time-travel player (above it), or the AR
   shutter (above it). It never covers them, and it does **not** auto-hide with the
   chrome.
+- **As built:** the controls and notices that can own the bottom edge (Zone B, the AR
+  shutter, snackbars) report their real bounds to a `BottomEdgeTracker` with
+  `Modifier.claimsBottomEdge`, and the chip sits a gap above the highest one that overlaps it
+  sideways and ends in the screen's lowest quarter. A column centred on the side edge
+  therefore claims nothing. The time-travel player joins by adding the same modifier when it
+  moves to the bottom. "Below the horizon" is judged against the live zenith and wins over
+  "In view".
 
 ### Zone B, centred vertically (decided, frames 10, 12, 12b)
 

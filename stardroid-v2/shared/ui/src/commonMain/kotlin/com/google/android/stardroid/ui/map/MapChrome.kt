@@ -328,6 +328,8 @@ fun MapChrome(
     onArIsoFractionChange: (Double) -> Unit = {},
     onArShutterFractionChange: (Double) -> Unit = {},
     arExtraControls: (@Composable () -> Unit)? = null,
+    // Told where Zone B is, so the search chip can sit above it.
+    bottomEdge: BottomEdgeTracker? = null,
     // Rail Display group; null hides the item (no camera, or CAMERA_AR off).
     skyGradientOn: Boolean? = null,
     onSetSkyGradient: (Boolean) -> Unit = {},
@@ -468,7 +470,9 @@ fun MapChrome(
                 modifier =
                     Modifier
                         .onSizeChanged { actionColumnHeightPx = it.height }
-                        .padding(end = 8.dp),
+                        .padding(end = 8.dp)
+                        // After the padding, so the claim is the buttons, not their margin.
+                        .claimsBottomEdge(bottomEdge),
             )
         }
     }

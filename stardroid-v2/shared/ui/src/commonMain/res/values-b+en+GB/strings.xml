@@ -225,13 +225,9 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="search_hint" reason="identical_to_source" -->
     <!-- tm:omitted name="search_coordinates_hint" reason="identical_to_source" -->
     <!-- tm:omitted name="search_go" reason="identical_to_source" -->
-    <!-- tm:omitted name="search_target_info" reason="identical_to_source" -->
     <!-- tm:omitted name="search_cancel" reason="identical_to_source" -->
     <!-- tm:omitted name="search_no_results" reason="identical_to_source" -->
     <!-- tm:omitted name="search_standing_on_earth" reason="identical_to_source" -->
-    <!-- tm:omitted name="search_target_looking_message" reason="identical_to_source" -->
-    <!-- tm:omitted name="search_target_found_message" reason="identical_to_source" -->
-    <string name="search_overlay_prompt">Point your phone towards the arrow</string>
     <!-- tm:omitted name="time_travel_title" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_visiting" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pick_date" reason="identical_to_source" -->
