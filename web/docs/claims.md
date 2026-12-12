@@ -28,8 +28,8 @@ Status: `verified` (source checked on the date), `unverified` (do not publish), 
 | Camera / AR mode, share | any | planned | Flagged off. Do not mention until announced and enabled | |
 | Widgets (Moon & Sun, Tonight), resizable | v2 band | verified | CHANGELOG 2.3.0 (1×1 Moon widget) and 2.4.0 (resizable Moon & Sun and Tonight widgets) | 2026-12-11 |
 | Sky alerts: meteor shower peaks and the nightly digest are on by default; eclipse and satellite-pass alerts are optional | v2 band | verified | CHANGELOG 2.2.0, 2.4.0. The copy says only "choose which in Settings" | 2026-12-11 |
-| Tonight sheet: sunset, sunrise, dark-sky window, timeline, Find buttons (the redesign) | feature card, screenshot | **unreleased: ships with 2.6.0** | Merged 2026-12-10 (PRs 1486 to 1499); in `v2.6.0-beta`, not in `v2.5.0`. Do not publish the card or its screenshot until 2.6.0 is in production | 2026-12-11 |
-| Info card "What you'll see" tips | screenshot | **unreleased: ships with 2.6.0** | In `v2.6.0-beta`, not `v2.5.0`. The Orion Nebula screenshot shows one | 2026-12-11 |
+| Tonight sheet: sunset, sunrise, dark-sky window, timeline, Find buttons (the redesign) | feature card, screenshot | pre-release, shown on purpose | Merged 2026-12-10 (PRs 1486 to 1499); in `v2.6.0-beta`, not in `v2.5.0`. Maintainer approved publishing the screenshot and card ahead of the 2.6.0 release (2026-12-11) | 2026-12-11 |
+| Info card "What you'll see" tips | screenshot | pre-release, shown on purpose | In `v2.6.0-beta`, not `v2.5.0`. The Orion Nebula screenshot shows one; approved ahead of release (2026-12-11) | 2026-12-11 |
 | "Maintained as a passion project by those who created it" | story | owner-approved | Wording chosen by maintainer 2026-11-01 | 2026-11-01 |
 | Ten 5★ review quotes (verbatim, anonymous) | quotes | verified | Play Console 2026 review export; owner approved all ten 2026-11-01 | 2026-11-01 |
 | 2009 Google 20% project; 2012 open-sourced; 2026 v2 | history | verified (from the old site) | Text from skymapforandroid.com bundle; owner to add detail | 2026-11-01 |
