@@ -267,6 +267,34 @@ runs `battle-of-the-bots` on it.
 | B. The ring + haptics | `searchring` (Opus) | `.worktrees/stardroid-eta` | `feature/search-ring` | #1523 |
 | C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | #1522 |
 
+### State on 2026-12-12 (end of first session)
+
+- **#1521 (A):** review converged; device-tested by the maintainer on a Pixel 5 in both
+  orientations: looks good. Ready to merge.
+- **#1522 (C):** in battle-of-the-bots. Device-tested on the Pixel 5 (with #1521): the
+  chrome staying up works, and manual mode can now be switched on mid-search, which the
+  maintainer wanted. AR untested (flag off in that build).
+- **#1523 (B):** in battle-of-the-bots. Adds `search_target_reached_ev` (`object_name`,
+  `mode`, `seconds_to_reach`), fired once per search when the ring first lands, with the
+  privacy-policy update. `object_locked_ev` is unchanged: despite its name it fires when a
+  target is *picked* (v1 and v2 alike). After release, register `seconds_to_reach` as a GA4
+  custom metric.
+- **Merge order and the seam:** #1522 and #1523 conflict in `MapScreen.kt`, `SearchUi.kt`
+  and `SearchGeometry.kt`; whichever merges second resolves it. A worked resolution is the
+  local test merge below: the chip's `found` becomes `searchRing.phase.onTarget`; `compact`
+  becomes `phase == GuidancePhase.SETTLED && status.kind == IN_VIEW` (drop
+  `rememberChipCompact`); the chip reports its top through `onGloballyPositioned` into the
+  ring's `searchBarTopPx` (the ring's `bottomInsetPx`); `targetStatus` uses
+  `separationDeg()` (the ring removed `normalizedSeparation`); `TargetStatus` moves after the
+  `SearchGeometry` object; keep the chip's `drawCrosshair`.
+- **Test build:** `.worktrees/stardroid-iota`, detached, local-only merge of all three PRs
+  (heads `0471e8348`, `489887c2e`, `36190a934`) at `6c984aa98`, with **AR forced on**
+  in `MapRoute.kt` (marked "LOCAL TEST BUILD ONLY"; never push it). Installed on the Pixel 5
+  for the maintainer to test the ring, AR and haptics. Reset the worktree with
+  `git -C .worktrees/stardroid-iota switch --detach origin/master` when done.
+- **To revisit:** whether search should carry an ARR brand glyph (the chip's crosshair is
+  v1's design drawn in code, so GPL); the maintainer will come back to this.
+
 To resume after losing context: `herdr agent list` shows the agents if the tab still
 exists; otherwise check each branch and its PR (`gh pr list --head <branch>`), and pick up
 whatever is missing: finish the code, open the PR, or run `battle-of-the-bots` on it.
