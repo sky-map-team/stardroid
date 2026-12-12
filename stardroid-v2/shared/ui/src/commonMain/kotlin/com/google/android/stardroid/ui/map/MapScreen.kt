@@ -215,6 +215,8 @@ fun MapScreen(
     var showOverflowSheet by rememberSaveable { mutableStateOf(false) }
     var showTimeTravelDialog by rememberSaveable { mutableStateOf(false) }
     var showSearchView by rememberSaveable { mutableStateOf(false) }
+    // Which part of the search view a card was opened from, for its Find's `search_source`.
+    var searchInfoSource by remember { mutableStateOf(SearchSource.TYPED) }
     var showLocationSheet by rememberSaveable { mutableStateOf(false) }
     var showManualLocationDialog by rememberSaveable { mutableStateOf(false) }
     // The Tonight sheet's no-location line opens the same sheet as the menu's location item.
@@ -361,7 +363,10 @@ fun MapScreen(
     // The per-event search target, aimed once time travel's clock has arrived. The travel
     // flash and notices are TimeTravelFlash's, over the sky below.
     LaunchedEffect(Unit) {
-        timeTravelViewModel.searchTargets.collect { searchViewModel.selectById(it) }
+        // A preset aims on its own: nobody searched for it, so it stays out of Recent.
+        timeTravelViewModel.searchTargets.collect {
+            searchViewModel.selectById(it, addToRecent = false)
+        }
     }
 
     // v1's "Location set to X" toast, shown on every fresh fix or manual entry — now a
@@ -775,11 +780,14 @@ fun MapScreen(
                 searchViewModel,
                 travelling = timeTravelState != TimeTravelState.REAL_TIME,
                 nightMode = nightMode,
-                onInfo = objectInfoViewModel::show,
+                onInfo = { id, source ->
+                    searchInfoSource = source
+                    objectInfoViewModel.show(id)
+                },
                 onDismiss = {
                     showSearchView = false
                     // A dismissed view abandons the session; reopening starts clean.
-                    searchViewModel.setQuery("")
+                    searchViewModel.clearView()
                 },
                 modifier = Modifier.matchParentSize(),
             )
@@ -801,7 +809,7 @@ fun MapScreen(
                             objectInfoViewModel.dismiss()
                             searchViewModel.select(
                                 objectInfoViewModel.asSearchHit(it),
-                                SearchSource.TYPED,
+                                searchInfoSource,
                             )
                         }
                     } else {

@@ -17,6 +17,8 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
@@ -29,6 +31,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -36,13 +39,19 @@ import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.AssistChip
+import androidx.compose.material3.AssistChipDefaults
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.Composable
@@ -77,6 +86,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.catalog.SolarSystemIds
+import com.google.android.stardroid.search.SearchEntry
 import com.google.android.stardroid.settings.SkyCheck
 import com.google.android.stardroid.ui.common.SystemBackHandler
 import com.google.android.stardroid.ui.common.formattedStringResource
@@ -85,11 +95,22 @@ import com.google.android.stardroid.ui.common.rememberTimeFormatter
 import com.google.android.stardroid.ui.common.rememberWeekdayTimeFormatter
 import com.google.android.stardroid.ui.objectinfo.kindIcon
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.ic_history
+import com.google.android.stardroid.ui.resources.ic_layer_constellations
+import com.google.android.stardroid.ui.resources.ic_layer_deep_sky
+import com.google.android.stardroid.ui.resources.ic_layer_meteor_showers
+import com.google.android.stardroid.ui.resources.ic_layer_satellites
 import com.google.android.stardroid.ui.resources.ic_layer_solar_system
+import com.google.android.stardroid.ui.resources.search_browse_constellations
+import com.google.android.stardroid.ui.resources.search_browse_deep_sky
+import com.google.android.stardroid.ui.resources.search_browse_empty
+import com.google.android.stardroid.ui.resources.search_browse_meteor_showers
+import com.google.android.stardroid.ui.resources.search_browse_planets
+import com.google.android.stardroid.ui.resources.search_browse_satellites
 import com.google.android.stardroid.ui.resources.search_clear_description
 import com.google.android.stardroid.ui.resources.search_close_description
-import com.google.android.stardroid.ui.resources.search_coordinates_hint
 import com.google.android.stardroid.ui.resources.search_coordinates_kind
+import com.google.android.stardroid.ui.resources.search_coordinates_tip
 import com.google.android.stardroid.ui.resources.search_direction_east
 import com.google.android.stardroid.ui.resources.search_direction_north
 import com.google.android.stardroid.ui.resources.search_direction_north_east
@@ -101,12 +122,15 @@ import com.google.android.stardroid.ui.resources.search_direction_west
 import com.google.android.stardroid.ui.resources.search_hint
 import com.google.android.stardroid.ui.resources.search_near_there
 import com.google.android.stardroid.ui.resources.search_no_match
+import com.google.android.stardroid.ui.resources.search_recent
+import com.google.android.stardroid.ui.resources.search_recent_clear
 import com.google.android.stardroid.ui.resources.search_result_info_description
 import com.google.android.stardroid.ui.resources.search_row_detail
 import com.google.android.stardroid.ui.resources.search_separation
 import com.google.android.stardroid.ui.resources.search_standing_on_earth
 import com.google.android.stardroid.ui.resources.search_status_below_horizon
 import com.google.android.stardroid.ui.resources.search_travel_band
+import com.google.android.stardroid.ui.resources.search_up_now
 import com.google.android.stardroid.ui.resources.search_visibility_high
 import com.google.android.stardroid.ui.resources.search_visibility_low
 import com.google.android.stardroid.ui.resources.search_visibility_midway
@@ -118,6 +142,7 @@ import com.google.android.stardroid.ui.resources.search_visibility_too_faint
 import com.google.android.stardroid.ui.theme.statusColors
 import kotlinx.datetime.Instant
 import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -127,7 +152,9 @@ import org.jetbrains.compose.resources.stringResource
  * card without going there, and a tap goes there through the view model's go-to, which ends
  * the view (the host closes it when a target engages). Typed coordinates become a result with
  * the objects near them. [travelling] adds frame 11's band: visibility is then for the
- * travelled time, which is the map's.
+ * travelled time, which is the map's. Before anything is typed it shows frame 1's empty state:
+ * Recent, Up now and a coordinates tip; the browse chips above the list stay while typing.
+ * [onInfo] carries the part of the view the row was in, so the card's Find can log it.
  *
  * Not a dialog: a lazy list inside a popup crashed Compose on iOS as its items changed (#1104).
  * Drawn in the map's own composition, the list can be lazy.
@@ -137,7 +164,7 @@ fun SearchView(
     viewModel: SearchViewModel,
     travelling: Boolean,
     nightMode: Boolean,
-    onInfo: (CelestialObjectId) -> Unit,
+    onInfo: (CelestialObjectId, SearchSource) -> Unit,
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -153,6 +180,11 @@ fun SearchView(
     val results by viewModel.results.collectAsStateWithLifecycle()
     val noResults by viewModel.noResults.collectAsStateWithLifecycle()
     val standingOnEarth by viewModel.standingOnEarth.collectAsStateWithLifecycle()
+    val category by viewModel.category.collectAsStateWithLifecycle()
+    val recent by viewModel.recent.collectAsStateWithLifecycle()
+    val upNow by viewModel.upNow.collectAsStateWithLifecycle()
+    // Read once: the flag doesn't change while the view is open.
+    val categories = remember { viewModel.browseCategories() }
     // The map's time when the view opened, for the band until the first results carry theirs.
     val openedAt = remember { viewModel.skyTime() }
     // After process death the field is restored but the view model starts empty: catch it up.
@@ -192,11 +224,11 @@ fun SearchView(
                 onClose = onDismiss,
             )
             if (travelling) TravelBand(results.at ?: openedAt)
-            // Slice E: the browse chips (decision 4) go here, above the list.
+            BrowseChips(categories, category, viewModel::setCategory)
             val query = text.trim()
             // Results for an older query linger until the debounce catches up: show those
             // rather than flashing "no match" at every keystroke.
-            val answered = results.query == query
+            val answered = results.query == query && results.category == category
             LazyColumn(
                 contentPadding = PaddingValues(bottom = 16.dp),
                 modifier = Modifier.fillMaxSize().nestedScroll(hideKeyboardOnDrag),
@@ -207,13 +239,31 @@ fun SearchView(
                     ) { Note(stringResource(Res.string.search_standing_on_earth)) }
                 }
                 when {
-                    query.isEmpty() -> emptyState()
+                    query.isEmpty() && category == null -> {
+                        emptyState(recent, upNow, nightMode, viewModel, onInfo)
+                    }
+                    query.isEmpty() ->
+                        if (answered) {
+                            browseResults(
+                                results,
+                                nightMode,
+                                viewModel,
+                                onInfo,
+                            )
+                        }
                     results.coordinates != null -> {
                         coordinateResults(results, nightMode, viewModel, onInfo)
                     }
                     !results.isEmpty -> {
                         items(results.rows, key = { it.hit.id.value }) { row ->
-                            HitRow(row, results.query, nightMode, viewModel, onInfo)
+                            HitRow(
+                                row,
+                                results.query,
+                                SearchSource.TYPED,
+                                nightMode,
+                                viewModel,
+                                onInfo,
+                            )
                         }
                     }
                     answered || noResults -> noMatch(query)
@@ -223,9 +273,48 @@ fun SearchView(
     }
 }
 
-/** Slice E's empty state (frame 1) replaces this; until then, the coordinates hint. */
-private fun LazyListScope.emptyState() {
-    item(key = "empty") { Note(stringResource(Res.string.search_coordinates_hint)) }
+/** Frame 1: the view before anything is typed or a chip is on. */
+private fun LazyListScope.emptyState(
+    recent: List<RecentSearch>,
+    upNow: List<SearchRow>,
+    nightMode: Boolean,
+    viewModel: SearchViewModel,
+    onInfo: (CelestialObjectId, SearchSource) -> Unit,
+) {
+    // Slice E2: the Saved section (decision 9) goes here, above Recent.
+    if (recent.isNotEmpty()) {
+        item(key = "recent-header") {
+            SectionHeader(
+                stringResource(Res.string.search_recent),
+                action = stringResource(Res.string.search_recent_clear),
+                onAction = viewModel::clearRecent,
+            )
+        }
+        item(key = "recent") { RecentChips(recent, viewModel::selectRecent) }
+    }
+    if (upNow.isNotEmpty()) {
+        item(key = "up-now-header") { SectionHeader(stringResource(Res.string.search_up_now)) }
+        items(upNow, key = { "up-now/" + it.hit.id.value }) { row ->
+            HitRow(row, "", SearchSource.UP_NOW, nightMode, viewModel, onInfo)
+        }
+    }
+    item(key = "tip") { CoordinatesTip() }
+}
+
+/** A browse chip's list, with nothing typed (decision 4). */
+private fun LazyListScope.browseResults(
+    results: SearchResults,
+    nightMode: Boolean,
+    viewModel: SearchViewModel,
+    onInfo: (CelestialObjectId, SearchSource) -> Unit,
+) {
+    if (results.rows.isEmpty()) {
+        item(key = "browse-empty") { Note(stringResource(Res.string.search_browse_empty)) }
+        return
+    }
+    items(results.rows, key = { "browse/" + it.hit.id.value }) { row ->
+        HitRow(row, "", SearchSource.BROWSE, nightMode, viewModel, onInfo)
+    }
 }
 
 /** Slice F puts the near misses ("Did you mean", frame 3, decision 8) under this line. */
@@ -237,7 +326,7 @@ private fun LazyListScope.coordinateResults(
     results: SearchResults,
     nightMode: Boolean,
     viewModel: SearchViewModel,
-    onInfo: (CelestialObjectId) -> Unit,
+    onInfo: (CelestialObjectId, SearchSource) -> Unit,
 ) {
     val coordinates = results.coordinates ?: return
     item(key = "coordinates") {
@@ -267,18 +356,20 @@ private fun LazyListScope.coordinateResults(
             dot = row.visibility?.dot,
             nightMode = nightMode,
             onClick = { viewModel.select(row.hit, SearchSource.TYPED) },
-            onInfo = { onInfo(row.hit.id) },
+            onInfo = { onInfo(row.hit.id, SearchSource.TYPED) },
         )
     }
 }
 
+/** A result row; [source] is the part of the view it is in, for the `search` event. */
 @Composable
 private fun HitRow(
     row: SearchRow,
     query: String,
+    source: SearchSource,
     nightMode: Boolean,
     viewModel: SearchViewModel,
-    onInfo: (CelestialObjectId) -> Unit,
+    onInfo: (CelestialObjectId, SearchSource) -> Unit,
 ) {
     val hit = row.hit
     ResultRow(
@@ -287,8 +378,134 @@ private fun HitRow(
         detail = detailLine(hit.whatItIs(), row.visibility?.text()),
         dot = row.visibility?.dot,
         nightMode = nightMode,
-        onClick = { viewModel.select(hit, SearchSource.TYPED) },
-        onInfo = { onInfo(hit.id) },
+        onClick = { viewModel.select(hit, source) },
+        onInfo = { onInfo(hit.id, source) },
+    )
+}
+
+/**
+ * Decision 4's filters, in the rail's layer icons. Once one is on, it is the only chip shown,
+ * with ✓ (frame 2b), and a tap turns it off.
+ */
+@Composable
+private fun BrowseChips(
+    categories: List<BrowseCategory>,
+    selected: BrowseCategory?,
+    onSelect: (BrowseCategory?) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    LazyRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        contentPadding = PaddingValues(horizontal = 14.dp),
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 4.dp),
+    ) {
+        items(categories.filter { selected == null || it == selected }, key = { it.name }) {
+            val on = it == selected
+            FilterChip(
+                selected = on,
+                onClick = { onSelect(if (on) null else it) },
+                label = { Text(stringResource(it.label)) },
+                leadingIcon = {
+                    if (on) {
+                        Icon(Icons.Default.Check, null, Modifier.size(CHIP_ICON))
+                    } else {
+                        Icon(painterResource(it.icon), null, Modifier.size(CHIP_ICON))
+                    }
+                },
+                colors =
+                    FilterChipDefaults.filterChipColors(
+                        iconColor = colors.primary,
+                        selectedContainerColor = colors.primary.copy(alpha = SELECTED_CHIP_ALPHA),
+                        selectedLabelColor = colors.onSurface,
+                        selectedLeadingIconColor = colors.primary,
+                    ),
+                border =
+                    FilterChipDefaults.filterChipBorder(
+                        enabled = true,
+                        selected = on,
+                        selectedBorderColor = colors.primary,
+                        selectedBorderWidth = 1.dp,
+                    ),
+            )
+        }
+    }
+}
+
+private val BrowseCategory.label: StringResource
+    get() =
+        when (this) {
+            BrowseCategory.PLANETS -> Res.string.search_browse_planets
+            BrowseCategory.CONSTELLATIONS -> Res.string.search_browse_constellations
+            BrowseCategory.DEEP_SKY -> Res.string.search_browse_deep_sky
+            BrowseCategory.SATELLITES -> Res.string.search_browse_satellites
+            BrowseCategory.METEOR_SHOWERS -> Res.string.search_browse_meteor_showers
+        }
+
+private val BrowseCategory.icon: DrawableResource
+    get() =
+        when (this) {
+            BrowseCategory.PLANETS -> Res.drawable.ic_layer_solar_system
+            BrowseCategory.CONSTELLATIONS -> Res.drawable.ic_layer_constellations
+            BrowseCategory.DEEP_SKY -> Res.drawable.ic_layer_deep_sky
+            BrowseCategory.SATELLITES -> Res.drawable.ic_layer_satellites
+            BrowseCategory.METEOR_SHOWERS -> Res.drawable.ic_layer_meteor_showers
+        }
+
+/** Recent's chips (frame 1), newest first; coordinates are named as the target chip names them. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun RecentChips(
+    recent: List<RecentSearch>,
+    onPick: (SearchEntry) -> Unit,
+) {
+    val colors = MaterialTheme.colorScheme
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.padding(horizontal = 16.dp),
+    ) {
+        recent.forEach { item ->
+            AssistChip(
+                onClick = { onPick(item.entry) },
+                label = { Text(item.label, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                leadingIcon = {
+                    Icon(
+                        painterResource(Res.drawable.ic_history),
+                        contentDescription = null,
+                        modifier = Modifier.size(CHIP_ICON),
+                    )
+                },
+                shape = CircleShape,
+                colors =
+                    AssistChipDefaults.assistChipColors(
+                        containerColor = colors.surfaceContainerHigh,
+                        leadingIconContentColor = colors.onSurfaceVariant,
+                    ),
+                border = null,
+            )
+        }
+    }
+}
+
+/** Frame 1's last line: typed coordinates are a search too. */
+@Composable
+private fun CoordinatesTip() {
+    val example = COORDINATES_EXAMPLE
+    val line = formattedStringResource(Res.string.search_coordinates_tip, example)
+    val bold =
+        SpanStyle(fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.onSurface)
+    val text =
+        remember(line, bold) {
+            buildAnnotatedString {
+                append(line)
+                val at = line.indexOf(example)
+                if (at >= 0) addStyle(bold, at, at + example.length)
+            }
+        }
+    Text(
+        text,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp),
     )
 }
 
@@ -577,14 +794,27 @@ private fun CrosshairIcon() {
     Canvas(Modifier.size(KIND_ICON)) { drawCrosshair(center, size.minDimension / 2f, color) }
 }
 
+/** A section's heading, with a link at its end ([action]) where the section has one. */
 @Composable
-private fun SectionHeader(text: String) {
-    Text(
-        text,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 4.dp),
-    )
+private fun SectionHeader(
+    text: String,
+    action: String? = null,
+    onAction: () -> Unit = {},
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier = Modifier.fillMaxWidth().padding(start = 16.dp, end = 4.dp, top = 6.dp),
+    ) {
+        Text(
+            text,
+            style = MaterialTheme.typography.labelLarge,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            modifier = Modifier.weight(1f).padding(top = 8.dp, bottom = 4.dp),
+        )
+        if (action != null) {
+            TextButton(onClick = onAction) { Text(action) }
+        }
+    }
 }
 
 @Composable
@@ -602,4 +832,9 @@ private val ROW_MIN_HEIGHT = 58.dp
 private val ICON_DISC = 36.dp
 private val KIND_ICON = 20.dp
 private val DOT_SIZE = 7.dp
+private val CHIP_ICON = 18.dp
+private const val SELECTED_CHIP_ALPHA = 0.16f
+
+// Frame 1's example: right ascension and declination as people type them.
+private const val COORDINATES_EXAMPLE = "5h35m −5"
 private const val BAND_BORDER_ALPHA = 0.42f

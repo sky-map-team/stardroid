@@ -23,11 +23,13 @@ import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.CoordinateParser
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
+import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.SatelliteIds
 import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.catalog.toSearchHit
+import com.google.android.stardroid.events.tonightSky
 import com.google.android.stardroid.layers.CatalogLayers
 import com.google.android.stardroid.layers.MeteorShowerLayer
 import com.google.android.stardroid.layers.SatelliteLayer
@@ -38,11 +40,16 @@ import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.math.angularSeparationDeg
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.satellites.TrackedSatellite
+import com.google.android.stardroid.search.SearchEntry
+import com.google.android.stardroid.search.SearchEntryStore
 import com.google.android.stardroid.settings.HiddenObjects
 import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.SearchPin
 import com.google.android.stardroid.settings.Settings
+import com.google.android.stardroid.surfaces.targetObjectId
+import com.google.android.stardroid.surfaces.tonightFrom
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -58,7 +65,11 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.Instant
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.coroutines.CoroutineContext
 import kotlin.math.roundToInt
 import kotlin.time.Duration
 import kotlin.time.Duration.Companion.milliseconds
@@ -129,11 +140,27 @@ class SearchViewModel(
      * no limit: `SkySettings.limitToward`, so a row's "too faint" agrees with the map.
      */
     private val limitToward: suspend (Vector3, Instant, LatLong) -> Double? = { _, _, _ -> null },
+    /** Recent searches, newest first (search.md, decision 6). */
+    private val recentSearches: SearchEntryStore,
+    /**
+     * Tonight's good satellite passes from the real now, or none when the satellites are off: Up
+     * now's share of the Tonight highlights (decision 1), as the Tonight sheet gets them.
+     */
+    private val tonightPasses: suspend (LatLong) -> List<SatellitePass> = { emptyList() },
+    /** Whether the satellites flag is on, which brings the Satellites chip (decision 4). */
+    private val satellitesEnabled: () -> Boolean = { false },
+    private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
+    // Browsing works out visibility for up to a hundred and more rows: not on the main thread.
+    private val computeContext: CoroutineContext = Dispatchers.Default,
     // Times a search from pick to landing; not the sky clock, which time travel moves.
     private val timeSource: TimeSource = TimeSource.Monotonic,
 ) : ViewModel() {
     private val _query = MutableStateFlow("")
     val query: StateFlow<String> = _query.asStateFlow()
+
+    /** The browse chip that is on, if any (decision 4). */
+    private val _category = MutableStateFlow<BrowseCategory?>(null)
+    val category: StateFlow<BrowseCategory?> = _category.asStateFlow()
 
     /** True after a submit/selection that resolved nothing (v1's no-results dialog). */
     private val _noResults = MutableStateFlow(false)
@@ -172,31 +199,212 @@ class SearchViewModel(
             // A language switch leaves this view model alive, so a list already on screen would
             // otherwise keep the old language's names until the next keystroke.
             locale,
-        ) { q, spec -> q to spec }
-            .mapLatest { (q, spec) -> resultsFor(q.trim(), spec) }
+            _category,
+        ) { q, spec, category -> Triple(q, spec, category) }
+            .mapLatest { (q, spec, category) -> resultsFor(q.trim(), spec, category) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), SearchResults())
+
+    /**
+     * Recent's chips, newest first, named in the current language where the catalog knows the
+     * object, else by the name stored with it (a satellite).
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val recent: StateFlow<List<RecentSearch>> =
+        combine(recentSearches.entries, locale) { entries, spec -> entries to spec }
+            .mapLatest { (entries, spec) -> entries.map { RecentSearch(it, labelOf(it, spec)) } }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
+
+    /**
+     * Up now: the Tonight highlights (D151, decision 1) at the map's time, one row per object,
+     * at most [UP_NOW_LIMIT]. Worked out again each time the view opens.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val upNow: StateFlow<List<SearchRow>> =
+        locale
+            .mapLatest { upNowRows(it) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
+
+    /** The browse chips to show: Satellites only while the flag is on. */
+    fun browseCategories(): List<BrowseCategory> =
+        BrowseCategory.entries.filter { it != BrowseCategory.SATELLITES || satellitesEnabled() }
 
     private suspend fun resultsFor(
         query: String,
         spec: LocaleSpec,
+        category: BrowseCategory?,
     ): SearchResults {
-        if (query.isEmpty()) return SearchResults()
+        if (query.isEmpty() && category == null) return SearchResults()
         // One time and place for every row, so they cannot disagree.
         val at = now()
         val observer = location()
+        if (query.isEmpty()) {
+            val browsed = category?.let { browseRows(it, spec, at, observer) }.orEmpty()
+            return SearchResults(category = category, at = at, rows = browsed)
+        }
         CoordinateParser.parseCoordinates(query)?.let { raDec ->
             val visibility = SearchVisibility.of({ raDec }, at, observer)
+            // Coordinates are no category: the chip doesn't hide them.
             return SearchResults(
                 query = query,
+                category = category,
                 at = at,
                 coordinates = CoordinateRow(raDec, formatRaDec(raDec), visibility),
                 nearThere = nearThere(raDec, spec, at, observer),
             )
         }
-        val hits = searchByPrefixSafely(query, spec)
+        val hits = hitsFor(query, spec, category)
         val rows = hits.map { SearchRow(it, visibility(it, at, observer)) }
-        return SearchResults(query = query, at = at, rows = rows)
+        return SearchResults(query = query, category = category, at = at, rows = rows)
     }
+
+    /** The ranked hits for [query], narrowed to [category] when a chip is on. */
+    private suspend fun hitsFor(
+        query: String,
+        spec: LocaleSpec,
+        category: BrowseCategory?,
+    ): List<SearchHit> {
+        if (category == null) return searchByPrefixSafely(query, spec, SUGGESTION_LIMIT)
+        // Ask for more, so a category isn't left empty by other kinds ranking above it.
+        return searchByPrefixSafely(query, spec, FILTERED_SEARCH_LIMIT)
+            .filter { SearchBrowse.contains(category, it) }
+            .take(SUGGESTION_LIMIT)
+    }
+
+    /**
+     * A browse chip's list with nothing typed (decision 4): what is up now first, then by
+     * brightness (planets, deep sky), name (constellations, satellites) or the next peak
+     * (meteor showers).
+     */
+    private suspend fun browseRows(
+        category: BrowseCategory,
+        spec: LocaleSpec,
+        at: Instant,
+        observer: LatLong,
+    ): List<SearchRow> =
+        try {
+            withContext(computeContext) {
+                val hits =
+                    when (category) {
+                        BrowseCategory.PLANETS -> planetHits(spec, at)
+                        BrowseCategory.CONSTELLATIONS ->
+                            layerHits(LayerKind.CONSTELLATIONS, spec)
+                                .sortedBy { it.name.lowercase() }
+                        BrowseCategory.DEEP_SKY ->
+                            layerHits(LayerKind.DEEP_SKY, spec).sortedBy(::brightness)
+                        BrowseCategory.SATELLITES ->
+                            satellitesSafely().map { it.toHit() }.sortedBy { it.name.lowercase() }
+                        BrowseCategory.METEOR_SHOWERS -> showerHits(spec, at)
+                    }
+                SearchBrowse.upFirst(hits.map { SearchRow(it, visibility(it, at, observer)) })
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logError("Browse failed", e)
+            emptyList()
+        }
+
+    private fun brightness(hit: SearchHit): Double = hit.magnitude ?: Double.MAX_VALUE
+
+    /** Every body the Solar system layer draws, brightest first, as they are now. */
+    private suspend fun planetHits(
+        spec: LocaleSpec,
+        at: Instant,
+    ): List<SearchHit> {
+        val repo = catalog()
+        return SolarSystemBody.entries
+            .filter { it != SolarSystemBody.EARTH }
+            .mapNotNull { body ->
+                repo
+                    .objectInfo(SolarSystemIds.idFor(body), spec)
+                    ?.toSearchHit()
+                    ?.copy(magnitude = ephemeris.magnitude(body, at))
+            }.sortedBy(::brightness)
+    }
+
+    private suspend fun layerHits(
+        kind: LayerKind,
+        spec: LocaleSpec,
+    ): List<SearchHit> {
+        val repo = catalog()
+        return repo
+            .layerObjects(kind, spec)
+            .first()
+            .distinctBy { it.id }
+            .mapNotNull { repo.objectInfo(it.id, spec)?.toSearchHit() }
+    }
+
+    /** The showers by how soon they peak, from the map's date: the next one first. */
+    private suspend fun showerHits(
+        spec: LocaleSpec,
+        at: Instant,
+    ): List<SearchHit> {
+        val repo = catalog()
+        val date = at.toLocalDateTime(zone()).date
+        val today = MonthDay(date.monthNumber, date.dayOfMonth)
+        return repo
+            .meteorShowers(spec)
+            .first()
+            .sortedBy { it.peak.daysSince(today) }
+            .mapNotNull { repo.objectInfo(it.id, spec)?.toSearchHit() }
+    }
+
+    private suspend fun upNowRows(spec: LocaleSpec): List<SearchRow> =
+        try {
+            val at = now()
+            val observer = location()
+            withContext(computeContext) {
+                val repo = catalog()
+                // Passes come from the real now: while travelling, only those that fall in the
+                // travelled night are kept, which is none unless the trip is short.
+                val passes = tonightPasses(observer).tonightFrom(at)
+                val sky =
+                    tonightSky(
+                        at,
+                        observer,
+                        repo.meteorShowers(spec).first(),
+                        zone = zone(),
+                        passes = passes,
+                        // The Moon can be the target of several highlights: ask for enough to
+                        // fill the rows with different objects.
+                        limit = UP_NOW_LIMIT * 2,
+                    )
+                sky.highlights
+                    .map { CelestialObjectId(it.targetObjectId) }
+                    .distinct()
+                    .mapNotNull { id ->
+                        if (SatelliteIds.noradIdFor(id) != null) {
+                            satellitesSafely().firstOrNull { it.info.id == id }?.toHit()
+                        } else {
+                            repo.objectInfo(id, spec)?.toSearchHit()
+                        }
+                    }.take(UP_NOW_LIMIT)
+                    .map { SearchRow(it, visibility(it, at, observer)) }
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Up now is an extra: the rest of the empty state stands without it.
+            logError("Up now failed", e)
+            emptyList()
+        }
+
+    private suspend fun labelOf(
+        entry: SearchEntry,
+        spec: LocaleSpec,
+    ): String =
+        when (entry) {
+            is SearchEntry.Coordinates -> formatRaDec(entry.raDec)
+            is SearchEntry.Object ->
+                try {
+                    catalog().objectInfo(entry.id, spec)?.name ?: entry.name
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logError("Recent name lookup failed", e)
+                    entry.name
+                }
+        }
 
     /**
      * Whether [hit] can be seen at [at]: a satellite by its passes, a solar-system body by the
@@ -302,34 +510,68 @@ class SearchViewModel(
         _standingOnEarth.value = false
     }
 
+    /** Turns a browse chip on, or off with null. */
+    fun setCategory(category: BrowseCategory?) {
+        _category.value = category
+        _noResults.value = false
+    }
+
+    /** Leaves the view as it opens: nothing typed, no chip on. */
+    fun clearView() {
+        setQuery("")
+        _category.value = null
+    }
+
+    /** Goes to one of Recent's entries again, which moves it to the front. */
+    fun selectRecent(entry: SearchEntry) {
+        when (entry) {
+            is SearchEntry.Object -> selectById(entry.id, SearchSource.RECENT)
+            is SearchEntry.Coordinates -> selectCoordinates(entry.raDec, SearchSource.RECENT)
+        }
+    }
+
+    /** Recent's Clear link. */
+    fun clearRecent() {
+        viewModelScope.launch { guardedStore("Clearing recent searches") { clear() } }
+    }
+
     /**
      * A programmatic aim by stable catalog id — the time-travel presets' per-event target
-     * (v1 searched the layers by localized name after the travel transition), and the Tonight
-     * sheet's Find. Unknown catalog ids do nothing: the target is decoration, not a user search
-     * to fail loudly. A satellite id that isn't tracked reports no results.
+     * (v1 searched the layers by localized name after the travel transition), the Tonight
+     * sheet's Find, and Recent and Up now in the search view, which give their [source]. Unknown
+     * catalog ids do nothing: the target is decoration, not a user search to fail loudly. A
+     * satellite id that isn't tracked reports no results. A preset aims on its own, so it
+     * passes [addToRecent] false: nobody searched for it.
      */
-    fun selectById(id: CelestialObjectId) {
+    fun selectById(
+        id: CelestialObjectId,
+        source: SearchSource? = null,
+        addToRecent: Boolean = true,
+    ) {
         viewModelScope.launch {
             val info = catalog().objectInfo(id, locale.value)
             if (info == null) {
                 // Satellites have no catalog rows: aim at the tracked one, or say it's gone.
                 if (SatelliteIds.noradIdFor(id) != null) {
-                    satellitesSafely().firstOrNull { it.info.id == id }?.let { select(it.toHit()) }
-                        ?: searchFailed(id.value)
+                    satellitesSafely().firstOrNull { it.info.id == id }?.let {
+                        select(it.toHit(), source, addToRecent)
+                    } ?: searchFailed(id.value)
                 }
                 return@launch
             }
-            select(info.toSearchHit())
+            select(info.toSearchHit(), source, addToRecent)
         }
     }
 
     /**
      * The user picked a hit: from the search view, where [source] says which part (decision 7),
-     * or elsewhere (an info card's Find), with no source.
+     * or elsewhere (an info card's Find), with no source. Either way it goes in Recent, unless
+     * [addToRecent] is false.
      */
     fun select(
         picked: SearchHit,
         source: SearchSource? = null,
+        addToRecent: Boolean = true,
     ) {
         if (picked.id == SolarSystemIds.EARTH_ID) {
             _standingOnEarth.value = true
@@ -358,6 +600,9 @@ class SearchViewModel(
                     SearchTarget(hit.name, direction, hit.searchFovDeg, trackedId, objectId),
                     source,
                 )
+                if (addToRecent && objectId != null) {
+                    recordRecent(SearchEntry.Object(objectId, hit.primaryName ?: hit.name))
+                }
                 val pinned =
                     info?.let { row ->
                         val kind = row.layerKind.takeIf { it in PINNABLE_KINDS } ?: return@let null
@@ -396,7 +641,7 @@ class SearchViewModel(
             return
         }
         viewModelScope.launch {
-            val hits = searchByPrefixSafely(q, locale.value)
+            val hits = hitsFor(q, locale.value, _category.value)
             val chosen = chooseHit(hits, q)
             if (chosen != null) {
                 select(chosen, source)
@@ -412,14 +657,37 @@ class SearchViewModel(
         source: SearchSource? = null,
     ) {
         activate(SearchTarget(formatRaDec(raDec), raDec.toGeocentricVector(), null), source)
+        recordRecent(SearchEntry.Coordinates(raDec))
         searchPin.pin(null)
+    }
+
+    /**
+     * Puts a search first in Recent. A held target is therefore always first there, so the
+     * Search button can reopen the view empty (decision 2).
+     */
+    private fun recordRecent(entry: SearchEntry) {
+        viewModelScope.launch { guardedStore("Saving a recent search") { add(entry) } }
+    }
+
+    // Recent is on-device bookkeeping: a failed write must not take a search down with it.
+    private suspend fun guardedStore(
+        what: String,
+        block: suspend SearchEntryStore.() -> Unit,
+    ) {
+        try {
+            recentSearches.block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logError("$what failed", e)
+        }
     }
 
     /** The object [submit] would select for [query], without selecting it; else null. */
     suspend fun resolveObjectId(query: String): CelestialObjectId? {
         val q = query.trim()
         if (q.isEmpty() || CoordinateParser.parseCoordinates(q) != null) return null
-        return chooseHit(searchByPrefixSafely(q, locale.value), q)?.id
+        return chooseHit(searchByPrefixSafely(q, locale.value, SUGGESTION_LIMIT), q)?.id
     }
 
     private fun chooseHit(
@@ -465,7 +733,7 @@ class SearchViewModel(
         trackingJob?.cancel()
         _target.value = target.copy(session = ++sessions)
         target.trackedId?.let { trackingJob = viewModelScope.launch { track(it) } }
-        setQuery("")
+        clearView()
     }
 
     /**
@@ -516,9 +784,10 @@ class SearchViewModel(
     private suspend fun searchByPrefixSafely(
         query: String,
         spec: LocaleSpec,
+        limit: Int,
     ): List<SearchHit> =
         try {
-            satelliteHits(query) + catalog().searchByPrefix(query, spec, SUGGESTION_LIMIT)
+            satelliteHits(query) + catalog().searchByPrefix(query, spec, limit)
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
@@ -660,6 +929,12 @@ class SearchViewModel(
 
         /** Ranked-list length; v1's suggestion cursor was unbounded, the FTS query is not. */
         private const val SUGGESTION_LIMIT = 20
+
+        /** How many hits to rank before a browse chip narrows them to [SUGGESTION_LIMIT]. */
+        private const val FILTERED_SEARCH_LIMIT = 200
+
+        /** Up now's rows: "about four" (search.md, decision 1). */
+        internal const val UP_NOW_LIMIT = 4
 
         private const val NEAR_THERE_RADIUS_DEG = 5.0
         private const val NEAR_THERE_LIMIT = 5

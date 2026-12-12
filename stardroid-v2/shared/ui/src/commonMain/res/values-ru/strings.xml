@@ -190,7 +190,6 @@
 
     <!-- Поиск -->
     <string name="search_hint">например, Марс или M31</string>
-    <string name="search_coordinates_hint">Или введите координаты: 12h 30m, +45° или 187.5 -45.2</string>
     <string name="search_standing_on_earth">Вы на ней стоите!</string>
 
     <!-- Путешествие во времени -->

@@ -241,7 +241,16 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="layer_param_disc_size_auto_desc">Holds a fixed size on screen as you zoom, then switches to real size.</string>
     <string name="layer_param_expand">Show options for %1$s</string>
     <string name="search_hint" translation_description="Placeholder text in the search field showing example search targets.">e.g. Mars or M31</string>
-    <string name="search_coordinates_hint" translation_description="Helper text under the search field showing that celestial coordinates (right ascension and declination) can be typed directly, with two example formats.">Or enter coordinates: 12h 30m, +45° or 187.5 -45.2</string>
+    <string name="search_coordinates_tip" translation_description="Tip at the bottom of the search page, before anything is typed. %1$s is an example of sky coordinates (right ascension then declination), such as 5h35m −5, and stays as it is.">Tip: you can also type coordinates, like %1$s</string>
+    <string name="search_recent" translation_description="Heading in the search page above the user\'s recent searches.">Recent</string>
+    <string name="search_recent_clear" translation_description="Link beside the Recent heading in the search page that forgets every recent search.">Clear</string>
+    <string name="search_up_now" translation_description="Heading in the search page above the best things in the sky right now, from the Tonight sheet\'s highlights.">Up now</string>
+    <string name="search_browse_planets" translation_description="Filter chip in the search page that lists the Sun, the Moon and the planets, or narrows typed results to them.">Planets</string>
+    <string name="search_browse_constellations" translation_description="Filter chip in the search page that lists the constellations, or narrows typed results to them.">Constellations</string>
+    <string name="search_browse_deep_sky" translation_description="Filter chip in the search page that lists deep-sky objects (galaxies, nebulae, star clusters), or narrows typed results to them.">Deep sky</string>
+    <string name="search_browse_satellites" translation_description="Filter chip in the search page that lists the satellites the app tracks, such as the International Space Station, or narrows typed results to them.">Satellites</string>
+    <string name="search_browse_meteor_showers" translation_description="Filter chip in the search page that lists the meteor showers, or narrows typed results to them.">Meteor showers</string>
+    <string name="search_browse_empty" translation_description="Shown in the search page when a filter chip is on, nothing is typed, and there is nothing in that category to list (for example, no satellites downloaded yet).">Nothing to list here yet</string>
     <string name="search_close_description" translation_description="Accessibility label for the back arrow at the start of the search field, which closes the search page and returns to the sky map.">Close search</string>
     <string name="search_clear_description" translation_description="Accessibility label for the button at the end of the search field that clears the typed text.">Clear search text</string>
     <string name="search_result_info_description" translation_description="Accessibility label for the info button on a search result, which opens the object\'s info card without going to it.">Open info card</string>
