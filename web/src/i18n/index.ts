@@ -12,13 +12,14 @@ const found = import.meta.glob<Catalog>('./strings_*.json', { eager: true, impor
 const catalogs: Partial<Record<Locale, Catalog>> = {};
 for (const [path, catalog] of Object.entries(found)) {
   const code = path.slice('./strings_'.length, -'.json'.length);
+  if (code === DEFAULT_LOCALE) continue;
   if (!(LOCALES as readonly string[]).includes(code)) {
     console.warn(`i18n: ignoring ${path}; "${code}" is not in LOCALES`);
     continue;
   }
   const coverage = Object.entries(catalog).filter(([k, v]) => k in en && v).length / Object.keys(en).length;
   if (coverage < MIN_COVERAGE) {
-    throw new Error(`i18n: ${path} covers ${Math.round(coverage * 100)}% of keys; need ${MIN_COVERAGE * 100}%`);
+    throw new Error(`i18n: ${path} covers ${Math.round(coverage * 100)}% of keys; need ${Math.round(MIN_COVERAGE * 100)}%`);
   }
   catalogs[code as Locale] = catalog;
 }

@@ -10,8 +10,8 @@ root `web/`).
 - Copy lives in `src/i18n/strings.json` (English); use `useT(locale)` with `currentLocale(Astro)`. Pages sit in
   `src/pages/[...locale]/` and export `getStaticPaths = staticLocalePaths`; English has no URL
   prefix, others get `/<code>/...`. Link with `localePath()`.
-- Locales: the list is `src/i18n/locales.ts` (Russian is excluded on purpose). A locale is built
-  only once `src/i18n/strings_<code>.json` exists (missing keys fall back to English), so adding the file
+- Locales: the list is `src/i18n/locales.ts` (Russian is excluded on purpose).
+  A locale is built only once `src/i18n/strings_<code>.json` exists (missing keys fall back to English), so adding the file
   turns it on (it must cover 90% of the English keys or the build fails, so after changing English strings run
   `tm translate <code> --source web` from `stardroid-v2/` for each locale): pages, `hreflang` alternates, sitemap entries and the footer language switcher.
 - `/privacy`, `/terms` and `/help` bodies stay English in every locale, with a note.
