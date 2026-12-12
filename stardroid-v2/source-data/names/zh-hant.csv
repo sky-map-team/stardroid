@@ -96,7 +96,6 @@ dso/centaurus_a,半人馬座 A,1
 dso/coathanger,衣架星群,1
 dso/coathanger,布羅基星團,0
 dso/coma_star_cluster,后髮座星團,1
-dso/coma_star_cluster,后髮座星團,0
 dso/cygnus_x_1,天鵝座 X-1,1
 dso/cygnus_x_1,恆星黑洞,0
 dso/cygnus_x_1,黑洞雙星,0
@@ -107,7 +106,6 @@ dso/eta_carinae_nebula,船底座星雲,0
 dso/exposed_cranium_nebula,露腦星雲,1
 dso/ghost_of_jupiter,木星幽靈星雲,1
 dso/hdf,哈伯深場影像,1
-dso/hdf,哈伯深場影像,0
 dso/helix_nebula,螺旋星雲,1
 dso/helix_nebula,上帝之眼,0
 dso/hyades,畢宿星團,1
@@ -126,7 +124,6 @@ dso/m104,墨西哥帽星系,0
 dso/m11,野鴨星團,1
 dso/m11,M11 野鴨星團,0
 dso/m13,M13 武仙座球狀星團,1
-dso/m13,武仙座球狀星團,0
 dso/m13,武仙座球狀星團,0
 dso/m16,M16 鷹星雲,1
 dso/m16,天鷹星雲,0
@@ -163,7 +160,6 @@ dso/m64,黑眼星系,1
 dso/m64,M64 黑眼星系,0
 dso/m7,M7 托勒密星團,1
 dso/m7,托勒密星團,0
-dso/m7,托勒密星團,0
 dso/m74,幽靈星系,1
 dso/m76,小啞鈴星雲,1
 dso/m76,M76 小啞鈴星雲,0
@@ -185,9 +181,7 @@ dso/omega_centauri,半人馬座球狀星團,1
 dso/saturn_nebula,土星星雲,1
 dso/sculptor_galaxy,雕塑家星系,1
 dso/sculptor_galaxy,銀幣星系,0
-dso/sculptor_galaxy,銀幣星系,0
 dso/sgr_a_star,人馬座 A*,1
-dso/sgr_a_star,人馬座 A*,0
 dso/sgr_a_star,銀河中心,0
 dso/sgr_a_star,黑洞,0
 dso/smc,小麥哲倫星系,1
@@ -533,15 +527,11 @@ star/rasalhague,候星,1
 star/regulus,軒轅十四,1
 star/rigel,參宿七,1
 star/rigil_kentaurus_a,南門二,1
-star/rigil_kentaurus_a,南門二,0
-star/rigil_kentaurus_a,南門二,0
-star/rigil_kentaurus_a,南門二,0
 star/saiph,參宿六,1
 star/scheat,室宿二,1
 star/shaula,尾宿八,1
 star/shedir,王良四,1
 star/sirius,天狼星,1
-star/sirius,天狼星,0
 star/spica,角宿一,1
 star/unukalhai,天市右垣七,1
 star/vega,織女星,1

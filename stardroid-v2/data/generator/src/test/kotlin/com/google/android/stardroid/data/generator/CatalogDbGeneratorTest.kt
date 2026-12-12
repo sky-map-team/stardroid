@@ -502,36 +502,72 @@ class CatalogDbGeneratorTest {
         assertThat(error).hasMessageThat().contains("star/nowhere")
     }
 
+    private fun oneStarNamed(vararg names: NameRow) =
+        CatalogData(
+            pack = PackRow("core", 1, null, null, builtin = true),
+            types = listOf(TypeRow("star", null)),
+            typeNames = emptyList(),
+            objects =
+                listOf(
+                    ObjectRow(
+                        id = "star/dots",
+                        layerKind = null,
+                        type = "star",
+                        ra = null,
+                        dec = null,
+                        magnitude = null,
+                        colorIndex = null,
+                        searchFov = null,
+                        parentObjectId = null,
+                        imageRef = null,
+                    ),
+                ),
+            names = names.toList(),
+            links = emptyList(),
+            cards = emptyList(),
+            figures = emptyList(),
+            vertices = emptyList(),
+        )
+
+    private fun rejection(data: CatalogData): Throwable? =
+        runCatching {
+            data.validate()
+        }.exceptionOrNull()
+
     @Test
     fun `a name that normalizes to nothing is rejected`() {
-        val punctuationOnly =
-            CatalogData(
-                pack = PackRow("core", 1, null, null, builtin = true),
-                types = listOf(TypeRow("star", null)),
-                typeNames = emptyList(),
-                objects =
-                    listOf(
-                        ObjectRow(
-                            id = "star/dots",
-                            layerKind = null,
-                            type = "star",
-                            ra = null,
-                            dec = null,
-                            magnitude = null,
-                            colorIndex = null,
-                            searchFov = null,
-                            parentObjectId = null,
-                            imageRef = null,
-                        ),
-                    ),
-                names = listOf(NameRow("star/dots", "en", "·–·", isPrimary = true)),
-                links = emptyList(),
-                cards = emptyList(),
-                figures = emptyList(),
-                vertices = emptyList(),
-            )
-        val error = runCatching { punctuationOnly.validate() }.exceptionOrNull()
+        val error = rejection(oneStarNamed(NameRow("star/dots", "en", "·–·", isPrimary = true)))
         assertThat(error).isInstanceOf(IllegalArgumentException::class.java)
         assertThat(error).hasMessageThat().contains("star/dots")
+    }
+
+    @Test
+    fun `a name repeated for the same object and locale is rejected`() {
+        val primary = NameRow("star/dots", "fr", "Étoile polaire", isPrimary = true)
+        val error =
+            rejection(
+                oneStarNamed(primary, primary.copy(name = "Etoile Polaire", isPrimary = false)),
+            )
+        assertThat(error).isInstanceOf(IllegalArgumentException::class.java)
+        assertThat(error).hasMessageThat().contains("Etoile Polaire")
+    }
+
+    @Test
+    fun `a locale alias repeating a universal name is rejected but a locale primary is not`() {
+        val universal = NameRow("star/dots", "", "M13", isPrimary = false)
+        assertThat(
+            rejection(oneStarNamed(universal, NameRow("star/dots", "en", "M13", isPrimary = true))),
+        ).isNull()
+        val error =
+            rejection(
+                oneStarNamed(universal, NameRow("star/dots", "en", "m13", isPrimary = false)),
+            )
+        assertThat(error).hasMessageThat().contains("repeats universal names")
+    }
+
+    @Test
+    fun `the same name in two locales is not a repeat`() {
+        val de = NameRow("star/dots", "de", "Hubble Deep Field", isPrimary = true)
+        assertThat(rejection(oneStarNamed(de, de.copy(locale = "en")))).isNull()
     }
 }

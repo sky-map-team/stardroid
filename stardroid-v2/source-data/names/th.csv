@@ -118,7 +118,6 @@ dso/m102,กาแล็กซีทรงกระสวย,1
 dso/m104,ดาราจักรหมวกแม่มด,1
 dso/m11,กระจุกดาวเป็ดป่า,1
 dso/m13,กระจุกดาวทรงกลมเฮอร์คิวลีส,1
-dso/m13,กระจุกดาวทรงกลมเฮอร์คิวลีส,0
 dso/m16,เนบิวลาอินทรีย์,1
 dso/m20,เนบิวลาไตรฟิด,1
 dso/m24,เมฆดาวคนยิงธนู,1
@@ -152,7 +151,6 @@ dso/north_america_nebula,เนบิวลาอเมริกาเหนื�
 dso/omega_centauri,กระจุกดาวทรงกลมโอเมกา เซนทอรี,1
 dso/saturn_nebula,เนบิวลาดาวเสาร์,1
 dso/sculptor_galaxy,แกแลกซีสคัลปเตอร์,1
-dso/sculptor_galaxy,ดาราจักรเหรียญเงิน,0
 dso/sculptor_galaxy,ดาราจักรเหรียญเงิน,0
 dso/sgr_a_star,สกายแอดเจ-เอสตาร์,1
 dso/sgr_a_star,หลุมดำ,0
@@ -534,7 +532,6 @@ star/nunki,นันกี,1
 star/phad,ฟัด,1
 star/phad,Phecda,0
 star/polaris,ดาวเหนือ,1
-star/polaris,ดาวเหนือ,0
 star/polaris,ดาวขั้วโลก,0
 star/pollux,พอลลักซ์,1
 star/procyon,โปรซิออน,1

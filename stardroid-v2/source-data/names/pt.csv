@@ -105,7 +105,6 @@ dso/eta_carinae_nebula,Nebulosa de Carina,0
 dso/exposed_cranium_nebula,Nebulosa do Crânio Exposto,1
 dso/ghost_of_jupiter,Fantasma de Júpiter,1
 dso/hdf,Campo Profundo do Hubble,1
-dso/hdf,Campo Profundo do Hubble,0
 dso/helix_nebula,Nebulosa da Hélice,1
 dso/helix_nebula,Olho de Deus,0
 dso/hyades,Híades,1
@@ -153,7 +152,6 @@ dso/north_america_nebula,Nebulosa da América do Norte,1
 dso/omega_centauri,Aglomerado globular de Ômega Centauro,1
 dso/saturn_nebula,Nebulosa de Saturno,1
 dso/sculptor_galaxy,Galáxia do Escultor,1
-dso/sculptor_galaxy,Galáxia da Moeda de Prata,0
 dso/sculptor_galaxy,Galáxia da Moeda de Prata,0
 dso/sgr_a_star,Sgr A*,1
 dso/sgr_a_star,Buraco Negro,0
@@ -529,7 +527,6 @@ star/nunki,Nunki,1
 star/phad,Phad,1
 star/phad,Phecda,0
 star/polaris,Polaris,1
-star/polaris,Estrela Polar,0
 star/polaris,Estrela Polar,0
 star/pollux,Pólux,1
 star/procyon,Prócion,1

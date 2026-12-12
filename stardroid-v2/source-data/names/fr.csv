@@ -90,7 +90,6 @@ dso/blue_snowball_nebula,Nébuleuse de la Boule de Neige Bleue,1
 dso/coathanger,Cintre,1
 dso/coathanger,Amas de Brocchi,0
 dso/coma_star_cluster,Amas de la Chevelure de Bérénice,1
-dso/coma_star_cluster,Amas de la Chevelure de Bérénice,0
 dso/cygnus_x_1,Binaire trou noir,1
 dso/cygnus_x_1,Trou noir stellaire,0
 dso/double_cluster,Double amas de Persée,1
@@ -149,7 +148,6 @@ dso/north_america_nebula,Nébuleuse de l'Amérique du Nord,1
 dso/omega_centauri,Amas globulaire Omega Centauri,1
 dso/saturn_nebula,Nébuleuse de Saturne,1
 dso/sculptor_galaxy,Galaxie du Sculpteur,1
-dso/sculptor_galaxy,Galaxie du Sculpteur,0
 dso/sculptor_galaxy,Galaxie de la Pièce d'Argent,0
 dso/sgr_a_star,Sgr A*,1
 dso/sgr_a_star,Trou noir,0
@@ -207,8 +205,6 @@ star/j034612+235700,Mérope,1
 star/j034612+243300,Astérope,1
 star/j034912+240824,Pléioné,1
 star/polaris,Étoile polaire,1
-star/polaris,Étoile polaire,0
-star/polaris,Étoile polaire,0
 star/regulus,Régulus,1
 star/rigil_kentaurus_a,Alpha Centauri,1
 star/rigil_kentaurus_a,Rigel Kentaurus A,0

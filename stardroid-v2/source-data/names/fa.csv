@@ -113,7 +113,6 @@ dso/ghost_of_jupiter,شبح مشتری,1
 dso/ghost_of_jupiter,NGC ۳۲۴۲,0
 dso/ghost_of_jupiter,کالدول ۵۹,0
 dso/hdf,زمینه ژرف هابل,1
-dso/hdf,زمینه ژرف هابل,0
 dso/helix_nebula,سحابی هلیکس,1
 dso/helix_nebula,چشم خدا,0
 dso/helix_nebula,NGC ۷۲۹۳,0
@@ -136,7 +135,6 @@ dso/m104,کهکشان سومبررو,1
 dso/m104,NGC ۴۵۹۴,0
 dso/m11,خوشه اردک وحشی,1
 dso/m13,خوشه کروی هرکول,1
-dso/m13,خوشه کروی هرکول,0
 dso/m13,NGC ۶۲۰۵,0
 dso/m16,سحابی عقاب,1
 dso/m16,NGC ۶۶۱۱,0
@@ -150,7 +148,6 @@ dso/m40,وینکه ۴,1
 dso/m42,سحابی جبار,1
 dso/m43,سحابی دمیران,1
 dso/m44,خوشه کندوی عسل,1
-dso/m44,خوشه کندوی عسل,0
 dso/m44,NGC ۲۶۳۲,0
 dso/m45,پلیادها,1
 dso/m45,خوشه پروین (ثریا),0
@@ -186,7 +183,6 @@ dso/saturn_nebula,سحابی زحل,1
 dso/saturn_nebula,NGC ۷۰۰۹,0
 dso/saturn_nebula,کالدول ۵۵,0
 dso/sculptor_galaxy,کهکشان مجسمه‌ساز,1
-dso/sculptor_galaxy,کهکشان سکه نقره‌ای,0
 dso/sculptor_galaxy,کهکشان سکه نقره‌ای,0
 dso/sculptor_galaxy,NGC ۲۵۳,0
 dso/sgr_a_star,Sgr A*,1
@@ -573,9 +569,6 @@ star/rasalhague,آلفا مارافسای,1
 star/regulus,قلب‌الاسد,1
 star/rigel,پای شکارچی,1
 star/rigil_kentaurus_a,آلفا قنطورس,1
-star/rigil_kentaurus_a,آلفا قنطورس,0
-star/rigil_kentaurus_a,آلفا قنطورس,0
-star/rigil_kentaurus_a,آلفا قنطورس,0
 star/saiph,سیف (کاپا شکارچی),1
 star/scheat,ساعد الفرس,1
 star/shaula,لاندا کژدم,1

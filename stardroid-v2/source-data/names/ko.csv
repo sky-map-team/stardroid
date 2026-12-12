@@ -104,7 +104,6 @@ dso/eta_carinae_nebula,Carina Nebula,0
 dso/exposed_cranium_nebula,노출된 두개골 성운,1
 dso/ghost_of_jupiter,목성의 유령,1
 dso/hdf,허블 딥 필드,1
-dso/hdf,허블 딥 필드,0
 dso/helix_nebula,나선 성운,1
 dso/helix_nebula,Eye of God,0
 dso/hyades,히아데스 성단,1
@@ -529,8 +528,6 @@ star/mirphak,미르파크,1
 star/nunki,눈키,1
 star/phad,파드,1
 star/polaris,북극성,1
-star/polaris,북극성,0
-star/polaris,북극성,0
 star/pollux,폴룩스,1
 star/procyon,프로시온,1
 star/rasalhague,라스알하게,1
@@ -545,7 +542,6 @@ star/scheat,쉬트,1
 star/shaula,샤울라,1
 star/shedir,세디르,1
 star/sirius,시리우스,1
-star/sirius,시리우스,0
 star/spica,스피카,1
 star/unukalhai,우누크알하이,1
 star/vega,베가(직녀성),1
