@@ -1,0 +1,903 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sky Map — Search rework mockups</title>
+<!-- Mockups for docs/design/search.md (issue 1183). The sky is illustrative: object
+     positions are made up, not computed, and nothing rotates with time. -->
+<style>
+  :root {
+    --bg: #131720; --surface: #1b2230; --surface2: #222b3d; --text: #e7ecf5;
+    --muted: #93a0b4; --accent: #ffd489; --line: #2a3346; --good: #6fbf8a;
+    --chipbg: rgba(255, 212, 137, 0.14);
+  }
+  * { box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text); margin: 0;
+         font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  .cond { font-family: "Avenir Next Condensed", "Arial Narrow", "Roboto Condensed", sans-serif; }
+  .mono { font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+          font-variant-numeric: tabular-nums; }
+  header, section.block { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  header { padding-top: 40px; }
+  .eyebrow { letter-spacing: 0.14em; text-transform: uppercase; font-size: 12.5px;
+             font-weight: 600; color: var(--accent); }
+  h1 { font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif;
+       font-size: clamp(28px, 4vw, 40px); font-weight: 600; margin: 6px 0 4px; }
+  h2.sec { font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif; font-size: 24px;
+           font-weight: 600; margin: 48px 0 4px; }
+  p.lede, p.secnote { color: var(--muted); max-width: 80ch; margin: 6px 0 0; }
+  .toprow { display: flex; gap: 12px; align-items: center; margin-top: 14px;
+            color: var(--muted); font-size: 13.5px; }
+
+  /* ---------- phones ---------- */
+  .phone { width: 380px; border-radius: 34px; padding: 10px; background: #06070a;
+           border: 1px solid #2c3242; box-shadow: 0 24px 60px rgba(0,0,0,0.45); flex: none; }
+  .screen { position: relative; width: 360px; height: 740px; border-radius: 26px;
+            overflow: hidden; background: #000; touch-action: none; user-select: none;
+            font-family: Roboto, system-ui, sans-serif; }
+  .screen canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  body.night .screen { filter: grayscale(1) sepia(1) saturate(7) hue-rotate(-48deg) brightness(0.85); }
+
+  .rail { position: absolute; left: 10px; top: 50%; transform: translateY(-50%);
+          display: flex; flex-direction: column; gap: 12px; padding: 10px 0;
+          border-radius: 999px; background: rgba(20, 26, 40, 0.55);
+          border: 1px solid rgba(255,255,255,0.10); width: 44px; align-items: center; }
+  .rail span { width: 30px; height: 30px; border-radius: 50%; display: grid;
+               place-items: center; font-size: 14px; color: #7d8aa0; }
+  .rail span.on { color: #ffd489; background: rgba(255, 212, 137, 0.16); }
+  .rail hr { width: 20px; border: none; border-top: 1px solid rgba(255,255,255,0.14); margin: 0; }
+  .zoneb { position: absolute; right: 10px; display: flex; flex-direction: column; gap: 12px; }
+  .zoneb.mid { top: 50%; transform: translateY(-50%); }
+  .zoneb span { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center;
+                border: 1px solid rgba(255,255,255,0.14); background: rgba(20, 26, 40, 0.6);
+                color: #e8edf7; font-size: 17px; }
+  .zoneb span.primary { background: #ffd489; color: #1a1508; border: none; }
+  .hud { position: absolute; top: 14px; right: 12px; min-width: 112px; border-radius: 12px;
+         background: rgba(20, 26, 40, 0.60); border: 1px solid rgba(255,255,255,0.10);
+         padding: 6px 9px; font-size: 11px; color: #cfd8ea; display: grid; gap: 1px; }
+  .hud div { display: flex; justify-content: space-between; gap: 8px; }
+  .hud i { font-style: normal; font-size: 9px; letter-spacing: 0.1em; color: #8494ac; }
+
+  /* the target chip: the whole of the "hold" state */
+  .tchipwrap { position: absolute; left: 12px; right: 64px; display: flex;
+               justify-content: center; pointer-events: none; }
+  .tchip { pointer-events: auto; display: flex; align-items: center; gap: 4px; min-height: 44px;
+           max-width: 100%; padding: 0 4px 0 12px; border-radius: 22px;
+           background: rgba(20, 26, 40, 0.88); border: 1px solid rgba(255, 212, 137, 0.45);
+           color: #e8edf7; font-size: 13px; box-shadow: 0 4px 14px rgba(0,0,0,0.4); }
+  .tchip .tglyph { color: #ffd489; font-size: 15px; margin-right: 2px; }
+  .tchip .tbody { display: flex; flex-direction: column; line-height: 1.2; min-width: 0;
+                  cursor: pointer; padding: 4px 2px; }
+  .tchip .tname { font-weight: 600; white-space: nowrap; }
+  .tchip .tsub { font-size: 11.5px; color: #aab6cc; white-space: nowrap; overflow: hidden;
+                 text-overflow: ellipsis; }
+  .tchip .tbtn { width: 36px; height: 36px; border-radius: 50%; border: none; flex: none;
+                 background: transparent; color: #cfd8ea; font-size: 15px; cursor: pointer; }
+  .tchip .tbtn:hover { background: rgba(255,255,255,0.08); }
+  .tchip.compact { padding-left: 14px; }
+
+  .ttchip { position: absolute; left: 50%; transform: translateX(-50%); top: 14px;
+            padding: 6px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+            background: rgba(48,36,20,0.88); border: 1px solid rgba(242,176,74,0.42);
+            color: #f7d9a6; white-space: nowrap; }
+  .player { position: absolute; left: 10px; right: 10px; bottom: 10px; height: 96px;
+            padding: 9px 11px 11px; border-radius: 18px; background: rgba(20,26,38,0.92);
+            border: 1px solid rgba(255,255,255,0.11); }
+  .prow { display: flex; align-items: center; gap: 8px; }
+  .clockread { font-size: 15px; font-weight: 600; flex: 1 1 auto; color: #e7ecf5; }
+  .pill { padding: 4px 9px; border-radius: 999px; font-size: 11.5px;
+          background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.12);
+          color: #cfd8e8; white-space: nowrap; }
+  .scrub { position: relative; height: 40px; margin-top: 9px; border-radius: 9px;
+           background: repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 1px,
+             transparent 1px 22px), linear-gradient(90deg, #0d1426, #1b2a52 50%, #0d1426); }
+  .scrub::after { content: ""; position: absolute; left: 50%; top: -2px; bottom: -2px;
+                  width: 2px; background: #fff; box-shadow: 0 0 9px rgba(255,255,255,0.9); }
+  .shutter { position: absolute; left: 50%; transform: translateX(-50%); width: 64px;
+             height: 64px; border-radius: 50%; border: 4px solid rgba(255,255,255,0.9);
+             background: rgba(255,255,255,0.18); }
+
+  .v1bar { position: absolute; left: 50%; transform: translateX(-50%); bottom: 18px;
+           background: rgba(30, 36, 50, 0.8); color: #e7ecf5; border-radius: 12px;
+           padding: 8px 14px 2px; text-align: center; width: 300px; }
+  .v1bar b { display: block; font-size: 14px; font-weight: 500; }
+  .v1bar small { display: block; font-size: 12px; color: #c0c8d8; }
+  .v1bar span { display: inline-block; margin: 6px 0 4px; color: #ffd489; font-weight: 600;
+                font-size: 13.5px; padding: 6px 10px; }
+
+  .toast { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+           background: rgba(28, 33, 46, 0.95); color: #e7ecf5; padding: 10px 14px;
+           border-radius: 10px; font-size: 13px; opacity: 0; transition: opacity 0.2s;
+           pointer-events: none; text-align: center; }
+  .toast.show { opacity: 1; }
+
+  /* ---------- the search view ---------- */
+  .sv { background: #0E1428; color: #E0E1DD; display: flex; flex-direction: column; }
+  .svbar { display: flex; align-items: center; gap: 6px; height: 56px; margin: 10px 10px 0;
+           padding: 0 6px; border-radius: 28px; background: #1A2342; flex: none; }
+  .svbar .ic { width: 40px; height: 40px; display: grid; place-items: center; color: #cfd8ea;
+               font-size: 18px; flex: none; }
+  .svbar .field { flex: 1; font-size: 16px; white-space: nowrap; overflow: hidden; }
+  .svbar .ph { color: #7d89a8; }
+  .caret { display: inline-block; width: 2px; height: 20px; background: #ffd489;
+           vertical-align: -4px; margin-left: 1px; }
+  .ttband { margin: 10px 14px 0; padding: 7px 12px; border-radius: 10px; font-size: 12.5px;
+            background: rgba(48,36,20,0.9); border: 1px solid rgba(242,176,74,0.42);
+            color: #f7d9a6; flex: none; }
+  .browse { display: flex; gap: 8px; padding: 12px 14px 4px; overflow: hidden; flex: none; }
+  .bchip { flex: none; height: 32px; padding: 0 12px; border-radius: 8px; display: flex;
+           align-items: center; gap: 6px; font-size: 13px; color: #cfd8ea;
+           border: 1px solid #3a4569; }
+  .bchip b { color: #ffd489; font-weight: 400; }
+  .svbody { flex: 1; overflow: hidden; padding: 0 14px; }
+  .svh { font-size: 12.5px; color: #A9B4D0; margin: 14px 0 4px; font-weight: 500; }
+  .recents { display: flex; flex-wrap: wrap; gap: 8px; }
+  .rchip { height: 32px; padding: 0 12px; border-radius: 16px; background: #1A2342;
+           font-size: 13px; display: flex; align-items: center; gap: 6px; }
+  .rchip i { font-style: normal; color: #7d89a8; }
+  .res { display: flex; align-items: center; gap: 12px; min-height: 58px; }
+  .ico { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
+         background: #1A2342; font-size: 15px; flex: none; }
+  .ico.planet { color: #ffd489; } .ico.star { color: #e8edf7; } .ico.con { color: #7EC8E3; }
+  .ico.dso { color: #f0a6d0; font-size: 20px; } .ico.shower { color: #9ad08a; } .ico.coord { color: #ffd489; }
+  .ico.sat { color: #b8c7ff; }
+  .rt { flex: 1; min-width: 0; }
+  .rn { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .rn b { font-weight: 600; color: #fff; }
+  .rn em { font-style: normal; color: #A9B4D0; font-size: 13px; }
+  .rs { font-size: 12px; color: #A9B4D0; display: flex; align-items: center; gap: 6px;
+        white-space: nowrap; overflow: hidden; }
+  .dot { width: 7px; height: 7px; border-radius: 50%; flex: none; background: #5A6486; }
+  .dot.up { background: #6fbf8a; } .dot.soon { background: #ffd489; }
+  .rinfo { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+           flex: none; color: #A9B4D0; }
+  .rinfo::before { content: "i"; width: 20px; height: 20px; border-radius: 50%;
+                   border: 1.5px solid currentColor; display: grid; place-items: center;
+                   font: italic 600 12px Georgia, serif; }
+  .dym { margin-top: 12px; padding: 4px 12px; border-radius: 14px; background: #141C36;
+         border: 1px solid #3a4569; }
+  .dymhead { font-size: 12.5px; color: #A9B4D0; padding-top: 8px; }
+  .tip { font-size: 12px; color: #7d89a8; margin-top: 12px; }
+  .tip b { color: #A9B4D0; font-weight: 500; }
+  .kb { flex: none; height: 252px; background: #1c2130; padding: 8px 4px 0;
+        display: flex; flex-direction: column; gap: 9px; }
+  .kr { display: flex; gap: 5px; justify-content: center; }
+  .kr span { height: 42px; flex: 0 0 30px; border-radius: 6px; background: #3a4155;
+             color: #e7ecf5; font-size: 16px; display: grid; place-items: center; }
+  .kr span.w { flex-basis: 46px; background: #2b3142; font-size: 12px; }
+  .kr span.sp { flex-basis: 150px; }
+  .kr span.go { flex-basis: 64px; background: #ffd489; color: #1a1508; }
+
+  /* ---------- page layout ---------- */
+  .pg { max-width: 1240px; margin: 0 auto; padding: 24px; display: grid;
+        grid-template-columns: 380px 1fr; gap: 36px; align-items: start; }
+  @media (max-width: 960px) { .pg { grid-template-columns: 1fr; } }
+  .panel { background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
+           padding: 16px 20px; margin-bottom: 18px; }
+  .panel h3 { font-family: "Avenir Next Condensed", "Arial Narrow", sans-serif;
+              font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase;
+              color: var(--muted); margin: 0 0 10px; font-weight: 600; }
+  .ctl { display: flex; align-items: center; justify-content: space-between; gap: 14px;
+         padding: 8px 0; border-top: 1px solid var(--line); }
+  .ctl:first-of-type { border-top: none; }
+  .ctl label { font-weight: 600; font-size: 14px; }
+  .ctl .sub { display: block; color: var(--muted); font-weight: 400; font-size: 12.5px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+  .seg button, .btn { border: 1px solid var(--line); background: var(--surface2);
+                      color: var(--text); border-radius: 999px; padding: 5px 11px;
+                      font-size: 12.5px; cursor: pointer; }
+  .seg button.on { background: var(--chipbg); border-color: var(--accent); color: var(--accent); }
+  .btn:hover, .seg button:hover { border-color: var(--accent); }
+  input[type=checkbox] { accent-color: #ffd489; width: 18px; height: 18px; }
+  .panel ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 13.5px; }
+  .panel li { margin: 4px 0; }
+  .panel li b { color: var(--text); font-weight: 600; }
+
+  .frames { display: flex; flex-wrap: wrap; gap: 24px; margin-top: 20px; }
+  figure { margin: 0; width: 380px; display: flex; flex-direction: column; gap: 10px; }
+  figcaption { font-size: 13.5px; color: var(--muted); min-height: 60px; }
+  figcaption b { color: var(--text); }
+  footer { max-width: 1240px; margin: 0 auto; padding: 40px 24px 60px; color: var(--muted);
+           font-size: 13px; }
+  .q { border-left: 3px solid var(--accent); background: var(--surface); border-radius: 0 12px 12px 0;
+       padding: 11px 15px; margin: 10px 0; max-width: 900px; }
+  .q b { color: var(--text); } .q { color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="eyebrow cond">Sky Map v2 · proposal, not agreed · issue 1183 · design doc search.md</div>
+  <h1>Search: find, go to, hold</h1>
+  <p class="lede">Today's search is v1's: a dialog, then a <em>mode</em> that dims the sky,
+    hides the chrome and holds the screen until you press Cancel. This proposal splits it
+    into three parts. <b>Find</b> is a proper search view. <b>Go to</b> keeps v1's centre
+    ring, without the dimming (sensor mode), or slews the map (manual mode); once the
+    target is clearly in view the ring leaves the centre and closes around it. <b>Hold</b>
+    is one dismissible chip. Nothing else changes on the map, so time travel, AR and the
+    chrome carry on as normal.</p>
+  <p class="lede"><b>Revision 2 (2026-12-12):</b> centre ring chosen over the edge pointer;
+    the ring flies to the target; the ring is tinted amber (near) to blue (far), not v1's
+    red; the right-hand buttons are centred vertically; "Go to rise time" is dropped; a search ends only when
+    dismissed.</p>
+  <div class="toprow"><label><input type="checkbox" id="nightall"> Night mode for every
+    frame (approximated with a red filter)</label></div>
+</header>
+
+<section class="block">
+  <h2 class="sec">Try it</h2>
+  <p class="secnote">Drag the sky to look around. In sensor mode that stands in for moving
+    the phone; in manual mode it is the drag. Switch <b>Guidance</b> to <b>v1 today</b> to
+    compare with what ships now.</p>
+</section>
+<div class="pg">
+  <div class="phone"><div class="screen" id="play"><canvas></canvas><div class="ov"></div>
+    <div class="toast" id="toast"></div></div></div>
+  <div>
+    <div class="panel">
+      <h3>Bench</h3>
+      <div class="ctl"><label>Target</label><div class="seg" data-k="target">
+        <button data-v="jupiter" class="on">Jupiter</button><button data-v="m42">Orion Nebula</button>
+        <button data-v="m31">Andromeda (behind)</button><button data-v="moon">Moon (below horizon)</button>
+      </div></div>
+      <div class="ctl"><label>Guidance<span class="sub">Centre ring is the proposal</span></label>
+        <div class="seg" data-k="style">
+        <button data-v="ring" class="on">Centre ring</button><button data-v="edge">Edge pointer (dropped)</button>
+        <button data-v="v1">v1 today</button></div></div>
+      <div class="ctl"><label>Ring colours<span class="sub">Near → far</span></label>
+        <div class="seg" data-k="colors">
+        <button data-v="accent" class="on">Amber ↔ blue</button><button data-v="v1">v1 red ↔ blue</button></div></div>
+      <div class="ctl"><label>Right-hand buttons</label>
+        <div class="seg" data-k="zone">
+        <button data-v="mid" class="on">Centred</button><button data-v="bottom">Bottom-anchored</button></div></div>
+      <div class="ctl"><label>Mode<span class="sub">Manual slews to the target</span></label>
+        <div class="seg" data-k="mode"><button data-v="sensor" class="on">Sensor</button>
+        <button data-v="manual">Manual</button></div></div>
+      <div class="ctl"><label>Time travel</label><div class="seg" data-k="travel">
+        <button data-v="off" class="on">Off</button><button data-v="collapsed">Collapsed</button>
+        <button data-v="expanded">Expanded</button></div></div>
+      <div class="ctl"><label>AR camera</label><input type="checkbox" id="ar"></div>
+      <div class="ctl"><label>Chrome showing<span class="sub">The chip stays when the chrome auto-hides</span></label>
+        <input type="checkbox" id="chrome" checked></div>
+      <div class="ctl"><label>Actions</label><div class="seg">
+        <button class="btn" id="again">Search again</button><button class="btn" id="away">Look away</button></div></div>
+    </div>
+    <div class="panel">
+      <h3>What to look for</h3>
+      <ul>
+        <li><b>No dim and no mode.</b> The sky, its labels, the rail and the buttons all stay
+          usable during a search.</li>
+        <li><b>v1's centre ring and arrow</b>, tinted amber when near and blue when far,
+          with the angle under it.</li>
+        <li><b>Clearly in view, the ring leaves the centre</b> and closes around the target,
+          leading your eye to it, with one haptic tick as it lands. A target just inside the
+          edge doesn't count: the ring stays in the centre and points at it.</li>
+        <li><b>Look away</b> and the ring flies back to the centre and points again.</li>
+        <li><b>The right-hand buttons are centred</b>, mirroring the layer rail, so the
+          whole bottom edge is free for the chip, the time-travel player and the AR
+          shutter.</li>
+        <li><b>The chip sits above whatever owns the bottom edge</b>: nothing, the
+          expanded player, or the AR shutter. It never covers them. Only ✕ ends the
+          search.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+
+<section class="block">
+  <h2 class="sec">For comparison: today</h2>
+  <p class="secnote">v1's overlay, ported faithfully to v2: dimmed sky, a centre ring and
+    arrow, a ring that expands on arrival, the chrome hidden and a control bar until you
+    press Cancel.</p>
+  <div class="frames" id="f-today"></div>
+
+  <h2 class="sec">Find: the search view</h2>
+  <p class="secnote">A full-screen search view (Material 3 <code>SearchView</code>)
+    replaces the dialog. It is useful before you type anything, every result says
+    whether you can see it now, and a mistyped name or coordinates produce a result
+    rather than a dead end.</p>
+  <div class="frames" id="f-find"></div>
+
+  <h2 class="sec">Go to: sensor mode, the ring</h2>
+  <p class="secnote">Picking a result closes the search view and starts guiding you to the
+    target with v1's ring, minus the dimming. Frame 5b is the edge pointer, kept for the
+    record.</p>
+  <div class="frames" id="f-go"></div>
+
+  <h2 class="sec">Manual mode, time travel, AR</h2>
+  <p class="secnote">The same pieces in the three places where today's search mode
+    collides with other features.</p>
+  <div class="frames" id="f-other"></div>
+
+  <h2 class="sec">Decided (2026-12-12)</h2>
+  <div class="q"><b>Centre ring, not the edge pointer.</b> It is lightweight once the dim
+    goes, and it carries v1's identity rather than a generic off-screen arrow.</div>
+  <div class="q"><b>The ring flies to the target</b> once it is clearly in view, and
+    shrinks around it.</div>
+  <div class="q"><b>Haptic tick on arrival</b>, with a setting to turn it off.</div>
+  <div class="q"><b>No time-travel offer below the horizon.</b> The chip just says so.</div>
+  <div class="q"><b>A search ends only when dismissed</b> (✕). A new search replaces it.</div>
+  <div class="q"><b>The right-hand buttons are centred</b> vertically, mirroring the rail.</div>
+  <div class="q"><b>Amber ↔ blue, not v1's red ↔ blue.</b> The ring is legacy enough; v1's red
+    is garish without the dim.</div>
+
+  <h2 class="sec">Open questions</h2>
+  <div class="q"><b>1. Where the "Up now" rows come from</b> (search view, later). Reuse
+    the Tonight sheet's highlights (D151), or a small list of what is up right now?</div>
+  <div class="q"><b>2. The Search button while a target is held.</b> Reopen the search
+    view with the target's name in the field, or empty?</div>
+</section>
+
+<footer>Illustrative sky only; positions are invented. See <code>docs/design/search.md</code>
+  for the reasoning, the issues this touches, and the slicing.</footer>
+
+<script>
+'use strict';
+const D = Math.PI / 180;
+const W = 360, H = 740;
+
+// ---------- the illustrative sky (alt/az, degrees) ----------
+function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0;
+  let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+  return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+const STARS = (() => { const r = rng(7), out = [];
+  for (let i = 0; i < 900; i++) { const z = r() * 2 - 1;
+    out.push({ az: r() * 360, alt: Math.asin(z) / D, m: 1.5 + 4.5 * Math.sqrt(r()) }); }
+  return out; })();
+const ORION = { Betelgeuse: [132, 40, 0.5], Bellatrix: [141.5, 41, 1.6], Alnitak: [135.6, 32.4, 1.8],
+  Alnilam: [137.6, 33.1, 1.7], Mintaka: [139.6, 33.8, 2.2], Saiph: [133.5, 24.8, 2.1],
+  Rigel: [143, 26.2, 0.2], Meissa: [137, 45.5, 3.4] };
+const ORION_LINES = [['Betelgeuse', 'Alnitak'], ['Bellatrix', 'Mintaka'], ['Alnitak', 'Alnilam'],
+  ['Alnilam', 'Mintaka'], ['Alnitak', 'Saiph'], ['Mintaka', 'Rigel'], ['Betelgeuse', 'Meissa'],
+  ['Meissa', 'Bellatrix']];
+const BODIES = {
+  jupiter: { name: 'Jupiter', az: 105, alt: 42, kind: 'planet' },
+  m42: { name: 'Orion Nebula', az: 136.9, alt: 29.2, kind: 'dso' },
+  m31: { name: 'Andromeda Galaxy', az: 285, alt: 22, kind: 'galaxy' },
+  moon: { name: 'Moon', az: 62, alt: -14, kind: 'moon', rises: '21:10', upAlt: 7, upAz: 68 },
+  perseids: { name: 'Perseids radiant', az: 32, alt: 56, kind: 'shower' },
+};
+
+// ---------- projection (gnomonic, no roll) ----------
+function dir(az, alt) { const a = az * D, h = alt * D;
+  return [Math.cos(h) * Math.sin(a), Math.cos(h) * Math.cos(a), Math.sin(h)]; }
+const dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+function makeCam(c) {
+  const f = dir(c.az, c.alt), a = c.az * D, r = [Math.cos(a), -Math.sin(a), 0];
+  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  const focal = (W / 2) / Math.tan(c.fov / 2 * D);
+  return { ...c, f, r, u, focal };
+}
+function proj(cam, az, alt) {
+  const v = dir(az, alt), dx = dot(v, cam.r), dy = dot(v, cam.u), dz = dot(v, cam.f);
+  const p = { dx, dy, dz, sep: Math.acos(Math.max(-1, Math.min(1, dz))) / D };
+  if (dz > 0.01) { p.x = W / 2 + cam.focal * dx / dz; p.y = H / 2 - cam.focal * dy / dz; }
+  return p;
+}
+
+// ---------- drawing ----------
+const lerp = (a, b, t) => a + (b - a) * t;
+const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
+const easeOut = t => 1 - Math.pow(1 - t, 3);
+function tint(sep) { const k = clamp((sep - 20) / 110, 0, 1);
+  return `rgb(${lerp(255, 96, k) | 0},${lerp(212, 168, k) | 0},${lerp(137, 255, k) | 0})`; }
+
+function bodyPos(s, id) {
+  const b = BODIES[id];
+  if (id === 'moon' && s.moonUp) return { az: b.upAz, alt: b.upAlt };
+  return { az: b.az, alt: b.alt };
+}
+
+// Layout of the bottom edge: the chip sits above whatever owns it.
+function layout(s) {
+  const base = s.travel === 'expanded' ? 116 : 18;
+  const shutterBottom = s.travel === 'expanded' ? 116 : 20;
+  const chipBottom = s.ar ? shutterBottom + 76 : base;
+  // Bottom-anchored buttons share the bottom edge, so the chip must stay left of them.
+  const chipRight = s.zone === 'bottom' && s.chrome ? 64 : 12;
+  return { base, shutterBottom, chipBottom, chipRight, zonebBottom: base };
+}
+
+const RING_R = 58, HELD_R = 20, FLY_MS = 650, RETURN_MS = 420;
+const easeInOut = t => t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+function ringColor(s, sep) {
+  if (s.colors === 'accent') return tint(sep);
+  const d = clamp(sep / 180, 0, 1);
+  return `rgb(${255 * (1 - d) | 0},0,${255 * d | 0})`;
+}
+function drawRing(g, x, y, r, col, alpha, ticks) {
+  g.save(); g.globalAlpha = alpha; g.strokeStyle = col; g.lineWidth = 2.5;
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 4;
+  g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke();
+  if (ticks > 0) {
+    g.globalAlpha = alpha * ticks;
+    for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+      g.beginPath(); g.moveTo(x + dx * r, y + dy * r); g.lineTo(x + dx * r * 1.6, y + dy * r * 1.6);
+      g.stroke();
+    }
+  }
+  g.restore();
+}
+function drawArrow(g, cx, cy, R, ang, col, alpha) {
+  if (alpha <= 0) return;
+  g.save(); g.globalAlpha = alpha; g.translate(cx, cy); g.rotate(ang); g.fillStyle = col;
+  g.shadowColor = 'rgba(0,0,0,0.5)'; g.shadowBlur = 4;
+  g.beginPath(); g.moveTo(R + 34, 0); g.lineTo(R + 6, -9); g.lineTo(R + 6, 9); g.closePath();
+  g.fill(); g.restore();
+}
+
+function render(canvas, s, now) {
+  const dpr = window.devicePixelRatio || 1;
+  if (canvas.width !== W * dpr) { canvas.width = W * dpr; canvas.height = H * dpr; }
+  const g = canvas.getContext('2d');
+  g.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const cam = makeCam(s.cam);
+  const horizonY = H / 2 + cam.focal * Math.tan(cam.alt * D);
+
+  // background: night sky, or the AR camera's dusk scene
+  if (s.ar) {
+    const gr = g.createLinearGradient(0, 0, 0, H);
+    gr.addColorStop(0, '#141a30'); gr.addColorStop(1, '#3d3650');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  } else {
+    const gr = g.createLinearGradient(0, horizonY - 420, 0, horizonY);
+    gr.addColorStop(0, '#05081a'); gr.addColorStop(1, '#0f1a3a');
+    g.fillStyle = gr; g.fillRect(0, 0, W, H);
+  }
+
+  // stars
+  for (const st of STARS) {
+    const p = proj(cam, st.az, st.alt); if (p.x === undefined) continue;
+    if (p.x < -5 || p.x > W + 5 || p.y < -5 || p.y > H + 5) continue;
+    const rad = Math.max(0.5, 2.0 - 0.3 * st.m);
+    g.fillStyle = `rgba(230,236,250,${(s.ar ? 0.45 : 0.9) * clamp(1.4 - st.m / 6, 0.25, 1)})`;
+    g.beginPath(); g.arc(p.x, p.y, rad, 0, 7); g.fill();
+  }
+  // Orion
+  g.strokeStyle = s.ar ? 'rgba(126,200,227,0.35)' : 'rgba(126,200,227,0.45)'; g.lineWidth = 1;
+  for (const [a, b] of ORION_LINES) {
+    const p = proj(cam, ORION[a][0], ORION[a][1]), q = proj(cam, ORION[b][0], ORION[b][1]);
+    if (p.x === undefined || q.x === undefined) continue;
+    g.beginPath(); g.moveTo(p.x, p.y); g.lineTo(q.x, q.y); g.stroke();
+  }
+  g.font = '11px Roboto, system-ui, sans-serif';
+  for (const [n, [az, alt, m]] of Object.entries(ORION)) {
+    const p = proj(cam, az, alt); if (p.x === undefined) continue;
+    g.fillStyle = n === 'Betelgeuse' ? '#ffcf9e' : n === 'Rigel' ? '#cfe0ff' : '#e8edf7';
+    g.beginPath(); g.arc(p.x, p.y, Math.max(1.2, 3.4 - 0.7 * m), 0, 7); g.fill();
+    if (m < 1) { g.fillStyle = 'rgba(169,180,208,0.9)'; g.fillText(n, p.x + 6, p.y + 4); }
+  }
+  const pc = proj(cam, 137.6, 33.1);
+  if (pc.x !== undefined) { g.fillStyle = 'rgba(126,200,227,0.7)'; g.fillText('Orion', pc.x - 52, pc.y + 4); }
+
+  // bodies (the target is drawn again after the ground, at full strength: the search pin)
+  const drawBody = (id, pinned) => {
+    const b = BODIES[id], pos = bodyPos(s, id), p = proj(cam, pos.az, pos.alt);
+    if (p.x === undefined || p.x < -40 || p.x > W + 40 || p.y < -40 || p.y > H + 40) return;
+    g.save();
+    if (b.kind === 'planet') {
+      const gl = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, 12);
+      gl.addColorStop(0, 'rgba(255,226,168,0.7)'); gl.addColorStop(1, 'rgba(255,226,168,0)');
+      g.fillStyle = gl; g.beginPath(); g.arc(p.x, p.y, 12, 0, 7); g.fill();
+      g.fillStyle = '#ffe9be'; g.beginPath(); g.arc(p.x, p.y, 4, 0, 7); g.fill();
+    } else if (b.kind === 'moon') {
+      g.fillStyle = '#ece6d6'; g.beginPath(); g.arc(p.x, p.y, 10, 0, 7); g.fill();
+      g.fillStyle = 'rgba(20,24,36,0.85)'; g.beginPath(); g.arc(p.x - 4, p.y, 9, 0, 7); g.fill();
+    } else if (b.kind === 'dso') {
+      const gl = g.createRadialGradient(p.x, p.y, 0, p.x, p.y, 9);
+      gl.addColorStop(0, 'rgba(240,166,208,0.8)'); gl.addColorStop(1, 'rgba(240,166,208,0)');
+      g.fillStyle = gl; g.beginPath(); g.arc(p.x, p.y, 9, 0, 7); g.fill();
+    } else if (b.kind === 'galaxy') {
+      g.translate(p.x, p.y); g.rotate(-0.6);
+      const gl = g.createRadialGradient(0, 0, 0, 0, 0, 16);
+      gl.addColorStop(0, 'rgba(220,210,255,0.75)'); gl.addColorStop(1, 'rgba(220,210,255,0)');
+      g.fillStyle = gl; g.scale(1, 0.35); g.beginPath(); g.arc(0, 0, 16, 0, 7); g.fill();
+      g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    } else if (b.kind === 'shower') {
+      g.strokeStyle = 'rgba(154,208,138,0.85)'; g.lineWidth = 1.4;
+      for (let k = 0; k < 8; k++) { const a = k * Math.PI / 4;
+        g.beginPath(); g.moveTo(p.x + 5 * Math.cos(a), p.y + 5 * Math.sin(a));
+        g.lineTo(p.x + 12 * Math.cos(a), p.y + 12 * Math.sin(a)); g.stroke(); }
+    }
+    g.restore();
+    g.font = '11px Roboto, system-ui, sans-serif';
+    g.fillStyle = pinned ? '#ffd489' : 'rgba(169,180,208,0.9)';
+    g.fillText(b.name, p.x + 14, p.y + 4);
+  };
+  for (const id of Object.keys(BODIES)) {
+    if (id === 'perseids' && s.target !== 'perseids') continue;
+    if (id === 'moon' && !s.moonUp && s.target !== 'moon') continue;
+    drawBody(id, false);
+  }
+
+  // ground
+  if (horizonY < H) {
+    if (s.ar) {
+      g.fillStyle = '#0b0d14'; g.beginPath(); g.moveTo(0, H);
+      for (let x = 0; x <= W; x += 6) {
+        const az = ((cam.az + Math.atan((x - W / 2) / cam.focal) / D) % 360 + 360) % 360;
+        const roof = (az > 40 && az < 95) ? 9 + (az > 55 && az < 70 ? 5 : 0)
+          : (az > 120 && az < 128) ? 14 : (az > 200 && az < 250) ? 6 : 2;
+        g.lineTo(x, horizonY - cam.focal * Math.tan(roof * D));
+      }
+      g.lineTo(W, H); g.closePath(); g.fill();
+    } else {
+      g.fillStyle = 'rgba(16,26,20,0.82)'; g.fillRect(0, horizonY, W, H - horizonY);
+      g.strokeStyle = 'rgba(120,160,120,0.5)'; g.lineWidth = 1;
+      g.beginPath(); g.moveTo(0, horizonY); g.lineTo(W, horizonY); g.stroke();
+    }
+    g.font = '600 12px Roboto, system-ui, sans-serif'; g.fillStyle = 'rgba(160,190,160,0.8)';
+    for (const [az, n] of [[0, 'N'], [45, 'NE'], [90, 'E'], [135, 'SE'], [180, 'S'], [225, 'SW'], [270, 'W'], [315, 'NW']]) {
+      const p = proj(cam, az, 0); if (p.x === undefined || p.x < 0 || p.x > W) continue;
+      g.fillText(n, p.x - 5, horizonY - 6);
+    }
+  }
+
+  const info = { onScreen: false, sep: 0, words: '' };
+  if (!s.target) return info;
+
+  // the search pin: the target drawn over the ground, at full strength
+  const tpos = bodyPos(s, s.target);
+  if (tpos.alt < 0) drawBody(s.target, true);
+  const tp = proj(cam, tpos.az, tpos.alt);
+  info.sep = tp.sep;
+  const m = 26, lay = layout(s);
+  info.onScreen = tp.x !== undefined && tp.x > m && tp.x < W - m && tp.y > m && tp.y < H - lay.chipBottom - 50;
+  // "Clearly in view" is a smaller box than "on screen", so the ring doesn't leave the
+  // centre for a target at the edge, and doesn't flicker back when it drifts outwards.
+  const ix = W * 0.22, clearTop = s.travel === 'collapsed' ? 54 : 0;
+  info.clear = info.onScreen && tp.x > ix && tp.x < W - ix && tp.y > clearTop + H * 0.15 &&
+    tp.y < H - lay.chipBottom - 60 - H * 0.08;
+  const hAng = Math.atan2(tp.dx, tp.dz) / D, vAng = Math.atan2(tp.dy, Math.hypot(tp.dx, tp.dz)) / D;
+  const lr = Math.abs(hAng) > 10 ? (hAng > 0 ? 'right' : 'left') : '';
+  const ud = Math.abs(vAng) > 10 ? (vAng > 0 ? 'up' : 'down') : '';
+  info.words = tp.sep > 135 ? 'Behind you' : lr && ud ? `${ud === 'up' ? 'Up' : 'Down'} and to the ${lr}`
+    : lr ? `To your ${lr}` : ud === 'up' ? 'Higher up' : ud === 'down' ? 'Lower down' : 'Almost there';
+
+  // ---------- v1 today ----------
+  if (s.style === 'v1') {
+    g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, 0, W, H);
+    const focusR = Math.min(W, H) * 0.9, guideR = 0.2 * focusR, cx = W / 2, cy = H / 2;
+    if (tp.x !== undefined) {
+      const it = 0.7 + 0.3 * Math.sin(2 * Math.PI * now / 1000);
+      drawCrosshair(g, tp.x, tp.y, 20, `rgba(${255 * it | 0},${255 * it | 0},0,0.7)`);
+    }
+    const found = tp.x !== undefined && Math.hypot(tp.x - cx, tp.y - cy) < guideR;
+    info.v1found = found;
+    if (s.foundSince == null || !found) {
+      const d = tp.sep / 180;
+      const col = `rgb(${255 * (1 - d) | 0},0,${255 * d | 0})`;
+      g.strokeStyle = col; g.lineWidth = 3; g.beginPath(); g.arc(cx, cy, guideR, 0, 7); g.stroke();
+      const ang = Math.atan2(-tp.dy, tp.dx);
+      g.save(); g.translate(cx, cy); g.rotate(ang); g.fillStyle = col;
+      const base = guideR + 4, len = 0.1 * Math.min(W, H);
+      g.beginPath(); g.moveTo(base + len, 0); g.lineTo(base, -len / 2); g.lineTo(base, len / 2);
+      g.closePath(); g.fill(); g.restore();
+    } else {
+      const t = clamp((now - s.foundSince) / 1000, 0, 1);
+      g.strokeStyle = 'rgba(255,128,0,0.7)'; g.lineWidth = 3;
+      g.beginPath(); g.arc(cx, cy, guideR + (0.5 * focusR - guideR) * t, 0, 7); g.stroke();
+    }
+    return info;
+  }
+
+  // ---------- proposal: the centre ring ----------
+  if (s.style === 'ring') {
+    const cx = W / 2, cy = H / 2, col = ringColor(s, tp.sep);
+    let ang = Math.atan2(-tp.dy, tp.dx);
+    if (Math.hypot(tp.dx, tp.dy) < 1e-3) ang = Math.PI / 2;
+    if (s.foundSince != null && tp.x !== undefined) {
+      const t = now - s.foundSince, p = easeInOut(clamp(t / FLY_MS, 0, 1));
+      const x = lerp(cx, tp.x, p), y = lerp(cy, tp.y, p), r = lerp(RING_R, HELD_R, p);
+      const settled = t > FLY_MS + 2500;
+      const pulse = p < 1 || settled ? 1 : 0.7 + 0.3 * Math.sin(2 * Math.PI * (t - FLY_MS) / 1000);
+      if (s.ghost && p < 1) {
+        g.save(); g.setLineDash([3, 5]); g.strokeStyle = col; g.globalAlpha = 0.35; g.lineWidth = 1.5;
+        g.beginPath(); g.arc(cx, cy, RING_R, 0, 7); g.stroke();
+        g.beginPath(); g.moveTo(cx + (tp.x - cx) * 0.12, cy + (tp.y - cy) * 0.12); g.lineTo(x, y); g.stroke();
+        g.restore();
+      }
+      drawArrow(g, x, y, r, ang, col, 1 - p * 2.5);
+      drawRing(g, x, y, r, col, (settled ? 0.8 : 0.95) * pulse, clamp((p - 0.6) / 0.4, 0, 1));
+      Object.assign(info, { ring: { x, y, r }, settled, landed: p >= 1 });
+      return info;
+    }
+    let x = cx, y = cy, r = RING_R, a = 1;
+    if (s.lostSince != null && now - s.lostSince < RETURN_MS) {
+      const p = easeOut((now - s.lostSince) / RETURN_MS);
+      x = lerp(s.lostFrom.x, cx, p); y = lerp(s.lostFrom.y, cy, p); r = lerp(s.lostFrom.r, RING_R, p); a = p;
+    }
+    drawRing(g, x, y, r, col, 0.9, 0);
+    drawArrow(g, x, y, r, ang, col, 0.9 * a);
+    if (a >= 1) pill(g, cx, cy + RING_R + 22, `${Math.round(tp.sep)}°`, col);
+    info.ring = { x, y, r };
+    return info;
+  }
+
+  // ---------- dropped: edge pointer ----------
+  if (info.onScreen) {
+    const t = s.foundSince == null ? 0 : now - s.foundSince;
+    const p = easeOut(clamp(t / 700, 0, 1));
+    const settled = t > 2500;
+    const r = lerp(70, 17, p);
+    const pulse = settled ? 1 : 0.75 + 0.25 * Math.sin(2 * Math.PI * now / 1000);
+    drawCrosshair(g, tp.x, tp.y, r, `rgba(255,212,137,${(settled ? 0.75 : 0.95 * pulse) * lerp(0.4, 1, p)})`);
+    info.settled = settled;
+    return info;
+  }
+  const col = tint(tp.sep);
+  let ang = Math.atan2(-tp.dy, tp.dx);
+  if (Math.hypot(tp.dx, tp.dy) < 1e-3) ang = Math.PI / 2;
+  // Clear of the rail (left) and Zone B (right) while the chrome shows.
+  const top = s.travel === 'collapsed' ? 54 : 18, bottom = lay.chipBottom + 58, side = s.chrome ? 66 : 22;
+  const cx = W / 2, cy = (top + (H - bottom)) / 2;
+  const hw = W / 2 - side, hh = (H - bottom - top) / 2;
+  const c = Math.cos(ang), sn = Math.sin(ang);
+  const k = Math.min(Math.abs(c) > 1e-6 ? hw / Math.abs(c) : 1e9, Math.abs(sn) > 1e-6 ? hh / Math.abs(sn) : 1e9);
+  const px = cx + c * k, py = cy + sn * k;
+  g.save(); g.translate(px, py); g.rotate(ang);
+  g.shadowColor = 'rgba(0,0,0,0.6)'; g.shadowBlur = 8; g.fillStyle = col;
+  g.beginPath(); g.moveTo(10, 0); g.lineTo(-14, -15); g.lineTo(-7, 0); g.lineTo(-14, 15);
+  g.closePath(); g.fill(); g.restore();
+  pill(g, clamp(px - c * 44, 34, W - 34), clamp(py - sn * 34, top + 12, H - bottom - 4),
+    `${Math.round(tp.sep)}°`, col);
+  return info;
+}
+
+function drawCrosshair(g, x, y, r, color) {
+  g.strokeStyle = color; g.lineWidth = 2.5;
+  g.beginPath(); g.arc(x, y, r * 0.6, 0, 7); g.stroke();
+  for (const [dx, dy] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) {
+    g.beginPath(); g.moveTo(x + dx * r * 0.6, y + dy * r * 0.6); g.lineTo(x + dx * r, y + dy * r);
+    g.stroke();
+  }
+}
+function pill(g, x, y, text, col) {
+  g.font = '600 12px Roboto, system-ui, sans-serif';
+  const w = g.measureText(text).width + 14;
+  g.fillStyle = 'rgba(14,20,40,0.85)'; g.beginPath();
+  g.roundRect ? g.roundRect(x - w / 2, y - 11, w, 22, 11) : g.rect(x - w / 2, y - 11, w, 22);
+  g.fill(); g.fillStyle = col; g.fillText(text, x - w / 2 + 7, y + 4);
+}
+
+// ---------- HTML chrome over the canvas ----------
+const RAIL = `<div class="rail"><span class="on">✦</span><span class="on">◇</span><span>♆</span>
+  <span class="on">☄</span><hr><span class="on">▦</span><span>―</span><hr><span>≡</span></div>`;
+const HUD = `<div class="hud mono"><div><i>RA</i>6h 12m</div><div><i>DEC</i>+18°</div>
+  <div><i>ALT</i>34°</div><div><i>AZ</i>131° SE</div><div><i>FOV</i>62°</div></div>`;
+function zoneb(s, bottom) {
+  const pos = s.zone === 'bottom' ? `style="bottom:${bottom}px"` : '';
+  return `<div class="zoneb ${s.zone === 'bottom' ? '' : 'mid'}" ${pos}><span class="primary">⌕</span><span>⏱</span>
+    <span>☾</span><span>◎</span><span>⋮</span></div>`;
+}
+const PLAYER = (clock) => `<div class="player"><div class="prow"><span class="clockread">${clock}</span>
+  <span class="pill">Ground</span><span class="pill">1 h/s</span></div><div class="scrub"></div></div>`;
+
+function chipHtml(s, info) {
+  const b = BODIES[s.target], pos = bodyPos(s, s.target);
+  const below = pos.alt < 0;
+  const x = `<button class="tbtn" data-act="clear" title="Stop" aria-label="Stop guiding">✕</button>`;
+  const i = `<button class="tbtn" data-act="info" title="Info card" aria-label="Open info card">ⓘ</button>`;
+  const held = s.style === 'ring' ? info.landed : info.onScreen;
+  if (held && info.settled) {
+    return `<div class="tchip compact"><div class="tbody" data-act="info"><span class="tname">${b.name}</span></div>${i}${x}</div>`;
+  }
+  const sub = held ? 'In view' : below ? `Below the horizon · ${info.words.toLowerCase()}`
+    : `${info.words} · ${Math.round(info.sep)}°`;
+  return `<div class="tchip"><span class="tglyph">⌖</span><div class="tbody" data-act="info">
+    <span class="tname">${b.name}</span><span class="tsub">${sub}</span></div>${i}${x}</div>`;
+}
+
+function overlayHtml(s, info) {
+  const lay = layout(s);
+  const v1 = s.style === 'v1' && s.target;
+  let h = '';
+  if (s.chrome && !v1) h += RAIL + (s.travel === 'collapsed' ? '' : HUD) + zoneb(s, lay.zonebBottom);
+  if (s.travel === 'collapsed' && !v1) h += `<div class="ttchip">⏱ ${s.clock || 'Today 21:10'}</div>`;
+  if (s.travel === 'expanded' && !v1) h += PLAYER(s.clock || 'Thu 12 Aug 2027 · 02:00');
+  if (s.ar && !v1) h += `<div class="shutter" style="bottom:${lay.shutterBottom}px"></div>`;
+  if (v1) {
+    const b = BODIES[s.target];
+    h += `<div class="v1bar"><b>${info.v1found ? 'Found' : 'Looking for'}: ${b.name}</b>
+      ${info.v1found ? '' : '<small>Point your phone at the highlighted region</small>'}
+      <span>Info</span><span data-act="clear">Cancel</span></div>`;
+  } else if (s.target) {
+    h += `<div class="tchipwrap" style="bottom:${lay.chipBottom}px;right:${lay.chipRight}px">${chipHtml(s, info)}</div>`;
+  }
+  return h;
+}
+
+// ---------- the playground ----------
+const play = {
+  cam: { az: 200, alt: 28, fov: 62 }, target: 'jupiter', style: 'ring', colors: 'accent',
+  zone: 'mid', mode: 'sensor', travel: 'off', ar: false, chrome: true, moonUp: false,
+  foundSince: null, lostSince: null, lostFrom: null, ticked: false, clock: null,
+};
+const playEl = document.getElementById('play');
+const playCanvas = playEl.querySelector('canvas'), playOv = playEl.querySelector('.ov');
+let lastOv = '', slew = null, dragging = null;
+
+function startSearch() {
+  play.foundSince = null; play.lostSince = null; play.ticked = false;
+  if (play.mode === 'manual' && play.target && play.style !== 'v1') {
+    const pos = bodyPos(play, play.target);
+    let daz = ((pos.az - play.cam.az + 540) % 360) - 180;
+    slew = { t0: performance.now(), az0: play.cam.az, alt0: play.cam.alt, daz,
+      alt1: Math.max(pos.alt, -20) + (pos.alt < 0 ? 12 : 0) };
+  }
+}
+function frame(now) {
+  if (slew) {
+    const t = clamp((now - slew.t0) / 1300, 0, 1), e = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    play.cam.az = (slew.az0 + slew.daz * e + 360) % 360; play.cam.alt = lerp(slew.alt0, slew.alt1, e);
+    if (t >= 1) slew = null;
+  }
+  const s = { ...play, cam: { ...play.cam } };
+  if (play.mode === 'sensor' && !dragging) {
+    s.cam.az += 0.25 * Math.sin(now / 410) + 0.15 * Math.sin(now / 173);
+    s.cam.alt += 0.2 * Math.sin(now / 530) + 0.1 * Math.sin(now / 211);
+  }
+  const info = render(playCanvas, s, now);
+  if (play.target) {
+    // The ring needs the target clearly in view to leave the centre, but only loses it when
+    // it goes off screen.
+    const enter = play.style === 'v1' ? info.v1found : play.style === 'ring' ? info.clear : info.onScreen;
+    const stay = play.style === 'v1' ? info.v1found : info.onScreen;
+    if (play.foundSince == null && enter) {
+      play.foundSince = now; play.lostSince = null; play.ticked = play.style === 'v1';
+    } else if (play.foundSince != null && !stay) {
+      play.foundSince = null; play.ticked = false;
+      if (play.style === 'ring' && info.ring) { play.lostSince = now; play.lostFrom = info.ring; }
+    }
+    const landedAt = play.style === 'ring' ? FLY_MS : 0;
+    if (play.foundSince != null && !play.ticked && now - play.foundSince >= landedAt) {
+      play.ticked = true; flash('· tick ·  (haptic, can be turned off)');
+    }
+  }
+  const ov = overlayHtml(play, info);
+  if (ov !== lastOv) { playOv.innerHTML = ov; lastOv = ov; }
+  requestAnimationFrame(frame);
+}
+let toastTimer;
+function flash(msg) {
+  const t = document.getElementById('toast'); t.textContent = msg; t.classList.add('show');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.remove('show'), 1100);
+}
+playEl.addEventListener('pointerdown', e => {
+  if (e.target.closest('[data-act]')) return;
+  dragging = { x: e.clientX, y: e.clientY }; slew = null; playEl.setPointerCapture(e.pointerId);
+});
+playEl.addEventListener('pointermove', e => {
+  if (!dragging) return;
+  const k = play.cam.fov / W;
+  play.cam.az = (play.cam.az - (e.clientX - dragging.x) * k + 360) % 360;
+  play.cam.alt = clamp(play.cam.alt + (e.clientY - dragging.y) * k, -60, 88);
+  dragging = { x: e.clientX, y: e.clientY };
+});
+playEl.addEventListener('pointerup', () => { dragging = null; });
+playEl.addEventListener('click', e => {
+  const a = e.target.closest('[data-act]'); if (!a) return;
+  const act = a.dataset.act;
+  if (act === 'clear') { play.target = null; setSeg('target', null); }
+  if (act === 'info') flash(`Opens ${BODIES[play.target].name}'s info card`);
+});
+function setSeg(k, v) {
+  document.querySelectorAll(`.seg[data-k="${k}"] button`).forEach(b => b.classList.toggle('on', b.dataset.v === v));
+}
+document.querySelectorAll('.seg[data-k]').forEach(seg => seg.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const k = seg.dataset.k; play[k] = b.dataset.v; setSeg(k, b.dataset.v);
+  if (k === 'target') { if (play.target !== 'moon') play.moonUp = false; startSearch(); }
+  if (k === 'travel' && play.travel === 'off') { play.moonUp = false; play.clock = null; }
+  if (k === 'mode' || k === 'style') startSearch();
+}));
+document.getElementById('ar').addEventListener('change', e => { play.ar = e.target.checked; });
+document.getElementById('chrome').addEventListener('change', e => { play.chrome = e.target.checked; });
+document.getElementById('again').addEventListener('click', () => {
+  if (!play.target) { play.target = 'jupiter'; setSeg('target', 'jupiter'); } startSearch();
+});
+document.getElementById('away').addEventListener('click', () => {
+  slew = null; play.cam.az = 230; play.cam.alt = 25;
+});
+document.getElementById('nightall').addEventListener('change', e => document.body.classList.toggle('night', e.target.checked));
+requestAnimationFrame(frame);
+
+// ---------- static frames ----------
+function figure(host, caption, inner) {
+  const f = document.createElement('figure');
+  f.innerHTML = `<figcaption>${caption}</figcaption><div class="phone">${inner}</div>`;
+  document.getElementById(host).appendChild(f);
+  return f;
+}
+function skyFrame(host, caption, spec) {
+  const s = { target: null, style: 'ring', colors: 'accent', zone: 'mid', travel: 'off', ar: false,
+    chrome: true, moonUp: false, foundSince: null, ...spec, cam: { fov: 62, ...spec.cam } };
+  const f = figure(host, caption, `<div class="screen"><canvas></canvas><div class="ov"></div></div>`);
+  const now = 10000;
+  if (spec.since != null) s.foundSince = now - spec.since;
+  const info = render(f.querySelector('canvas'), s, now);
+  f.querySelector('.ov').innerHTML = overlayHtml(s, info);
+}
+function kb(goLabel) {
+  const row = (keys, extra = '') => `<div class="kr">${extra}${keys.split('').map(k => `<span>${k}</span>`).join('')}</div>`;
+  return `<div class="kb">${row('qwertyuiop')}${row('asdfghjkl')}
+    <div class="kr"><span class="w">⇧</span>${'zxcvbnm'.split('').map(k => `<span>${k}</span>`).join('')}<span class="w">⌫</span></div>
+    <div class="kr"><span class="w">?123</span><span>,</span><span class="sp"></span><span>.</span><span class="go">${goLabel || '⌕'}</span></div></div>`;
+}
+const BROWSE = `<div class="browse"><span class="bchip"><b>●</b>Planets</span><span class="bchip"><b>✧</b>Constellations</span>
+  <span class="bchip"><b>◌</b>Deep sky</span><span class="bchip"><b>⌖</b>Satellites</span><span class="bchip"><b>☄</b>Meteor showers</span></div>`;
+const res = (ico, cls, name, sub, vis) => `<div class="res"><span class="ico ${cls}">${ico}</span><div class="rt">
+  <div class="rn">${name}</div><div class="rs"><span class="dot ${vis || ''}"></span>${sub}</div></div><span class="rinfo"></span></div>`;
+function svFrame(host, caption, field, body, opts = {}) {
+  figure(host, caption, `<div class="screen sv">
+    <div class="svbar"><span class="ic">←</span><span class="field">${field}</span><span class="ic">${field.includes('ph') ? '' : '✕'}</span></div>
+    ${opts.band || ''}${opts.browse === false ? '' : BROWSE}<div class="svbody">${body}</div>${kb()}</div>`);
+}
+
+// today
+skyFrame('f-today', '<b>0a. Today, looking.</b> Dim, centre ring and arrow, control bar. The chrome is hidden, so time travel and AR controls go with it.',
+  { cam: { az: 200, alt: 28 }, target: 'jupiter', style: 'v1' });
+skyFrame('f-today', '<b>0b. Today, found.</b> The ring expands away from the target, the sky stays dim, and the mode holds until Cancel.',
+  { cam: { az: 105, alt: 42 }, target: 'jupiter', style: 'v1', foundSince: 0, since: 600 });
+
+// find
+svFrame('f-find', '<b>1. Opened, nothing typed yet.</b> Browse chips, recent searches (issue 40), and what is up now, so the view is useful before you type. Coordinates move from the supporting text to a tip.',
+  '<span class="ph">Planets, stars, constellations…</span><span class="caret"></span>',
+  `<div class="svh">Recent</div><div class="recents"><span class="rchip"><i>↺</i>Jupiter</span>
+   <span class="rchip"><i>↺</i>ISS</span><span class="rchip"><i>↺</i>Andromeda Galaxy</span><span class="rchip"><i>↺</i>M13</span></div>
+   <div class="svh">Up now</div>
+   ${res('●', 'planet', 'Jupiter', 'Planet · high in the east', 'up')}
+   ${res('⌖', 'sat', 'ISS', 'Passes at 19:42 · in 12 min', 'soon')}
+   <div class="tip">Tip: you can also type coordinates, like <b>5h35m −5</b></div>`);
+svFrame('f-find', '<b>2. Typing “ori”.</b> Every row says what the object is and whether you can see it now. Alias matches show the name they matched (α Orionis). ⓘ opens the card without going there.',
+  'ori<span class="caret"></span>',
+  `${res('✧', 'con', '<b>Ori</b>on', 'Constellation · high in the south-east', 'up')}
+   ${res('◌', 'dso', '<b>Ori</b>on Nebula <em>M42</em>', 'Nebula in Orion · binoculars', 'up')}
+   ${res('✧', 'con', '<b>Ori</b>on’s Belt', 'Star pattern in Orion', 'up')}
+   ${res('✦', 'star', 'Betelgeuse <em>α <b>Ori</b>onis</em>', 'Star in Orion · high in the south-east', 'up')}
+   ${res('☄', 'shower', '<b>Ori</b>onids', 'Meteor shower · next peak 21 Oct 2027', '')}`, { browse: false });
+svFrame('f-find', '<b>3. A near miss.</b> Today a typo is a dead end, and #1199 puts v2\'s failed-search rate at about 46%. A close spelling gets offered instead.',
+  'betelguese<span class="caret"></span>',
+  `<div class="dym"><div class="dymhead">No match for “betelguese”. Did you mean:</div>
+   ${res('✦', 'star', 'Betelgeuse', 'Star in Orion · high in the south-east', 'up')}</div>`, { browse: false });
+svFrame('f-find', '<b>4. Coordinates.</b> Typed coordinates become a result rather than a hint, with what is nearby.',
+  '5h35m -5<span class="caret"></span>',
+  `${res('⊕', 'coord', 'RA 05h 35m, Dec −5° 00′', 'Coordinates · in Orion, up now', 'up')}
+   <div class="svh">Near there</div>
+   ${res('◌', 'dso', 'Orion Nebula <em>M42</em>', 'Nebula · 0.4° away', 'up')}
+   ${res('✦', 'star', 'Hatysa <em>ι Orionis</em>', 'Star · 0.6° away', 'up')}`, { browse: false });
+
+// go to
+skyFrame('f-go', '<b>5. Looking: v1\'s ring, no dim.</b> The ring and arrow stay in the centre, tinted amber (near) to blue (far), with the angle under them. Nothing is dimmed and the chrome stays. The chip gives the direction in words, with ⓘ and ✕.',
+  { cam: { az: 200, alt: 28 }, target: 'jupiter' });
+skyFrame('f-go', '<b>5b. Dropped: edge pointer.</b> Kept for the record. It is the generic off-screen-arrow pattern, and with the buttons centred it has to dodge both side columns.',
+  { cam: { az: 200, alt: 28 }, target: 'jupiter', style: 'edge', colors: 'accent' });
+skyFrame('f-go', '<b>6. At the edge: not yet.</b> Jupiter is on screen but near the edge, so the ring stays in the centre and points at it. The target has to be clearly in view before the ring moves.',
+  { cam: { az: 128, alt: 10 }, target: 'jupiter' });
+skyFrame('f-go', '<b>7. Arriving: the ring flies out.</b> Once the target is clearly in view, the ring leaves the centre and shrinks around it over about 0.65 s (the dashes show where it came from), leading your eye there. One haptic tick as it lands; Settings can turn that off.',
+  { cam: { az: 124, alt: 33 }, target: 'jupiter', since: 330, ghost: true });
+skyFrame('f-go', '<b>7b. Settled.</b> The ring has landed and gained v1\'s crosshair ticks. It pulses for a couple of seconds, then holds still; the chip shrinks to the name, ⓘ and ✕. Look away and the ring flies back to the centre.',
+  { cam: { az: 124, alt: 33 }, target: 'jupiter', since: 4000 });
+skyFrame('f-go', '<b>8. Below the horizon.</b> The arrow points down past the horizon, the search pin draws the Moon even there (#1402), and the chip just says it is below the horizon.',
+  { cam: { az: 85, alt: 45 }, target: 'moon' });
+skyFrame('f-go', '<b>8b. Behind you.</b> Over about 135° away the words switch to “Behind you”. The angle under the ring (and the blue) says how far.',
+  { cam: { az: 110, alt: 20 }, target: 'm31' });
+
+// other
+skyFrame('f-other', '<b>9. Manual mode: slew, then hold.</b> No guiding is needed to start: the map glides to the target (as the time-travel “glide home” does), the ring closes around it, and the chip holds. Drag it out of view and the ring returns to the centre and points.',
+  { cam: { az: 137, alt: 29 }, target: 'm42', since: 4000 });
+skyFrame('f-other', '<b>10. A time-travel preset arrives (Perseids).</b> The player stays expanded and the chip sits on top of it. This answers time-travel.md\'s open question 1, because nothing hides the chrome any more.',
+  { cam: { az: 140, alt: 30 }, target: 'perseids', travel: 'expanded', clock: 'Thu 12 Aug 2027 · 02:00' });
+svFrame('f-other', '<b>11. Searching while travelling.</b> A band says which sky you are searching, and visibility is worked out for that time, not now.',
+  'pers<span class="caret"></span>',
+  `${res('☄', 'shower', '<b>Pers</b>eids', 'Meteor shower · peak tonight · radiant high in the NE', 'up')}
+   ${res('✧', 'con', '<b>Pers</b>eus', 'Constellation · high in the north-east', 'up')}`,
+  { browse: false, band: '<div class="ttband">⏱ Searching the sky on Thu 12 Aug 2027, 02:00</div>' });
+skyFrame('f-other', '<b>12. AR.</b> The same ring over the camera image. The shutter keeps its place, which also fixes the time-travel review finding where the search bar covered it, and the centred buttons stay up.',
+  { cam: { az: 190, alt: 14 }, target: 'jupiter', ar: true, chrome: true });
+skyFrame('f-other', '<b>12b. For comparison: buttons bottom-anchored.</b> Frame 10 with the button column at the bottom. The chip has to squeeze left of it, and the column has to ride up on the player.',
+  { cam: { az: 140, alt: 30 }, target: 'perseids', travel: 'expanded', zone: 'bottom', clock: 'Thu 12 Aug 2027 · 02:00' });
+</script>
+</body>
+</html>

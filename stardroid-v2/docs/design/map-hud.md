@@ -49,6 +49,9 @@ lessons). Rationale by elimination:
   collide there.
 - Zone B occupies the bottom-right in portrait but moves to a bottom-anchored right-edge
   column in landscape, leaving the top-right corner free in **both** orientations.
+  *2026-12-12:* Zone B is to become a vertically centred right-edge column in both
+  orientations, mirroring the rail ([`search.md`](search.md), not yet built). The
+  top-right corner stays free.
 
 ## Visual treatment
 
