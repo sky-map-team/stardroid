@@ -121,7 +121,6 @@ Jasność linii: normalna, jasna lub najjaśniejsza, odpowiednio do zmierzchu, d
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Obiekty</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Odnośniki</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">Wyświetlanie</string>
-    <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">Niebo</string>
     <string name="sky_preset_group" translation_description="Spoken label for the row of four buttons in the Layers sheet that set how dark the user's sky is.">Jak ciemne jest Twoje niebo?</string>
     <string name="sky_preset_city" translation_description="Short button label: a city sky, where only the brightest stars show through the glow.">Miasto</string>
     <string name="sky_preset_suburb" translation_description="Short button label: a suburban sky, with some light pollution.">Przedmieścia</string>
