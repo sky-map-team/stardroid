@@ -350,6 +350,15 @@ runs `battle-of-the-bots` on it.
 
 D–F run in the herdr tab "search find". #1521, #1522 and #1523 (A–C) merged 2026-12-12.
 
+**The D/F seam.** #1527 (F) and #1528 (D) conflict in `RoomCatalogRepository.kt`, and
+once merged, F's new queries fail KSP. Whichever merges second: D's new `SearchHit` fields
+(`primaryName`, `type`, `typeName`, `layerKind`, `magnitude`) go into F's shared
+`toSearchHits`, which loads the display names itself with `dao.namesFor`, so did-you-mean
+rows get them too. F's `searchJoinedNameRows` and `nameRowsFor` also select `o.type`.
+A worked resolution is the local test build in `.worktrees/stardroid-iota` (commits
+`04cf1b16d` and `7d22732eb`; never push it), installed on the Pixel 5 on 2026-12-12 with
+AR and sharing forced on.
+
 ### State on 2026-12-12 (end of first session)
 
 - **#1521 (A):** review converged; device-tested by the maintainer on a Pixel 5 in both
