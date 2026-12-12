@@ -141,7 +141,6 @@ Brilho das linhas: normal, brilhante ou o mais brilhante, para céus crepuscular
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Objetos</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Referência</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">Exibição</string>
-    <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">Céu</string>
     <string name="sky_preset_group" translation_description="Spoken label for the row of four buttons in the Layers sheet that set how dark the user's sky is.">Quão escuro está o seu céu?</string>
     <string name="sky_preset_city" translation_description="Short button label: a city sky, where only the brightest stars show through the glow.">Cidade</string>
     <string name="sky_preset_suburb" translation_description="Short button label: a suburban sky, with some light pollution.">Subúrbio</string>
