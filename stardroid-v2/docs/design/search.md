@@ -123,7 +123,8 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
 - **Arrival** (frames 7, 7b): once the target is *clearly* in view, the ring leaves the
   centre and flies to it, shrinking from 58 to about 20 dp over about 650 ms and picking
   up v1's crosshair ticks as it lands. One haptic tick on landing, and the first landing
-  of a search is logged (open question 5). It pulses for about 2.5 s, then holds still. This replaces today's ring that expands *away* from the target.
+  of a search is logged (open question 5). It pulses for about 2.5 s, then holds still.
+  This replaces today's ring that expands *away* from the target.
 - **"Clearly in view"** is a smaller box than the screen: the mockup uses the middle 56%
   of the width, and from 15% below the top to clear of the chip. Losing the target is
   judged against the whole screen, so a target drifting outwards doesn't make the ring

@@ -133,7 +133,7 @@ fun SearchOverlay(
     // Steps the ring once per frame while it animates; otherwise only when what it sees
     // changes, so a still ring costs no frames.
     LaunchedEffect(state, density) {
-        var stepped: Any? = null
+        var stepped: RingInputs? = null
         while (true) {
             if (!state.guidance.isAnimating(state.frameMs)) {
                 snapshotFlow { RingInputs(currentCamera, currentDirection, screen, currentInset) }

@@ -69,19 +69,6 @@ class SearchGeometryTest {
     }
 
     @Test
-    fun `normalized separation runs from ahead 0 to behind 1`() {
-        assertThat(SearchGeometry.normalizedSeparation(camera, Vector3(1.0, 0.0, 0.0)))
-            .isWithin(TOL)
-            .of(0.0)
-        assertThat(SearchGeometry.normalizedSeparation(camera, Vector3.UNIT_Z))
-            .isWithin(TOL)
-            .of(0.5)
-        assertThat(SearchGeometry.normalizedSeparation(camera, Vector3(-1.0, 0.0, 0.0)))
-            .isWithin(TOL)
-            .of(1.0)
-    }
-
-    @Test
     fun `a target dead ahead projects to the centre and is clearly in view`() {
         val point = SearchGeometry.project(camera, Vector3(1.0, 0.0, 0.0), bounds)!!
         assertThat(point.xPx.toDouble()).isWithin(PX_TOL).of(500.0)
@@ -154,7 +141,10 @@ class SearchGeometryTest {
     }
 
     @Test
-    fun `separation is in degrees`() {
+    fun `separation runs from 0 ahead to 180 behind`() {
+        assertThat(SearchGeometry.separationDeg(camera, Vector3(1.0, 0.0, 0.0)))
+            .isWithin(1e-9)
+            .of(0.0)
         assertThat(SearchGeometry.separationDeg(camera, Vector3.UNIT_Z)).isWithin(1e-9).of(90.0)
         assertThat(SearchGeometry.separationDeg(camera, Vector3(-1.0, 0.0, 0.0)))
             .isWithin(1e-9)

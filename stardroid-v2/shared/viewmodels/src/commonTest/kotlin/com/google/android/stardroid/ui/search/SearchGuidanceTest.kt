@@ -79,11 +79,38 @@ class SearchGuidanceTest {
     }
 
     @Test
-    fun `the pulse varies the landed ring's strength`() {
+    fun `the pulse starts where the flight left off and fades into the settled strength`() {
         val held = RingGuidance().stepAt(START).stepAt(START + FLY_MS)
-        val quarter = held.poseAt(START + FLY_MS + 250).ringAlpha
-        val threeQuarters = held.poseAt(START + FLY_MS + 750).ringAlpha
-        assertThat(quarter).isGreaterThan(threeQuarters)
+        val landedAt = START + FLY_MS
+        assertThat(held.poseAt(landedAt).ringAlpha)
+            .isWithin(EPS)
+            .of(RingGuidance.MOVING_ALPHA)
+        // A trough half a period in, back near the peak a period in.
+        assertThat(held.poseAt(landedAt + 500).ringAlpha)
+            .isLessThan(held.poseAt(landedAt + 1000).ringAlpha)
+        assertThat(held.poseAt(landedAt + PULSE_MS - 1).ringAlpha)
+            .isWithin(EPS)
+            .of(RingGuidance.SETTLED_ALPHA)
+    }
+
+    @Test
+    fun `taking off again mid-return starts from where the ring is`() {
+        val held = RingGuidance().stepAt(START).stepAt(START + FLY_MS)
+        val lostAt = START + FLY_MS + 100
+        val back = held.stepAt(lostAt, clear = false, lost = true)
+        val midReturn = lostAt + RETURN_MS / 2
+        val there = back.poseAt(midReturn)
+        val again = back.stepAt(midReturn)
+        assertThat(again.phase).isEqualTo(GuidancePhase.LANDING)
+        val start = again.poseAt(midReturn)
+        assertThat(start.x).isWithin(EPS).of(there.x)
+        assertThat(start.y).isWithin(EPS).of(there.y)
+        assertThat(start.radiusPx).isWithin(EPS).of(there.radiusPx)
+    }
+
+    @Test
+    fun `taking off from rest starts from the centre`() {
+        assertThat(RingGuidance().stepAt(START).departFrom).isNull()
     }
 
     @Test

@@ -67,7 +67,7 @@ import kotlin.time.TimeSource
  * coordinates and objects without one. [objectId] is the catalog entry the target came from, so
  * the search bar can open its card; `null` for coordinates and ids the catalog doesn't know.
  * [session] tells one search from the next, even for the same object, and survives [direction]
- * updates, so the guide ring can key on it.
+ * updates, so the guide ring can key on it; 0 until a search engages the target.
  */
 data class SearchTarget(
     val name: String,

@@ -11,8 +11,8 @@ package com.google.android.stardroid.ui.search
 
 import com.google.android.stardroid.render.api.ScreenPoint
 import kotlin.math.PI
+import kotlin.math.cos
 import kotlin.math.pow
-import kotlin.math.sin
 
 /** Where the search ring is in guiding to its target (search.md, "Go to"). */
 enum class GuidancePhase {
@@ -51,13 +51,14 @@ data class RingPose(
  */
 data class RingGuidance(
     val phase: GuidancePhase = GuidancePhase.SEEKING,
-    /** When the ring left the centre (LANDING onwards). */
     val departedAtMs: Long = 0L,
-    /** When the ring started back to the centre, and from where; null if it never left. */
+    // Where a take-off started when it interrupted a return, so the ring doesn't jump.
+    val departFrom: RingPose? = null,
     val returnedAtMs: Long = 0L,
+    // Null if the ring never left the centre.
     val returnFrom: RingPose? = null,
 ) {
-    /** The next state at [nowMs]; [pose] is the ring as drawn this frame, kept for a return. */
+    /** [pose] is the ring as drawn this frame: a take-off or return starts from it. */
     fun step(
         nowMs: Long,
         clearlyInView: Boolean,
@@ -67,7 +68,11 @@ data class RingGuidance(
         when {
             phase == GuidancePhase.SEEKING ->
                 if (clearlyInView) {
-                    RingGuidance(GuidancePhase.LANDING, departedAtMs = nowMs)
+                    RingGuidance(
+                        GuidancePhase.LANDING,
+                        departedAtMs = nowMs,
+                        departFrom = pose.takeIf { isReturning(nowMs) },
+                    )
                 } else {
                     this
                 }
@@ -75,7 +80,10 @@ data class RingGuidance(
             else -> copy(phase = phaseAfter(nowMs - departedAtMs))
         }
 
-    /** Whether the ring changes with time alone at [nowMs], so needs drawing every frame. */
+    /**
+     * Whether the ring changes with time alone at [nowMs], so needs drawing every frame. Callers
+     * pass the last step's time: the step that ends an animation is the one that stops the loop.
+     */
     fun isAnimating(nowMs: Long): Boolean =
         phase == GuidancePhase.LANDING || phase == GuidancePhase.HELD || isReturning(nowMs)
 
@@ -99,16 +107,15 @@ data class RingGuidance(
             val p = easeInOut((t.toFloat() / FLY_MS).coerceIn(0f, 1f))
             val strength =
                 when (phase) {
-                    GuidancePhase.HELD ->
-                        MOVING_ALPHA *
-                            (0.7f + 0.3f * sin(2f * PI.toFloat() * (t - FLY_MS) / PULSE_PERIOD_MS))
+                    GuidancePhase.HELD -> heldAlpha(t - FLY_MS)
                     GuidancePhase.SETTLED -> SETTLED_ALPHA
                     else -> MOVING_ALPHA
                 }
+            val from = departFrom
             return RingPose(
-                x = lerp(centerX, target.xPx, p),
-                y = lerp(centerY, target.yPx, p),
-                radiusPx = lerp(ringR, HELD_RADIUS_DP * density, p),
+                x = lerp(from?.x ?: centerX, target.xPx, p),
+                y = lerp(from?.y ?: centerY, target.yPx, p),
+                radiusPx = lerp(from?.radiusPx ?: ringR, HELD_RADIUS_DP * density, p),
                 ringAlpha = strength,
                 arrowAlpha = (1f - p * 2.5f).coerceAtLeast(0f),
                 ticks = ((p - 0.6f) / 0.4f).coerceIn(0f, 1f),
@@ -143,8 +150,21 @@ data class RingGuidance(
         const val PULSE_PERIOD_MS = 1000f
 
         private const val SEEKING_ALPHA = 0.9f
-        private const val MOVING_ALPHA = 0.95f
-        private const val SETTLED_ALPHA = 0.8f
+        internal const val MOVING_ALPHA = 0.95f
+        internal const val SETTLED_ALPHA = 0.8f
+
+        // The mockup's 0.7–1.0 swing.
+        private const val PULSE_DEPTH = 0.3f
+
+        /**
+         * The landed ring's pulse, [sinceLandingMs] in: it starts at its peak, where the flight
+         * left it, and fades into the settled strength, so neither end pops (unlike the mockup).
+         */
+        private fun heldAlpha(sinceLandingMs: Long): Float {
+            val u = (sinceLandingMs.toFloat() / PULSE_MS).coerceIn(0f, 1f)
+            val dip = (1f - cos(2f * PI.toFloat() * sinceLandingMs / PULSE_PERIOD_MS)) / 2f
+            return lerp(MOVING_ALPHA, SETTLED_ALPHA, u) * (1f - PULSE_DEPTH * (1f - u) * dip)
+        }
 
         private fun phaseAfter(sinceDepartureMs: Long): GuidancePhase =
             when {

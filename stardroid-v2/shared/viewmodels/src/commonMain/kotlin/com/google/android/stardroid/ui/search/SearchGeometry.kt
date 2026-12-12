@@ -9,12 +9,12 @@
 
 package com.google.android.stardroid.ui.search
 
+import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ScreenPoint
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.Viewport
-import kotlin.math.PI
 import kotlin.math.acos
 import kotlin.math.atan2
 
@@ -40,18 +40,6 @@ object SearchGeometry {
         val dy = target dot camera.up
         return atan2(-dy, dx)
     }
-
-    /**
-     * Great-circle angle between the look direction and the target, normalized to 0..1 (0 =
-     * dead ahead, 1 = directly behind). v1 tinted its arrow by a phi/theta metric normalized by
-     * √2·π: same endpoints, and monotonic like this one.
-     */
-    fun normalizedSeparation(
-        camera: SkyCamera,
-        target: Vector3,
-    ): Double =
-        acos((camera.lineOfSight.normalized() dot target.normalized()).coerceIn(-1.0, 1.0)) /
-            PI
 
     /**
      * Where [target] lands on a [bounds]-sized screen, or null when it is at or behind the eye
@@ -102,11 +90,16 @@ object SearchGeometry {
             point.yPx > bottom
     }
 
-    /** Great-circle angle from the look direction to [target], in degrees: the label's angle. */
+    /**
+     * Great-circle angle from the look direction to [target], degrees: 0 dead ahead, 180 behind.
+     * v1 tinted its arrow by a phi/theta metric instead, with the same endpoints.
+     */
     fun separationDeg(
         camera: SkyCamera,
         target: Vector3,
-    ): Double = normalizedSeparation(camera, target) * 180.0
+    ): Double =
+        acos((camera.lineOfSight.normalized() dot target.normalized()).coerceIn(-1.0, 1.0)) *
+            RADIANS_TO_DEGREES
 
     /**
      * How far along the ring's amber (near) → blue (far) tint [separationDeg] is, 0..1: all

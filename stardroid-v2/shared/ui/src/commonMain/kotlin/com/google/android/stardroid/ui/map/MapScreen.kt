@@ -487,9 +487,15 @@ fun MapScreen(
                 state = searchRing,
                 // Seam for slice C: the strip below the chip's top, once the chip replaces the bar.
                 bottomInsetPx =
-                    if (searchBarTopPx > 0) (screenSize.height - searchBarTopPx) else 0,
+                    if (searchBarTopPx in 1 until screenSize.height) {
+                        screenSize.height - searchBarTopPx
+                    } else {
+                        0
+                    },
                 onLanded = {
                     if (hapticFeedbackOn) {
+                        // Clicks on every Android API level (Confirm needs 30, the ticks 34);
+                        // a light impact on iOS.
                         haptics.performHapticFeedback(HapticFeedbackType.VirtualKey)
                     }
                     searchViewModel.targetReached()
