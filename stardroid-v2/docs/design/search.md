@@ -366,7 +366,7 @@ runs `battle-of-the-bots` on it.
 | A. Zone B centred | `zoneb` (Sonnet) | `.worktrees/stardroid-gamma` | `feature/zone-b-centred` | #1521 |
 | B. The ring + haptics | `searchring` (Opus) | `.worktrees/stardroid-eta` | `feature/search-ring` | #1523 |
 | C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | #1522 |
-| D. The search view | Opus | `.worktrees/stardroid-lambda` | `feature/search-view` (on #1523) | see below |
+| D. The search view | Opus | `.worktrees/stardroid-lambda` | `feature/search-view` (on #1523) | #1528 |
 
 ### State on 2026-12-12 (end of first session)
 
@@ -393,6 +393,9 @@ runs `battle-of-the-bots` on it.
   in `MapRoute.kt` (marked "LOCAL TEST BUILD ONLY"; never push it). Installed on the Pixel 5
   for the maintainer to test the ring, AR and haptics. Reset the worktree with
   `git -C .worktrees/stardroid-iota switch --detach origin/master` when done.
+- **#1528 (D):** stacked on #1523; retarget to `master` once that merges. Device-tested on
+  the Pixel 5 (portrait, landscape, light, night, time travel); satellites untested on the
+  device (flag off in that build).
 - **To revisit:** whether search should carry an ARR brand glyph (the chip's crosshair is
   v1's design drawn in code, so GPL); the maintainer will come back to this.
 
