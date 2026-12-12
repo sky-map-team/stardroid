@@ -1258,14 +1258,14 @@ fun LayersSheet(
         contentColor = MaterialTheme.colorScheme.onSurface,
         scrimColor = Color.Black.copy(alpha = SHEET_SCRIM_ALPHA * sheetAlpha),
     ) {
+        val sheetTitle = stringResource(Res.string.layers_sheet_title)
         // Scrollable: in landscape the rows are taller than the sheet. Always full height, so
         // opening a section never resizes the sheet — a resize makes Material drop an expanded
         // sheet back to half height (#1122), and the restore below shows as a visible dip.
-        val sheetTitle = stringResource(Res.string.layers_sheet_title)
         Column(
             Modifier
                 .fillMaxHeight()
-                // No visible title: the sheet is self-evident. Screen readers still get one.
+                // The title is not drawn, only announced.
                 .semantics { paneTitle = sheetTitle }
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 24.dp, vertical = 8.dp),
@@ -1284,7 +1284,7 @@ fun LayersSheet(
                 )
             }
             Box(Modifier.alpha(chrome)) { LayerGroupHeader(Res.string.layers_group_objects) }
-            // First, because it decides which stars every layer below shows.
+            // First, because it decides which objects every layer below shows.
             SkySection(
                 faintestStar = faintestStar,
                 selectedPreset = selectedPreset,
