@@ -392,6 +392,22 @@ class BundledCatalogTest {
         }
 
     @Test
+    fun spellingsDroppedAsAliasesStillMatchThroughWordBreaks() =
+        runTest {
+            val thai = LocaleSpec("th")
+            val expected =
+                listOf(
+                    Triple("orions belt", english, "constellation/orion"),
+                    Triple("bepi colombo", english, "probe/bepicolombo"),
+                    Triple("กระจุกดาวโคมา เบเรนิเซส", thai, "dso/coma_star_cluster"),
+                )
+            for ((query, locale, id) in expected) {
+                val hit = repository.searchByPrefix(query, locale, 5).first()
+                assertWithMessage(query).that(hit.id.value).isEqualTo(id)
+            }
+        }
+
+    @Test
     fun didYouMeanOffersTheIntendedObjectFirst() =
         runTest {
             val expected =
