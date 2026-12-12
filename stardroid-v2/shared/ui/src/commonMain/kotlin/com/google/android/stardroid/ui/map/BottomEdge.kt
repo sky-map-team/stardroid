@@ -12,14 +12,12 @@ package com.google.android.stardroid.ui.map
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.WindowInsets
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -27,10 +25,11 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.boundsInRoot
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
+import kotlin.math.roundToInt
 
 /** A rectangle in root pixels. */
 internal data class EdgeRect(
@@ -116,35 +115,40 @@ internal fun BoxScope.AboveBottomEdge(
 ) {
     val density = LocalDensity.current
     var container by remember { mutableStateOf(EdgeRect(0f, 0f, 0f, 0f)) }
-    var contentWidthPx by remember { mutableIntStateOf(0) }
     val navBarPx = WindowInsets.navigationBars.getBottom(density)
-    val offsetPx =
-        with(density) {
-            val centre = (container.left + container.right) / 2f
-            chipBottomOffsetPx(
-                container = container,
-                chipLeft = centre - contentWidthPx / 2f,
-                chipRight = centre + contentWidthPx / 2f,
-                owners = tracker.owners,
-                floorPx = navBarPx + RESTING_GAP.toPx(),
-                gapPx = OWNER_GAP.toPx(),
-            )
-        }
+    val floorPx = navBarPx + with(density) { RESTING_GAP.toPx() }
+    val gapPx = with(density) { OWNER_GAP.toPx() }
     Box(
-        Modifier.matchParentSize().onGloballyPositioned {
-            val b = it.boundsInRoot()
-            container = EdgeRect(b.left, b.top, b.right, b.bottom)
-        },
+        Modifier
+            .matchParentSize()
+            .onGloballyPositioned {
+                val b = it.boundsInRoot()
+                container = EdgeRect(b.left, b.top, b.right, b.bottom)
+            },
     ) {
         Box(
             Modifier
                 .align(Alignment.BottomCenter)
-                .fillMaxWidth()
-                .padding(start = 12.dp, end = 12.dp, bottom = with(density) { offsetPx.toDp() }),
-            contentAlignment = Alignment.BottomCenter,
-        ) {
-            Box(Modifier.onSizeChanged { contentWidthPx = it.width }) { content() }
-        }
+                .padding(horizontal = 12.dp)
+                // Offset in the layout phase: claims and the chip's width change every frame of
+                // an animation, and none of that needs to recompose.
+                .layout { measurable, constraints ->
+                    val placeable = measurable.measure(constraints)
+                    val centre = (container.left + container.right) / 2f
+                    val lift =
+                        chipBottomOffsetPx(
+                            container = container,
+                            chipLeft = centre - placeable.width / 2f,
+                            chipRight = centre + placeable.width / 2f,
+                            owners = tracker.owners,
+                            floorPx = floorPx,
+                            gapPx = gapPx,
+                        )
+                    layout(placeable.width, placeable.height) {
+                        placeable.place(0, -lift.roundToInt())
+                    }
+                },
+        ) { content() }
     }
 }
 

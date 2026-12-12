@@ -308,13 +308,9 @@ Luminosità delle linee: normale, luminosa o luminosissima, per il crepuscolo, l
     <string name="search_hint" translation_description="Placeholder text in the search field showing example search targets.">ad es. Marte o M31</string>
     <string name="search_coordinates_hint" translation_description="Helper text under the search field showing that celestial coordinates (right ascension and declination) can be typed directly, with two example formats.">Oppure inserisci le coordinate: 12h 30m, +45° o 187.5 -45.2</string>
     <string name="search_go" translation_description="Button that starts navigating the sky map toward the typed search target.">Vai</string>
-    <string name="search_target_info" translation_description="Button on the search status bar that opens the info card of the object being looked for.">Informazioni</string>
     <string name="search_cancel">Annulla</string>
     <string name="search_no_results">Nessun risultato trovato. Forse l\'oggetto non è visibile in questo momento.</string>
     <string name="search_standing_on_earth" translation_description="Friendly message shown when the user searches for Earth, which cannot be pointed at because they are standing on it.">Ci stai sopra!</string>
-    <string name="search_target_looking_message" tm_human="true" translation_description="Status shown while the user is being guided toward a search target. %1$s is the object name.">Ricerca di: %1$s</string>
-    <string name="search_target_found_message" translation_description="Status shown when the search target has been found and is centered on screen. %1$s is the object name.">Trovato: %1$s</string>
-    <string name="search_overlay_prompt">Punta il telefono verso la freccia</string>
     <string name="time_travel_title">Viaggio nel tempo</string>
     <string name="time_travel_visiting" translation_description="Readout in the time travel dialog showing the currently chosen destination date and time. %1$s is the formatted date and time.">In visita a: %1$s</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">Imposta data</string>

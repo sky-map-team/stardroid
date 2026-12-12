@@ -476,6 +476,7 @@ fun MapChrome(
                     Modifier
                         .onSizeChanged { actionColumnHeightPx = it.height }
                         .padding(end = 8.dp, bottom = 8.dp)
+                        // After the padding, so the claim is the buttons, not their margin.
                         .claimsBottomEdge(bottomEdge),
             )
         }

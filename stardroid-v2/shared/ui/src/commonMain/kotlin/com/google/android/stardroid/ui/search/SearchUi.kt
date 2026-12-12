@@ -246,7 +246,7 @@ fun SearchChip(
     ) {
         Row(
             verticalAlignment = Alignment.CenterVertically,
-            modifier = Modifier.heightIn(min = CHIP_MIN_HEIGHT).animateContentSize(),
+            modifier = Modifier.animateContentSize(),
         ) {
             if (!compact) {
                 Canvas(Modifier.padding(start = 14.dp).size(CHIP_GLYPH_SIZE)) {
@@ -323,23 +323,24 @@ private fun TargetStatus.text(): String {
 }
 
 /**
- * True once [inView] has held for [SETTLE_MILLIS], false the moment it drops (or [target]
- * changes; a tracked satellite's moving position is not a new target). Stands in for the ring's "settled" phase until that lands; swap this call for it.
+ * True once [inView] has held for [SETTLE_MILLIS]. [target] is the target's name, so a tracked
+ * satellite's moving position doesn't restart it. This is the stand-in for the ring's settled
+ * phase: replace it when that lands.
  */
 @Composable
 fun rememberChipCompact(
     target: String,
     inView: Boolean,
 ): Boolean {
-    var settled by remember(target) { mutableStateOf(false) }
+    var settled by remember { mutableStateOf(false) }
     LaunchedEffect(target, inView) {
+        settled = false
         if (inView) {
             delay(SETTLE_MILLIS)
             settled = true
-        } else {
-            settled = false
         }
     }
+    // The effect runs a frame after inView drops; don't compact in that gap.
     return settled && inView
 }
 
@@ -459,7 +460,6 @@ private fun SuggestionRow(
     }
 }
 
-/** The chip's pill: translucent surface, accent border at the mockup's strength. */
 private const val CHIP_ALPHA = 0.88f
 private const val CHIP_BORDER_ALPHA = 0.45f
 private val CHIP_MIN_HEIGHT = 48.dp

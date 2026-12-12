@@ -492,7 +492,7 @@ fun MapScreen(
             val localFrame by mapViewModel.localFrame.collectAsStateWithLifecycle()
             val status =
                 SearchGeometry.targetStatus(camera, target.direction, localFrame.up, found)
-            // Seam for the ring slice: replace `found` with its settled phase.
+            // Below the horizon never compacts: the words are the point.
             val compact = rememberChipCompact(target.name, status.kind == TargetStatus.Kind.IN_VIEW)
             AboveBottomEdge(bottomEdge) {
                 SearchChip(

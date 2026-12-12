@@ -238,13 +238,9 @@
     <string name="search_hint" translation_description="Placeholder text in the search field showing example search targets.">例如火星或M31</string>
     <string name="search_coordinates_hint" translation_description="Helper text under the search field showing that celestial coordinates (right ascension and declination) can be typed directly, with two example formats.">或输入坐标：12h 30m, +45° 或 187.5 -45.2</string>
     <string name="search_go" translation_description="Button that starts navigating the sky map toward the typed search target.">前往</string>
-    <string name="search_target_info" translation_description="Button on the search status bar that opens the info card of the object being looked for.">信息</string>
     <string name="search_cancel">取消</string>
     <string name="search_no_results">未找到结果。该天体可能在此时不可见。</string>
     <string name="search_standing_on_earth" translation_description="Friendly message shown when the user searches for Earth, which cannot be pointed at because they are standing on it.">你正站在它上面！</string>
-    <string name="search_target_looking_message" translation_description="Status shown while the user is being guided toward a search target. %1$s is the object name.">正在寻找：%1$s</string>
-    <string name="search_target_found_message" translation_description="Status shown when the search target has been found and is centered on screen. %1$s is the object name.">已找到：%1$s</string>
-    <string name="search_overlay_prompt">将手机朝向箭头所指的方向</string>
     <string name="time_travel_title">时间旅行</string>
     <string name="time_travel_visiting" translation_description="Readout in the time travel dialog showing the currently chosen destination date and time. %1$s is the formatted date and time.">正在访问：%1$s</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">设置日期</string>
