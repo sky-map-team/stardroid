@@ -8,7 +8,8 @@ import hero from '../../assets/hero.png';
 import shotSearch from '../../assets/shot-search.png';
 import shotInfo from '../../assets/shot-info.png';
 import shotTime from '../../assets/shot-time.png';
-import shotNight from '../../assets/shot-night.png';
+import shotTonight from '../../assets/shot-tonight.png';
+import shotSky from '../../assets/shot-sky.png';
 import { useT, currentLocale, englishLang, staticLocalePaths, localePath } from '../../i18n';
 import quotes from '../../data/quotes.json';
 import links from '../../data/links.json';
@@ -27,10 +28,10 @@ const features = [
   { id: 'search', img: shotSearch, alt: t('feat.search.alt') },
   { id: 'info', img: shotInfo, alt: t('feat.info.alt') },
   { id: 'time', img: shotTime, alt: t('feat.time.alt') },
-  { id: 'night', img: shotNight, alt: t('feat.night.alt') },
-  // No screenshots yet for these two, so they render as text.
+  { id: 'tonight', img: shotTonight, alt: t('feat.tonight.alt') },
+  // No screenshot yet, so this one renders as text.
   { id: 'sats', img: undefined, alt: '' },
-  { id: 'sky', img: undefined, alt: '' },
+  { id: 'sky', img: shotSky, alt: t('feat.sky.alt') },
 ] as const;
 const v2 = [1, 2, 3, 4, 5, 6] as const;
 ---
