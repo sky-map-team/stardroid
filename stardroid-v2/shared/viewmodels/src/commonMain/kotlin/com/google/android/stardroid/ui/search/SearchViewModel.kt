@@ -65,6 +65,8 @@ import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
@@ -150,7 +152,7 @@ class SearchViewModel(
     /** Whether the satellites flag is on, which brings the Satellites chip (decision 4). */
     private val satellitesEnabled: () -> Boolean = { false },
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
-    // Browsing works out visibility for up to a hundred and more rows: not on the main thread.
+    // Where browsing and Up now work out each row's visibility: off the main thread.
     private val computeContext: CoroutineContext = Dispatchers.Default,
     // Times a search from pick to landing; not the sky clock, which time travel moves.
     private val timeSource: TimeSource = TimeSource.Monotonic,
@@ -216,13 +218,18 @@ class SearchViewModel(
 
     /**
      * Up now: the Tonight highlights (D151, decision 1) at the map's time, one row per object,
-     * at most [UP_NOW_LIMIT]. Worked out again each time the view opens.
+     * at most [UP_NOW_LIMIT]. Worked out again each time the view opens, and not replayed from
+     * the last opening meanwhile: its lines would be for another time.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     val upNow: StateFlow<List<SearchRow>> =
         locale
             .mapLatest { upNowRows(it) }
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
+            .stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(replayExpirationMillis = 0),
+                emptyList(),
+            )
 
     /** The browse chips to show: Satellites only while the flag is on. */
     fun browseCategories(): List<BrowseCategory> =
@@ -286,6 +293,8 @@ class SearchViewModel(
                 val hits =
                     when (category) {
                         BrowseCategory.PLANETS -> planetHits(spec, at)
+                        // By code point: common Kotlin has no collator, so an accented first
+                        // letter sorts after z. A JVM Collator would not build for iOS.
                         BrowseCategory.CONSTELLATIONS ->
                             layerHits(LayerKind.CONSTELLATIONS, spec)
                                 .sortedBy { it.name.lowercase() }
@@ -315,24 +324,42 @@ class SearchViewModel(
         return SolarSystemBody.entries
             .filter { it != SolarSystemBody.EARTH }
             .mapNotNull { body ->
-                repo
-                    .objectInfo(SolarSystemIds.idFor(body), spec)
-                    ?.toSearchHit()
+                hitFor(repo, SolarSystemIds.idFor(body), spec)
                     ?.copy(magnitude = ephemeris.magnitude(body, at))
             }.sortedBy(::brightness)
     }
 
+    /**
+     * A layer's objects as hits: one card lookup each, so kept per layer and language. Only
+     * their visibility changes with the time.
+     */
     private suspend fun layerHits(
         kind: LayerKind,
         spec: LocaleSpec,
-    ): List<SearchHit> {
-        val repo = catalog()
-        return repo
-            .layerObjects(kind, spec)
-            .first()
-            .distinctBy { it.id }
-            .mapNotNull { repo.objectInfo(it.id, spec)?.toSearchHit() }
-    }
+    ): List<SearchHit> =
+        layerHitsLock.withLock {
+            layerHitsCache.getOrPut(kind to spec) {
+                val repo = catalog()
+                repo
+                    .layerObjects(kind, spec)
+                    .first()
+                    .distinctBy { it.id }
+                    .mapNotNull { hitFor(repo, it.id, spec) }
+            }
+        }
+
+    private val layerHitsLock = Mutex()
+    private val layerHitsCache = mutableMapOf<Pair<LayerKind, LocaleSpec>, List<SearchHit>>()
+
+    private suspend fun hitFor(
+        repo: CatalogRepository,
+        id: CelestialObjectId,
+        spec: LocaleSpec,
+    ): SearchHit? = repo.objectInfo(id, spec)?.toSearchHit()
+
+    /** A satellite has no catalog row: its hit comes from the tracked satellites. */
+    private suspend fun trackedSatelliteHit(id: CelestialObjectId): SearchHit? =
+        satellitesSafely().firstOrNull { it.info.id == id }?.toHit()
 
     /** The showers by how soon they peak, from the map's date: the next one first. */
     private suspend fun showerHits(
@@ -346,7 +373,7 @@ class SearchViewModel(
             .meteorShowers(spec)
             .first()
             .sortedBy { it.peak.daysSince(today) }
-            .mapNotNull { repo.objectInfo(it.id, spec)?.toSearchHit() }
+            .mapNotNull { hitFor(repo, it.id, spec) }
     }
 
     private suspend fun upNowRows(spec: LocaleSpec): List<SearchRow> =
@@ -374,9 +401,9 @@ class SearchViewModel(
                     .distinct()
                     .mapNotNull { id ->
                         if (SatelliteIds.noradIdFor(id) != null) {
-                            satellitesSafely().firstOrNull { it.info.id == id }?.toHit()
+                            trackedSatelliteHit(id)
                         } else {
-                            repo.objectInfo(id, spec)?.toSearchHit()
+                            hitFor(repo, id, spec)
                         }
                     }.take(UP_NOW_LIMIT)
                     .map { SearchRow(it, visibility(it, at, observer)) }
@@ -510,13 +537,11 @@ class SearchViewModel(
         _standingOnEarth.value = false
     }
 
-    /** Turns a browse chip on, or off with null. */
     fun setCategory(category: BrowseCategory?) {
         _category.value = category
         _noResults.value = false
     }
 
-    /** Leaves the view as it opens: nothing typed, no chip on. */
     fun clearView() {
         setQuery("")
         _category.value = null
@@ -530,18 +555,15 @@ class SearchViewModel(
         }
     }
 
-    /** Recent's Clear link. */
     fun clearRecent() {
         viewModelScope.launch { guardedStore("Clearing recent searches") { clear() } }
     }
 
     /**
-     * A programmatic aim by stable catalog id — the time-travel presets' per-event target
-     * (v1 searched the layers by localized name after the travel transition), the Tonight
-     * sheet's Find, and Recent and Up now in the search view, which give their [source]. Unknown
-     * catalog ids do nothing: the target is decoration, not a user search to fail loudly. A
-     * satellite id that isn't tracked reports no results. A preset aims on its own, so it
-     * passes [addToRecent] false: nobody searched for it.
+     * Aims by catalog id: a time-travel preset, Tonight's Find, or a Recent chip. An unknown id
+     * does nothing, and a satellite that isn't tracked reports no results; either way a Recent
+     * chip for it is dropped, as it can never work. A preset passes [addToRecent] false: nobody
+     * searched for it.
      */
     fun selectById(
         id: CelestialObjectId,
@@ -549,17 +571,17 @@ class SearchViewModel(
         addToRecent: Boolean = true,
     ) {
         viewModelScope.launch {
-            val info = catalog().objectInfo(id, locale.value)
-            if (info == null) {
-                // Satellites have no catalog rows: aim at the tracked one, or say it's gone.
-                if (SatelliteIds.noradIdFor(id) != null) {
-                    satellitesSafely().firstOrNull { it.info.id == id }?.let {
-                        select(it.toHit(), source, addToRecent)
-                    } ?: searchFailed(id.value)
-                }
+            val hit =
+                hitFor(catalog(), id, locale.value)
+                    ?: if (SatelliteIds.noradIdFor(id) != null) trackedSatelliteHit(id) else null
+            if (hit != null) {
+                select(hit, source, addToRecent)
                 return@launch
             }
-            select(info.toSearchHit(), source, addToRecent)
+            if (source == SearchSource.RECENT) {
+                guardedStore("Dropping a dead recent search") { remove(SearchEntry.Object(id, "")) }
+            }
+            if (SatelliteIds.noradIdFor(id) != null) searchFailed(id.value)
         }
     }
 

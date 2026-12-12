@@ -42,7 +42,7 @@ import com.google.android.stardroid.layers.SolarSystemLayer
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.satellites.TrackedSatellite
-import com.google.android.stardroid.search.InMemorySearchEntryStore
+import com.google.android.stardroid.search.FakeSearchEntryStore
 import com.google.android.stardroid.search.RECENT_SEARCHES_LIMIT
 import com.google.android.stardroid.search.SearchEntry
 import com.google.android.stardroid.settings.FakeSettings
@@ -177,7 +177,7 @@ class SearchViewModelTest {
 
     private val searchPin = SearchPin()
 
-    private val recentSearches = InMemorySearchEntryStore(RECENT_SEARCHES_LIMIT)
+    private val recentSearches = FakeSearchEntryStore(RECENT_SEARCHES_LIMIT)
 
     private var satellitesFlag = false
 
@@ -1254,6 +1254,23 @@ class SearchViewModelTest {
             vm.clearRecent()
             runCurrent()
             assertThat(vm.recent.value).isEmpty()
+        }
+
+    @Test
+    fun `a Recent chip that can no longer be found is dropped`() =
+        testScope.runCurrentTest {
+            val gone = SearchEntry.Object(ISS_HIT.id, "ISS (ZARYA)")
+            val kept = SearchEntry.Coordinates(RaDec(83.8, -5.4))
+            recentSearches.add(kept)
+            recentSearches.add(gone)
+            val vm = viewModel()
+            backgroundScope.launch { vm.recent.collect {} }
+
+            vm.selectRecent(gone)
+            runCurrent()
+
+            assertThat(vm.noResults.value).isTrue()
+            assertThat(vm.recent.value.map { it.entry }).containsExactly(kept)
         }
 
     @Test

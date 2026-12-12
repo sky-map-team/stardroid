@@ -18,12 +18,9 @@ import androidx.datastore.preferences.core.stringPreferencesKey
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.math.RaDec
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
-import kotlinx.coroutines.flow.update
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -72,8 +69,8 @@ interface SearchEntryStore {
     suspend fun clear()
 }
 
-/** The list operations, shared by every store so they can't disagree. */
-internal fun List<SearchEntry>.adding(
+/** [SearchEntryStore.add] on a list, for every store, so they can't disagree. */
+fun List<SearchEntry>.adding(
     entry: SearchEntry,
     limit: Int?,
 ): List<SearchEntry> {
@@ -81,14 +78,13 @@ internal fun List<SearchEntry>.adding(
     return if (limit == null) added else added.take(limit)
 }
 
-internal fun List<SearchEntry>.removing(entry: SearchEntry): List<SearchEntry> =
+fun List<SearchEntry>.removing(entry: SearchEntry): List<SearchEntry> =
     filterNot { it.sameAs(entry) }
 
 /**
  * [SearchEntryStore] as one JSON string under [key] in the shared settings DataStore, at most
  * [limit] entries (null for no cap): `[{"id":"dso/m31","n":"Andromeda Galaxy"},{"ra":83.8,
- * "dec":-5.4}]`. One preference, as for the announcements' seen-state, so `edit` keeps each
- * change atomic.
+ * "dec":-5.4}]`. One preference, so `edit` keeps each change atomic.
  */
 class DataStoreSearchEntryStore(
     private val dataStore: DataStore<Preferences>,
@@ -163,21 +159,6 @@ class DataStoreSearchEntryStore(
 
         private fun JsonObject.double(name: String) = (get(name) as? JsonPrimitive)?.doubleOrNull
     }
-}
-
-/** A [SearchEntryStore] that keeps nothing past the process: for tests and previews. */
-class InMemorySearchEntryStore(
-    private val limit: Int? = null,
-    initial: List<SearchEntry> = emptyList(),
-) : SearchEntryStore {
-    private val state = MutableStateFlow(initial)
-    override val entries: Flow<List<SearchEntry>> = state.asStateFlow()
-
-    override suspend fun add(entry: SearchEntry) = state.update { it.adding(entry, limit) }
-
-    override suspend fun remove(entry: SearchEntry) = state.update { it.removing(entry) }
-
-    override suspend fun clear() = state.update { emptyList() }
 }
 
 /** How many searches Recent keeps (search.md, decision 6). */

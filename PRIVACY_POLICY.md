@@ -171,8 +171,7 @@ or in your device's settings, stops them.
 ## Backup
 
 The search screen keeps your last eight searches on your device for its **Recent** list. They
-are not sent to us; **Clear** on that list removes them. They are stored with your settings, so
-they are backed up with them as described here.
+are not sent to us; **Clear** on that list removes them.
 
 - **Android:** Sky Map uses Android's built-in backup: your app settings, including your saved
   location if you entered or granted one and your recent searches, are eligible for Google's

@@ -45,7 +45,7 @@ class SearchEntryStoreTest {
     @Test
     fun addPutsNewestFirstAndKeepsTheCap() =
         runTest {
-            val store = InMemorySearchEntryStore(limit = 3)
+            val store = FakeSearchEntryStore(limit = 3)
             listOf("a", "b", "c", "d").forEach { store.add(obj(it)) }
             assertThat(store.entries.first()).containsExactly(obj("d"), obj("c"), obj("b"))
                 .inOrder()
@@ -54,7 +54,7 @@ class SearchEntryStoreTest {
     @Test
     fun addingAgainMovesUpWithTheNewName() =
         runTest {
-            val store = InMemorySearchEntryStore()
+            val store = FakeSearchEntryStore()
             store.add(obj("planet/mars", "Mars"))
             store.add(obj("planet/venus", "Venus"))
             store.add(obj("planet/mars", "Marte"))
@@ -66,7 +66,7 @@ class SearchEntryStoreTest {
     @Test
     fun removeAndClear() =
         runTest {
-            val store = InMemorySearchEntryStore()
+            val store = FakeSearchEntryStore()
             val point = SearchEntry.Coordinates(RaDec(83.8, -5.4))
             store.add(obj("a"))
             store.add(point)
