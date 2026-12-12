@@ -97,5 +97,6 @@
   "feat.tonight.t": "See what's up tonight",
   "feat.tonight.d": "One sheet shows sunset, sunrise and when the sky is darkest, plus the planets, meteor showers and satellite passes worth looking for, each with a Find button.",
   "feat.tonight.alt": "The Tonight sheet showing sunset, the dark-sky window and a timeline for Saturn, the Geminids and Auriga",
-  "feat.sky.alt": "The Layers sheet with the Faintest object slider and City, Suburb, Country and Dark presets"
+  "feat.sky.alt": "The Layers sheet with the Faintest object slider and City, Suburb, Country and Dark presets",
+  "feat.sats.alt": "The International Space Station info card, with its details and its next two good passes"
 }
