@@ -1,13 +1,14 @@
 # Detailed Design: Search rework — find, go to, hold
 
-**Status: BUILDING "go to" and "hold"; "find" (the search view) not yet reviewed.**
+**Status: "go to" and "hold" built (#1521–#1523); "find" (the search view) reviewed
+2026-12-12, building next.**
 Tracks issue #1183 ("Field testing the search functionality": do not build until there is
 a proper UX design). No decision number is reserved yet. Progress is in
 [Build status](#build-status) at the end.
 
 Mockup: **[`mockups/search.html`](mockups/search.html)**. Open it from a checkout. It
 has an interactive phone (drag the sky, switch target, guidance style, ring colours,
-Zone B placement, mode, time travel, AR and night) and 18 storyboard frames, numbered
+Zone B placement, mode, time travel, AR and night) and 19 storyboard frames, numbered
 0a–12b below.
 
 ## Direction from the maintainer (2026-12-12)
@@ -91,8 +92,9 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
 - **Empty state:**
   - a row of browse chips: Planets, Constellations, Deep sky, Satellites, Meteor
     showers;
+  - **Saved** objects, as result rows with their visibility line (decision 9);
   - **Recent** searches (#40);
-  - **Up now**, which should reuse the Tonight highlights (D151) and is open question 4;
+  - **Up now**, from the Tonight highlights (D151; decision 1 below);
   - a one-line coordinates tip, which replaces today's supporting-text hint.
 - **Each result row:** a type glyph, the name with the matched part bold, any alias it
   matched (e.g. "α Orionis"), what the object is, and a **visibility line with a status
@@ -191,25 +193,64 @@ stays expanded (frame 10) and the AR shutter stays clear (frame 12).
 - The pulse continues until the target settles.
 - Zone B centred on the right echoes v1's single right-hand button.
 
+## The search view: decided (2026-12-12)
+
+The maintainer reviewed frames 1–4 and 11 and took these recommendations.
+
+1. **Up now** reuses the Tonight highlights (D151), capped at about four rows. Tonight's
+   **Find** opens the same go-to.
+2. **The Search button while a target is held** opens the view with an empty field; the
+   held target is first in Recent. A new search replaces it. (The alternative was the
+   target's name pre-filled and selected.)
+3. **Constellations and asterisms** (the catalog has asterisms, e.g. the Summer Triangle)
+   go to their centre point. "Frame this region" (Milky Way #1292, sky-legibility §4.4,
+   §6.2) is later work: #1525.
+4. **Browse chips are filters** (frame 2b). With nothing typed, a chip lists its
+   category, what is up now first, then by brightness. With text typed, it narrows the
+   results; the chips stay visible while typing, and the selected one shows ✓ and clears
+   on a tap. Deep sky is the Messier objects and the curated objects when browsing, the
+   whole catalog when filtering a query. The Satellites chip shows only when the
+   satellites flag is on.
+   The chips, and the type glyphs on result rows, use the layer icons from the rail and
+   Layers sheet (`ic_layer_*`), so a category looks the same everywhere.
+5. **Below the horizon:** a row reads "Rises at 21:14" when the object rises within 24
+   hours, otherwise "Below the horizon".
+6. **Recent:** the last eight searches, coordinates included, kept on the device, with a
+   **Clear** link.
+7. **Analytics:** the `search` event gains a `source` parameter: `typed`, `recent`,
+   `browse`, `up_now`, `saved` or `did_you_mean`. Fixed values, no user text; `PRIVACY_POLICY.md`
+   changes with it. It is what will show whether the failed-search rate (#1199) drops.
+8. **Did you mean** shows only when nothing matches (frame 3), not under real matches.
+9. **Saved objects (favorites)** (added by the maintainer). A **bookmark** button in the
+   info card's header adds or removes an object; that is the only place to change it.
+   Not a star: in a star map a hollow star reads as "this is a star", the Stars layer
+   icon was drawn to dodge it (D83), and Support uses a star for GitHub. Not a heart:
+   Support uses one for Buy Me a Coffee. The bookmark is unused in the app and unlike
+   anything in the sky, and it names the section: **Saved**, not Favorites. The search
+   view's empty state shows a **Saved** section above Recent (frame 1): result rows with the visibility
+   line, so it doubles as "is anything I saved up?", the first few and then **All n**.
+   Kept on the device, like Recent. Picking one logs `search` with `source` `saved`;
+   adding or removing logs `bookmark_set_ev` (`object_name`, `on`), with the privacy-policy change.
+
 ## Open questions
 
 1. ~~**Zone B in landscape**~~ Resolved in slice A: the column is about 256 dp, and the rail
    is on the other edge, so the two never meet. On short screens the HUD and AR panel step
    left of the column when the room above it is too small (`map-hud.md`, Placement).
-2. **Up now source** (search view, later): Tonight highlights (D151) or a separate up-now
-   list? Tonight's **Find** should open this same go-to.
-3. **The Search button while a target is held:** reopen with the target's name or empty?
-4. **Things that aren't points:** Milky Way (#1292), asterisms and constellations
-   (sky-legibility §4.4, §6.2) need a "frame this region" target, not a point.
-   Probably later work.
-5. **Analytics:** `search` / `object_locked` events change shape (e.g. a "did you mean"
-   accepted, the browse chip used). Any change must update `PRIVACY_POLICY.md` per
-   AGENTS.md.
+
+## Release plan (2026-12-12)
+
+Dawn (2.6.0) is in beta from `release/2.6.0` and frozen except for minor fixes, which are
+cherry-picked from master. Search merges to master as it is built and ships as the next
+release, cut from master once D–F are in. The time-travel rebuild (#1512–#1514) stays
+unmerged until that release branch is cut, then merges for the release after. No feature
+flags: both rework existing UI, so a flag would mean keeping two versions in `MapScreen`.
+If F lags, it can move to the time-travel release without one (it changes matching, not
+the screens).
 
 ## Slicing
 
-A, B and C are being built now (see Build status). D–F wait for the maintainer to review
-the search view (frames 1–4, 11).
+A, B and C are built (see Build status). D–F follow, decided above.
 
 - **A. Zone B centred.** `ActionCluster` becomes a vertically centred right-edge column in
   both orientations, mirroring the rail. Move whatever kept clear of the old bottom row
@@ -233,16 +274,30 @@ the search view (frames 1–4, 11).
   and ✕ end the search; nothing else does. Manual mode slews to the target (the glide
   time travel uses). Time-travel presets must arrive with the player expanded, and the
   AR shutter must stay clear.
-- **D. Find, part 1:** the search view, result rows with visibility (at the travelled time
-  when travelling), ⓘ, coordinates as a result.
-- **E. Find, part 2:** recents (#40), Up now, browse chips.
-- **F. Matching:** did-you-mean / fuzzy matching, substrings (#971), and the #1199 aliases.
+- **D. Find, part 1:** the full-screen search view replacing `SearchDialog` (frames 2, 4,
+  11); result rows with type glyph, matched part bold, matched alias, what it is, and the
+  visibility line and dot (decision 5; at the travelled time when travelling, with frame
+  11's band); ⓘ opens the card without going there; typed coordinates as a result row
+  with **Near there**. Adds `search`'s `source` parameter (`typed` here) and the
+  privacy-policy change for all its values (decision 7). Leaves slots for E's empty state
+  and F's near misses.
+- **E. Find, part 2** (stacked on D): the empty state (frame 1): Recent (#40, decision
+  6), Up now (decision 1), the browse chips (decision 4), the coordinates tip; the
+  Search button's empty-field behaviour (decision 2). `source` values `recent`, `up_now`,
+  `browse`.
+- **E2. Saved** (decision 9; stacked on E): the info card's bookmark button (and
+  `info-card.md`), the store, the Saved section and its **All n** list, `source` `saved`
+  and `bookmark_set_ev`.
+- **F. Matching** (from master, in parallel): fuzzy did-you-mean over the catalog's
+  names, substring matching (#971), the #1199 aliases; works on both platforms' catalog.
+  Then, on top of D, frame 3's near-miss section (decision 8) and `source`
+  `did_you_mean`.
 
 B and C both edit the search block of `MapScreen.kt` and `SearchGeometry`; whichever
 merges second resolves the conflict and wires B's guidance phase into C's `compact`
 (until then C compacts after about 2.5 s on screen). A and C meet at the bottom edge the
-same way. New strings are English only; translations happen at release. Analytics events
-keep their shape, so `PRIVACY_POLICY.md` is unchanged.
+same way. New strings are English only; translations happen at release. A–C keep the
+analytics events' shape; D changes it (decision 7).
 
 The time-travel rebuild (time-travel.md, Build status: #1512–#1514) goes out after this
 work and rebases onto it: its open question 1 is answered by C.
@@ -265,9 +320,37 @@ runs `battle-of-the-bots` on it.
 
 | Slice | Agent (model) | Worktree | Branch | PR |
 |---|---|---|---|---|
-| A. Zone B centred | `zoneb` (Sonnet) | `.worktrees/stardroid-gamma` | `feature/zone-b-centred` | — |
-| B. The ring + haptics | `searchring` (Opus) | `.worktrees/stardroid-eta` | `feature/search-ring` | — |
-| C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | — |
+| A. Zone B centred | `zoneb` (Sonnet) | `.worktrees/stardroid-gamma` | `feature/zone-b-centred` | #1521 |
+| B. The ring + haptics | `searchring` (Opus) | `.worktrees/stardroid-eta` | `feature/search-ring` | #1523 |
+| C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | #1522 |
+
+### State on 2026-12-12 (end of first session)
+
+- **#1521 (A):** review converged; device-tested by the maintainer on a Pixel 5 in both
+  orientations: looks good. Ready to merge.
+- **#1522 (C):** in battle-of-the-bots. Device-tested on the Pixel 5 (with #1521): the
+  chrome staying up works, and manual mode can now be switched on mid-search, which the
+  maintainer wanted. AR untested (flag off in that build).
+- **#1523 (B):** in battle-of-the-bots. Adds `search_target_reached_ev` (`object_name`,
+  `mode`, `seconds_to_reach`), fired once per search when the ring first lands, with the
+  privacy-policy update. `object_locked_ev` is unchanged: despite its name it fires when a
+  target is *picked* (v1 and v2 alike). After release, register `seconds_to_reach` as a GA4
+  custom metric.
+- **Merge order and the seam:** #1522 and #1523 conflict in `MapScreen.kt`, `SearchUi.kt`
+  and `SearchGeometry.kt`; whichever merges second resolves it. A worked resolution is the
+  local test merge below: the chip's `found` becomes `searchRing.phase.onTarget`; `compact`
+  becomes `phase == GuidancePhase.SETTLED && status.kind == IN_VIEW` (drop
+  `rememberChipCompact`); the chip reports its top through `onGloballyPositioned` into the
+  ring's `searchBarTopPx` (the ring's `bottomInsetPx`); `targetStatus` uses
+  `separationDeg()` (the ring removed `normalizedSeparation`); `TargetStatus` moves after the
+  `SearchGeometry` object; keep the chip's `drawCrosshair`.
+- **Test build:** `.worktrees/stardroid-iota`, detached, local-only merge of all three PRs
+  (heads `0471e8348`, `489887c2e`, `36190a934`) at `6c984aa98`, with **AR forced on**
+  in `MapRoute.kt` (marked "LOCAL TEST BUILD ONLY"; never push it). Installed on the Pixel 5
+  for the maintainer to test the ring, AR and haptics. Reset the worktree with
+  `git -C .worktrees/stardroid-iota switch --detach origin/master` when done.
+- **To revisit:** whether search should carry an ARR brand glyph (the chip's crosshair is
+  v1's design drawn in code, so GPL); the maintainer will come back to this.
 
 To resume after losing context: `herdr agent list` shows the agents if the tab still
 exists; otherwise check each branch and its PR (`gh pr list --head <branch>`), and pick up
