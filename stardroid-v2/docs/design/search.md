@@ -359,11 +359,9 @@ B/C merge resolution and waits for the maintainer; D is stacked on it and retarg
   ring's `searchBarTopPx` (the ring's `bottomInsetPx`); `targetStatus` uses
   `separationDeg()` (the ring removed `normalizedSeparation`); `TargetStatus` moves after the
   `SearchGeometry` object; keep the chip's `drawCrosshair`.
-- **Test build:** `.worktrees/stardroid-iota`, detached, local-only merge of all three PRs
-  (heads `0471e8348`, `489887c2e`, `36190a934`) at `6c984aa98`, with **AR forced on**
-  in `MapRoute.kt` (marked "LOCAL TEST BUILD ONLY"; never push it). Installed on the Pixel 5
-  for the maintainer to test the ring, AR and haptics. Reset the worktree with
-  `git -C .worktrees/stardroid-iota switch --detach origin/master` when done.
+- **Test build:** the maintainer device-tested a local merge of all three PRs (with AR and
+  sharing forced on) on the Pixel 5; done, and the worktree was reset on 2026-12-12. #1523
+  carries the same B/C resolution, plus ktlint fixes.
 - **To revisit:** whether search should carry an ARR brand glyph (the chip's crosshair is
   v1's design drawn in code, so GPL); the maintainer will come back to this.
 
