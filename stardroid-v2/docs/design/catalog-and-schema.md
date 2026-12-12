@@ -55,6 +55,7 @@ interface CatalogRepository {
     fun layerObjects(kind: LayerKind, locale: LocaleSpec): Flow<List<CatalogObject>>
     fun figures(kind: LayerKind, culture: String = "iau"): Flow<List<Figure>>
     suspend fun searchByPrefix(prefix: String, locale: LocaleSpec, limit: Int): List<SearchHit>
+    suspend fun didYouMean(query: String, locale: LocaleSpec, limit: Int): List<SearchHit>
     suspend fun objectInfo(id: CelestialObjectId, locale: LocaleSpec): ObjectInfo?
 }
 ```
@@ -262,17 +263,30 @@ re-aims the search arrow if the target moved. Links ship in packs like everythin
 
 Notes:
 
-- **Search is word-prefix matching via SQLite FTS** (Room `@Fts4` over
-  `object_name.name_normalized` with the `simple` tokenizer; case and diacritic folding for
-  every script happens in `NameNormalizer`, not SQLite — D127): the query "gal" matches
-  "Andromeda **Gal**axy",
-  and multi-word queries ("andr gal" → `andr* gal*`) work for free. This is what users
-  actually want from mid-name terms — arbitrary-substring `%term%` matching adds little
-  beyond it and can't use an index. Ranking: whole-name-prefix matches first, then word-
-  prefix, weighted by `is_primary` and magnitude, filtered by the locale chain. No in-memory
-  trie, no startup index build, and downloaded packs are searchable the moment their rows
-  land. (True-substring fallback, if ever demanded, is an affordable scan at this scale when
-  FTS results come up short — deferred until evidence demands it.)
+- **Search is word-prefix matching via SQLite FTS, then an in-word scan** (Room `@Fts4`
+  over `object_name.name_normalized` with the `simple` tokenizer; case and diacritic folding
+  for every script happens in `NameNormalizer`, not SQLite — D127): the query "gal" matches
+  "Andromeda **Gal**axy", and multi-word queries ("andr gal" → `andr* gal*`) work for free.
+  When FTS comes up short of the limit, a scan of the chain's names (`instr` on the name with
+  spaces dropped) adds the rest: matches across a word break ("ton618" → TON 618) and, from
+  three characters, inside a word ("geuse" → Betelgeuse, #971). The scan costs a few
+  milliseconds at this scale. Ranking is `NameMatch` (`:core:catalog`): exact name, whole-name
+  prefix, word prefix, then the joined and in-word tiers; within a tier `is_primary`, unlayered
+  objects, then magnitude; filtered by the locale chain. No in-memory trie, no startup index
+  build, and downloaded packs are searchable the moment their rows land.
+- **"Did you mean"** (`didYouMean`, search.md slice F) scores every name in the locale chain
+  with `FuzzyNameMatcher`: optimal-string-alignment edits (a swapped pair is one edit), against
+  the whole name or the start of any word, 1 edit from 4 characters and 2 from 6, nothing
+  below 4. The lengths suit alphabetic scripts; CJK queries are rarely long enough to get
+  suggestions. Closest first, then search's ranking. It reads every chain name on every call
+  (object, locale, normalized name and primary flag only, no joins), applies D33 and scores
+  there, and loads full rows only for the objects that can still make the cut (the `limit`
+  closest, plus ties), so it is never stale and needs no invalidation. Measured 2026-12-12 over the ~5,000 en names, debug
+  builds: 50–60 ms on the iOS simulator, 50–110 ms on a Pixel 5. Scoring is 5–7 ms of
+  that and the D33 winner pass about 10 ms; the rest is the fetch and thread hops. Loading
+  whole rows (or joining `celestial_object`) for every name doubled the fetch. A cache would need a long-lived Room invalidation collector: add one only if release
+  builds show it matters. The in-word scan adds nothing measurable to search (15–45 ms on the
+  Pixel 5 either way).
 - **Alternative constellation cultures** (planned feature) are `figure.culture` values plus
   their own `object_name` rows — data, not schema change.
 - **Figure kinds** (out of scope, designed for): `figure.kind` distinguishes stick figures

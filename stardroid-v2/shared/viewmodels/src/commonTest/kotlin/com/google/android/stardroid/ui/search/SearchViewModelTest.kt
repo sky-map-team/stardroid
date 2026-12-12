@@ -115,6 +115,12 @@ class SearchViewModelTest {
                 .filter { it.name.startsWith(prefix, ignoreCase = true) }
         }
 
+        override suspend fun didYouMean(
+            query: String,
+            locale: LocaleSpec,
+            limit: Int,
+        ): List<SearchHit> = emptyList()
+
         override suspend fun objectInfo(
             id: CelestialObjectId,
             locale: LocaleSpec,

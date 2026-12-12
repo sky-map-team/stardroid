@@ -106,7 +106,6 @@
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">천체</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">참조</string>
     <string name="layers_group_display" translation_description="Layers-sheet group header for display settings that change how the sky is rendered rather than what is drawn.">표시</string>
-    <string name="layers_group_sky" translation_description="Layers-sheet group header for settings describing the user\'s sky conditions, such as how faint a star they can see.">하늘</string>
     <string name="sky_preset_group" translation_description="Spoken label for the row of four buttons in the Layers sheet that set how dark the user's sky is.">하늘이 얼마나 어두운가요?</string>
     <string name="sky_preset_city" translation_description="Short button label: a city sky, where only the brightest stars show through the glow.">도시</string>
     <string name="sky_preset_suburb" translation_description="Short button label: a suburban sky, with some light pollution.">교외</string>

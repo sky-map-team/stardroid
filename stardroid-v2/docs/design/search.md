@@ -271,6 +271,15 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
 1. ~~**Zone B in landscape**~~ Resolved in slice A: the column is about 256 dp, and the rail
    is on the other edge, so the two never meet. On short screens the HUD and AR panel step
    left of the column when the room above it is too small (`map-hud.md`, Placement).
+2. **Category words** ("meteor shower", "galaxy", "solar system", "white hole"): people
+   type kinds of things, not objects. Options from slice F: match the catalog's translated
+   type names and list objects of that type; send them to E's browse chips; or special
+   answers (a line for "white hole"). Undecided.
+
+Also from slice F (2026-12-12): the Milky Way (#1292) becomes a search-only object centred
+on the galactic centre with a wide search field of view (manual mode zooms to it); fixed
+catalog gaps (#1288) go in one catalog PR; foreign-language names ("chand", "bumi") are
+being sized in GA4 before choosing aliases.
 
 ## Release plan (2026-12-12)
 
@@ -366,7 +375,21 @@ runs `battle-of-the-bots` on it.
 | A. Zone B centred | `zoneb` (Sonnet) | `.worktrees/stardroid-gamma` | `feature/zone-b-centred` | #1521 |
 | B. The ring + haptics | `searchring` (Opus) | `.worktrees/stardroid-eta` | `feature/search-ring` | #1523 |
 | C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | #1522 |
-| D. The search view | Opus | `.worktrees/stardroid-lambda` | `feature/search-view` (on #1523) | #1528 |
+| D. The search view | `searchview` (Opus) | `.worktrees/stardroid-lambda` | `feature/search-view` | #1528 |
+| E. Empty state, chips | not started; stacks on D | | | |
+| E2. Saved | not started; stacks on E | | | |
+| F. Matching | `matching` (Opus) | `.worktrees/stardroid-mu` | `feature/search-matching` | #1527 |
+
+D–F run in the herdr tab "search find". #1521, #1522 and #1523 (A–C) merged 2026-12-12.
+
+**The D/F seam.** #1527 (F) and #1528 (D) conflict in `RoomCatalogRepository.kt`, and
+once merged, F's new queries fail KSP. Whichever merges second: D's new `SearchHit` fields
+(`primaryName`, `type`, `typeName`, `layerKind`, `magnitude`) go into F's shared
+`toSearchHits`, which loads the display names itself with `dao.namesFor`, so did-you-mean
+rows get them too. F's `searchJoinedNameRows` and `nameRowsFor` also select `o.type`.
+A worked resolution is the local test build in `.worktrees/stardroid-iota` (commits
+`04cf1b16d` and `7d22732eb`; never push it), installed on the Pixel 5 on 2026-12-12 with
+AR and sharing forced on.
 
 ### State on 2026-12-12 (end of first session)
 
@@ -388,14 +411,12 @@ runs `battle-of-the-bots` on it.
   ring's `searchBarTopPx` (the ring's `bottomInsetPx`); `targetStatus` uses
   `separationDeg()` (the ring removed `normalizedSeparation`); `TargetStatus` moves after the
   `SearchGeometry` object; keep the chip's `drawCrosshair`.
-- **Test build:** `.worktrees/stardroid-iota`, detached, local-only merge of all three PRs
-  (heads `0471e8348`, `489887c2e`, `36190a934`) at `6c984aa98`, with **AR forced on**
-  in `MapRoute.kt` (marked "LOCAL TEST BUILD ONLY"; never push it). Installed on the Pixel 5
-  for the maintainer to test the ring, AR and haptics. Reset the worktree with
-  `git -C .worktrees/stardroid-iota switch --detach origin/master` when done.
-- **#1528 (D):** stacked on #1523; retarget to `master` once that merges. Device-tested on
-  the Pixel 5 (portrait, landscape, light, night, time travel); satellites untested on the
-  device (flag off in that build).
+- **Test build:** the maintainer device-tested a local merge of all three PRs (with AR and
+  sharing forced on) on the Pixel 5; done, and the worktree was reset on 2026-12-12. #1523
+  carries the same B/C resolution, plus ktlint fixes.
+- **#1528 (D):** merged with master after #1527 (F), resolving the seam above as in the
+  test build. Device-tested on the Pixel 5 (portrait, landscape, light, night, time travel);
+  satellites untested on the device (flag off in that build).
 - **To revisit:** whether search should carry an ARR brand glyph (the chip's crosshair is
   v1's design drawn in code, so GPL); the maintainer will come back to this.
 

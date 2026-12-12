@@ -30,8 +30,30 @@ class SearchMatchTest {
     }
 
     @Test
-    fun `the middle of a word is not a match - as in the catalog`() {
-        assertThat(bold("Betelgeuse", "geuse")).isEmpty()
+    fun `an in-word match bolds the part inside the word`() {
+        assertThat(bold("Betelgeuse", "geuse")).containsExactly("geuse")
+        assertThat(bold("Bételgeuse", "etel")).containsExactly("étel")
+    }
+
+    @Test
+    fun `a query run together bolds the words it spans - leaving the gaps plain`() {
+        assertThat(bold("NGC 224", "ngc22")).containsExactly("NGC", "22").inOrder()
+        assertThat(bold("TON 618", "ton618")).containsExactly("TON", "618").inOrder()
+        assertThat(bold("Crab Nebula", "abneb")).containsExactly("ab", "Neb").inOrder()
+    }
+
+    @Test
+    fun `word starts win over an in-word match`() {
+        // "on" + "ne" also sits inside the run-together name, but word starts come first.
+        assertThat(bold("Orion Nebula", "ori neb")).containsExactly("Ori", "Neb").inOrder()
+        assertThat(bold("Eta Carinae", "car")).containsExactly("Car")
+    }
+
+    @Test
+    fun `a name the query does not match still bolds the words it starts`() {
+        // A did-you-mean row: "betelguese" matches neither way.
+        assertThat(bold("Betelgeuse", "betelguese")).isEmpty()
+        assertThat(bold("Big Dipper", "big diper")).containsExactly("Big")
     }
 
     @Test

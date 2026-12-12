@@ -15,11 +15,14 @@ import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.Equipment
 import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.Figure
+import com.google.android.stardroid.catalog.FuzzyMatch
+import com.google.android.stardroid.catalog.FuzzyNameMatcher
 import com.google.android.stardroid.catalog.GalleryItem
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
+import com.google.android.stardroid.catalog.NameMatch
 import com.google.android.stardroid.catalog.NameNormalizer
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.SearchHit
@@ -35,8 +38,8 @@ import kotlinx.coroutines.withContext
 
 /**
  * The Room-backed [CatalogRepository] (catalog-and-schema.md). SQL narrows to candidates
- * (FTS word-prefix match, locale-chain restriction); Kotlin resolves the winners (best name
- * per object along the fallback chain, search ranking) — see [CatalogDao].
+ * (FTS word-prefix match, then an in-word scan, locale-chain restriction); Kotlin resolves the
+ * winners (best name per object along the fallback chain, search ranking) — see [CatalogDao].
  */
 class RoomCatalogRepository(
     database: SkyMapDatabase,
@@ -101,68 +104,172 @@ class RoomCatalogRepository(
         locale: LocaleSpec,
         limit: Int,
     ): List<SearchHit> {
-        val normalizedPrefix = NameNormalizer.normalize(prefix)
+        val query = NameNormalizer.normalize(prefix)
         // The indexed text went through the same normalization, so these are exactly the words
         // the `simple` tokenizer stored. Only lowercase letters, marks and digits survive it, so
         // no FTS syntax — including the uppercase-only AND/OR/NOT keywords — can leak through.
-        val terms = normalizedPrefix.split(' ').filter { it.isNotEmpty() }
+        val terms = query.split(' ').filter { it.isNotEmpty() }
         if (terms.isEmpty() || limit <= 0) return emptyList()
         val ftsQuery = terms.joinToString(" ") { "$it*" }
         // Over-fetch relative to the display limit: the candidate set is name rows, several per
         // object across the locale chain, and the Kotlin ranking below still needs something to
         // rank (audit-2026-08 M3).
         val candidateLimit = limit * SEARCH_CANDIDATE_OVERFETCH
-        val candidates =
-            dao.searchNameRows(ftsQuery, locale.fallbackChain, normalizedPrefix, candidateLimit)
-        if (candidates.isEmpty()) return emptyList()
+        val chain = locale.fallbackChain
+        val wordStarts =
+            rankByNameMatch(
+                dao.searchNameRows(ftsQuery, chain, query, candidateLimit),
+                query,
+                locale,
+            )
+        // In-word matches only fill what the word-start ones leave, and always rank below them,
+        // so the scan is skipped whenever it could not change the answer.
+        val ranked =
+            if (wordStarts.size >= limit) {
+                wordStarts
+            } else {
+                val joinedQuery = NameMatch.joined(query)
+                val found = wordStarts.mapTo(HashSet()) { it.row.objectId }
+                val inner =
+                    dao.searchJoinedNameRows(
+                        joinedQuery,
+                        anywhere = joinedQuery.length >= NameMatch.MIN_SUBSTRING_LENGTH,
+                        locales = chain,
+                        candidateLimit = candidateLimit,
+                    ).filter { it.objectId !in found }
+                // Re-sorted, not appended: under a tight candidate limit the scan can return a
+                // name prefix that FTS cut.
+                (wordStarts + rankByNameMatch(inner, query, locale)).sortedWith(rankedOrder())
+            }
+        return toSearchHits(ranked.take(limit).map { it.row }, locale)
+    }
 
+    /**
+     * Each candidate object's best-matching name under [NameMatch], ranked. Rows that don't
+     * match [query] at all are dropped.
+     */
+    private suspend fun rankByNameMatch(
+        candidates: List<SearchNameRow>,
+        query: String,
+        locale: LocaleSpec,
+    ): List<Scored<NameMatch>> {
+        if (candidates.isEmpty()) return emptyList()
         // Whole-object locale fallback (D33): once an object is translated, only its winning
         // locale's names are searchable, so a request locale never matches — and so never
         // displays — the English rows that its own translation shadows. Universal designations
         // ("M31") stay matchable everywhere. The full row set decides the winner, not just the
         // matched rows: "Seven Sisters" must lose to a French translation that "sev" never hit.
-        val allNames =
+        val winners =
             dao.namesFor(candidates.map { it.objectId }.distinct(), locale.fallbackChain)
                 .groupBy { it.objectId }
-        val winners = allNames.mapValues { (_, names) -> names.winningLocale(locale) { it.locale } }
-        val rows = candidates.filter { it.locale.isEmpty() || it.locale == winners[it.objectId] }
-        if (rows.isEmpty()) return emptyList()
+                .mapValues { (_, names) -> names.winningLocale(locale) { it.locale } }
+        return candidates
+            .filter { it.isSearchable(winners) }
+            .mapNotNull { row -> NameMatch.of(row.nameNormalized, query)?.let { Scored(row, it) } }
+            .bestPerObject(locale)
+    }
 
-        // Shared ranking head: exact name (else "M1" loses to M10-M19 when M1 has a primary
-        // common name), then whole-name prefix, then primary-name status.
-        val matchQuality =
-            compareByDescending<SearchNameRow> { it.nameNormalized == normalizedPrefix }
-                .thenByDescending { it.nameNormalized.startsWith(normalizedPrefix) }
-                .thenByDescending { it.isPrimary }
-        // Best matched name per object: match quality, then locale specificity.
+    override suspend fun didYouMean(
+        query: String,
+        locale: LocaleSpec,
+        limit: Int,
+    ): List<SearchHit> {
+        val matcher = FuzzyNameMatcher(NameNormalizer.normalize(query))
+        if (matcher.maxDistance < 0 || limit <= 0) return emptyList()
+        val chain = locale.fallbackChain
+        // Names only, no joins; full rows load for the closest objects alone.
+        val keys = dao.nameKeysInChain(chain)
+        val (winners, closestIds) =
+            withContext(backgroundContext) {
+                // Every chain name of each object is here, so this decides D33's winning locale
+                // exactly as search's namesFor lookup does.
+                val winners =
+                    keys.groupBy { it.objectId }
+                        .mapValues { (_, names) -> names.winningLocale(locale) { it.locale } }
+                // The head of rankedOrder; the rest of it needs the full rows.
+                val head =
+                    compareBy<Pair<FuzzyMatch, Boolean>> { it.first }
+                        .thenByDescending { it.second }
+                val best = HashMap<String, Pair<FuzzyMatch, Boolean>>()
+                for (key in keys) {
+                    if (key.locale.isNotEmpty() && key.locale != winners[key.objectId]) continue
+                    val candidate = (matcher.match(key.nameNormalized) ?: continue) to key.isPrimary
+                    val previous = best[key.objectId]
+                    if (previous == null || head.compare(candidate, previous) < 0) {
+                        best[key.objectId] = candidate
+                    }
+                }
+                // Keep everything tied with the limit-th object: the full order may reorder ties.
+                val cutoff = best.values.sortedWith(head).getOrNull(limit - 1)
+                winners to
+                    best.filterValues { cutoff == null || head.compare(it, cutoff) <= 0 }.keys
+            }
+        if (closestIds.isEmpty()) return emptyList()
+        val closest =
+            closestIds.chunked(MAX_IDS_PER_QUERY)
+                .flatMap { dao.nameRowsFor(it, chain) }
+                .filter { it.isSearchable(winners) }
+                .mapNotNull { row -> matcher.match(row.nameNormalized)?.let { Scored(row, it) } }
+                .bestPerObject(locale)
+                .take(limit)
+        return toSearchHits(closest.map { it.row }, locale)
+    }
+
+    /** The whole-object rule of [rankByNameMatch]: winning locale or universal rows only. */
+    private fun SearchNameRow.isSearchable(winners: Map<String, String?>): Boolean =
+        locale.isEmpty() || locale == winners[objectId]
+
+    /**
+     * One row per object, its best-scoring name, ranked. The score leads both orders; then the
+     * name that wins within an object is the primary, most specific locale one, and objects
+     * rank as [rankedOrder] says.
+     */
+    private fun <S : Comparable<S>> List<Scored<S>>.bestPerObject(
+        locale: LocaleSpec,
+    ): List<Scored<S>> {
         val bestNameOrder =
-            matchQuality
-                .thenBy { locale.fallbackChain.indexOf(it.locale) }
-                .thenBy { it.name }
-        val rankedOrder =
-            matchQuality
-                // Unlayered objects (Sun, Moon, planets, non-Earth moons and black holes — none
-                // rendered by any layer) outrank layered ones at equal match quality: they're
-                // searched far more often than stars, yet rarely carry a fixed magnitude to sort
-                // by (#1016).
-                .thenByDescending { it.layerKind == null }
-                // Brighter (smaller magnitude) first; unknown magnitude last.
-                .thenBy { it.magnitude ?: Double.MAX_VALUE }
-                .thenBy { it.name }
-        val bestPerObject =
-            rows.groupBy { it.objectId }.map { (_, matches) -> matches.minWith(bestNameOrder) }
-        val ranked = bestPerObject.sortedWith(rankedOrder).take(limit)
+            compareBy<Scored<S>> { it.score }
+                .thenByDescending { it.row.isPrimary }
+                .thenBy { locale.fallbackChain.indexOf(it.row.locale) }
+                .thenBy { it.row.name }
+        return groupBy { it.row.objectId }
+            .map { (_, matches) -> matches.minWith(bestNameOrder) }
+            .sortedWith(rankedOrder())
+    }
 
-        val subtexts = resolveSearchSubtexts(ranked.map { it.objectId }, locale)
-        val typeNames = ranked.map { it.type }.distinct().associateWith { typeNameFor(it, locale) }
-        return ranked.map { row ->
-            val position = resolvePosition(row.ra, row.dec, row.parentRa, row.parentDec)
+    /**
+     * Search's ranking: how well the name matched ([NameMatch] puts an exact name first, so "M1"
+     * beats M10-M19 even when M1 has a primary common name), then primary-name status, then the
+     * tiebreaks below.
+     */
+    private fun <S : Comparable<S>> rankedOrder(): Comparator<Scored<S>> =
+        compareBy<Scored<S>> { it.score }
+            .thenByDescending { it.row.isPrimary }
+            // Unlayered objects (Sun, Moon, planets, non-Earth moons and black holes — none
+            // rendered by any layer) outrank layered ones at equal match quality: they're
+            // searched far more often than stars, yet rarely carry a fixed magnitude to sort
+            // by (#1016).
+            .thenByDescending { it.row.layerKind == null }
+            // Brighter (smaller magnitude) first; unknown magnitude last.
+            .thenBy { it.row.magnitude ?: Double.MAX_VALUE }
+            .thenBy { it.row.name }
+
+    private suspend fun toSearchHits(
+        rows: List<SearchNameRow>,
+        locale: LocaleSpec,
+    ): List<SearchHit> {
+        val ids = rows.map { it.objectId }
+        val subtexts = resolveSearchSubtexts(ids, locale)
+        // Each hit's display name, so a row matched by an alias can show it (search.md, frame 2).
+        val allNames = dao.namesFor(ids, locale.fallbackChain).groupBy { it.objectId }
+        val typeNames = rows.map { it.type }.distinct().associateWith { typeNameFor(it, locale) }
+        return rows.map { row ->
             val displayName = allNames[row.objectId].bestName(locale)
             SearchHit(
                 id = CelestialObjectId(row.objectId),
                 name = row.name,
                 subtext = subtexts[row.objectId],
-                position = position,
+                position = resolvePosition(row.ra, row.dec, row.parentRa, row.parentDec),
                 searchFovDeg =
                     resolveSearchFov(
                         row.ra,
@@ -461,6 +568,9 @@ class RoomCatalogRepository(
          * is 400 — raise either number together with a chunked lookup, not on its own.
          */
         const val SEARCH_CANDIDATE_OVERFETCH = 20
+
+        /** Ids per `IN` list, clear of SQLite's 999-variable ceiling with the locale chain. */
+        const val MAX_IDS_PER_QUERY = 900
     }
 }
 
@@ -473,3 +583,9 @@ internal val LayerKind.dbCode: String
             LayerKind.CONSTELLATIONS -> "constellations"
             LayerKind.METEOR_SHOWERS -> "meteor_showers"
         }
+
+/** A candidate name row and how well it matched. */
+private data class Scored<S : Comparable<S>>(
+    val row: SearchNameRow,
+    val score: S,
+)

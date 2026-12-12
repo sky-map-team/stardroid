@@ -140,6 +140,8 @@ object FixtureCatalog {
                     // A secondary designation that is a prefix of "Mars"/"Marsic".
                     name("star/altair", "", "Mar", isPrimary = false),
                     name("star/alderamin", "en", "Alderamin"),
+                    // A secondary designation starting "ars", which Mars and Marsic hold mid-word.
+                    name("star/alderamin", "", "Ars 1", isPrimary = false),
                     name("planet/mars", "en", "Mars"),
                     name("star/marsic", "en", "Marsic"),
                     name("dso/m31", "en", "Andromeda Galaxy"),
