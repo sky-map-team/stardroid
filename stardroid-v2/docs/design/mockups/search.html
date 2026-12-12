@@ -130,6 +130,8 @@
            align-items: center; gap: 6px; font-size: 13px; color: #cfd8ea;
            border: 1px solid #3a4569; }
   .bchip b { color: #ffd489; font-weight: 400; }
+  .bchip.sel { background: #3a3220; border-color: #ffd489; color: #fff; }
+  .svh .more { float: right; color: #ffd489; font-weight: 400; }
   .svbody { flex: 1; overflow: hidden; padding: 0 14px; }
   .svh { font-size: 12.5px; color: #A9B4D0; margin: 14px 0 4px; font-weight: 500; }
   .recents { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -825,14 +827,16 @@ function kb(goLabel) {
     <div class="kr"><span class="w">⇧</span>${'zxcvbnm'.split('').map(k => `<span>${k}</span>`).join('')}<span class="w">⌫</span></div>
     <div class="kr"><span class="w">?123</span><span>,</span><span class="sp"></span><span>.</span><span class="go">${goLabel || '⌕'}</span></div></div>`;
 }
-const BROWSE = `<div class="browse"><span class="bchip"><b>●</b>Planets</span><span class="bchip"><b>✧</b>Constellations</span>
-  <span class="bchip"><b>◌</b>Deep sky</span><span class="bchip"><b>⌖</b>Satellites</span><span class="bchip"><b>☄</b>Meteor showers</span></div>`;
+const CHIPS = [['●', 'Planets'], ['✧', 'Constellations'], ['◌', 'Deep sky'], ['⌖', 'Satellites'], ['☄', 'Meteor showers']];
+const browse = sel => `<div class="browse">${CHIPS.filter(([, n]) => !sel || n === sel)
+  .map(([g, n]) => `<span class="bchip${n === sel ? ' sel' : ''}">${n === sel ? '✓' : `<b>${g}</b>`}${n}</span>`).join('')}</div>`;
+const BROWSE = browse();
 const res = (ico, cls, name, sub, vis) => `<div class="res"><span class="ico ${cls}">${ico}</span><div class="rt">
   <div class="rn">${name}</div><div class="rs"><span class="dot ${vis || ''}"></span>${sub}</div></div><span class="rinfo"></span></div>`;
 function svFrame(host, caption, field, body, opts = {}) {
   figure(host, caption, `<div class="screen sv">
     <div class="svbar"><span class="ic">←</span><span class="field">${field}</span><span class="ic">${field.includes('ph') ? '' : '✕'}</span></div>
-    ${opts.band || ''}${opts.browse === false ? '' : BROWSE}<div class="svbody">${body}</div>${kb()}</div>`);
+    ${opts.band || ''}${opts.browse === false ? '' : opts.filter ? browse(opts.filter) : BROWSE}<div class="svbody">${body}</div>${kb()}</div>`);
 }
 
 // today
@@ -842,10 +846,13 @@ skyFrame('f-today', '<b>0b. Today, found.</b> The ring expands away from the tar
   { cam: { az: 105, alt: 42 }, target: 'jupiter', style: 'v1', foundSince: 0, since: 600 });
 
 // find
-svFrame('f-find', '<b>1. Opened, nothing typed yet.</b> Browse chips, recent searches (issue 40), and what is up now, so the view is useful before you type. Coordinates move from the supporting text to a tip.',
+svFrame('f-find', '<b>1. Opened, nothing typed yet.</b> Browse chips, your favorites with whether they are up, recent searches (issue 40), and what is up now, so the view is useful before you type. Coordinates move from the supporting text to a tip. Favorites are starred from the info card.',
   '<span class="ph">Planets, stars, constellations…</span><span class="caret"></span>',
-  `<div class="svh">Recent</div><div class="recents"><span class="rchip"><i>↺</i>Jupiter</span>
-   <span class="rchip"><i>↺</i>ISS</span><span class="rchip"><i>↺</i>Andromeda Galaxy</span><span class="rchip"><i>↺</i>M13</span></div>
+  `<div class="svh">Favorites<span class="more">All 7</span></div>
+   ${res('◌', 'dso', 'Andromeda Galaxy <em>M31</em>', 'Galaxy · high in the north-east', 'up')}
+   ${res('◌', 'dso', 'Ring Nebula <em>M57</em>', 'Nebula · rises at 23:10', '')}
+   <div class="svh">Recent</div><div class="recents"><span class="rchip"><i>↺</i>Jupiter</span>
+   <span class="rchip"><i>↺</i>ISS</span><span class="rchip"><i>↺</i>M13</span></div>
    <div class="svh">Up now</div>
    ${res('●', 'planet', 'Jupiter', 'Planet · high in the east', 'up')}
    ${res('⌖', 'sat', 'ISS', 'Passes at 19:42 · in 12 min', 'soon')}
@@ -856,17 +863,22 @@ svFrame('f-find', '<b>2. Typing “ori”.</b> Every row says what the object is
    ${res('◌', 'dso', '<b>Ori</b>on Nebula <em>M42</em>', 'Nebula in Orion · binoculars', 'up')}
    ${res('✧', 'con', '<b>Ori</b>on’s Belt', 'Star pattern in Orion', 'up')}
    ${res('✦', 'star', 'Betelgeuse <em>α <b>Ori</b>onis</em>', 'Star in Orion · high in the south-east', 'up')}
-   ${res('☄', 'shower', '<b>Ori</b>onids', 'Meteor shower · next peak 21 Oct 2027', '')}`, { browse: false });
+   ${res('☄', 'shower', '<b>Ori</b>onids', 'Meteor shower · next peak 21 Oct 2027', '')}`);
+svFrame('f-find', '<b>2b. A browse chip is a filter.</b> With nothing typed it lists the category, what is up first. Type and it narrows the results; tap ✓ to clear it.',
+  'm3<span class="caret"></span>',
+  `${res('◌', 'dso', 'Globular cluster <em><b>M3</b></em>', 'Cluster in Canes Venatici · rises at 01:20', '')}
+   ${res('◌', 'dso', 'Andromeda Galaxy <em><b>M3</b>1</em>', 'Galaxy · high in the north-east', 'up')}
+   ${res('◌', 'dso', 'Triangulum Galaxy <em><b>M3</b>3</em>', 'Galaxy · binoculars · high in the east', 'up')}`, { filter: 'Deep sky' });
 svFrame('f-find', '<b>3. A near miss.</b> Today a typo is a dead end, and #1199 puts v2\'s failed-search rate at about 46%. A close spelling gets offered instead.',
   'betelguese<span class="caret"></span>',
   `<div class="dym"><div class="dymhead">No match for “betelguese”. Did you mean:</div>
-   ${res('✦', 'star', 'Betelgeuse', 'Star in Orion · high in the south-east', 'up')}</div>`, { browse: false });
+   ${res('✦', 'star', 'Betelgeuse', 'Star in Orion · high in the south-east', 'up')}</div>`);
 svFrame('f-find', '<b>4. Coordinates.</b> Typed coordinates become a result rather than a hint, with what is nearby.',
   '5h35m -5<span class="caret"></span>',
   `${res('⊕', 'coord', 'RA 05h 35m, Dec −5° 00′', 'Coordinates · in Orion, up now', 'up')}
    <div class="svh">Near there</div>
    ${res('◌', 'dso', 'Orion Nebula <em>M42</em>', 'Nebula · 0.4° away', 'up')}
-   ${res('✦', 'star', 'Hatysa <em>ι Orionis</em>', 'Star · 0.6° away', 'up')}`, { browse: false });
+   ${res('✦', 'star', 'Hatysa <em>ι Orionis</em>', 'Star · 0.6° away', 'up')}`);
 
 // go to
 skyFrame('f-go', '<b>5. Looking: v1\'s ring, no dim.</b> The ring and arrow stay in the centre, tinted amber (near) to blue (far), with the angle under them. Nothing is dimmed and the chrome stays. The chip gives the direction in words, with ⓘ and ✕.',
@@ -893,7 +905,7 @@ svFrame('f-other', '<b>11. Searching while travelling.</b> A band says which sky
   'pers<span class="caret"></span>',
   `${res('☄', 'shower', '<b>Pers</b>eids', 'Meteor shower · peak tonight · radiant high in the NE', 'up')}
    ${res('✧', 'con', '<b>Pers</b>eus', 'Constellation · high in the north-east', 'up')}`,
-  { browse: false, band: '<div class="ttband">⏱ Searching the sky on Thu 12 Aug 2027, 02:00</div>' });
+  { band: '<div class="ttband">⏱ Searching the sky on Thu 12 Aug 2027, 02:00</div>' });
 skyFrame('f-other', '<b>12. AR.</b> The same ring over the camera image. The shutter keeps its place, which also fixes the time-travel review finding where the search bar covered it, and the centred buttons stay up.',
   { cam: { az: 190, alt: 14 }, target: 'jupiter', ar: true, chrome: true });
 skyFrame('f-other', '<b>12b. For comparison: buttons bottom-anchored.</b> Frame 10 with the button column at the bottom. The chip has to squeeze left of it, and the column has to ride up on the player.',

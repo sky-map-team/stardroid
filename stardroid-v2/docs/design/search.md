@@ -8,7 +8,7 @@ a proper UX design). No decision number is reserved yet. Progress is in
 
 Mockup: **[`mockups/search.html`](mockups/search.html)**. Open it from a checkout. It
 has an interactive phone (drag the sky, switch target, guidance style, ring colours,
-Zone B placement, mode, time travel, AR and night) and 18 storyboard frames, numbered
+Zone B placement, mode, time travel, AR and night) and 19 storyboard frames, numbered
 0a–12b below.
 
 ## Direction from the maintainer (2026-12-12)
@@ -92,6 +92,7 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
 - **Empty state:**
   - a row of browse chips: Planets, Constellations, Deep sky, Satellites, Meteor
     showers;
+  - **Favorites**, as result rows with their visibility line (decision 9);
   - **Recent** searches (#40);
   - **Up now**, from the Tonight highlights (D151; decision 1 below);
   - a one-line coordinates tip, which replaces today's supporting-text hint.
@@ -198,21 +199,31 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
 1. **Up now** reuses the Tonight highlights (D151), capped at about four rows. Tonight's
    **Find** opens the same go-to.
 2. **The Search button while a target is held** opens the view with an empty field; the
-   held target is first in Recent. A new search replaces it.
+   held target is first in Recent. A new search replaces it. (The alternative was the
+   target's name pre-filled and selected.)
 3. **Constellations and asterisms** (the catalog has asterisms, e.g. the Summer Triangle)
    go to their centre point. "Frame this region" (Milky Way #1292, sky-legibility §4.4,
-   §6.2) is later work.
-4. **Browse chips** list that category, what is up now first, then by brightness. Deep
-   sky is the Messier objects and the curated objects, not the whole catalog. The
-   Satellites chip shows only when the satellites flag is on.
+   §6.2) is later work: #1525.
+4. **Browse chips are filters** (frame 2b). With nothing typed, a chip lists its
+   category, what is up now first, then by brightness. With text typed, it narrows the
+   results; the chips stay visible while typing, and the selected one shows ✓ and clears
+   on a tap. Deep sky is the Messier objects and the curated objects when browsing, the
+   whole catalog when filtering a query. The Satellites chip shows only when the
+   satellites flag is on.
 5. **Below the horizon:** a row reads "Rises at 21:14" when the object rises within 24
    hours, otherwise "Below the horizon".
 6. **Recent:** the last eight searches, coordinates included, kept on the device, with a
    **Clear** link.
 7. **Analytics:** the `search` event gains a `source` parameter: `typed`, `recent`,
-   `browse`, `up_now` or `did_you_mean`. Fixed values, no user text; `PRIVACY_POLICY.md`
+   `browse`, `up_now`, `favorite` or `did_you_mean`. Fixed values, no user text; `PRIVACY_POLICY.md`
    changes with it. It is what will show whether the failed-search rate (#1199) drops.
 8. **Did you mean** shows only when nothing matches (frame 3), not under real matches.
+9. **Favorites** (added by the maintainer). A star in the info card's header adds or
+   removes an object; that is the only place to change it. The search view's empty state
+   shows a **Favorites** section above Recent (frame 1): result rows with the visibility
+   line, so it doubles as "are my favorites up?", the first few and then **All n**.
+   Kept on the device, like Recent. Picking one logs `search` with `source` `favorite`;
+   starring logs `favorite_set_ev` (`object_name`, `on`), with the privacy-policy change.
 
 ## Open questions
 
@@ -266,6 +277,8 @@ A, B and C are built (see Build status). D–F follow, decided above.
   6), Up now (decision 1), the browse chips (decision 4), the coordinates tip; the
   Search button's empty-field behaviour (decision 2). `source` values `recent`, `up_now`,
   `browse`.
+- **E2. Favorites** (decision 9; stacked on E): the info card's star, the store, the
+  Favorites section and its **All n** list, `source` `favorite` and `favorite_set_ev`.
 - **F. Matching** (from master, in parallel): fuzzy did-you-mean over the catalog's
   names, substring matching (#971), the #1199 aliases; works on both platforms' catalog.
   Then, on top of D, frame 3's near-miss section (decision 8) and `source`
