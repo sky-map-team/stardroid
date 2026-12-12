@@ -1,0 +1,605 @@
+/*
+ * Copyright (c) 2026 Penterakt LLC.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.google.android.stardroid.ui.search
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.windowInsetsPadding
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextField
+import androidx.compose.material3.TextFieldDefaults
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.AnnotatedString
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextRange
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.TextFieldValue
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.SearchHit
+import com.google.android.stardroid.catalog.SolarSystemIds
+import com.google.android.stardroid.settings.SkyCheck
+import com.google.android.stardroid.ui.common.SystemBackHandler
+import com.google.android.stardroid.ui.common.formattedStringResource
+import com.google.android.stardroid.ui.common.rememberDateTimeFormatter
+import com.google.android.stardroid.ui.common.rememberTimeFormatter
+import com.google.android.stardroid.ui.common.rememberWeekdayTimeFormatter
+import com.google.android.stardroid.ui.objectinfo.kindIcon
+import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.ic_layer_solar_system
+import com.google.android.stardroid.ui.resources.search_clear_description
+import com.google.android.stardroid.ui.resources.search_close_description
+import com.google.android.stardroid.ui.resources.search_coordinates_hint
+import com.google.android.stardroid.ui.resources.search_coordinates_kind
+import com.google.android.stardroid.ui.resources.search_direction_east
+import com.google.android.stardroid.ui.resources.search_direction_north
+import com.google.android.stardroid.ui.resources.search_direction_north_east
+import com.google.android.stardroid.ui.resources.search_direction_north_west
+import com.google.android.stardroid.ui.resources.search_direction_south
+import com.google.android.stardroid.ui.resources.search_direction_south_east
+import com.google.android.stardroid.ui.resources.search_direction_south_west
+import com.google.android.stardroid.ui.resources.search_direction_west
+import com.google.android.stardroid.ui.resources.search_hint
+import com.google.android.stardroid.ui.resources.search_near_there
+import com.google.android.stardroid.ui.resources.search_no_match
+import com.google.android.stardroid.ui.resources.search_result_info_description
+import com.google.android.stardroid.ui.resources.search_row_detail
+import com.google.android.stardroid.ui.resources.search_separation
+import com.google.android.stardroid.ui.resources.search_standing_on_earth
+import com.google.android.stardroid.ui.resources.search_status_below_horizon
+import com.google.android.stardroid.ui.resources.search_travel_band
+import com.google.android.stardroid.ui.resources.search_visibility_high
+import com.google.android.stardroid.ui.resources.search_visibility_low
+import com.google.android.stardroid.ui.resources.search_visibility_midway
+import com.google.android.stardroid.ui.resources.search_visibility_next_pass
+import com.google.android.stardroid.ui.resources.search_visibility_overhead
+import com.google.android.stardroid.ui.resources.search_visibility_passes_at
+import com.google.android.stardroid.ui.resources.search_visibility_rises
+import com.google.android.stardroid.ui.resources.search_visibility_too_faint
+import com.google.android.stardroid.ui.theme.statusColors
+import kotlinx.datetime.Instant
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.stringResource
+
+/**
+ * The search view (search.md, "Find"): a full-screen page over the map, replacing v1's search
+ * dialog. Each result says what it is and whether it can be seen; ⓘ calls [onInfo] to open its
+ * card without going there, and a tap goes there through the view model's go-to, which ends
+ * the view (the host closes it when a target engages). Typed coordinates become a result with
+ * the objects near them. [travelling] adds frame 11's band: visibility is then for the
+ * travelled time, which is the map's.
+ *
+ * Not a dialog: a lazy list inside a popup crashed Compose on iOS as its items changed (#1104).
+ * Drawn in the map's own composition, the list can be lazy.
+ */
+@Composable
+fun SearchView(
+    viewModel: SearchViewModel,
+    travelling: Boolean,
+    nightMode: Boolean,
+    onInfo: (CelestialObjectId) -> Unit,
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    // The field keeps its own text rather than showing the view model's: that StateFlow lags a
+    // frame behind the keyboard, and a recomposition in the gap put the cursor back to the start,
+    // so on iOS "Mars" could come out as "arsM" (#1104). Saveable with its cursor, which starts at
+    // the end, so typing after a rotation carries on where it was.
+    var field by rememberSaveable(stateSaver = TextFieldValue.Saver) {
+        val query = viewModel.query.value
+        mutableStateOf(TextFieldValue(query, TextRange(query.length)))
+    }
+    val text = field.text
+    val results by viewModel.results.collectAsStateWithLifecycle()
+    val noResults by viewModel.noResults.collectAsStateWithLifecycle()
+    val standingOnEarth by viewModel.standingOnEarth.collectAsStateWithLifecycle()
+    // The map's time when the view opened, for the band until the first results carry theirs.
+    val openedAt = remember { viewModel.skyTime() }
+    // After process death the field is restored but the view model starts empty: catch it up.
+    LaunchedEffect(Unit) {
+        if (viewModel.query.value != field.text) viewModel.setQuery(field.text)
+    }
+    val focusManager = LocalFocusManager.current
+    // Dragging the list puts the keyboard away, as a search page should.
+    val hideKeyboardOnDrag =
+        remember(focusManager) {
+            object : NestedScrollConnection {
+                override fun onPreScroll(
+                    available: Offset,
+                    source: NestedScrollSource,
+                ): Offset {
+                    if (source == NestedScrollSource.UserInput) focusManager.clearFocus()
+                    return Offset.Zero
+                }
+            }
+        }
+    SystemBackHandler(enabled = true, onBack = onDismiss)
+
+    Surface(
+        modifier = modifier.fillMaxSize(),
+        color = MaterialTheme.colorScheme.surface,
+        contentColor = MaterialTheme.colorScheme.onSurface,
+    ) {
+        Column(Modifier.windowInsetsPadding(WindowInsets.safeDrawing)) {
+            SearchField(
+                value = field,
+                onValueChange = {
+                    // A cursor move is no new query, and mustn't clear "no match".
+                    if (it.text != field.text) viewModel.setQuery(it.text)
+                    field = it
+                },
+                onSearch = { viewModel.submit(SearchSource.TYPED) },
+                onClose = onDismiss,
+            )
+            if (travelling) TravelBand(results.at ?: openedAt)
+            // Slice E: the browse chips (decision 4) go here, above the list.
+            val query = text.trim()
+            // Results for an older query linger until the debounce catches up: show those
+            // rather than flashing "no match" at every keystroke.
+            val answered = results.query == query
+            LazyColumn(
+                contentPadding = PaddingValues(bottom = 16.dp),
+                modifier = Modifier.fillMaxSize().nestedScroll(hideKeyboardOnDrag),
+            ) {
+                if (standingOnEarth) {
+                    item(
+                        key = "earth",
+                    ) { Note(stringResource(Res.string.search_standing_on_earth)) }
+                }
+                when {
+                    query.isEmpty() -> emptyState()
+                    results.coordinates != null -> {
+                        coordinateResults(results, nightMode, viewModel, onInfo)
+                    }
+                    !results.isEmpty -> {
+                        items(results.rows, key = { it.hit.id.value }) { row ->
+                            HitRow(row, results.query, nightMode, viewModel, onInfo)
+                        }
+                    }
+                    answered || noResults -> noMatch(query)
+                }
+            }
+        }
+    }
+}
+
+/** Slice E's empty state (frame 1) replaces this; until then, the coordinates hint. */
+private fun LazyListScope.emptyState() {
+    item(key = "empty") { Note(stringResource(Res.string.search_coordinates_hint)) }
+}
+
+/** Slice F puts the near misses ("Did you mean", frame 3, decision 8) under this line. */
+private fun LazyListScope.noMatch(query: String) {
+    item(key = "no-match") { Note(formattedStringResource(Res.string.search_no_match, query)) }
+}
+
+private fun LazyListScope.coordinateResults(
+    results: SearchResults,
+    nightMode: Boolean,
+    viewModel: SearchViewModel,
+    onInfo: (CelestialObjectId) -> Unit,
+) {
+    val coordinates = results.coordinates ?: return
+    item(key = "coordinates") {
+        ResultRow(
+            icon = { CrosshairIcon() },
+            title = AnnotatedString(coordinates.label),
+            detail =
+                detailLine(
+                    stringResource(Res.string.search_coordinates_kind),
+                    coordinates.visibility.text(),
+                ),
+            dot = coordinates.visibility.dot,
+            nightMode = nightMode,
+            onClick = { viewModel.selectCoordinates(coordinates.raDec, SearchSource.TYPED) },
+            onInfo = null,
+        )
+    }
+    if (results.nearThere.isEmpty()) return
+    item(key = "near-there") { SectionHeader(stringResource(Res.string.search_near_there)) }
+    items(results.nearThere, key = { "near/" + it.hit.id.value }) { row ->
+        val separation =
+            row.separationDeg?.let { formattedStringResource(Res.string.search_separation, it) }
+        ResultRow(
+            icon = { KindIcon(row.hit) },
+            title = AnnotatedString(row.hit.name),
+            detail = detailLine(row.hit.whatItIs(), separation),
+            dot = row.visibility?.dot,
+            nightMode = nightMode,
+            onClick = { viewModel.select(row.hit, SearchSource.TYPED) },
+            onInfo = { onInfo(row.hit.id) },
+        )
+    }
+}
+
+@Composable
+private fun HitRow(
+    row: SearchRow,
+    query: String,
+    nightMode: Boolean,
+    viewModel: SearchViewModel,
+    onInfo: (CelestialObjectId) -> Unit,
+) {
+    val hit = row.hit
+    ResultRow(
+        icon = { KindIcon(hit) },
+        title = titleOf(hit, query),
+        detail = detailLine(hit.whatItIs(), row.visibility?.text()),
+        dot = row.visibility?.dot,
+        nightMode = nightMode,
+        onClick = { viewModel.select(hit, SearchSource.TYPED) },
+        onInfo = { onInfo(hit.id) },
+    )
+}
+
+/**
+ * The object's name with the typed part bold, and the name it matched when that was another
+ * of its names ("Betelgeuse  α Orionis").
+ */
+@Composable
+private fun titleOf(
+    hit: SearchHit,
+    query: String,
+): AnnotatedString {
+    val bold = SpanStyle(fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+    val aliasStyle =
+        SpanStyle(
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            fontSize = MaterialTheme.typography.bodyMedium.fontSize,
+        )
+    return remember(hit, query, bold, aliasStyle) {
+        buildAnnotatedString {
+            val primary = hit.primaryName
+            if (primary == null) {
+                appendMatched(hit.name, query, bold)
+            } else {
+                append(primary)
+                append("  ")
+                withStyle(aliasStyle) { appendMatched(hit.name, query, bold) }
+            }
+        }
+    }
+}
+
+private fun AnnotatedString.Builder.appendMatched(
+    text: String,
+    query: String,
+    bold: SpanStyle,
+) {
+    var at = 0
+    for (range in SearchMatch.ranges(text, query)) {
+        append(text.substring(at, range.first))
+        withStyle(bold) { append(text.substring(range.first, range.last + 1)) }
+        at = range.last + 1
+    }
+    append(text.substring(at))
+}
+
+/** What the object is: its curated subtext ("Moon of Jupiter"), else its type ("Nebula"). */
+private fun SearchHit.whatItIs(): String? =
+    (subtext ?: typeName)?.takeUnless { it.equals(primaryName ?: name, ignoreCase = true) }
+
+@Composable
+private fun detailLine(
+    what: String?,
+    visibility: String?,
+): String =
+    when {
+        what != null && visibility != null ->
+            formattedStringResource(Res.string.search_row_detail, what, visibility)
+        else -> what ?: visibility.orEmpty()
+    }
+
+@Composable
+private fun Visibility.text(): String {
+    val time = rememberTimeFormatter()
+    val weekdayTime = rememberWeekdayTimeFormatter()
+    return when (this) {
+        is Visibility.Up ->
+            when (height) {
+                Visibility.Height.OVERHEAD -> stringResource(Res.string.search_visibility_overhead)
+                Visibility.Height.HIGH ->
+                    formattedStringResource(Res.string.search_visibility_high, compass.word())
+                Visibility.Height.MIDWAY ->
+                    formattedStringResource(Res.string.search_visibility_midway, compass.word())
+                Visibility.Height.LOW ->
+                    formattedStringResource(Res.string.search_visibility_low, compass.word())
+            }
+        Visibility.TooFaint -> stringResource(Res.string.search_visibility_too_faint)
+        is Visibility.Rises -> formattedStringResource(Res.string.search_visibility_rises, time(at))
+        Visibility.BelowHorizon -> stringResource(Res.string.search_status_below_horizon)
+        is Visibility.Passes ->
+            if (withinDay) {
+                formattedStringResource(Res.string.search_visibility_passes_at, time(at))
+            } else {
+                formattedStringResource(Res.string.search_visibility_next_pass, weekdayTime(at))
+            }
+    }
+}
+
+@Composable
+private fun SkyCheck.Compass.word(): String =
+    stringResource(
+        when (this) {
+            SkyCheck.Compass.NORTH -> Res.string.search_direction_north
+            SkyCheck.Compass.NORTH_EAST -> Res.string.search_direction_north_east
+            SkyCheck.Compass.EAST -> Res.string.search_direction_east
+            SkyCheck.Compass.SOUTH_EAST -> Res.string.search_direction_south_east
+            SkyCheck.Compass.SOUTH -> Res.string.search_direction_south
+            SkyCheck.Compass.SOUTH_WEST -> Res.string.search_direction_south_west
+            SkyCheck.Compass.WEST -> Res.string.search_direction_west
+            SkyCheck.Compass.NORTH_WEST -> Res.string.search_direction_north_west
+        },
+    )
+
+@Composable
+private fun SearchField(
+    value: TextFieldValue,
+    onValueChange: (TextFieldValue) -> Unit,
+    onSearch: () -> Unit,
+    onClose: () -> Unit,
+) {
+    val focusRequester = remember { FocusRequester() }
+    // Focus can only be requested once the field has been placed. Saveable, so a rotation
+    // doesn't bring back a keyboard the user put away.
+    var hasRequestedFocus by rememberSaveable { mutableStateOf(false) }
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        modifier =
+            Modifier
+                .padding(start = 10.dp, end = 10.dp, top = 10.dp)
+                .fillMaxWidth()
+                .heightIn(min = FIELD_HEIGHT)
+                .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
+    ) {
+        IconButton(onClick = onClose) {
+            Icon(
+                Icons.AutoMirrored.Filled.ArrowBack,
+                stringResource(Res.string.search_close_description),
+            )
+        }
+        TextField(
+            value = value,
+            onValueChange = onValueChange,
+            placeholder = { Text(stringResource(Res.string.search_hint)) },
+            textStyle = MaterialTheme.typography.bodyLarge,
+            singleLine = true,
+            // Names aren't words: autocorrect would "fix" them as they're typed.
+            keyboardOptions =
+                KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { onSearch() }),
+            colors =
+                TextFieldDefaults.colors(
+                    focusedContainerColor = Color.Transparent,
+                    unfocusedContainerColor = Color.Transparent,
+                    focusedIndicatorColor = Color.Transparent,
+                    unfocusedIndicatorColor = Color.Transparent,
+                ),
+            modifier =
+                Modifier
+                    .weight(1f)
+                    .focusRequester(focusRequester)
+                    .onGloballyPositioned {
+                        if (!hasRequestedFocus) {
+                            hasRequestedFocus = true
+                            focusRequester.requestFocus()
+                        }
+                    },
+        )
+        if (value.text.isNotEmpty()) {
+            IconButton(onClick = {
+                onValueChange(TextFieldValue())
+                focusRequester.requestFocus()
+            }) {
+                Icon(Icons.Default.Close, stringResource(Res.string.search_clear_description))
+            }
+        }
+    }
+}
+
+/** Frame 11: which sky the results are for, in the time-travel player's colours. */
+@Composable
+private fun TravelBand(at: Instant) {
+    val dateTime = rememberDateTimeFormatter()
+    val colors = MaterialTheme.colorScheme
+    Text(
+        formattedStringResource(Res.string.search_travel_band, dateTime(at)),
+        style = MaterialTheme.typography.labelLarge,
+        color = colors.onTertiaryContainer,
+        modifier =
+            Modifier
+                .padding(start = 14.dp, end = 14.dp, top = 10.dp)
+                .fillMaxWidth()
+                .background(colors.tertiaryContainer, RoundedCornerShape(10.dp))
+                .border(
+                    BorderStroke(1.dp, colors.tertiary.copy(alpha = BAND_BORDER_ALPHA)),
+                    RoundedCornerShape(10.dp),
+                ).padding(horizontal = 12.dp, vertical = 7.dp),
+    )
+}
+
+@Composable
+private fun ResultRow(
+    icon: @Composable () -> Unit,
+    title: AnnotatedString,
+    detail: String,
+    dot: Visibility.Dot?,
+    nightMode: Boolean,
+    onClick: () -> Unit,
+    onInfo: (() -> Unit)?,
+) {
+    Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        modifier =
+            Modifier
+                .fillMaxWidth()
+                .clickable(onClick = onClick)
+                .heightIn(min = ROW_MIN_HEIGHT)
+                .padding(start = 16.dp, end = if (onInfo == null) 16.dp else 4.dp),
+    ) {
+        Box(
+            contentAlignment = Alignment.Center,
+            modifier =
+                Modifier
+                    .size(ICON_DISC)
+                    .background(MaterialTheme.colorScheme.surfaceContainerHigh, CircleShape),
+        ) { icon() }
+        Column(Modifier.weight(1f).padding(vertical = 6.dp)) {
+            Text(
+                title,
+                style = MaterialTheme.typography.bodyLarge,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                if (dot != null) StatusDot(dot, nightMode)
+                Text(
+                    detail,
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            }
+        }
+        if (onInfo != null) {
+            IconButton(onClick = onInfo) {
+                Icon(
+                    Icons.Outlined.Info,
+                    stringResource(Res.string.search_result_info_description),
+                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun StatusDot(
+    dot: Visibility.Dot,
+    nightMode: Boolean,
+) {
+    val color =
+        when (dot) {
+            Visibility.Dot.UP -> statusColors(nightMode).good
+            Visibility.Dot.SOON -> MaterialTheme.colorScheme.primary
+            Visibility.Dot.NOT_UP -> MaterialTheme.colorScheme.outline
+        }
+    Box(Modifier.size(DOT_SIZE).background(color, CircleShape))
+}
+
+/** The rail's layer icon (decision 4), so a kind looks the same everywhere. */
+@Composable
+private fun KindIcon(hit: SearchHit) {
+    Icon(
+        painterResource(hit.icon()),
+        contentDescription = null,
+        tint = MaterialTheme.colorScheme.primary,
+        modifier = Modifier.size(KIND_ICON),
+    )
+}
+
+// The Sun's type is a star, but it belongs with the planets, as on the rail.
+private fun SearchHit.icon(): DrawableResource =
+    when {
+        SolarSystemIds.bodyFor(id) != null -> Res.drawable.ic_layer_solar_system
+        else -> type?.let(::kindIcon) ?: Res.drawable.ic_layer_solar_system
+    }
+
+/** v1's crosshair, the search glyph, for a coordinates row. */
+@Composable
+private fun CrosshairIcon() {
+    val color = MaterialTheme.colorScheme.primary
+    Canvas(Modifier.size(KIND_ICON)) { drawCrosshair(center, size.minDimension / 2f, color) }
+}
+
+@Composable
+private fun SectionHeader(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.labelLarge,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp, bottom = 4.dp),
+    )
+}
+
+@Composable
+private fun Note(text: String) {
+    Text(
+        text,
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp),
+    )
+}
+
+private val FIELD_HEIGHT = 56.dp
+private val ROW_MIN_HEIGHT = 58.dp
+private val ICON_DISC = 36.dp
+private val KIND_ICON = 20.dp
+private val DOT_SIZE = 7.dp
+private const val BAND_BORDER_ALPHA = 0.42f

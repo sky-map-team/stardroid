@@ -228,7 +228,7 @@ private fun GallerySearchField(
     focusRequester: FocusRequester,
     onQueryChange: (String) -> Unit,
 ) {
-    // As in SearchDialog: focus can only be requested once the field has been placed.
+    // As in SearchView: focus can only be requested once the field has been placed.
     // Saveable, so a rotation doesn't bring back a keyboard the user dismissed.
     var hasRequestedFocus by rememberSaveable { mutableStateOf(false) }
     val keyboard = LocalSoftwareKeyboardController.current

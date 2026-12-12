@@ -141,9 +141,8 @@
   .res { display: flex; align-items: center; gap: 12px; min-height: 58px; }
   .ico { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center;
          background: #1A2342; font-size: 15px; flex: none; }
-  .ico.planet { color: #ffd489; } .ico.star { color: #e8edf7; } .ico.con { color: #7EC8E3; }
-  .ico.dso { color: #f0a6d0; } .ico.shower { color: #9ad08a; } .ico.coord { color: #ffd489; }
-  .ico.sat { color: #b8c7ff; }
+  /* As built: every kind in the accent colour, as on the rail (night mode turns it red). */
+  .ico { color: #ffd489; }
   .ico svg { width: 20px; height: 20px; }
   .rt { flex: 1; min-width: 0; }
   .rn { font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -895,36 +894,37 @@ skyFrame('f-today', '<b>0b. Today, found.</b> The ring expands away from the tar
 svFrame('f-find', '<b>1. Opened, nothing typed yet.</b> Browse chips, your saved objects with whether they are up, recent searches (issue 40), and what is up now, so the view is useful before you type. Coordinates move from the supporting text to a tip. Objects are saved with the bookmark on the info card (see below).',
   '<span class="ph">Planets, stars, constellations…</span><span class="caret"></span>',
   `<div class="svh">Saved<span class="more">All 7</span></div>
-   ${res('◌', 'dso', 'Andromeda Galaxy <em>M31</em>', 'Galaxy · high in the north-east', 'up')}
-   ${res('◌', 'dso', 'Ring Nebula <em>M57</em>', 'Nebula · rises at 23:10', '')}
+   ${res('◌', 'dso', 'Andromeda Galaxy <em>M31</em>', 'Spiral galaxy · High in the north-east', 'up')}
+   ${res('◌', 'dso', 'Ring Nebula <em>M57</em>', 'Planetary nebula · Rises at 23:10', '')}
    <div class="svh">Recent</div><div class="recents"><span class="rchip"><i>↺</i>Jupiter</span>
    <span class="rchip"><i>↺</i>ISS</span><span class="rchip"><i>↺</i>M13</span></div>
    <div class="svh">Up now</div>
-   ${res('●', 'planet', 'Jupiter', 'Planet · high in the east', 'up')}
-   ${res('⌖', 'sat', 'ISS', 'Passes at 19:42 · in 12 min', 'soon')}
+   ${res('●', 'planet', 'Jupiter', 'Planet · High in the east', 'up')}
+   ${res('⌖', 'sat', 'ISS', 'Passes at 19:42', 'soon')}
    <div class="tip">Tip: you can also type coordinates, like <b>5h35m −5</b></div>`);
-svFrame('f-find', '<b>2. Typing “ori”.</b> Every row says what the object is and whether you can see it now. Alias matches show the name they matched (α Orionis). ⓘ opens the card without going there.',
+svFrame('f-find', '<b>2. Typing “ori”.</b> Every row says what the object is and whether you can see it now: which way to face and how high, when it rises (within a day), or that it is too faint for your sky (2b). Alias matches show the name they matched (α Orionis). ⓘ opens the card without going there; the card then offers Find.',
   'ori<span class="caret"></span>',
-  `${res('✧', 'con', '<b>Ori</b>on', 'Constellation · high in the south-east', 'up')}
-   ${res('◌', 'dso', '<b>Ori</b>on Nebula <em>M42</em>', 'Nebula in Orion · binoculars', 'up')}
-   ${res('✧', 'con', '<b>Ori</b>on’s Belt', 'Star pattern in Orion', 'up')}
-   ${res('✦', 'star', 'Betelgeuse <em>α <b>Ori</b>onis</em>', 'Star in Orion · high in the south-east', 'up')}
-   ${res('☄', 'shower', '<b>Ori</b>onids', 'Meteor shower · next peak 21 Oct 2027', '')}`);
+  `${res('✧', 'con', '<b>Ori</b>on', 'Constellation · High in the south-east', 'up')}
+   ${res('◌', 'dso', '<b>Ori</b>on Nebula <em>M42</em>', 'Diffuse nebula · High in the south-east', 'up')}
+   ${res('✧', 'con', '<b>Ori</b>on’s Belt', 'Asterism · High in the south-east', 'up')}
+   ${res('✦', 'star', 'Betelgeuse <em>α <b>Ori</b>onis</em>', 'Star · High in the south-east', 'up')}
+   ${res('☄', 'shower', '<b>Ori</b>onids', 'Meteor shower · Rises at 22:40', '')}`);
 svFrame('f-find', '<b>2b. A browse chip is a filter.</b> With nothing typed it lists the category, what is up first. Type and it narrows the results; tap ✓ to clear it.',
   'm3<span class="caret"></span>',
-  `${res('◌', 'dso', 'Globular cluster <em><b>M3</b></em>', 'Cluster in Canes Venatici · rises at 01:20', '')}
-   ${res('◌', 'dso', 'Andromeda Galaxy <em><b>M3</b>1</em>', 'Galaxy · high in the north-east', 'up')}
-   ${res('◌', 'dso', 'Triangulum Galaxy <em><b>M3</b>3</em>', 'Galaxy · binoculars · high in the east', 'up')}`, { filter: 'Deep sky' });
+  `${res('◌', 'dso', '<b>M3</b>', 'Globular cluster · Rises at 01:20', '')}
+   ${res('◌', 'dso', 'Andromeda Galaxy <em><b>M3</b>1</em>', 'Spiral galaxy · High in the north-east', 'up')}
+   ${res('◌', 'dso', 'Triangulum Galaxy <em><b>M3</b>3</em>', 'Spiral galaxy · Up, but too faint for your sky', '')}`, { filter: 'Deep sky' });
 svFrame('f-find', '<b>3. A near miss.</b> Today a typo is a dead end, and #1199 puts v2\'s failed-search rate at about 46%. A close spelling gets offered instead.',
   'betelguese<span class="caret"></span>',
   `<div class="dym"><div class="dymhead">No match for “betelguese”. Did you mean:</div>
-   ${res('✦', 'star', 'Betelgeuse', 'Star in Orion · high in the south-east', 'up')}</div>`);
-svFrame('f-find', '<b>4. Coordinates.</b> Typed coordinates become a result rather than a hint, with what is nearby.',
+   ${res('✦', 'star', 'Betelgeuse', 'Star · High in the south-east', 'up')}</div>`);
+svFrame('f-find', '<b>4. Coordinates.</b> Typed coordinates become a result rather than a hint, labelled as the chip will name them, with the named stars and deep-sky objects within 5°, nearest first.',
   '5h35m -5<span class="caret"></span>',
-  `${res('⊕', 'coord', 'RA 05h 35m, Dec −5° 00′', 'Coordinates · in Orion, up now', 'up')}
+  `${res('⊕', 'coord', '5h 35m, -5.0°', 'Coordinates · High in the south-east', 'up')}
    <div class="svh">Near there</div>
-   ${res('◌', 'dso', 'Orion Nebula <em>M42</em>', 'Nebula · 0.4° away', 'up')}
-   ${res('✦', 'star', 'Hatysa <em>ι Orionis</em>', 'Star · 0.6° away', 'up')}`);
+   ${res('✦', 'star', '42 Ori', 'Star · 0.2° away', 'up')}
+   ${res('◌', 'dso', 'De Mairan’s Nebula', 'Diffuse nebula · 0.3° away', 'up')}
+   ${res('◌', 'dso', 'Orion Nebula', 'Diffuse nebula · 0.4° away', 'up')}`);
 
 // go to
 skyFrame('f-go', '<b>5. Looking: v1\'s ring, no dim.</b> The ring and arrow stay in the centre, tinted amber (near) to blue (far), with the angle under them. Nothing is dimmed and the chrome stays. The chip gives the direction in words, with ⓘ and ✕.',
@@ -949,8 +949,8 @@ skyFrame('f-other', '<b>10. A time-travel preset arrives (Perseids).</b> The pla
   { cam: { az: 140, alt: 30 }, target: 'perseids', travel: 'expanded', clock: 'Thu 12 Aug 2027 · 02:00' });
 svFrame('f-other', '<b>11. Searching while travelling.</b> A band says which sky you are searching, and visibility is worked out for that time, not now.',
   'pers<span class="caret"></span>',
-  `${res('☄', 'shower', '<b>Pers</b>eids', 'Meteor shower · peak tonight · radiant high in the NE', 'up')}
-   ${res('✧', 'con', '<b>Pers</b>eus', 'Constellation · high in the north-east', 'up')}`,
+  `${res('☄', 'shower', '<b>Pers</b>eids', 'Meteor shower · High in the north-east', 'up')}
+   ${res('✧', 'con', '<b>Pers</b>eus', 'Constellation · High in the north-east', 'up')}`,
   { band: '<div class="ttband">⏱ Searching the sky on Thu 12 Aug 2027, 02:00</div>' });
 skyFrame('f-other', '<b>12. AR.</b> The same ring over the camera image. The shutter keeps its place, which also fixes the time-travel review finding where the search bar covered it, and the centred buttons stay up.',
   { cam: { az: 190, alt: 14 }, target: 'jupiter', ar: true, chrome: true });

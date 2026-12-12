@@ -15,7 +15,9 @@ import com.google.android.stardroid.analytics.Analytics
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.astronomy.Ephemeris
+import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.SolarSystemBody
+import com.google.android.stardroid.astronomy.horizonAltitudeDeg
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.CoordinateParser
@@ -25,6 +27,7 @@ import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.SatelliteIds
 import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.catalog.SolarSystemIds
+import com.google.android.stardroid.catalog.toSearchHit
 import com.google.android.stardroid.layers.CatalogLayers
 import com.google.android.stardroid.layers.MeteorShowerLayer
 import com.google.android.stardroid.layers.SatelliteLayer
@@ -32,8 +35,10 @@ import com.google.android.stardroid.layers.SolarSystemLayer
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.math.angularSeparationDeg
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.satellites.TrackedSatellite
+import com.google.android.stardroid.settings.HiddenObjects
 import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.SearchPin
 import com.google.android.stardroid.settings.Settings
@@ -48,6 +53,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -116,6 +122,13 @@ class SearchViewModel(
     private val satelliteAliases: suspend (noradId: Int) -> List<String> = { emptyList() },
     /** Holds the searched star so the map draws it even when the magnitude limit hides it. */
     private val searchPin: SearchPin,
+    /** A satellite's next good visible passes, soonest first, for its row's visibility line. */
+    private val satellitePasses: suspend (noradId: Int) -> List<SatellitePass> = { emptyList() },
+    /**
+     * The faintest magnitude the map draws toward a direction at a time and place, or null for
+     * no limit: `SkySettings.limitToward`, so a row's "too faint" agrees with the map.
+     */
+    private val limitToward: suspend (Vector3, Instant, LatLong) -> Double? = { _, _, _ -> null },
     // Times a search from pick to landing; not the sky clock, which time travel moves.
     private val timeSource: TimeSource = TimeSource.Monotonic,
 ) : ViewModel() {
@@ -143,7 +156,8 @@ class SearchViewModel(
         settings.hapticFeedback.stateIn(viewModelScope, SharingStarted.Eagerly, true)
 
     /**
-     * Ranked as-you-type hits, one query per typing pause rather than one per keystroke.
+     * Ranked as-you-type results with their visibility, one query per typing pause rather than
+     * one per keystroke.
      *
      * `mapLatest` alone was not enough: it cancels the stale *coroutine*, but a Room suspend
      * query is not cancellable mid-flight and runs to completion on the query executor anyway,
@@ -152,20 +166,135 @@ class SearchViewModel(
      * has overtaken.
      */
     @OptIn(ExperimentalCoroutinesApi::class, FlowPreview::class)
-    val suggestions: StateFlow<List<SearchHit>> =
+    val results: StateFlow<SearchResults> =
         combine(
             _query.debounce { if (it.isBlank()) Duration.ZERO else SEARCH_DEBOUNCE },
             // A language switch leaves this view model alive, so a list already on screen would
             // otherwise keep the old language's names until the next keystroke.
             locale,
         ) { q, spec -> q to spec }
-            .mapLatest { (q, spec) ->
-                if (q.isBlank()) {
+            .mapLatest { (q, spec) -> resultsFor(q.trim(), spec) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), SearchResults())
+
+    private suspend fun resultsFor(
+        query: String,
+        spec: LocaleSpec,
+    ): SearchResults {
+        if (query.isEmpty()) return SearchResults()
+        // One time and place for every row, so they cannot disagree.
+        val at = now()
+        val observer = location()
+        CoordinateParser.parseCoordinates(query)?.let { raDec ->
+            val visibility = SearchVisibility.of({ raDec }, at, observer)
+            return SearchResults(
+                query = query,
+                at = at,
+                coordinates = CoordinateRow(raDec, formatRaDec(raDec), visibility),
+                nearThere = nearThere(raDec, spec, at, observer),
+            )
+        }
+        val hits = searchByPrefixSafely(query, spec)
+        val rows = hits.map { SearchRow(it, visibility(it, at, observer)) }
+        return SearchResults(query = query, at = at, rows = rows)
+    }
+
+    /**
+     * Whether [hit] can be seen at [at]: a satellite by its passes, a solar-system body by the
+     * ephemeris, everything else at its catalog position. Null when there is nothing to say: no
+     * position (Earth, an untimed satellite) or a failed lookup.
+     */
+    private suspend fun visibility(
+        hit: SearchHit,
+        at: Instant,
+        observer: LatLong,
+    ): Visibility? {
+        SatelliteIds.noradIdFor(hit.id)?.let { norad ->
+            val passes =
+                try {
+                    satellitePasses(norad)
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    logError("Satellite pass lookup failed", e)
                     emptyList()
-                } else {
-                    searchByPrefixSafely(q.trim(), spec)
                 }
-            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), emptyList())
+            return SearchVisibility.ofSatellite(hit.position, passes, at, observer)
+        }
+        if (hit.id == SolarSystemIds.EARTH_ID) return null
+        val body = SolarSystemIds.bodyFor(hit.id) ?: parentBodyOf(hit)
+        if (body != null) {
+            return SearchVisibility.of(
+                position = { ephemeris.topocentricPosition(body, it, observer) },
+                at = at,
+                observer = observer,
+                horizonDeg = horizonAltitudeDeg(body),
+                tooFaint = { position ->
+                    // Only the body itself. A moon has no magnitude of its own and isn't drawn:
+                    // its line says where its planet is, which is where Find goes.
+                    SolarSystemIds.bodyFor(hit.id) != null &&
+                        HiddenObjects.isMagnitudeHidden(
+                            ephemeris.magnitude(body, at),
+                            limitToward(position.toGeocentricVector(), at, observer),
+                        )
+                },
+            )
+        }
+        val fixed = hit.position ?: return null
+        return SearchVisibility.of(
+            position = { fixed },
+            at = at,
+            observer = observer,
+            tooFaint = { position ->
+                HiddenObjects.isHidden(
+                    hit.layerKind,
+                    hit.magnitude,
+                    limitToward(position.toGeocentricVector(), at, observer),
+                )
+            },
+        )
+    }
+
+    /** The planet a position-less moon (or probe) is shown at, read from its catalog row. */
+    private suspend fun parentBodyOf(hit: SearchHit): SolarSystemBody? {
+        if (hit.position != null) return null
+        return catalog().objectInfo(hit.id, locale.value)?.parent?.let(SolarSystemIds::bodyFor)
+    }
+
+    /**
+     * The named stars and deep-sky objects within [NEAR_THERE_RADIUS_DEG] of typed
+     * coordinates, nearest first (search.md, frame 4).
+     */
+    private suspend fun nearThere(
+        raDec: RaDec,
+        spec: LocaleSpec,
+        at: Instant,
+        observer: LatLong,
+    ): List<SearchRow> =
+        try {
+            val repo = catalog()
+            NEAR_THERE_KINDS
+                .flatMap { repo.layerObjects(it, spec).first() }
+                // A third of the stars have no name at all: a row would be a blank line.
+                .filter { it.name.isNotBlank() }
+                .map { it to angularSeparationDeg(raDec, it.position) }
+                .filter { (_, separation) -> separation <= NEAR_THERE_RADIUS_DEG }
+                .sortedBy { (_, separation) -> separation }
+                .take(NEAR_THERE_LIMIT)
+                .mapNotNull { (obj, separation) ->
+                    val info = repo.objectInfo(obj.id, spec) ?: return@mapNotNull null
+                    val hit = info.toSearchHit()
+                    SearchRow(hit, visibility(hit, at, observer), separation)
+                }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            // Near there is an extra: the coordinates row still stands without it.
+            logError("Near-there lookup failed", e)
+            emptyList()
+        }
+
+    /** The map's time, which time travel moves: what the results' visibility is for. */
+    fun skyTime(): Instant = now()
 
     fun setQuery(text: String) {
         _query.value = text
@@ -190,20 +319,18 @@ class SearchViewModel(
                 }
                 return@launch
             }
-            select(
-                SearchHit(
-                    id = info.id,
-                    name = info.name,
-                    subtext = info.searchSubtext,
-                    position = info.position,
-                    searchFovDeg = info.searchFovDeg,
-                ),
-            )
+            select(info.toSearchHit())
         }
     }
 
-    /** The user picked a hit from the list (v1's single-result / "Did you mean?" selection). */
-    fun select(picked: SearchHit) {
+    /**
+     * The user picked a hit: from the search view, where [source] says which part (decision 7),
+     * or elsewhere (an info card's Find), with no source.
+     */
+    fun select(
+        picked: SearchHit,
+        source: SearchSource? = null,
+    ) {
         if (picked.id == SolarSystemIds.EARTH_ID) {
             _standingOnEarth.value = true
             return
@@ -227,7 +354,10 @@ class SearchViewModel(
                 val trackedId = hit.id.takeIf { isSatellite }
                 // A live satellite has a card even with no catalog row.
                 val objectId = hit.id.takeIf { isSatellite || info != null }
-                activate(SearchTarget(hit.name, direction, hit.searchFovDeg, trackedId, objectId))
+                activate(
+                    SearchTarget(hit.name, direction, hit.searchFovDeg, trackedId, objectId),
+                    source,
+                )
                 val pinned =
                     info?.let { row ->
                         val kind = row.layerKind.takeIf { it in PINNABLE_KINDS } ?: return@let null
@@ -255,26 +385,34 @@ class SearchViewModel(
 
     /**
      * The keyboard search action: coordinates win ([CoordinateParser], as in v1), then an
-     * exact-name hit, then a sole prefix hit. Several inexact hits leave the suggestion list
-     * standing — that list *is* v1's "Did you mean?" dialog.
+     * exact-name hit, then a sole prefix hit. Several inexact hits leave the results standing.
+     * [source] is null for a search from outside the search view (a deep link).
      */
-    fun submit() {
+    fun submit(source: SearchSource? = null) {
         val q = _query.value.trim()
         if (q.isEmpty()) return
         CoordinateParser.parseCoordinates(q)?.let { raDec ->
-            activate(SearchTarget(formatRaDec(raDec), raDec.toGeocentricVector(), null))
-            searchPin.pin(null)
+            selectCoordinates(raDec, source)
             return
         }
         viewModelScope.launch {
             val hits = searchByPrefixSafely(q, locale.value)
             val chosen = chooseHit(hits, q)
             if (chosen != null) {
-                select(chosen)
+                select(chosen, source)
             } else if (hits.isEmpty()) {
                 searchFailed(q)
             }
         }
+    }
+
+    /** Goes to typed coordinates: the coordinates row, or the keyboard's search action. */
+    fun selectCoordinates(
+        raDec: RaDec,
+        source: SearchSource? = null,
+    ) {
+        activate(SearchTarget(formatRaDec(raDec), raDec.toGeocentricVector(), null), source)
+        searchPin.pin(null)
     }
 
     /** The object [submit] would select for [query], without selecting it; else null. */
@@ -301,15 +439,19 @@ class SearchViewModel(
         searchPin.pin(null)
     }
 
-    /** Engaging a target starts a fresh session: the next dialog opens with an empty query. */
-    private fun activate(target: SearchTarget) {
+    /** Engaging a target starts a fresh session: the view reopens with an empty query. */
+    private fun activate(
+        target: SearchTarget,
+        source: SearchSource? = null,
+    ) {
         analytics.trackEvent(
             AnalyticsEvents.SEARCH_EVENT,
-            mapOf(
-                AnalyticsEvents.SEARCH_TERM to normalizeTerm(target.name),
-                AnalyticsEvents.SEARCH_QUERY to normalizeTerm(_query.value),
-                AnalyticsEvents.SEARCH_SUCCESS to "true",
-            ),
+            buildMap {
+                put(AnalyticsEvents.SEARCH_TERM, normalizeTerm(target.name))
+                put(AnalyticsEvents.SEARCH_QUERY, normalizeTerm(_query.value))
+                put(AnalyticsEvents.SEARCH_SUCCESS, "true")
+                source?.let { put(AnalyticsEvents.SEARCH_SOURCE, it.analyticsValue) }
+            },
         )
         analytics.trackEvent(
             AnalyticsEvents.OBJECT_LOCKED_EVENT,
@@ -415,6 +557,8 @@ class SearchViewModel(
             subtext = null,
             position = position,
             searchFovDeg = null,
+            type = info.type,
+            typeName = info.typeName,
         )
 
     /**
@@ -516,6 +660,10 @@ class SearchViewModel(
 
         /** Ranked-list length; v1's suggestion cursor was unbounded, the FTS query is not. */
         private const val SUGGESTION_LIMIT = 20
+
+        private const val NEAR_THERE_RADIUS_DEG = 5.0
+        private const val NEAR_THERE_LIMIT = 5
+        private val NEAR_THERE_KINDS = listOf(LayerKind.DEEP_SKY, LayerKind.STARS)
 
         /**
          * How long typing has to pause before a search is issued. Short enough to feel

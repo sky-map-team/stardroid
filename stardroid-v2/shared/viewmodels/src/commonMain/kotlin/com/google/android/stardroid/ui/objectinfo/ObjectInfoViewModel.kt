@@ -36,6 +36,7 @@ import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.SatelliteIds
 import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.catalog.SolarSystemIds
+import com.google.android.stardroid.catalog.toSearchHit
 import com.google.android.stardroid.events.EventTarget
 import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.events.upcomingEvents
@@ -470,14 +471,7 @@ class ObjectInfoViewModel(
      * hit's payload so the card can re-aim the search arrow exactly like a search (D33); the
      * position-less solar-system rows resolve through the ephemeris in `SearchViewModel`.
      */
-    fun asSearchHit(info: ObjectInfo): SearchHit =
-        SearchHit(
-            id = info.id,
-            name = info.name,
-            subtext = info.searchSubtext,
-            position = info.position,
-            searchFovDeg = info.searchFovDeg,
-        )
+    fun asSearchHit(info: ObjectInfo): SearchHit = info.toSearchHit()
 
     /** Whether Find can resolve a direction: an own/parent position or an ephemeris body. */
     fun isFindable(info: ObjectInfo): Boolean =

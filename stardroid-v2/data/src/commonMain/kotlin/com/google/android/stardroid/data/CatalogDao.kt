@@ -103,7 +103,8 @@ interface CatalogDao {
         """
         SELECT n.object_id AS objectId, n.locale, n.name, n.name_normalized AS nameNormalized,
                n.is_primary AS isPrimary,
-               o.magnitude, o.layer_kind AS layerKind, o.ra, o.dec, o.search_fov AS searchFov,
+               o.magnitude, o.layer_kind AS layerKind, o.type, o.ra, o.dec,
+               o.search_fov AS searchFov,
                p.ra AS parentRa, p.dec AS parentDec, p.search_fov AS parentSearchFov
         FROM object_name n
         JOIN celestial_object o ON o.id = n.object_id
@@ -137,7 +138,8 @@ interface CatalogDao {
         """
         SELECT n.object_id AS objectId, n.locale, n.name, n.name_normalized AS nameNormalized,
                n.is_primary AS isPrimary,
-               o.magnitude, o.layer_kind AS layerKind, o.ra, o.dec, o.search_fov AS searchFov,
+               o.magnitude, o.layer_kind AS layerKind, o.type, o.ra, o.dec,
+               o.search_fov AS searchFov,
                p.ra AS parentRa, p.dec AS parentDec, p.search_fov AS parentSearchFov
         FROM (
             SELECT object_id, locale, name, name_normalized, is_primary,
@@ -184,7 +186,8 @@ interface CatalogDao {
         """
         SELECT n.object_id AS objectId, n.locale, n.name, n.name_normalized AS nameNormalized,
                n.is_primary AS isPrimary,
-               o.magnitude, o.layer_kind AS layerKind, o.ra, o.dec, o.search_fov AS searchFov,
+               o.magnitude, o.layer_kind AS layerKind, o.type, o.ra, o.dec,
+               o.search_fov AS searchFov,
                p.ra AS parentRa, p.dec AS parentDec, p.search_fov AS parentSearchFov
         FROM object_name n
         JOIN celestial_object o ON o.id = n.object_id
@@ -348,6 +351,7 @@ data class SearchNameRow(
     val magnitude: Double?,
     /** `null` = not rendered by any layer (Sun, Moon, planets and similar). */
     val layerKind: String?,
+    val type: String,
     val ra: Double?,
     val dec: Double?,
     val searchFov: Double?,

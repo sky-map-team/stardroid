@@ -95,9 +95,10 @@ import com.google.android.stardroid.ui.resources.snackbar_action_undo
 import com.google.android.stardroid.ui.resources.sun_wont_set_message
 import com.google.android.stardroid.ui.search.GuidancePhase
 import com.google.android.stardroid.ui.search.SearchChip
-import com.google.android.stardroid.ui.search.SearchDialog
 import com.google.android.stardroid.ui.search.SearchGeometry
 import com.google.android.stardroid.ui.search.SearchOverlay
+import com.google.android.stardroid.ui.search.SearchSource
+import com.google.android.stardroid.ui.search.SearchView
 import com.google.android.stardroid.ui.search.SearchViewModel
 import com.google.android.stardroid.ui.search.TargetStatus
 import com.google.android.stardroid.ui.search.rememberSearchRingState
@@ -213,7 +214,7 @@ fun MapScreen(
     var layersSheetFocus by rememberSaveable { mutableStateOf<String?>(null) }
     var showOverflowSheet by rememberSaveable { mutableStateOf(false) }
     var showTimeTravelDialog by rememberSaveable { mutableStateOf(false) }
-    var showSearchDialog by rememberSaveable { mutableStateOf(false) }
+    var showSearchView by rememberSaveable { mutableStateOf(false) }
     var showLocationSheet by rememberSaveable { mutableStateOf(false) }
     var showManualLocationDialog by rememberSaveable { mutableStateOf(false) }
     // The Tonight sheet's no-location line opens the same sheet as the menu's location item.
@@ -252,11 +253,19 @@ fun MapScreen(
     // Identify needs px-per-dp to size its label-inclusive tap tolerance.
     val tapDensity = LocalDensity.current.density
 
-    // Activating a target closes the dialog and, in manual mode, teleports to it (v1). Keyed on
-    // identity, not the target, so a tracked satellite's position updates don't re-aim the map.
-    LaunchedEffect(searchTarget?.name, searchTarget?.fovDeg) {
-        searchTarget?.let { target ->
-            showSearchDialog = false
+    // Activating a target closes the search view and, in manual mode, teleports to it (v1).
+    // Keyed on the search, not the target, so a tracked satellite's position updates don't
+    // re-aim the map, and picking the same object again still closes the view. Saveable, so a
+    // rotation with a target held doesn't close a search view opened since; cleared with the
+    // target, as sessions count from 1 again in a new process.
+    var handledSession by rememberSaveable { mutableStateOf<Int?>(null) }
+    LaunchedEffect(searchTarget?.session) {
+        val target = searchTarget
+        if (target == null) {
+            handledSession = null
+        } else if (target.session != handledSession) {
+            handledSession = target.session
+            showSearchView = false
             mapViewModel.aimAt(target.direction, target.fovDeg)
         }
     }
@@ -316,7 +325,7 @@ fun MapScreen(
         }
     }
     val mapIdle =
-        !covered && !showSearchDialog && !showTimeTravelDialog && !showLayersSheet &&
+        !covered && !showSearchView && !showTimeTravelDialog && !showLayersSheet &&
             !showOverflowSheet && !showLocationSheet && !showManualLocationDialog &&
             objectInfoCard == null && expandedImage == null
     LaunchedEffect(mapIdle) { onIdleChanged(mapIdle) }
@@ -635,7 +644,7 @@ fun MapScreen(
                 onToggleNightMode = { mapViewModel.setNightMode(!nightMode) },
                 onOpenSearch = {
                     mapViewModel.logMenuItem(AnalyticsEvents.SEARCH_REQUESTED_LABEL)
-                    showSearchDialog = true
+                    showSearchView = true
                 },
                 onOpenTimeTravel = {
                     mapViewModel.logMenuItem(AnalyticsEvents.TIME_TRAVEL_OPENED_LABEL)
@@ -761,14 +770,18 @@ fun MapScreen(
             )
         }
 
-        if (showSearchDialog) {
-            SearchDialog(
+        if (showSearchView) {
+            SearchView(
                 searchViewModel,
+                travelling = timeTravelState != TimeTravelState.REAL_TIME,
+                nightMode = nightMode,
+                onInfo = objectInfoViewModel::show,
                 onDismiss = {
-                    showSearchDialog = false
-                    // A dismissed dialog abandons the session; reopening starts clean.
+                    showSearchView = false
+                    // A dismissed view abandons the session; reopening starts clean.
                     searchViewModel.setQuery("")
                 },
+                modifier = Modifier.matchParentSize(),
             )
         }
 
@@ -780,9 +793,20 @@ fun MapScreen(
                 live = objectLive,
                 nightMode = nightMode,
                 onSeeAlso = { link -> objectInfoViewModel.show(link.id) },
-                // No Find here: a card opened by tapping the sky is an object the user has
-                // already found. The gallery's card keeps the button.
-                onFind = null,
+                // A card opened from a search result offers Find: going there is the next step.
+                // One opened by tapping the sky is an object the user has already found.
+                onFind =
+                    if (showSearchView && objectInfoViewModel.isFindable(info)) {
+                        {
+                            objectInfoViewModel.dismiss()
+                            searchViewModel.select(
+                                objectInfoViewModel.asSearchHit(it),
+                                SearchSource.TYPED,
+                            )
+                        }
+                    } else {
+                        null
+                    },
                 onImageTap = { tapped ->
                     tapped.imageRef?.let { imageRef ->
                         expandedImage = ExpandedImage(imageRef, tapped.name, tapped.imageCredit)
