@@ -1,1 +1,0 @@
-<b><font color="#F67E81">New in 2.5</font></b> Choose how faint the sky goes with presets for where you are and a Faintest object slider, plus Check my sky to match what you can see. Stars now vary smoothly in size and colour. Assorted enhancements and fixes.

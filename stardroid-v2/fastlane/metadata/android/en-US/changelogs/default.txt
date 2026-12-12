@@ -1,1 +1,1 @@
-<b><font color="#F67E81">New in 2.5</font></b> Choose how faint the sky goes with presets for where you are and a Faintest object slider, plus Check my sky to match what you can see. Stars now vary smoothly in size and colour. Assorted enhancements and fixes.
+<b><font color="#F67E81">New in 2.6</font></b> A new Tonight view shows when it gets dark, what's up through the night and something worth looking for. Redesigned info cards with full-screen photos, search in the image gallery, and every labeled object is now tappable.

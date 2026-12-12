@@ -1,1 +1,0 @@
-<b><font color="#F67E81">Nouveautés de la 2.5</font></b> Choisissez la visibilité des objets faibles du ciel avec des préréglages selon votre lieu et un curseur Objet le plus faible, ainsi que Vérifier mon ciel pour l'adapter à ce que vous voyez. La taille et la couleur des étoiles varient désormais de manière fluide. Améliorations et correctifs divers.

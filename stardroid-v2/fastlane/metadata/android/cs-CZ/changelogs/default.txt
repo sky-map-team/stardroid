@@ -1,1 +1,0 @@
-<b><font color="#F67E81">Novinky ve verzi 2.5</font></b> Zvolte si, jak slabé objekty na obloze zobrazit, pomocí předvoleb podle toho, kde jste, a posuvníku Nejslabší objekt, plus funkce Zkontrolovat mou oblohu, která zobrazení sladí s tím, co vidíte. Velikost a barva hvězd jsou nyní plynule odstupňované. Různá vylepšení a opravy.

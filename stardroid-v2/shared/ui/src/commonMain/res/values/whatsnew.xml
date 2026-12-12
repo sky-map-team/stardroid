@@ -1,25 +1,25 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="whats_new_content" translation_description="HTML content listing new features in this release, shown in the What's new dialog and appended to the Help screen. Please do not change the &lt; and &gt; markup."><![CDATA[
-<h1>Curiosity: a clearer sky</h1>
-<h2>Choose how faint to go</h2>
-<p>You can now choose how faint the sky goes, from a bright city sky to the darkest country night. Pick a preset for where you are, or drag the <b>Faintest object</b> slider in the Layers sheet. <b>Check my sky</b> helps you set it by asking which stars you can actually see.</p>
-<h2>A more natural sky</h2>
-<p>Stars now vary smoothly in size, show their real colours, and thin out toward the horizon.</p>
+<h1>Dawn: plan your night</h1>
+<h2>A new Tonight view</h2>
+<p>See when the Sun sets, when it gets properly dark and what\'s up through the night, with a pick of something worth looking for and what you\'ll need to see it.</p>
+<h2>Redesigned info cards</h2>
+<p>Bigger photos you can open full screen, with tonight\'s details, upcoming events and fun facts laid out more clearly.</p>
 <h2>And more</h2>
-<p>Info cards show current magnitudes for planets, the Moon and the Sun, plus assorted enhancements and bug fixes.</p>
+<p>Search the image gallery, tap any labeled object on the map to learn about it, plus assorted fixes.</p>
     ]]></string>
     <string name="whats_new_content_ios" translation_description="HTML content for the iPhone release, shown in the What's new screen and the post-update dialog in place of the longer release notes of earlier versions. Please do not change the &lt; and &gt; markup."><![CDATA[
 <h1>What\'s new on iPhone and iPad</h1>
 <ul>
-<li><b>Choose how faint to go:</b> pick a preset for where you are, from a bright city sky to the darkest country night, or drag the <b>Faintest object</b> slider in the Layers sheet. <b>Check my sky</b> helps you set it by asking which stars you can actually see.</li>
-<li><b>A more natural sky:</b> stars vary smoothly in size, show their real colours, and thin out toward the horizon.</li>
-<li><b>And more:</b> current magnitudes on info cards, Sky Map follows your iOS per-app language setting, plus assorted enhancements and bug fixes.</li>
+<li><b>A new Tonight view:</b> see when the Sun sets, when it gets properly dark and what\'s up through the night, with a pick of something worth looking for and what you\'ll need to see it.</li>
+<li><b>Redesigned info cards:</b> bigger photos you can open full screen, with tonight\'s details, upcoming events and fun facts laid out more clearly.</li>
+<li><b>And more:</b> search the image gallery, tap any labeled object on the map to learn about it, plus assorted fixes.</li>
 </ul>
     ]]></string>
     <string name="whats_new_release_name" translation_description="HTML section closing the What's new dialog and screen, explaining the release's code name. Please do not change the &lt; and &gt; markup."><![CDATA[
 <h2>About the release name</h2>
-<p><b>Curiosity</b> is the NASA rover that has explored Gale crater on Mars since 2012, studying whether the planet could once have supported microbial life.</p>
+<p><b>Dawn</b> is the NASA spacecraft that orbited the asteroid Vesta and then the dwarf planet Ceres, the first mission to orbit two bodies beyond Earth and the Moon.</p>
     ]]></string>
     <string name="whats_new_ios_announcement" translation_description="HTML paragraph leading the What's new dialog and screen on Android, announcing the iPhone version. The link target must not change. Please do not change the &lt; and &gt; markup."><![CDATA[
 <h2>Sky Map is now on iPhone</h2>
@@ -33,5 +33,10 @@
 <h1>Support Sky Map</h1>
 <p>Sky Map is free and open source. <a href="skymap://coffee">Buy us a coffee</a> or <a href="skymap://support">see other ways to help</a>.</p>
     ]]></string>
-    <string name="beta_user_help_text" translation_description="Usually-empty HTML content shown to beta testers asking for feedback, appended in the What's new dialog and the Help screen. Please do not change the &lt; and &gt; markup."></string>
+    <string name="beta_user_help_text" translation_description="Usually-empty HTML content shown to beta testers asking for feedback, appended in the What's new dialog and the Help screen. Please do not change the &lt; and &gt; markup."><![CDATA[<h2>Thanks for testing</h2>
+<p>This beta is about planning your night. Open <b>Tonight</b> and check that the times and the night\'s timeline match what you see, and tell us whether the pick was worth looking for. Then tap around the map and try the new info cards, including in night mode. Tell us what feels right or wrong from the <b>Support</b> screen.</p>
+<h2>Help us tune through-camera mode</h2>
+<p>Turn on <b>Through-camera mode</b> in the Layers sheet, line the drawn sky up with the real one, and share a photo. Pick the <b>Side by side</b> layout, which is the most useful to us because it shows the camera photo and the drawn sky separately. Each shared photo has a strip of technical details along the bottom, including your phone model. We use it to calibrate the camera for different phones, so please don\'t crop it off.</p>
+<p>Send your photos to <a href="mailto:skymapdevs@gmail.com">skymapdevs@gmail.com</a>, or post them and tag us: <b>@skymapdevs</b> on X and Instagram, <b>@sky.map.devs</b> on TikTok, or the Sky Map group on Facebook. An <b>Overlay</b> photo is welcome too. Photos where the stars don\'t line up are just as useful as the ones that do.</p>
+    ]]></string>
 </resources>

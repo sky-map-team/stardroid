@@ -1,1 +1,0 @@
-<b><font color="#F67E81">Novedades de 2.5</font></b> Elige lo tenue que se ve el cielo con ajustes predefinidos para tu ubicación y un control deslizante de Objeto más tenue, además de Comprobar mi cielo para ajustarlo a lo que puedes ver. Ahora las estrellas varían suavemente en tamaño y color. Mejoras y correcciones varias.

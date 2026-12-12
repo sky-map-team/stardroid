@@ -38,6 +38,7 @@ and not a build that only got a handful of test installs), not its most recent o
 
 | Icon | Name | First released | Mission |
 |---|---|---|---|
+| <img src="../assets/release-icons/2.6.0_dawn_icon.png" width="40" alt="Dawn" /> | **Dawn** | _unreleased (2.6.0 beta)_ | [Dawn](https://en.wikipedia.org/wiki/Dawn_(spacecraft)) — the NASA spacecraft that orbited the asteroid Vesta (2011–2012) and then the dwarf planet Ceres (2015–2018), the first to orbit two bodies beyond Earth and the Moon. |
 | <img src="../assets/release-icons/2.5.0_curiosity_icon.png" width="40" alt="Curiosity" /> | **Curiosity** | 2026-12-11 (2.5.0) | [Curiosity](https://en.wikipedia.org/wiki/Curiosity_(rover)) — the NASA rover that has explored Gale crater on Mars since landing in 2012, studying whether the planet could once have supported microbial life. |
 | <img src="../assets/release-icons/2.4.0_bepicolombo_icon.png" width="40" alt="BepiColombo" /> | **BepiColombo** | 2026-11-30 (2.4.0) | [BepiColombo](https://en.wikipedia.org/wiki/BepiColombo) — the ESA/JAXA spacecraft that reached Mercury in November 2026, after an eight-year journey, to study the planet closest to the Sun. |
 | <img src="../assets/release-icons/2.3.0_cassini_icon.png" width="40" alt="Cassini" /> | **Cassini** | 2026-11-04 (2.3.0) | [Cassini–Huygens](https://en.wikipedia.org/wiki/Cassini%E2%80%93Huygens) — the NASA/ESA/ASI spacecraft that orbited Saturn from 2004 to 2017, studying its rings and moons and delivering the Huygens probe to Titan. |

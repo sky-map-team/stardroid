@@ -1,1 +1,0 @@
-<b><font color="#F67E81">Nowości w wersji 2.5</font></b> Wybierz, jak słabe obiekty widać na niebie, dzięki gotowym ustawieniom dla Twojej lokalizacji i suwakowi „Najsłabszy obiekt” oraz funkcji „Sprawdź moje niebo”, aby dopasować widok do tego, co widzisz. Rozmiar i kolor gwiazd zmieniają się teraz płynnie. Różne ulepszenia i poprawki.
