@@ -122,12 +122,25 @@ interface CatalogRepository {
     fun meteorShowers(locale: LocaleSpec): Flow<List<MeteorShower>>
 
     /**
-     * Word-prefix name search ("gal" matches "Andromeda Galaxy"), ranked whole-name-prefix
-     * first, then word-prefix, weighted by primary-name status and magnitude, filtered by the
-     * locale chain.
+     * Name search, filtered by the locale chain and ranked by [NameMatch]: exact name, whole-name
+     * prefix, word prefix ("gal" matches "Andromeda Galaxy"), then matches that ignore word
+     * breaks ("ton618") or sit inside a word ("geuse" matches "Betelgeuse", #971); within a
+     * tier by primary-name status and magnitude. [SearchHit.name] is the name that matched.
      */
     suspend fun searchByPrefix(
         prefix: String,
+        locale: LocaleSpec,
+        limit: Int,
+    ): List<SearchHit>
+
+    /**
+     * "Did you mean": up to [limit] objects with a name in the locale chain that is a close
+     * misspelling of [query] ("betelguese" for Betelgeuse), by [FuzzyNameMatcher]; closest
+     * first, then ranked like [searchByPrefix]. For when that search finds nothing; empty for
+     * queries too short to guess at. [SearchHit.name] is the name that came close.
+     */
+    suspend fun didYouMean(
+        query: String,
         locale: LocaleSpec,
         limit: Int,
     ): List<SearchHit>

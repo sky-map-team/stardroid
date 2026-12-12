@@ -217,8 +217,9 @@ Authoritative design: [design/catalog-and-schema.md](design/catalog-and-schema.m
   bundled-SQLite driver; Android
   sets no driver and keeps the platform SQLite (D127). The DB holds **no user state** — that
   invariant is what makes wholesale replacement and recovery safe.
-- **Search**: word-prefix FTS with operator-injection-proof tokenization; ranked by
-  whole-name-prefix, primary-ness, brightness; moons resolve to their parent's position;
+- **Search**: word-prefix FTS with operator-injection-proof tokenization, then an in-word
+  scan when that comes up short (#971); ranked by `NameMatch` tier, primary-ness, brightness;
+  `didYouMean` suggests close spellings (`FuzzyNameMatcher`); moons resolve to their parent's position;
   `planet/*` ids bridge to live ephemeris positions (`SolarSystemIds.kt`).
 - **Satellite elements** (`data/.../satellites/`): `CelesTrakClient` (`HttpURLConnection` on
   Android, `URLSession` on iOS), `SatelliteElementsRepository` caching what was fetched, and
