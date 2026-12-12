@@ -343,14 +343,12 @@ runs `battle-of-the-bots` on it.
 | A. Zone B centred | `zoneb` (Sonnet) | `.worktrees/stardroid-gamma` | `feature/zone-b-centred` | #1521 |
 | B. The ring + haptics | `searchring` (Opus) | `.worktrees/stardroid-eta` | `feature/search-ring` | #1523 |
 | C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | #1522 |
-| D. The search view | `searchview` (Opus) | `.worktrees/stardroid-lambda` | `feature/search-view` (on `feature/search-ring`) | — |
+| D. The search view | `searchview` (Opus) | `.worktrees/stardroid-lambda` | `feature/search-view` | #1528 |
 | E. Empty state, chips | not started; stacks on D | | | |
 | E2. Saved | not started; stacks on E | | | |
-| F. Matching | `matching` (Opus) | `.worktrees/stardroid-mu` | `feature/search-matching` | — |
+| F. Matching | `matching` (Opus) | `.worktrees/stardroid-mu` | `feature/search-matching` | #1527 |
 
-D–F run in the herdr tab "search find". #1521 and #1522 merged 2026-12-12. #1523 holds the
-B/C merge resolution and waits for the maintainer; D is stacked on it and retargets to
-`master` once it merges.
+D–F run in the herdr tab "search find". #1521, #1522 and #1523 (A–C) merged 2026-12-12.
 
 ### State on 2026-12-12 (end of first session)
 
