@@ -248,6 +248,15 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
 1. ~~**Zone B in landscape**~~ Resolved in slice A: the column is about 256 dp, and the rail
    is on the other edge, so the two never meet. On short screens the HUD and AR panel step
    left of the column when the room above it is too small (`map-hud.md`, Placement).
+2. **Category words** ("meteor shower", "galaxy", "solar system", "white hole"): people
+   type kinds of things, not objects. Options from slice F: match the catalog's translated
+   type names and list objects of that type; send them to E's browse chips; or special
+   answers (a line for "white hole"). Undecided.
+
+Also from slice F (2026-12-12): the Milky Way (#1292) becomes a search-only object centred
+on the galactic centre with a wide search field of view (manual mode zooms to it); fixed
+catalog gaps (#1288) go in one catalog PR; foreign-language names ("chand", "bumi") are
+being sized in GA4 before choosing aliases.
 
 ## Release plan (2026-12-12)
 
