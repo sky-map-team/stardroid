@@ -278,4 +278,56 @@ class BundledCatalogTest {
                     CelestialObjectId("constellation/vela"),
                 ).inOrder()
         }
+
+    @Test
+    fun commonlyFailedSearchesResolve() =
+        runTest {
+            // The top failed searches in #1199's GA4 pull, each to what it should find first.
+            val expected =
+                mapOf(
+                    "earth" to "planet/earth",
+                    "moon" to "planet/moon",
+                    "ton 618" to "dso/ton_618",
+                    "ton618" to "dso/ton_618",
+                    "big dipper" to "constellation/ursa_major",
+                    "plough" to "constellation/ursa_major",
+                    "little dipper" to "constellation/ursa_minor",
+                    "small dipper" to "constellation/ursa_minor",
+                    "southern cross" to "constellation/crux",
+                    "orion's belt" to "constellation/orion",
+                    "summer triangle" to "asterism/summer_triangle",
+                    "draconid" to "shower/draconids",
+                )
+            for ((query, id) in expected) {
+                assertThat(repository.searchByPrefix(query, english, 20).firstOrNull()?.id?.value)
+                    .isEqualTo(id)
+            }
+        }
+
+    @Test
+    fun searchFindsNamesInsideAWord() =
+        runTest {
+            // #971: no word in the catalog starts with "geuse".
+            assertThat(repository.searchByPrefix("geuse", english, 20).first().id.value)
+                .isEqualTo("star/betelgeuse")
+        }
+
+    @Test
+    fun didYouMeanOffersTheIntendedObjectFirst() =
+        runTest {
+            val expected =
+                mapOf(
+                    "betelguese" to "star/betelgeuse",
+                    "moom" to "planet/moon",
+                    "satrun" to "planet/saturn",
+                    "pleiadies" to "dso/m45",
+                    "andromda" to "constellation/andromeda",
+                )
+            for ((query, id) in expected) {
+                // A near miss only: real search finds nothing for these.
+                assertThat(repository.searchByPrefix(query, english, 20)).isEmpty()
+                assertThat(repository.didYouMean(query, english, 5).firstOrNull()?.id?.value)
+                    .isEqualTo(id)
+            }
+        }
 }

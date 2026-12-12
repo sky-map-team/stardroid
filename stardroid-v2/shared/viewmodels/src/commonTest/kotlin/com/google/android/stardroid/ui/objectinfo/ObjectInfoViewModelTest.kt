@@ -107,6 +107,12 @@ class ObjectInfoViewModelTest {
             limit: Int,
         ): List<SearchHit> = emptyList()
 
+        override suspend fun didYouMean(
+            query: String,
+            locale: LocaleSpec,
+            limit: Int,
+        ): List<SearchHit> = emptyList()
+
         override suspend fun objectInfo(
             id: CelestialObjectId,
             locale: LocaleSpec,

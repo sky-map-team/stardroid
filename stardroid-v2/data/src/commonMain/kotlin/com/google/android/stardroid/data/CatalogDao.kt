@@ -125,6 +125,78 @@ interface CatalogDao {
         candidateLimit: Int,
     ): List<SearchNameRow>
 
+    /**
+     * Name rows containing [joinedQuery] once spaces are dropped from the name — the matches
+     * [searchNameRows]'s word-start FTS can't see: mid-word (#971, "geuse" in Betelgeuse) or
+     * across a word break ("ton618" for TON 618). With [anywhere] false only a joined-name
+     * prefix counts. A scan of the chain's names, which is why search runs it only when the FTS
+     * pass comes up short. Ranked and bounded like [searchNameRows]; `instr` because the query
+     * is user text and must not be read as a `LIKE` pattern.
+     */
+    @Query(
+        """
+        SELECT n.object_id AS objectId, n.locale, n.name, n.name_normalized AS nameNormalized,
+               n.is_primary AS isPrimary,
+               o.magnitude, o.layer_kind AS layerKind, o.ra, o.dec, o.search_fov AS searchFov,
+               p.ra AS parentRa, p.dec AS parentDec, p.search_fov AS parentSearchFov
+        FROM (
+            SELECT object_id, locale, name, name_normalized, is_primary,
+                   replace(name_normalized, ' ', '') AS joined
+            FROM object_name
+            WHERE locale IN (:locales)
+        ) n
+        JOIN celestial_object o ON o.id = n.object_id
+        LEFT JOIN celestial_object p ON p.id = o.parent_object_id
+        WHERE instr(n.joined, :joinedQuery) > 0
+          AND (:anywhere OR instr(n.joined, :joinedQuery) = 1)
+        ORDER BY n.joined = :joinedQuery DESC,
+                 instr(n.joined, :joinedQuery) = 1 DESC,
+                 n.is_primary DESC,
+                 o.layer_kind IS NULL DESC,
+                 o.magnitude IS NULL, o.magnitude
+        LIMIT :candidateLimit
+        """,
+    )
+    suspend fun searchJoinedNameRows(
+        joinedQuery: String,
+        anywhere: Boolean,
+        locales: List<String>,
+        candidateLimit: Int,
+    ): List<SearchNameRow>
+
+    /**
+     * Every name in the locale chain, for "did you mean" to score in memory
+     * (RoomCatalogRepository.didYouMean): a few thousand rows, so no joins and no display
+     * columns. The closest objects then load in full through [nameRowsFor].
+     */
+    @Query(
+        """
+        SELECT object_id AS objectId, locale, name_normalized AS nameNormalized,
+               is_primary AS isPrimary
+        FROM object_name
+        WHERE locale IN (:locales)
+        """,
+    )
+    suspend fun nameKeysInChain(locales: List<String>): List<NameKeyRow>
+
+    /** Every name row in the chain of [objectIds], shaped like [searchNameRows]'s. */
+    @Query(
+        """
+        SELECT n.object_id AS objectId, n.locale, n.name, n.name_normalized AS nameNormalized,
+               n.is_primary AS isPrimary,
+               o.magnitude, o.layer_kind AS layerKind, o.ra, o.dec, o.search_fov AS searchFov,
+               p.ra AS parentRa, p.dec AS parentDec, p.search_fov AS parentSearchFov
+        FROM object_name n
+        JOIN celestial_object o ON o.id = n.object_id
+        LEFT JOIN celestial_object p ON p.id = o.parent_object_id
+        WHERE n.object_id IN (:objectIds) AND n.locale IN (:locales)
+        """,
+    )
+    suspend fun nameRowsFor(
+        objectIds: List<String>,
+        locales: List<String>,
+    ): List<SearchNameRow>
+
     @Query("SELECT * FROM celestial_object WHERE id = :id")
     suspend fun objectById(id: String): CelestialObjectEntity?
 
@@ -282,6 +354,14 @@ data class SearchNameRow(
     val parentRa: Double?,
     val parentDec: Double?,
     val parentSearchFov: Double?,
+)
+
+/** A name as did-you-mean first scores it, before the closest objects load in full. */
+data class NameKeyRow(
+    val objectId: String,
+    val locale: String,
+    val nameNormalized: String,
+    val isPrimary: Boolean,
 )
 
 /** One (object, candidate-name) pair for the gallery; name fields `null` when no name. */
