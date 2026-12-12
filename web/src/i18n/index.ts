@@ -1,4 +1,4 @@
-import en from './en.json';
+import en from './strings.json';
 import { DEFAULT_LOCALE, LOCALES, type Locale } from './locales';
 
 export type { Locale };
@@ -8,11 +8,10 @@ type Catalog = Partial<Record<Key, string>>;
 // A catalog below this share of English keys would publish a mostly-English page as another language.
 const MIN_COVERAGE = 0.9;
 
-const found = import.meta.glob<Catalog>('./*.json', { eager: true, import: 'default' });
+const found = import.meta.glob<Catalog>('./strings_*.json', { eager: true, import: 'default' });
 const catalogs: Partial<Record<Locale, Catalog>> = {};
 for (const [path, catalog] of Object.entries(found)) {
-  const code = path.slice(2, -'.json'.length);
-  if (code === DEFAULT_LOCALE) continue;
+  const code = path.slice('./strings_'.length, -'.json'.length);
   if (!(LOCALES as readonly string[]).includes(code)) {
     console.warn(`i18n: ignoring ${path}; "${code}" is not in LOCALES`);
     continue;

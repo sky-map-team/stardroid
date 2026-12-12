@@ -168,3 +168,12 @@ files = [
     "promotional_text.txt",
     "release_notes.txt",
 ]
+
+# getskymap.app copy (web/): flat English strings.json with sparse strings_<locale>.json overlays,
+# which web/src/i18n/index.ts reads. Only the web locales in web/src/i18n/locales.ts are
+# translated (not all 28), so run it per locale: `tm translate es --source web`.
+[[sources]]
+type = "json-flat"
+name = "web"
+path = "../web/src"
+pattern = "i18n/strings.json"
