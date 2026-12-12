@@ -15,6 +15,7 @@ import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.PickKind
 import com.google.android.stardroid.testing.assertThat
+import com.google.android.stardroid.testing.assertWithMessage
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import kotlin.test.AfterTest
@@ -133,8 +134,40 @@ class BundledCatalogTest {
                 )
             for ((query, id) in expected) {
                 val hit = repository.searchByPrefix(query, english, 5).first()
-                assertThat(hit.id.value).isEqualTo(id)
-                assertThat(hit.position).isNotNull()
+                assertWithMessage(query).that(hit.id.value).isEqualTo(id)
+                assertWithMessage(query).that(hit.position).isNotNull()
+            }
+        }
+
+    @Test
+    fun newObjectsDoNotOutrankTheNamesTheyExtend() =
+        runTest {
+            val expected =
+                mapOf(
+                    "alpha centauri" to "star/rigil_kentaurus_a",
+                    "phoenix" to "constellation/phoenix",
+                    "barnard" to "dso/barnards_star",
+                )
+            for ((query, id) in expected) {
+                val hit = repository.searchByPrefix(query, english, 5).first()
+                assertWithMessage(query).that(hit.id.value).isEqualTo(id)
+            }
+        }
+
+    @Test
+    fun newObjectsLinkBothWays() =
+        runTest {
+            val pairs =
+                listOf(
+                    "dso/milky_way" to "dso/sgr_a_star",
+                    "dso/proxima_centauri" to "star/rigil_kentaurus_a",
+                    "dso/r136a1" to "dso/tarantula_nebula",
+                )
+            for ((a, b) in pairs) {
+                for ((from, to) in listOf(a to b, b to a)) {
+                    val links = repository.objectInfo(CelestialObjectId(from), english)!!.links
+                    assertWithMessage(from).that(links.map { it.id.value }).contains(to)
+                }
             }
         }
 
@@ -150,6 +183,8 @@ class BundledCatalogTest {
         runTest {
             val tarantula = repository.searchByPrefix("tarantula", english, 1).single()
             val r136a1 = repository.searchByPrefix("r136a1", english, 1).single()
+            val info = repository.objectInfo(CelestialObjectId("dso/r136a1"), english)!!
+            assertThat(info.parent).isEqualTo(CelestialObjectId("dso/tarantula_nebula"))
             assertThat(r136a1.position).isEqualTo(tarantula.position)
         }
 

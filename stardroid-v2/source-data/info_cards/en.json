@@ -1455,12 +1455,13 @@
    "description": "Phoenix A is the giant galaxy at the heart of the Phoenix Cluster, one of the most X-ray-luminous galaxy clusters known, in the southern constellation Phoenix. Its light has travelled about 5.9 billion years to reach us, and its central black hole may be one of the most massive in the universe.",
    "fun_fact": "Modelling suggests its black hole could weigh around 100 billion solar masses, some 24,000 times Sagittarius A* at the centre of our galaxy, though the mass has not been measured directly.",
    "distance": "~5.9 billion light-years (light-travel distance)",
-   "size": "Black hole mass: possibly ~100 billion solar masses (model estimate)",
+   "size": "~360,000 light-years across (the galaxy)",
+   "mass": "Black hole: possibly ~100 billion solar masses (model estimate)",
    "search_subtext": "Ultramassive black hole"
   },
   "dso/proxima_centauri": {
    "description": "Proxima Centauri is a small red dwarf in Centaurus and the closest star to the Sun, 4.25 light-years away. It orbits the bright pair Alpha Centauri A and B, which is why it is also called Alpha Centauri C, and it hosts at least one roughly Earth-mass planet, Proxima b.",
-   "fun_fact": "Despite being our nearest stellar neighbour, Proxima shines at only magnitude 11, about 100 times fainter than the dimmest stars the naked eye can see.",
+   "fun_fact": "Despite being our nearest stellar neighbour, Proxima shines at only magnitude 11, far too faint to see without a telescope.",
    "distance": "4.25 light-years",
    "size": "~0.16 solar radii",
    "mass": "~0.12 solar masses",
@@ -1468,7 +1469,7 @@
    "search_subtext": "Nearest star to the Sun"
   },
   "dso/r136a1": {
-   "description": "R136a1 is the most massive and luminous star known, a hot Wolf-Rayet star in the dense cluster R136 at the heart of the Tarantula Nebula in the Large Magellanic Cloud, about 163,000 light-years away.",
+   "description": "R136a1 is among the most massive and luminous stars known, a hot Wolf-Rayet star in the dense cluster R136 at the heart of the Tarantula Nebula in the Large Magellanic Cloud, about 163,000 light-years away.",
    "fun_fact": "It shines with the light of about 7 million Suns, so fiercely that its own radiation drives off its outer layers in a powerful stellar wind.",
    "distance": "~163,000 light-years",
    "size": "~43 solar radii",

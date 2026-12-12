@@ -1516,6 +1516,11 @@
     "interest": 0.5
    }
   },
+  "star/rigil_kentaurus_a": {
+   "see_also": [
+    "dso/proxima_centauri"
+   ]
+  },
   "star/saiph": {
    "image_ref": "stars/eso_saiph.webp"
   },
@@ -1554,11 +1559,6 @@
   },
   "star/vindemiatrix": {
    "image_ref": "stars/eso_vindemiatrix.webp"
-  },
-  "star/rigil_kentaurus_a": {
-   "see_also": [
-    "dso/proxima_centauri"
-   ]
   }
  }
 }
