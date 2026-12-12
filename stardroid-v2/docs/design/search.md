@@ -253,10 +253,23 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
    type names and list objects of that type; send them to E's browse chips; or special
    answers (a line for "white hole"). Undecided.
 
-Also from slice F (2026-12-12): the Milky Way (#1292) becomes a search-only object centred
-on the galactic centre with a wide search field of view (manual mode zooms to it); fixed
-catalog gaps (#1288) go in one catalog PR; foreign-language names ("chand", "bumi") are
-being sized in GA4 before choosing aliases.
+Also from slice F (2026-12-12): the Milky Way (#1292) becomes a search-only object
+(`dso/milky_way`) centred on the galactic centre with a 90° search field of view, the widest
+manual mode allows; #1525 covers framing regions properly. The fixed catalog gaps (#1288) are
+added in one catalog PR, in failed-search order: Proxima Centauri, Stephenson 2-18,
+UY Scuti, Phoenix A, the Horsehead, Barnard's Star, the Rosette, TRAPPIST-1, R136a1 (parented
+to the Tarantula, two arcseconds away), VY Canis Majoris, Wolf 359, the Veil, and "Pillars
+of Creation" on M16. Exoplanets (Kepler-452b and the like) are left out: the catalog has no
+exoplanet type.
+
+Foreign-language failures, sized in GA4 the same day: #1201 fixed what it targeted
+("earth" failures fell from 1,105 users on 2.2.0 to 2 on 2.4.0). What remains is mostly
+local names missing from locale files (Cinturón de Orión, Kleiner Wagen, 北斗七星 in `ja`,
+북두칠성, 月亮, Thai planet names with the ดาว prefix) and romanized Indian names typed on
+English devices (chand, sukran, dhruv tara, saptarishi), which want an `en-in` file rather
+than `en.csv`. Two findings are not aliases: announcement searches carry an English name, so
+they fail in every translated locale (thousands of users a day when one is live), and D33
+hides English names typed on non-English devices.
 
 ## Release plan (2026-12-12)
 

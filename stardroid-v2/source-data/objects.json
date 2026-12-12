@@ -697,6 +697,15 @@
   "dso/m97": {
    "image_ref": "deep_sky_objects/gemini_m97.webp"
   },
+  "dso/milky_way": {
+   "type": "galaxy.spiral",
+   "ra": 266.4051,
+   "dec": -28.93617,
+   "search_fov": 90.0,
+   "see_also": [
+    "dso/sgr_a_star"
+   ]
+  },
   "dso/n47_tucanae": {
    "image_ref": "deep_sky_objects/eso_47_tucanae.webp",
    "featured": {
@@ -729,6 +738,19 @@
     "interest": 0.95
    }
   },
+  "dso/proxima_centauri": {
+   "see_also": [
+    "star/rigil_kentaurus_a"
+   ]
+  },
+  "dso/r136a1": {
+   "type": "star",
+   "parent": "dso/tarantula_nebula",
+   "magnitude": 12.23,
+   "see_also": [
+    "dso/tarantula_nebula"
+   ]
+  },
   "dso/saturn_nebula": {
    "image_ref": "deep_sky_objects/hubble_saturn_nebula.webp",
    "featured": {
@@ -745,7 +767,10 @@
    }
   },
   "dso/sgr_a_star": {
-   "image_ref": "deep_sky_objects/sgr_a_star.webp"
+   "image_ref": "deep_sky_objects/sgr_a_star.webp",
+   "see_also": [
+    "dso/milky_way"
+   ]
   },
   "dso/smc": {
    "image_ref": "deep_sky_objects/smc.webp",
@@ -759,7 +784,10 @@
    "featured": {
     "equipment": "binoculars",
     "interest": 0.6
-   }
+   },
+   "see_also": [
+    "dso/r136a1"
+   ]
   },
   "dso/ton_618": {
    "image_ref": "deep_sky_objects/nasa_ton_618.webp"
@@ -1526,6 +1554,11 @@
   },
   "star/vindemiatrix": {
    "image_ref": "stars/eso_vindemiatrix.webp"
+  },
+  "star/rigil_kentaurus_a": {
+   "see_also": [
+    "dso/proxima_centauri"
+   ]
   }
  }
 }

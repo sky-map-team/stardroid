@@ -1,4 +1,7 @@
 object_id,name,is_primary
+dso/barnards_star,GJ 699,0
+dso/barnards_star,HIP 87937,0
+dso/barnards_star,V2500 Oph,0
 dso/blue_snowball_nebula,Caldwell 22,0
 dso/blue_snowball_nebula,NGC 7662,0
 dso/centaurus_a,NGC 5128,0
@@ -18,6 +21,9 @@ dso/ghost_of_jupiter,NGC 3242,0
 dso/hdf,HDF,0
 dso/helix_nebula,Caldwell 63,0
 dso/helix_nebula,NGC 7293,0
+dso/horsehead_nebula,Barnard 33,0
+dso/horsehead_nebula,B33,0
+dso/horsehead_nebula,LDN 1630,0
 dso/hyades,Caldwell 41,0
 dso/hyades,Mel 25,0
 dso/hyades,Melotte 25,0
@@ -250,17 +256,49 @@ dso/north_america_nebula,Caldwell 20,0
 dso/north_america_nebula,NGC 7000,0
 dso/omega_centauri,NGC 5139,0
 dso/omega_centauri,ω Centauri,0
+dso/phoenix_a,RBS 2043,0
+dso/phoenix_a,SPT-CL J2344-4243,0
+dso/proxima_centauri,GJ 551,0
+dso/proxima_centauri,HIP 70890,0
+dso/proxima_centauri,V645 Cen,0
+dso/r136a1,RMC 136a1,0
+dso/r136a1,BAT99 108,0
+dso/rosette_nebula,NGC 2237,0
+dso/rosette_nebula,NGC 2238,0
+dso/rosette_nebula,NGC 2239,0
+dso/rosette_nebula,NGC 2244,0
+dso/rosette_nebula,NGC 2246,0
+dso/rosette_nebula,Caldwell 49,0
+dso/rosette_nebula,Caldwell 50,0
+dso/rosette_nebula,Sh2-275,0
 dso/saturn_nebula,Caldwell 55,0
 dso/saturn_nebula,NGC 7009,0
 dso/sculptor_galaxy,NGC 253,0
 dso/sgr_a_star,Sagittarius A*,0
 dso/smc,SMC,0
+dso/stephenson_2_18,St2-18,0
+dso/stephenson_2_18,Stephenson 2 DFK 1,0
+dso/stephenson_2_18,RSGC2-01,0
 dso/t_crb,T CrB,0
 dso/tarantula_nebula,30 Doradus,0
 dso/tarantula_nebula,NGC 2070,0
 dso/ton_618,TON618,0
+dso/trappist_1,2MASS J23062928-0502285,0
+dso/trappist_1,K2-112,0
+dso/uy_scuti,UY Sct,0
+dso/uy_scuti,BD-12 5055,0
 dso/v838_mon,V838 Mon,1
 dso/v838_mon,V838 Monocerotis,0
+dso/veil_nebula,NGC 6960,0
+dso/veil_nebula,NGC 6992,0
+dso/veil_nebula,NGC 6995,0
+dso/veil_nebula,Caldwell 33,0
+dso/veil_nebula,Caldwell 34,0
+dso/vy_canis_majoris,VY CMa,0
+dso/vy_canis_majoris,HD 58061,0
+dso/vy_canis_majoris,HIP 35793,0
+dso/wolf_359,GJ 406,0
+dso/wolf_359,CN Leo,0
 star/achernar,Alpha Eridani,0
 star/achernar,α Eri,0
 star/acrux,Alpha1 Crucis,0

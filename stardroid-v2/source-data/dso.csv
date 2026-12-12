@@ -137,3 +137,14 @@ dso/blue_snowball_nebula,351.47999999999996,42.533,8.3,nebula.planetary,0.33,NGC
 dso/ghost_of_jupiter,156.195,-18.633,8.6,nebula.planetary,0.33,NGC 3242|Caldwell 59,Ghost of Jupiter
 dso/saturn_nebula,316.05,-11.363,8.0,nebula.planetary,0.4,NGC 7009|Caldwell 55,Saturn Nebula
 dso/ngc_2903,143.04,21.5,8.9,galaxy.spiral,12.6,NGC 2903,
+dso/proxima_centauri,217.42895,-62.67948,11.13,star,0.0,Alpha Centauri C|GJ 551|HIP 70890,Proxima Centauri|Alpha Centauri C
+dso/stephenson_2_18,279.75988,-6.08626,15.26,star,0.0,St2-18|Stephenson 2 DFK 1,Stephenson 2-18
+dso/uy_scuti,276.90222,-12.46635,8.29,star,0.0,UY Sct,UY Scuti
+dso/phoenix_a,356.18288,-42.72011,18.8,black_hole,0.27,RBS 2043|SPT-CL J2344-4243,Phoenix A|Phoenix Cluster
+dso/horsehead_nebula,85.24583,-2.45833,6.8,nebula,8.0,Barnard 33|LDN 1630,Horsehead Nebula
+dso/barnards_star,269.45208,4.69336,9.51,star,0.0,GJ 699|HIP 87937|V2500 Oph,Barnard's Star
+dso/rosette_nebula,98.4375,4.99833,9.0,nebula.emission,78.0,NGC 2237|NGC 2244|Caldwell 49|Sh2-275,Rosette Nebula
+dso/trappist_1,346.62237,-5.0414,18.8,star,0.0,2MASS J23062928-0502285|K2-112,TRAPPIST-1
+dso/vy_canis_majoris,110.74304,-25.76757,7.95,star,0.0,VY CMa|HD 58061|HIP 35793,VY Canis Majoris
+dso/wolf_359,164.1205,7.01472,13.51,star,0.0,GJ 406|CN Leo,Wolf 359
+dso/veil_nebula,311.40833,30.70833,7.0,nebula.supernova_remnant,180.0,NGC 6960|NGC 6992|NGC 6995|Caldwell 33|Caldwell 34,Veil Nebula|Cygnus Loop

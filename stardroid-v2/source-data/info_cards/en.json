@@ -557,6 +557,14 @@
    "size": "268 square degrees",
    "image_credit": "IAU/Sky & Telescope"
   },
+  "dso/barnards_star": {
+   "description": "Barnard's Star is a red dwarf in Ophiuchus, about 6 light-years away: the closest single star to the Sun and the nearest star in the northern half of the sky. Astronomers confirmed four small planets around it in 2024 and 2025, each less massive than Earth.",
+   "fun_fact": "It moves across the sky faster than any other star, about 10.3 arcseconds a year, enough to cover the width of the full Moon in about 180 years.",
+   "distance": "5.96 light-years",
+   "size": "~0.19 solar radii",
+   "mass": "~0.16 solar masses",
+   "spectral_class": "M4.0V"
+  },
   "dso/blue_snowball_nebula": {
    "description": "The Blue Snowball is a planetary nebula in Andromeda — the glowing shell of gas expelled by a dying star. At magnitude 8.3 it is one of the brightest and most colourful planetaries in the sky, appearing as a vivid blue-green disk even in small telescopes. Its symmetrical shape and intense colour make it a favourite among observers.",
    "fun_fact": "The Blue Snowball's striking colour comes from doubly ionized oxygen glowing at a specific green wavelength, combined with hydrogen emission — a colour palette that human eyes perceive as blue-green. The central white dwarf has a surface temperature of around 100,000°C, hot enough to ionize the surrounding gas at this distance.",
@@ -637,6 +645,12 @@
    "size": "~3 light-years diameter",
    "image_credit": "NASA/ESA/Hubble",
    "observing_note": "One of the nearest planetary nebulae, but faint. From a dark site, binoculars show a pale round smudge about half the size of the full Moon."
+  },
+  "dso/horsehead_nebula": {
+   "description": "The Horsehead Nebula (Barnard 33) is a dark cloud of dust and gas in Orion, just south of Alnitak, the easternmost star of Orion's Belt. It shows as a horse's-head silhouette against the glowing red emission nebula IC 434 behind it, and is far easier to photograph than to see by eye.",
+   "fun_fact": "Williamina Fleming discovered it in 1888 on a photographic plate at the Harvard College Observatory.",
+   "distance": "~1,375 light-years",
+   "size": "~7 light-years across"
   },
   "dso/hyades": {
    "description": "The Hyades is the nearest open star cluster to the solar system and one of the most studied in astronomy. Visible to the naked eye as the V-shaped pattern of stars forming the face of Taurus, it contains several hundred stars spread across about 5° of sky.",
@@ -1391,6 +1405,13 @@
    "distance": "45 million light-years",
    "size": "98,000 light-years across"
   },
+  "dso/milky_way": {
+   "description": "The Milky Way is our home galaxy, a barred spiral of 100–400 billion stars about 87,000 light-years across. We see its disc from the inside as a faint, glowing band that arcs across a dark sky, brightest toward Sagittarius, where we look toward the galaxy's centre.",
+   "fun_fact": "The Sun lies about 27,000 light-years from the galactic centre and takes roughly 230 million years to complete one orbit around it.",
+   "distance": "Galactic centre: ~27,000 light-years",
+   "size": "~87,000 light-years across",
+   "search_subtext": "Our home galaxy"
+  },
   "dso/n47_tucanae": {
    "description": "47 Tucanae (NGC 104) is the second-brightest globular cluster in the sky, a dense ball of roughly one million ancient stars orbiting the Milky Way in the constellation Tucana. At about 14,500 light-years away it appears to the naked eye as a fuzzy fourth-magnitude star, but a telescope resolves its compressed core into an extraordinary swarm of golden and blue-white suns. Its stars formed around 13 billion years ago, making the cluster almost as old as the universe itself.",
    "fun_fact": "47 Tucanae is a cosmic pulsar factory: astronomers have found at least 35 millisecond pulsars spinning hundreds of times per second inside it — more than in any other known globular cluster — the result of stellar close encounters that recycle old neutron stars by spinning them up.",
@@ -1430,6 +1451,37 @@
    "image_credit": "NASA/ESA/Hubble",
    "observing_note": "The biggest globular cluster in the sky. To the eye a fuzzy star, in binoculars a large round glow, and in a telescope a mass of stars."
   },
+  "dso/phoenix_a": {
+   "description": "Phoenix A is the giant galaxy at the heart of the Phoenix Cluster, one of the most X-ray-luminous galaxy clusters known, in the southern constellation Phoenix. Its light has travelled about 5.9 billion years to reach us, and its central black hole may be one of the most massive in the universe.",
+   "fun_fact": "Modelling suggests its black hole could weigh around 100 billion solar masses, some 24,000 times Sagittarius A* at the centre of our galaxy, though the mass has not been measured directly.",
+   "distance": "~5.9 billion light-years (light-travel distance)",
+   "size": "Black hole mass: possibly ~100 billion solar masses (model estimate)",
+   "search_subtext": "Ultramassive black hole"
+  },
+  "dso/proxima_centauri": {
+   "description": "Proxima Centauri is a small red dwarf in Centaurus and the closest star to the Sun, 4.25 light-years away. It orbits the bright pair Alpha Centauri A and B, which is why it is also called Alpha Centauri C, and it hosts at least one roughly Earth-mass planet, Proxima b.",
+   "fun_fact": "Despite being our nearest stellar neighbour, Proxima shines at only magnitude 11, about 100 times fainter than the dimmest stars the naked eye can see.",
+   "distance": "4.25 light-years",
+   "size": "~0.16 solar radii",
+   "mass": "~0.12 solar masses",
+   "spectral_class": "M5.5Ve",
+   "search_subtext": "Nearest star to the Sun"
+  },
+  "dso/r136a1": {
+   "description": "R136a1 is the most massive and luminous star known, a hot Wolf-Rayet star in the dense cluster R136 at the heart of the Tarantula Nebula in the Large Magellanic Cloud, about 163,000 light-years away.",
+   "fun_fact": "It shines with the light of about 7 million Suns, so fiercely that its own radiation drives off its outer layers in a powerful stellar wind.",
+   "distance": "~163,000 light-years",
+   "size": "~43 solar radii",
+   "mass": "~200–300 solar masses (estimates vary)",
+   "spectral_class": "WN5h",
+   "search_subtext": "In the Tarantula Nebula"
+  },
+  "dso/rosette_nebula": {
+   "description": "The Rosette Nebula is a large, flower-shaped cloud of glowing hydrogen in Monoceros, about 5,200 light-years away. The young star cluster NGC 2244 at its centre has blown a hollow in the gas, and its hot stars' radiation makes the surrounding petals glow.",
+   "fun_fact": "In 2019 Oklahoma named the Rosette Nebula its official state astronomical object.",
+   "distance": "~5,200 light-years",
+   "size": "~130 light-years across"
+  },
   "dso/saturn_nebula": {
    "description": "The Saturn Nebula is a planetary nebula in Aquarius named for its resemblance to the planet Saturn — extensions called ansae protrude from either side like ring handles, visible in moderate telescopes. At magnitude 8.0 it is one of the brightest planetary nebulae in the sky and shows complex structure in larger instruments.",
    "fun_fact": "William Herschel discovered the Saturn Nebula in 1782 and noted the Saturn-like appearance. Modern observations reveal at least four distinct shells of gas surrounding the central white dwarf, reflecting multiple episodes of mass loss in the final stages of the star's life.",
@@ -1461,6 +1513,13 @@
    "image_credit": "ESO/VISTA VMC",
    "observing_note": "A small cloud of light to the eye from dark southern skies: a neighboring galaxy about 200,000 light-years away."
   },
+  "dso/stephenson_2_18": {
+   "description": "Stephenson 2-18 is a red supergiant in the star cluster Stephenson 2 in Scutum, about 19,000 light-years away. With a radius estimated at about 1,800 times the Sun's, it is among the largest stars known, though the estimate is uncertain. Interstellar dust dims it so much that it needs a telescope.",
+   "fun_fact": "Placed at the Sun's position, its surface would reach beyond the orbit of Jupiter.",
+   "distance": "~19,000 light-years",
+   "size": "~1,800 solar radii",
+   "spectral_class": "M5–M6"
+  },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB) is a recurrent nova in Corona Borealis — a binary system of a red giant and a white dwarf. The white dwarf periodically accumulates enough hydrogen from its companion to trigger a thermonuclear explosion.",
    "fun_fact": "T CrB last erupted in 1946, briefly reaching magnitude 2.0 and becoming visible to the naked eye. Astronomers predict that another eruption is imminent — keep watching!",
@@ -1483,6 +1542,21 @@
    "image_credit": "Artist's concept of a supermassive black hole, not TON 618 itself. NASA/JPL-Caltech",
    "search_subtext": "Hyperluminous quasar"
   },
+  "dso/trappist_1": {
+   "description": "TRAPPIST-1 is an ultracool red dwarf in Aquarius, about 41 light-years away, orbited by seven rocky, roughly Earth-sized planets. Several lie in the star's habitable zone, making it one of the most studied planetary systems beyond our own.",
+   "fun_fact": "All seven planets orbit closer to their star than Mercury does to the Sun; the outermost circles it in less than 19 days.",
+   "distance": "40.7 light-years",
+   "size": "~0.12 solar radii",
+   "mass": "~0.09 solar masses",
+   "spectral_class": "M8V"
+  },
+  "dso/uy_scuti": {
+   "description": "UY Scuti is a pulsating red supergiant in Scutum, about 5,900 light-years away. It was long listed as the largest known star; newer distance measurements put its radius at about 900 times the Sun's, still one of the largest. It varies between magnitude 8.3 and 10.6 over about two years.",
+   "fun_fact": "Placed at the Sun's position, UY Scuti would swallow the orbit of Mars.",
+   "distance": "~5,900 light-years",
+   "size": "~900 solar radii",
+   "spectral_class": "M2–M4 Ia–Iab"
+  },
   "dso/v838_mon": {
    "description": "V838 Monocerotis is an unusual variable star in Monoceros that underwent a spectacular outburst in 2002, briefly becoming one of the most luminous stars in the Milky Way. Though far too faint for visual observers today, its expanding light echo — a wavefront of light illuminating ancient dust shells — produced some of the most dramatic Hubble Space Telescope images ever taken.",
    "fun_fact": "The nature of V838 Mon's outburst remains debated. The leading theory is a stellar merger — two stars spiralling into each other and colliding — rather than a classic nova or supergiant eruption. If confirmed, it was the first real-time glimpse of a \"luminous red nova,\" a rare class of explosion caused by stellar mergers, similar events have since been found in other galaxies.",
@@ -1490,12 +1564,34 @@
    "size": "~3 light-years (light echo extent)",
    "image_credit": "NASA/ESA/Hubble"
   },
+  "dso/veil_nebula": {
+   "description": "The Veil Nebula is the shredded outer shell of a star that exploded as a supernova 10,000–20,000 years ago in Cygnus, about 2,400 light-years away. Its glowing filaments form the visible part of the Cygnus Loop, which spans about 3 degrees of sky, six times the width of the full Moon.",
+   "fun_fact": "Its western arc, NGC 6960, is nicknamed the Witch's Broom and passes in front of the naked-eye star 52 Cygni.",
+   "distance": "~2,400 light-years",
+   "size": "~130 light-years across"
+  },
+  "dso/vy_canis_majoris": {
+   "description": "VY Canis Majoris is a red hypergiant in Canis Major, about 3,800 light-years away and one of the largest and most luminous stars known, around 1,400 times the Sun's radius. It is shedding mass rapidly into a surrounding nebula, and its brightness varies between magnitude 6.5 and 9.6.",
+   "fun_fact": "Placed at the Sun's position, its surface would extend beyond the orbit of Jupiter.",
+   "distance": "~3,800 light-years",
+   "size": "~1,400 solar radii",
+   "mass": "~17 solar masses",
+   "spectral_class": "M3–M4.5"
+  },
   "dso/willman_1": {
    "description": "Willman 1 is an ultra-faint dwarf satellite galaxy of the Milky Way, discovered in 2004 by Beth Willman in data from the Sloan Digital Sky Survey. It is one of the least luminous galaxies known and one of the most extreme laboratories for dark matter in the universe.",
    "fun_fact": "For every unit of ordinary matter in Willman 1, there are roughly 660 units of dark matter — making it among the most dark-matter-dominated objects ever discovered. Its stars also show signs of tidal disruption as the Milky Way slowly pulls it apart.",
    "distance": "~130,000 light-years",
    "size": "~130 light-years across",
    "image_credit": "Sky Map team (it's very faint)"
+  },
+  "dso/wolf_359": {
+   "description": "Wolf 359 is a faint red dwarf in Leo, about 7.9 light-years away and one of the nearest stars to the Sun. It is a flare star, whose brightness can jump suddenly during magnetic outbursts.",
+   "fun_fact": "It is one of the faintest and least massive nearby stars known, with about 11% of the Sun's mass.",
+   "distance": "7.86 light-years",
+   "size": "~0.14 solar radii",
+   "mass": "~0.11 solar masses",
+   "spectral_class": "M6V"
   },
   "moon/ariel": {
    "description": "Ariel has the youngest and brightest surface of Uranus's five major moons. Its landscape is dominated by a network of deep valleys and smooth plains that were resurfaced long ago by fluid — likely water or ammonia-water mixtures — welling up from the interior and flooding ancient terrain.",

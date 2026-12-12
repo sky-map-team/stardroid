@@ -110,6 +110,50 @@ class BundledCatalogTest {
         }
 
     @Test
+    fun commonlyFailedObjectSearchesResolveToAPosition() =
+        runTest {
+            // Issue 1288's catalog gaps, by failed-search count.
+            val expected =
+                mapOf(
+                    "milky way" to "dso/milky_way",
+                    "proxima centauri" to "dso/proxima_centauri",
+                    "stephenson 2-18" to "dso/stephenson_2_18",
+                    "uy scuti" to "dso/uy_scuti",
+                    "phoenix a" to "dso/phoenix_a",
+                    "horsehead nebula" to "dso/horsehead_nebula",
+                    "barnard 33" to "dso/horsehead_nebula",
+                    "barnard's star" to "dso/barnards_star",
+                    "rosette nebula" to "dso/rosette_nebula",
+                    "pillars of creation" to "dso/m16",
+                    "trappist-1" to "dso/trappist_1",
+                    "r136a1" to "dso/r136a1",
+                    "vy canis majoris" to "dso/vy_canis_majoris",
+                    "wolf 359" to "dso/wolf_359",
+                    "veil nebula" to "dso/veil_nebula",
+                )
+            for ((query, id) in expected) {
+                val hit = repository.searchByPrefix(query, english, 5).first()
+                assertThat(hit.id.value).isEqualTo(id)
+                assertThat(hit.position).isNotNull()
+            }
+        }
+
+    @Test
+    fun milkyWaySearchFramesTheBandAroundTheGalacticCentre() =
+        runTest {
+            val hit = repository.searchByPrefix("milky way", english, 1).single()
+            assertThat(hit.searchFovDeg).isEqualTo(90.0)
+        }
+
+    @Test
+    fun r136a1ShowsTheTarantulaNebulaItSitsIn() =
+        runTest {
+            val tarantula = repository.searchByPrefix("tarantula", english, 1).single()
+            val r136a1 = repository.searchByPrefix("r136a1", english, 1).single()
+            assertThat(r136a1.position).isEqualTo(tarantula.position)
+        }
+
+    @Test
     fun searchResolvesMoonsToTheirPlanetlessPosition() =
         runTest {
             // Io has no stored position and neither does Jupiter (ephemeris-positioned):
