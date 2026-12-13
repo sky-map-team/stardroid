@@ -779,7 +779,15 @@ fun MapScreen(
                             TimeTravelEventType.NEXT_SUNRISE,
                             TimeTravelEventType.NEXT_SUNSET,
                             -> sunWontSetMessage
-                            else -> unavailableMessage
+                            TimeTravelEventType.NEXT_LUNAR_ECLIPSE,
+                            TimeTravelEventType.NEXT_SOLAR_ECLIPSE,
+                            TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK,
+                            // These always resolve; listed so a new type needs a message.
+                            TimeTravelEventType.NOW,
+                            TimeTravelEventType.NEXT_FULL_MOON,
+                            TimeTravelEventType.NEXT_NEW_MOON,
+                            TimeTravelEventType.FIXED,
+                            -> unavailableMessage
                         }
                     scope.launch { snackbarHostState.showSnackbar(message) }
                 },

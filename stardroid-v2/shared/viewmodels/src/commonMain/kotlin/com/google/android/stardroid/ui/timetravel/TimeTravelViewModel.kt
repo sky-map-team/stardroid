@@ -48,7 +48,7 @@ import kotlin.time.Duration.Companion.minutes
 /** About 20 years: places such as Tokyo can wait longer than the solver's default for one. */
 private const val SOLAR_ECLIPSE_NEW_MOONS_SEARCHED = 250
 
-/** Far beyond the wait for a lunar eclipse with the Moon up anywhere, so it only bounds the loop. */
+/** Only bounds the search: a lunar eclipse with the Moon up comes far sooner everywhere. */
 private val LUNAR_ECLIPSE_SEARCH = (20 * 365).days
 
 /** An event this close to the app clock is the one it is already at, not the next one. */
@@ -174,7 +174,7 @@ class TimeTravelViewModel(
             search = { from -> nextVisibleLunarEclipse(from, location(), horizon) },
             time = { it.greatestEclipse },
             resumeFrom = { (it.penumbralEnd ?: it.greatestEclipse) + 1.hours },
-        )
+        )?.greatestEclipse
     }
 
     private fun nextSolarEclipseHere(): Instant? =
@@ -189,30 +189,24 @@ class TimeTravelViewModel(
             },
             time = { it.greatestEclipse },
             resumeFrom = { it.visibleEnd + 1.hours },
-        )
+        )?.greatestEclipse
 
     private fun nextMajorShowerHere(): Pair<MeteorShower, Instant>? =
-        firstEventAhead(
+        firstAhead(
             search = { from ->
                 nextMajorShowerPeak(from, showers.value, location(), zone(), ephemeris)
             },
             time = { (_, peak) -> peak },
-            // A peak counts as upcoming for the whole of its date.
+            // The next day, so the search moves past this peak's date.
             resumeFrom = { (_, peak) -> peak + 1.days },
         )
 
     /**
-     * The time of the first event [search] finds that is still ahead of the app clock. The solvers
-     * also return one under way, so when that is what comes back, searches again from [resumeFrom].
+     * The first event [search] finds whose [time] is still ahead of the app clock. The solvers also
+     * return one under way, so when that is what comes back, searches again from [resumeFrom]:
+     * that is past the event's end, so the second result is ahead too.
      */
     private fun <T : Any> firstAhead(
-        search: (from: Instant) -> T?,
-        time: (T) -> Instant,
-        resumeFrom: (T) -> Instant,
-    ): Instant? = firstEventAhead(search, time, resumeFrom)?.let(time)
-
-    /** [firstAhead]'s event itself, not just its time. */
-    private fun <T : Any> firstEventAhead(
         search: (from: Instant) -> T?,
         time: (T) -> Instant,
         resumeFrom: (T) -> Instant,

@@ -211,6 +211,16 @@ class TimeTravelViewModelTest {
         }
 
     @Test
+    fun `a lunar eclipse a few minutes off is still the next one`() =
+        testScope.runTest {
+            val vm = viewModel(location = LONDON)
+            val type = TimeTravelEventType.NEXT_LUNAR_ECLIPSE
+            val first = assertNotNull(vm.resolve(type, null))
+            travelTo(vm, first - 2.minutes)
+            assertResolvesNear(vm.resolve(type, null), first)
+        }
+
+    @Test
     fun `picking a solar eclipse again after travelling to it gives the following one`() =
         testScope.runTest {
             val vm = viewModel(location = LONDON)
