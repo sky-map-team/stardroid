@@ -812,4 +812,6 @@ Brilho das linhas: normal, brilhante ou o mais brilhante, para céus crepuscular
     <string name="east">LESTE</string>
     <string name="west">OESTE</string>
     <string name="ecliptic">Eclíptica</string>
+    <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">O Universo no seu bolso — obtenha o Sky Map gratuitamente</string>
+    <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">O Universo no seu bolso — obtenha o Sky Map gratuitamente: %1$s</string>
 </resources>

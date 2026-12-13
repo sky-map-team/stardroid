@@ -690,4 +690,6 @@
     <string name="east">东</string>
     <string name="west">西</string>
     <string name="ecliptic">黄道</string>
+    <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">宇宙尽在掌握——免费获取Sky Map</string>
+    <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">宇宙尽在掌握——免费获取Sky Map：%1$s</string>
 </resources>

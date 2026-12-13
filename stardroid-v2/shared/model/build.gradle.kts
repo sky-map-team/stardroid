@@ -33,3 +33,11 @@ kotlin {
         }
     }
 }
+
+// SiteLocalesDriftTest reads the site's locale list, so editing it reruns the test.
+val siteLocalesFile = rootProject.layout.projectDirectory.file("../web/src/i18n/locales.ts")
+
+tasks.named<Test>("jvmTest") {
+    inputs.file(siteLocalesFile).withPropertyName("siteLocalesFile")
+    systemProperty("skymap.siteLocalesFile", siteLocalesFile.asFile.absolutePath)
+}

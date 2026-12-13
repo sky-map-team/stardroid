@@ -40,6 +40,7 @@ import com.google.android.stardroid.R
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.camera.SkyCameraPreview
 import com.google.android.stardroid.catalog.ObjectInfo
+import com.google.android.stardroid.share.SkyShare
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.startup.ExperimentConfig
 import com.google.android.stardroid.ui.calibration.CompassCalibrationScreen
@@ -385,7 +386,7 @@ fun SkyMapNavHost(
                                 Intent.EXTRA_TEXT,
                                 context.getString(
                                     R.string.support_share_message,
-                                    context.getString(R.string.share_store_link),
+                                    SkyShare.siteLink(context),
                                 ),
                             )
                         }

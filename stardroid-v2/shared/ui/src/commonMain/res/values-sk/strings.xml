@@ -801,4 +801,6 @@
     <string name="east">VÝCHOD</string>
     <string name="west">ZÁPAD</string>
     <string name="ecliptic">Ekliptika</string>
+    <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">Vesmír vo vašom vrecku — získajte Sky Map zadarmo</string>
+    <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">Vesmír vo vašom vrecku — získajte Sky Map zadarmo: %1$s</string>
 </resources>
