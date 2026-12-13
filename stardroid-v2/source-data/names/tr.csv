@@ -99,7 +99,6 @@ dso/cygnus_x_1,Kara Delik İkili Sistemi,1
 dso/cygnus_x_1,Yıldızsal Kara Delik,0
 dso/double_cluster,Çift Küme,1
 dso/double_cluster,h ve χ Persei,0
-dso/double_cluster,NGC 869 & NGC 884,0
 dso/eta_carinae_nebula,Eta Carinae Nebulası,1
 dso/eta_carinae_nebula,Carina Nebulası,0
 dso/exposed_cranium_nebula,Açık Kafatası Nebulası,1
@@ -152,7 +151,6 @@ dso/n47_tucanae,47 Tucanae,1
 dso/ngc_6543,Kedi Gözü Bulutsusu,1
 dso/north_america_nebula,Kuzey Amerika Nebulası,1
 dso/omega_centauri,Omega Centauri Yıldız Kümesi,1
-dso/omega_centauri,ω Centauri,0
 dso/saturn_nebula,Satürn Nebulası,1
 dso/sculptor_galaxy,Heykeltıraş Gökadası,1
 dso/sculptor_galaxy,Gümüş Dolar Galaksisi,0
@@ -165,7 +163,6 @@ dso/smc,Nubecula Minor,0
 dso/t_crb,T Coronae Borealis,1
 dso/t_crb,Blaze Star,0
 dso/tarantula_nebula,Tarantula Nebulası,1
-dso/tarantula_nebula,30 Doradus,0
 dso/willman_1,Willman 1,1
 dso/willman_1,Beth Willman Galaksisi,0
 moon/ariel,Ariel,1

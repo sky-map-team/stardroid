@@ -101,7 +101,6 @@ dso/cygnus_x_1,天鵝座 X-1,1
 dso/cygnus_x_1,恆星黑洞,0
 dso/cygnus_x_1,黑洞雙星,0
 dso/double_cluster,雙星團,1
-dso/double_cluster,NGC 869 & NGC 884,0
 dso/double_cluster,h 和 χ 英仙,0
 dso/eta_carinae_nebula,船底座η星雲,1
 dso/eta_carinae_nebula,船底座星雲,0
@@ -183,7 +182,6 @@ dso/ngc_6543,貓眼星雲,1
 dso/north_america_nebula,北美星雲,1
 dso/north_america_nebula,考德韋爾 20,0
 dso/omega_centauri,半人馬座球狀星團,1
-dso/omega_centauri,ω Centauri,0
 dso/saturn_nebula,土星星雲,1
 dso/sculptor_galaxy,雕塑家星系,1
 dso/sculptor_galaxy,銀幣星系,0
@@ -197,7 +195,6 @@ dso/smc,Nubecula Minor,0
 dso/t_crb,冠北冕座T星,1
 dso/t_crb,熾焰星,0
 dso/tarantula_nebula,蜘蛛星雲,1
-dso/tarantula_nebula,30 Doradus,0
 dso/ton_618,TON 618,1
 dso/ton_618,Hyperluminous Quasar,0
 dso/willman_1,Willman 1,1

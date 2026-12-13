@@ -99,7 +99,6 @@ dso/cygnus_x_1,Binárna čierna diera,1
 dso/cygnus_x_1,Hviezdna čierna diera,0
 dso/double_cluster,Dvojitá kopa,1
 dso/double_cluster,h a χ Persei,0
-dso/double_cluster,NGC 869 & NGC 884,0
 dso/eta_carinae_nebula,Hmlovina Eta Carinae,1
 dso/eta_carinae_nebula,Hmlovina Cariny,0
 dso/exposed_cranium_nebula,Hmlovina exponovanej lebky,1
@@ -112,8 +111,8 @@ dso/hyades,Hyády,1
 dso/jewel_box,Klenot,1
 dso/jewel_box,Herschelov klenot,0
 dso/jewel_box,Kapa Crucis kopa,0
-dso/lmc,VMS,1
-dso/lmc,Veľký Magellanov Oblak,0
+dso/lmc,Veľký Magellanov oblak,1
+dso/lmc,Veľký Magellanov mrak,0
 dso/lmc,Nubecula Major,0
 dso/m1,Krabia hmlovina,1
 dso/m101,Galaxia Veterník,1
@@ -153,7 +152,6 @@ dso/n47_tucanae,47 Tucanae,1
 dso/ngc_6543,Hmlovina Mačacie oko,1
 dso/north_america_nebula,Severnoamerická hmlovina,1
 dso/omega_centauri,Guľová hviezdokopa Omega Centauri,1
-dso/omega_centauri,ω Centauri,0
 dso/saturn_nebula,Saturnova hmlovina,1
 dso/sculptor_galaxy,Galaxia Sochára,1
 dso/sculptor_galaxy,Galaxia Strieborného dolára,0
@@ -161,13 +159,11 @@ dso/sculptor_galaxy,Galaxia Striebornej mince,0
 dso/sgr_a_star,Sgr A*,1
 dso/sgr_a_star,Čierna diera,0
 dso/sgr_a_star,Galaktické centrum,0
-dso/smc,MMS,1
-dso/smc,Malý Magellanov Oblak,0
-dso/smc,Malý Magellanov oblak,0
+dso/smc,Malý Magellanov oblak,1
+dso/smc,Malý Magellanov mrak,0
 dso/t_crb,T Coronae Borealis,1
 dso/t_crb,Hviezda Blaze,0
 dso/tarantula_nebula,Hmlovina Tarantula,1
-dso/tarantula_nebula,30 Doradus,0
 dso/willman_1,Willman 1,1
 dso/willman_1,Galaxia Beth Willmanovej,0
 moon/ariel,Ariel,1

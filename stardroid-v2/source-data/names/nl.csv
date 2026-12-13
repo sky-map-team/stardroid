@@ -99,7 +99,6 @@ dso/cygnus_x_1,Zwart gat dubbelster,1
 dso/cygnus_x_1,Stellair zwart gat,0
 dso/double_cluster,Dubbele Cluster,1
 dso/double_cluster,h en χ Persei,0
-dso/double_cluster,NGC 869 & NGC 884,0
 dso/eta_carinae_nebula,Eta Carinae Nevel,1
 dso/eta_carinae_nebula,Carinae Nevel,0
 dso/exposed_cranium_nebula,Blootgestelde Schedel-nevel,1
@@ -111,7 +110,6 @@ dso/helix_nebula,Oog van God,0
 dso/hyades,Hyaden,1
 dso/jewel_box,Juwelendoos,1
 dso/jewel_box,Herschels Juwelendoos,0
-dso/jewel_box,Kappa Crucis-cluster,0
 dso/lmc,Grote Magelhaense Wolk,1
 dso/lmc,Nubecula Major,0
 dso/m1,Krabnevel,1
@@ -152,7 +150,6 @@ dso/n47_tucanae,47 Tucanae,1
 dso/ngc_6543,Kattenoognevel,1
 dso/north_america_nebula,Noord-Amerika-nevel,1
 dso/omega_centauri,Bolvormige sterrenhoop Omega Centauri,1
-dso/omega_centauri,ω Centauri,0
 dso/saturn_nebula,Saturnus-nevel,1
 dso/sculptor_galaxy,Beeldhouwer-sterrenstelsel,1
 dso/sculptor_galaxy,Zilveren Dollargalaxie,0
@@ -165,7 +162,6 @@ dso/smc,Nubecula Minor,0
 dso/t_crb,T Coronae Borealis,1
 dso/t_crb,Blaze Star,0
 dso/tarantula_nebula,Tarantula Nevel,1
-dso/tarantula_nebula,30 Doradus,0
 dso/willman_1,Willman 1,1
 dso/willman_1,Beth Willman Galaxy,0
 moon/ariel,Ariël,1

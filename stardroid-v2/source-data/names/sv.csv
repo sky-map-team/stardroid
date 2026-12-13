@@ -99,7 +99,6 @@ dso/cygnus_x_1,Svart håls-binär,1
 dso/cygnus_x_1,Stellärt svart hål,0
 dso/double_cluster,Dubbelhopen,1
 dso/double_cluster,h och χ Persei,0
-dso/double_cluster,NGC 869 & NGC 884,0
 dso/eta_carinae_nebula,Eta Carinae-nebulosan,1
 dso/eta_carinae_nebula,Carina-nebulosan,0
 dso/exposed_cranium_nebula,Exponerad skallnebulosa,1
@@ -153,7 +152,6 @@ dso/n47_tucanae,47 Tucanae,1
 dso/ngc_6543,Kattögonebulosan,1
 dso/north_america_nebula,Nordamerika-nebulosan,1
 dso/omega_centauri,Omega Centauri-klustret,1
-dso/omega_centauri,ω Centauri,0
 dso/saturn_nebula,Saturnusnebulosan,1
 dso/sculptor_galaxy,Skulptörgalaxen,1
 dso/sculptor_galaxy,Silver Dollar-galaxen,0
@@ -166,7 +164,6 @@ dso/smc,Nubecula Minor,0
 dso/t_crb,T Coronae Borealis,1
 dso/t_crb,Blaze Star,0
 dso/tarantula_nebula,Tarantelnebulosan,1
-dso/tarantula_nebula,30 Doradus,0
 dso/willman_1,Willman 1,1
 dso/willman_1,Beth Willman-galaxen,0
 moon/ariel,Ariel,1

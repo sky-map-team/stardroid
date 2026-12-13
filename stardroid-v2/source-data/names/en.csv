@@ -63,7 +63,6 @@ constellation/octans,Octans,1
 constellation/ophiuchus,Ophiuchus,1
 constellation/orion,Orion,1
 constellation/orion,Orion's Belt,0
-constellation/orion,Orions Belt,0
 constellation/orion,Three Marys,0
 constellation/pavo,Pavo,1
 constellation/pegasus,Pegasus,1
@@ -101,6 +100,7 @@ constellation/vela,Vela,1
 constellation/virgo,Virgo,1
 constellation/volans,Volans,1
 constellation/vulpecula,Vulpecula,1
+dso/barnards_star,Barnard's Star,1
 dso/blue_snowball_nebula,Blue Snowball Nebula,1
 dso/centaurus_a,Centaurus A,1
 dso/coathanger,Coathanger,1
@@ -119,6 +119,7 @@ dso/hdf,Hubble Deep Field,1
 dso/hdf,Hubble Deep Field,0
 dso/helix_nebula,Helix Nebula,1
 dso/helix_nebula,Eye of God,0
+dso/horsehead_nebula,Horsehead Nebula,1
 dso/hyades,Hyades,1
 dso/jewel_box,Jewel Box,1
 dso/jewel_box,Herschel's Jewel Box,0
@@ -132,6 +133,7 @@ dso/m11,Wild Duck Cluster,1
 dso/m13,Hercules Globular Cluster,1
 dso/m13,Hercules Globular Cluster,0
 dso/m16,Eagle Nebula,1
+dso/m16,Pillars of Creation,0
 dso/m20,Trifid Nebula,1
 dso/m24,Sagittarius Star Cloud,1
 dso/m27,Dumbbell Nebula,1
@@ -163,10 +165,18 @@ dso/m81,Bode's Galaxy,1
 dso/m82,Cigar Galaxy,1
 dso/m83,Southern Pinwheel,1
 dso/m97,Owl Nebula,1
+dso/milky_way,Milky Way,1
+dso/milky_way,Milky Way Galaxy,0
 dso/n47_tucanae,47 Tucanae,1
 dso/ngc_6543,Cat's Eye Nebula,1
 dso/north_america_nebula,North America Nebula,1
 dso/omega_centauri,Omega Centauri Globular Cluster,1
+dso/phoenix_a,Phoenix A,1
+dso/phoenix_a,Phoenix Cluster,0
+dso/proxima_centauri,Proxima Centauri,1
+dso/proxima_centauri,Alpha Centauri C,0
+dso/r136a1,R136a1,1
+dso/rosette_nebula,Rosette Nebula,1
 dso/saturn_nebula,Saturn Nebula,1
 dso/sculptor_galaxy,Sculptor Galaxy,1
 dso/sculptor_galaxy,Silver Coin Galaxy,0
@@ -176,13 +186,21 @@ dso/sgr_a_star,Black Hole,0
 dso/sgr_a_star,Galactic Center,0
 dso/smc,Small Magellanic Cloud,1
 dso/smc,Nubecula Minor,0
+dso/stephenson_2_18,Stephenson 2-18,1
 dso/t_crb,T Coronae Borealis,1
 dso/t_crb,Blaze Star,0
 dso/tarantula_nebula,Tarantula Nebula,1
 dso/ton_618,TON 618,1
 dso/ton_618,Hyperluminous Quasar,0
+dso/trappist_1,TRAPPIST-1,1
+dso/uy_scuti,UY Scuti,1
+dso/veil_nebula,Veil Nebula,1
+dso/veil_nebula,Cygnus Loop,0
+dso/veil_nebula,Witch's Broom Nebula,0
+dso/vy_canis_majoris,VY Canis Majoris,1
 dso/willman_1,Willman 1,1
 dso/willman_1,Beth Willman Galaxy,0
+dso/wolf_359,Wolf 359,1
 moon/ariel,Ariel,1
 moon/callisto,Callisto,1
 moon/deimos,Deimos,1
@@ -211,7 +229,6 @@ planet/sun,Sun,1
 planet/uranus,Uranus,1
 planet/venus,Venus,1
 probe/bepicolombo,BepiColombo,1
-probe/bepicolombo,Bepi Colombo,0
 probe/voyager_1,Voyager 1,1
 probe/voyager_2,Voyager 2,1
 shower/aquariids,Eta Aquariids,1

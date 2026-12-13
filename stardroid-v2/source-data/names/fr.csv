@@ -95,7 +95,6 @@ dso/cygnus_x_1,Binaire trou noir,1
 dso/cygnus_x_1,Trou noir stellaire,0
 dso/double_cluster,Double amas de Persée,1
 dso/double_cluster,h et χ Persei,0
-dso/double_cluster,NGC 869 & NGC 884,0
 dso/eta_carinae_nebula,Nébuleuse d'Eta Carinae,1
 dso/eta_carinae_nebula,Nébuleuse de la Carène,0
 dso/exposed_cranium_nebula,Nébuleuse du Crâne Exposé,1
@@ -115,7 +114,6 @@ dso/m102,Galaxie du Fuseau,1
 dso/m104,Galaxie du Sombrero,1
 dso/m11,Amas du Canard Sauvage,1
 dso/m13,Grand amas globulaire d'Hercule,1
-dso/m13,Grand Amas Globulaire d'Hercule,0
 dso/m16,Nébuleuse de l'Aigle,1
 dso/m20,Nébuleuse Trifide,1
 dso/m24,Nuage stellaire du Sagittaire,1
@@ -149,7 +147,6 @@ dso/m97,Nébuleuse du Hibou,1
 dso/ngc_6543,Nébuleuse de l'Œil de Chat,1
 dso/north_america_nebula,Nébuleuse de l'Amérique du Nord,1
 dso/omega_centauri,Amas globulaire Omega Centauri,1
-dso/omega_centauri,ω Centauri,0
 dso/saturn_nebula,Nébuleuse de Saturne,1
 dso/sculptor_galaxy,Galaxie du Sculpteur,1
 dso/sculptor_galaxy,Galaxie du Sculpteur,0
@@ -162,7 +159,6 @@ dso/smc,Nubecula Minor,0
 dso/t_crb,T Coronae Borealis,1
 dso/t_crb,Étoile Flamboyante,0
 dso/tarantula_nebula,Nébuleuse de la Tarentule,1
-dso/tarantula_nebula,30 Doradus,0
 dso/willman_1,Willman 1,1
 dso/willman_1,Galaxie de Beth Willman,0
 moon/deimos,Déimos,1
@@ -214,9 +210,7 @@ star/polaris,Étoile polaire,1
 star/polaris,Étoile polaire,0
 star/polaris,Étoile polaire,0
 star/regulus,Régulus,1
-star/regulus,Alpha Leonis,0
 star/rigil_kentaurus_a,Alpha Centauri,1
-star/rigil_kentaurus_a,Alpha1 Centauri,0
 star/rigil_kentaurus_a,Rigel Kentaurus A,0
 star/rigil_kentaurus_a,Rigil Kent,0
 star/rigil_kentaurus_a,Rigil Kentaurus,0
