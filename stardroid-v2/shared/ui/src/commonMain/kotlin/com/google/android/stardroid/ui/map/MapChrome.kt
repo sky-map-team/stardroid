@@ -361,7 +361,7 @@ fun MapChrome(
     // player; unbounded until measured.
     val arPanelMaxHeight =
         with(LocalDensity.current) {
-            val reserve = arPanelBottomReserve(landscape, playerHeight)
+            val reserve = arPanelBottomReserve(landscape, playerHeight, chromeHeightPx.toDp())
             if (chromeHeightPx > 0) {
                 (chromeHeightPx.toDp() - 8.dp - hudTopClearance - reserve).coerceAtLeast(0.dp)
             } else {

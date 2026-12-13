@@ -454,9 +454,10 @@ beneath.
 **Built, ahead of the scrubber:** the bottom player and the chip. Until the scrubber lands, the
 expanded player's first row is the clock readout over the rate label, the anchor pill and a
 collapse button, and its second is the slower / pause / faster / Now buttons (~100 dp). It arrives
-expanded on every trip; collapsing it is never remembered. In landscape it is inset on both
-sides by the action column's width, so it stays centred. In portrait the layer rail moves up out
-of its way, shedding `ifroom` items on short screens.
+expanded on every trip; collapsing it is never remembered. It sits 16 dp above the bottom edge
+in portrait and 8 dp in landscape, where it is inset on both sides by the action column's width
+so it stays centred. In portrait the layer rail moves up out of its way, shedding `ifroom` items
+on short screens. It claims the bottom edge, so the search chip sits above it.
 
 ### Why the expanded player moved to the bottom
 
@@ -491,11 +492,10 @@ the role the player plays today, in the place users already look.
 ### Visibility
 
 The expanded player follows the chrome's visibility, so it inherits tap-to-show, auto-hide on
-the `INITIAL_CHROME_FLASH_MS` linger, and hide-during-search — the same argument `map-hud.md`
-makes for the HUD. Travel is never left without a status indicator: whenever the expanded player
-is hidden, the chip shows instead. Tapping the chip brings back the controls, ending a search if
-one is up, since the search bar owns the bottom edge. The one new piece of state is whether the
-user collapsed the player. It pops in and out rather than sliding with the chrome zones.
+the `INITIAL_CHROME_FLASH_MS` linger — the same argument `map-hud.md` makes for the HUD. Travel is never left without a status indicator: whenever the expanded player
+is hidden, the chip shows instead. Tapping the chip brings back the controls. A search no longer
+collapses the player or is ended by it: the search chip sits above the player, so the two share
+the bottom edge. The one new piece of state is whether the user collapsed the player. It pops in and out rather than sliding with the chrome zones.
 
 ## Time travel with AR mode
 
@@ -504,11 +504,13 @@ to this evening, see where the Sun will go down, and photograph it.
 
 - **Anchor.** AR forces sensor mode, so the view is ground-anchored and the drawn sky moves
   against the real scene. Nothing to choose.
-- **The shutter keeps its place at bottom centre, above whatever is below it.** With the
-  player expanded it sits above the player; collapsed to the top chip, it sits where it does
-  today. It is never hidden or covered. Snackbars stay above the shutter, and the AR panel's
-  height reserve includes the player. Check on a device that the stack does not cover too
-  much of the horizon; if it does, collapse the player by default in AR.
+- **The shutter is never hidden or covered.** In portrait it keeps its place at bottom centre:
+  above the player when that is expanded, otherwise where it was. Snackbars and the search chip
+  stay above it, and the AR panel's height reserve includes both. In landscape the shutter
+  moved beside the action column (`camera-ar-mode.md`, Part 3), which leaves the bottom edge to
+  the player and the search chip; the AR panel, which steps left of the column when it is
+  tall, stops above the shutter and scrolls. Checked on a Pixel 5 on 2026-12-13: the player
+  does not need to start collapsed in AR.
 - **A shared photo says what time it shows.** While travelling, the camera image is the
   present and the drawn sky is not, so the shared image is labelled with the simulated date
   and time.
@@ -601,10 +603,7 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
 ## Open questions
 
 1. **Fling-to-play** — undecided until it can be tried on a device (slice 3c).
-2. **Landscape.** The action cluster moves to a bottom-anchored right-edge column in
-   landscape (D57), which a full-width bottom player would collide with. Likely answer: the
-   player insets its right edge by the cluster's width. Needs checking on a device.
-3. **Trails**, to be settled when slice 6 starts: whether they survive a restart and how many
+2. **Trails**, to be settled when slice 6 starts: whether they survive a restart and how many
    are allowed; how long each trail is per object and frame; whether satellites get them;
    sample density (fixed or adaptive).
 
@@ -657,10 +656,8 @@ travel ships in the release after search. Then merge #1512, then #1513, then ret
 to `master`. #1512 and #1514 conflict in the
 imports of `MapScreen.kt`; keep both sides.
 
-A build of all three was installed on a Pixel 5 on 2026-12-11. Device testing by the
-maintainer is still outstanding, including AR: whether the player plus shutter covers too
-much horizon (if so, start collapsed in AR), and landscape, where the layer rail may reach
-the player.
+All three were rebased onto search (on `master`) on 2026-12-13 and tested together on a
+Pixel 5, AR included. That moved the landscape AR shutter beside the action column.
 
 Slices 3–6 are not started.
 
@@ -680,6 +677,8 @@ Slices 3–6 are not started.
 - Picking a new date mid-trip keeps the chosen anchor; it resets to ground after returning to
   now. (As built; not yet confirmed.)
 - The player arrives expanded and collapses to a chip at top centre.
+- In landscape the player is inset on both sides by the action column's width (was open
+  question 2; checked on a device 2026-12-13).
 - Planet parade, conjunction, occultation and supermoon presets were dropped: nothing computes
   them.
 
@@ -698,7 +697,6 @@ Slices 3–6 are not started.
 ### Review findings on #1514 not yet fixed
 
 - `mockups/map-hud.html` still draws the player at the top.
-- The AR shutter covers the search bar's buttons during a search (predates the PR).
 - A photo shared during the 2.5 s glide home has no time label; label while a trip is active.
 - If an AR still fails, the map-only fallback keeps the label from the moment of the tap.
 - Anchor hints queue, so a stale hint can contradict the selected anchor.

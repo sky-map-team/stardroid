@@ -58,4 +58,30 @@ class BottomEdgeTest {
         // 20 above the bottom: clearance 20 + gap 10 is under the 40 floor.
         assertEquals(40f, offset(EdgeRect(100f, 770f, 300f, 790f)))
     }
+
+    // An 800 × 400 landscape screen, whose lowest quarter starts at y 300; the chip spans
+    // x 300..500.
+    private fun landscapeOffset(vararg owners: EdgeRect) =
+        chipBottomOffsetPx(
+            EdgeRect(0f, 0f, 800f, 400f),
+            300f,
+            500f,
+            owners.toList(),
+            floorPx = 40f,
+            gapPx = 10f,
+        )
+
+    private val landscapePlayer = EdgeRect(100f, 260f, 700f, 392f)
+
+    @Test
+    fun `an owner resting on the pile counts though it ends above the lowest quarter`() {
+        val snackbar = EdgeRect(200f, 180f, 600f, 250f)
+        assertEquals(220f + 10f, landscapeOffset(landscapePlayer, snackbar))
+    }
+
+    @Test
+    fun `an owner floating well above the pile does not count`() {
+        val floating = EdgeRect(200f, 50f, 600f, 120f)
+        assertEquals(140f + 10f, landscapeOffset(landscapePlayer, floating))
+    }
 }

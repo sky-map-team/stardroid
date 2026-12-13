@@ -50,7 +50,10 @@ internal fun playerBottomPadding(landscape: Boolean): Dp = if (landscape) 8.dp e
 internal fun playerSidePadding(landscape: Boolean): Dp =
     if (landscape) ACTION_COLUMN_CLEARANCE else 8.dp
 
-/** Above the expanded player, otherwise on the bottom edge. */
+/**
+ * The portrait shutter: above the expanded player, otherwise on the bottom edge. In landscape the
+ * shutter sits beside the action column instead, under the right thumb of a two-handed grip.
+ */
 internal fun shutterBottomPadding(
     landscape: Boolean,
     playerHeight: Dp = 0.dp,
@@ -68,21 +71,30 @@ internal fun snackbarBottomPadding(
     playerHeight: Dp = 0.dp,
 ): Dp =
     when {
-        shutterShown -> shutterBottomPadding(landscape, playerHeight) + SHUTTER_SIZE + STACK_GAP
+        shutterShown && !landscape ->
+            shutterBottomPadding(false, playerHeight) + SHUTTER_SIZE + STACK_GAP
         playerHeight > 0.dp -> playerBottomPadding(landscape) + playerHeight + STACK_GAP
         else -> 16.dp
     }
 
 /**
  * Room kept below the AR panel: in portrait the shutter's band, wherever the player has pushed
- * it; in landscape the player, which the panel would otherwise reach on a short screen.
+ * it; in landscape the shutter, centred beside the action column where a panel that has stepped
+ * left of the column would reach it, and the player below that. [chromeHeight] is the height the
+ * panel and the shutter are both centred in.
  */
 internal fun arPanelBottomReserve(
     landscape: Boolean,
     playerHeight: Dp = 0.dp,
+    chromeHeight: Dp = 0.dp,
 ): Dp =
     if (landscape) {
-        if (playerHeight > 0.dp) playerBottomPadding(true) + playerHeight + STACK_GAP else 8.dp
+        val belowShutterTop = chromeHeight / 2 + SHUTTER_SIZE / 2 + STACK_GAP
+        if (playerHeight > 0.dp) {
+            maxOf(belowShutterTop, playerBottomPadding(true) + playerHeight + STACK_GAP)
+        } else {
+            maxOf(belowShutterTop, 8.dp)
+        }
     } else {
         maxOf(
             AR_PANEL_BOTTOM_RESERVE,

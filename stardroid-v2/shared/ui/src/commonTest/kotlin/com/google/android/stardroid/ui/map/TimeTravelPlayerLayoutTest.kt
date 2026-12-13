@@ -54,21 +54,27 @@ class TimeTravelPlayerLayoutTest {
     }
 
     @Test
-    fun shutterSitsAboveTheExpandedPlayer() {
-        for (landscape in listOf(false, true)) {
-            val shutter = shutterBottomPadding(landscape, player)
-            assertTrue(shutter > playerBottomPadding(landscape) + player)
+    fun portraitShutterSitsAboveTheExpandedPlayer() {
+        assertTrue(shutterBottomPadding(false, player) > playerBottomPadding(false) + player)
+    }
+
+    @Test
+    fun snackbarStaysAboveThePortraitShutter() {
+        for (height in listOf(0.dp, player)) {
+            val shutterTop = shutterBottomPadding(false, height) + SHUTTER_SIZE
+            val snackbar = snackbarBottomPadding(false, shutterShown = true, height)
+            assertTrue(snackbar > shutterTop)
         }
     }
 
     @Test
-    fun snackbarStaysAboveTheShutter() {
-        for (landscape in listOf(false, true)) {
-            for (height in listOf(0.dp, player)) {
-                val shutterTop = shutterBottomPadding(landscape, height) + SHUTTER_SIZE
-                val snackbar = snackbarBottomPadding(landscape, shutterShown = true, height)
-                assertTrue(snackbar > shutterTop)
-            }
+    fun landscapeShutterLeavesTheSnackbarOnThePlayer() {
+        // The landscape shutter is beside the action column, not on the bottom edge.
+        for (height in listOf(0.dp, player)) {
+            assertEquals(
+                snackbarBottomPadding(true, shutterShown = false, height),
+                snackbarBottomPadding(true, shutterShown = true, height),
+            )
         }
     }
 
@@ -87,9 +93,12 @@ class TimeTravelPlayerLayoutTest {
     }
 
     @Test
-    fun arPanelClearsTheLandscapePlayer() {
-        assertEquals(8.dp, arPanelBottomReserve(landscape = true))
-        assertEquals(120.dp, arPanelBottomReserve(landscape = true, player))
+    fun arPanelClearsTheLandscapeShutterAndPlayer() {
+        // A 360 tall chrome centres the shutter; its top is 180 + 28 up, then 8 clear.
+        assertEquals(216.dp, arPanelBottomReserve(landscape = true, chromeHeight = 360.dp))
+        assertEquals(216.dp, arPanelBottomReserve(landscape = true, player, 360.dp))
+        // On a 160 tall chrome the player (8 under it, 104 of player, 8 gap) reaches higher.
+        assertEquals(120.dp, arPanelBottomReserve(landscape = true, player, 160.dp))
     }
 
     @Test

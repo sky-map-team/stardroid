@@ -21,11 +21,14 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.displayCutoutPadding
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
@@ -1006,12 +1009,22 @@ fun MapScreen(
                         ),
                     )
                 },
+                // Portrait is held one-handed, so the shutter sits at the bottom under the thumb.
+                // Landscape is held in both hands, so it goes under the right thumb, just inside
+                // the action column, inset the same way as the chrome so the two stay centred.
                 modifier =
-                    Modifier
-                        .align(Alignment.BottomCenter)
-                        .navigationBarsPadding()
-                        .padding(bottom = shutterBottomPadding(landscape, expandedPlayerHeight))
-                        .claimsBottomEdge(bottomEdge),
+                    if (landscape) {
+                        Modifier
+                            .align(Alignment.CenterEnd)
+                            .windowInsetsPadding(WindowInsets.safeDrawing.exclude(WindowInsets.ime))
+                            .padding(end = ACTION_COLUMN_CLEARANCE)
+                    } else {
+                        Modifier
+                            .align(Alignment.BottomCenter)
+                            .navigationBarsPadding()
+                            .padding(bottom = shutterBottomPadding(false, expandedPlayerHeight))
+                            .claimsBottomEdge(bottomEdge)
+                    },
             )
         }
 

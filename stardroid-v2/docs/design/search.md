@@ -205,16 +205,18 @@ the ring returns to the centre and points.
   does today). Nothing ends it on its own, and opening another object's card doesn't
   either. A new search replaces the target.
 - **Placement rule:** the chip sits directly above whatever owns the bottom edge, centred.
-  That is nothing (18 dp up), the expanded time-travel player (above it), or the AR
+  That is nothing (18 dp up), the expanded time-travel player (above it), or the portrait AR
   shutter (above it). It never covers them, and it does **not** auto-hide with the
-  chrome.
-- **As built:** the controls and notices that can own the bottom edge (Zone B, the AR
-  shutter, snackbars) report their real bounds to a `BottomEdgeTracker` with
-  `Modifier.claimsBottomEdge`, and the chip sits a gap above the highest one that overlaps it
-  sideways and ends in the screen's lowest quarter. A column centred on the side edge
-  therefore claims nothing. The time-travel player joins by adding the same modifier when it
-  moves to the bottom. "Below the horizon" is judged against the live zenith and wins over
-  "In view".
+  chrome. (The landscape shutter sits beside the action column instead; see
+  `camera-ar-mode.md`.)
+- **As built:** the controls and notices that can own the bottom edge (Zone B, the
+  time-travel player, the portrait AR shutter, snackbars) report their real bounds to a
+  `BottomEdgeTracker` with `Modifier.claimsBottomEdge`, and the chip sits a gap above the
+  highest one that overlaps it sideways and either ends in the screen's lowest quarter or
+  rests on one that does. The second test matters on a short landscape screen, where a
+  snackbar on the player rises out of that quarter. A column centred on the side edge
+  therefore claims nothing. "Below the horizon" is judged against the live zenith and wins
+  over "In view".
 
 ### Zone B, centred vertically (decided, frames 10, 12, 12b)
 
