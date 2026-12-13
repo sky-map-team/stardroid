@@ -79,6 +79,10 @@ Confirm with the user rather than assuming "both" just because both are due.
      Wikipedia link and a one-line description of the mission, followed by a sentence tying the name
      to the release's headline feature). Put `_unreleased (<version> beta)_` in "First released"
      for now. If the name already has a `_proposed_` row, update it instead of adding another.
+     **Ask the user for that connection sentence; don't invent it.** The connections are the
+     maintainer's own reading of each name, so offer two or three candidate links between the
+     namesake and the release's headline feature, and let them choose, reword or supply their own.
+     Reuse the agreed wording in the What's New name section below.
    - `whats_new_content` (Android) and/or `whats_new_content_ios` (iOS) in
      `shared/ui/src/commonMain/res/values/whatsnew.xml`: replace the closing
      `<h2>About the release name</h2>` section with one or two sentences on the new namesake (same
