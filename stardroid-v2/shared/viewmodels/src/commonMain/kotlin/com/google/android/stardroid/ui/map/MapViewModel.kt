@@ -492,7 +492,7 @@ class MapViewModel(
         viewModelScope.launch {
             timeFlow.collect { time ->
                 refreshLocalFrame(time)
-                reanchor(time)
+                reanchor(time, _localFrame.value)
             }
         }
         viewModelScope.launch {
@@ -1150,7 +1150,10 @@ class MapViewModel(
      * straight up or down is not degenerate. True-north axes, so neither the declination model
      * nor drag-to-align can swing a manual view.
      */
-    private fun reanchor(time: Instant) {
+    private fun reanchor(
+        time: Instant,
+        to: LocalFrame,
+    ) {
         val trip = timeTravelTrip.value
         // From the departure, not the last real-time tick (up to a minute stale). The glide
         // home's last tick can arrive after `trip` clears, so it is carried too.
@@ -1169,8 +1172,6 @@ class MapViewModel(
         // through the time step and never jumps it.
         val location = currentLocation
         val from = SkyModel.localFrame(fromTime, location)
-        // refreshLocalFrame just built this tick's frame; its true-north axes are what we need.
-        val to = _localFrame.value
         val cam = _camera.value
         val los = carry(cam.lineOfSight, from, to).normalized()
         val carriedUp = carry(cam.up, from, to)
