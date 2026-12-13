@@ -66,6 +66,7 @@ internal fun TileRow(
 
 @Composable
 private fun MoonTile(moon: TonightMoon) {
+    // Not a resource, to keep the string count down: "21%" everywhere, digits in the locale.
     Tile(
         stringResource(moon.phase.nameRes()),
         formatForLocale("%1\$d%%", arrayOf(moon.illuminationPercent)),
