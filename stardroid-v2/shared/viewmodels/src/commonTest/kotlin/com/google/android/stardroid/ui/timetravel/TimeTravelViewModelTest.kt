@@ -241,7 +241,7 @@ class TimeTravelViewModelTest {
             val first = assertNotNull(vm.resolve(type, null))
             travelTo(vm, first)
             assertThat(vm.resolve(type, null))
-                .isEqualTo(Instant.parse("2027-08-12T22:00:00Z"))
+                .isEqualTo(Instant.parse("2027-08-11T22:00:00Z"))
         }
 
     @Test
@@ -249,11 +249,11 @@ class TimeTravelViewModelTest {
         testScope.runTest {
             val vm =
                 viewModel(
-                    epochMillis = Instant.parse("2026-08-12T23:00:00Z").toEpochMilliseconds(),
+                    epochMillis = Instant.parse("2026-08-11T23:00:00Z").toEpochMilliseconds(),
                 )
             runCurrent()
             assertThat(vm.resolve(TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK, null))
-                .isEqualTo(Instant.parse("2027-08-12T22:00:00Z"))
+                .isEqualTo(Instant.parse("2027-08-11T22:00:00Z"))
         }
 
     @Test
@@ -304,7 +304,7 @@ class TimeTravelViewModelTest {
             assertThat(
                 vm.resolveDestination(TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK, null, null),
             ).isEqualTo(
-                TimeTravelDestination(Instant.parse("2026-08-12T22:00:00Z"), PERSEIDS.id),
+                TimeTravelDestination(Instant.parse("2026-08-11T22:00:00Z"), PERSEIDS.id),
             )
         }
 
@@ -325,7 +325,7 @@ class TimeTravelViewModelTest {
                 )
             runCurrent()
             assertThat(vm.resolve(TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK, null))
-                .isEqualTo(Instant.parse("2027-08-12T22:00:00Z"))
+                .isEqualTo(Instant.parse("2027-08-11T22:00:00Z"))
         }
 
     @Test

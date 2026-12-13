@@ -786,4 +786,6 @@ Jasność linii: normalna, jasna lub najjaśniejsza, odpowiednio do zmierzchu, d
     <string name="east">WSCHÓD</string>
     <string name="west">ZACHÓD</string>
     <string name="ecliptic">Ekliptyka</string>
+    <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">Wszechświat w Twojej kieszeni – pobierz Sky Map za darmo</string>
+    <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">Wszechświat w Twojej kieszeni – pobierz Sky Map za darmo: %1$s</string>
 </resources>

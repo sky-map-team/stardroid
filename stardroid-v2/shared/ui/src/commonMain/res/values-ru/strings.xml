@@ -622,4 +622,6 @@
     <string name="tonight_widget_description">Лучшее на небе этой ночью: планеты в удобном положении, метеорные потоки и лунные события — обновляется ежедневно.</string>
     <string name="countdown_widget_label">Небесный отсчёт</string>
     <string name="countdown_widget_description">Дни до следующего максимума метеорного потока или лунного события.</string>
+    <string name="share_invitation">Вселенная в кармане — получите Sky Map бесплатно</string>
+    <string name="share_text">Вселенная в кармане — получите Sky Map бесплатно: %1$s</string>
 </resources>

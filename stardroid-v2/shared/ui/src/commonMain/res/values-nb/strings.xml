@@ -796,4 +796,6 @@ Linjelysstyrke: normal, sterk eller sterkest, for skumring, dagslys eller lysfor
     <string name="east">ØST</string>
     <string name="west">VEST</string>
     <string name="ecliptic">Ekliptikken</string>
+    <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">Universet i lomma di – skaff deg Sky Map gratis</string>
+    <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">Universet i lomma di – skaff deg Sky Map gratis: %1$s</string>
 </resources>
