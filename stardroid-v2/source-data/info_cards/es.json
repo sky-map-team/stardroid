@@ -4,7 +4,8 @@
    "description": "Andrómeda la Princesa contiene la Galaxia de Andrómeda (M31), la gran galaxia espiral más cercana a nuestra Vía Láctea.",
    "fun_fact": "¡La Galaxia de Andrómeda se acerca a 110 km/s y se fusionará con la Vía Láctea en unos 4.500 millones de años!",
    "size": "722 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dos líneas de estrellas que se extienden desde una esquina del Gran Cuadrado de Pegaso. Úsalas para encontrar la galaxia de Andrómeda."
   },
   "constellation/antlia": {
    "description": "Antlia (la Bomba de Aire) es una constelación austral débil creada por Nicolas-Louis de Lacaille en el siglo XVIII para honrar la bomba de aire inventada por Robert Boyle.",
@@ -28,7 +29,8 @@
    "description": "Águila es una constelación en el ecuador celeste, conteniendo la brillante estrella Altair en su centro.",
    "fun_fact": "¡Altair en Águila es una de las estrellas de rotación más rápida conocidas, girando tan rápido que sobresale en su ecuador!",
    "size": "652 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un águila en vuelo a través de la Vía Láctea, con la brillante Altair entre dos estrellas más tenues."
   },
   "constellation/ara": {
    "description": "Ara (el Altar) es una constelación austral conocida desde la antigüedad. En la mitología griega, representa el altar en el que los dioses juraron un juramento antes de batallar contra los Titanes.",
@@ -46,13 +48,15 @@
    "description": "Auriga el Cochero es una constelación del norte que presenta a Capella, la sexta estrella más brillante, y varios cúmulos abiertos.",
    "fun_fact": "¡Epsilon Aurigae es una de las estrellas más extrañas conocidas, oscureciéndose durante dos años cada 27 años debido a un misterioso disco oscuro!",
    "size": "657 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un pentágono de estrellas coronado por la brillante Capella amarilla."
   },
   "constellation/bootes": {
    "description": "Boyero es una constelación que contiene a Arturo, la cuarta estrella más brillante del cielo nocturno.",
    "fun_fact": "¡Sigue el arco del mango del Carro Mayor para \"arcar hacia Arturo\" - uno de los consejos de navegación más famosos!",
    "size": "907 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Una cometa de estrellas que se eleva desde la brillante Arturo anaranjada."
   },
   "constellation/caelum": {
    "description": "Caelum (el Cincel) es una de las constelaciones más débiles del cielo, creada por Lacaille en el siglo XVIII para representar una herramienta de grabado.",
@@ -82,7 +86,8 @@
    "description": "Can Mayor sigue a Orión por el cielo y contiene a Sirio, la estrella más brillante visible desde la Tierra.",
    "fun_fact": "¡Los antiguos egipcios basaban su calendario en el orto heliaco de Sirio, que coincidía con la inundación anual del Nilo!",
    "size": "380 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Hogar de Sirio, la estrella más brillante, con un perro de trazos simples que se extiende debajo."
   },
   "constellation/canis_minor": {
    "description": "Can Menor es una pequeña constelación notable por Proción, la octava estrella más brillante del cielo.",
@@ -100,19 +105,22 @@
    "description": "Carina la Quilla era parte de la enorme constelación Argo Navis, conteniendo la brillante estrella Canopo.",
    "fun_fact": "¡Eta Carinae en Carina es una de las estrellas más luminosas conocidas y podría explotar como supernova durante nuestra vida!",
    "size": "494 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "La quilla de un barco, con la brillante Canopus en un extremo y la Vía Láctea en todo su esplendor a lo largo de ella."
   },
   "constellation/cassiopeia": {
    "description": "Casiopea es una constelación distintiva en forma de W en el cielo norte, nombrada en honor a una reina vanidosa de la mitología griega.",
    "fun_fact": "¡La supernova de Tycho Brahe de 1572 apareció en Casiopea, ayudando a probar que los cielos podían cambiar!",
    "size": "598 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Una brillante W o M de cinco estrellas, al otro lado de Polaris respecto al Carro Mayor."
   },
   "constellation/centaurus": {
    "description": "Centauro es una gran constelación del sur que contiene a Alfa Centauri, el sistema estelar más cercano a nuestro Sol.",
    "fun_fact": "¡Próxima Centauri en Centauro está a solo 4,24 años luz de distancia, convirtiéndola en la estrella más cercana a nuestro sistema solar!",
    "size": "1.060 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Una gran constelación austral que alberga a Alfa Centauri, el sistema estelar más cercano al Sol. Junto con Hadar, apunta a la Cruz del Sur."
   },
   "constellation/cepheus": {
    "description": "Cefeo el Rey es una constelación del norte cuyas estrellas incluyen Delta Cephei, el prototipo de las estrellas variables Cefeidas.",
@@ -160,7 +168,8 @@
    "description": "Corona Boreal (la Corona del Norte) es una pequeña constelación semicircular que representa la corona de Ariadna de la mitología griega.",
    "fun_fact": "¡T Coronae Borealis es una nova recurrente que entra en erupción aproximadamente cada 80 años - otra erupción podría ocurrir pronto!",
    "size": "179 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un pequeño y nítido semicírculo de estrellas similar a una corona, entre Arturo y Vega."
   },
   "constellation/corvus": {
    "description": "Corvus el Cuervo es una pequeña constelación cuadrilátera al sur de Virgo, representando el pájaro sagrado de Apolo.",
@@ -178,13 +187,15 @@
    "description": "Crux (la Cruz del Sur) es la constelación más pequeña pero una de las más distintivas, usada para navegación en el Hemisferio Sur.",
    "fun_fact": "¡A pesar de ser la constelación más pequeña, Crux tiene más estrellas brillantes por unidad de área que cualquier otra constelación!",
    "size": "68 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "La Cruz del Sur: cuatro estrellas brillantes en forma de una pequeña cometa. Su eje largo apunta hacia el polo sur del cielo."
   },
   "constellation/cygnus": {
    "description": "Cisne vuela a lo largo de la Vía Láctea, conteniendo el asterismo de la Cruz del Norte y la brillante estrella Deneb.",
    "fun_fact": "¡Cygnus X-1 en esta constelación fue el primer agujero negro ampliamente aceptado, identificado a principios de la década de 1970!",
    "size": "804 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Una gran cruz de estrellas, la Cruz del Norte, que vuela a lo largo de la Vía Láctea con Deneb en su cola."
   },
   "constellation/delphinus": {
    "description": "Delfín es una constelación pequeña pero distintiva cuyas estrellas forman la forma de un delfín saltando.",
@@ -226,7 +237,8 @@
    "description": "Géminis presenta las estrellas brillantes Cástor y Pólux, representando a los hermanos gemelos de la mitología griega.",
    "fun_fact": "¡A pesar de llamarse gemelos, Cástor es en realidad seis estrellas y Pólux es una gigante naranja - no se parecen en nada!",
    "size": "514 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dos estrellas brillantes una junto a la otra, Cástor y Pólux, a la cabeza de dos largas líneas de estrellas: los gemelos."
   },
   "constellation/grus": {
    "description": "Grulla es una constelación del sur introducida a finales del siglo XVI por navegantes europeos.",
@@ -238,7 +250,8 @@
    "description": "Hércules es una gran constelación que representa al héroe griego, conteniendo el gran cúmulo globular M13.",
    "fun_fact": "¡Nuestro sistema solar se mueve hacia un punto en Hércules llamado el ápex solar a unos 20 km/s!",
    "size": "1.225 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Busca la Piedra Angular, un cuadrilátero irregular de cuatro estrellas modestas entre Vega y Arturo."
   },
   "constellation/horologium": {
    "description": "Horologium (el Reloj de Péndulo) fue creado por Lacaille para honrar el invento del reloj de péndulo de Christiaan Huygens en 1656.",
@@ -274,7 +287,8 @@
    "description": "Leo el León es una constelación zodiacal con Régulo en el corazón del león y el distintivo asterismo de la Hoz.",
    "fun_fact": "¡La lluvia de meteoros Leónidas en noviembre parece irradiar de Leo y puede producir tormentas espectaculares!",
    "size": "947 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un signo de interrogación al revés de estrellas marca la cabeza del León, terminando en la brillante Régulo, con un triángulo de estrellas para sus cuartos traseros."
   },
   "constellation/leo_minor": {
    "description": "Leo Minor (el León Menor) es una constelación débil entre Leo y Ursa Major, introducida por Hevelius en 1687.",
@@ -310,7 +324,8 @@
    "description": "Lira es una constelación pequeña pero prominente que contiene a Vega, la quinta estrella más brillante del cielo nocturno.",
    "fun_fact": "¡Vega fue la Estrella del Norte alrededor del 12.000 a.C. y lo será nuevamente en unos 12.000 años debido a la precesión de la Tierra!",
    "size": "286 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un pequeño paralelogramo de estrellas tenues que cuelga de la brillante Vega."
   },
   "constellation/mensa": {
    "description": "Mensa (Montaña de la Mesa) fue creada por Lacaille para honrar la Montaña de la Mesa en Ciudad del Cabo, Sudáfrica, donde realizó sus observaciones del cielo austral.",
@@ -358,7 +373,8 @@
    "description": "Orión el Cazador es una de las constelaciones más reconocibles, visible desde ambos hemisferios con su distintivo Cinturón de tres estrellas.",
    "fun_fact": "¡El Cinturón de Orión apunta hacia Sirio (la estrella más brillante) en una dirección y Aldebarán (en Tauro) en la otra!",
    "size": "594 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Busca tres estrellas en una fila corta y recta, el cinturón de Orión, dentro de un gran cuadro de cuatro estrellas brillantes."
   },
   "constellation/pavo": {
    "description": "Pavo Real es una constelación del sur que contiene la brillante estrella Peacock y varias galaxias interesantes.",
@@ -370,13 +386,15 @@
    "description": "Pegaso el Caballo Alado es una gran constelación que presenta el Gran Cuadrado de Pegaso, un asterismo prominente del otoño.",
    "fun_fact": "¡51 Pegasi b, descubierto en 1995 en esta constelación, fue el primer exoplaneta encontrado orbitando una estrella similar al Sol!",
    "size": "1.121 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "El Gran Cuadrado: cuatro estrellas que marcan un gran cuadrado de cielo casi vacío."
   },
   "constellation/perseus": {
    "description": "Perseo el Héroe es el hogar de la famosa estrella variable Algol y el Cúmulo Doble, un impresionante par de cúmulos abiertos.",
    "fun_fact": "¡Algol (la Estrella del Demonio) era considerada maligna en la antigüedad porque misteriosamente se oscurecía cada 2,87 días!",
    "size": "615 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Una cadena curva de estrellas entre Casiopea y las Pléyades, hogar del Cúmulo Doble y de Algol."
   },
   "constellation/phoenix": {
    "description": "Fénix es una constelación del sur que representa al pájaro mítico que renace de sus propias cenizas.",
@@ -430,13 +448,15 @@
    "description": "Sagitario el Arquero apunta hacia el centro de nuestra Vía Láctea, haciéndolo rico en nebulosas y cúmulos estelares.",
    "fun_fact": "¡Cuando miras a Sagitario, estás mirando hacia Sagitario A*, el agujero negro supermasivo en el centro de nuestra galaxia!",
    "size": "867 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Busca una tetera de ocho estrellas. La Vía Láctea se eleva desde su pico como vapor; el centro de nuestra galaxia está justo más allá."
   },
   "constellation/scorpius": {
    "description": "Escorpio es una constelación zodiacal prominente con una cola curva distintiva, dominada por la supergigante roja Antares.",
    "fun_fact": "¡En la mitología, Escorpio fue colocado en el cielo opuesto a Orión para que el cazador nunca volviera a ser picado!",
    "size": "497 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un largo gancho curvo de estrellas, con la roja Antares en su corazón y el aguijón en su cola."
   },
   "constellation/sculptor": {
    "description": "Sculptor (el Escultor) fue creado por Lacaille, representando originalmente un estudio de escultor. Contiene el polo galáctico sur.",
@@ -472,7 +492,8 @@
    "description": "Tauro es una constelación zodiacal que contiene los cúmulos de las Pléyades y las Híades, y la brillante estrella Aldebarán.",
    "fun_fact": "¡La Nebulosa del Cangrejo en Tauro es el remanente de una supernova presenciada y registrada por astrónomos chinos en 1054!",
    "size": "797 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Encuentra la V de las Híades con la anaranjada Aldebarán, y luego las Pléyades justo más allá."
   },
   "constellation/telescopium": {
    "description": "Telescopium (el Telescopio) fue creado por Lacaille para honrar la invención del telescopio refractor. Se encuentra al sur de Sagitario y Corona Australis.",
@@ -502,13 +523,15 @@
    "description": "Osa Mayor contiene el asterismo del Carro Mayor, uno de los patrones estelares más reconocidos del cielo norte.",
    "fun_fact": "¡Cinco de las estrellas del Carro Mayor están físicamente relacionadas, moviéndose juntas por el espacio como el Grupo Móvil de la Osa Mayor!",
    "size": "1.280 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Las siete estrellas del Carro Mayor forman la figura más fácil de ver en el cielo del norte. Sus dos estrellas del extremo apuntan a Polaris."
   },
   "constellation/ursa_minor": {
    "description": "Osa Menor contiene el Carro Menor y Polaris, la actual Estrella del Norte que marca el polo norte celeste de la Tierra.",
    "fun_fact": "¡Debido a la precesión, Polaris no siempre será la Estrella del Norte - en 14.000 años, Vega ocupará su lugar!",
    "size": "256 grados cuadrados",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "El Cazo Menor, con Polaris al final de su mango. La mayoría de sus estrellas son tenues, por lo que necesita un cielo más oscuro."
   },
   "constellation/vela": {
    "description": "Vela una vez fue parte del gran barco Argo Navis, ubicada en una región rica de la Vía Láctea.",
@@ -534,6 +557,14 @@
    "size": "268 grados cuadrados",
    "image_credit": "IAU/Sky & Telescope"
   },
+  "dso/barnards_star": {
+   "description": "La estrella de Barnard es una enana roja en Ofiuco, a unos 6 años luz de distancia: la estrella individual más cercana al Sol y la estrella más próxima de la mitad norte del cielo. Los astrónomos confirmaron cuatro pequeños planetas a su alrededor en 2024 y 2025, cada uno con menos masa que la Tierra.",
+   "fun_fact": "Se mueve por el cielo más rápido que cualquier otra estrella, unos 10,3 segundos de arco al año, lo suficiente para cubrir el ancho de la Luna llena en unos 180 años.",
+   "distance": "5,96 años luz",
+   "size": "~0,19 radios solares",
+   "mass": "~0,16 masas solares",
+   "spectral_class": "M4.0V"
+  },
   "dso/blue_snowball_nebula": {
    "description": "La Bola de Nieve Azul es una nebulosa planetaria en Andrómeda — la capa brillante de gas expulsado por una estrella moribunda. Con una magnitud de 8,3, es una de las nebulosas planetarias más brillantes y coloridas del cielo, apareciendo como un disco azul verdoso vívido incluso en telescopios pequeños. Su forma simétrica y color intenso la convierten en una favorita entre los observadores.",
    "fun_fact": "El color llamativo de la Nebulosa Bola de Nieve Azul proviene del oxígeno doblemente ionizado que brilla en una longitud de onda verde específica, combinado con la emisión de hidrógeno — una paleta de colores que los ojos humanos perciben como azul-verde. La enana blanca central tiene una temperatura superficial de alrededor de 100.000°C, lo suficientemente caliente para ionizar el gas circundante a esta distancia.",
@@ -546,21 +577,24 @@
    "fun_fact": "Centaurus A es uno de los transmisores de radio naturales más poderosos del cielo — sus chorros expulsan plasma hacia afuera a casi la velocidad de la luz, y la extensión completa de sus lóbulos de radio abarca un área equivalente a aproximadamente 100 lunas llenas colocadas una tras otra en el cielo.",
    "distance": "~12 millones de años luz",
    "size": "~123.000 años luz de diámetro",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Un telescopio muestra un resplandor redondo atravesado por una franja oscura. Desde los cielos del sur, los binoculares muestran una mancha tenue."
   },
   "dso/coathanger": {
    "description": "El Perchero es un asterismo llamativo de diez estrellas en Vulpecula que forman una forma inconfundible: seis estrellas en línea recta con cuatro colgando debajo en forma de gancho, exactamente como un perchero invertido. Es uno de los mejores objetos para binoculares en el cielo de verano, ajustándose perfectamente en el campo de visión típico de unos binoculares.",
    "fun_fact": "A pesar de parecer un cúmulo, las estrellas del Perchero no están relacionadas físicamente: se encuentran a distancias muy diferentes y son simplemente una coincidencia de línea de visión. El Cúmulo de Brocchi fue catalogado por Dalmiro Brocchi en los años 20, y el primer telescopio espacial en fotografiarlo fue Hipparcos, que confirmó que las estrellas no están relacionadas.",
    "distance": "~420 años luz (estrella más brillante)",
    "size": "~1° de ancho",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "Con binoculares, una percha invertida: una fila recta de seis estrellas con un gancho de cuatro debajo."
   },
   "dso/coma_star_cluster": {
    "description": "El Cúmulo de Estrellas de Coma Berenices es un cúmulo abierto cercano de alrededor de 40 estrellas dispersas libremente en casi 5° de cielo, fácilmente visible a simple vista como una neblina suave en condiciones de oscuridad. Es el tercer cúmulo abierto más cercano al sistema solar y la fuente de la constelación de Coma Berenices.",
    "fun_fact": "Los antiguos observadores vieron este cúmulo como el cabello de la Reina Berenice II de Egipto, quien legendariamente se cortó sus mechones dorados como ofrenda por el regreso seguro de su esposo de la guerra. Se dice que Ptolomeo III nombró oficialmente la inusual constelación en su honor alrededor del 245 a.C.",
    "distance": "288 años luz",
    "size": "~5° de ancho",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "Un grupo disperso de estrellas tenues de unas nueve lunas llenas de diámetro, que se aprecia mejor bajo cielos oscuros. Demasiado grande para un telescopio: a simple vista y con binoculares se ve mejor."
   },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1 es un agujero negro de masa estelar a unos 7.200 años luz de distancia en Cygnus, y una de las fuentes de rayos X más intensas del cielo. Forma un sistema binario con la estrella supergigante azul HDE 226868, orbitándose mutuamente cada 5,6 días. El agujero negro extrae gas de su compañera, formando un disco de acreción superhot que brilla intensamente en rayos X.",
@@ -574,7 +608,8 @@
    "fun_fact": "Con solo 14 millones de años de antigüedad, el Cúmulo Doble es extraordinariamente joven — tan recientemente nacido que sus estrellas más masivas aún brillan como supergigantes azules, con un puñado ya evolucionado hacia raras y ardientes supergigantes rojas.",
    "distance": "~7.500 años luz",
    "size": "Cada cúmulo ~70 años luz de diámetro; el par separado por ~1.000 años luz",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "Dos grupos de estrellas uno junto al otro, cada uno del tamaño aproximado de la Luna llena. Fáciles de ver con binoculares, incluso desde un pueblo."
   },
   "dso/eta_carinae_nebula": {
    "description": "La nebulosa Eta Carinae (NGC 3372) es una de las nebulosas más grandes y brillantes del cielo, con una extensión de más de 300 años luz. En su centro se encuentra Eta Carinae, una de las estrellas más masivas y luminosas conocidas, con un peso superior a 100 masas solares.",
@@ -608,35 +643,46 @@
    "fun_fact": "En el centro de la Nebulosa de la Hélice se encuentra una de las enanas blancas más cercanas a la Tierra — un remanente estelar intensamente caliente del tamaño aproximado de la Tierra pero con la masa del Sol. Este es el destino que le espera a nuestro propio Sol en aproximadamente cinco mil millones de años.",
    "distance": "650 años luz",
    "size": "~3 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Una de las nebulosas planetarias más cercanas, pero tenue. Desde un lugar oscuro, unos prismáticos muestran una mancha redonda y pálida de aproximadamente la mitad del tamaño de la Luna llena."
+  },
+  "dso/horsehead_nebula": {
+   "description": "La nebulosa Cabeza de Caballo (Barnard 33) es una nube oscura de polvo y gas en Orión, justo al sur de Alnitak, la estrella más oriental del Cinturón de Orión. Se ve como la silueta de una cabeza de caballo sobre la brillante nebulosa de emisión roja IC 434 que hay detrás, y es mucho más fácil de fotografiar que de ver a simple vista.",
+   "fun_fact": "Williamina Fleming la descubrió en 1888 en una placa fotográfica del Observatorio del Harvard College.",
+   "distance": "~1375 años luz",
+   "size": "~7 años luz de diámetro"
   },
   "dso/hyades": {
    "description": "Las Híades es el cúmulo de estrellas abierto más cercano al sistema solar y uno de los más estudiados en astronomía. Visible a simple vista como el patrón en forma de V de estrellas que forma la cara de Tauro, contiene varios cientos de estrellas distribuidas en aproximadamente 5° del cielo.",
    "fun_fact": "La brillante estrella naranja Aldebarán parece estar dentro de las Híades, pero en realidad es un objeto en primer plano a la mitad de la distancia — un alineamiento coincidencial. El verdadero cúmulo está a unos 153 años luz de distancia y contiene las primeras estrellas cuyas distancias fueron medidas por paralaje desde el satélite Hipparcos.",
    "distance": "153 años luz",
    "size": "~5° de ancho",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "Una V de estrellas que forma la cara de Tauro, con la anaranjada Aldebarán en una punta. Los binoculares se llenan de sus estrellas."
   },
   "dso/jewel_box": {
    "description": "El Joyero (NGC 4755) es un cúmulo abierto joven y brillante en la constelación de la Cruz del Sur, fácilmente visible a simple vista como una mancha borrosa de magnitud cuatro justo al sureste de Mimosa. Cuando se observa a través de un telescopio, sus estrellas brillan en colores contrastantes vívidos —supergigantes azul profundo junto a una impresionante supergigante roja— lo que le valió el nombre que le dio John Herschel: una magnífica joya. Con solo 14–16 millones de años de antigüedad, es uno de los cúmulos más jóvenes y coloridos del cielo.",
    "fun_fact": "La estrella roja destacada del cúmulo, κ Crucis, es una supergigante roja tan luminosa que supera el brillo del Sol más de 100.000 veces — un recordatorio vívido de que los cúmulos de estrellas no son todos del mismo color.",
    "distance": "~6.500 años luz",
    "size": "~19 años luz de diámetro",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "Junto a la Cruz del Sur, un pequeño y brillante grupo de estrellas con binoculares. Un telescopio muestra sus colores, con una estrella naranja entre las de color blanco azulado."
   },
   "dso/lmc": {
    "description": "La Gran Nube de Magallanes es una galaxia satélite irregular de la Vía Láctea, visible a simple vista como una franja brillante y aislada del cielo. Es una de nuestras vecinas galácticas más cercanas y una de las galaxias con mayor actividad de formación estelar del Grupo Local.",
    "fun_fact": "En 1987, una estrella en la GNM explotó como la Supernova 1987A, la primera supernova observada a simple vista desde 1604. Los neutrinos de la explosión llegaron a la Tierra tres horas antes que la luz, lo que confirmó nuestros modelos de colapso del núcleo estelar.",
    "distance": "160.000 años luz",
    "size": "14.000 años luz de diámetro",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "Un fragmento separado de la Vía Láctea, fácil de ver a simple vista desde cielos oscuros del sur. Recórrelo con binoculares para encontrar cúmulos y nubes luminosas."
   },
   "dso/m1": {
    "description": "La Nebulosa del Cangrejo es un remanente de supernova en Tauro, resultado de una explosión estelar registrada por astrónomos chinos en 1054 d.C.",
    "fun_fact": "¡La Nebulosa del Cangrejo contiene un púlsar girando 30 veces por segundo, el núcleo colapsado de la estrella explosionada!",
    "distance": "6.500 años luz",
    "size": "11 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Cerca de la punta del cuerno sur del Toro, un telescopio muestra un tenue resplandor ovalado: los restos de una estrella que se vio explotar en 1054."
   },
   "dso/m10": {
    "description": "M10 es un cúmulo globular brillante en Ofiuco, uno de los cúmulos globulares más cercanos a nuestro sistema solar.",
@@ -673,7 +719,8 @@
    "fun_fact": "¡La Galaxia del Sombrero tiene un agujero negro supermasivo en su centro estimado en 1.000 millones de masas solares!",
    "distance": "31 millones de años luz",
    "size": "50.000 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Un telescopio muestra un pequeño huso de luz y, con aire estable y cielos oscuros, una fina franja oscura que lo atraviesa."
   },
   "dso/m105": {
    "description": "Messier 105 es una galaxia elíptica en Leo, la elíptica más grande del catálogo Messier fuera del Cúmulo de Virgo.",
@@ -711,7 +758,8 @@
    "fun_fact": "¡M11 contiene casi 3.000 estrellas empaquetadas en un área pequeña, creando una vista espectacular a través de telescopios!",
    "distance": "6.200 años luz",
    "size": "20 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Con binoculares, un pequeño resplandor brillante en forma de abanico en una rica zona de la Vía Láctea. Un telescopio muestra cientos de estrellas, como una bandada de patos."
   },
   "dso/m110": {
    "description": "M110 es una galaxia elíptica enana y satélite de la Galaxia de Andrómeda, el último objeto añadido al catálogo Messier.",
@@ -732,7 +780,8 @@
    "fun_fact": "¡En 1974, el mensaje de Arecibo fue enviado hacia M13 como intento de contactar inteligencia extraterrestre!",
    "distance": "22.200 años luz",
    "size": "145 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Con binoculares, una bola difusa como una estrella desenfocada, en un lado de la Piedra Angular de Hércules. Un telescopio empieza a resolver su borde en estrellas."
   },
   "dso/m14": {
    "description": "M14 es un cúmulo globular en Ofiuco que contiene varios cientos de miles de estrellas.",
@@ -746,21 +795,24 @@
    "fun_fact": "¡M15 puede contener un agujero negro central de unas 4.000 masas solares, aunque esto todavía se debate!",
    "distance": "33.600 años luz",
    "size": "175 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Frente al hocico de Pegaso, una pequeña estrella difusa con binoculares, con un núcleo brillante y concentrado en un telescopio."
   },
   "dso/m16": {
    "description": "La Nebulosa del Águila es una nebulosa de formación estelar en Serpiente, famosa por los Pilares de la Creación fotografiados por el Hubble.",
    "fun_fact": "¡Los Pilares de la Creación en M16 tienen unos 5 años luz de altura y están siendo lentamente erosionados por la radiación de estrellas cercanas!",
    "distance": "7.000 años luz",
    "size": "70 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Los binoculares muestran un pequeño cúmulo de estrellas envuelto en una tenue neblina. Los famosos Pilares de la Creación en su interior son para fotografías, no para oculares."
   },
   "dso/m17": {
    "description": "La Nebulosa Omega (también Nebulosa del Cisne) es una región de formación estelar en Sagitario, una de las nebulosas de emisión más brillantes.",
    "fun_fact": "¡La Nebulosa Omega contiene un cúmulo abierto de unas 800 estrellas jóvenes escondidas en su gas y polvo!",
    "distance": "5.500 años luz",
    "size": "15 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Una barra brillante de gas resplandeciente con un gancho en un extremo, similar a un cisne, visible con binoculares desde un lugar oscuro."
   },
   "dso/m18": {
    "description": "Messier 18 es un pequeño cúmulo abierto de estrellas jóvenes en Sagitario, también conocido como el Cúmulo del Cisne Negro.",
@@ -779,14 +831,16 @@
    "fun_fact": "¡M2 contiene unas 150.000 estrellas y tiene un diámetro de 175 años luz, haciéndolo uno de los globulares más grandes!",
    "distance": "37.500 años luz",
    "size": "175 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Una estrella difusa con binoculares, en una zona vacía de Acuario. Un telescopio muestra un núcleo grande y brillante."
   },
   "dso/m20": {
    "description": "La Nebulosa Trífida es una combinación de nebulosas de emisión, reflexión y oscuras en Sagitario, dividida por bandas de polvo oscuro.",
    "fun_fact": "¡La Trífida muestra tres tipos distintos de nebulosas en un objeto: emisión roja, reflexión azul y absorción oscura!",
    "distance": "5.200 años luz",
    "size": "20 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Justo al norte de la Laguna, un tenue resplandor alrededor de una estrella. Un telescopio bajo cielos oscuros muestra bandas oscuras que lo dividen en tres."
   },
   "dso/m21": {
    "description": "M21 es un cúmulo abierto compacto en Sagitario situado justo medio grado al norte de la Nebulosa Trífida (M20), lo que hace que los dos sean un emparejamiento binocular impresionante. El cúmulo contiene alrededor de 57 estrellas concentradas en un campo más pequeño que muchos cúmulos de Messier, con varias estrellas azul-blancas brillantes como miembros dominantes.",
@@ -799,7 +853,8 @@
    "fun_fact": "¡M22 fue uno de los primeros cúmulos globulares descubiertos, encontrado por Abraham Ihle en 1665!",
    "distance": "10.600 años luz",
    "size": "70 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Justo encima de la tapa de la tetera de Sagitario, un resplandor brillante y redondo con binoculares. Un telescopio resuelve sus bordes en estrellas."
   },
   "dso/m23": {
    "description": "M23 es un cúmulo abierto rico en Sagitario, incrustado en los densos campos estelares de la Vía Láctea estival. Alrededor de 150 estrellas se distribuyen en un campo de medio grado en binoculares, lo que lo convierte en un generoso objeto binocular en la misma región del cielo que muchas otras joyas de Messier.",
@@ -830,7 +885,8 @@
    "fun_fact": "¡La Nebulosa Dumbbell fue descubierta por Charles Messier en 1764, siendo la primera nebulosa planetaria jamás descubierta!",
    "distance": "1.360 años luz",
    "size": "2,5 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Con binoculares, un resplandor tenue, pequeño y ligeramente cuadrado. Un telescopio muestra su forma de corazón de manzana: el gas expulsado por una estrella moribunda."
   },
   "dso/m28": {
    "description": "M28 es un cúmulo globular compacto en Sagitario, ubicado cerca de la brillante estrella Lambda Sagittarii en los ricos campos estelares de verano. Con una magnitud de 6,9, es un objetivo gratificante para binoculares y está bien resuelto en telescopios pequeños, mostrando un núcleo condensado brillante rodeado por un halo moderado de estrellas.",
@@ -849,7 +905,8 @@
    "fun_fact": "¡M3 contiene unas 500.000 estrellas y tiene una edad estimada de 11.400 millones de años!",
    "distance": "33.900 años luz",
    "size": "180 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A mitad de camino entre Arturo y Cor Caroli, unos binoculares muestran un resplandor pequeño, redondo y difuso. Un telescopio empieza a separarlo en estrellas."
   },
   "dso/m30": {
    "description": "M30 es un cúmulo globular compacto en Capricornio — un objeto magnífico en telescopios pequeños que muestra un núcleo brillante y condensado con débiles cadenas de estrellas periféricas. Con magnitud 7,5 requiere cielos oscuros en binoculares y recompensa un telescopio pequeño con su halo exterior parcialmente resuelto.",
@@ -863,7 +920,8 @@
    "distance": "2,5 millones de años luz",
    "size": "220.000 años luz de diámetro",
    "mass": "1,5 billones de masas solares",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "Desde un lugar oscuro, una mancha tenue y alargada a simple vista. Los prismáticos muestran un núcleo brillante dentro de un extenso resplandor ovalado: luz que partió de allí hace 2,5 millones de años."
   },
   "dso/m32": {
    "description": "M32 es una galaxia elíptica enana compacta y satélite cercano de la Galaxia de Andrómeda.",
@@ -877,7 +935,8 @@
    "fun_fact": "¡La Galaxia del Triángulo puede estar gravitacionalmente ligada a la Galaxia de Andrómeda como un satélite distante!",
    "distance": "2,7 millones de años luz",
    "size": "60.000 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Un resplandor grande, muy tenue y redondo que necesita un cielo realmente oscuro. Mira ligeramente hacia un lado: el borde de tu visión es más sensible."
   },
   "dso/m34": {
    "description": "M34 es un cúmulo abierto brillante y disperso en Perseo, fácilmente visible en binoculares como un rico salpicón de estrellas contra la Vía Láctea invernal. Sus aproximadamente 400 estrellas cubren un área casi tan ancha como la Luna llena, con un puñado de estrellas dobles amplias visibles para observadores cuidadosos con binoculares.",
@@ -890,7 +949,8 @@
    "fun_fact": "¡M35 contiene unas 200 estrellas y aparece cerca de un cúmulo mucho más antiguo NGC 2158 en el mismo campo de visión!",
    "distance": "2.800 años luz",
    "size": "24 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A los pies de Géminis, los binoculares muestran un cúmulo rico del tamaño aproximado de la Luna llena."
   },
   "dso/m36": {
    "description": "M36 es el más pequeño y joven de los tres cúmulos abiertos que Messier catalogó en Auriga. Sus aproximadamente 60 estrellas se agrupan en un campo apretado y brillante visible con binoculares y bien resuelto en estrellas individuales con un pequeño telescopio, dominado por estrellas azul-blancas calientes.",
@@ -921,7 +981,8 @@
    "fun_fact": "¡M4 contiene una enana blanca estimada en 13.000 millones de años - una de las estrellas más antiguas conocidas de la Vía Láctea!",
    "distance": "7.200 años luz",
    "size": "75 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Un resplandor redondo y suave justo al lado de la roja Antares, fácil de encontrar con binoculares. Un telescopio muestra una barra de estrellas atravesando su centro."
   },
   "dso/m40": {
    "description": "M40 es único en el catálogo Messier — no es una nebulosa, cúmulo o galaxia, sino una estrella doble ancha. Messier la catalogó en 1764 mientras buscaba una nebulosa reportada por Johann Hevelius en la Osa Mayor, encontró solo este par de estrellas, y lo registró para que los observadores futuros no la confundieran con algo más interesante.",
@@ -940,7 +1001,8 @@
    "fun_fact": "¡La Nebulosa de Orión es un vivero estelar donde nuevas estrellas están naciendo ahora mismo. Más de 700 estrellas se están formando dentro!",
    "distance": "1.344 años luz",
    "size": "24 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "La \"estrella\" central de la espada de Orión se ve borrosa a simple vista. Los prismáticos muestran una nube luminosa; un telescopio pequeño revela cuatro estrellas en su corazón, el Trapecio."
   },
   "dso/m43": {
    "description": "La Nebulosa de Mairan es una porción separada del gran complejo de la Nebulosa de Orión, separada de M42 por una franja de polvo oscuro pero perteneciente a la misma vasta nube molecular. Nombrada en honor del astrónomo francés Jean-Jacques Dortous de Mairan, quien la observó en 1731, es una nebulosa de emisión ionizada por la joven estrella caliente NU Orionis incrustada en su centro.",
@@ -953,14 +1015,16 @@
    "fun_fact": "¡Los astrónomos antiguos usaban la visibilidad del Cúmulo del Pesebre para predecir el tiempo - si era invisible, venía lluvia!",
    "distance": "577 años luz",
    "size": "15 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Una mancha tenue y brumosa a simple vista bajo cielos oscuros. Los binoculares la resuelven en un enjambre de unas pocas decenas de estrellas, más ancho que la Luna llena."
   },
   "dso/m45": {
    "description": "Las Pléyades son un cúmulo estelar abierto en Tauro, también conocido como las Siete Hermanas, visible a simple vista desde la antigüedad.",
    "fun_fact": "¡Las Pléyades están entre los cúmulos estelares más cercanos a la Tierra y han sido reconocidas por prácticamente todas las civilizaciones antiguas!",
    "distance": "444 años luz",
    "size": "17 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Un diminuto y compacto cazo de seis o siete estrellas, fácil de ver incluso desde la ciudad. Con binoculares se ven docenas más, blanco azuladas y centelleantes."
   },
   "dso/m46": {
    "description": "M46 es un cúmulo abierto rico y denso en Puppis que contiene alrededor de 500 estrellas empaquetadas en un amplio campo, impresionante en binoculares y hermoso en telescopios pequeños. Un bonificación notable flota en su borde norte: NGC 2438, una pequeña nebulosa planetaria que parece estar incrustada en el cúmulo — una coincidencia dramática de línea de visión.",
@@ -992,7 +1056,8 @@
    "fun_fact": "¡M5 contiene más de 100.000 estrellas y tiene uno de los mayores números de estrellas variables conocidas de cualquier cúmulo globular!",
    "distance": "24.500 años luz",
    "size": "165 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Una estrella difusa con prismáticos. Un telescopio muestra un núcleo brillante y un halo de estrellas."
   },
   "dso/m50": {
    "description": "M50 es un cúmulo abierto brillante en Monoceros, que contiene alrededor de 200 estrellas comprimidas en un campo compacto y llamativo para binoculares y telescopios pequeños. Se encuentra fácilmente en una línea entre Sirio y Procyon y contiene un notable gigante rojo — un cálido faro anaranjado que destaca vívidamente entre las estrellas azul-blancas del cúmulo.",
@@ -1005,7 +1070,8 @@
    "fun_fact": "¡El Remolino fue la primera galaxia reconocida por tener estructura espiral, descubierta por Lord Rosse en 1845!",
    "distance": "23 millones de años luz",
    "size": "76.000 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Cerca del extremo del mango del Cazo, un telescopio muestra dos resplandores redondos de distinto tamaño: la galaxia y su compañera."
   },
   "dso/m52": {
    "description": "M52 es un rico cúmulo abierto en Casiopea, que contiene alrededor de 200 estrellas comprimidas en una región compacta de la Vía Láctea septentrional. Es un excelente cúmulo para binoculares y muestra un hermoso y denso campo estelar en telescopios pequeños, con una estrella naranja notablemente más brillante destacándose cerca del borde sur del cúmulo.",
@@ -1043,7 +1109,8 @@
    "fun_fact": "¡La Nebulosa del Anillo se está expandiendo a unos 20 km/s y eventualmente se dispersará en el espacio en los próximos 10.000 años!",
    "distance": "2.300 años luz",
    "size": "1,3 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Entre las dos estrellas inferiores del pequeño paralelogramo de Lira. Un telescopio pequeño muestra un diminuto y pálido anillo de humo."
   },
   "dso/m58": {
    "description": "Messier 58 es una galaxia espiral barrada en Virgo y uno de los miembros más brillantes del Cúmulo de Virgo.",
@@ -1062,7 +1129,8 @@
    "fun_fact": "¡M6 tiene unos 100 millones de años y contiene más de 300 estrellas, incluyendo la gigante naranja BM Scorpii!",
    "distance": "1.600 años luz",
    "size": "25 años luz de diámetro",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "Cerca de M7, un cúmulo más pequeño que los binoculares muestran como un grupo de estrellas con una forma algo parecida a la de una mariposa."
   },
   "dso/m60": {
    "description": "Messier 60 es una galaxia elíptica gigante en Virgo, la tercera más brillante del Cúmulo de Virgo.",
@@ -1092,14 +1160,16 @@
    "fun_fact": "¡Las regiones externas de M64 rotan en dirección opuesta a sus regiones internas, probablemente debido a una fusión de galaxias pasada!",
    "distance": "17 millones de años luz",
    "size": "70.000 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Un telescopio muestra un resplandor ovalado brillante; los más grandes dejan ver una mancha oscura junto a su núcleo: el \"ojo negro\"."
   },
   "dso/m65": {
    "description": "M65 es una galaxia espiral en Leo, parte del famoso Trío de Leo junto con M66 y NGC 3628.",
    "fun_fact": "¡Las galaxias del Trío de Leo están interactuando gravitacionalmente, causando colas de marea y estructuras deformadas!",
    "distance": "35 millones de años luz",
    "size": "90.000 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Bajo la pata trasera de Leo, un telescopio muestra dos óvalos tenues uno junto al otro, M65 y M66."
   },
   "dso/m66": {
    "description": "M66 es el miembro más grande del Trío de Leo, una galaxia espiral con brazos espirales asimétricos.",
@@ -1131,7 +1201,8 @@
    "fun_fact": "¡M7 fue registrado por primera vez por Ptolomeo en 130 d.C. y ha sido observado durante casi 2.000 años!",
    "distance": "980 años luz",
    "size": "25 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Un cúmulo brillante y disperso cerca de la cola de Escorpio, fácil de ver a simple vista. Los binoculares muestran docenas de estrellas sobre la Vía Láctea."
   },
   "dso/m70": {
    "description": "M70 es un cúmulo globular compacto en Sagitario, que se asemeja mucho a su gemelo cercano M69 tanto en apariencia como en distancia. Con una magnitud de 8,1, es un excelente objeto para telescopios pequeños que muestra un núcleo compacto e indicios de resolución en el halo exterior. Se encuentra a solo 2° de M69 y ambos pueden observarse en el mismo campo de binoculares.",
@@ -1199,7 +1270,8 @@
    "fun_fact": "¡La Nebulosa de la Laguna contiene Herschel 36, una de las estrellas más masivas y luminosas conocidas!",
    "distance": "4.100 años luz",
    "size": "55 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Sobre el pico de la tetera de Sagitario, una mancha difusa de tres lunas llenas de largo, con un pequeño cúmulo de estrellas en su interior. Visible a simple vista desde un lugar oscuro."
   },
   "dso/m80": {
    "description": "M80 es uno de los cúmulos globulares más densamente empaquetados de la Vía Láctea, una bola compacta y rica de varios cientos de miles de estrellas en Escorpio. Con una magnitud de 7,2 es un excelente objetivo para binoculares y revela un núcleo brillante y altamente concentrado en telescopios pequeños.",
@@ -1212,7 +1284,8 @@
    "fun_fact": "¡M81 está interactuando gravitacionalmente con la galaxia vecina M82, desencadenando intensa formación estelar en M82!",
    "distance": "12 millones de años luz",
    "size": "90.000 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Bajo cielos oscuros, los binoculares muestran un pequeño resplandor ovalado, con la más tenue M82, en forma de cigarro, en el mismo campo: dos galaxias a 12 millones de años luz de distancia."
   },
   "dso/m82": {
    "description": "La Galaxia del Cigarro es una galaxia starburst en la Osa Mayor, conocida por su orientación de canto e intensa formación estelar.",
@@ -1286,7 +1359,8 @@
    "fun_fact": "¡M92 es uno de los cúmulos globulares más antiguos con unos 13.800 millones de años - casi tan viejo como el universo!",
    "distance": "26.700 años luz",
    "size": "109 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "A menudo pasado por alto junto a M13 en Hércules: un resplandor redondo más pequeño con prismáticos."
   },
   "dso/m93": {
    "description": "M93 es un cúmulo abierto brillante y compacto en Puppis, situado en la rica Vía Láctea austral y fácilmente visible con binoculares. Sus aproximadamente 80 estrellas están dispuestas en una forma de cuña o mariposa llamativa e incluyen varios supergigantes azules calientes, lo que lo convierte en uno de los cúmulos abiertos más atractivos del cielo invernal.",
@@ -1331,12 +1405,20 @@
    "distance": "45 millones de años luz",
    "size": "98.000 años luz de diámetro"
   },
+  "dso/milky_way": {
+   "description": "La Vía Láctea es nuestra propia galaxia, una espiral barrada de entre 100 000 y 400 000 millones de estrellas y unos 87 000 años luz de diámetro. Vemos su disco desde el interior como una banda tenue y luminosa que forma un arco en un cielo oscuro, más brillante hacia Sagitario, donde miramos hacia el centro de la galaxia.",
+   "fun_fact": "El Sol se encuentra a unos 27 000 años luz del centro galáctico y tarda aproximadamente 230 millones de años en completar una órbita a su alrededor.",
+   "distance": "Centro galáctico: ~27.000 años luz",
+   "size": "~87.000 años luz de diámetro",
+   "search_subtext": "Nuestra galaxia"
+  },
   "dso/n47_tucanae": {
    "description": "47 Tucanae (NGC 104) es el segundo cúmulo globular más brillante del cielo, una densa esfera de aproximadamente un millón de estrellas antiguas que orbitan la Vía Láctea en la constelación de Tucana. A unos 14.500 años luz de distancia, aparece a simple vista como una estrella de cuarta magnitud borrosa, pero un telescopio resuelve su núcleo comprimido en un extraordinario enjambre de soles dorados y azul-blancos. Sus estrellas se formaron hace alrededor de 13 mil millones de años, lo que hace que el cúmulo sea casi tan antiguo como el universo mismo.",
    "fun_fact": "47 Tucanae es una fábrica cósmica de pulsares: los astrónomos han encontrado al menos 35 pulsares de milisegundos girando cientos de veces por segundo en su interior — más que en cualquier otro cúmulo globular conocido — el resultado de encuentros estelares cercanos que reciclan viejas estrellas de neutrones haciéndolas girar más rápido.",
    "distance": "~14.500 años luz",
    "size": "~120 años luz de diámetro",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Junto a la Pequeña Nube de Magallanes, una estrella difusa a simple vista. Los binoculares muestran una bola de luz brillante y concentrada."
   },
   "dso/ngc_2903": {
    "description": "NGC 2903 es una brillante galaxia espiral barrada en Leo, a menudo llamada \"el objeto de Messier que Messier se perdió\" — es una de las galaxias más prominentes del cielo no incluida en su famoso catálogo. Con una magnitud de 8,9 es fácilmente visible con binoculares y muestra una hermosa estructura espiral en telescopios de potencia moderada.",
@@ -1350,35 +1432,72 @@
    "fun_fact": "En 1864, el astrónomo William Huggins apuntó un espectroscopio hacia la Nebulosa del Ojo de Gato y descubrió que estaba hecha de gas incandescente en lugar de estrellas sin resolver — la primera vez que se confirmó la naturaleza de cualquier nebulosa planetaria. Este descubrimiento fundó el campo de la espectroscopia nebular e invirtió la opinión prevaleciente de que todas las nebulosas eran cúmulos de estrellas distantes.",
    "distance": "~3300 años luz",
    "size": "~0,5 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Un telescopio pequeño muestra un diminuto disco verde azulado, más brillante que la mayoría de las nebulosas planetarias."
   },
   "dso/north_america_nebula": {
    "description": "La Nebulosa de América del Norte (NGC 7000) es una gran nebulosa de emisión en Cygnus cuya forma se asemeja notablemente al continente de América del Norte, completa con una región del Golfo de México. Abarcando aproximadamente 120 arcminutos de ancho —aproximadamente cuatro veces el diámetro de la Luna llena— se encuentra a unos 2.600 años luz de distancia y tiene más de 100 años luz de ancho.",
    "fun_fact": "A pesar de su magnitud visual de 4, la nebulosa es demasiado grande y difusa para verla a simple vista bajo la mayoría de los cielos, pero fotografía hermosamente, revelando la Pared del Cisne, un arco denso de intensa formación estelar a lo largo de su borde sur.",
    "distance": "~2.590 años luz",
    "size": "~140 años luz de diámetro",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "Cerca de Deneb, un resplandor grande y muy tenue con forma de Norteamérica que necesita un cielo realmente oscuro. Es demasiado grande para la mayoría de los telescopios."
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri es el cúmulo globular más grande y masivo que orbita la Vía Láctea, conteniendo aproximadamente 10 millones de estrellas comprimidas en una esfera de unos 150 años luz de diámetro. Es fácilmente visible a simple vista como una estrella borrosa en Centaurus, y se resuelve en una esfera de estrellas impresionante a través de binoculares o cualquier telescopio.",
    "fun_fact": "A diferencia de los cúmulos globulares típicos, Omega Centauri contiene estrellas de muchas edades y composiciones químicas diferentes — una señal de que podría ser el núcleo desnudo de una galaxia enana que fue desgarrada e ingerida por la Vía Láctea hace miles de millones de años. Incluso podría albergar un agujero negro de masa intermedia central.",
    "distance": "17 090 años luz",
    "size": "~150 años luz de diámetro",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "El cúmulo globular más grande del cielo. A simple vista, una estrella difusa; con binoculares, un gran resplandor redondo, y con un telescopio, una masa de estrellas."
+  },
+  "dso/phoenix_a": {
+   "description": "Fénix A es la galaxia gigante en el corazón del cúmulo de Fénix, uno de los cúmulos de galaxias más luminosos en rayos X conocidos, en la constelación austral de Fénix. Su luz ha viajado unos 5900 millones de años para llegar hasta nosotros, y su agujero negro central podría ser uno de los más masivos del universo.",
+   "fun_fact": "Los modelos sugieren que su agujero negro podría pesar alrededor de 100 000 millones de masas solares, unas 24 000 veces más que Sagitario A* en el centro de nuestra galaxia, aunque la masa no se ha medido directamente.",
+   "distance": "~5900 millones de años luz (distancia de viaje de la luz)",
+   "size": "~360.000 años luz de diámetro (la galaxia)",
+   "mass": "Agujero negro: posiblemente ~100.000 millones de masas solares (estimación de modelo)",
+   "search_subtext": "Agujero negro ultramasivo"
+  },
+  "dso/proxima_centauri": {
+   "description": "Próxima Centauri es una pequeña enana roja en Centauro y la estrella más cercana al Sol, a 4,25 años luz de distancia. Orbita el brillante par Alfa Centauri A y B, por lo que también se llama Alfa Centauri C, y alberga al menos un planeta con aproximadamente la masa de la Tierra, Próxima b.",
+   "fun_fact": "A pesar de ser nuestra vecina estelar más cercana, Próxima solo brilla con magnitud 11, demasiado tenue para verla sin un telescopio.",
+   "distance": "4,25 años luz",
+   "size": "~0,16 radios solares",
+   "mass": "~0,12 masas solares",
+   "spectral_class": "M5.5Ve",
+   "search_subtext": "Estrella más cercana al Sol"
+  },
+  "dso/r136a1": {
+   "description": "R136a1 se encuentra entre las estrellas más masivas y luminosas conocidas, una estrella de Wolf-Rayet caliente situada en el denso cúmulo R136, en el corazón de la Nebulosa de la Tarántula en la Gran Nube de Magallanes, a unos 163 000 años luz de distancia.",
+   "fun_fact": "Brilla con la luz de unos 7 millones de soles, con tanta intensidad que su propia radiación expulsa sus capas exteriores en un potente viento estelar.",
+   "distance": "~163.000 años luz",
+   "size": "~43 radios solares",
+   "mass": "~200–300 masas solares (las estimaciones varían)",
+   "spectral_class": "WN5h",
+   "search_subtext": "En la Nebulosa de la Tarántula"
+  },
+  "dso/rosette_nebula": {
+   "description": "La Nebulosa Roseta es una gran nube de hidrógeno brillante con forma de flor en Monoceros, a unos 5200 años luz de distancia. El joven cúmulo estelar NGC 2244 en su centro ha abierto un hueco en el gas, y la radiación de sus estrellas calientes hace brillar los pétalos que lo rodean.",
+   "fun_fact": "En 2019, Oklahoma nombró a la Nebulosa Roseta su objeto astronómico estatal oficial.",
+   "distance": "~5200 años luz",
+   "size": "~130 años luz de diámetro"
   },
   "dso/saturn_nebula": {
    "description": "La Nebulosa de Saturno es una nebulosa planetaria en Acuario nombrada por su semejanza al planeta Saturno — extensiones llamadas ansae sobresalen de ambos lados como asas de anillo, visibles en telescopios moderados. Con magnitud 8.0 es una de las nebulosas planetarias más brillantes del cielo y muestra estructura compleja en instrumentos más grandes.",
    "fun_fact": "William Herschel descubrió la Nebulosa de Saturno en 1782 y notó su apariencia similar a Saturno. Las observaciones modernas revelan al menos cuatro capas distintas de gas que rodean la enana blanca central, reflejando múltiples episodios de pérdida de masa en las etapas finales de la vida de la estrella.",
    "distance": "~5000 años luz",
    "size": "~1 año luz de ancho",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En un telescopio, un pequeño óvalo brillante de color azul verdoso. Los telescopios más grandes muestran las tenues extensiones que le dieron su nombre."
   },
   "dso/sculptor_galaxy": {
    "description": "La Galaxia del Escultor es una de las galaxias espirales de canto más brillantes y hermosas visibles desde la Tierra, apareciendo como un brillo alargado en la constelación austral del Escultor. Es una de las galaxias de explosión estelar más cercanas — una galaxia que experimenta un intenso brote de formación estelar — visible para astrónomos aficionados con binoculares desde cielos oscuros.",
    "fun_fact": "La Galaxia del Escultor es uno de los miembros más brillantes del Grupo del Escultor — el grupo de galaxias más cercano a nuestro propio Grupo Local. Su región de explosión estelar central produce nuevas estrellas a una velocidad varias veces mayor que la Vía Láctea, impulsada por interacciones pasadas con galaxias vecinas.",
    "distance": "11,4 millones de años luz",
    "size": "~90 000 años luz de ancho",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "Bajo cielos oscuros, los prismáticos muestran una franja tenue y alargada. Un telescopio muestra un óvalo largo y moteado."
   },
   "dso/sgr_a_star": {
    "description": "Sagittarius A* (Sgr A*) es el agujero negro supermasivo en el centro de la Vía Láctea, situado a 26.000 años luz de distancia en la dirección de Sagitario. Con una masa de aproximadamente 4 millones de masas solares comprimidas en una región más pequeña que nuestro sistema solar, es tan denso que ni siquiera la luz puede escapar de su horizonte de eventos.",
@@ -1392,7 +1511,15 @@
    "fun_fact": "Al estudiar las estrellas variables cefeidas en la Pequeña Nube de Magallanes entre 1908 y 1912, Henrietta Swan Leavitt descubrió la ley de período-luminosidad: ¡el avance que permitió a los astrónomos medir distancias a través del universo!",
    "distance": "200.000 años luz",
    "size": "7.000 años luz de diámetro",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "Una pequeña nube de luz a simple vista desde cielos oscuros del sur: una galaxia vecina a unos 200 000 años luz de distancia."
+  },
+  "dso/stephenson_2_18": {
+   "description": "Stephenson 2-18 es una supergigante roja en el cúmulo estelar Stephenson 2, en Scutum, a unos 19 000 años luz de distancia. Con un radio estimado en unas 1800 veces el del Sol, es una de las estrellas más grandes conocidas, aunque la estimación es incierta. El polvo interestelar la atenúa tanto que se necesita un telescopio.",
+   "fun_fact": "Si se colocara en la posición del Sol, su superficie llegaría más allá de la órbita de Júpiter.",
+   "distance": "~19.000 años luz",
+   "size": "~1800 radios solares",
+   "spectral_class": "M5–M6"
   },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB) es una nova recurrente en Corona Borealis, un sistema binario formado por una gigante roja y una enana blanca. La enana blanca acumula periódicamente suficiente hidrógeno de su compañera como para provocar una explosión termonuclear.",
@@ -1405,7 +1532,8 @@
    "fun_fact": "¡Si la Nebulosa de la Tarántula estuviera tan cerca como la Nebulosa de Orión, sería lo suficientemente brillante como para proyectar sombras por la noche y abarcaría la mitad del cielo visible!",
    "distance": "163.000 años luz",
    "size": "600 años luz de diámetro",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "Un nudo difuso en la Gran Nube de Magallanes, lo bastante brillante como para verse con binoculares aunque se encuentra en otra galaxia."
   },
   "dso/ton_618": {
    "description": "TON 618 es un cuásar hiperluminoso situado cerca de la frontera entre Canes Venatici y Coma Berenices, alimentado por uno de los agujeros negros más masivos que se conocen, estimado en unas 40.000 millones de masas solares. A medida que el gas cae en él, el cuásar brilla con la luz de aproximadamente 140 billones de Soles.",
@@ -1415,6 +1543,21 @@
    "image_credit": "Artist's concept of a supermassive black hole, not TON 618 itself. NASA/JPL-Caltech",
    "search_subtext": "Cuásar hiperluminoso"
   },
+  "dso/trappist_1": {
+   "description": "TRAPPIST-1 es una enana roja ultrafría en Acuario, a unos 41 años luz de distancia, orbitada por siete planetas rocosos aproximadamente del tamaño de la Tierra. Varios se encuentran en la zona habitable de la estrella, lo que lo convierte en uno de los sistemas planetarios más estudiados más allá del nuestro.",
+   "fun_fact": "Los siete planetas orbitan más cerca de su estrella que Mercurio del Sol; el más exterior completa una órbita en menos de 19 días.",
+   "distance": "40,7 años luz",
+   "size": "~0,12 radios solares",
+   "mass": "~0,09 masas solares",
+   "spectral_class": "M8V"
+  },
+  "dso/uy_scuti": {
+   "description": "UY Scuti es una supergigante roja pulsante en Scutum, a unos 5900 años luz de distancia. Durante mucho tiempo figuró como la estrella más grande conocida; mediciones de distancia más recientes sitúan su radio en unas 900 veces el del Sol, aunque sigue siendo una de las más grandes. Varía entre magnitud 8,3 y 10,6 a lo largo de unos dos años.",
+   "fun_fact": "Si se colocara en la posición del Sol, UY Scuti engulliría la órbita de Marte.",
+   "distance": "~5900 años luz",
+   "size": "~900 radios solares",
+   "spectral_class": "M2–M4 Ia–Iab"
+  },
   "dso/v838_mon": {
    "description": "V838 Monocerotis es una estrella variable inusual en Monoceros que experimentó un espectacular estallido en 2002, convirtiéndose brevemente en una de las estrellas más luminosas de la Vía Láctea. Aunque demasiado débil para los observadores visuales hoy en día, su eco de luz en expansión —un frente de onda de luz iluminando antiguas capas de polvo— produjo algunas de las imágenes más dramáticas jamás capturadas por el Telescopio Espacial Hubble.",
    "fun_fact": "La naturaleza del estallido de V838 Mon sigue siendo debatida. La teoría principal es una fusión estelar — dos estrellas espiralizándose una hacia la otra y colisionando — en lugar de una nova clásica o erupción de supergigante. Si se confirma, fue el primer vistazo en tiempo real de una \"nova roja luminosa\", una clase rara de explosión causada por fusiones estelares; eventos similares se han encontrado desde entonces en otras galaxias.",
@@ -1422,12 +1565,34 @@
    "size": "~3 años luz (extensión del eco de luz)",
    "image_credit": "NASA/ESA/Hubble"
   },
+  "dso/veil_nebula": {
+   "description": "La nebulosa del Velo es la envoltura exterior desgarrada de una estrella que explotó como supernova hace 10 000–20 000 años en el Cisne, a unos 2400 años luz de distancia. Sus filamentos brillantes forman la parte visible del Bucle del Cisne, que abarca unos 3 grados del cielo, seis veces el ancho de la Luna llena.",
+   "fun_fact": "Su arco occidental, NGC 6960, recibe el apodo de la Escoba de la Bruja y pasa por delante de la estrella 52 Cygni, visible a simple vista.",
+   "distance": "~2400 años luz",
+   "size": "~130 años luz de diámetro"
+  },
+  "dso/vy_canis_majoris": {
+   "description": "VY Canis Majoris es una hipergigante roja en Can Mayor, a unos 3800 años luz de distancia, y una de las estrellas más grandes y luminosas conocidas, con alrededor de 1400 veces el radio del Sol. Está expulsando masa rápidamente hacia una nebulosa circundante y su brillo varía entre las magnitudes 6,5 y 9,6.",
+   "fun_fact": "Si se colocara en la posición del Sol, su superficie se extendería más allá de la órbita de Júpiter.",
+   "distance": "~3800 años luz",
+   "size": "~1400 radios solares",
+   "mass": "~17 masas solares",
+   "spectral_class": "M3–M4.5"
+  },
   "dso/willman_1": {
    "description": "Willman 1 es una galaxia satélite enana ultradébil de la Vía Láctea, descubierta en 2004 por Beth Willman en datos del Sloan Digital Sky Survey. Es una de las galaxias menos luminosas conocidas y uno de los laboratorios más extremos para la materia oscura en el universo.",
    "fun_fact": "Por cada unidad de materia ordinaria en Willman 1, hay aproximadamente 660 unidades de materia oscura, lo que la convierte en uno de los objetos más dominados por materia oscura jamás descubiertos. Sus estrellas también muestran signos de disrupción de marea mientras la Vía Láctea la desmorona lentamente.",
    "distance": "~130.000 años luz",
    "size": "~130 años luz de diámetro",
    "image_credit": "Sky Map team (it's very faint)"
+  },
+  "dso/wolf_359": {
+   "description": "Wolf 359 es una tenue enana roja en Leo, a unos 7,9 años luz de distancia y una de las estrellas más cercanas al Sol. Es una estrella fulgurante, cuyo brillo puede aumentar repentinamente durante estallidos magnéticos.",
+   "fun_fact": "Es una de las estrellas cercanas más tenues y menos masivas conocidas, con alrededor del 11 % de la masa del Sol.",
+   "distance": "7,86 años luz",
+   "size": "~0,14 radios solares",
+   "mass": "~0,11 masas solares",
+   "spectral_class": "M6V"
   },
   "moon/ariel": {
    "description": "Ariel tiene la superficie más joven y brillante de las cinco lunas principales de Urano. Su paisaje está dominado por una red de valles profundos y llanuras lisas que fueron resurfaceadas hace mucho tiempo por un fluido —probablemente agua o mezclas de agua con amoníaco— que brotó del interior e inundó el terreno antiguo.",
@@ -1739,7 +1904,8 @@
    "size": "7,3 radios solares",
    "mass": "6,7 masas solares",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "El final del largo río Erídano, una brillante estrella blanco-azulada del cielo austral."
   },
   "star/acrux": {
    "description": "Acrux (Alfa Crucis) es la estrella más brillante de la Cruz del Sur y la 13ª más brillante del cielo.",
@@ -1748,7 +1914,8 @@
    "size": "7,8 radios solares",
    "mass": "18 masas solares",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "El pie de la Cruz del Sur y su estrella más brillante. Un telescopio pequeño la divide en dos."
   },
   "star/adhara": {
    "description": "Adhara (Epsilon Canis Majoris) es la segunda estrella más brillante del Can Mayor, después de Sirio.",
@@ -1775,7 +1942,8 @@
    "size": "44 radios solares",
    "mass": "1,2 masas solares",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "El ojo anaranjado de Tauro, en un extremo de las Híades en forma de V."
   },
   "star/alderamin": {
    "description": "Alderamin es la estrella más brillante en Cefeo (el Rey). Su nombre proviene del árabe y significa \"el brazo derecho\".",
@@ -1811,7 +1979,8 @@
    "size": "2,7 radios solares",
    "mass": "3,2 masas solares",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "La \"Estrella Demonio\" en Perseo. Cada 2 días y 21 horas se atenúa hasta un tercio de su brillo durante unas horas, cuando una compañera más tenue pasa por delante."
   },
   "star/alhena": {
    "description": "Alhena marca el pie de Pólux, uno de los gemelos en Géminis. Es una estrella subgigante blanca brillante y una de las estrellas más prominentes de Géminis.",
@@ -1901,7 +2070,8 @@
    "size": "1,8 radios solares",
    "mass": "1,8 masas solares",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "El vértice sur del Triángulo de Verano, con una estrella más tenue cerca a cada lado."
   },
   "star/ankaa": {
    "description": "Ankaa es la estrella más brillante de Fénix, una constelación que se ve mejor desde el Hemisferio Sur. Su nombre proviene de la palabra árabe para \"el fénix\".",
@@ -1919,7 +2089,8 @@
    "size": "~680 radios solares",
    "mass": "~12 masas solares",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "El corazón rojo de Escorpio. Su nombre significa \"rival de Marte\" y puede verse tan roja como el planeta."
   },
   "star/arcturus": {
    "description": "Arturo es la estrella más brillante del hemisferio norte, una gigante naranja en la constelación del Boyero.",
@@ -1928,7 +2099,8 @@
    "size": "26 radios solares",
    "mass": "1,1 masas solares",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Sigue la curva del mango del Carro Mayor: «arco hacia Arturo». Su cálido color naranja es fácil de ver."
   },
   "star/arneb": {
    "description": "Arneb es la estrella más brillante de Lepus (la Liebre), la constelación agachada bajo los pies de Orión. Es una rara supergigante blanca.",
@@ -1946,7 +2118,8 @@
    "size": "~900 radios solares",
    "mass": "~12 masas solares",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "El hombro de Orión. Compara su tono rojo anaranjado con el blanco azulado de Rigel, en la esquina opuesta de Orión."
   },
   "star/canopus": {
    "description": "Canopo es la segunda estrella más brillante del cielo nocturno. Es visible principalmente desde el Hemisferio Sur.",
@@ -1955,7 +2128,8 @@
    "size": "72 radios solares",
    "mass": "8,0 masas solares",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "La segunda estrella más brillante del cielo nocturno, de un blanco brillante, que se ve mejor desde el hemisferio sur."
   },
   "star/capella": {
    "description": "Capella es la estrella más brillante de Auriga y la sexta más brillante del cielo nocturno. En realidad es un sistema de cuatro estrellas.",
@@ -1964,7 +2138,8 @@
    "size": "12 radios solares",
    "mass": "2,6 masas solares",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Una estrella amarilla brillante, del mismo color que el Sol, muy alta en las noches de invierno en el norte."
   },
   "star/caph": {
    "description": "Caph es la segunda estrella más brillante de Casiopea, formando el punto más a la derecha de la icónica forma de W. Su nombre significa \"la palma\" en árabe.",
@@ -1982,7 +2157,8 @@
    "size": "2,4 radios solares",
    "mass": "2,8 masas solares",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Uno de los gemelos de Géminis, junto a Pólux, más brillante. Un telescopio pequeño lo divide en dos estrellas blancas cercanas."
   },
   "star/deneb": {
    "description": "Deneb marca la cola del Cisne. Es parte del asterismo del Triángulo de Verano junto con Vega y Altair.",
@@ -1991,7 +2167,8 @@
    "size": "~200 radios solares",
    "mass": "~19 masas solares",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "La cola del Cisne y el vértice más tenue del Triángulo de Verano, pero decenas de miles de veces más brillante que el Sol. Solo parece tenue porque está muy lejos."
   },
   "star/denebola": {
    "description": "Denebola marca la cola de Leo. Su nombre significa literalmente \"cola del león\" en árabe.",
@@ -2050,7 +2227,8 @@
    "size": "1,8 radios solares",
    "mass": "1,9 masas solares",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Una estrella brillante y solitaria, baja en el cielo del sur, sin vecinas brillantes, lo que la hace fácil de reconocer."
   },
   "star/hadar": {
    "description": "Hadar (Beta Centauri) es la segunda estrella más brillante de Centauro y la 11ª más brillante del cielo.",
@@ -2277,7 +2455,8 @@
    "size": "~44 radios solares",
    "mass": "~5,4 masas solares",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Sigue las dos estrellas del extremo del cuenco del Carro Mayor para encontrarla. Apenas se mueve en toda la noche mientras todas las demás estrellas giran a su alrededor."
   },
   "star/pollux": {
    "description": "Pólux es la más brillante de las estrellas gemelas en Géminis. A diferencia de Cástor, es una sola gigante naranja.",
@@ -2313,7 +2492,8 @@
    "size": "4,4 radios solares",
    "mass": "3,8 masas solares",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "La estrella brillante en la base del signo de interrogación al revés que forma la cabeza del León."
   },
   "star/rigel": {
    "description": "Rigel es una estrella supergigante azul que marca el pie de Orión. A pesar de estar más lejos que Betelgeuse, aparece igualmente brillante.",
@@ -2322,7 +2502,8 @@
    "size": "~79 radios solares",
    "mass": "~23 masas solares",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "El pie blanco azulado de Orión. Compara su color con el rojo anaranjado de Betelgeuse al otro lado de la constelación."
   },
   "star/rigil_kentaurus_a": {
    "description": "Alfa Centauri es el sistema estelar más cercano al Sol, que consiste en tres estrellas incluyendo Próxima Centauri.",
@@ -2376,7 +2557,8 @@
    "size": "1,7 radios solares",
    "mass": "2,1 masas solares",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "La estrella más brillante del cielo nocturno. Cuando está baja, centellea con destellos de color mientras el aire desvía su luz."
   },
   "star/spica": {
    "description": "Spica es la estrella más brillante de Virgo y una de las 20 más brillantes del cielo nocturno. Es un sistema binario.",
@@ -2385,7 +2567,8 @@
    "size": "7,5 radios solares",
    "mass": "11 masas solares",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Sigue el mango del Carro Mayor hasta Arturo y luego \"sigue hasta Espiga\", una estrella blanco-azulada."
   },
   "star/unukalhai": {
    "description": "Unukalhai es la estrella más brillante en Serpens Caput (la Cabeza de la Serpiente). Su nombre significa \"el cuello de la serpiente\" en árabe.",
@@ -2403,7 +2586,8 @@
    "size": "2,4 radios solares",
    "mass": "2,1 masas solares",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "Una estrella blanco-azulada brillante. Con binoculares se ve el pequeño paralelogramo de Lira justo al lado."
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix es la tercera estrella más brillante en Virgo (la Doncella). Su nombre significa \"la cosechadora de uvas\" en latín.",

@@ -231,6 +231,8 @@ Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz 
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Sky Map tiene widgets para tu pantalla de inicio y pantalla de bloqueo. iOS no permite que las aplicaciones añadan widgets por ti, así que debes añadirlos tú mismo.
     </string>
+    <!-- Widget names and descriptions: Android's widget picker, the iOS widget gallery
+         (exportWidgetStrings) and the iOS explainer sheet. -->
     <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Luna y Sol</string>
     <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
     La fase de la Luna, la iluminación y las horas de salida y puesta. En su tamaño más ancho añade el amanecer, el atardecer y la duración del día.
@@ -241,10 +243,11 @@ Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz 
     </string>
     <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">Cuenta atrás del cielo</string>
     <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">Días hasta el próximo pico de lluvia de meteoros o evento lunar.</string>
+    <!-- tm:omitted name="widgets_explainer_step_number" reason="identical_to_source" -->
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">
     Mantén pulsado un espacio vacío en la pantalla de inicio hasta que los iconos empiecen a temblar.
     </string>
-    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">Toca el botón + en la esquina superior izquierda.</string>
+    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen, via the button in the top-left corner: Edit then Add Widget from iOS 18, a plus button before that. Use the iOS wording for Edit and Add Widget">Toca Editar arriba a la izquierda y luego Añadir widget. Antes de iOS 18, toca el botón +.</string>
     <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Busca Sky Map, selecciona un widget y toca Añadir widget.</string>
     <string name="widgets_explainer_lock_screen" translation_description="Note on how to add a widget to the iPhone Lock Screen. Use the iOS wording for Customize">
     Para la pantalla de bloqueo, manténla pulsada, toca Personalizar y luego toca el área debajo de la hora.
@@ -297,7 +300,60 @@ Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz 
     <string name="layer_param_disc_size_auto_desc">Mantiene un tamaño fijo en pantalla al hacer zoom, luego cambia al tamaño real.</string>
     <string name="layer_param_expand">Mostrar opciones para %1$s</string>
     <string name="search_hint" translation_description="Placeholder text in the search field showing example search targets.">p. ej. Marte o M31</string>
+    <string name="search_coordinates_tip" translation_description="Tip at the top of the search page, under the browse chips, before anything is typed. %1$s is an example of sky coordinates (right ascension then declination), such as 5h35m −5, and stays as it is.">Consejo: también puedes escribir coordenadas, como %1$s</string>
+    <string name="search_saved" translation_description="Heading in the search page above the objects the user saved with the bookmark button on their info cards. Same word as Google Maps\' Saved list, not Favorites.">Guardados</string>
+    <string name="search_saved_all" translation_description="Link beside the Saved heading in the search page that lists every saved object. %1$d is how many there are, always more than three.">Todos (%1$d)</string>
+    <string name="search_saved_hint" translation_description="Shown under the Saved heading in the search page before the user has saved anything: the bookmark button is in the header of every object\'s info card.">Toca el marcador en cualquier tarjeta de información para guardarlo aquí.</string>
+    <string name="search_recent" translation_description="Heading in the search page above the user\'s recent searches.">Recientes</string>
+    <string name="search_recent_clear" translation_description="Link beside the Recent heading in the search page that forgets every recent search.">Borrar</string>
+    <string name="search_up_now" translation_description="Heading in the search page above the best things in the sky right now, from the Tonight sheet\'s highlights.">Visibles ahora</string>
+    <string name="search_browse_planets" translation_description="Filter chip in the search page that lists the Sun, the Moon and the planets, or narrows typed results to them.">Planetas</string>
+    <string name="search_browse_constellations" translation_description="Filter chip in the search page that lists the constellations, or narrows typed results to them.">Constelaciones</string>
+    <string name="search_browse_deep_sky" translation_description="Filter chip in the search page that lists deep-sky objects (galaxies, nebulae, star clusters), or narrows typed results to them.">Cielo profundo</string>
+    <string name="search_browse_satellites" translation_description="Filter chip in the search page that lists the satellites the app tracks, such as the International Space Station, or narrows typed results to them.">Satélites</string>
+    <string name="search_browse_meteor_showers" translation_description="Filter chip in the search page that lists the meteor showers, or narrows typed results to them.">Lluvias de meteoros</string>
+    <string name="search_browse_empty" translation_description="Shown in the search page when a filter chip is on, nothing is typed, and there is nothing in that category to list (for example, no satellites downloaded yet).">Aún no hay nada que mostrar aquí</string>
+    <string name="search_close_description" translation_description="Accessibility label for the back arrow at the start of the search field, which closes the search page and returns to the sky map.">Cerrar búsqueda</string>
+    <string name="search_clear_description" translation_description="Accessibility label for the button at the end of the search field that clears the typed text.">Borrar texto de búsqueda</string>
+    <string name="search_result_info_description" translation_description="Accessibility label for the info button on a search result, which opens the object\'s info card without going to it.">Abrir tarjeta de información</string>
+    <string name="search_no_match" translation_description="Shown in the search page when nothing matches what the user typed. %1$s is the typed text. Curly quotes are the English ones; use the language\'s own quotation marks.">No hay coincidencias para «%1$s»</string>
+    <string name="search_near_there" translation_description="Heading in the search page above the objects close to coordinates the user typed.">Cerca de ahí</string>
+    <string name="search_coordinates_kind" translation_description="What a search result is, when the user typed sky coordinates (right ascension and declination) rather than a name.">Coordenadas</string>
+    <!-- tm:omitted name="search_row_detail" reason="identical_to_source" -->
+    <string name="search_separation" translation_description="How far a search result is from the coordinates the user typed, in degrees across the sky. %1$.1f is the angle, such as 0.4.">A %1$.1f°</string>
+    <string name="search_travel_band" translation_description="Band at the top of the search page while time travel is on, saying the results are for the sky at another time. %1$s is a date and time, such as Aug 12, 2027, 2:00 AM.">Buscando en el cielo del %1$s</string>
+    <string name="search_visibility_overhead" translation_description="Search result: the object is above the horizon and nearly straight up.">Justo encima</string>
+    <string name="search_visibility_high" translation_description="Search result: the object is high in the sky, more than halfway up. %1$s is a compass direction such as south-east.">Alto en el %1$s</string>
+    <string name="search_visibility_midway" translation_description="Search result: the object is well clear of the horizon but less than halfway up. %1$s is a compass direction such as south-east.">En el %1$s</string>
+    <string name="search_visibility_low" translation_description="Search result: the object is above the horizon but low, where trees and buildings may hide it. %1$s is a compass direction such as south-east.">Bajo en el %1$s</string>
+    <string name="search_visibility_too_faint" translation_description="Search result: the object is above the horizon, but fainter than the Faintest object setting lets the map show.">Sobre el horizonte, pero demasiado tenue para tu cielo</string>
+    <string name="search_visibility_rises" translation_description="Search result: the object is below the horizon and rises within a day. %1$s is a time of day, such as 21:14 or 9:14 PM.">Sale a las %1$s</string>
+    <string name="search_visibility_passes_at" translation_description="Search result for a satellite such as the International Space Station: when its next good pass over the user starts, within a day. %1$s is a time of day, such as 19:42 or 7:42 PM.">Pasa a las %1$s</string>
+    <string name="search_visibility_next_pass" translation_description="Search result for a satellite: when its next good pass starts, more than a day away. %1$s is a weekday and time, such as Wed 7:42 PM.">Próximo paso: %1$s</string>
+    <string name="search_direction_north" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">norte</string>
+    <string name="search_direction_north_east" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">noreste</string>
+    <string name="search_direction_east" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">este</string>
+    <string name="search_direction_south_east" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">sureste</string>
+    <string name="search_direction_south" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">sur</string>
+    <string name="search_direction_south_west" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">suroeste</string>
+    <string name="search_direction_west" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">oeste</string>
+    <string name="search_direction_north_west" translation_description="Compass direction, lower case, used after High in the, In the or Low in the on a search result.">noroeste</string>
     <string name="search_standing_on_earth" translation_description="Friendly message shown when the user searches for Earth, which cannot be pointed at because they are standing on it.">¡Estás de pie sobre ella!</string>
+    <string name="search_status_up_left" translation_description="Search chip status: the object being looked for is above and to the left of where the phone points.">Arriba y a la izquierda</string>
+    <string name="search_status_up_right" translation_description="Search chip status: the object being looked for is above and to the right of where the phone points.">Arriba y a la derecha</string>
+    <string name="search_status_down_left" translation_description="Search chip status: the object being looked for is below and to the left of where the phone points.">Abajo y a la izquierda</string>
+    <string name="search_status_down_right" translation_description="Search chip status: the object being looked for is below and to the right of where the phone points.">Abajo y a la derecha</string>
+    <string name="search_status_left" translation_description="Search chip status: the object being looked for is to the left of where the phone points.">A tu izquierda</string>
+    <string name="search_status_right" translation_description="Search chip status: the object being looked for is to the right of where the phone points.">A tu derecha</string>
+    <string name="search_status_up" translation_description="Search chip status: the object being looked for is higher in the sky than where the phone points.">Más arriba</string>
+    <string name="search_status_down" translation_description="Search chip status: the object being looked for is lower in the sky than where the phone points.">Más abajo</string>
+    <string name="search_status_almost_there" translation_description="Search chip status: the object being looked for is very close to where the phone points but not yet on screen.">Ya casi</string>
+    <string name="search_status_behind" translation_description="Search chip status: the object being looked for is more than about 135 degrees away, behind the person holding the phone.">Detrás de ti</string>
+    <string name="search_status_in_view" translation_description="Search chip status: the object being looked for is on screen.">A la vista</string>
+    <string name="search_status_below_horizon" translation_description="Search chip status: the object being looked for is below the horizon and cannot be seen from here right now.">Bajo el horizonte</string>
+    <!-- tm:omitted name="search_status_with_angle" reason="identical_to_source" -->
+    <string name="search_chip_info_description" translation_description="Accessibility label for the info button on the search chip, which opens the info card of the object being looked for.">Abrir tarjeta de información</string>
+    <string name="search_chip_stop_description" translation_description="Accessibility label for the close button on the search chip, which stops guiding the user to the object.">Dejar de guiar</string>
     <string name="time_travel_title">Viaje en el tiempo</string>
     <string name="time_travel_visiting" translation_description="Readout in the time travel dialog showing the currently chosen destination date and time. %1$s is the formatted date and time.">Visitando: %1$s</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">Establecer fecha</string>
@@ -347,6 +403,7 @@ Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz 
     <string name="sun_wont_set_message">El Sol no se pondrá durante las próximas 24 horas en tu ubicación actual.</string>
     <string name="time_travel_start_message" translation_description="Toast message when time travel starts toward a chosen destination. %1$s is the formatted destination date and time.">Viajando en el tiempo a %1$s ...</string>
     <string name="time_travel_close_message">Volver al presente...</string>
+    <string name="satellite_pass_summary" translation_description="Second line of a satellite pass row on its info card. %1$s is the compass direction it rises from (e.g. WSW), %2$d the highest altitude in degrees, %3$s its peak magnitude (e.g. -3.4).">Desde %1$s · hasta %2$d° · mag %3$s</string>
     <string name="satellite_pass_shadow" translation_description="Tells the user the satellite will fade out mid-pass when it enters the Earth\'s shadow. %1$s is a time.">Se desvanece en la sombra de la Tierra a las %1$s</string>
     <string name="satellite_no_pass" translation_description="Shown on a satellite info card when no bright, high pass is coming up in the next few days.">No hay buenos pasos en los próximos días</string>
     <string name="satellite_pass_unknown" translation_description="Shown on a satellite info card when the downloaded orbit data is too old to predict pass times reliably.">Los datos de órbita son demasiado antiguos para predecir pasos</string>
@@ -357,6 +414,18 @@ Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz 
     <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">Anillo de fuego %1$s – %2$s</string>
     <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">Nunca mires al Sol sin gafas para eclipses.</string>
     <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">Imagen: %1$s</string>
+    <string name="object_info_fun_fact_label" translation_description="Accessibility description of the lightbulb icon beside the fun fact on the object info card">Dato curioso</string>
+    <string name="object_info_observing_note" translation_description="Line on an object\'s info card saying what you will really see through the equipment it names. %1$s is a one or two sentence description, e.g. a faint smudge to the eye, or a bright core in binoculars.">Lo que verás: %1$s</string>
+    <string name="object_info_tonight" translation_description="Small heading above tonight\'s facts about an object on its info card: when it rises and sets, and its brightness. Shown in capitals, so keep it short.">Esta noche</string>
+    <string name="object_info_details" translation_description="Small heading above an object\'s fixed facts on its info card: distance, size, mass. Shown in capitals, so keep it short.">Detalles</string>
+    <string name="object_info_radiant_rises" translation_description="Label on a meteor shower\'s info card for the time its radiant (the point in the sky the meteors seem to come from) next rises above the horizon. Ends with a colon.">Salida del radiante:</string>
+    <string name="object_info_radiant_sets" translation_description="Label on a meteor shower\'s info card for the time its radiant (the point in the sky the meteors seem to come from) next sets below the horizon. Ends with a colon.">Puesta del radiante:</string>
+    <string name="object_info_today" translation_description="On an upcoming event in an object\'s info card, after its weekday and time: the event is today. Lowercase, as it follows a separator mid-line.">hoy</string>
+    <string name="object_info_tomorrow" translation_description="On an upcoming event in an object\'s info card, after its weekday and time: the event is tomorrow. Lowercase, as it follows a separator mid-line.">mañana</string>
+    <string name="object_info_in_days" translation_description="On an upcoming event in an object\'s info card, after its weekday and time: how many days away the event is; %1$d is a number of days, always 2 or more">en %1$d días</string>
+    <string name="object_info_peaks_at" translation_description="On an upcoming lunar eclipse on the Moon\'s info card: when the eclipse is deepest; %1$s is a short weekday and a time, like \'Sat 11:12 PM\'">Máximo %1$s</string>
+    <string name="object_info_deepest_at" translation_description="On an upcoming solar eclipse on the Sun\'s info card: when the Moon covers most of the Sun; %1$s is a short weekday and a time, like \'Wed 1:52 PM\'">Fase máxima %1$s</string>
+    <string name="upcoming_shower_peak_title" translation_description="Title of the row for a meteor shower\'s next peak in the Upcoming list on its info card; the date is shown beside it. Keep it short.">Pico</string>
     <string name="object_info_distance">Distancia:</string>
     <string name="object_info_size">Tamaño:</string>
     <string name="object_info_mass">Masa:</string>
@@ -369,6 +438,7 @@ Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz 
     <string name="object_info_see_also" translation_description="Heading above links to related celestial objects on the info card">Ver también</string>
     <string name="object_info_find_in_sky">Buscar en el cielo</string>
     <string name="object_info_close" translation_description="Button that closes the object info card">Cerrar</string>
+    <string name="object_info_save" translation_description="Spoken label of the bookmark toggle in the info card\'s header, which adds the object to the Saved list in search or removes it; the screen reader also says whether it is on">Guardar</string>
     <string name="object_info_tap_to_close">Toca para cerrar</string>
     <string name="label_too_faint" translation_description="Map label for an object the user searched for but the Faintest object setting would hide, so the user knows why it vanishes when the search ends. %1$s is the object's name, such as Neptune.">%1$s · demasiado tenue</string>
     <string name="object_info_too_faint" translation_description="One line on an object's info card when the Faintest object setting hides it from the map, but the user searched for it anyway. Binoculars are the optical aid.">Demasiado tenue para verse desde aquí sin prismáticos</string>
@@ -461,7 +531,7 @@ Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz 
     <string name="warm_welcome_slide2_title">Navega el cielo</string>
     <string name="warm_welcome_slide2_desc" translation_description="Description for the second slide of the Warm Welcome onboarding. Please do not change the &lt; and &gt; markup"><![CDATA[Apunta tu teléfono para mirar alrededor en <b>Modo Automático</b>, o toca para cambiar a <b>Manual</b> y explora deslizando y pellizcando.]]></string>
     <string name="warm_welcome_slide2_info_desc" translation_description="Description about info cards on the second slide of the Warm Welcome onboarding">
-    Toca cualquier objeto etiquetado para abrir una Tarjeta de Información como esta, con una foto, datos curiosos y detalles celestes.
+    Toca cualquier objeto etiquetado para ver los detalles. Muchos tienen una tarjeta informativa como esta.
     </string>
     <string name="warm_welcome_card_name">Nebulosa del Cangrejo</string>
     <string name="warm_welcome_card_description" translation_description="Description of the Crab Nebula on the sample info card on the second Warm Welcome slide">
@@ -517,6 +587,8 @@ Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz 
     <string name="settings_auto_level_horizon_summary">
     En el modo manual, el horizonte vuelve gradualmente a la horizontal después de levantar los dedos.
     </string>
+    <string name="settings_haptic_feedback" translation_description="Preference title: whether the app may make the phone vibrate briefly as feedback">Respuesta háptica</string>
+    <string name="settings_haptic_feedback_summary" translation_description="Summary for the haptic feedback preference. The example is the search guide ring arriving on the object the user searched for.">Una vibración breve, por ejemplo, cuando la búsqueda encuentra lo que buscas</string>
     <string name="settings_font_size" translation_description="Preference title: change the size of the text labels naming stars and other objects drawn on the sky">Tamaño de etiquetas del cielo</string>
     <string name="settings_font_size_summary" translation_description="Help to go along with the sky label size preference. Explains that this size is fixed and does not change as the user zooms the map in or out.">El texto de las etiquetas mantiene este tamaño con cualquier zoom</string>
     <string name="settings_font_size_small" translation_description="Smallest font size">Pequeño</string>
@@ -669,6 +741,11 @@ Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz 
     <!-- tm:omitted name="support_email" reason="identical_to_source" -->
     <string name="gallery_title" translation_description="Title of the screen showing a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">Galería del cielo</string>
     <string name="gallery_back" translation_description="Content description for the back arrow leaving the gallery screen">Atrás</string>
+    <string name="gallery_search" translation_description="Accessibility label for the magnifying-glass button on the gallery screen that opens a text field for filtering the photos by object name">Buscar en la galería</string>
+    <string name="gallery_search_hint" translation_description="Placeholder in the gallery screen\'s search box, which filters the photos of celestial objects by name as the user types">Buscar en la galería</string>
+    <string name="gallery_search_clear" translation_description="Accessibility label for the button that clears the gallery screen\'s search box">Borrar búsqueda</string>
+    <string name="gallery_search_close" translation_description="Accessibility label for the back arrow that closes the gallery screen\'s search box and shows all the photos again">Cerrar búsqueda</string>
+    <string name="gallery_search_no_results" translation_description="Shown on the gallery screen when no photo\'s object name matches the search. %1$s is the text the user typed">Ninguna imagen coincide con “%1$s”.</string>
     <!-- tm:omitted name="app_name" reason="identical_to_source" -->
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Descartar</string>
@@ -806,11 +883,46 @@ Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz 
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">Esta noche</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">Esta noche</string>
     <string name="tonight_announcements_heading" translation_description="Heading above messages from the Sky Map team in the Tonight sheet">Del equipo de Sky Map</string>
+    <string name="tonight_header_sunset" translation_description="Tonight sheet header: small caption under the sunset time">Atardecer</string>
+    <string name="tonight_header_dark" translation_description="Tonight sheet header: small caption under the span of time the sky is fully dark">Cielo oscuro</string>
+    <string name="tonight_header_sunrise" translation_description="Tonight sheet header: small caption under the sunrise time">Amanecer</string>
+    <!-- tm:omitted name="tonight_dark_span" reason="identical_to_source" -->
+    <string name="tonight_no_darkness" translation_description="Tonight sheet header: line shown when, at the user\'s latitude, the sky never gets fully dark tonight (short summer nights)">Sin oscuridad total esta noche</string>
+    <string name="tonight_midnight_sun" translation_description="Tonight sheet header: line shown instead of sun times when the Sun stays above the horizon all night (midnight sun)">El Sol no se pone esta noche</string>
+    <string name="tonight_polar_night" translation_description="Tonight sheet header: line shown when the Sun stays below the horizon all day (polar night)">El Sol no sale hoy</string>
+    <string name="tonight_timeline_dark" translation_description="Tonight sheet timeline: one word written on the stretch of the night strip where the sky is fully dark">Oscuro</string>
+    <string name="tonight_timeline_moon" translation_description="Tonight sheet timeline: label of the Moon bar when the Moon rises during the night; %1$d is how much of the Moon is lit as a percentage, %2$s the time it rises">Luna %1$d%% · sale %2$s</string>
+    <string name="tonight_timeline_moon_sets" translation_description="Tonight sheet timeline: label of the Moon bar when the Moon is already up at sunset and sets during the night; %1$d is how much of the Moon is lit as a percentage, %2$s the time it sets">Luna %1$d%% · se pone %2$s</string>
+    <string name="tonight_timeline_moon_up" translation_description="Tonight sheet timeline: label of the Moon bar when the Moon is up the whole night; %1$d is how much of the Moon is lit as a percentage">Luna %1$d%% · visible toda la noche</string>
+    <string name="tonight_timeline_description_dark" translation_description="Screen-reader summary of the Tonight sheet timeline, first sentence: when the sky is fully dark; %1$s is the time it gets dark, %2$s the time it stops being dark">Oscuridad de %1$s a %2$s.</string>
+    <string name="tonight_timeline_description_moon_all_night" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon is up the whole night">Luna visible toda la noche.</string>
+    <string name="tonight_timeline_description_moon_from" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon rises during the night and stays up; %1$s is the time it rises">Luna visible desde las %1$s.</string>
+    <string name="tonight_timeline_description_moon_until" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon is up at sunset and sets during the night; %1$s is the time it sets">Luna visible hasta las %1$s.</string>
+    <string name="tonight_timeline_description_moon_between" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon rises and sets during the night; %1$s is the time it rises, %2$s the time it sets">Luna visible de %1$s a %2$s.</string>
     <string name="tonight_widget_header" translation_description="Small header label on the tonight widget; %1$s is a short date like \'Wed 30 Jul\'">Esta noche · %1$s</string>
     <string name="tonight_widget_sun_times" translation_description="Header line on the tonight widget; %1$s is the sunset time, %2$s the time the sky becomes fully dark">sol se pone %1$s · oscuro %2$s</string>
     <string name="tonight_widget_sunset_only" translation_description="Header fragment when only the sunset time is known; %1$s is the sunset time">sol se pone %1$s</string>
     <string name="tonight_quiet" translation_description="Tonight-widget line shown when nothing notable is visible tonight">Cielo tranquilo esta noche</string>
+    <string name="tonight_find" translation_description="Button on each Tonight-sheet highlight row that closes the sheet and points the sky map at that object">Buscar</string>
     <string name="tonight_quiet_next" translation_description="Tonight-widget line under the quiet-night message; %1$s is an event name, %2$d the days until it">Siguiente: %1$s en %2$d días</string>
+    <string name="tonight_quiet_detail" translation_description="Tonight sheet, under the quiet-night message: nothing is worth looking for tonight">No destaca ningún planeta ni evento.</string>
+    <string name="tonight_coming_up_heading" translation_description="Heading above the list of the next few sky events in the Tonight sheet">Próximamente</string>
+    <string name="tonight_in_days" translation_description="Right-hand note on a Coming up row in the Tonight sheet: days until the event; %1$d is a number of days, 2 or more">en %1$d días</string>
+    <string name="tonight_tomorrow" translation_description="Right-hand note on a Coming up row in the Tonight sheet: the event is tomorrow">mañana</string>
+    <string name="tonight_coming_up_new_moon_detail" translation_description="Second line of the new Moon row in the Tonight sheet\'s Coming up list, after its date: a new Moon gives the darkest skies of the month">Los cielos más oscuros del mes</string>
+    <string name="tonight_pick_heading" translation_description="Heading of the Tonight sheet section showing one object chosen for the user to go and find tonight">Selección de esta noche</string>
+    <string name="tonight_equipment_naked_eye" translation_description="Small label on tonight\'s pick in the Tonight sheet: the object can be seen with the eyes alone, no binoculars or telescope">A simple vista</string>
+    <string name="tonight_equipment_binoculars" translation_description="Small label on tonight\'s pick in the Tonight sheet: binoculars are needed to see the object">Prismáticos</string>
+    <string name="tonight_equipment_telescope" translation_description="Small label on tonight\'s pick in the Tonight sheet: a telescope is needed to see the object">Telescopio</string>
+    <string name="tonight_pick_where" translation_description="Where and when to look for tonight\'s pick in the Tonight sheet; %1$s is a compass point abbreviation like NE or ESE, %2$s the time it is first high enough, %3$s the time it is best placed">Alto en el %1$s desde las %2$s · mejor hacia las %3$s</string>
+    <string name="tonight_pick_where_now" translation_description="Where to look for tonight\'s pick in the Tonight sheet when it is already high enough; %1$s is a compass point abbreviation like NE or ESE, %2$s the time it is best placed">Alto en el %1$s ahora · mejor hacia las %2$s</string>
+    <string name="tonight_pick_more" translation_description="Button on tonight\'s pick in the Tonight sheet that opens the object\'s information card">Leer más</string>
+    <string name="tonight_pick_no_location" translation_description="Line in the Tonight sheet, in place of tonight\'s pick, when the app has no location; tapping it opens the location settings">Establece tu ubicación para ver la selección de esta noche</string>
+    <string name="tonight_pick_algol" translation_description="Reason shown on tonight\'s pick when it is the variable star Algol and it dims tonight; %1$s is the time it is dimmest">Alcanza su mínimo brillo hacia las %1$s</string>
+    <string name="tonight_pick_radiant" translation_description="Reason shown on tonight\'s pick when the constellation holds the point a meteor shower seems to come from; %1$s is the shower\'s name, like \'Perseids\'">Origen de las %1$s, en su máximo esta noche</string>
+    <string name="tonight_pick_near_moon" translation_description="Reason shown on tonight\'s pick when it appears close to the Moon in the sky tonight">Cerca de la Luna esta noche</string>
+    <string name="tonight_pick_best" translation_description="Reason shown on tonight\'s pick when it is highest in the sky in the middle of the night, as it is only at this time of year">En su mejor momento este mes</string>
+    <string name="tonight_pick_bright_moon" translation_description="Reason shown on tonight\'s pick when a bright Moon washes out faint objects, so a bright object was chosen">Luna brillante esta noche: un objetivo brillante</string>
     <string name="countdown_shower_peak" translation_description="Countdown-widget event name; %1$s is a meteor shower name">Pico de %1$s</string>
     <string name="countdown_new_moon" translation_description="Countdown-widget event name for the next new moon">Luna nueva</string>
     <string name="countdown_full_moon" translation_description="Countdown-widget event name for the next full moon">Luna llena</string>

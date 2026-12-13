@@ -90,6 +90,7 @@ constellation/vela,Vela,1
 constellation/virgo,Virgo,1
 constellation/volans,Pez Volador,1
 constellation/vulpecula,Zorrilla,1
+dso/barnards_star,Estrella de Barnard,1
 dso/blue_snowball_nebula,Nebulosa de la Bola de Nieve Azul,1
 dso/centaurus_a,Centaurus A,1
 dso/coathanger,Percha,1
@@ -109,6 +110,7 @@ dso/hdf,Campo Profundo del Hubble,1
 dso/hdf,Campo Profundo del Hubble,0
 dso/helix_nebula,Nebulosa de la Hélice,1
 dso/helix_nebula,Ojo de Dios,0
+dso/horsehead_nebula,Nebulosa Cabeza de Caballo,1
 dso/hyades,Híades,1
 dso/jewel_box,Caja de Joyas,1
 dso/jewel_box,Caja de Joyas de Herschel,0
@@ -150,10 +152,18 @@ dso/m81,Galaxia de Bode,1
 dso/m82,Galaxia del Cigarro,1
 dso/m83,Galaxia del Molinete Austral,1
 dso/m97,Nebulosa del Búho,1
+dso/milky_way,Vía Láctea,1
+dso/milky_way,Galaxia Vía Láctea,0
 dso/n47_tucanae,47 Tucanae,1
 dso/ngc_6543,Nebulosa Ojo del Gato,1
 dso/north_america_nebula,Nebulosa de América del Norte,1
 dso/omega_centauri,Cúmulo Globular Omega Centauri,1
+dso/phoenix_a,Phoenix A,1
+dso/phoenix_a,Cúmulo del Fénix,0
+dso/proxima_centauri,Próxima Centauri,1
+dso/proxima_centauri,Alfa Centauri C,0
+dso/r136a1,R136a1,1
+dso/rosette_nebula,Nebulosa Roseta,1
 dso/saturn_nebula,Nebulosa de Saturno,1
 dso/sculptor_galaxy,Galaxia del Escultor,1
 dso/sculptor_galaxy,Galaxia de la Moneda de Plata,0
@@ -164,11 +174,19 @@ dso/sgr_a_star,Centro Galáctico,0
 dso/smc,PNM,1
 dso/smc,Pequeña Nube de Magallanes,0
 dso/smc,Nubécula Menor,0
+dso/stephenson_2_18,Stephenson 2-18,1
 dso/t_crb,T Coronae Borealis,1
 dso/t_crb,Estrella Blaze,0
 dso/tarantula_nebula,Nebulosa de la Tarántula,1
+dso/trappist_1,TRAPPIST-1,1
+dso/uy_scuti,UY Scuti,1
+dso/veil_nebula,Nebulosa del Velo,1
+dso/veil_nebula,Lazo de Cygnus,0
+dso/veil_nebula,Nebulosa Escoba de Bruja,0
+dso/vy_canis_majoris,VY Canis Majoris,1
 dso/willman_1,Willman 1,1
 dso/willman_1,Galaxia de Beth Willman,0
+dso/wolf_359,Wolf 359,1
 moon/ariel,Ariel,1
 moon/callisto,Calisto,1
 moon/deimos,Deimos,1
