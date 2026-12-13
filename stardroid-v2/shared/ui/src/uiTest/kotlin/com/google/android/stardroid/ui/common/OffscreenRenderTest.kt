@@ -78,6 +78,7 @@ class OffscreenRenderTest {
         runComposeUiTest {
             var density: Density? = null
             var png: ByteArray? = null
+            var done = false
             setContent { Host() }
             scope.launch {
                 png =
@@ -85,11 +86,16 @@ class OffscreenRenderTest {
                         density = LocalDensity.current
                         TwoColours(onReady)
                     }
+                done = true
             }
-            waitUntil(timeoutMillis = COLD_START_MS + 5_000) { png != null }
+            waitUntil(timeoutMillis = COLD_START_MS + 5_000) { done }
 
             assertEquals(Density(1f, 1f), density)
-            val pixels = png!!.decodeToImageBitmap().toPixelMap()
+            val pixels =
+                assertNotNull(
+                    png,
+                    "renderPng returned null",
+                ).decodeToImageBitmap().toPixelMap()
             assertEquals(WIDTH_PX, pixels.width)
             assertEquals(HEIGHT_PX, pixels.height)
             assertEquals(Color.Red, pixels[0, 0])
@@ -115,8 +121,9 @@ class OffscreenRenderTest {
             }
             waitUntil(timeoutMillis = 2 * COLD_START_MS + 5_000) { pngs.size == 2 }
 
-            assertEquals(Color.Red, pngs[0]!!.decodeToImageBitmap().toPixelMap()[0, 0])
-            assertEquals(Color.Blue, pngs[1]!!.decodeToImageBitmap().toPixelMap()[0, 0])
+            val (first, second) = pngs.map { assertNotNull(it, "renderPng returned null") }
+            assertEquals(Color.Red, first.decodeToImageBitmap().toPixelMap()[0, 0])
+            assertEquals(Color.Blue, second.decodeToImageBitmap().toPixelMap()[0, 0])
         }
 
     @Test
