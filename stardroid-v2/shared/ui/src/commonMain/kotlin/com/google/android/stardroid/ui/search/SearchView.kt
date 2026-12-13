@@ -281,6 +281,8 @@ private fun LazyListScope.emptyState(
     viewModel: SearchViewModel,
     onInfo: (CelestialObjectId, SearchSource) -> Unit,
 ) {
+    // First, so the keyboard doesn't cover it: it's for someone about to type.
+    item(key = "tip") { CoordinatesTip() }
     // Slice E2: the Saved section (decision 9) goes here, above Recent.
     if (recent.isNotEmpty()) {
         item(key = "recent-header") {
@@ -298,7 +300,6 @@ private fun LazyListScope.emptyState(
             HitRow(row, "", SearchSource.UP_NOW, nightMode, viewModel, onInfo)
         }
     }
-    item(key = "tip") { CoordinatesTip() }
 }
 
 /** A browse chip's list, with nothing typed (decision 4). */
@@ -505,7 +506,7 @@ private fun CoordinatesTip() {
         text,
         style = MaterialTheme.typography.bodySmall,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(start = 16.dp, end = 16.dp, top = 14.dp),
+        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
     )
 }
 
