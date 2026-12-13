@@ -618,8 +618,9 @@ internal fun majorShowerPeaks(
  * The soonest peak, from [after]'s date in [zone] on, of a major shower (ZHR [COUNTDOWN_MIN_ZHR] or
  * more) that can be watched from [location]: its radiant gets above [RADIANT_LANE_MIN_ALT_DEG] in a
  * dark sky on the peak night, the test the Tonight timeline draws the shower's lane by. A peak
- * night still under way (until 06:00) counts, so the instant can precede [after]. Each shower peaks once a year, so this
- * looks at most a year ahead; null if none qualifies there, as near the poles.
+ * night still under way (until 06:00) counts, so the instant can precede [after]. Each shower
+ * peaks once a year, so this looks at most a year ahead; null if none qualifies there, as near
+ * the poles.
  */
 fun nextMajorShowerPeak(
     after: Instant,
