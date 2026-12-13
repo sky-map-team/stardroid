@@ -42,6 +42,20 @@ Image-only targets drop the text; unfurling targets use the link. Both lead to t
   `CardLive` and depend on the user's location. They appear **in the image only**, never in the
   URL (§7), and are omitted when the location is unknown or manual, rather than guessed.
 
+### 2.2 Link locale
+
+Every shared `getskymap.app` link (the object link here, the home link in `share_text`, the
+`SkyShare` footer) carries the sender's language when the site is translated into it. The site
+prefixes non-default locales (`/es`, `/pt`, `/de`, `/id`, `/fr`, `/it`, `/ja`; English is
+unprefixed, `prefixDefaultLocale: false`), so Spanish gets `https://getskymap.app/es/o/planet/jupiter`.
+- The app picks the prefix from its UI locale, using a shared list of the site's locales
+  (`web/src/i18n/locales.ts` is the source; mirror it in `shared/`, with a test that fails when
+  they drift). Any other locale gets the unprefixed English link.
+- The language is the app's, not the location's, and travels in the path, not a parameter.
+  It is the same for everyone using that language, so it identifies no one (§7).
+- Until a locale's pages exist the prefixed route must resolve (the site falls back to English
+  for untranslated content), or the app must not emit that prefix yet.
+
 ## 3. Landing site (`getskymap.app`)
 
 The site is `web/` in this repo: a static Astro site (`build.format: 'file'`, `trailingSlash:
@@ -188,8 +202,84 @@ open after install, that is the deferred-deep-link work we deliberately skipped.
 object is selected, and take a subject-only label (see camera-ar-mode.md Part 3). That is a
 follow-up, not part of this design.
 
+## 9a. Sharing the Tonight card
+
+The Tonight sheet (tonight-sheet.md) gets the same Share action, and it is the cheapest place to
+start: it needs **no landing pages, deep links or OG images**. The link is just the localized
+home page (§2.2), so it can ship before phases 1 and 2. Flag: `SHARE_OBJECT`; no separate Tonight
+flag.
+
+The card is a poster built from data, not sentences, so it stays short in German and mirrors in
+RTL (a Compose `Row` flips by itself). 4:5 (1080x1350), normal palette, fixed layout (§6).
+
+```
++------------------------------------------+
+| Tonight                     Sat 13 Dec   |  1 title + date
+| (sunset) 16:52  (dark) 18:31-06:08       |  2 night window
++------------------------------------------+
+|        TONIGHT'S PICK PHOTO (16:9)       |  3 hero
+|                                 [credit] |
+| Pleiades                 (eye) Naked eye |
+| * At its best this month                 |
++------------------------------------------+
+| (moon)    (img)     (img)     (sat)      |  4 tiles, max 4
+| Moon 42%  Jupiter   Saturn    ISS        |
+| Waxing    18:40     17:55     19:04      |
++------------------------------------------+
+| Next: Geminids - 14 Dec                  |  5 only if room
++------------------------------------------+
+| [icon] Sky Map  getskymap.app @skymapdevs|  6 footer
++------------------------------------------+
+```
+
+1. **Title and date**: `tonight_sheet_title` plus `TonightState.date`, or `tonight_widget_header`.
+   The date keeps an old share readable.
+2. **Night window**: `TonightHeader` from `NightWindow`, with the sunset and dark-sky icons from
+   `TonightIcons.kt`. Midnight sun, polar night and no full darkness use the existing
+   `tonight_midnight_sun` / `tonight_polar_night` / `tonight_no_darkness` lines.
+3. **Hero, tonight's pick**: `PickState.Card` (name, `imageRef`, credit, equipment and reason
+   chips). It is a curated photo that differs night to night, and the credit is required (some
+   images are CC BY). Leave out the observing note. No pick: the top planet's bundled photo, else
+   the Moon (`moon_lroc.webp`).
+4. **Tiles, at most 4**:
+   - The Moon always comes first: `MoonDisc` with the illumination % and phase name
+     (`lunarPhaseBucket`, `moon_phase_*`). A `MoonPhaseTonight` event only changes the label; a
+     `BrightMoon` adds nothing.
+   - Then up to 3 of `tonightSky(...).highlights` in their existing `quality` order (eclipse,
+     shower peak, bright ISS pass, Venus/Jupiter/Saturn/Mars, ordinary pass, new/full Moon), so the
+     card agrees with the sheet and widget. Request `limit >= 4` so dropping the Moon events still
+     leaves 3.
+   - Each tile is a short name and one time: planet (`laneName`, `WellPlacedPlanet.from`), shower
+     (name, then "dark skies" or the peak date), pass (station name, `pass.start`), eclipse
+     (`eclipseType`, `greatestEclipse`). Passes below quality 0.55 are left out.
+5. **Next event**: one `ComingUpRow`, only on a dull night or with fewer than 2 tiles.
+6. **Footer**: app icon, "Sky Map", the localized link, the handle (social-sharing.md §12).
+
+**Dull night.** Never print "Quiet sky tonight". The pick, the Moon tile, the dark-sky span and
+"Next: ..." still fill the card. With no pick and no highlights, the Moon is the hero.
+Announcements (`TonightNotice`) stay off the card: free text, often untranslated, not checked
+against the user's location. Aurora is absent for the same reason (it reaches the app only as an
+announcement).
+
+**Privacy.** Content is location-dependent, so it is image-only (§2.1). No place name or
+coordinates, and no card when location is unknown. Two things still leak and are accepted: the Moon
+disc is mirrored in the southern hemisphere, and times reveal the sender's time zone. State both
+in the privacy review (§7).
+
+**Gaps in today's data.**
+1. Moon phase name and waxing/waning are not in `TonightState`. Add a small `moon` field from the
+   ephemeris (`NightTimeline.moonIllumination` is null with no timeline, e.g. midnight sun).
+2. `formatDate` is short ("Mon 7 Dec"); a medium format with the year reads better months later.
+3. The footer exists only on Android (`SkyShare.appendFooter`) and `share_text` is in `:app`
+   resources. Move both to `:shared:ui`. No handle strings yet.
+4. The pick arrives late (`PickState.Loading`): Share waits for `Card` or falls back.
+5. Showers and eclipses have no photo and need glyphs. Non-station satellites keep raw English
+   names from the element sets.
+
 ## 10. Phasing
 
+0. **Tonight card share** (§9a): `ShareCardImage` for Tonight, the Share action, and the localized
+   home link (§2.2). No site or link-handling dependency.
 1. **Site**: `/o/[...id].astro`, per-object OG images, an `ogImage` prop on `Base.astro`, and the
    AASA and assetlinks files with their `_headers` entry.
    Testable with no app change by pasting links into iMessage and WhatsApp.
