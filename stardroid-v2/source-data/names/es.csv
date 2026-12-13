@@ -107,7 +107,6 @@ dso/eta_carinae_nebula,Nebulosa Carina,0
 dso/exposed_cranium_nebula,Nebulosa del Cráneo Expuesto,1
 dso/ghost_of_jupiter,Fantasma de Júpiter,1
 dso/hdf,Campo Profundo del Hubble,1
-dso/hdf,Campo Profundo del Hubble,0
 dso/helix_nebula,Nebulosa de la Hélice,1
 dso/helix_nebula,Ojo de Dios,0
 dso/horsehead_nebula,Nebulosa Cabeza de Caballo,1
@@ -124,7 +123,6 @@ dso/m102,Galaxia del Huso,1
 dso/m104,Galaxia del Sombrero,1
 dso/m11,Cúmulo del Pato Salvaje,1
 dso/m13,Cúmulo Globular de Hércules,1
-dso/m13,Cúmulo Globular de Hércules,0
 dso/m16,Nebulosa del Águila,1
 dso/m20,Nebulosa Trífida,1
 dso/m24,Nube Estelar de Sagitario,1
@@ -166,7 +164,6 @@ dso/r136a1,R136a1,1
 dso/rosette_nebula,Nebulosa Roseta,1
 dso/saturn_nebula,Nebulosa de Saturno,1
 dso/sculptor_galaxy,Galaxia del Escultor,1
-dso/sculptor_galaxy,Galaxia de la Moneda de Plata,0
 dso/sculptor_galaxy,Galaxia de la Moneda de Plata,0
 dso/sgr_a_star,Sgr A*,1
 dso/sgr_a_star,Agujero Negro,0
@@ -550,16 +547,12 @@ star/phad,Phad,1
 star/phad,Phecda,0
 star/polaris,Estrella Polar,1
 star/polaris,Estrella del Norte,0
-star/polaris,Estrella Polar,0
 star/pollux,Pólux,1
 star/procyon,Proción,1
 star/rasalhague,Rasalhague,1
 star/regulus,Régulo,1
 star/rigel,Rígel,1
 star/rigil_kentaurus_a,Alfa Centauri,1
-star/rigil_kentaurus_a,Alfa Centauri,0
-star/rigil_kentaurus_a,Alfa Centauri,0
-star/rigil_kentaurus_a,Alfa Centauri,0
 star/saiph,Saiph,1
 star/scheat,Scheat,1
 star/shaula,Shaula,1

@@ -104,7 +104,6 @@ dso/eta_carinae_nebula,Νεφέλωμα Carina,0
 dso/exposed_cranium_nebula,Νεφέλωμα του Εκτεθειμένου Κρανίου,1
 dso/ghost_of_jupiter,Φάντασμα του Διός,1
 dso/hdf,Βαθύ Πεδίο Hubble,1
-dso/hdf,Βαθύ Πεδίο Hubble,0
 dso/helix_nebula,Νεφέλωμα της Έλικας,1
 dso/helix_nebula,Το Μάτι του Θεού,0
 dso/hyades,Υάδες,1
@@ -525,22 +524,18 @@ star/nunki,Νούνκι,1
 star/phad,Φέκντα,1
 star/polaris,Πολικός Αστέρας,1
 star/polaris,Αστέρι του Βορρά,0
-star/polaris,Πολικός Αστέρας,0
 star/pollux,Πολυδεύκης,1
 star/procyon,Προκύων,1
 star/rasalhague,Ρας Αλχάγκ,1
 star/regulus,Βασιλίσκος,1
 star/rigel,Ρίγκελ,1
 star/rigil_kentaurus_a,Άλφα Κενταύρου,1
-star/rigil_kentaurus_a,Άλφα Κενταύρου,0
-star/rigil_kentaurus_a,Άλφα Κενταύρου,0
 star/rigil_kentaurus_a,Ρίγκιλ,0
 star/saiph,Σάιφ,1
 star/scheat,Σχεάτ,1
 star/shaula,Σάουλα,1
 star/shedir,Σεντίρ,1
 star/sirius,Σείριος,1
-star/sirius,Σείριος,0
 star/spica,Στάχυς,1
 star/unukalhai,Ουνουκαλχάι,1
 star/vega,Βέγας,1

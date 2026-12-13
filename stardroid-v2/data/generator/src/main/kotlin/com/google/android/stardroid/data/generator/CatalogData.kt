@@ -188,6 +188,7 @@ data class CatalogData(
                 "name '${n.name}' for '${n.objectId}' normalizes to nothing searchable"
             }
         }
+        requireNoRepeatedNames()
         links.forEach { l ->
             requireObject(l.objectId, "link")
             requireObject(l.linkedId, "link from '${l.objectId}'")
@@ -202,6 +203,37 @@ data class CatalogData(
             require(it.ra in 0.0..360.0) { "'${it.figureId}' vertex ra out of range: ${it.ra}" }
             require(it.dec in -90.0..90.0) {
                 "'${it.figureId}' vertex dec out of range: ${it.dec}"
+            }
+        }
+    }
+
+    /**
+     * Search keeps one hit per object, so a name that normalizes like another of the same
+     * object's names in its locale, or like one in universal.csv, can never be found by itself.
+     * A locale's primary may still equal a universal name ("M65"): it is the map label.
+     */
+    private fun requireNoRepeatedNames() {
+        val universal =
+            names
+                .filter { it.locale.isEmpty() }
+                .groupBy({ it.objectId }) { NameNormalizer.normalize(it.name) }
+        names.groupBy { it.locale to it.objectId }.forEach { (key, rows) ->
+            val (locale, objectId) = key
+            val where = "'$objectId' in locale '${locale.ifEmpty { "universal" }}'"
+            val repeats =
+                rows
+                    .groupBy { NameNormalizer.normalize(it.name) }
+                    .values
+                    .filter { it.size > 1 }
+            require(repeats.isEmpty()) {
+                "$where repeats names: ${repeats.map { group -> group.map { it.name } }}"
+            }
+            if (locale.isEmpty()) return@forEach
+            val universalNames = universal[objectId].orEmpty().toSet()
+            val shadowed =
+                rows.filter { !it.isPrimary && NameNormalizer.normalize(it.name) in universalNames }
+            require(shadowed.isEmpty()) {
+                "$where repeats universal names: ${shadowed.map { it.name }}"
             }
         }
     }

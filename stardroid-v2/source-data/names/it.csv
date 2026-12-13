@@ -94,7 +94,6 @@ dso/centaurus_a,Centaurus A,1
 dso/coathanger,Attaccapanni,1
 dso/coathanger,Ammasso di Brocchi,0
 dso/coma_star_cluster,Ammasso della Chioma di Berenice,1
-dso/coma_star_cluster,Ammasso della Chioma di Berenice,0
 dso/cygnus_x_1,Binaria di buchi neri,1
 dso/cygnus_x_1,Buco nero stellare,0
 dso/double_cluster,Ammasso Doppio,1
@@ -531,7 +530,6 @@ star/nunki,Nunki,1
 star/phad,Phecda,1
 star/polaris,Stella polare,1
 star/polaris,Stella del Nord,0
-star/polaris,Stella polare,0
 star/pollux,Polluce,1
 star/procyon,Procione,1
 star/rasalhague,Rasalhague,1

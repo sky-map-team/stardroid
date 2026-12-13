@@ -94,7 +94,6 @@ dso/centaurus_a,ケンタウルス座A,1
 dso/coathanger,コートハンガー,1
 dso/coathanger,ブロッキの星団,0
 dso/coma_star_cluster,コマ・ベレニケス星団,1
-dso/coma_star_cluster,コマ・ベレニケス星団,0
 dso/cygnus_x_1,はくちょう座X-1,1
 dso/cygnus_x_1,ブラックホール連星,0
 dso/cygnus_x_1,恒星質量ブラックホール,0
@@ -105,7 +104,6 @@ dso/eta_carinae_nebula,カリーナ星雲,0
 dso/exposed_cranium_nebula,露出した頭蓋骨星雲,1
 dso/ghost_of_jupiter,木星の幽霊,1
 dso/hdf,ハッブル深宇宙,1
-dso/hdf,ハッブル深宇宙,0
 dso/helix_nebula,らせん星雲,1
 dso/helix_nebula,神の眼,0
 dso/hyades,ヒアデス,1
@@ -158,7 +156,6 @@ dso/sculptor_galaxy,彫刻家銀河,1
 dso/sculptor_galaxy,銀色のドル銀河,0
 dso/sculptor_galaxy,銀色のコイン銀河,0
 dso/sgr_a_star,いて座A*,1
-dso/sgr_a_star,いて座A*,0
 dso/sgr_a_star,ブラックホール,0
 dso/sgr_a_star,銀河中心,0
 dso/smc,小マゼラン雲,1
@@ -533,7 +530,6 @@ star/mirphak,ミルファク,1
 star/nunki,ヌンキ,1
 star/phad,フェクダ,1
 star/polaris,ポラリス,1
-star/polaris,北極星,0
 star/polaris,北極星,0
 star/pollux,ポルックス,1
 star/procyon,プロキオン,1

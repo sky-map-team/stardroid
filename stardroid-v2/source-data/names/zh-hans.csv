@@ -96,7 +96,6 @@ dso/centaurus_a,半人马座A,1
 dso/coathanger,衣架星群,1
 dso/coathanger,布罗基星团,0
 dso/coma_star_cluster,后发座星团,1
-dso/coma_star_cluster,后发座星团,0
 dso/cygnus_x_1,天鹅座X-1,1
 dso/cygnus_x_1,恒星质量黑洞,0
 dso/cygnus_x_1,黑洞双星,0
@@ -107,7 +106,6 @@ dso/eta_carinae_nebula,船底座星云,0
 dso/exposed_cranium_nebula,裸露颅骨星云,1
 dso/ghost_of_jupiter,木星幽灵星云,1
 dso/hdf,哈勃深空,1
-dso/hdf,哈勃深空,0
 dso/helix_nebula,螺旋星云,1
 dso/helix_nebula,上帝之眼,0
 dso/hyades,毕宿星团,1
@@ -125,7 +123,6 @@ dso/m104,墨西哥帽星系,1
 dso/m11,野鸭星团,1
 dso/m11,M11 野鸭星团,0
 dso/m13,M13 武仙座球状星团,1
-dso/m13,武仙座球状星团,0
 dso/m13,武仙座球状星团,0
 dso/m16,M16 鹰星云,1
 dso/m16,鹰状星云,0
@@ -146,9 +143,7 @@ dso/m43,德梅朗星云,1
 dso/m43,M43 迪马伦的星云,0
 dso/m44,M44 蜂巢星团,1
 dso/m44,鬼宿星团,0
-dso/m44,鬼宿星团,0
 dso/m45,M45 昴宿星团,1
-dso/m45,昴宿星团,0
 dso/m45,昴宿星团,0
 dso/m51,M51 涡状星系,1
 dso/m51,涡状星系,0
@@ -161,7 +156,6 @@ dso/m63,M63 向日葵星系,0
 dso/m64,黑眼星系,1
 dso/m64,M64 黑眼星系,0
 dso/m7,M7 托勒密星团,1
-dso/m7,托勒密星团,0
 dso/m7,托勒密星团,0
 dso/m74,幽灵星系,1
 dso/m76,小哑铃星云,1
@@ -187,7 +181,6 @@ dso/sculptor_galaxy,雕塑家星系,1
 dso/sculptor_galaxy,银元星系,0
 dso/sculptor_galaxy,银币星系,0
 dso/sgr_a_star,人马座 A*,1
-dso/sgr_a_star,人马座 A*,0
 dso/sgr_a_star,银河系中心,0
 dso/sgr_a_star,黑洞,0
 dso/smc,小麦哲伦星云,1
@@ -510,23 +503,18 @@ star/mirphak,天船三（英仙座 α）,1
 star/nunki,斗宿四（人马座 σ）,1
 star/phad,天玑（大熊座 γ）,1
 star/polaris,北极星（小熊座 α）,1
-star/polaris,北极星（小熊座 α）,0
-star/polaris,北极星（小熊座 α）,0
 star/pollux,北河三（双子座 β）,1
 star/procyon,南河三（小犬座 α）,1
 star/rasalhague,侯（蛇夫座 α）,1
 star/regulus,轩辕十四（狮子座 α）,1
 star/rigel,参宿七（猎户座 β）,1
 star/rigil_kentaurus_a,南門二,1
-star/rigil_kentaurus_a,南門二,0
-star/rigil_kentaurus_a,南門二（半人马座 α）,0
 star/rigil_kentaurus_a,南門二（半人马座 α）,0
 star/saiph,参宿六（猎户座 κ）,1
 star/scheat,室宿二（飞马座 β）,1
 star/shaula,尾宿八（天蝎座 λ）,1
 star/shedir,王良四（仙后座 α）,1
 star/sirius,天狼星（大犬座 α）,1
-star/sirius,天狼星（大犬座 α）,0
 star/spica,角宿一（室女座 α）,1
 star/unukalhai,蜀，天市右垣七（巨蛇座 α）,1
 star/vega,织女一（天琴座 α）,1

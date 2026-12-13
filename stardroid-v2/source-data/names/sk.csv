@@ -94,7 +94,6 @@ dso/centaurus_a,Centaurus A,1
 dso/coathanger,Vešiak,1
 dso/coathanger,Brocchiho hviezdokopa,0
 dso/coma_star_cluster,Hviezdokupa Vlasy Bereniky,1
-dso/coma_star_cluster,Hviezdokupa Vlasy Bereniky,0
 dso/cygnus_x_1,Binárna čierna diera,1
 dso/cygnus_x_1,Hviezdna čierna diera,0
 dso/double_cluster,Dvojitá kopa,1
@@ -104,7 +103,6 @@ dso/eta_carinae_nebula,Hmlovina Cariny,0
 dso/exposed_cranium_nebula,Hmlovina exponovanej lebky,1
 dso/ghost_of_jupiter,Duch Jupitera,1
 dso/hdf,Hubblovo hlboké pole,1
-dso/hdf,Hubblovo hlboké pole,0
 dso/helix_nebula,Hélixová hmlovina,1
 dso/helix_nebula,Božie oko,0
 dso/hyades,Hyády,1
@@ -529,8 +527,6 @@ star/nunki,Nunki,1
 star/phad,Phad,1
 star/phad,Phecda,0
 star/polaris,Polárka,1
-star/polaris,Polárka,0
-star/polaris,Polárka,0
 star/pollux,Pollux,1
 star/procyon,Prokyón,1
 star/rasalhague,Ras Alhague,1
@@ -546,7 +542,6 @@ star/shaula,Shaula,1
 star/shedir,Shedir,1
 star/shedir,Schedar,0
 star/sirius,Sírius,1
-star/sirius,Sírius,0
 star/spica,Spika,1
 star/unukalhai,Unukalhai,1
 star/vega,Vega,1
