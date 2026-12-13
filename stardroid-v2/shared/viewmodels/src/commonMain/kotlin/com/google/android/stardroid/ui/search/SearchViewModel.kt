@@ -186,6 +186,11 @@ class SearchViewModel(
     private var reachedLogged = false
     private var sessions = 0
 
+    // A browse chip's catalog lookups, kept while the view is open: a language pack can land
+    // while the app runs, so the next opening reads the catalog again.
+    private val layerHitsLock = Mutex()
+    private val layerHitsCache = mutableMapOf<Pair<LayerKind, LocaleSpec>, List<SearchHit>>()
+
     /** Whether to give haptic feedback, for the ring landing (the app-wide switch). */
     val hapticFeedback: StateFlow<Boolean> =
         settings.hapticFeedback.stateIn(viewModelScope, SharingStarted.Eagerly, true)
@@ -346,10 +351,7 @@ class SearchViewModel(
             }.sortedBy(::brightness)
     }
 
-    /**
-     * A layer's objects as hits: one card lookup each, so kept per layer and language. Only
-     * their visibility changes with the time.
-     */
+    /** A layer's objects as hits: one card lookup each, so cached. */
     private suspend fun layerHits(
         kind: LayerKind,
         spec: LocaleSpec,
@@ -364,9 +366,6 @@ class SearchViewModel(
                     .mapNotNull { hitFor(repo, it.id, spec) }
             }
         }
-
-    private val layerHitsLock = Mutex()
-    private val layerHitsCache = mutableMapOf<Pair<LayerKind, LocaleSpec>, List<SearchHit>>()
 
     private suspend fun hitFor(
         repo: CatalogRepository,
@@ -610,6 +609,7 @@ class SearchViewModel(
         setQuery("")
         _category.value = null
         _allSavedShown.value = false
+        viewModelScope.launch { layerHitsLock.withLock { layerHitsCache.clear() } }
     }
 
     /** Saved's All link: the whole list, until Back, a chip or typing. */
