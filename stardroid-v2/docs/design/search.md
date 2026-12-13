@@ -1,11 +1,10 @@
 # Detailed Design: Search rework — find, go to, hold
 
-**Status: "go to" and "hold" built (#1521–#1523); "find" (the search view) reviewed
-2026-12-12, its first part (slice D) built, the empty state (slice E) in review (#1533); E2 and F
-next.**
+**Status: built.** Every slice is merged (2026-12-12/13): A #1521, B #1523, C #1522,
+D #1528, E #1533, E2 #1537, F #1527, with the catalog additions (#1529) and announcements
+named by catalog id (#1536). It ships in the release after Dawn (Release plan below).
 Tracks issue #1183 ("Field testing the search functionality": do not build until there is
-a proper UX design). No decision number is reserved yet. Progress is in
-[Build status](#build-status) at the end.
+a proper UX design). No decision number is reserved yet.
 
 Mockup: **[`mockups/search.html`](mockups/search.html)**. Open it from a checkout. It
 has an interactive phone (drag the sky, switch target, guidance style, ring colours,
@@ -320,6 +319,16 @@ Slice E's questions, answered the same day:
    type kinds of things, not objects. Options from slice F: match the catalog's translated
    type names and list objects of that type; send them to E's browse chips; or special
    answers (a line for "white hole"). Undecided.
+3. **A brand glyph for search?** The chip's crosshair is v1's design drawn in code, so it is
+   GPL. Whether search should carry an `[arr]` brand glyph instead is for the maintainer to
+   come back to.
+4. **Asterisms** are both constellation figures and deep-sky catalog entries (M73, the
+   Coathanger). As built, the deep-sky ones are listed only under Deep sky, with the deep-sky
+   glyph, and the Constellations chip takes an asterism only when no layer draws it. That
+   is a stopgap; the proper model is #1538.
+
+After release, register `search_target_reached_ev`'s `seconds_to_reach` as a GA4 custom
+metric.
 
 Also from slice F (2026-12-12): the Milky Way (#1292) is a search-only object
 (`dso/milky_way`) centred on the galactic centre with a 90° search field of view, the widest
@@ -329,8 +338,10 @@ in failed-search order; exoplanets are left out, as the catalog has no exoplanet
 Foreign-language failures, sized in GA4 the same day: #1201 fixed what it targeted. What
 remains is mostly local names missing from locale files, and romanized Indian names typed on
 English devices (which want an `en-in` file, not `en.csv`). Two causes are not aliases:
-announcement searches carry an English name, so they fail in every translated locale, and
-D33 hides English names typed on non-English devices.
+announcement searches carried an English name, so they failed in every translated locale
+(fixed by #1536: an announcement names its object by catalog id), and D33 hides English
+names typed on non-English devices. The alias proposals from that sizing were reported in
+#1529, not built, and await the maintainer.
 
 ## Release plan (2026-12-12)
 
@@ -344,7 +355,7 @@ the screens).
 
 ## Slicing
 
-A, B and C are built (see Build status). D–F follow, decided above.
+All slices are merged (see Status at the top). The plan as it was written:
 
 - **A. Zone B centred.** `ActionCluster` becomes a vertically centred right-edge column in
   both orientations, mirroring the rail. Move whatever kept clear of the old bottom row
@@ -374,7 +385,7 @@ A, B and C are built (see Build status). D–F follow, decided above.
   and ✕ end the search; nothing else does. Manual mode slews to the target (the glide
   time travel uses). Time-travel presets must arrive with the player expanded, and the
   AR shutter must stay clear.
-- **D. Find, part 1** (built, see Build status): the full-screen search view replacing `SearchDialog` (frames 2, 4,
+- **D. Find, part 1:** the full-screen search view replacing `SearchDialog` (frames 2, 4,
   11); result rows with type glyph, matched part bold, matched alias, what it is, and the
   visibility line and dot (decision 5; at the travelled time when travelling, with frame
   11's band); ⓘ opens the card without going there; typed coordinates as a result row
@@ -407,88 +418,7 @@ work and rebases onto it: its open question 1 is answered by C.
 
 ## Related issues
 
-#1183 (umbrella), #1402 (hidden-object pin, done), #40 (history), #971 (substrings),
-#1199 (failed searches, analytics), #1292 (Milky Way), #1202 (satellite terms), #1288
-(catalog gaps), #1431 (Check my sky arrow), #1311 (landscape bar, closed), #1104 (iOS
-dialog crash, closed).
-
-## Build status
-
-Started 2026-12-12. Delete this section once A–C have merged and anything open has moved
-into the design above.
-
-Each slice runs as a Claude Code agent in its own Herdr pane (tab "search build"), in its
-own worktree, branched from `master`. Each runs `./gradlew check`, opens a PR, and then
-runs `battle-of-the-bots` on it.
-
-| Slice | Agent (model) | Worktree | Branch | PR |
-|---|---|---|---|---|
-| A. Zone B centred | `zoneb` (Sonnet) | `.worktrees/stardroid-gamma` | `feature/zone-b-centred` | #1521 |
-| B. The ring + haptics | `searchring` (Opus) | `.worktrees/stardroid-eta` | `feature/search-ring` | #1523 |
-| C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | #1522 |
-| D. The search view | `searchview` (Opus) | `.worktrees/stardroid-lambda` | `feature/search-view` | #1528 |
-| E. Empty state, chips | `searchempty` (Opus) | `.worktrees/stardroid-gamma` | `feature/search-empty-state` | #1533 |
-| E2. Saved | `searchsaved` (Opus) | `.worktrees/stardroid-eta` | `feature/search-saved` | #1537 |
-| F. Matching | `matching` (Opus) | `.worktrees/stardroid-mu` | `feature/search-matching` | #1527 |
-
-D–F run in the herdr tab "search find". #1521, #1522 and #1523 (A–C) merged 2026-12-12.
-
-**The D/F seam.** #1527 (F) and #1528 (D) conflict in `RoomCatalogRepository.kt`, and
-once merged, F's new queries fail KSP. Whichever merges second: D's new `SearchHit` fields
-(`primaryName`, `type`, `typeName`, `layerKind`, `magnitude`) go into F's shared
-`toSearchHits`, which loads the display names itself with `dao.namesFor`, so did-you-mean
-rows get them too. F's `searchJoinedNameRows` and `nameRowsFor` also select `o.type`.
-A worked resolution is the local test build in `.worktrees/stardroid-iota` (commits
-`04cf1b16d` and `7d22732eb`; never push it), installed on the Pixel 5 on 2026-12-12 with
-AR and sharing forced on.
-
-### State on 2026-12-12 (end of first session)
-
-- **#1521 (A):** review converged; device-tested by the maintainer on a Pixel 5 in both
-  orientations: looks good. Ready to merge.
-- **#1522 (C):** in battle-of-the-bots. Device-tested on the Pixel 5 (with #1521): the
-  chrome staying up works, and manual mode can now be switched on mid-search, which the
-  maintainer wanted. AR untested (flag off in that build).
-- **#1523 (B):** in battle-of-the-bots. Adds `search_target_reached_ev` (`object_name`,
-  `mode`, `seconds_to_reach`), fired once per search when the ring first lands, with the
-  privacy-policy update. `object_locked_ev` is unchanged: despite its name it fires when a
-  target is *picked* (v1 and v2 alike). After release, register `seconds_to_reach` as a GA4
-  custom metric.
-- **Merge order and the seam:** #1522 and #1523 conflict in `MapScreen.kt`, `SearchUi.kt`
-  and `SearchGeometry.kt`; whichever merges second resolves it. A worked resolution is the
-  local test merge below: the chip's `found` becomes `searchRing.phase.onTarget`; `compact`
-  becomes `phase == GuidancePhase.SETTLED && status.kind == IN_VIEW` (drop
-  `rememberChipCompact`); the chip reports its top through `onGloballyPositioned` into the
-  ring's `searchBarTopPx` (the ring's `bottomInsetPx`); `targetStatus` uses
-  `separationDeg()` (the ring removed `normalizedSeparation`); `TargetStatus` moves after the
-  `SearchGeometry` object; keep the chip's `drawCrosshair`.
-- **Test build:** the maintainer device-tested a local merge of all three PRs (with AR and
-  sharing forced on) on the Pixel 5; done, and the worktree was reset on 2026-12-12. #1523
-  carries the same B/C resolution, plus ktlint fixes.
-- **#1528 (D):** merged with master after #1527 (F), resolving the seam above as in the
-  test build. Device-tested on the Pixel 5 (portrait, landscape, light, night, time travel);
-  satellites untested on the device (flag off in that build).
-- **To revisit:** whether search should carry an ARR brand glyph (the chip's crosshair is
-  v1's design drawn in code, so GPL); the maintainer will come back to this.
-
-### State on 2026-12-13
-
-A–D and F are merged. Still open, each with its review loop converged (no blockers):
-
-- **#1533 (E):** empty state, Recent, Up now, browse chips. Two iterations; CI green.
-- **#1537 (E2):** Saved. Stacked on #1533, so merge it after #1533 with the merge-async
-  REST endpoint, not `gh pr merge`.
-- **#1529:** catalog: the Milky Way (#1292) and the #1288 gaps. Three iterations; CI green.
-  The foreign-language alias proposals were reported, not built, and await the maintainer.
-- **#1536:** an announcement's search names its object by catalog id. **Conflicts with E**
-  in `SearchViewModel.kt`: keep E's `selectById` (its `source`, `addToRecent` and the
-  dead-Recent drop) but look the hit up through #1536's `knownHit`, which replaces E's
-  `hitFor` + `trackedSatelliteHit` pair there; keep both sides' other helpers (E's
-  `recordRecent`/`guardedStore`, #1536's `findAnnounced`/`resolveAnnounced`/`knownHit`).
-- **Test build:** a local merge of master + #1537 (with #1533) + #1529 + #1536 in
-  `.worktrees/stardroid-iota` (commit `17b7f75f6`; never push it), with AR and sharing
-  forced on, installed on the Pixel 5 on 2026-12-13 for the first device test of E and E2.
-
-To resume after losing context: `herdr agent list` shows the agents if the tab still
-exists; otherwise check each branch and its PR (`gh pr list --head <branch>`), and pick up
-whatever is missing: finish the code, open the PR, or run `battle-of-the-bots` on it.
+#1183 (umbrella), #1402 (hidden-object pin, done), #40 (history), #971 (substrings), #1199
+(failed searches, analytics), #1292 (Milky Way), #1202 (satellite terms), #1288 (catalog
+gaps), #1538 (modelling asterisms), #1431 (Check my sky arrow), #1311 (landscape bar,
+closed), #1104 (iOS dialog crash, closed).
