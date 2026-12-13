@@ -36,12 +36,12 @@ class ComingUpTest {
 
     @Test
     fun `a major shower within 45 days is listed with its dark-sky flag`() {
-        // 2024-08-12's moon was about 50% lit, 2025-08-12's about 85%; the dark flag follows.
+        // The peak date is the night's end, so the night starts the evening of 11 Aug.
         val list = comingUp(utc(2024, 7, 20, 18), null, listOf(PERSEIDS), UTC)
 
         val peak = list.filterIsInstance<ComingUp.ShowerPeak>().single()
         assertThat(peak.shower.id).isEqualTo(PERSEIDS.id)
-        assertThat(peak.time).isEqualTo(utc(2024, 8, 12, 22))
+        assertThat(peak.time).isEqualTo(utc(2024, 8, 11, 22))
     }
 
     @Test
@@ -160,8 +160,9 @@ class ComingUpTest {
 
     @Test
     fun `the same instant is tonight in Auckland but tomorrow in UTC`() {
-        // 2024-08-11 20:00 UTC is already the morning of the 12th in New Zealand.
-        val now = utc(2024, 8, 11, 20)
+        // 2024-08-10 20:00 UTC is already the morning of the 11th in New Zealand, the Perseids'
+        // peak night starting that evening.
+        val now = utc(2024, 8, 10, 20)
 
         val inUtc = comingUp(now, null, listOf(PERSEIDS), UTC, limit = 10)
         val inAuckland = comingUp(now, null, listOf(PERSEIDS), AUCKLAND, limit = 10)

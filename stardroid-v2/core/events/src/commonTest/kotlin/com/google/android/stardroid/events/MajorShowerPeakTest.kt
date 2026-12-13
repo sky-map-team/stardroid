@@ -31,7 +31,7 @@ class MajorShowerPeakTest {
     fun `a minor shower is passed over for a later major one`() {
         val (shower, peak) = next(listOf(URSIDS, QUADRANTIDS), LONDON, LONDON_ZONE)!!
         assertThat(shower).isEqualTo(QUADRANTIDS)
-        assertThat(peak).isEqualTo(Instant.parse("2027-01-04T22:00:00Z"))
+        assertThat(peak).isEqualTo(Instant.parse("2027-01-03T22:00:00Z"))
     }
 
     @Test
@@ -39,7 +39,7 @@ class MajorShowerPeakTest {
         // The Quadrantids' radiant, at +49 degrees, gets no higher than 7 degrees over Sydney.
         val (shower, peak) = next(listOf(QUADRANTIDS, ETA_AQUARIIDS), SYDNEY, SYDNEY_ZONE)!!
         assertThat(shower).isEqualTo(ETA_AQUARIIDS)
-        assertThat(peak).isEqualTo(Instant.parse("2027-05-06T12:00:00Z"))
+        assertThat(peak).isEqualTo(Instant.parse("2027-05-05T12:00:00Z"))
     }
 
     @Test

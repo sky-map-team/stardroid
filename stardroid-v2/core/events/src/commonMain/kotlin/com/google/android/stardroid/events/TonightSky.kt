@@ -33,12 +33,14 @@ import com.google.android.stardroid.astronomy.solarEclipseNear
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.math.LatLong
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atTime
 import kotlinx.datetime.daysUntil
+import kotlinx.datetime.minus
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Duration.Companion.days
@@ -391,7 +393,7 @@ private fun showerEvents(
 ): List<SkyEvent.ShowerPeak> =
     showers.mapNotNull { shower ->
         val peakTime = nextOccurrence(shower.peak, now, zone)
-        val days = now.toLocalDateTime(zone).date.daysUntil(peakTime.toLocalDateTime(zone).date)
+        val days = tonightDate(now, zone).daysUntil(peakTime.toLocalDateTime(zone).date)
         if (highlightsOnly && days > 3) return@mapNotNull null
         val moon = ephemeris.illuminatedFraction(SolarSystemBody.MOON, peakTime)
         val quality =
@@ -601,7 +603,7 @@ internal fun majorShowerPeaks(
     showers: List<MeteorShower>,
     zone: TimeZone,
 ): List<Pair<MeteorShower, Instant>> {
-    val today = now.toLocalDateTime(zone).date
+    val today = tonightDate(now, zone)
     return showers
         .filter { it.peakZhr >= COUNTDOWN_MIN_ZHR }
         .map { it to nextOccurrence(it.peak, now, zone) }
@@ -659,24 +661,38 @@ internal fun nextMoonExtremes(
     listOf(LunarPhase.FULL, LunarPhase.NEW).map { it to nextLunarPhaseEvent(it, now, ephemeris) }
 
 /**
- * The next occurrence of a year-agnostic [MonthDay] at 22:00 local — mid-evening, so "days
- * until" counts nights, and a peak date still counts as 0 all of that evening. Feb 29 rows
- * fall back to Feb 28 in non-leap years.
+ * The next occurrence of a year-agnostic [MonthDay] peak, as the 22:00 local that starts the
+ * peak's night. A shower's peak date names the night that ends on it ("night of 13/14 Dec" is
+ * 14 Dec), so the instant is the evening before; "days until" then counts nights. Until
+ * [NIGHT_ENDS_HOUR] local the night still under way is tonight's. Feb 29 rows fall back to
+ * Feb 28 in non-leap years.
  */
 internal fun nextOccurrence(
     day: MonthDay,
     now: Instant,
     zone: TimeZone,
 ): Instant {
-    val today = now.toLocalDateTime(zone).date
+    val tonight = tonightDate(now, zone)
 
-    fun onYear(year: Int): LocalDate =
+    fun nightOn(year: Int): LocalDate =
         try {
             LocalDate(year, day.month, day.day)
         } catch (e: IllegalArgumentException) {
             LocalDate(year, day.month, day.day - 1)
-        }
-    var date = onYear(today.year)
-    if (date < today) date = onYear(today.year + 1)
-    return date.atTime(LocalTime(22, 0)).toInstant(zone)
+        }.minus(1, DateTimeUnit.DAY)
+    var night = nightOn(tonight.year)
+    if (night < tonight) night = nightOn(tonight.year + 1)
+    return night.atTime(LocalTime(22, 0)).toInstant(zone)
 }
+
+/** The date whose evening starts the night [now] belongs to. */
+internal fun tonightDate(
+    now: Instant,
+    zone: TimeZone,
+): LocalDate {
+    val local = now.toLocalDateTime(zone)
+    return if (local.hour < NIGHT_ENDS_HOUR) local.date.minus(1, DateTimeUnit.DAY) else local.date
+}
+
+/** Local hour before which the previous evening's night is still "tonight". */
+private const val NIGHT_ENDS_HOUR = 6
