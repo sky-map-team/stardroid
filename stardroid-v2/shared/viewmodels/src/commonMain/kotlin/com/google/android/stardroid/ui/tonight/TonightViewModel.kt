@@ -44,9 +44,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.coroutines.CoroutineContext
 
@@ -138,7 +140,7 @@ class TonightViewModel(
     private val pickInputs: suspend (LatLong) -> PickInputs,
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
     private val limit: Int = SHEET_HIGHLIGHT_LIMIT,
-    /** The bundled photo for a catalog id (a planet's tile), or null; null lookup means none. */
+    /** The bundled photo for a catalog id (a planet's tile), or null; null means no photos. */
     private val tileImage: (suspend (String) -> String?)? = null,
     private val computeContext: CoroutineContext = Dispatchers.Default,
     private val analytics: Analytics = NoOpAnalytics,
@@ -199,11 +201,12 @@ class TonightViewModel(
                 val fresh = built?.state ?: EMPTY
                 _state.value = if (oldPick != null) fresh.copy(pick = oldPick) else fresh
                 if (built == null) return@launch
-                // Nothing on the sheet reads the share card, so it comes after the first render.
+                // Off the first render's path: the Moon and the photo lookups would delay the sheet.
                 val share = built.share()
                 _state.value = _state.value?.copy(share = share)
                 // The pick can take over a second the first time, so the sheet shows first.
                 val finish = built.finish ?: return@launch
+                // finish() rebuilds from the pre-share state, so the share card is re-attached.
                 _state.value =
                     (guarded { finish() } ?: built.state.copy(pick = null)).copy(share = share)
             }
@@ -418,8 +421,8 @@ class TonightViewModel(
                 withContext(computeContext) { shareCard(at, where, sky, state, wording, zone) }
             }
         }
-        if (where == null || night == null) return Built(state, null, share)
-        return Built(state, share = share, finish = {
+        if (where == null || night == null) return Built(state, share = share, finish = null)
+        val finish: suspend () -> TonightState = {
             val pick = guarded { tonightPick(night, where) }
             val withPick = if (pick == null) timeline else timelineWith(pick) ?: timeline
             state.copy(
@@ -427,7 +430,8 @@ class TonightViewModel(
                 timelineLabels = withPick?.second,
                 pick = pick?.let { guarded { pickCard(it, at, where, text, format) } },
             )
-        })
+        }
+        return Built(state, share = share, finish = finish)
     }
 
     private suspend fun shareCard(
@@ -479,10 +483,11 @@ class TonightViewModel(
             title: String = "",
             darkSkies: Boolean = false,
             dot: HighlightDot = HighlightDot.GOLD,
+            date: LocalDate = event.time.toLocalDateTime(zone).date,
         ) = ComingUpRow(
             kind = kind,
             title = title,
-            date = formatDate(event.time.toLocalDateTime(zone).date),
+            date = formatDate(date),
             days = dayOffset(at, event.time, zone),
             darkSkies = darkSkies,
             dot = dot,
@@ -495,6 +500,9 @@ class TonightViewModel(
                     event.shower.id.value,
                     title = event.shower.name,
                     darkSkies = event.darkPeak,
+                    // The peak instant is the evening the night starts; the date shown is the
+                    // one the night ends on, as the peak is announced.
+                    date = event.time.toLocalDateTime(zone).date.plus(1, DateTimeUnit.DAY),
                 )
             is ComingUp.MoonPhase ->
                 row(

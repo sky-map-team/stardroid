@@ -80,7 +80,7 @@ class NotificationPlanAheadTest {
         val planned =
             planAhead.plan(inputs("2026-08-10T12:00:00Z", AlertPreferences(showers = true)))
 
-        assertThat(planned.map { it.id }).containsExactly("showers-2026-08-12")
+        assertThat(planned.map { it.id }).containsExactly("showers-2026-08-11")
         val alert = planned.single()
         assertThat(alert.title).isEqualTo("NOTIF_SHOWER_TITLE(Perseids)")
         assertThat(alert.threadId).isEqualTo("showers")
@@ -90,7 +90,7 @@ class NotificationPlanAheadTest {
     @Test
     fun `planning again after the alert has gone does not announce the night twice`() {
         val planned =
-            planAhead.plan(inputs("2026-08-12T22:00:00Z", AlertPreferences(showers = true)))
+            planAhead.plan(inputs("2026-08-11T22:00:00Z", AlertPreferences(showers = true)))
 
         assertThat(planned).isEmpty()
     }

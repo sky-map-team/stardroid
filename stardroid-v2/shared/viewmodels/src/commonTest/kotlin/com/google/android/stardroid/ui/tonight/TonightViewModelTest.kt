@@ -83,7 +83,7 @@ class TonightViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private val now = LocalDateTime(2024, 8, 12, 18, 0, 0).toInstant(TimeZone.UTC)
+    private val now = LocalDateTime(2024, 8, 11, 18, 0, 0).toInstant(TimeZone.UTC)
 
     private fun viewModel(
         at: Instant = now,
@@ -201,7 +201,7 @@ class TonightViewModelTest {
 
             val row = vm.state.value!!.comingUp.single { it.kind == ComingUpKind.SHOWER_PEAK }
             assertThat(row.title).isEqualTo("Perseids")
-            assertThat(row.days).isEqualTo(23)
+            assertThat(row.days).isEqualTo(22)
             assertThat(row.date).isEqualTo("2024-08-12")
             assertThat(row.targetId).isEqualTo("shower/perseids")
         }
@@ -253,7 +253,7 @@ class TonightViewModelTest {
             val state = vm.state.value!!
             assertThat(state.window).isNull()
             assertThat(state.header).isNull()
-            assertThat(state.date).isEqualTo("2024-08-12")
+            assertThat(state.date).isEqualTo("2024-08-11")
         }
 
     @Test
@@ -359,6 +359,23 @@ class TonightViewModelTest {
             assertThat(share.tiles.map { it.objectId }).isEqualTo(expected)
             assertThat(share.date).isEqualTo("2024 2024-08-03")
         }
+
+    @Test
+    fun `a wider fetch keeps the same top highlights as the sheet limit`() {
+        listOf(
+            LocalDateTime(2024, 8, 3, 18, 0, 0),
+            LocalDateTime(2024, 12, 13, 18, 0, 0),
+            LocalDateTime(2025, 3, 14, 18, 0, 0),
+        ).forEach {
+            val at = it.toInstant(TimeZone.UTC)
+            val ids = { limit: Int ->
+                tonightSky(at, LONDON, listOf(PERSEIDS), TimeZone.UTC, limit = limit)
+                    .highlights
+                    .map { e -> e.targetObjectId }
+            }
+            assertThat(ids(SHARE_HIGHLIGHT_FETCH).take(3)).isEqualTo(ids(3))
+        }
+    }
 
     @Test
     fun `a planet tile gets its photo from the lookup and a failing lookup leaves none`() =
