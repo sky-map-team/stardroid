@@ -419,7 +419,7 @@ runs `battle-of-the-bots` on it.
 | C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | #1522 |
 | D. The search view | `searchview` (Opus) | `.worktrees/stardroid-lambda` | `feature/search-view` | #1528 |
 | E. Empty state, chips | `searchempty` (Opus) | `.worktrees/stardroid-gamma` | `feature/search-empty-state` | #1533 |
-| E2. Saved | not started; stacks on E | | | |
+| E2. Saved | `searchsaved` (Opus) | `.worktrees/stardroid-eta` | `feature/search-saved` | #1537 |
 | F. Matching | `matching` (Opus) | `.worktrees/stardroid-mu` | `feature/search-matching` | #1527 |
 
 D–F run in the herdr tab "search find". #1521, #1522 and #1523 (A–C) merged 2026-12-12.
