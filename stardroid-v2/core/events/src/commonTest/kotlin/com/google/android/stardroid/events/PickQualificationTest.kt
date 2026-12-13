@@ -262,11 +262,12 @@ class PickQualificationTest {
                 PickKind.CONSTELLATION,
                 culminating(transit = OFF_BEST),
             )
-        val shower = shower(peak = MonthDay(1, 10), constellation.id)
+        // JAN_NIGHT_DATE (the 10th) is the night that ends on the 11th.
+        val shower = shower(peak = MonthDay(1, 11), constellation.id)
 
         val onPeak = evaluate(listOf(constellation), showers = listOf(shower)).single()
         val dayAfter =
-            evaluate(listOf(constellation), showers = listOf(shower.copy(peak = MonthDay(1, 9))))
+            evaluate(listOf(constellation), showers = listOf(shower.copy(peak = MonthDay(1, 10))))
                 .single()
 
         assertThat(onPeak.reason).isEqualTo(PickReason.ShowerRadiant(shower))
@@ -280,7 +281,7 @@ class PickQualificationTest {
     fun `a radiant constellation too low on its peak night still does not qualify`() {
         val low =
             candidate("constellation/low", PickKind.CONSTELLATION, culminating(maxAltDeg = 20.0))
-        val shower = shower(peak = MonthDay(1, 10), low.id)
+        val shower = shower(peak = MonthDay(1, 11), low.id)
 
         assertThat(evaluate(listOf(low), showers = listOf(shower))).isEmpty()
     }
@@ -329,7 +330,7 @@ class PickQualificationTest {
     fun `the strongest reason wins when several apply`() {
         val constellation =
             candidate("constellation/orion", PickKind.CONSTELLATION, culminating(60.0))
-        val shower = shower(peak = MonthDay(1, 10), constellation.id)
+        val shower = shower(peak = MonthDay(1, 11), constellation.id)
 
         val option = evaluate(listOf(constellation), showers = listOf(shower)).single()
 

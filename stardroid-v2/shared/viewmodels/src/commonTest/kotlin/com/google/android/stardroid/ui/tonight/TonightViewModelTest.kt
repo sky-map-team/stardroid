@@ -83,7 +83,7 @@ class TonightViewModelTest {
         Dispatchers.resetMain()
     }
 
-    private val now = LocalDateTime(2024, 8, 12, 18, 0, 0).toInstant(TimeZone.UTC)
+    private val now = LocalDateTime(2024, 8, 11, 18, 0, 0).toInstant(TimeZone.UTC)
 
     private fun viewModel(
         at: Instant = now,
@@ -201,7 +201,7 @@ class TonightViewModelTest {
 
             val row = vm.state.value!!.comingUp.single { it.kind == ComingUpKind.SHOWER_PEAK }
             assertThat(row.title).isEqualTo("Perseids")
-            assertThat(row.days).isEqualTo(23)
+            assertThat(row.days).isEqualTo(22)
             assertThat(row.date).isEqualTo("2024-08-12")
             assertThat(row.targetId).isEqualTo("shower/perseids")
         }
@@ -253,7 +253,7 @@ class TonightViewModelTest {
             val state = vm.state.value!!
             assertThat(state.window).isNull()
             assertThat(state.header).isNull()
-            assertThat(state.date).isEqualTo("2024-08-12")
+            assertThat(state.date).isEqualTo("2024-08-11")
         }
 
     @Test

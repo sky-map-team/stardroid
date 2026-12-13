@@ -10,7 +10,16 @@ kotlin {
         namespace = "com.google.android.stardroid.ui.shared"
         // Host (JVM) tests run commonTest, so the suites run on the JVM and the iOS simulator.
         withHostTestBuilder {}
+        // Compose UI tests that must really draw (OffscreenRenderTest); see uiTest below.
+        withDeviceTestBuilder {}.configure {
+            instrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        }
     }
+
+    // Tests that compose and draw: they need a device on Android and the simulator on iOS, so
+    // they can't live in commonTest (which also runs as JVM host tests). One copy of the sources
+    // is compiled into both test source sets instead.
+    val uiTestSources = "src/uiTest/kotlin"
 
     sourceSets {
         commonMain.dependencies {
@@ -41,6 +50,23 @@ kotlin {
             implementation(kotlin("test-junit5"))
             runtimeOnly(libs.junit.platform.launcher)
         }
+        getByName("androidDeviceTest") {
+            kotlin.srcDir(uiTestSources)
+            dependencies {
+                implementation(kotlin("test-junit"))
+                implementation(libs.cmp.ui.test)
+                implementation(libs.androidx.test.runner)
+                implementation(libs.androidx.test.espresso.core)
+                implementation(project.dependencies.platform(libs.androidx.compose.bom))
+                implementation(libs.androidx.compose.ui.test.manifest)
+            }
+        }
+        iosTest {
+            kotlin.srcDir(uiTestSources)
+            dependencies {
+                implementation(libs.cmp.ui.test)
+            }
+        }
     }
 }
 
@@ -55,3 +81,8 @@ compose.resources {
 tasks.withType<Test>().configureEach {
     useJUnitPlatform()
 }
+
+// The device test never reads a resource, and this copy task has no output directory configured
+// for the KMP androidLibrary device-test variant, so it fails configuration validation.
+tasks.matching { it.name == "copyAndroidDeviceTestComposeResourcesToAndroidAssets" }
+    .configureEach { enabled = false }
