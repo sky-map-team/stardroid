@@ -32,12 +32,25 @@ import kotlin.test.Test
 class TonightSkyTest {
     @Test
     fun showerPeakNight_isTheTopHighlight() {
-        // Perseids peak Aug 12; 2024-08-12 moon was ~50% first quarter, sets before dawn.
-        val sky = tonightSky(utc(2024, 8, 12, 18), LONDON, listOf(PERSEIDS), UTC)
+        // Perseids peak Aug 12: the night of 11/12 Aug, which starts the evening of the 11th.
+        val sky = tonightSky(utc(2024, 8, 11, 18), LONDON, listOf(PERSEIDS), UTC)
         val peak = sky.highlights.filterIsInstance<SkyEvent.ShowerPeak>().single()
         assertThat(peak.daysUntilPeak).isEqualTo(0)
         assertThat(peak.shower.id).isEqualTo(PERSEIDS.id)
         assertThat(sky.highlights.first()).isEqualTo(peak)
+    }
+
+    @Test
+    fun showerPeakDate_namesTheNightThatEndsOnIt() {
+        val geminids = PERSEIDS.copy(peak = MonthDay(12, 14))
+
+        val eveningBefore = tonightSky(utc(2026, 12, 13, 18), LONDON, listOf(geminids), UTC)
+        val smallHours = tonightSky(utc(2026, 12, 14, 2), LONDON, listOf(geminids), UTC)
+        val nextEvening = tonightSky(utc(2026, 12, 14, 18), LONDON, listOf(geminids), UTC)
+
+        assertThat(eveningBefore.showerPeakTonight).isNotNull()
+        assertThat(smallHours.showerPeakTonight).isNotNull()
+        assertThat(nextEvening.showerPeakTonight).isNull()
     }
 
     @Test
@@ -97,7 +110,7 @@ class TonightSkyTest {
 
     @Test
     fun showerPeakNight_isWorthAnnouncing_andExposesThePeak() {
-        val sky = tonightSky(utc(2024, 8, 12, 18), LONDON, listOf(PERSEIDS), UTC)
+        val sky = tonightSky(utc(2024, 8, 11, 18), LONDON, listOf(PERSEIDS), UTC)
         assertThat(sky.worthAnnouncing).isTrue()
         assertThat(sky.showerPeakTonight?.shower?.id).isEqualTo(PERSEIDS.id)
     }
