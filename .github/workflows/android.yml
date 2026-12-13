@@ -41,6 +41,10 @@ jobs:
         run: python3 tools/check_asset_licenses.py
       - name: Star B-V column check
         run: cd tools/star-names && python3 -m unittest test_join_bv
+      - name: Announcements check
+        run: |
+          python3 tools/announcements/announcements.py validate
+          python3 -m unittest discover -s tools/announcements
       - name: Translated format-string check
         run: python3 tools/check_format_strings.py
       - name: Constellation vertex snap

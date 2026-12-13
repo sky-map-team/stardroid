@@ -1,0 +1,16 @@
+{
+ "id": "2026-12-geminids-1",
+ "start": "2026-12-13T12:00:00Z",
+ "end": "2026-12-15T12:00:00Z",
+ "surfaces": [
+  "notification",
+  "widget",
+  "interstitial"
+ ],
+ "min_version": 0,
+ "action": {
+  "type": "search",
+  "arg": "Geminids",
+  "object": "shower/geminids"
+ }
+}

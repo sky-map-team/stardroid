@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Manage the Sky Map `announcements` Remote Config parameter.
+"""Manage the Sky Map `announcements` Remote Config parameter from announcements/ in the repo.
 
-Dry-run by default; pass --publish to write. See ../SKILL.md.
+`validate` runs offline. `sync` publishes what the repo says should be live; dry-run by default,
+pass --publish to write. See announcements/README.md and docs/design/remote-announcements.md.
 """
 import argparse
 import json
 import subprocess
 import sys
+import tomllib
 import urllib.error
 import urllib.request
 from datetime import datetime, timezone
+from pathlib import Path
 
 PROJECT = "sky-map-1286"
 URL = f"https://firebaseremoteconfig.googleapis.com/v1/projects/{PROJECT}/remoteConfig"
@@ -18,6 +21,8 @@ FLAG = "announcements_v2_enabled"
 SURFACES = {"notification", "widget", "interstitial"}
 MAX_MESSAGES = 3  # matches AnnouncementParser.MAX_MESSAGES
 SCHEMA_VERSION = 1
+ROOT = Path(__file__).resolve().parents[2]
+ANN = ROOT / "announcements"
 
 
 def token():
@@ -141,16 +146,110 @@ def summarize(messages):
             print(f"      [{tag}] {t['title']} — {t.get('body', '')}")
 
 
+def read_strings(path):
+    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
+
+
+def locale_overlays():
+    """{tag: {key: text}} from announcements/i18n/strings_<tag>.json."""
+    out = {}
+    for f in sorted((ANN / "i18n").glob("strings_*.json")):
+        out[f.stem[len("strings_"):]] = read_strings(f)
+    return out
+
+
+def load_repo():
+    """Assemble every message in announcements/messages/ with its text map attached."""
+    en = read_strings(ANN / "i18n" / "strings.json")
+    overlays = locale_overlays()
+    messages = []
+    for f in sorted((ANN / "messages").glob("*.json")):
+        msg = json.loads(f.read_text(encoding="utf-8"))
+        msg["_file"] = f.stem
+        text = {}
+        for tag, strings in [("en", en), *overlays.items()]:
+            title = strings.get(f"{msg['id']}.title")
+            if title is not None:
+                text[tag] = {"title": title, "body": strings.get(f"{msg['id']}.body", "")}
+        msg["text"] = text
+        messages.append(msg)
+    return messages
+
+
+def catalog_ids():
+    return set(json.loads((ROOT / "source-data" / "objects.json").read_text(encoding="utf-8"))["objects"])
+
+
+def primary_locales():
+    cfg = tomllib.loads((ROOT / ".tmconfig.toml").read_text(encoding="utf-8"))
+    return set(cfg["app"]["primary_languages"])
+
+
+def check_repo(messages):
+    """Repo-only rules on top of the app parser's. Returns (errors, warnings)."""
+    errors, warnings = [], []
+    ids = [m["id"] for m in messages]
+    for dup in {i for i in ids if ids.count(i) > 1}:
+        errors.append(f"duplicate id {dup}")
+    known = catalog_ids()
+    primary = primary_locales() - {"en-GB"}  # en-GB falls back to en
+    for m in messages:
+        name = m["id"]
+        for p in validate(m):
+            errors.append(f"{name}: {p}")
+        if m["_file"] != m["id"]:
+            errors.append(f"{name}: file name {m['_file']}.json must match the id")
+        action = m.get("action") or {}
+        if action.get("type") == "search" and action.get("arg") and not action.get("object"):
+            warnings.append(f"{name}: search action has no catalog id (object)")
+        if action.get("object") and action["object"] not in known:
+            errors.append(f"{name}: object {action['object']!r} is not in source-data/objects.json")
+        for tag, t in m["text"].items():
+            if not str(t.get("body", "")).strip():
+                errors.append(f"{name}: [{tag}] has a title but no body")
+        missing = sorted(primary - set(m["text"]))
+        if missing:
+            warnings.append(f"{name}: no text for {', '.join(missing)}")
+    return errors, warnings
+
+
+def wire(m):
+    """The message as the app reads it: no repo-only keys."""
+    return {k: v for k, v in m.items() if not k.startswith("_")}
+
+
+def desired(messages, now):
+    return sorted(
+        (wire(m) for m in messages if parse_instant(m["end"]) > now),
+        key=lambda m: m["start"], reverse=True,
+    )
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("command", choices=["add", "list", "remove", "prune", "enable", "disable"])
-    ap.add_argument("arg", nargs="?", help="message.json for add, message id for remove")
+    ap.add_argument("command", choices=["validate", "sync", "list", "remove", "enable", "disable"])
+    ap.add_argument("arg", nargs="?", help="message id for remove")
     ap.add_argument("--publish", action="store_true", help="actually write (default: dry run)")
     args = ap.parse_args()
+    cmd = args.command
+
+    if cmd == "validate":
+        messages = load_repo()
+        errors, warnings = check_repo(messages)
+        for w in warnings:
+            print(f"warning: {w}")
+        for e in errors:
+            print(f"error: {e}")
+        live = desired(messages, datetime.now(timezone.utc))
+        if len(live) > MAX_MESSAGES:
+            errors.append(f"{len(live)} messages are current or upcoming; devices use {MAX_MESSAGES}")
+            print(f"error: {errors[-1]}")
+        size = len(json.dumps({"v": SCHEMA_VERSION, "messages": live}, ensure_ascii=False))
+        print(f"{len(messages)} messages, {len(live)} current or upcoming, {size} chars if built now")
+        sys.exit(1 if errors else 0)
 
     template, etag = call("GET")
     messages = load(template)
-    cmd = args.command
 
     if cmd == "list":
         print(f"Flag {FLAG} = {template.get('parameters', {}).get(FLAG, {}).get('defaultValue', {}).get('value', '(unset)')}")
@@ -158,25 +257,24 @@ def main():
         return
 
     before = list(messages)
-    if cmd == "add":
-        if not args.arg:
-            sys.exit("add needs a message.json path")
-        with open(args.arg) as f:
-            msg = json.load(f)
-        problems = validate(msg)
-        if problems:
-            sys.exit("Message rejected:\n  - " + "\n  - ".join(problems))
-        if any(m["id"] == msg["id"] for m in messages):
-            sys.exit(f"id {msg['id']!r} is already live. Ids are never reused; pick a new one "
-                     "or `remove` it first.")
-        messages.append(msg)
+    if cmd == "sync":
+        repo = load_repo()
+        errors, warnings = check_repo(repo)
+        for w in warnings:
+            print(f"warning: {w}")
+        if errors:
+            sys.exit("Repo is invalid:\n  - " + "\n  - ".join(errors))
+        messages = desired(repo, datetime.now(timezone.utc))
+        shipped = {m["id"]: m for m in before}
+        for m in messages:
+            old = shipped.get(m["id"])
+            if old and old["text"] != m["text"]:
+                sys.exit(f"{m['id']}: text differs from what is live. Ids are never reused; "
+                         "a correction needs a new id.")
     elif cmd == "remove":
         if not args.arg or not any(m["id"] == args.arg for m in messages):
             sys.exit(f"No live message with id {args.arg!r}")
         messages = [m for m in messages if m["id"] != args.arg]
-    elif cmd == "prune":
-        now = datetime.now(timezone.utc)
-        messages = [m for m in messages if parse_instant(m["end"]) > now]
     elif cmd in ("enable", "disable"):
         set_flag(template, cmd == "enable")
 

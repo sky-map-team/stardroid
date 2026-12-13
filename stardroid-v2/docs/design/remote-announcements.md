@@ -51,7 +51,8 @@ One RC string parameter, `announcements`:
   finds the object where its English name is searchable (English devices, and locales that
   don't name it). A coordinate search (`"arg":"17h 15m, +12.0°"`) has no id.
 - At most 3 messages are kept (newest `start` first). Malformed messages are dropped one by one;
-  a malformed document yields nothing. Keep the value well under a few KB.
+  a malformed document yields nothing. The size is not a constraint: Remote Config allows far
+  more than a payload of three fully translated messages (about 11 KB).
 
 ## Dedup (`AnnouncementPolicy`)
 
@@ -113,18 +114,36 @@ scope (ios-platform-surfaces.md §5.4).
 
 ## Publishing
 
-Use the `skymap.push-announcement` skill (`.claude/skills/skymap.push-announcement/`, script
-`scripts/push_announcement.py`). It edits the `announcements` parameter in the Remote Config
-template of Firebase project `sky-map-1286`, which gms and iOS both read.
+**The repo is the source of truth.** `announcements/` holds every message, past and future;
+Remote Config is only where the current set is deployed. Tool: `tools/announcements/announcements.py`
+(driven by the `skymap.push-announcement` skill). It edits the `announcements` parameter in the
+Remote Config template of Firebase project `sky-map-1286`, which gms and iOS both read.
 
-- `add <message.json>`, `remove <id>`, `prune`, `enable`, `disable`, `list`. Everything is a
-  dry run unless `--publish` is passed.
-- Messages are validated with the app parser's rules before anything is written. The script
-  refuses a message the app would drop, and refuses to go past 3 live messages.
+```
+announcements/
+  messages/<id>.json        id, start, end, surfaces, min_version, action (no text)
+  i18n/strings.json         English: "<id>.title" and "<id>.body"
+  i18n/strings_<tag>.json   one overlay per locale, same keys
+```
+
+The text is split out so `tm` can translate it (`json-flat` source `announcements` in
+`.tmconfig.toml`); the tool merges it back into the `text` map. File name must equal the id.
+Expired messages stay in the repo as history.
+
+- `validate` (offline, runs in CI): the app parser's rules, unique ids, file name = id, `object`
+  exists in `source-data/objects.json`, every message has a body, at most 3 current or upcoming.
+  Warns when a primary locale is missing.
+- `sync` publishes what should be live (messages whose `end` is still ahead, newest `start`
+  first). It shows the diff against the live template first. It refuses to change the text of
+  an id that is already live. `remove <id>`, `enable`, `disable`, `list` act on the live
+  template directly, for emergencies. Everything is a dry run unless `--publish` is passed.
+- Flow: a PR adds the message files and translations, then `sync --publish` after merge.
 - Auth is `gcloud auth print-access-token`; the account needs Remote Config write access.
   The PUT is unconditional, so the script re-checks the template version just before it.
+  Publishing stays local; CI never holds the credential.
 - Devices fetch at most every 12 h (polling ones daily) and can't be recalled, so set `start` a day ahead and use a
-  new `id` for any corrected text. `disable` is the emergency stop.
+  new `id` for any corrected text. `disable` is the emergency stop. If the console and the repo
+  disagree, the next `sync` overwrites the console.
 - There is no targeting in the app. Region-specific messages need a Remote Config condition
   added by hand in the console.
 
