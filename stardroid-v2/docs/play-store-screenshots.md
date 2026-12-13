@@ -49,8 +49,8 @@ tutorial ("Skip" — bottom left), and grant (or decline) the location permissio
 4. **Search — `3_search.png`.** Open Search again and type a query with multiple suggestions
    (e.g. "Andromeda") but don't submit — the dialog with suggestions is the shot.
 5. **Time travel — `4_time_travel.png`.** Bottom bar → Time travel (clock icon). The base dialog
-   (`Visiting: <date>`, Set date / Set time, "Select a popular event…") is the shot; don't expand
-   the popular-event dropdown, it's just a plain text list and screenshots worse than the dialog.
+   (`Visiting: <date>`, Set date / Set time, "Jump to an event…") is the shot; don't expand
+   the event dropdown, it's just a plain text list and screenshots worse than the dialog.
 6. **Object info card, variety shot — `5_jupiter_closeup.png`.** Same technique as step 3, applied
    to Jupiter instead of Orion Nebula, purely so the listing doesn't show two near-identical M42
    card shots.

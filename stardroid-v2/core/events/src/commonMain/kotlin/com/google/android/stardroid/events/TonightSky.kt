@@ -610,6 +610,41 @@ internal fun majorShowerPeaks(
         }
 }
 
+/**
+ * The soonest peak, from [after]'s date in [zone] on, of a major shower (ZHR [COUNTDOWN_MIN_ZHR] or
+ * more) that can be watched from [location]: its radiant gets above [RADIANT_LANE_MIN_ALT_DEG] in a
+ * dark sky on the peak night, the test the Tonight timeline draws the shower's lane by. A peak
+ * dated today is returned even once its 22:00 has passed. Each shower peaks once a year, so this
+ * looks at most a year ahead; null if none qualifies there, as near the poles.
+ */
+fun nextMajorShowerPeak(
+    after: Instant,
+    showers: List<MeteorShower>,
+    location: LatLong,
+    zone: TimeZone,
+    ephemeris: Ephemeris,
+): Pair<MeteorShower, Instant>? =
+    showers
+        .filter { it.peakZhr >= COUNTDOWN_MIN_ZHR }
+        .map { it to nextOccurrence(it.peak, after, zone) }
+        .sortedBy { (_, peak) -> peak }
+        .firstOrNull { (shower, peak) -> radiantUpInDark(shower, peak, location, ephemeris) }
+
+/** [nextOccurrence] dates a peak at 22:00; the night is sampled from dusk to dawn around that. */
+private fun radiantUpInDark(
+    shower: MeteorShower,
+    peak: Instant,
+    location: LatLong,
+    ephemeris: Ephemeris,
+): Boolean =
+    generateSequence(peak - 4.hours) { it + 30.minutes }
+        .takeWhile { it <= peak + 10.hours }
+        .any { t ->
+            altitudeDeg(shower.radiant, t, location) > RADIANT_LANE_MIN_ALT_DEG &&
+                altitudeDeg(ephemeris.geocentricPosition(SolarSystemBody.SUN, t), t, location) <
+                NAUTICAL_TWILIGHT_SUN_ALT_DEG
+        }
+
 /** Moon under [DARK_MOON_FRACTION] at [peak]: a dark-sky peak. */
 internal fun isDarkPeak(
     peak: Instant,

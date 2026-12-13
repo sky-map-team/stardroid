@@ -126,7 +126,7 @@ private fun eclipses(
  * The first lunar eclipse from [after], up to [horizon], with the Moon up for some of it where
  * [location] is. Each pass moves past the previous eclipse, so the horizon ends the search.
  */
-private fun nextVisibleLunarEclipse(
+fun nextVisibleLunarEclipse(
     after: Instant,
     location: LatLong,
     horizon: Instant,

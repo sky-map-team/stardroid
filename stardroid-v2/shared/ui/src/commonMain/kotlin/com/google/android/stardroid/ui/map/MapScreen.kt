@@ -66,6 +66,7 @@ import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.render.api.LayerId
+import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelState
 import com.google.android.stardroid.ui.calibration.CompassCalibrationViewModel
 import com.google.android.stardroid.ui.common.SystemBackHandler
@@ -94,6 +95,7 @@ import com.google.android.stardroid.ui.resources.no_sensor_warning
 import com.google.android.stardroid.ui.resources.no_sensor_warning_dismiss
 import com.google.android.stardroid.ui.resources.snackbar_action_undo
 import com.google.android.stardroid.ui.resources.sun_wont_set_message
+import com.google.android.stardroid.ui.resources.time_travel_event_unavailable
 import com.google.android.stardroid.ui.search.GuidancePhase
 import com.google.android.stardroid.ui.search.SearchChip
 import com.google.android.stardroid.ui.search.SearchGeometry
@@ -768,10 +770,26 @@ fun MapScreen(
 
         if (showTimeTravelDialog) {
             val sunWontSetMessage = stringResource(Res.string.sun_wont_set_message)
+            val unavailableMessage = stringResource(Res.string.time_travel_event_unavailable)
             TimeTravelDialog(
                 timeTravelViewModel,
-                onSunWontSet = {
-                    scope.launch { snackbarHostState.showSnackbar(sunWontSetMessage) }
+                onUnresolved = { type ->
+                    val message =
+                        when (type) {
+                            TimeTravelEventType.NEXT_SUNRISE,
+                            TimeTravelEventType.NEXT_SUNSET,
+                            -> sunWontSetMessage
+                            TimeTravelEventType.NEXT_LUNAR_ECLIPSE,
+                            TimeTravelEventType.NEXT_SOLAR_ECLIPSE,
+                            TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK,
+                            // These always resolve; listed so a new type needs a message.
+                            TimeTravelEventType.NOW,
+                            TimeTravelEventType.NEXT_FULL_MOON,
+                            TimeTravelEventType.NEXT_NEW_MOON,
+                            TimeTravelEventType.FIXED,
+                            -> unavailableMessage
+                        }
+                    scope.launch { snackbarHostState.showSnackbar(message) }
                 },
                 onDismiss = { showTimeTravelDialog = false },
             )

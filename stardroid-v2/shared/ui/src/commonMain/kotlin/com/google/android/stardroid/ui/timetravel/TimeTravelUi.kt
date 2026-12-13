@@ -54,8 +54,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.time.TimeTravelClock
 import com.google.android.stardroid.time.TimeTravelEvent
+import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelEvents
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberDateTimeFormatter
@@ -184,7 +186,7 @@ fun TimeTravelPlayer(viewModel: TimeTravelViewModel) {
 }
 
 /**
- * v1's time-travel dialog in Compose: pick a date, a time, or a popular event, then Go —
+ * v1's time-travel dialog in Compose: pick a date, a time, or an event, then Go —
  * or just "Start from now" if nothing was touched (v1's two-mode Go button).
  *
  * ExperimentalTime: `atStartOfDayIn` returns kotlin.time.Instant under the iOS compat build of
@@ -194,7 +196,7 @@ fun TimeTravelPlayer(viewModel: TimeTravelViewModel) {
 @Composable
 fun TimeTravelDialog(
     viewModel: TimeTravelViewModel,
-    onSunWontSet: () -> Unit,
+    onUnresolved: (TimeTravelEventType) -> Unit,
     onDismiss: () -> Unit,
 ) {
     val zone = remember { TimeZone.currentSystemDefault() }
@@ -206,6 +208,8 @@ fun TimeTravelDialog(
     var userModified by rememberSaveable { mutableStateOf(false) }
     var selectedEvent by
         rememberSaveable(stateSaver = eventSaver) { mutableStateOf<TimeTravelEvent?>(null) }
+    // Resolved with the event: the next major shower aims at whichever shower it found.
+    var searchTargetId by rememberSaveable { mutableStateOf<String?>(null) }
     var showDatePicker by rememberSaveable { mutableStateOf(false) }
     var showTimePicker by rememberSaveable { mutableStateOf(false) }
 
@@ -237,15 +241,20 @@ fun TimeTravelDialog(
                     selectedEvent = selectedEvent,
                     pastAt = viewModel.wallTime(),
                     onSelect = { event ->
-                        val resolved = viewModel.resolve(event.type, event.timestamp)
+                        val resolved =
+                            viewModel.resolveDestination(
+                                event.type,
+                                event.timestamp,
+                                event.searchTarget,
+                            )
                         if (resolved != null) {
                             selectedEvent = event
-                            target = resolved
+                            searchTargetId = resolved.searchTarget?.value
+                            target = resolved.time
                             userModified = true
                         } else {
-                            // The polar day/night case: no sunrise/sunset within a day. The
-                            // destination stays put, as in v1.
-                            onSunWontSet()
+                            // Nothing to go to, so the destination stays put, as in v1.
+                            onUnresolved(event.type)
                         }
                     },
                 )
@@ -263,7 +272,10 @@ fun TimeTravelDialog(
                                 selectedEvent?.let {
                                     it.displayNameRes.key
                                 },
-                            searchTarget = selectedEvent?.searchTarget,
+                            searchTarget =
+                                searchTargetId
+                                    ?.takeIf { selectedEvent != null }
+                                    ?.let(::CelestialObjectId),
                         )
                     } else {
                         viewModel.goToNow()
