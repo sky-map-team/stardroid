@@ -361,6 +361,23 @@ class TonightViewModelTest {
         }
 
     @Test
+    fun `a wider fetch keeps the same top highlights as the sheet limit`() {
+        listOf(
+            LocalDateTime(2024, 8, 3, 18, 0, 0),
+            LocalDateTime(2024, 12, 13, 18, 0, 0),
+            LocalDateTime(2025, 3, 14, 18, 0, 0),
+        ).forEach {
+            val at = it.toInstant(TimeZone.UTC)
+            val ids = { limit: Int ->
+                tonightSky(at, LONDON, listOf(PERSEIDS), TimeZone.UTC, limit = limit)
+                    .highlights
+                    .map { e -> e.targetObjectId }
+            }
+            assertThat(ids(SHARE_HIGHLIGHT_FETCH).take(3)).isEqualTo(ids(3))
+        }
+    }
+
+    @Test
     fun `a planet tile gets its photo from the lookup and a failing lookup leaves none`() =
         runTest(dispatcher) {
             val withImages = viewModel(tileImage = { "img/$it" })

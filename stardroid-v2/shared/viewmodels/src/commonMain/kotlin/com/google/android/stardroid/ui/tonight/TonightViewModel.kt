@@ -138,7 +138,7 @@ class TonightViewModel(
     private val pickInputs: suspend (LatLong) -> PickInputs,
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
     private val limit: Int = SHEET_HIGHLIGHT_LIMIT,
-    /** The bundled photo for a catalog id (a planet's tile), or null; null lookup means none. */
+    /** The bundled photo for a catalog id (a planet's tile), or null; null means no photos. */
     private val tileImage: (suspend (String) -> String?)? = null,
     private val computeContext: CoroutineContext = Dispatchers.Default,
     private val analytics: Analytics = NoOpAnalytics,
@@ -199,7 +199,7 @@ class TonightViewModel(
                 val fresh = built?.state ?: EMPTY
                 _state.value = if (oldPick != null) fresh.copy(pick = oldPick) else fresh
                 if (built == null) return@launch
-                // Nothing on the sheet reads the share card, so it comes after the first render.
+                // Off the first render's path: the Moon and the photo lookups would delay the sheet.
                 val share = built.share()
                 _state.value = _state.value?.copy(share = share)
                 // The pick can take over a second the first time, so the sheet shows first.
@@ -418,8 +418,8 @@ class TonightViewModel(
                 withContext(computeContext) { shareCard(at, where, sky, state, wording, zone) }
             }
         }
-        if (where == null || night == null) return Built(state, null, share)
-        return Built(state, share = share, finish = {
+        if (where == null || night == null) return Built(state, share = share, finish = null)
+        val finish: suspend () -> TonightState = {
             val pick = guarded { tonightPick(night, where) }
             val withPick = if (pick == null) timeline else timelineWith(pick) ?: timeline
             state.copy(
@@ -427,7 +427,8 @@ class TonightViewModel(
                 timelineLabels = withPick?.second,
                 pick = pick?.let { guarded { pickCard(it, at, where, text, format) } },
             )
-        })
+        }
+        return Built(state, share = share, finish = finish)
     }
 
     private suspend fun shareCard(
