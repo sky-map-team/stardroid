@@ -177,3 +177,11 @@ type = "json-flat"
 name = "web"
 path = "../web/src"
 pattern = "i18n/strings.json"
+
+# Remote announcements, merged into the Remote Config payload by tools/announcements.
+# Translated per message when it is written, not at release.
+[[sources]]
+type = "json-flat"
+name = "announcements"
+path = "announcements"
+pattern = "i18n/strings.json"

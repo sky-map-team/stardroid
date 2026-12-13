@@ -40,37 +40,51 @@ preview, then get an explicit go-ahead from the user before the real publish.
 
 ## Workflow
 
+Messages live in the repo (`announcements/`, see its README), so a new one goes through a PR.
+Work in a free worktree on a `feature/announcement-<slug>` branch, as for any change.
+
 1. Gather: surfaces, window (`start`/`end` in UTC ISO-8601), `en` title/body, other locales,
    action, optional `min_version` (versionCode floor).
-2. Write the message JSON to the scratchpad directory (one message object; see below).
-3. **Dry run** (default, changes nothing):
+2. Add `announcements/messages/<id>.json` (metadata only, no text; see below) and the text to
+   `announcements/i18n/strings.json` (`<id>.title`, `<id>.body`) plus one
+   `strings_<tag>.json` per locale. Draft translations for the user to approve; running
+   `tm translate` is the maintainer's call, as always.
+3. `python3 tools/announcements/announcements.py validate` (offline), then open a PR. CI runs
+   the same check.
+4. **Dry run** the deploy (default, changes nothing):
    ```bash
-   python3 .claude/skills/skymap.push-announcement/scripts/push_announcement.py add message.json
+   python3 tools/announcements/announcements.py sync
    ```
-   It validates the message with the same rules as the app's parser, fetches the live Remote
-   Config template, and prints exactly what would change. Show this to the user.
-4. Only after the user explicitly approves, publish:
+   It fetches the live Remote Config template and prints exactly what would change, including
+   expired messages dropping out. Show this to the user.
+5. Only after the user explicitly approves, publish (urgent messages may publish before the PR
+   merges; the PR must still follow). `sync` publishes the checkout it runs in, so run it from
+   up-to-date master. Publishing from the PR branch is for urgent messages only: check the dry
+   run lists every message that should be live, since one merged after the branch is missed:
    ```bash
-   python3 .claude/skills/skymap.push-announcement/scripts/push_announcement.py add message.json --publish
+   python3 tools/announcements/announcements.py sync --publish
    ```
-5. Read it back with `list` and report what is now live.
+6. Read it back with `list` and report what is now live.
 
-Other commands:
+Other commands act on the live template directly, for emergencies:
 
 ```bash
-... push_announcement.py list                      # what is currently published
-... push_announcement.py remove <id> [--publish]   # withdraw one message
-... push_announcement.py prune [--publish]         # drop messages whose end has passed
-... push_announcement.py enable [--publish]        # set announcements_v2_enabled=true (the kill switch)
-... push_announcement.py disable [--publish]       # set announcements_v2_enabled=false (stop everything)
+... announcements.py list                      # what is currently published
+... announcements.py remove <id> [--publish]   # withdraw one message (sync would bring it back)
+... announcements.py enable [--publish]        # set announcements_v2_enabled=true (the kill switch)
+... announcements.py disable [--publish]       # set announcements_v2_enabled=false (stop everything)
 ```
 
 `disable` is the emergency stop: devices go quiet once they next fetch, which is within about a
 day for those that poll and at the next app open for the rest. Builds from before #1498 read
 `announcements_enabled`, which this script doesn't edit: turn it off in the console.
-Withdrawing a single message uses `remove`.
+To withdraw one message for good, end-date it in the repo and `sync`. `sync` won't drop a live
+message that has no file in the repo (say, one added in the console) unless given
+`--allow-drop <id>`.
 
 ## Message format
+
+`announcements/messages/2026-10-aurora-1.json` (the file name is the id):
 
 ```json
 {
@@ -79,12 +93,15 @@ Withdrawing a single message uses `remove`.
   "end": "2026-10-04T10:00:00Z",
   "surfaces": ["notification", "widget", "interstitial"],
   "min_version": 0,
-  "text": {
-    "en": {"title": "Strong aurora tonight", "body": "Kp 7 forecast — look north after dark."},
-    "de": {"title": "...", "body": "..."}
-  },
   "action": {"type": "open_sky"}
 }
+```
+
+and in `announcements/i18n/strings.json` (English) and `strings_de.json` etc.:
+
+```json
+{ "2026-10-aurora-1.title": "Strong aurora tonight",
+  "2026-10-aurora-1.body": "Kp 7 forecast — look north after dark." }
 ```
 
 ## Auth and safety
@@ -102,4 +119,4 @@ Withdrawing a single message uses `remove`.
 - Remote Config keeps template version history, so a bad publish can be rolled back in the
   Firebase console (Remote Config → history) — but phones that already fetched it keep it
   until the next fetch.
-- Do not commit message files or tokens to the repo.
+- Commit message files; never commit tokens.
