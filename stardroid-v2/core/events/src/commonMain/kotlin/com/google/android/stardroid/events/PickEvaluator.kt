@@ -23,8 +23,10 @@ import com.google.android.stardroid.math.DEGREES_TO_RADIANS
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.normalizeDegrees
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
+import kotlinx.datetime.plus
 import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.cos
@@ -55,8 +57,10 @@ internal class PickEvaluator(
         }
         val middle = night.start + (night.end - night.start) / 2
         val illumination = ephemeris.illuminatedFraction(SolarSystemBody.MOON, middle)
-        val today = MonthDay(date.monthNumber, date.dayOfMonth)
-        val tonight = Night(illumination, showers.filter { it.peak == today })
+        // [date] is the evening the night starts; a shower's peak date is the one it ends on.
+        val morning = date.plus(1, DateTimeUnit.DAY)
+        val peakDate = MonthDay(morning.monthNumber, morning.dayOfMonth)
+        val tonight = Night(illumination, showers.filter { it.peak == peakDate })
         val options =
             if (night.kind == NightKind.NO_FULL_DARKNESS) {
                 tonight.brightStarOptions(night)
