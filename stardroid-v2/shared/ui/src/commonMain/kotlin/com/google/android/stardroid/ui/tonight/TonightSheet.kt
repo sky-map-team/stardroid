@@ -219,13 +219,7 @@ private fun Header(header: TonightHeader) {
             }
         }
     }
-    val note =
-        when (header.kind) {
-            NightKind.NORMAL -> null
-            NightKind.NO_FULL_DARKNESS -> Res.string.tonight_no_darkness
-            NightKind.MIDNIGHT_SUN -> Res.string.tonight_midnight_sun
-            NightKind.POLAR_NIGHT -> Res.string.tonight_polar_night
-        }
+    val note = header.kind.noteRes()
     note?.let {
         Text(
             stringResource(it),
@@ -235,8 +229,16 @@ private fun Header(header: TonightHeader) {
     }
 }
 
+internal fun NightKind.noteRes(): StringResource? =
+    when (this) {
+        NightKind.NORMAL -> null
+        NightKind.NO_FULL_DARKNESS -> Res.string.tonight_no_darkness
+        NightKind.MIDNIGHT_SUN -> Res.string.tonight_midnight_sun
+        NightKind.POLAR_NIGHT -> Res.string.tonight_polar_night
+    }
+
 @Composable
-private fun HeaderItem(
+internal fun HeaderItem(
     icon: ImageVector,
     tint: Color,
     time: String,
@@ -373,7 +375,7 @@ private fun ComingUpItem(
 }
 
 @Composable
-private fun comingUpName(row: ComingUpRow): String =
+internal fun comingUpName(row: ComingUpRow): String =
     when (row.kind) {
         ComingUpKind.SHOWER_PEAK ->
             formattedStringResource(Res.string.countdown_shower_peak, row.title)
