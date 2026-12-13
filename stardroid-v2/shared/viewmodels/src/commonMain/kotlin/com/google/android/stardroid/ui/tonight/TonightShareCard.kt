@@ -58,7 +58,8 @@ data class TonightShareCard(
 /** Highlights to fetch: room for [SHARE_EXTRA_TILES] after the Moon's events drop out, usually. */
 internal const val SHARE_HIGHLIGHT_FETCH = 4
 
-internal const val SHARE_EXTRA_TILES = 3
+/** Public: the card composable in `:shared:ui` lays out this many tiles after the Moon. */
+const val SHARE_EXTRA_TILES = 3
 
 /** Passes below this quality are too ordinary to put on a poster. */
 internal const val SHARE_MIN_PASS_QUALITY = 0.55
