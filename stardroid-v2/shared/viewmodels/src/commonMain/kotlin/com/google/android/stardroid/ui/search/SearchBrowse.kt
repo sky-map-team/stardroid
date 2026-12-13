@@ -23,7 +23,10 @@ enum class BrowseCategory {
     /** The Sun, the Moon, the planets and Pluto: what the Solar system layer draws. */
     PLANETS,
 
-    /** The constellations; a typed query also finds asterisms (the Summer Triangle). */
+    /**
+     * The constellations; a typed query also finds the asterisms no layer draws (the Summer
+     * Triangle). Those drawn as deep-sky objects (M73, the Coathanger) stay under Deep sky.
+     */
     CONSTELLATIONS,
 
     /** The deep-sky layer: the Messier objects and the curated ones. */
@@ -45,7 +48,8 @@ object SearchBrowse {
         when (category) {
             BrowseCategory.PLANETS -> SolarSystemIds.bodyFor(hit.id) != null
             BrowseCategory.CONSTELLATIONS ->
-                hit.layerKind == LayerKind.CONSTELLATIONS || hit.type?.isA(ASTERISM) == true
+                hit.layerKind == LayerKind.CONSTELLATIONS ||
+                    (hit.layerKind == null && hit.type?.isA(ASTERISM) == true)
             BrowseCategory.DEEP_SKY -> hit.layerKind == LayerKind.DEEP_SKY
             BrowseCategory.SATELLITES -> SatelliteIds.noradIdFor(hit.id) != null
             BrowseCategory.METEOR_SHOWERS -> hit.layerKind == LayerKind.METEOR_SHOWERS
