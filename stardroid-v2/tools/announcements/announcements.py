@@ -24,7 +24,7 @@ MAX_MESSAGES = 3  # matches AnnouncementParser.MAX_MESSAGES
 SCHEMA_VERSION = 1
 ROOT = Path(__file__).resolve().parents[2]
 ANN = ROOT / "announcements"
-# Never looser than kotlinx.datetime's Instant.parse (offsets up to 18:00, at most 9 fractional
+# Meant never to be looser than kotlinx.datetime's Instant.parse (offsets up to 18:00, at most 9 fractional
 # digits); stricter in requiring seconds. fromisoformat alone is looser, so this carries the rule.
 INSTANT = re.compile(
     r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):[0-5]\d:[0-5]\d(\.\d{1,9})?"
@@ -66,7 +66,10 @@ def call(method, body=None, etag=None):
 def parse_instant(s):
     if not isinstance(s, str) or not INSTANT.fullmatch(s):
         raise ValueError("not an ISO-8601 instant with an offset")
-    return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
+    try:
+        return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
+    except OverflowError as e:  # an offset pushing year 1 or 9999 out of range
+        raise ValueError(str(e)) from e
 
 
 def nonblank(v):
