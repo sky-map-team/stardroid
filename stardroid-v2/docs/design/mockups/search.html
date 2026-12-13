@@ -173,6 +173,7 @@
   .favsec { font-size: 12.5px; color: #A9B4D0; margin: 10px 4px 0; font-weight: 500; }
   .tip { font-size: 12px; color: #7d89a8; margin-top: 12px; }
   .tip b { color: #A9B4D0; font-weight: 500; }
+  .tip-top { margin-top: 4px; }
   .kb { flex: none; height: 252px; background: #1c2130; padding: 8px 4px 0;
         display: flex; flex-direction: column; gap: 9px; }
   .kr { display: flex; gap: 5px; justify-content: center; }
@@ -893,7 +894,8 @@ skyFrame('f-today', '<b>0b. Today, found.</b> The ring expands away from the tar
 // find
 svFrame('f-find', '<b>1. Opened, nothing typed yet.</b> Browse chips, your three newest saved objects with whether they are up (All 7 lists the rest), recent searches (issue 40), and what is up now, so the view is useful before you type. Coordinates move from the supporting text to a tip. Objects are saved with the bookmark on the info card (see below).',
   '<span class="ph">Planets, stars, constellations…</span><span class="caret"></span>',
-  `<div class="svh">Saved<span class="more">All 7</span></div>
+  `<div class="tip tip-top">Tip: you can also type coordinates, like <b>5h35m −5</b></div>
+   <div class="svh">Saved<span class="more">All 7</span></div>
    ${res('◌', 'dso', 'Andromeda Galaxy <em>M31</em>', 'Spiral galaxy · High in the north-east', 'up')}
    ${res('◌', 'dso', 'Ring Nebula <em>M57</em>', 'Planetary nebula · Rises at 23:10', '')}
    ${res('●', 'planet', 'Saturn', 'Planet · Low in the west', 'up')}
@@ -901,8 +903,7 @@ svFrame('f-find', '<b>1. Opened, nothing typed yet.</b> Browse chips, your three
    <span class="rchip"><i>↺</i>ISS</span><span class="rchip"><i>↺</i>M13</span></div>
    <div class="svh">Up now</div>
    ${res('●', 'planet', 'Jupiter', 'Planet · High in the east', 'up')}
-   ${res('⌖', 'sat', 'ISS', 'Passes at 19:42', 'soon')}
-   <div class="tip">Tip: you can also type coordinates, like <b>5h35m −5</b></div>`);
+   ${res('⌖', 'sat', 'ISS', 'Passes at 19:42', 'soon')}`);
 svFrame('f-find', '<b>2. Typing “ori”.</b> Every row says what the object is and whether you can see it now: which way to face and how high, when it rises (within a day), or that it is too faint for your sky (2b). Alias matches show the name they matched (α Orionis). ⓘ opens the card without going there; the card then offers Find.',
   'ori<span class="caret"></span>',
   `${res('✧', 'con', '<b>Ori</b>on', 'Constellation · High in the south-east', 'up')}

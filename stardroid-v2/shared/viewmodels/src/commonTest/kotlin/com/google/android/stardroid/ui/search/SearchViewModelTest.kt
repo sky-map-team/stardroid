@@ -209,7 +209,7 @@ class SearchViewModelTest {
                 trackedSatellites
             },
             satellitePasses = { passes },
-            limitToward = { _, _, _ -> skyLimit },
+            limitsToward = { _, _ -> { skyLimit } },
             recentSearches = recentSearches,
             savedObjects = savedObjects,
             satellitesEnabled = { satellitesFlag },

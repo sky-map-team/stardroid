@@ -93,10 +93,10 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
 - **Empty state:**
   - a row of browse chips: Planets, Constellations, Deep sky, Satellites, Meteor
     showers;
+  - a one-line coordinates tip, which replaces today's supporting-text hint;
   - **Saved** objects, as result rows with their visibility line (decision 9);
   - **Recent** searches (#40);
-  - **Up now**, from the Tonight highlights (D151; decision 1 below);
-  - a one-line coordinates tip, which replaces today's supporting-text hint.
+  - **Up now**, from the Tonight highlights (D151; decision 1 below).
 - **Each result row:** a type glyph, the name with the matched part bold, any alias it
   matched (e.g. "α Orionis"), what the object is, and a **visibility line with a status
   dot**. The visibility states are: up now / passes soon / below the horizon / too
@@ -131,7 +131,8 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
   - **Up now** lists the Tonight highlights' objects at the map's time, one row per object
     (the Moon can be the target of several highlights), at most four.
   - The tip reads "Tip: you can also type coordinates, like **5h35m −5**" and replaces the
-    old supporting-text hint.
+    old supporting-text hint. It sits first, under the chips: at the bottom it was often
+    under the keyboard, and it's for someone about to type.
 - **As built (slice E2, decision 9):**
   - **Saved** sits above Recent: the three most recently saved, as result rows with the
     visibility line, then **All n** at the heading's end when there are more than three. The

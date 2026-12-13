@@ -664,7 +664,7 @@ class IosAppGraph(
             satellites = ::searchableSatellites,
             satelliteAliases = ::satelliteSearchAliases,
             satellitePasses = ::upcomingSatellitePasses,
-            limitToward = skySettings::limitToward,
+            limitsToward = skySettings::limitsToward,
             analytics = analytics,
             recentSearches = searchLists.recent,
             savedObjects = searchLists.saved,

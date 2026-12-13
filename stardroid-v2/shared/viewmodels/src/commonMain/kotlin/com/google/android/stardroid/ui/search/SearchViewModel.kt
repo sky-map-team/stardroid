@@ -138,10 +138,11 @@ class SearchViewModel(
     /** A satellite's next good visible passes, soonest first, for its row's visibility line. */
     private val satellitePasses: suspend (noradId: Int) -> List<SatellitePass> = { emptyList() },
     /**
-     * The faintest magnitude the map draws toward a direction at a time and place, or null for
-     * no limit: `SkySettings.limitToward`, so a row's "too faint" agrees with the map.
+     * The faintest magnitude the map draws toward each direction at a time and place, null for
+     * no limit: `SkySettings.limitsToward`, so a row's "too faint" agrees with the map.
      */
-    private val limitToward: suspend (Vector3, Instant, LatLong) -> Double? = { _, _, _ -> null },
+    private val limitsToward: suspend (Instant, LatLong) -> (Vector3) -> Double? =
+        { _, _ -> { null } },
     /** Recent searches, newest first (search.md, decision 6). */
     private val recentSearches: SearchEntryStore,
     /** The objects saved with an info card's bookmark, newest first. */
@@ -282,8 +283,12 @@ class SearchViewModel(
             )
         }
         val hits = hitsFor(query, spec, category)
-        val rows = hits.map { SearchRow(it, visibility(it, at, observer)) }
-        return SearchResults(query = query, category = category, at = at, rows = rows)
+        return SearchResults(
+            query = query,
+            category = category,
+            at = at,
+            rows = rowsFor(hits, at, observer),
+        )
     }
 
     /** The ranked hits for [query], narrowed to [category] when a chip is on. */
@@ -326,7 +331,7 @@ class SearchViewModel(
                             satellitesSafely().map { it.toHit() }.sortedBy { it.name.lowercase() }
                         BrowseCategory.METEOR_SHOWERS -> showerHits(spec, at)
                     }
-                SearchBrowse.upFirst(hits.map { SearchRow(it, visibility(it, at, observer)) })
+                SearchBrowse.upFirst(rowsFor(hits, at, observer))
             }
         } catch (e: CancellationException) {
             throw e
@@ -351,7 +356,6 @@ class SearchViewModel(
             }.sortedBy(::brightness)
     }
 
-    /** A layer's objects as hits: one card lookup each, so cached. */
     private suspend fun layerHits(
         kind: LayerKind,
         spec: LocaleSpec,
@@ -359,11 +363,8 @@ class SearchViewModel(
         layerHitsLock.withLock {
             layerHitsCache.getOrPut(kind to spec) {
                 val repo = catalog()
-                repo
-                    .layerObjects(kind, spec)
-                    .first()
-                    .distinctBy { it.id }
-                    .mapNotNull { hitFor(repo, it.id, spec) }
+                val ids = repo.layerObjects(kind, spec).first().map { it.id }.distinct()
+                repo.searchHits(ids, spec)
             }
         }
 
@@ -389,7 +390,7 @@ class SearchViewModel(
             .meteorShowers(spec)
             .first()
             .sortedBy { it.peak.daysSince(today) }
-            .mapNotNull { hitFor(repo, it.id, spec) }
+            .let { showers -> repo.searchHits(showers.map { it.id }, spec) }
     }
 
     private suspend fun upNowRows(spec: LocaleSpec): List<SearchRow> =
@@ -422,7 +423,7 @@ class SearchViewModel(
                             hitFor(repo, id, spec)
                         }
                     }.take(UP_NOW_LIMIT)
-                    .map { SearchRow(it, visibility(it, at, observer)) }
+                    .let { rowsFor(it, at, observer) }
             }
         } catch (e: CancellationException) {
             throw e
@@ -440,25 +441,18 @@ class SearchViewModel(
             val at = now()
             val observer = location()
             withContext(computeContext) {
-                val repo = catalog()
                 val objects = entries.filterIsInstance<SearchEntry.Object>()
-                // Read once, not per row as trackedSatelliteHit would.
-                val tracked =
-                    if (objects.any { SatelliteIds.noradIdFor(it.id) != null }) {
-                        satellitesSafely()
-                    } else {
-                        emptyList()
-                    }
-                objects.map { entry ->
-                    val found =
-                        if (SatelliteIds.noradIdFor(entry.id) != null) {
-                            tracked.firstOrNull { it.info.id == entry.id }?.toHit()
+                val (satellites, catalogued) =
+                    objects.partition { SatelliteIds.noradIdFor(it.id) != null }
+                // One query for the catalog's objects, and the satellites read once, not per row.
+                val byId =
+                    catalog().searchHits(catalogued.map { it.id }, spec).associateBy { it.id } +
+                        if (satellites.isEmpty()) {
+                            emptyMap()
                         } else {
-                            hitFor(repo, entry.id, spec)
+                            satellitesSafely().associate { it.info.id to it.toHit() }
                         }
-                    val hit = found ?: storedHit(entry)
-                    SearchRow(hit, visibility(hit, at, observer))
-                }
+                rowsFor(objects.map { byId[it.id] ?: storedHit(it) }, at, observer)
             }
         } catch (e: CancellationException) {
             throw e
@@ -467,8 +461,8 @@ class SearchViewModel(
             null
         }
 
-    // A satellite that isn't tracked now (the feature off, its elements dropped) keeps its row,
-    // by the name it was saved under: it is still saved, and the card can still remove it.
+    // An object that can't be found now (a satellite with the feature off or its elements dropped)
+    // keeps its row, by the name it was saved under: it is still saved.
     private fun storedHit(entry: SearchEntry.Object) =
         SearchHit(
             id = entry.id,
@@ -495,6 +489,15 @@ class SearchViewModel(
                 }
         }
 
+    private suspend fun rowsFor(
+        hits: List<SearchHit>,
+        at: Instant,
+        observer: LatLong,
+    ): List<SearchRow> {
+        val limits = limitsToward(at, observer)
+        return hits.map { SearchRow(it, visibility(it, at, observer, limits)) }
+    }
+
     /**
      * Whether [hit] can be seen at [at]: a satellite by its passes, a solar-system body by the
      * ephemeris, everything else at its catalog position. Null when there is nothing to say: no
@@ -504,6 +507,7 @@ class SearchViewModel(
         hit: SearchHit,
         at: Instant,
         observer: LatLong,
+        limits: (Vector3) -> Double?,
     ): Visibility? {
         SatelliteIds.noradIdFor(hit.id)?.let { norad ->
             val passes =
@@ -531,7 +535,7 @@ class SearchViewModel(
                     SolarSystemIds.bodyFor(hit.id) != null &&
                         HiddenObjects.isMagnitudeHidden(
                             ephemeris.magnitude(body, at),
-                            limitToward(position.toGeocentricVector(), at, observer),
+                            limits(position.toGeocentricVector()),
                         )
                 },
             )
@@ -545,7 +549,7 @@ class SearchViewModel(
                 HiddenObjects.isHidden(
                     hit.layerKind,
                     hit.magnitude,
-                    limitToward(position.toGeocentricVector(), at, observer),
+                    limits(position.toGeocentricVector()),
                 )
             },
         )
@@ -569,6 +573,7 @@ class SearchViewModel(
     ): List<SearchRow> =
         try {
             val repo = catalog()
+            val limits = limitsToward(at, observer)
             NEAR_THERE_KINDS
                 .flatMap { repo.layerObjects(it, spec).first() }
                 // A third of the stars have no name at all: a row would be a blank line.
@@ -580,7 +585,7 @@ class SearchViewModel(
                 .mapNotNull { (obj, separation) ->
                     val info = repo.objectInfo(obj.id, spec) ?: return@mapNotNull null
                     val hit = info.toSearchHit()
-                    SearchRow(hit, visibility(hit, at, observer), separation)
+                    SearchRow(hit, visibility(hit, at, observer, limits), separation)
                 }
         } catch (e: CancellationException) {
             throw e
