@@ -1,1 +1,1 @@
-estrelas,astronomia,constelação,planetas,telescópio,satélite,ISS,lua,noite,céu,guia,meteoro,eclipse
+estrelas,astronomia,constelação,planetas,telescópio,satélite,ISS,lua,estelar,céu,meteoro,eclipse
