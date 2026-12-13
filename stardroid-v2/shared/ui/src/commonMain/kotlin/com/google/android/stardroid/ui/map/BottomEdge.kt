@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateMapOf
@@ -24,9 +23,12 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.node.GlobalPositionAwareModifierNode
+import androidx.compose.ui.node.ModifierNodeElement
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import kotlin.math.roundToInt
@@ -91,15 +93,41 @@ class BottomEdgeTracker {
     }
 }
 
-/** Reports this element's bounds to [tracker], while it is composed; null reports nothing. */
-@Composable
-internal fun Modifier.claimsBottomEdge(tracker: BottomEdgeTracker?): Modifier {
-    if (tracker == null) return this
-    val key = remember { Any() }
-    DisposableEffect(tracker, key) { onDispose { tracker.release(key) } }
-    return onGloballyPositioned {
-        val b = it.boundsInRoot()
-        tracker.claim(key, EdgeRect(b.left, b.top, b.right, b.bottom))
+/**
+ * Reports this element's bounds to [tracker] while it is laid out; null reports nothing.
+ *
+ * A modifier node rather than a composable effect, so the claim lives and dies with the element
+ * it measures, not with the code that built the modifier. A host that builds the modifier once and
+ * attaches it only while it has something to show (the snackbar host) would otherwise leave its
+ * last bounds behind, holding the search chip up over empty space.
+ */
+internal fun Modifier.claimsBottomEdge(tracker: BottomEdgeTracker?): Modifier =
+    if (tracker == null) this else this then ClaimsBottomEdgeElement(tracker)
+
+private data class ClaimsBottomEdgeElement(
+    val tracker: BottomEdgeTracker,
+) : ModifierNodeElement<ClaimsBottomEdgeNode>() {
+    override fun create() = ClaimsBottomEdgeNode(tracker)
+
+    override fun update(node: ClaimsBottomEdgeNode) {
+        if (node.tracker !== tracker) {
+            node.tracker.release(node)
+            node.tracker = tracker
+        }
+    }
+}
+
+private class ClaimsBottomEdgeNode(
+    var tracker: BottomEdgeTracker,
+) : Modifier.Node(),
+    GlobalPositionAwareModifierNode {
+    override fun onGloballyPositioned(coordinates: LayoutCoordinates) {
+        val b = coordinates.boundsInRoot()
+        tracker.claim(this, EdgeRect(b.left, b.top, b.right, b.bottom))
+    }
+
+    override fun onDetach() {
+        tracker.release(this)
     }
 }
 
