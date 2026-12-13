@@ -24,8 +24,9 @@ MAX_MESSAGES = 3  # matches AnnouncementParser.MAX_MESSAGES
 SCHEMA_VERSION = 1
 ROOT = Path(__file__).resolve().parents[2]
 ANN = ROOT / "announcements"
-# Meant never to be looser than kotlinx.datetime's Instant.parse (offsets up to 18:00, at most 9 fractional
-# digits); stricter in requiring seconds. fromisoformat alone is looser, so this carries the rule.
+# Meant never to be looser than kotlinx.datetime's Instant.parse (offsets up to 18:00, at most
+# 9 fractional digits); stricter in requiring seconds. fromisoformat alone is looser, so this
+# carries the rule.
 INSTANT = re.compile(
     r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):[0-5]\d:[0-5]\d(\.\d{1,9})?"
     r"(Z|[+-](0\d|1[0-7]):[0-5]\d|[+-]18:00)",

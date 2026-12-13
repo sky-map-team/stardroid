@@ -217,7 +217,7 @@ class RepoTest(RepoCase):
 
 
 class SyncCommandTest(RepoCase):
-    def run_sync(self, *flags, end="2099-01-02T00:00:00Z"):
+    def run_sync(self, *flags, end="2099-01-02T00:00:00Z", live=()):
         self.make_repo({"m": meta("m", start="2099-01-01T00:00:00Z", end=end)},
                        {"m.title": "t", "m.body": "b"})
         self.calls, self.bodies = [], []
@@ -226,7 +226,7 @@ class SyncCommandTest(RepoCase):
             self.calls.append(method)
             if body is not None:
                 self.bodies.append(body)
-            return template(), None
+            return template(*live), None
 
         with mock.patch.object(a, "call", fake_call), redirect_stdout(StringIO()):
             a.main(["sync", *flags])
@@ -237,9 +237,17 @@ class SyncCommandTest(RepoCase):
 
     def test_publish_writes_the_repo_message_once(self):
         self.assertEqual(self.run_sync("--publish"), ["GET", "GET", "PUT"])
+        self.assertEqual(len(self.bodies), 1)
         live = a.load(self.bodies[0])
         self.assertEqual([m["id"] for m in live], ["m"])
         self.assertEqual(live[0]["text"], {"en": {"title": "t", "body": "b"}})
+
+    def test_allow_drop_lets_sync_drop_a_console_message(self):
+        console = msg(id="console", end="2099-01-02T00:00:00Z")
+        with self.assertRaisesRegex(SystemExit, "would drop it"):
+            self.run_sync(live=[console])
+        self.run_sync("--publish", "--allow-drop", "console", live=[console])
+        self.assertEqual([m["id"] for m in a.load(self.bodies[0])], ["m"])
 
     def test_invalid_repo_fails_before_fetching(self):
         with self.assertRaisesRegex(SystemExit, "Repo is invalid"):
