@@ -178,9 +178,8 @@ name = "web"
 path = "../web/src"
 pattern = "i18n/strings.json"
 
-# Remote announcements (announcements/): flat English i18n/strings.json keyed "<id>.title" /
-# "<id>.body", with sparse strings_<locale>.json overlays that tools/announcements merges into
-# the Remote Config payload. Translated per message at the time it is written, not at release.
+# Remote announcements, merged into the Remote Config payload by tools/announcements.
+# Translated per message when it is written, not at release.
 [[sources]]
 type = "json-flat"
 name = "announcements"

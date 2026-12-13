@@ -6,6 +6,7 @@ pass --publish to write. See announcements/README.md and docs/design/remote-anno
 """
 import argparse
 import json
+import re
 import subprocess
 import sys
 import tomllib
@@ -23,6 +24,8 @@ MAX_MESSAGES = 3  # matches AnnouncementParser.MAX_MESSAGES
 SCHEMA_VERSION = 1
 ROOT = Path(__file__).resolve().parents[2]
 ANN = ROOT / "announcements"
+# Stricter than kotlinx.datetime's Instant.parse, never looser: a full date-time with an offset.
+INSTANT = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)")
 
 
 def token():
@@ -56,21 +59,25 @@ def call(method, body=None, etag=None):
 
 
 def parse_instant(s):
-    if not isinstance(s, str):
-        raise ValueError("not a string")
+    if not isinstance(s, str) or not INSTANT.fullmatch(s):
+        raise ValueError("not an ISO-8601 instant with an offset")
     return datetime.fromisoformat(s.replace("Z", "+00:00")).astimezone(timezone.utc)
+
+
+def nonblank(v):
+    return isinstance(v, str) and bool(v.strip())
 
 
 def validate(msg):
     """Same acceptance rules as AnnouncementParser; returns a list of problems."""
     problems = []
-    if not isinstance(msg.get("id"), str) or not msg["id"].strip():
+    if not nonblank(msg.get("id")):
         problems.append("id must be a non-empty string")
     try:
         start, end = parse_instant(msg.get("start")), parse_instant(msg.get("end"))
         if end <= start:
             problems.append("end must be after start")
-    except (ValueError, TypeError):
+    except ValueError:
         problems.append("start/end must be ISO-8601 instants, e.g. 2026-10-03T16:00:00Z")
     surfaces = msg.get("surfaces")
     if not isinstance(surfaces, list) or not surfaces:
@@ -84,17 +91,37 @@ def validate(msg):
         problems.append("text must map language tags to {title, body}")
     else:
         for tag, t in text.items():
-            if not isinstance(t, dict) or not str(t.get("title", "")).strip():
+            if not isinstance(t, dict) or not nonblank(t.get("title")):
                 problems.append(f"text[{tag}] needs a non-empty title")
-        if "en" not in {k.lower() for k in text}:
+            elif not isinstance(t.get("body", ""), str):
+                problems.append(f"text[{tag}] body must be a string")
+        if "en" not in {norm_tag(k) for k in text}:
             problems.append("text must include an 'en' fallback")
     action = msg.get("action")
     if action is not None:
         if not isinstance(action, dict) or action.get("type") not in ("open_sky", "search"):
             problems.append("action.type must be open_sky or search")
-        elif action["type"] == "search" and not str(action.get("arg", "")).strip():
+        elif action["type"] == "search" and not nonblank(action.get("arg")):
             problems.append("a search action needs an arg")
     return problems
+
+
+def norm_tag(tag):
+    # AnnouncementParser normalizes tags the same way.
+    return tag.strip().replace("_", "-").lower()
+
+
+def norm_text(text):
+    return {norm_tag(k): v for k, v in text.items()}
+
+
+def by_start(messages):
+    return sorted(messages, key=lambda m: parse_instant(m["start"]), reverse=True)
+
+
+def payload(messages):
+    return json.dumps({"v": SCHEMA_VERSION, "messages": messages}, ensure_ascii=False,
+                      separators=(",", ":"))
 
 
 def load(template):
@@ -110,14 +137,13 @@ def load(template):
 
 def store(template, messages):
     # Newest start first and capped, like the app, so what we publish is what devices keep.
-    messages = sorted(messages, key=lambda m: m["start"], reverse=True)
+    messages = by_start(messages)
     if len(messages) > MAX_MESSAGES:
         sys.exit(
             f"{len(messages)} messages would be live but devices use only {MAX_MESSAGES}. "
-            "Remove or prune one first."
+            "End-date or remove one first."
         )
-    value = json.dumps({"v": SCHEMA_VERSION, "messages": messages}, ensure_ascii=False,
-                       separators=(",", ":"))
+    value = payload(messages)
     params = template.setdefault("parameters", {})
     params[KEY] = {
         **params.get(KEY, {}),
@@ -141,43 +167,58 @@ def summarize(messages):
     if not messages:
         print("  (no messages)")
     for m in messages:
-        print(f"  {m['id']}  {m['start']} -> {m['end']}  surfaces={m['surfaces']}")
+        print(f"  {m['id']}  {m['start']} -> {m['end']}  surfaces={m['surfaces']}  "
+              f"min_version={m.get('min_version', 0)}  action={m.get('action', 'open_sky')}")
         for tag, t in m["text"].items():
             print(f"      [{tag}] {t['title']} — {t.get('body', '')}")
 
 
-def read_strings(path):
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-
-
-def locale_overlays():
-    """{tag: {key: text}} from announcements/i18n/strings_<tag>.json."""
-    out = {}
-    for f in sorted((ANN / "i18n").glob("strings_*.json")):
-        out[f.stem[len("strings_"):]] = read_strings(f)
-    return out
+def read_json(path, errors):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        errors.append(f"{path.parent.name}/{path.name}: invalid JSON ({e})")
+        return None
 
 
 def load_repo():
-    """Assemble every message in announcements/messages/ with its text map attached."""
-    en = read_strings(ANN / "i18n" / "strings.json")
-    overlays = locale_overlays()
+    """Every message in announcements/ with its text attached, plus any load errors."""
+    errors = []
+    i18n = ANN / "i18n"
+    strings = {"en": read_json(i18n / "strings.json", errors) or {}}
+    for f in sorted(i18n.glob("strings_*.json")):
+        strings[f.stem[len("strings_"):]] = read_json(f, errors) or {}
     messages = []
     for f in sorted((ANN / "messages").glob("*.json")):
-        msg = json.loads(f.read_text(encoding="utf-8"))
+        msg = read_json(f, errors)
+        if msg is None:
+            continue
+        if not isinstance(msg, dict) or not nonblank(msg.get("id")):
+            errors.append(f"{f.name}: id must be a non-empty string")
+            continue
+        if "text" in msg:
+            errors.append(f"{f.name}: text belongs in announcements/i18n, not the message file")
         msg["_file"] = f.stem
-        text = {}
-        for tag, strings in [("en", en), *overlays.items()]:
-            title = strings.get(f"{msg['id']}.title")
-            if title is not None:
-                text[tag] = {"title": title, "body": strings.get(f"{msg['id']}.body", "")}
-        msg["text"] = text
+        msg["text"] = {
+            tag: {"title": s[f"{msg['id']}.title"], "body": s.get(f"{msg['id']}.body", "")}
+            for tag, s in strings.items()
+            if f"{msg['id']}.title" in s
+        }
         messages.append(msg)
-    return messages
+    ids = {m["id"] for m in messages}
+    for tag, s in strings.items():
+        for key in s:
+            mid, _, field = key.rpartition(".")
+            if mid not in ids or field not in ("title", "body"):
+                errors.append(f"[{tag}] key {key!r} matches no message's title or body")
+            elif field == "body" and f"{mid}.title" not in s:
+                errors.append(f"[{tag}] {mid} has a body but no title")
+    return messages, errors
 
 
 def catalog_ids():
-    return set(json.loads((ROOT / "source-data" / "objects.json").read_text(encoding="utf-8"))["objects"])
+    objects = ROOT / "source-data" / "objects.json"
+    return set(json.loads(objects.read_text(encoding="utf-8"))["objects"])
 
 
 def primary_locales():
@@ -189,7 +230,7 @@ def check_repo(messages):
     """Repo-only rules on top of the app parser's. Returns (errors, warnings)."""
     errors, warnings = [], []
     ids = [m["id"] for m in messages]
-    for dup in {i for i in ids if ids.count(i) > 1}:
+    for dup in sorted({i for i in ids if ids.count(i) > 1}):
         errors.append(f"duplicate id {dup}")
     known = catalog_ids()
     primary = primary_locales() - {"en-GB"}  # en-GB falls back to en
@@ -205,7 +246,7 @@ def check_repo(messages):
         if action.get("object") and action["object"] not in known:
             errors.append(f"{name}: object {action['object']!r} is not in source-data/objects.json")
         for tag, t in m["text"].items():
-            if not str(t.get("body", "")).strip():
+            if not nonblank(t.get("body")):
                 errors.append(f"{name}: [{tag}] has a title but no body")
         missing = sorted(primary - set(m["text"]))
         if missing:
@@ -214,79 +255,104 @@ def check_repo(messages):
 
 
 def wire(m):
-    """The message as the app reads it: no repo-only keys."""
     return {k: v for k, v in m.items() if not k.startswith("_")}
 
 
 def desired(messages, now):
-    return sorted(
-        (wire(m) for m in messages if parse_instant(m["end"]) > now),
-        key=lambda m: m["start"], reverse=True,
-    )
+    return by_start(wire(m) for m in messages if parse_instant(m["end"]) > now)
 
 
-def main():
+def plan_sync(live, repo, now, allow_drop=()):
+    """The messages sync would publish, or SystemExit naming why it refuses."""
+    messages = desired(repo, now)
+    shipped = {m["id"]: m for m in live}
+    for m in messages:
+        old = shipped.get(m["id"])
+        if old and norm_text(old["text"]) != norm_text(m["text"]):
+            sys.exit(f"{m['id']}: text differs from what is live. Ids are never reused; "
+                     "a correction needs a new id.")
+    in_repo = {m["id"] for m in repo}
+    for m in live:
+        if m["id"] not in in_repo and m["id"] not in allow_drop and not validate(m) \
+                and parse_instant(m["end"]) > now:
+            sys.exit(f"{m['id']} is live and not in the repo, so sync would drop it. Add it to "
+                     f"the repo, or pass --allow-drop {m['id']} if that is intended.")
+    return messages
+
+
+def report(errors, warnings):
+    for w in warnings:
+        print(f"warning: {w}")
+    for e in errors:
+        print(f"error: {e}")
+
+
+def cmd_validate():
+    messages, errors = load_repo()
+    check_errors, warnings = check_repo(messages)
+    errors += check_errors
+    live = desired(messages, datetime.now(timezone.utc))
+    if len(live) > MAX_MESSAGES:
+        # A warning, not an error: it depends on today's date, and sync refuses it anyway.
+        warnings.append(f"{len(live)} messages are current or upcoming; devices use "
+                        f"{MAX_MESSAGES}, so sync will refuse until one ends")
+    report(errors, warnings)
+    print(f"{len(messages)} messages, {len(live)} current or upcoming, "
+          f"{len(payload(live))} chars if built now")
+    sys.exit(1 if errors else 0)
+
+
+def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument("command", choices=["validate", "sync", "list", "remove", "enable", "disable"])
     ap.add_argument("arg", nargs="?", help="message id for remove")
     ap.add_argument("--publish", action="store_true", help="actually write (default: dry run)")
-    args = ap.parse_args()
+    ap.add_argument("--allow-drop", action="append", default=[], metavar="ID",
+                    help="let sync drop this live message that is not in the repo")
+    args = ap.parse_args(argv)
     cmd = args.command
+    if args.arg is not None and cmd != "remove":
+        ap.error(f"{cmd} takes no message id")
 
     if cmd == "validate":
-        messages = load_repo()
-        errors, warnings = check_repo(messages)
-        for w in warnings:
-            print(f"warning: {w}")
-        for e in errors:
-            print(f"error: {e}")
-        live = desired(messages, datetime.now(timezone.utc))
-        if len(live) > MAX_MESSAGES:
-            errors.append(f"{len(live)} messages are current or upcoming; devices use {MAX_MESSAGES}")
-            print(f"error: {errors[-1]}")
-        size = len(json.dumps({"v": SCHEMA_VERSION, "messages": live}, ensure_ascii=False))
-        print(f"{len(messages)} messages, {len(live)} current or upcoming, {size} chars if built now")
-        sys.exit(1 if errors else 0)
+        cmd_validate()
+
+    repo = None
+    if cmd == "sync":
+        repo, errors = load_repo()
+        check_errors, warnings = check_repo(repo)
+        errors += check_errors
+        report([], warnings)
+        if errors:
+            sys.exit("Repo is invalid:\n  - " + "\n  - ".join(errors))
 
     template, etag = call("GET")
     messages = load(template)
 
     if cmd == "list":
-        print(f"Flag {FLAG} = {template.get('parameters', {}).get(FLAG, {}).get('defaultValue', {}).get('value', '(unset)')}")
+        flag = template.get("parameters", {}).get(FLAG, {}).get("defaultValue", {})
+        print(f"Flag {FLAG} = {flag.get('value', '(unset)')}")
         summarize(messages)
         return
 
     before = list(messages)
     if cmd == "sync":
-        repo = load_repo()
-        errors, warnings = check_repo(repo)
-        for w in warnings:
-            print(f"warning: {w}")
-        if errors:
-            sys.exit("Repo is invalid:\n  - " + "\n  - ".join(errors))
-        messages = desired(repo, datetime.now(timezone.utc))
-        shipped = {m["id"]: m for m in before}
-        for m in messages:
-            old = shipped.get(m["id"])
-            if old and old["text"] != m["text"]:
-                sys.exit(f"{m['id']}: text differs from what is live. Ids are never reused; "
-                         "a correction needs a new id.")
+        messages = plan_sync(before, repo, datetime.now(timezone.utc), args.allow_drop)
     elif cmd == "remove":
         if not args.arg or not any(m["id"] == args.arg for m in messages):
             sys.exit(f"No live message with id {args.arg!r}")
         messages = [m for m in messages if m["id"] != args.arg]
-    elif cmd in ("enable", "disable"):
-        set_flag(template, cmd == "enable")
 
-    if cmd not in ("enable", "disable"):
+    if cmd in ("enable", "disable"):
+        set_flag(template, cmd == "enable")
+        print(f"{FLAG} -> {'true' if cmd == 'enable' else 'false'}")
+    else:
         value = store(template, messages)
         print(f"Payload size: {len(value)} chars")
         print("Before:")
         summarize(before)
         print("After:")
-        summarize(messages)
-    else:
-        print(f"{FLAG} -> {'true' if cmd == 'enable' else 'false'}")
+        summarize(by_start(messages))
 
     if not args.publish:
         print("\nDRY RUN — nothing was published. Re-run with --publish to apply.")

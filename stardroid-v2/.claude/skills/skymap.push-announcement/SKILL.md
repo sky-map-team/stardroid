@@ -58,7 +58,8 @@ Work in a free worktree on a `feature/announcement-<slug>` branch, as for any ch
    It fetches the live Remote Config template and prints exactly what would change, including
    expired messages dropping out. Show this to the user.
 5. Only after the user explicitly approves, publish (urgent messages may publish before the PR
-   merges; the PR must still follow):
+   merges; the PR must still follow). `sync` publishes the checkout it runs in, so run it from
+   up-to-date master or the message's PR branch, never a stale one:
    ```bash
    python3 tools/announcements/announcements.py sync --publish
    ```
@@ -76,7 +77,9 @@ Other commands act on the live template directly, for emergencies:
 `disable` is the emergency stop: devices go quiet once they next fetch, which is within about a
 day for those that poll and at the next app open for the rest. Builds from before #1498 read
 `announcements_enabled`, which this script doesn't edit: turn it off in the console.
-To withdraw one message for good, delete or end-date it in the repo and `sync`.
+To withdraw one message for good, end-date it in the repo and `sync`. `sync` won't drop a live
+message that has no file in the repo (say, one added in the console) unless given
+`--allow-drop <id>`.
 
 ## Message format
 

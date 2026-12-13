@@ -131,19 +131,25 @@ The text is split out so `tm` can translate it (`json-flat` source `announcement
 Expired messages stay in the repo as history.
 
 - `validate` (offline, runs in CI): the app parser's rules, unique ids, file name = id, `object`
-  exists in `source-data/objects.json`, every message has a body, at most 3 current or upcoming.
-  Warns when a primary locale is missing.
+  exists in `source-data/objects.json`, every message has a body, every i18n key belongs to a
+  message. Warns when a primary locale is missing, and when more than 3 are current or upcoming
+  (a warning because it depends on the date; `sync` refuses it).
 - `sync` publishes what should be live (messages whose `end` is still ahead, newest `start`
   first). It shows the diff against the live template first. It refuses to change the text of
-  an id that is already live. `remove <id>`, `enable`, `disable`, `list` act on the live
+  an id that is already live, and to drop an unexpired live message that has no file in the
+  repo (one published from the console) unless `--allow-drop <id>` is passed. It publishes the
+  checkout it runs in, so run it from up-to-date master or the message's PR branch.
+  `remove <id>`, `enable`, `disable`, `list` act on the live
   template directly, for emergencies. Everything is a dry run unless `--publish` is passed.
 - Flow: a PR adds the message files and translations, then `sync --publish` after merge.
+  Translate a message before its first `sync`: a locale added to a live id later is a text
+  change, which `sync` refuses.
 - Auth is `gcloud auth print-access-token`; the account needs Remote Config write access.
   The PUT is unconditional, so the script re-checks the template version just before it.
   Publishing stays local; CI never holds the credential.
 - Devices fetch at most every 12 h (polling ones daily) and can't be recalled, so set `start` a day ahead and use a
   new `id` for any corrected text. `disable` is the emergency stop. If the console and the repo
-  disagree, the next `sync` overwrites the console.
+  disagree on a message in the repo, the next `sync` overwrites the console.
 - There is no targeting in the app. Region-specific messages need a Remote Config condition
   added by hand in the console.
 
