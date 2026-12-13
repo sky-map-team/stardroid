@@ -30,7 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.google.android.stardroid.ui.common.formatForLocale
+import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.objectinfo.PhaseDisc
 import com.google.android.stardroid.ui.objectinfo.nameRes
 import com.google.android.stardroid.ui.resources.Res
@@ -39,6 +39,7 @@ import com.google.android.stardroid.ui.resources.ic_layer_meteor_showers
 import com.google.android.stardroid.ui.resources.ic_layer_satellites
 import com.google.android.stardroid.ui.resources.ic_moon
 import com.google.android.stardroid.ui.resources.share_card_handle
+import com.google.android.stardroid.ui.resources.share_card_moon_lit
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -66,10 +67,9 @@ internal fun TileRow(
 
 @Composable
 private fun MoonTile(moon: TonightMoon) {
-    // Not a resource, to keep the string count down: "21%" everywhere, digits in the locale.
     Tile(
         stringResource(moon.phase.nameRes()),
-        formatForLocale("%1\$d%%", arrayOf(moon.illuminationPercent)),
+        formattedStringResource(Res.string.share_card_moon_lit, moon.illuminationPercent),
     ) {
         PhaseDisc(
             moon.illuminationPercent / 100f,
