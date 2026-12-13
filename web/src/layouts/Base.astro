@@ -7,6 +7,7 @@ import '../styles/global.css';
 import { useT, currentLocale, localePath, available } from '../i18n';
 import { DEFAULT_LOCALE, NATIVE_NAMES } from '../i18n/locales';
 import { Image } from 'astro:assets';
+import { existsSync } from 'node:fs';
 import logo from '../assets/logo.png';
 import links from '../data/links.json';
 import SocialLinks from '../components/SocialLinks.astro';
@@ -28,7 +29,9 @@ const bare = locale === DEFAULT_LOCALE ? pagePath
   : pagePath;
 const alternates = available.map((l) => ({ l, href: new URL(localePath(l, bare), Astro.site).href }));
 const xDefault = alternates.find((a) => a.l === DEFAULT_LOCALE)!;
-const ogImage = new URL('/og.png', Astro.site).href;
+// Share card per locale (rendered by `npm run og`); English until a locale has one.
+const ogFile = `/og-${locale}.png`;
+const ogImage = new URL(existsSync(`public${ogFile}`) ? ogFile : '/og.png', Astro.site).href;
 ---
 <!doctype html>
 <html lang={locale}>
