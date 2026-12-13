@@ -550,6 +550,11 @@ class CatalogDbGeneratorTest {
             )
         assertThat(error).isInstanceOf(IllegalArgumentException::class.java)
         assertThat(error).hasMessageThat().contains("Etoile Polaire")
+        assertThat(error).hasMessageThat().contains("repeats names")
+        val universal = NameRow("star/dots", "", "NGC 1", isPrimary = false)
+        assertThat(rejection(oneStarNamed(universal, universal.copy(name = "ngc 1"))))
+            .hasMessageThat()
+            .contains("locale 'universal'")
     }
 
     @Test
