@@ -129,6 +129,7 @@ data class MeteorShower(
     /** J2000. */
     val radiant: RaDec,
     val activeFrom: MonthDay,
+    /** The date the peak night ends on: "night of 13/14 Dec" is 14 Dec. */
     val peak: MonthDay,
     val activeTo: MonthDay,
     val peakZhr: Int,
