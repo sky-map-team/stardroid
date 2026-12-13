@@ -24,7 +24,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
+import androidx.compose.material3.IconToggleButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -56,16 +56,12 @@ import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.ic_bookmark
 import com.google.android.stardroid.ui.resources.ic_bookmark_filled
 import com.google.android.stardroid.ui.resources.object_info_save
-import com.google.android.stardroid.ui.resources.object_info_unsave
 import com.google.android.stardroid.ui.theme.nightPhotoFilter
 import com.google.android.stardroid.ui.theme.toComposeColor
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-/**
- * The card's full-bleed top: the photo with the title on its faded foot, or a plain band. The
- * title row ends in the [bookmark] button when there is one (search.md, decision 9).
- */
+/** The card's full-bleed top: the photo with the title on its faded foot, or a plain band. */
 @Composable
 internal fun ObjectInfoHeader(
     info: ObjectInfo,
@@ -82,7 +78,10 @@ internal fun ObjectInfoHeader(
     }
 }
 
-/** Whether the card's object is in Saved, and the header button that adds or removes it. */
+/**
+ * Whether the card's object is in Saved, and the button at the end of the title row that adds or
+ * removes it (search.md, decision 9).
+ */
 data class Bookmark(
     val saved: Boolean,
     val onToggle: () -> Unit,
@@ -233,8 +232,8 @@ private fun BoxScope.StarGlow(
 }
 
 /**
- * The constellation's stick figure at the band's right, oriented as on the sky. Decorative. It
- * reaches down past the title row's top, so it steps left of the bookmark when [clearOfButton].
+ * The constellation's stick figure at the band's right, oriented as on the sky. Decorative. Steps
+ * left of the bookmark when [clearOfButton].
  */
 @Composable
 private fun BoxScope.FigureSketch(
@@ -305,23 +304,24 @@ private fun HeaderTitle(
 private fun BookmarkButton(bookmark: Bookmark) {
     val colors = MaterialTheme.colorScheme
     val saved = bookmark.saved
-    IconButton(onClick = bookmark.onToggle) {
+    // A toggle, so a screen reader says whether it is on, not just what a tap does.
+    IconToggleButton(
+        checked = saved,
+        onCheckedChange = { bookmark.onToggle() },
+        modifier = Modifier.size(BOOKMARK_BUTTON),
+    ) {
         Icon(
             painter =
                 painterResource(
                     if (saved) Res.drawable.ic_bookmark_filled else Res.drawable.ic_bookmark,
                 ),
-            contentDescription =
-                stringResource(
-                    if (saved) Res.string.object_info_unsave else Res.string.object_info_save,
-                ),
+            contentDescription = stringResource(Res.string.object_info_save),
             tint = if (saved) colors.primary else colors.onSurface,
         )
     }
 }
 
-// The button's own inset then puts the glyph 20 dp from the card's edge, where the text column
-// ends.
+// The button's 12 dp inset around its 24 dp glyph makes up the rest of the 20 dp margin.
 private fun titleEndPadding(bookmark: Bookmark?): Dp = if (bookmark == null) 20.dp else 8.dp
 
 /** Shorter on a landscape phone, so the header doesn't fill the dialog. */
@@ -341,8 +341,10 @@ private val FIGURE_SIZE = 112.dp
 private val FIGURE_TOP = 18.dp
 private val FIGURE_END = 20.dp
 
-// Left of the bookmark glyph (whose left edge is 44 dp from the card's edge), with a gap.
-private val FIGURE_END_CLEAR = 56.dp
+private val BOOKMARK_BUTTON = 48.dp
+
+// Left of the bookmark button, with a gap.
+private val FIGURE_END_CLEAR = 8.dp + BOOKMARK_BUTTON
 private const val FIGURE_ALPHA = 0.6f
 private val FIGURE_LINE_WIDTH = 1.5.dp
 private val FIGURE_DOT_RADIUS = 2.dp

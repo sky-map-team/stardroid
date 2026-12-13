@@ -737,6 +737,7 @@ class IosAppGraph(
             },
             upcomingPasses = ::upcomingSatellitePasses,
             savedObjects = searchLists.saved,
+            logError = { message, cause -> println("ObjectInfoViewModel: $message: $cause") },
             analytics = analytics,
         )
 

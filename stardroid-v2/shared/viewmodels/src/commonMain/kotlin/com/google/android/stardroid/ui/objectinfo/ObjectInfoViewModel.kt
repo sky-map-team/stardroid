@@ -156,6 +156,8 @@ class ObjectInfoViewModel(
     private val passTimesReliable: suspend () -> Boolean = { true },
     /** The objects bookmarked on their cards: search's Saved list (search.md, decision 9). */
     private val savedObjects: SearchEntryStore,
+    // The platform log for a failed write (Android's Log.e). Shared code has no logger of its own.
+    private val logError: (message: String, cause: Throwable) -> Unit = { _, _ -> },
     /** Wall time for the post-dismiss tap guard; [now] is map time, which time travel moves. */
     private val timeSource: TimeSource = TimeSource.Monotonic,
 ) : ViewModel() {
@@ -188,11 +190,14 @@ class ObjectInfoViewModel(
             .map { it?.id == SUN_CARD_ID }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
 
-    /** Whether the shown card's object is in Saved, for the header's bookmark. */
+    /**
+     * Whether the shown card's object is in Saved, for the header's bookmark. Eager, so it is
+     * already right when a card opens and a saved object's bookmark never draws outlined first.
+     */
     val saved: StateFlow<Boolean> =
         combine(_card, savedObjects.entries) { card, entries ->
             card != null && entries.any { it.sameAs(SearchEntry.Object(card.id, card.name)) }
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, false)
 
     // One toggle at a time, so a double tap reads the store after the first one wrote it.
     private val toggling = Mutex()
@@ -212,6 +217,7 @@ class ObjectInfoViewModel(
                         throw e
                     } catch (e: Exception) {
                         // The button shows the store, so a failed write just leaves it as it was.
+                        logError("Saving a bookmark failed", e)
                         return@withLock
                     }
                 analytics.trackEvent(

@@ -48,6 +48,7 @@ import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
 import com.google.android.stardroid.search.FakeSearchEntryStore
 import com.google.android.stardroid.search.SearchEntry
+import com.google.android.stardroid.search.SearchEntryStore
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.SkySettings
@@ -155,7 +156,8 @@ class ObjectInfoViewModelTest {
     private val locale = MutableStateFlow(LocaleSpec("en"))
     private val timeSource = TestTimeSource()
     private val analytics = FakeAnalytics()
-    private val savedObjects = FakeSearchEntryStore()
+    private var savedObjects: SearchEntryStore = FakeSearchEntryStore()
+    private val loggedErrors = mutableListOf<String>()
 
     private fun viewModel(
         moonWidgetPlaced: () -> Boolean = { false },
@@ -196,6 +198,7 @@ class ObjectInfoViewModelTest {
             upcomingPasses = passSearch ?: { upcomingPasses },
             passTimesReliable = { passTimesReliable },
             savedObjects = savedObjects,
+            logError = { message, _ -> loggedErrors += message },
             analytics = analytics,
             timeSource = timeSource,
         ).also { createdViewModels += it }
@@ -272,6 +275,30 @@ class ObjectInfoViewModelTest {
             assertThat(analytics.events.map { it.params[AnalyticsEvents.BOOKMARK_SET_ON] })
                 .containsExactly("true", "false")
                 .inOrder()
+        }
+
+    @Test
+    fun `a bookmark write that fails logs the error and no event`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
+            savedObjects =
+                object : SearchEntryStore by FakeSearchEntryStore() {
+                    override suspend fun add(entry: SearchEntry) =
+                        throw IllegalStateException("disk")
+                }
+            val vm = viewModel()
+            backgroundScope.launch { vm.saved.collect {} }
+            vm.show(SIRIUS_ID)
+            runCurrent()
+            analytics.events.clear()
+
+            vm.toggleSaved()
+            runCurrent()
+
+            assertThat(vm.saved.value).isFalse()
+            assertThat(loggedErrors).hasSize(1)
+            assertThat(analytics.events.map { it.name })
+                .doesNotContain(AnalyticsEvents.BOOKMARK_SET_EVENT)
         }
 
     @Test

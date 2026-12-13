@@ -396,6 +396,7 @@ class MainActivity : ComponentActivity() {
                     skySettings = skySettings,
                     analytics = analytics,
                     savedObjects = searchLists.saved,
+                    logError = { message, cause -> Log.e("ObjectInfoViewModel", message, cause) },
                     location = { locations.value },
                     moonWidgetPlaced = {
                         WidgetScheduler.hasInstances(

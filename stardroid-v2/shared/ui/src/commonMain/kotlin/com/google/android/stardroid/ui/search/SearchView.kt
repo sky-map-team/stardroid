@@ -210,10 +210,9 @@ fun SearchView(
                 }
             }
         }
-    SystemBackHandler(enabled = true, onBack = onDismiss)
-    // Registered after the view's own, so it wins while the All list is up.
-    val closeAllSaved = { viewModel.showAllSaved(false) }
-    SystemBackHandler(enabled = allSavedShown, onBack = closeAllSaved)
+    // Back and the field's arrow leave the All list first, then the view.
+    val back = if (allSavedShown) ({ viewModel.showAllSaved(false) }) else onDismiss
+    SystemBackHandler(enabled = true, onBack = back)
 
     Surface(
         modifier = modifier.fillMaxSize(),
@@ -229,7 +228,7 @@ fun SearchView(
                     field = it
                 },
                 onSearch = { viewModel.submit(SearchSource.TYPED) },
-                onClose = if (allSavedShown) closeAllSaved else onDismiss,
+                onClose = back,
             )
             if (travelling) TravelBand(results.at ?: openedAt)
             BrowseChips(categories, category, viewModel::setCategory)
@@ -314,8 +313,8 @@ private fun LazyListScope.emptyState(
 }
 
 /**
- * Saved in the empty state (decision 9): the newest few, then an All link when there are more.
- * Before anything is saved, a line says how, since the card's bookmark is the only way to.
+ * Saved (decision 9): the newest few, then an All link when there are more. Before anything is
+ * saved, a line says how, since the card's bookmark is the only way to.
  */
 private fun LazyListScope.savedSection(
     saved: List<SearchRow>,
@@ -364,7 +363,7 @@ private fun LazyListScope.savedRows(
     onInfo: (CelestialObjectId, SearchSource) -> Unit,
 ) {
     items(rows, key = { "saved/" + it.hit.id.value }) { row ->
-        HitRow(row, "", SearchSource.SAVED, nightMode, viewModel, onInfo)
+        HitRow(row, query = "", SearchSource.SAVED, nightMode, viewModel, onInfo)
     }
 }
 

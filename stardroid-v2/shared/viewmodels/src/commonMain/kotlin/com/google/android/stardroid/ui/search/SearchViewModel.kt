@@ -144,7 +144,7 @@ class SearchViewModel(
     private val limitToward: suspend (Vector3, Instant, LatLong) -> Double? = { _, _, _ -> null },
     /** Recent searches, newest first (search.md, decision 6). */
     private val recentSearches: SearchEntryStore,
-    /** The objects saved with an info card's bookmark, newest first (decision 9). */
+    /** The objects saved with an info card's bookmark, newest first. */
     private val savedObjects: SearchEntryStore,
     /**
      * Tonight's good satellite passes from the real now, or none when the satellites are off: Up
@@ -166,7 +166,7 @@ class SearchViewModel(
     private val _category = MutableStateFlow<BrowseCategory?>(null)
     val category: StateFlow<BrowseCategory?> = _category.asStateFlow()
 
-    /** Whether the view shows Saved's All list in place of the empty state (decision 9). */
+    /** Whether the view shows Saved's All list in place of the empty state. */
     private val _allSavedShown = MutableStateFlow(false)
     val allSavedShown: StateFlow<Boolean> = _allSavedShown.asStateFlow()
 
@@ -243,9 +243,9 @@ class SearchViewModel(
             )
 
     /**
-     * Every saved object as a result row, newest first, with its visibility at the map's time:
-     * the empty state shows the first [SAVED_PREVIEW_LIMIT], the All list the rest. Null until
-     * the store is read, or if reading it failed, so the view doesn't flash the none-saved hint.
+     * Every saved object as a result row, newest first, with its visibility at the map's time;
+     * the empty state shows the first [SAVED_PREVIEW_LIMIT]. Null until the store is read, or if
+     * reading it failed, so the view doesn't flash the none-saved hint.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     val saved: StateFlow<List<SearchRow>?> =
@@ -450,12 +450,13 @@ class SearchViewModel(
                         emptyList()
                     }
                 objects.map { entry ->
-                    val hit =
+                    val found =
                         if (SatelliteIds.noradIdFor(entry.id) != null) {
                             tracked.firstOrNull { it.info.id == entry.id }?.toHit()
                         } else {
                             hitFor(repo, entry.id, spec)
-                        } ?: storedHit(entry)
+                        }
+                    val hit = found ?: storedHit(entry)
                     SearchRow(hit, visibility(hit, at, observer))
                 }
             }
@@ -612,7 +613,7 @@ class SearchViewModel(
         viewModelScope.launch { layerHitsLock.withLock { layerHitsCache.clear() } }
     }
 
-    /** Saved's All link: the whole list, until Back, a chip or typing. */
+    /** Saved's All list, shown until Back, a chip or typing. */
     fun showAllSaved(shown: Boolean) {
         _allSavedShown.value = shown
     }
