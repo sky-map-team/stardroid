@@ -32,6 +32,7 @@ import com.google.android.stardroid.data.satellites.validatedNetworkOf
 import com.google.android.stardroid.locale.LocaleSource
 import com.google.android.stardroid.location.LocationController
 import com.google.android.stardroid.math.Matrix3
+import com.google.android.stardroid.search.SearchLists
 import com.google.android.stardroid.sensors.DisplayRotationBus
 import com.google.android.stardroid.sensors.GeomagneticDeclinationSource
 import com.google.android.stardroid.sensors.MagneticDeclinationSource
@@ -164,6 +165,12 @@ object AppModule {
     @Singleton
     fun announcementState(application: Application): AnnouncementState =
         DataStoreAnnouncementState(application.settingsDataStore)
+
+    /** The search view's Recent (and later Saved), in the shared settings DataStore. */
+    @Provides
+    @Singleton
+    fun searchLists(application: Application): SearchLists =
+        SearchLists(application.settingsDataStore)
 
     /**
      * The usage-analytics edge — Firebase on gms, a no-op on fdroid (D49). The

@@ -88,7 +88,6 @@
     <string name="layer_param_disc_size_auto_desc">Mantén un tamaño fixo en pantalla ao facer zoom, logo cambia ao tamaño real.</string>
     <string name="layer_param_expand">Amosar opcións para %1$s</string>
     <string name="search_hint" translation_description="Placeholder text in the search field showing example search targets.">p. ex. Marte ou M31</string>
-    <string name="search_coordinates_hint" translation_description="Helper text under the search field showing that celestial coordinates (right ascension and declination) can be typed directly, with two example formats.">Ou introduce coordenadas: 12h 30m, +45° ou 187.5 -45.2</string>
     <string name="time_travel_title" translation_description="Title of the time travel dialog.">Viaxe no tempo</string>
     <string name="time_travel_visiting" translation_description="Readout in the time travel dialog showing the currently chosen destination date and time. %1$s is the formatted date and time.">Visitando: %1$s</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">Establecer data</string>

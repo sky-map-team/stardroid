@@ -1,7 +1,8 @@
 # Detailed Design: Search rework — find, go to, hold
 
 **Status: "go to" and "hold" built (#1521–#1523); "find" (the search view) reviewed
-2026-12-12, its first part (slice D) built; E, E2 and F next.**
+2026-12-12, its first part (slice D) built, the empty state (slice E) in review (#1533); E2 and F
+next.**
 Tracks issue #1183 ("Field testing the search functionality": do not build until there is
 a proper UX design). No decision number is reserved yet. Progress is in
 [Build status](#build-status) at the end.
@@ -92,10 +93,10 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
 - **Empty state:**
   - a row of browse chips: Planets, Constellations, Deep sky, Satellites, Meteor
     showers;
+  - a one-line coordinates tip, which replaces today's supporting-text hint;
   - **Saved** objects, as result rows with their visibility line (decision 9);
   - **Recent** searches (#40);
-  - **Up now**, from the Tonight highlights (D151; decision 1 below);
-  - a one-line coordinates tip, which replaces today's supporting-text hint.
+  - **Up now**, from the Tonight highlights (D151; decision 1 below).
 - **Each result row:** a type glyph, the name with the matched part bold, any alias it
   matched (e.g. "α Orionis"), what the object is, and a **visibility line with a status
   dot**. The visibility states are: up now / passes soon / below the horizon / too
@@ -117,6 +118,23 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
     matched-part bold is `SearchMatch`, which matches word starts as the catalog does.
   - The view is not a dialog: it is drawn in the map's own composition, so the list can be
     lazy without the #1104 crash.
+- **As built (slice E):**
+  - The chips sit under the field, in the rail's layer icons, and scroll sideways. Once one
+    is on, it is the only chip shown, with ✓ (frame 2b); a tap turns it off. A query and a
+    chip together list the query's matches in that category; typed coordinates ignore the
+    chip. Browsing works out each row's visibility off the main thread. Constellations also
+    takes the asterisms no layer draws (the Summer Triangle); those drawn as deep-sky objects
+    (M73, the Coathanger) stay under Deep sky, and their rows take the deep-sky icon.
+  - **Recent** is a row of chips (↺ and the name) under a heading with **Clear** at its end.
+    Objects are stored by id with their name, and shown under the current language's name;
+    a satellite keeps the name it was stored with. Coordinates are named as the target chip
+    names them. Entries are kept in the settings DataStore (`SearchLists`, one JSON key per
+    list), so Saved can sit beside them.
+  - **Up now** lists the Tonight highlights' objects at the map's time, one row per object
+    (the Moon can be the target of several highlights), at most four.
+  - The tip reads "Tip: you can also type coordinates, like **5h35m −5**" and replaces the
+    old supporting-text hint. It sits first, under the chips: at the bottom it was often
+    under the keyboard, and it's for someone about to type.
 - **ⓘ on each row** opens the card without going to the object. A card opened from the
   search view offers **Find**, which goes there.
 - **Near misses** show "No match for 'betelguese'. Did you mean:" with the close
@@ -265,6 +283,19 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
    then **All n**.
    Kept on the device, like Recent. Picking one logs `search` with `search_source` `saved`;
    adding or removing logs `bookmark_set_ev` (`object_name`, `on`), with the privacy-policy change.
+
+Slice E's questions, answered the same day:
+
+10. **What goes in Recent:** every go-to except a time-travel preset's: picks in the view,
+    Tonight's Find, and a card's Find or see-also. A preset aims on its own; nobody searched
+    for it.
+11. **The Planets chip** lists what the Solar system layer draws: the Sun, the Moon, the
+    planets and Pluto (not Earth). Narrowing a query keeps the same bodies.
+12. **Chip order after "up now first":** brightness for planets and deep sky; constellations
+    and satellites A–Z; meteor showers by how soon they peak, the next one first.
+13. **Up now while time travelling** is the highlights at the travelled time. Satellite passes
+    come from the real now, so only those that fall in the travelled night are kept, which is
+    none unless the trip is short.
 
 ## Open questions
 

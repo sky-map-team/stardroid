@@ -98,12 +98,20 @@ class SkySettings(
         direction: Vector3,
         time: Instant,
         location: LatLong,
-    ): Double? =
-        HorizonDimming.limit(
-            effectiveLimit.first(),
-            direction,
-            horizonZenith(time, location),
-        )
+    ): Double? = limitsToward(time, location)(direction)
+
+    /**
+     * [limitToward] for any direction, with the settings read once: reading them costs a few
+     * milliseconds, too much once per row of a long list.
+     */
+    suspend fun limitsToward(
+        time: Instant,
+        location: LatLong,
+    ): (Vector3) -> Double? {
+        val limit = effectiveLimit.first()
+        val zenith = horizonZenith(time, location)
+        return { direction -> HorizonDimming.limit(limit, direction, zenith) }
+    }
 
     /** What [horizonZeniths] gives at [time], read once. */
     suspend fun horizonZenith(

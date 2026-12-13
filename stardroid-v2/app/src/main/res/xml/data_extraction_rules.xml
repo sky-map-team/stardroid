@@ -1,11 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
   Explicit backup/transfer intent (audit-2026-08.md I5): everything is included, by design.
-  DataStoreSettings persists the user's saved latitude/longitude alongside their display
-  preferences (night mode, sensor settings, etc.) with no separation between the two, and a
-  returning user getting their location back on a new device is the behavior we want — so
-  rather than leave this to Android's allowBackup="true" default, this file states it on
-  purpose. Revisit this file, not just the manifest flag, if that stance ever changes.
+  DataStoreSettings persists the user's saved latitude/longitude, and the search view's recent
+  searches, alongside their display preferences (night mode, sensor settings, etc.) with no
+  separation between them, and a returning user getting their location back on a new device is
+  the behavior we want — so rather than leave this to Android's allowBackup="true" default,
+  this file states it on purpose. Revisit this file, not just the manifest flag, if that stance ever changes.
 -->
 <data-extraction-rules>
     <cloud-backup>

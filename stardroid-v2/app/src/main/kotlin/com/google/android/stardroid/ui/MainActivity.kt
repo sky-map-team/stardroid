@@ -91,6 +91,7 @@ import com.google.android.stardroid.satellites.satelliteUiStatusFlow
 import com.google.android.stardroid.satellites.tonightSatellitePasses
 import com.google.android.stardroid.satellites.trackedSatellites
 import com.google.android.stardroid.satellites.upcomingGoodPasses
+import com.google.android.stardroid.search.SearchLists
 import com.google.android.stardroid.sensors.DisplayRotationBus
 import com.google.android.stardroid.sensors.MagneticDeclinationSource
 import com.google.android.stardroid.sensors.OrientationSource
@@ -210,6 +211,8 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var skySettings: SkySettings
 
+    @Inject lateinit var searchLists: SearchLists
+
     /** Filled in by the GL backend once its surface exists; read by the diagnostics screen. */
     @Inject lateinit var rendererInfoStore: RendererInfoStore
 
@@ -320,7 +323,10 @@ class MainActivity : ComponentActivity() {
                     satellitePasses = { norad ->
                         upcomingGoodPasses(appContext, norad, locations.value, time.now())
                     },
-                    limitToward = skySettings::limitToward,
+                    limitsToward = skySettings::limitsToward,
+                    recentSearches = searchLists.recent,
+                    tonightPasses = { tonightSatellitePasses(appContext, it) },
+                    satellitesEnabled = { experimentConfig.isEnabled(Experiment.SATELLITES) },
                 )
             }
         }

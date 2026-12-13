@@ -289,6 +289,26 @@ class RoomCatalogRepository(
         }
     }
 
+    override suspend fun searchHits(
+        ids: List<CelestialObjectId>,
+        locale: LocaleSpec,
+    ): List<SearchHit> {
+        val chain = locale.fallbackChain
+        val rows =
+            ids.map { it.value }.distinct().chunked(MAX_IDS_PER_QUERY)
+                .flatMap { dao.nameRowsFor(it, chain) }
+                .groupBy { it.objectId }
+        // Each object under its display name, picked as [objectInfo]'s title is.
+        val display =
+            ids.mapNotNull { id ->
+                rows[id.value]
+                    ?.sortedWith(
+                        compareByDescending<SearchNameRow> { it.isPrimary }.thenBy { it.name },
+                    )?.pickByChain(locale) { it.locale }
+            }
+        return toSearchHits(display, locale)
+    }
+
     override suspend fun objectInfo(
         id: CelestialObjectId,
         locale: LocaleSpec,

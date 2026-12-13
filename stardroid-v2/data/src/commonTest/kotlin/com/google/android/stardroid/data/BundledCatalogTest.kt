@@ -14,6 +14,7 @@ import com.google.android.stardroid.catalog.Equipment
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.PickKind
+import com.google.android.stardroid.catalog.toSearchHit
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -50,6 +51,31 @@ class BundledCatalogTest {
         }
         deleteBundledCatalog()
     }
+
+    @Test
+    fun batchSearchHitsMatchTheCardsInTheOrderAsked() =
+        runTest {
+            val ids =
+                listOf("dso/m31", "nonexistent/object", "constellation/orion", "dso/m1")
+                    .map(::CelestialObjectId)
+            for (locale in listOf(english, french)) {
+                val hits = repository.searchHits(ids, locale)
+                assertThat(hits.map { it.id.value })
+                    .containsExactly("dso/m31", "constellation/orion", "dso/m1")
+                    .inOrder()
+                for (hit in hits) {
+                    val card = repository.objectInfo(hit.id, locale)!!.toSearchHit()
+                    assertThat(hit.name).isEqualTo(card.name)
+                    assertThat(hit.primaryName).isNull()
+                    assertThat(hit.typeName).isEqualTo(card.typeName)
+                    assertThat(hit.subtext).isEqualTo(card.subtext)
+                    assertThat(hit.layerKind).isEqualTo(card.layerKind)
+                    assertThat(hit.magnitude).isEqualTo(card.magnitude)
+                    assertThat(hit.position).isEqualTo(card.position)
+                    assertThat(hit.searchFovDeg).isEqualTo(card.searchFovDeg)
+                }
+            }
+        }
 
     @Test
     fun starsLayerServesTheV1StarSet() =

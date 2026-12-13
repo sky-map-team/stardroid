@@ -170,15 +170,19 @@ or in your device's settings, stops them.
 
 ## Backup
 
+The search screen keeps your last eight searches on your device for its **Recent** list. They
+are not sent to us; **Clear** on that list removes them.
+
 - **Android:** Sky Map uses Android's built-in backup: your app settings, including your saved
-  location if you entered or granted one, are eligible for Google's encrypted cloud backup and
-  for device-to-device transfer when you set up a new phone. This is intentional: it means your
-  saved location and preferences carry over automatically to a new device. This data is handled
-  by Android's backup system, not by Penterakt LLC or Firebase Analytics, and only Google
-  and (for device transfer) you have access to it. You can turn off backup for Sky Map, along
-  with any app, from your device's system backup settings.
-- **iOS:** Sky Map's settings, including a saved location, are part of your normal iPhone
-  backup (iCloud or a computer), which Apple handles. They are not available to Penterakt LLC.
+  location if you entered or granted one and your recent searches, are eligible for Google's
+  encrypted cloud backup and for device-to-device transfer when you set up a new phone. This is
+  intentional: it means your saved location and preferences carry over automatically to a new
+  device. This data is handled by Android's backup system, not by Penterakt LLC or Firebase
+  Analytics, and only Google and (for device transfer) you have access to it. You can turn off
+  backup for Sky Map, along with any app, from your device's system backup settings.
+- **iOS:** Sky Map's settings, including a saved location and your recent searches, are part
+  of your normal iPhone backup (iCloud or a computer), which Apple handles. They are not
+  available to Penterakt LLC.
 
 ## This website
 

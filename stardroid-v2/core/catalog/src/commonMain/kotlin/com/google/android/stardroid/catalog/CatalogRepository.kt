@@ -156,6 +156,16 @@ interface CatalogRepository {
     ): List<SearchHit>
 
     /**
+     * [ids] as search hits under their display names, in the order given; ids the catalog
+     * doesn't know, or that have no name in the locale chain, are left out. For lists of known
+     * objects (the search view's browse chips), where a card per row would be far slower.
+     */
+    suspend fun searchHits(
+        ids: List<CelestialObjectId>,
+        locale: LocaleSpec,
+    ): List<SearchHit> = ids.mapNotNull { objectInfo(it, locale)?.toSearchHit() }
+
+    /**
      * "Did you mean": up to [limit] objects with a name in the locale chain that is a close
      * misspelling of [query] ("betelguese" for Betelgeuse), by [FuzzyNameMatcher]; closest
      * first, then ranked like [searchByPrefix]. For when that search finds nothing; empty for
