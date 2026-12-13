@@ -179,13 +179,20 @@ class SearchViewModelTest {
 
     private val recentSearches = FakeSearchEntryStore(RECENT_SEARCHES_LIMIT)
 
+    private val savedObjects = FakeSearchEntryStore()
+
+    private var catalogFailure: (() -> Throwable)? = null
+
     private var satellitesFlag = false
 
     private var tonightPassList = listOf<SatellitePass>()
 
     private fun viewModel(): SearchViewModel =
         SearchViewModel(
-            catalog = { repository },
+            catalog = {
+                catalogFailure?.let { throw it() }
+                repository
+            },
             locale = locale,
             ephemeris = KeplerianEphemeris,
             now = { NOW },
@@ -204,6 +211,7 @@ class SearchViewModelTest {
             satellitePasses = { passes },
             limitsToward = { _, _ -> { skyLimit } },
             recentSearches = recentSearches,
+            savedObjects = savedObjects,
             satellitesEnabled = { satellitesFlag },
             tonightPasses = { tonightPassList },
             zone = { TimeZone.UTC },
@@ -1444,6 +1452,88 @@ class SearchViewModelTest {
             val ids = vm.upNow.value.map { it.hit.id }
             assertThat(ids.size).isAtMost(SearchViewModel.UP_NOW_LIMIT)
             assertThat(ids.distinct()).isEqualTo(ids)
+        }
+
+    @Test
+    fun `Saved lists every saved object newest first - named in today's language`() =
+        testScope.runCurrentTest {
+            val vega = CelestialObjectId("star/vega")
+            repository.infos[SIRIUS_HIT.id] =
+                starInfo(SIRIUS_HIT.id, LayerKind.STARS, -1.5).copy(name = "Sirio")
+            repository.infos[vega] = starInfo(vega, LayerKind.STARS, 0.0).copy(name = "Vega")
+            val vm = viewModel()
+            backgroundScope.launch { vm.saved.collect {} }
+            runCurrent()
+            // Read and empty, not unread: the view shows its how-to line for this.
+            assertThat(vm.saved.value).isEmpty()
+
+            savedObjects.add(SearchEntry.Object(SIRIUS_HIT.id, "Sirius"))
+            savedObjects.add(SearchEntry.Object(vega, "Vega"))
+            runCurrent()
+
+            val rows = vm.saved.value.orEmpty()
+            assertThat(rows.map { it.hit.name }).containsExactly("Vega", "Sirio").inOrder()
+            assertThat(rows.all { it.visibility != null }).isTrue()
+        }
+
+    @Test
+    fun `a saved satellite that isn't tracked keeps its row by its saved name`() =
+        testScope.runCurrentTest {
+            savedObjects.add(SearchEntry.Object(ISS_HIT.id, "ISS (ZARYA)"))
+            val vm = viewModel()
+            backgroundScope.launch { vm.saved.collect {} }
+            runCurrent()
+            assertThat(vm.saved.value.orEmpty().map { it.hit.name }).containsExactly("ISS (ZARYA)")
+
+            trackedSatellites = listOf(ISS)
+            val tracked = viewModel()
+            backgroundScope.launch { tracked.saved.collect {} }
+            runCurrent()
+            assertThat(tracked.saved.value.orEmpty().single().hit.position).isEqualTo(ISS_POSITION)
+        }
+
+    @Test
+    fun `Saved is null when the store can't be read - so the view shows no section`() =
+        testScope.runCurrentTest {
+            savedObjects.add(SearchEntry.Object(SIRIUS_HIT.id, "Sirius"))
+            catalogFailure = { IllegalStateException("db") }
+            val vm = viewModel()
+            backgroundScope.launch { vm.saved.collect {} }
+            runCurrent()
+            assertThat(vm.saved.value).isNull()
+        }
+
+    @Test
+    fun `picking a saved row logs saved`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_HIT.id] = starInfo(SIRIUS_HIT.id, LayerKind.STARS, -1.5)
+            val vm = viewModel()
+            vm.select(SIRIUS_HIT, SearchSource.SAVED)
+            runCurrent()
+            assertThat(analytics.events[0].params)
+                .containsEntry(AnalyticsEvents.SEARCH_SOURCE, AnalyticsEvents.SEARCH_SOURCE_SAVED)
+        }
+
+    @Test
+    fun `the All list closes on typing - a chip - or engaging a target`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_HIT.id] = starInfo(SIRIUS_HIT.id, LayerKind.STARS, -1.5)
+            val vm = viewModel()
+            vm.showAllSaved(true)
+            assertThat(vm.allSavedShown.value).isTrue()
+            vm.setQuery("si")
+            assertThat(vm.allSavedShown.value).isFalse()
+
+            vm.setQuery("")
+            vm.showAllSaved(true)
+            vm.setCategory(BrowseCategory.PLANETS)
+            assertThat(vm.allSavedShown.value).isFalse()
+
+            vm.setCategory(null)
+            vm.showAllSaved(true)
+            vm.select(SIRIUS_HIT, SearchSource.SAVED)
+            runCurrent()
+            assertThat(vm.allSavedShown.value).isFalse()
         }
 
     /** Comfortably past SearchViewModel's 150 ms debounce window. */

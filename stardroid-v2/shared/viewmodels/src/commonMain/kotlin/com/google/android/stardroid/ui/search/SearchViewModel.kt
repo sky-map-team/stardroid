@@ -145,6 +145,8 @@ class SearchViewModel(
         { _, _ -> { null } },
     /** Recent searches, newest first (search.md, decision 6). */
     private val recentSearches: SearchEntryStore,
+    /** The objects saved with an info card's bookmark, newest first. */
+    private val savedObjects: SearchEntryStore,
     /**
      * Tonight's good satellite passes from the real now, or none when the satellites are off: Up
      * now's share of the Tonight highlights (decision 1), as the Tonight sheet gets them.
@@ -164,6 +166,10 @@ class SearchViewModel(
     /** The browse chip that is on, if any (decision 4). */
     private val _category = MutableStateFlow<BrowseCategory?>(null)
     val category: StateFlow<BrowseCategory?> = _category.asStateFlow()
+
+    /** Whether the view shows Saved's All list in place of the empty state. */
+    private val _allSavedShown = MutableStateFlow(false)
+    val allSavedShown: StateFlow<Boolean> = _allSavedShown.asStateFlow()
 
     /** True after a submit/selection that resolved nothing (v1's no-results dialog). */
     private val _noResults = MutableStateFlow(false)
@@ -236,6 +242,17 @@ class SearchViewModel(
                 SharingStarted.WhileSubscribed(replayExpirationMillis = 0),
                 emptyList(),
             )
+
+    /**
+     * Every saved object as a result row, newest first, with its visibility at the map's time;
+     * the empty state shows the first [SAVED_PREVIEW_LIMIT]. Null until the store is read, or if
+     * reading it failed, so the view doesn't flash the none-saved hint.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val saved: StateFlow<List<SearchRow>?> =
+        combine(savedObjects.entries, locale) { entries, spec -> entries to spec }
+            .mapLatest { (entries, spec) -> savedRows(entries, spec) }
+            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), null)
 
     /** The browse chips to show: Satellites only while the flag is on. */
     fun browseCategories(): List<BrowseCategory> =
@@ -416,6 +433,45 @@ class SearchViewModel(
             emptyList()
         }
 
+    private suspend fun savedRows(
+        entries: List<SearchEntry>,
+        spec: LocaleSpec,
+    ): List<SearchRow>? =
+        try {
+            val at = now()
+            val observer = location()
+            withContext(computeContext) {
+                val objects = entries.filterIsInstance<SearchEntry.Object>()
+                val (satellites, catalogued) =
+                    objects.partition { SatelliteIds.noradIdFor(it.id) != null }
+                // One query for the catalog's objects, and the satellites read once, not per row.
+                val byId =
+                    catalog().searchHits(catalogued.map { it.id }, spec).associateBy { it.id } +
+                        if (satellites.isEmpty()) {
+                            emptyMap()
+                        } else {
+                            satellitesSafely().associate { it.info.id to it.toHit() }
+                        }
+                rowsFor(objects.map { byId[it.id] ?: storedHit(it) }, at, observer)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logError("Saved lookup failed", e)
+            null
+        }
+
+    // An object that can't be found now (a satellite with the feature off or its elements dropped)
+    // keeps its row, by the name it was saved under: it is still saved.
+    private fun storedHit(entry: SearchEntry.Object) =
+        SearchHit(
+            id = entry.id,
+            name = entry.name,
+            subtext = null,
+            position = null,
+            searchFovDeg = null,
+        )
+
     private suspend fun labelOf(
         entry: SearchEntry,
         spec: LocaleSpec,
@@ -544,19 +600,27 @@ class SearchViewModel(
 
     fun setQuery(text: String) {
         _query.value = text
+        if (text.isNotBlank()) _allSavedShown.value = false
         _noResults.value = false
         _standingOnEarth.value = false
     }
 
     fun setCategory(category: BrowseCategory?) {
         _category.value = category
+        _allSavedShown.value = false
         _noResults.value = false
     }
 
     fun clearView() {
         setQuery("")
         _category.value = null
+        _allSavedShown.value = false
         viewModelScope.launch { layerHitsLock.withLock { layerHitsCache.clear() } }
+    }
+
+    /** Saved's All list, shown until Back, a chip or typing. */
+    fun showAllSaved(shown: Boolean) {
+        _allSavedShown.value = shown
     }
 
     /** Goes to one of Recent's entries again, which moves it to the front. */
@@ -966,6 +1030,9 @@ class SearchViewModel(
 
         /** How many hits to rank before a browse chip narrows them to [SUGGESTION_LIMIT]. */
         private const val FILTERED_SEARCH_LIMIT = 200
+
+        /** Saved's rows in the empty state, before its All link. */
+        const val SAVED_PREVIEW_LIMIT = 3
 
         /** Up now's rows: "about four" (search.md, decision 1). */
         internal const val UP_NOW_LIMIT = 4

@@ -170,10 +170,14 @@ fun recentSearchesStore(dataStore: DataStore<Preferences>): SearchEntryStore =
 
 /**
  * The search view's lists kept on the device, each under its own key in the settings
- * DataStore. One per process, as the DataStore is; Saved (decision 9) joins Recent here.
+ * DataStore. One per process, as the DataStore is.
  */
 class SearchLists(
     dataStore: DataStore<Preferences>,
 ) {
     val recent: SearchEntryStore = recentSearchesStore(dataStore)
+
+    /** The objects bookmarked on their info cards, newest first, with no cap (decision 9). */
+    val saved: SearchEntryStore =
+        DataStoreSearchEntryStore(dataStore, key = "search_saved", limit = null)
 }

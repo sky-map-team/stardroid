@@ -892,12 +892,13 @@ skyFrame('f-today', '<b>0b. Today, found.</b> The ring expands away from the tar
   { cam: { az: 105, alt: 42 }, target: 'jupiter', style: 'v1', foundSince: 0, since: 600 });
 
 // find
-svFrame('f-find', '<b>1. Opened, nothing typed yet.</b> Browse chips, your saved objects with whether they are up, recent searches (issue 40), and what is up now, so the view is useful before you type. Coordinates move from the supporting text to a tip. Objects are saved with the bookmark on the info card (see below).',
+svFrame('f-find', '<b>1. Opened, nothing typed yet.</b> Browse chips, your three newest saved objects with whether they are up (All 7 lists the rest), recent searches (issue 40), and what is up now, so the view is useful before you type. Coordinates move from the supporting text to a tip. Objects are saved with the bookmark on the info card (see below).',
   '<span class="ph">Planets, stars, constellations…</span><span class="caret"></span>',
   `<div class="tip tip-top">Tip: you can also type coordinates, like <b>5h35m −5</b></div>
    <div class="svh">Saved<span class="more">All 7</span></div>
    ${res('◌', 'dso', 'Andromeda Galaxy <em>M31</em>', 'Spiral galaxy · High in the north-east', 'up')}
    ${res('◌', 'dso', 'Ring Nebula <em>M57</em>', 'Planetary nebula · Rises at 23:10', '')}
+   ${res('●', 'planet', 'Saturn', 'Planet · Low in the west', 'up')}
    <div class="svh">Recent<span class="more">Clear</span></div><div class="recents"><span class="rchip"><i>↺</i>Jupiter</span>
    <span class="rchip"><i>↺</i>ISS</span><span class="rchip"><i>↺</i>M13</span></div>
    <div class="svh">Up now</div>

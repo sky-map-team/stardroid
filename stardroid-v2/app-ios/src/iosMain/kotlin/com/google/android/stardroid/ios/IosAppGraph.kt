@@ -667,6 +667,7 @@ class IosAppGraph(
             limitsToward = skySettings::limitsToward,
             analytics = analytics,
             recentSearches = searchLists.recent,
+            savedObjects = searchLists.saved,
             tonightPasses = ::tonightPasses,
             satellitesEnabled = { satellitesEnabled },
         )
@@ -735,6 +736,8 @@ class IosAppGraph(
                 currentElements().mayShowPassTimes
             },
             upcomingPasses = ::upcomingSatellitePasses,
+            savedObjects = searchLists.saved,
+            logError = { message, cause -> println("ObjectInfoViewModel: $message: $cause") },
             analytics = analytics,
         )
 

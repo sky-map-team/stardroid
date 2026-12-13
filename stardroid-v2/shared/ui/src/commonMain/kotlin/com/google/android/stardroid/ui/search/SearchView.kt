@@ -127,6 +127,9 @@ import com.google.android.stardroid.ui.resources.search_recent
 import com.google.android.stardroid.ui.resources.search_recent_clear
 import com.google.android.stardroid.ui.resources.search_result_info_description
 import com.google.android.stardroid.ui.resources.search_row_detail
+import com.google.android.stardroid.ui.resources.search_saved
+import com.google.android.stardroid.ui.resources.search_saved_all
+import com.google.android.stardroid.ui.resources.search_saved_hint
 import com.google.android.stardroid.ui.resources.search_separation
 import com.google.android.stardroid.ui.resources.search_standing_on_earth
 import com.google.android.stardroid.ui.resources.search_status_below_horizon
@@ -154,7 +157,7 @@ import org.jetbrains.compose.resources.stringResource
  * the view (the host closes it when a target engages). Typed coordinates become a result with
  * the objects near them. [travelling] adds frame 11's band: visibility is then for the
  * travelled time, which is the map's. Before anything is typed it shows frame 1's empty state:
- * Recent, Up now and a coordinates tip; the browse chips above the list stay while typing.
+ * Saved, Recent, Up now and a coordinates tip; the browse chips above the list stay while typing.
  * [onInfo] carries the part of the view the row was in, so the card's Find can log it.
  *
  * Not a dialog: a lazy list inside a popup crashed Compose on iOS as its items changed (#1104).
@@ -184,6 +187,8 @@ fun SearchView(
     val category by viewModel.category.collectAsStateWithLifecycle()
     val recent by viewModel.recent.collectAsStateWithLifecycle()
     val upNow by viewModel.upNow.collectAsStateWithLifecycle()
+    val saved by viewModel.saved.collectAsStateWithLifecycle()
+    val allSavedShown by viewModel.allSavedShown.collectAsStateWithLifecycle()
     // Read once: the flag doesn't change while the view is open.
     val categories = remember { viewModel.browseCategories() }
     // The map's time when the view opened, for the band until the first results carry theirs.
@@ -206,7 +211,9 @@ fun SearchView(
                 }
             }
         }
-    SystemBackHandler(enabled = true, onBack = onDismiss)
+    // Back and the field's arrow leave the All list first, then the view.
+    val back = if (allSavedShown) ({ viewModel.showAllSaved(false) }) else onDismiss
+    SystemBackHandler(enabled = true, onBack = back)
 
     Surface(
         modifier = modifier.fillMaxSize(),
@@ -222,7 +229,7 @@ fun SearchView(
                     field = it
                 },
                 onSearch = { viewModel.submit(SearchSource.TYPED) },
-                onClose = onDismiss,
+                onClose = back,
             )
             if (travelling) TravelBand(results.at ?: openedAt)
             BrowseChips(categories, category, viewModel::setCategory)
@@ -240,8 +247,11 @@ fun SearchView(
                     ) { Note(stringResource(Res.string.search_standing_on_earth)) }
                 }
                 when {
+                    query.isEmpty() && category == null && allSavedShown -> {
+                        allSaved(saved.orEmpty(), nightMode, viewModel, onInfo)
+                    }
                     query.isEmpty() && category == null -> {
-                        emptyState(recent, upNow, nightMode, viewModel, onInfo)
+                        emptyState(saved, recent, upNow, nightMode, viewModel, onInfo)
                     }
                     query.isEmpty() ->
                         if (answered) {
@@ -276,6 +286,7 @@ fun SearchView(
 
 /** Frame 1: the view before anything is typed or a chip is on. */
 private fun LazyListScope.emptyState(
+    saved: List<SearchRow>?,
     recent: List<RecentSearch>,
     upNow: List<SearchRow>,
     nightMode: Boolean,
@@ -284,7 +295,7 @@ private fun LazyListScope.emptyState(
 ) {
     // First, so the keyboard doesn't cover it: it's for someone about to type.
     item(key = "tip") { CoordinatesTip() }
-    // Slice E2: the Saved section (decision 9) goes here, above Recent.
+    if (saved != null) savedSection(saved, nightMode, viewModel, onInfo)
     if (recent.isNotEmpty()) {
         item(key = "recent-header") {
             SectionHeader(
@@ -300,6 +311,61 @@ private fun LazyListScope.emptyState(
         items(upNow, key = { "up-now/" + it.hit.id.value }) { row ->
             HitRow(row, "", SearchSource.UP_NOW, nightMode, viewModel, onInfo)
         }
+    }
+}
+
+/**
+ * Saved (decision 9): the newest few, then an All link when there are more. Before anything is
+ * saved, a line says how, since the card's bookmark is the only way to.
+ */
+private fun LazyListScope.savedSection(
+    saved: List<SearchRow>,
+    nightMode: Boolean,
+    viewModel: SearchViewModel,
+    onInfo: (CelestialObjectId, SearchSource) -> Unit,
+) {
+    val more = saved.size > SearchViewModel.SAVED_PREVIEW_LIMIT
+    item(key = "saved-header") {
+        SectionHeader(
+            stringResource(Res.string.search_saved),
+            action =
+                if (more) {
+                    formattedStringResource(
+                        Res.string.search_saved_all,
+                        saved.size,
+                    )
+                } else {
+                    null
+                },
+            onAction = { viewModel.showAllSaved(true) },
+        )
+    }
+    if (saved.isEmpty()) {
+        item(key = "saved-hint") { Note(stringResource(Res.string.search_saved_hint)) }
+        return
+    }
+    savedRows(saved.take(SearchViewModel.SAVED_PREVIEW_LIMIT), nightMode, viewModel, onInfo)
+}
+
+/** Saved's All list, in place of the empty state until Back. */
+private fun LazyListScope.allSaved(
+    saved: List<SearchRow>,
+    nightMode: Boolean,
+    viewModel: SearchViewModel,
+    onInfo: (CelestialObjectId, SearchSource) -> Unit,
+) {
+    item(key = "saved-header") { SectionHeader(stringResource(Res.string.search_saved)) }
+    savedRows(saved, nightMode, viewModel, onInfo)
+}
+
+private fun LazyListScope.savedRows(
+    rows: List<SearchRow>,
+    nightMode: Boolean,
+    viewModel: SearchViewModel,
+    onInfo: (CelestialObjectId, SearchSource) -> Unit,
+) {
+    items(rows, key = { "saved/" + it.hit.id.value }) { row ->
+        HitRow(row, query = "", SearchSource.SAVED, nightMode, viewModel, onInfo)
     }
 }
 

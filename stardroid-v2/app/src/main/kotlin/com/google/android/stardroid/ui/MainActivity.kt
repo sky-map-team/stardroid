@@ -325,6 +325,7 @@ class MainActivity : ComponentActivity() {
                     },
                     limitsToward = skySettings::limitsToward,
                     recentSearches = searchLists.recent,
+                    savedObjects = searchLists.saved,
                     tonightPasses = { tonightSatellitePasses(appContext, it) },
                     satellitesEnabled = { experimentConfig.isEnabled(Experiment.SATELLITES) },
                 )
@@ -394,6 +395,8 @@ class MainActivity : ComponentActivity() {
                     settings = settings,
                     skySettings = skySettings,
                     analytics = analytics,
+                    savedObjects = searchLists.saved,
+                    logError = { message, cause -> Log.e("ObjectInfoViewModel", message, cause) },
                     location = { locations.value },
                     moonWidgetPlaced = {
                         WidgetScheduler.hasInstances(

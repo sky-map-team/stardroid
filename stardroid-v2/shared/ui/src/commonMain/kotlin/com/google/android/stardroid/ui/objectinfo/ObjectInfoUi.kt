@@ -76,6 +76,7 @@ import org.jetbrains.compose.resources.stringResource
 /**
  * The object info card as a dialog. [onFind] is non-null only when the object's direction is
  * resolvable (D33/D45). [live] carries the object-specific facts and upcoming events (D141).
+ * [bookmark] adds the header's Save button (search.md, decision 9).
  *
  * A [BasicAlertDialog] rather than an `AlertDialog`, which pads its content and so keeps the
  * photo off the card's edges (info-card-visual-refresh.md §6.5).
@@ -91,6 +92,7 @@ fun ObjectInfoCard(
     onImageTap: (ObjectInfo) -> Unit,
     onDismiss: () -> Unit,
     promoRow: (@Composable () -> Unit)? = null,
+    bookmark: Bookmark? = null,
 ) {
     BasicAlertDialog(onDismissRequest = onDismiss) {
         val surface = MaterialTheme.colorScheme.surfaceContainerHigh
@@ -133,6 +135,7 @@ fun ObjectInfoCard(
                                 )
                             }.verticalScroll(scrollState),
                     promoRow = promoRow,
+                    bookmark = bookmark,
                 )
                 HorizontalDivider(
                     modifier = Modifier.alpha(moreBelow),
@@ -202,9 +205,11 @@ fun ObjectInfoBody(
     modifier: Modifier = Modifier,
     // An action, not a fact about the object, so it fits neither of [live]'s sections (D141).
     promoRow: (@Composable () -> Unit)? = null,
+    // Null for a card that is not a real catalog object, such as the warm welcome's sample.
+    bookmark: Bookmark? = null,
 ) {
     Column(modifier) {
-        ObjectInfoHeader(info, live, nightMode, onImageTap)
+        ObjectInfoHeader(info, live, nightMode, onImageTap, bookmark)
         Column(Modifier.padding(start = 20.dp, end = 20.dp, top = 12.dp)) {
             val otherNames = remember(info) { distinctOtherNames(info.name, info.otherNames) }
             OtherNames(otherNames)

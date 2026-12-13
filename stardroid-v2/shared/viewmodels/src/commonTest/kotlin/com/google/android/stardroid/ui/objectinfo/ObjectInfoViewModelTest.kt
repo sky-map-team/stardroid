@@ -10,6 +10,8 @@
 package com.google.android.stardroid.ui.objectinfo
 
 import androidx.lifecycle.viewModelScope
+import com.google.android.stardroid.analytics.AnalyticsEvents
+import com.google.android.stardroid.analytics.FakeAnalytics
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.SatellitePass
@@ -44,6 +46,9 @@ import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
+import com.google.android.stardroid.search.FakeSearchEntryStore
+import com.google.android.stardroid.search.SearchEntry
+import com.google.android.stardroid.search.SearchEntryStore
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.SkySettings
@@ -55,6 +60,7 @@ import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -149,6 +155,9 @@ class ObjectInfoViewModelTest {
 
     private val locale = MutableStateFlow(LocaleSpec("en"))
     private val timeSource = TestTimeSource()
+    private val analytics = FakeAnalytics()
+    private var savedObjects: SearchEntryStore = FakeSearchEntryStore()
+    private val loggedErrors = mutableListOf<String>()
 
     private fun viewModel(
         moonWidgetPlaced: () -> Boolean = { false },
@@ -188,6 +197,9 @@ class ObjectInfoViewModelTest {
             satellites = { satellites },
             upcomingPasses = passSearch ?: { upcomingPasses },
             passTimesReliable = { passTimesReliable },
+            savedObjects = savedObjects,
+            logError = { message, _ -> loggedErrors += message },
+            analytics = analytics,
             timeSource = timeSource,
         ).also { createdViewModels += it }
     }
@@ -208,6 +220,106 @@ class ObjectInfoViewModelTest {
             peakMagnitude = -2.0,
             shadowEntry = null,
         )
+
+    @Test
+    fun `the bookmark saves the shown object and removes it again - logging each`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
+            val vm = viewModel()
+            backgroundScope.launch { vm.saved.collect {} }
+            vm.show(SIRIUS_ID)
+            runCurrent()
+            analytics.events.clear()
+            assertThat(vm.saved.value).isFalse()
+
+            vm.toggleSaved()
+            runCurrent()
+            assertThat(vm.saved.value).isTrue()
+            assertThat(savedObjects.entries.first())
+                .containsExactly(SearchEntry.Object(SIRIUS_ID, "Sirius"))
+
+            vm.toggleSaved()
+            runCurrent()
+            assertThat(vm.saved.value).isFalse()
+            assertThat(savedObjects.entries.first()).isEmpty()
+
+            assertThat(analytics.events.map { it.name to it.params })
+                .containsExactly(
+                    AnalyticsEvents.BOOKMARK_SET_EVENT to
+                        mapOf(
+                            AnalyticsEvents.OBJECT_LOCKED_NAME to "Sirius",
+                            AnalyticsEvents.BOOKMARK_SET_ON to "true",
+                        ),
+                    AnalyticsEvents.BOOKMARK_SET_EVENT to
+                        mapOf(
+                            AnalyticsEvents.OBJECT_LOCKED_NAME to "Sirius",
+                            AnalyticsEvents.BOOKMARK_SET_ON to "false",
+                        ),
+                ).inOrder()
+        }
+
+    @Test
+    fun `a double tap on the bookmark saves and unsaves - not saves twice`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
+            val vm = viewModel()
+            vm.show(SIRIUS_ID)
+            runCurrent()
+            analytics.events.clear()
+
+            vm.toggleSaved()
+            vm.toggleSaved()
+            runCurrent()
+
+            assertThat(savedObjects.entries.first()).isEmpty()
+            assertThat(analytics.events.map { it.params[AnalyticsEvents.BOOKMARK_SET_ON] })
+                .containsExactly("true", "false")
+                .inOrder()
+        }
+
+    @Test
+    fun `a bookmark write that fails logs the error and no event`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
+            savedObjects =
+                object : SearchEntryStore by FakeSearchEntryStore() {
+                    override suspend fun add(entry: SearchEntry) =
+                        throw IllegalStateException("disk")
+                }
+            val vm = viewModel()
+            backgroundScope.launch { vm.saved.collect {} }
+            vm.show(SIRIUS_ID)
+            runCurrent()
+            analytics.events.clear()
+
+            vm.toggleSaved()
+            runCurrent()
+
+            assertThat(vm.saved.value).isFalse()
+            assertThat(loggedErrors).hasSize(1)
+            assertThat(analytics.events.map { it.name })
+                .doesNotContain(AnalyticsEvents.BOOKMARK_SET_EVENT)
+        }
+
+    @Test
+    fun `the bookmark follows the card shown and does nothing with no card`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
+            savedObjects.add(SearchEntry.Object(SIRIUS_ID, "Sirius"))
+            val vm = viewModel()
+            backgroundScope.launch { vm.saved.collect {} }
+            vm.toggleSaved()
+            runCurrent()
+            assertThat(savedObjects.entries.first()).hasSize(1)
+            assertThat(vm.saved.value).isFalse()
+
+            vm.show(SIRIUS_ID)
+            runCurrent()
+            assertThat(vm.saved.value).isTrue()
+            vm.dismiss()
+            runCurrent()
+            assertThat(vm.saved.value).isFalse()
+        }
 
     @Test
     fun `show opens the card for an id and dismiss closes it`() =

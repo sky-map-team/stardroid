@@ -135,6 +135,20 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
   - The tip reads "Tip: you can also type coordinates, like **5h35m −5**" and replaces the
     old supporting-text hint. It sits first, under the chips: at the bottom it was often
     under the keyboard, and it's for someone about to type.
+- **As built (slice E2, decision 9):**
+  - **Saved** sits above Recent: the three most recently saved, as result rows with the
+    visibility line, then **All n** at the heading's end when there are more than three. The
+    order is newest saved first, not what is up first, so the list doesn't move about through
+    the night. Before anything is saved it shows one line, "Tap the bookmark on any info card
+    to save it here.", since the card is the only way in.
+  - **All n** swaps the empty state for the whole list, headed Saved, as a browse chip swaps
+    in its category. Back, the field's ←, typing or a chip leave it.
+  - The store is `SearchLists.saved`, beside Recent, with no cap. A saved satellite that
+    isn't tracked now (the feature off, its elements gone) keeps its row under the name it
+    was saved with.
+  - The card's bookmark is described in `info-card-visual-refresh.md` (V14). Every card the
+    app opens has it, on the map, in the gallery and on iOS; the warm welcome's sample card
+    doesn't.
 - **ⓘ on each row** opens the card without going to the object. A card opened from the
   search view offers **Find**, which goes there.
 - **Near misses** show "No match for 'betelguese'. Did you mean:" with the close
@@ -280,7 +294,7 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
    anything in the sky, and it names the section: **Saved**, not Favorites. The search
    view's empty state shows a **Saved** section above Recent (frame 1): result rows with
    the visibility line, so it doubles as "is anything I saved up?", the first few and
-   then **All n**.
+   then **All n** (as built: three, newest first; All n opens the whole list in the view).
    Kept on the device, like Recent. Picking one logs `search` with `search_source` `saved`;
    adding or removing logs `bookmark_set_ev` (`object_name`, `on`), with the privacy-policy change.
 
