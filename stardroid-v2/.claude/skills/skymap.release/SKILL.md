@@ -76,8 +76,9 @@ Confirm with the user rather than assuming "both" just because both are due.
 3. **If a release name is new** (minor bump), record it in two places per new name — skip for
    point releases that keep an existing name:
    - `docs/release-names.md`: add a row at the top of the v2 "Used names" table (icon, name,
-     Wikipedia link and a one-line description of the mission). Put `_unreleased (<version> beta)_`
-     in "First released" for now.
+     Wikipedia link and a one-line description of the mission, followed by a sentence tying the name
+     to the release's headline feature). Put `_unreleased (<version> beta)_` in "First released"
+     for now. If the name already has a `_proposed_` row, update it instead of adding another.
    - `whats_new_content` (Android) and/or `whats_new_content_ios` (iOS) in
      `shared/ui/src/commonMain/res/values/whatsnew.xml`: replace the closing
      `<h2>About the release name</h2>` section with one or two sentences on the new namesake (same
