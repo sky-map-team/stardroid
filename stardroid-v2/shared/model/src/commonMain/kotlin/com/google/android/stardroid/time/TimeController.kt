@@ -39,6 +39,15 @@ enum class TimeTravelState {
 }
 
 /**
+ * One time-travel trip: [departure] is the app clock's instant when Go was pressed, and [number]
+ * tells consecutive trips apart even when one starts during the previous trip's glide home.
+ */
+data class TimeTravelTrip(
+    val departure: Instant,
+    val number: Int,
+)
+
+/**
  * The app's single time source — the D13 "shared clock bus" that D41 flagged as debt. Every
  * time consumer (layers via the registry, `MapViewModel`'s local frame and sky gradient,
  * `TimeTravelViewModel`'s readout) sees the same instant stream, so the dome, horizon, and
@@ -66,6 +75,15 @@ class TimeController(
     private val _state = MutableStateFlow(TimeTravelState.REAL_TIME)
     val state: StateFlow<TimeTravelState> = _state.asStateFlow()
 
+    private val _trip = MutableStateFlow<TimeTravelTrip?>(null)
+
+    /**
+     * The trip the app clock is on, or null on the wall clock. Unlike [state] it lasts until the
+     * glide home lands, so the map holds its anchor through that sweep. Going again mid-trip
+     * keeps the trip; going again during the glide home starts a new one.
+     */
+    val trip: StateFlow<TimeTravelTrip?> = _trip.asStateFlow()
+
     private val _rateSecondsPerSecond = MutableStateFlow(0.0)
 
     /** The travel playback rate in simulated seconds per wall second; 0 while frozen. */
@@ -92,6 +110,7 @@ class TimeController(
                         // May flip state → flatMapLatest restarts this pacer under the new
                         // cadence rules; the loop below never sees a stale state.
                         promoteArrival()
+                        settleHome()
                         delay(
                             if (state == TimeTravelState.REAL_TIME &&
                                 clock.mode == TransitioningClock.Mode.REAL_TIME
@@ -109,6 +128,9 @@ class TimeController(
     /** Glides the clock to [target], arriving frozen (v1: entering travel pauses playback). */
     fun goTimeTravel(target: Instant) =
         lock.withLock {
+            if (_state.value == TimeTravelState.REAL_TIME) {
+                _trip.value = TimeTravelTrip(now(), (_trip.value?.number ?: 0) + 1)
+            }
             clock.goTimeTravel(target.toEpochMilliseconds())
             _rateSecondsPerSecond.value = travelClock.rateSecondsPerSecond
             _state.value = TimeTravelState.TRANSITIONING
@@ -146,6 +168,16 @@ class TimeController(
                 clock.mode == TransitioningClock.Mode.TIME_TRAVEL
             ) {
                 _state.value = TimeTravelState.TRAVELLING
+            }
+        }
+
+    // A collector may handle the landing tick after this clears; MapViewModel allows for that.
+    private fun settleHome() =
+        lock.withLock {
+            if (_state.value == TimeTravelState.REAL_TIME &&
+                clock.mode == TransitioningClock.Mode.REAL_TIME
+            ) {
+                _trip.value = null
             }
         }
 

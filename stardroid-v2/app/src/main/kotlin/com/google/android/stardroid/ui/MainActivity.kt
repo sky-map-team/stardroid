@@ -237,6 +237,7 @@ class MainActivity : ComponentActivity() {
                     ephemeris = MeeusEphemeris,
                     timeFlow = timeController.times,
                     now = timeController::now,
+                    timeTravelTrip = timeController.trip,
                     analytics = analytics,
                     frameTicker = ChoreographerFrameTicker,
                 )

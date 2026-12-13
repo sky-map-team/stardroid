@@ -132,6 +132,56 @@ class TimeControllerTest {
         }
 
     @Test
+    fun `a trip lasts from departure until the glide home lands`() =
+        runTest {
+            val controller = controller()
+            val times = mutableListOf<Instant>()
+            collectTimes(controller, times)
+            runCurrent()
+            assertThat(controller.trip.value).isNull()
+
+            val departure = controller.now()
+            controller.goTimeTravel(instantAt(5_000_000L))
+            assertThat(controller.trip.value).isEqualTo(TimeTravelTrip(departure, 1))
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+            runCurrent()
+
+            // Going again mid-trip is the same trip.
+            controller.goTimeTravel(instantAt(6_000_000L))
+            assertThat(controller.trip.value?.number).isEqualTo(1)
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+            runCurrent()
+
+            controller.returnToRealTime()
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS / 2)
+            runCurrent()
+            assertThat(controller.state.value).isEqualTo(TimeTravelState.REAL_TIME)
+            assertThat(controller.trip.value?.number).isEqualTo(1)
+
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS + TimeController.TRAVEL_TICK_MS)
+            runCurrent()
+            assertThat(controller.trip.value).isNull()
+        }
+
+    @Test
+    fun `going again during the glide home starts a new trip from mid-glide`() =
+        runTest {
+            val controller = controller()
+            collectTimes(controller, mutableListOf())
+            controller.goTimeTravel(instantAt(5_000_000L))
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+            runCurrent()
+            controller.returnToRealTime()
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS / 2)
+            runCurrent()
+
+            val midGlide = controller.now()
+            controller.goTimeTravel(instantAt(7_000_000L))
+
+            assertThat(controller.trip.value).isEqualTo(TimeTravelTrip(midGlide, 2))
+        }
+
+    @Test
     fun `wallNow ignores travel`() =
         runTest {
             val controller = controller()

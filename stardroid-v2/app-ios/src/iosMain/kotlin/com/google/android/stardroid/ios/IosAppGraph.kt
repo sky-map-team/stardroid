@@ -813,6 +813,7 @@ class IosAppGraph(
             ephemeris = MeeusEphemeris,
             timeFlow = timeController.times,
             now = timeController::now,
+            timeTravelTrip = timeController.trip,
             frameTicker = DisplayLinkFrameTicker(),
             analytics = analytics,
         )

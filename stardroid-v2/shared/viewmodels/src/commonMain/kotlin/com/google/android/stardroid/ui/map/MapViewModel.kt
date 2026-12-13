@@ -37,6 +37,7 @@ import com.google.android.stardroid.sensors.MagneticDeclinationSource
 import com.google.android.stardroid.sensors.OrientationSource
 import com.google.android.stardroid.settings.Settings
 import com.google.android.stardroid.settings.SkySettings
+import com.google.android.stardroid.time.TimeTravelTrip
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
@@ -66,6 +67,18 @@ import kotlin.math.exp
 
 /** Where the camera comes from (D14): the sensor pipeline, or the user's fingers. */
 enum class ReferenceFrame { SENSOR, MANUAL }
+
+/**
+ * What a manual-mode camera holds still while time travel moves the clock (time-travel.md,
+ * Part 1). Sensor mode is ground-anchored by physics, whatever this says.
+ */
+enum class TimeTravelAnchor {
+    /** Alt/az: the horizon and compass stay put and the sky wheels past. */
+    GROUND,
+
+    /** RA/Dec: the stars stay put and the horizon sweeps — manual mode's real-time behavior. */
+    SKY,
+}
 
 /**
  * Whether the layer rail shows its name labels on this chrome reveal, and whether this is the
@@ -98,6 +111,8 @@ class MapViewModel(
     private val ephemeris: Ephemeris,
     private val timeFlow: Flow<Instant>,
     private val now: () -> Instant,
+    // `TimeController.trip`: non-null while off the wall clock, including both sweeps.
+    private val timeTravelTrip: StateFlow<TimeTravelTrip?>,
     private val analytics: Analytics = NoOpAnalytics,
     // No default: the production ticker is the platform's display clock (Android's Choreographer),
     // which shared code cannot name.
@@ -113,6 +128,21 @@ class MapViewModel(
 
     private val _camera = MutableStateFlow(SkyCamera(INITIAL_LOS, INITIAL_UP, INITIAL_FOV_DEG))
     val camera: StateFlow<SkyCamera> = _camera.asStateFlow()
+
+    // Session state by decision (time-travel.md): each trip starts at ground.
+    private val _timeTravelAnchor = MutableStateFlow(TimeTravelAnchor.GROUND)
+
+    /** What the manual camera holds while travelling; consulted only while travel is engaged. */
+    val timeTravelAnchor: StateFlow<TimeTravelAnchor> = _timeTravelAnchor.asStateFlow()
+
+    fun setTimeTravelAnchor(anchor: TimeTravelAnchor) {
+        if (_referenceFrame.value != ReferenceFrame.MANUAL) return
+        _timeTravelAnchor.value = anchor
+    }
+
+    // The last clock tick, and whether travel was engaged when it was handled.
+    private var anchorTime: Instant? = null
+    private var anchorTickEngaged = false
 
     val nightMode: StateFlow<Boolean> =
         settings.nightMode.stateIn(viewModelScope, SharingStarted.Eagerly, false)
@@ -460,7 +490,15 @@ class MapViewModel(
         // The clock bus paces the local frame: every ~minute in real time (the sky drifts
         // ~0.25°/min), every tick under time travel so sensor pointing sweeps with the clock.
         viewModelScope.launch {
-            timeFlow.collect { time -> refreshLocalFrame(time) }
+            timeFlow.collect { time ->
+                refreshLocalFrame(time)
+                reanchor(time, _localFrame.value)
+            }
+        }
+        viewModelScope.launch {
+            timeTravelTrip.collect { trip ->
+                if (trip != null) _timeTravelAnchor.value = TimeTravelAnchor.GROUND
+            }
         }
         viewModelScope.launch {
             _referenceFrame.collectLatest { frame ->
@@ -615,8 +653,14 @@ class MapViewModel(
                 ),
             )
         }
-        // AR requires sensor mode (D64): taking the map by hand turns the camera layer off.
-        if (frame == ReferenceFrame.MANUAL && _arMode.value) setArMode(false)
+        if (frame == ReferenceFrame.MANUAL) {
+            // AR requires sensor mode (D64): taking the map by hand turns the camera layer off.
+            if (_arMode.value) setArMode(false)
+            // Auto → manual inherits the ground the sensors were holding (time-travel.md).
+            if (_referenceFrame.value == ReferenceFrame.SENSOR) {
+                _timeTravelAnchor.value = TimeTravelAnchor.GROUND
+            }
+        }
         stopFling()
         stopLeveling()
         _referenceFrame.value = frame
@@ -1099,6 +1143,52 @@ class MapViewModel(
         if (_referenceFrame.value != ReferenceFrame.SENSOR) return
         lastOrientation?.let { resolveSensorCamera(it) }
     }
+
+    /**
+     * Holds a manual camera's alt/az under the ground anchor (time-travel.md, Part 1) by rotating
+     * it from the last tick's local frame to this one's. `up` rides the same rotation, so looking
+     * straight up or down is not degenerate. True-north axes, so neither the declination model
+     * nor drag-to-align can swing a manual view.
+     */
+    private fun reanchor(
+        time: Instant,
+        to: LocalFrame,
+    ) {
+        val trip = timeTravelTrip.value
+        // From the departure, not the last real-time tick (up to a minute stale). The glide
+        // home's last tick can arrive after `trip` clears, so it is carried too.
+        val fromTime = if (anchorTickEngaged) anchorTime else trip?.departure
+        val carrying = anchorTickEngaged || trip != null
+        anchorTime = time
+        anchorTickEngaged = trip != null
+        if (fromTime == null ||
+            !carrying ||
+            _referenceFrame.value != ReferenceFrame.MANUAL ||
+            _timeTravelAnchor.value != TimeTravelAnchor.GROUND
+        ) {
+            return
+        }
+        // Both ends at the current location, so a location change only moves the camera
+        // through the time step and never jumps it.
+        val location = currentLocation
+        val from = SkyModel.localFrame(fromTime, location)
+        val cam = _camera.value
+        val los = carry(cam.lineOfSight, from, to).normalized()
+        val carriedUp = carry(cam.up, from, to)
+        // Rounding only: strip any drift off perpendicular so it cannot build up over a trip.
+        val up = (carriedUp - los * (carriedUp dot los)).normalized()
+        _camera.value = SkyCamera(los, up, cam.fovDeg)
+    }
+
+    /** [v] with the same north/up/east components in [to] as it had in [from]. */
+    private fun carry(
+        v: Vector3,
+        from: LocalFrame,
+        to: LocalFrame,
+    ): Vector3 =
+        to.trueNorth * (v dot from.trueNorth) +
+            to.up * (v dot from.up) +
+            to.trueEast * (v dot from.trueEast)
 
     // [time] defaults to a fresh sample for non-clock triggers (a location change), but the
     // clock-bus collector passes the exact emitted Instant so the local frame stays phase-locked
