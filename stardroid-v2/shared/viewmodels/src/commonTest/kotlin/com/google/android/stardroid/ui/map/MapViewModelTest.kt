@@ -1506,6 +1506,42 @@ class MapViewModelTest {
         }
 
     @Test
+    fun `the first few anchor changes are explained and later ones are not`() =
+        testScope.runCurrentTest {
+            val vm = viewModel(sensors = false)
+            val hints = mutableListOf<TimeTravelAnchor>()
+            backgroundScope.launch { vm.anchorHints.collect { hints += it } }
+            runCurrent()
+            depart()
+
+            val picks =
+                List(MapViewModel.ANCHOR_HINTS + 2) {
+                    if (it % 2 == 0) TimeTravelAnchor.SKY else TimeTravelAnchor.GROUND
+                }
+            for (pick in picks) {
+                vm.setTimeTravelAnchor(pick)
+                runCurrent()
+            }
+
+            assertThat(hints).isEqualTo(picks.take(MapViewModel.ANCHOR_HINTS))
+            assertThat(settings.anchorHintsShownState.value).isEqualTo(MapViewModel.ANCHOR_HINTS)
+        }
+
+    @Test
+    fun `picking the anchor already held - or one in sensor mode - gives no hint`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            runCurrent()
+            depart()
+            vm.setTimeTravelAnchor(TimeTravelAnchor.SKY)
+            vm.setReferenceFrame(ReferenceFrame.MANUAL)
+            vm.setTimeTravelAnchor(TimeTravelAnchor.GROUND)
+            runCurrent()
+
+            assertThat(settings.anchorHintsShownState.value).isEqualTo(0)
+        }
+
+    @Test
     fun `each new trip starts at ground`() =
         testScope.runCurrentTest {
             val vm = viewModel(sensors = false)

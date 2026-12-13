@@ -17,13 +17,21 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.displayCutout
 import androidx.compose.foundation.layout.displayCutoutPadding
+import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.ime
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ButtonDefaults
@@ -70,6 +78,7 @@ import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelState
 import com.google.android.stardroid.ui.calibration.CompassCalibrationViewModel
 import com.google.android.stardroid.ui.common.SystemBackHandler
+import com.google.android.stardroid.ui.common.rememberDateTimeFormatter
 import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.location.LocationSheet
 import com.google.android.stardroid.ui.location.LocationStateDialogs
@@ -93,8 +102,11 @@ import com.google.android.stardroid.ui.resources.label_size_hint_action
 import com.google.android.stardroid.ui.resources.label_size_hint_message
 import com.google.android.stardroid.ui.resources.no_sensor_warning
 import com.google.android.stardroid.ui.resources.no_sensor_warning_dismiss
+import com.google.android.stardroid.ui.resources.share_sky_time_label
 import com.google.android.stardroid.ui.resources.snackbar_action_undo
 import com.google.android.stardroid.ui.resources.sun_wont_set_message
+import com.google.android.stardroid.ui.resources.time_travel_anchor_ground_hint
+import com.google.android.stardroid.ui.resources.time_travel_anchor_sky_hint
 import com.google.android.stardroid.ui.resources.time_travel_event_unavailable
 import com.google.android.stardroid.ui.search.GuidancePhase
 import com.google.android.stardroid.ui.search.SearchChip
@@ -105,10 +117,12 @@ import com.google.android.stardroid.ui.search.SearchView
 import com.google.android.stardroid.ui.search.SearchViewModel
 import com.google.android.stardroid.ui.search.TargetStatus
 import com.google.android.stardroid.ui.search.rememberSearchRingState
+import com.google.android.stardroid.ui.timetravel.TimeTravelChip
 import com.google.android.stardroid.ui.timetravel.TimeTravelDialog
 import com.google.android.stardroid.ui.timetravel.TimeTravelFlash
 import com.google.android.stardroid.ui.timetravel.TimeTravelPlayer
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
+import com.google.android.stardroid.ui.timetravel.sharedSkyTimeLabel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
@@ -172,7 +186,9 @@ fun MapScreen(
     // The location sheet's map preview; null leaves the preview out.
     mapApiKey: String? = null,
     // Null leaves sharing out: the SHARE_SKY experiment is off, or the platform can't share yet.
-    onShareSky: (() -> Unit)? = null,
+    // timeLabel is what to print on the image while time travelling, when the drawn sky isn't
+    // the present one.
+    onShareSky: ((timeLabel: String?) -> Unit)? = null,
     // Null leaves the Widgets row out: no widget is on offer.
     onOpenWidgets: (() -> Unit)? = null,
     // The object card's moon-widget promotion; null leaves it out.
@@ -255,7 +271,12 @@ fun MapScreen(
     }
     var screenSize by remember { mutableStateOf(IntSize.Zero) }
     val bottomEdge = remember { BottomEdgeTracker() }
-    var timeTravelPlayerHeightPx by remember { mutableIntStateOf(0) }
+    // Saveable for rotation only: every trip starts expanded.
+    var playerCollapsed by rememberSaveable { mutableStateOf(false) }
+    val travelling = timeTravelState != TimeTravelState.REAL_TIME
+    LaunchedEffect(travelling) { if (!travelling) playerCollapsed = false }
+    var playerHeightPx by remember { mutableIntStateOf(0) }
+    var chipHeightPx by remember { mutableIntStateOf(0) }
     // Identify needs px-per-dp to size its label-inclusive tap tolerance.
     val tapDensity = LocalDensity.current.density
 
@@ -319,6 +340,8 @@ fun MapScreen(
     val autoLevelOffMessage = stringResource(Res.string.auto_level_off_toast)
     val alignmentResetMessage = stringResource(Res.string.hud_alignment_reset_message)
     val arAutoModeMessage = stringResource(Res.string.ar_auto_mode_snackbar)
+    val groundAnchorHint = stringResource(Res.string.time_travel_anchor_ground_hint)
+    val skyAnchorHint = stringResource(Res.string.time_travel_anchor_sky_hint)
 
     // Only over the bare map, so the reminder never lands on a sheet the user is working in.
     val scope = rememberCoroutineScope()
@@ -409,6 +432,17 @@ fun MapScreen(
                     duration = SnackbarDuration.Short,
                 )
             if (result == SnackbarResult.ActionPerformed) mapViewModel.undoAlignmentDrag()
+        }
+    }
+    LaunchedEffect(Unit) {
+        mapViewModel.anchorHints.collect { anchor ->
+            snackbarHostState.showSnackbar(
+                when (anchor) {
+                    TimeTravelAnchor.GROUND -> groundAnchorHint
+                    TimeTravelAnchor.SKY -> skyAnchorHint
+                },
+                duration = SnackbarDuration.Short,
+            )
         }
     }
     // The once-ever label-size hint, fired on the first deep zoom: answers "why didn't the
@@ -564,6 +598,16 @@ fun MapScreen(
         // the HUD flow cold while hidden (WhileSubscribed). The visible/hidden *look* is
         // MapChrome's per-zone `visible` below.
         val chromeShown = chromeVisible
+        val landscape = isLandscapeWindow()
+        val playerForm = timeTravelPlayerForm(travelling, playerCollapsed, chromeShown)
+        // What the chrome makes room for. Keyed on the collapse choice rather than on
+        // playerForm, so nothing jumps while the chrome is sliding away.
+        val chromePlayerHeight =
+            if (travelling && !playerCollapsed) {
+                with(LocalDensity.current) { playerHeightPx.toDp() }
+            } else {
+                0.dp
+            }
         AnimatedVisibility(
             visible = chromeShown,
             enter = EnterTransition.None,
@@ -584,12 +628,12 @@ fun MapScreen(
             val hudEnabled by layersViewModel.hudEnabled.collectAsStateWithLifecycle()
             val arUi by mapViewModel.arUi.collectAsStateWithLifecycle()
             val arSpecs by mapViewModel.arCameraSpecs.collectAsStateWithLifecycle()
-            // The time-travel player can reach into the HUD's top-right corner (always in
+            // The time-travel chip can reach into the HUD's top-right corner (always in
             // portrait; in landscape once the HUD steps left of the action column), so the HUD
-            // steps down below it while travel is engaged, whatever the width.
+            // steps down below it, whatever the width.
             val hudTopClearance =
-                if (timeTravelState != TimeTravelState.REAL_TIME) {
-                    with(LocalDensity.current) { timeTravelPlayerHeightPx.toDp() } + 8.dp
+                if (travelling && playerCollapsed) {
+                    with(LocalDensity.current) { chipHeightPx.toDp() } + 8.dp
                 } else {
                     0.dp
                 }
@@ -618,6 +662,7 @@ fun MapScreen(
                 visible = zonesVisible,
                 railLabels = railLabels,
                 hudTopClearance = hudTopClearance,
+                playerHeight = chromePlayerHeight,
                 toggles = layerToggles,
                 onToggleLayer = { id, enabled -> layersViewModel.setEnabled(id, enabled) },
                 nightMode = nightMode,
@@ -658,6 +703,9 @@ fun MapScreen(
                 onOpenTimeTravel = {
                     mapViewModel.logMenuItem(AnalyticsEvents.TIME_TRAVEL_OPENED_LABEL)
                     showTimeTravelDialog = true
+                    playerCollapsed = false
+                    // The player rides the chrome, so the entry flash mustn't hide it.
+                    chromeToggledByUser = true
                 },
                 onOpenLayersSheet = {
                     layersSheetFocus = null
@@ -672,30 +720,55 @@ fun MapScreen(
             )
         }
 
-        // The player shows from the moment travel engages (v1 showed it before the sweep
-        // finished) and hides the moment the user heads home.
-        if (timeTravelState != TimeTravelState.REAL_TIME) {
-            Box(
-                Modifier
-                    .align(Alignment.TopCenter)
-                    // Android's fullscreen theme hides the status bar, so statusBarsPadding()
-                    // alone resolves to ~0 and the player slides under a camera cutout. Add the
-                    // cutout inset so it clears the notch on every device.
-                    .statusBarsPadding()
-                    .displayCutoutPadding()
-                    .padding(8.dp)
-                    // Measured after the padding, so this is the player itself; the HUD uses
-                    // it to step out of the way.
-                    .onSizeChanged { timeTravelPlayerHeightPx = it.height },
-            ) {
-                val anchor by mapViewModel.timeTravelAnchor.collectAsStateWithLifecycle()
-                TimeTravelPlayer(
-                    timeTravelViewModel,
-                    anchor = anchor,
-                    anchorSelectable = referenceFrame == ReferenceFrame.MANUAL,
-                    onAnchorSelected = mapViewModel::setTimeTravelAnchor,
-                )
-            }
+        // Hidden at home; the chip or the expanded player while travelling.
+        when (playerForm) {
+            TimeTravelPlayerForm.HIDDEN -> Unit
+            TimeTravelPlayerForm.CHIP ->
+                Box(
+                    Modifier
+                        .align(Alignment.TopCenter)
+                        // Android's fullscreen theme hides the status bar, so
+                        // statusBarsPadding() alone resolves to ~0 and the chip slides under a
+                        // camera cutout. Add the cutout inset so it clears the notch.
+                        .statusBarsPadding()
+                        .displayCutoutPadding()
+                        .padding(8.dp)
+                        // Measured after the padding, so this is the chip itself.
+                        .onSizeChanged { chipHeightPx = it.height },
+                ) {
+                    TimeTravelChip(
+                        timeTravelViewModel,
+                        onClick = {
+                            playerCollapsed = false
+                            chromeToggledByUser = true
+                            chromeVisible = true
+                        },
+                    )
+                }
+            TimeTravelPlayerForm.EXPANDED ->
+                Box(
+                    Modifier
+                        .align(Alignment.BottomCenter)
+                        .navigationBarsPadding()
+                        .windowInsetsPadding(
+                            WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal),
+                        ).padding(
+                            start = playerSidePadding(landscape),
+                            end = playerSidePadding(landscape),
+                            bottom = playerBottomPadding(landscape),
+                        ).onSizeChanged { playerHeightPx = it.height }
+                        // The search chip sits above the player.
+                        .claimsBottomEdge(bottomEdge),
+                ) {
+                    val anchor by mapViewModel.timeTravelAnchor.collectAsStateWithLifecycle()
+                    TimeTravelPlayer(
+                        timeTravelViewModel,
+                        anchor = anchor,
+                        anchorSelectable = referenceFrame == ReferenceFrame.MANUAL,
+                        onAnchorSelected = mapViewModel::setTimeTravelAnchor,
+                        onCollapse = { playerCollapsed = true },
+                    )
+                }
         }
 
         if (showLayersSheet) {
@@ -918,22 +991,42 @@ fun MapScreen(
 
         // "Photograph the moment" while the camera is live (camera-ar-mode.md slice 4). Outside
         // the chrome gate so hiding the controls for a clear view doesn't take the shutter too.
-        val landscape = isLandscapeWindow()
         val shutterShown = arModeOn && hasArCamera && onShareSky != null
+        val expandedPlayerHeight =
+            if (playerForm == TimeTravelPlayerForm.EXPANDED) chromePlayerHeight else 0.dp
         if (shutterShown) {
+            val formatDateTime = rememberDateTimeFormatter()
+            val timeLabelTemplate = stringResource(Res.string.share_sky_time_label)
             ShareShutter(
-                onClick = { onShareSky?.invoke() },
+                onClick = {
+                    onShareSky?.invoke(
+                        sharedSkyTimeLabel(
+                            timeTravelViewModel.state.value,
+                            timeTravelViewModel.currentTime.value,
+                            timeLabelTemplate,
+                            formatDateTime,
+                        ),
+                    )
+                },
+                // Landscape: under the right thumb, just inside the action column.
                 modifier =
-                    Modifier
-                        .align(Alignment.BottomCenter)
-                        .navigationBarsPadding()
-                        .padding(bottom = shutterBottomPadding(landscape))
-                        .claimsBottomEdge(bottomEdge),
+                    if (landscape) {
+                        Modifier
+                            .align(Alignment.CenterEnd)
+                            .windowInsetsPadding(WindowInsets.safeDrawing.exclude(WindowInsets.ime))
+                            .padding(end = ACTION_COLUMN_CLEARANCE)
+                    } else {
+                        Modifier
+                            .align(Alignment.BottomCenter)
+                            .navigationBarsPadding()
+                            .padding(bottom = shutterBottomPadding(expandedPlayerHeight))
+                            .claimsBottomEdge(bottomEdge)
+                    },
             )
         }
 
         // One host for every transient notice on the map (the six v1 toast sites).
-        // Above the AR shutter when it is up, so a snackbar never covers it.
+        // Above the time-travel player and the AR shutter, so a snackbar never covers them.
         MapSnackbarHost(
             snackbarHostState,
             modifier =
@@ -943,11 +1036,7 @@ fun MapScreen(
                     .padding(horizontal = SNACKBAR_SIDE_CLEARANCE)
                     .padding(
                         bottom =
-                            if (shutterShown) {
-                                shutterBottomPadding(landscape) + SHUTTER_SIZE + 8.dp
-                            } else {
-                                16.dp
-                            },
+                            snackbarBottomPadding(landscape, shutterShown, expandedPlayerHeight),
                     ).claimsBottomEdge(bottomEdge),
         )
     }

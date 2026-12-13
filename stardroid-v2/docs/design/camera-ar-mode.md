@@ -237,6 +237,12 @@ Deferred to its own design pass once Part 1 exists, but the exploration so far:
   plus likely a transient in-AR shutter affordance, since "photograph the moment" is most
   compelling while the camera layer is live. Layout choice (overlay vs side-by-side) at
   share time — a small two-option sheet with thumbnails.
+- **Where the shutter sits** (built): under the thumb of the usual grip. A portrait phone is
+  held in one hand, so the shutter is at bottom centre, above the time-travel player when that
+  is expanded. A landscape phone is held in both hands, and the bottom centre is the hardest
+  place to reach, so the shutter sits under the right thumb: centred vertically, just inside
+  the action column, as camera apps place theirs. That also keeps it off the bottom edge,
+  which in landscape the player already crowds. Firing it with the volume keys is #1542.
 - Works without the camera layer too (map-only capture + branding) — that's the cheap
   first slice of Share and useful on its own.
 

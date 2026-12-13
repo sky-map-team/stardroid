@@ -46,8 +46,12 @@ internal data class EdgeRect(
 /**
  * How far above the container's bottom a chip centred on [chipLeft]..[chipRight] must sit to
  * clear what owns the bottom edge: the highest of [owners] that overlaps it sideways and ends in
- * the container's lowest quarter, plus [gapPx]. Never less than [floorPx] (the resting place
- * with nothing there). Owners elsewhere, such as a column centred on the side edge, don't count.
+ * the container's lowest quarter, or rests on one that does, plus [gapPx]. Never less than
+ * [floorPx] (the resting place with nothing there). Owners elsewhere, such as a column centred
+ * on the side edge, don't count.
+ *
+ * The resting rule matters on a short screen, where a pile (a snackbar on the time-travel player)
+ * rises out of the lowest quarter.
  */
 internal fun chipBottomOffsetPx(
     container: EdgeRect,
@@ -57,15 +61,25 @@ internal fun chipBottomOffsetPx(
     floorPx: Float,
     gapPx: Float,
 ): Float {
-    val zoneTop = container.bottom - (container.bottom - container.top) * BOTTOM_ZONE_FRACTION
-    val clearance =
+    var reach = container.bottom - (container.bottom - container.top) * BOTTOM_ZONE_FRACTION
+    val unplaced =
         owners
-            .filter {
-                !it.isEmpty && it.right > chipLeft && it.left < chipRight && it.bottom > zoneTop
-            }
-            .maxOfOrNull { container.bottom - it.top }
-    return if (clearance == null) floorPx else maxOf(floorPx, clearance + gapPx)
+            .filter { !it.isEmpty && it.right > chipLeft && it.left < chipRight }
+            .toMutableList()
+    var pileTop: Float? = null
+    while (true) {
+        val joined = unplaced.filter { it.bottom > reach }
+        if (joined.isEmpty()) break
+        unplaced.removeAll(joined)
+        val top = minOf(pileTop ?: Float.MAX_VALUE, joined.minOf { it.top })
+        pileTop = top
+        reach = minOf(reach, top - STACKED_TOLERANCE_GAPS * gapPx)
+    }
+    return pileTop?.let { maxOf(floorPx, container.bottom - it + gapPx) } ?: floorPx
 }
+
+/** How far above the pile an owner's bottom may be and still rest on it, in [gapPx]s. */
+private const val STACKED_TOLERANCE_GAPS = 2f
 
 private const val BOTTOM_ZONE_FRACTION = 0.25f
 

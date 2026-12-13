@@ -35,7 +35,7 @@ search), and red-shifts in night mode through the theme (D46). No new visibility
    visibility surface decided in D64.
 
 Deliberately excluded: location and sensor health (diagnostics owns those), the clock (the
-time-travel player is the clock surface, top-centre), and constellation-under-crosshair
+time-travel player is the clock surface), and constellation-under-crosshair
 (needs IAU boundary data we don't ship; a future catalog pack could revisit).
 
 ## Placement
@@ -43,7 +43,7 @@ time-travel player is the clock surface, top-centre), and constellation-under-cr
 **Top-right corner**, padded by `WindowInsets.safeDrawing` (cutout-aware, R2.2/R2.4
 lessons). Rationale by elimination:
 
-- Top-centre belongs to the time-travel player.
+- Top-centre belongs to the time-travel chip; the HUD steps down below it.
 - Left edge belongs to the layer rail, which is vertically centred and, on short landscape
   screens, consumes nearly the full height (the D57 rail budget) — a top-left HUD would
   collide there.
