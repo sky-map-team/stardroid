@@ -25,7 +25,7 @@ def main():
     a = ap.parse_args()
 
     tz = ZoneInfo(a.tz)
-    noon = dt.datetime.fromisoformat(a.date).replace(hour=12, tzinfo=tz)
+    noon = dt.datetime.combine(dt.date.fromisoformat(a.date), dt.time(12), tzinfo=tz)
     start = noon.astimezone(dt.timezone.utc).replace(tzinfo=None)
 
     def local(d):

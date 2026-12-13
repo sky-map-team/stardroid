@@ -1,7 +1,7 @@
 ---
 name: skymap.social-post
 description: Turn a sky event (meteor shower, planet pairing, eclipse, aurora) into ready-to-post content for X, Instagram and TikTok - copy, app screenshots captured from a connected Android phone, and photo-carousel slides - and walk the maintainer through posting. Trigger on "social posts for the Geminids", "make an Instagram carousel", "post about tonight's event", "reply to this tweet about the shower", "draft X/TikTok/Instagram copy", or similar.
-dependencies: python>=3.8, adb, Pillow, ephem
+dependencies: python>=3.9, adb, Pillow, ephem
 ---
 
 # Sky Map social posts

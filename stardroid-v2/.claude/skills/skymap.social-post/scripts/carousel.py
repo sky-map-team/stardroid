@@ -30,7 +30,7 @@ FONT_DIR = os.environ.get("FONT_DIR", "/System/Library/Fonts/Supplemental/")
 
 
 def font(size, bold=False):
-    return ImageFont.truetype(FONT_DIR + ("Arial Bold.ttf" if bold else "Arial.ttf"), size)
+    return ImageFont.truetype(os.path.join(FONT_DIR, "Arial Bold.ttf" if bold else "Arial.ttf"), size)
 
 
 def wrap(d, text, fnt, maxw):
