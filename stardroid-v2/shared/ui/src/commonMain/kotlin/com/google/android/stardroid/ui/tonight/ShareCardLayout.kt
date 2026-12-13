@@ -9,7 +9,6 @@
 
 package com.google.android.stardroid.ui.tonight
 
-/** The Moon's bundled photo: the hero of last resort on a night with no pick and no planet. */
 internal const val MOON_IMAGE_REF = "planets/moon_lroc.webp"
 
 /** What the poster's big photo shows (share-object-card.md section 9a, item 3). */
@@ -63,7 +62,7 @@ internal data class ShareCardPlan(
     val header: TonightHeader?,
     val hero: ShareHero,
     val tiles: List<ShareCardTile>,
-    /** Set only when the card has room (a dull night or fewer than two tiles). */
+    /** Already dropped by the share data when the card has no room (TonightShareCard). */
     val next: ComingUpRow?,
 ) {
     /** Every bundled photo the poster needs, without repeats. */
@@ -85,5 +84,5 @@ internal fun shareCardPlan(state: TonightState): ShareCardPlan? {
     )
 }
 
-/** The link as printed: without the scheme, as the sketch shows it. */
+/** The link as printed, without the scheme (share-object-card.md section 9a). */
 internal fun shareCardLinkLabel(link: String): String = link.removePrefix("https://")
