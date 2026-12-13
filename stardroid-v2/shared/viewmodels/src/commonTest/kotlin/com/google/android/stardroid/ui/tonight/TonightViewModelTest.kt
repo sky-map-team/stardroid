@@ -102,6 +102,7 @@ class TonightViewModelTest {
                 NotificationText(TextSource { id, args -> "$id(${args.joinToString()})" }) { "t" },
                 formatTime = { "t" },
                 formatDate = { it.toString() },
+                formatDateMedium = { "${it.year} $it" },
                 formatHour = { "h$it" },
             )
         },
@@ -323,6 +324,63 @@ class TonightViewModelTest {
 
             assertThat(vm.state.value!!.window!!.kind).isEqualTo(NightKind.MIDNIGHT_SUN)
             assertThat(vm.state.value!!.timeline).isNull()
+        }
+
+    @Test
+    fun `the sheet keeps three rows while the share card draws from a wider fetch`() =
+        runTest(dispatcher) {
+            val vm = viewModel()
+            vm.open(SOURCE)
+            runCurrent()
+
+            val state = vm.state.value!!
+            assertThat(state.rows.size).isAtMost(SHEET_HIGHLIGHT_LIMIT)
+            val share = state.share!!
+            assertThat(share.date).isEqualTo("2024 2024-08-12")
+            assertThat(share.tiles.size).isAtMost(SHARE_EXTRA_TILES)
+        }
+
+    @Test
+    fun `a dull night still has a Moon and shows the next event`() =
+        runTest(dispatcher) {
+            val at = LocalDateTime(2024, 5, 3, 18, 0, 0).toInstant(TimeZone.UTC)
+            val vm = viewModel(at = at, location = DENVER)
+            vm.open(SOURCE)
+            runCurrent()
+
+            val share = vm.state.value!!.share!!
+            assertThat(share.moon.illuminationPercent in 0..100).isTrue()
+            if (share.tiles.isEmpty()) assertThat(share.next).isNotNull()
+        }
+
+    @Test
+    fun `an eclipse night has an eclipse tile and a midnight sun still has a Moon`() =
+        runTest(dispatcher) {
+            val eclipse = LocalDateTime(2025, 3, 14, 3, 0, 0).toInstant(TimeZone.UTC)
+            val vm = viewModel(at = eclipse, location = DENVER)
+            vm.open(SOURCE)
+            runCurrent()
+            assertThat(vm.state.value!!.share!!.tiles.first().kind).isEqualTo(ShareTileKind.ECLIPSE)
+
+            val noon = LocalDateTime(2024, 6, 21, 12, 0, 0).toInstant(TimeZone.UTC)
+            val sun = viewModel(location = LatLong(70.0, 25.0), at = noon)
+            sun.open(SOURCE)
+            runCurrent()
+            assertThat(sun.state.value!!.share).isNotNull()
+        }
+
+    @Test
+    fun `a southern hemisphere sheet mirrors the Moon and no location means no card`() =
+        runTest(dispatcher) {
+            val south = viewModel(location = LatLong(-33.87, 151.21))
+            south.open(SOURCE)
+            runCurrent()
+            assertThat(south.state.value!!.share!!.moon.mirrored).isTrue()
+
+            val none = viewModel(location = null)
+            none.open(SOURCE)
+            runCurrent()
+            assertThat(none.state.value!!.share).isNull()
         }
 
     @Test

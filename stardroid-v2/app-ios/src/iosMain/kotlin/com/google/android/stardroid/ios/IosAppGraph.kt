@@ -20,6 +20,7 @@ import com.google.android.stardroid.astronomy.MeeusEphemeris
 import com.google.android.stardroid.astronomy.PassSearch
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.catalog.CatalogRepository
+import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.data.RoomCatalogRepository
@@ -540,9 +541,11 @@ class IosAppGraph(
                     NotificationText(loadTextSource(), format),
                     format,
                     deviceDateFormat(),
+                    deviceDateMediumFormat(),
                     deviceHourFormat(),
                 )
             },
+            tileImage = { catalog().objectInfo(CelestialObjectId(it), locale.value)?.imageRef },
             analytics = analytics,
             pick = tonightPickCache::pick,
         )
