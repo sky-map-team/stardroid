@@ -267,9 +267,11 @@ disc is mirrored in the southern hemisphere, and times reveal the sender's time 
 in the privacy review (§7).
 
 **Gaps in today's data.**
-1. Moon phase name and waxing/waning are not in `TonightState`. Add a small `moon` field from the
-   ephemeris (`NightTimeline.moonIllumination` is null with no timeline, e.g. midnight sun).
-2. `formatDate` is short ("Mon 7 Dec"); a medium format with the year reads better months later.
+1. **Done.** Moon phase name and waxing/waning are in `TonightState.share.moon`, from the
+   ephemeris (`NightTimeline.moonIllumination` is null with no timeline, e.g. midnight sun). The
+   tiles and the next event are in `share.tiles` and `share.next`.
+2. **Done.** `formatDate` is short ("Mon 7 Dec"); `TonightState.share.date` is the medium format
+   with the year (`TonightWords.formatDateMedium`).
 3. The footer exists only on Android (`SkyShare.appendFooter`) and `share_text` is in `:app`
    resources. Move both to `:shared:ui`. No handle strings yet.
 4. The pick arrives late (`PickState.Loading`): Share waits for `Card` or falls back.

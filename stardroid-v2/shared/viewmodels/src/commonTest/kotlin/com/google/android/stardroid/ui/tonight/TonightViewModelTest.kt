@@ -23,6 +23,7 @@ import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.catalog.PickKind
 import com.google.android.stardroid.events.NightKind
 import com.google.android.stardroid.events.NightWindow
+import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.events.TimelineMark
 import com.google.android.stardroid.events.TonightPick
@@ -33,6 +34,7 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.surfaces.NotificationText
+import com.google.android.stardroid.surfaces.targetObjectId
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.text.TextSource
 import kotlinx.coroutines.CompletableDeferred
@@ -88,6 +90,8 @@ class TonightViewModelTest {
         location: LatLong? = LONDON,
         passes: suspend (LatLong) -> List<SatellitePass> = { emptyList() },
         notices: suspend () -> List<TonightNotice> = { emptyList() },
+        limit: Int = SHEET_HIGHLIGHT_LIMIT,
+        tileImage: (suspend (String) -> String?)? = null,
         analytics: Analytics = NoOpAnalytics,
         // A fake: the real replay takes seconds on the iOS simulator; TonightPickStateTest has it.
         pick: suspend (NightWindow, PickInputs) -> TonightPick? = { _, _ -> null },
@@ -109,6 +113,8 @@ class TonightViewModelTest {
         pickInputs = inputs,
         zone = { TimeZone.UTC },
         computeContext = dispatcher,
+        limit = limit,
+        tileImage = tileImage,
         analytics = analytics,
         pick = pick,
     )
@@ -327,30 +333,65 @@ class TonightViewModelTest {
         }
 
     @Test
-    fun `the sheet keeps three rows while the share card draws from a wider fetch`() =
+    fun `the share card draws from a wider fetch than the sheet lists`() =
         runTest(dispatcher) {
-            val vm = viewModel()
+            // 3 Aug 2024: three planets, then the full Moon in fourth place.
+            val at = LocalDateTime(2024, 8, 3, 18, 0, 0).toInstant(TimeZone.UTC)
+            val vm = viewModel(at = at, limit = 1)
             vm.open(SOURCE)
             runCurrent()
 
             val state = vm.state.value!!
-            assertThat(state.rows.size).isAtMost(SHEET_HIGHLIGHT_LIMIT)
+            assertThat(state.rows.size).isEqualTo(1)
+            val expected =
+                tonightSky(
+                    at,
+                    LONDON,
+                    listOf(PERSEIDS),
+                    TimeZone.UTC,
+                    limit = SHARE_HIGHLIGHT_FETCH,
+                )
+                    .highlights
+                    .filterNot { it is SkyEvent.MoonPhaseTonight || it is SkyEvent.BrightMoon }
+                    .map { it.targetObjectId }
+            assertThat(expected.size).isEqualTo(SHARE_EXTRA_TILES)
             val share = state.share!!
-            assertThat(share.date).isEqualTo("2024 2024-08-12")
-            assertThat(share.tiles.size).isAtMost(SHARE_EXTRA_TILES)
+            assertThat(share.tiles.map { it.objectId }).isEqualTo(expected)
+            assertThat(share.date).isEqualTo("2024 2024-08-03")
+        }
+
+    @Test
+    fun `a planet tile gets its photo from the lookup and a failing lookup leaves none`() =
+        runTest(dispatcher) {
+            val withImages = viewModel(tileImage = { "img/$it" })
+            withImages.open(SOURCE)
+            runCurrent()
+            val planets =
+                withImages.state.value!!.share!!.tiles.filter { it.kind == ShareTileKind.PLANET }
+            assertThat(planets.isNotEmpty()).isTrue()
+            planets.forEach { assertThat(it.imageRef).isEqualTo("img/${it.objectId}") }
+
+            val failing = viewModel(tileImage = { error("catalog is down") })
+            failing.open(SOURCE)
+            runCurrent()
+            val share = failing.state.value!!.share!!
+            assertThat(share.tiles.isNotEmpty()).isTrue()
+            share.tiles.forEach { assertThat(it.imageRef).isNull() }
         }
 
     @Test
     fun `a dull night still has a Moon and shows the next event`() =
         runTest(dispatcher) {
             val at = LocalDateTime(2024, 5, 3, 18, 0, 0).toInstant(TimeZone.UTC)
+            val sky = tonightSky(at, DENVER, listOf(PERSEIDS), TimeZone.UTC, limit = 4)
+            assertThat(sky.worthAnnouncing).isFalse()
             val vm = viewModel(at = at, location = DENVER)
             vm.open(SOURCE)
             runCurrent()
 
             val share = vm.state.value!!.share!!
-            assertThat(share.moon.illuminationPercent in 0..100).isTrue()
-            if (share.tiles.isEmpty()) assertThat(share.next).isNotNull()
+            assertThat(share.tiles).isEmpty()
+            assertThat(share.next).isNotNull()
         }
 
     @Test

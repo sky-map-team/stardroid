@@ -55,8 +55,7 @@ private fun dateFormatter(template: String): (LocalDate) -> String {
 }
 
 // "Sat 13 Dec 2026": deviceDateFormat with the year.
-internal fun deviceDateMediumFormat(): (LocalDate) -> String =
-    dateFormatter("EEEdMMMy")
+internal fun deviceDateMediumFormat(): (LocalDate) -> String = dateFormatter("EEEdMMMy")
 
 /** An hour of the day alone, in the device's clock style: "18" or "6 PM". */
 internal fun deviceHourFormat(): (Int) -> String {

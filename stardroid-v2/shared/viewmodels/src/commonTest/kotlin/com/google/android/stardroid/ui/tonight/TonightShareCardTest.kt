@@ -12,6 +12,8 @@ package com.google.android.stardroid.ui.tonight
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.SolarSystemBody
+import com.google.android.stardroid.astronomy.illuminationPercent
+import com.google.android.stardroid.astronomy.moonWidgetModel
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
@@ -22,6 +24,7 @@ import com.google.android.stardroid.surfaces.HighlightDot
 import com.google.android.stardroid.surfaces.NotificationText
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.text.TextSource
+import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toInstant
@@ -43,10 +46,11 @@ class TonightShareCardTest {
     private fun card(
         events: List<SkyEvent>,
         location: LatLong? = LONDON,
+        time: Instant = at,
         dull: Boolean = false,
         comingUp: List<ComingUpRow> = emptyList(),
     ) = tonightShareCard(
-        at = at,
+        at = time,
         location = location,
         highlights = events,
         date = "12 Aug 2024",
@@ -94,9 +98,20 @@ class TonightShareCardTest {
 
     @Test
     fun `the Moon comes from the ephemeris whatever the highlights are`() {
+        val model = moonWidgetModel(at, LONDON)
         val moon = card(emptyList())!!.moon
-        assertThat(moon.illuminationPercent in 0..100).isTrue()
+        assertThat(moon.phase).isEqualTo(model.phase)
+        assertThat(moon.illuminationPercent).isEqualTo(model.illuminationPercent)
+        assertThat(moon.waxing).isEqualTo(model.waxing)
         assertThat(moon.mirrored).isFalse()
+    }
+
+    @Test
+    fun `the Moon waxes after the new Moon and wanes after the full`() {
+        // New Moon 4 Aug 2024, full Moon 19 Aug.
+        assertThat(card(emptyList())!!.moon.waxing).isTrue()
+        val waning = LocalDateTime(2024, 8, 25, 18, 0, 0).toInstant(TimeZone.UTC)
+        assertThat(card(emptyList(), time = waning)!!.moon.waxing).isFalse()
     }
 
     @Test
@@ -130,7 +145,8 @@ class TonightShareCardTest {
                 planet(SolarSystemBody.SATURN, 0.62),
             )
         val tiles = card(events)!!.tiles
-        assertThat(tiles.map { it.name }).isEqualTo(listOf("BODY_VENUS()", "BODY_JUPITER()", "BODY_SATURN()"))
+        assertThat(tiles.map { it.name })
+            .isEqualTo(listOf("BODY_VENUS()", "BODY_JUPITER()", "BODY_SATURN()"))
         assertThat(tiles.map { it.kind }.toSet()).isEqualTo(setOf(ShareTileKind.PLANET))
     }
 
@@ -165,7 +181,7 @@ class TonightShareCardTest {
     }
 
     @Test
-    fun `the next event shows on a dull night and with fewer than two tiles`() {
+    fun `the next event shows on a dull night and with fewer than two tiles counting the Moon`() {
         val busy = listOf(planet(SolarSystemBody.JUPITER, 0.66))
         assertThat(card(busy, comingUp = listOf(row))!!.next).isNull()
         assertThat(card(busy, dull = true, comingUp = listOf(row))!!.next).isEqualTo(row)
