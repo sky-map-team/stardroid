@@ -323,7 +323,7 @@ class MainActivity : ComponentActivity() {
                     satellitePasses = { norad ->
                         upcomingGoodPasses(appContext, norad, locations.value, time.now())
                     },
-                    limitToward = skySettings::limitToward,
+                    limitsToward = skySettings::limitsToward,
                     recentSearches = searchLists.recent,
                     tonightPasses = { tonightSatellitePasses(appContext, it) },
                     satellitesEnabled = { experimentConfig.isEnabled(Experiment.SATELLITES) },
