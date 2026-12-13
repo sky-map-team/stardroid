@@ -96,4 +96,38 @@ class TransitioningClockTest {
         assertThat(clock.timeInMillisSinceEpoch())
             .isEqualTo(1_000_000L + TimeTravelClock.SECONDS_PER_MINUTE.toLong() * 1000L)
     }
+
+    @Test
+    fun `a jump mid-transition lands at once with no leftover glide`() {
+        val transition = TransitioningClock.TRANSITION_TIME_MILLIS
+        wallMillis = 1000L
+        clock.goTimeTravel(1_000_000L)
+        wallMillis += transition / 2
+
+        clock.jumpTo(500_000L)
+        assertThat(clock.mode).isEqualTo(TransitioningClock.Mode.TIME_TRAVEL)
+        assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(500_000L)
+        // Past where the old glide would have ended: no snap to its target.
+        wallMillis += transition
+        assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(500_000L)
+        assertThat(clock.mode).isEqualTo(TransitioningClock.Mode.TIME_TRAVEL)
+    }
+
+    @Test
+    fun `a jump pauses and re-anchors so playing on does not jump the sky`() {
+        wallMillis = 0L
+        clock.goTimeTravel(1_000_000L)
+        repeat(2) { travelClock.accelerate() }
+        wallMillis += 10_000L
+        clock.timeInMillisSinceEpoch()
+
+        // Wall time has run on since the glide; the jump must not bill it at any rate.
+        wallMillis += 5_000L
+        clock.jumpTo(2_000_000L)
+        assertThat(travelClock.rateSecondsPerSecond).isEqualTo(0.0)
+        travelClock.accelerate()
+        assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(2_000_000L)
+        wallMillis += 1000L
+        assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(2_001_000L)
+    }
 }

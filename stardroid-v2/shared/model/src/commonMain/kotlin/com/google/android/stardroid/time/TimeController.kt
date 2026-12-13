@@ -136,6 +136,19 @@ class TimeController(
             _state.value = TimeTravelState.TRANSITIONING
         }
 
+    /**
+     * Moves the clock straight to [target] and pauses it, cancelling any outbound glide: the
+     * scrubber calls this on every drag move, where a 2.5 s sweep per move would lag the thumb.
+     * Ignored on the wall clock, including the glide home: only a trip can be scrubbed.
+     */
+    fun seekTo(target: Instant) =
+        lock.withLock {
+            if (_state.value == TimeTravelState.REAL_TIME) return@withLock
+            clock.jumpTo(target.toEpochMilliseconds())
+            _rateSecondsPerSecond.value = travelClock.rateSecondsPerSecond
+            _state.value = TimeTravelState.TRAVELLING
+        }
+
     /** Glides the clock back to the wall; the UI leaves travel mode immediately (v1). */
     fun returnToRealTime() =
         lock.withLock {

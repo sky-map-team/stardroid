@@ -261,6 +261,9 @@ class TimeTravelViewModel(
         _effects.tryEmit(TravelEffect.Return)
     }
 
+    /** Scrubber drag: jumps to [target] with no glide or effects, and leaves time paused. */
+    fun seekTo(target: Instant) = timeController.seekTo(target)
+
     fun accelerate() = timeController.accelerate()
 
     fun decelerate() = timeController.decelerate()
