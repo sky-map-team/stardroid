@@ -45,6 +45,15 @@ class ComingUpTest {
     }
 
     @Test
+    fun `a peak night under way after midnight is not listed as coming up`() {
+        val geminids = PERSEIDS.copy(peak = MonthDay(12, 14))
+
+        val list = comingUp(utc(2026, 12, 14, 2), null, listOf(geminids), UTC)
+
+        assertThat(list.filterIsInstance<ComingUp.ShowerPeak>()).isEmpty()
+    }
+
+    @Test
     fun `a shower of ZHR 20 or more qualifies and one below does not`() {
         val borderline = PERSEIDS.copy(id = CelestialObjectId("shower/b"), peakZhr = 20)
         val minor = PERSEIDS.copy(id = CelestialObjectId("shower/m"), peakZhr = 19)
