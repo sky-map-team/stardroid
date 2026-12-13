@@ -52,7 +52,7 @@ One RC string parameter, `announcements`:
   don't name it). A coordinate search (`"arg":"17h 15m, +12.0°"`) has no id.
 - At most 3 messages are kept (newest `start` first). Malformed messages are dropped one by one;
   a malformed document yields nothing. The size is not a constraint: Remote Config allows far
-  more than a payload of three fully translated messages (about 11 KB).
+  more than a payload of three fully translated messages (about 5 KB each).
 
 ## Dedup (`AnnouncementPolicy`)
 
