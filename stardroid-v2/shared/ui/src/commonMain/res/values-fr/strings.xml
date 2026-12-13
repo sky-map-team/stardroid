@@ -826,4 +826,6 @@ Luminosité des lignes : normale, brillante ou très brillante, pour le crépusc
     <string name="east">EST</string>
     <string name="west">OUEST</string>
     <string name="ecliptic">Écliptique</string>
+    <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">L\'Univers dans votre poche — téléchargez Sky Map gratuitement</string>
+    <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">L\'Univers dans votre poche — téléchargez Sky Map gratuitement : %1$s</string>
 </resources>

@@ -809,4 +809,6 @@ cael ei osod.
     <string name="east">DWYRAIN</string>
     <string name="west">GORLLEWIN</string>
     <string name="ecliptic">Ecliptig</string>
+    <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">Y Bydysawd yn eich poced — cael Sky Map am ddim</string>
+    <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">Y Bydysawd yn eich poced — cael Sky Map am ddim: %1$s</string>
 </resources>

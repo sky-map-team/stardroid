@@ -44,9 +44,11 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.coroutines.CoroutineContext
 
@@ -481,10 +483,11 @@ class TonightViewModel(
             title: String = "",
             darkSkies: Boolean = false,
             dot: HighlightDot = HighlightDot.GOLD,
+            date: LocalDate = event.time.toLocalDateTime(zone).date,
         ) = ComingUpRow(
             kind = kind,
             title = title,
-            date = formatDate(event.time.toLocalDateTime(zone).date),
+            date = formatDate(date),
             days = dayOffset(at, event.time, zone),
             darkSkies = darkSkies,
             dot = dot,
@@ -497,6 +500,9 @@ class TonightViewModel(
                     event.shower.id.value,
                     title = event.shower.name,
                     darkSkies = event.darkPeak,
+                    // The peak instant is the evening the night starts; the date shown is the
+                    // one the night ends on, as the peak is announced.
+                    date = event.time.toLocalDateTime(zone).date.plus(1, DateTimeUnit.DAY),
                 )
             is ComingUp.MoonPhase ->
                 row(

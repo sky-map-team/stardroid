@@ -820,4 +820,6 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="east" translation_description="Compass direction label shown on the horizon of the sky map. Displayed in capitals.">EAST</string>
     <string name="west" translation_description="Compass direction label shown on the horizon of the sky map. Displayed in capitals.">WEST</string>
     <string name="ecliptic" translation_description="Label for the ecliptic line — the apparent annual path of the Sun across the sky.">Ecliptic</string>
+    <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">The Universe in your pocket — get Sky Map free</string>
+    <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">The Universe in your pocket — get Sky Map free: %1$s</string>
 </resources>

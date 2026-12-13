@@ -679,4 +679,6 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="east" reason="identical_to_source" -->
     <!-- tm:omitted name="west" reason="identical_to_source" -->
     <!-- tm:omitted name="ecliptic" reason="identical_to_source" -->
+    <!-- tm:omitted name="share_invitation" reason="identical_to_source" -->
+    <!-- tm:omitted name="share_text" reason="identical_to_source" -->
 </resources>

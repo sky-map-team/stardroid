@@ -802,4 +802,6 @@
     <string name="east">पूर्व</string>
     <string name="west">पश्चिम</string>
     <string name="ecliptic">क्रांतिवृत्त</string>
+    <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">ब्रह्मांड आपकी जेब में — Sky Map मुफ़्त में प्राप्त करें</string>
+    <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">ब्रह्मांड आपकी जेब में — Sky Map मुफ़्त में प्राप्त करें: %1$s</string>
 </resources>
