@@ -219,7 +219,8 @@ object AnalyticsEvents {
     const val SEARCH_TARGET_REACHED_SECONDS = "seconds_to_reach"
 
     // The info card's bookmark adding an object to Saved ("true") or removing it ("false")
-    // (search.md, decision 9). Its object_name is OBJECT_LOCKED_NAME, so reports join the two.
+    // (search.md, decision 9). Its object_name is OBJECT_LOCKED_NAME, so reports join the two;
+    // both are localized, but object_locked_ev's can be the alias a search matched.
     const val BOOKMARK_SET_EVENT = "bookmark_set_ev"
     const val BOOKMARK_SET_ON = "on"
 
