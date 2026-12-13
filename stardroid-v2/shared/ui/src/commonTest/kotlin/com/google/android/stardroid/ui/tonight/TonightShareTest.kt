@@ -14,8 +14,6 @@ import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 
 class TonightShareTest {
-    private val action = TonightShareAction("https://getskymap.app", null) { _, _ -> }
-
     private fun state(
         share: Boolean = true,
         pick: PickState? = null,
@@ -43,15 +41,14 @@ class TonightShareTest {
     )
 
     @Test
-    fun `share is offered with share data and an action`() {
-        assertTrue(canShareTonight(state(), action))
+    fun `share is offered with share data`() {
+        assertTrue(canShareTonight(state()))
     }
 
     @Test
-    fun `share is hidden without a location or a state or the flag`() {
-        assertFalse(canShareTonight(state(share = false), action))
-        assertFalse(canShareTonight(null, action))
-        assertFalse(canShareTonight(state(), null))
+    fun `share is hidden without a location or a state`() {
+        assertFalse(canShareTonight(state(share = false)))
+        assertFalse(canShareTonight(null))
     }
 
     @Test

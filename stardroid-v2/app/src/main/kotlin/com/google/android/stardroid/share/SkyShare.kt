@@ -35,6 +35,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.OutputStream
 import kotlin.coroutines.resume
 
 /**
@@ -225,7 +226,7 @@ object SkyShare {
 
     private suspend fun writeShareFile(
         context: Context,
-        write: (java.io.OutputStream) -> Unit,
+        write: (OutputStream) -> Unit,
     ): Uri =
         withContext(Dispatchers.IO) {
             val dir = File(context.cacheDir, SHARE_DIR).apply { mkdirs() }

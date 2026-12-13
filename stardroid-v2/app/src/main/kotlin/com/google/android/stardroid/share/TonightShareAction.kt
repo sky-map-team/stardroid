@@ -10,6 +10,7 @@
 package com.google.android.stardroid.share
 
 import android.content.Context
+import android.util.Log
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.runtime.remember
@@ -19,6 +20,7 @@ import androidx.core.graphics.drawable.toBitmap
 import com.google.android.stardroid.ui.tonight.TonightShareAction
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
+import java.io.IOException
 
 /** The Tonight sheet's share action: the shared poster out through [SkyShare]'s FileProvider. */
 fun tonightShareAction(
@@ -38,5 +40,13 @@ fun tonightShareAction(
                 }
             Image(icon, contentDescription = null, modifier = Modifier.fillMaxSize())
         },
-        send = { png, text -> scope.launch { SkyShare.sendPng(context, png, text) } },
+        send = { png, text ->
+            scope.launch {
+                try {
+                    SkyShare.sendPng(context, png, text)
+                } catch (e: IOException) {
+                    Log.w("TonightShare", "Could not write the share image", e)
+                }
+            }
+        },
     )

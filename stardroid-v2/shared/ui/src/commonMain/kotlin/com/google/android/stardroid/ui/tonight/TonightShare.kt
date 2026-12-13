@@ -40,15 +40,11 @@ class TonightShareAction(
  * Share is offered only with share data, which exists only when the location is known (the
  * card is image-only and carries live times), so it is hidden rather than shown dead without one.
  */
-internal fun canShareTonight(
-    state: TonightState?,
-    action: TonightShareAction?,
-): Boolean = action != null && state?.share != null
+internal fun canShareTonight(state: TonightState?): Boolean = state?.share != null
 
 /** The pick arrives late; sharing waits for it rather than send the fallback hero. */
 internal fun shareReady(state: TonightState?): Boolean = state?.pick != PickState.Loading
 
-/** Renders the poster off-screen and hands it to the platform. */
 internal class TonightSharer(
     private val renderer: OffscreenRenderer,
     private val action: TonightShareAction,
@@ -66,7 +62,6 @@ internal class TonightSharer(
     }
 }
 
-/** Tap state for the share button: one render at a time, and the button dims while it runs. */
 internal class TonightShareButtonState(
     val busy: Boolean,
     val onClick: () -> Unit,
@@ -79,10 +74,10 @@ internal fun rememberTonightShareButton(
     renderer: OffscreenRenderer,
     onShare: () -> Unit,
 ): TonightShareButtonState? {
-    if (action == null || !canShareTonight(state, action)) return null
     val scope = rememberCoroutineScope()
-    val sharer = remember(renderer, action) { TonightSharer(renderer, action) }
     var busy by remember { mutableStateOf(false) }
+    if (action == null || !canShareTonight(state)) return null
+    val sharer = remember(renderer, action) { TonightSharer(renderer, action) }
     return TonightShareButtonState(busy = busy || !shareReady(state)) {
         val current = state
         if (!busy && current != null) {

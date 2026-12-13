@@ -19,16 +19,12 @@ import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.convert
-import kotlinx.cinterop.useContents
 import kotlinx.cinterop.usePinned
-import platform.CoreGraphics.CGRectMake
 import platform.Foundation.NSBundle
 import platform.Foundation.NSData
 import platform.Foundation.create
-import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIImage
 import platform.UIKit.UIImagePNGRepresentation
-import platform.UIKit.popoverPresentationController
 import platform.posix.memcpy
 import org.jetbrains.skia.Image as SkiaImage
 
@@ -49,22 +45,12 @@ internal fun tonightShareAction(): TonightShareAction {
     )
 }
 
-@OptIn(ExperimentalForeignApi::class)
 private fun sharePng(
     png: ByteArray,
     text: String,
 ) {
-    val top = topViewController() ?: return
     val image = UIImage.imageWithData(png.toNSData()) ?: return
-    val sheet = UIActivityViewController(listOf(image, text), null)
-    // An iPad shows the sheet as a popover, which needs an anchor (see shareText).
-    sheet.popoverPresentationController?.let { popover ->
-        popover.sourceView = top.view
-        popover.sourceRect =
-            top.view.bounds.useContents { CGRectMake(size.width / 2, size.height / 2, 0.0, 0.0) }
-        popover.permittedArrowDirections = 0uL
-    }
-    top.presentViewController(sheet, animated = true, completion = null)
+    presentShareSheet(listOf(image, text))
 }
 
 // The largest icon the bundle names (CFBundleIcons), as PNG. Null if it can't be found, and the
