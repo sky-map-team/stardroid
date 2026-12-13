@@ -263,6 +263,44 @@ class SearchViewModel(
         }
     }
 
+    /**
+     * An announcement's search: its [objectId] where this catalog knows it, so the user's
+     * language doesn't matter, else a search for [query], its English name.
+     */
+    fun findAnnounced(
+        objectId: String?,
+        query: String,
+    ) {
+        viewModelScope.launch {
+            val id = knownId(objectId)
+            if (id != null) {
+                selectById(id)
+            } else {
+                setQuery(query)
+                submit()
+            }
+        }
+    }
+
+    /** [findAnnounced]'s target as an id, or null when only a plain search can find it. */
+    suspend fun resolveAnnounced(
+        objectId: String?,
+        query: String,
+    ): CelestialObjectId? = knownId(objectId) ?: resolveObjectId(query)
+
+    private suspend fun knownId(objectId: String?): CelestialObjectId? {
+        val id = objectId?.let(::CelestialObjectId) ?: return null
+        if (SatelliteIds.noradIdFor(id) != null) return id
+        return try {
+            id.takeIf { catalog().objectInfo(id, locale.value) != null }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logError("Announced object lookup failed", e)
+            null
+        }
+    }
+
     /** The object [submit] would select for [query], without selecting it; else null. */
     suspend fun resolveObjectId(query: String): CelestialObjectId? {
         val q = query.trim()

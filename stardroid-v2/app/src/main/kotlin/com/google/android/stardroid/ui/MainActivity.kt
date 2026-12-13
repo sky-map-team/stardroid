@@ -63,6 +63,7 @@ import com.google.android.stardroid.analytics.SessionBucket
 import com.google.android.stardroid.announcements.AnnouncementAction
 import com.google.android.stardroid.announcements.AnnouncementSource
 import com.google.android.stardroid.announcements.AnnouncementState
+import com.google.android.stardroid.announcements.EXTRA_ANNOUNCEMENT_OBJECT
 import com.google.android.stardroid.announcements.EXTRA_ANNOUNCEMENT_SEARCH
 import com.google.android.stardroid.announcements.appVersionCode
 import com.google.android.stardroid.announcements.tonightNotices
@@ -765,7 +766,12 @@ class MainActivity : ComponentActivity() {
                         nightMode = nightMode,
                         onOpenObject = { objectInfoViewModel.show(CelestialObjectId(it)) },
                         onSearch = ::runSearch,
-                        resolveQuery = { searchViewModel.resolveObjectId(it)?.value },
+                        resolveSearch = {
+                                id,
+                                query,
+                            ->
+                            searchViewModel.resolveAnnounced(id, query)?.value
+                        },
                         onFind = { id ->
                             navController.popBackStack(Routes.MAP, inclusive = false)
                             searchViewModel.selectById(CelestialObjectId(id))
@@ -826,9 +832,7 @@ class MainActivity : ComponentActivity() {
                         announcement = pending,
                         onOpen = {
                             (pending.action as? AnnouncementAction.Search)?.let {
-                                runSearch(
-                                    it.query,
-                                )
+                                searchViewModel.findAnnounced(it.objectId, it.query)
                             }
                             announcementViewModel.close()
                         },
@@ -892,8 +896,9 @@ class MainActivity : ComponentActivity() {
         // An announcement notification or widget banner whose action is a search.
         intent.getStringExtra(EXTRA_ANNOUNCEMENT_SEARCH)?.let {
             navController.popBackStack(Routes.MAP, inclusive = false)
-            runSearch(it)
+            searchViewModel.findAnnounced(intent.getStringExtra(EXTRA_ANNOUNCEMENT_OBJECT), it)
             intent.removeExtra(EXTRA_ANNOUNCEMENT_SEARCH)
+            intent.removeExtra(EXTRA_ANNOUNCEMENT_OBJECT)
         }
     }
 

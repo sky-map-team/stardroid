@@ -27,7 +27,12 @@ preview, then get an explicit go-ahead from the user before the real publish.
   offer to draft translations for the languages they want, and have them approve before
   publishing. Keep the title short (notification title) and the body to about one or two
   sentences.
-- **Action:** `open_sky` (default) or `search` with an object name (e.g. `Saturn`).
+- **Action:** `open_sky` (default) or `search`. A search gives both the English name and the
+  catalog id: `{"type": "search", "arg": "Saturn", "object": "planet/saturn"}`. The id makes it
+  work in every language (a French device searching "Saturn" may find nothing); the name is for
+  builds before ids and the fallback when a build's catalog lacks the id. Look the id up in
+  `source-data/` (`names/en.csv`), and check the object exists in the shipped catalog. Typed
+  coordinates have no id: give `arg` alone.
 - **Targeting:** none in the app. For region-specific messages (aurora is high-latitude), tell
   the user to add a Remote Config condition in the console, since this tool publishes the
   parameter unconditionally.
