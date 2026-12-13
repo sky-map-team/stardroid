@@ -122,7 +122,9 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
   - The chips sit under the field, in the rail's layer icons, and scroll sideways. Once one
     is on, it is the only chip shown, with ✓ (frame 2b); a tap turns it off. A query and a
     chip together list the query's matches in that category; typed coordinates ignore the
-    chip. Browsing works out each row's visibility off the main thread.
+    chip. Browsing works out each row's visibility off the main thread. Constellations also
+    takes the asterisms no layer draws (the Summer Triangle); those drawn as deep-sky objects
+    (M73, the Coathanger) stay under Deep sky, and their rows take the deep-sky icon.
   - **Recent** is a row of chips (↺ and the name) under a heading with **Clear** at its end.
     Objects are stored by id with their name, and shown under the current language's name;
     a satellite keeps the name it was stored with. Coordinates are named as the target chip

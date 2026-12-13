@@ -84,6 +84,7 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.search.SearchEntry
@@ -781,10 +782,12 @@ private fun KindIcon(hit: SearchHit) {
     )
 }
 
-// The Sun's type is a star, but it belongs with the planets, as on the rail.
-private fun SearchHit.icon(): DrawableResource =
+// The Sun's type is a star, but it belongs with the planets, as on the rail. An asterism the
+// deep-sky layer draws (M73) is listed under Deep sky, so it takes that icon.
+internal fun SearchHit.icon(): DrawableResource =
     when {
         SolarSystemIds.bodyFor(id) != null -> Res.drawable.ic_layer_solar_system
+        layerKind == LayerKind.DEEP_SKY -> Res.drawable.ic_layer_deep_sky
         else -> type?.let(::kindIcon) ?: Res.drawable.ic_layer_solar_system
     }
 
