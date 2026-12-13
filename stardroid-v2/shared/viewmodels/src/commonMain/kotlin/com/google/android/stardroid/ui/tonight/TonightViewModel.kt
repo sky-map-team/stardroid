@@ -204,6 +204,7 @@ class TonightViewModel(
                 _state.value = _state.value?.copy(share = share)
                 // The pick can take over a second the first time, so the sheet shows first.
                 val finish = built.finish ?: return@launch
+                // finish() rebuilds from the pre-share state, so the share card is re-attached.
                 _state.value =
                     (guarded { finish() } ?: built.state.copy(pick = null)).copy(share = share)
             }
