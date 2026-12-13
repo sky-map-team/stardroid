@@ -610,6 +610,8 @@ internal fun majorShowerPeaks(
         .filter { (_, peak) ->
             today.daysUntil(peak.toLocalDateTime(zone).date) <= COUNTDOWN_HORIZON_DAYS
         }
+        // After midnight the peak night under way started in the past; count it from now.
+        .map { (shower, peak) -> shower to maxOf(peak, now) }
 }
 
 /** Moon under [DARK_MOON_FRACTION] at [peak]: a dark-sky peak. */
