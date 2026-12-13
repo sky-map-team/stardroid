@@ -25,8 +25,8 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -142,7 +142,11 @@ fun TonightSheet(
 
 @Composable
 private fun ShareButton(button: TonightShareButtonState) {
-    IconButton(onClick = button.onClick, enabled = !button.busy) {
+    FilledTonalIconButton(
+        onClick = button.onClick,
+        enabled = !button.busy,
+        modifier = Modifier.size(48.dp),
+    ) {
         Icon(
             painterResource(Res.drawable.ic_share),
             contentDescription = stringResource(Res.string.tonight_share_button),
@@ -171,23 +175,26 @@ internal fun TonightContent(
             .padding(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(
-                stringResource(Res.string.tonight_sheet_title),
-                Modifier.alignByBaseline(),
-                style = MaterialTheme.typography.titleLarge,
-            )
-            Row(verticalAlignment = Alignment.CenterVertically) {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // The weight keeps a long date or a large font from pushing the button off the row.
+            Column(Modifier.weight(1f)) {
+                Text(
+                    stringResource(Res.string.tonight_sheet_title),
+                    style = MaterialTheme.typography.titleLarge,
+                )
                 state?.date?.let {
                     Text(
                         it,
-                        Modifier.alignByBaseline(),
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.titleSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                shareButton?.let { ShareButton(it) }
             }
+            shareButton?.let { ShareButton(it) }
         }
         if (state == null) return@Column
         state.header?.let { Header(it) }

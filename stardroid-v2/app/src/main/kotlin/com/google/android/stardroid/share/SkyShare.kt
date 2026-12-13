@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.share
 
+import android.content.ClipData
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -222,6 +223,7 @@ object SkyShare {
         writeShareFile(context) { it.write(png) },
         text,
         context.getString(R.string.share_chooser_title_neutral),
+        preview = true,
     )
 
     private suspend fun writeShareFile(
@@ -243,6 +245,7 @@ object SkyShare {
         uri: Uri,
         text: String = context.getString(R.string.share_text, siteLink(context)),
         chooserTitle: String = context.getString(R.string.share_chooser_title),
+        preview: Boolean = false,
     ) {
         val send =
             Intent(Intent.ACTION_SEND).apply {
@@ -252,6 +255,8 @@ object SkyShare {
                 // for store links); image-only targets simply drop it.
                 putExtra(Intent.EXTRA_TEXT, text)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                // Lets the chooser show a thumbnail of the image.
+                if (preview) clipData = ClipData.newRawUri(null, uri)
             }
         context.startActivity(
             Intent.createChooser(send, chooserTitle),

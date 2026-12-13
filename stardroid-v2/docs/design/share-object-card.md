@@ -270,14 +270,18 @@ in the privacy review (§7).
 
 **Built (phase 0).** `TonightShareAction` (`shared/ui`) is what the platform supplies: the home
 link, the app icon and a `send(png, text)`. `TonightSheet` takes it as null when
-`Experiment.SHARE_OBJECT` is off, and shows a share icon beside the date only when it is set and
-`TonightState.share` is non-null (no location, no button). A tap renders `ShareCardImage` at
-1080x1350 through `OffscreenRenderer` (normal palette), and the platform sends the PNG with
-`share_text`: Android through `SkyShare.sendPng` (FileProvider and `ACTION_SEND`), iOS through
-`UIActivityViewController`. The flag defaults off and is server-controlled on both platforms.
-A tap logs `tonight_share_ev` (`TONIGHT_SHARE_EVENT`) with no parameters: no object, location
-or card contents. The Android chooser is titled "Share" (`share_chooser_title_neutral`); the
-sky share keeps "Share this sky".
+`Experiment.SHARE_OBJECT` is off. When it is set and `TonightState.share` is non-null (no
+location, no button), a 48 dp filled-tonal share icon button ends the title row; the date is a
+subtitle under "Tonight" (tonight-sheet-redesign.md section 4.1). A tap renders `ShareCardImage`
+at 1080x1350 through `OffscreenRenderer` (normal palette), and the platform sends the PNG with
+`tonight_share_text` ("My sky tonight. Get yours at <link>"; the map share keeps `share_text`).
+Android goes through `SkyShare.sendPng` (FileProvider and `ACTION_SEND`, with the image as
+`ClipData` so the chooser shows a thumbnail), iOS through `UIActivityViewController`. The flag
+defaults off and is server-controlled on both platforms. A tap logs `tonight_share_ev`
+(`TONIGHT_SHARE_EVENT`) with no parameters: no object, location or card contents. The Android
+chooser is titled "Share" (`share_chooser_title_neutral`); the sky share keeps "Share this sky".
+The poster's Moon tile reads the phase name over a bare percentage ("21%"), shorter than the
+sheet's "illuminated" wording, so it stays level with the other tiles.
 
 **Gaps in today's data.**
 1. **Done.** Moon phase name and waxing/waning are in `TonightState.share.moon`, from the

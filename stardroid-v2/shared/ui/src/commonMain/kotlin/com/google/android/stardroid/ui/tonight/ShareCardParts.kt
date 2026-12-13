@@ -30,7 +30,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.google.android.stardroid.ui.common.formattedStringResource
+import com.google.android.stardroid.ui.common.formatForLocale
 import com.google.android.stardroid.ui.objectinfo.PhaseDisc
 import com.google.android.stardroid.ui.objectinfo.nameRes
 import com.google.android.stardroid.ui.resources.Res
@@ -38,7 +38,6 @@ import com.google.android.stardroid.ui.resources.app_name
 import com.google.android.stardroid.ui.resources.ic_layer_meteor_showers
 import com.google.android.stardroid.ui.resources.ic_layer_satellites
 import com.google.android.stardroid.ui.resources.ic_moon
-import com.google.android.stardroid.ui.resources.moon_widget_illumination
 import com.google.android.stardroid.ui.resources.share_card_handle
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
@@ -69,7 +68,7 @@ internal fun TileRow(
 private fun MoonTile(moon: TonightMoon) {
     Tile(
         stringResource(moon.phase.nameRes()),
-        formattedStringResource(Res.string.moon_widget_illumination, moon.illuminationPercent),
+        formatForLocale("%1\$d%%", arrayOf(moon.illuminationPercent)),
     ) {
         PhaseDisc(
             moon.illuminationPercent / 100f,

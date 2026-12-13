@@ -17,7 +17,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import com.google.android.stardroid.ui.common.OffscreenRenderer
 import com.google.android.stardroid.ui.resources.Res
-import com.google.android.stardroid.ui.resources.share_text
+import com.google.android.stardroid.ui.resources.tonight_share_text
 import kotlinx.coroutines.launch
 import org.jetbrains.compose.resources.getString
 
@@ -57,7 +57,7 @@ internal class TonightSharer(
                 LaunchedEffect(images.ready) { if (images.ready) onReady() }
                 ShareCardImage(state, action.link, images, action.appIcon)
             } ?: return false
-        action.send(png, getString(Res.string.share_text, action.link))
+        action.send(png, getString(Res.string.tonight_share_text, action.link))
         return true
     }
 }
