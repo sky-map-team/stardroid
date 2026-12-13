@@ -44,7 +44,12 @@ One RC string parameter, `announcements`:
   old one will not see it again.
 - `surfaces` picks where it may appear. Unknown surface names are ignored.
 - `min_version` is an Android versionCode. iOS skips any message that sets one above 0.
-- `action` is `open_sky` (default) or `{"type":"search","arg":"Saturn"}`.
+- `action` is `open_sky` (default) or `{"type":"search","arg":"Saturn","object":"planet/saturn"}`.
+  `object` is the catalog id, so the search works in every language; builds that know the id
+  aim at it, and fall back to searching `arg` (the English name) if they don't. Builds before
+  ids ignore `object` and search `arg`, so always give both. `arg` alone still works, but only
+  finds the object where its English name is searchable (English devices, and locales that
+  don't name it). A coordinate search (`"arg":"17h 15m, +12.0°"`) has no id.
 - At most 3 messages are kept (newest `start` first). Malformed messages are dropped one by one;
   a malformed document yields nothing. Keep the value well under a few KB.
 

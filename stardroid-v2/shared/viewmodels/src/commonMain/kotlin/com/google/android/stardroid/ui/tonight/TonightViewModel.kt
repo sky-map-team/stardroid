@@ -59,6 +59,7 @@ data class TonightNotice(
     val title: String,
     val body: String,
     val searchQuery: String?,
+    val objectId: String? = null,
 )
 
 /** One highlight, worded in full. [targetId] is the catalog id of the card it opens. */
@@ -274,19 +275,19 @@ class TonightViewModel(
     }
 
     /**
-     * A notice's Find. A query that resolves to one object goes the way a row's Find does, so
+     * A notice's Find. A target that [resolve]s to one object goes the way a row's Find does, so
      * Back returns to the sheet; any other query is a plain search, with no return trip.
      */
     fun findForNotice(
         query: String,
-        resolve: suspend (String) -> String?,
+        resolve: suspend () -> String?,
         onFind: (String) -> Unit,
         onSearch: (String) -> Unit,
     ) {
         noticeFind?.cancel()
         noticeFind =
             viewModelScope.launch {
-                val id = guarded { resolve(query) }
+                val id = guarded { resolve() }
                 noticeFind = null
                 if (id != null) {
                     find(id, onFind)

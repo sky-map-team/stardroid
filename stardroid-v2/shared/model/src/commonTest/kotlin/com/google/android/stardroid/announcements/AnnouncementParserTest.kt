@@ -97,6 +97,23 @@ class AnnouncementParserTest {
     }
 
     @Test
+    fun `a search action can name the object by id`() {
+        val action = ""","action":{"type":"search","arg":"Mercury","object":"planet/mercury"}"""
+        val parsed = AnnouncementParser.parse(doc(message(extra = action))).single().action
+        assertThat(parsed).isEqualTo(AnnouncementAction.Search("Mercury", "planet/mercury"))
+        // Old builds need the name, so an id alone is not a search.
+        val idOnly = ""","action":{"type":"search","object":"planet/mercury"}"""
+        assertThat(AnnouncementParser.parse(doc(message(extra = idOnly))).single().action)
+            .isEqualTo(AnnouncementAction.OpenSky)
+        // A blank or non-string id is no id: the name still searches.
+        for (bad in listOf("\"  \"", "42")) {
+            val withBadId = ""","action":{"type":"search","arg":"Mercury","object":$bad}"""
+            assertThat(AnnouncementParser.parse(doc(message(extra = withBadId))).single().action)
+                .isEqualTo(AnnouncementAction.Search("Mercury"))
+        }
+    }
+
+    @Test
     fun `localization walks the fallback chain`() {
         val text =
             """{"en":{"title":"Aurora"},"pt":{"title":"Aurora PT"},"zh-Hans":{"title":"极光"}}"""

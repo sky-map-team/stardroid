@@ -12,3 +12,7 @@ package com.google.android.stardroid.announcements
 /** Intent extra carrying a search action's query from the widget banner to the map. */
 internal const val EXTRA_ANNOUNCEMENT_SEARCH =
     "com.google.android.stardroid.EXTRA_ANNOUNCEMENT_SEARCH"
+
+/** The same search's catalog id, when the announcement names one. */
+internal const val EXTRA_ANNOUNCEMENT_OBJECT =
+    "com.google.android.stardroid.EXTRA_ANNOUNCEMENT_OBJECT"

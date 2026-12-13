@@ -88,7 +88,11 @@ object AnnouncementParser {
         val obj = element as? JsonObject ?: return AnnouncementAction.OpenSky
         val arg = obj["arg"].string()?.takeIf { it.isNotBlank() }
         return when (obj["type"].string()) {
-            "search" -> arg?.let { AnnouncementAction.Search(it) } ?: AnnouncementAction.OpenSky
+            "search" ->
+                arg?.let {
+                    val objectId = obj["object"].string()?.trim()?.takeIf { id -> id.isNotEmpty() }
+                    AnnouncementAction.Search(it, objectId)
+                } ?: AnnouncementAction.OpenSky
             else -> AnnouncementAction.OpenSky
         }
     }

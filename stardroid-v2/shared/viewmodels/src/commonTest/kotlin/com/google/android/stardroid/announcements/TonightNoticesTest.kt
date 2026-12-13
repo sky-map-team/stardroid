@@ -49,6 +49,14 @@ class TonightNoticesTest {
     }
 
     @Test
+    fun `a search action's object id rides along with its query`() {
+        val result = notices(ann("a", AnnouncementAction.Search("Mercury", "planet/mercury")))
+
+        assertThat(result.single().searchQuery).isEqualTo("Mercury")
+        assertThat(result.single().objectId).isEqualTo("planet/mercury")
+    }
+
+    @Test
     fun `a message with no text for the locale is dropped`() {
         val noText =
             ann("a", AnnouncementAction.OpenSky, text = mapOf("fr" to AnnouncementText("T", "B")))

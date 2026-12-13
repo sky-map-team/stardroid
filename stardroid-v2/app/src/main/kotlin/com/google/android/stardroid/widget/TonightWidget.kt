@@ -45,6 +45,7 @@ import com.google.android.stardroid.R
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.announcements.AnnouncementAction
 import com.google.android.stardroid.announcements.AnnouncementPolicy
+import com.google.android.stardroid.announcements.EXTRA_ANNOUNCEMENT_OBJECT
 import com.google.android.stardroid.announcements.EXTRA_ANNOUNCEMENT_SEARCH
 import com.google.android.stardroid.announcements.Surface
 import com.google.android.stardroid.announcements.appVersionCode
@@ -291,11 +292,12 @@ private fun QuietNight(
     }
 }
 
-/** The widget's slice of an announcement: localized text plus an optional search query. */
+/** The widget's slice of an announcement: localized text plus an optional search. */
 internal data class WidgetBanner(
     val title: String,
     val body: String,
     val searchQuery: String?,
+    val objectId: String? = null,
 )
 
 /** The message the widget should carry right now, or null (flag off, opted out, none due). */
@@ -317,23 +319,23 @@ private suspend fun announcementBanner(
             appVersionCode(context),
         ) ?: return null
     val text = message.localized(entryPoint.localeSource().current) ?: return null
-    return WidgetBanner(
-        text.title,
-        text.body,
-        (message.action as? AnnouncementAction.Search)?.query,
-    )
+    val search = message.action as? AnnouncementAction.Search
+    return WidgetBanner(text.title, text.body, search?.query, search?.objectId)
 }
 
 @Composable
 private fun AnnouncementRow(banner: WidgetBanner) {
     val open =
         if (banner.searchQuery != null) {
-            actionStartActivity<MainActivity>(
-                actionParametersOf(
-                    ActionParameters.Key<String>(EXTRA_ANNOUNCEMENT_SEARCH) to
-                        banner.searchQuery,
-                ),
-            )
+            val query = banner.searchQuery
+            val params =
+                buildList {
+                    add(ActionParameters.Key<String>(EXTRA_ANNOUNCEMENT_SEARCH) to query)
+                    banner.objectId?.let {
+                        add(ActionParameters.Key<String>(EXTRA_ANNOUNCEMENT_OBJECT) to it)
+                    }
+                }
+            actionStartActivity<MainActivity>(actionParametersOf(*params.toTypedArray()))
         } else {
             actionStartActivity<MainActivity>()
         }

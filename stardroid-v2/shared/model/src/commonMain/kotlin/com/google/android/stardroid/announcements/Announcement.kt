@@ -36,8 +36,11 @@ sealed interface AnnouncementAction {
     /** Just open the map. */
     data object OpenSky : AnnouncementAction
 
-    /** Open the map on the named object's info card. */
-    data class Search(val query: String) : AnnouncementAction
+    /**
+     * Find an object. [objectId] is its catalog id, so the search works in every language;
+     * [query] is the English name, for builds that predate ids or don't know this one.
+     */
+    data class Search(val query: String, val objectId: String? = null) : AnnouncementAction
 }
 
 data class AnnouncementText(val title: String, val body: String)

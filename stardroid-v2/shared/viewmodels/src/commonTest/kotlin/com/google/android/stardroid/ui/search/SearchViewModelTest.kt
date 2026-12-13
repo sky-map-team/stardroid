@@ -1115,6 +1115,54 @@ class SearchViewModelTest {
         }
 
     @Test
+    fun `an announced id the catalog knows is found whatever the name says`() =
+        testScope.runCurrentTest {
+            // The device's language names the Sun something the English query doesn't match.
+            val sunId = CelestialObjectId("planet/sun")
+            repository.infos[sunId] = objectInfo(sunId, parent = null, name = "Soleil")
+            val vm = viewModel()
+            assertThat(vm.resolveAnnounced("planet/sun", "Sun")).isEqualTo(sunId)
+
+            vm.findAnnounced("planet/sun", "Sun")
+            runCurrent()
+            assertThat(vm.target.value!!.name).isEqualTo("Soleil")
+        }
+
+    @Test
+    fun `an announced id the catalog lacks falls back to searching the name`() =
+        testScope.runCurrentTest {
+            repository.hits = listOf(SIRIUS_HIT)
+            val vm = viewModel()
+            assertThat(vm.resolveAnnounced("star/newer_than_this_build", "Sirius"))
+                .isEqualTo(SIRIUS_HIT.id)
+            assertThat(vm.resolveAnnounced(null, "Sirius")).isEqualTo(SIRIUS_HIT.id)
+
+            vm.findAnnounced("star/newer_than_this_build", "Sirius")
+            runCurrent()
+            assertThat(vm.target.value!!.name).isEqualTo("Sirius")
+        }
+
+    @Test
+    fun `an announced satellite is aimed at only while it is tracked`() =
+        testScope.runCurrentTest {
+            trackedSatellites = listOf(ISS)
+            val vm = viewModel()
+            assertThat(vm.resolveAnnounced(ISS_HIT.id.value, "ISS")).isEqualTo(ISS_HIT.id)
+            vm.findAnnounced(ISS_HIT.id.value, "ISS")
+            runCurrent()
+            assertThat(vm.target.value!!.trackedId).isEqualTo(ISS_HIT.id)
+
+            // Untracked, it falls back to the name, and a miss logs the name, not the id.
+            trackedSatellites = emptyList()
+            vm.cancelSearch()
+            vm.findAnnounced(ISS_HIT.id.value, "ISS")
+            runCurrent()
+            assertThat(vm.noResults.value).isTrue()
+            assertThat(analytics.events.last().params)
+                .containsEntry(AnalyticsEvents.SEARCH_TERM, "iss")
+        }
+
+    @Test
     fun `selectById with an unknown id stays quiet`() =
         testScope.runCurrentTest {
             val vm = viewModel()

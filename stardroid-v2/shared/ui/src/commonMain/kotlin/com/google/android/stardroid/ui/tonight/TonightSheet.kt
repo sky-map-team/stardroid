@@ -82,7 +82,7 @@ fun TonightSheet(
     nightMode: Boolean,
     onOpenObject: (String) -> Unit,
     onSearch: (String) -> Unit,
-    resolveQuery: suspend (String) -> String?,
+    resolveSearch: suspend (objectId: String?, query: String) -> String?,
     onFind: (String) -> Unit,
     onSetLocation: () -> Unit,
     widgetRow: (@Composable () -> Unit)? = null,
@@ -105,7 +105,10 @@ fun TonightSheet(
                 viewModel.leave(TonightExit.CARD, it)
                 onOpenObject(it)
             },
-            onNoticeFind = { viewModel.findForNotice(it, resolveQuery, onFind, onSearch) },
+            onNoticeFind = { notice, query ->
+                val resolve = suspend { resolveSearch(notice.objectId, query) }
+                viewModel.findForNotice(query, resolve, onFind, onSearch)
+            },
             onFind = { viewModel.find(it, onFind) },
             onOpenPick = {
                 viewModel.logAction(AnalyticsEvents.TONIGHT_ACTION_PICK_CARD, it)
@@ -132,7 +135,7 @@ internal fun TonightContent(
     nightMode: Boolean,
     onOpenObject: (String) -> Unit,
     onOpenComingUp: (String) -> Unit,
-    onNoticeFind: (String) -> Unit,
+    onNoticeFind: (TonightNotice, String) -> Unit,
     onFind: (String) -> Unit,
     onOpenPick: (String) -> Unit,
     onFindPick: (String) -> Unit,
@@ -259,7 +262,7 @@ private fun HeaderItem(
 @Composable
 private fun Notice(
     notice: TonightNotice,
-    onFind: (String) -> Unit,
+    onFind: (TonightNotice, String) -> Unit,
 ) {
     Column(Modifier.fillMaxWidth()) {
         Text(
@@ -271,7 +274,7 @@ private fun Notice(
             Text(notice.body, style = MaterialTheme.typography.bodyMedium)
         }
         notice.searchQuery?.let { query ->
-            FindButton { onFind(query) }
+            FindButton { onFind(notice, query) }
         }
     }
 }

@@ -647,9 +647,7 @@ class SearchViewModel(
         addToRecent: Boolean = true,
     ) {
         viewModelScope.launch {
-            val hit =
-                hitFor(catalog(), id, locale.value)
-                    ?: if (SatelliteIds.noradIdFor(id) != null) trackedSatelliteHit(id) else null
+            val hit = knownHit(id)
             if (hit != null) {
                 select(hit, source, addToRecent)
                 return@launch
@@ -780,6 +778,46 @@ class SearchViewModel(
             logError("$what failed", e)
         }
     }
+
+    /**
+     * An announcement's search: its [objectId] where this build can find it, so the user's
+     * language doesn't matter, else a search for [query], its English name.
+     */
+    fun findAnnounced(
+        objectId: String?,
+        query: String,
+    ) {
+        viewModelScope.launch {
+            val hit = objectId?.let { knownHit(CelestialObjectId(it)) }
+            if (hit != null) {
+                select(hit)
+            } else {
+                setQuery(query)
+                submit()
+            }
+        }
+    }
+
+    /** The id [findAnnounced] would aim at, else the one [query] resolves to, else null. */
+    suspend fun resolveAnnounced(
+        objectId: String?,
+        query: String,
+    ): CelestialObjectId? =
+        objectId?.let { knownHit(CelestialObjectId(it))?.id } ?: resolveObjectId(query)
+
+    // Satellites have no catalog rows: only a tracked one can be aimed at.
+    private suspend fun knownHit(id: CelestialObjectId): SearchHit? =
+        try {
+            catalog().objectInfo(id, locale.value)?.toSearchHit()
+                ?: SatelliteIds.noradIdFor(id)?.let {
+                    satellitesSafely().firstOrNull { it.info.id == id }?.toHit()
+                }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logError("Object lookup failed", e)
+            null
+        }
 
     /** The object [submit] would select for [query], without selecting it; else null. */
     suspend fun resolveObjectId(query: String): CelestialObjectId? {
