@@ -39,6 +39,7 @@ enum class TextId(
     // Tonight rows, shared by the digest and the widget.
     TONIGHT_WELL_PLACED("tonight_well_placed"),
     TONIGHT_SHOWER_PEAK("tonight_shower_peak"),
+    TONIGHT_SHOWER_TOMORROW("tonight_shower_tomorrow"),
     TONIGHT_SHOWER_DAYS("tonight_shower_days"),
     TONIGHT_NEW_MOON("tonight_new_moon"),
     TONIGHT_FULL_MOON("tonight_full_moon"),
