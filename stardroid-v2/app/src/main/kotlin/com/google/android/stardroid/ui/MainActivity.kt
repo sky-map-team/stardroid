@@ -897,7 +897,7 @@ class MainActivity : ComponentActivity() {
             intent.removeExtra(EXTRA_SHOW_TONIGHT)
             intent.removeExtra(EXTRA_TONIGHT_SOURCE)
         }
-        // An announcement notification or widget banner whose action is a search.
+        // A widget banner whose announcement is a search.
         intent.getStringExtra(EXTRA_ANNOUNCEMENT_SEARCH)?.let {
             navController.popBackStack(Routes.MAP, inclusive = false)
             searchViewModel.findAnnounced(intent.getStringExtra(EXTRA_ANNOUNCEMENT_OBJECT), it)

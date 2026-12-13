@@ -924,7 +924,7 @@ class SearchViewModelTest {
             vm.select(SIRIUS_HIT)
             runCurrent()
 
-            assertThat(vm.target.value!!.name).isEqualTo("Sirius")
+            assertThat(vm.target.value!!.objectId).isEqualTo(SIRIUS_HIT.id)
         }
 
     @Test
@@ -1112,6 +1112,26 @@ class SearchViewModelTest {
             vm.findAnnounced("star/newer_than_this_build", "Sirius")
             runCurrent()
             assertThat(vm.target.value!!.name).isEqualTo("Sirius")
+        }
+
+    @Test
+    fun `an announced satellite is aimed at only while it is tracked`() =
+        testScope.runCurrentTest {
+            trackedSatellites = listOf(ISS)
+            val vm = viewModel()
+            assertThat(vm.resolveAnnounced(ISS_HIT.id.value, "ISS")).isEqualTo(ISS_HIT.id)
+            vm.findAnnounced(ISS_HIT.id.value, "ISS")
+            runCurrent()
+            assertThat(vm.target.value!!.trackedId).isEqualTo(ISS_HIT.id)
+
+            // Untracked, it falls back to the name, and a miss logs the name, not the id.
+            trackedSatellites = emptyList()
+            vm.cancelSearch()
+            vm.findAnnounced(ISS_HIT.id.value, "ISS")
+            runCurrent()
+            assertThat(vm.noResults.value).isTrue()
+            assertThat(analytics.events.last().params)
+                .containsEntry(AnalyticsEvents.SEARCH_TERM, "iss")
         }
 
     @Test

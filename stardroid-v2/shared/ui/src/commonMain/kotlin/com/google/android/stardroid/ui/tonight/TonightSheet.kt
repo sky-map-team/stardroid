@@ -106,7 +106,7 @@ fun TonightSheet(
                 onOpenObject(it)
             },
             onNoticeFind = { notice, query ->
-                val resolve: suspend (String) -> String? = { resolveSearch(notice.objectId, it) }
+                val resolve = suspend { resolveSearch(notice.objectId, query) }
                 viewModel.findForNotice(query, resolve, onFind, onSearch)
             },
             onFind = { viewModel.find(it, onFind) },

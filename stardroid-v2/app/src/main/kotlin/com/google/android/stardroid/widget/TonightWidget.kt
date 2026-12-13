@@ -327,13 +327,15 @@ private suspend fun announcementBanner(
 private fun AnnouncementRow(banner: WidgetBanner) {
     val open =
         if (banner.searchQuery != null) {
-            val search = ActionParameters.Key<String>(EXTRA_ANNOUNCEMENT_SEARCH)
-            val objectId = ActionParameters.Key<String>(EXTRA_ANNOUNCEMENT_OBJECT)
+            val query = banner.searchQuery
             val params =
-                listOfNotNull(search to banner.searchQuery, banner.objectId?.let { objectId to it })
-            actionStartActivity<MainActivity>(
-                actionParametersOf(*params.toTypedArray()),
-            )
+                buildList {
+                    add(ActionParameters.Key<String>(EXTRA_ANNOUNCEMENT_SEARCH) to query)
+                    banner.objectId?.let {
+                        add(ActionParameters.Key<String>(EXTRA_ANNOUNCEMENT_OBJECT) to it)
+                    }
+                }
+            actionStartActivity<MainActivity>(actionParametersOf(*params.toTypedArray()))
         } else {
             actionStartActivity<MainActivity>()
         }

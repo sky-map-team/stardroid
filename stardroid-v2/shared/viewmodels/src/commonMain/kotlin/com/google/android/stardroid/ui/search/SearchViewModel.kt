@@ -310,16 +310,11 @@ class SearchViewModel(
      */
     fun selectById(id: CelestialObjectId) {
         viewModelScope.launch {
-            val info = catalog().objectInfo(id, locale.value)
-            if (info == null) {
-                // Satellites have no catalog rows: aim at the tracked one, or say it's gone.
-                if (SatelliteIds.noradIdFor(id) != null) {
-                    satellitesSafely().firstOrNull { it.info.id == id }?.let { select(it.toHit()) }
-                        ?: searchFailed(id.value)
-                }
-                return@launch
+            val hit = knownHit(id)
+            when {
+                hit != null -> select(hit)
+                SatelliteIds.noradIdFor(id) != null -> searchFailed(id.value)
             }
-            select(info.toSearchHit())
         }
     }
 
@@ -416,7 +411,7 @@ class SearchViewModel(
     }
 
     /**
-     * An announcement's search: its [objectId] where this catalog knows it, so the user's
+     * An announcement's search: its [objectId] where this build can find it, so the user's
      * language doesn't matter, else a search for [query], its English name.
      */
     fun findAnnounced(
@@ -424,9 +419,9 @@ class SearchViewModel(
         query: String,
     ) {
         viewModelScope.launch {
-            val id = knownId(objectId)
-            if (id != null) {
-                selectById(id)
+            val hit = objectId?.let { knownHit(CelestialObjectId(it)) }
+            if (hit != null) {
+                select(hit)
             } else {
                 setQuery(query)
                 submit()
@@ -434,24 +429,26 @@ class SearchViewModel(
         }
     }
 
-    /** [findAnnounced]'s target as an id, or null when only a plain search can find it. */
+    /** The id [findAnnounced] would aim at, else the one [query] resolves to, else null. */
     suspend fun resolveAnnounced(
         objectId: String?,
         query: String,
-    ): CelestialObjectId? = knownId(objectId) ?: resolveObjectId(query)
+    ): CelestialObjectId? =
+        objectId?.let { knownHit(CelestialObjectId(it))?.id } ?: resolveObjectId(query)
 
-    private suspend fun knownId(objectId: String?): CelestialObjectId? {
-        val id = objectId?.let(::CelestialObjectId) ?: return null
-        if (SatelliteIds.noradIdFor(id) != null) return id
-        return try {
-            id.takeIf { catalog().objectInfo(id, locale.value) != null }
+    // Satellites have no catalog rows: only a tracked one can be aimed at.
+    private suspend fun knownHit(id: CelestialObjectId): SearchHit? =
+        try {
+            catalog().objectInfo(id, locale.value)?.toSearchHit()
+                ?: SatelliteIds.noradIdFor(id)?.let {
+                    satellitesSafely().firstOrNull { it.info.id == id }?.toHit()
+                }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
-            logError("Announced object lookup failed", e)
+            logError("Object lookup failed", e)
             null
         }
-    }
 
     /** The object [submit] would select for [query], without selecting it; else null. */
     suspend fun resolveObjectId(query: String): CelestialObjectId? {

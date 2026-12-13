@@ -105,6 +105,12 @@ class AnnouncementParserTest {
         val idOnly = ""","action":{"type":"search","object":"planet/mercury"}"""
         assertThat(AnnouncementParser.parse(doc(message(extra = idOnly))).single().action)
             .isEqualTo(AnnouncementAction.OpenSky)
+        // A blank or non-string id is no id: the name still searches.
+        for (bad in listOf("\"  \"", "42")) {
+            val withBadId = ""","action":{"type":"search","arg":"Mercury","object":$bad}"""
+            assertThat(AnnouncementParser.parse(doc(message(extra = withBadId))).single().action)
+                .isEqualTo(AnnouncementAction.Search("Mercury"))
+        }
     }
 
     @Test
