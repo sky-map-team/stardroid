@@ -408,7 +408,7 @@ runs `battle-of-the-bots` on it.
 | C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | #1522 |
 | D. The search view | `searchview` (Opus) | `.worktrees/stardroid-lambda` | `feature/search-view` | #1528 |
 | E. Empty state, chips | `searchempty` (Opus) | `.worktrees/stardroid-gamma` | `feature/search-empty-state` | #1533 |
-| E2. Saved | not started; stacks on E | | | |
+| E2. Saved | `searchsaved` (Opus) | `.worktrees/stardroid-eta` | `feature/search-saved` | #1537 |
 | F. Matching | `matching` (Opus) | `.worktrees/stardroid-mu` | `feature/search-matching` | #1527 |
 
 D–F run in the herdr tab "search find". #1521, #1522 and #1523 (A–C) merged 2026-12-12.
@@ -450,6 +450,24 @@ AR and sharing forced on.
   satellites untested on the device (flag off in that build).
 - **To revisit:** whether search should carry an ARR brand glyph (the chip's crosshair is
   v1's design drawn in code, so GPL); the maintainer will come back to this.
+
+### State on 2026-12-13
+
+A–D and F are merged. Still open, each with its review loop converged (no blockers):
+
+- **#1533 (E):** empty state, Recent, Up now, browse chips. Two iterations; CI green.
+- **#1537 (E2):** Saved. Stacked on #1533, so merge it after #1533 with the merge-async
+  REST endpoint, not `gh pr merge`.
+- **#1529:** catalog: the Milky Way (#1292) and the #1288 gaps. Three iterations; CI green.
+  The foreign-language alias proposals were reported, not built, and await the maintainer.
+- **#1536:** an announcement's search names its object by catalog id. **Conflicts with E**
+  in `SearchViewModel.kt`: keep E's `selectById` (its `source`, `addToRecent` and the
+  dead-Recent drop) but look the hit up through #1536's `knownHit`, which replaces E's
+  `hitFor` + `trackedSatelliteHit` pair there; keep both sides' other helpers (E's
+  `recordRecent`/`guardedStore`, #1536's `findAnnounced`/`resolveAnnounced`/`knownHit`).
+- **Test build:** a local merge of master + #1537 (with #1533) + #1529 + #1536 in
+  `.worktrees/stardroid-iota` (commit `17b7f75f6`; never push it), with AR and sharing
+  forced on, installed on the Pixel 5 on 2026-12-13 for the first device test of E and E2.
 
 To resume after losing context: `herdr agent list` shows the agents if the tab still
 exists; otherwise check each branch and its PR (`gh pr list --head <branch>`), and pick up
