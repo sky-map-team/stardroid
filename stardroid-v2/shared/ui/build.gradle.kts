@@ -84,5 +84,6 @@ tasks.withType<Test>().configureEach {
 
 // The device test never reads a resource, and this copy task has no output directory configured
 // for the KMP androidLibrary device-test variant, so it fails configuration validation.
+// TODO: drop this once AGP/CMP configure the task; a rename makes it silently stop matching.
 tasks.matching { it.name == "copyAndroidDeviceTestComposeResourcesToAndroidAssets" }
     .configureEach { enabled = false }

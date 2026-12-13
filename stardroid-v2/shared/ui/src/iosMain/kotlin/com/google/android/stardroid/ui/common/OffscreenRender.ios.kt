@@ -15,7 +15,7 @@ import org.jetbrains.skia.EncodedImageFormat
 import org.jetbrains.skia.Image
 
 internal actual fun encodePng(image: ImageBitmap): ByteArray? {
-    // The capture is ours alone (SkyShare's M5 rule), so its native memory is freed here.
+    // Close what we create; the capture's own backing image is left to Skia's finalizer.
     val bitmap = image.asSkiaBitmap()
     var skiaImage: Image? = null
     return try {
