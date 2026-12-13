@@ -158,7 +158,7 @@ private fun Tile(
 @Composable
 internal fun Footer(
     link: String,
-    appIcon: @Composable () -> Unit,
+    appIcon: (@Composable () -> Unit)?,
 ) {
     val colors = MaterialTheme.colorScheme
     Row(
@@ -166,7 +166,7 @@ internal fun Footer(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(28.dp).clip(RoundedCornerShape(6.dp))) { appIcon() }
+        appIcon?.let { Box(Modifier.size(28.dp).clip(RoundedCornerShape(6.dp))) { it() } }
         Text(
             stringResource(Res.string.app_name),
             Modifier.weight(1f),

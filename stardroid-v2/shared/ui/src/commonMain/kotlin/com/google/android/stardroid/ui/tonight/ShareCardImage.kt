@@ -84,7 +84,7 @@ fun shareCardImageRefs(state: TonightState): List<String> =
 /**
  * The Tonight share poster (share-object-card.md section 9a): 1080 x 1350 px in the normal
  * palette, never the night one. It draws nothing without [TonightState.share]. [link] is the
- * localized home link; [appIcon] draws the app's icon in a square slot, as shared/ has no
+ * localized home link; [appIcon] draws the app's icon in a square slot (none if null), as shared/ has no
  * launcher art of its own. Every `Row` follows the layout direction, so it mirrors under RTL.
  */
 @Composable
@@ -92,7 +92,7 @@ fun ShareCardImage(
     state: TonightState,
     link: String,
     images: ShareCardImages,
-    appIcon: @Composable () -> Unit,
+    appIcon: (@Composable () -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val plan = shareCardPlan(state) ?: return

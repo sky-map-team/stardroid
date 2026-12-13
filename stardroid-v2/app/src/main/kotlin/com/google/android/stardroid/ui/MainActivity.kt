@@ -102,6 +102,7 @@ import com.google.android.stardroid.sensors.SensorStatusSource
 import com.google.android.stardroid.settings.AutoDimness
 import com.google.android.stardroid.settings.RendererBackend
 import com.google.android.stardroid.settings.SkySettings
+import com.google.android.stardroid.share.tonightShareAction
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.startup.ExperimentConfig
 import com.google.android.stardroid.startup.StartupRouter
@@ -811,6 +812,14 @@ class MainActivity : ComponentActivity() {
                             locationViewModel.requestSheet()
                         },
                         widgetRow = { TonightWidgetRow() },
+                        share =
+                            remember(experimentConfig) {
+                                if (experimentConfig.isEnabled(Experiment.SHARE_OBJECT)) {
+                                    tonightShareAction(this@MainActivity, lifecycleScope)
+                                } else {
+                                    null
+                                }
+                            },
                     )
                 }
                 // The info card is a dialog window and would float above the EULA, so links

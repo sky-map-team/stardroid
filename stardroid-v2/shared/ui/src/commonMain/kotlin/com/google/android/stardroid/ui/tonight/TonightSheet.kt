@@ -26,6 +26,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.OutlinedButton
@@ -45,11 +46,14 @@ import com.google.android.stardroid.events.NightKind
 import com.google.android.stardroid.surfaces.HighlightDot
 import com.google.android.stardroid.surfaces.WidgetColors
 import com.google.android.stardroid.surfaces.highlightDot
+import com.google.android.stardroid.ui.common.OffscreenRenderHost
 import com.google.android.stardroid.ui.common.formattedStringResource
+import com.google.android.stardroid.ui.common.rememberOffscreenRenderer
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.countdown_full_moon
 import com.google.android.stardroid.ui.resources.countdown_new_moon
 import com.google.android.stardroid.ui.resources.countdown_shower_peak
+import com.google.android.stardroid.ui.resources.ic_share
 import com.google.android.stardroid.ui.resources.tonight_announcements_heading
 import com.google.android.stardroid.ui.resources.tonight_coming_up_heading
 import com.google.android.stardroid.ui.resources.tonight_coming_up_new_moon_detail
@@ -65,9 +69,11 @@ import com.google.android.stardroid.ui.resources.tonight_no_darkness
 import com.google.android.stardroid.ui.resources.tonight_polar_night
 import com.google.android.stardroid.ui.resources.tonight_quiet
 import com.google.android.stardroid.ui.resources.tonight_quiet_detail
+import com.google.android.stardroid.ui.resources.tonight_share_button
 import com.google.android.stardroid.ui.resources.tonight_sheet_title
 import com.google.android.stardroid.ui.resources.tonight_tomorrow
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -86,12 +92,16 @@ fun TonightSheet(
     onFind: (String) -> Unit,
     onSetLocation: () -> Unit,
     widgetRow: (@Composable () -> Unit)? = null,
+    share: TonightShareAction? = null,
 ) {
     val visible by viewModel.visible.collectAsState()
     val state by viewModel.state.collectAsState()
     // Held back until loaded, so it doesn't open as a title-only sliver and then jump.
     if (!visible || state == null) return
+    val renderer = rememberOffscreenRenderer()
+    val shareButton = rememberTonightShareButton(state, share, renderer)
     ModalBottomSheet(onDismissRequest = viewModel::close) {
+        OffscreenRenderHost(renderer)
         TonightContent(
             state = state,
             nightMode = nightMode,
@@ -125,6 +135,17 @@ fun TonightSheet(
                 onSetLocation()
             },
             widgetRow = widgetRow,
+            shareButton = shareButton,
+        )
+    }
+}
+
+@Composable
+private fun ShareButton(button: TonightShareButtonState) {
+    IconButton(onClick = button.onClick, enabled = !button.busy) {
+        Icon(
+            painterResource(Res.drawable.ic_share),
+            contentDescription = stringResource(Res.string.tonight_share_button),
         )
     }
 }
@@ -141,6 +162,7 @@ internal fun TonightContent(
     onFindPick: (String) -> Unit,
     onSetLocation: () -> Unit,
     widgetRow: (@Composable () -> Unit)? = null,
+    shareButton: TonightShareButtonState? = null,
 ) {
     Column(
         Modifier
@@ -155,13 +177,16 @@ internal fun TonightContent(
                 Modifier.alignByBaseline(),
                 style = MaterialTheme.typography.titleLarge,
             )
-            state?.date?.let {
-                Text(
-                    it,
-                    Modifier.alignByBaseline(),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                state?.date?.let {
+                    Text(
+                        it,
+                        Modifier.alignByBaseline(),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                shareButton?.let { ShareButton(it) }
             }
         }
         if (state == null) return@Column

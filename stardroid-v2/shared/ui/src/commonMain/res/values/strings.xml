@@ -825,4 +825,5 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="share_card_next" translation_description="Line near the bottom of the shared Tonight image naming the next sky event worth watching for. %1$s is the event\'s name, %2$s its date. Keep the placeholders.">Next: %1$s · %2$s</string>
     <string name="share_card_description" translation_description="Screen-reader description of the shared Tonight image. %1$s is the date.">Tonight\'s sky for %1$s</string>
     <string name="share_card_handle" translatable="false">\@skymapdevs</string>
+    <string name="tonight_share_button" translation_description="Accessibility label for the button on the Tonight sheet that shares tonight\'s sky as an image.">Share tonight\'s sky</string>
 </resources>
