@@ -99,7 +99,7 @@ bundled DB (D63). **Use 3,186 in copy** — the remainder is seed data for a fut
 - Year range **1600–3000**
 - Speed ladder with slower / faster / pause / now controls; the player shows its own state
 - Presets: next sunset, next sunrise, next full moon, next new moon, next lunar eclipse, next
-  solar eclipse, and the next Lyrids, Perseids and Geminids peaks
+  solar eclipse, and the next major meteor shower that can be seen from where you are
 - Purple travel flash on entering and leaving time travel (the whoosh sound effects that
   accompanied it were removed in D111 — the app now has no audio at all)
 

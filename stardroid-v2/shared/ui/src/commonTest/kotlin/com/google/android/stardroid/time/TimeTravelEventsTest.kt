@@ -22,15 +22,12 @@ class TimeTravelEventsTest {
     private fun eventsOfType(type: TimeTravelEventType) =
         TimeTravelEvents.ALL.filter { it.type == type }
 
-    /**
-     * Travelling to a shower must land where searching for it lands. Targeting the parent
-     * constellation instead puts the map ~11 degrees off the radiant, at the wrong zoom.
-     */
+    /** Which radiant it aims at is only known once resolved, so the preset carries none. */
     @Test
-    fun `shower events aim at the radiant - not the parent constellation`() {
+    fun `there is one major shower event - with no fixed target`() {
         assertEquals(
-            listOf("shower/lyrids", "shower/perseids", "shower/geminids"),
-            eventsOfType(TimeTravelEventType.NEXT_SHOWER_PEAK).map { it.searchTarget?.value },
+            listOf<String?>(null),
+            eventsOfType(TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK).map { it.searchTarget?.value },
         )
     }
 

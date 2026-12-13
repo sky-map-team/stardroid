@@ -227,10 +227,10 @@ class TimeTravelViewModelTest {
         testScope.runTest {
             val vm = viewModel()
             runCurrent()
-            val type = TimeTravelEventType.NEXT_SHOWER_PEAK
-            val first = assertNotNull(vm.resolve(type, null, PERSEIDS.id))
+            val type = TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK
+            val first = assertNotNull(vm.resolve(type, null))
             travelTo(vm, first)
-            assertThat(vm.resolve(type, null, PERSEIDS.id))
+            assertThat(vm.resolve(type, null))
                 .isEqualTo(Instant.parse("2027-08-12T22:00:00Z"))
         }
 
@@ -242,7 +242,7 @@ class TimeTravelViewModelTest {
                     epochMillis = Instant.parse("2026-08-12T23:00:00Z").toEpochMilliseconds(),
                 )
             runCurrent()
-            assertThat(vm.resolve(TimeTravelEventType.NEXT_SHOWER_PEAK, null, PERSEIDS.id))
+            assertThat(vm.resolve(TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK, null))
                 .isEqualTo(Instant.parse("2027-08-12T22:00:00Z"))
         }
 
@@ -287,12 +287,23 @@ class TimeTravelViewModelTest {
         }
 
     @Test
-    fun `a shower resolves to the evening of its next peak`() =
+    fun `the next major shower goes to the evening of its peak - aimed at its radiant`() =
         testScope.runTest {
             val vm = viewModel()
             runCurrent()
-            assertThat(vm.resolve(TimeTravelEventType.NEXT_SHOWER_PEAK, null, PERSEIDS.id))
-                .isEqualTo(Instant.parse("2026-08-12T22:00:00Z"))
+            assertThat(
+                vm.resolveDestination(TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK, null, null),
+            ).isEqualTo(
+                TimeTravelDestination(Instant.parse("2026-08-12T22:00:00Z"), PERSEIDS.id),
+            )
+        }
+
+    @Test
+    fun `other events keep their own search target`() =
+        testScope.runTest {
+            val destination =
+                viewModel().resolveDestination(TimeTravelEventType.NEXT_FULL_MOON, null, MOON_ID)
+            assertThat(destination?.searchTarget).isEqualTo(MOON_ID)
         }
 
     @Test
@@ -303,18 +314,19 @@ class TimeTravelViewModelTest {
                     epochMillis = Instant.parse("2026-12-11T12:00:00Z").toEpochMilliseconds(),
                 )
             runCurrent()
-            assertThat(vm.resolve(TimeTravelEventType.NEXT_SHOWER_PEAK, null, PERSEIDS.id))
+            assertThat(vm.resolve(TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK, null))
                 .isEqualTo(Instant.parse("2027-08-12T22:00:00Z"))
         }
 
     @Test
-    fun `a shower resolves to null when the catalog doesn't have it`() =
+    fun `no major shower resolves when none can be seen from the location`() =
         testScope.runTest {
-            val vm = viewModel()
+            // The Perseids' radiant, at +58 degrees, never rises at 70 degrees south.
+            val vm = viewModel(location = LatLong(-70.0, 0.0))
             runCurrent()
-            val type = TimeTravelEventType.NEXT_SHOWER_PEAK
-            assertThat(vm.resolve(type, null, CelestialObjectId("shower/unknown"))).isNull()
+            val type = TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK
             assertThat(vm.resolve(type, null)).isNull()
+            assertThat(vm.resolveDestination(type, null, null)).isNull()
         }
 
     @Test
@@ -420,6 +432,7 @@ class TimeTravelViewModelTest {
         private val LONDON = LatLong(51.51, -0.13)
         private val TROMSO = LatLong(69.65, 18.96)
         private val SUN_ID = CelestialObjectId("planet/sun")
+        private val MOON_ID = CelestialObjectId("planet/moon")
         private val SYDNEY = LatLong(-33.87, 151.21)
         private val TOKYO = LatLong(35.68, 139.69)
         private val ECLIPSE_TOLERANCE = 15.minutes

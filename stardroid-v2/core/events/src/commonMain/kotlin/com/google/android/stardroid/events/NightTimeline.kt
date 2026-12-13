@@ -66,7 +66,7 @@ data class NightTimeline(
 )
 
 private const val PLANET_LANE_MIN_ALT_DEG = 10.0
-private const val RADIANT_LANE_MIN_ALT_DEG = 20.0
+internal const val RADIANT_LANE_MIN_ALT_DEG = 20.0
 private const val MAX_HIGHLIGHT_LANES = 3
 
 /**

@@ -504,14 +504,13 @@ to this evening, see where the Sun will go down, and photograph it.
 
 ## Part 5 — Popular dates
 
-The shipped picker is richer than a scrubber can replace and must not be lost: **14
-events** — 10 computed (`NOW`, next sunset, next sunrise, next full moon, next new moon,
-next lunar eclipse, next solar eclipse, and the next Lyrids, Perseids and Geminids peaks)
-and 4 historical (Apollo 11, the 2024 North American eclipse, the 2016 Mercury transit,
+The shipped picker is richer than a scrubber can replace and must not be lost: **12
+events** — 8 computed (`NOW`, next sunset, next sunrise, next full moon, next new moon,
+next lunar eclipse, next solar eclipse, and the next major meteor shower) and 4 historical (Apollo 11, the 2024 North American eclipse, the 2016 Mercury transit,
 the 2020 Jupiter–Saturn conjunction).
 
-Crucially **each carries a `searchTarget`** (D50): the Perseids entry aims the map at the
-radiant, Apollo 11 at the Moon. A preset is not a timestamp, it is a **destination** — a
+Crucially **each carries a `searchTarget`** (D50): the meteor shower entry aims the map at
+its shower's radiant, Apollo 11 at the Moon. A preset is not a timestamp, it is a **destination** — a
 time plus something to look at. That is why the scrubber does not subsume it.
 
 What changes:
@@ -654,7 +653,13 @@ Slices 3–6 are not started.
 
 ### Decided during the build
 
-- "Next eclipse" and "Next shower" always move past the event the clock is already at.
+- "Next eclipse" and "Next major meteor shower" always move past the event the clock is
+  already at.
+- One "Next major meteor shower" entry replaced the Lyrids, Perseids and Geminids ones
+  (decided 2026-12-13). Major means ZHR 20 or more, as in Tonight's "Coming up"; it picks the
+  soonest such peak whose radiant gets above 20° in a dark sky that night from the user's
+  location (the timeline's test for a shower's lane), and aims at that shower's radiant.
+- The picker's placeholder is "Jump to an event…", not "Select a popular event…".
 - "Next lunar eclipse" only picks eclipses with the Moon up here at some point during them.
 - It lands on greatest eclipse even when the Moon is down then (was open item 2, decided
   2026-12-13).

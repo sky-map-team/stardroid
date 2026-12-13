@@ -24,7 +24,10 @@ enum class TimeTravelEventType {
     NEXT_LUNAR_ECLIPSE,
     NEXT_SOLAR_ECLIPSE,
 
-    /** The shower is the preset's search target, its radiant. */
-    NEXT_SHOWER_PEAK,
+    /**
+     * The next major meteor shower that can be watched from the observer's location. Which shower
+     * that is, and so the radiant to aim at, is only known once resolved.
+     */
+    NEXT_MAJOR_SHOWER_PEAK,
     FIXED,
 }

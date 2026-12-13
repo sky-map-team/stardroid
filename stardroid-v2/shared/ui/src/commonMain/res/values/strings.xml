@@ -299,7 +299,7 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="time_travel_visiting" translation_description="Readout in the time travel dialog showing the currently chosen destination date and time. %1$s is the formatted date and time.">Visiting: %1$s</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">Set date</string>
     <string name="time_travel_pick_time" translation_description="Button in the time travel dialog that opens a time picker.">Set time</string>
-    <string name="time_travel_select_event" translation_description="Placeholder hint for the dropdown list of popular astronomical events in the time travel dialog.">Select a popular event…</string>
+    <string name="time_travel_select_event" translation_description="Placeholder hint for the dropdown list of astronomical events in the time travel dialog. Picking one sets the date and time to travel to.">Jump to an event…</string>
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Go</string>
     <string name="time_travel_from_now" translation_description="Button that starts time travel from the present moment, letting the user play time forward or backward from now.">Start from now</string>
     <string name="time_travel_ok" translation_description="Confirmation button in the date and time pickers.">OK</string>
@@ -321,15 +321,13 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="time_travel_day_speed_back" translation_description="Label showing rate of travel through time. The symbol means backward.">Traveling &lt; @ 1 day/sec</string>
     <string name="time_travel_week_speed_back" translation_description="Label showing rate of travel through time. The symbol means backward.">Traveling &lt; @ 1 week/sec</string>
     <string name="time_travel_now" translation_description="Time travel picker entry that resets the destination to the present moment.">Now</string>
-    <string name="time_travel_next_sunset" translation_description="Name of a popular astronomical event in the time travel picker.">Next evening sunset</string>
-    <string name="time_travel_next_sunrise" translation_description="Name of a popular astronomical event in the time travel picker.">Next morning sunrise</string>
-    <string name="time_travel_next_full_moon" translation_description="Name of a popular astronomical event in the time travel picker.">Next full moon</string>
-    <string name="time_travel_next_new_moon" translation_description="Name of a popular astronomical event in the time travel picker.">Next new moon</string>
-    <string name="time_travel_next_lunar_eclipse" translation_description="Name of a popular astronomical event in the time travel picker. The next lunar eclipse visible from the user\'s location.">Next lunar eclipse</string>
-    <string name="time_travel_next_solar_eclipse" translation_description="Name of a popular astronomical event in the time travel picker. The next solar eclipse visible from the user\'s location.">Next solar eclipse</string>
-    <string name="time_travel_next_lyrids" translation_description="Name of a popular astronomical event in the time travel picker. The Lyrids are an annual meteor shower; this entry goes to its next peak.">Next Lyrids meteor shower</string>
-    <string name="time_travel_next_perseids" translation_description="Name of a popular astronomical event in the time travel picker. The Perseids are an annual meteor shower; this entry goes to its next peak.">Next Perseids meteor shower</string>
-    <string name="time_travel_next_geminids" translation_description="Name of a popular astronomical event in the time travel picker. The Geminids are an annual meteor shower; this entry goes to its next peak.">Next Geminids meteor shower</string>
+    <string name="time_travel_next_sunset" translation_description="Name of an astronomical event in the time travel picker.">Next evening sunset</string>
+    <string name="time_travel_next_sunrise" translation_description="Name of an astronomical event in the time travel picker.">Next morning sunrise</string>
+    <string name="time_travel_next_full_moon" translation_description="Name of an astronomical event in the time travel picker.">Next full moon</string>
+    <string name="time_travel_next_new_moon" translation_description="Name of an astronomical event in the time travel picker.">Next new moon</string>
+    <string name="time_travel_next_lunar_eclipse" translation_description="Name of an astronomical event in the time travel picker. The next lunar eclipse visible from the user\'s location.">Next lunar eclipse</string>
+    <string name="time_travel_next_solar_eclipse" translation_description="Name of an astronomical event in the time travel picker. The next solar eclipse visible from the user\'s location.">Next solar eclipse</string>
+    <string name="time_travel_next_major_shower" translation_description="Name of an astronomical event in the time travel picker. Goes to the next peak of a major annual meteor shower that can be seen from the user\'s location.">Next major meteor shower</string>
     <string name="time_travel_mercury_transit_2016" translation_description="Name of an astronomical event in the time travel picker. A Mercury transit is when Mercury passes across the face of the Sun as seen from Earth. Keep the date format suitable for your locale.">Mercury transit of May 09, 2016</string>
     <string name="time_travel_solar_eclipse_2024" translation_description="Name of an astronomical event in the time travel picker. Keep the date format suitable for your locale.">North American Solar Eclipse of Apr 8, 2024</string>
     <string name="time_travel_apollo_11" translation_description="Name of an astronomical event in the time travel picker: the first crewed Moon landing in 1969.">Apollo 11 Moon Landing</string>

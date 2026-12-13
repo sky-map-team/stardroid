@@ -15,11 +15,9 @@ import com.google.android.stardroid.ui.resources.time_travel_apollo_11
 import com.google.android.stardroid.ui.resources.time_travel_jupiter_saturn_2020
 import com.google.android.stardroid.ui.resources.time_travel_mercury_transit_2016
 import com.google.android.stardroid.ui.resources.time_travel_next_full_moon
-import com.google.android.stardroid.ui.resources.time_travel_next_geminids
 import com.google.android.stardroid.ui.resources.time_travel_next_lunar_eclipse
-import com.google.android.stardroid.ui.resources.time_travel_next_lyrids
+import com.google.android.stardroid.ui.resources.time_travel_next_major_shower
 import com.google.android.stardroid.ui.resources.time_travel_next_new_moon
-import com.google.android.stardroid.ui.resources.time_travel_next_perseids
 import com.google.android.stardroid.ui.resources.time_travel_next_solar_eclipse
 import com.google.android.stardroid.ui.resources.time_travel_next_sunrise
 import com.google.android.stardroid.ui.resources.time_travel_next_sunset
@@ -34,8 +32,8 @@ import org.jetbrains.compose.resources.StringResource
  * @param timestamp the target for [TimeTravelEventType.FIXED] events; null for computed types.
  * @param searchTarget the object the map aims at once travel completes (v1's
  *   `searchTargetRes`, by stable catalog id instead of localized name); null does nothing.
- *   Meteor showers target their radiant, which unlike in v1 is a catalog object in its own
- *   right — so travelling to a shower lands where searching for it does.
+ *   The next major shower has none here: it aims at the radiant of whichever shower it
+ *   resolves to (`TimeTravelViewModel.resolveDestination`), a catalog object unlike in v1.
  */
 data class TimeTravelEvent(
     val displayNameRes: StringResource,
@@ -66,15 +64,6 @@ object TimeTravelEvents {
         TimeTravelEventType.FIXED,
         Instant.fromEpochMilliseconds(epochMillis),
         searchTarget,
-    )
-
-    private fun showerPeak(
-        displayNameRes: StringResource,
-        id: String,
-    ) = TimeTravelEvent(
-        displayNameRes,
-        TimeTravelEventType.NEXT_SHOWER_PEAK,
-        searchTarget = CelestialObjectId(id),
     )
 
     val ALL: List<TimeTravelEvent> =
@@ -110,9 +99,10 @@ object TimeTravelEvents {
                 TimeTravelEventType.NEXT_SOLAR_ECLIPSE,
                 searchTarget = SUN,
             ),
-            showerPeak(Res.string.time_travel_next_lyrids, "shower/lyrids"),
-            showerPeak(Res.string.time_travel_next_perseids, "shower/perseids"),
-            showerPeak(Res.string.time_travel_next_geminids, "shower/geminids"),
+            TimeTravelEvent(
+                Res.string.time_travel_next_major_shower,
+                TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK,
+            ),
             // Historical events.
             fixed(
                 Res.string.time_travel_mercury_transit_2016,
