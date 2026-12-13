@@ -610,13 +610,15 @@ internal fun majorShowerPeaks(
         .filter { (_, peak) ->
             today.daysUntil(peak.toLocalDateTime(zone).date) <= COUNTDOWN_HORIZON_DAYS
         }
+        // After midnight the peak night under way started in the past; count it from now.
+        .map { (shower, peak) -> shower to maxOf(peak, now) }
 }
 
 /**
  * The soonest peak, from [after]'s date in [zone] on, of a major shower (ZHR [COUNTDOWN_MIN_ZHR] or
  * more) that can be watched from [location]: its radiant gets above [RADIANT_LANE_MIN_ALT_DEG] in a
  * dark sky on the peak night, the test the Tonight timeline draws the shower's lane by. A peak
- * dated today is returned even once its 22:00 has passed. Each shower peaks once a year, so this
+ * night still under way (until 06:00) counts, so the instant can precede [after]. Each shower peaks once a year, so this
  * looks at most a year ahead; null if none qualifies there, as near the poles.
  */
 fun nextMajorShowerPeak(
@@ -632,7 +634,7 @@ fun nextMajorShowerPeak(
         .sortedBy { (_, peak) -> peak }
         .firstOrNull { (shower, peak) -> radiantUpInDark(shower, peak, location, ephemeris) }
 
-/** [nextOccurrence] dates a peak at 22:00; the night is sampled from dusk to dawn around that. */
+/** [nextOccurrence] is the 22:00 the peak night starts; sampled from dusk to dawn around it. */
 private fun radiantUpInDark(
     shower: MeteorShower,
     peak: Instant,

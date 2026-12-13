@@ -54,6 +54,25 @@ class TonightSkyTest {
     }
 
     @Test
+    fun peakNightUnderWay_countsDownFromNow_notFromThePast() {
+        val geminids = PERSEIDS.copy(peak = MonthDay(12, 14))
+        val now = utc(2026, 12, 14, 2)
+
+        val sky = tonightSky(now, LONDON, listOf(geminids), UTC)
+
+        assertThat((sky.countdown as CountdownTarget.ToShowerPeak).time).isEqualTo(now)
+    }
+
+    @Test
+    fun peakOnJan1_startsTheEveningOfDec31() {
+        val quadrantids = PERSEIDS.copy(peak = MonthDay(1, 1))
+
+        val sky = tonightSky(utc(2026, 12, 31, 18), LONDON, listOf(quadrantids), UTC)
+
+        assertThat(sky.showerPeakTonight).isNotNull()
+    }
+
+    @Test
     fun approachingShower_isCountdownOnly_beyondThreeDays() {
         val sky = tonightSky(utc(2024, 8, 1, 18), LONDON, listOf(PERSEIDS), UTC)
         assertThat(sky.highlights.filterIsInstance<SkyEvent.ShowerPeak>()).isEmpty()
