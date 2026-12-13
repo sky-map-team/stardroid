@@ -87,13 +87,13 @@ object AnalyticsEvents {
 
     // The Tonight sheet (D151): where it was opened from, and which of its buttons are tapped.
     const val TONIGHT_SHEET_OPENED_EVENT = "tonight_sheet_opened_ev"
-    const val TONIGHT_SOURCE = "source"
+    const val TONIGHT_SOURCE = "tonight_source"
     const val TONIGHT_SOURCE_MENU = "menu"
     const val TONIGHT_SOURCE_WIDGET = "widget"
     const val TONIGHT_SOURCE_NOTIFICATION = "notification"
     const val TONIGHT_SOURCE_LINK = "link"
     const val TONIGHT_ACTION_EVENT = "tonight_action_ev"
-    const val TONIGHT_ACTION = "action"
+    const val TONIGHT_ACTION = "tonight_action"
     const val TONIGHT_ACTION_FIND = "find"
     const val TONIGHT_ACTION_CARD = "card"
     const val TONIGHT_ACTION_PICK_FIND = "pick_find"
@@ -187,6 +187,17 @@ object AnalyticsEvents {
     const val SEARCH_TERM = "search_term"
     const val SEARCH_QUERY = "search_query"
     const val SEARCH_SUCCESS = "search_success"
+
+    // Where in the search view the target was picked (search.md, decision 7). Fixed values, no
+    // user text. Absent when no search view was involved: a time-travel preset, Tonight's Find,
+    // an info card's see-also.
+    const val SEARCH_SOURCE = "search_source"
+    const val SEARCH_SOURCE_TYPED = "typed"
+    const val SEARCH_SOURCE_RECENT = "recent"
+    const val SEARCH_SOURCE_BROWSE = "browse"
+    const val SEARCH_SOURCE_UP_NOW = "up_now"
+    const val SEARCH_SOURCE_SAVED = "saved"
+    const val SEARCH_SOURCE_DID_YOU_MEAN = "did_you_mean"
     const val SEARCH_FAILED_EVENT = "search_failed_ev"
 
     // A caught exception from the catalog query itself (issue #1003), distinct from
@@ -206,6 +217,12 @@ object AnalyticsEvents {
     // seconds_to_reach counts from the target being picked.
     const val SEARCH_TARGET_REACHED_EVENT = "search_target_reached_ev"
     const val SEARCH_TARGET_REACHED_SECONDS = "seconds_to_reach"
+
+    // The info card's bookmark adding an object to Saved ("true") or removing it ("false")
+    // (search.md, decision 9). Its object_name is OBJECT_LOCKED_NAME, so reports join the two;
+    // both are localized, but object_locked_ev's can be the alias a search matched.
+    const val BOOKMARK_SET_EVENT = "bookmark_set_ev"
+    const val BOOKMARK_SET_ON = "on"
 
     // Time travel.
     const val TIME_TRAVEL_USED_EVENT = "time_travel_used_ev"

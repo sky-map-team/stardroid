@@ -18,34 +18,25 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -55,39 +46,26 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.withFrameMillis
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.rotate
-import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.resources.Res
-import com.google.android.stardroid.ui.resources.search_cancel
 import com.google.android.stardroid.ui.resources.search_chip_info_description
 import com.google.android.stardroid.ui.resources.search_chip_stop_description
-import com.google.android.stardroid.ui.resources.search_coordinates_hint
-import com.google.android.stardroid.ui.resources.search_go
-import com.google.android.stardroid.ui.resources.search_hint
-import com.google.android.stardroid.ui.resources.search_label
-import com.google.android.stardroid.ui.resources.search_no_results
-import com.google.android.stardroid.ui.resources.search_standing_on_earth
 import com.google.android.stardroid.ui.resources.search_status_almost_there
 import com.google.android.stardroid.ui.resources.search_status_behind
 import com.google.android.stardroid.ui.resources.search_status_below_horizon
@@ -294,8 +272,8 @@ private fun DrawScope.drawRingStrokes(
     }
 }
 
-/** v1's crosshair glyph for the chip: a ring with four ticks. */
-private fun DrawScope.drawCrosshair(
+/** v1's crosshair glyph for the chip and a coordinates result: a ring with four ticks. */
+internal fun DrawScope.drawCrosshair(
     at: Offset,
     radius: Float,
     color: Color,
@@ -458,122 +436,6 @@ fun rememberChipCompact(
     }
     // The effect runs a frame after inView drops; don't compact in that gap.
     return settled && inView
-}
-
-/**
- * The in-app search box: v1's system `SearchView` + `SearchTermsProvider` suggestions folded
- * into one Compose dialog. The as-you-type list doubles as v1's "Did you mean?" dialog; the
- * keyboard's search action is v1's query submit (coordinates first, then names).
- */
-@Composable
-fun SearchDialog(
-    viewModel: SearchViewModel,
-    onDismiss: () -> Unit,
-) {
-    // The field keeps its own text rather than showing the view model's: that StateFlow lags a
-    // frame behind the keyboard, and a recomposition in the gap put the cursor back to the start,
-    // so on iOS "Mars" could come out as "arsM" (#1104).
-    var text by remember { mutableStateOf(viewModel.query.value) }
-    val suggestions by viewModel.suggestions.collectAsStateWithLifecycle()
-    val noResults by viewModel.noResults.collectAsStateWithLifecycle()
-    val standingOnEarth by viewModel.standingOnEarth.collectAsStateWithLifecycle()
-    val focusRequester = remember { FocusRequester() }
-    // Requesting focus from a LaunchedEffect keyed on SearchDialog itself can fire before the
-    // AlertDialog's own subcomposition (it composes text into a separate Popup) has attached
-    // this field's focus node, throwing IllegalStateException. Request focus only once the
-    // field has actually been placed, when the node is guaranteed to be attached.
-    var hasRequestedFocus by remember { mutableStateOf(false) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.search_label)) },
-        text = {
-            Column {
-                OutlinedTextField(
-                    value = text,
-                    onValueChange = {
-                        text = it
-                        viewModel.setQuery(it)
-                    },
-                    placeholder = { Text(stringResource(Res.string.search_hint)) },
-                    // RA/Dec entry was invisible before: show the formats under the field.
-                    supportingText = {
-                        Text(stringResource(Res.string.search_coordinates_hint))
-                    },
-                    singleLine = true,
-                    // Names aren't words: autocorrect would "fix" them as they're typed.
-                    keyboardOptions =
-                        KeyboardOptions(autoCorrectEnabled = false, imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(onSearch = { viewModel.submit() }),
-                    modifier =
-                        Modifier
-                            .fillMaxWidth()
-                            .focusRequester(focusRequester)
-                            .onGloballyPositioned {
-                                if (!hasRequestedFocus) {
-                                    hasRequestedFocus = true
-                                    focusRequester.requestFocus()
-                                }
-                            },
-                )
-                if (noResults) {
-                    Text(
-                        stringResource(Res.string.search_no_results),
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(top = 8.dp),
-                    )
-                }
-                if (standingOnEarth) {
-                    Text(
-                        stringResource(Res.string.search_standing_on_earth),
-                        style = MaterialTheme.typography.bodySmall,
-                        modifier = Modifier.padding(top = 8.dp),
-                    )
-                }
-                // Not a LazyColumn: on iOS, a lazy list in a dialog crashed Compose as the
-                // suggestions changed (#1104). There are at most 20, so laziness buys nothing.
-                Column(Modifier.heightIn(max = 240.dp).verticalScroll(rememberScrollState())) {
-                    suggestions.forEach { hit ->
-                        key(hit.id.value) {
-                            SuggestionRow(hit, onClick = { viewModel.select(hit) })
-                        }
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = { viewModel.submit() }) {
-                Text(stringResource(Res.string.search_go))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(Res.string.search_cancel))
-            }
-        },
-    )
-}
-
-@Composable
-private fun SuggestionRow(
-    hit: SearchHit,
-    onClick: () -> Unit,
-) {
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(vertical = 8.dp),
-    ) {
-        Text(hit.name, style = MaterialTheme.typography.bodyLarge)
-        hit.subtext?.let {
-            Text(
-                it,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
 }
 
 private const val CHIP_ALPHA = 0.88f

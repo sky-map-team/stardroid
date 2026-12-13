@@ -43,6 +43,7 @@ import com.google.android.stardroid.satellites.satelliteFlagState
 import com.google.android.stardroid.satellites.satelliteUiStatusFlow
 import com.google.android.stardroid.satellites.trackedSatellites
 import com.google.android.stardroid.satellites.upcomingGoodPasses
+import com.google.android.stardroid.search.SearchLists
 import com.google.android.stardroid.sensors.SensorConfig
 import com.google.android.stardroid.sensors.ZeroMagneticDeclinationSource
 import com.google.android.stardroid.settings.DataStoreSettings
@@ -259,6 +260,9 @@ class IosAppGraph(
 
     private val announcementSource = FlagSourceAnnouncementSource(remoteConfig)
     private val announcementState = DataStoreAnnouncementState(settingsStore)
+
+    /** Recent searches (and later Saved), in the same DataStore file. */
+    private val searchLists = SearchLists(settingsStore)
 
     /** The launch dialog, one for the process: the graph tells it each time the app opens. */
     val announcementViewModel =
@@ -659,7 +663,13 @@ class IosAppGraph(
             location = { locationController.locations.value },
             satellites = ::searchableSatellites,
             satelliteAliases = ::satelliteSearchAliases,
+            satellitePasses = ::upcomingSatellitePasses,
+            limitsToward = skySettings::limitsToward,
             analytics = analytics,
+            recentSearches = searchLists.recent,
+            savedObjects = searchLists.saved,
+            tonightPasses = ::tonightPasses,
+            satellitesEnabled = { satellitesEnabled },
         )
 
     /** Search spans a hidden Satellites layer (and re-enables it for the hit), so no layer gate. */
@@ -726,6 +736,8 @@ class IosAppGraph(
                 currentElements().mayShowPassTimes
             },
             upcomingPasses = ::upcomingSatellitePasses,
+            savedObjects = searchLists.saved,
+            logError = { message, cause -> println("ObjectInfoViewModel: $message: $cause") },
             analytics = analytics,
         )
 

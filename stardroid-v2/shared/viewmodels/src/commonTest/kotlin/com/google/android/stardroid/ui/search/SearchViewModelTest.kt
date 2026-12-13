@@ -17,8 +17,10 @@ import androidx.lifecycle.viewmodel.viewModelFactory
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.FakeAnalytics
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
+import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.Tle
+import com.google.android.stardroid.astronomy.meanSiderealTimeDeg
 import com.google.android.stardroid.catalog.CatalogObject
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
@@ -28,6 +30,7 @@ import com.google.android.stardroid.catalog.GalleryItem
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.MeteorShower
+import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.catalog.SatelliteIds
 import com.google.android.stardroid.catalog.SearchHit
@@ -36,10 +39,15 @@ import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.layers.CatalogLayers
 import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.layers.SolarSystemLayer
+import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.satellites.TrackedSatellite
+import com.google.android.stardroid.search.FakeSearchEntryStore
+import com.google.android.stardroid.search.RECENT_SEARCHES_LIMIT
+import com.google.android.stardroid.search.SearchEntry
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.SearchPin
+import com.google.android.stardroid.settings.SkyCheck
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -48,6 +56,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
@@ -57,10 +66,15 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
 import kotlinx.datetime.Instant
+import kotlinx.datetime.TimeZone
+import kotlin.coroutines.EmptyCoroutineContext
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 import kotlin.time.TestTimeSource
 
@@ -84,10 +98,12 @@ class SearchViewModelTest {
         /** Set to simulate a Room/SQLite failure (issue #1003) instead of returning [hits]. */
         var throwOnSearch: (() -> Throwable)? = null
 
+        val layers = mutableMapOf<LayerKind, List<CatalogObject>>()
+
         override fun layerObjects(
             kind: LayerKind,
             locale: LocaleSpec,
-        ): Flow<List<CatalogObject>> = emptyFlow()
+        ): Flow<List<CatalogObject>> = flowOf(layers[kind].orEmpty())
 
         override fun figures(
             kind: LayerKind,
@@ -119,7 +135,9 @@ class SearchViewModelTest {
 
         override suspend fun infoCardObjectIds(): Set<CelestialObjectId> = infos.keys
 
-        override fun meteorShowers(locale: LocaleSpec): Flow<List<MeteorShower>> = emptyFlow()
+        var showers = listOf<MeteorShower>()
+
+        override fun meteorShowers(locale: LocaleSpec): Flow<List<MeteorShower>> = flowOf(showers)
 
         override suspend fun galleryItems(locale: LocaleSpec): List<GalleryItem> = emptyList()
 
@@ -150,13 +168,31 @@ class SearchViewModelTest {
 
     private var satelliteFailure: (() -> Throwable)? = null
 
+    private var passes = listOf<SatellitePass>()
+
+    // No limit unless a test sets one, as when Faintest object is off.
+    private var skyLimit: Double? = null
+
     private val locale = MutableStateFlow(LocaleSpec("en"))
 
     private val searchPin = SearchPin()
 
+    private val recentSearches = FakeSearchEntryStore(RECENT_SEARCHES_LIMIT)
+
+    private val savedObjects = FakeSearchEntryStore()
+
+    private var catalogFailure: (() -> Throwable)? = null
+
+    private var satellitesFlag = false
+
+    private var tonightPassList = listOf<SatellitePass>()
+
     private fun viewModel(): SearchViewModel =
         SearchViewModel(
-            catalog = { repository },
+            catalog = {
+                catalogFailure?.let { throw it() }
+                repository
+            },
             locale = locale,
             ephemeris = KeplerianEphemeris,
             now = { NOW },
@@ -172,47 +208,220 @@ class SearchViewModelTest {
                 satelliteFailure?.let { throw it() }
                 trackedSatellites
             },
+            satellitePasses = { passes },
+            limitsToward = { _, _ -> { skyLimit } },
+            recentSearches = recentSearches,
+            savedObjects = savedObjects,
+            satellitesEnabled = { satellitesFlag },
+            tonightPasses = { tonightPassList },
+            zone = { TimeZone.UTC },
+            computeContext = EmptyCoroutineContext,
         ).also { createdViewModels += it }
 
+    private fun SearchViewModel.hits() = results.value.rows.map { it.hit }
+
+    /** Types [query] and waits out the debounce, with the results collected. */
+    private fun TestScope.search(
+        vm: SearchViewModel,
+        query: String,
+    ): SearchResults {
+        backgroundScope.launch { vm.results.collect {} }
+        runCurrent()
+        vm.setQuery(query)
+        advanceTimeBy(debounceSettle)
+        runCurrent()
+        return vm.results.value
+    }
+
     @Test
-    fun `suggestions track the query`() =
+    fun `a result says whether it can be seen at the map's time`() =
+        testScope.runCurrentTest {
+            // On the meridian, 10° north of the zenith for an observer at (0, 0): up, high.
+            val up = SIRIUS_HIT.copy(position = RaDec(MERIDIAN_RA, 10.0))
+            // Twelve hours round: under the observer's feet, rising in about six hours.
+            val down =
+                SIRIUS_HIT.copy(
+                    id = CelestialObjectId("star/down"),
+                    name = "Siriusdown",
+                    position = RaDec(MERIDIAN_RA + 180.0, 0.0),
+                )
+            repository.hits = listOf(up, down)
+            val results = search(viewModel(), "sir")
+
+            assertThat(results.query).isEqualTo("sir")
+            assertThat(results.at).isEqualTo(NOW)
+            assertThat(results.rows.map { it.visibility })
+                .containsExactly(
+                    Visibility.Up(SkyCheck.Compass.NORTH, Visibility.Height.OVERHEAD),
+                    SearchVisibility.of({ down.position!! }, NOW, LatLong(0.0, 0.0)),
+                ).inOrder()
+            assertThat(results.rows[1].visibility).isInstanceOf(Visibility.Rises::class)
+        }
+
+    @Test
+    fun `an up star past the sky's limit is too faint - a bright one is not`() =
+        testScope.runCurrentTest {
+            val faint =
+                SIRIUS_HIT.copy(
+                    position = RaDec(MERIDIAN_RA, 10.0),
+                    layerKind = LayerKind.STARS,
+                    magnitude = 5.0,
+                )
+            val bright =
+                faint.copy(id = CelestialObjectId("star/bright"), name = "Sirib", magnitude = 1.0)
+            repository.hits = listOf(faint, bright)
+            skyLimit = 3.5
+
+            val results = search(viewModel(), "sir")
+
+            assertThat(results.rows[0].visibility).isEqualTo(Visibility.TooFaint)
+            assertThat(results.rows[1].visibility).isInstanceOf(Visibility.Up::class)
+        }
+
+    @Test
+    fun `a satellite result says when it next passes`() =
+        testScope.runCurrentTest {
+            trackedSatellites = listOf(ISS)
+            val start = NOW + 2.hours
+            passes =
+                listOf(
+                    SatellitePass(
+                        satelliteName = "ISS (ZARYA)",
+                        noradId = 25544,
+                        start = start,
+                        culmination = start + 3.minutes,
+                        end = start + 6.minutes,
+                        maxAltitudeDeg = 60.0,
+                        startAzimuthDeg = 300.0,
+                        endAzimuthDeg = 120.0,
+                        peakMagnitude = -3.0,
+                        shadowEntry = null,
+                    ),
+                )
+
+            val results = search(viewModel(), "iss")
+
+            assertThat(results.rows.single().visibility)
+                .isEqualTo(Visibility.Passes(start, withinDay = true))
+        }
+
+    @Test
+    fun `Earth has no visibility line`() =
+        testScope.runCurrentTest {
+            repository.hits = listOf(SearchHit(SolarSystemIds.EARTH_ID, "Earth", null, null, null))
+            val results = search(viewModel(), "ear")
+            assertThat(results.rows.single().visibility).isNull()
+        }
+
+    @Test
+    fun `typed coordinates become a result with the named objects near them - nearest first`() =
+        testScope.runCurrentTest {
+            val target = RaDec(83.8, -5.4)
+            val m42 = catalogObject("dso/m42", LayerKind.DEEP_SKY, RaDec(83.82, -5.39))
+            val hatysa = catalogObject("star/hatysa", LayerKind.STARS, RaDec(83.86, -5.91))
+            val far = catalogObject("star/far", LayerKind.STARS, RaDec(100.0, -5.4))
+            val nameless =
+                catalogObject("star/j053512", LayerKind.STARS, RaDec(83.8, -5.4)).copy(name = "")
+            repository.layers[LayerKind.DEEP_SKY] = listOf(m42)
+            repository.layers[LayerKind.STARS] = listOf(far, hatysa, nameless)
+            for (obj in listOf(m42, hatysa, far)) {
+                repository.infos[obj.id] =
+                    starInfo(obj.id, obj.layerKind, 4.0)
+                        .copy(name = obj.name, position = obj.position)
+            }
+
+            val results = search(viewModel(), "5h35m12s -5 24")
+
+            val coordinates = results.coordinates!!
+            assertThat(coordinates.raDec.raDeg).isWithin(0.01).of(target.raDeg)
+            assertThat(coordinates.label).isEqualTo(SearchViewModel.formatRaDec(coordinates.raDec))
+            assertThat(results.rows).isEmpty()
+            assertThat(
+                results.nearThere.map { it.hit.id },
+            ).containsExactly(m42.id, hatysa.id).inOrder()
+            assertThat(results.nearThere[0].separationDeg!!).isWithin(0.05).of(0.02)
+            assertThat(results.nearThere[0].hit.layerKind).isEqualTo(LayerKind.DEEP_SKY)
+        }
+
+    @Test
+    fun `picking in the search view logs where - elsewhere logs no source`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.select(SIRIUS_HIT, SearchSource.TYPED)
+            runCurrent()
+            assertThat(analytics.events[0].params)
+                .containsEntry(AnalyticsEvents.SEARCH_SOURCE, AnalyticsEvents.SEARCH_SOURCE_TYPED)
+
+            analytics.events.clear()
+            vm.select(SIRIUS_HIT)
+            runCurrent()
+            assertThat(analytics.events[0].params).doesNotContainKey(AnalyticsEvents.SEARCH_SOURCE)
+        }
+
+    @Test
+    fun `picking typed coordinates logs the source too`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.selectCoordinates(RaDec(83.8, -5.4), SearchSource.TYPED)
+            runCurrent()
+            assertThat(analytics.events[0].params)
+                .containsEntry(AnalyticsEvents.SEARCH_SOURCE, AnalyticsEvents.SEARCH_SOURCE_TYPED)
+            assertThat(
+                vm.target.value?.name,
+            ).isEqualTo(SearchViewModel.formatRaDec(RaDec(83.8, -5.4)))
+        }
+
+    @Test
+    fun `the keyboard's search action passes its source through`() =
+        testScope.runCurrentTest {
+            repository.hits = listOf(SIRIUS_HIT)
+            val vm = viewModel()
+            vm.setQuery("Sirius")
+            vm.submit(SearchSource.TYPED)
+            runCurrent()
+            assertThat(analytics.events[0].params)
+                .containsEntry(AnalyticsEvents.SEARCH_SOURCE, AnalyticsEvents.SEARCH_SOURCE_TYPED)
+        }
+
+    @Test
+    fun `results track the query`() =
         testScope.runCurrentTest {
             repository.hits = listOf(SIRIUS_HIT, JUPITER_HIT)
             val vm = viewModel()
-            backgroundScope.launch { vm.suggestions.collect {} }
+            backgroundScope.launch { vm.results.collect {} }
             runCurrent()
 
             vm.setQuery("sir")
             advanceTimeBy(debounceSettle)
             runCurrent()
-            assertThat(vm.suggestions.value).containsExactly(SIRIUS_HIT)
+            assertThat(vm.hits()).containsExactly(SIRIUS_HIT)
 
             // Clearing skips the debounce: emptying the field blanks the list at once.
             vm.setQuery("")
             runCurrent()
-            assertThat(vm.suggestions.value).isEmpty()
+            assertThat(vm.hits()).isEmpty()
         }
 
     @Test
-    fun `suggestions re-run in the new language when the app language changes`() =
+    fun `results re-run in the new language when the app language changes`() =
         testScope.runCurrentTest {
             val spanish = SIRIUS_HIT.copy(name = "Sirio")
             repository.hitsFor = { if (it.tag == "es") listOf(spanish) else listOf(SIRIUS_HIT) }
             val vm = viewModel()
-            backgroundScope.launch { vm.suggestions.collect {} }
+            backgroundScope.launch { vm.results.collect {} }
             runCurrent()
 
             vm.setQuery("sir")
             advanceTimeBy(debounceSettle)
             runCurrent()
-            assertThat(vm.suggestions.value).containsExactly(SIRIUS_HIT)
+            assertThat(vm.hits()).containsExactly(SIRIUS_HIT)
 
             // The view model outlives the activity recreation a language switch triggers.
             locale.value = LocaleSpec("es")
             advanceTimeBy(debounceSettle)
             runCurrent()
 
-            assertThat(vm.suggestions.value).containsExactly(spanish)
+            assertThat(vm.hits()).containsExactly(spanish)
         }
 
     @Test
@@ -220,7 +429,7 @@ class SearchViewModelTest {
         testScope.runCurrentTest {
             repository.hits = listOf(SIRIUS_HIT, JUPITER_HIT)
             val vm = viewModel()
-            backgroundScope.launch { vm.suggestions.collect {} }
+            backgroundScope.launch { vm.results.collect {} }
             runCurrent()
             repository.searchCount = 0
 
@@ -236,7 +445,7 @@ class SearchViewModelTest {
             runCurrent()
             assertThat(repository.searchCount).isEqualTo(1)
             assertThat(repository.lastPrefix).isEqualTo("sirius")
-            assertThat(vm.suggestions.value).containsExactly(SIRIUS_HIT)
+            assertThat(vm.hits()).containsExactly(SIRIUS_HIT)
         }
 
     @Test
@@ -330,20 +539,20 @@ class SearchViewModelTest {
         testScope.runCurrentTest {
             trackedSatellites = listOf(ISS)
             val vm = viewModel()
-            backgroundScope.launch { vm.suggestions.collect {} }
+            backgroundScope.launch { vm.results.collect {} }
             runCurrent()
 
             for (query in listOf("iss", "ISS (Z", "zarya", "international sp", "space stat")) {
                 vm.setQuery(query)
                 advanceTimeBy(debounceSettle)
                 runCurrent()
-                assertThat(vm.suggestions.value.map { it.name }).containsExactly("ISS (ZARYA)")
+                assertThat(vm.hits().map { it.name }).containsExactly("ISS (ZARYA)")
             }
 
             vm.setQuery("tian")
             advanceTimeBy(debounceSettle)
             runCurrent()
-            assertThat(vm.suggestions.value).isEmpty()
+            assertThat(vm.hits()).isEmpty()
         }
 
     @Test
@@ -434,14 +643,14 @@ class SearchViewModelTest {
         testScope.runCurrentTest {
             repository.hits = listOf(ISS_LIKE_HIT)
             val vm = viewModel()
-            backgroundScope.launch { vm.suggestions.collect {} }
+            backgroundScope.launch { vm.results.collect {} }
             runCurrent()
             satelliteFailure = { IllegalStateException("boom") }
 
             vm.setQuery("iss")
             advanceTimeBy(debounceSettle)
             runCurrent()
-            assertThat(vm.suggestions.value).containsExactly(ISS_LIKE_HIT)
+            assertThat(vm.hits()).containsExactly(ISS_LIKE_HIT)
 
             vm.select(ISS_HIT)
             runCurrent()
@@ -466,18 +675,18 @@ class SearchViewModelTest {
             trackedSatellites = listOf(ISS)
             aliases = mapOf(25544 to listOf("Estación Espacial Internacional"))
             val vm = viewModel()
-            backgroundScope.launch { vm.suggestions.collect {} }
+            backgroundScope.launch { vm.results.collect {} }
             runCurrent()
 
             vm.setQuery("estación esp")
             advanceTimeBy(debounceSettle)
             runCurrent()
-            assertThat(vm.suggestions.value.map { it.name }).containsExactly("ISS (ZARYA)")
+            assertThat(vm.hits().map { it.name }).containsExactly("ISS (ZARYA)")
 
             vm.setQuery("international")
             advanceTimeBy(debounceSettle)
             runCurrent()
-            assertThat(vm.suggestions.value).isEmpty()
+            assertThat(vm.hits()).isEmpty()
         }
 
     @Test
@@ -669,14 +878,14 @@ class SearchViewModelTest {
         testScope.runCurrentTest {
             repository.throwOnSearch = { IllegalStateException("boom") }
             val vm = viewModel()
-            backgroundScope.launch { vm.suggestions.collect {} }
+            backgroundScope.launch { vm.results.collect {} }
             runCurrent()
 
             vm.setQuery("sir")
             advanceTimeBy(debounceSettle)
             runCurrent()
 
-            assertThat(vm.suggestions.value).isEmpty()
+            assertThat(vm.hits()).isEmpty()
             assertThat(analytics.eventNames())
                 .containsExactly(AnalyticsEvents.SEARCH_QUERY_ERROR_EVENT)
             assertThat(analytics.events[0].params)
@@ -994,6 +1203,339 @@ class SearchViewModelTest {
             assertThat(vm.target.value).isNull()
         }
 
+    @Test
+    fun `a pick goes first in Recent under its catalog name - a preset doesn't`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_HIT.id] =
+                starInfo(SIRIUS_HIT.id, LayerKind.STARS, -1.5).copy(name = "Sirius A")
+            val other = CelestialObjectId("star/other")
+            repository.infos[other] = starInfo(other, LayerKind.STARS, 2.0)
+            val vm = viewModel()
+            backgroundScope.launch { vm.recent.collect {} }
+            val point = RaDec(83.8, -5.4)
+
+            vm.selectCoordinates(point, SearchSource.TYPED)
+            vm.select(SIRIUS_HIT, SearchSource.TYPED)
+            runCurrent()
+            vm.selectById(other, addToRecent = false)
+            runCurrent()
+
+            assertThat(vm.target.value?.objectId).isEqualTo(other)
+            assertThat(vm.recent.value)
+                .containsExactly(
+                    RecentSearch(SearchEntry.Object(SIRIUS_HIT.id, "Sirius"), "Sirius A"),
+                    RecentSearch(
+                        SearchEntry.Coordinates(point),
+                        SearchViewModel.formatRaDec(point),
+                    ),
+                ).inOrder()
+        }
+
+    @Test
+    fun `a satellite in Recent keeps the name it was stored with`() =
+        testScope.runCurrentTest {
+            trackedSatellites = listOf(ISS)
+            val vm = viewModel()
+            backgroundScope.launch { vm.recent.collect {} }
+            vm.select(ISS_HIT, SearchSource.TYPED)
+            runCurrent()
+            assertThat(vm.recent.value.map { it.label }).containsExactly("ISS (ZARYA)")
+        }
+
+    @Test
+    fun `picking from Recent logs it and moves it to the front - Clear empties it`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_HIT.id] = starInfo(SIRIUS_HIT.id, LayerKind.STARS, -1.5)
+            val sirius = SearchEntry.Object(SIRIUS_HIT.id, "Sirius")
+            recentSearches.add(sirius)
+            recentSearches.add(SearchEntry.Coordinates(RaDec(83.8, -5.4)))
+            val vm = viewModel()
+            backgroundScope.launch { vm.recent.collect {} }
+
+            vm.selectRecent(sirius)
+            runCurrent()
+
+            assertThat(analytics.events[0].params)
+                .containsEntry(AnalyticsEvents.SEARCH_SOURCE, AnalyticsEvents.SEARCH_SOURCE_RECENT)
+            assertThat(vm.recent.value.first().entry.sameAs(sirius)).isTrue()
+
+            vm.clearRecent()
+            runCurrent()
+            assertThat(vm.recent.value).isEmpty()
+        }
+
+    @Test
+    fun `a Recent chip that can no longer be found is dropped`() =
+        testScope.runCurrentTest {
+            val gone = SearchEntry.Object(ISS_HIT.id, "ISS (ZARYA)")
+            val kept = SearchEntry.Coordinates(RaDec(83.8, -5.4))
+            recentSearches.add(kept)
+            recentSearches.add(gone)
+            val vm = viewModel()
+            backgroundScope.launch { vm.recent.collect {} }
+
+            vm.selectRecent(gone)
+            runCurrent()
+
+            assertThat(vm.noResults.value).isTrue()
+            assertThat(vm.recent.value.map { it.entry }).containsExactly(kept)
+        }
+
+    @Test
+    fun `the Satellites chip shows only while the flag is on`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            assertThat(vm.browseCategories()).doesNotContain(BrowseCategory.SATELLITES)
+            satellitesFlag = true
+            assertThat(vm.browseCategories()).containsExactlyElementsIn(BrowseCategory.entries)
+        }
+
+    @Test
+    fun `a chip with nothing typed lists its category - up first and then brightest`() =
+        testScope.runCurrentTest {
+            val faintUp = dso("dso/faint_up", RaDec(MERIDIAN_RA, 10.0), 9.0)
+            val brightDown = dso("dso/bright_down", RaDec(MERIDIAN_RA + 180.0, 0.0), 3.0)
+            val brightUp = dso("dso/bright_up", RaDec(MERIDIAN_RA, -20.0), 4.0)
+            repository.layers[LayerKind.DEEP_SKY] = listOf(faintUp, brightDown, brightUp)
+            for (obj in repository.layers.getValue(LayerKind.DEEP_SKY)) {
+                repository.infos[obj.id] =
+                    starInfo(obj.id, LayerKind.DEEP_SKY, obj.magnitude!!)
+                        .copy(name = obj.name, position = obj.position)
+            }
+            val vm = viewModel()
+            backgroundScope.launch { vm.results.collect {} }
+            runCurrent()
+
+            vm.setCategory(BrowseCategory.DEEP_SKY)
+            runCurrent()
+
+            val results = vm.results.value
+            assertThat(results.category).isEqualTo(BrowseCategory.DEEP_SKY)
+            assertThat(results.query).isEmpty()
+            assertThat(results.rows.map { it.hit.id.value })
+                .containsExactly("dso/bright_up", "dso/faint_up", "dso/bright_down")
+                .inOrder()
+        }
+
+    @Test
+    fun `a chip narrows typed results to its category`() =
+        testScope.runCurrentTest {
+            val star =
+                SIRIUS_HIT.copy(
+                    id = CelestialObjectId("star/mx"),
+                    name = "Mx star",
+                    layerKind = LayerKind.STARS,
+                )
+            val cluster =
+                SIRIUS_HIT.copy(
+                    id = CelestialObjectId("dso/mx"),
+                    name = "Mx cluster",
+                    layerKind = LayerKind.DEEP_SKY,
+                )
+            repository.hits = listOf(star, cluster)
+            val vm = viewModel()
+            vm.setCategory(BrowseCategory.DEEP_SKY)
+
+            val results = search(vm, "mx")
+
+            assertThat(results.rows.map { it.hit.id }).containsExactly(cluster.id)
+            assertThat(results.category).isEqualTo(BrowseCategory.DEEP_SKY)
+        }
+
+    @Test
+    fun `the Planets chip lists every body but Earth`() =
+        testScope.runCurrentTest {
+            for (body in SolarSystemBody.entries) {
+                val id = SolarSystemIds.idFor(body)
+                repository.infos[id] = objectInfo(id, null, name = body.name)
+            }
+            val vm = viewModel()
+            backgroundScope.launch { vm.results.collect {} }
+            vm.setCategory(BrowseCategory.PLANETS)
+            runCurrent()
+
+            val rows = vm.results.value.rows
+            assertThat(rows.map { it.hit.id }).hasSize(SolarSystemBody.entries.size - 1)
+            assertThat(rows.map { it.hit.id }).doesNotContain(SolarSystemIds.EARTH_ID)
+            // Within each group (up, then the rest) the brightest comes first.
+            for (group in rows.groupBy { it.visibility?.dot }.values) {
+                val magnitudes = group.map { it.hit.magnitude!! }
+                assertThat(magnitudes).isEqualTo(magnitudes.sorted())
+            }
+        }
+
+    @Test
+    fun `the Meteor showers chip lists the next peak first`() =
+        testScope.runCurrentTest {
+            // All below the horizon, so only the peak orders them. NOW is 3 July.
+            val radiant = RaDec(MERIDIAN_RA + 180.0, 0.0)
+            repository.showers =
+                listOf(
+                    shower("shower/quadrantids", "12-28", "01-03", "01-12", radiant),
+                    shower("shower/orionids", "10-02", "10-21", "11-07", radiant),
+                    shower("shower/perseids", "07-17", "08-12", "08-24", radiant),
+                )
+            for (shower in repository.showers) {
+                repository.infos[shower.id] =
+                    starInfo(shower.id, LayerKind.METEOR_SHOWERS, 0.0)
+                        .copy(position = radiant, magnitude = null)
+            }
+            val vm = viewModel()
+            backgroundScope.launch { vm.results.collect {} }
+            vm.setCategory(BrowseCategory.METEOR_SHOWERS)
+            runCurrent()
+
+            assertThat(vm.results.value.rows.map { it.hit.id.value })
+                .containsExactly("shower/perseids", "shower/orionids", "shower/quadrantids")
+                .inOrder()
+        }
+
+    @Test
+    fun `picking a browsed row logs browse - and engaging a target clears the chip`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_HIT.id] = starInfo(SIRIUS_HIT.id, LayerKind.STARS, -1.5)
+            val vm = viewModel()
+            vm.setCategory(BrowseCategory.DEEP_SKY)
+            vm.select(SIRIUS_HIT, SearchSource.BROWSE)
+            runCurrent()
+            assertThat(analytics.events[0].params)
+                .containsEntry(AnalyticsEvents.SEARCH_SOURCE, AnalyticsEvents.SEARCH_SOURCE_BROWSE)
+            assertThat(vm.category.value).isNull()
+
+            vm.setCategory(BrowseCategory.PLANETS)
+            vm.clearView()
+            assertThat(vm.category.value).isNull()
+        }
+
+    @Test
+    fun `Up now lists Tonight's highlights - a pass outside the map's night is left out`() =
+        testScope.runCurrentTest {
+            trackedSatellites = listOf(ISS)
+
+            fun pass(start: Instant) =
+                SatellitePass(
+                    satelliteName = "ISS (ZARYA)",
+                    noradId = 25544,
+                    start = start,
+                    culmination = start + 3.minutes,
+                    end = start + 6.minutes,
+                    maxAltitudeDeg = 60.0,
+                    startAzimuthDeg = 300.0,
+                    endAzimuthDeg = 120.0,
+                    peakMagnitude = -3.5,
+                    shadowEntry = null,
+                )
+            tonightPassList = listOf(pass(NOW + 2.hours))
+            val vm = viewModel()
+            backgroundScope.launch { vm.upNow.collect {} }
+            runCurrent()
+            // The fake catalog has no planet cards, so the pass is the only row.
+            assertThat(vm.upNow.value.map { it.hit.id }).containsExactly(ISS_HIT.id)
+
+            tonightPassList = listOf(pass(NOW - 2.days))
+            val later = viewModel()
+            backgroundScope.launch { later.upNow.collect {} }
+            runCurrent()
+            assertThat(later.upNow.value).isEmpty()
+        }
+
+    @Test
+    fun `Up now keeps one row per object and at most four`() =
+        testScope.runCurrentTest {
+            for (body in SolarSystemBody.entries) {
+                val id = SolarSystemIds.idFor(body)
+                repository.infos[id] = objectInfo(id, null, name = body.name)
+            }
+            val vm = viewModel()
+            backgroundScope.launch { vm.upNow.collect {} }
+            runCurrent()
+            val ids = vm.upNow.value.map { it.hit.id }
+            assertThat(ids.size).isAtMost(SearchViewModel.UP_NOW_LIMIT)
+            assertThat(ids.distinct()).isEqualTo(ids)
+        }
+
+    @Test
+    fun `Saved lists every saved object newest first - named in today's language`() =
+        testScope.runCurrentTest {
+            val vega = CelestialObjectId("star/vega")
+            repository.infos[SIRIUS_HIT.id] =
+                starInfo(SIRIUS_HIT.id, LayerKind.STARS, -1.5).copy(name = "Sirio")
+            repository.infos[vega] = starInfo(vega, LayerKind.STARS, 0.0).copy(name = "Vega")
+            val vm = viewModel()
+            backgroundScope.launch { vm.saved.collect {} }
+            runCurrent()
+            // Read and empty, not unread: the view shows its how-to line for this.
+            assertThat(vm.saved.value).isEmpty()
+
+            savedObjects.add(SearchEntry.Object(SIRIUS_HIT.id, "Sirius"))
+            savedObjects.add(SearchEntry.Object(vega, "Vega"))
+            runCurrent()
+
+            val rows = vm.saved.value.orEmpty()
+            assertThat(rows.map { it.hit.name }).containsExactly("Vega", "Sirio").inOrder()
+            assertThat(rows.all { it.visibility != null }).isTrue()
+        }
+
+    @Test
+    fun `a saved satellite that isn't tracked keeps its row by its saved name`() =
+        testScope.runCurrentTest {
+            savedObjects.add(SearchEntry.Object(ISS_HIT.id, "ISS (ZARYA)"))
+            val vm = viewModel()
+            backgroundScope.launch { vm.saved.collect {} }
+            runCurrent()
+            assertThat(vm.saved.value.orEmpty().map { it.hit.name }).containsExactly("ISS (ZARYA)")
+
+            trackedSatellites = listOf(ISS)
+            val tracked = viewModel()
+            backgroundScope.launch { tracked.saved.collect {} }
+            runCurrent()
+            assertThat(tracked.saved.value.orEmpty().single().hit.position).isEqualTo(ISS_POSITION)
+        }
+
+    @Test
+    fun `Saved is null when the store can't be read - so the view shows no section`() =
+        testScope.runCurrentTest {
+            savedObjects.add(SearchEntry.Object(SIRIUS_HIT.id, "Sirius"))
+            catalogFailure = { IllegalStateException("db") }
+            val vm = viewModel()
+            backgroundScope.launch { vm.saved.collect {} }
+            runCurrent()
+            assertThat(vm.saved.value).isNull()
+        }
+
+    @Test
+    fun `picking a saved row logs saved`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_HIT.id] = starInfo(SIRIUS_HIT.id, LayerKind.STARS, -1.5)
+            val vm = viewModel()
+            vm.select(SIRIUS_HIT, SearchSource.SAVED)
+            runCurrent()
+            assertThat(analytics.events[0].params)
+                .containsEntry(AnalyticsEvents.SEARCH_SOURCE, AnalyticsEvents.SEARCH_SOURCE_SAVED)
+        }
+
+    @Test
+    fun `the All list closes on typing - a chip - or engaging a target`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_HIT.id] = starInfo(SIRIUS_HIT.id, LayerKind.STARS, -1.5)
+            val vm = viewModel()
+            vm.showAllSaved(true)
+            assertThat(vm.allSavedShown.value).isTrue()
+            vm.setQuery("si")
+            assertThat(vm.allSavedShown.value).isFalse()
+
+            vm.setQuery("")
+            vm.showAllSaved(true)
+            vm.setCategory(BrowseCategory.PLANETS)
+            assertThat(vm.allSavedShown.value).isFalse()
+
+            vm.setCategory(null)
+            vm.showAllSaved(true)
+            vm.select(SIRIUS_HIT, SearchSource.SAVED)
+            runCurrent()
+            assertThat(vm.allSavedShown.value).isFalse()
+        }
+
     /** Comfortably past SearchViewModel's 150 ms debounce window. */
     private val debounceSettle = 200L
 
@@ -1009,6 +1551,47 @@ class SearchViewModelTest {
     private companion object {
         val NOW = Instant.parse("2026-07-03T21:00:00Z")
         const val TOL = 1e-9
+
+        /** The right ascension on the meridian at [NOW] for an observer at (0, 0). */
+        val MERIDIAN_RA = meanSiderealTimeDeg(NOW, 0.0)
+
+        fun catalogObject(
+            id: String,
+            kind: LayerKind,
+            position: RaDec,
+        ) = CatalogObject(
+            id = CelestialObjectId(id),
+            layerKind = kind,
+            type = TypeCode(if (kind == LayerKind.STARS) "star" else "nebula"),
+            position = position,
+            magnitude = 4.0,
+            colorIndex = null,
+            name = id.substringAfter('/'),
+            nameIsPrimary = true,
+            searchFovDeg = null,
+        )
+
+        fun dso(
+            id: String,
+            position: RaDec,
+            magnitude: Double,
+        ) = catalogObject(id, LayerKind.DEEP_SKY, position).copy(magnitude = magnitude)
+
+        fun shower(
+            id: String,
+            from: String,
+            peak: String,
+            to: String,
+            radiant: RaDec,
+        ) = MeteorShower(
+            id = CelestialObjectId(id),
+            name = id.substringAfter('/'),
+            radiant = radiant,
+            activeFrom = MonthDay.parse(from),
+            peak = MonthDay.parse(peak),
+            activeTo = MonthDay.parse(to),
+            peakZhr = 50,
+        )
 
         val SIRIUS_POSITION = RaDec(101.287, -16.716)
         val IO_ID = CelestialObjectId("moon/io")

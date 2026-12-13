@@ -21,13 +21,21 @@ import kotlinx.coroutines.flow.Flow
  */
 data class SearchHit(
     val id: CelestialObjectId,
-    /** Display name for the requested locale. */
+    /** Display name for the requested locale: for a search, the name the query matched. */
     val name: String,
     /** Disambiguation line under the name ("Orbits Jupiter", "Galaxy in Andromeda"). */
     val subtext: String?,
     val position: RaDec?,
     /** Target FOV in degrees when navigating to this hit. */
     val searchFovDeg: Double?,
+    /** The object's display name when [name] is another of its names ("α Orionis"); else null. */
+    val primaryName: String? = null,
+    val type: TypeCode? = null,
+    /** Localized name of [type] ("Spiral galaxy"): what the object is, on a result row. */
+    val typeName: String? = null,
+    /** The layer that draws it, `null` for none (as [ObjectInfo.layerKind]). */
+    val layerKind: LayerKind? = null,
+    val magnitude: Double? = null,
 )
 
 /**
@@ -81,6 +89,20 @@ data class ObjectInfo(
     val sizeArcmin: Double? = null,
 )
 
+/** This object as a search hit, as if found by its display name. */
+fun ObjectInfo.toSearchHit(): SearchHit =
+    SearchHit(
+        id = id,
+        name = name,
+        subtext = searchSubtext,
+        position = position,
+        searchFovDeg = searchFovDeg,
+        type = type,
+        typeName = typeName,
+        layerKind = layerKind,
+        magnitude = magnitude,
+    )
+
 /**
  * One gallery thumbnail: an object with a photo, under its best locale-chain name. Tapping a
  * tile opens the full [ObjectInfo] card by [id].
@@ -132,6 +154,16 @@ interface CatalogRepository {
         locale: LocaleSpec,
         limit: Int,
     ): List<SearchHit>
+
+    /**
+     * [ids] as search hits under their display names, in the order given; ids the catalog
+     * doesn't know, or that have no name in the locale chain, are left out. For lists of known
+     * objects (the search view's browse chips), where a card per row would be far slower.
+     */
+    suspend fun searchHits(
+        ids: List<CelestialObjectId>,
+        locale: LocaleSpec,
+    ): List<SearchHit> = ids.mapNotNull { objectInfo(it, locale)?.toSearchHit() }
 
     /**
      * "Did you mean": up to [limit] objects with a name in the locale chain that is a close

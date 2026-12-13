@@ -57,6 +57,7 @@ import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.location.LocationViewModel
 import com.google.android.stardroid.ui.map.MapRoute
 import com.google.android.stardroid.ui.map.MapViewModel
+import com.google.android.stardroid.ui.objectinfo.Bookmark
 import com.google.android.stardroid.ui.objectinfo.ImageExpandOverlay
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoCard
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoViewModel
@@ -257,6 +258,7 @@ fun SkyMapNavHost(
             // intent, D46).
             val card by objectInfoViewModel.card.collectAsStateWithLifecycle()
             val live by objectInfoViewModel.live.collectAsStateWithLifecycle()
+            val saved by objectInfoViewModel.saved.collectAsStateWithLifecycle()
             val widgetPromo by objectInfoViewModel.widgetPromo.collectAsStateWithLifecycle()
             val widgetPromoIsSun by
                 objectInfoViewModel.widgetPromoIsSun.collectAsStateWithLifecycle()
@@ -287,6 +289,7 @@ fun SkyMapNavHost(
                         }
                     },
                     onDismiss = { objectInfoViewModel.dismiss() },
+                    bookmark = Bookmark(saved, objectInfoViewModel::toggleSaved),
                     promoRow =
                         if (widgetPromo != WidgetPromo.HIDDEN) {
                             {

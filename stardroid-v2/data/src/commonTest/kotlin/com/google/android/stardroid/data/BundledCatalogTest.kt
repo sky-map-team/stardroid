@@ -14,6 +14,7 @@ import com.google.android.stardroid.catalog.Equipment
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.PickKind
+import com.google.android.stardroid.catalog.toSearchHit
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.testing.assertWithMessage
 import kotlinx.coroutines.flow.first
@@ -53,6 +54,31 @@ class BundledCatalogTest {
     }
 
     @Test
+    fun batchSearchHitsMatchTheCardsInTheOrderAsked() =
+        runTest {
+            val ids =
+                listOf("dso/m31", "nonexistent/object", "constellation/orion", "dso/m1")
+                    .map(::CelestialObjectId)
+            for (locale in listOf(english, french)) {
+                val hits = repository.searchHits(ids, locale)
+                assertThat(hits.map { it.id.value })
+                    .containsExactly("dso/m31", "constellation/orion", "dso/m1")
+                    .inOrder()
+                for (hit in hits) {
+                    val card = repository.objectInfo(hit.id, locale)!!.toSearchHit()
+                    assertThat(hit.name).isEqualTo(card.name)
+                    assertThat(hit.primaryName).isNull()
+                    assertThat(hit.typeName).isEqualTo(card.typeName)
+                    assertThat(hit.subtext).isEqualTo(card.subtext)
+                    assertThat(hit.layerKind).isEqualTo(card.layerKind)
+                    assertThat(hit.magnitude).isEqualTo(card.magnitude)
+                    assertThat(hit.position).isEqualTo(card.position)
+                    assertThat(hit.searchFovDeg).isEqualTo(card.searchFovDeg)
+                }
+            }
+        }
+
+    @Test
     fun starsLayerServesTheV1StarSet() =
         runTest {
             val stars = repository.layerObjects(LayerKind.STARS, english).first()
@@ -90,6 +116,37 @@ class BundledCatalogTest {
                 repository.layerObjects(LayerKind.STARS, english).first()
                     .single { it.id.value == "star/j005700+604312" }
             assertThat(gammaCas.nameIsPrimary).isFalse()
+        }
+
+    @Test
+    fun aSearchHitSaysWhatItIsAndWhichNameItMatched() =
+        runTest {
+            // Matched by a designation: the row shows the name and the alias it matched.
+            val byAlias =
+                repository.searchByPrefix("alpha ori", english, 10)
+                    .single { it.id.value == "star/betelgeuse" }
+            assertThat(byAlias.name).isEqualTo("Alpha Orionis")
+            assertThat(byAlias.primaryName).isEqualTo("Betelgeuse")
+            assertThat(byAlias.typeName).isEqualTo("Star")
+            assertThat(byAlias.layerKind).isEqualTo(LayerKind.STARS)
+            assertThat(byAlias.magnitude).isNotNull()
+
+            // Matched by its own name: nothing to add.
+            val byName =
+                repository.searchByPrefix("betelg", english, 10)
+                    .single { it.id.value == "star/betelgeuse" }
+            assertThat(byName.primaryName).isNull()
+
+            // Unlayered objects carry their type too, for the row's icon and words.
+            val mars =
+                repository.searchByPrefix(
+                    "mars",
+                    english,
+                    10,
+                ).first { it.id.value == "planet/mars" }
+            assertThat(mars.type?.path).isEqualTo("planet")
+            assertThat(mars.typeName).isEqualTo("Planet")
+            assertThat(mars.layerKind).isNull()
         }
 
     @Test

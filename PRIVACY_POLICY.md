@@ -44,8 +44,10 @@ which anyone can read. If the categories change, we will update this policy.
   session lasts, and which features you open (gallery, time travel, settings, etc.). For the
   compass screen this includes which part of the app you reached it from.
 - **Search terms**: the text you type when you search, the name of the object you pick,
-  whether the search succeeded, and, when the on-screen guide reaches the object, how many
-  seconds that took and whether the map was following your phone or moved by hand. We use
+  whether the search succeeded, where on the search screen you picked it (one of: typed,
+  recent, browse, up now, saved or did you mean; this is a fixed label, never your text),
+  and, when the on-screen guide reaches the object, how many seconds that took and whether
+  the map was following your phone or moved by hand. We use
   searches that find nothing to learn what people are looking for, which is how we found
   out that Sky Map needed to understand "the big dipper". Searches are unlikely to contain
   personal information, but whatever you type is logged.
@@ -55,7 +57,8 @@ which anyone can read. If the categories change, we will update this policy.
   whether the reminder about your phone's compass accuracy is shown, closed (with how many
   times you have closed it) or turned off, and where you opened the Tonight sheet from (the
   menu, a widget, a notification or a link) and which of its buttons you tap, with the id of
-  the object concerned (for example "planet/mars").
+  the object concerned (for example "planet/mars"), and when you save an object with an info
+  card's bookmark or remove it from Saved, with the object's name.
 - **Sky controls**: the "Faintest object" limit you settle on (rounded to half a magnitude)
   and whether it came from the slider, a preset (City, Suburb, Country, Dark) or "Check my
   sky"; the steps of "Check my sky" (opened, finished with which group, cancelled, "I can't see
@@ -168,15 +171,22 @@ or in your device's settings, stops them.
 
 ## Backup
 
+The search screen keeps your last eight searches on your device for its **Recent** list, and
+the objects you save with an info card's bookmark for its **Saved** list. The lists are not
+sent to us; analytics records only the events described under **Analytics**. **Clear** on
+Recent removes your searches, and the bookmark removes a saved object.
+
 - **Android:** Sky Map uses Android's built-in backup: your app settings, including your saved
-  location if you entered or granted one, are eligible for Google's encrypted cloud backup and
-  for device-to-device transfer when you set up a new phone. This is intentional: it means your
-  saved location and preferences carry over automatically to a new device. This data is handled
-  by Android's backup system, not by Penterakt LLC or Firebase Analytics, and only Google
-  and (for device transfer) you have access to it. You can turn off backup for Sky Map, along
-  with any app, from your device's system backup settings.
-- **iOS:** Sky Map's settings, including a saved location, are part of your normal iPhone
-  backup (iCloud or a computer), which Apple handles. They are not available to Penterakt LLC.
+  location if you entered or granted one, your recent searches and your saved objects, are
+  eligible for Google's encrypted cloud backup and for device-to-device transfer when you set
+  up a new phone. This is intentional: it means your saved location and preferences carry over
+  automatically to a new device. This data is handled by Android's backup system, not by
+  Penterakt LLC or Firebase Analytics, and only Google and (for device transfer) you have
+  access to it. You can turn off backup for Sky Map, along with any app, from your device's
+  system backup settings.
+- **iOS:** Sky Map's settings, including a saved location, your recent searches and your saved
+  objects, are part of your normal iPhone backup (iCloud or a computer), which Apple handles.
+  They are not available to Penterakt LLC.
 
 ## This website
 

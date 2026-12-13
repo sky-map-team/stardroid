@@ -96,6 +96,14 @@ look finished: header, other names, Tonight. The mockup's Almach card is that ca
   wraps and is never cut off. Not one row: in the dialog that left the text about 80 dp wide on
   a Pixel 5. `WidgetPromoRow` is in the `app` module.
 - **V13. Buttons.** "Find in sky" becomes a filled `Button`; "Close" stays a `TextButton`.
+- **V14. Bookmark** (search.md, decision 9; added with the search rework). A bookmark button at
+  the right end of the title row, on photo and band headers alike, saves the object to search's
+  **Saved** list or removes it; it is the only place to do either. It is outlined in `onSurface`
+  when the object isn't saved and filled in `primary` when it is, with no snackbar: the fill is
+  the feedback. It sits on the photo's faded foot, so it needs no scrim. A constellation's
+  figure steps left of it (end padding 56 dp, not 20), because the figure reaches down past the
+  title row's top. The warm welcome's sample card has none. A bookmark rather than a star or a
+  heart: search.md, decision 9, says why.
 
 ## 4. Anatomy
 
@@ -104,7 +112,7 @@ look finished: header, other names, Tonight. The mockup's Almach card is that ca
 │ [photo, full width, 220 dp]          │  PHOTO header, or a BAND (V5)
 │ ░░░░░░░ fade to card colour ░░░░░░░░ │
 │ ◌ PLANET                             │  kind row: 14 dp icon + label
-│ Jupiter                              │  title, headlineMedium
+│ Jupiter                           🔖 │  title, headlineMedium; bookmark (V14)
 ├──────────────────────────────────────┤  ── everything below: 20 dp side padding, 20 dp gaps
 │ Io · Europa …   (other names, grey)  │
 │ Description, bodyLarge               │

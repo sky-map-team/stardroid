@@ -58,6 +58,7 @@ import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.location.LocationViewModel
 import com.google.android.stardroid.ui.map.MapScreen
 import com.google.android.stardroid.ui.map.MapViewModel
+import com.google.android.stardroid.ui.objectinfo.Bookmark
 import com.google.android.stardroid.ui.objectinfo.ImageExpandOverlay
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoCard
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoViewModel
@@ -509,6 +510,7 @@ private fun GalleryPage(
     )
     val card by objectInfoViewModel.card.collectAsState()
     val live by objectInfoViewModel.live.collectAsState()
+    val saved by objectInfoViewModel.saved.collectAsState()
     var expandedImage by remember { mutableStateOf<ObjectInfo?>(null) }
     card?.let { info ->
         ObjectInfoCard(
@@ -528,6 +530,7 @@ private fun GalleryPage(
                 },
             onImageTap = { tapped -> if (tapped.imageRef != null) expandedImage = tapped },
             onDismiss = { objectInfoViewModel.dismiss() },
+            bookmark = Bookmark(saved, objectInfoViewModel::toggleSaved),
         )
     }
     expandedImage?.let { image ->

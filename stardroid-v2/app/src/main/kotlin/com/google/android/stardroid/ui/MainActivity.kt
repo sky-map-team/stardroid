@@ -91,6 +91,7 @@ import com.google.android.stardroid.satellites.satelliteUiStatusFlow
 import com.google.android.stardroid.satellites.tonightSatellitePasses
 import com.google.android.stardroid.satellites.trackedSatellites
 import com.google.android.stardroid.satellites.upcomingGoodPasses
+import com.google.android.stardroid.search.SearchLists
 import com.google.android.stardroid.sensors.DisplayRotationBus
 import com.google.android.stardroid.sensors.MagneticDeclinationSource
 import com.google.android.stardroid.sensors.OrientationSource
@@ -210,6 +211,8 @@ class MainActivity : ComponentActivity() {
 
     @Inject lateinit var skySettings: SkySettings
 
+    @Inject lateinit var searchLists: SearchLists
+
     /** Filled in by the GL backend once its surface exists; read by the diagnostics screen. */
     @Inject lateinit var rendererInfoStore: RendererInfoStore
 
@@ -317,6 +320,14 @@ class MainActivity : ComponentActivity() {
                     // Read on every search so the names follow a language switch: the view model
                     // outlives the activity whose context would be frozen at its creation locale.
                     satelliteAliases = ::satelliteSearchAliases,
+                    satellitePasses = { norad ->
+                        upcomingGoodPasses(appContext, norad, locations.value, time.now())
+                    },
+                    limitsToward = skySettings::limitsToward,
+                    recentSearches = searchLists.recent,
+                    savedObjects = searchLists.saved,
+                    tonightPasses = { tonightSatellitePasses(appContext, it) },
+                    satellitesEnabled = { experimentConfig.isEnabled(Experiment.SATELLITES) },
                 )
             }
         }
@@ -384,6 +395,8 @@ class MainActivity : ComponentActivity() {
                     settings = settings,
                     skySettings = skySettings,
                     analytics = analytics,
+                    savedObjects = searchLists.saved,
+                    logError = { message, cause -> Log.e("ObjectInfoViewModel", message, cause) },
                     location = { locations.value },
                     moonWidgetPlaced = {
                         WidgetScheduler.hasInstances(
