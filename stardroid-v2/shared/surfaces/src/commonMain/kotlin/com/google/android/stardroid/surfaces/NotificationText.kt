@@ -109,7 +109,7 @@ class NotificationText(
                 HighlightText(
                     when (event.daysUntilPeak) {
                         0 -> texts.text(TextId.TONIGHT_SHOWER_PEAK, event.shower.name)
-                        // "1 days" is wrong in English and Spanish, so one day has its own string.
+                        // "1 days" is ungrammatical, so one day has its own string.
                         1 -> texts.text(TextId.TONIGHT_SHOWER_TOMORROW, event.shower.name)
                         else ->
                             texts.text(
