@@ -14,9 +14,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import java.io.ByteArrayOutputStream
 
-// Bitmap ownership follows SkyShare's rule (audit-2026-08 M5): the capture is a private
-// intermediate, so whoever consumes it recycles it. Here that is the encoder, and the PNG bytes are
-// all that leaves.
+// Consumes [image]: recycled here, as SkyShare does with its captures (audit-2026-08 M5).
 internal actual fun encodePng(image: ImageBitmap): ByteArray? {
     val captured = image.asAndroidBitmap()
     // The capture can be a HARDWARE bitmap; copy it to software memory before compressing.
@@ -27,9 +25,11 @@ internal actual fun encodePng(image: ImageBitmap): ByteArray? {
             captured
         }
     return try {
-        software?.let { bitmap ->
+        if (software == null) {
+            null
+        } else {
             ByteArrayOutputStream().use { out ->
-                if (bitmap.compress(
+                if (software.compress(
                         Bitmap.CompressFormat.PNG,
                         100,
                         out,

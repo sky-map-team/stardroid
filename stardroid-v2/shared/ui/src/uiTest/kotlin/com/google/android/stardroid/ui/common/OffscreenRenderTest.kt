@@ -78,18 +78,24 @@ class OffscreenRenderTest {
         runComposeUiTest {
             var density: Density? = null
             var png: ByteArray? = null
+            var done = false
             setContent { Host() }
             scope.launch {
                 png =
-                    renderer.renderPng(WIDTH_PX, HEIGHT_PX) { onReady ->
+                    renderer.renderPng(WIDTH_PX, HEIGHT_PX, timeout = COLD_START) { onReady ->
                         density = LocalDensity.current
                         TwoColours(onReady)
                     }
+                done = true
             }
-            waitUntil(timeoutMillis = 5_000) { png != null }
+            waitUntil(timeoutMillis = COLD_START_MS + 5_000) { done }
 
             assertEquals(Density(1f, 1f), density)
-            val pixels = png!!.decodeToImageBitmap().toPixelMap()
+            val pixels =
+                assertNotNull(
+                    png,
+                    "renderPng returned null",
+                ).decodeToImageBitmap().toPixelMap()
             assertEquals(WIDTH_PX, pixels.width)
             assertEquals(HEIGHT_PX, pixels.height)
             assertEquals(Color.Red, pixels[0, 0])
@@ -97,6 +103,33 @@ class OffscreenRenderTest {
             assertEquals(Color.Blue, pixels[SPLIT_PX, 0])
             assertEquals(Color.Blue, pixels[WIDTH_PX - 1, HEIGHT_PX - 1])
             assertNull(renderer.request)
+        }
+
+    @Test
+    fun backToBackRendersEachGetTheirOwnContent() =
+        runComposeUiTest {
+            val pngs = mutableListOf<ByteArray?>()
+            setContent { Host() }
+            scope.launch {
+                for (colour in listOf(Color.Red, Color.Blue)) {
+                    pngs +=
+                        renderer.renderPng(WIDTH_PX, HEIGHT_PX, timeout = COLD_START) { onReady ->
+                            Box(Modifier.fillMaxSize().background(colour))
+                            LaunchedEffect(Unit) { onReady() }
+                        }
+                }
+            }
+            waitUntil(timeoutMillis = 2 * COLD_START_MS + 5_000) { pngs.size == 2 }
+
+            val (first, second) =
+                pngs.map {
+                    assertNotNull(
+                        it,
+                        "renderPng returned null: ${renderer.lastFailure?.stackTraceToString()}",
+                    )
+                }
+            assertEquals(Color.Red, first.decodeToImageBitmap().toPixelMap()[0, 0])
+            assertEquals(Color.Blue, second.decodeToImageBitmap().toPixelMap()[0, 0])
         }
 
     @Test
@@ -164,5 +197,9 @@ class OffscreenRenderTest {
         const val WIDTH_PX = 120
         const val HEIGHT_PX = 90
         const val SPLIT_PX = 50
+
+        // The first capture on a slow software-GL emulator can outlast the 5 s default.
+        const val COLD_START_MS = 30_000L
+        val COLD_START = COLD_START_MS.milliseconds
     }
 }
