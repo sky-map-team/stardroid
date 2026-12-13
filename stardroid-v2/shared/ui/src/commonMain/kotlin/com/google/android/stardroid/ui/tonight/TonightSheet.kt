@@ -99,7 +99,7 @@ fun TonightSheet(
     // Held back until loaded, so it doesn't open as a title-only sliver and then jump.
     if (!visible || state == null) return
     val renderer = rememberOffscreenRenderer()
-    val shareButton = rememberTonightShareButton(state, share, renderer)
+    val shareButton = rememberTonightShareButton(state, share, renderer, viewModel::logShare)
     ModalBottomSheet(onDismissRequest = viewModel::close) {
         OffscreenRenderHost(renderer)
         TonightContent(

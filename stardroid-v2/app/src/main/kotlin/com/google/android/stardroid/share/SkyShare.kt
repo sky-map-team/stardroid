@@ -216,7 +216,12 @@ object SkyShare {
         context: Context,
         png: ByteArray,
         text: String,
-    ) = sendUri(context, writeShareFile(context) { it.write(png) }, text)
+    ) = sendUri(
+        context,
+        writeShareFile(context) { it.write(png) },
+        text,
+        context.getString(R.string.share_chooser_title_neutral),
+    )
 
     private suspend fun writeShareFile(
         context: Context,
@@ -236,6 +241,7 @@ object SkyShare {
         context: Context,
         uri: Uri,
         text: String = context.getString(R.string.share_text, siteLink(context)),
+        chooserTitle: String = context.getString(R.string.share_chooser_title),
     ) {
         val send =
             Intent(Intent.ACTION_SEND).apply {
@@ -247,7 +253,7 @@ object SkyShare {
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
         context.startActivity(
-            Intent.createChooser(send, context.getString(R.string.share_chooser_title)),
+            Intent.createChooser(send, chooserTitle),
         )
     }
 

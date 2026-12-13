@@ -275,7 +275,9 @@ link, the app icon and a `send(png, text)`. `TonightSheet` takes it as null when
 1080x1350 through `OffscreenRenderer` (normal palette), and the platform sends the PNG with
 `share_text`: Android through `SkyShare.sendPng` (FileProvider and `ACTION_SEND`), iOS through
 `UIActivityViewController`. The flag defaults off and is server-controlled on both platforms.
-No analytics event yet (see section 11).
+A tap logs `tonight_share_ev` (`TONIGHT_SHARE_EVENT`) with no parameters: no object, location
+or card contents. The Android chooser is titled "Share" (`share_chooser_title_neutral`); the
+sky share keeps "Share this sky".
 
 **Gaps in today's data.**
 1. **Done.** Moon phase name and waxing/waning are in `TonightState.share.moon`, from the
@@ -311,7 +313,6 @@ links outlive any app update (D110).
 
 - Is it acceptable to publish the celestial images on the site under their current licences?
 - ~~Separate `SHARE_OBJECT` flag or reuse `SHARE_SKY`?~~ Settled: `SHARE_OBJECT` (`share_object_enabled`).
-- Share analytics: one event for the Tonight share needs a privacy-policy update (section 7).
 - Should the Share button live on the card itself or in a card overflow, given the card is a
   small `AlertDialog` with Find/Close already?
 - Do we want per-object pages for the 78 starred entries, or only the planets, DSOs, showers,

@@ -77,6 +77,7 @@ internal fun rememberTonightShareButton(
     state: TonightState?,
     action: TonightShareAction?,
     renderer: OffscreenRenderer,
+    onShare: () -> Unit,
 ): TonightShareButtonState? {
     if (action == null || !canShareTonight(state, action)) return null
     val scope = rememberCoroutineScope()
@@ -85,6 +86,7 @@ internal fun rememberTonightShareButton(
     return TonightShareButtonState(busy = busy || !shareReady(state)) {
         val current = state
         if (!busy && current != null) {
+            onShare()
             busy = true
             scope.launch {
                 try {

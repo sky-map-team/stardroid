@@ -265,6 +265,11 @@ class TonightViewModel(
         show()
     }
 
+    /** The share icon was tapped; nothing about the card or the place is recorded. */
+    fun logShare() {
+        analytics.trackEvent(AnalyticsEvents.TONIGHT_SHARE_EVENT)
+    }
+
     /** A tap in the sheet; [action] is one of `AnalyticsEvents.TONIGHT_ACTION_*`. */
     fun logAction(
         action: String,

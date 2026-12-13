@@ -923,6 +923,8 @@ parameter like other view models do.
 - **Taps:** `TONIGHT_ACTION_EVENT = "tonight_action_ev"` with
   `TONIGHT_ACTION = "tonight_action"`: `find`, `card`, `pick_find`, `pick_card`, `coming_up`; and
   `OBJECT_INFO_ID` (`"object_id"`, already a registered GA4 dimension) for the object.
+- **Share:** `TONIGHT_SHARE_EVENT = "tonight_share_ev"`, no parameters, logged when the share icon
+  is tapped (share-object-card.md section 9a).
 - Both parameters are prefixed. A bare `source` reads as GA4's traffic source and would share
   one custom dimension with other events' sources; a bare `action` is as vague. 2.6.0's betas
   sent `source` and `action` until the rename was cherry-picked to `release/2.6.0`.

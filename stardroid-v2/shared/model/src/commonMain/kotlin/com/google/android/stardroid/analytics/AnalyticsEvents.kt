@@ -100,6 +100,10 @@ object AnalyticsEvents {
     const val TONIGHT_ACTION_PICK_CARD = "pick_card"
     const val TONIGHT_ACTION_COMING_UP = "coming_up"
 
+    // The share icon was tapped. No parameters: the card has no single object, and it must carry
+    // no location or contents.
+    const val TONIGHT_SHARE_EVENT = "tonight_share_ev"
+
     // Support screen: which way of helping was tapped. Counts only, no identifiers.
     const val SUPPORT_ACTION_EVENT = "support_action_ev"
     const val SUPPORT_ACTION_VALUE = "support_action"
