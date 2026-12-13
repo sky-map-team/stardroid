@@ -15,6 +15,9 @@ root `web/`).
   turns it on (it must cover 90% of the English keys or the build fails, so after changing English strings run
   `tm translate <code> --source web` from `stardroid-v2/` for each locale): pages, `hreflang` alternates, sitemap entries and the footer language switcher.
 - `/privacy`, `/terms` and `/help` bodies stay English in every locale, with a note.
+- Share cards: `public/og-<code>.png`, one per locale, rendered from `docs/design/og.html` by
+  `npm run og` (needs Chrome) using `hero.eyebrow` and `hero.title.*`. Re-run it when those strings
+  change or a locale is added; until then the locale shares the English `og.png`.
 - Numbers and store links: `src/data/stats.json` (shown only when `verified`) and `links.json`.
 - Claims: `docs/claims.md`. Design reference: `docs/design/landing-mockup.html` (visual only;
   its copy contains claims that are false).
