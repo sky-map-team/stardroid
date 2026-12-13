@@ -9,11 +9,16 @@
 
 package com.google.android.stardroid.ios
 
+import com.google.android.stardroid.catalog.LocaleSpec
+import com.google.android.stardroid.share.homeLink
+import platform.Foundation.NSLocale
 import platform.Foundation.NSURL
+import platform.Foundation.preferredLanguages
 import platform.UIKit.UIApplication
 
-// The site, not a store page, as on Android: it links both stores.
-internal const val SHARE_LINK = "https://getskymap.app"
+// The site, not a store page, as on Android: it links both stores. In the app's language.
+internal fun shareLink(): String =
+    homeLink(LocaleSpec(NSLocale.preferredLanguages.firstOrNull() as? String ?: "en"))
 
 // Apple's write-a-review page for Open Sky Map (App Store ID 6813336040).
 private const val WRITE_REVIEW_URL = "https://apps.apple.com/app/id6813336040?action=write-review"

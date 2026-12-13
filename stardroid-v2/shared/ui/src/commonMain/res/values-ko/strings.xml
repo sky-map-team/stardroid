@@ -705,4 +705,6 @@
     <string name="east">동쪽</string>
     <string name="west">서쪽</string>
     <string name="ecliptic">단주기 혜성</string>
+    <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">주머니 속의 우주 — Sky Map을 무료로 다운로드하세요</string>
+    <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">주머니 속의 우주 — Sky Map을 무료로 다운로드하세요: %1$s</string>
 </resources>

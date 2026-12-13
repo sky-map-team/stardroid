@@ -798,4 +798,6 @@ Linjens ljusstyrka: normal, ljus eller starkast, för skymning, dagsljus eller l
     <string name="east">ÖSTER</string>
     <string name="west">VÄSTER</string>
     <string name="ecliptic">Ekliptikan</string>
+    <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">Universum i din ficka – skaffa Sky Map gratis</string>
+    <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">Universum i din ficka – skaffa Sky Map gratis: %1$s</string>
 </resources>

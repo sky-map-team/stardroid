@@ -190,7 +190,7 @@ private fun SkyMapScreen(
     }
     val diagnosticsPlatform = remember { iosDiagnosticsPlatform() }
     val supportEmail = stringResource(Res.string.support_email)
-    val shareMessage = formattedStringResource(Res.string.support_share_message, SHARE_LINK)
+    val shareMessage = formattedStringResource(Res.string.support_share_message, shareLink())
     LaunchedEffect(Unit) {
         // A tapped notification: back to the map (the gallery shows cards itself), then the card.
         // While the terms or the tour cover the map the card waits, as Android's does.

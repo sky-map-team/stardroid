@@ -807,4 +807,6 @@ Kecerahan garis: normal, terang, atau sangat terang, untuk langit senja, siang h
     <string name="east">TIMUR</string>
     <string name="west">BARAT</string>
     <string name="ecliptic">Ekliptika</string>
+    <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">Alam semesta dalam genggaman Anda — dapatkan Sky Map gratis</string>
+    <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">Alam semesta dalam genggaman Anda — dapatkan Sky Map gratis: %1$s</string>
 </resources>
