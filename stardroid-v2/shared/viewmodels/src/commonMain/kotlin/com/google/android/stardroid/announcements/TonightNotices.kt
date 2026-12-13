@@ -23,9 +23,6 @@ fun tonightNotices(
 ): List<TonightNotice> =
     AnnouncementPolicy.forSheet(now, source.current(), seen, appVersion).mapNotNull { message ->
         val text = message.localized(locale) ?: return@mapNotNull null
-        TonightNotice(
-            text.title,
-            text.body,
-            (message.action as? AnnouncementAction.Search)?.query,
-        )
+        val search = message.action as? AnnouncementAction.Search
+        TonightNotice(text.title, text.body, search?.query, search?.objectId)
     }

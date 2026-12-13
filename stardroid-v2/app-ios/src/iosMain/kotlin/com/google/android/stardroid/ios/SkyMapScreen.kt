@@ -269,7 +269,12 @@ private fun SkyMapScreen(
                         searchViewModel.setQuery(it)
                         searchViewModel.submit()
                     },
-                    resolveQuery = { searchViewModel.resolveObjectId(it)?.value },
+                    resolveSearch = {
+                            id,
+                            query,
+                        ->
+                        searchViewModel.resolveAnnounced(id, query)?.value
+                    },
                     onFind = { id ->
                         pages = emptyList()
                         searchViewModel.selectById(CelestialObjectId(id))
@@ -434,8 +439,7 @@ private fun SkyMapScreen(
                     announcement = pending,
                     onOpen = {
                         (pending.action as? AnnouncementAction.Search)?.let {
-                            searchViewModel.setQuery(it.query)
-                            searchViewModel.submit()
+                            searchViewModel.findAnnounced(it.objectId, it.query)
                         }
                         announcementViewModel.close()
                     },

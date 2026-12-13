@@ -54,11 +54,15 @@ import kotlin.coroutines.CoroutineContext
  */
 const val SHEET_HIGHLIGHT_LIMIT = 3
 
-/** An announcement as the sheet shows it: localized, with an optional search to run. */
+/**
+ * An announcement as the sheet shows it: localized, with an optional search to run, by the
+ * catalog [objectId] where the payload names one.
+ */
 data class TonightNotice(
     val title: String,
     val body: String,
     val searchQuery: String?,
+    val objectId: String? = null,
 )
 
 /** One highlight, worded in full. [targetId] is the catalog id of the card it opens. */

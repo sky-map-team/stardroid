@@ -924,7 +924,7 @@ class SearchViewModelTest {
             vm.select(SIRIUS_HIT)
             runCurrent()
 
-            assertThat(vm.target.value!!.objectId).isEqualTo(SIRIUS_HIT.id)
+            assertThat(vm.target.value!!.name).isEqualTo("Sirius")
         }
 
     @Test
@@ -1084,6 +1084,34 @@ class SearchViewModelTest {
                     .geocentricPosition(SolarSystemBody.SUN, NOW)
                     .toGeocentricVector()
             assertThat(target.direction.distanceTo(expected)).isLessThan(TOL)
+        }
+
+    @Test
+    fun `an announced id the catalog knows is found whatever the name says`() =
+        testScope.runCurrentTest {
+            // The device's language names the Sun something the English query doesn't match.
+            val sunId = CelestialObjectId("planet/sun")
+            repository.infos[sunId] = objectInfo(sunId, parent = null, name = "Soleil")
+            val vm = viewModel()
+            assertThat(vm.resolveAnnounced("planet/sun", "Sun")).isEqualTo(sunId)
+
+            vm.findAnnounced("planet/sun", "Sun")
+            runCurrent()
+            assertThat(vm.target.value!!.name).isEqualTo("Soleil")
+        }
+
+    @Test
+    fun `an announced id the catalog lacks falls back to searching the name`() =
+        testScope.runCurrentTest {
+            repository.hits = listOf(SIRIUS_HIT)
+            val vm = viewModel()
+            assertThat(vm.resolveAnnounced("star/newer_than_this_build", "Sirius"))
+                .isEqualTo(SIRIUS_HIT.id)
+            assertThat(vm.resolveAnnounced(null, "Sirius")).isEqualTo(SIRIUS_HIT.id)
+
+            vm.findAnnounced("star/newer_than_this_build", "Sirius")
+            runCurrent()
+            assertThat(vm.target.value!!.name).isEqualTo("Sirius")
         }
 
     @Test
