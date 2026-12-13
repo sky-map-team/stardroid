@@ -94,12 +94,9 @@ class BottomEdgeTracker {
 }
 
 /**
- * Reports this element's bounds to [tracker] while it is laid out; null reports nothing.
- *
- * A modifier node rather than a composable effect, so the claim lives and dies with the element
- * it measures, not with the code that built the modifier. A host that builds the modifier once and
- * attaches it only while it has something to show (the snackbar host) would otherwise leave its
- * last bounds behind, holding the search chip up over empty space.
+ * Reports this element's bounds to [tracker] while it is attached; null reports nothing.
+ * A node, not a composable effect, so the claim is released when the element detaches even if the
+ * code that built the modifier is still composed (e.g. the snackbar host).
  */
 internal fun Modifier.claimsBottomEdge(tracker: BottomEdgeTracker?): Modifier =
     if (tracker == null) this else this then ClaimsBottomEdgeElement(tracker)
