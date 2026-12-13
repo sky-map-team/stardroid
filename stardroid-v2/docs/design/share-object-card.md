@@ -51,6 +51,8 @@ unprefixed, `prefixDefaultLocale: false`), so Spanish gets `https://getskymap.ap
 - The app picks the prefix from its UI locale, using a shared list of the site's locales
   (`web/src/i18n/locales.ts` is the source; mirror it in `shared/`, with a test that fails when
   they drift). Any other locale gets the unprefixed English link.
+  **Built:** `homeLink` and `SITE_LOCALES` in `shared/model` (`ShareLinks.kt`) with a drift test; the
+  support share and `SkyShare` use it.
 - The language is the app's, not the location's, and travels in the path, not a parameter.
   It is the same for everyone using that language, so it identifies no one (§7).
 - Until a locale's pages exist the prefixed route must resolve (the site falls back to English

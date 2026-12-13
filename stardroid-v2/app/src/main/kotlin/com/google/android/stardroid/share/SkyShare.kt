@@ -29,6 +29,7 @@ import android.view.PixelCopy
 import androidx.core.content.FileProvider
 import androidx.core.graphics.drawable.toBitmap
 import com.google.android.stardroid.R
+import com.google.android.stardroid.catalog.LocaleSpec
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
@@ -65,6 +66,10 @@ import kotlin.coroutines.resume
  * ordinary garbage instead, and bounded by [MAX_SHARE_EDGE_PX] to roughly 25 MB for the pair.
  */
 object SkyShare {
+    /** The site's home link in the app's UI language (share-object-card.md §2.2). */
+    fun siteLink(context: Context): String =
+        homeLink(LocaleSpec(context.resources.configuration.locales[0].toLanguageTag()))
+
     /**
      * Map-only share (slice 3): capture, brand, and launch the chooser in one go.
      * [timeLabel] says when the drawn sky is, while time travelling.
@@ -233,7 +238,7 @@ object SkyShare {
                     Intent.EXTRA_TEXT,
                     context.getString(
                         R.string.share_text,
-                        context.getString(R.string.share_store_link),
+                        siteLink(context),
                     ),
                 )
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
@@ -313,7 +318,7 @@ object SkyShare {
                     .toBitmap(),
             appName = context.getString(R.string.app_name),
             invitation = context.getString(R.string.share_invitation),
-            link = context.getString(R.string.share_store_link),
+            link = siteLink(context),
         )
 
     /**
