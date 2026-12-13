@@ -653,11 +653,13 @@ class MapViewModel(
                 ),
             )
         }
-        // AR requires sensor mode (D64): taking the map by hand turns the camera layer off.
-        if (frame == ReferenceFrame.MANUAL && _arMode.value) setArMode(false)
-        // Auto → manual inherits the ground the sensors were holding (time-travel.md).
-        if (frame == ReferenceFrame.MANUAL && _referenceFrame.value == ReferenceFrame.SENSOR) {
-            _timeTravelAnchor.value = TimeTravelAnchor.GROUND
+        if (frame == ReferenceFrame.MANUAL) {
+            // AR requires sensor mode (D64): taking the map by hand turns the camera layer off.
+            if (_arMode.value) setArMode(false)
+            // Auto → manual inherits the ground the sensors were holding (time-travel.md).
+            if (_referenceFrame.value == ReferenceFrame.SENSOR) {
+                _timeTravelAnchor.value = TimeTravelAnchor.GROUND
+            }
         }
         stopFling()
         stopLeveling()
@@ -1143,24 +1145,15 @@ class MapViewModel(
     }
 
     /**
-     * Carries a manual camera through a clock tick so it keeps its alt/az under the ground
-     * anchor (time-travel.md, Part 1). The camera is rotated by whatever turns the last tick's
-     * local frame into this tick's, so any pan, zoom, fling or level the user made in between is
-     * carried along rather than replaced, and `up` rides the same rotation — there is no
-     * re-derivation from the zenith to go degenerate when looking straight up or down.
-     *
-     * The true-north axes are used, not the magnetic ones the sensors read, so neither the
-     * declination model nor a drag-to-align correction can swing a manual view.
-     *
-     * Sky anchoring and real time leave the stored geocentric camera alone, which is what
-     * holds RA/Dec. Sensor mode re-resolves its camera from the new local frame by itself.
+     * Holds a manual camera's alt/az under the ground anchor (time-travel.md, Part 1) by rotating
+     * it from the last tick's local frame to this one's. `up` rides the same rotation, so looking
+     * straight up or down is not degenerate. True-north axes, so neither the declination model
+     * nor drag-to-align can swing a manual view.
      */
     private fun reanchor(time: Instant) {
         val trip = timeTravelTrip.value
-        // A trip's first tick carries from the departure instant, not the last lazy real-time
-        // tick, which may be a minute stale. A tick after the trip has cleared is still carried
-        // if the previous one was on the trip: the glide home's last tick can be handled after
-        // `trip` has already gone null.
+        // From the departure, not the last real-time tick (up to a minute stale). The glide
+        // home's last tick can arrive after `trip` clears, so it is carried too.
         val fromTime = if (anchorTickEngaged) anchorTime else trip?.departure
         val carrying = anchorTickEngaged || trip != null
         anchorTime = time
@@ -1176,14 +1169,14 @@ class MapViewModel(
         // through the time step and never jumps it.
         val location = currentLocation
         val from = SkyModel.localFrame(fromTime, location)
-        val to = SkyModel.localFrame(time, location)
+        // refreshLocalFrame just built this tick's frame; its true-north axes are what we need.
+        val to = _localFrame.value
         val cam = _camera.value
         val los = carry(cam.lineOfSight, from, to).normalized()
         val carriedUp = carry(cam.up, from, to)
         // Rounding only: strip any drift off perpendicular so it cannot build up over a trip.
-        val projected = carriedUp - los * (carriedUp dot los)
-        val up = if (projected.length2 > ANCHOR_UP_DEGENERATE_TOL) projected else carriedUp
-        _camera.value = SkyCamera(los, up.normalized(), cam.fovDeg)
+        val up = (carriedUp - los * (carriedUp dot los)).normalized()
+        _camera.value = SkyCamera(los, up, cam.fovDeg)
     }
 
     /** [v] with the same north/up/east components in [to] as it had in [from]. */
@@ -1348,7 +1341,5 @@ class MapViewModel(
         private const val LEVEL_DECAY_PER_SECOND = 4.4628710
         private const val LEVEL_STOP_DEG = 0.1
         private const val LEVEL_DEGENERATE_TOL = 0.001
-
-        private const val ANCHOR_UP_DEGENERATE_TOL = 1e-12
     }
 }

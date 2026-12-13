@@ -78,11 +78,9 @@ class TimeController(
     private val _trip = MutableStateFlow<TimeTravelTrip?>(null)
 
     /**
-     * The trip the app clock is on, or null while it is on the wall clock: set by [goTimeTravel]
-     * and cleared when the glide home lands. Unlike [state], which drops to
-     * [TimeTravelState.REAL_TIME] the moment the user heads home, this lasts through that
-     * 2.5 s sweep, so the map can keep its camera anchor until the sky is back where it started.
-     * Going again mid-trip keeps the trip; going again during the glide home starts a new one.
+     * The trip the app clock is on, or null on the wall clock. Unlike [state] it lasts until the
+     * glide home lands, so the map holds its anchor through that sweep. Going again mid-trip
+     * keeps the trip; going again during the glide home starts a new one.
      */
     val trip: StateFlow<TimeTravelTrip?> = _trip.asStateFlow()
 

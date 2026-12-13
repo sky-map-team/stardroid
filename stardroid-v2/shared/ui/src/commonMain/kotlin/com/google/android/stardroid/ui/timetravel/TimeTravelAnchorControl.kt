@@ -31,6 +31,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.ui.map.TimeTravelAnchor
 import com.google.android.stardroid.ui.resources.Res
@@ -61,7 +62,13 @@ fun TimeTravelAnchorControl(
     Box(modifier) {
         AssistChip(
             onClick = { expanded = true },
-            label = { Text(stringResource(shown.label)) },
+            label = {
+                Text(
+                    stringResource(shown.label),
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
+                )
+            },
             trailingIcon = {
                 Icon(
                     Icons.Filled.ArrowDropDown,
