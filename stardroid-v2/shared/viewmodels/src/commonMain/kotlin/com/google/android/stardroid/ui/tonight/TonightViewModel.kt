@@ -198,9 +198,14 @@ class TonightViewModel(
                 val oldPick = _state.value?.pick?.takeIf { built?.finish != null }
                 val fresh = built?.state ?: EMPTY
                 _state.value = if (oldPick != null) fresh.copy(pick = oldPick) else fresh
+                if (built == null) return@launch
+                // Nothing on the sheet reads the share card, so it comes after the first render.
+                val share = built.share()
+                _state.value = _state.value?.copy(share = share)
                 // The pick can take over a second the first time, so the sheet shows first.
-                val finish = built?.finish ?: return@launch
-                _state.value = guarded { finish() } ?: built.state.copy(pick = null)
+                val finish = built.finish ?: return@launch
+                _state.value =
+                    (guarded { finish() } ?: built.state.copy(pick = null)).copy(share = share)
             }
     }
 
@@ -322,6 +327,7 @@ class TonightViewModel(
     private class Built(
         val state: TonightState,
         val finish: (suspend () -> TonightState)?,
+        val share: suspend () -> TonightShareCard?,
     )
 
     private suspend fun build(): Built {
@@ -407,25 +413,21 @@ class TonightViewModel(
                             .map { comingUpRow(it, at, zone, text, wording.formatDate) }
                     } ?: emptyList(),
             )
-        val withShare =
-            state.copy(
-                share =
-                    guarded {
-                        withContext(computeContext) {
-                            shareCard(at, where, sky, state, wording, zone)
-                        }
-                    },
-            )
-        if (where == null || night == null) return Built(withShare, null)
-        return Built(withShare) {
+        val share: suspend () -> TonightShareCard? = {
+            guarded {
+                withContext(computeContext) { shareCard(at, where, sky, state, wording, zone) }
+            }
+        }
+        if (where == null || night == null) return Built(state, null, share)
+        return Built(state, share = share, finish = {
             val pick = guarded { tonightPick(night, where) }
             val withPick = if (pick == null) timeline else timelineWith(pick) ?: timeline
-            withShare.copy(
+            state.copy(
                 timeline = withPick?.first,
                 timelineLabels = withPick?.second,
                 pick = pick?.let { guarded { pickCard(it, at, where, text, format) } },
             )
-        }
+        })
     }
 
     private suspend fun shareCard(

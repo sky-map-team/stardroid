@@ -55,7 +55,7 @@ data class TonightShareCard(
     val next: ComingUpRow?,
 )
 
-/** How many highlights to ask for: dropping the Moon events must still leave [SHARE_EXTRA_TILES]. */
+/** Highlights to fetch: dropping the Moon events must still leave [SHARE_EXTRA_TILES]. */
 const val SHARE_HIGHLIGHT_FETCH = 4
 
 const val SHARE_EXTRA_TILES = 3
@@ -65,12 +65,7 @@ const val SHARE_MIN_PASS_QUALITY = 0.55
 
 private const val MIN_TILES_BEFORE_NEXT = 2
 
-/**
- * The share card for [at], or null without a [location]: the card is location-dependent, so it
- * is never made for an unknown place (section 9a, Privacy). [highlights] are `tonightSky`'s,
- * best first; [dull] is a night with nothing at announcing grade; [imageFor] maps a tile's
- * object id to a bundled photo.
- */
+/** The share card for [at]; null without a [location], as it is never made for an unknown place. */
 @Suppress("LongParameterList")
 fun tonightShareCard(
     at: Instant,
@@ -100,7 +95,8 @@ fun tonightShareCard(
         highlights
             .mapNotNull { shareTile(it, text, formatTime, formatDate, zone, imageFor) }
             .take(SHARE_EXTRA_TILES)
-    val roomForNext = dull || tiles.size + 1 < MIN_TILES_BEFORE_NEXT
+    val tileCount = tiles.size + 1 // the Moon's is always first
+    val roomForNext = dull || tileCount < MIN_TILES_BEFORE_NEXT
     return TonightShareCard(date, moon, tiles, comingUp.firstOrNull().takeIf { roomForNext })
 }
 
