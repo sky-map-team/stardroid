@@ -121,7 +121,13 @@ class OffscreenRenderTest {
             }
             waitUntil(timeoutMillis = 2 * COLD_START_MS + 5_000) { pngs.size == 2 }
 
-            val (first, second) = pngs.map { assertNotNull(it, "renderPng returned null") }
+            val (first, second) =
+                pngs.map {
+                    assertNotNull(
+                        it,
+                        "renderPng returned null: ${renderer.lastFailure?.stackTraceToString()}",
+                    )
+                }
             assertEquals(Color.Red, first.decodeToImageBitmap().toPixelMap()[0, 0])
             assertEquals(Color.Blue, second.decodeToImageBitmap().toPixelMap()[0, 0])
         }

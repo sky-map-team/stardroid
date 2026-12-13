@@ -53,6 +53,10 @@ class OffscreenRenderer internal constructor() {
     internal var request by mutableStateOf<Request?>(null)
         private set
 
+    // The last capture or encode failure, which renderPng otherwise reports only as null.
+    internal var lastFailure: Throwable? = null
+        private set
+
     /**
      * Composes [content] at [widthPx] x [heightPx], waits until it calls `onReady` (once its
      * images have loaded, say), and returns the PNG. Call `onReady` only after the state it
@@ -78,6 +82,7 @@ class OffscreenRenderer internal constructor() {
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                lastFailure = e
                 null
             } finally {
                 request = null
