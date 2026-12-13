@@ -45,6 +45,16 @@ class NotificationTextTest {
     }
 
     @Test
+    fun `a shower peaking tomorrow has its own wording and later days use the count`() {
+        fun row(days: Int) =
+            text.highlight(SkyEvent.ShowerPeak(PERSEIDS, peakTime, days, 0.1, quality = 0.9)).text
+
+        assertThat(row(0)).isEqualTo("TONIGHT_SHOWER_PEAK(Perseids)")
+        assertThat(row(1)).isEqualTo("TONIGHT_SHOWER_TOMORROW(Perseids)")
+        assertThat(row(2)).isEqualTo("TONIGHT_SHOWER_DAYS(Perseids, 2)")
+    }
+
+    @Test
     fun `a dark moon gives only the moon line when there is no location`() {
         assertThat(text.showerBody(peak(0.1), location = null))
             .isEqualTo("NOTIF_SHOWER_DARK_MOON(100)")

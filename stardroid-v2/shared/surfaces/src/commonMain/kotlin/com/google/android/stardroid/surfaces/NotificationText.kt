@@ -107,14 +107,16 @@ class NotificationText(
                 )
             is SkyEvent.ShowerPeak ->
                 HighlightText(
-                    if (event.daysUntilPeak == 0) {
-                        texts.text(TextId.TONIGHT_SHOWER_PEAK, event.shower.name)
-                    } else {
-                        texts.text(
-                            TextId.TONIGHT_SHOWER_DAYS,
-                            event.shower.name,
-                            event.daysUntilPeak,
-                        )
+                    when (event.daysUntilPeak) {
+                        0 -> texts.text(TextId.TONIGHT_SHOWER_PEAK, event.shower.name)
+                        // "1 days" is ungrammatical, so one day has its own string.
+                        1 -> texts.text(TextId.TONIGHT_SHOWER_TOMORROW, event.shower.name)
+                        else ->
+                            texts.text(
+                                TextId.TONIGHT_SHOWER_DAYS,
+                                event.shower.name,
+                                event.daysUntilPeak,
+                            )
                     },
                     if (event.moonIllumination < DARK_MOON_FRACTION) {
                         texts.text(TextId.TONIGHT_DARK_SKIES)

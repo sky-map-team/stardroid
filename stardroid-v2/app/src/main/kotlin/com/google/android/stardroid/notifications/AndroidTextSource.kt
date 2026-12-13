@@ -62,6 +62,7 @@ class AndroidTextSource(
             TextId.SATELLITE_NAME_TIANGONG -> R.string.satellite_name_tiangong
             TextId.TONIGHT_WELL_PLACED -> R.string.tonight_well_placed
             TextId.TONIGHT_SHOWER_PEAK -> R.string.tonight_shower_peak
+            TextId.TONIGHT_SHOWER_TOMORROW -> R.string.tonight_shower_tomorrow
             TextId.TONIGHT_SHOWER_DAYS -> R.string.tonight_shower_days
             TextId.TONIGHT_NEW_MOON -> R.string.tonight_new_moon
             TextId.TONIGHT_FULL_MOON -> R.string.tonight_full_moon
