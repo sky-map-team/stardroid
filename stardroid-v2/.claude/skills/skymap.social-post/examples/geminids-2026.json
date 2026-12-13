@@ -1,0 +1,51 @@
+{
+  "out": "~/Downloads/geminids-carousel-en",
+  "slides": [
+    {
+      "type": "cover",
+      "image": "radiant.png",
+      "focus": 0.7,
+      "tag": "THE GEMINIDS PEAK TONIGHT",
+      "headline": "Up to 150 shooting stars an hour",
+      "hint": "Swipe →"
+    },
+    {
+      "type": "card",
+      "heading": "Thin Moon. Dark sky.",
+      "body": "The Moon is just 21% lit and sets early, leaving the sky properly dark.",
+      "image": "tonight-card.png",
+      "footnote": "Times shown for the UK"
+    },
+    {
+      "type": "steps",
+      "heading": "How to see them",
+      "steps": [
+        [
+          "Find a dark spot",
+          "Get away from city lights."
+        ],
+        [
+          "Give your eyes 20 minutes",
+          "No phone screens. They need that long to adjust."
+        ],
+        [
+          "Look up",
+          "Anywhere in the sky works. Be patient."
+        ]
+      ]
+    },
+    {
+      "type": "photo",
+      "image": "radiant-close.png",
+      "heading": "Not sure where to look?",
+      "body": "The meteors trace back to Gemini, right beside Castor and Pollux. Sky Map shows you where.",
+      "pill": "Free  ·  getskymap.app"
+    },
+    {
+      "type": "brand",
+      "image": "og.png",
+      "heading": "Get Sky Map",
+      "caption": "Free on Android and iOS"
+    }
+  ]
+}
