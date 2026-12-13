@@ -1,7 +1,8 @@
 # Detailed Design: Search rework — find, go to, hold
 
 **Status: "go to" and "hold" built (#1521–#1523); "find" (the search view) reviewed
-2026-12-12, its first part (slice D) built; E, E2 and F next.**
+2026-12-12, its first part (slice D) built, the empty state (slice E) in review (#1533); E2 and F
+next.**
 Tracks issue #1183 ("Field testing the search functionality": do not build until there is
 a proper UX design). No decision number is reserved yet. Progress is in
 [Build status](#build-status) at the end.
@@ -92,10 +93,10 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
 - **Empty state:**
   - a row of browse chips: Planets, Constellations, Deep sky, Satellites, Meteor
     showers;
+  - a one-line coordinates tip, which replaces today's supporting-text hint;
   - **Saved** objects, as result rows with their visibility line (decision 9);
   - **Recent** searches (#40);
-  - **Up now**, from the Tonight highlights (D151; decision 1 below);
-  - a one-line coordinates tip, which replaces today's supporting-text hint.
+  - **Up now**, from the Tonight highlights (D151; decision 1 below).
 - **Each result row:** a type glyph, the name with the matched part bold, any alias it
   matched (e.g. "α Orionis"), what the object is, and a **visibility line with a status
   dot**. The visibility states are: up now / passes soon / below the horizon / too
@@ -117,6 +118,37 @@ is no lazy list inside a popup (see the #1104 note in `SearchUi.kt`).
     matched-part bold is `SearchMatch`, which matches word starts as the catalog does.
   - The view is not a dialog: it is drawn in the map's own composition, so the list can be
     lazy without the #1104 crash.
+- **As built (slice E):**
+  - The chips sit under the field, in the rail's layer icons, and scroll sideways. Once one
+    is on, it is the only chip shown, with ✓ (frame 2b); a tap turns it off. A query and a
+    chip together list the query's matches in that category; typed coordinates ignore the
+    chip. Browsing works out each row's visibility off the main thread. Constellations also
+    takes the asterisms no layer draws (the Summer Triangle); those drawn as deep-sky objects
+    (M73, the Coathanger) stay under Deep sky, and their rows take the deep-sky icon.
+  - **Recent** is a row of chips (↺ and the name) under a heading with **Clear** at its end.
+    Objects are stored by id with their name, and shown under the current language's name;
+    a satellite keeps the name it was stored with. Coordinates are named as the target chip
+    names them. Entries are kept in the settings DataStore (`SearchLists`, one JSON key per
+    list), so Saved can sit beside them.
+  - **Up now** lists the Tonight highlights' objects at the map's time, one row per object
+    (the Moon can be the target of several highlights), at most four.
+  - The tip reads "Tip: you can also type coordinates, like **5h35m −5**" and replaces the
+    old supporting-text hint. It sits first, under the chips: at the bottom it was often
+    under the keyboard, and it's for someone about to type.
+- **As built (slice E2, decision 9):**
+  - **Saved** sits above Recent: the three most recently saved, as result rows with the
+    visibility line, then **All n** at the heading's end when there are more than three. The
+    order is newest saved first, not what is up first, so the list doesn't move about through
+    the night. Before anything is saved it shows one line, "Tap the bookmark on any info card
+    to save it here.", since the card is the only way in.
+  - **All n** swaps the empty state for the whole list, headed Saved, as a browse chip swaps
+    in its category. Back, the field's ←, typing or a chip leave it.
+  - The store is `SearchLists.saved`, beside Recent, with no cap. A saved satellite that
+    isn't tracked now (the feature off, its elements gone) keeps its row under the name it
+    was saved with.
+  - The card's bookmark is described in `info-card-visual-refresh.md` (V14). Every card the
+    app opens has it, on the map, in the gallery and on iOS; the warm welcome's sample card
+    doesn't.
 - **ⓘ on each row** opens the card without going to the object. A card opened from the
   search view offers **Find**, which goes there.
 - **Near misses** show "No match for 'betelguese'. Did you mean:" with the close
@@ -262,9 +294,22 @@ The maintainer reviewed frames 1–4 and 11 and took these recommendations.
    anything in the sky, and it names the section: **Saved**, not Favorites. The search
    view's empty state shows a **Saved** section above Recent (frame 1): result rows with
    the visibility line, so it doubles as "is anything I saved up?", the first few and
-   then **All n**.
+   then **All n** (as built: three, newest first; All n opens the whole list in the view).
    Kept on the device, like Recent. Picking one logs `search` with `search_source` `saved`;
    adding or removing logs `bookmark_set_ev` (`object_name`, `on`), with the privacy-policy change.
+
+Slice E's questions, answered the same day:
+
+10. **What goes in Recent:** every go-to except a time-travel preset's: picks in the view,
+    Tonight's Find, and a card's Find or see-also. A preset aims on its own; nobody searched
+    for it.
+11. **The Planets chip** lists what the Solar system layer draws: the Sun, the Moon, the
+    planets and Pluto (not Earth). Narrowing a query keeps the same bodies.
+12. **Chip order after "up now first":** brightness for planets and deep sky; constellations
+    and satellites A–Z; meteor showers by how soon they peak, the next one first.
+13. **Up now while time travelling** is the highlights at the travelled time. Satellite passes
+    come from the real now, so only those that fall in the travelled night are kept, which is
+    none unless the trip is short.
 
 ## Open questions
 
@@ -376,8 +421,8 @@ runs `battle-of-the-bots` on it.
 | B. The ring + haptics | `searchring` (Opus) | `.worktrees/stardroid-eta` | `feature/search-ring` | #1523 |
 | C. The chip; chrome stays | `searchchip` (Sonnet) | `.worktrees/stardroid-zeta` | `feature/search-chip` | #1522 |
 | D. The search view | `searchview` (Opus) | `.worktrees/stardroid-lambda` | `feature/search-view` | #1528 |
-| E. Empty state, chips | not started; stacks on D | | | |
-| E2. Saved | not started; stacks on E | | | |
+| E. Empty state, chips | `searchempty` (Opus) | `.worktrees/stardroid-gamma` | `feature/search-empty-state` | #1533 |
+| E2. Saved | `searchsaved` (Opus) | `.worktrees/stardroid-eta` | `feature/search-saved` | #1537 |
 | F. Matching | `matching` (Opus) | `.worktrees/stardroid-mu` | `feature/search-matching` | #1527 |
 
 D–F run in the herdr tab "search find". #1521, #1522 and #1523 (A–C) merged 2026-12-12.
@@ -419,6 +464,24 @@ AR and sharing forced on.
   satellites untested on the device (flag off in that build).
 - **To revisit:** whether search should carry an ARR brand glyph (the chip's crosshair is
   v1's design drawn in code, so GPL); the maintainer will come back to this.
+
+### State on 2026-12-13
+
+A–D and F are merged. Still open, each with its review loop converged (no blockers):
+
+- **#1533 (E):** empty state, Recent, Up now, browse chips. Two iterations; CI green.
+- **#1537 (E2):** Saved. Stacked on #1533, so merge it after #1533 with the merge-async
+  REST endpoint, not `gh pr merge`.
+- **#1529:** catalog: the Milky Way (#1292) and the #1288 gaps. Three iterations; CI green.
+  The foreign-language alias proposals were reported, not built, and await the maintainer.
+- **#1536:** an announcement's search names its object by catalog id. **Conflicts with E**
+  in `SearchViewModel.kt`: keep E's `selectById` (its `source`, `addToRecent` and the
+  dead-Recent drop) but look the hit up through #1536's `knownHit`, which replaces E's
+  `hitFor` + `trackedSatelliteHit` pair there; keep both sides' other helpers (E's
+  `recordRecent`/`guardedStore`, #1536's `findAnnounced`/`resolveAnnounced`/`knownHit`).
+- **Test build:** a local merge of master + #1537 (with #1533) + #1529 + #1536 in
+  `.worktrees/stardroid-iota` (commit `17b7f75f6`; never push it), with AR and sharing
+  forced on, installed on the Pixel 5 on 2026-12-13 for the first device test of E and E2.
 
 To resume after losing context: `herdr agent list` shows the agents if the tab still
 exists; otherwise check each branch and its PR (`gh pr list --head <branch>`), and pick up

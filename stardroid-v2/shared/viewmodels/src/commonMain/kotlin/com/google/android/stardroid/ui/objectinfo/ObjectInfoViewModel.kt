@@ -52,10 +52,13 @@ import com.google.android.stardroid.render.api.LabelDeclutterer
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.satellites.TrackedSatellite
+import com.google.android.stardroid.search.SearchEntry
+import com.google.android.stardroid.search.SearchEntryStore
 import com.google.android.stardroid.settings.HiddenObjects
 import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.Settings
 import com.google.android.stardroid.settings.SkySettings
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.async
@@ -66,12 +69,15 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.drop
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
@@ -148,6 +154,10 @@ class ObjectInfoViewModel(
      * which is normal" versus "we could tell you, but it would be wrong". The card says which.
      */
     private val passTimesReliable: suspend () -> Boolean = { true },
+    /** The objects bookmarked on their cards: search's Saved list (search.md, decision 9). */
+    private val savedObjects: SearchEntryStore,
+    // The platform log for a failed write (Android's Log.e). Shared code has no logger of its own.
+    private val logError: (message: String, cause: Throwable) -> Unit = { _, _ -> },
     /** Wall time for the post-dismiss tap guard; [now] is map time, which time travel moves. */
     private val timeSource: TimeSource = TimeSource.Monotonic,
 ) : ViewModel() {
@@ -179,6 +189,47 @@ class ObjectInfoViewModel(
         _card
             .map { it?.id == SUN_CARD_ID }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), false)
+
+    /**
+     * Whether the shown card's object is in Saved, for the header's bookmark. Eager, so it is
+     * already right when a card opens and a saved object's bookmark never draws outlined first.
+     */
+    val saved: StateFlow<Boolean> =
+        combine(_card, savedObjects.entries) { card, entries ->
+            card != null && entries.any { it.sameAs(SearchEntry.Object(card.id, card.name)) }
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    // One toggle at a time, so a double tap reads the store after the first one wrote it.
+    private val toggling = Mutex()
+
+    /** The header's bookmark: adds the shown card's object to Saved, or removes it. */
+    fun toggleSaved() {
+        val info = _card.value ?: return
+        val entry = SearchEntry.Object(info.id, info.name)
+        viewModelScope.launch {
+            toggling.withLock {
+                val on =
+                    try {
+                        val wasSaved = savedObjects.entries.first().any { it.sameAs(entry) }
+                        if (wasSaved) savedObjects.remove(entry) else savedObjects.add(entry)
+                        !wasSaved
+                    } catch (e: CancellationException) {
+                        throw e
+                    } catch (e: Exception) {
+                        // The button shows the store, so a failed write just leaves it as it was.
+                        logError("Saving a bookmark failed", e)
+                        return@withLock
+                    }
+                analytics.trackEvent(
+                    AnalyticsEvents.BOOKMARK_SET_EVENT,
+                    mapOf(
+                        AnalyticsEvents.OBJECT_LOCKED_NAME to info.name,
+                        AnalyticsEvents.BOOKMARK_SET_ON to on.toString(),
+                    ),
+                )
+            }
+        }
+    }
 
     /** Opens [id]'s card — a see-also chip tap, v1's `onSeeAlsoClicked`. */
     fun show(id: CelestialObjectId) {
