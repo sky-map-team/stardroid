@@ -29,7 +29,16 @@ internal actual fun encodePng(image: ImageBitmap): ByteArray? {
     return try {
         software?.let { bitmap ->
             ByteArrayOutputStream().use { out ->
-                if (bitmap.compress(Bitmap.CompressFormat.PNG, 100, out)) out.toByteArray() else null
+                if (bitmap.compress(
+                        Bitmap.CompressFormat.PNG,
+                        100,
+                        out,
+                    )
+                ) {
+                    out.toByteArray()
+                } else {
+                    null
+                }
             }
         }
     } finally {
