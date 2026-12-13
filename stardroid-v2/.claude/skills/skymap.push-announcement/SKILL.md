@@ -59,7 +59,8 @@ Work in a free worktree on a `feature/announcement-<slug>` branch, as for any ch
    expired messages dropping out. Show this to the user.
 5. Only after the user explicitly approves, publish (urgent messages may publish before the PR
    merges; the PR must still follow). `sync` publishes the checkout it runs in, so run it from
-   up-to-date master or the message's PR branch, never a stale one:
+   up-to-date master. Publishing from the PR branch is for urgent messages only: check the dry
+   run lists every message that should be live, since one merged after the branch is missed:
    ```bash
    python3 tools/announcements/announcements.py sync --publish
    ```

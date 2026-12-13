@@ -18,6 +18,7 @@ Needs Python 3.11+. `sync` publishes the checkout it runs in: use up-to-date mas
 python3 tools/announcements/announcements.py validate       # offline; CI runs this
 python3 tools/announcements/announcements.py sync           # dry run against the live template
 python3 tools/announcements/announcements.py sync --publish
+python3 tools/announcements/announcements.py sync --allow-drop <id>   # drop a console-only message
 ```
 
 Use the `skymap.push-announcement` skill to write and ship one.

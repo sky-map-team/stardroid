@@ -33,13 +33,20 @@ class ValidateTest(unittest.TestCase):
         self.assertTrue(any("after start" in p for p in problems))
 
     def test_rejects_instants_the_app_would_drop(self):
-        for bad in ("2026-01-02", "2026-01-02T00:00:00", "20260102T000000Z", 5):
+        for bad in ("2026-01-02", "2026-01-02T00:00:00", "20260102T000000Z", 5,
+                    "2026-01-02T00:00:00+23:00", "2026-01-02T00:00:00+00:60",
+                    "2026-01-02T00:00:00.1234567890123Z", "2026-01-02T00:00Z"):
             with self.subTest(bad=bad):
                 self.assertTrue(a.validate(msg(end=bad)))
-        self.assertEqual(a.validate(msg(end="2026-01-02T01:00:00+01:00")), [])
+        for good in ("2026-01-02T01:00:00+01:00", "2026-01-02T18:00:00+18:00",
+                     "2026-01-02T00:00:00.123456789Z"):
+            with self.subTest(good=good):
+                self.assertEqual(a.validate(msg(end=good)), [])
 
     def test_rejects_bad_surfaces_actions_and_non_string_title(self):
         self.assertTrue(a.validate(msg(surfaces=["banner"])))
+        self.assertTrue(a.validate(msg(surfaces=[["widget"]])))
+        self.assertTrue(a.validate(msg(action="open_sky")))
         self.assertTrue(a.validate(msg(action={"type": "search"})))
         self.assertTrue(a.validate(msg(text={"en": {"title": 5, "body": "b"}})))
 
@@ -59,7 +66,7 @@ class SyncTest(unittest.TestCase):
         self.assertNotIn("_file", a.wire(msg(_file="x")))
 
     def test_refuses_to_change_live_text(self):
-        with self.assertRaises(SystemExit):
+        with self.assertRaisesRegex(SystemExit, "text differs"):
             a.plan_sync([msg()], [msg(text={"en": {"title": "t2", "body": "b"}})], NOW)
 
     def test_live_text_comparison_normalizes_tags(self):
@@ -68,15 +75,17 @@ class SyncTest(unittest.TestCase):
         self.assertEqual(len(a.plan_sync([live], [repo], NOW)), 1)
 
     def test_refuses_to_drop_unexpired_live_message_missing_from_repo(self):
-        with self.assertRaises(SystemExit):
+        with self.assertRaisesRegex(SystemExit, "would drop it"):
             a.plan_sync([msg(id="console")], [], NOW)
+        with self.assertRaisesRegex(SystemExit, "no live message"):
+            a.plan_sync([msg(id="console")], [], NOW, ["consloe"])
         self.assertEqual(a.plan_sync([msg(id="console")], [], NOW, ["console"]), [])
         self.assertEqual(a.plan_sync([msg(id="gone", end="2026-01-01T06:00:00Z")], [], NOW), [])
 
     def test_store_caps_messages(self):
         three = [msg(id=str(i)) for i in range(3)]
         self.assertTrue(a.store({}, three))
-        with self.assertRaises(SystemExit):
+        with self.assertRaisesRegex(SystemExit, "devices use only"):
             a.store({}, three + [msg(id="3")])
 
     def test_dry_run_never_writes(self):
@@ -101,27 +110,38 @@ class SyncTest(unittest.TestCase):
             return t, None
 
         with mock.patch.object(a, "call", fake_call), redirect_stdout(StringIO()), \
-                self.assertRaises(SystemExit):
+                self.assertRaisesRegex(SystemExit, "changed while preparing"):
             a.main(["remove", "live", "--publish"])
         self.assertNotIn("PUT", calls)
 
 
-class RepoTest(unittest.TestCase):
-    def repo(self, messages, strings, overlays=None):
+def meta(mid, **kw):
+    return {k: v for k, v in msg(id=mid, **kw).items() if k != "text"}
+
+
+class RepoCase(unittest.TestCase):
+    def make_repo(self, messages, strings, overlays=None):
+        """A temp announcements/ dir patched in as a.ANN. strings=None leaves strings.json out."""
         d = Path(self.enterContext(tempfile.TemporaryDirectory()))
         (d / "messages").mkdir()
         (d / "i18n").mkdir()
         for name, m in messages.items():
-            (d / "messages" / f"{name}.json").write_text(json.dumps(m))
-        (d / "i18n" / "strings.json").write_text(json.dumps(strings))
+            body = m if isinstance(m, str) else json.dumps(m)
+            (d / "messages" / f"{name}.json").write_text(body)
+        if strings is not None:
+            (d / "i18n" / "strings.json").write_text(json.dumps(strings))
         for tag, s in (overlays or {}).items():
             (d / "i18n" / f"strings_{tag}.json").write_text(json.dumps(s))
         self.enterContext(mock.patch.object(a, "ANN", d))
+
+    def repo(self, messages, strings, overlays=None):
+        self.make_repo(messages, strings, overlays)
         messages, errors = a.load_repo()
         return errors + a.check_repo(messages)[0]
 
-    def meta(self, mid, **kw):
-        return {k: v for k, v in msg(id=mid, **kw).items() if k != "text"}
+
+class RepoTest(RepoCase):
+    meta = staticmethod(meta)
 
     def test_clean_repo(self):
         errors = self.repo({"m": self.meta("m")}, {"m.title": "t", "m.body": "b"})
@@ -150,6 +170,62 @@ class RepoTest(unittest.TestCase):
         errors = self.repo({"m": self.meta("m"), "n": self.meta("m")},
                            {"m.title": "t", "m.body": "b"})
         self.assertIn("duplicate id m", errors)
+
+    def test_wrongly_typed_fields_are_reported_not_raised(self):
+        errors = self.repo({"m": self.meta("m", action="open_sky"),
+                            "n": self.meta("n", surfaces=[["widget"]]),
+                            "o": self.meta("o", action={"type": "search", "arg": "a",
+                                                        "object": ["q"]})},
+                           {f"{i}.{f}": "x" for i in "mno" for f in ("title", "body")})
+        self.assertTrue(any(e.startswith("m:") for e in errors))
+        self.assertTrue(any(e.startswith("n:") for e in errors))
+        self.assertTrue(any("object must be a string" in e for e in errors))
+
+    def test_missing_strings_file_is_reported(self):
+        self.assertTrue(any("strings.json" in e for e in self.repo({}, None)))
+
+    def test_broken_file_does_not_cascade_into_orphan_keys(self):
+        errors = self.repo({"m": "{not json"}, {"m.title": "t", "m.body": "b"},
+                           {"de": {"m.title": "t", "m.body": "b"}})
+        self.assertEqual(len(errors), 1)
+        self.assertIn("messages/m.json", errors[0])
+
+    def test_warns_on_missing_locale_and_object(self):
+        self.make_repo({"m": self.meta("m", action={"type": "search", "arg": "a"})},
+                       {"m.title": "t", "m.body": "b"})
+        errors, warnings = a.check_repo(a.load_repo()[0])
+        self.assertEqual(errors, [])
+        self.assertTrue(any("no catalog id" in w for w in warnings))
+        self.assertTrue(any("no text for" in w for w in warnings))
+
+    def test_validate_command_reports_bad_window_instead_of_raising(self):
+        self.make_repo({"m": self.meta("m", end="garbage")}, {"m.title": "t", "m.body": "b"})
+        out = StringIO()
+        with redirect_stdout(out), self.assertRaises(SystemExit) as cm:
+            a.main(["validate"])
+        self.assertEqual(cm.exception.code, 1)
+        self.assertIn("error: m: start/end", out.getvalue())
+
+
+class SyncCommandTest(RepoCase):
+    def run_sync(self, *flags):
+        future = meta("m", start="2099-01-01T00:00:00Z", end="2099-01-02T00:00:00Z")
+        self.make_repo({"m": future}, {"m.title": "t", "m.body": "b"})
+        calls = []
+
+        def fake_call(method, body=None, etag=None):
+            calls.append(method)
+            return template(), None
+
+        with mock.patch.object(a, "call", fake_call), redirect_stdout(StringIO()):
+            a.main(["sync", *flags])
+        return calls
+
+    def test_dry_run_only_reads(self):
+        self.assertEqual(self.run_sync(), ["GET"])
+
+    def test_publish_writes_once(self):
+        self.assertEqual(self.run_sync("--publish"), ["GET", "GET", "PUT"])
 
 
 class RealRepoTest(unittest.TestCase):

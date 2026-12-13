@@ -24,8 +24,13 @@ MAX_MESSAGES = 3  # matches AnnouncementParser.MAX_MESSAGES
 SCHEMA_VERSION = 1
 ROOT = Path(__file__).resolve().parents[2]
 ANN = ROOT / "announcements"
-# Stricter than kotlinx.datetime's Instant.parse, never looser: a full date-time with an offset.
-INSTANT = re.compile(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(\.\d+)?(Z|[+-]\d\d:\d\d)")
+# Never looser than kotlinx.datetime's Instant.parse (offsets up to 18:00, at most 9 fractional
+# digits); stricter in requiring seconds. fromisoformat alone is looser, so this carries the rule.
+INSTANT = re.compile(
+    r"\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])T([01]\d|2[0-3]):[0-5]\d:[0-5]\d(\.\d{1,9})?"
+    r"(Z|[+-](0\d|1[0-7]):[0-5]\d|[+-]18:00)",
+    re.ASCII,
+)
 
 
 def token():
@@ -69,7 +74,9 @@ def nonblank(v):
 
 
 def validate(msg):
-    """Same acceptance rules as AnnouncementParser; returns a list of problems."""
+    """At least as strict as AnnouncementParser; returns a list of problems."""
+    if not isinstance(msg, dict):
+        return ["a message must be a JSON object"]
     problems = []
     if not nonblank(msg.get("id")):
         problems.append("id must be a non-empty string")
@@ -83,7 +90,7 @@ def validate(msg):
     if not isinstance(surfaces, list) or not surfaces:
         problems.append("surfaces must be a non-empty list")
     else:
-        unknown = [s for s in surfaces if s not in SURFACES]
+        unknown = [s for s in surfaces if not isinstance(s, str) or s not in SURFACES]
         if unknown:
             problems.append(f"unknown surfaces {unknown}; allowed: {sorted(SURFACES)}")
     text = msg.get("text")
@@ -173,12 +180,20 @@ def summarize(messages):
             print(f"      [{tag}] {t['title']} — {t.get('body', '')}")
 
 
+def where(path):
+    return f"{path.parent.name}/{path.name}"
+
+
 def read_json(path, errors):
     try:
-        return json.loads(path.read_text(encoding="utf-8"))
-    except ValueError as e:
-        errors.append(f"{path.parent.name}/{path.name}: invalid JSON ({e})")
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as e:
+        errors.append(f"{where(path)}: unreadable ({e})")
         return None
+    if not isinstance(doc, dict):
+        errors.append(f"{where(path)}: must be a JSON object")
+        return None
+    return doc
 
 
 def load_repo():
@@ -187,17 +202,23 @@ def load_repo():
     i18n = ANN / "i18n"
     strings = {"en": read_json(i18n / "strings.json", errors) or {}}
     for f in sorted(i18n.glob("strings_*.json")):
-        strings[f.stem[len("strings_"):]] = read_json(f, errors) or {}
+        tag = f.stem[len("strings_"):]
+        if tag == "en":
+            errors.append(f"{where(f)}: English lives in strings.json")
+            continue
+        strings[tag] = read_json(f, errors) or {}
     messages = []
+    broken = set()  # stems of files that failed to load; their keys aren't orphans
     for f in sorted((ANN / "messages").glob("*.json")):
         msg = read_json(f, errors)
+        if msg is not None and not nonblank(msg.get("id")):
+            errors.append(f"{where(f)}: id must be a non-empty string")
+            msg = None
         if msg is None:
-            continue
-        if not isinstance(msg, dict) or not nonblank(msg.get("id")):
-            errors.append(f"{f.name}: id must be a non-empty string")
+            broken.add(f.stem)
             continue
         if "text" in msg:
-            errors.append(f"{f.name}: text belongs in announcements/i18n, not the message file")
+            errors.append(f"{where(f)}: text belongs in announcements/i18n, not the message file")
         msg["_file"] = f.stem
         msg["text"] = {
             tag: {"title": s[f"{msg['id']}.title"], "body": s.get(f"{msg['id']}.body", "")}
@@ -209,6 +230,8 @@ def load_repo():
     for tag, s in strings.items():
         for key in s:
             mid, _, field = key.rpartition(".")
+            if mid in broken:
+                continue
             if mid not in ids or field not in ("title", "body"):
                 errors.append(f"[{tag}] key {key!r} matches no message's title or body")
             elif field == "body" and f"{mid}.title" not in s:
@@ -240,10 +263,14 @@ def check_repo(messages):
             errors.append(f"{name}: {p}")
         if m["_file"] != m["id"]:
             errors.append(f"{name}: file name {m['_file']}.json must match the id")
-        action = m.get("action") or {}
-        if action.get("type") == "search" and action.get("arg") and not action.get("object"):
+        action = m.get("action")
+        action = action if isinstance(action, dict) else {}  # validate() reports a bad one
+        obj = action.get("object")
+        if action.get("type") == "search" and action.get("arg") and not obj:
             warnings.append(f"{name}: search action has no catalog id (object)")
-        if action.get("object") and action["object"] not in known:
+        if obj is not None and not isinstance(obj, str):
+            errors.append(f"{name}: action.object must be a string")
+        elif obj and obj not in known:
             errors.append(f"{name}: object {action['object']!r} is not in source-data/objects.json")
         for tag, t in m["text"].items():
             if not nonblank(t.get("body")):
@@ -265,6 +292,7 @@ def desired(messages, now):
 def plan_sync(live, repo, now, allow_drop=()):
     """The messages sync would publish, or SystemExit naming why it refuses."""
     messages = desired(repo, now)
+    live = [m for m in live if not validate(m)]  # devices drop the rest anyway
     shipped = {m["id"]: m for m in live}
     for m in messages:
         old = shipped.get(m["id"])
@@ -272,9 +300,10 @@ def plan_sync(live, repo, now, allow_drop=()):
             sys.exit(f"{m['id']}: text differs from what is live. Ids are never reused; "
                      "a correction needs a new id.")
     in_repo = {m["id"] for m in repo}
+    for unknown in sorted(set(allow_drop) - {m["id"] for m in live}):
+        sys.exit(f"--allow-drop {unknown}: no live message has that id")
     for m in live:
-        if m["id"] not in in_repo and m["id"] not in allow_drop and not validate(m) \
-                and parse_instant(m["end"]) > now:
+        if m["id"] not in in_repo and m["id"] not in allow_drop and parse_instant(m["end"]) > now:
             sys.exit(f"{m['id']} is live and not in the repo, so sync would drop it. Add it to "
                      f"the repo, or pass --allow-drop {m['id']} if that is intended.")
     return messages
@@ -291,14 +320,14 @@ def cmd_validate():
     messages, errors = load_repo()
     check_errors, warnings = check_repo(messages)
     errors += check_errors
-    live = desired(messages, datetime.now(timezone.utc))
+    live = desired((m for m in messages if not validate(m)), datetime.now(timezone.utc))
     if len(live) > MAX_MESSAGES:
         # A warning, not an error: it depends on today's date, and sync refuses it anyway.
         warnings.append(f"{len(live)} messages are current or upcoming; devices use "
                         f"{MAX_MESSAGES}, so sync will refuse until one ends")
     report(errors, warnings)
     print(f"{len(messages)} messages, {len(live)} current or upcoming, "
-          f"{len(payload(live))} chars if built now")
+          f"{len(payload(live).encode())} bytes if built now")
     sys.exit(1 if errors else 0)
 
 
@@ -313,6 +342,8 @@ def main(argv=None):
     cmd = args.command
     if args.arg is not None and cmd != "remove":
         ap.error(f"{cmd} takes no message id")
+    if args.allow_drop and cmd != "sync":
+        ap.error("--allow-drop only applies to sync")
 
     if cmd == "validate":
         cmd_validate()
@@ -348,7 +379,7 @@ def main(argv=None):
         print(f"{FLAG} -> {'true' if cmd == 'enable' else 'false'}")
     else:
         value = store(template, messages)
-        print(f"Payload size: {len(value)} chars")
+        print(f"Payload size: {len(value.encode())} bytes")
         print("Before:")
         summarize(before)
         print("After:")

@@ -52,7 +52,7 @@ One RC string parameter, `announcements`:
   don't name it). A coordinate search (`"arg":"17h 15m, +12.0°"`) has no id.
 - At most 3 messages are kept (newest `start` first). Malformed messages are dropped one by one;
   a malformed document yields nothing. The size is not a constraint: Remote Config allows far
-  more than a payload of three fully translated messages (about 5 KB each).
+  more than a payload of three fully translated messages (about 7 KB each).
 
 ## Dedup (`AnnouncementPolicy`)
 
@@ -130,7 +130,7 @@ The text is split out so `tm` can translate it (`json-flat` source `announcement
 `.tmconfig.toml`); the tool merges it back into the `text` map. File name must equal the id.
 Expired messages stay in the repo as history.
 
-- `validate` (offline, runs in CI): the app parser's rules, unique ids, file name = id, `object`
+- `validate` (offline, runs in CI): the app parser's rules or stricter (timestamps need seconds), unique ids, file name = id, `object`
   exists in `source-data/objects.json`, every message has a body, every i18n key belongs to a
   message. Warns when a primary locale is missing, and when more than 3 are current or upcoming
   (a warning because it depends on the date; `sync` refuses it).
@@ -138,7 +138,9 @@ Expired messages stay in the repo as history.
   first). It shows the diff against the live template first. It refuses to change the text of
   an id that is already live, and to drop an unexpired live message that has no file in the
   repo (one published from the console) unless `--allow-drop <id>` is passed. It publishes the
-  checkout it runs in, so run it from up-to-date master or the message's PR branch.
+  checkout it runs in, so run it from up-to-date master. An urgent message may go out from its
+  PR branch, but only if the dry run lists every message that should be live: a merged message
+  the branch lacks is not published, and the drop guard can't catch that until it is live.
   `remove <id>`, `enable`, `disable`, `list` act on the live
   template directly, for emergencies. Everything is a dry run unless `--publish` is passed.
 - Flow: a PR adds the message files and translations, then `sync --publish` after merge.
