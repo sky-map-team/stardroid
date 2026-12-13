@@ -33,7 +33,7 @@ data class TonightMoon(
 
 enum class ShareTileKind { PLANET, SHOWER, SATELLITE, ECLIPSE }
 
-/** One tile after the Moon: a short [name] and one [time], or a date or note for a shower. */
+/** One tile after the Moon: a short [name] and its [time]; for a shower, a date or note instead. */
 data class ShareTile(
     val kind: ShareTileKind,
     val name: String,
@@ -55,13 +55,14 @@ data class TonightShareCard(
     val next: ComingUpRow?,
 )
 
-/** Highlights to fetch: dropping the Moon events must still leave [SHARE_EXTRA_TILES]. */
-const val SHARE_HIGHLIGHT_FETCH = 4
+/** Highlights to fetch: room for [SHARE_EXTRA_TILES] after the Moon's events drop out, usually. */
+internal const val SHARE_HIGHLIGHT_FETCH = 4
 
+/** Public: the card composable in `:shared:ui` lays out this many tiles after the Moon. */
 const val SHARE_EXTRA_TILES = 3
 
 /** Passes below this quality are too ordinary to put on a poster. */
-const val SHARE_MIN_PASS_QUALITY = 0.55
+internal const val SHARE_MIN_PASS_QUALITY = 0.55
 
 private const val MIN_TILES_BEFORE_NEXT = 2
 
@@ -147,20 +148,25 @@ private fun shareTile(
                 )
             }
         is SkyEvent.LunarEclipseUpcoming ->
-            ShareTile(
-                ShareTileKind.ECLIPSE,
+            eclipseTile(
                 text.eclipseType(event.circumstances),
-                formatTime(event.circumstances.greatestEclipse),
+                event.circumstances.greatestEclipse,
                 id,
-                null,
+                formatTime,
             )
         is SkyEvent.SolarEclipseUpcoming ->
-            ShareTile(
-                ShareTileKind.ECLIPSE,
+            eclipseTile(
                 text.solarEclipseType(event.circumstances),
-                formatTime(event.circumstances.greatestEclipse),
+                event.circumstances.greatestEclipse,
                 id,
-                null,
+                formatTime,
             )
     }
 }
+
+private fun eclipseTile(
+    name: String,
+    greatest: Instant,
+    id: String,
+    formatTime: (Instant) -> String,
+) = ShareTile(ShareTileKind.ECLIPSE, name, formatTime(greatest), id, null)

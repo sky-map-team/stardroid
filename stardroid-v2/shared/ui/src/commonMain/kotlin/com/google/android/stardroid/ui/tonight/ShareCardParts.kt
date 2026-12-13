@@ -26,8 +26,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDirection
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.ui.common.formattedStringResource
@@ -46,7 +48,10 @@ import org.jetbrains.compose.resources.stringResource
 
 private val TILE_ICON_SIZE = 48.dp
 
-/** The Moon, then up to three more, each a quarter of the width and left-aligned. */
+// A URL or handle stays left-to-right inside an RTL paragraph.
+private fun TextStyle.ltr() = copy(textDirection = TextDirection.Ltr)
+
+/** The Moon, then the card's own tiles, one equal slot each and left-aligned. */
 @Composable
 internal fun TileRow(
     tiles: List<ShareCardTile>,
@@ -175,12 +180,12 @@ internal fun Footer(
         Column(horizontalAlignment = Alignment.End) {
             Text(
                 shareCardLinkLabel(link),
-                style = MaterialTheme.typography.labelMedium,
+                style = MaterialTheme.typography.labelMedium.ltr(),
                 color = colors.onSurface,
             )
             Text(
                 stringResource(Res.string.share_card_handle),
-                style = MaterialTheme.typography.labelSmall,
+                style = MaterialTheme.typography.labelSmall.ltr(),
                 color = colors.onSurfaceVariant,
             )
         }

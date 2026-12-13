@@ -85,8 +85,8 @@ fun shareCardImageRefs(state: TonightState): List<String> =
 /**
  * The Tonight share poster (share-object-card.md section 9a): 1080 x 1350 px in the normal
  * palette, never the night one. It draws nothing without [TonightState.share]. [link] is the
- * localized home link; [appIcon] draws the app's icon in a square slot (none if null), as shared/ has no
- * launcher art of its own. Every `Row` follows the layout direction, so it mirrors under RTL.
+ * localized home link; [appIcon] draws the app's icon in a square slot (none if null), as shared/
+ * has no launcher art of its own.
  */
 @Composable
 fun ShareCardImage(
@@ -146,7 +146,7 @@ private fun Title(date: String) {
     }
 }
 
-// Sunset and the dark span only: with a 12-hour clock the sunrise would not fit beside them.
+// Sunrise is left out by design: it would not fit beside the dark span.
 @Composable
 private fun NightWindow(header: TonightHeader) {
     val colors = MaterialTheme.colorScheme
@@ -171,11 +171,12 @@ private fun NightWindow(header: TonightHeader) {
             stringResource(it),
             style = MaterialTheme.typography.bodySmall,
             color = colors.onSurfaceVariant,
+            maxLines = 2,
+            overflow = TextOverflow.Ellipsis,
         )
     }
 }
 
-/** The photo, filling the height the rest leaves, with its credit; then the name and chips. */
 @Composable
 private fun Hero(
     hero: ShareHero,
@@ -230,6 +231,8 @@ private fun Hero(
                 name,
                 Modifier.weight(1f).padding(end = 8.dp),
                 style = MaterialTheme.typography.titleLarge,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
             )
             card?.let { EquipmentChip(it.equipment) }
         }
