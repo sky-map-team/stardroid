@@ -155,7 +155,8 @@ while nothing is imminent. So this follows D77's planner/poster shape, not D103'
 The picker's "Next lunar eclipse" entry resolves from the app clock when it is picked and travels
 to greatest eclipse, aimed at the Moon. It uses `nextVisibleLunarEclipse`, the same rule as the
 Tonight sheet's "Coming up": the Moon must be above the user's horizon for some of the eclipse,
-penumbral ones included, so it can still be down at greatest eclipse itself. Unlike Tonight, an
+penumbral ones included, so it can still be down at greatest eclipse itself. It still lands on
+greatest eclipse then, not on a moment when the Moon is up (decided 2026-12-13). Unlike Tonight, an
 eclipse the clock is already at (greatest eclipse not still ahead) is passed over, so picking the
 entry again moves to the following one. It replaced the hand-dated 2026 entries (time-travel.md,
 slice 0).

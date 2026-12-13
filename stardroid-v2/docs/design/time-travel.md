@@ -656,6 +656,8 @@ Slices 3–6 are not started.
 
 - "Next eclipse" and "Next shower" always move past the event the clock is already at.
 - "Next lunar eclipse" only picks eclipses with the Moon up here at some point during them.
+- It lands on greatest eclipse even when the Moon is down then (was open item 2, decided
+  2026-12-13).
 - The ground stays held during the sweep back to now.
 - Picking a new date mid-trip keeps the chosen anchor; it resets to ground after returning to
   now. (As built; not yet confirmed.)
@@ -674,9 +676,6 @@ Slices 3–6 are not started.
    searching no longer hides the chrome (slice C), so a preset's player stays expanded.
    #1512–#1514 rebase onto it. When the player moves to the bottom it must call
    `Modifier.claimsBottomEdge` so the search chip sits above it.
-2. **Lunar eclipse arrival.** The preset goes to greatest eclipse, when the Moon may be below
-   the horizon even though it is up for part of the eclipse. Should it land on a moment when
-   the Moon is up?
 
 ### Review findings on #1514 not yet fixed
 
