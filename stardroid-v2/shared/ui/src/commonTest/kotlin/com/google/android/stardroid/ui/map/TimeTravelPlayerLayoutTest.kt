@@ -49,19 +49,18 @@ class TimeTravelPlayerLayoutTest {
 
     @Test
     fun shutterRestsOnTheBottomEdgeWithoutThePlayer() {
-        assertEquals(16.dp, shutterBottomPadding(landscape = false))
-        assertEquals(8.dp, shutterBottomPadding(landscape = true))
+        assertEquals(16.dp, shutterBottomPadding())
     }
 
     @Test
     fun portraitShutterSitsAboveTheExpandedPlayer() {
-        assertTrue(shutterBottomPadding(false, player) > playerBottomPadding(false) + player)
+        assertTrue(shutterBottomPadding(player) > playerBottomPadding(false) + player)
     }
 
     @Test
     fun snackbarStaysAboveThePortraitShutter() {
         for (height in listOf(0.dp, player)) {
-            val shutterTop = shutterBottomPadding(false, height) + SHUTTER_SIZE
+            val shutterTop = shutterBottomPadding(height) + SHUTTER_SIZE
             val snackbar = snackbarBottomPadding(false, shutterShown = true, height)
             assertTrue(snackbar > shutterTop)
         }

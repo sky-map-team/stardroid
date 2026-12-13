@@ -720,8 +720,7 @@ fun MapScreen(
             )
         }
 
-        // The player shows from the moment travel engages (v1 showed it before the sweep
-        // finished) and hides the moment the user heads home.
+        // Hidden at home; the chip or the expanded player while travelling.
         when (playerForm) {
             TimeTravelPlayerForm.HIDDEN -> Unit
             TimeTravelPlayerForm.CHIP ->
@@ -1009,9 +1008,7 @@ fun MapScreen(
                         ),
                     )
                 },
-                // Portrait is held one-handed, so the shutter sits at the bottom under the thumb.
-                // Landscape is held in both hands, so it goes under the right thumb, just inside
-                // the action column, inset the same way as the chrome so the two stay centred.
+                // Landscape: under the right thumb, just inside the action column.
                 modifier =
                     if (landscape) {
                         Modifier
@@ -1022,7 +1019,7 @@ fun MapScreen(
                         Modifier
                             .align(Alignment.BottomCenter)
                             .navigationBarsPadding()
-                            .padding(bottom = shutterBottomPadding(false, expandedPlayerHeight))
+                            .padding(bottom = shutterBottomPadding(expandedPlayerHeight))
                             .claimsBottomEdge(bottomEdge)
                     },
             )

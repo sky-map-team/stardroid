@@ -27,7 +27,8 @@ internal enum class TimeTravelPlayerForm {
 }
 
 /**
- * The expanded player rides the chrome, so hiding the controls leaves the chip: travel is never without a status indicator.
+ * The expanded player rides the chrome, so hiding the controls leaves the chip: travel is never
+ * without a status indicator.
  */
 internal fun timeTravelPlayerForm(
     travelling: Boolean,
@@ -40,28 +41,19 @@ internal fun timeTravelPlayerForm(
         else -> TimeTravelPlayerForm.EXPANDED
     }
 
-/**
- * The bottom edge's resting gap, for the player and for the shutter when the player isn't up.
- * The action column is centred on the right edge, so nothing else sits below them.
- */
+/** The bottom edge's resting gap, for the player and for the portrait shutter. */
 internal fun playerBottomPadding(landscape: Boolean): Dp = if (landscape) 8.dp else 16.dp
 
 /** Each side of the player. In landscape both clear the action column, keeping it centred. */
 internal fun playerSidePadding(landscape: Boolean): Dp =
     if (landscape) ACTION_COLUMN_CLEARANCE else 8.dp
 
-/**
- * The portrait shutter: above the expanded player, otherwise on the bottom edge. In landscape the
- * shutter sits beside the action column instead, under the right thumb of a two-handed grip.
- */
-internal fun shutterBottomPadding(
-    landscape: Boolean,
-    playerHeight: Dp = 0.dp,
-): Dp =
+/** The portrait shutter: above the expanded player, otherwise on the bottom edge. */
+internal fun shutterBottomPadding(playerHeight: Dp = 0.dp): Dp =
     if (playerHeight > 0.dp) {
-        playerBottomPadding(landscape) + playerHeight + STACK_GAP
+        playerBottomPadding(false) + playerHeight + STACK_GAP
     } else {
-        playerBottomPadding(landscape)
+        playerBottomPadding(false)
     }
 
 /** Keeps snackbars above the shutter and the player. */
@@ -72,7 +64,7 @@ internal fun snackbarBottomPadding(
 ): Dp =
     when {
         shutterShown && !landscape ->
-            shutterBottomPadding(false, playerHeight) + SHUTTER_SIZE + STACK_GAP
+            shutterBottomPadding(playerHeight) + SHUTTER_SIZE + STACK_GAP
         playerHeight > 0.dp -> playerBottomPadding(landscape) + playerHeight + STACK_GAP
         else -> 16.dp
     }
@@ -90,15 +82,13 @@ internal fun arPanelBottomReserve(
 ): Dp =
     if (landscape) {
         val belowShutterTop = chromeHeight / 2 + SHUTTER_SIZE / 2 + STACK_GAP
-        if (playerHeight > 0.dp) {
-            maxOf(belowShutterTop, playerBottomPadding(true) + playerHeight + STACK_GAP)
-        } else {
-            maxOf(belowShutterTop, 8.dp)
-        }
+        val belowPlayerTop =
+            if (playerHeight > 0.dp) playerBottomPadding(true) + playerHeight + STACK_GAP else 8.dp
+        maxOf(belowShutterTop, belowPlayerTop)
     } else {
         maxOf(
             AR_PANEL_BOTTOM_RESERVE,
-            shutterBottomPadding(false, playerHeight) + SHUTTER_SIZE + 12.dp,
+            shutterBottomPadding(playerHeight) + SHUTTER_SIZE + 12.dp,
         )
     }
 

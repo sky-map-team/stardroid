@@ -47,6 +47,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.TimePicker
+import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
@@ -236,6 +237,7 @@ fun TimeTravelChip(
     val sweeping = rate != 0.0
     Surface(
         onClick = onClick,
+        modifier = Modifier.minimumInteractiveComponentSize(),
         color = playerColor(sweeping),
         contentColor = playerContentColor(sweeping),
         shape = CircleShape,
