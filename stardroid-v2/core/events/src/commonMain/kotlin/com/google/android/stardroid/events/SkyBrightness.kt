@@ -99,7 +99,8 @@ fun dailySkyBrightness(
 }
 
 /**
- * When the object is above [horizonDeg] within [span], from per-minute-grade sampling. [position]
+ * When the object is above [horizonDeg] within [span], sampled every 5 minutes with edges refined
+ * to 30 s; a run under five minutes can be missed. [position]
  * gives its RA/Dec at a time. A circumpolar object gives one span equal to [span]; one that never
  * rises gives an empty list. Use 0 for stars and `horizonAltitudeDeg` for the Sun and Moon.
  */
@@ -164,5 +165,5 @@ private fun localDays(
         val start = date.atStartOfDayIn(zone)
         val end = dayEnd(date, zone)
         date to generateSequence(start) { it + DAY_STEP }.takeWhile { it < end }.toList()
-    }.toList()
+    }.filter { it.second.isNotEmpty() }.toList()
 }

@@ -11,8 +11,10 @@ package com.google.android.stardroid.events
 
 import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
+import com.google.android.stardroid.astronomy.RiseSetIndicator
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.horizonAltitudeDeg
+import com.google.android.stardroid.astronomy.nextRiseSetTime
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.testing.assertThat
@@ -179,16 +181,18 @@ class SkyBrightnessTest {
 
     @Test
     fun `an object up across midnight is one span`() {
-        // Dec 7 at London: RA 6h Dec +20 rises in the evening and sets next afternoon.
+        // Dec 7 at London: RA 6h Dec +20 rises in the evening and sets the next morning.
         val star = RaDec(90.0, 20.0)
         val window = TimeSpan(utc(2026, 12, 7, 12), utc(2026, 12, 8, 12))
         val spans = objectUpSpans(window, LONDON, 0.0) { star }
 
         val up = spans.single()
-        assertThat(up.start).isGreaterThan(window.start)
+        val rise = nextRiseSetTime({ star }, window.start, LONDON, RiseSetIndicator.RISE)!!
+        val set = nextRiseSetTime({ star }, window.start, LONDON, RiseSetIndicator.SET)!!
+        assertWithin30s(up.start, rise)
+        assertWithin30s(up.end, set)
         assertThat(up.start).isLessThan(utc(2026, 12, 7, 23, 59))
         assertThat(up.end).isGreaterThan(utc(2026, 12, 8, 0, 1))
-        assertThat(up.end).isLessThan(window.end)
     }
 
     @Test
@@ -209,6 +213,11 @@ class SkyBrightnessTest {
             objectUpSpans(window, LONDON, horizonAltitudeDeg(SolarSystemBody.MOON), moonPosition)
 
         assertThat(spans.isNotEmpty()).isTrue()
+        val moon = SolarSystemBody.MOON
+        val rise = nextRiseSetTime(moon, window.start, LONDON, RiseSetIndicator.RISE)!!
+        val set = nextRiseSetTime(moon, window.start, LONDON, RiseSetIndicator.SET)!!
+        if (rise < window.end) assertWithin30s(spans.first { it.start > window.start }.start, rise)
+        if (set < window.end) assertWithin30s(spans.first { it.end < window.end }.end, set)
         val hours = spans.sumOf { (it.end - it.start).inWholeSeconds } / 3600.0
         assertThat(hours).isGreaterThan(6.0)
         assertThat(hours).isAtMost(18.0)
@@ -229,6 +238,31 @@ class SkyBrightnessTest {
 
         val never = dailyDarkHoursUp(window, LONDON, zone, 0.0) { RaDec(0.0, -80.0) }.single()
         assertThat(never.hours).isEqualTo(0.0)
+    }
+
+    @Test
+    fun `dark hours up scales with the real length of a DST day`() {
+        val zone = TimeZone.of("Europe/London")
+        val days = listOf(LocalDate(2026, 3, 29) to 23.0, LocalDate(2026, 10, 25) to 25.0)
+        for ((date, dayHours) in days) {
+            val window =
+                TimeSpan(
+                    date.atStartOfDayIn(zone),
+                    date.plus(1, DateTimeUnit.DAY).atStartOfDayIn(zone),
+                )
+            val always =
+                dailyDarkHoursUp(
+                    window,
+                    LONDON,
+                    zone,
+                    0.0,
+                ) { RaDec(37.95, 89.26) }.single()
+            val fractions = dailySkyBrightness(window, LONDON, zone).single().fractions
+            val dark =
+                fractions.getValue(SkyBrightness.ASTRONOMICAL) +
+                    fractions.getValue(SkyBrightness.NIGHT)
+            assertThat(always.hours).isWithin(1e-9).of(dark * dayHours)
+        }
     }
 
     @Test

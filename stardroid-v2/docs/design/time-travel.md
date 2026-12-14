@@ -227,7 +227,7 @@ to defend hardest in review. The track is shaded with:
 
 **Two paths, by window.** Short windows (±3h to about ±1d) draw the track from per-minute-grade
 spans: `skyBrightnessSpans` and `objectUpSpans` in `core/events/SkyBrightness.kt`, sampled on
-`runs()`'s 5-minute grid with boundaries refined to 30 s. At ±1mo and ±1y a day is a pixel or
+`runs()`'s 5-minute grid with boundaries refined to 30 s (a run under five minutes can be missed). At ±1mo and ±1y a day is a pixel or
 less, so the track is per-day *texture* instead: `dailySkyBrightness` gives each local day's
 fraction of time at each level (30-minute Sun samples, about 17k evaluations for a year), and
 `dailyDarkHoursUp` gives the hours the object is up while the Sun is below nautical twilight, the
