@@ -51,7 +51,7 @@ internal fun terminatorHalfWidth(litFraction: Float): Float =
 
 /** The Moon's disc: lit as seen from the north, flipped left to right when [mirrored]. */
 @Composable
-private fun PhaseDisc(
+internal fun PhaseDisc(
     litFraction: Float,
     waxing: Boolean,
     mirrored: Boolean,
