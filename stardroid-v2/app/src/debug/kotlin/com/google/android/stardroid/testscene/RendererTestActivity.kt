@@ -31,6 +31,7 @@ import android.widget.FrameLayout
 import android.widget.LinearLayout
 import android.widget.TextView
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
+import com.google.android.stardroid.astronomy.LocalFrame
 import com.google.android.stardroid.astronomy.SkyModel
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.LocaleSpec
@@ -49,6 +50,7 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.AssetImageLoader
 import com.google.android.stardroid.render.RenderConnector
+import com.google.android.stardroid.render.api.GroundFrame
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.SkyCamera
@@ -178,7 +180,14 @@ class RendererTestActivity : Activity() {
     private var nightMode = false
     private var translucentBackground = false
     private var camera =
-        SkyCamera(TestScene.CAMERA_LOS, TestScene.CAMERA_UP, TestScene.CAMERA_FOV_DEG)
+        SkyCamera(
+            TestScene.CAMERA_LOS,
+            TestScene.CAMERA_UP,
+            TestScene.CAMERA_FOV_DEG,
+            groundToSky(
+                SkyModel.localFrame(Clock.System.now(), LocationController.DEFAULT_LOCATION),
+            ),
+        )
 
     // Touch panning state
     private var lastTouchX = 0f
@@ -342,7 +351,13 @@ class RendererTestActivity : Activity() {
                 }
                 orientationSource.orientations().collect { orientation ->
                     val pointing = SkyModel.pointing(localFrame, orientation)
-                    camera = SkyCamera(pointing.lineOfSight, pointing.perpendicular, camera.fovDeg)
+                    camera =
+                        SkyCamera(
+                            pointing.lineOfSight,
+                            pointing.perpendicular,
+                            camera.fovDeg,
+                            groundToSky(localFrame),
+                        )
                     connector.setCamera(camera)
                 }
             }
@@ -502,7 +517,7 @@ class RendererTestActivity : Activity() {
             )
         val right = (los cross TestScene.CAMERA_UP).normalized()
         val up = (right cross los).normalized()
-        camera = SkyCamera(los, up, camera.fovDeg)
+        camera = SkyCamera(los, up, camera.fovDeg, groundToSky(localFrame))
         connector.setCamera(camera)
     }
 
@@ -515,8 +530,8 @@ class RendererTestActivity : Activity() {
     }
 
     /**
-     * The slice-6 computed layers: grid and ecliptic (static), horizon (clock + location), and
-     * the solar system (ephemeris + clock). The clock is a plain wall-clock tick — time travel
+     * The slice-6 computed layers: grid, ecliptic and horizon (static; the camera's ground frame
+     * places the horizon), and the solar system (ephemeris + clock). The clock is a plain wall-clock tick — time travel
      * arrives with `TimeTravelViewModel`. Strings are hardcoded English like the rest of this
      * dev harness; the Compose app supplies resource-backed ones.
      */
@@ -527,7 +542,7 @@ class RendererTestActivity : Activity() {
             listOf<SkyLayer>(
                 GridLayer(strings),
                 EclipticLayer(strings),
-                HorizonLayer(clock, location, strings),
+                HorizonLayer(strings),
                 SolarSystemLayer(
                     KeplerianEphemeris,
                     clock,
@@ -684,3 +699,7 @@ class RendererTestActivity : Activity() {
         }
     }
 }
+
+/** The camera's ground frame for [frame], so the horizon layer has somewhere to draw. */
+private fun groundToSky(frame: LocalFrame) =
+    GroundFrame.groundToSky(frame.trueNorth, frame.trueEast, frame.up)

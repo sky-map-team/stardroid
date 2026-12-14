@@ -140,8 +140,8 @@ class LayerRegistry(
                         ),
                         GridLayer.create(strings, settings),
                         EclipticLayer(strings),
-                        HorizonLayer(clock, location, strings),
-                        AltAzGridLayer.create(clock, location, strings, settings),
+                        HorizonLayer(strings),
+                        AltAzGridLayer.create(strings, settings),
                         SolarSystemLayer.create(
                             ephemeris,
                             clock,

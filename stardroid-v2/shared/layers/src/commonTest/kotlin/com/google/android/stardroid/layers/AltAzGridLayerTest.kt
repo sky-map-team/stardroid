@@ -9,8 +9,8 @@
 
 package com.google.android.stardroid.layers
 
-import com.google.android.stardroid.astronomy.SkyModel
-import com.google.android.stardroid.math.LatLong
+import com.google.android.stardroid.render.api.GroundFrame
+import com.google.android.stardroid.render.api.SceneFrame
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -19,24 +19,16 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
-import kotlinx.datetime.Instant
 import kotlin.test.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class AltAzGridLayerTest {
-    private val time = Instant.parse("2026-07-03T22:00:00Z")
-    private val greenwich = LatLong(51.48, 0.0)
-
-    private val clock = MutableStateFlow(time)
-    private val location = MutableStateFlow(greenwich)
     private val strings = MutableStateFlow<LayerStrings>(FakeLayerStrings())
     private val density =
         MutableStateFlow(LayerParameter.ALTAZ_GRID_DENSITY_PARAMETER.defaultOption)
 
     private fun TestScope.layer() =
         AltAzGridLayer(
-            clock,
-            location,
             strings,
             density,
             mapContext = UnconfinedTestDispatcher(testScheduler),
@@ -45,12 +37,13 @@ class AltAzGridLayerTest {
     @Test
     fun `scene carries azimuth meridians and altitude circles at the default density`() =
         runTest {
-            val scene = layer().buildScene(time, greenwich, FakeLayerStrings(), "12")
+            val scene = layer().buildScene(FakeLayerStrings(), "12")
 
             // 12 azimuth lines + 5 altitude circles each side of the horizon (15° steps at the
             // medium density).
             assertThat(scene.lines).hasSize(12 + 10)
             assertThat(scene.depth).isEqualTo(80)
+            assertThat(scene.frame).isEqualTo(SceneFrame.GROUND)
 
             val meridians = scene.lines.filter { it.vertices.size == 3 }
             // 60 vertices per circle at the medium density, +1 to close the loop.
@@ -61,10 +54,9 @@ class AltAzGridLayerTest {
                 assertThat(circle.vertices.first()).isEqualTo(circle.vertices.last())
             }
 
-            val frame = SkyModel.localFrame(time, greenwich)
             for (meridian in meridians) {
-                assertThat(meridian.vertices.first()).isEqualTo(frame.up)
-                assertThat(meridian.vertices.last()).isEqualTo(-frame.up)
+                assertThat(meridian.vertices.first()).isEqualTo(GroundFrame.ZENITH)
+                assertThat(meridian.vertices.last()).isEqualTo(-GroundFrame.ZENITH)
             }
         }
 
@@ -73,8 +65,6 @@ class AltAzGridLayerTest {
         runTest {
             val scene =
                 layer().buildScene(
-                    time,
-                    greenwich,
                     FakeLayerStrings(),
                     "12",
                     LayerParameter.GRID_BRIGHTNESS_BRIGHT,
@@ -86,8 +76,7 @@ class AltAzGridLayerTest {
     @Test
     fun `labels skip the cardinal directions and carry zenith and nadir`() =
         runTest {
-            val scene = layer().buildScene(time, greenwich, FakeLayerStrings(), "12")
-            val frame = SkyModel.localFrame(time, greenwich)
+            val scene = layer().buildScene(FakeLayerStrings(), "12")
 
             val texts = scene.labels.map { it.text }
             // 12 azimuth lines minus the 4 that fall on N/E/S/W (already labeled by
@@ -102,15 +91,15 @@ class AltAzGridLayerTest {
             assertThat(texts).containsAtLeast("30°", "15°", "-75°", "ZENITH", "NADIR")
 
             val byText = scene.labels.associateBy { it.text }
-            assertThat(byText.getValue("ZENITH").pos).isEqualTo(frame.up)
-            assertThat(byText.getValue("NADIR").pos).isEqualTo(-frame.up)
+            assertThat(byText.getValue("ZENITH").pos).isEqualTo(GroundFrame.ZENITH)
+            assertThat(byText.getValue("NADIR").pos).isEqualTo(-GroundFrame.ZENITH)
         }
 
     @Test
     fun `meridian count - altitude circle count - and circle sampling all follow density`() =
         runTest {
-            val coarse = layer().buildScene(time, greenwich, FakeLayerStrings(), "8")
-            val fine = layer().buildScene(time, greenwich, FakeLayerStrings(), "24")
+            val coarse = layer().buildScene(FakeLayerStrings(), "8")
+            val fine = layer().buildScene(FakeLayerStrings(), "24")
 
             // Azimuth meridians: 8 vs 24.
             assertThat(coarse.lines.count { it.vertices.size == 3 }).isEqualTo(8)
@@ -131,22 +120,19 @@ class AltAzGridLayerTest {
         }
 
     @Test
-    fun `re-emits on clock - location - and density change but not on identical recomputes`() =
+    fun `re-emits on string and density change but not on identical recomputes`() =
         runTest {
             val scenes = collectInBackground(layer().scenes())
             assertThat(scenes).hasSize(1)
 
-            strings.value = strings.value
+            strings.value = FakeLayerStrings()
             assertThat(scenes).hasSize(1)
 
-            clock.value = Instant.parse("2026-07-03T22:10:00Z")
+            strings.value = FakeLayerStrings(suffix = "-fr")
             assertThat(scenes).hasSize(2)
 
-            location.value = LatLong(-33.9, 18.4)
-            assertThat(scenes).hasSize(3)
-
             density.value = LayerParameter.ALTAZ_GRID_DENSITY_FINE
-            assertThat(scenes).hasSize(4)
+            assertThat(scenes).hasSize(3)
         }
 
     private fun <T> TestScope.collectInBackground(flow: Flow<T>): List<T> {

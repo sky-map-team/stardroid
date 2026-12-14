@@ -30,6 +30,7 @@ import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.math.normalizeDegrees
 import com.google.android.stardroid.math.rotationMatrix
 import com.google.android.stardroid.render.api.Ground
+import com.google.android.stardroid.render.api.GroundFrame
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyGradient
@@ -126,7 +127,17 @@ class MapViewModel(
         MutableStateFlow(if (sensorsAvailable) ReferenceFrame.SENSOR else ReferenceFrame.MANUAL)
     val referenceFrame: StateFlow<ReferenceFrame> = _referenceFrame.asStateFlow()
 
-    private val _camera = MutableStateFlow(SkyCamera(INITIAL_LOS, INITIAL_UP, INITIAL_FOV_DEG))
+    // Every assignment carries the ground frame of the same instant as los/up (#1586), so the
+    // renderer draws the horizon from the camera snapshot it draws everything else from.
+    private val _camera =
+        MutableStateFlow(
+            SkyCamera(
+                INITIAL_LOS,
+                INITIAL_UP,
+                INITIAL_FOV_DEG,
+                groundToSky(SkyModel.localFrame(now(), LocationController.DEFAULT_LOCATION)),
+            ),
+        )
     val camera: StateFlow<SkyCamera> = _camera.asStateFlow()
 
     // Session state by decision (time-travel.md): each trip starts at ground.
@@ -501,8 +512,10 @@ class MapViewModel(
         // ~0.25°/min), every tick under time travel so sensor pointing sweeps with the clock.
         viewModelScope.launch {
             timeFlow.collect { time ->
-                refreshLocalFrame(time)
-                reanchor(time, _localFrame.value)
+                updateLocalFrame(time)
+                // One camera assignment per tick, so no frame shows the new ground frame with
+                // the old line of sight.
+                if (!reanchor(time, _localFrame.value)) followLocalFrame()
             }
         }
         viewModelScope.launch {
@@ -639,8 +652,8 @@ class MapViewModel(
     ) {
         azimuthAdjustment.value = azimuthDeg
         altitudeAdjustment.value = altitudeDeg
+        // Also re-resolves the sensor camera with the new correction.
         refreshLocalFrame()
-        reprojectSensorCamera()
     }
 
     private fun persistAlignment() {
@@ -703,7 +716,7 @@ class MapViewModel(
             _arZoomRatio.value = 1.0
             fovBeforeAr?.let { fov ->
                 val cam = _camera.value
-                _camera.value = SkyCamera(cam.lineOfSight, cam.up, fov)
+                _camera.value = cam.copy(fovDeg = fov)
             }
             fovBeforeAr = null
         }
@@ -757,7 +770,7 @@ class MapViewModel(
         val baseFov = arSpecs.value?.shortSideFovDeg ?: return
         val cam = _camera.value
         val fov = (baseFov / _arZoomRatio.value).coerceIn(MIN_FOV_DEG, MAX_FOV_DEG)
-        _camera.value = SkyCamera(cam.lineOfSight, cam.up, fov)
+        _camera.value = cam.copy(fovDeg = fov)
     }
 
     // TODO(ar-debug-stamp): temporary, with the share "Debug stamp" switch (see ArStamp.kt).
@@ -881,7 +894,7 @@ class MapViewModel(
         val horizontal = pitchedLos cross pitchedUp
         val finalLos = (pitchedLos + horizontal * yawRadians).normalized()
 
-        _camera.value = SkyCamera(finalLos, pitchedUp, cam.fovDeg)
+        _camera.value = cam.copy(lineOfSight = finalLos, up = pitchedUp)
     }
 
     /**
@@ -903,7 +916,7 @@ class MapViewModel(
         }
         val cam = _camera.value
         val fov = (cam.fovDeg / ratio).coerceIn(MIN_FOV_DEG, MAX_FOV_DEG)
-        _camera.value = SkyCamera(cam.lineOfSight, cam.up, fov)
+        _camera.value = cam.copy(fovDeg = fov)
     }
 
     /** Two-finger rotate; screen-clockwise [degrees] rotates the sky with the fingers (v1). */
@@ -911,7 +924,7 @@ class MapViewModel(
         if (_referenceFrame.value != ReferenceFrame.MANUAL || degrees.isNaN()) return
         val cam = _camera.value
         val newUp = (rotationMatrix(degrees.toDouble(), cam.lineOfSight) * cam.up).normalized()
-        _camera.value = SkyCamera(cam.lineOfSight, newUp, cam.fovDeg)
+        _camera.value = cam.copy(up = newUp)
     }
 
     /**
@@ -1007,11 +1020,12 @@ class MapViewModel(
                             .coerceIn(0.0, 1.0)
                     val eased = t * t * (3.0 - 2.0 * t)
                     val rotation = rotationMatrix(angleDeg * eased, axis)
+                    // Copied from the current camera, not [start], to keep the latest ground frame.
                     _camera.value =
-                        SkyCamera(
-                            (rotation * start.lineOfSight).normalized(),
-                            (rotation * start.up).normalized(),
-                            start.fovDeg + (targetFov - start.fovDeg) * eased,
+                        _camera.value.copy(
+                            lineOfSight = (rotation * start.lineOfSight).normalized(),
+                            up = (rotation * start.up).normalized(),
+                            fovDeg = start.fovDeg + (targetFov - start.fovDeg) * eased,
                         )
                 }
             }
@@ -1077,7 +1091,7 @@ class MapViewModel(
                         (
                             rotationMatrix(-angleDeg * step, cam.lineOfSight) * cam.up
                         ).normalized()
-                    _camera.value = SkyCamera(cam.lineOfSight, newUp, cam.fovDeg)
+                    _camera.value = cam.copy(up = newUp)
                 }
             }
     }
@@ -1131,7 +1145,8 @@ class MapViewModel(
      * half lives in the local frame via [declinationFor].
      */
     private fun resolveSensorCamera(orientation: Matrix3) {
-        val pointing = SkyModel.pointing(localFrame.value, orientation, viewDirection)
+        val frame = _localFrame.value
+        val pointing = SkyModel.pointing(frame, orientation, viewDirection)
         var los = pointing.lineOfSight
         var up = pointing.perpendicular
         val altitudeDeg = altitudeAdjustment.value
@@ -1145,7 +1160,7 @@ class MapViewModel(
                 up = (rotation * up).normalized()
             }
         }
-        _camera.value = SkyCamera(los, up, _camera.value.fovDeg)
+        _camera.value = SkyCamera(los, up, _camera.value.fovDeg, groundToSky(frame))
     }
 
     /** Re-resolves the camera from the last sample after a mid-drag correction change. */
@@ -1158,12 +1173,12 @@ class MapViewModel(
      * Holds a manual camera's alt/az under the ground anchor (time-travel.md, Part 1) by rotating
      * it from the last tick's local frame to this one's. `up` rides the same rotation, so looking
      * straight up or down is not degenerate. True-north axes, so neither the declination model
-     * nor drag-to-align can swing a manual view.
+     * nor drag-to-align can swing a manual view. Returns whether it set the camera.
      */
     private fun reanchor(
         time: Instant,
         to: LocalFrame,
-    ) {
+    ): Boolean {
         val trip = timeTravelTrip.value
         // From the departure, not the last real-time tick (up to a minute stale). The glide
         // home's last tick can arrive after `trip` clears, so it is carried too.
@@ -1176,7 +1191,7 @@ class MapViewModel(
             _referenceFrame.value != ReferenceFrame.MANUAL ||
             _timeTravelAnchor.value != TimeTravelAnchor.GROUND
         ) {
-            return
+            return false
         }
         // Both ends at the current location, so a location change only moves the camera
         // through the time step and never jumps it.
@@ -1187,7 +1202,8 @@ class MapViewModel(
         val carriedUp = carry(cam.up, from, to)
         // Rounding only: strip any drift off perpendicular so it cannot build up over a trip.
         val up = (carriedUp - los * (carriedUp dot los)).normalized()
-        _camera.value = SkyCamera(los, up, cam.fovDeg)
+        _camera.value = SkyCamera(los, up, cam.fovDeg, groundToSky(to))
+        return true
     }
 
     /** [v] with the same north/up/east components in [to] as it had in [from]. */
@@ -1204,8 +1220,27 @@ class MapViewModel(
     // clock-bus collector passes the exact emitted Instant so the local frame stays phase-locked
     // to the layers and dome under fast time travel.
     private fun refreshLocalFrame(time: Instant = now()) {
+        updateLocalFrame(time)
+        followLocalFrame()
+    }
+
+    private fun updateLocalFrame(time: Instant) {
         val location = currentLocation
         _localFrame.value = SkyModel.localFrame(time, location, declinationFor(location, time))
+    }
+
+    /**
+     * Moves the camera onto the current local frame in one assignment: sensor mode re-resolves its
+     * last sample against it, and any other camera keeps its sky direction and takes the new ground
+     * frame (so the horizon moves under a sky-anchored view).
+     */
+    private fun followLocalFrame() {
+        val orientation = lastOrientation
+        if (_referenceFrame.value == ReferenceFrame.SENSOR && orientation != null) {
+            resolveSensorCamera(orientation)
+        } else {
+            _camera.value = _camera.value.copy(groundToSky = groundToSky(_localFrame.value))
+        }
     }
 
     private class DeclinationCache(
@@ -1357,3 +1392,6 @@ class MapViewModel(
         private const val LEVEL_DEGENERATE_TOL = 0.001
     }
 }
+
+private fun groundToSky(frame: LocalFrame): Matrix3 =
+    GroundFrame.groundToSky(frame.trueNorth, frame.trueEast, frame.up)
