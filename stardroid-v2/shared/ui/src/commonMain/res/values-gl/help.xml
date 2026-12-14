@@ -10,7 +10,7 @@
     -->
 
     <string name="help_home_link" translation_description="Link to the Sky Map home page, shown at the top of the help document."><![CDATA[
-<p><a href="https://stardroid.app">https://stardroid.app</a></p>
+<p><a href="https://getskymap.app">https://getskymap.app</a></p>
     ]]></string>
 
     <string name="help_intro" translation_description="Help section: introduction and quick start. Please do not change the markup"><![CDATA[
@@ -196,7 +196,7 @@ Se o mapa do ceo ten un aspecto incorrecto, case sempre é un problema de hardwa
 • Se o teu teléfono non ten xiroscopio, activa <b>Usar sensores herdados</b> na configuración do sensor<br/>
 • Axusta a <b>Velocidade do sensor</b> e o <b>Amortecemento</b> en <b>Configuración → Configuración do sensor (expertos)</b>
 (móstrase cando <b>Usar sensores herdados</b> está activado)</p>
-<p>Para obter detalles completos sobre a solución de problemas, consulta a guía en liña de <a href="https://ts.stardroid.app">troubleshooting</a>.</p>
+<p>Para obter detalles completos sobre a solución de problemas, consulta a guía en liña de <a href="https://getskymap.app/help">troubleshooting</a>.</p>
 <p>Se aínda estás atascado, envíanos un correo electrónico a <a href="mailto:skymapdevs@gmail.com">skymapdevs@gmail.com</a> — Unha captura de pantalla da túa páxina de Diagnóstico é moi útil.</p>
     ]]></string>
 

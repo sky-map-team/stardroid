@@ -66,7 +66,7 @@ If you enjoy using Sky Map, there are several ways to help keep the project aliv
 
 ### Find us elsewhere
 * [Facebook @stardroidapp](https://www.facebook.com/groups/stardroidapp/)
-* [X @skymapdevs](http://x.com/skymapdevs)
+* [X @skymapdevs](https://x.com/skymapdevs)
 
 ---
 

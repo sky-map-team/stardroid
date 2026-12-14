@@ -355,8 +355,8 @@ Just tap Share and send it to skymapdevs@gmail.com, and we'll look into it."
 
 ## Troubleshooting URL
 
-When pointing users to the troubleshooting guide, use **troubleshooting.stardroid.app** (or
-**ts.stardroid.app** if character space is tight in a review reply).
+When pointing users to the troubleshooting guide, use **getskymap.app/help** (short enough for
+a review reply; the old troubleshooting.stardroid.app and ts.stardroid.app links still redirect there).
 
 Always include the troubleshooting URL in complaint replies where the full solution cannot be
 expressed within the 350-character limit — e.g. multi-step compass issues, location problems,
