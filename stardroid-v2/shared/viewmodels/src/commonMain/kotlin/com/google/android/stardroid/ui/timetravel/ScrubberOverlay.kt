@@ -49,7 +49,7 @@ import kotlin.time.Duration.Companion.minutes
 /** Windows longer than this draw per-day texture, not per-minute spans. */
 private val FINE_PATH_MAX = 3.days
 
-/** Sun rise/set ticks only help on windows this short; past it they are a comb. */
+/** Sun rise/set ticks only help on windows this short; past it they are a comb. Free to differ. */
 private val SUN_TICKS_MAX = 3.days
 
 /** Entries kept per cache, so flipping between zoom chips or objects does not recompute. */
@@ -153,10 +153,11 @@ private class ObjectStrip(
 
 /**
  * The track's overlay for the visible window, computed on [dispatcher] and cached per window; see
- * "The overlay's data" in docs/design/time-travel.md. Callers pass a stable [window], because
- * every cache is keyed on the exact one. The bands and object strip come first; the ticks arrive
- * from their own stage, so changing the selected object recomputes only the strip. [resolve] is
- * searched against the location, zone and showers the overlay was computed for.
+ * "The overlay's data" in docs/design/time-travel.md. Callers pass a stable [window] and a
+ * debounced [location], because every cache is keyed on the exact values. The bands and object
+ * strip come first; the ticks arrive from their own stage, so changing the selected object
+ * recomputes only the strip. [resolve] is searched against the location, zone and showers the
+ * overlay was computed for.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ScrubberOverlay(
@@ -327,7 +328,8 @@ class ScrubberOverlay(
         val span = key.window
         val showSun = span.end - span.start <= SUN_TICKS_MAX
         return presets.flatMap { preset ->
-            // One failing solver drops only its own ticks.
+            // One failing solver drops only its own ticks, and that is cached with the rest: the
+            // solvers are deterministic, so a retry for the same window would only fail again.
             guarded("Scrubber ticks failed for ${preset.type}", emptyList()) {
                 when (preset.type) {
                     TimeTravelEventType.NOW -> emptyList()
