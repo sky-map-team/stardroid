@@ -15,7 +15,7 @@
     -->
 
     <string name="help_home_link" translation_description="Link to the Sky Map home page, shown at the top of the help document."><![CDATA[
-<p><a href="https://stardroid.app">https://stardroid.app</a></p>
+<p><a href="https://getskymap.app">https://getskymap.app</a></p>
     ]]></string>
 
     <string name="help_intro" translation_description="Help section: introduction and quick start. Please do not change the markup"><![CDATA[
@@ -321,7 +321,7 @@ is no way any app can show you your direction.</p>
 • Check <a href="skymap://settings"><b>Settings → Sensors</b></a> — if <b>Use legacy sensors</b> is on, try switching it off<br/>
 • <b>Smooth sensor movement</b> is new and on by default while we gather feedback; raise <b>Steadiness</b> until the view settles when the phone is held still, then raise <b>Ease off when moving</b> if panning starts to feel laggy<br/>
 • You can turn Smooth sensor movement back off in the same section if you\'d rather use the raw sensor while it\'s being tuned</p>
-<p>For full troubleshooting details see the online <a href="https://ts.stardroid.app">troubleshooting</a> guide.</p>
+<p>For full troubleshooting details see the online <a href="https://getskymap.app/help">troubleshooting</a> guide.</p>
 <p>If you\'re still stuck, email us at <a href="mailto:skymapdevs@gmail.com">skymapdevs@gmail.com</a> — a screenshot of your Diagnostics page is very helpful.</p>
     ]]></string>
 

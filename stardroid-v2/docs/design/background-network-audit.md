@@ -28,7 +28,7 @@ built for install-scale traffic.
 | 7 | Satellite download, iOS app open | celestrak.org | Foreground **and** layer on | When cache is >3 days old plus a per-install offset (0–24 h) | Flag, consent, layer | No: foreground, layer on | **No** |
 | 8 | ~~Satellite refresh button~~ | celestrak.org | Removed in #1284: downloads are not user-triggered | n/a | n/a | n/a | n/a |
 | 9 | Location map image | maps.geoapify.com | User opens the location sheet (Coil on Android, URL cache on iOS) | Per distinct rounded position; cached with no expiry | Needs the screen open; no flag | No: user present | **No**: shared API key in the app |
-| 10 | Links (calibration video, store, website, privacy page) | youtube.com, getskymap.app, stardroid.app, ts.stardroid.app, privacy.getskymap.app, store pages | User taps; opens the system browser | n/a | n/a | No | n/a; not app traffic |
+| 10 | Links (calibration video, store, website, privacy page) | youtube.com, getskymap.app (home, help), privacy.getskymap.app, store pages | User taps; opens the system browser | n/a | n/a | No | n/a; not app traffic |
 | 11 | Tips (iOS) | Apple | User makes a purchase | n/a | n/a | No | Yes |
 
 **Checked and network-free:** widget refresh (`WidgetRefreshWorker`, 12 h and midnight), the

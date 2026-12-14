@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
-    <string name="eula_text" translation_description="A condensed, user-friendly version of the EULA and Privacy Policy with a link to the full terms. Please do not change the &lt; and &gt; markup"><![CDATA[<h1>歡迎使用 Sky Map</h1><p>為了讓您開始觀星，請先閱讀我們的條款摘要。</p><h2>隱私權</h2><p><b>我們不知道您是誰。</b>我們會收集匿名使用資料，以協助我們修正錯誤並改進功能。您可以隨時在「設定」選單中選擇退出。</p><h2>安全 &amp; 責任</h2><p>Sky Map 依「現狀」提供。請安全使用，我們不對因您使用本應用程式而造成的任何損害或傷害（例如頸部痠痛！）負責。</p><h2>開放原始碼</h2><p>Sky Map 是我們熱情投入的成果。您可以自由使用我們的原始碼，但請尊重我們的品牌和標誌。</p><p>請在此處閱讀完整的法律文件：<a href="https://github.com/sky-map-team/stardroid/blob/master/TERMS.md">完整條款與隱私權政策</a></p>]]></string>
+    <string name="eula_text" translation_description="A condensed, user-friendly version of the EULA and Privacy Policy with a link to the full terms. Please do not change the &lt; and &gt; markup"><![CDATA[<h1>歡迎使用 Sky Map</h1><p>為了讓您開始觀星，請先閱讀我們的條款摘要。</p><h2>隱私權</h2><p><b>我們不知道您是誰。</b>我們會收集匿名使用資料，以協助我們修正錯誤並改進功能。您可以隨時在「設定」選單中選擇退出。</p><h2>安全 &amp; 責任</h2><p>Sky Map 依「現狀」提供。請安全使用，我們不對因您使用本應用程式而造成的任何損害或傷害（例如頸部痠痛！）負責。</p><h2>開放原始碼</h2><p>Sky Map 是我們熱情投入的成果。您可以自由使用我們的原始碼，但請尊重我們的品牌和標誌。</p><p>請在此處閱讀完整的法律文件：<a href="https://getskymap.app/terms">完整條款與隱私權政策</a></p>]]></string>
 
     <!-- Rendered last on the terms screen, after the permissions notice, so the sentence the
          Accept button refers to is the final thing the user reads. -->

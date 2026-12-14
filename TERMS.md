@@ -1,7 +1,7 @@
 # Sky Map: Terms of Service & Privacy Policy
 
 **Last Updated:** November 2026  
-**Project Site:** [stardroid.app](https://stardroid.app)  
+**Project Site:** [getskymap.app](https://getskymap.app)  
 **Operator:** Penterakt LLC
 
 By using **Sky Map**, you are agreeing to the terms below. Please read them carefully.

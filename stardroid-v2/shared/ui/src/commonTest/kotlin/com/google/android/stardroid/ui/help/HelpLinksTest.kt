@@ -42,7 +42,7 @@ class HelpLinksTest {
         assertNull(parseHelpLink("skymap://help#no-such-section"))
         assertNull(parseHelpLink("skymap://teleport"))
         assertNull(parseHelpLink("skymap://"))
-        assertNull(parseHelpLink("https://stardroid.app"))
+        assertNull(parseHelpLink("https://getskymap.app"))
         assertNull(parseHelpLink("mailto:skymapdevs@gmail.com"))
     }
 
@@ -51,8 +51,8 @@ class HelpLinksTest {
         // The fork that keeps the document's real links reaching the platform URI handler
         // once a link listener is installed.
         assertTrue(isAppLink("skymap://settings"))
-        assertFalse(isAppLink("https://stardroid.app"))
-        assertFalse(isAppLink("https://ts.stardroid.app"))
+        assertFalse(isAppLink("https://getskymap.app"))
+        assertFalse(isAppLink("https://getskymap.app/help"))
         assertFalse(isAppLink("mailto:skymapdevs@gmail.com"))
     }
 
