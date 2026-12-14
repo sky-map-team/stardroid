@@ -40,9 +40,9 @@ detail. `MapViewModel._camera` holds `lineOfSight`/`up` as **geocentric** vector
 
 - In **manual mode** nothing rewrites those vectors as the clock ticks, so **RA/Dec is
   pinned** and the horizon slides across the screen.
-- In **sensor mode** the clock-bus collector calls `refreshLocalFrame(time)` and
-  `resolveSensorCamera(lastOrientation)` re-resolves the camera against the new local
-  frame every tick, so **alt/az is pinned** and the stars wheel past.
+- In **sensor mode** the clock-bus collector updates the local frame and re-resolves the
+  last sensor sample against it every tick, so **alt/az is pinned** and the stars wheel
+  past.
 
 Neither behavior was chosen, and manual mode's is the wrong default: "what will be over
 that tree at 10pm?" is a ground-frame question, and manual mode answers it in the sky
@@ -231,6 +231,29 @@ to defend hardest in review. The track is shaded with:
   twilight, full night. The rise/set solver from D50 already computes what this needs.
 - **An object-up strip** showing when the selected object is above the horizon.
 - **Event marks** at sunset/sunrise crossings, and the D50 preset events as tappable ticks.
+
+**Two paths, by window.** Short windows (±3h to about ±1d) draw the track from spans sampled
+every 5 minutes: `skyBrightnessSpans` and `objectUpSpans` in `core/events/SkyBrightness.kt`, on
+`runs()`'s 5-minute grid with boundaries refined to 30 s (a run under five minutes can be
+missed). At ±1mo and ±1y a day is a pixel or less, so the track is per-day *texture* instead:
+`dailySkyBrightness` gives each local day's fraction of time at each level (30-minute Sun
+samples, about 17k evaluations for a year), and `dailyDarkHoursUp` gives the hours the object is
+up while the Sun is below nautical twilight, the hours that matter for seeing it. Those hours are
+to the nearest half hour: a pass under 30 minutes can read as zero. The levels are DAY / CIVIL /
+NAUTICAL / ASTRONOMICAL / NIGHT, thresholds at the Sun's rise/set altitude, -6, -12 and -18.
+
+**The overlay's data** is `ScrubberOverlay` (`shared/viewmodels`): the bands, the object strip and
+the event ticks for a window and selected object, computed on an injected dispatcher
+(`Dispatchers.Default` in the app) and cached per window. The caller passes a stable window, since
+every cache is keyed on the exact one. Queued work is dropped when the window changes; a search
+already running finishes, and is cached, before the next window starts. Windows up to 3 days use
+the fine path, longer ones the daily path. The bands and the object strip come first. The ticks
+are a separate stage keyed by window, location, zone and meteor showers, so changing the selected
+object recomputes only the strip; until they arrive the window shows none. Ticks are the picker's
+presets, searched from just before the window start; only occurrences inside the window are kept,
+and each type stops at a cap sized for the widest (±1y) window. The fixed historical events inside
+the window are added, and Sun rise/set ticks appear only on windows up to 3 days. Eclipse searches
+are the dear ones, hence off the main thread and cached.
 
 So "when should I go outside to see Mars?" is answered by *looking at the control* — the
 amber strip overlapping the dark band. No dragging required, and it turns a control into

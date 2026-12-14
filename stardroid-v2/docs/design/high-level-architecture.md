@@ -90,10 +90,12 @@ maps directly onto Flow (`scenes(...)` collected onto the GL thread), and suits 
 shader backends (static vertex buffers + per-frame uniforms is exactly the GL3/Vulkan model).
 
 **"Rarely" is a producer decision, not an API assumption.** In time-travel mode (including
-the animated transition into it) the clock advances fast and solar-system bodies, comets, and
-the horizon visibly move — those layers will re-submit scenes at up to per-frame rates. That
-is fine because submission cost scales with scene size, and the dynamic layers are tiny
-(~10 solar-system objects vs ~10⁵ stars). The contract is therefore:
+the animated transition into it) the clock advances fast and solar-system bodies and comets
+visibly move — those layers will re-submit scenes at up to per-frame rates. That is fine
+because submission cost scales with scene size, and the dynamic layers are tiny (~10
+solar-system objects vs ~10⁵ stars). The horizon and alt/az grid never re-submit for time:
+they are ground-frame scenes placed by the camera (render-api.md, #1586). The contract is
+therefore:
 
 - Producers subscribe to the clock and re-submit when *their* content has moved by enough to
   matter (per-body angular-velocity thresholds; the stars layer ignores the clock entirely).

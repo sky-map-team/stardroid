@@ -20,6 +20,9 @@ enum class Experiment(val key: String) {
     /** Sharing the sky: the overflow row and the in-AR share shutter. */
     SHARE_SKY("share_sky_enabled"),
 
+    /** Sharing an object or the Tonight card as an image (share-object-card.md). */
+    SHARE_OBJECT("share_object_enabled"),
+
     /**
      * Satellite tracking — the layer, the pass predictor and the CelesTrak fetch (D92).
      *
@@ -122,6 +125,7 @@ fun interface ExperimentConfig {
                     Experiment.NOTIFICATIONS -> true
                     Experiment.CAMERA_AR -> false
                     Experiment.SHARE_SKY -> false
+                    Experiment.SHARE_OBJECT -> false
                     // Emergency 2.3.2: off while CelesTrak traffic is investigated (issue #1269).
                     Experiment.SATELLITES -> false
                     Experiment.GLES3_RENDERER -> true

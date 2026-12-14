@@ -85,3 +85,9 @@ internal fun <T> runs(
     val edges = listOf(span.start) + changes + span.end
     return classRuns.mapIndexed { i, (_, value) -> TimeSpan(edges[i], edges[i + 1]) to value }
 }
+
+/** The parts of [span] where [condition] holds. */
+internal fun spansWhere(
+    span: TimeSpan,
+    condition: (Instant) -> Boolean,
+): List<TimeSpan> = runs(span, condition).filter { it.second }.map { it.first }

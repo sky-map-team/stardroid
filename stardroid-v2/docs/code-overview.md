@@ -322,7 +322,7 @@ Platform services:
   collected, and the opt-out, are in [PRIVACY_POLICY.md](../../PRIVACY_POLICY.md).
 - **Experiments**: `ExperimentConfig` (in `:shared:model`) over the `Experiment` flags.
   `NOTIFICATIONS`, `GLES3_RENDERER` and `ANNOUNCEMENTS` (except on fdroid) default on;
-  `CAMERA_AR`, `SHARE_SKY` and `SATELLITES` default off. `SATELLITES` reads the key `satellites_v2_enabled`, because
+  `CAMERA_AR`, `SHARE_SKY`, `SHARE_OBJECT` and `SATELLITES` default off. `SATELLITES` reads the key `satellites_v2_enabled`, because
   2.3.0–2.3.2 read the old key with on-by-default behaviour (#1269). Retired: `WARM_WELCOME`
   (D81) and `MOON_WIDGET`/`TONIGHT_WIDGET`, once the widgets launched. gms backs the flags with
   Remote Config, including a static-source fallback that works around the `setDefaultsAsync`

@@ -24,7 +24,7 @@ whole.
 
 One bottom sheet in `:shared:ui`, used by both apps, titled **Tonight**:
 
-1. **Header**: the date, the sunset time and when it gets dark, as on the widget.
+1. **Header**: the title with the date beneath it, the sunset time and when it gets dark, as on the widget.
 2. **Announcements**: any active message from the Sky Map team, shown in full (title and
    body), with its search action as a button where it has one (§5).
 3. **Highlights**: every highlight `tonightSky` ranks, in full. Each row has the dot, the sentence

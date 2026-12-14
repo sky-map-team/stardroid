@@ -9,8 +9,6 @@
 
 package com.google.android.stardroid.events
 
-import com.google.android.stardroid.astronomy.ASTRONOMICAL_TWILIGHT_SUN_ALT_DEG
-import com.google.android.stardroid.astronomy.CIVIL_TWILIGHT_SUN_ALT_DEG
 import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.astronomy.NAUTICAL_TWILIGHT_SUN_ALT_DEG
@@ -105,8 +103,8 @@ fun nightTimeline(
     // The rise/set horizon (refraction and the Moon's semi-diameter), not 0°, so the lane agrees
     // with nextRiseSetTime.
     val moonSpans =
-        spansWhere(span) { t ->
-            bodyAltitude(SolarSystemBody.MOON, t) > horizonAltitudeDeg(SolarSystemBody.MOON)
+        objectUpSpans(span, location, horizonAltitudeDeg(SolarSystemBody.MOON)) {
+            ephemeris.topocentricPosition(SolarSystemBody.MOON, it, location)
         }
     val moon =
         moonSpans.takeIf { it.isNotEmpty() }?.let {
@@ -163,11 +161,11 @@ fun nightTimeline(
 }
 
 private fun twilightLevel(sunAltitudeDeg: Double): Int =
-    when {
-        sunAltitudeDeg >= CIVIL_TWILIGHT_SUN_ALT_DEG -> 0
-        sunAltitudeDeg >= NAUTICAL_TWILIGHT_SUN_ALT_DEG -> 1
-        sunAltitudeDeg >= ASTRONOMICAL_TWILIGHT_SUN_ALT_DEG -> 2
-        else -> 3
+    when (skyBrightnessAt(sunAltitudeDeg)) {
+        SkyBrightness.DAY, SkyBrightness.CIVIL -> 0
+        SkyBrightness.NAUTICAL -> 1
+        SkyBrightness.ASTRONOMICAL -> 2
+        SkyBrightness.NIGHT -> 3
     }
 
 private enum class PlanetHeight { LOW, FAINT, STRONG }
@@ -203,8 +201,3 @@ private fun planetBar(
         heights.filter { it.second == PlanetHeight.STRONG }.map { it.first },
     )
 }
-
-private fun spansWhere(
-    span: TimeSpan,
-    condition: (Instant) -> Boolean,
-): List<TimeSpan> = runs(span, condition).filter { it.second }.map { it.first }

@@ -23,6 +23,8 @@ coroutines = "1.9.0"
 turbine = "1.1.0"
 androidxTestRunner = "1.6.2"
 androidxTestExtJunit = "1.2.1"
+# Compose UI tests idle through Espresso; 3.5 (ui-test's own pin) crashes on API 36+.
+androidxTestEspresso = "3.7.0"
 
 composeBom = "2025.10.01"
 firebaseBom = "33.7.0"
@@ -129,6 +131,11 @@ androidx-test-runner = { group = "androidx.test", name = "runner", version.ref =
 androidx-test-ext-junit = { group = "androidx.test.ext", name = "junit", version.ref = "androidxTestExtJunit" }
 kotlinx-coroutines-test = { group = "org.jetbrains.kotlinx", name = "kotlinx-coroutines-test", version.ref = "coroutines" }
 turbine = { group = "app.cash.turbine", name = "turbine", version.ref = "turbine" }
+# Compose UI tests that run on both a device and the iOS simulator (runComposeUiTest).
+cmp-ui-test = { group = "org.jetbrains.compose.ui", name = "ui-test", version.ref = "composeMultiplatform" }
+androidx-test-espresso-core = { group = "androidx.test.espresso", name = "espresso-core", version.ref = "androidxTestEspresso" }
+# The ComponentActivity Android's runComposeUiTest launches; the BOM sets its version.
+androidx-compose-ui-test-manifest = { group = "androidx.compose.ui", name = "ui-test-manifest" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }

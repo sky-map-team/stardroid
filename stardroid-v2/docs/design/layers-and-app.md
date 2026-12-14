@@ -46,8 +46,7 @@ class CatalogLayer(id, depth, kind: LayerKind, catalog: CatalogRepository,
 class SolarSystemLayer(ephemeris: Ephemeris, clock: Flow<Instant>,
                        locale: Flow<LocaleSpec>) : SkyLayer
 class GridLayer(strings: LayerStrings) : SkyLayer
-class HorizonLayer(clock: Flow<Instant>, location: Flow<LatLong>,
-                   strings: LayerStrings) : SkyLayer
+class HorizonLayer(strings: Flow<LayerStrings>) : SkyLayer   // ground frame, placed by the camera
 ```
 
 `LayerRegistry` owns the set; visibility toggles live in DataStore (new keys; v1
@@ -64,9 +63,9 @@ designed so a future downloaded pack can contribute catalog-backed layers as dat
 | Meteor Showers | `MeteorShowerLayer`: radiant icon points, active-window logic on the clock (date-dependent, not per-frame). Radiant data moves to the DB as catalog objects with an `active_from/to` sidecar table — it's static annual data, no reason to stay code. |
 | Comets | `CometsLayer`: v1's time-interpolated entries, ported as-is with its hardcoded data (transient-object downloads are the future replacement; not worth a schema detour now). |
 | Grid | `GridLayer`: computed RA/Dec graticule lines + coordinate labels; depends only on locale (label text); static otherwise. The equator label at RA 0h reads "0" — it doubles as the ecliptic's vernal-equinox degree label (D38). |
-| Horizon | `HorizonLayer`: horizon great circle + cardinal labels from `SkyModel.localFrame`, sharing one green. Reference geometry only — the glow that used to hang below the line became the `Ground` render-state block, so this layer's toggle governs "where am I pointing" while the sky-gradient preference governs "draw the atmosphere". Re-submits on location change and a slow clock tick (the horizon drifts ~0.25°/min in celestial coords; time travel accelerates the tick like everything else). Zenith/nadir labels moved to `AltAzGridLayer` (#1022). |
+| Horizon | `HorizonLayer`: horizon great circle + cardinal labels from `SkyModel.localFrame`, sharing one green. Reference geometry only — the glow that used to hang below the line became the `Ground` render-state block, so this layer's toggle governs "where am I pointing" while the sky-gradient preference governs "draw the atmosphere". Submitted once as `SceneFrame.GROUND` geometry; the camera's `groundToSky` places it each frame, so it moves with the camera snapshot rather than on its own clock path (#1586, render-api.md). Zenith/nadir labels moved to `AltAzGridLayer` (#1022). |
 | Ecliptic | `EclipticLayer`: static graduated Star Gold line — opaque, ticked every 10° with degree labels at the 30° zodiac boundaries — at depth 5 so it stays behind the catalog layers (D38). |
-| — (new in v2) | `AltAzGridLayer` (#1022): the horizontal graticule — azimuth meridians through the zenith and nadir plus altitude circles, for naked-eye/manual alt-az-mount observers. Off by default (`LayerRegistry.defaultEnabled`); azimuth line count is a D87 `Choice` parameter (8/12/24), altitude circles fixed every 10°. Owns the zenith/nadir labels (moved here from `HorizonLayer`), the same relationship `GridLayer` has with the celestial poles; azimuth labels skip the four cardinal directions, which `HorizonLayer` already labels. Recomputes on clock/location change like `HorizonLayer`. |
+| — (new in v2) | `AltAzGridLayer` (#1022): the horizontal graticule — azimuth meridians through the zenith and nadir plus altitude circles, for naked-eye/manual alt-az-mount observers. Off by default (`LayerRegistry.defaultEnabled`); azimuth line count is a D87 `Choice` parameter (8/12/24), altitude circles fixed every 10°. Owns the zenith/nadir labels (moved here from `HorizonLayer`), the same relationship `GridLayer` has with the celestial poles; azimuth labels skip the four cardinal directions, which `HorizonLayer` already labels. Ground-frame geometry like `HorizonLayer`'s, rebuilt only when its settings or strings change. |
 | Sky Gradient | **Not a layer.** See below. |
 
 ### Sky gradient: a render-state, not a scene
