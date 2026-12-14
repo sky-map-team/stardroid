@@ -34,6 +34,7 @@ data class SkyCamera(
     val lineOfSight: Vector3,      // unit, celestial coords
     val up: Vector3,               // unit, perpendicular to lineOfSight
     val fovDeg: Double,
+    val groundToSky: Matrix3? = null, // the observer's ground frame, same instant (#1586)
 )
 
 data class RenderState(
@@ -55,8 +56,23 @@ class LayerScene(
     val lines: List<LinePrimitive>,
     val images: List<ImagePrimitive>,
     val labels: List<LabelPrimitive>,
+    val frame: SceneFrame = SceneFrame.SKY, // SKY: celestial vectors; GROUND: GroundFrame
 )
 ```
+
+**Ground-frame scenes (#1586).** Observer-relative furniture — the horizon line and cardinals, the
+alt/az grid — is submitted once as `SceneFrame.GROUND` geometry in `GroundFrame` coordinates
+(x east, y north, z up: right-handed, so the basis is a rotation, not a reflection). The camera
+carries `groundToSky`, set by `MapViewModel` in the same assignment as `lineOfSight`/`up`. Each
+backend reads the camera once per frame and builds `SceneViews` from it: the sky view, and a
+ground view whose camera is the same camera expressed in the ground frame
+(`SkyCamera.inGroundFrame`). Projecting a ground vertex with that camera lands exactly where its
+celestial direction would, so ground scenes draw by swapping camera, projection and `FrameLimit`
+— no geometry rebuild and no shader change in any backend. The sky dome and the ground take their
+zenith from the same camera (`SkyGradient.alignedWith`). The horizon therefore cannot lag the
+camera when time jumps: before this, the camera and the horizon reached the renderer by separate
+paths and a scrubber drag showed them a frame apart. Without a `groundToSky` (a test scene),
+ground scenes are not drawn.
 
 **Within-scene ordering is part of the contract:** primitives of each type draw in list order
 (painter's algorithm), and the types draw in the order lines → images → points → labels.

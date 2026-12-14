@@ -98,6 +98,10 @@ one thing the port could get wrong:
 Every frame is also written to `render/metal/build/reports/metal-renders/*.png` for a person to
 look at.
 
+`SceneFrame.GROUND` scenes (#1586, render-api.md) need nothing from the shaders: the renderer gives
+them a second `FrameUniforms` built from the camera expressed in the ground frame (`SceneViews`),
+so the `.metal` sources and their GLSL originals are unchanged by it.
+
 The simulator must be **booted**. Kotlin runs simulator tests with `simctl spawn --standalone`,
 which skips the device's services, Metal among them, so `MTLCreateSystemDefaultDevice()`
 returns nil. The module's simulator test tasks therefore run non-standalone, and boot their
