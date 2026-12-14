@@ -154,10 +154,9 @@ class TimeTravelViewModel(
      * Resolves a picker event (its [type], and its [timestamp] if fixed) to its target instant.
      * Relative events ("next full moon") resolve from [from], by default the app clock's now, so
      * while travelling they look forward from the visited time rather than snapping back to the
-     * present; the scrubber passes its window's start minus [ARRIVAL_SLACK]. Eclipses and shower peaks are always later
-     * than that, so picking one again after travelling to it moves on to the following one.
-     * [context] says where, in which zone and with which showers to search; the default is the
-     * live ones, the scrubber passes the ones it computed for.
+     * present. Eclipses and shower peaks are always later than [from], so picking one again after
+     * travelling to it moves on to the following one. `NOW` is the wall clock whatever [from] is.
+     * [context] is where, in which zone and with which showers to search; by default the live ones.
      *
      * Null when there is nothing to go to: the sun doesn't rise or set within a day at the
      * observer's location (v1's "sun will not set" toast), no eclipse is found within the

@@ -47,12 +47,16 @@ import kotlin.time.Duration.Companion.minutes
 class ScrubberOverlayTest {
     private class CountingEphemeris : Ephemeris by KeplerianEphemeris {
         var calls = 0
+        var onCall: () -> Unit = {}
 
         override fun topocentricPosition(
             body: SolarSystemBody,
             time: Instant,
             observer: LatLong,
-        ) = KeplerianEphemeris.topocentricPosition(body, time, observer).also { calls++ }
+        ) = KeplerianEphemeris.topocentricPosition(body, time, observer).also {
+            calls++
+            onCall()
+        }
     }
 
     /** Holds work until [runQueued], so a test can change the window while it is pending. */
@@ -177,6 +181,63 @@ class ScrubberOverlayTest {
             assertThat(f.overlay.state.value.window).isEqualTo(second)
             assertThat(f.resolvedFrom.none { it == first.start - ARRIVAL_SLACK }).isTrue()
             assertThat(f.resolvedFrom.first()).isEqualTo(second.start - ARRIVAL_SLACK)
+        }
+
+    @Test
+    fun `a window left mid-compute is still cached`() =
+        runTest {
+            val compute = ManualDispatcher()
+            val f = Fixture(this, compute = compute)
+            runCurrent()
+            compute.runQueued()
+            runCurrent()
+
+            val first = TimeSpan(T0 + 10.days, T0 + 10.days + 12.hours)
+            val second = TimeSpan(T0 + 20.days, T0 + 20.days + 12.hours)
+            var left = false
+            f.ephemeris.onCall = {
+                if (!left) {
+                    left = true
+                    f.window.value = second
+                    testScheduler.runCurrent()
+                }
+            }
+            f.window.value = first
+            runCurrent()
+            repeat(4) {
+                compute.runQueued()
+                runCurrent()
+            }
+            assertThat(left).isTrue()
+            assertThat(f.overlay.state.value.window).isEqualTo(second)
+
+            val calls = f.ephemeris.calls
+            f.window.value = first
+            runCurrent()
+            compute.runQueued()
+            runCurrent()
+            assertThat(f.overlay.state.value.window).isEqualTo(first)
+            assertThat(f.ephemeris.calls).isEqualTo(calls)
+        }
+
+    @Test
+    fun `the cache keeps the eight most recently used windows`() =
+        runTest {
+            val f = Fixture(this)
+            val windows = (0 until 9).map { TimeSpan(T0 + it.days, T0 + it.days + 6.hours) }
+
+            fun visit(w: TimeSpan): Int {
+                val before = f.ephemeris.calls
+                f.window.value = w
+                runCurrent()
+                return f.ephemeris.calls - before
+            }
+            windows.take(8).forEach { visit(it) }
+            assertThat(visit(windows[0])).isEqualTo(0)
+            assertThat(visit(windows[8])).isGreaterThan(0)
+
+            assertThat(visit(windows[0])).isEqualTo(0)
+            assertThat(visit(windows[1])).isGreaterThan(0)
         }
 
     @Test

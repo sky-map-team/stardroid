@@ -239,14 +239,14 @@ NAUTICAL / ASTRONOMICAL / NIGHT, thresholds at the Sun's rise/set altitude, -6, 
 the event ticks for a window and selected object, computed on an injected dispatcher
 (`Dispatchers.Default` in the app) and cached per window. The caller passes a stable window, since
 every cache is keyed on the exact one. Queued work is dropped when the window changes; a search
-already running finishes before the next window starts. Windows up to 3 days use the fine path,
-longer ones the daily path. The bands and the object strip come first. The ticks are a separate
-stage keyed by window, location, zone and meteor showers, so changing the selected object
-recomputes only the strip. Ticks are the picker's presets, searched from just before the window
-start; only occurrences inside the window are kept, and each type stops at its cap. The fixed
-historical events inside the window are added, and Sun rise/set ticks appear only on windows up to
-3 days. Nothing before the start is searched. Eclipse searches are the dear ones, hence off the
-main thread and cached.
+already running finishes, and is cached, before the next window starts. Windows up to 3 days use
+the fine path, longer ones the daily path. The bands and the object strip come first. The ticks
+are a separate stage keyed by window, location, zone and meteor showers, so changing the selected
+object recomputes only the strip; until they arrive the window shows none. Ticks are the picker's
+presets, searched from just before the window start; only occurrences inside the window are kept,
+and each type stops at a cap sized for the widest (±1y) window. The fixed historical events inside
+the window are added, and Sun rise/set ticks appear only on windows up to 3 days. Eclipse searches
+are the dear ones, hence off the main thread and cached.
 
 So "when should I go outside to see Mars?" is answered by *looking at the control* — the
 amber strip overlapping the dark band. No dragging required, and it turns a control into

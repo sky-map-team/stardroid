@@ -42,6 +42,7 @@ import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.minutes
 
@@ -55,12 +56,11 @@ private val SUN_TICKS_MAX = 3.days
 private const val CACHE_SIZE = 8
 
 /** Past the occurrence just found, so the next search moves on to the following one. */
-private val NEXT_AFTER =
-    mapOf(
-        TimeTravelEventType.NEXT_SUNRISE to 1.minutes,
-        TimeTravelEventType.NEXT_SUNSET to 1.minutes,
-    )
-private val DEFAULT_NEXT_AFTER = 1.days
+private fun stepAfter(type: TimeTravelEventType): Duration =
+    when (type) {
+        TimeTravelEventType.NEXT_SUNRISE, TimeTravelEventType.NEXT_SUNSET -> 1.minutes
+        else -> 1.days
+    }
 
 /**
  * Safety caps per preset on one window. Sun and lunar phases are cheap and stop at the window's
@@ -104,6 +104,7 @@ data class ScrubberOverlayState(
     val dailyBands: List<DayBrightness>,
     val objectUp: List<TimeSpan>,
     val dailyDarkHoursUp: List<DayDarkHoursUp>,
+    /** Empty until the window's search finishes, rather than the last window's ticks. */
     val ticks: List<ScrubberTick>,
 ) {
     companion object {
@@ -151,17 +152,11 @@ private class ObjectStrip(
 }
 
 /**
- * The track's overlay for the visible window, computed on [dispatcher] (`Dispatchers.Default` in
- * the app) and cached per window. Callers pass a stable [window]: it should change only on a
- * recentre, a span change or paging, because every cache is keyed on the exact window and one
- * that slid every frame would miss them all.
- *
- * A new window drops queued work, but a search already running finishes before the next one starts.
- * The bands and object strip come first; the ticks arrive from their own stage, keyed by window,
- * location, zone and showers, so changing the selected object recomputes only the strip. Presets
- * are searched from just before the window start and only occurrences inside the window are kept;
- * fixed historical events inside the window are always included. [resolve] is searched against the
- * location, zone and showers the overlay was computed for.
+ * The track's overlay for the visible window, computed on [dispatcher] and cached per window; see
+ * "The overlay's data" in docs/design/time-travel.md. Callers pass a stable [window], because
+ * every cache is keyed on the exact one. The bands and object strip come first; the ticks arrive
+ * from their own stage, so changing the selected object recomputes only the strip. [resolve] is
+ * searched against the location, zone and showers the overlay was computed for.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ScrubberOverlay(
@@ -182,7 +177,8 @@ class ScrubberOverlay(
     private val ephemeris: Ephemeris,
     private val logError: (message: String, cause: Throwable) -> Unit = { _, _ -> },
 ) {
-    // Each cache is touched only inside its own stage's transformLatest block.
+    // Each cache belongs to one stage, and transformLatest waits for a cancelled block to finish
+    // before starting the next, so no two blocks touch a cache at once.
     private val bandCache = LinkedHashMap<BandKey, Bands>()
     private val tickCache = LinkedHashMap<TickKey, List<ScrubberTick>>()
     private val objectCache = LinkedHashMap<ObjectKey, ObjectStrip>()
@@ -218,30 +214,21 @@ class ScrubberOverlay(
                 emit(Drawn(ScrubberOverlayState.EMPTY, null))
                 return@transformLatest
             }
-            try {
-                val span = input.window
-                val bandKey = BandKey(span, here, input.zone)
-                val bands = cached(bandCache, bandKey) { computeBands(bandKey) }
-                val strip =
-                    input.id?.let { id ->
-                        try {
-                            val key = ObjectKey(bandKey, id)
-                            cached(objectCache, key) { computeStrip(key) }
-                        } catch (e: CancellationException) {
-                            throw e
-                        } catch (e: Exception) {
-                            // Not cached, so the next try asks again.
-                            logError("Object strip failed", e)
-                            ObjectStrip.NONE
-                        }
-                    } ?: ObjectStrip.NONE
-                emit(Drawn(overlay(span, bands, strip, emptyList()), input.tickKey))
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                logError("Scrubber overlay failed", e)
-                emit(Drawn(ScrubberOverlayState.EMPTY, null))
-            }
+            val drawn =
+                guarded("Scrubber overlay failed", Drawn(ScrubberOverlayState.EMPTY, null)) {
+                    val bandKey = BandKey(input.window, here, input.zone)
+                    val bands = cached(bandCache, bandKey) { computeBands(bandKey) }
+                    val strip =
+                        input.id?.let { id ->
+                            // Not cached, so it is asked again when the inputs next change.
+                            guarded("Object strip failed", ObjectStrip.NONE) {
+                                val key = ObjectKey(bandKey, id)
+                                cached(objectCache, key) { computeStrip(key) }
+                            }
+                        } ?: ObjectStrip.NONE
+                    Drawn(overlay(input.window, bands, strip, emptyList()), input.tickKey)
+                }
+            emit(drawn)
         }
 
     private val ticked: Flow<Ticked?> =
@@ -253,21 +240,11 @@ class ScrubberOverlay(
                     emit(null)
                     return@transformLatest
                 }
-                try {
-                    val ticks = tickCache.getAndRefresh(key)
-                    emit(
-                        Ticked(
-                            key,
-                            ticks
-                                ?: withContext(dispatcher) { computeTicks(key) }
-                                    .also { putBounded(tickCache, key, it) },
-                        ),
-                    )
-                } catch (e: CancellationException) {
-                    throw e
-                } catch (e: Exception) {
-                    logError("Scrubber ticks failed", e)
-                }
+                val ticks =
+                    guarded("Scrubber ticks failed", null) {
+                        cached(tickCache, key) { computeTicks(key) }
+                    }
+                if (ticks != null) emit(Ticked(key, ticks))
             }
 
     val state: StateFlow<ScrubberOverlayState> =
@@ -301,8 +278,24 @@ class ScrubberOverlay(
         compute: suspend () -> V,
     ): V {
         cache.getAndRefresh(key)?.let { return it }
-        return withContext(dispatcher) { compute() }.also { putBounded(cache, key, it) }
+        // Stored inside withContext: a window left mid-compute still keeps the finished result,
+        // which withContext would otherwise drop on returning to a cancelled caller.
+        return withContext(dispatcher) { compute().also { putBounded(cache, key, it) } }
     }
+
+    private inline fun <T> guarded(
+        what: String,
+        fallback: T,
+        block: () -> T,
+    ): T =
+        try {
+            block()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logError(what, e)
+            fallback
+        }
 
     private fun isFine(span: TimeSpan) = span.end - span.start <= FINE_PATH_MAX
 
@@ -334,7 +327,8 @@ class ScrubberOverlay(
         val span = key.window
         val showSun = span.end - span.start <= SUN_TICKS_MAX
         return presets.flatMap { preset ->
-            try {
+            // One failing solver drops only its own ticks.
+            guarded("Scrubber ticks failed for ${preset.type}", emptyList()) {
                 when (preset.type) {
                     TimeTravelEventType.NOW -> emptyList()
                     TimeTravelEventType.FIXED ->
@@ -347,12 +341,6 @@ class ScrubberOverlay(
                         if (showSun) occurrences(preset, span, key.context) else emptyList()
                     else -> occurrences(preset, span, key.context)
                 }
-            } catch (e: CancellationException) {
-                throw e
-            } catch (e: Exception) {
-                // One failing solver drops only its own ticks.
-                logError("Scrubber ticks failed for ${preset.type}", e)
-                emptyList()
             }
         }.sortedBy { it.at }
     }
@@ -373,7 +361,7 @@ class ScrubberOverlay(
             if (hit.time >= span.start) {
                 found += ScrubberTick(preset.type, hit.time, hit.searchTarget)
             }
-            from = hit.time + (NEXT_AFTER[preset.type] ?: DEFAULT_NEXT_AFTER)
+            from = hit.time + stepAfter(preset.type)
         }
         return found
     }
