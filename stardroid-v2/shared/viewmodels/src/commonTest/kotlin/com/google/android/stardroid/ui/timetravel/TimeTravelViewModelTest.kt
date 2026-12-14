@@ -128,6 +128,75 @@ class TimeTravelViewModelTest {
         }
 
     @Test
+    fun `relative events resolve forward from the given start instead of the clock`() =
+        testScope.runTest {
+            val location = LatLong(51.5, -0.1)
+            val vm = viewModel(location)
+            val from = Instant.fromEpochMilliseconds(EPOCH_MILLIS) + 40.days
+
+            assertThat(vm.resolve(TimeTravelEventType.NEXT_SUNSET, null, from))
+                .isEqualTo(
+                    nextRiseSetTime(
+                        SolarSystemBody.SUN,
+                        from,
+                        location,
+                        RiseSetIndicator.SET,
+                        KeplerianEphemeris,
+                    ),
+                )
+            assertThat(vm.resolve(TimeTravelEventType.NEXT_FULL_MOON, null, from))
+                .isEqualTo(nextLunarPhaseEvent(LunarPhase.FULL, from, KeplerianEphemeris))
+            val fixed = Instant.fromEpochMilliseconds(-14182953622L)
+            assertThat(vm.resolve(TimeTravelEventType.FIXED, fixed, from)).isEqualTo(fixed)
+        }
+
+    @Test
+    fun `resolve searches against the context it is given`() =
+        testScope.runTest {
+            val vm = viewModel(LatLong(-33.9, 151.2))
+            val elsewhere = LatLong(51.5, -0.1)
+            val from = Instant.fromEpochMilliseconds(EPOCH_MILLIS)
+            val context = ResolveContext(elsewhere, TimeZone.UTC, listOf(PERSEIDS))
+
+            assertThat(vm.resolve(TimeTravelEventType.NEXT_SUNSET, null, from, context))
+                .isEqualTo(
+                    nextRiseSetTime(
+                        SolarSystemBody.SUN,
+                        from,
+                        elsewhere,
+                        RiseSetIndicator.SET,
+                        KeplerianEphemeris,
+                    ),
+                )
+            val destination =
+                vm.resolveDestination(
+                    TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK,
+                    null,
+                    null,
+                    from,
+                    context,
+                )
+            assertNotNull(destination)
+            assertThat(destination.searchTarget).isEqualTo(PERSEIDS.id)
+            val noShowers = context.copy(showers = emptyList())
+            assertThat(
+                vm.resolve(TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK, null, from, noShowers),
+            )
+                .isNull()
+        }
+
+    @Test
+    fun `a solar eclipse under way at the start moves on to the next one`() =
+        testScope.runTest {
+            val vm = viewModel(LatLong(40.0, -100.0))
+            val first = vm.resolve(TimeTravelEventType.NEXT_SOLAR_ECLIPSE, null)
+            assertNotNull(first)
+            val next = vm.resolve(TimeTravelEventType.NEXT_SOLAR_ECLIPSE, null, first)
+            assertNotNull(next)
+            assertTrue(next > first)
+        }
+
+    @Test
     fun `now resolves to the wall clock even mid-travel`() =
         testScope.runTest {
             val vm = viewModel()

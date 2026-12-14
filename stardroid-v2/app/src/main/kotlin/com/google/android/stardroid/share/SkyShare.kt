@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.share
 
+import android.content.ClipData
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -35,6 +36,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.coroutines.withContext
 import java.io.File
+import java.io.OutputStream
 import kotlin.coroutines.resume
 
 /**
@@ -204,29 +206,46 @@ object SkyShare {
     suspend fun sendBitmap(
         context: Context,
         bitmap: Bitmap,
-    ) {
-        val uri =
-            withContext(Dispatchers.IO) {
-                val dir = File(context.cacheDir, SHARE_DIR).apply { mkdirs() }
-                // One well-known name: successive shares overwrite instead of piling up
-                // stale captures in the cache.
-                val file = File(dir, SHARE_FILE)
-                file.outputStream().use { stream ->
-                    bitmap.compress(Bitmap.CompressFormat.PNG, 100, stream)
-                }
-                FileProvider.getUriForFile(
-                    context,
-                    "${context.packageName}.fileprovider",
-                    file,
-                )
-            }
-        sendUri(context, uri)
-    }
+    ) = sendUri(
+        context,
+        writeShareFile(context) {
+            bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+        },
+    )
+
+    /** As [sendBitmap], for an already-encoded PNG; [text] replaces the default invitation. */
+    suspend fun sendPng(
+        context: Context,
+        png: ByteArray,
+        text: String,
+    ) = sendUri(
+        context,
+        writeShareFile(context) { it.write(png) },
+        text,
+        context.getString(R.string.share_chooser_title_neutral),
+        preview = true,
+    )
+
+    private suspend fun writeShareFile(
+        context: Context,
+        write: (OutputStream) -> Unit,
+    ): Uri =
+        withContext(Dispatchers.IO) {
+            val dir = File(context.cacheDir, SHARE_DIR).apply { mkdirs() }
+            // One well-known name: successive shares overwrite instead of piling up
+            // stale captures in the cache.
+            val file = File(dir, SHARE_FILE)
+            file.outputStream().use(write)
+            FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+        }
 
     /** Launches the system share sheet for an image already at [uri]. */
     fun sendUri(
         context: Context,
         uri: Uri,
+        text: String = context.getString(R.string.share_text, siteLink(context)),
+        chooserTitle: String = context.getString(R.string.share_chooser_title),
+        preview: Boolean = false,
     ) {
         val send =
             Intent(Intent.ACTION_SEND).apply {
@@ -234,17 +253,13 @@ object SkyShare {
                 putExtra(Intent.EXTRA_STREAM, uri)
                 // The invitation rides as text for targets that take both (v1's pattern
                 // for store links); image-only targets simply drop it.
-                putExtra(
-                    Intent.EXTRA_TEXT,
-                    context.getString(
-                        R.string.share_text,
-                        siteLink(context),
-                    ),
-                )
+                putExtra(Intent.EXTRA_TEXT, text)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                // Lets the chooser show a thumbnail of the image.
+                if (preview) clipData = ClipData.newRawUri(null, uri)
             }
         context.startActivity(
-            Intent.createChooser(send, context.getString(R.string.share_chooser_title)),
+            Intent.createChooser(send, chooserTitle),
         )
     }
 

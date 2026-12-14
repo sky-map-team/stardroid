@@ -25,6 +25,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -45,11 +46,14 @@ import com.google.android.stardroid.events.NightKind
 import com.google.android.stardroid.surfaces.HighlightDot
 import com.google.android.stardroid.surfaces.WidgetColors
 import com.google.android.stardroid.surfaces.highlightDot
+import com.google.android.stardroid.ui.common.OffscreenRenderHost
 import com.google.android.stardroid.ui.common.formattedStringResource
+import com.google.android.stardroid.ui.common.rememberOffscreenRenderer
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.countdown_full_moon
 import com.google.android.stardroid.ui.resources.countdown_new_moon
 import com.google.android.stardroid.ui.resources.countdown_shower_peak
+import com.google.android.stardroid.ui.resources.ic_share
 import com.google.android.stardroid.ui.resources.tonight_announcements_heading
 import com.google.android.stardroid.ui.resources.tonight_coming_up_heading
 import com.google.android.stardroid.ui.resources.tonight_coming_up_new_moon_detail
@@ -65,9 +69,11 @@ import com.google.android.stardroid.ui.resources.tonight_no_darkness
 import com.google.android.stardroid.ui.resources.tonight_polar_night
 import com.google.android.stardroid.ui.resources.tonight_quiet
 import com.google.android.stardroid.ui.resources.tonight_quiet_detail
+import com.google.android.stardroid.ui.resources.tonight_share_button
 import com.google.android.stardroid.ui.resources.tonight_sheet_title
 import com.google.android.stardroid.ui.resources.tonight_tomorrow
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -86,12 +92,16 @@ fun TonightSheet(
     onFind: (String) -> Unit,
     onSetLocation: () -> Unit,
     widgetRow: (@Composable () -> Unit)? = null,
+    share: TonightShareAction? = null,
 ) {
     val visible by viewModel.visible.collectAsState()
     val state by viewModel.state.collectAsState()
     // Held back until loaded, so it doesn't open as a title-only sliver and then jump.
     if (!visible || state == null) return
+    val renderer = rememberOffscreenRenderer()
+    val shareButton = rememberTonightShareButton(state, share, renderer, viewModel::logShare)
     ModalBottomSheet(onDismissRequest = viewModel::close) {
+        OffscreenRenderHost(renderer)
         TonightContent(
             state = state,
             nightMode = nightMode,
@@ -125,6 +135,21 @@ fun TonightSheet(
                 onSetLocation()
             },
             widgetRow = widgetRow,
+            shareButton = shareButton,
+        )
+    }
+}
+
+@Composable
+private fun ShareButton(button: TonightShareButtonState) {
+    FilledTonalIconButton(
+        onClick = button.onClick,
+        enabled = !button.busy,
+        modifier = Modifier.size(48.dp),
+    ) {
+        Icon(
+            painterResource(Res.drawable.ic_share),
+            contentDescription = stringResource(Res.string.tonight_share_button),
         )
     }
 }
@@ -141,6 +166,7 @@ internal fun TonightContent(
     onFindPick: (String) -> Unit,
     onSetLocation: () -> Unit,
     widgetRow: (@Composable () -> Unit)? = null,
+    shareButton: TonightShareButtonState? = null,
 ) {
     Column(
         Modifier
@@ -149,20 +175,26 @@ internal fun TonightContent(
             .padding(bottom = 24.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
-            Text(
-                stringResource(Res.string.tonight_sheet_title),
-                Modifier.alignByBaseline(),
-                style = MaterialTheme.typography.titleLarge,
-            )
-            state?.date?.let {
+        Row(
+            Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            // The weight keeps a long date or a large font from pushing the button off the row.
+            Column(Modifier.weight(1f)) {
                 Text(
-                    it,
-                    Modifier.alignByBaseline(),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    stringResource(Res.string.tonight_sheet_title),
+                    style = MaterialTheme.typography.titleLarge,
                 )
+                state?.date?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.titleSmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
             }
+            shareButton?.let { ShareButton(it) }
         }
         if (state == null) return@Column
         state.header?.let { Header(it) }
@@ -219,13 +251,7 @@ private fun Header(header: TonightHeader) {
             }
         }
     }
-    val note =
-        when (header.kind) {
-            NightKind.NORMAL -> null
-            NightKind.NO_FULL_DARKNESS -> Res.string.tonight_no_darkness
-            NightKind.MIDNIGHT_SUN -> Res.string.tonight_midnight_sun
-            NightKind.POLAR_NIGHT -> Res.string.tonight_polar_night
-        }
+    val note = header.kind.noteRes()
     note?.let {
         Text(
             stringResource(it),
@@ -235,8 +261,16 @@ private fun Header(header: TonightHeader) {
     }
 }
 
+internal fun NightKind.noteRes(): StringResource? =
+    when (this) {
+        NightKind.NORMAL -> null
+        NightKind.NO_FULL_DARKNESS -> Res.string.tonight_no_darkness
+        NightKind.MIDNIGHT_SUN -> Res.string.tonight_midnight_sun
+        NightKind.POLAR_NIGHT -> Res.string.tonight_polar_night
+    }
+
 @Composable
-private fun HeaderItem(
+internal fun HeaderItem(
     icon: ImageVector,
     tint: Color,
     time: String,
@@ -373,7 +407,7 @@ private fun ComingUpItem(
 }
 
 @Composable
-private fun comingUpName(row: ComingUpRow): String =
+internal fun comingUpName(row: ComingUpRow): String =
     when (row.kind) {
         ComingUpKind.SHOWER_PEAK ->
             formattedStringResource(Res.string.countdown_shower_peak, row.title)

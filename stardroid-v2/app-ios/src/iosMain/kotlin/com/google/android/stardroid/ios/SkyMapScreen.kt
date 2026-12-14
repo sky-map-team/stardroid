@@ -191,6 +191,10 @@ private fun SkyMapScreen(
     val diagnosticsPlatform = remember { iosDiagnosticsPlatform() }
     val supportEmail = stringResource(Res.string.support_email)
     val shareMessage = formattedStringResource(Res.string.support_share_message, shareLink())
+    val tonightShare =
+        remember(experiments) {
+            if (experiments.isEnabled(Experiment.SHARE_OBJECT)) tonightShareAction() else null
+        }
     LaunchedEffect(Unit) {
         // A tapped notification: back to the map (the gallery shows cards itself), then the card.
         // While the terms or the tour cover the map the card waits, as Android's does.
@@ -286,6 +290,7 @@ private fun SkyMapScreen(
                         locationViewModel.requestSheet()
                     },
                     widgetRow = null,
+                    share = tonightShare,
                 )
             }
             // The edge swipe closes a page, as Android's system back pops its destination.

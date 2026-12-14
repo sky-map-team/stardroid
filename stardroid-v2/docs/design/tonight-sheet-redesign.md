@@ -76,7 +76,7 @@ Not in scope: weather, an observing log, the widget, the digest (§8).
 
 | # | Section | Shown when | Spec |
 |---|---|---|---|
-| 1 | Title "Tonight", with the date on the right | always | §4.1 |
+| 1 | Title "Tonight", with the date beneath it (and the share button at the end) | always | §4.1 |
 | 2 | Header: sunset, dark sky, sunrise, with icons | a location is known | §4 |
 | 3 | Night timeline | a location is known and the Sun sets | §5 |
 | 4 | "From the Sky Map team" and its notices | a notice is active (its Search is now Find, D151q) | D149 §5, §4.4 |
@@ -103,8 +103,13 @@ them; only the pick may still be loading (D151m, §6.6).
 
 ### 4.1 Title row
 
-"Tonight" (existing `tonight_sheet_title`, `titleLarge`) on the left. On the right, today's date
-in the device's short format (for example "Mon 7 Dec"), `bodyMedium`, `onSurfaceVariant`. Format
+"Tonight" (existing `tonight_sheet_title`, `titleLarge`) with today's date beneath it as a
+subtitle, in the device's short format (for example "Mon 7 Dec"), `titleSmall`,
+`onSurfaceVariant`. When the share action is on (share-object-card.md section 9a), a 48 dp
+filled-tonal circular icon button ends the row, centred on the title block: icon only, with
+`tonight_share_button` as its content description, disabled while the pick loads. The title block
+takes the remaining width, so a large font wraps the date instead of pushing the button away, and
+the row mirrors under RTL. Format
 it the way the widget formats `tonight_widget_header`'s date: the formatter goes in
 `TonightWords` beside `formatTime`, as `formatDate: (LocalDate) -> String`.
 
@@ -923,6 +928,8 @@ parameter like other view models do.
 - **Taps:** `TONIGHT_ACTION_EVENT = "tonight_action_ev"` with
   `TONIGHT_ACTION = "tonight_action"`: `find`, `card`, `pick_find`, `pick_card`, `coming_up`; and
   `OBJECT_INFO_ID` (`"object_id"`, already a registered GA4 dimension) for the object.
+- **Share:** `TONIGHT_SHARE_EVENT = "tonight_share_ev"`, no parameters, logged when the share icon
+  is tapped (share-object-card.md section 9a).
 - Both parameters are prefixed. A bare `source` reads as GA4's traffic source and would share
   one custom dimension with other events' sources; a bare `action` is as vague. 2.6.0's betas
   sent `source` and `action` until the rename was cherry-picked to `release/2.6.0`.

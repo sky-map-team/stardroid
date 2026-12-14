@@ -78,6 +78,7 @@ import com.google.android.stardroid.location.LocationController
 import com.google.android.stardroid.location.LocationSource
 import com.google.android.stardroid.location.LocationState
 import com.google.android.stardroid.notifications.formatDateFor
+import com.google.android.stardroid.notifications.formatDateMediumFor
 import com.google.android.stardroid.notifications.formatHourFor
 import com.google.android.stardroid.notifications.formatTimeFor
 import com.google.android.stardroid.render.AssetImageLoader
@@ -101,6 +102,7 @@ import com.google.android.stardroid.sensors.SensorStatusSource
 import com.google.android.stardroid.settings.AutoDimness
 import com.google.android.stardroid.settings.RendererBackend
 import com.google.android.stardroid.settings.SkySettings
+import com.google.android.stardroid.share.tonightShareAction
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.startup.ExperimentConfig
 import com.google.android.stardroid.startup.StartupRouter
@@ -378,8 +380,14 @@ class MainActivity : ComponentActivity() {
                             NotificationText(loadTextSource(), format),
                             format,
                             formatDateFor(),
+                            formatDateMediumFor(),
                             formatHourFor(appContext),
                         )
+                    },
+                    tileImage = {
+                        catalogAccess.repository()
+                            .objectInfo(CelestialObjectId(it), localeSource.current)
+                            ?.imageRef
                     },
                     analytics = analytics,
                     pick = { night, inputs ->
@@ -804,6 +812,14 @@ class MainActivity : ComponentActivity() {
                             locationViewModel.requestSheet()
                         },
                         widgetRow = { TonightWidgetRow() },
+                        share =
+                            remember(experimentConfig) {
+                                if (experimentConfig.isEnabled(Experiment.SHARE_OBJECT)) {
+                                    tonightShareAction(this@MainActivity, lifecycleScope)
+                                } else {
+                                    null
+                                }
+                            },
                     )
                 }
                 // The info card is a dialog window and would float above the EULA, so links

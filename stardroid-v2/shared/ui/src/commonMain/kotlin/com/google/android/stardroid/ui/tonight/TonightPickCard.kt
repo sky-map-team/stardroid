@@ -229,7 +229,7 @@ private fun PickImage(
 }
 
 @Composable
-private fun EquipmentChip(equipment: Equipment) {
+internal fun EquipmentChip(equipment: Equipment) {
     val glyph = equipmentGlyph(equipment)
     Chip(
         glyph.icon,
@@ -240,7 +240,7 @@ private fun EquipmentChip(equipment: Equipment) {
 }
 
 @Composable
-private fun ReasonChip(reason: PickChip) {
+internal fun ReasonChip(reason: PickChip) {
     val colors = MaterialTheme.colorScheme
     val text =
         when (reason) {

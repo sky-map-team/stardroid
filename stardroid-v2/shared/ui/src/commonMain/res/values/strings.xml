@@ -822,4 +822,10 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="ecliptic" translation_description="Label for the ecliptic line — the apparent annual path of the Sun across the sky.">Ecliptic</string>
     <string name="share_invitation" translation_description="Short invitation stamped on the footer of shared sky images, above the store link.">The Universe in your pocket — get Sky Map free</string>
     <string name="share_text" translation_description="Text accompanying a shared sky image in apps that accept both an image and text. %1$s is the app-store link.">The Universe in your pocket — get Sky Map free: %1$s</string>
+    <string name="share_card_next" translation_description="Line near the bottom of the shared Tonight image naming the next sky event worth watching for. %1$s is the event\'s name, %2$s its date. Keep the placeholders.">Next: %1$s · %2$s</string>
+    <string name="share_card_description" translation_description="Screen-reader description of the shared Tonight image. %1$s is the date.">Tonight\'s sky for %1$s</string>
+    <string name="share_card_moon_lit" translation_description="Under the Moon\'s phase name on the shared Tonight image: how much of the disc is lit. %1$d is a percentage number. Keep it short, it must fit under the phase name.">%1$d%% lit</string>
+    <string name="share_card_handle" translatable="false">\@skymapdevs</string>
+    <string name="tonight_share_text" translation_description="Message that goes with the shared Tonight image. %1$s is the Sky Map website link. Keep the placeholder.">My sky tonight. Get yours at %1$s</string>
+    <string name="tonight_share_button" translation_description="Accessibility label for the button on the Tonight sheet that shares tonight\'s sky as an image.">Share tonight\'s sky</string>
 </resources>

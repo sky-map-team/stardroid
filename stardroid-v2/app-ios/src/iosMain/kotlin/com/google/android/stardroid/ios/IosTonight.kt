@@ -38,10 +38,12 @@ internal fun deviceTimeFormat(): (Instant) -> String {
 }
 
 // "Wed 30 Jul", in the order and words of the device's locale (as the iOS widget writes it).
-internal fun deviceDateFormat(): (LocalDate) -> String {
+internal fun deviceDateFormat(): (LocalDate) -> String = dateFormatter("EEEdMMM")
+
+private fun dateFormatter(template: String): (LocalDate) -> String {
     val formatter =
         NSDateFormatter().apply {
-            setLocalizedDateFormatFromTemplate("EEEdMMM")
+            setLocalizedDateFormatFromTemplate(template)
             // A plain calendar day: format its UTC midnight in UTC so no zone shifts it.
             timeZone = NSTimeZone.timeZoneWithName("UTC")!!
         }
@@ -51,6 +53,9 @@ internal fun deviceDateFormat(): (LocalDate) -> String {
         )
     }
 }
+
+// "Sat 13 Dec 2026": deviceDateFormat with the year.
+internal fun deviceDateMediumFormat(): (LocalDate) -> String = dateFormatter("EEEdMMMy")
 
 /** An hour of the day alone, in the device's clock style: "18" or "6 PM". */
 internal fun deviceHourFormat(): (Int) -> String {

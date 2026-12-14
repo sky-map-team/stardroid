@@ -55,13 +55,20 @@ private const val SOLAR_ECLIPSE_NEW_MOONS_SEARCHED = 250
 /** Only bounds the search: a lunar eclipse with the Moon up comes far sooner everywhere. */
 private val LUNAR_ECLIPSE_SEARCH = (20 * 365).days
 
-/** An event this close to the app clock is the one it is already at, not the next one. */
-private val ARRIVAL_SLACK = 1.minutes
+/** An event this close to the time searched from is the one it is already at, not the next one. */
+internal val ARRIVAL_SLACK = 1.minutes
 
 /** Where a picker event leads: the instant, and the object to aim at on arrival. */
 data class TimeTravelDestination(
     val time: Instant,
     val searchTarget: CelestialObjectId?,
+)
+
+/** What a relative event is searched against: where, in which zone, and which showers. */
+data class ResolveContext(
+    val observer: LatLong,
+    val zone: TimeZone,
+    val showers: List<MeteorShower>,
 )
 
 /** A one-shot cue the map screen renders as v1's travel flash + toast. */
@@ -151,57 +158,76 @@ class TimeTravelViewModel(
         type: TimeTravelEventType,
         timestamp: Instant?,
         searchTarget: CelestialObjectId?,
+        from: Instant = timeController.now(),
+        context: ResolveContext = currentContext(),
     ): TimeTravelDestination? =
         if (type == TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK) {
-            nextMajorShowerHere()?.let { (shower, peak) -> TimeTravelDestination(peak, shower.id) }
+            nextMajorShowerHere(from, context)?.let { (shower, peak) ->
+                TimeTravelDestination(peak, shower.id)
+            }
         } else {
-            resolve(type, timestamp)?.let { TimeTravelDestination(it, searchTarget) }
+            resolve(type, timestamp, from, context)?.let { TimeTravelDestination(it, searchTarget) }
         }
 
     /**
      * Resolves a picker event (its [type], and its [timestamp] if fixed) to its target instant.
-     * Relative events ("next full moon") resolve from the app clock's now, so while travelling
-     * they look forward from the visited time rather than snapping back to the present. Eclipses
-     * and shower peaks are always later than that, so picking one again after travelling to it
-     * moves on to the following one.
+     * Relative events ("next full moon") resolve from [from], by default the app clock's now, so
+     * while travelling they look forward from the visited time rather than snapping back to the
+     * present. Eclipses and shower peaks are always later than [from], so picking one again after
+     * travelling to it moves on to the following one. `NOW` is the wall clock whatever [from] is.
+     * [context] is where, in which zone and with which showers to search; by default the live ones.
      *
      * Null when there is nothing to go to: the sun doesn't rise or set within a day at the
-     * observer's [location] (v1's "sun will not set" toast), no eclipse is found within the
+     * observer's location (v1's "sun will not set" toast), no eclipse is found within the
      * search window, no major shower can be watched there, or the showers haven't loaded yet.
      */
     fun resolve(
         type: TimeTravelEventType,
         timestamp: Instant?,
+        from: Instant = timeController.now(),
+        context: ResolveContext = currentContext(),
     ): Instant? =
         when (type) {
             TimeTravelEventType.NOW -> timeController.wallNow()
-            TimeTravelEventType.NEXT_SUNRISE -> nextSunEvent(RiseSetIndicator.RISE)
-            TimeTravelEventType.NEXT_SUNSET -> nextSunEvent(RiseSetIndicator.SET)
+            TimeTravelEventType.NEXT_SUNRISE -> nextSunEvent(RiseSetIndicator.RISE, from, context)
+            TimeTravelEventType.NEXT_SUNSET -> nextSunEvent(RiseSetIndicator.SET, from, context)
             TimeTravelEventType.NEXT_FULL_MOON ->
-                nextLunarPhaseEvent(LunarPhase.FULL, timeController.now(), ephemeris)
+                nextLunarPhaseEvent(LunarPhase.FULL, from, ephemeris)
             TimeTravelEventType.NEXT_NEW_MOON ->
-                nextLunarPhaseEvent(LunarPhase.NEW, timeController.now(), ephemeris)
-            TimeTravelEventType.NEXT_LUNAR_ECLIPSE -> nextLunarEclipseHere()
-            TimeTravelEventType.NEXT_SOLAR_ECLIPSE -> nextSolarEclipseHere()
-            TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK -> nextMajorShowerHere()?.second
+                nextLunarPhaseEvent(LunarPhase.NEW, from, ephemeris)
+            TimeTravelEventType.NEXT_LUNAR_ECLIPSE -> nextLunarEclipseHere(from, context)
+            TimeTravelEventType.NEXT_SOLAR_ECLIPSE -> nextSolarEclipseHere(from, context)
+            TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK -> nextMajorShowerHere(from, context)?.second
             TimeTravelEventType.FIXED -> requireNotNull(timestamp) { "FIXED needs a timestamp" }
         }
 
-    private fun nextLunarEclipseHere(): Instant? {
-        val horizon = timeController.now() + LUNAR_ECLIPSE_SEARCH
+    private fun currentContext() = ResolveContext(location(), zone(), showers.value)
+
+    private fun nextLunarEclipseHere(
+        from: Instant,
+        context: ResolveContext,
+    ): Instant? {
+        val horizon = from + LUNAR_ECLIPSE_SEARCH
         return firstAhead(
-            search = { from -> nextVisibleLunarEclipse(from, location(), horizon) },
+            from,
+            search = { searchFrom ->
+                nextVisibleLunarEclipse(searchFrom, context.observer, horizon)
+            },
             time = { it.greatestEclipse },
             resumeFrom = { (it.penumbralEnd ?: it.greatestEclipse) + 1.hours },
         )?.greatestEclipse
     }
 
-    private fun nextSolarEclipseHere(): Instant? =
+    private fun nextSolarEclipseHere(
+        from: Instant,
+        context: ResolveContext,
+    ): Instant? =
         firstAhead(
-            search = { from ->
+            from,
+            search = { searchFrom ->
                 nextSolarEclipse(
-                    from,
-                    location(),
+                    searchFrom,
+                    context.observer,
                     SOLAR_ECLIPSE_MIN_OBSCURATION,
                     SOLAR_ECLIPSE_NEW_MOONS_SEARCHED,
                 )
@@ -210,10 +236,20 @@ class TimeTravelViewModel(
             resumeFrom = { it.visibleEnd + 1.hours },
         )?.greatestEclipse
 
-    private fun nextMajorShowerHere(): Pair<MeteorShower, Instant>? =
+    private fun nextMajorShowerHere(
+        from: Instant,
+        context: ResolveContext,
+    ): Pair<MeteorShower, Instant>? =
         firstAhead(
-            search = { from ->
-                nextMajorShowerPeak(from, showers.value, location(), zone(), ephemeris)
+            from,
+            search = { searchFrom ->
+                nextMajorShowerPeak(
+                    searchFrom,
+                    context.showers,
+                    context.observer,
+                    context.zone,
+                    ephemeris,
+                )
             },
             time = { (_, peak) -> peak },
             // The next day, so the search moves past this peak's date.
@@ -221,26 +257,30 @@ class TimeTravelViewModel(
         )
 
     /**
-     * The first event [search] finds whose [time] is still ahead of the app clock. The solvers also
+     * The first event [search] finds whose [time] is still ahead of [from]. The solvers also
      * return one under way, so when that is what comes back, searches again from [resumeFrom]:
      * that is past the event's end, so the second result is ahead too.
      */
     private fun <T : Any> firstAhead(
-        search: (from: Instant) -> T?,
+        from: Instant,
+        search: (searchFrom: Instant) -> T?,
         time: (T) -> Instant,
         resumeFrom: (T) -> Instant,
     ): T? {
-        val now = timeController.now()
-        val found = search(now) ?: return null
-        if (time(found) > now + ARRIVAL_SLACK) return found
+        val found = search(from) ?: return null
+        if (time(found) > from + ARRIVAL_SLACK) return found
         return search(resumeFrom(found))
     }
 
-    private fun nextSunEvent(indicator: RiseSetIndicator): Instant? =
+    private fun nextSunEvent(
+        indicator: RiseSetIndicator,
+        from: Instant,
+        context: ResolveContext,
+    ): Instant? =
         nextRiseSetTime(
             SolarSystemBody.SUN,
-            timeController.now(),
-            location(),
+            from,
+            context.observer,
             indicator,
             ephemeris,
         )
