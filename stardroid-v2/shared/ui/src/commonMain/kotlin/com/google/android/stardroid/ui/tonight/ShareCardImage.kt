@@ -19,6 +19,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -84,36 +85,42 @@ fun shareCardImageRefs(state: TonightState): List<String> =
 /**
  * The Tonight share poster (share-object-card.md section 9a): 1080 x 1350 px in the normal
  * palette, never the night one. It draws nothing without [TonightState.share]. [link] is the
- * localized home link; [appIcon] draws the app's icon in a square slot, as shared/ has no
- * launcher art of its own.
+ * localized home link; [appIcon] draws the app's icon in a square slot (none if null), as shared/
+ * has no launcher art of its own.
  */
 @Composable
 fun ShareCardImage(
     state: TonightState,
     link: String,
     images: ShareCardImages,
-    appIcon: @Composable () -> Unit,
+    appIcon: (@Composable () -> Unit)?,
     modifier: Modifier = Modifier,
 ) {
     val plan = shareCardPlan(state) ?: return
     CompositionLocalProvider(LocalDensity provides Density(CARD_DENSITY, fontScale = 1f)) {
         SkyMapTheme(nightMode = false) {
-            val description =
-                formattedStringResource(Res.string.share_card_description, plan.share.date)
-            Column(
-                modifier
-                    .size(CARD_WIDTH, CARD_HEIGHT)
-                    .background(MaterialTheme.colorScheme.surface)
-                    .padding(horizontal = 16.dp, vertical = 14.dp)
-                    .semantics(mergeDescendants = true) { contentDescription = description },
-                verticalArrangement = Arrangement.spacedBy(10.dp),
+            // The host may be a night-mode sheet; the theme swaps colours but not the inherited
+            // content colour, which Text without an explicit colour reads.
+            CompositionLocalProvider(
+                LocalContentColor provides MaterialTheme.colorScheme.onSurface,
             ) {
-                Title(plan.share.date)
-                plan.header?.let { NightWindow(it) }
-                Hero(plan.hero, images, Modifier.weight(1f))
-                TileRow(plan.tiles, images)
-                plan.next?.let { Next(it) }
-                Footer(link, appIcon)
+                val description =
+                    formattedStringResource(Res.string.share_card_description, plan.share.date)
+                Column(
+                    modifier
+                        .size(CARD_WIDTH, CARD_HEIGHT)
+                        .background(MaterialTheme.colorScheme.surface)
+                        .padding(horizontal = 16.dp, vertical = 14.dp)
+                        .semantics(mergeDescendants = true) { contentDescription = description },
+                    verticalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    Title(plan.share.date)
+                    plan.header?.let { NightWindow(it) }
+                    Hero(plan.hero, images, Modifier.weight(1f))
+                    TileRow(plan.tiles, images)
+                    plan.next?.let { Next(it) }
+                    Footer(link, appIcon)
+                }
             }
         }
     }

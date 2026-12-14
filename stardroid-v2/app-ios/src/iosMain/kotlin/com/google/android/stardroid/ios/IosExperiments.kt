@@ -24,7 +24,12 @@ private val IosDefaults: ExperimentConfig =
 // The flags the server may change on iOS: those with an iOS surface to switch. Add a flag here
 // with the feature that gives it one.
 private val ServerControlled: Set<Experiment> =
-    setOf(Experiment.SATELLITES, Experiment.NOTIFICATIONS, Experiment.ANNOUNCEMENTS)
+    setOf(
+        Experiment.SATELLITES,
+        Experiment.NOTIFICATIONS,
+        Experiment.ANNOUNCEMENTS,
+        Experiment.SHARE_OBJECT,
+    )
 
 internal fun iosExperiments(source: FlagSource): ExperimentConfig =
     FlagSourceExperimentConfig(source, IosDefaults, ServerControlled)

@@ -152,6 +152,17 @@ class TonightViewModelTest {
         }
 
     @Test
+    fun `a share tap logs one event with no parameters`() =
+        runTest(dispatcher) {
+            val analytics = FakeAnalytics()
+            viewModel(analytics = analytics).logShare()
+
+            val event = analytics.events.single()
+            assertThat(event.name).isEqualTo(AnalyticsEvents.TONIGHT_SHARE_EVENT)
+            assertThat(event.params).isEmpty()
+        }
+
+    @Test
     fun `it is hidden until opened and hidden again after closing`() =
         runTest(dispatcher) {
             val vm = viewModel()

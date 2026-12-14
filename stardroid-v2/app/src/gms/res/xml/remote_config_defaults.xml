@@ -16,6 +16,10 @@
         <value>false</value>
     </entry>
     <entry>
+        <key>share_object_enabled</key>
+        <value>false</value>
+    </entry>
+    <entry>
         <key>satellites_v2_enabled</key>
         <value>false</value>
     </entry>

@@ -268,15 +268,32 @@ coordinates, and no card when location is unknown. Two things still leak and are
 disc is mirrored in the southern hemisphere, and times reveal the sender's time zone. State both
 in the privacy review (§7).
 
+**Built (phase 0).** `TonightShareAction` (`shared/ui`) is what the platform supplies: the home
+link, the app icon and a `send(png, text)`. `TonightSheet` takes it as null when
+`Experiment.SHARE_OBJECT` is off. When it is set and `TonightState.share` is non-null (no
+location, no button), a 48 dp filled-tonal share icon button ends the title row; the date is a
+subtitle under "Tonight" (tonight-sheet-redesign.md section 4.1). A tap renders `ShareCardImage`
+at 1080x1350 through `OffscreenRenderer` (normal palette), and the platform sends the PNG with
+`tonight_share_text` ("My sky tonight. Get yours at <link>"; the map share keeps `share_text`).
+Android goes through `SkyShare.sendPng` (FileProvider and `ACTION_SEND`, with the image as
+`ClipData` so the chooser shows a thumbnail), iOS through `UIActivityViewController`. The flag
+defaults off and is server-controlled on both platforms. A tap logs `tonight_share_ev`
+(`TONIGHT_SHARE_EVENT`) with no parameters: no object, location or card contents. The Android
+chooser is titled "Share" (`share_chooser_title_neutral`); the sky share keeps "Share this sky".
+The poster's Moon tile reads the phase name over a bare percentage ("21%"), shorter than the
+sheet's "illuminated" wording, so it stays level with the other tiles.
+
 **Gaps in today's data.**
 1. **Done.** Moon phase name and waxing/waning are in `TonightState.share.moon`, from the
    ephemeris (`NightTimeline.moonIllumination` is null with no timeline, e.g. midnight sun). The
    tiles and the next event are in `share.tiles` and `share.next`.
 2. **Done.** `formatDate` is short ("Mon 7 Dec"); `TonightState.share.date` is the medium format
    with the year (`TonightWords.formatDateMedium`).
-3. The footer exists only on Android (`SkyShare.appendFooter`) and `share_text` is in `:app`
-   resources. Move both to `:shared:ui`. No handle strings yet.
-4. The pick arrives late (`PickState.Loading`): Share waits for `Card` or falls back.
+3. **Done.** The poster's footer (`ShareCardParts.Footer`), `share_text` and the handle are in
+   `:shared:ui`. The sky share's own bitmap footer stays in `SkyShare`; only the strings are
+   common.
+4. **Done.** The pick arrives late (`PickState.Loading`): the Share button is disabled until it
+   resolves, then the poster uses the `Card` or falls back.
 5. Showers and eclipses have no photo and need glyphs. Non-station satellites keep raw English
    names from the element sets.
 
@@ -299,7 +316,7 @@ links outlive any app update (D110).
 ## 11. Open questions
 
 - Is it acceptable to publish the celestial images on the site under their current licences?
-- Separate `SHARE_OBJECT` flag or reuse `SHARE_SKY`?
+- ~~Separate `SHARE_OBJECT` flag or reuse `SHARE_SKY`?~~ Settled: `SHARE_OBJECT` (`share_object_enabled`).
 - Should the Share button live on the card itself or in a card overflow, given the card is a
   small `AlertDialog` with Find/Close already?
 - Do we want per-object pages for the 78 starred entries, or only the planets, DSOs, showers,

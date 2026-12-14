@@ -40,8 +40,8 @@ import com.google.android.stardroid.ui.resources.app_name
 import com.google.android.stardroid.ui.resources.ic_layer_meteor_showers
 import com.google.android.stardroid.ui.resources.ic_layer_satellites
 import com.google.android.stardroid.ui.resources.ic_moon
-import com.google.android.stardroid.ui.resources.moon_widget_illumination
 import com.google.android.stardroid.ui.resources.share_card_handle
+import com.google.android.stardroid.ui.resources.share_card_moon_lit
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
@@ -74,7 +74,7 @@ internal fun TileRow(
 private fun MoonTile(moon: TonightMoon) {
     Tile(
         stringResource(moon.phase.nameRes()),
-        formattedStringResource(Res.string.moon_widget_illumination, moon.illuminationPercent),
+        formattedStringResource(Res.string.share_card_moon_lit, moon.illuminationPercent),
     ) {
         PhaseDisc(
             moon.illuminationPercent / 100f,
@@ -163,7 +163,7 @@ private fun Tile(
 @Composable
 internal fun Footer(
     link: String,
-    appIcon: @Composable () -> Unit,
+    appIcon: (@Composable () -> Unit)?,
 ) {
     val colors = MaterialTheme.colorScheme
     Row(
@@ -171,7 +171,7 @@ internal fun Footer(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        Box(Modifier.size(28.dp).clip(RoundedCornerShape(6.dp))) { appIcon() }
+        appIcon?.let { Box(Modifier.size(28.dp).clip(RoundedCornerShape(6.dp))) { it() } }
         Text(
             stringResource(Res.string.app_name),
             Modifier.weight(1f),
