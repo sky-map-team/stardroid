@@ -24,6 +24,7 @@ import com.google.android.stardroid.astronomy.nextSolarEclipse
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.events.SOLAR_ECLIPSE_MIN_OBSCURATION
+import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.events.nextMajorShowerPeak
 import com.google.android.stardroid.events.nextVisibleLunarEclipse
 import com.google.android.stardroid.math.LatLong
@@ -33,10 +34,12 @@ import com.google.android.stardroid.time.TimeTravelState
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -99,6 +102,19 @@ class TimeTravelViewModel(
 
     /** Playback rate in simulated seconds per wall second; 0 while frozen. */
     val rateSecondsPerSecond: StateFlow<Double> = timeController.rateSecondsPerSecond
+
+    private val _span = MutableStateFlow(ScrubberWindow.DEFAULT_SPAN)
+
+    /** The scrubber's zoom; kept for this ViewModel's life, so a later trip reuses it. */
+    val span: StateFlow<ScrubberSpan> = _span.asStateFlow()
+
+    private val _window = MutableStateFlow(windowAround(timeController.now(), _span.value))
+
+    /** The stretch of time the scrubber track shows. */
+    val window: StateFlow<TimeSpan> = _window.asStateFlow()
+
+    /** The present's place across [window] (0..1), or null when it is outside the window. */
+    fun nowMark(): Double? = ScrubberWindow.nowMark(_window.value, timeController.wallNow())
 
     /** The travel-aware clock readout for the time-player bar (fast ticks while travelling). */
     val currentTime: StateFlow<Instant> =
@@ -281,6 +297,7 @@ class TimeTravelViewModel(
     ) {
         trackTravel(eventKey)
         timeController.goTimeTravel(target)
+        recentre(target)
         _effects.tryEmit(TravelEffect.Travel(target))
         searchJob?.cancel()
         if (searchTarget != null) {
@@ -298,7 +315,10 @@ class TimeTravelViewModel(
     /** v1's "Start from now": travel to the present instant, frozen — no effects, as in v1. */
     fun goToNow() {
         trackTravel("now")
-        timeController.goTimeTravel(timeController.wallNow())
+        searchJob?.cancel()
+        val now = timeController.wallNow()
+        timeController.goTimeTravel(now)
+        recentre(now)
     }
 
     fun returnToRealTime() {
@@ -314,6 +334,44 @@ class TimeTravelViewModel(
         searchJob?.cancel()
         timeController.seekTo(target)
     }
+
+    /** Chooses the zoom and centres the window on the app clock's current time. */
+    fun setSpan(span: ScrubberSpan) {
+        _span.value = span
+        recentre(timeController.now())
+    }
+
+    /** Mid-drag: the thumb at [fraction] of the track (clamped) seeks the clock there. */
+    fun onScrub(fraction: Double) {
+        seekTo(ScrubberWindow.timeAt(_window.value, fraction))
+    }
+
+    /**
+     * Release at [fraction]: in the outer tenth the window moves to the time under the thumb.
+     * Tonight steps to the next or previous night instead, as the thumb cannot leave one, and the
+     * clock moves to that night's near edge so the thumb sits where the drag came from.
+     */
+    fun onScrubEnd(fraction: Double) {
+        if (!ScrubberWindow.shouldRecentre(fraction)) return
+        val window = _window.value
+        if (_span.value == ScrubberSpan.TONIGHT) {
+            val forward = ScrubberWindow.clamp(fraction) > 0.5
+            val next = ScrubberWindow.adjacentNight(window, forward, location(), ephemeris)
+            _window.value = next
+            seekTo(if (forward) next.start else next.end)
+        } else {
+            recentre(ScrubberWindow.timeAt(window, fraction))
+        }
+    }
+
+    private fun recentre(centre: Instant) {
+        _window.value = windowAround(centre, _span.value)
+    }
+
+    private fun windowAround(
+        centre: Instant,
+        span: ScrubberSpan,
+    ): TimeSpan = ScrubberWindow.windowFor(centre, span, location(), ephemeris)
 
     fun accelerate() = timeController.accelerate()
 

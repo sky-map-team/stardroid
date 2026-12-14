@@ -263,13 +263,33 @@ the answer to the question the user actually has.
 
 Chips select the span: **±3h / tonight / ±1d / ±1mo / ±1y** (the mockup uses ±6h / ±12h /
 ±1w / ±4mo to exercise the range). "Tonight" is the one worth calling out — not an instant
-like "next sunset" but a *window*, dusk → dawn, which is the single most common real
+like "next sunset" but a *window*, sunset → sunrise, which is the single most common real
 question and is currently three interactions away.
 
 ### Where the scrubber is centred
 
 On the time you travelled to. After a jump to 1969 the window sits around 1969; the "now"
 mark is drawn only when the present falls inside the window.
+
+### Window and drag rules (as built)
+
+- Spans are ±3h, Tonight, ±1d, ±1mo and ±1y (a month is 30 days, a year 365). The span is ±1d
+  at first and lasts as long as the view-model, not across restarts. Choosing one recentres the
+  window on the app clock's current time.
+- The window recentres on every `goTo` and `goToNow` (a preset, a picked date, "start from
+  now").
+- Tonight is `nightWindow`'s sunset to sunrise: the night containing the time, or the next one.
+  In the midnight sun it is the 24 hours centred on the time, so it can be scrubbed back; in the
+  polar night, solar noon to noon.
+- Dragging calls the view-model's `seekTo` with the fraction clamped to 0..1, so playback stops
+  and stays paused, and a pending preset search is dropped. On release, below 0.1 or above 0.9
+  recentres on the time under the thumb. Tonight cannot recentre inside one night, so it steps
+  to the next or previous night (in the midnight sun, 24 hours) and seeks the clock to that
+  night's near edge: its start going forward, its end going back. A step never starts before
+  the current window ends, nor ends after it starts. The middle 80% leaves the window alone.
+- The now mark is the present's fraction across the window, null when it is outside.
+- `nightWindow` runs on the calling thread at a span change, a trip or a release (one to three
+  calls, each about 720 samples). Move it to `Dispatchers.Default` if a profile shows it.
 
 ### Whole-day playback
 
@@ -666,30 +686,29 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
   lets two trails hold different frames at once, which a follow-the-anchor rule could not
   express.
 
-## Build status (2026-12-11)
+## Build status (2026-12-14)
 
-Enough to pick this work up cold. Delete this section once the PRs have merged and the open
-items have moved into the design above.
+Enough to pick this work up cold. Delete this section once the open items have moved into the
+design above.
 
 ### Pull requests
 
-All three are drafts and pass review with nothing blocking.
+| Slice | PR | State |
+|---|---|---|
+| 0, computed events | #1512 | merged |
+| 1, ground and sky anchors | #1513 | merged |
+| 2, player at the bottom | #1514 | merged |
+| 3, the scrubber | #1557 (tracking issue) | in progress, as stacked PRs |
 
-| Slice | PR | Branch | Base | Head reviewed |
-|---|---|---|---|---|
-| 0, computed events | #1512 | `feature/time-travel-computed-events` | `master` | `85c030c25` |
-| 1, ground and sky anchors | #1513 | `feature/time-travel-anchors` | `master` | `f817c1791` |
-| 2, player at the bottom | #1514 | `feature/time-travel-player` | #1513's branch | `01f6c066a` |
+Slice 3's first two pieces: `TimeController.seekTo` (#1575), then the window model and
+view-model state below. The scrubber UI, playback and the track's shading follow. Slices 4–6
+are not started.
 
-**Hold all three until the search release branch is cut** (search.md, Release plan): time
-travel ships in the release after search. Then merge #1512, then #1513, then retarget #1514
-to `master`. #1512 and #1514 conflict in the
-imports of `MapScreen.kt`; keep both sides.
+### Scrubber model
 
-All three were rebased onto search (on `master`) on 2026-12-13 and tested together on a
-Pixel 5, AR included. That moved the landscape AR shutter beside the action column.
-
-Slices 3–6 are not started.
+Built: `ScrubberWindow.kt` (the maths) and `TimeTravelViewModel`'s scrubber state (`span`,
+`window`, `setSpan`, `onScrub`, `onScrubEnd`, `nowMark()`). The rules are under "Window zoom"
+and "Where the scrubber is centred".
 
 ### Decided during the build
 

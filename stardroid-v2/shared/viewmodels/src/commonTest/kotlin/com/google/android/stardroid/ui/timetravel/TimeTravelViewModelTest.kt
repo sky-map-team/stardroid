@@ -18,6 +18,7 @@ import com.google.android.stardroid.astronomy.nextRiseSetTime
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
+import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.testing.assertThat
@@ -46,6 +47,7 @@ import kotlin.test.Test
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
 import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -524,6 +526,213 @@ class TimeTravelViewModelTest {
             advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
             runCurrent()
             assertThat(vm.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+            assertThat(targets).isEmpty()
+            readout.cancel()
+        }
+
+    @Test
+    fun `window starts at one day around the app clock`() =
+        testScope.runTest {
+            val vm = viewModel()
+            val now = Instant.fromEpochMilliseconds(EPOCH_MILLIS)
+            assertThat(vm.span.value).isEqualTo(ScrubberSpan.ONE_DAY)
+            assertThat(vm.window.value).isEqualTo(TimeSpan(now - 1.days, now + 1.days))
+            assertThat(vm.nowMark()).isEqualTo(0.5)
+        }
+
+    @Test
+    fun `a trip recentres the window on its target and drops the now mark`() =
+        testScope.runTest {
+            val vm = viewModel()
+            vm.goTo(TARGET)
+            assertThat(vm.window.value).isEqualTo(TimeSpan(TARGET - 1.days, TARGET + 1.days))
+            assertThat(vm.nowMark()).isNull()
+
+            val later = TARGET + 10.days
+            vm.goTo(later)
+            assertThat(vm.window.value).isEqualTo(TimeSpan(later - 1.days, later + 1.days))
+        }
+
+    @Test
+    fun `start from now recentres on the present`() =
+        testScope.runTest {
+            val vm = viewModel()
+            vm.goTo(TARGET)
+            vm.goToNow()
+            val now = Instant.fromEpochMilliseconds(EPOCH_MILLIS)
+            assertThat(vm.window.value).isEqualTo(TimeSpan(now - 1.days, now + 1.days))
+            assertThat(vm.nowMark()).isEqualTo(0.5)
+        }
+
+    @Test
+    fun `dragging seeks the clock - clamped - and stays paused`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            val readout = launchReadout(vm)
+            vm.accelerate()
+            val window = vm.window.value
+
+            vm.onScrub(0.6)
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(TARGET + 4.hours + 48.minutes)
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+
+            vm.onScrub(-0.5)
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(window.start)
+            vm.onScrub(3.0)
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(window.end)
+
+            vm.onScrubEnd(1.0)
+            advanceTimeBy(5_000L)
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+            assertThat(vm.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+            readout.cancel()
+        }
+
+    @Test
+    fun `releasing in the outer tenth recentres on the new time`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            val window = vm.window.value
+
+            vm.onScrub(0.95)
+            vm.onScrubEnd(0.95)
+            val released = window.start + (window.end - window.start) * 0.95
+            assertThat(vm.window.value)
+                .isEqualTo(TimeSpan(released - 1.days, released + 1.days))
+
+            val low = vm.window.value
+            vm.onScrubEnd(0.05)
+            val released2 = low.start + (low.end - low.start) * 0.05
+            assertThat(vm.window.value)
+                .isEqualTo(TimeSpan(released2 - 1.days, released2 + 1.days))
+        }
+
+    @Test
+    fun `releasing in the middle leaves the window alone`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            val window = vm.window.value
+            vm.onScrub(0.9)
+            vm.onScrubEnd(0.9)
+            vm.onScrubEnd(0.1)
+            vm.onScrubEnd(0.5)
+            assertThat(vm.window.value).isEqualTo(window)
+        }
+
+    @Test
+    fun `a chosen span recentres on the clock and outlives the trip`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            vm.setSpan(ScrubberSpan.THREE_HOURS)
+            assertThat(vm.window.value)
+                .isEqualTo(TimeSpan(TARGET - 3.hours, TARGET + 3.hours))
+
+            vm.returnToRealTime()
+            vm.goTo(TARGET + 1.days)
+            assertThat(vm.span.value).isEqualTo(ScrubberSpan.THREE_HOURS)
+            assertThat(vm.window.value)
+                .isEqualTo(TimeSpan(TARGET + 21.hours, TARGET + 27.hours))
+        }
+
+    @Test
+    fun `tonight follows the trip to the night of that time`() =
+        testScope.runTest {
+            val vm = viewModel(location = LONDON)
+            vm.setSpan(ScrubberSpan.TONIGHT)
+            val first = vm.window.value
+            vm.goTo(TARGET)
+            val second = vm.window.value
+            assertThat(second.start).isNotEqualTo(first.start)
+            assertThat(TARGET in second).isTrue()
+            assertThat(second.end - second.start).isAtLeast(14.hours)
+            assertThat(second.end - second.start).isAtMost(17.hours)
+        }
+
+    @Test
+    fun `releasing a tonight window at an edge steps to the adjacent night and seeks there`() =
+        testScope.runTest {
+            val vm = viewModel(location = LONDON)
+            vm.setSpan(ScrubberSpan.TONIGHT)
+            travelTo(vm, TARGET)
+            val readout = launchReadout(vm)
+            val night = vm.window.value
+
+            vm.onScrubEnd(0.95)
+            val next = vm.window.value
+            assertThat(next).isEqualTo(ScrubberWindow.adjacentNight(night, true, LONDON))
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(next.start)
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+
+            vm.onScrubEnd(0.5)
+            assertThat(vm.window.value).isEqualTo(next)
+
+            vm.onScrubEnd(0.05)
+            val back = vm.window.value
+            assertThat((back.start - night.start).absoluteValue).isAtMost(1.minutes)
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(back.end)
+
+            vm.onScrubEnd(0.05)
+            val previous = vm.window.value
+            assertThat(night.start - previous.start).isAtLeast(24.hours - 10.minutes)
+            assertThat(night.start - previous.start).isAtMost(24.hours + 10.minutes)
+            readout.cancel()
+        }
+
+    @Test
+    fun `releasing at NaN does nothing`() =
+        testScope.runTest {
+            val vm = viewModel()
+            val window = vm.window.value
+            vm.onScrubEnd(Double.NaN)
+            assertThat(vm.window.value).isEqualTo(window)
+        }
+
+    @Test
+    fun `dragging during the glide drops the pending search target`() =
+        testScope.runTest {
+            val vm = viewModel()
+            val targets = mutableListOf<CelestialObjectId>()
+            backgroundScope.launch { vm.searchTargets.collect { targets += it } }
+            val readout = launchReadout(vm)
+
+            vm.goTo(TARGET, searchTarget = SUN_ID)
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS / 2)
+            runCurrent()
+            vm.onScrub(0.5)
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+            runCurrent()
+            assertThat(targets).isEmpty()
+            readout.cancel()
+        }
+
+    @Test
+    fun `start from now drops a pending search target`() =
+        testScope.runTest {
+            val vm = viewModel()
+            val targets = mutableListOf<CelestialObjectId>()
+            backgroundScope.launch { vm.searchTargets.collect { targets += it } }
+            val readout = launchReadout(vm)
+
+            vm.goTo(TARGET, searchTarget = SUN_ID)
+            vm.goToNow()
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+            runCurrent()
             assertThat(targets).isEmpty()
             readout.cancel()
         }
