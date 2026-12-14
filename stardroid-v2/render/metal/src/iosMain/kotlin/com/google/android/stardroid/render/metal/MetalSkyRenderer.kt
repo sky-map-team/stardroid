@@ -28,12 +28,13 @@ import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.LineStrips
 import com.google.android.stardroid.render.api.PointVertices
 import com.google.android.stardroid.render.api.RenderState
+import com.google.android.stardroid.render.api.SceneViews
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyGradient
-import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.SkyRenderer
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.Viewport
+import com.google.android.stardroid.render.api.alignedWith
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.Foundation.NSProcessInfo
 import platform.Metal.MTLBufferProtocol
@@ -232,7 +233,7 @@ class MetalSkyRenderer(
 
         // The sky behind everything, skipped in night mode and while the background is
         // transparent, where an opaque sky would wall off the camera — as in GLES3.
-        val gradient = state.drawnSkyGradient
+        val gradient = state.drawnSkyGradient?.alignedWith(camera)
         val viewRay = viewRay(camera, viewport)
         if (gradient != null) {
             encoder.setRenderPipelineState(pipelines.sky)
@@ -241,9 +242,10 @@ class MetalSkyRenderer(
             encoder.drawPrimitives(MTLPrimitiveTypeTriangleStrip, 0u, 4u)
         }
 
-        val limit = FrameLimit.of(state, camera.fovDeg)
-        val frame = frameUniforms(camera, state, viewport, limit)
-        val projection = SkyProjection(camera, viewport)
+        // Sky and ground-frame scenes both draw from this one camera snapshot (#1586).
+        val views = SceneViews(camera, viewport, FrameLimit.of(state, camera.fovDeg))
+        val skyFrame = frameUniforms(views.sky, state, viewport)
+        val groundFrame = views.ground?.let { frameUniforms(it, state, viewport) }
         val nowMillis = (NSProcessInfo.processInfo.systemUptime * 1000.0).toLong()
         var animating = false
         // The ground draws part-way through the layers, as in GLES3: after everything it should
@@ -252,25 +254,28 @@ class MetalSkyRenderer(
         var groundDrawn = false
         for ((layerId, scene) in order) {
             if (!groundDrawn && scene.depth >= LayerScene.GROUND_DEPTH) {
-                drawGround(encoder, state, viewRay)
+                drawGround(encoder, gradient, viewRay)
                 groundDrawn = true
             }
+            val view = views.forScene(scene)
+            val frame = if (view === views.ground) groundFrame else skyFrame
+            if (view == null || frame == null) continue
             val gpu = layers[layerId] ?: continue
             gpu.lines?.let { drawIndexed(encoder, pipelines.line, it, frame) }
             // Glow-only points under the images, so a planet hides its own glow wherever it is
             // drawn larger than it.
             drawPoints(encoder, gpu, frame, 0, gpu.glowCount)
-            drawImages(encoder, scene.images, frame, camera, viewport, limit)
+            drawImages(encoder, scene.images, frame, view.camera, viewport, view.limit)
             drawPoints(encoder, gpu, frame, gpu.glowCount, (gpu.points?.count ?: 0) - gpu.glowCount)
 
             // Icons: one run per image, which the layer claimed when it was built.
             sprites.clear()
             gpu.icons.layout(
-                camera,
-                projection,
+                view.camera,
+                view.projection,
                 viewport,
                 sprites,
-                limit,
+                view.limit,
             )
             drawSprites(encoder, viewport, state, haloTexels = 0f) { ref ->
                 images[gpu.icons.refs[ref]]?.let { it to NO_TEXEL }
@@ -284,11 +289,11 @@ class MetalSkyRenderer(
             labelFrame.layout(
                 labelGpu.atlas,
                 fader,
-                camera,
-                projection,
+                view.camera,
+                view.projection,
                 viewport,
                 sprites,
-                limit,
+                view.limit,
             )
             fader.endFrame()
             animating = animating || fader.animating
@@ -298,7 +303,7 @@ class MetalSkyRenderer(
                 texture to floatArrayOf(1f / pageSize.widthPx, 1f / pageSize.heightPx)
             }
         }
-        if (!groundDrawn) drawGround(encoder, state, viewRay)
+        if (!groundDrawn) drawGround(encoder, gradient, viewRay)
         // The one place a still scene asks for another frame, and only while a fade is moving.
         if (animating) onAnimating()
     }
@@ -309,10 +314,10 @@ class MetalSkyRenderer(
      */
     private fun drawGround(
         encoder: MTLRenderCommandEncoderProtocol,
-        state: RenderState,
+        gradient: SkyGradient?,
         viewRay: FloatArray,
     ) {
-        val gradient = state.drawnSkyGradient ?: return
+        if (gradient == null) return
         encoder.setRenderPipelineState(pipelines.ground)
         encoder.setFragmentFloats(viewRay, 0)
         encoder.setFragmentFloats(groundUniforms(gradient), 1)
@@ -503,13 +508,13 @@ class MetalSkyRenderer(
     // ---- uniforms (layouts match common.metal, sky.metal and image.metal) --------------------
 
     private fun frameUniforms(
-        camera: SkyCamera,
+        view: SceneViews.View,
         state: RenderState,
         viewport: Viewport,
-        limit: FrameLimit,
     ): FloatArray {
+        val limit = view.limit
         val out = FloatArray(FRAME_UNIFORM_FLOATS)
-        SkyProjection(camera, viewport).viewProjection.toFloatArray().copyInto(out)
+        view.projection.viewProjection.toFloatArray().copyInto(out)
         out[16] = viewport.widthPx.toFloat()
         out[17] = viewport.heightPx.toFloat()
         out[18] = viewport.density

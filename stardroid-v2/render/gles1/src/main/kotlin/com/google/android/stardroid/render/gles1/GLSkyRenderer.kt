@@ -12,17 +12,19 @@ package com.google.android.stardroid.render.gles1
 import android.graphics.Bitmap
 import android.opengl.GLSurfaceView
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.FrameLimit
 import com.google.android.stardroid.render.api.Ground
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.RendererInfo
+import com.google.android.stardroid.render.api.SceneViews
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyGradient
-import com.google.android.stardroid.render.api.SkyProjection
 import com.google.android.stardroid.render.api.SkyRenderer
 import com.google.android.stardroid.render.api.Viewport
+import com.google.android.stardroid.render.api.alignedWith
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
 import javax.microedition.khronos.egl.EGLConfig
@@ -75,6 +77,9 @@ class GLSkyRenderer(
     // and rebuilt only when scenesVersion changes rather than allocating a sorted copy per frame.
     private var drawOrder: List<Pair<LayerId, LayerScene>> = emptyList()
     private var drawOrderVersion = -1L
+
+    /** The view-projection last loaded into `GL_PROJECTION` this frame, compared by identity. */
+    private var loadedViewProj: FloatArray? = null
 
     // GL-thread-only: the RenderState projection point buffers bake in (see the point-drawing
     // step in onDrawFrame). Reallocated only when those fields change, so a steady-state frame
@@ -246,16 +251,17 @@ class GLSkyRenderer(
             CameraScrimDrawer.draw(gl, state.cameraScrim.toFloat())
         }
 
-        val projection = SkyProjection(camera, viewport)
-        gl.glMatrixMode(GL10.GL_PROJECTION)
-        gl.glLoadMatrixf(projection.viewProjection.toFloatArray(), 0)
-        gl.glMatrixMode(GL10.GL_MODELVIEW)
-        gl.glLoadIdentity()
+        // Sky and ground-frame scenes both draw from this one camera snapshot (#1586). GLES1
+        // bakes magnitude fades into its buffers, so it has no per-frame limit to carry.
+        val views = SceneViews(camera, viewport, FrameLimit.NONE)
+        val skyViewProj = views.sky.projection.viewProjection.toFloatArray()
+        val groundViewProj = views.ground?.projection?.viewProjection?.toFloatArray()
+        loadViewProjection(gl, skyViewProj)
 
         // 0. The sky-gradient dome goes behind everything (v1 gave its SkyBox MIN_VALUE depth)
         // and is skipped entirely in night mode, as v1's SkyBox.drawInternal was — and while
         // the background is transparent, where an opaque dome would wall off the camera.
-        val gradient = state.drawnSkyGradient
+        val gradient = state.drawnSkyGradient?.alignedWith(camera)
         if (gradient != null) {
             val buffers =
                 skyGradientBuffers
@@ -291,9 +297,14 @@ class GLSkyRenderer(
         for (i in drawOrder.indices) {
             val (layerId, scene) = drawOrder[i]
             if (!groundDrawn && scene.depth >= LayerScene.GROUND_DEPTH) {
-                drawGround(gl, state, gradient)
+                loadViewProjection(gl, skyViewProj)
+                drawGround(gl, gradient)
                 groundDrawn = true
             }
+            val view = views.forScene(scene)
+            val viewProj = if (view === views.ground) groundViewProj else skyViewProj
+            if (view == null || viewProj == null) continue
+            loadViewProjection(gl, viewProj)
 
             // 1. Lines. Night mode is applied per segment at draw time, so line geometry
             // depends on no RenderState field at all — the state key is a constant.
@@ -305,7 +316,7 @@ class GLSkyRenderer(
 
             // 2. Images
             val imageGpu = cachedImage(gl, layerId, scene)
-            ImageDrawer.draw(gl, imageGpu, textureCache, camera, viewport, state.nightMode)
+            ImageDrawer.draw(gl, imageGpu, textureCache, view.camera, viewport, state.nightMode)
 
             // 3. Points. Color (night mode, magnitude fade) is baked per vertex, so those two
             // fields are the key (cached in the pointKey field); labelScaleFactor changes must
@@ -322,17 +333,33 @@ class GLSkyRenderer(
                 gl,
                 iconGpu,
                 textureCache,
-                camera,
-                projection,
+                view.camera,
+                view.projection,
                 viewport,
                 state.nightMode,
             )
 
             // 4. Labels
             val labelGpu = cachedLabel(gl, layerId, scene, state, viewport.density)
-            LabelDrawer.draw(gl, labelGpu, camera, projection, viewport, state)
+            LabelDrawer.draw(gl, labelGpu, view.camera, view.projection, viewport, state)
         }
-        if (!groundDrawn) drawGround(gl, state, gradient)
+        if (!groundDrawn) {
+            loadViewProjection(gl, skyViewProj)
+            drawGround(gl, gradient)
+        }
+    }
+
+    /** Loads [viewProj] unless it is already current; the ground and sky scenes alternate. */
+    private fun loadViewProjection(
+        gl: GL10,
+        viewProj: FloatArray,
+    ) {
+        if (viewProj === loadedViewProj) return
+        gl.glMatrixMode(GL10.GL_PROJECTION)
+        gl.glLoadMatrixf(viewProj, 0)
+        gl.glMatrixMode(GL10.GL_MODELVIEW)
+        gl.glLoadIdentity()
+        loadedViewProj = viewProj
     }
 
     /**
@@ -348,7 +375,6 @@ class GLSkyRenderer(
      */
     private fun drawGround(
         gl: GL10,
-        state: RenderState,
         gradient: SkyGradient?,
     ) {
         if (gradient == null) return

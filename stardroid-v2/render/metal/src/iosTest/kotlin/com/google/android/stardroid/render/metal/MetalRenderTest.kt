@@ -14,6 +14,7 @@ import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ChartHalo
 import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.Ground
+import com.google.android.stardroid.render.api.GroundFrame
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
@@ -22,6 +23,7 @@ import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.Rgba
+import com.google.android.stardroid.render.api.SceneFrame
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyGradient
 import com.google.android.stardroid.render.api.StellarRamps
@@ -535,6 +537,56 @@ class MetalRenderTest {
         val shallowColumn = 433
         assertThat(frame.red(horizonColumn, frame.brightestRow(horizonColumn))).isGreaterThan(250)
         assertThat(frame.red(shallowColumn, frame.brightestRow(shallowColumn))).isLessThan(235)
+    }
+
+    @Test
+    fun aGroundFrameSceneDrawsWhereItsSkyDirectionsWould() {
+        // A tilted observer frame (#1586): the same horizon drawn as a ground-frame scene placed by
+        // the camera, and as sky-frame geometry rotated by hand, must land on the same pixels.
+        val up = Vector3(0.2, 0.1, 1.0).normalized()
+        val north = (Vector3(-0.3, 1.0, 0.0) - up * (Vector3(-0.3, 1.0, 0.0) dot up)).normalized()
+        val groundToSky = GroundFrame.groundToSky(north, north cross up, up)
+        // Looking a little below due north-east, so the line crosses the frame on a slant.
+        val los = groundToSky * GroundFrame.direction(-5.0, 30.0)
+        val camera =
+            SkyCamera(
+                los,
+                (up - los * (up dot los)).normalized(),
+                fovDeg = 60.0,
+                groundToSky = groundToSky,
+            )
+        val horizon = (0..36).map { GroundFrame.direction(0.0, it * 10.0) }
+
+        fun render(scene: LayerScene): Frame {
+            val renderer = MetalSkyRenderer(device, density = 2f)
+            renderer.setCamera(camera)
+            renderer.submit(LayerId("horizon"), scene)
+            return renderOffscreen(device, renderer, 640, 360)
+        }
+        val ground =
+            render(
+                LayerScene(
+                    90,
+                    lines = listOf(LinePrimitive(horizon, Rgba.WHITE, 2.0)),
+                    frame = SceneFrame.GROUND,
+                ),
+            )
+        val sky =
+            render(
+                LayerScene(
+                    90,
+                    lines =
+                        listOf(
+                            LinePrimitive(horizon.map { groundToSky * it }, Rgba.WHITE, 2.0),
+                        ),
+                ),
+            )
+        ground.savePng("ground-frame-horizon")
+        for (column in listOf(100, 320, 540)) {
+            val row = sky.brightestRow(column)
+            assertThat(sky.red(column, row)).isGreaterThan(200)
+            assertThat(abs(ground.brightestRow(column) - row)).isAtMost(1)
+        }
     }
 
     private companion object {
