@@ -77,7 +77,7 @@ fun skyBrightnessSpans(
 
 /**
  * One entry per local day of [zone] that [span] touches, each over the whole day, from 30-minute
- * Sun samples. For long windows, where the 5-minute path is too dear.
+ * Sun samples. For long windows, where the 5-minute path costs too much.
  */
 fun dailySkyBrightness(
     span: TimeSpan,
@@ -160,10 +160,7 @@ private fun localDays(
     }.map { date ->
         val start = date.atStartOfDayIn(zone)
         val end = date.plus(1, DateTimeUnit.DAY).atStartOfDayIn(zone)
-        val samples =
-            generateSequence(
-                start + DAY_STEP / 2,
-            ) { it + DAY_STEP }.takeWhile { it < end }
-        LocalDay(date, start, end, samples.toList())
+        val samples = generateSequence(start + DAY_STEP / 2) { it + DAY_STEP }
+        LocalDay(date, start, end, samples.takeWhile { it < end }.toList())
     }.toList()
 }
