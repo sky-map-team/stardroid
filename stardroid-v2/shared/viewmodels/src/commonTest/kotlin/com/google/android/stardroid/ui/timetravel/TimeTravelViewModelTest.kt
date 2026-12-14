@@ -485,6 +485,23 @@ class TimeTravelViewModelTest {
         }
 
     @Test
+    fun `the live now mark advances while time is paused`() =
+        testScope.runTest {
+            val vm = viewModel()
+            vm.setSpan(ScrubberSpan.THREE_HOURS)
+            val marks = mutableListOf<Double?>()
+            backgroundScope.launch { vm.liveNowMark.collect { marks += it } }
+            runCurrent()
+            val first = vm.liveNowMark.value
+
+            advanceTimeBy(30.minutes)
+            runCurrent()
+            // The window stayed put, so the wall clock moved the present along it.
+            assertTrue(vm.liveNowMark.value!! > first!!)
+            assertTrue(marks.size > 2)
+        }
+
+    @Test
     fun `start from now recentres on the present`() =
         testScope.runTest {
             val vm = viewModel()

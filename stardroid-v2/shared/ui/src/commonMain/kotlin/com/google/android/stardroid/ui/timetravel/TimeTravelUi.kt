@@ -139,6 +139,7 @@ fun TimeTravelPlayer(
     val rate by viewModel.rateSecondsPerSecond.collectAsStateWithLifecycle()
     val span by viewModel.span.collectAsStateWithLifecycle()
     val window by viewModel.window.collectAsStateWithLifecycle()
+    val nowMark by viewModel.liveNowMark.collectAsStateWithLifecycle()
     val formatter = rememberDateTimeFormatter()
     val sweeping = rate != 0.0
     val density = LocalDensity.current
@@ -226,7 +227,7 @@ fun TimeTravelPlayer(
             TimeScrubberTrack(
                 window = window,
                 time = currentTime,
-                nowFraction = viewModel.nowMark(),
+                nowFraction = nowMark,
                 onScrub = viewModel::onScrub,
                 onScrubEnd = viewModel::onScrubEnd,
             )

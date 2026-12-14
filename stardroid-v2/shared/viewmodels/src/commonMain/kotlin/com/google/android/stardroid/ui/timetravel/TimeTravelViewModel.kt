@@ -31,7 +31,9 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.time.TimeController
 import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelState
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -41,6 +43,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.Instant
@@ -51,6 +55,8 @@ import kotlin.time.Duration.Companion.minutes
 
 /** About 20 years: places such as Tokyo can wait longer than the solver's default for one. */
 private const val SOLAR_ECLIPSE_NEW_MOONS_SEARCHED = 250
+
+private val NOW_MARK_REFRESH = 1.minutes
 
 /** Only bounds the search: a lunar eclipse with the Moon up comes far sooner everywhere. */
 private val LUNAR_ECLIPSE_SEARCH = (20 * 365).days
@@ -108,6 +114,22 @@ class TimeTravelViewModel(
 
     /** The present's place across [window] (0..1), or null when it is outside the window. */
     fun nowMark(): Double? = ScrubberWindow.nowMark(_window.value, timeController.wallNow())
+
+    /**
+     * [nowMark] kept current: re-read every [NOW_MARK_REFRESH] and whenever the window moves, so
+     * the mark keeps advancing while time is paused. Idle while nothing collects it.
+     */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    val liveNowMark: StateFlow<Double?> =
+        _window
+            .flatMapLatest {
+                flow {
+                    while (true) {
+                        emit(nowMark())
+                        delay(NOW_MARK_REFRESH)
+                    }
+                }
+            }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), nowMark())
 
     /** The travel-aware clock readout for the time-player bar (fast ticks while travelling). */
     val currentTime: StateFlow<Instant> =
