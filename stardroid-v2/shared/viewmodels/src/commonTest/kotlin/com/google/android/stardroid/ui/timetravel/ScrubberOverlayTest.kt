@@ -33,6 +33,7 @@ import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
+import kotlin.test.assertSame
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -72,6 +73,8 @@ class ScrubberOverlayTest {
         compute: CoroutineDispatcher = StandardTestDispatcher(scope.testScheduler),
         stepDays: Int = 1,
         failResolve: Boolean = false,
+        failObjectRef: Boolean = false,
+        logError: (String, Throwable) -> Unit = { _, _ -> },
     ) {
         val window = MutableStateFlow(SHORT)
         val location = MutableStateFlow<LatLong?>(PLACE)
@@ -98,8 +101,12 @@ class ScrubberOverlayTest {
                     // One per step, so iteration walks forward and stops at the window's end.
                     TimeTravelDestination(from + stepDays.days, preset.searchTarget)
                 },
-                objectRef = { ScrubberObjectRef(null, null) },
+                objectRef = {
+                    check(!failObjectRef) { "lookup failed" }
+                    ScrubberObjectRef(null, null)
+                },
                 ephemeris = ephemeris,
+                logError = logError,
             )
 
         init {
@@ -172,7 +179,7 @@ class ScrubberOverlayTest {
             runCurrent()
 
             val state = f.overlay.state.value
-            assertThat(state.bands).isEqualTo(bands)
+            assertSame(bands, state.bands)
             assertThat(f.resolvedFrom.size).isEqualTo(resolves)
             assertThat(state.objectUp).isNotEmpty()
         }
@@ -266,6 +273,7 @@ class ScrubberOverlayTest {
             val ticks = f.overlay.state.value.ticks
             assertThat(ticks.any { it.at > year.start + 547.days }).isTrue()
             assertThat(ticks.all { it.at <= year.end }).isTrue()
+            assertThat(year.end - ticks.last().at < 30.days).isTrue()
         }
 
     @Test
@@ -318,6 +326,7 @@ class ScrubberOverlayTest {
                 )
             runCurrent()
             val calls = f.ephemeris.calls
+            assertThat(f.contexts).isNotEmpty()
             assertThat(f.contexts.all { it.observer == PLACE && it.showers.isEmpty() }).isTrue()
 
             val showers = listOf(PERSEIDS)
@@ -341,6 +350,32 @@ class ScrubberOverlayTest {
 
             assertThat(f.overlay.state.value.bands).isNotEmpty()
             assertThat(f.overlay.state.value.ticks).isEmpty()
+        }
+
+    @Test
+    fun `a failing object lookup keeps the bands and ticks`() =
+        runTest {
+            val errors = mutableListOf<Throwable>()
+            val f =
+                Fixture(
+                    this,
+                    presets = listOf(TimeTravelPreset(TimeTravelEventType.FIXED, T0, MOON)),
+                    failObjectRef = true,
+                    logError = { _, e -> errors += e },
+                )
+            f.selected.value = MOON
+            runCurrent()
+
+            val state = f.overlay.state.value
+            assertThat(state.bands).isNotEmpty()
+            assertThat(state.ticks).isNotEmpty()
+            assertThat(state.objectUp).isEmpty()
+            assertThat(errors).isNotEmpty()
+
+            val other = TimeSpan(T0 - 2.hours, T0 + 2.hours)
+            f.window.value = other
+            runCurrent()
+            assertThat(f.overlay.state.value.window).isEqualTo(other)
         }
 
     @Test

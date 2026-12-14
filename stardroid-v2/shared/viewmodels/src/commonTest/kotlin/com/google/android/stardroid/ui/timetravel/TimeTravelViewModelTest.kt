@@ -149,6 +149,41 @@ class TimeTravelViewModelTest {
         }
 
     @Test
+    fun `resolve searches against the context it is given`() =
+        testScope.runTest {
+            val vm = viewModel(LatLong(-33.9, 151.2))
+            val elsewhere = LatLong(51.5, -0.1)
+            val from = Instant.fromEpochMilliseconds(EPOCH_MILLIS)
+            val context = ResolveContext(elsewhere, TimeZone.UTC, listOf(PERSEIDS))
+
+            assertThat(vm.resolve(TimeTravelEventType.NEXT_SUNSET, null, from, context))
+                .isEqualTo(
+                    nextRiseSetTime(
+                        SolarSystemBody.SUN,
+                        from,
+                        elsewhere,
+                        RiseSetIndicator.SET,
+                        KeplerianEphemeris,
+                    ),
+                )
+            val destination =
+                vm.resolveDestination(
+                    TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK,
+                    null,
+                    null,
+                    from,
+                    context,
+                )
+            assertNotNull(destination)
+            assertThat(destination.searchTarget).isEqualTo(PERSEIDS.id)
+            val noShowers = context.copy(showers = emptyList())
+            assertThat(
+                vm.resolve(TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK, null, from, noShowers),
+            )
+                .isNull()
+        }
+
+    @Test
     fun `a solar eclipse under way at the start moves on to the next one`() =
         testScope.runTest {
             val vm = viewModel(LatLong(40.0, -100.0))

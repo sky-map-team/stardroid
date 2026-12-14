@@ -239,12 +239,12 @@ NAUTICAL / ASTRONOMICAL / NIGHT, thresholds at the Sun's rise/set altitude, -6, 
 the event ticks for a window and selected object, computed on `Dispatchers.Default` and cached
 per window (the object strip cached separately, so changing object leaves the bands alone). A new
 window cancels the old one's work. Windows up to 3 days use the fine path, longer ones the daily
-path. Ticks are the picker's presets resolved *forward from the window start* (lunar phases and
-the like iterated, with a cap per type), plus the fixed historical events inside the window; Sun
-rise/set ticks appear only on windows up to 3 days. Presets are found from the window start onward, so the whole window gets them, and nothing
-before the start is searched. Ticks are searched against the location, zone and meteor showers
-the overlay was computed for, and appear in a second stage after the bands. Eclipse searches are the dear ones, hence off the
-main thread and cached.
+path. Ticks are the picker's presets, searched from just before the window start; only occurrences
+inside the window are kept, and each type stops at its cap. The fixed historical events inside the
+window are added, and Sun rise/set ticks appear only on windows up to 3 days. Nothing before the
+start is searched. Ticks are searched against the location, zone and meteor showers the overlay was
+computed for, and appear in a second stage after the bands. Eclipse searches are the dear ones,
+hence off the main thread and cached.
 
 So "when should I go outside to see Mars?" is answered by *looking at the control* — the
 amber strip overlapping the dark band. No dragging required, and it turns a control into

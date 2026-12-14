@@ -49,7 +49,7 @@ private val FINE_PATH_MAX = 3.days
 /** Sun rise/set ticks only help on windows this short; past it they are a comb. */
 private val SUN_TICKS_MAX = 3.days
 
-/** Windows cached so flipping between zoom chips does not recompute. */
+/** Entries kept per cache, so flipping between zoom chips or objects does not recompute. */
 private const val CACHE_SIZE = 8
 
 /** Past the occurrence just found, so the next search moves on to the following one. */
@@ -129,7 +129,7 @@ private data class TickKey(
 )
 
 private data class ObjectKey(
-    val bands: BandKey,
+    val bandKey: BandKey,
     val id: CelestialObjectId,
 )
 
@@ -174,6 +174,7 @@ class ScrubberOverlay(
     ) -> TimeTravelDestination?,
     private val objectRef: suspend (CelestialObjectId) -> ScrubberObjectRef?,
     private val ephemeris: Ephemeris,
+    private val logError: (message: String, cause: Throwable) -> Unit = { _, _ -> },
 ) {
     // Touched only inside the transformLatest block, which runs one at a time.
     private val bandCache = LinkedHashMap<BandKey, Bands>()
@@ -201,19 +202,22 @@ class ScrubberOverlay(
                 try {
                     val span = inputs.window
                     val bandKey = BandKey(span, here, inputs.zone)
-                    val bands =
-                        bandCache[bandKey] ?: withContext(dispatcher) { computeBands(bandKey) }
-                    putBounded(bandCache, bandKey, bands)
+                    val bands = cached(bandCache, bandKey) { computeBands(bandKey) }
                     val strip =
                         inputs.id?.let { id ->
-                            val key = ObjectKey(bandKey, id)
-                            objectCache[key]
-                                ?: withContext(dispatcher) { computeStrip(key) }.also {
-                                    putBounded(objectCache, key, it)
-                                }
+                            try {
+                                val key = ObjectKey(bandKey, id)
+                                cached(objectCache, key) { computeStrip(key) }
+                            } catch (e: CancellationException) {
+                                throw e
+                            } catch (e: Exception) {
+                                // Not cached, so the next try asks again.
+                                logError("Object strip failed", e)
+                                ObjectStrip.NONE
+                            }
                         } ?: ObjectStrip.NONE
                     val tickKey = TickKey(span, ResolveContext(here, inputs.zone, inputs.showers))
-                    val cachedTicks = tickCache[tickKey]
+                    val cachedTicks = tickCache.getAndRefresh(tickKey)
                     latest = overlay(span, bands, strip, cachedTicks.orEmpty())
                     emit(latest)
                     if (cachedTicks == null) {
@@ -225,7 +229,8 @@ class ScrubberOverlay(
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    // A failed search should not blank the track; keep what was drawn.
+                    // Whatever stage failed, keep the stages already drawn.
+                    logError("Scrubber overlay failed", e)
                     emit(latest)
                 }
             }.stateIn(scope, SharingStarted.WhileSubscribed(), ScrubberOverlayState.EMPTY)
@@ -237,6 +242,9 @@ class ScrubberOverlay(
         ticks: List<ScrubberTick>,
     ) = ScrubberOverlayState(span, bands.fine, bands.daily, strip.up, strip.darkHours, ticks)
 
+    private fun <K, V> LinkedHashMap<K, V>.getAndRefresh(key: K): V? =
+        remove(key)?.also { this[key] = it }
+
     private fun <K, V> putBounded(
         cache: LinkedHashMap<K, V>,
         key: K,
@@ -245,6 +253,15 @@ class ScrubberOverlay(
         cache.remove(key)
         cache[key] = value
         if (cache.size > CACHE_SIZE) cache.remove(cache.keys.first())
+    }
+
+    private suspend fun <K, V> cached(
+        cache: LinkedHashMap<K, V>,
+        key: K,
+        compute: suspend () -> V,
+    ): V {
+        cache.getAndRefresh(key)?.let { return it }
+        return withContext(dispatcher) { compute() }.also { putBounded(cache, key, it) }
     }
 
     private fun isFine(span: TimeSpan) = span.end - span.start <= FINE_PATH_MAX
@@ -257,7 +274,7 @@ class ScrubberOverlay(
         }
 
     private suspend fun computeStrip(key: ObjectKey): ObjectStrip {
-        val (span, here, zone) = key.bands
+        val (span, here, zone) = key.bandKey
         val ref = objectRef(key.id) ?: return ObjectStrip.NONE
         val position =
             objectSkyPosition(key.id, ref.parent, ref.position, here, ephemeris)
@@ -277,17 +294,25 @@ class ScrubberOverlay(
         val span = key.window
         val showSun = span.end - span.start <= SUN_TICKS_MAX
         return presets.flatMap { preset ->
-            when (preset.type) {
-                TimeTravelEventType.NOW -> emptyList()
-                TimeTravelEventType.FIXED ->
-                    listOfNotNull(
-                        preset.timestamp
-                            ?.takeIf { it in span }
-                            ?.let { ScrubberTick(preset.type, it, preset.searchTarget) },
-                    )
-                TimeTravelEventType.NEXT_SUNRISE, TimeTravelEventType.NEXT_SUNSET ->
-                    if (showSun) occurrences(preset, span, key.context) else emptyList()
-                else -> occurrences(preset, span, key.context)
+            try {
+                when (preset.type) {
+                    TimeTravelEventType.NOW -> emptyList()
+                    TimeTravelEventType.FIXED ->
+                        listOfNotNull(
+                            preset.timestamp
+                                ?.takeIf { it in span }
+                                ?.let { ScrubberTick(preset.type, it, preset.searchTarget) },
+                        )
+                    TimeTravelEventType.NEXT_SUNRISE, TimeTravelEventType.NEXT_SUNSET ->
+                        if (showSun) occurrences(preset, span, key.context) else emptyList()
+                    else -> occurrences(preset, span, key.context)
+                }
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                // One failing solver drops only its own ticks.
+                logError("Scrubber ticks failed for ${preset.type}", e)
+                emptyList()
             }
         }.sortedBy { it.at }
     }
