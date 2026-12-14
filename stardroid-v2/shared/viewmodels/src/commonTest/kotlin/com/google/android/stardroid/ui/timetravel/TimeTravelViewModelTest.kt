@@ -586,8 +586,32 @@ class TimeTravelViewModelTest {
             vm.goTo(TARGET)
             val second = vm.window.value
             assertThat(second.start).isNotEqualTo(first.start)
-            assertThat(second.start).isAtLeast(TARGET - 12.hours)
-            assertThat(second.start).isAtMost(TARGET + 12.hours)
+            assertThat(TARGET in second).isTrue()
+            assertThat(second.end - second.start).isAtLeast(14.hours)
+            assertThat(second.end - second.start).isAtMost(17.hours)
+        }
+
+    @Test
+    fun `releasing a tonight window at an edge steps to the next or previous night`() =
+        testScope.runTest {
+            val vm = viewModel(location = LONDON)
+            vm.setSpan(ScrubberSpan.TONIGHT)
+            vm.goTo(TARGET)
+            val night = vm.window.value
+
+            vm.onScrubEnd(0.95)
+            val next = vm.window.value
+            assertThat(next.start - night.start).isAtLeast(23.hours)
+            assertThat(next.start - night.start).isAtMost(25.hours)
+
+            vm.onScrubEnd(0.5)
+            assertThat(vm.window.value).isEqualTo(next)
+
+            vm.onScrubEnd(0.05)
+            vm.onScrubEnd(0.05)
+            val previous = vm.window.value
+            assertThat(night.start - previous.start).isAtLeast(23.hours)
+            assertThat(night.start - previous.start).isAtMost(25.hours)
         }
 
     private fun TestScope.travelTo(

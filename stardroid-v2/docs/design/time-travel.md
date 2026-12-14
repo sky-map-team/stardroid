@@ -240,7 +240,7 @@ the answer to the question the user actually has.
 
 Chips select the span: **±3h / tonight / ±1d / ±1mo / ±1y** (the mockup uses ±6h / ±12h /
 ±1w / ±4mo to exercise the range). "Tonight" is the one worth calling out — not an instant
-like "next sunset" but a *window*, dusk → dawn, which is the single most common real
+like "next sunset" but a *window*, sunset → sunrise, which is the single most common real
 question and is currently three interactions away.
 
 ### Where the scrubber is centred
@@ -671,10 +671,10 @@ are not started.
   `goToNow` (a preset, a picked date, "start from now"), and when a span is chosen (on the
   app clock's current time).
 - Tonight is `nightWindow`'s start to end: the night containing the time, or the next one. In
-  the midnight sun that is the 24 hours from the time; in the polar night, solar noon to noon.
+  the midnight sun that is the 24 hours centred on the time, so it can be scrubbed back; in the polar night, solar noon to noon.
 - Dragging calls `seekTo` with the fraction clamped to 0..1, so playback stops and stays
   paused. On release, below 0.1 or above 0.9 recentres on the time under the thumb (Tonight
-  moves to that time's night); the middle 80% leaves the window alone.
+  steps to the next or previous night, as the thumb cannot leave one); the middle 80% leaves the window alone.
 - The span is ±1d to start with and lasts as long as the view-model, not across restarts.
 - The now mark is the present's fraction across the window, null when it is outside.
 - `nightWindow` runs on the calling thread at a span change, a trip or a release (about 720

@@ -305,10 +305,21 @@ class TimeTravelViewModel(
         timeController.seekTo(ScrubberWindow.timeAt(_window.value, fraction))
     }
 
-    /** Release at [fraction]: in the outer tenth the window moves to the time under the thumb. */
+    /** Release at [fraction]: in the outer tenth the window moves to the time under the thumb (Tonight: the next or previous night). */
     fun onScrubEnd(fraction: Double) {
-        if (ScrubberWindow.shouldRecentre(fraction)) {
-            recentre(ScrubberWindow.timeAt(_window.value, fraction))
+        if (!ScrubberWindow.shouldRecentre(fraction)) return
+        val window = _window.value
+        if (_span.value == ScrubberSpan.TONIGHT) {
+            // The thumb cannot leave the night, so step to the next or previous one.
+            _window.value =
+                ScrubberWindow.adjacentNight(
+                    window,
+                    forward = ScrubberWindow.clamp(fraction) > 0.5,
+                    location = location(),
+                    ephemeris = ephemeris,
+                )
+        } else {
+            recentre(ScrubberWindow.timeAt(window, fraction))
         }
     }
 

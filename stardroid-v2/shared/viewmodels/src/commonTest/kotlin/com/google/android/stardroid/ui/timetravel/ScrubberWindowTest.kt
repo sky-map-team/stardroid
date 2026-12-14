@@ -37,7 +37,7 @@ class ScrubberWindowTest {
     }
 
     @Test
-    fun `tonight is dusk to dawn of the night after an afternoon time`() {
+    fun `tonight is sunset to sunrise of the night after an afternoon time`() {
         val w = window(ScrubberSpan.TONIGHT)
         assertThat(w.start).isAtLeast(CENTRE + 4.hours)
         assertThat(w.start).isAtMost(CENTRE + 7.hours)
@@ -49,22 +49,54 @@ class ScrubberWindowTest {
     fun `tonight contains a time in the small hours`() {
         val small = CENTRE + 15.hours
         val w = window(ScrubberSpan.TONIGHT, small)
-        assertThat(small in w).isEqualTo(true)
+        assertThat(small in w).isTrue()
         assertThat(w.start).isAtMost(small - 8.hours)
     }
 
     @Test
-    fun `tonight is a day from now in the midnight sun`() {
+    fun `tonight is a day centred on the time in the midnight sun`() {
         val w = window(ScrubberSpan.TONIGHT, MIDSUMMER, TROMSO)
-        assertThat(w).isEqualTo(TimeSpan(MIDSUMMER, MIDSUMMER + 24.hours))
+        assertThat(w).isEqualTo(TimeSpan(MIDSUMMER - 12.hours, MIDSUMMER + 12.hours))
     }
 
     @Test
     fun `tonight spans a day in the polar night`() {
         val w = window(ScrubberSpan.TONIGHT, MIDWINTER, TROMSO)
-        assertThat(MIDWINTER in w).isEqualTo(true)
+        assertThat(MIDWINTER in w).isTrue()
         assertThat(w.end - w.start).isAtLeast(23.hours)
         assertThat(w.end - w.start).isAtMost(25.hours)
+    }
+
+    @Test
+    fun `adjacent nights step a day each way`() {
+        val w = window(ScrubberSpan.TONIGHT)
+        val next = ScrubberWindow.adjacentNight(w, true, LONDON)
+        val prev = ScrubberWindow.adjacentNight(w, false, LONDON)
+        assertThat(next.start - w.start).isAtLeast(23.hours)
+        assertThat(next.start - w.start).isAtMost(25.hours)
+        assertThat(w.start - prev.start).isAtLeast(23.hours)
+        assertThat(w.start - prev.start).isAtMost(25.hours)
+    }
+
+    @Test
+    fun `adjacent windows step through the midnight sun`() {
+        val w = window(ScrubberSpan.TONIGHT, MIDSUMMER, TROMSO)
+        assertThat(ScrubberWindow.adjacentNight(w, true, TROMSO).start).isGreaterThan(w.start)
+        assertThat(ScrubberWindow.adjacentNight(w, false, TROMSO).start).isLessThan(w.start)
+    }
+
+    @Test
+    fun `adjacent windows step through the polar night`() {
+        val w = window(ScrubberSpan.TONIGHT, MIDWINTER, TROMSO)
+        val next = ScrubberWindow.adjacentNight(w, true, TROMSO)
+        val prev = ScrubberWindow.adjacentNight(w, false, TROMSO)
+        assertThat(next.end).isGreaterThan(w.end)
+        assertThat(prev.start).isLessThan(w.start)
+    }
+
+    @Test
+    fun `NaN clamps to the start`() {
+        assertThat(ScrubberWindow.clamp(Double.NaN)).isEqualTo(0.0)
     }
 
     @Test
@@ -87,14 +119,14 @@ class ScrubberWindowTest {
 
     @Test
     fun `recentre applies strictly outside the middle 80 percent`() {
-        assertThat(ScrubberWindow.shouldRecentre(0.0)).isEqualTo(true)
-        assertThat(ScrubberWindow.shouldRecentre(0.0999)).isEqualTo(true)
-        assertThat(ScrubberWindow.shouldRecentre(0.1)).isEqualTo(false)
-        assertThat(ScrubberWindow.shouldRecentre(0.5)).isEqualTo(false)
-        assertThat(ScrubberWindow.shouldRecentre(0.9)).isEqualTo(false)
-        assertThat(ScrubberWindow.shouldRecentre(0.9001)).isEqualTo(true)
-        assertThat(ScrubberWindow.shouldRecentre(1.0)).isEqualTo(true)
-        assertThat(ScrubberWindow.shouldRecentre(1.4)).isEqualTo(true)
+        assertThat(ScrubberWindow.shouldRecentre(0.0)).isTrue()
+        assertThat(ScrubberWindow.shouldRecentre(0.0999)).isTrue()
+        assertThat(ScrubberWindow.shouldRecentre(0.1)).isFalse()
+        assertThat(ScrubberWindow.shouldRecentre(0.5)).isFalse()
+        assertThat(ScrubberWindow.shouldRecentre(0.9)).isFalse()
+        assertThat(ScrubberWindow.shouldRecentre(0.9001)).isTrue()
+        assertThat(ScrubberWindow.shouldRecentre(1.0)).isTrue()
+        assertThat(ScrubberWindow.shouldRecentre(1.4)).isTrue()
     }
 
     @Test
