@@ -16,6 +16,7 @@ import kotlinx.datetime.Instant
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 
 class ScrubberWindowTest {
     private fun window(
@@ -72,26 +73,64 @@ class ScrubberWindowTest {
         val w = window(ScrubberSpan.TONIGHT)
         val next = ScrubberWindow.adjacentNight(w, true, LONDON)
         val prev = ScrubberWindow.adjacentNight(w, false, LONDON)
-        assertThat(next.start - w.start).isAtLeast(23.hours)
-        assertThat(next.start - w.start).isAtMost(25.hours)
-        assertThat(w.start - prev.start).isAtLeast(23.hours)
-        assertThat(w.start - prev.start).isAtMost(25.hours)
+        assertThat(next.start - w.start).isAtLeast(24.hours - 10.minutes)
+        assertThat(next.start - w.start).isAtMost(24.hours + 10.minutes)
+        assertThat(w.start - prev.start).isAtLeast(24.hours - 10.minutes)
+        assertThat(w.start - prev.start).isAtMost(24.hours + 10.minutes)
     }
 
     @Test
-    fun `adjacent windows step through the midnight sun`() {
+    fun `the midnight sun steps a full day each way`() {
         val w = window(ScrubberSpan.TONIGHT, MIDSUMMER, TROMSO)
-        assertThat(ScrubberWindow.adjacentNight(w, true, TROMSO).start).isGreaterThan(w.start)
-        assertThat(ScrubberWindow.adjacentNight(w, false, TROMSO).start).isLessThan(w.start)
+        assertThat(ScrubberWindow.adjacentNight(w, true, TROMSO))
+            .isEqualTo(TimeSpan(w.end, w.end + 24.hours))
+        assertThat(ScrubberWindow.adjacentNight(w, false, TROMSO))
+            .isEqualTo(TimeSpan(w.start - 24.hours, w.start))
     }
 
     @Test
-    fun `adjacent windows step through the polar night`() {
+    fun `the polar night steps to the neighbouring window`() {
         val w = window(ScrubberSpan.TONIGHT, MIDWINTER, TROMSO)
         val next = ScrubberWindow.adjacentNight(w, true, TROMSO)
         val prev = ScrubberWindow.adjacentNight(w, false, TROMSO)
-        assertThat(next.end).isGreaterThan(w.end)
-        assertThat(prev.start).isLessThan(w.start)
+        assertThat((next.start - w.end).absoluteValue).isAtMost(1.minutes)
+        assertThat((w.start - prev.end).absoluteValue).isAtMost(1.minutes)
+    }
+
+    // 2026-11-27 is the last sunset before the polar night; 2027-01-15 is the first sunrise after.
+    @Test
+    fun `stepping through Tromso lands on the adjacent night at the polar-night edges`() {
+        for (day in listOf("2026-11-22", "2027-01-12")) assertSteps(day, forward = true)
+        for (day in listOf("2026-11-30", "2027-01-24")) assertSteps(day, forward = false)
+    }
+
+    @Test
+    fun `stepping through the midnight sun leaves no gap or overlap`() {
+        assertSteps("2026-06-10", forward = true)
+        assertSteps("2026-06-10", forward = false)
+    }
+
+    // Each step lands next to the window it left, with no night between: the gap is at most a
+    // day, and a polar or midnight-sun window starts as the last one ends.
+    private fun assertSteps(
+        day: String,
+        forward: Boolean,
+    ) {
+        var w = window(ScrubberSpan.TONIGHT, Instant.parse("${day}T12:00:00Z"), TROMSO)
+        repeat(10) {
+            val next = ScrubberWindow.adjacentNight(w, forward, TROMSO)
+            if (forward) {
+                assertThat(next.start).isGreaterThan(w.start)
+                assertThat(next.end).isGreaterThan(w.end)
+                assertThat(next.start - w.end).isAtMost(24.hours)
+            } else {
+                assertThat(next.start).isLessThan(w.start)
+                assertThat(next.end).isLessThan(w.end)
+                assertThat(w.start - next.end).isAtMost(24.hours)
+                assertThat(next.end).isAtMost(w.start + 1.minutes)
+            }
+            w = next
+        }
     }
 
     @Test

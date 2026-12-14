@@ -592,26 +592,46 @@ class TimeTravelViewModelTest {
         }
 
     @Test
-    fun `releasing a tonight window at an edge steps to the next or previous night`() =
+    fun `releasing a tonight window at an edge steps to the adjacent night and seeks there`() =
         testScope.runTest {
             val vm = viewModel(location = LONDON)
             vm.setSpan(ScrubberSpan.TONIGHT)
-            vm.goTo(TARGET)
+            travelTo(vm, TARGET)
+            val readout = launchReadout(vm)
             val night = vm.window.value
 
             vm.onScrubEnd(0.95)
             val next = vm.window.value
-            assertThat(next.start - night.start).isAtLeast(23.hours)
-            assertThat(next.start - night.start).isAtMost(25.hours)
+            assertThat(next).isEqualTo(ScrubberWindow.adjacentNight(night, true, LONDON))
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(next.start)
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
 
             vm.onScrubEnd(0.5)
             assertThat(vm.window.value).isEqualTo(next)
 
             vm.onScrubEnd(0.05)
+            val back = vm.window.value
+            assertThat((back.start - night.start).absoluteValue).isAtMost(1.minutes)
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(back.end)
+
             vm.onScrubEnd(0.05)
             val previous = vm.window.value
-            assertThat(night.start - previous.start).isAtLeast(23.hours)
-            assertThat(night.start - previous.start).isAtMost(25.hours)
+            assertThat(night.start - previous.start).isAtLeast(24.hours - 10.minutes)
+            assertThat(night.start - previous.start).isAtMost(24.hours + 10.minutes)
+            readout.cancel()
+        }
+
+    @Test
+    fun `releasing at NaN does nothing`() =
+        testScope.runTest {
+            val vm = viewModel()
+            val window = vm.window.value
+            vm.onScrubEnd(Double.NaN)
+            assertThat(vm.window.value).isEqualTo(window)
         }
 
     private fun TestScope.travelTo(

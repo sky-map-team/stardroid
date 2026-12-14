@@ -671,14 +671,17 @@ are not started.
   `goToNow` (a preset, a picked date, "start from now"), and when a span is chosen (on the
   app clock's current time).
 - Tonight is `nightWindow`'s start to end: the night containing the time, or the next one. In
-  the midnight sun that is the 24 hours centred on the time, so it can be scrubbed back; in the polar night, solar noon to noon.
+  the midnight sun that is the 24 hours centred on the time, so it can be scrubbed back; in the
+  polar night, solar noon to noon.
 - Dragging calls `seekTo` with the fraction clamped to 0..1, so playback stops and stays
-  paused. On release, below 0.1 or above 0.9 recentres on the time under the thumb (Tonight
-  steps to the next or previous night, as the thumb cannot leave one); the middle 80% leaves the window alone.
+  paused. On release, below 0.1 or above 0.9 recentres on the time under the thumb. Tonight
+  cannot recentre inside one night, so it steps to the next or previous night (in the midnight
+  sun, 24 hours) and seeks the clock to that night's near edge: its start going forward, its
+  end going back. The middle 80% leaves the window alone.
 - The span is ±1d to start with and lasts as long as the view-model, not across restarts.
 - The now mark is the present's fraction across the window, null when it is outside.
-- `nightWindow` runs on the calling thread at a span change, a trip or a release (about 720
-  samples). Move it to `Dispatchers.Default` if a profile shows it.
+- `nightWindow` runs on the calling thread at a span change, a trip or a release (one to three
+  calls, each about 720 samples). Move it to `Dispatchers.Default` if a profile shows it.
 
 ### Decided during the build
 

@@ -37,9 +37,11 @@ object ScrubberWindow {
     /** A release in the outer tenth at either end moves the window to the new time. */
     const val RECENTRE_EDGE = 0.1
 
-    // nightWindow floors its time to a 5-minute grid; past a rise or set by more than that, the
-    // probe is unambiguously in the day.
+    // nightWindow mishandles a time within a few minutes of a rise or set (issue #1584), so
+    // probes sit past its 5-minute grid.
     private val PROBE_OFFSET = 10.minutes
+
+    private val STEP_TOLERANCE = 1.minutes
 
     /** The window for [span] around [centre]; Tonight is the night containing or after it. */
     fun windowFor(
@@ -53,8 +55,9 @@ object ScrubberWindow {
     }
 
     /**
-     * The Tonight window next to [window]: the following night when [forward], else the one
-     * before. Where there is no night to step to (polar), the window shifts by its own width.
+     * The Tonight window next to [window]: the night after it when [forward], else the one before,
+     * with none between. In the midnight sun, which has no nights, it is the 24 hours after or
+     * before; in the polar night, the neighbouring noon-to-noon window.
      */
     fun adjacentNight(
         window: TimeSpan,
@@ -62,23 +65,33 @@ object ScrubberWindow {
         location: LatLong,
         ephemeris: Ephemeris = KeplerianEphemeris,
     ): TimeSpan {
-        val width = window.end - window.start
         if (forward) {
-            val next = night(nightWindow(window.end + PROBE_OFFSET, location, ephemeris))
-            return if (next.end > window.end) next else TimeSpan(window.end, window.end + width)
+            val next = nightWindow(window.end + PROBE_OFFSET, location, ephemeris)
+            return stepSpan(next, window, true)
         }
+        // A window near the polar-night edge may have the previous one right behind it.
         val just = nightWindow(window.start - PROBE_OFFSET, location, ephemeris)
-        if (just.kind == NightKind.POLAR_NIGHT || just.kind == NightKind.MIDNIGHT_SUN) {
-            return night(just)
+        if (just.kind == NightKind.MIDNIGHT_SUN || just.start < window.start - STEP_TOLERANCE) {
+            return stepSpan(just, window, false)
         }
-        // Daylight just before the dusk, so that probe finds this night; go a day back instead.
-        val before = night(nightWindow(window.start - 25.hours, location, ephemeris))
-        return if (before.start < window.start) {
-            before
-        } else {
-            TimeSpan(window.start - width, window.start)
-        }
+        // In daylight before this dusk, so that probe found this night: look a day back.
+        val before = nightWindow(window.start - 25.hours, location, ephemeris)
+        // That may be the night before the previous one, so check for one after it.
+        val after = nightWindow(before.end + PROBE_OFFSET, location, ephemeris)
+        val previous = if (after.start < window.start - STEP_TOLERANCE) after else before
+        return stepSpan(previous, window, false)
     }
+
+    private fun stepSpan(
+        found: NightWindow,
+        from: TimeSpan,
+        forward: Boolean,
+    ): TimeSpan =
+        when {
+            found.kind != NightKind.MIDNIGHT_SUN -> TimeSpan(found.start, found.end)
+            forward -> TimeSpan(from.end, from.end + 24.hours)
+            else -> TimeSpan(from.start - 24.hours, from.start)
+        }
 
     // The midnight sun has no night to bound, so a day centred on the time lets it scroll back.
     private fun night(w: NightWindow): TimeSpan =
