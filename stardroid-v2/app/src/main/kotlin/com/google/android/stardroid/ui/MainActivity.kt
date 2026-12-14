@@ -78,6 +78,7 @@ import com.google.android.stardroid.location.LocationController
 import com.google.android.stardroid.location.LocationSource
 import com.google.android.stardroid.location.LocationState
 import com.google.android.stardroid.notifications.formatDateFor
+import com.google.android.stardroid.notifications.formatDateMediumFor
 import com.google.android.stardroid.notifications.formatHourFor
 import com.google.android.stardroid.notifications.formatTimeFor
 import com.google.android.stardroid.render.AssetImageLoader
@@ -378,8 +379,14 @@ class MainActivity : ComponentActivity() {
                             NotificationText(loadTextSource(), format),
                             format,
                             formatDateFor(),
+                            formatDateMediumFor(),
                             formatHourFor(appContext),
                         )
+                    },
+                    tileImage = {
+                        catalogAccess.repository()
+                            .objectInfo(CelestialObjectId(it), localeSource.current)
+                            ?.imageRef
                     },
                     analytics = analytics,
                     pick = { night, inputs ->

@@ -23,7 +23,9 @@ import com.google.android.stardroid.events.ComingUp
 import com.google.android.stardroid.events.NightKind
 import com.google.android.stardroid.events.NightTimeline
 import com.google.android.stardroid.events.NightWindow
+import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.events.TonightPick
+import com.google.android.stardroid.events.TonightSky
 import com.google.android.stardroid.events.comingUp
 import com.google.android.stardroid.events.nightTimeline
 import com.google.android.stardroid.events.nightWindow
@@ -83,6 +85,8 @@ data class TonightState(
     /** Tonight's pick, or the no-location line; null when nothing qualifies (D151 §6.6). */
     val pick: PickState?,
     val comingUp: List<ComingUpRow>,
+    /** What the share card draws beyond the rest of the state; null without a location. */
+    val share: TonightShareCard? = null,
 )
 
 enum class ComingUpKind { SHOWER_PEAK, NEW_MOON, FULL_MOON, ECLIPSE }
@@ -114,6 +118,8 @@ class TonightWords(
     val text: NotificationText,
     val formatTime: (Instant) -> String,
     val formatDate: (LocalDate) -> String,
+    /** The date with its year, in the device's order and words: "Sat 13 Dec 2026". */
+    val formatDateMedium: (LocalDate) -> String,
     /** An hour of the day, 0 to 23, the way the device's clock shows it: "18" or "6 PM". */
     val formatHour: (Int) -> String,
 )
@@ -134,6 +140,8 @@ class TonightViewModel(
     private val pickInputs: suspend (LatLong) -> PickInputs,
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
     private val limit: Int = SHEET_HIGHLIGHT_LIMIT,
+    /** The bundled photo for a catalog id (a planet's tile), or null; null means no photos. */
+    private val tileImage: (suspend (String) -> String?)? = null,
     private val computeContext: CoroutineContext = Dispatchers.Default,
     private val analytics: Analytics = NoOpAnalytics,
     // The app's one TonightPickCache, which the warm-up also fills (D151m).
@@ -192,9 +200,15 @@ class TonightViewModel(
                 val oldPick = _state.value?.pick?.takeIf { built?.finish != null }
                 val fresh = built?.state ?: EMPTY
                 _state.value = if (oldPick != null) fresh.copy(pick = oldPick) else fresh
+                if (built == null) return@launch
+                // Off the first render's path: the Moon and the photo lookups would delay the sheet.
+                val share = built.share()
+                _state.value = _state.value?.copy(share = share)
                 // The pick can take over a second the first time, so the sheet shows first.
-                val finish = built?.finish ?: return@launch
-                _state.value = guarded { finish() } ?: built.state.copy(pick = null)
+                val finish = built.finish ?: return@launch
+                // finish() rebuilds from the pre-share state, so the share card is re-attached.
+                _state.value =
+                    (guarded { finish() } ?: built.state.copy(pick = null)).copy(share = share)
             }
     }
 
@@ -316,6 +330,7 @@ class TonightViewModel(
     private class Built(
         val state: TonightState,
         val finish: (suspend () -> TonightState)?,
+        val share: suspend () -> TonightShareCard?,
     )
 
     private suspend fun build(): Built {
@@ -330,8 +345,10 @@ class TonightViewModel(
                 showerList,
                 zone = zone,
                 passes = where?.let { passes(it) }.orEmpty(),
-                limit = limit,
+                limit = maxOf(limit, SHARE_HIGHLIGHT_FETCH),
             )
+        // The sheet lists [limit]; the extra highlights are for the share card's tiles.
+        val shown = sky.highlights.take(limit)
         val wording = words()
         val text = wording.text
         val format = wording.formatTime
@@ -350,7 +367,7 @@ class TonightViewModel(
                         nightTimeline(
                             night,
                             where,
-                            sky.highlights,
+                            shown,
                             objectId = { it.targetObjectId },
                             pick = pick,
                         )
@@ -360,7 +377,7 @@ class TonightViewModel(
                 guarded {
                     timelineLabels(
                         timeline,
-                        sky.highlights,
+                        shown,
                         at,
                         zone,
                         text,
@@ -383,7 +400,7 @@ class TonightViewModel(
                 // A bad announcement source must not hide the highlights.
                 notices = guarded { notices() } ?: emptyList(),
                 rows =
-                    sky.highlights.map {
+                    shown.map {
                         val line = text.highlight(it)
                         TonightRow(line.text, line.trailing, it.quality, it.targetObjectId)
                     },
@@ -395,12 +412,17 @@ class TonightViewModel(
                     },
                 comingUp =
                     guarded {
-                        comingUp(at, where, showerList, zone, shown = sky.highlights)
+                        comingUp(at, where, showerList, zone, shown = shown)
                             .map { comingUpRow(it, at, zone, text, wording.formatDate) }
                     } ?: emptyList(),
             )
-        if (where == null || night == null) return Built(state, null)
-        return Built(state) {
+        val share: suspend () -> TonightShareCard? = {
+            guarded {
+                withContext(computeContext) { shareCard(at, where, sky, state, wording, zone) }
+            }
+        }
+        if (where == null || night == null) return Built(state, share = share, finish = null)
+        val finish: suspend () -> TonightState = {
             val pick = guarded { tonightPick(night, where) }
             val withPick = if (pick == null) timeline else timelineWith(pick) ?: timeline
             state.copy(
@@ -409,6 +431,38 @@ class TonightViewModel(
                 pick = pick?.let { guarded { pickCard(it, at, where, text, format) } },
             )
         }
+        return Built(state, share = share, finish = finish)
+    }
+
+    private suspend fun shareCard(
+        at: Instant,
+        where: LatLong?,
+        sky: TonightSky,
+        state: TonightState,
+        wording: TonightWords,
+        zone: TimeZone,
+    ): TonightShareCard? {
+        if (where == null) return null
+        val images =
+            tileImage?.let { lookup ->
+                sky.highlights
+                    .filterIsInstance<SkyEvent.WellPlacedPlanet>()
+                    .map { it.targetObjectId }
+                    .associateWith { guarded { lookup(it) } }
+            }.orEmpty()
+        return tonightShareCard(
+            at = at,
+            location = where,
+            highlights = sky.highlights,
+            date = wording.formatDateMedium(at.toLocalDateTime(zone).date),
+            comingUp = state.comingUp,
+            dull = !sky.worthAnnouncing,
+            text = wording.text,
+            formatTime = wording.formatTime,
+            formatDate = wording.formatDate,
+            zone = zone,
+            imageFor = images::get,
+        )
     }
 
     private suspend fun tonightPick(

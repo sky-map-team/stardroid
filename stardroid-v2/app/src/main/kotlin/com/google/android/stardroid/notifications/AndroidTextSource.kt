@@ -129,6 +129,15 @@ fun formatDateFor(): (LocalDate) -> String =
             .format(Date(date.toEpochDays() * MILLIS_PER_DAY))
     }
 
+/** A calendar date with its year ("Sat 13 Dec 2026"), in the device locale's order and words. */
+fun formatDateMediumFor(): (LocalDate) -> String =
+    { date ->
+        val locale = Locale.getDefault()
+        SimpleDateFormat(DateFormat.getBestDateTimePattern(locale, "EEEdMMMy"), locale)
+            .apply { timeZone = java.util.TimeZone.getTimeZone("UTC") }
+            .format(Date(date.toEpochDays() * MILLIS_PER_DAY))
+    }
+
 /** An hour of the day alone, "18" on a 24 hour clock and "6 PM" on a 12 hour one. */
 fun formatHourFor(context: Context): (Int) -> String {
     val pattern = if (DateFormat.is24HourFormat(context)) "H" else "h a"

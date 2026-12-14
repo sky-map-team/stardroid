@@ -23,6 +23,7 @@ import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.catalog.PickKind
 import com.google.android.stardroid.events.NightKind
 import com.google.android.stardroid.events.NightWindow
+import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.events.TimelineMark
 import com.google.android.stardroid.events.TonightPick
@@ -33,6 +34,7 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.surfaces.NotificationText
+import com.google.android.stardroid.surfaces.targetObjectId
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.text.TextSource
 import kotlinx.coroutines.CompletableDeferred
@@ -88,6 +90,8 @@ class TonightViewModelTest {
         location: LatLong? = LONDON,
         passes: suspend (LatLong) -> List<SatellitePass> = { emptyList() },
         notices: suspend () -> List<TonightNotice> = { emptyList() },
+        limit: Int = SHEET_HIGHLIGHT_LIMIT,
+        tileImage: (suspend (String) -> String?)? = null,
         analytics: Analytics = NoOpAnalytics,
         // A fake: the real replay takes seconds on the iOS simulator; TonightPickStateTest has it.
         pick: suspend (NightWindow, PickInputs) -> TonightPick? = { _, _ -> null },
@@ -102,12 +106,15 @@ class TonightViewModelTest {
                 NotificationText(TextSource { id, args -> "$id(${args.joinToString()})" }) { "t" },
                 formatTime = { "t" },
                 formatDate = { it.toString() },
+                formatDateMedium = { "${it.year} $it" },
                 formatHour = { "h$it" },
             )
         },
         pickInputs = inputs,
         zone = { TimeZone.UTC },
         computeContext = dispatcher,
+        limit = limit,
+        tileImage = tileImage,
         analytics = analytics,
         pick = pick,
     )
@@ -323,6 +330,115 @@ class TonightViewModelTest {
 
             assertThat(vm.state.value!!.window!!.kind).isEqualTo(NightKind.MIDNIGHT_SUN)
             assertThat(vm.state.value!!.timeline).isNull()
+        }
+
+    @Test
+    fun `the share card draws from a wider fetch than the sheet lists`() =
+        runTest(dispatcher) {
+            // 3 Aug 2024: three planets, then the full Moon in fourth place.
+            val at = LocalDateTime(2024, 8, 3, 18, 0, 0).toInstant(TimeZone.UTC)
+            val vm = viewModel(at = at, limit = 1)
+            vm.open(SOURCE)
+            runCurrent()
+
+            val state = vm.state.value!!
+            assertThat(state.rows.size).isEqualTo(1)
+            val expected =
+                tonightSky(
+                    at,
+                    LONDON,
+                    listOf(PERSEIDS),
+                    TimeZone.UTC,
+                    limit = SHARE_HIGHLIGHT_FETCH,
+                )
+                    .highlights
+                    .filterNot { it is SkyEvent.MoonPhaseTonight || it is SkyEvent.BrightMoon }
+                    .map { it.targetObjectId }
+            assertThat(expected.size).isEqualTo(SHARE_EXTRA_TILES)
+            val share = state.share!!
+            assertThat(share.tiles.map { it.objectId }).isEqualTo(expected)
+            assertThat(share.date).isEqualTo("2024 2024-08-03")
+        }
+
+    @Test
+    fun `a wider fetch keeps the same top highlights as the sheet limit`() {
+        listOf(
+            LocalDateTime(2024, 8, 3, 18, 0, 0),
+            LocalDateTime(2024, 12, 13, 18, 0, 0),
+            LocalDateTime(2025, 3, 14, 18, 0, 0),
+        ).forEach {
+            val at = it.toInstant(TimeZone.UTC)
+            val ids = { limit: Int ->
+                tonightSky(at, LONDON, listOf(PERSEIDS), TimeZone.UTC, limit = limit)
+                    .highlights
+                    .map { e -> e.targetObjectId }
+            }
+            assertThat(ids(SHARE_HIGHLIGHT_FETCH).take(3)).isEqualTo(ids(3))
+        }
+    }
+
+    @Test
+    fun `a planet tile gets its photo from the lookup and a failing lookup leaves none`() =
+        runTest(dispatcher) {
+            val withImages = viewModel(tileImage = { "img/$it" })
+            withImages.open(SOURCE)
+            runCurrent()
+            val planets =
+                withImages.state.value!!.share!!.tiles.filter { it.kind == ShareTileKind.PLANET }
+            assertThat(planets.isNotEmpty()).isTrue()
+            planets.forEach { assertThat(it.imageRef).isEqualTo("img/${it.objectId}") }
+
+            val failing = viewModel(tileImage = { error("catalog is down") })
+            failing.open(SOURCE)
+            runCurrent()
+            val share = failing.state.value!!.share!!
+            assertThat(share.tiles.isNotEmpty()).isTrue()
+            share.tiles.forEach { assertThat(it.imageRef).isNull() }
+        }
+
+    @Test
+    fun `a dull night still has a Moon and shows the next event`() =
+        runTest(dispatcher) {
+            val at = LocalDateTime(2024, 5, 3, 18, 0, 0).toInstant(TimeZone.UTC)
+            val sky = tonightSky(at, DENVER, listOf(PERSEIDS), TimeZone.UTC, limit = 4)
+            assertThat(sky.worthAnnouncing).isFalse()
+            val vm = viewModel(at = at, location = DENVER)
+            vm.open(SOURCE)
+            runCurrent()
+
+            val share = vm.state.value!!.share!!
+            assertThat(share.tiles).isEmpty()
+            assertThat(share.next).isNotNull()
+        }
+
+    @Test
+    fun `an eclipse night has an eclipse tile and a midnight sun still has a Moon`() =
+        runTest(dispatcher) {
+            val eclipse = LocalDateTime(2025, 3, 14, 3, 0, 0).toInstant(TimeZone.UTC)
+            val vm = viewModel(at = eclipse, location = DENVER)
+            vm.open(SOURCE)
+            runCurrent()
+            assertThat(vm.state.value!!.share!!.tiles.first().kind).isEqualTo(ShareTileKind.ECLIPSE)
+
+            val noon = LocalDateTime(2024, 6, 21, 12, 0, 0).toInstant(TimeZone.UTC)
+            val sun = viewModel(location = LatLong(70.0, 25.0), at = noon)
+            sun.open(SOURCE)
+            runCurrent()
+            assertThat(sun.state.value!!.share).isNotNull()
+        }
+
+    @Test
+    fun `a southern hemisphere sheet mirrors the Moon and no location means no card`() =
+        runTest(dispatcher) {
+            val south = viewModel(location = LatLong(-33.87, 151.21))
+            south.open(SOURCE)
+            runCurrent()
+            assertThat(south.state.value!!.share!!.moon.mirrored).isTrue()
+
+            val none = viewModel(location = null)
+            none.open(SOURCE)
+            runCurrent()
+            assertThat(none.state.value!!.share).isNull()
         }
 
     @Test
