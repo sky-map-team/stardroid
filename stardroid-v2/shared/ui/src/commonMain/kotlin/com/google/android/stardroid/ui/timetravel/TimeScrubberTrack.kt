@@ -72,8 +72,9 @@ fun TimeScrubberTrack(
                 awaitPointerEventScope {
                     while (true) {
                         val down = awaitPointerEvent()
-                        val press = down.changes.firstOrNull { it.pressed } ?: continue
                         if (down.type != PointerEventType.Press) continue
+                        // The first finger owns the drag; others are ignored until it lifts.
+                        val press = down.changes.firstOrNull { it.pressed } ?: continue
                         var fraction =
                             trackFraction(press.position.x, size.width.toFloat(), INSET.toPx())
                         press.consume()
@@ -96,6 +97,9 @@ fun TimeScrubberTrack(
                                 if (!change.pressed) break
                             }
                         } finally {
+                            // Also on cancellation (the player collapsing mid-drag): the clock
+                            // already sits at the drag's end, so treating it as a release is right
+                            // and it ends the drag's day snapping.
                             scrubEnd(fraction)
                         }
                     }

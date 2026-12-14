@@ -118,6 +118,9 @@ class TimeTravelViewModel(
     /** The stretch of time the scrubber track shows. */
     val window: StateFlow<TimeSpan> = _window.asStateFlow()
 
+    /** The clock when the current drag began; null between drags. Main thread only. */
+    private var dragStart: Instant? = null
+
     /** The present's place across [window] (0..1), or null when it is outside the window. */
     fun nowMark(): Double? = ScrubberWindow.nowMark(_window.value, timeController.wallNow())
 
@@ -335,9 +338,6 @@ class TimeTravelViewModel(
         val start = dragStart ?: timeController.now().also { dragStart = it }
         seekTo(if (_span.value.wholeDays) snapToDays(start, target) else target)
     }
-
-    /** The clock when the current drag began; null between drags. */
-    private var dragStart: Instant? = null
 
     /** [target] moved to the nearest whole local day from [start], at [start]'s time of day. */
     private fun snapToDays(

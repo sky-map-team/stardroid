@@ -231,7 +231,10 @@ fun TimeTravelPlayer(
                 onScrub = viewModel::onScrub,
                 onScrubEnd = viewModel::onScrubEnd,
             )
-            TimeScrubberEndLabels(window, span, today = viewModel.wallTime())
+            // Remembered, so the labels skip recomposition on clock ticks. Stale only by a year
+            // boundary, which just changes whether a year is shown.
+            val today = remember { viewModel.wallTime() }
+            TimeScrubberEndLabels(window, span, today)
             Row {
                 FilledTonalButton(
                     onClick = { viewModel.decelerate() },

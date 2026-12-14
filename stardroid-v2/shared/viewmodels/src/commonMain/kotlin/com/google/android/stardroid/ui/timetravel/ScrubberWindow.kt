@@ -24,7 +24,7 @@ import kotlin.time.Duration.Companion.minutes
 
 /**
  * The scrubber's zoom. [halfWidth] is null for [TONIGHT], whose window is the night itself.
- * [wholeDays] spans move in whole days, labelled by date rather than time.
+ * [wholeDays] spans are labelled by date rather than time, and a drag snaps to whole days.
  */
 enum class ScrubberSpan(
     val halfWidth: Duration?,

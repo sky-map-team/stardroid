@@ -27,9 +27,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 
 /**
- * The window's start and end under the track's ends: dates for whole-day spans, times
- * otherwise (with the weekday when the ends fall on different days). [today] picks which dates
- * need a year.
+ * The window's start and end under the track's ends. [today] picks which dates need a year.
  */
 @Composable
 fun TimeScrubberEndLabels(
