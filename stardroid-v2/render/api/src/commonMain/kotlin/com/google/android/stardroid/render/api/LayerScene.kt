@@ -29,7 +29,7 @@ package com.google.android.stardroid.render.api
  * [frame] says which coordinates the primitives' directions are in. Observer-relative furniture
  * (the horizon, the alt/az grid) is [SceneFrame.GROUND]: built once in fixed ground coordinates and
  * placed by the camera's [SkyCamera.groundToSky], so it moves with the camera snapshot rather than
- * on its own schedule (#1586).
+ * on its own schedule.
  */
 data class LayerScene(
     val depth: Int,

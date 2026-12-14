@@ -61,11 +61,16 @@ data class SkyCamera(
         get() = groundToSky?.transposed()
 }
 
-private fun Matrix3.isRotation(): Boolean {
-    val p = transposed() * this
-    val offIdentity =
-        listOf(p.xx - 1, p.xy, p.xz, p.yx, p.yy - 1, p.yz, p.zx, p.zy, p.zz - 1)
-    return offIdentity.all { abs(it) < ROTATION_TOL } && determinant > 0.0
-}
+// Orthonormal rows and a positive determinant. Allocation-free: init runs on every copy().
+private fun Matrix3.isRotation(): Boolean =
+    near1(xx * xx + xy * xy + xz * xz) &&
+        near1(yx * yx + yy * yy + yz * yz) &&
+        near1(zx * zx + zy * zy + zz * zz) &&
+        abs(xx * yx + xy * yy + xz * yz) < ROTATION_TOL &&
+        abs(xx * zx + xy * zy + xz * zz) < ROTATION_TOL &&
+        abs(yx * zx + yy * zy + yz * zz) < ROTATION_TOL &&
+        determinant > 0.0
+
+private fun near1(v: Double) = abs(v - 1.0) < ROTATION_TOL
 
 private const val ROTATION_TOL = 1e-6

@@ -25,7 +25,10 @@ object GroundFrame {
     val NORTH = Vector3(0.0, 1.0, 0.0)
     val ZENITH = Vector3(0.0, 0.0, 1.0)
 
-    /** The [SkyCamera.groundToSky] for a local frame given as celestial unit vectors. */
+    /**
+     * The [SkyCamera.groundToSky] for a local frame given as celestial unit vectors. Takes north
+     * first, as `LocalFrame` does, but the columns are east-north-up: that reorder is the trap.
+     */
     fun groundToSky(
         trueNorth: Vector3,
         trueEast: Vector3,

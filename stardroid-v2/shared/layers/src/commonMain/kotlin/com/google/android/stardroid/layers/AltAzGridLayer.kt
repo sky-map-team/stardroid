@@ -42,11 +42,12 @@ import kotlin.coroutines.CoroutineContext
  * (off-by-default) layer is enabled, rather than always.
  *
  * Geometry is fixed in [SceneFrame.GROUND] coordinates, placed by the camera's ground frame as
- * [HorizonLayer]'s is (#1586), so it recomputes only when its settings or strings change.
- * [density] (D87 parameter, see [LayerParameter.ALTAZ_GRID_DENSITY_PARAMETER]) scales the whole graticule together: how many
- * azimuth lines are drawn ([AZ_COUNTS]), how many altitude circles ([ALT_LINE_COUNTS] — the
- * densest tier matches [GridLayer]'s 10° declination spacing), and how finely each individual
- * circle is sampled ([CIRCLE_VERTEX_COUNTS], so the near-horizon circles don't look faceted).
+ * [HorizonLayer]'s is, so it recomputes only when its settings or strings change. [density] (D87
+ * parameter, see [LayerParameter.ALTAZ_GRID_DENSITY_PARAMETER]) scales the whole graticule
+ * together: how many azimuth lines are drawn ([AZ_COUNTS]), how many altitude circles
+ * ([ALT_LINE_COUNTS] — the densest tier matches [GridLayer]'s 10° declination spacing), and how
+ * finely each individual circle is sampled ([CIRCLE_VERTEX_COUNTS], so the near-horizon circles
+ * don't look faceted).
  */
 class AltAzGridLayer(
     private val strings: Flow<LayerStrings>,

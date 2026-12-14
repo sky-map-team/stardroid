@@ -44,9 +44,7 @@ import kotlin.coroutines.CoroutineContext
  * poles, not part of the horizon itself, and only show when the (off-by-default) alt/az grid is
  * enabled.
  *
- * The scene is [SceneFrame.GROUND] geometry, built once per language: the backend places it with
- * the camera's own ground frame ([com.google.android.stardroid.render.api.SkyCamera.groundToSky]),
- * so it cannot lag the camera when time jumps (#1586).
+ * Ground-frame geometry ([SceneFrame.GROUND]), built once per language.
  */
 class HorizonLayer(
     private val strings: Flow<LayerStrings>,

@@ -251,7 +251,7 @@ class GLSkyRenderer(
             CameraScrimDrawer.draw(gl, state.cameraScrim.toFloat())
         }
 
-        // Sky and ground-frame scenes both draw from this one camera snapshot (#1586). GLES1
+        // Sky and ground-frame scenes both draw from this one camera snapshot. GLES1
         // bakes magnitude fades into its buffers, so it has no per-frame limit to carry.
         val views = SceneViews(camera, viewport, FrameLimit.NONE)
         val skyViewProj = views.sky.projection.viewProjection.toFloatArray()

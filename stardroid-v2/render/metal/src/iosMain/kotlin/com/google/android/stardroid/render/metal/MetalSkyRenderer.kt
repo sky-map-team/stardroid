@@ -242,7 +242,7 @@ class MetalSkyRenderer(
             encoder.drawPrimitives(MTLPrimitiveTypeTriangleStrip, 0u, 4u)
         }
 
-        // Sky and ground-frame scenes both draw from this one camera snapshot (#1586).
+        // Sky and ground-frame scenes both draw from this one camera snapshot.
         val views = SceneViews(camera, viewport, FrameLimit.of(state, camera.fovDeg))
         val skyFrame = frameUniforms(views.sky, state, viewport)
         val groundFrame = views.ground?.let { frameUniforms(it, state, viewport) }

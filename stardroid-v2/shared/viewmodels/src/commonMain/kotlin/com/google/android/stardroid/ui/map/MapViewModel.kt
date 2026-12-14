@@ -127,7 +127,7 @@ class MapViewModel(
         MutableStateFlow(if (sensorsAvailable) ReferenceFrame.SENSOR else ReferenceFrame.MANUAL)
     val referenceFrame: StateFlow<ReferenceFrame> = _referenceFrame.asStateFlow()
 
-    // Every assignment carries the ground frame of the same instant as los/up (#1586), so the
+    // Every assignment carries the ground frame of the same instant as los/up, so the
     // renderer draws the horizon from the camera snapshot it draws everything else from.
     private val _camera =
         MutableStateFlow(
@@ -434,7 +434,7 @@ class MapViewModel(
                             .toGeocentricVector(),
                     // Only a fallback: backends take the zenith from the camera's ground frame
                     // (SkyGradient.alignedWith), so the dome and ground share the horizon
-                    // scenes' camera snapshot (#1586). Used for a camera without one.
+                    // scenes' camera snapshot. Used for a camera without one.
                     zenithDirection = SkyModel.localFrame(time, location).up,
                     ground =
                         Ground(

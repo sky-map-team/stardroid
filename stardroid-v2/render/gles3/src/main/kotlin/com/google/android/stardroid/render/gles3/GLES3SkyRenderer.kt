@@ -256,7 +256,7 @@ class GLES3SkyRenderer(
         val viewport = viewport ?: return
         val batch = spriteBatch ?: return
 
-        // Sky and ground-frame scenes both draw from this one camera snapshot (#1586).
+        // Sky and ground-frame scenes both draw from this one camera snapshot.
         val views = SceneViews(camera, viewport, FrameLimit.of(state, camera.fovDeg))
         val skyViewProj = views.sky.projection.viewProjection.toFloatArray()
         val groundViewProj = views.ground?.projection?.viewProjection?.toFloatArray()
