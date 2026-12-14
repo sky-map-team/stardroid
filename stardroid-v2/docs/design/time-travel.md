@@ -225,15 +225,15 @@ to defend hardest in review. The track is shaded with:
 - **An object-up strip** showing when the selected object is above the horizon.
 - **Event marks** at sunset/sunrise crossings, and the D50 preset events as tappable ticks.
 
-**Two paths, by window.** Short windows (±3h to about ±1d) draw the track from per-minute-grade
-spans: `skyBrightnessSpans` and `objectUpSpans` in `core/events/SkyBrightness.kt`, sampled on
+**Two paths, by window.** Short windows (±3h to about ±1d) draw the track from spans sampled
+every 5 minutes: `skyBrightnessSpans` and `objectUpSpans` in `core/events/SkyBrightness.kt`, on
 `runs()`'s 5-minute grid with boundaries refined to 30 s (a run under five minutes can be
-missed). At ±1mo and ±1y a day is a pixel or
-less, so the track is per-day *texture* instead: `dailySkyBrightness` gives each local day's
-fraction of time at each level (30-minute Sun samples, about 17k evaluations for a year), and
-`dailyDarkHoursUp` gives the hours the object is up while the Sun is below nautical twilight, the
-hours that matter for seeing it. The levels are DAY / CIVIL / NAUTICAL / ASTRONOMICAL / NIGHT,
-thresholds at the Sun's rise/set altitude, -6, -12 and -18.
+missed). At ±1mo and ±1y a day is a pixel or less, so the track is per-day *texture* instead:
+`dailySkyBrightness` gives each local day's fraction of time at each level (30-minute Sun
+samples, about 17k evaluations for a year), and `dailyDarkHoursUp` gives the hours the object is
+up while the Sun is below nautical twilight, the hours that matter for seeing it. Those hours are
+to the nearest half hour: a pass under 30 minutes can read as zero. The levels are DAY / CIVIL /
+NAUTICAL / ASTRONOMICAL / NIGHT, thresholds at the Sun's rise/set altitude, -6, -12 and -18.
 
 So "when should I go outside to see Mars?" is answered by *looking at the control* — the
 amber strip overlapping the dark band. No dragging required, and it turns a control into

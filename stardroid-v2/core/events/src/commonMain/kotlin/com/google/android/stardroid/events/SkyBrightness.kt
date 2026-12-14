@@ -80,7 +80,7 @@ fun skyBrightnessSpans(
 
 /**
  * One entry per local day of [zone] that [span] touches, each over the whole day, from 30-minute
- * Sun samples. For long windows, where a per-minute path is too dear.
+ * Sun samples. For long windows, where the 5-minute path is too dear.
  */
 fun dailySkyBrightness(
     span: TimeSpan,
@@ -117,7 +117,8 @@ fun objectUpSpans(
 /**
  * For each local day [span] touches, the hours the object is above [horizonDeg] while the Sun is
  * below nautical twilight: what the ±1mo and ±1y strips show. Same 30-minute sampling as
- * [dailySkyBrightness]; the object is only evaluated once the Sun is down.
+ * [dailySkyBrightness], so hours are to the nearest half hour: a pass under 30 minutes can read
+ * as zero. The object is only evaluated once the Sun is down.
  */
 fun dailyDarkHoursUp(
     span: TimeSpan,
@@ -131,7 +132,7 @@ fun dailyDarkHoursUp(
     return localDays(span, zone).map { (date, samples) ->
         val up =
             samples.count {
-                sun(it) < NAUTICAL_TWILIGHT_SUN_ALT_DEG &&
+                skyBrightnessAt(sun(it)) >= SkyBrightness.ASTRONOMICAL &&
                     altitudeDeg(position(it), it, location) >= horizonDeg
             }
         val dayHours = (dayEnd(date, zone) - date.atStartOfDayIn(zone)).inWholeSeconds / 3600.0
