@@ -40,9 +40,9 @@ detail. `MapViewModel._camera` holds `lineOfSight`/`up` as **geocentric** vector
 
 - In **manual mode** nothing rewrites those vectors as the clock ticks, so **RA/Dec is
   pinned** and the horizon slides across the screen.
-- In **sensor mode** the clock-bus collector calls `refreshLocalFrame(time)` and
-  `resolveSensorCamera(lastOrientation)` re-resolves the camera against the new local
-  frame every tick, so **alt/az is pinned** and the stars wheel past.
+- In **sensor mode** the clock-bus collector updates the local frame and re-resolves the
+  last sensor sample against it every tick, so **alt/az is pinned** and the stars wheel
+  past.
 
 Neither behavior was chosen, and manual mode's is the wrong default: "what will be over
 that tree at 10pm?" is a ground-frame question, and manual mode answers it in the sky

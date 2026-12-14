@@ -27,11 +27,13 @@ import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.RendererInfo
 import com.google.android.stardroid.render.api.Rgba
+import com.google.android.stardroid.render.api.SceneViews
 import com.google.android.stardroid.render.api.SkyCamera
-import com.google.android.stardroid.render.api.SkyProjection
+import com.google.android.stardroid.render.api.SkyGradient
 import com.google.android.stardroid.render.api.SkyRenderer
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.Viewport
+import com.google.android.stardroid.render.api.alignedWith
 import java.nio.ByteBuffer
 import java.util.concurrent.ConcurrentHashMap
 import java.util.concurrent.atomic.AtomicLong
@@ -254,8 +256,10 @@ class GLES3SkyRenderer(
         val viewport = viewport ?: return
         val batch = spriteBatch ?: return
 
-        val projection = SkyProjection(camera, viewport)
-        val viewProj = projection.viewProjection.toFloatArray()
+        // Sky and ground-frame scenes both draw from this one camera snapshot.
+        val views = SceneViews(camera, viewport, FrameLimit.of(state, camera.fovDeg))
+        val skyViewProj = views.sky.projection.viewProjection.toFloatArray()
+        val groundViewProj = views.ground?.projection?.viewProjection?.toFloatArray()
 
         if (state.transparentBackground && state.cameraScrim > 0.0) {
             CameraScrimDrawer.draw(gl, program("scrim"), state.cameraScrim.toFloat(), emptyVao)
@@ -263,7 +267,7 @@ class GLES3SkyRenderer(
 
         // 0. The sky behind everything, skipped in night mode (as v1's SkyBox was) and while the
         // background is transparent, where an opaque sky would wall off the camera.
-        val gradient = state.drawnSkyGradient
+        val gradient = state.drawnSkyGradient?.alignedWith(camera)
         if (gradient != null) {
             SkyGradientDrawer.draw(
                 gl = gl,
@@ -277,7 +281,6 @@ class GLES3SkyRenderer(
         }
 
         refreshDrawOrder()
-        val limit = FrameLimit.of(state, camera.fovDeg)
         val pointUniforms =
             PointUniforms(
                 haloStrength = ChartHalo.strength(state),
@@ -294,9 +297,13 @@ class GLES3SkyRenderer(
         for (i in drawOrder.indices) {
             val (layerId, scene) = drawOrder[i]
             if (!groundDrawn && scene.depth >= LayerScene.GROUND_DEPTH) {
-                drawGround(state, camera, viewport)
+                drawGround(gradient, camera, viewport)
                 groundDrawn = true
             }
+            val view = views.forScene(scene)
+            val viewProj = if (view === views.ground) groundViewProj else skyViewProj
+            if (view == null || viewProj == null) continue
+            val limit = view.limit
 
             // 1. Lines.
             val lines = cachedLines(layerId, scene, viewport.density)
@@ -329,7 +336,7 @@ class GLES3SkyRenderer(
                 program = program("skyquad"),
                 gpu = imageGpu,
                 cache = textureCache,
-                camera = camera,
+                camera = view.camera,
                 viewport = viewport,
                 viewProj = viewProj,
                 nightMode = state.nightMode,
@@ -352,7 +359,7 @@ class GLES3SkyRenderer(
             // 3b. Icon points: screen-space quads above the dots, one instanced draw per image.
             val icons = cachedIcon(layerId, scene, viewport.density)
             sprites.clear()
-            icons.layout(camera, projection, viewport, sprites, limit)
+            icons.layout(view.camera, view.projection, viewport, sprites, limit)
             batch.drawRuns(
                 gl = gl,
                 instances = sprites,
@@ -370,7 +377,15 @@ class GLES3SkyRenderer(
             val fader = faders.getOrPut(layerId) { LabelFader() }
             fader.beginFrame(nowMillis)
             sprites.clear()
-            labelFrame.layout(labels.atlas, fader, camera, projection, viewport, sprites, limit)
+            labelFrame.layout(
+                labels.atlas,
+                fader,
+                view.camera,
+                view.projection,
+                viewport,
+                sprites,
+                limit,
+            )
             fader.endFrame()
             animating = animating || fader.animating
             batch.drawRuns(
@@ -385,7 +400,7 @@ class GLES3SkyRenderer(
                 texelSize = { labels.pageTexelSizes[it] },
             )
         }
-        if (!groundDrawn) drawGround(state, camera, viewport)
+        if (!groundDrawn) drawGround(gradient, camera, viewport)
 
         // The one place RENDERMODE_WHEN_DIRTY yields, and only for as long as something is
         // actually moving: a settled label set asks for nothing and the device goes quiet again.
@@ -401,11 +416,11 @@ class GLES3SkyRenderer(
      * the real ground is already in it.
      */
     private fun drawGround(
-        state: RenderState,
+        gradient: SkyGradient?,
         camera: SkyCamera,
         viewport: Viewport,
     ) {
-        val gradient = state.drawnSkyGradient ?: return
+        if (gradient == null) return
         GroundDrawer.draw(
             gl = gl,
             program = program("ground"),

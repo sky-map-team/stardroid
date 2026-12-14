@@ -25,6 +25,11 @@ package com.google.android.stardroid.render.api
  * The [Ground] draws between layers rather than within one, at [GROUND_DEPTH], so that it washes
  * over every object it should occlude while the horizon layer's line and cardinal labels stay
  * crisp on top of it.
+ *
+ * [frame] says which coordinates the primitives' directions are in. Observer-relative furniture
+ * (the horizon, the alt/az grid) is [SceneFrame.GROUND]: built once in fixed ground coordinates and
+ * placed by the camera's [SkyCamera.groundToSky], so it moves with the camera snapshot rather than
+ * on its own schedule.
  */
 data class LayerScene(
     val depth: Int,
@@ -32,6 +37,7 @@ data class LayerScene(
     val lines: List<LinePrimitive> = emptyList(),
     val images: List<ImagePrimitive> = emptyList(),
     val labels: List<LabelPrimitive> = emptyList(),
+    val frame: SceneFrame = SceneFrame.SKY,
 ) {
     companion object {
         /**
@@ -45,4 +51,13 @@ data class LayerScene(
          */
         const val GROUND_DEPTH = 85
     }
+}
+
+/** The coordinate frame a [LayerScene]'s directions are expressed in. */
+enum class SceneFrame {
+    /** Celestial (equatorial) unit vectors, the frame [SkyCamera.lineOfSight] is in. */
+    SKY,
+
+    /** [GroundFrame] coordinates, rotated into the sky by [SkyCamera.groundToSky] each frame. */
+    GROUND,
 }

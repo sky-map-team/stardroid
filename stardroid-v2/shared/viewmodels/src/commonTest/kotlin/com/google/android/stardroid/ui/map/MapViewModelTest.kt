@@ -193,6 +193,54 @@ class MapViewModelTest {
         }
 
     @Test
+    fun `a clock tick re-resolves the last sensor sample with the new ground frame`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            runCurrent()
+            orientations.emit(Matrix3.IDENTITY)
+            runCurrent()
+
+            // No new sample: the tick alone must move the camera and its ground frame together.
+            times.value = TIME + 3.hours
+            runCurrent()
+
+            val later = TIME + 3.hours
+            val expected =
+                SkyModel.pointing(
+                    SkyModel.localFrame(later, LocationController.DEFAULT_LOCATION),
+                    Matrix3.IDENTITY,
+                )
+            val cam = vm.camera.value
+            assertThat(cam.lineOfSight.distanceTo(expected.lineOfSight)).isLessThan(TOL)
+            assertThat(cam.groundToSky)
+                .isEqualTo(groundToSky(later, LocationController.DEFAULT_LOCATION))
+        }
+
+    @Test
+    fun `back in sensor mode a tick before the first fresh sample keeps the camera's sky pose`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            runCurrent()
+            orientations.emit(Matrix3.IDENTITY)
+            runCurrent()
+            vm.setReferenceFrame(ReferenceFrame.MANUAL)
+            runCurrent()
+            vm.setReferenceFrame(ReferenceFrame.SENSOR)
+            runCurrent()
+            val before = vm.camera.value
+
+            // The pre-manual sample is stale: re-resolving it would snap the view back.
+            val later = TIME + 3.hours
+            times.value = later
+            runCurrent()
+
+            val cam = vm.camera.value
+            assertThat(cam.skyPose()).isEqualTo(before.skyPose())
+            assertThat(cam.groundToSky)
+                .isEqualTo(groundToSky(later, LocationController.DEFAULT_LOCATION))
+        }
+
+    @Test
     fun `records when the map last took a sensor orientation for diagnostics`() =
         testScope.runCurrentTest {
             val vm = viewModel(wallClockMillis = { 5_000L })
@@ -1382,6 +1430,14 @@ class MapViewModelTest {
         assertThat(after.fovDeg).isEqualTo(before.fovDeg)
     }
 
+    /** The camera without its ground frame: where it looks in the sky, and how wide. */
+    private fun SkyCamera.skyPose() = copy(groundToSky = null)
+
+    private fun groundToSky(
+        time: Instant,
+        location: LatLong,
+    ) = SkyModel.localFrame(time, location).groundToSky()
+
     /** What `TimeController` does on Go: a new trip, then the sweep's first tick. */
     private fun TestScope.depart(
         departure: Instant = DEPART,
@@ -1427,7 +1483,10 @@ class MapViewModelTest {
             times.value = TIME + 6.hours
             runCurrent()
 
-            assertThat(vm.camera.value).isEqualTo(before)
+            assertThat(vm.camera.value.skyPose()).isEqualTo(before.skyPose())
+            // The horizon still turns under it: the camera carries the new ground frame.
+            assertThat(vm.camera.value.groundToSky)
+                .isEqualTo(groundToSky(TIME + 6.hours, LocationController.DEFAULT_LOCATION))
         }
 
     @Test
@@ -1440,7 +1499,10 @@ class MapViewModelTest {
             times.value = TIME + 6.hours
             runCurrent()
 
-            assertThat(vm.camera.value).isEqualTo(before)
+            assertThat(vm.camera.value.skyPose()).isEqualTo(before.skyPose())
+            // The horizon still turns under it: the camera carries the new ground frame.
+            assertThat(vm.camera.value.groundToSky)
+                .isEqualTo(groundToSky(TIME + 6.hours, LocationController.DEFAULT_LOCATION))
         }
 
     @Test
@@ -1592,7 +1654,7 @@ class MapViewModelTest {
             val landed = vm.camera.value
             times.value = TIME + 3.hours
             runCurrent()
-            assertThat(vm.camera.value).isEqualTo(landed)
+            assertThat(vm.camera.value.skyPose()).isEqualTo(landed.skyPose())
         }
 
     @Test
@@ -1620,7 +1682,9 @@ class MapViewModelTest {
 
             locations.value = LatLong(-33.9, 18.4)
             runCurrent()
-            assertThat(vm.camera.value).isEqualTo(before)
+            assertThat(vm.camera.value.skyPose()).isEqualTo(before.skyPose())
+            assertThat(vm.camera.value.groundToSky)
+                .isEqualTo(groundToSky(DEPART, LatLong(-33.9, 18.4)))
 
             // The next tick carries through the time step at the new location only.
             times.value = DEPART + 3.hours

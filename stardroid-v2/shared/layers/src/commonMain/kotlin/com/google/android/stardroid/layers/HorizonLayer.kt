@@ -9,28 +9,26 @@
 
 package com.google.android.stardroid.layers
 
-import com.google.android.stardroid.astronomy.SkyModel
-import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.GroundFrame
 import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.LabelStyle
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.LinePrimitive
+import com.google.android.stardroid.render.api.SceneFrame
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
-import kotlinx.datetime.Instant
 import kotlin.coroutines.CoroutineContext
 
 /**
  * The local horizon, ported from v1's `HorizonLayer`: the great circle through the cardinal
- * points plus cardinal-direction labels, all derived from [SkyModel.localFrame] (true north —
- * magnetic declination plays no part here).
+ * points plus cardinal-direction labels, in true-north ground coordinates (magnetic declination
+ * plays no part here).
  *
  * It used to also submit a soft additive glow just below the line (upstream #924). That glow was
  * doing two jobs — marking the horizon and suggesting depth below it — and its eight rings existed
@@ -46,14 +44,9 @@ import kotlin.coroutines.CoroutineContext
  * poles, not part of the horizon itself, and only show when the (off-by-default) alt/az grid is
  * enabled.
  *
- * The horizon drifts through celestial coordinates as the Earth turns (~0.25°/min), so the scene
- * recomputes on each [clock] emission — the caller picks the tick rate, and time travel
- * accelerates it like everything else (layers-and-app.md). [distinctUntilChanged] keeps
- * unchanged recomputations from reaching the renderer.
+ * Ground-frame geometry ([SceneFrame.GROUND]), built once per language.
  */
 class HorizonLayer(
-    private val clock: Flow<Instant>,
-    private val location: Flow<LatLong>,
     private val strings: Flow<LayerStrings>,
     private val mapContext: CoroutineContext = Dispatchers.Default,
 ) : SkyLayer {
@@ -61,21 +54,16 @@ class HorizonLayer(
     override val depth = DEPTH
 
     override fun scenes(): Flow<LayerScene> =
-        combine(clock, location, strings) { time, loc, str -> Triple(time, loc, str) }
+        strings
             .distinctUntilChanged()
-            .map { (time, loc, str) -> buildScene(time, loc, str) }
+            .map(::buildScene)
             .flowOn(mapContext)
 
-    internal fun buildScene(
-        time: Instant,
-        location: LatLong,
-        strings: LayerStrings,
-    ): LayerScene {
-        val frame = SkyModel.localFrame(time, location)
-        val north = frame.trueNorth
-        val south = -frame.trueNorth
-        val east = frame.trueEast
-        val west = -frame.trueEast
+    internal fun buildScene(strings: LayerStrings): LayerScene {
+        val north = GroundFrame.NORTH
+        val south = -GroundFrame.NORTH
+        val east = GroundFrame.EAST
+        val west = -GroundFrame.EAST
 
         val horizon =
             LinePrimitive(
@@ -94,6 +82,7 @@ class HorizonLayer(
             depth = depth,
             lines = listOf(horizon),
             labels = labels,
+            frame = SceneFrame.GROUND,
         )
     }
 

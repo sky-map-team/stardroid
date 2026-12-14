@@ -9,11 +9,8 @@
 
 package com.google.android.stardroid.layers
 
-import com.google.android.stardroid.astronomy.LocalFrame
-import com.google.android.stardroid.astronomy.SkyModel
-import com.google.android.stardroid.math.DEGREES_TO_RADIANS
-import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.GroundFrame
 import com.google.android.stardroid.render.api.LabelPrimitive
 import com.google.android.stardroid.render.api.LabelSize
 import com.google.android.stardroid.render.api.LabelStyle
@@ -21,6 +18,7 @@ import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.LinePrimitive
 import com.google.android.stardroid.render.api.Rgba
+import com.google.android.stardroid.render.api.SceneFrame
 import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
@@ -29,10 +27,7 @@ import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
-import kotlinx.datetime.Instant
 import kotlin.coroutines.CoroutineContext
-import kotlin.math.cos
-import kotlin.math.sin
 
 /**
  * The horizontal (alt/az) graticule (#1022): azimuth lines through the zenith and nadir, plus
@@ -46,17 +41,15 @@ import kotlin.math.sin
  * to the horizon line. The tradeoff is deliberate: those labels now show only when this
  * (off-by-default) layer is enabled, rather than always.
  *
- * Geometry depends on the observer's [SkyModel.localFrame] (time + location), so — unlike
- * [GridLayer]'s fixed celestial geometry — the scene recomputes whenever [clock] or [location]
- * changes, exactly as [HorizonLayer] does. [density] (D87 parameter, see
- * [LayerParameter.ALTAZ_GRID_DENSITY_PARAMETER]) scales the whole graticule together: how many
- * azimuth lines are drawn ([AZ_COUNTS]), how many altitude circles ([ALT_LINE_COUNTS] — the
- * densest tier matches [GridLayer]'s 10° declination spacing), and how finely each individual
- * circle is sampled ([CIRCLE_VERTEX_COUNTS], so the near-horizon circles don't look faceted).
+ * Geometry is fixed in [SceneFrame.GROUND] coordinates, placed by the camera's ground frame as
+ * [HorizonLayer]'s is, so it recomputes only when its settings or strings change. [density] (D87
+ * parameter, see [LayerParameter.ALTAZ_GRID_DENSITY_PARAMETER]) scales the whole graticule
+ * together: how many azimuth lines are drawn ([AZ_COUNTS]), how many altitude circles
+ * ([ALT_LINE_COUNTS] — the densest tier matches [GridLayer]'s 10° declination spacing), and how
+ * finely each individual circle is sampled ([CIRCLE_VERTEX_COUNTS], so the near-horizon circles
+ * don't look faceted).
  */
 class AltAzGridLayer(
-    private val clock: Flow<Instant>,
-    private val location: Flow<LatLong>,
     private val strings: Flow<LayerStrings>,
     private val density: Flow<String> =
         flowOf(LayerParameter.ALTAZ_GRID_DENSITY_PARAMETER.defaultOption),
@@ -69,22 +62,18 @@ class AltAzGridLayer(
     override val parameters = PARAMETERS
 
     override fun scenes(): Flow<LayerScene> =
-        combine(clock, location, strings, density, brightness, ::Inputs)
+        combine(strings, density, brightness, ::Inputs)
             .distinctUntilChanged()
-            .map { (time, loc, str, dens, bright) -> buildScene(time, loc, str, dens, bright) }
+            .map { (str, dens, bright) -> buildScene(str, dens, bright) }
             .flowOn(mapContext)
 
     private data class Inputs(
-        val time: Instant,
-        val location: LatLong,
         val strings: LayerStrings,
         val density: String,
         val brightness: String,
     )
 
     internal fun buildScene(
-        time: Instant,
-        location: LatLong,
         strings: LayerStrings,
         density: String,
         brightness: String = LayerParameter.GRID_BRIGHTNESS_NORMAL,
@@ -93,7 +82,6 @@ class AltAzGridLayer(
             with(SkyColors) {
                 ALTAZ_GRID_LINE.withAlphaScaled(LayerParameter.gridAlphaScale(brightness))
             }
-        val frame = SkyModel.localFrame(time, location)
         val azCount = AZ_COUNTS[density] ?: AZ_COUNTS.getValue(DEFAULT_DENSITY)
         val altLineCount = ALT_LINE_COUNTS[density] ?: ALT_LINE_COUNTS.getValue(DEFAULT_DENSITY)
         val circleVertexCount =
@@ -112,44 +100,48 @@ class AltAzGridLayer(
         val highAltIsRing = AZ_LABEL_HIGH_ALT_DEG % (90.0 / altLineCount) == 0.0
         for (i in 0 until azCount) {
             val azDeg = i * 360.0 / azCount
-            lines += azimuthLine(frame, azDeg, lineColor)
+            lines += azimuthLine(azDeg, lineColor)
             if (i % cardinalStride != 0) {
                 // HorizonLayer already labels the cardinal directions at these same points.
-                labels += label(altAzToVector(0.0, azDeg, frame), "${azDeg.toInt()}°")
+                labels += label(GroundFrame.direction(0.0, azDeg), "${azDeg.toInt()}°")
                 // Also higher up so the bearing is readable without looking down, unless a ring
                 // there already carries its own labels.
                 if (!highAltIsRing) {
-                    val high = altAzToVector(AZ_LABEL_HIGH_ALT_DEG, azDeg, frame)
+                    val high = GroundFrame.direction(AZ_LABEL_HIGH_ALT_DEG, azDeg)
                     labels += label(high, "${azDeg.toInt()}°")
                 }
             }
         }
         for (d in 1 until altLineCount) {
             val altDeg = d * 90.0 / altLineCount
-            lines += altitudeLine(frame, altDeg, circleVertexCount, lineColor)
-            lines += altitudeLine(frame, -altDeg, circleVertexCount, lineColor)
+            lines += altitudeLine(altDeg, circleVertexCount, lineColor)
+            lines += altitudeLine(-altDeg, circleVertexCount, lineColor)
             // Repeated every 45° of azimuth so a height label is on screen wherever you look.
             for (azDeg in ALT_LABEL_AZIMUTHS) {
-                labels += label(altAzToVector(altDeg, azDeg, frame), "${altDeg.toInt()}°")
-                labels += label(altAzToVector(-altDeg, azDeg, frame), "-${altDeg.toInt()}°")
+                labels += label(GroundFrame.direction(altDeg, azDeg), "${altDeg.toInt()}°")
+                labels += label(GroundFrame.direction(-altDeg, azDeg), "-${altDeg.toInt()}°")
             }
         }
 
-        labels += poleLabel(frame.up, strings.zenith)
-        labels += poleLabel(-frame.up, strings.nadir)
+        labels += poleLabel(GroundFrame.ZENITH, strings.zenith)
+        labels += poleLabel(-GroundFrame.ZENITH, strings.nadir)
 
-        return LayerScene(depth = depth, lines = lines, labels = labels)
+        return LayerScene(
+            depth = depth,
+            lines = lines,
+            labels = labels,
+            frame = SceneFrame.GROUND,
+        )
     }
 
     /** A meridian of constant azimuth: zenith to nadir through the horizon. The backend
      * subdivides the long arcs. */
     private fun azimuthLine(
-        frame: LocalFrame,
         azDeg: Double,
         color: Rgba,
     ): LinePrimitive =
         LinePrimitive(
-            listOf(frame.up, altAzToVector(0.0, azDeg, frame), -frame.up),
+            listOf(GroundFrame.ZENITH, GroundFrame.direction(0.0, azDeg), -GroundFrame.ZENITH),
             color,
             LINE_WIDTH_DP,
         )
@@ -163,14 +155,13 @@ class AltAzGridLayer(
      * scales with how many azimuth lines the user asked for.
      */
     private fun altitudeLine(
-        frame: LocalFrame,
         altDeg: Double,
         vertexCount: Int,
         color: Rgba,
     ): LinePrimitive {
         val vertices =
             (0..vertexCount).map { i ->
-                altAzToVector(altDeg, (i % vertexCount) * 360.0 / vertexCount, frame)
+                GroundFrame.direction(altDeg, (i % vertexCount) * 360.0 / vertexCount)
             }
         return LinePrimitive(vertices, color, LINE_WIDTH_DP)
     }
@@ -266,37 +257,13 @@ class AltAzGridLayer(
          * stays available for tests, which supply the density themselves.
          */
         fun create(
-            clock: Flow<Instant>,
-            location: Flow<LatLong>,
             strings: Flow<LayerStrings>,
             settings: Settings,
         ): AltAzGridLayer =
             AltAzGridLayer(
-                clock,
-                location,
                 strings,
                 settings.choiceFlow(LAYER_ID, LayerParameter.ALTAZ_GRID_DENSITY_PARAMETER),
                 settings.choiceFlow(LAYER_ID, LayerParameter.GRID_BRIGHTNESS_PARAMETER),
             )
-
-        /**
-         * A unit vector for an [altDeg]/[azDeg] pair expressed in [frame]'s basis:
-         * `north·cos(alt)cos(az) + east·cos(alt)sin(az) + up·sin(alt)`.
-         * [com.google.android.stardroid.math.RaDec.toGeocentricVector] is the fixed-frame
-         * analogue; this one is observer-relative, so it takes the frame as a parameter instead
-         * of being frame-independent.
-         */
-        private fun altAzToVector(
-            altDeg: Double,
-            azDeg: Double,
-            frame: LocalFrame,
-        ): Vector3 {
-            val alt = altDeg * DEGREES_TO_RADIANS
-            val az = azDeg * DEGREES_TO_RADIANS
-            val cosAlt = cos(alt)
-            return frame.trueNorth * (cosAlt * cos(az)) +
-                frame.trueEast * (cosAlt * sin(az)) +
-                frame.up * sin(alt)
-        }
     }
 }
