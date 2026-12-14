@@ -115,7 +115,7 @@ import kotlin.time.ExperimentalTime
 /**
  * The expanded time player, at the bottom of the map while time travel is engaged (v1
  * `time_player_view`; time-travel.md, Part 4): the simulated date/time readout, the playback-rate
- * label, the anchor, rate stepping, and the way home.
+ * label, the anchor, the scrubber track and its span, rate stepping, and the way home.
  * Travelling state is made unmistakable (UX feedback: the player read as a passive caption):
  * the surface turns `tertiaryContainer` while the clock sweeps, direction glyphs grow with
  * the speed step (v1's `<`/`>` labels), and the readout ticks in with a slide.
@@ -133,6 +133,8 @@ fun TimeTravelPlayer(
 ) {
     val currentTime by viewModel.currentTime.collectAsStateWithLifecycle()
     val rate by viewModel.rateSecondsPerSecond.collectAsStateWithLifecycle()
+    val span by viewModel.span.collectAsStateWithLifecycle()
+    val window by viewModel.window.collectAsStateWithLifecycle()
     val formatter = rememberDateTimeFormatter()
     val sweeping = rate != 0.0
     Surface(
@@ -195,6 +197,11 @@ fun TimeTravelPlayer(
                         onSelect = onAnchorSelected,
                         modifier = Modifier.align(Alignment.CenterVertically),
                     )
+                    TimeTravelSpanControl(
+                        span = span,
+                        onSelect = viewModel::setSpan,
+                        modifier = Modifier.align(Alignment.CenterVertically),
+                    )
                 }
                 IconButton(onClick = onCollapse) {
                     Icon(
@@ -203,6 +210,13 @@ fun TimeTravelPlayer(
                     )
                 }
             }
+            TimeScrubberTrack(
+                window = window,
+                time = currentTime,
+                nowFraction = viewModel.nowMark(),
+                onScrub = viewModel::onScrub,
+                onScrubEnd = viewModel::onScrubEnd,
+            )
             Row {
                 FilledTonalButton(
                     onClick = { viewModel.decelerate() },

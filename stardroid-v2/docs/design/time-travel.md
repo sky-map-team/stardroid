@@ -478,13 +478,18 @@ comparison surface, not a design. The shipping shape:
 Expanded, the player is: **clock readout · anchor pill · rate pill**, with the scrubber
 beneath.
 
-**Built, ahead of the scrubber:** the bottom player and the chip. Until the scrubber lands, the
-expanded player's first row is the clock readout over the rate label, the anchor pill and a
-collapse button, and its second is the slower / pause / faster / Now buttons (~100 dp). It arrives
-expanded on every trip; collapsing it is never remembered. It sits 16 dp above the bottom edge
-in portrait and 8 dp in landscape, where it is inset on both sides by the action column's width
-so it stays centred. In portrait the layer rail moves up out of its way, shedding `ifroom` items
-on short screens. It claims the bottom edge, so the search chip sits above it.
+**Built, with the scrubber track:** the bottom player, the chip, and the scrubber's track and
+span pill. The first row is the clock readout over the rate label, the anchor pill, the span pill
+and a collapse button. The track (a 48 dp touch target) is the second row, and the slower / pause
+/ faster / Now buttons are a **temporary third row** until a later item folds them into the
+track's gestures, so the player is ~156 dp tall for now. The track draws a trough, a dashed now
+mark when the present is in the window, and the thumb; drags seek with no glide, clamp at the
+ends and recentre on a release in the outer 10%. Twilight bands, the object strip and event
+ticks are still to come. The player arrives expanded on every trip; collapsing it is never
+remembered. It sits 16 dp above the bottom edge in portrait and 8 dp in landscape, where it is
+inset on both sides by the action column's width so it stays centred. In portrait the layer rail
+moves up out of its way, shedding `ifroom` items on short screens. It claims the bottom edge, so
+the search chip sits above it.
 
 ### Why the expanded player moved to the bottom
 
@@ -686,6 +691,11 @@ are not started.
 Built: `ScrubberWindow.kt` (the maths) and `TimeTravelViewModel`'s scrubber state (`span`,
 `window`, `setSpan`, `onScrub`, `onScrubEnd`, `nowMark()`). The rules are under "Window zoom"
 and "Where the scrubber is centred".
+
+`TimeScrubberTrack` (shared/ui) takes the window, time and now fraction as plain values and
+draws in layers (trough, now mark, thumb), so bands, the object strip and ticks slot in beneath
+the thumb. A press seeks at once; colours come from `MaterialTheme.colorScheme` only, so night
+mode stays red. `TimeTravelSpanControl` is the pill and menu of the five spans.
 
 ### Decided during the build
 
