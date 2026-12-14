@@ -1,0 +1,65 @@
+/*
+ * Copyright (c) 2026 Penterakt LLC.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.google.android.stardroid.ui.timetravel
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.Modifier
+import com.google.android.stardroid.events.TimeSpan
+import com.google.android.stardroid.ui.common.rememberBadgeDateFormatter
+import com.google.android.stardroid.ui.common.rememberTimeFormatter
+import com.google.android.stardroid.ui.common.rememberWeekdayTimeFormatter
+import kotlinx.datetime.Instant
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+
+/**
+ * The window's start and end under the track's ends: dates for whole-day spans, times
+ * otherwise (with the weekday when the ends fall on different days). [today] picks which dates
+ * need a year.
+ */
+@Composable
+fun TimeScrubberEndLabels(
+    window: TimeSpan,
+    span: ScrubberSpan,
+    today: Instant,
+    modifier: Modifier = Modifier,
+) {
+    val zone = remember { TimeZone.currentSystemDefault() }
+    val time = rememberTimeFormatter()
+    val weekdayTime = rememberWeekdayTimeFormatter()
+    val badge = rememberBadgeDateFormatter()
+    val thisYear = today.toLocalDateTime(zone).year
+    val label: (Instant) -> String =
+        when {
+            span.wholeDays -> { at ->
+                val (month, day) = badge(at)
+                val year = at.toLocalDateTime(zone).year
+                if (year == thisYear) "$month $day" else "$month $day $year"
+            }
+            window.start.toLocalDateTime(zone).date == window.end.toLocalDateTime(zone).date ->
+                time
+            else -> weekdayTime
+        }
+    Row(
+        horizontalArrangement = Arrangement.SpaceBetween,
+        modifier = modifier.fillMaxWidth().padding(horizontal = INSET),
+    ) {
+        val style = MaterialTheme.typography.labelSmall
+        Text(label(window.start), style = style)
+        Text(label(window.end), style = style)
+    }
+}

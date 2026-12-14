@@ -47,8 +47,14 @@ import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
+import kotlinx.datetime.DateTimeUnit
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.atTime
+import kotlinx.datetime.plus
+import kotlinx.datetime.toInstant
+import kotlinx.datetime.toLocalDateTime
+import kotlin.math.roundToInt
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -325,7 +331,23 @@ class TimeTravelViewModel(
 
     /** Mid-drag: the thumb at [fraction] of the track (clamped) seeks the clock there. */
     fun onScrub(fraction: Double) {
-        seekTo(ScrubberWindow.timeAt(_window.value, fraction))
+        val target = ScrubberWindow.timeAt(_window.value, fraction)
+        val start = dragStart ?: timeController.now().also { dragStart = it }
+        seekTo(if (_span.value.wholeDays) snapToDays(start, target) else target)
+    }
+
+    /** The clock when the current drag began; null between drags. */
+    private var dragStart: Instant? = null
+
+    /** [target] moved to the nearest whole local day from [start], at [start]'s time of day. */
+    private fun snapToDays(
+        start: Instant,
+        target: Instant,
+    ): Instant {
+        val zone = zone()
+        val from = start.toLocalDateTime(zone)
+        val days = ((target - start) / 1.days).roundToInt()
+        return from.date.plus(days, DateTimeUnit.DAY).atTime(from.time).toInstant(zone)
     }
 
     /**
@@ -334,6 +356,7 @@ class TimeTravelViewModel(
      * clock moves to that night's near edge so the thumb sits where the drag came from.
      */
     fun onScrubEnd(fraction: Double) {
+        dragStart = null
         if (!ScrubberWindow.shouldRecentre(fraction)) return
         val window = _window.value
         if (_span.value == ScrubberSpan.TONIGHT) {

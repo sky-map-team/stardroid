@@ -231,6 +231,7 @@ fun TimeTravelPlayer(
                 onScrub = viewModel::onScrub,
                 onScrubEnd = viewModel::onScrubEnd,
             )
+            TimeScrubberEndLabels(window, span, today = viewModel.wallTime())
             Row {
                 FilledTonalButton(
                     onClick = { viewModel.decelerate() },

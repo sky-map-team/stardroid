@@ -264,6 +264,14 @@ mark is drawn only when the present falls inside the window.
   to the next or previous night (in the midnight sun, 24 hours) and seeks the clock to that
   night's near edge: its start going forward, its end going back. A step never starts before
   the current window ends, nor ends after it starts. The middle 80% leaves the window alone.
+- At ±1mo and ±1y a drag moves in whole days: the target snaps to the nearest whole local day
+  from where the clock was when the drag began, at that time of day, so the same sky can be
+  compared night to night. The calendar day is added in the user's zone, so a DST change keeps
+  the wall-clock time. ±3h, Tonight and ±1d stay continuous. The release recentre is unchanged.
+- The track's ends are labelled with the window's start and end: times for ±3h, Tonight and
+  ±1d (with the weekday when the ends fall on different days), dates for ±1mo and ±1y (with the
+  year when it is not the current one). The span pill names the total span: 6 hours, Tonight,
+  2 days, 2 months, 2 years.
 - The now mark is the present's fraction across the window, null when it is outside.
 - `nightWindow` runs on the calling thread at a span change, a trip or a release (one to three
   calls, each about 720 samples). Move it to `Dispatchers.Default` if a profile shows it.
@@ -482,7 +490,7 @@ beneath.
 span pill. The first row is the clock readout over the rate label, the anchor pill, the span pill
 and a collapse button. The track (a 48 dp touch target) is the second row, and the slower / pause
 / faster / Now buttons are a **temporary third row** until a later item folds them into the
-track's gestures, so the player is ~156 dp tall for now. The track draws a trough, a dashed now
+track's gestures, so the player is ~172 dp tall for now. The track draws a trough, a dashed now
 mark when the present is in the window, and the thumb; drags seek with no glide, clamp at the
 ends and recentre on a release in the outer 10%. Twilight bands, the object strip and event
 ticks are still to come. The player arrives expanded on every trip; collapsing it is never

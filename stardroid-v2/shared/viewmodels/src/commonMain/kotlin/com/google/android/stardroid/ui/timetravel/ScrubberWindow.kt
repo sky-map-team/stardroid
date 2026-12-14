@@ -22,13 +22,19 @@ import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 
-/** The scrubber's zoom. [halfWidth] is null for [TONIGHT], whose window is the night itself. */
-enum class ScrubberSpan(val halfWidth: Duration?) {
+/**
+ * The scrubber's zoom. [halfWidth] is null for [TONIGHT], whose window is the night itself.
+ * [wholeDays] spans move in whole days, labelled by date rather than time.
+ */
+enum class ScrubberSpan(
+    val halfWidth: Duration?,
+    val wholeDays: Boolean = false,
+) {
     THREE_HOURS(3.hours),
     TONIGHT(null),
     ONE_DAY(1.days),
-    ONE_MONTH(30.days),
-    ONE_YEAR(365.days),
+    ONE_MONTH(30.days, wholeDays = true),
+    ONE_YEAR(365.days, wholeDays = true),
 }
 
 object ScrubberWindow {

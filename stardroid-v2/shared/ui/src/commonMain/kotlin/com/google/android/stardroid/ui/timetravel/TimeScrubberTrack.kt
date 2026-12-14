@@ -176,7 +176,7 @@ internal fun trackFraction(
 }
 
 private val TRACK_HEIGHT = 48.dp
-private val INSET = 12.dp
+internal val INSET = 12.dp
 private val TROUGH_HEIGHT = 28.dp
 private val TROUGH_RADIUS = 9.dp
 private val THUMB_HEIGHT = 40.dp
