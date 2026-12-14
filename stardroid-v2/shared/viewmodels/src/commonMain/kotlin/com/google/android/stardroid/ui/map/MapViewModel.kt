@@ -135,7 +135,7 @@ class MapViewModel(
                 INITIAL_LOS,
                 INITIAL_UP,
                 INITIAL_FOV_DEG,
-                groundToSky(SkyModel.localFrame(now(), LocationController.DEFAULT_LOCATION)),
+                SkyModel.localFrame(now(), LocationController.DEFAULT_LOCATION).groundToSky(),
             ),
         )
     val camera: StateFlow<SkyCamera> = _camera.asStateFlow()
@@ -432,29 +432,9 @@ class MapViewModel(
                         ephemeris
                             .geocentricPosition(SolarSystemBody.SUN, time)
                             .toGeocentricVector(),
-                    // The observer's local up, which is what makes the horizon — and so the
-                    // twilight bands and the Belt of Venus — locatable by a backend that can
-                    // evaluate a scattering model. GLES1 ignores it.
-                    //
-                    // Built from `time` here rather than read off `localFrame`, even though
-                    // that is refreshed from this same clock: it is refreshed by a *separate*
-                    // collector, and the order two collectors of one flow run in is not
-                    // defined, so the zenith could be a tick behind the sun. A tick is a
-                    // minute of sky at ordinary speeds and does not matter — but under fast
-                    // time travel it is however far the sky moved in that tick, which would
-                    // put the twilight bands visibly out of step with the horizon line the
-                    // horizon layer draws from the same instant. Same instant in, same
-                    // horizon out. (Magnetic declination is irrelevant to `up`.)
-                    //
-                    // The *location* is combined in for the same reason, the hard way round:
-                    // reading the `currentLocation` field here instead left the gradient
-                    // recomputing only on a clock tick, while `HorizonLayer` combines the
-                    // location flow and moves at once. Startup goes default location then real
-                    // fix, so the horizon line jumped to the right place and the ground stayed
-                    // on the old zenith until the next tick — visibly two horizons, reported
-                    // from the device. It had been latent since the dome landed and nothing
-                    // could show it: GLES1's dome ignores the zenith entirely and GLES3's is
-                    // all soft gradients, whereas the ground has a hard edge at altitude zero.
+                    // Only a fallback: backends take the zenith from the camera's ground frame
+                    // (SkyGradient.alignedWith), so the dome and ground share the horizon
+                    // scenes' camera snapshot (#1586). Used for a camera without one.
                     zenithDirection = SkyModel.localFrame(time, location).up,
                     ground =
                         Ground(
@@ -683,6 +663,11 @@ class MapViewModel(
             if (_referenceFrame.value == ReferenceFrame.SENSOR) {
                 _timeTravelAnchor.value = TimeTravelAnchor.GROUND
             }
+        }
+        // A sample from before manual mode is stale: a tick before the first fresh one would
+        // otherwise snap the camera back to where the phone pointed then.
+        if (frame == ReferenceFrame.SENSOR && _referenceFrame.value != ReferenceFrame.SENSOR) {
+            lastOrientation = null
         }
         stopFling()
         stopLeveling()
@@ -1160,7 +1145,7 @@ class MapViewModel(
                 up = (rotation * up).normalized()
             }
         }
-        _camera.value = SkyCamera(los, up, _camera.value.fovDeg, groundToSky(frame))
+        _camera.value = SkyCamera(los, up, _camera.value.fovDeg, frame.groundToSky())
     }
 
     /** Re-resolves the camera from the last sample after a mid-drag correction change. */
@@ -1202,7 +1187,7 @@ class MapViewModel(
         val carriedUp = carry(cam.up, from, to)
         // Rounding only: strip any drift off perpendicular so it cannot build up over a trip.
         val up = (carriedUp - los * (carriedUp dot los)).normalized()
-        _camera.value = SkyCamera(los, up, cam.fovDeg, groundToSky(to))
+        _camera.value = SkyCamera(los, up, cam.fovDeg, to.groundToSky())
         return true
     }
 
@@ -1216,11 +1201,10 @@ class MapViewModel(
             to.up * (v dot from.up) +
             to.trueEast * (v dot from.trueEast)
 
-    // [time] defaults to a fresh sample for non-clock triggers (a location change), but the
-    // clock-bus collector passes the exact emitted Instant so the local frame stays phase-locked
-    // to the layers and dome under fast time travel.
-    private fun refreshLocalFrame(time: Instant = now()) {
-        updateLocalFrame(time)
+    // For non-clock triggers (location, declination, alignment); the clock-bus collector updates
+    // the local frame itself with the tick's Instant.
+    private fun refreshLocalFrame() {
+        updateLocalFrame(now())
         followLocalFrame()
     }
 
@@ -1239,7 +1223,7 @@ class MapViewModel(
         if (_referenceFrame.value == ReferenceFrame.SENSOR && orientation != null) {
             resolveSensorCamera(orientation)
         } else {
-            _camera.value = _camera.value.copy(groundToSky = groundToSky(_localFrame.value))
+            _camera.value = _camera.value.copy(groundToSky = _localFrame.value.groundToSky())
         }
     }
 
@@ -1393,5 +1377,5 @@ class MapViewModel(
     }
 }
 
-private fun groundToSky(frame: LocalFrame): Matrix3 =
-    GroundFrame.groundToSky(frame.trueNorth, frame.trueEast, frame.up)
+/** The [com.google.android.stardroid.render.api.SkyCamera.groundToSky] for this local frame. */
+fun LocalFrame.groundToSky(): Matrix3 = GroundFrame.groundToSky(trueNorth, trueEast, up)

@@ -66,7 +66,7 @@ alt/az grid — is submitted once as `SceneFrame.GROUND` geometry in `GroundFram
 carries `groundToSky`, set by `MapViewModel` in the same assignment as `lineOfSight`/`up`. Each
 backend reads the camera once per frame and builds `SceneViews` from it: the sky view, and a
 ground view whose camera is the same camera expressed in the ground frame
-(`SkyCamera.inGroundFrame`). Projecting a ground vertex with that camera lands exactly where its
+(`SceneViews.ground`). Projecting a ground vertex with that camera lands exactly where its
 celestial direction would, so ground scenes draw by swapping camera, projection and `FrameLimit`
 — no geometry rebuild and no shader change in any backend. The sky dome and the ground take their
 zenith from the same camera (`SkyGradient.alignedWith`). The horizon therefore cannot lag the

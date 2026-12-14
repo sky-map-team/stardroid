@@ -45,9 +45,10 @@ data class SkyCamera(
         require((lineOfSight cross up).length2 >= 1e-12) {
             "lineOfSight and up must not be collinear"
         }
-        // A reflection (a north/east/up basis in the wrong order) would mirror the ground scenes.
-        require(groundToSky == null || abs(groundToSky.determinant - 1.0) < 1e-6) {
-            "groundToSky must be a rotation, determinant was ${groundToSky?.determinant}"
+        // A reflection (a north/east/up basis in the wrong order) would mirror the ground scenes,
+        // and anything not orthonormal would make skyToGround (a transpose) the wrong inverse.
+        require(groundToSky == null || groundToSky.isRotation()) {
+            "groundToSky must be a rotation, got $groundToSky"
         }
     }
 
@@ -58,13 +59,13 @@ data class SkyCamera(
     /** The inverse of [groundToSky]: celestial vectors into the ground frame. */
     val skyToGround: Matrix3?
         get() = groundToSky?.transposed()
-
-    /**
-     * This camera with its look and up directions expressed in the ground frame. Projecting a
-     * ground-frame vertex with it lands exactly where projecting that vertex's celestial direction
-     * with this camera would, so a backend draws a [SceneFrame.GROUND] scene by swapping cameras,
-     * with no change to geometry or shaders.
-     */
-    fun inGroundFrame(): SkyCamera? =
-        skyToGround?.let { SkyCamera(it * lineOfSight, it * up, fovDeg) }
 }
+
+private fun Matrix3.isRotation(): Boolean {
+    val p = transposed() * this
+    val offIdentity =
+        listOf(p.xx - 1, p.xy, p.xz, p.yx, p.yy - 1, p.yz, p.zx, p.zy, p.zz - 1)
+    return offIdentity.all { abs(it) < ROTATION_TOL } && determinant > 0.0
+}
+
+private const val ROTATION_TOL = 1e-6

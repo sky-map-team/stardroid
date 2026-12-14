@@ -70,6 +70,12 @@ class SceneViews(
 
     val sky = View(camera, SkyProjection(camera, viewport), limit)
 
+    /**
+     * [camera] with its look and up directions expressed in the ground frame. Projecting a
+     * ground-frame vertex with it lands exactly where projecting that vertex's celestial direction
+     * with [camera] would, so a [SceneFrame.GROUND] scene draws by swapping views, with no change
+     * to geometry or shaders.
+     */
     val ground: View? =
         camera.skyToGround?.let { skyToGround ->
             val groundCamera =

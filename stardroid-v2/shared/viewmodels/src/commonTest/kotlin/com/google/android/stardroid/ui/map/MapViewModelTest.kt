@@ -20,7 +20,6 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.Matrix3
 import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.Vector3
-import com.google.android.stardroid.render.api.GroundFrame
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.sensors.MagneticDeclinationSource
@@ -213,6 +212,30 @@ class MapViewModelTest {
                 )
             val cam = vm.camera.value
             assertThat(cam.lineOfSight.distanceTo(expected.lineOfSight)).isLessThan(TOL)
+            assertThat(cam.groundToSky)
+                .isEqualTo(groundToSky(later, LocationController.DEFAULT_LOCATION))
+        }
+
+    @Test
+    fun `back in sensor mode a tick before the first fresh sample keeps the camera's sky pose`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            runCurrent()
+            orientations.emit(Matrix3.IDENTITY)
+            runCurrent()
+            vm.setReferenceFrame(ReferenceFrame.MANUAL)
+            runCurrent()
+            vm.setReferenceFrame(ReferenceFrame.SENSOR)
+            runCurrent()
+            val before = vm.camera.value
+
+            // The pre-manual sample is stale: re-resolving it would snap the view back.
+            val later = TIME + 3.hours
+            times.value = later
+            runCurrent()
+
+            val cam = vm.camera.value
+            assertThat(cam.skyPose()).isEqualTo(before.skyPose())
             assertThat(cam.groundToSky)
                 .isEqualTo(groundToSky(later, LocationController.DEFAULT_LOCATION))
         }
@@ -1413,9 +1436,7 @@ class MapViewModelTest {
     private fun groundToSky(
         time: Instant,
         location: LatLong,
-    ) = SkyModel.localFrame(time, location).let {
-        GroundFrame.groundToSky(it.trueNorth, it.trueEast, it.up)
-    }
+    ) = SkyModel.localFrame(time, location).groundToSky()
 
     /** What `TimeController` does on Go: a new trip, then the sweep's first tick. */
     private fun TestScope.depart(

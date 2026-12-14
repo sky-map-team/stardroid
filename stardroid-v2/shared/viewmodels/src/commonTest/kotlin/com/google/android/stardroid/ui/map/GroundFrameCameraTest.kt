@@ -63,7 +63,6 @@ import kotlin.time.Duration.Companion.minutes
 @OptIn(ExperimentalCoroutinesApi::class)
 class GroundFrameCameraTest {
     private val dispatcher = StandardTestDispatcher()
-    private val testScope = TestScope(dispatcher)
     private val times = MutableStateFlow(TIME)
     private val trip = MutableStateFlow<TimeTravelTrip?>(null)
     private val settings = FakeSettings()

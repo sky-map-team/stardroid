@@ -46,8 +46,7 @@ import kotlin.coroutines.CoroutineContext
  *
  * The scene is [SceneFrame.GROUND] geometry, built once per language: the backend places it with
  * the camera's own ground frame ([com.google.android.stardroid.render.api.SkyCamera.groundToSky]),
- * so it cannot lag the camera when time jumps (#1586). Rebuilt in sky coordinates on every clock
- * tick, as it used to be, it jittered against a ground-anchored camera under a scrubber drag.
+ * so it cannot lag the camera when time jumps (#1586).
  */
 class HorizonLayer(
     private val strings: Flow<LayerStrings>,

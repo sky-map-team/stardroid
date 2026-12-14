@@ -111,6 +111,12 @@ class GroundFrameTest {
         assertFailsWith<IllegalArgumentException> { camera.copy(groundToSky = reflected) }
     }
 
+    @Test
+    fun `a ground basis that scales is rejected even with determinant one`() {
+        val stretched = Matrix3(2.0, 0.0, 0.0, 0.0, 0.5, 0.0, 0.0, 0.0, 1.0)
+        assertFailsWith<IllegalArgumentException> { camera.copy(groundToSky = stretched) }
+    }
+
     private fun orthogonalUp(
         los: Vector3,
         up: Vector3,
