@@ -8,7 +8,7 @@
 <p>Sky Map "olduğu gibi" sağlanır. Güvenli bir şekilde kullanın; uygulamayı kullanımınızdan kaynaklanan herhangi bir hasar veya yaralanmadan (boyun ağrısı gibi!) sorumlu değiliz.</p>
 <h2>Açık Kaynak</h2>
 <p>Sky Map bir sevgi emeğidir. Kaynak kodumuzu özgürce kullanabilirsiniz, ancak lütfen markamıza ve logolarımıza saygı gösterin.</p>
-<p>Yasal belgenin tamamını buradan okuyun: <a href="https://github.com/sky-map-team/stardroid/blob/master/TERMS.md">Tam Şartlar ve Gizlilik Politikası</a></p>]]></string>
+<p>Yasal belgenin tamamını buradan okuyun: <a href="https://getskymap.app/terms">Tam Şartlar ve Gizlilik Politikası</a></p>]]></string>
 
     <!-- Rendered last on the terms screen, after the permissions notice, so the sentence the
          Accept button refers to is the final thing the user reads. -->

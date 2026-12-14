@@ -8,7 +8,7 @@
 <p>Sky Map은 "있는 그대로" 제공됩니다. 안전하게 사용하세요—저희는 앱 사용으로 인해 발생하는 어떠한 손해나 부상(예: 목 통증!)에 대해서도 책임지지 않습니다.</p>
 <h2>오픈 소스</h2>
 <p>Sky Map은 열정으로 만들어진 결과물입니다. 저희 소스 코드를 자유롭게 사용할 수 있지만, 저희 브랜드와 로고를 존중해 주십시오.</p>
-<p>전체 법률 문서는 여기에서 읽을 수 있습니다: <a href="https://github.com/sky-map-team/stardroid/blob/master/TERMS.md">전체 약관 및 개인정보 처리방침</a></p>]]></string>
+<p>전체 법률 문서는 여기에서 읽을 수 있습니다: <a href="https://getskymap.app/terms">전체 약관 및 개인정보 처리방침</a></p>]]></string>
 
     <!-- Rendered last on the terms screen, after the permissions notice, so the sentence the
          Accept button refers to is the final thing the user reads. -->
