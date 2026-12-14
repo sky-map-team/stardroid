@@ -123,6 +123,7 @@ class ScrubberWindowTest {
         var w = window(ScrubberSpan.TONIGHT, Instant.parse("${day}T12:00:00Z"), TROMSO)
         repeat(10) {
             val next = ScrubberWindow.adjacentNight(w, forward, TROMSO)
+            assertThat(next.end).isGreaterThan(next.start)
             if (forward) {
                 assertThat(next.start).isAtLeast(w.end)
                 assertThat(next.end).isGreaterThan(w.end)
@@ -179,6 +180,7 @@ class ScrubberWindowTest {
         assertThat(ScrubberWindow.shouldRecentre(0.9001)).isTrue()
         assertThat(ScrubberWindow.shouldRecentre(1.0)).isTrue()
         assertThat(ScrubberWindow.shouldRecentre(1.4)).isTrue()
+        assertThat(ScrubberWindow.shouldRecentre(Double.NaN)).isFalse()
     }
 
     @Test

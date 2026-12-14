@@ -312,7 +312,7 @@ class TimeTravelViewModel(
      * clock moves to that night's near edge so the thumb sits where the drag came from.
      */
     fun onScrubEnd(fraction: Double) {
-        if (fraction.isNaN() || !ScrubberWindow.shouldRecentre(fraction)) return
+        if (!ScrubberWindow.shouldRecentre(fraction)) return
         val window = _window.value
         if (_span.value == ScrubberSpan.TONIGHT) {
             val forward = ScrubberWindow.clamp(fraction) > 0.5

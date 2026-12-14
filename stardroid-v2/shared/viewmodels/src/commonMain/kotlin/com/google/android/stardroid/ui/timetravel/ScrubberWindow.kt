@@ -37,10 +37,11 @@ object ScrubberWindow {
     /** A release in the outer tenth at either end moves the window to the new time. */
     const val RECENTRE_EDGE = 0.1
 
-    // nightWindow mishandles a time within a few minutes of a rise or set (issue #1584), so
-    // probes sit past its 5-minute grid.
+    // TODO(#1584): nightWindow mishandles a time within a few minutes of a rise or set, so probes
+    // sit past its 5-minute grid. Drop this and the re-probes once it is fixed.
     private val PROBE_OFFSET = 10.minutes
 
+    // nightWindow refines a crossing to within 30 s, so two finds of one night can differ slightly.
     private val STEP_TOLERANCE = 1.minutes
 
     /** The window for [span] around [centre]; Tonight is the night containing or after it. */
@@ -134,8 +135,9 @@ object ScrubberWindow {
         time: Instant,
     ): Double = (time - window.start) / (window.end - window.start)
 
+    /** Whether a release at [fraction] recentres; never for NaN, which is no position at all. */
     fun shouldRecentre(fraction: Double): Boolean =
-        clamp(fraction).let { it < RECENTRE_EDGE || it > 1.0 - RECENTRE_EDGE }
+        !fraction.isNaN() && clamp(fraction).let { it < RECENTRE_EDGE || it > 1.0 - RECENTRE_EDGE }
 
     /** The present's place across [window], or null when it is not inside. */
     fun nowMark(
