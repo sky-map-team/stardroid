@@ -15,7 +15,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 class TimeTravelPlayerLayoutTest {
-    private val player = 104.dp
+    private val player = 172.dp
 
     @Test
     fun noPlayerInRealTime() {
@@ -79,16 +79,16 @@ class TimeTravelPlayerLayoutTest {
 
     @Test
     fun snackbarClearsThePlayerWithoutAShutter() {
-        // 16 under the player, 104 of player, 8 gap.
-        assertEquals(128.dp, snackbarBottomPadding(landscape = false, shutterShown = false, player))
+        // 16 under the player, 172 of player, 8 gap.
+        assertEquals(196.dp, snackbarBottomPadding(landscape = false, shutterShown = false, player))
         assertEquals(16.dp, snackbarBottomPadding(landscape = false, shutterShown = false))
     }
 
     @Test
     fun arPanelReservesThePortraitShutterBand() {
         assertEquals(136.dp, arPanelBottomReserve(landscape = false))
-        // 16 under the player, 104 of player, 8 gap, 56 of shutter, 12 clear.
-        assertEquals(196.dp, arPanelBottomReserve(landscape = false, player))
+        // 16 under the player, 172 of player, 8 gap, 56 of shutter, 12 clear.
+        assertEquals(264.dp, arPanelBottomReserve(landscape = false, player))
     }
 
     @Test
@@ -96,8 +96,8 @@ class TimeTravelPlayerLayoutTest {
         // A 360 tall chrome centres the shutter; its top is 180 + 28 up, then 8 clear.
         assertEquals(216.dp, arPanelBottomReserve(landscape = true, chromeHeight = 360.dp))
         assertEquals(216.dp, arPanelBottomReserve(landscape = true, player, 360.dp))
-        // On a 160 tall chrome the player (8 under it, 104 of player, 8 gap) reaches higher.
-        assertEquals(120.dp, arPanelBottomReserve(landscape = true, player, 160.dp))
+        // On a 160 tall chrome the player (8 under it, 172 of player, 8 gap) reaches higher.
+        assertEquals(188.dp, arPanelBottomReserve(landscape = true, player, 160.dp))
     }
 
     @Test
@@ -107,7 +107,7 @@ class TimeTravelPlayerLayoutTest {
 
     @Test
     fun onlyThePortraitPlayerPushesTheRailUp() {
-        assertEquals(128.dp, railBottomReserve(landscape = false, player))
+        assertEquals(196.dp, railBottomReserve(landscape = false, player))
         assertEquals(0.dp, railBottomReserve(landscape = false, 0.dp))
         assertEquals(0.dp, railBottomReserve(landscape = true, player))
     }

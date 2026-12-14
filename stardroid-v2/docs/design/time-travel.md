@@ -287,6 +287,14 @@ mark is drawn only when the present falls inside the window.
   to the next or previous night (in the midnight sun, 24 hours) and seeks the clock to that
   night's near edge: its start going forward, its end going back. A step never starts before
   the current window ends, nor ends after it starts. The middle 80% leaves the window alone.
+- At ±1mo and ±1y a drag moves in whole days: the target snaps to the nearest whole local day
+  from where the clock was when the drag began, at that time of day, so the same sky can be
+  compared night to night. The calendar day is added in the user's zone, so a DST change keeps
+  the wall-clock time. ±3h, Tonight and ±1d stay continuous. The release recentre is unchanged.
+- The track's ends are labelled with the window's start and end: times for ±3h, Tonight and
+  ±1d (with the weekday when the ends fall on different days), dates for ±1mo and ±1y (with the
+  year when it is not the current one). The span pill names the total span: 6 hours, Tonight,
+  2 days, 2 months, 2 years.
 - The now mark is the present's fraction across the window, null when it is outside.
 - `nightWindow` runs on the calling thread at a span change, a trip or a release (one to three
   calls, each about 720 samples). Move it to `Dispatchers.Default` if a profile shows it.
@@ -501,13 +509,18 @@ comparison surface, not a design. The shipping shape:
 Expanded, the player is: **clock readout · anchor pill · rate pill**, with the scrubber
 beneath.
 
-**Built, ahead of the scrubber:** the bottom player and the chip. Until the scrubber lands, the
-expanded player's first row is the clock readout over the rate label, the anchor pill and a
-collapse button, and its second is the slower / pause / faster / Now buttons (~100 dp). It arrives
-expanded on every trip; collapsing it is never remembered. It sits 16 dp above the bottom edge
-in portrait and 8 dp in landscape, where it is inset on both sides by the action column's width
-so it stays centred. In portrait the layer rail moves up out of its way, shedding `ifroom` items
-on short screens. It claims the bottom edge, so the search chip sits above it.
+**Built, with the scrubber track:** the bottom player, the chip, and the scrubber's track and
+span pill. The first row is the clock readout over the rate label, the anchor pill, the span pill
+and a collapse button. The track (a 48 dp touch target) is the second row, and the slower / pause
+/ faster / Now buttons are a **temporary third row** until a later item folds them into the
+track's gestures, so the player is ~172 dp tall for now. The track draws a trough, a dashed now
+mark when the present is in the window, and the thumb; drags seek with no glide, clamp at the
+ends and recentre on a release in the outer 10%. Twilight bands, the object strip and event
+ticks are still to come. The player arrives expanded on every trip; collapsing it is never
+remembered. It sits 16 dp above the bottom edge in portrait and 8 dp in landscape, where it is
+inset on both sides by the action column's width so it stays centred. In portrait the layer rail
+moves up out of its way, shedding `ifroom` items on short screens. It claims the bottom edge, so
+the search chip sits above it.
 
 ### Why the expanded player moved to the bottom
 
@@ -700,15 +713,20 @@ design above.
 | 2, player at the bottom | #1514 | merged |
 | 3, the scrubber | #1557 (tracking issue) | in progress, as stacked PRs |
 
-Slice 3's first two pieces: `TimeController.seekTo` (#1575), then the window model and
-view-model state below. The scrubber UI, playback and the track's shading follow. Slices 4–6
-are not started.
+Slice 3's first three pieces: `TimeController.seekTo` (#1575), the window model and
+view-model state below, then the track and span pill (#1579). Fling-to-play and the track's
+shading follow. Slices 4–6 are not started.
 
 ### Scrubber model
 
 Built: `ScrubberWindow.kt` (the maths) and `TimeTravelViewModel`'s scrubber state (`span`,
 `window`, `setSpan`, `onScrub`, `onScrubEnd`, `nowMark()`). The rules are under "Window zoom"
 and "Where the scrubber is centred".
+
+`TimeScrubberTrack` (shared/ui) takes the window, time and now fraction as plain values and
+draws in layers (trough, now mark, thumb), so bands, the object strip and ticks slot in beneath
+the thumb. A press seeks at once; colours come from `MaterialTheme.colorScheme` only, so night
+mode stays red. `TimeTravelSpanControl` is the pill and menu of the five spans.
 
 ### Decided during the build
 

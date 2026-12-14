@@ -26,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
@@ -52,6 +53,7 @@ import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.Saver
@@ -60,6 +62,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -115,7 +119,7 @@ import kotlin.time.ExperimentalTime
 /**
  * The expanded time player, at the bottom of the map while time travel is engaged (v1
  * `time_player_view`; time-travel.md, Part 4): the simulated date/time readout, the playback-rate
- * label, the anchor, rate stepping, and the way home.
+ * label, the anchor, the scrubber track and its span, rate stepping, and the way home.
  * Travelling state is made unmistakable (UX feedback: the player read as a passive caption):
  * the surface turns `tertiaryContainer` while the clock sweeps, direction glyphs grow with
  * the speed step (v1's `<`/`>` labels), and the readout ticks in with a slide.
@@ -133,8 +137,13 @@ fun TimeTravelPlayer(
 ) {
     val currentTime by viewModel.currentTime.collectAsStateWithLifecycle()
     val rate by viewModel.rateSecondsPerSecond.collectAsStateWithLifecycle()
+    val span by viewModel.span.collectAsStateWithLifecycle()
+    val window by viewModel.window.collectAsStateWithLifecycle()
+    val nowMark by viewModel.liveNowMark.collectAsStateWithLifecycle()
     val formatter = rememberDateTimeFormatter()
     val sweeping = rate != 0.0
+    val density = LocalDensity.current
+    var widestPx by remember { mutableIntStateOf(0) }
     Surface(
         color = playerColor(sweeping),
         contentColor = playerContentColor(sweeping),
@@ -142,7 +151,14 @@ fun TimeTravelPlayer(
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            // The track fills the player, not the screen, and the player never narrows while
+            // open: a shorter readout would otherwise move the thumb under a still finger.
+            modifier =
+                Modifier
+                    .widthIn(min = with(density) { widestPx.toDp() })
+                    .width(IntrinsicSize.Max)
+                    .onSizeChanged { widestPx = maxOf(widestPx, it.width) }
+                    .padding(horizontal = 8.dp, vertical = 4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // Flowed so the pill drops below the readout only when a narrow screen, a
@@ -195,6 +211,11 @@ fun TimeTravelPlayer(
                         onSelect = onAnchorSelected,
                         modifier = Modifier.align(Alignment.CenterVertically),
                     )
+                    TimeTravelSpanControl(
+                        span = span,
+                        onSelect = viewModel::setSpan,
+                        modifier = Modifier.align(Alignment.CenterVertically),
+                    )
                 }
                 IconButton(onClick = onCollapse) {
                     Icon(
@@ -203,6 +224,17 @@ fun TimeTravelPlayer(
                     )
                 }
             }
+            TimeScrubberTrack(
+                window = window,
+                time = currentTime,
+                nowFraction = nowMark,
+                onScrub = viewModel::onScrub,
+                onScrubEnd = viewModel::onScrubEnd,
+            )
+            // Remembered, so the labels skip recomposition on clock ticks. Stale only by a year
+            // boundary, which just changes whether a year is shown.
+            val today = remember { viewModel.wallTime() }
+            TimeScrubberEndLabels(window, span, today)
             Row {
                 FilledTonalButton(
                     onClick = { viewModel.decelerate() },

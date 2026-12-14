@@ -68,6 +68,7 @@ class TimeTravelViewModelTest {
     private fun TestScope.viewModel(
         location: LatLong = LatLong(0.0, 0.0),
         epochMillis: Long = EPOCH_MILLIS,
+        zone: TimeZone = TimeZone.UTC,
     ): TimeTravelViewModel =
         TimeTravelViewModel(
             TimeController(
@@ -77,7 +78,7 @@ class TimeTravelViewModelTest {
             KeplerianEphemeris,
             meteorShowers = flowOf(listOf(PERSEIDS)),
             location = { location },
-            zone = { TimeZone.UTC },
+            zone = { zone },
         )
 
     @Test
@@ -554,6 +555,23 @@ class TimeTravelViewModelTest {
         }
 
     @Test
+    fun `the live now mark advances while time is paused`() =
+        testScope.runTest {
+            val vm = viewModel()
+            vm.setSpan(ScrubberSpan.THREE_HOURS)
+            val marks = mutableListOf<Double?>()
+            backgroundScope.launch { vm.liveNowMark.collect { marks += it } }
+            runCurrent()
+            val first = vm.liveNowMark.value
+
+            advanceTimeBy(30.minutes)
+            runCurrent()
+            // The window stayed put, so the wall clock moved the present along it.
+            assertTrue(vm.liveNowMark.value!! > first!!)
+            assertTrue(marks.size > 2)
+        }
+
+    @Test
     fun `start from now recentres on the present`() =
         testScope.runTest {
             val vm = viewModel()
@@ -562,6 +580,75 @@ class TimeTravelViewModelTest {
             val now = Instant.fromEpochMilliseconds(EPOCH_MILLIS)
             assertThat(vm.window.value).isEqualTo(TimeSpan(now - 1.days, now + 1.days))
             assertThat(vm.nowMark()).isEqualTo(0.5)
+        }
+
+    @Test
+    fun `a month drag moves in whole days at the drag-start time of day`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            vm.setSpan(ScrubberSpan.ONE_MONTH)
+            val readout = launchReadout(vm)
+
+            vm.onScrub(0.5 + 6.4 / 60)
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(TARGET + 6.days)
+            vm.onScrub(0.5 + 6.6 / 60)
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(TARGET + 7.days)
+            readout.cancel()
+        }
+
+    @Test
+    fun `day snapping keeps the local time of day across a DST change`() =
+        testScope.runTest {
+            val newYork = TimeZone.of("America/New_York")
+            val vm = viewModel(zone = newYork)
+            // 10:00 EST, three days before the clocks go forward on 8 March.
+            val start = Instant.parse("2026-03-05T15:00:00Z")
+            travelTo(vm, start)
+            vm.setSpan(ScrubberSpan.ONE_YEAR)
+            val readout = launchReadout(vm)
+
+            vm.onScrub(0.5 + 4.2 / 730)
+            runCurrent()
+            // 10:00 EDT on the 9th is 14:00Z, not 15:00Z.
+            assertThat(vm.currentTime.value).isEqualTo(Instant.parse("2026-03-09T14:00:00Z"))
+            readout.cancel()
+        }
+
+    @Test
+    fun `a span change mid-drag snaps from the clock at the change`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            val readout = launchReadout(vm)
+            vm.onScrub(0.5 + 1.0 / 96)
+            advanceTimeBy(1_000L)
+            runCurrent()
+
+            // From the drag's original start this would snap to TARGET + 6 days.
+            vm.setSpan(ScrubberSpan.ONE_MONTH)
+            vm.onScrub(0.5 + 6.4 / 60)
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(TARGET + 6.days + 30.minutes)
+            readout.cancel()
+        }
+
+    @Test
+    fun `a day or shorter drag stays continuous`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            val readout = launchReadout(vm)
+            vm.onScrub(0.5 + 1.0 / 96)
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(TARGET + 30.minutes)
+            readout.cancel()
         }
 
     @Test
