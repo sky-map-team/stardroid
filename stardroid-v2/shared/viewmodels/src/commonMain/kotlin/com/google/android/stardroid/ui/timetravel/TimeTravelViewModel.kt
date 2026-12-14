@@ -329,6 +329,7 @@ class TimeTravelViewModel(
     /** Chooses the zoom and centres the window on the app clock's current time. */
     fun setSpan(span: ScrubberSpan) {
         _span.value = span
+        dragStart = null
         recentre(timeController.now())
     }
 
