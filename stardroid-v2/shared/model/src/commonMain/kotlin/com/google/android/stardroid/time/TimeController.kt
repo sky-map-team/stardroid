@@ -137,7 +137,7 @@ class TimeController(
         }
 
     /**
-     * No glide: a 2.5 s sweep per drag move would trail the thumb. Ignored on the wall clock,
+     * Jumps the clock to [target] with no glide, pausing playback. Ignored on the wall clock,
      * including the glide home.
      */
     fun seekTo(target: Instant) =
