@@ -19,18 +19,24 @@ If they are missing or return auth errors, tell the user — don't try to work a
 ## Gotchas (learned the hard way)
 
 1. **Only registered custom dimensions can be queried.** Run
-   `get_custom_dimensions_and_metrics` if unsure. Currently registered event params include
-   `support_action`, `http_code`, `circuit_opened`, `open_hours`, `search_term`, `search_success`,
-   `menu_item`, `object_id`, `layer_name`, `session_bucket`, `sensor_path`, `local_hour`,
-   `day_of_week`, `travel_event`, `image_name`, `value`, `enabled`; user prop `device_sensors_prop`.
-   **Not registered** (so can't be split by; includes the Dec 2026 sky-control params `limit_mag`,
-   `limit_source`, `limit_preset`, `check_step`, `check_asterism`, `check_group`, `check_reason`
-   until added): `search_query`, `widget`, `pin_source`, `pin_outcome`, `calibration_source`,
-   `announcement_id`/`announcement_surface`, `fetch_outcome`, `error_type`, `navigation_mode`,
-   `layer_enabled`, `slide_number`, `object_name`, `mode`, `new_version`.
-   Event *counts* for those events still work. If a deep dive needs one, say so and suggest
-   registering it in GA4 Admin → Custom definitions (the property is not editable by us via
-   the API; the user does it in the UI).
+   `get_custom_dimensions_and_metrics` if unsure. As of 2026-12-14 the property is at GA4's cap of
+   50 event-scoped dimensions, so a new one means archiving another first. Registered event
+   params: `announcement_id`, `announcement_surface`, `calibration_source`, `check_asterism`,
+   `check_group`, `check_reason`, `check_step`, `circuit_opened`, `circuit_open_until`,
+   `day_of_week`, `dismiss_count`, `enabled`, `error_type`, `fetch_outcome`, `http_code`,
+   `image_name`, `layer_enabled`, `layer_name`, `limit_mag`, `limit_preset`, `limit_source`,
+   `local_hour`, `menu_item`, `mode`, `navigation_mode`, `new_version`, `object_id`,
+   `object_name`, `open_hours`, `parameter`, `pin_outcome`, `pin_source`, `search_query`,
+   `search_source`, `search_success`, `search_term`, `session_bucket`, `session_length`,
+   `sensor_path`, `slide_number`, `support_action`, `tonight_action`, `tonight_source`,
+   `travel_event`, `value`, `widget`, plus v1-only `auto_level_horizon`, `disable_gyro`,
+   `sensor_damping`, `sensor_speed`. User props: `device_sensors_prop`, `first_install_ver_prop`,
+   `has_gyro_prop`, `has_rotation_vector_prop`, `new_user_prop`, `renderer_backend_prop`,
+   `user_locale_prop`, `warm_welcome_done_prop`. Custom metric: `seconds_to_reach`.
+   **Not registered:** `night_mode_on` (start-up event) and `bookmark_set_ev`'s `on`. Event
+   *counts* still work for those. If a deep dive needs one, say so and suggest registering it in
+   GA4 Admin → Custom definitions (the property is not editable by us via the API; the user does
+   it in the UI).
 2. **Some registered dimensions need a scope suffix**: `customEvent:search_term[search]`,
    `customEvent:menu_item[menu_item_pressed_ev]`, `customEvent:search_success[search]`,
    `customEvent:session_length[session_length_ev]`. Plain `customEvent:search_term` is a 400.
@@ -98,7 +104,7 @@ If they are missing or return auth errors, tell the user — don't try to work a
 15. **Renderer usage.** User property `renderer_backend_prop` (`gles1`/`gles3`, Android, the
     backend actually running after any fallback) is set at each launch, from the first release
     after 2026-11-23 (PR 1364); a user who has not relaunched since has no value, so early
-    counts undercount. Register it as a user-scoped custom dimension in GA4 first; it is not backfilled.
+    counts undercount. It is registered as a user-scoped dimension (not backfilled).
     Before then, the only signal is `preference_change_ev` with `customEvent:value` starting
     `renderer_backend:`, which counts switches only, not users on the default.
 
@@ -201,8 +207,8 @@ with the `search` count for the same term (gotcha 13).
   find specific bad phones.
 - **Compass screen opens** — `menu_item_pressed_ev` with `menu_item == calibration_opened`.
   From the release after 2.5.0 that ships compass-expectations C7/C8, it carries
-  `calibration_source` (`diagnostics` | `help` | `snackbar`), not
-  yet a registered custom dimension (gotcha 1): until it is, only the total count works. The
+  `calibration_source` (`diagnostics` | `help` | `snackbar`), a registered custom
+  dimension (gotcha 1; earlier dates are `(not set)`). The
   menu entry is gone on Android as of that release, so the total drops by design (see
   `docs/design/compass-expectations.md` C7/C8).
 - **Feature adoption** — `menu_item_pressed_ev` by `menu_item` (gallery, time travel,
@@ -210,25 +216,27 @@ with the `search` count for the same term (gotcha 13).
   `time_travel_used_ev` by `customEvent:travel_event`, `object_info_viewed_ev` by
   `customEvent:object_id` (top info cards), `gallery_image_viewed_ev` by `customEvent:image_name`.
   Tells you what to invest in and which layers nobody toggles.
-- **Sky controls** (new Dec 2026; params not registered until the user adds them in GA4, and not
-  backfilled) — `faintest_limit_set_ev` by `limit_source` (slider/preset/check_my_sky), `limit_mag`
+- **Sky controls** (new Dec 2026; params registered 2026-12-14, so earlier dates are `(not set)`) — `faintest_limit_set_ev` by `limit_source` (slider/preset/check_my_sky), `limit_mag`
   and `limit_preset`; `check_my_sky_ev` by `check_step` (opened → completed / cancelled /
   none_visible; `unavailable` carries `check_reason`), `check_asterism`, `check_group`. Sky switches
   (`zoom_reveals`, `dim_toward_horizon`, `star_colors`, `bright_star_glow`, `hud`) ride on
   `layer_toggled_ev` by `layer_name`. `magnitude_info_opened_ev` (no params) counts opens of the
-  "About magnitude" popup. Event counts work without registration.
+  "About magnitude" popup.
 - **Widgets** — `widget_pin_requested_ev` vs `widget_added_ev` vs `widget_removed_ev` per day
   (see the caveat in `AnalyticsEvents.kt` about what each counts). Net adds = added − removed.
 - **Announcements** — `announcement_shown_ev` vs `announcement_dismissed_ev` per day after a
-  `skymap.push-announcement` publish: reach and dismiss rate (event counts only; id/surface aren't registered).
+  `skymap.push-announcement` publish: reach and dismiss rate by `announcement_id` and `announcement_surface`.
 - **Session depth** — `session_length_ev` by `customEvent:session_bucket`, and
   `local_hour`/`day_of_week` on `start_up_event_ev` (when people stargaze — useful for
   timing announcements and notifications).
 - **Time-of-day / geography for announcements** — country × `local_hour`, to pick when an
   aurora or eclipse push should land.
-- **Experiment flags** — `experiment_fetch_requested_ev` counts (outcome isn't registered).
-- **Nav mode (issue #1033)** — `start_up_event_ev` `navigation_mode` is unregistered; flag it if
-  the user revisits that decision.
+- **Experiment flags** — `experiment_fetch_requested_ev` by `fetch_outcome`.
+- **Nav mode (issue #1033)** — `start_up_event_ev` `navigation_mode` is registered (from 2026-12-14, not backfilled).
+- **Search and Tonight** — `search` by `search_source`; `search_target_reached_ev` by
+  `object_name`/`mode` with the `seconds_to_reach` metric; `tonight_sheet_opened_ev` by
+  `tonight_source` and `tonight_action_ev` by `tonight_action` (2.6.0 on; the pre-rename betas
+  sent bare `source`/`action`, which are deliberately unregistered).
 - **Real-time spot check** — `run_realtime_report` by `platform`/`country`/`eventName`
   after a release, an announcement or a press mention.
 - **Period comparison** — pass two `date_ranges` (this week vs last week) to any report above

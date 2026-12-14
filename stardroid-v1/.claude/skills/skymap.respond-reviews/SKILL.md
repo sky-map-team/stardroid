@@ -113,6 +113,14 @@ might have been the cause. If in doubt, ask me. Replies need to be limited to 35
   sensor showing "High" calibration can still point in the wrong direction.
 - Close with an offer to help further (point to Diagnostics + email).
 - Make sure you vary the wording of the replies, even when addressing similar complaints.
+- **Be empathetic, not a doormat.** Empathy is for real problems. When a reviewer is wrong,
+  hostile or abusive (e.g. blaming Sky Map for a Play Store setting they enabled, or insulting
+  the app), don't apologize and don't say "sorry to hear". Be blunt, polite and factual: correct
+  the mistake in one sentence and point to the relevant document.
+- **Permission/auto-update complaints:** all permissions are optional and asked in context (see
+  the Permissions section of `troubleshooting-llm.md`). Link
+  `github.com/sky-map-team/stardroid/blob/master/troubleshooting.md` (Permissions section). App
+  auto-updates are a Play Store setting the user controls, not something Sky Map does; say so.
 
 ### Positive replies
 
