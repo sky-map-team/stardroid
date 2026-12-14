@@ -683,7 +683,7 @@ design above.
 | 3, the scrubber | #1557 (tracking issue) | in progress, as stacked PRs |
 
 Slice 3's first two pieces: `TimeController.seekTo` (#1575), then the window model and
-view-model state below. The scrubber UI, playback and the track's shading follow. Slices 4–6
+view-model state below. The track and span pill are built (#1579); playback and the track's shading follow. Slices 4–6
 are not started.
 
 ### Scrubber model

@@ -144,7 +144,12 @@ fun TimeTravelPlayer(
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+            // Max intrinsic width keeps the player sized to its widest row; the track then
+            // fills that, not the screen.
+            modifier =
+                Modifier.width(
+                    IntrinsicSize.Max,
+                ).padding(horizontal = 8.dp, vertical = 4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 // Flowed so the pill drops below the readout only when a narrow screen, a
