@@ -50,8 +50,22 @@ object ScrubberWindow {
         location: LatLong,
         ephemeris: Ephemeris = KeplerianEphemeris,
     ): TimeSpan {
-        val half = span.halfWidth ?: return night(nightWindow(centre, location, ephemeris))
+        val half = span.halfWidth ?: return night(tonightAt(centre, location, ephemeris))
         return TimeSpan(centre - half, centre + half)
+    }
+
+    // Within a grid step after a rise or set nightWindow can return the night just ended (#1584).
+    private fun tonightAt(
+        centre: Instant,
+        location: LatLong,
+        ephemeris: Ephemeris,
+    ): NightWindow {
+        val found = nightWindow(centre, location, ephemeris)
+        return if (found.end <= centre) {
+            nightWindow(found.end + PROBE_OFFSET, location, ephemeris)
+        } else {
+            found
+        }
     }
 
     /**
@@ -88,7 +102,11 @@ object ScrubberWindow {
         forward: Boolean,
     ): TimeSpan =
         when {
-            found.kind != NightKind.MIDNIGHT_SUN -> TimeSpan(found.start, found.end)
+            // nightWindow can return an open-ended night overlapping this one; never step back.
+            found.kind != NightKind.MIDNIGHT_SUN && forward ->
+                TimeSpan(maxOf(found.start, from.end), found.end)
+            found.kind != NightKind.MIDNIGHT_SUN ->
+                TimeSpan(found.start, minOf(found.end, from.start))
             forward -> TimeSpan(from.end, from.end + 24.hours)
             else -> TimeSpan(from.start - 24.hours, from.start)
         }

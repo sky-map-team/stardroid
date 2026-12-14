@@ -275,6 +275,7 @@ class TimeTravelViewModel(
     /** v1's "Start from now": travel to the present instant, frozen — no effects, as in v1. */
     fun goToNow() {
         trackTravel("now")
+        searchJob?.cancel()
         val now = timeController.wallNow()
         timeController.goTimeTravel(now)
         recentre(now)
@@ -302,7 +303,7 @@ class TimeTravelViewModel(
 
     /** Mid-drag: the thumb at [fraction] of the track (clamped) seeks the clock there. */
     fun onScrub(fraction: Double) {
-        timeController.seekTo(ScrubberWindow.timeAt(_window.value, fraction))
+        seekTo(ScrubberWindow.timeAt(_window.value, fraction))
     }
 
     /**
@@ -317,7 +318,7 @@ class TimeTravelViewModel(
             val forward = ScrubberWindow.clamp(fraction) > 0.5
             val next = ScrubberWindow.adjacentNight(window, forward, location(), ephemeris)
             _window.value = next
-            timeController.seekTo(if (forward) next.start else next.end)
+            seekTo(if (forward) next.start else next.end)
         } else {
             recentre(ScrubberWindow.timeAt(window, fraction))
         }

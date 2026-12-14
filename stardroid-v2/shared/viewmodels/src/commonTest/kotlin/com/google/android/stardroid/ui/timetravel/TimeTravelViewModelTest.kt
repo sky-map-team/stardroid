@@ -634,6 +634,40 @@ class TimeTravelViewModelTest {
             assertThat(vm.window.value).isEqualTo(window)
         }
 
+    @Test
+    fun `dragging during the glide drops the pending search target`() =
+        testScope.runTest {
+            val vm = viewModel()
+            val targets = mutableListOf<CelestialObjectId>()
+            backgroundScope.launch { vm.searchTargets.collect { targets += it } }
+            val readout = launchReadout(vm)
+
+            vm.goTo(TARGET, searchTarget = SUN_ID)
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS / 2)
+            runCurrent()
+            vm.onScrub(0.5)
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+            runCurrent()
+            assertThat(targets).isEmpty()
+            readout.cancel()
+        }
+
+    @Test
+    fun `start from now drops a pending search target`() =
+        testScope.runTest {
+            val vm = viewModel()
+            val targets = mutableListOf<CelestialObjectId>()
+            backgroundScope.launch { vm.searchTargets.collect { targets += it } }
+            val readout = launchReadout(vm)
+
+            vm.goTo(TARGET, searchTarget = SUN_ID)
+            vm.goToNow()
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+            runCurrent()
+            assertThat(targets).isEmpty()
+            readout.cancel()
+        }
+
     private fun TestScope.travelTo(
         vm: TimeTravelViewModel,
         target: Instant,

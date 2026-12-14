@@ -100,7 +100,11 @@ class ScrubberWindowTest {
     // 2026-11-27 is the last sunset before the polar night; 2027-01-15 is the first sunrise after.
     @Test
     fun `stepping through Tromso lands on the adjacent night at the polar-night edges`() {
-        for (day in listOf("2026-11-22", "2027-01-12")) assertSteps(day, forward = true)
+        for (day in listOf(
+            "2026-11-22",
+            "2026-11-27",
+            "2027-01-12",
+        )) assertSteps(day, forward = true)
         for (day in listOf("2026-11-30", "2027-01-24")) assertSteps(day, forward = false)
     }
 
@@ -120,16 +124,25 @@ class ScrubberWindowTest {
         repeat(10) {
             val next = ScrubberWindow.adjacentNight(w, forward, TROMSO)
             if (forward) {
-                assertThat(next.start).isGreaterThan(w.start)
+                assertThat(next.start).isAtLeast(w.end)
                 assertThat(next.end).isGreaterThan(w.end)
                 assertThat(next.start - w.end).isAtMost(24.hours)
             } else {
                 assertThat(next.start).isLessThan(w.start)
                 assertThat(next.end).isLessThan(w.end)
                 assertThat(w.start - next.end).isAtMost(24.hours)
-                assertThat(next.end).isAtMost(w.start + 1.minutes)
+                assertThat(next.end).isAtMost(w.start)
             }
             w = next
+        }
+    }
+
+    @Test
+    fun `tonight just after sunrise is the coming night - not the one that ended`() {
+        val ended = window(ScrubberSpan.TONIGHT)
+        for (minutes in listOf(0, 1, 2, 4)) {
+            val w = window(ScrubberSpan.TONIGHT, ended.end + minutes.minutes)
+            assertThat(w.start).isAtLeast(ended.end)
         }
     }
 

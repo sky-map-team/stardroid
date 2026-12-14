@@ -248,6 +248,26 @@ question and is currently three interactions away.
 On the time you travelled to. After a jump to 1969 the window sits around 1969; the "now"
 mark is drawn only when the present falls inside the window.
 
+### Window and drag rules (as built)
+
+- Spans are ±3h, Tonight, ±1d, ±1mo and ±1y (a month is 30 days, a year 365). The span is ±1d
+  at first and lasts as long as the view-model, not across restarts. Choosing one recentres the
+  window on the app clock's current time.
+- The window recentres on every `goTo` and `goToNow` (a preset, a picked date, "start from
+  now").
+- Tonight is `nightWindow`'s sunset to sunrise: the night containing the time, or the next one.
+  In the midnight sun it is the 24 hours centred on the time, so it can be scrubbed back; in the
+  polar night, solar noon to noon.
+- Dragging calls the view-model's `seekTo` with the fraction clamped to 0..1, so playback stops
+  and stays paused, and a pending preset search is dropped. On release, below 0.1 or above 0.9
+  recentres on the time under the thumb. Tonight cannot recentre inside one night, so it steps
+  to the next or previous night (in the midnight sun, 24 hours) and seeks the clock to that
+  night's near edge: its start going forward, its end going back. A step never starts before
+  the current window ends, nor ends after it starts. The middle 80% leaves the window alone.
+- The now mark is the present's fraction across the window, null when it is outside.
+- `nightWindow` runs on the calling thread at a span change, a trip or a release (one to three
+  calls, each about 720 samples). Move it to `Dispatchers.Default` if a profile shows it.
+
 ### Whole-day playback
 
 At 1 day/sec and faster the sky must show whole-day steps, not a whirl. `TimeTravelClock`
@@ -661,27 +681,11 @@ Slice 3's first two pieces: `TimeController.seekTo` (#1575), then the window mod
 view-model state below. The scrubber UI, playback and the track's shading follow. Slices 4–6
 are not started.
 
-### Scrubber model (built)
+### Scrubber model
 
-- `ScrubberWindow.kt` holds the maths: `ScrubberSpan` (±3h, Tonight, ±1d, ±1mo, ±1y; a month
-  is 30 days and a year 365), fraction to time and back, clamping, the recentre rule and the
-  now mark. `TimeTravelViewModel` holds the state: `span`, `window` (a core `TimeSpan`),
-  `setSpan`, `onScrub`, `onScrubEnd` and `nowMark()`.
-- The window is centred on the time travelled to, and recentres on every `goTo` and
-  `goToNow` (a preset, a picked date, "start from now"), and when a span is chosen (on the
-  app clock's current time).
-- Tonight is `nightWindow`'s start to end: the night containing the time, or the next one. In
-  the midnight sun that is the 24 hours centred on the time, so it can be scrubbed back; in the
-  polar night, solar noon to noon.
-- Dragging calls `seekTo` with the fraction clamped to 0..1, so playback stops and stays
-  paused. On release, below 0.1 or above 0.9 recentres on the time under the thumb. Tonight
-  cannot recentre inside one night, so it steps to the next or previous night (in the midnight
-  sun, 24 hours) and seeks the clock to that night's near edge: its start going forward, its
-  end going back. The middle 80% leaves the window alone.
-- The span is ±1d to start with and lasts as long as the view-model, not across restarts.
-- The now mark is the present's fraction across the window, null when it is outside.
-- `nightWindow` runs on the calling thread at a span change, a trip or a release (one to three
-  calls, each about 720 samples). Move it to `Dispatchers.Default` if a profile shows it.
+Built: `ScrubberWindow.kt` (the maths) and `TimeTravelViewModel`'s scrubber state (`span`,
+`window`, `setSpan`, `onScrub`, `onScrubEnd`, `nowMark()`). The rules are under "Window zoom"
+and "Where the scrubber is centred".
 
 ### Decided during the build
 
