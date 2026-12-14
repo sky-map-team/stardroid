@@ -551,6 +551,25 @@ class TimeTravelViewModelTest {
         }
 
     @Test
+    fun `a span change mid-drag snaps from the clock at the change`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            val readout = launchReadout(vm)
+            vm.onScrub(0.5 + 1.0 / 96)
+            advanceTimeBy(1_000L)
+            runCurrent()
+
+            // From the drag's original start this would snap to TARGET + 6 days.
+            vm.setSpan(ScrubberSpan.ONE_MONTH)
+            vm.onScrub(0.5 + 6.4 / 60)
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(TARGET + 6.days + 30.minutes)
+            readout.cancel()
+        }
+
+    @Test
     fun `a day or shorter drag stays continuous`() =
         testScope.runTest {
             val vm = viewModel()
