@@ -45,6 +45,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.minutes
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -122,6 +123,40 @@ class TimeTravelViewModelTest {
             val vm = viewModel()
             val apollo = Instant.fromEpochMilliseconds(-14182953622L)
             assertThat(vm.resolve(TimeTravelEventType.FIXED, apollo)).isEqualTo(apollo)
+        }
+
+    @Test
+    fun `relative events resolve forward from the given start instead of the clock`() =
+        testScope.runTest {
+            val location = LatLong(51.5, -0.1)
+            val vm = viewModel(location)
+            val from = Instant.fromEpochMilliseconds(EPOCH_MILLIS) + 40.days
+
+            assertThat(vm.resolve(TimeTravelEventType.NEXT_SUNSET, null, from))
+                .isEqualTo(
+                    nextRiseSetTime(
+                        SolarSystemBody.SUN,
+                        from,
+                        location,
+                        RiseSetIndicator.SET,
+                        KeplerianEphemeris,
+                    ),
+                )
+            assertThat(vm.resolve(TimeTravelEventType.NEXT_FULL_MOON, null, from))
+                .isEqualTo(nextLunarPhaseEvent(LunarPhase.FULL, from, KeplerianEphemeris))
+            val fixed = Instant.fromEpochMilliseconds(-14182953622L)
+            assertThat(vm.resolve(TimeTravelEventType.FIXED, fixed, from)).isEqualTo(fixed)
+        }
+
+    @Test
+    fun `a solar eclipse under way at the start moves on to the next one`() =
+        testScope.runTest {
+            val vm = viewModel(LatLong(40.0, -100.0))
+            val first = vm.resolve(TimeTravelEventType.NEXT_SOLAR_ECLIPSE, null)
+            assertNotNull(first)
+            val next = vm.resolve(TimeTravelEventType.NEXT_SOLAR_ECLIPSE, null, first)
+            assertNotNull(next)
+            assertTrue(next > first)
         }
 
     @Test

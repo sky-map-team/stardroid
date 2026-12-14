@@ -235,6 +235,17 @@ up while the Sun is below nautical twilight, the hours that matter for seeing it
 to the nearest half hour: a pass under 30 minutes can read as zero. The levels are DAY / CIVIL /
 NAUTICAL / ASTRONOMICAL / NIGHT, thresholds at the Sun's rise/set altitude, -6, -12 and -18.
 
+**The overlay's data** is `ScrubberOverlay` (`shared/viewmodels`): the bands, the object strip and
+the event ticks for a window and selected object, computed on `Dispatchers.Default` and cached
+per window (the object strip cached separately, so changing object leaves the bands alone). A new
+window cancels the old one's work. Windows up to 3 days use the fine path, longer ones the daily
+path. Ticks are the picker's presets resolved *forward from the window start* (lunar phases and
+the like iterated, with a cap per type), plus the fixed historical events inside the window; Sun
+rise/set ticks appear only on windows up to 3 days. Only forward occurrences are searched: nothing
+is found before the window's start, so a window opened after a jump back shows only the fixed
+historical events for the stretch before it. Eclipse searches are the dear ones, hence off the
+main thread and cached.
+
 So "when should I go outside to see Mars?" is answered by *looking at the control* — the
 amber strip overlapping the dark band. No dragging required, and it turns a control into
 the answer to the question the user actually has.
