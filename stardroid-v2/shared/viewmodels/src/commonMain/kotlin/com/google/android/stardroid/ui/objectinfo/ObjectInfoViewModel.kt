@@ -22,7 +22,6 @@ import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.altitudeDeg
 import com.google.android.stardroid.astronomy.dayOfCycle
-import com.google.android.stardroid.astronomy.horizonAltitudeDeg
 import com.google.android.stardroid.astronomy.illuminationPercent
 import com.google.android.stardroid.astronomy.moonWidgetModel
 import com.google.android.stardroid.astronomy.nextLunarEclipse
@@ -486,31 +485,22 @@ class ObjectInfoViewModel(
         info: ObjectInfo,
         after: Instant,
     ): RiseSetState? {
-        // A satellite's position is a snapshot, not fixed: it crosses the sky in minutes, so
-        // solving rise/set from it is meaningless. The pass row says when to look instead.
-        if (SatelliteIds.noradIdFor(info.id) != null) return null
         val observer = location()
-        val body =
-            SolarSystemIds.bodyFor(info.id)
-                ?: info.parent?.let { SolarSystemIds.bodyFor(it) }
-        val rise: Instant?
-        val set: Instant?
-        val positionNow: RaDec
-        val horizonDeg: Double
-        if (body != null) {
-            rise = nextRiseSetTime(body, after, observer, RiseSetIndicator.RISE, ephemeris)
-            set = nextRiseSetTime(body, after, observer, RiseSetIndicator.SET, ephemeris)
-            positionNow = ephemeris.topocentricPosition(body, after, observer)
-            horizonDeg = horizonAltitudeDeg(body)
-        } else {
-            val fixed = info.position ?: return null
-            rise = nextRiseSetTime({ fixed }, after, observer, RiseSetIndicator.RISE)
-            set = nextRiseSetTime({ fixed }, after, observer, RiseSetIndicator.SET)
-            positionNow = fixed
-            horizonDeg = 0.0
-        }
+        val position =
+            objectSkyPosition(info.id, info.parent, info.position, observer, ephemeris)
+                ?: return null
+        val rise =
+            nextRiseSetTime(
+                position.at,
+                after,
+                observer,
+                RiseSetIndicator.RISE,
+                position.horizonDeg,
+            )
+        val set =
+            nextRiseSetTime(position.at, after, observer, RiseSetIndicator.SET, position.horizonDeg)
         if (rise != null || set != null) return RiseSetState.Times(rise, set)
-        return if (altitudeDeg(positionNow, after, observer) > horizonDeg) {
+        return if (altitudeDeg(position.at(after), after, observer) > position.horizonDeg) {
             RiseSetState.AlwaysAbove
         } else {
             RiseSetState.AlwaysBelow
