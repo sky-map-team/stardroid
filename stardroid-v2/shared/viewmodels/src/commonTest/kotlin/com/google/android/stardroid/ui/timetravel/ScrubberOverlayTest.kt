@@ -11,10 +11,13 @@ package com.google.android.stardroid.ui.timetravel
 
 import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
+import com.google.android.stardroid.astronomy.RiseSetIndicator
 import com.google.android.stardroid.astronomy.SolarSystemBody
+import com.google.android.stardroid.astronomy.nextRiseSetTime
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
+import com.google.android.stardroid.events.SkyBrightness
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
@@ -32,6 +35,8 @@ import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.Instant
 import kotlinx.datetime.TimeZone
 import kotlin.coroutines.CoroutineContext
+import kotlin.math.abs
+import kotlin.math.ceil
 import kotlin.test.Test
 import kotlin.test.assertSame
 import kotlin.time.Duration.Companion.days
@@ -61,6 +66,10 @@ class ScrubberOverlayTest {
             queue.addLast(block)
         }
 
+        fun runNext() {
+            queue.removeFirst().run()
+        }
+
         fun runQueued() {
             while (queue.isNotEmpty()) queue.removeFirst().run()
         }
@@ -74,6 +83,7 @@ class ScrubberOverlayTest {
         stepDays: Int = 1,
         failResolve: Boolean = false,
         failObjectRef: Boolean = false,
+        onResolve: () -> Unit = {},
         logError: (String, Throwable) -> Unit = { _, _ -> },
     ) {
         val window = MutableStateFlow(SHORT)
@@ -97,13 +107,17 @@ class ScrubberOverlayTest {
                 resolve = { preset, from, context ->
                     resolvedFrom += from
                     contexts += context
+                    onResolve()
                     check(!failResolve) { "search failed" }
-                    // One per step, so iteration walks forward and stops at the window's end.
-                    TimeTravelDestination(from + stepDays.days, preset.searchTarget)
+                    // Like a solver, the first event on a fixed grid at or after [from]: searching
+                    // from the hit itself would find it again.
+                    val step = stepDays.days
+                    val gaps = ((from - T0) / step).let { ceil(it).toLong() }
+                    TimeTravelDestination(T0 + step * gaps.toInt(), preset.searchTarget)
                 },
-                objectRef = {
+                objectRef = { id ->
                     check(!failObjectRef) { "lookup failed" }
-                    ScrubberObjectRef(null, null)
+                    ScrubberObjectRef(null, if (id == POLAR) RaDec(0.0, 89.0) else null)
                 },
                 ephemeris = ephemeris,
                 logError = logError,
@@ -241,9 +255,10 @@ class ScrubberOverlayTest {
                 )
             assertThat(ticks.filter { it.type == TimeTravelEventType.FIXED }.map { it.at })
                 .containsExactly(INSIDE)
-            val moon = ticks.first { it.type == TimeTravelEventType.NEXT_FULL_MOON }
-            assertThat(moon.at).isEqualTo(T0 - ARRIVAL_SLACK + 1.days)
-            assertThat(moon.searchTarget).isEqualTo(MOON)
+            val moons = ticks.filter { it.type == TimeTravelEventType.NEXT_FULL_MOON }
+            assertThat(moons.map { it.at })
+                .containsExactly(T0, T0 + 1.days, T0 + 2.days, T0 + 3.days)
+            assertThat(moons.first().searchTarget).isEqualTo(MOON)
         }
 
     @Test
@@ -294,7 +309,7 @@ class ScrubberOverlayTest {
         }
 
     @Test
-    fun `the bands paint before the ticks are resolved`() =
+    fun `the bands and the ticks arrive as separate stages`() =
         runTest {
             val compute = ManualDispatcher()
             val f =
@@ -304,16 +319,18 @@ class ScrubberOverlayTest {
                     compute = compute,
                 )
             runCurrent()
+            compute.runNext()
+            runCurrent()
+
+            val first = f.overlay.state.value
+            assertThat(first.bands.isNotEmpty() != first.ticks.isNotEmpty()).isTrue()
+
             compute.runQueued()
             runCurrent()
 
-            assertThat(f.overlay.state.value.bands).isNotEmpty()
-            assertThat(f.overlay.state.value.ticks).isEmpty()
-
-            compute.runQueued()
-            runCurrent()
-
-            assertThat(f.overlay.state.value.ticks).isNotEmpty()
+            val both = f.overlay.state.value
+            assertThat(both.bands).isNotEmpty()
+            assertThat(both.ticks).isNotEmpty()
         }
 
     @Test
@@ -332,9 +349,106 @@ class ScrubberOverlayTest {
             val showers = listOf(PERSEIDS)
             f.showers.value = showers
             runCurrent()
-
             assertThat(f.contexts.last().showers).isEqualTo(showers)
             assertThat(f.ephemeris.calls).isEqualTo(calls)
+
+            val elsewhere = LatLong(-33.9, 151.2)
+            f.location.value = elsewhere
+            runCurrent()
+            assertThat(f.contexts.last().observer).isEqualTo(elsewhere)
+            assertThat(f.contexts.last().showers).isEqualTo(showers)
+        }
+
+    @Test
+    fun `changing the object mid-search does not restart the tick search`() =
+        runTest {
+            lateinit var f: Fixture
+            var switched = false
+            f =
+                Fixture(
+                    this,
+                    presets = listOf(TimeTravelPreset(TimeTravelEventType.NEXT_FULL_MOON)),
+                    onResolve = {
+                        if (!switched) {
+                            switched = true
+                            f.selected.value = MOON
+                        }
+                    },
+                )
+            f.window.value = TimeSpan(T0, T0 + 3.days)
+            runCurrent()
+
+            val searches = f.resolvedFrom.count { it == T0 - ARRIVAL_SLACK }
+            assertThat(searches).isEqualTo(1)
+            val state = f.overlay.state.value
+            assertThat(state.ticks).isNotEmpty()
+            assertThat(state.objectUp).isNotEmpty()
+        }
+
+    @Test
+    fun `switching between two objects recomputes only the strip`() =
+        runTest {
+            val f = Fixture(this)
+            f.selected.value = MOON
+            runCurrent()
+            val bands = f.overlay.state.value.bands
+            val moonUp = f.overlay.state.value.objectUp
+
+            f.selected.value = POLAR
+            runCurrent()
+            val polar = f.overlay.state.value
+            assertSame(bands, polar.bands)
+            // Circumpolar from London: up for the whole window.
+            assertThat(polar.objectUp).isEqualTo(listOf(SHORT))
+
+            f.selected.value = MOON
+            runCurrent()
+            assertThat(f.overlay.state.value.objectUp).isEqualTo(moonUp)
+        }
+
+    @Test
+    fun `the moon strip edges sit on its rise and set`() =
+        runTest {
+            val f = Fixture(this)
+            val day = TimeSpan(T0 - 12.hours, T0 + 12.hours)
+            f.window.value = day
+            f.selected.value = MOON
+            runCurrent()
+
+            val spans = f.overlay.state.value.objectUp
+            val rise =
+                nextRiseSetTime(SolarSystemBody.MOON, day.start, PLACE, RiseSetIndicator.RISE)
+            val set = nextRiseSetTime(SolarSystemBody.MOON, day.start, PLACE, RiseSetIndicator.SET)
+            var checked = 0
+            if (rise != null && rise in day) {
+                assertThat(spans.any { (it.start - rise).absoluteValue < 2.minutes }).isTrue()
+                checked++
+            }
+            if (set != null && set in day) {
+                assertThat(spans.any { (it.end - set).absoluteValue < 2.minutes }).isTrue()
+                checked++
+            }
+            assertThat(checked).isAtLeast(1)
+        }
+
+    @Test
+    fun `daily dark hours match the night for a circumpolar object`() =
+        runTest {
+            val f = Fixture(this)
+            f.window.value = LONG
+            f.selected.value = POLAR
+            runCurrent()
+
+            val state = f.overlay.state.value
+            state.dailyDarkHoursUp.zip(state.dailyBands).forEach { (hours, day) ->
+                val dark =
+                    (
+                        day.fractions.getValue(SkyBrightness.ASTRONOMICAL) +
+                            day.fractions.getValue(SkyBrightness.NIGHT)
+                    ) * 24
+                assertThat(abs(hours.hours - dark) < 0.01).isTrue()
+            }
+            assertThat(state.dailyDarkHoursUp.any { it.hours > 0.0 }).isTrue()
         }
 
     @Test
@@ -412,6 +526,7 @@ class ScrubberOverlayTest {
         val INSIDE = T0 + 1.days + 5.hours
         val PLACE = LatLong(51.5, -0.1)
         val MOON = CelestialObjectId("planet/moon")
+        val POLAR = CelestialObjectId("star/polar")
         val PERSEIDS =
             MeteorShower(
                 id = CelestialObjectId("shower/perseids"),

@@ -154,7 +154,7 @@ class TimeTravelViewModel(
      * Resolves a picker event (its [type], and its [timestamp] if fixed) to its target instant.
      * Relative events ("next full moon") resolve from [from], by default the app clock's now, so
      * while travelling they look forward from the visited time rather than snapping back to the
-     * present; the scrubber passes its window's start. Eclipses and shower peaks are always later
+     * present; the scrubber passes its window's start minus [ARRIVAL_SLACK]. Eclipses and shower peaks are always later
      * than that, so picking one again after travelling to it moves on to the following one.
      * [context] says where, in which zone and with which showers to search; the default is the
      * live ones, the scrubber passes the ones it computed for.
@@ -192,7 +192,9 @@ class TimeTravelViewModel(
         val horizon = from + LUNAR_ECLIPSE_SEARCH
         return firstAhead(
             from,
-            search = { from -> nextVisibleLunarEclipse(from, context.observer, horizon) },
+            search = { searchFrom ->
+                nextVisibleLunarEclipse(searchFrom, context.observer, horizon)
+            },
             time = { it.greatestEclipse },
             resumeFrom = { (it.penumbralEnd ?: it.greatestEclipse) + 1.hours },
         )?.greatestEclipse
@@ -204,9 +206,9 @@ class TimeTravelViewModel(
     ): Instant? =
         firstAhead(
             from,
-            search = { from ->
+            search = { searchFrom ->
                 nextSolarEclipse(
-                    from,
+                    searchFrom,
                     context.observer,
                     SOLAR_ECLIPSE_MIN_OBSCURATION,
                     SOLAR_ECLIPSE_NEW_MOONS_SEARCHED,
@@ -222,9 +224,9 @@ class TimeTravelViewModel(
     ): Pair<MeteorShower, Instant>? =
         firstAhead(
             from,
-            search = { from ->
+            search = { searchFrom ->
                 nextMajorShowerPeak(
-                    from,
+                    searchFrom,
                     context.showers,
                     context.observer,
                     context.zone,
@@ -242,13 +244,13 @@ class TimeTravelViewModel(
      * that is past the event's end, so the second result is ahead too.
      */
     private fun <T : Any> firstAhead(
-        now: Instant,
-        search: (from: Instant) -> T?,
+        from: Instant,
+        search: (searchFrom: Instant) -> T?,
         time: (T) -> Instant,
         resumeFrom: (T) -> Instant,
     ): T? {
-        val found = search(now) ?: return null
-        if (time(found) > now + ARRIVAL_SLACK) return found
+        val found = search(from) ?: return null
+        if (time(found) > from + ARRIVAL_SLACK) return found
         return search(resumeFrom(found))
     }
 

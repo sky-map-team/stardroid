@@ -35,6 +35,8 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.transformLatest
 import kotlinx.coroutines.withContext
@@ -73,7 +75,7 @@ private fun occurrenceCap(type: TimeTravelEventType): Int =
         TimeTravelEventType.NOW, TimeTravelEventType.FIXED -> 1
     }
 
-/** A picker preset as the overlay needs it; `:shared:ui` maps its localized list onto these. */
+/** A picker preset as the overlay needs it: what to resolve and where to aim on arrival. */
 data class TimeTravelPreset(
     val type: TimeTravelEventType,
     val timestamp: Instant? = null,
@@ -149,12 +151,16 @@ private class ObjectStrip(
 }
 
 /**
- * The track's overlay for the visible window, computed on [dispatcher] and cached per window.
- * A new window cancels the old one's work; a new object recomputes only its own strip. It emits in
- * stages: the bands and strip first, then the ticks once their searches finish.
+ * The track's overlay for the visible window, computed on [dispatcher] (`Dispatchers.Default` in
+ * the app) and cached per window. Callers pass a stable [window]: it should change only on a
+ * recentre, a span change or paging, because every cache is keyed on the exact window and one
+ * that slid every frame would miss them all.
  *
- * Preset ticks resolve forward from the window start, so the whole window gets them; fixed
- * historical events inside the window are always included. [resolve] is searched against the
+ * A new window drops queued work, but a search already running finishes before the next one starts.
+ * The bands and object strip come first; the ticks arrive from their own stage, keyed by window,
+ * location, zone and showers, so changing the selected object recomputes only the strip. Presets
+ * are searched from just before the window start and only occurrences inside the window are kept;
+ * fixed historical events inside the window are always included. [resolve] is searched against the
  * location, zone and showers the overlay was computed for.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -176,7 +182,7 @@ class ScrubberOverlay(
     private val ephemeris: Ephemeris,
     private val logError: (message: String, cause: Throwable) -> Unit = { _, _ -> },
 ) {
-    // Touched only inside the transformLatest block, which runs one at a time.
+    // Each cache is touched only inside its own stage's transformLatest block.
     private val bandCache = LinkedHashMap<BandKey, Bands>()
     private val tickCache = LinkedHashMap<TickKey, List<ScrubberTick>>()
     private val objectCache = LinkedHashMap<ObjectKey, ObjectStrip>()
@@ -187,53 +193,87 @@ class ScrubberOverlay(
         val zone: TimeZone,
         val showers: List<MeteorShower>,
         val id: CelestialObjectId?,
+    ) {
+        val tickKey: TickKey? =
+            location?.let { TickKey(window, ResolveContext(it, zone, showers)) }
+    }
+
+    private class Drawn(
+        val state: ScrubberOverlayState,
+        val tickKey: TickKey?,
     )
 
-    val state: StateFlow<ScrubberOverlayState> =
-        combine(window, location, zone, showers, selected, ::Inputs)
+    private class Ticked(
+        val key: TickKey,
+        val ticks: List<ScrubberTick>,
+    )
+
+    private val inputs: Flow<Inputs> =
+        combine(window, location, zone, showers, selected, ::Inputs).distinctUntilChanged()
+
+    private val drawn: Flow<Drawn> =
+        inputs.transformLatest { input ->
+            val here = input.location
+            if (here == null) {
+                emit(Drawn(ScrubberOverlayState.EMPTY, null))
+                return@transformLatest
+            }
+            try {
+                val span = input.window
+                val bandKey = BandKey(span, here, input.zone)
+                val bands = cached(bandCache, bandKey) { computeBands(bandKey) }
+                val strip =
+                    input.id?.let { id ->
+                        try {
+                            val key = ObjectKey(bandKey, id)
+                            cached(objectCache, key) { computeStrip(key) }
+                        } catch (e: CancellationException) {
+                            throw e
+                        } catch (e: Exception) {
+                            // Not cached, so the next try asks again.
+                            logError("Object strip failed", e)
+                            ObjectStrip.NONE
+                        }
+                    } ?: ObjectStrip.NONE
+                emit(Drawn(overlay(span, bands, strip, emptyList()), input.tickKey))
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                logError("Scrubber overlay failed", e)
+                emit(Drawn(ScrubberOverlayState.EMPTY, null))
+            }
+        }
+
+    private val ticked: Flow<Ticked?> =
+        inputs
+            .map { it.tickKey }
             .distinctUntilChanged()
-            .transformLatest { inputs ->
-                val here = inputs.location
-                if (here == null) {
-                    emit(ScrubberOverlayState.EMPTY)
+            .transformLatest { key ->
+                if (key == null) {
+                    emit(null)
                     return@transformLatest
                 }
-                var latest = ScrubberOverlayState.EMPTY
                 try {
-                    val span = inputs.window
-                    val bandKey = BandKey(span, here, inputs.zone)
-                    val bands = cached(bandCache, bandKey) { computeBands(bandKey) }
-                    val strip =
-                        inputs.id?.let { id ->
-                            try {
-                                val key = ObjectKey(bandKey, id)
-                                cached(objectCache, key) { computeStrip(key) }
-                            } catch (e: CancellationException) {
-                                throw e
-                            } catch (e: Exception) {
-                                // Not cached, so the next try asks again.
-                                logError("Object strip failed", e)
-                                ObjectStrip.NONE
-                            }
-                        } ?: ObjectStrip.NONE
-                    val tickKey = TickKey(span, ResolveContext(here, inputs.zone, inputs.showers))
-                    val cachedTicks = tickCache.getAndRefresh(tickKey)
-                    latest = overlay(span, bands, strip, cachedTicks.orEmpty())
-                    emit(latest)
-                    if (cachedTicks == null) {
-                        val ticks = withContext(dispatcher) { computeTicks(tickKey) }
-                        putBounded(tickCache, tickKey, ticks)
-                        latest = latest.copy(ticks = ticks)
-                        emit(latest)
-                    }
+                    val ticks = tickCache.getAndRefresh(key)
+                    emit(
+                        Ticked(
+                            key,
+                            ticks
+                                ?: withContext(dispatcher) { computeTicks(key) }
+                                    .also { putBounded(tickCache, key, it) },
+                        ),
+                    )
                 } catch (e: CancellationException) {
                     throw e
                 } catch (e: Exception) {
-                    // Whatever stage failed, keep the stages already drawn.
-                    logError("Scrubber overlay failed", e)
-                    emit(latest)
+                    logError("Scrubber ticks failed", e)
                 }
-            }.stateIn(scope, SharingStarted.WhileSubscribed(), ScrubberOverlayState.EMPTY)
+            }
+
+    val state: StateFlow<ScrubberOverlayState> =
+        combine(drawn, ticked.onStart { emit(null) }) { d, t ->
+            if (t != null && t.key == d.tickKey) d.state.copy(ticks = t.ticks) else d.state
+        }.stateIn(scope, SharingStarted.WhileSubscribed(), ScrubberOverlayState.EMPTY)
 
     private fun overlay(
         span: TimeSpan,

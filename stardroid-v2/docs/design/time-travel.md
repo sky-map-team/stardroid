@@ -236,15 +236,17 @@ to the nearest half hour: a pass under 30 minutes can read as zero. The levels a
 NAUTICAL / ASTRONOMICAL / NIGHT, thresholds at the Sun's rise/set altitude, -6, -12 and -18.
 
 **The overlay's data** is `ScrubberOverlay` (`shared/viewmodels`): the bands, the object strip and
-the event ticks for a window and selected object, computed on `Dispatchers.Default` and cached
-per window (the object strip cached separately, so changing object leaves the bands alone). A new
-window cancels the old one's work. Windows up to 3 days use the fine path, longer ones the daily
-path. Ticks are the picker's presets, searched from just before the window start; only occurrences
-inside the window are kept, and each type stops at its cap. The fixed historical events inside the
-window are added, and Sun rise/set ticks appear only on windows up to 3 days. Nothing before the
-start is searched. Ticks are searched against the location, zone and meteor showers the overlay was
-computed for, and appear in a second stage after the bands. Eclipse searches are the dear ones,
-hence off the main thread and cached.
+the event ticks for a window and selected object, computed on an injected dispatcher
+(`Dispatchers.Default` in the app) and cached per window. The caller passes a stable window, since
+every cache is keyed on the exact one. Queued work is dropped when the window changes; a search
+already running finishes before the next window starts. Windows up to 3 days use the fine path,
+longer ones the daily path. The bands and the object strip come first. The ticks are a separate
+stage keyed by window, location, zone and meteor showers, so changing the selected object
+recomputes only the strip. Ticks are the picker's presets, searched from just before the window
+start; only occurrences inside the window are kept, and each type stops at its cap. The fixed
+historical events inside the window are added, and Sun rise/set ticks appear only on windows up to
+3 days. Nothing before the start is searched. Eclipse searches are the dear ones, hence off the
+main thread and cached.
 
 So "when should I go outside to see Mars?" is answered by *looking at the control* — the
 amber strip overlapping the dark band. No dragging required, and it turns a control into
