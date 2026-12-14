@@ -76,6 +76,7 @@ class OffscreenRenderTest {
     @Test
     fun rendersAtTheRequestedPixelSizeWhateverTheHostDensity() =
         runComposeUiTest {
+            assumeCaptureWorks()
             var density: Density? = null
             var png: ByteArray? = null
             var done = false
@@ -108,6 +109,7 @@ class OffscreenRenderTest {
     @Test
     fun backToBackRendersEachGetTheirOwnContent() =
         runComposeUiTest {
+            assumeCaptureWorks()
             val pngs = mutableListOf<ByteArray?>()
             setContent { Host() }
             scope.launch {
