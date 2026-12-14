@@ -181,6 +181,143 @@ class TimeControllerTest {
             assertThat(controller.trip.value).isEqualTo(TimeTravelTrip(midGlide, 2))
         }
 
+    private fun TestScope.arriveAt(
+        controller: TimeController,
+        target: Instant,
+    ) {
+        controller.goTimeTravel(target)
+        advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+        runCurrent()
+        assertThat(controller.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+    }
+
+    @Test
+    fun `seekTo while travelling moves the bus there at once and stays frozen`() =
+        runTest {
+            val controller = controller()
+            val times = mutableListOf<Instant>()
+            collectTimes(controller, times)
+            arriveAt(controller, instantAt(5_000_000L))
+            val trip = controller.trip.value
+
+            val seek = instantAt(9_000_000L)
+            controller.seekTo(seek)
+            assertThat(controller.now()).isEqualTo(seek)
+            times.clear()
+            advanceTimeBy(TimeController.TRAVEL_TICK_MS)
+            runCurrent()
+            assertThat(times).containsExactly(seek)
+
+            advanceTimeBy(10_000L)
+            runCurrent()
+            assertThat(controller.now()).isEqualTo(seek)
+            assertThat(controller.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+            assertThat(controller.rateSecondsPerSecond.value).isEqualTo(0.0)
+            assertThat(controller.trip.value).isEqualTo(trip)
+        }
+
+    @Test
+    fun `seekTo while playing pauses and playback stays off afterwards`() =
+        runTest {
+            val controller = controller()
+            collectTimes(controller, mutableListOf())
+            arriveAt(controller, instantAt(5_000_000L))
+            // 0 → 1 s/s → 1 min/s → 10 min/s → 1 h/s.
+            repeat(4) { controller.accelerate() }
+            assertThat(controller.rateSecondsPerSecond.value)
+                .isEqualTo(TimeTravelClock.SECONDS_PER_HOUR)
+            advanceTimeBy(1_000L)
+
+            val seek = instantAt(-3_000_000L)
+            controller.seekTo(seek)
+            assertThat(controller.rateSecondsPerSecond.value).isEqualTo(0.0)
+            advanceTimeBy(5_000L)
+            runCurrent()
+            assertThat(controller.now()).isEqualTo(seek)
+        }
+
+    @Test
+    fun `seekTo mid-glide cancels the glide and arrives at once`() =
+        runTest {
+            val controller = controller()
+            val times = mutableListOf<Instant>()
+            collectTimes(controller, times)
+            runCurrent()
+            controller.goTimeTravel(instantAt(-1_000_000_000L))
+            val trip = controller.trip.value
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS / 2)
+            runCurrent()
+
+            val seek = instantAt(42_000_000L)
+            controller.seekTo(seek)
+            assertThat(controller.now()).isEqualTo(seek)
+            advanceTimeBy(TimeController.TRAVEL_TICK_MS)
+            runCurrent()
+            assertThat(controller.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+            assertThat(times.last()).isEqualTo(seek)
+
+            // Past where the glide would have landed: no snap to its old target.
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+            runCurrent()
+            assertThat(controller.now()).isEqualTo(seek)
+            assertThat(controller.trip.value).isEqualTo(trip)
+            assertThat(controller.rateSecondsPerSecond.value).isEqualTo(0.0)
+        }
+
+    @Test
+    fun `seekTo on the wall clock does nothing`() =
+        runTest {
+            val controller = controller()
+            collectTimes(controller, mutableListOf())
+            runCurrent()
+
+            controller.seekTo(instantAt(5_000_000L))
+            assertThat(controller.state.value).isEqualTo(TimeTravelState.REAL_TIME)
+            assertThat(controller.trip.value).isNull()
+            assertThat(controller.now()).isEqualTo(instantAt(testScheduler.currentTime))
+            advanceTimeBy(1_000L)
+            assertThat(controller.now()).isEqualTo(instantAt(testScheduler.currentTime))
+        }
+
+    @Test
+    fun `seekTo during the glide home does nothing`() =
+        runTest {
+            val controller = controller()
+            collectTimes(controller, mutableListOf())
+            arriveAt(controller, instantAt(5_000_000L))
+            val trip = controller.trip.value
+            controller.returnToRealTime()
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS / 2)
+            runCurrent()
+
+            controller.seekTo(instantAt(9_000_000L))
+            assertThat(controller.state.value).isEqualTo(TimeTravelState.REAL_TIME)
+            assertThat(controller.trip.value).isEqualTo(trip)
+
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS + TimeController.TRAVEL_TICK_MS)
+            runCurrent()
+            assertThat(controller.now()).isEqualTo(instantAt(testScheduler.currentTime))
+            assertThat(controller.trip.value).isNull()
+        }
+
+    @Test
+    fun `repeated seeks emit each value`() =
+        runTest {
+            val controller = controller()
+            val times = mutableListOf<Instant>()
+            collectTimes(controller, times)
+            arriveAt(controller, instantAt(5_000_000L))
+            times.clear()
+
+            val seeks = listOf(6_000_000L, 7_000_000L, 6_500_000L).map(::instantAt)
+            for (seek in seeks) {
+                controller.seekTo(seek)
+                advanceTimeBy(TimeController.TRAVEL_TICK_MS)
+                runCurrent()
+            }
+            assertThat(times).containsExactlyElementsIn(seeks).inOrder()
+        }
+
     @Test
     fun `wallNow ignores travel`() =
         runTest {

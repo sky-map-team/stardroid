@@ -170,6 +170,13 @@ updates/second, velocity ÷ 1.1 per tick, stop below √10 px/s). The scrubber b
 second consumer of a physics model the map already applies to the sky itself, so the decay
 feel is consistent between panning the sky and scrubbing time.
 
+**Dragging seeks the clock, with no glide.** Each drag move calls `TimeController.seekTo`,
+which lands the clock on the instant at once (a 2.5 s sweep per move would trail the thumb),
+cancels an outbound glide still running, and pauses playback; time stays paused after
+release. The trip and its departure are untouched. A seek on the wall clock, including the
+glide home, is ignored. A seek, or a newer picker event, drops a picker event's pending
+search target, since the user has moved on.
+
 ### The velocity mapping is the critical calibration
 
 The naive linear map (thumb px/s → sim-seconds/s through the window scale) **does not

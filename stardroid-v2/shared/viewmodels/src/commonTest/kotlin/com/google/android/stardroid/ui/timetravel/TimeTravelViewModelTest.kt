@@ -406,6 +406,58 @@ class TimeTravelViewModelTest {
             readout.cancel()
         }
 
+    @Test
+    fun `seekTo jumps the readout there - paused - with no effects`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            vm.accelerate()
+            val effects = mutableListOf<TravelEffect>()
+            backgroundScope.launch { vm.effects.collect { effects += it } }
+            val readout = launchReadout(vm)
+            runCurrent()
+
+            val seek = TARGET + 90.minutes
+            vm.seekTo(seek)
+            advanceTimeBy(1_000L)
+            runCurrent()
+            assertThat(vm.currentTime.value).isEqualTo(seek)
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+            assertThat(vm.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+            assertThat(effects).isEmpty()
+            readout.cancel()
+        }
+
+    @Test
+    fun `seekTo on the wall clock is ignored`() =
+        testScope.runTest {
+            val vm = viewModel()
+            vm.seekTo(TARGET)
+            assertThat(vm.state.value).isEqualTo(TimeTravelState.REAL_TIME)
+            assertThat(vm.pickerSeed()).isEqualTo(vm.wallTime())
+        }
+
+    @Test
+    fun `seeking mid-glide drops the pending search target`() =
+        testScope.runTest {
+            val vm = viewModel()
+            val targets = mutableListOf<CelestialObjectId>()
+            backgroundScope.launch { vm.searchTargets.collect { targets += it } }
+            val readout = launchReadout(vm)
+
+            vm.goTo(TARGET, searchTarget = SUN_ID)
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS / 2)
+            runCurrent()
+            assertThat(targets).isEmpty()
+
+            vm.seekTo(TARGET + 30.minutes)
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+            runCurrent()
+            assertThat(vm.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+            assertThat(targets).isEmpty()
+            readout.cancel()
+        }
+
     private fun TestScope.travelTo(
         vm: TimeTravelViewModel,
         target: Instant,

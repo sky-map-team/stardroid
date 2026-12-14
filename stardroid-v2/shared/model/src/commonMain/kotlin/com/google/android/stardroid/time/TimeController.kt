@@ -136,6 +136,18 @@ class TimeController(
             _state.value = TimeTravelState.TRANSITIONING
         }
 
+    /**
+     * Jumps the clock to [target] with no glide, pausing playback. Ignored on the wall clock,
+     * including the glide home.
+     */
+    fun seekTo(target: Instant) =
+        lock.withLock {
+            if (_state.value == TimeTravelState.REAL_TIME) return@withLock
+            clock.jumpTo(target.toEpochMilliseconds())
+            _rateSecondsPerSecond.value = travelClock.rateSecondsPerSecond
+            _state.value = TimeTravelState.TRAVELLING
+        }
+
     /** Glides the clock back to the wall; the UI leaves travel mode immediately (v1). */
     fun returnToRealTime() =
         lock.withLock {

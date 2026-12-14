@@ -47,6 +47,17 @@ class TransitioningClock(
             startTransitionWallTimeMillis = wallTimeMillis()
         }
 
+    /**
+     * Lands in time travel at [targetMillis] at once, frozen, dropping any glide in progress.
+     * [TimeTravelClock.setTimeTravelDate] re-anchors to the wall, so the first tick can't jump.
+     */
+    fun jumpTo(targetMillis: Long) =
+        lock.withLock {
+            timeTravelClock.setTimeTravelDate(targetMillis)
+            transitionTo = Mode.TIME_TRAVEL
+            currentMode = Mode.TIME_TRAVEL
+        }
+
     /** Begins the glide from the current (travel) time back to the wall clock. */
     fun returnToRealTime() =
         lock.withLock {
