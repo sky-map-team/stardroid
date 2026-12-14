@@ -27,7 +27,7 @@ import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.plus
 import kotlinx.datetime.toLocalDateTime
 import kotlin.time.Duration.Companion.minutes
-import kotlin.time.Duration.Companion.seconds
+import kotlin.time.Duration.Companion.nanoseconds
 
 /** How bright the sky is, by the Sun's altitude. Ordered brightest to darkest. */
 enum class SkyBrightness { DAY, CIVIL, NAUTICAL, ASTRONOMICAL, NIGHT }
@@ -65,10 +65,7 @@ fun skyBrightnessAt(sunAltitudeDeg: Double): SkyBrightness =
         else -> SkyBrightness.NIGHT
     }
 
-/**
- * [span] cut into runs of one [SkyBrightness], boundaries within 30 s. For short windows; a run
- * under five minutes can be missed (see `runs`).
- */
+/** [span] cut into runs of one [SkyBrightness], boundaries within 30 s (see `runs`). */
 fun skyBrightnessSpans(
     span: TimeSpan,
     location: LatLong,
@@ -89,36 +86,32 @@ fun dailySkyBrightness(
     ephemeris: Ephemeris = KeplerianEphemeris,
 ): List<DayBrightness> {
     val sun = sunAltitude(location, ephemeris)
-    return localDays(span, zone).map { (date, samples) ->
-        val counts = samples.groupingBy { skyBrightnessAt(sun(it)) }.eachCount()
+    return localDays(span, zone).map { day ->
+        val counts = day.samples.groupingBy { skyBrightnessAt(sun(it)) }.eachCount()
         DayBrightness(
-            date,
-            SkyBrightness.entries.associateWith { (counts[it] ?: 0).toDouble() / samples.size },
+            day.date,
+            SkyBrightness.entries.associateWith { (counts[it] ?: 0).toDouble() / day.samples.size },
         )
     }
 }
 
 /**
- * When the object is above [horizonDeg] within [span], sampled every 5 minutes with edges refined
- * to 30 s; a run under five minutes can be missed. [position]
- * gives its RA/Dec at a time. A circumpolar object gives one span equal to [span]; one that never
- * rises gives an empty list. Use 0 for stars and `horizonAltitudeDeg` for the Sun and Moon.
+ * When the object ([position]: its RA/Dec at a time) is above [horizonDeg] within [span]. A
+ * circumpolar object gives one span equal to [span]; one that never rises gives none. Use 0 for
+ * stars and `horizonAltitudeDeg` for the Sun and Moon. Sampling as in [skyBrightnessSpans].
  */
 fun objectUpSpans(
     span: TimeSpan,
     location: LatLong,
     horizonDeg: Double,
     position: (Instant) -> RaDec,
-): List<TimeSpan> =
-    runs(span) { altitudeDeg(position(it), it, location) >= horizonDeg }
-        .filter { it.second }
-        .map { it.first }
+): List<TimeSpan> = spansWhere(span) { altitudeDeg(position(it), it, location) > horizonDeg }
 
 /**
  * For each local day [span] touches, the hours the object is above [horizonDeg] while the Sun is
  * below nautical twilight: what the ±1mo and ±1y strips show. Same 30-minute sampling as
  * [dailySkyBrightness], so hours are to the nearest half hour: a pass under 30 minutes can read
- * as zero. The object is only evaluated once the Sun is down.
+ * as zero. [position] is only called for dark samples, so it need not be cheap.
  */
 fun dailyDarkHoursUp(
     span: TimeSpan,
@@ -129,14 +122,14 @@ fun dailyDarkHoursUp(
     position: (Instant) -> RaDec,
 ): List<DayDarkHoursUp> {
     val sun = sunAltitude(location, ephemeris)
-    return localDays(span, zone).map { (date, samples) ->
+    return localDays(span, zone).map { day ->
         val up =
-            samples.count {
-                skyBrightnessAt(sun(it)) >= SkyBrightness.ASTRONOMICAL &&
-                    altitudeDeg(position(it), it, location) >= horizonDeg
+            day.samples.count {
+                sun(it) < NAUTICAL_TWILIGHT_SUN_ALT_DEG &&
+                    altitudeDeg(position(it), it, location) > horizonDeg
             }
-        val dayHours = (dayEnd(date, zone) - date.atStartOfDayIn(zone)).inWholeSeconds / 3600.0
-        DayDarkHoursUp(date, dayHours * up / samples.size)
+        val dayHours = (day.end - day.start).inWholeSeconds / 3600.0
+        DayDarkHoursUp(day.date, dayHours * up / day.samples.size)
     }
 }
 
@@ -148,23 +141,29 @@ private fun sunAltitude(
         altitudeDeg(ephemeris.topocentricPosition(SolarSystemBody.SUN, t, location), t, location)
     }
 
-private fun dayEnd(
-    date: LocalDate,
-    zone: TimeZone,
-): Instant = date.plus(1, DateTimeUnit.DAY).atStartOfDayIn(zone)
+private class LocalDay(
+    val date: LocalDate,
+    val start: Instant,
+    val end: Instant,
+    val samples: List<Instant>,
+)
 
-/** Each local day [span] touches with its sample instants, every [DAY_STEP] from local midnight. */
+/** Each local day [span] touches, sampled at the middle of each [DAY_STEP] from local midnight. */
 private fun localDays(
     span: TimeSpan,
     zone: TimeZone,
-): List<Pair<LocalDate, List<Instant>>> {
+): List<LocalDay> {
     if (span.end <= span.start) return emptyList()
-    val last = (span.end - 1.seconds).toLocalDateTime(zone).date
+    val last = (span.end - 1.nanoseconds).toLocalDateTime(zone).date
     return generateSequence(span.start.toLocalDateTime(zone).date) {
         it.plus(1, DateTimeUnit.DAY).takeIf { next -> next <= last }
     }.map { date ->
         val start = date.atStartOfDayIn(zone)
-        val end = dayEnd(date, zone)
-        date to generateSequence(start) { it + DAY_STEP }.takeWhile { it < end }.toList()
-    }.filter { it.second.isNotEmpty() }.toList()
+        val end = date.plus(1, DateTimeUnit.DAY).atStartOfDayIn(zone)
+        val samples =
+            generateSequence(
+                start + DAY_STEP / 2,
+            ) { it + DAY_STEP }.takeWhile { it < end }
+        LocalDay(date, start, end, samples.toList())
+    }.toList()
 }

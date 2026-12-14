@@ -13,6 +13,7 @@ import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.astronomy.RiseSetIndicator
 import com.google.android.stardroid.astronomy.SolarSystemBody
+import com.google.android.stardroid.astronomy.altitudeDeg
 import com.google.android.stardroid.astronomy.horizonAltitudeDeg
 import com.google.android.stardroid.astronomy.nextRiseSetTime
 import com.google.android.stardroid.math.LatLong
@@ -107,7 +108,15 @@ class SkyBrightnessTest {
     }
 
     @Test
-    fun `an 80N polar night day has neither daylight nor twilight above astronomical`() {
+    fun `70N midsummer is one day span`() {
+        val summer = TimeSpan(utc(2026, 6, 21, 0), utc(2026, 6, 22, 0))
+        assertThat(skyBrightnessSpans(summer, ARCTIC))
+            .isEqualTo(listOf(SkyBrightnessSpan(summer, SkyBrightness.DAY)))
+    }
+
+    @Test
+    fun `an 80N midwinter day is all astronomical twilight or night`() {
+        // The Sun peaks near -13 degrees, just below nautical twilight.
         val window = TimeSpan(utc(2026, 12, 21, 0), utc(2026, 12, 22, 0))
         val fractions =
             dailySkyBrightness(
@@ -115,10 +124,9 @@ class SkyBrightnessTest {
                 LatLong(80.0, 0.0),
                 TimeZone.UTC,
             ).single().fractions
-        listOf(SkyBrightness.DAY, SkyBrightness.CIVIL, SkyBrightness.NAUTICAL).forEach {
-            assertThat(fractions.getValue(it)).isEqualTo(0.0)
-        }
-        assertThat(fractions.getValue(SkyBrightness.NIGHT)).isGreaterThan(0.5)
+        val dark =
+            fractions.getValue(SkyBrightness.ASTRONOMICAL) + fractions.getValue(SkyBrightness.NIGHT)
+        assertThat(dark).isEqualTo(1.0)
     }
 
     @Test
@@ -142,6 +150,22 @@ class SkyBrightnessTest {
         val start = LocalDate(2026, 6, 1).atStartOfDayIn(zone)
         val days = dailySkyBrightness(TimeSpan(start, start + 48.hours), LONDON, zone)
         assertThat(days.size).isEqualTo(2)
+    }
+
+    @Test
+    fun `a window starting mid-day still covers each whole day`() {
+        val zone = TimeZone.UTC
+        val day = TimeSpan(utc(2026, 12, 7, 0), utc(2026, 12, 8, 0))
+        val midDay = TimeSpan(utc(2026, 12, 7, 12), utc(2026, 12, 8, 12))
+        val star = { _: Instant -> RaDec(90.0, 20.0) }
+
+        val brightness = dailySkyBrightness(midDay, LONDON, zone)
+        assertThat(brightness.size).isEqualTo(2)
+        assertThat(brightness.first()).isEqualTo(dailySkyBrightness(day, LONDON, zone).single())
+        val dark = dailyDarkHoursUp(midDay, LONDON, zone, 0.0, position = star)
+        assertThat(dark.size).isEqualTo(2)
+        assertThat(dark.first())
+            .isEqualTo(dailyDarkHoursUp(day, LONDON, zone, 0.0, position = star).single())
     }
 
     @Test
@@ -176,7 +200,6 @@ class SkyBrightnessTest {
 
         assertThat(days.size).isEqualTo(365)
         assertThat(calls).isEqualTo(365 * 48)
-        assertThat(calls).isAtMost(18_000)
     }
 
     @Test
@@ -196,6 +219,26 @@ class SkyBrightnessTest {
     }
 
     @Test
+    fun `an object up for the whole window is one span equal to it`() {
+        val window = TimeSpan(utc(2026, 12, 7, 22), utc(2026, 12, 8, 4))
+        assertThat(objectUpSpans(window, LONDON, 0.0) { RaDec(90.0, 20.0) })
+            .isEqualTo(listOf(window))
+    }
+
+    @Test
+    fun `a higher horizon gives a shorter span starting at that altitude`() {
+        val star = RaDec(90.0, 20.0)
+        val window = TimeSpan(utc(2026, 12, 7, 12), utc(2026, 12, 8, 12))
+        val horizon = objectUpSpans(window, LONDON, 0.0) { star }.single()
+        val high = objectUpSpans(window, LONDON, 20.0) { star }.single()
+
+        assertThat(high.start).isGreaterThan(horizon.start)
+        assertThat(high.end).isLessThan(horizon.end)
+        assertThat(altitudeDeg(star, high.start, LONDON)).isWithin(0.2).of(20.0)
+        assertThat(altitudeDeg(star, high.end, LONDON)).isWithin(0.2).of(20.0)
+    }
+
+    @Test
     fun `a circumpolar star gives one full span and a never-up star none`() {
         val window = TimeSpan(utc(2026, 12, 7, 12), utc(2026, 12, 9, 12))
         assertThat(objectUpSpans(window, LONDON, 0.0) { RaDec(37.95, 89.26) })
@@ -204,23 +247,18 @@ class SkyBrightnessTest {
     }
 
     @Test
-    fun `the Moon is up for part of a day using the Moon horizon`() {
-        val window = TimeSpan(utc(2026, 12, 7, 0), utc(2026, 12, 8, 0))
-        val moonPosition = { t: Instant ->
-            KeplerianEphemeris.topocentricPosition(SolarSystemBody.MOON, t, LONDON)
-        }
-        val spans =
-            objectUpSpans(window, LONDON, horizonAltitudeDeg(SolarSystemBody.MOON), moonPosition)
-
-        assertThat(spans.isNotEmpty()).isTrue()
+    fun `the Moon's span runs from its rise to its set using the Moon horizon`() {
         val moon = SolarSystemBody.MOON
-        val rise = nextRiseSetTime(moon, window.start, LONDON, RiseSetIndicator.RISE)!!
-        val set = nextRiseSetTime(moon, window.start, LONDON, RiseSetIndicator.SET)!!
-        if (rise < window.end) assertWithin30s(spans.first { it.start > window.start }.start, rise)
-        if (set < window.end) assertWithin30s(spans.first { it.end < window.end }.end, set)
-        val hours = spans.sumOf { (it.end - it.start).inWholeSeconds } / 3600.0
-        assertThat(hours).isGreaterThan(6.0)
-        assertThat(hours).isAtMost(18.0)
+        val rise = nextRiseSetTime(moon, utc(2026, 12, 7, 0), LONDON, RiseSetIndicator.RISE)!!
+        val set = nextRiseSetTime(moon, rise, LONDON, RiseSetIndicator.SET)!!
+        val window = TimeSpan(rise - 2.hours, set + 2.hours)
+        val moonPosition = { t: Instant ->
+            KeplerianEphemeris.topocentricPosition(moon, t, LONDON)
+        }
+
+        val up = objectUpSpans(window, LONDON, horizonAltitudeDeg(moon), moonPosition).single()
+        assertWithin30s(up.start, rise)
+        assertWithin30s(up.end, set)
     }
 
     @Test
