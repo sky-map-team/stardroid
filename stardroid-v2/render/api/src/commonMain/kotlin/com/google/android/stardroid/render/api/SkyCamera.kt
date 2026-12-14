@@ -9,7 +9,9 @@
 
 package com.google.android.stardroid.render.api
 
+import com.google.android.stardroid.math.Matrix3
 import com.google.android.stardroid.math.Vector3
+import kotlin.math.abs
 
 /**
  * The per-frame view onto the celestial sphere. The eye sits at the sphere's centre, so there is no
@@ -20,6 +22,10 @@ import com.google.android.stardroid.math.Vector3
  * from the aspect ([Viewport.aspect]). A [SkyCamera] alone does not determine where a point lands
  * on screen — it lacks the screen; the backend supplies the missing half via its [Viewport] (D21).
  * See [SkyProjection].
+ *
+ * [groundToSky] carries the observer's ground frame with the camera (#1586), so a backend draws
+ * [SceneFrame.GROUND] scenes from the same snapshot as everything else and the horizon can never
+ * lag the camera when time jumps. See [GroundFrame].
  */
 data class SkyCamera(
     /** Unit vector, celestial coordinates: the direction the camera looks. */
@@ -27,11 +33,38 @@ data class SkyCamera(
     /** Unit vector, perpendicular to [lineOfSight]: the screen-up direction. */
     val up: Vector3,
     val fovDeg: Double,
+    /**
+     * Rotation taking ground-frame vectors ([GroundFrame]: x east, y north, z up) to celestial
+     * ones, for the same instant as [lineOfSight] and [up]. Null when nobody knows where the
+     * observer is (a test scene); [SceneFrame.GROUND] scenes are then not drawn.
+     */
+    val groundToSky: Matrix3? = null,
 ) {
     init {
         require(fovDeg > 0.0 && fovDeg < 180.0) { "fovDeg must be in (0, 180), got $fovDeg" }
         require((lineOfSight cross up).length2 >= 1e-12) {
             "lineOfSight and up must not be collinear"
         }
+        // A reflection (a north/east/up basis in the wrong order) would mirror the ground scenes.
+        require(groundToSky == null || abs(groundToSky.determinant - 1.0) < 1e-6) {
+            "groundToSky must be a rotation, determinant was ${groundToSky?.determinant}"
+        }
     }
+
+    /** The observer's zenith in celestial coordinates, or null without a [groundToSky]. */
+    val zenith: Vector3?
+        get() = groundToSky?.let { Vector3(it.xz, it.yz, it.zz) }
+
+    /** The inverse of [groundToSky]: celestial vectors into the ground frame. */
+    val skyToGround: Matrix3?
+        get() = groundToSky?.transposed()
+
+    /**
+     * This camera with its look and up directions expressed in the ground frame. Projecting a
+     * ground-frame vertex with it lands exactly where projecting that vertex's celestial direction
+     * with this camera would, so a backend draws a [SceneFrame.GROUND] scene by swapping cameras,
+     * with no change to geometry or shaders.
+     */
+    fun inGroundFrame(): SkyCamera? =
+        skyToGround?.let { SkyCamera(it * lineOfSight, it * up, fovDeg) }
 }
