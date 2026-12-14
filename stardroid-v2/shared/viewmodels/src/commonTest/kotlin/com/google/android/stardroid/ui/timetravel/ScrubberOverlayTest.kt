@@ -13,8 +13,11 @@ import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.MeteorShower
+import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.math.LatLong
+import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.time.TimeTravelEventType
 import kotlinx.coroutines.CoroutineDispatcher
@@ -32,6 +35,7 @@ import kotlin.coroutines.CoroutineContext
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class ScrubberOverlayTest {
@@ -66,27 +70,35 @@ class ScrubberOverlayTest {
         val ephemeris: CountingEphemeris = CountingEphemeris(),
         presets: List<TimeTravelPreset> = emptyList(),
         compute: CoroutineDispatcher = StandardTestDispatcher(scope.testScheduler),
+        stepDays: Int = 1,
+        failResolve: Boolean = false,
     ) {
         val window = MutableStateFlow(SHORT)
         val location = MutableStateFlow<LatLong?>(PLACE)
+        val zone = MutableStateFlow(TimeZone.UTC)
+        val showers = MutableStateFlow<List<MeteorShower>>(emptyList())
         val selected = MutableStateFlow<CelestialObjectId?>(null)
         val resolvedFrom = mutableListOf<Instant>()
+        val contexts = mutableListOf<ResolveContext>()
 
         val overlay =
             ScrubberOverlay(
                 scope.backgroundScope,
                 window,
                 location,
+                zone,
+                showers,
                 selected,
                 compute,
                 presets,
-                resolve = { preset, from ->
+                resolve = { preset, from, context ->
                     resolvedFrom += from
-                    // One per day, so iteration walks forward and stops at the window's end.
-                    TimeTravelDestination(from + 1.days, preset.searchTarget)
+                    contexts += context
+                    check(!failResolve) { "search failed" }
+                    // One per step, so iteration walks forward and stops at the window's end.
+                    TimeTravelDestination(from + stepDays.days, preset.searchTarget)
                 },
                 objectRef = { ScrubberObjectRef(null, null) },
-                zone = { TimeZone.UTC },
                 ephemeris = ephemeris,
             )
 
@@ -123,8 +135,10 @@ class ScrubberOverlayTest {
                     presets = listOf(TimeTravelPreset(TimeTravelEventType.NEXT_FULL_MOON)),
                     compute = compute,
                 )
-            runCurrent()
-            compute.runQueued()
+            repeat(4) {
+                runCurrent()
+                compute.runQueued()
+            }
             runCurrent()
             f.resolvedFrom.clear()
 
@@ -134,14 +148,14 @@ class ScrubberOverlayTest {
             runCurrent()
             f.window.value = second
             runCurrent()
-            repeat(3) {
+            repeat(6) {
                 compute.runQueued()
                 runCurrent()
             }
 
             assertThat(f.overlay.state.value.window).isEqualTo(second)
-            assertThat(f.resolvedFrom.none { it == first.start }).isTrue()
-            assertThat(f.resolvedFrom.first()).isEqualTo(second.start)
+            assertThat(f.resolvedFrom.none { it == first.start - ARRIVAL_SLACK }).isTrue()
+            assertThat(f.resolvedFrom.first()).isEqualTo(second.start - ARRIVAL_SLACK)
         }
 
     @Test
@@ -210,7 +224,7 @@ class ScrubberOverlayTest {
             f.window.value = TimeSpan(T0, T0 + 3.days)
             runCurrent()
 
-            assertThat(f.resolvedFrom.first()).isEqualTo(T0)
+            assertThat(f.resolvedFrom.first()).isEqualTo(T0 - ARRIVAL_SLACK)
             val ticks = f.overlay.state.value.ticks
             assertThat(ticks.map { it.type }.toSet())
                 .containsExactly(
@@ -221,7 +235,7 @@ class ScrubberOverlayTest {
             assertThat(ticks.filter { it.type == TimeTravelEventType.FIXED }.map { it.at })
                 .containsExactly(INSIDE)
             val moon = ticks.first { it.type == TimeTravelEventType.NEXT_FULL_MOON }
-            assertThat(moon.at).isEqualTo(T0 + 1.days)
+            assertThat(moon.at).isEqualTo(T0 - ARRIVAL_SLACK + 1.days)
             assertThat(moon.searchTarget).isEqualTo(MOON)
         }
 
@@ -237,10 +251,119 @@ class ScrubberOverlayTest {
         }
 
     @Test
+    fun `lunar phase ticks run to the end of a plus or minus one year window`() =
+        runTest {
+            val f =
+                Fixture(
+                    this,
+                    presets = listOf(TimeTravelPreset(TimeTravelEventType.NEXT_FULL_MOON)),
+                    stepDays = 29,
+                )
+            val year = TimeSpan(T0 - 365.days, T0 + 365.days)
+            f.window.value = year
+            runCurrent()
+
+            val ticks = f.overlay.state.value.ticks
+            assertThat(ticks.any { it.at > year.start + 547.days }).isTrue()
+            assertThat(ticks.all { it.at <= year.end }).isTrue()
+        }
+
+    @Test
+    fun `the object strip is reused when the object comes back`() =
+        runTest {
+            val f = Fixture(this)
+            f.selected.value = MOON
+            runCurrent()
+            f.selected.value = null
+            runCurrent()
+            val calls = f.ephemeris.calls
+
+            f.selected.value = MOON
+            runCurrent()
+
+            assertThat(f.ephemeris.calls).isEqualTo(calls)
+            assertThat(f.overlay.state.value.objectUp).isNotEmpty()
+        }
+
+    @Test
+    fun `the bands paint before the ticks are resolved`() =
+        runTest {
+            val compute = ManualDispatcher()
+            val f =
+                Fixture(
+                    this,
+                    presets = listOf(TimeTravelPreset(TimeTravelEventType.FIXED, T0, MOON)),
+                    compute = compute,
+                )
+            runCurrent()
+            compute.runQueued()
+            runCurrent()
+
+            assertThat(f.overlay.state.value.bands).isNotEmpty()
+            assertThat(f.overlay.state.value.ticks).isEmpty()
+
+            compute.runQueued()
+            runCurrent()
+
+            assertThat(f.overlay.state.value.ticks).isNotEmpty()
+        }
+
+    @Test
+    fun `ticks are searched against the overlay's own location and showers`() =
+        runTest {
+            val f =
+                Fixture(
+                    this,
+                    presets = listOf(TimeTravelPreset(TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK)),
+                )
+            runCurrent()
+            val calls = f.ephemeris.calls
+            assertThat(f.contexts.all { it.observer == PLACE && it.showers.isEmpty() }).isTrue()
+
+            val showers = listOf(PERSEIDS)
+            f.showers.value = showers
+            runCurrent()
+
+            assertThat(f.contexts.last().showers).isEqualTo(showers)
+            assertThat(f.ephemeris.calls).isEqualTo(calls)
+        }
+
+    @Test
+    fun `a failed search keeps the bands`() =
+        runTest {
+            val f =
+                Fixture(
+                    this,
+                    presets = listOf(TimeTravelPreset(TimeTravelEventType.NEXT_FULL_MOON)),
+                    failResolve = true,
+                )
+            runCurrent()
+
+            assertThat(f.overlay.state.value.bands).isNotEmpty()
+            assertThat(f.overlay.state.value.ticks).isEmpty()
+        }
+
+    @Test
+    fun `exactly three days is fine and a minute more is daily`() =
+        runTest {
+            val f = Fixture(this)
+            f.window.value = TimeSpan(T0, T0 + 3.days)
+            runCurrent()
+            assertThat(f.overlay.state.value.bands).isNotEmpty()
+            assertThat(f.overlay.state.value.dailyBands).isEmpty()
+
+            f.window.value = TimeSpan(T0, T0 + 3.days + 1.minutes)
+            runCurrent()
+            assertThat(f.overlay.state.value.bands).isEmpty()
+            assertThat(f.overlay.state.value.dailyBands).isNotEmpty()
+        }
+
+    @Test
     fun `no location gives an empty overlay`() =
         runTest {
             val f = Fixture(this)
             runCurrent()
+            assertThat(f.overlay.state.value.bands).isNotEmpty()
             f.location.value = null
             runCurrent()
 
@@ -254,5 +377,15 @@ class ScrubberOverlayTest {
         val INSIDE = T0 + 1.days + 5.hours
         val PLACE = LatLong(51.5, -0.1)
         val MOON = CelestialObjectId("planet/moon")
+        val PERSEIDS =
+            MeteorShower(
+                id = CelestialObjectId("shower/perseids"),
+                name = "Perseids",
+                radiant = RaDec(48.0, 58.0),
+                activeFrom = MonthDay(7, 17),
+                peak = MonthDay(8, 12),
+                activeTo = MonthDay(8, 24),
+                peakZhr = 100,
+            )
     }
 }

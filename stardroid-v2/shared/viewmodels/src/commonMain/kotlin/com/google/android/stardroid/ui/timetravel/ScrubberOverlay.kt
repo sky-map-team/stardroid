@@ -10,8 +10,8 @@
 package com.google.android.stardroid.ui.timetravel
 
 import com.google.android.stardroid.astronomy.Ephemeris
-import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.events.DayBrightness
 import com.google.android.stardroid.events.DayDarkHoursUp
 import com.google.android.stardroid.events.SkyBrightnessSpan
@@ -24,6 +24,7 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.ui.objectinfo.objectSkyPosition
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -59,13 +60,16 @@ private val NEXT_AFTER =
     )
 private val DEFAULT_NEXT_AFTER = 1.days
 
-/** Per-search occurrence caps: a year holds ~13 lunar phases but eclipses are dear to find. */
+/**
+ * Safety caps per preset on one window. Sun and lunar phases are cheap and stop at the window's
+ * end anyway; eclipses and showers are dear, and these still cover a two-year window.
+ */
 private fun occurrenceCap(type: TimeTravelEventType): Int =
     when (type) {
         TimeTravelEventType.NEXT_SUNRISE, TimeTravelEventType.NEXT_SUNSET -> 6
-        TimeTravelEventType.NEXT_FULL_MOON, TimeTravelEventType.NEXT_NEW_MOON -> 14
-        TimeTravelEventType.NEXT_LUNAR_ECLIPSE, TimeTravelEventType.NEXT_SOLAR_ECLIPSE -> 3
-        TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK -> 8
+        TimeTravelEventType.NEXT_FULL_MOON, TimeTravelEventType.NEXT_NEW_MOON -> 40
+        TimeTravelEventType.NEXT_LUNAR_ECLIPSE, TimeTravelEventType.NEXT_SOLAR_ECLIPSE -> 6
+        TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK -> 24
         TimeTravelEventType.NOW, TimeTravelEventType.FIXED -> 1
     }
 
@@ -113,65 +117,127 @@ data class ScrubberOverlayState(
     }
 }
 
-private data class BaseKey(
+private data class BandKey(
     val window: TimeSpan,
     val location: LatLong,
+    val zone: TimeZone,
+)
+
+private data class TickKey(
+    val window: TimeSpan,
+    val context: ResolveContext,
 )
 
 private data class ObjectKey(
-    val base: BaseKey,
+    val bands: BandKey,
     val id: CelestialObjectId,
 )
 
+private class Bands(
+    val fine: List<SkyBrightnessSpan>,
+    val daily: List<DayBrightness>,
+)
+
+/** When the selected object is up: spans on the fine path, dark hours per day on the daily one. */
+private class ObjectStrip(
+    val up: List<TimeSpan>,
+    val darkHours: List<DayDarkHoursUp>,
+) {
+    companion object {
+        val NONE = ObjectStrip(emptyList(), emptyList())
+    }
+}
+
 /**
  * The track's overlay for the visible window, computed on [dispatcher] and cached per window.
- * A new window cancels the old one's work; a new object recomputes only its own strip.
+ * A new window cancels the old one's work; a new object recomputes only its own strip. It emits in
+ * stages: the bands and strip first, then the ticks once their searches finish.
  *
- * Preset ticks resolve forward from the window start, so only occurrences from there on are found;
- * fixed historical events inside the window are always included.
+ * Preset ticks resolve forward from the window start, so the whole window gets them; fixed
+ * historical events inside the window are always included. [resolve] is searched against the
+ * location, zone and showers the overlay was computed for.
  */
 @OptIn(ExperimentalCoroutinesApi::class)
 class ScrubberOverlay(
     scope: CoroutineScope,
     window: Flow<TimeSpan>,
     location: Flow<LatLong?>,
+    zone: Flow<TimeZone>,
+    showers: Flow<List<MeteorShower>>,
     selected: Flow<CelestialObjectId?>,
     private val dispatcher: CoroutineDispatcher,
     private val presets: List<TimeTravelPreset>,
-    private val resolve: (preset: TimeTravelPreset, from: Instant) -> TimeTravelDestination?,
+    private val resolve: (
+        preset: TimeTravelPreset,
+        from: Instant,
+        context: ResolveContext,
+    ) -> TimeTravelDestination?,
     private val objectRef: suspend (CelestialObjectId) -> ScrubberObjectRef?,
-    private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
-    private val ephemeris: Ephemeris = KeplerianEphemeris,
+    private val ephemeris: Ephemeris,
 ) {
     // Touched only inside the transformLatest block, which runs one at a time.
-    private val baseCache = LinkedHashMap<BaseKey, ScrubberOverlayState>()
-    private val objectCache = LinkedHashMap<ObjectKey, Pair<List<TimeSpan>, List<DayDarkHoursUp>>>()
+    private val bandCache = LinkedHashMap<BandKey, Bands>()
+    private val tickCache = LinkedHashMap<TickKey, List<ScrubberTick>>()
+    private val objectCache = LinkedHashMap<ObjectKey, ObjectStrip>()
+
+    private data class Inputs(
+        val window: TimeSpan,
+        val location: LatLong?,
+        val zone: TimeZone,
+        val showers: List<MeteorShower>,
+        val id: CelestialObjectId?,
+    )
 
     val state: StateFlow<ScrubberOverlayState> =
-        combine(window, location, selected, ::Triple)
+        combine(window, location, zone, showers, selected, ::Inputs)
             .distinctUntilChanged()
-            .transformLatest { (span, here, id) ->
+            .transformLatest { inputs ->
+                val here = inputs.location
                 if (here == null) {
                     emit(ScrubberOverlayState.EMPTY)
                     return@transformLatest
                 }
-                val key = BaseKey(span, here)
-                val base = baseCache[key] ?: withContext(dispatcher) { computeBase(key) }
-                remember(baseCache, key, base)
-                if (id == null) {
-                    emit(base)
-                    return@transformLatest
+                var latest = ScrubberOverlayState.EMPTY
+                try {
+                    val span = inputs.window
+                    val bandKey = BandKey(span, here, inputs.zone)
+                    val bands =
+                        bandCache[bandKey] ?: withContext(dispatcher) { computeBands(bandKey) }
+                    putBounded(bandCache, bandKey, bands)
+                    val strip =
+                        inputs.id?.let { id ->
+                            val key = ObjectKey(bandKey, id)
+                            objectCache[key]
+                                ?: withContext(dispatcher) { computeStrip(key) }.also {
+                                    putBounded(objectCache, key, it)
+                                }
+                        } ?: ObjectStrip.NONE
+                    val tickKey = TickKey(span, ResolveContext(here, inputs.zone, inputs.showers))
+                    val cachedTicks = tickCache[tickKey]
+                    latest = overlay(span, bands, strip, cachedTicks.orEmpty())
+                    emit(latest)
+                    if (cachedTicks == null) {
+                        val ticks = withContext(dispatcher) { computeTicks(tickKey) }
+                        putBounded(tickCache, tickKey, ticks)
+                        latest = latest.copy(ticks = ticks)
+                        emit(latest)
+                    }
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    // A failed search should not blank the track; keep what was drawn.
+                    emit(latest)
                 }
-                val objectKey = ObjectKey(key, id)
-                val cached = objectCache[objectKey]
-                if (cached == null) emit(base)
-                val (up, dark) =
-                    cached ?: withContext(dispatcher) { computeObject(objectKey) }
-                remember(objectCache, objectKey, up to dark)
-                emit(base.copy(objectUp = up, dailyDarkHoursUp = dark))
             }.stateIn(scope, SharingStarted.WhileSubscribed(), ScrubberOverlayState.EMPTY)
 
-    private fun <K, V> remember(
+    private fun overlay(
+        span: TimeSpan,
+        bands: Bands,
+        strip: ObjectStrip,
+        ticks: List<ScrubberTick>,
+    ) = ScrubberOverlayState(span, bands.fine, bands.daily, strip.up, strip.darkHours, ticks)
+
+    private fun <K, V> putBounded(
         cache: LinkedHashMap<K, V>,
         key: K,
         value: V,
@@ -181,37 +247,34 @@ class ScrubberOverlay(
         if (cache.size > CACHE_SIZE) cache.remove(cache.keys.first())
     }
 
-    private suspend fun computeBase(key: BaseKey): ScrubberOverlayState {
-        val (span, here) = key
-        val fine = span.end - span.start <= FINE_PATH_MAX
-        val bands = if (fine) skyBrightnessSpans(span, here, ephemeris) else emptyList()
-        currentCoroutineContext().ensureActive()
-        val daily = if (fine) emptyList() else dailySkyBrightness(span, here, zone(), ephemeris)
-        return ScrubberOverlayState(
-            span,
-            bands,
-            daily,
-            emptyList(),
-            emptyList(),
-            ticks(span),
-        )
-    }
+    private fun isFine(span: TimeSpan) = span.end - span.start <= FINE_PATH_MAX
 
-    private suspend fun computeObject(key: ObjectKey): Pair<List<TimeSpan>, List<DayDarkHoursUp>> {
-        val (span, here) = key.base
-        val ref = objectRef(key.id) ?: return emptyList<TimeSpan>() to emptyList()
+    private fun computeBands(key: BandKey): Bands =
+        if (isFine(key.window)) {
+            Bands(skyBrightnessSpans(key.window, key.location, ephemeris), emptyList())
+        } else {
+            Bands(emptyList(), dailySkyBrightness(key.window, key.location, key.zone, ephemeris))
+        }
+
+    private suspend fun computeStrip(key: ObjectKey): ObjectStrip {
+        val (span, here, zone) = key.bands
+        val ref = objectRef(key.id) ?: return ObjectStrip.NONE
         val position =
             objectSkyPosition(key.id, ref.parent, ref.position, here, ephemeris)
-                ?: return emptyList<TimeSpan>() to emptyList()
-        return if (span.end - span.start <= FINE_PATH_MAX) {
-            objectUpSpans(span, here, position.horizonDeg, position.at) to emptyList()
+                ?: return ObjectStrip.NONE
+        currentCoroutineContext().ensureActive()
+        return if (isFine(span)) {
+            ObjectStrip(objectUpSpans(span, here, position.horizonDeg, position.at), emptyList())
         } else {
-            emptyList<TimeSpan>() to
-                dailyDarkHoursUp(span, here, zone(), position.horizonDeg, ephemeris, position.at)
+            ObjectStrip(
+                emptyList(),
+                dailyDarkHoursUp(span, here, zone, position.horizonDeg, ephemeris, position.at),
+            )
         }
     }
 
-    private suspend fun ticks(span: TimeSpan): List<ScrubberTick> {
+    private suspend fun computeTicks(key: TickKey): List<ScrubberTick> {
+        val span = key.window
         val showSun = span.end - span.start <= SUN_TICKS_MAX
         return presets.flatMap { preset ->
             when (preset.type) {
@@ -223,8 +286,8 @@ class ScrubberOverlay(
                             ?.let { ScrubberTick(preset.type, it, preset.searchTarget) },
                     )
                 TimeTravelEventType.NEXT_SUNRISE, TimeTravelEventType.NEXT_SUNSET ->
-                    if (showSun) occurrences(preset, span) else emptyList()
-                else -> occurrences(preset, span)
+                    if (showSun) occurrences(preset, span, key.context) else emptyList()
+                else -> occurrences(preset, span, key.context)
             }
         }.sortedBy { it.at }
     }
@@ -233,12 +296,14 @@ class ScrubberOverlay(
     private suspend fun occurrences(
         preset: TimeTravelPreset,
         span: TimeSpan,
+        context: ResolveContext,
     ): List<ScrubberTick> {
         val found = mutableListOf<ScrubberTick>()
-        var from = span.start
+        // Back by the slack so an event right at the start is not taken for one already under way.
+        var from = span.start - ARRIVAL_SLACK
         repeat(occurrenceCap(preset.type)) {
             currentCoroutineContext().ensureActive()
-            val hit = resolve(preset, from) ?: return found
+            val hit = resolve(preset, from, context) ?: return found
             if (hit.time > span.end) return found
             if (hit.time >= span.start) {
                 found += ScrubberTick(preset.type, hit.time, hit.searchTarget)

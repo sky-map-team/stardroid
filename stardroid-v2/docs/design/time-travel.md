@@ -241,9 +241,9 @@ per window (the object strip cached separately, so changing object leaves the ba
 window cancels the old one's work. Windows up to 3 days use the fine path, longer ones the daily
 path. Ticks are the picker's presets resolved *forward from the window start* (lunar phases and
 the like iterated, with a cap per type), plus the fixed historical events inside the window; Sun
-rise/set ticks appear only on windows up to 3 days. Only forward occurrences are searched: nothing
-is found before the window's start, so a window opened after a jump back shows only the fixed
-historical events for the stretch before it. Eclipse searches are the dear ones, hence off the
+rise/set ticks appear only on windows up to 3 days. Presets are found from the window start onward, so the whole window gets them, and nothing
+before the start is searched. Ticks are searched against the location, zone and meteor showers
+the overlay was computed for, and appear in a second stage after the bands. Eclipse searches are the dear ones, hence off the
 main thread and cached.
 
 So "when should I go outside to see Mars?" is answered by *looking at the control* — the
