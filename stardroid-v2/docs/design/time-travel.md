@@ -174,8 +174,8 @@ feel is consistent between panning the sky and scrubbing time.
 which lands the clock on the instant at once (a 2.5 s sweep per move would trail the thumb),
 cancels an outbound glide still running, and pauses playback; time stays paused after
 release. The trip and its departure are untouched. A seek on the wall clock, including the
-glide home, is ignored. Cutting the glide short lets a picker event's search target fire
-early, since it waits only for the glide to end; that is accepted.
+glide home, is ignored. A seek also drops a picker event's pending search target: the user
+has taken over, so the map doesn't slew to the event's object once the glide is cut short.
 
 ### The velocity mapping is the critical calibration
 

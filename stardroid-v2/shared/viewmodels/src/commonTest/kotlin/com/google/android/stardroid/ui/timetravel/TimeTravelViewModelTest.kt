@@ -437,9 +437,8 @@ class TimeTravelViewModelTest {
             assertThat(vm.pickerSeed()).isEqualTo(vm.wallTime())
         }
 
-    // Accepted: the search waits for "not transitioning", and a seek ends the glide early.
     @Test
-    fun `seeking mid-glide releases the search target early`() =
+    fun `seeking mid-glide drops the pending search target`() =
         testScope.runTest {
             val vm = viewModel()
             val targets = mutableListOf<CelestialObjectId>()
@@ -452,8 +451,10 @@ class TimeTravelViewModelTest {
             assertThat(targets).isEmpty()
 
             vm.seekTo(TARGET + 30.minutes)
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
             runCurrent()
-            assertThat(targets).containsExactly(SUN_ID)
+            assertThat(vm.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+            assertThat(targets).isEmpty()
             readout.cancel()
         }
 

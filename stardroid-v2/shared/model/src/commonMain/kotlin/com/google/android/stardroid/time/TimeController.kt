@@ -137,9 +137,8 @@ class TimeController(
         }
 
     /**
-     * Moves the clock straight to [target] and pauses it, cancelling any outbound glide: the
-     * scrubber calls this on every drag move, where a 2.5 s sweep per move would lag the thumb.
-     * Ignored on the wall clock, including the glide home: only a trip can be scrubbed.
+     * No glide: a 2.5 s sweep per drag move would trail the thumb. Ignored on the wall clock,
+     * including the glide home.
      */
     fun seekTo(target: Instant) =
         lock.withLock {

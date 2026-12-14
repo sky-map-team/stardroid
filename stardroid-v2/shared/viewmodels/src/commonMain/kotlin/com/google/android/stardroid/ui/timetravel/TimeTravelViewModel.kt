@@ -30,6 +30,7 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.time.TimeController
 import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelState
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.SharedFlow
@@ -113,6 +114,8 @@ class TimeTravelViewModel(
      * position was read.
      */
     val searchTargets: SharedFlow<CelestialObjectId> = _searchTargets.asSharedFlow()
+
+    private var searchJob: Job? = null
 
     /** The wall-clock now (greys out past fixed events in the picker). */
     fun wallTime(): Instant = timeController.wallNow()
@@ -239,14 +242,16 @@ class TimeTravelViewModel(
         trackTravel(eventKey)
         timeController.goTimeTravel(target)
         _effects.tryEmit(TravelEffect.Travel(target))
+        searchJob?.cancel()
         if (searchTarget != null) {
-            viewModelScope.launch {
-                // Wait out the transition; if the user bails home first, drop the search.
-                val settled = timeController.state.first { it != TimeTravelState.TRANSITIONING }
-                if (settled == TimeTravelState.TRAVELLING) {
-                    _searchTargets.emit(searchTarget)
+            searchJob =
+                viewModelScope.launch {
+                    // Wait out the transition; if the user bails home first, drop the search.
+                    val settled = timeController.state.first { it != TimeTravelState.TRANSITIONING }
+                    if (settled == TimeTravelState.TRAVELLING) {
+                        _searchTargets.emit(searchTarget)
+                    }
                 }
-            }
         }
     }
 
@@ -261,8 +266,14 @@ class TimeTravelViewModel(
         _effects.tryEmit(TravelEffect.Return)
     }
 
-    /** Scrubber drag: jumps to [target] with no glide or effects, and leaves time paused. */
-    fun seekTo(target: Instant) = timeController.seekTo(target)
+    /**
+     * Scrubber drag: jumps to [target] with no glide or effects, and leaves time paused. The user
+     * has taken over, so a pending search from [goTo] is dropped.
+     */
+    fun seekTo(target: Instant) {
+        searchJob?.cancel()
+        timeController.seekTo(target)
+    }
 
     fun accelerate() = timeController.accelerate()
 
