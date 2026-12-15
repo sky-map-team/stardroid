@@ -17,6 +17,7 @@ import com.google.android.stardroid.events.SkyBrightness
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelEvents
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.datetime.Instant
 import kotlin.test.Test
 import kotlin.test.assertEquals
@@ -134,6 +135,12 @@ class ScrubberTicksTest {
         assertEquals(state, state.forTrack(a, null))
         assertNull(state.forTrack(b, null))
         assertNull(ScrubberOverlayState.EMPTY.forTrack(a, null))
+    }
+
+    @Test
+    fun `the app wiring passes no presets while event ticks are off`() {
+        val source = scrubberOverlaySource({ null }, emptyFlow(), { _, _ -> })
+        assertEquals(emptyList(), source.presets)
     }
 
     @Test

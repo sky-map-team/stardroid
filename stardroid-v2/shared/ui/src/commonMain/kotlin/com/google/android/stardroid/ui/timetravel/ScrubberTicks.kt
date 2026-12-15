@@ -69,6 +69,12 @@ internal fun fractionToX(
 ): Float = inset + (width - 2 * inset) * fraction.toFloat()
 
 /**
+ * Event ticks are built but off: crowded, and every kind looks alike. With no presets the overlay
+ * searches and draws nothing. See "Open" in docs/design/time-travel.md.
+ */
+private const val EVENT_TICKS_ENABLED = false
+
+/**
  * The track overlay's inputs from the app: the picker's presets (the overlay skips "now"), and
  * [objectRef] to look an object's catalog facts up by id.
  */
@@ -79,12 +85,16 @@ fun scrubberOverlaySource(
 ): ScrubberOverlaySource =
     ScrubberOverlaySource(
         presets =
-            TimeTravelEvents.ALL.map {
-                TimeTravelPreset(
-                    it.type,
-                    it.timestamp,
-                    it.searchTarget,
-                )
+            if (EVENT_TICKS_ENABLED) {
+                TimeTravelEvents.ALL.map {
+                    TimeTravelPreset(
+                        it.type,
+                        it.timestamp,
+                        it.searchTarget,
+                    )
+                }
+            } else {
+                emptyList()
             },
         objectRef = objectRef,
         locations = locations,

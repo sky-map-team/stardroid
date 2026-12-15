@@ -90,7 +90,7 @@ fun TimeScrubberTrack(
                 now = colors.onSurface,
                 thumb = colors.primary,
                 shades = twilightShades(colors),
-                strip = colors.tertiary,
+                strip = colors.onSurface.copy(alpha = STRIP_ALPHA),
                 tick = colors.secondary,
             )
         }
@@ -343,6 +343,9 @@ private val THUMB_HEIGHT = 40.dp
 private val THUMB_WIDTH = 2.dp
 private val THUMB_KNOB = 14.dp
 private val STRIP_HEIGHT = 5.dp
+
+/** Starlight rather than a warm hue, which reads as daytime beside the bands. */
+private const val STRIP_ALPHA = 0.7f
 private val TICK_WIDTH = 1.5.dp
 
 /** The dark hours that fill a day's strip: roughly a long winter night. */

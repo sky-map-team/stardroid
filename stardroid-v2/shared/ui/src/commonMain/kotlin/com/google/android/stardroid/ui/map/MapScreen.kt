@@ -387,8 +387,8 @@ fun MapScreen(
         }
     }
 
-    // The track's object strip follows the search target, else the open card.
-    val scrubberObject = searchTarget?.objectId ?: objectInfoCard?.id
+    // The track's object strip follows the search target.
+    val scrubberObject = searchTarget?.objectId
     LaunchedEffect(scrubberObject) { timeTravelViewModel.setScrubberObject(scrubberObject) }
 
     // The per-event search target, aimed once time travel's clock has arrived. The travel

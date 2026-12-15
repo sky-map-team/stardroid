@@ -260,19 +260,22 @@ trough, bands, object strip, ticks, now mark, thumb. The first four sit in one c
 redraws only when the overlay or window changes; the now mark and thumb are in the canvas above
 it, which also takes the touches. Every colour is from `MaterialTheme.colorScheme`, so night mode
 is red only: the five levels are one ramp from the trough colour (full night) toward `primary`
-(day), the strip is `tertiary` and the ticks `secondary`. Only the overlay computed for the
+(day), the strip is `onSurface` at 70% alpha (starlight, since a warm hue read as daytime) and
+the ticks `secondary`. Only the overlay computed for the
 window shown is drawn, so a window still computing is bare rather than showing the last one's.
 On the fine path the bands are rects and the strip is a 5 dp bar along the bottom. On the daily
 path each local day is a column: the five levels stacked by their share of the day, brightest at
 the top, with the strip a bar up from the bottom, 12 dark hours up filling the trough. That scale
 is fixed, so polar winter nights saturate and short summer nights nearly vanish. The
-object is the search target's, else the open info card's (`setScrubberObject`; none draws no
-strip). The strip carries the object it was computed for and is drawn only for the current one, so
+object is the search target's (`setScrubberObject`; none draws no strip). The open info
+card does not drive it: the card covers the track in portrait. The strip carries the object it was computed for and is drawn only for the current one, so
 a changed object shows no strip until its own arrives. The overlay is fed the app's `MeeusEphemeris`, a location rounded to 0.05 degrees (about
 5 km) and debounced by a second after the first (so GPS jitter rarely refills the caches; a fix on a cell boundary can still flip cells), and
 runs on `Dispatchers.Default`.
 
-**Ticks.** Drawn 1.5 dp wide, touched 24 dp wide. A press within 12 dp of a tick (`tickAt`, the
+**Ticks are built but off** (`EVENT_TICKS_ENABLED` in `ScrubberTicks.kt`: no presets reach the
+overlay, so nothing is searched or drawn, and the screen-reader hint is skipped). See "Open". When
+on: drawn 1.5 dp wide, touched 24 dp wide. A press within 12 dp of a tick (`tickAt`, the
 nearest wins, the earlier on a tie) waits: moving past touch slop turns it into a drag, as a
 press anywhere else is at once; each tick's reach is also capped at a quarter of the distance to
 its nearest neighbour, so the middle half of every gap still seeks; lifting inside the slop is a tap, which calls `goTo` on the
@@ -781,7 +784,7 @@ longer jitter when time jumps (found while dragging on a device).
 
 Still to build:
 
-6. Draw the bands, object strip and tappable event ticks (#1563, in review as #1591).
+6. Draw the bands, object strip and tappable event ticks (#1563, in review as #1591; the ticks are built but off).
 8. Play/pause, the rate pill and the speed menu (#1565).
 9. Fling to play, droppable (#1566).
 
@@ -829,6 +832,10 @@ only, so night mode stays red. `TimeTravelSpanControl` is the pill and menu of t
    searching no longer hides the chrome (slice C), so a preset's player stays expanded.
    #1512–#1514 rebase onto it. When the player moves to the bottom it must call
    `Modifier.claimsBottomEdge` so the search chip sits above it.
+
+2. **Event ticks: built but off (#1591).** Leaning towards ticks that follow the selected
+   object (the Moon's phases and eclipses, a shower's peak, none with nothing selected); revisit
+   after slices 4–6.
 
 ### Review findings on #1514 not yet fixed
 
