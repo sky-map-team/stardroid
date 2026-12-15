@@ -659,7 +659,8 @@ stops opening the app therefore makes no request after day 14 and wakes at most 
 Opening the app again reschedules, and the first fetch follows within the usual jitter, still
 subject to the 2-hour floor. The one exception is the user switching data consent or the layer on
 while the session is already being followed (`startsImmediately`): their tap scatters itself and
-they are waiting, so that fetch skips the jitter. App opens, Remote Config flips and widgets never
+they are waiting, so that fetch skips the jitter. The switch can be in the Layers sheet or
+search's offer row (search.md, decision 14). App opens, Remote Config flips and widgets never
 do.
 
 **Order inside the worker.** On each run:
@@ -751,9 +752,10 @@ other pair rather than replacing either of them:
 
    - **gms is enabled remotely**, via Remote Config, per D80's staged-rollout pattern. No release
      needed, and it can be rolled back the same way if CelesTrak traffic looks wrong.
-   - **fdroid is enabled by a binary release** that flips the `Static` default, once the feature
-     has proven safe in the field on gms. There is no remote lever on fdroid — that is precisely
-     why gms goes first: it is the flavor where a mistake is recoverable without shipping.
+   - **fdroid is never enabled** (decided 2026-12-15). There is no remote lever on fdroid, so a
+     build with the flag on could not be turned off again without a release, and installs that
+     don't update would keep downloading. The earlier plan was a binary release flipping the
+     `Static` default once the feature had proven safe on gms.
 
    This ordering is the mitigation for the single-point-of-failure risk below, not merely a
    convenience: the unprotected flavor only turns on after the protected one has demonstrated the
@@ -772,8 +774,10 @@ Defaults for gate 2 still differ by flavor via `FlavorEdges`, unchanged from the
 - **gms: default on** (once gate 0 is on for that install) — these users already run an app that
   talks to Firebase; fetching public orbital data is unremarkable.
 - **fdroid: default off.** F-Droid flags network access in its anti-features metadata and that
-  audience expects opt-in. A first-run prompt when the layer is first enabled turns this into one
-  tap rather than a hunt through settings.
+  audience expects opt-in. Moot while the flag stays off on fdroid (above).
+
+A gms user who switched consent off can turn it back on from search's offer row, which says it
+downloads (search.md, decision 14).
 
 **Update (November 2026): a third gate, the layer itself.** The Satellites layer now starts off
 (`LayerRegistry.DEFAULT_DISABLED_IDS`, like the alt/az grid), and neither platform fetches until
@@ -1065,8 +1069,6 @@ time and never goes stale. Say so in the KDoc so nobody "helpfully" refreshes it
   Config, so **the switch is remotely toggleable only on gms; F-Droid builds are unprotected**
   and need a release to change either way.
 
-  That asymmetry sets the rollout order rather than just being noted. gms is enabled remotely
-  first, because it is the flavor where a mistake is recoverable without shipping; fdroid is
-  enabled later by a binary release, once the breaker has proven itself in production on gms.
-  Turning on the unprotected flavor first would mean discovering a retry bug in exactly the
-  build that cannot be fixed remotely.
+  That asymmetry decides it: gms is enabled remotely, because a mistake there is recoverable
+  without shipping, and fdroid is never enabled (decided 2026-12-15), because it would have no
+  way back.

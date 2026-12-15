@@ -312,6 +312,32 @@ Slice E's questions, answered the same day:
     come from the real now, so only those that fall in the travelled night are kept, which is
     none unless the trip is short.
 
+## Finding satellites before they are on (decided 2026-12-15)
+
+The Satellites layer starts off, and nothing downloads until the user turns it on
+(satellite-tracking.md, §"Who downloads"). Search matches satellites against downloaded orbit
+data, so for someone who never turned the layer on, "ISS" gave "No match" and the Satellites
+chip gave "Nothing to list here yet": no sign the app can show it, and no way there.
+
+14. **An offer row, not "No match".** With the satellites flag on, a query that word-prefix
+    matches a tracked station's names (`satelliteGallerySearchNames`, from string resources,
+    so no download is needed) gets a row per station, as does the Satellites chip with nothing
+    typed:
+    - **Nothing downloaded, layer off:** the station's name, then "Turn on Satellites to find it
+      · Downloads orbit data from the internet". A tap turns the layer on, and the data consent
+      too if it is off. The row says it downloads, so the tap is the opt-in the privacy policy
+      describes. Consent is off only for a gms user who switched it off in Settings: the flag is
+      never turned on for F-Droid (satellite-tracking.md, §"Settings").
+    - **Nothing downloaded, layer on:** the same row, not tappable, saying the first download
+      can take a few minutes (as the Layers sheet's card does).
+    - **Data downloaded:** an ordinary result, as before; picking it turns the layer on.
+
+    When the data arrives the view re-runs the query, and the row becomes an ordinary result in
+    place. It does not go to the station by itself: the user may have moved on. The tap logs the
+    existing `layer_toggled_ev`, so the privacy policy is unchanged. The download starts as any
+    switch-on does (`startsImmediately` on Android; iOS fetches when the conditions first allow
+    it). Up now stays opt-in only: it is highlights, not a place to advertise a feature.
+
 ## Open questions
 
 1. ~~**Zone B in landscape**~~ Resolved in slice A: the column is about 256 dp, and the rail
