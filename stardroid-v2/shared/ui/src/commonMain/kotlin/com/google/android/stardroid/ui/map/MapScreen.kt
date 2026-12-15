@@ -387,6 +387,10 @@ fun MapScreen(
         }
     }
 
+    // The track's object strip follows the search target.
+    val scrubberObject = searchTarget?.objectId
+    LaunchedEffect(scrubberObject) { timeTravelViewModel.setScrubberObject(scrubberObject) }
+
     // The per-event search target, aimed once time travel's clock has arrived. The travel
     // flash and notices are TimeTravelFlash's, over the sky below.
     LaunchedEffect(Unit) {

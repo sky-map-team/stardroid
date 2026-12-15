@@ -255,6 +255,32 @@ and each type stops at a cap sized for the widest (±1y) window. The fixed histo
 the window are added, and Sun rise/set ticks appear only on windows up to 3 days. Eclipse searches
 are the dear ones, hence off the main thread and cached.
 
+**As drawn** (`TimeScrubberTrack`, `ScrubberTicks.kt` in `shared/ui`). The layers, bottom to top:
+trough, bands, object strip, ticks, now mark, thumb. The first four sit in one canvas that
+redraws only when the overlay or window changes; the now mark and thumb are in the canvas above
+it, which also takes the touches. Every colour is from `MaterialTheme.colorScheme`, so night mode
+is red only: the five levels are one ramp from the trough colour (full night) toward `primary`
+(day), the strip is `onSurface` at 70% alpha (starlight, since a warm hue read as daytime) and
+the ticks `secondary`. Only the overlay computed for the
+window shown is drawn, so a window still computing is bare rather than showing the last one's.
+On the fine path the bands are rects and the strip is a 5 dp bar along the bottom. On the daily
+path each local day is a column: the five levels stacked by their share of the day, brightest at
+the top, with the strip a bar up from the bottom, 12 dark hours up filling the trough. That scale
+is fixed, so polar winter nights saturate and short summer nights nearly vanish. The
+object is the search target's (`setScrubberObject`; none draws no strip). The open info
+card does not drive it: the card covers the track in portrait. The strip carries the object it was computed for and is drawn only for the current one, so
+a changed object shows no strip until its own arrives. The overlay is fed the app's `MeeusEphemeris`, a location rounded to 0.05 degrees (about
+5 km) and debounced by a second after the first (so GPS jitter rarely refills the caches; a fix on a cell boundary can still flip cells), and
+runs on `Dispatchers.Default`.
+
+**Ticks are built but off** (`EVENT_TICKS_ENABLED` in `ScrubberTicks.kt`: no presets reach the
+overlay, so nothing is searched or drawn, and the screen-reader hint is skipped). See "Open". When
+on: drawn 1.5 dp wide, touched 24 dp wide. A press within 12 dp of a tick (`tickAt`, the
+nearest wins, the earlier on a tie) waits: moving past touch slop turns it into a drag, as a
+press anywhere else is at once; each tick's reach is also capped at a quarter of the distance to
+its nearest neighbour, so the middle half of every gap still seeks; lifting inside the slop is a tap, which calls `goTo` on the
+tick's instant and search target, with the picker entry's analytics key.
+
 So "when should I go outside to see Mars?" is answered by *looking at the control* — the
 amber strip overlapping the dark band. No dragging required, and it turns a control into
 the answer to the question the user actually has.
@@ -739,7 +765,7 @@ design above.
 | 0, computed events | #1512 | merged |
 | 1, ground and sky anchors | #1513 | merged |
 | 2, player at the bottom | #1514 | merged |
-| 3, the scrubber | #1557 (tracking issue) | first half merged; items 6–9 to build |
+| 3, the scrubber | #1557 (tracking issue) | items 1–5 and 7 merged; 6 in review as #1591; 8–9 to build |
 | 4, jump-to sheet | — | not started |
 | 5, object anchor | — | not started |
 | 6, trails | — | not started |
@@ -751,14 +777,14 @@ Slice 3 is nine items. Merged:
 3. The track, span pill and end labels in the player (#1579).
 4. Twilight levels and object-up spans in `:core` (#1576).
 5. Cached overlay data, computed off the main thread (#1578).
+7. The playback model with pinned named speeds (#1594), see "Playback model (as built)".
 
 Plus #1587, which moved the ground frame into the camera so the horizon and cardinals no
 longer jitter when time jumps (found while dragging on a device).
 
 Still to build:
 
-6. Draw the bands, object strip and tappable event ticks (#1563).
-7. The playback model with pinned named speeds (#1564): built, see "Playback model (as built)".
+6. Draw the bands, object strip and tappable event ticks (#1563, in review as #1591; the ticks are built but off).
 8. Play/pause, the rate pill and the speed menu (#1565).
 9. Fling to play, droppable (#1566).
 
@@ -768,10 +794,11 @@ Built: `ScrubberWindow.kt` (the maths) and `TimeTravelViewModel`'s scrubber stat
 `window`, `setSpan`, `onScrub`, `onScrubEnd`, `nowMark()`). The rules are under "Window zoom"
 and "Where the scrubber is centred".
 
-`TimeScrubberTrack` (shared/ui) takes the window, time and now fraction as plain values and
-draws in layers (trough, now mark, thumb), so bands, the object strip and ticks slot in beneath
-the thumb. A press seeks at once; colours come from `MaterialTheme.colorScheme` only, so night
-mode stays red. `TimeTravelSpanControl` is the pill and menu of the five spans.
+`TimeScrubberTrack` (shared/ui) takes the window, time and now fraction as plain values, plus the
+overlay state, the selected object (for the strip) and `onTickTap`. It draws in layers (trough,
+bands, object strip, ticks, now mark, thumb; see "As drawn"). A press seeks at once, except on a
+tick, where it waits to tell a tap from a drag. Colours come from `MaterialTheme.colorScheme`
+only, so night mode stays red. `TimeTravelSpanControl` is the pill and menu of the five spans.
 
 ### Decided during the build
 
@@ -805,6 +832,10 @@ mode stays red. `TimeTravelSpanControl` is the pill and menu of the five spans.
    searching no longer hides the chrome (slice C), so a preset's player stays expanded.
    #1512–#1514 rebase onto it. When the player moves to the bottom it must call
    `Modifier.claimsBottomEdge` so the search chip sits above it.
+
+2. **Event ticks: built but off (#1591).** Leaning towards ticks that follow the selected
+   object (the Moon's phases and eclipses, a shower's peak, none with nothing selected); revisit
+   after slices 4–6.
 
 ### Review findings on #1514 not yet fixed
 

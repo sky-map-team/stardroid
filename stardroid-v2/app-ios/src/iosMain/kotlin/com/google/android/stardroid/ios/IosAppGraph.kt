@@ -79,7 +79,9 @@ import com.google.android.stardroid.ui.search.SearchViewModel
 import com.google.android.stardroid.ui.settings.SettingsViewModel
 import com.google.android.stardroid.ui.startup.AnnouncementViewModel
 import com.google.android.stardroid.ui.startup.StartupViewModel
+import com.google.android.stardroid.ui.timetravel.ScrubberObjectRef
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
+import com.google.android.stardroid.ui.timetravel.scrubberOverlaySource
 import com.google.android.stardroid.ui.tonight.PickInputs
 import com.google.android.stardroid.ui.tonight.TonightPickCache
 import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
@@ -731,6 +733,16 @@ class IosAppGraph(
             meteorShowers = flow { emitAll(catalog().meteorShowers(locale.value)) },
             location = { locationController.locations.value },
             analytics = analytics,
+            scrubberOverlaySource =
+                scrubberOverlaySource(
+                    objectRef = { id ->
+                        catalog()
+                            .objectInfo(id, locale.value)
+                            ?.let { ScrubberObjectRef(it.parent, it.position) }
+                    },
+                    locations = locationController.locations,
+                    logError = { message, cause -> println("ScrubberOverlay: $message: $cause") },
+                ),
         )
 
     /** The card for a tapped object; the Moon-widget promo is Android's only. */

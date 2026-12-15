@@ -106,6 +106,8 @@ data class ScrubberOverlayState(
     val dailyDarkHoursUp: List<DayDarkHoursUp>,
     /** Empty until the window's search finishes, rather than the last window's ticks. */
     val ticks: List<ScrubberTick>,
+    /** The object [objectUp] and [dailyDarkHoursUp] were computed for; null when none was. */
+    val objectId: CelestialObjectId? = null,
 ) {
     companion object {
         val EMPTY =
@@ -227,7 +229,7 @@ class ScrubberOverlay(
                                 cached(objectCache, key) { computeStrip(key) }
                             }
                         } ?: ObjectStrip.NONE
-                    Drawn(overlay(input.window, bands, strip, emptyList()), input.tickKey)
+                    Drawn(overlay(input.window, bands, strip, emptyList(), input.id), input.tickKey)
                 }
             emit(drawn)
         }
@@ -258,7 +260,8 @@ class ScrubberOverlay(
         bands: Bands,
         strip: ObjectStrip,
         ticks: List<ScrubberTick>,
-    ) = ScrubberOverlayState(span, bands.fine, bands.daily, strip.up, strip.darkHours, ticks)
+        id: CelestialObjectId?,
+    ) = ScrubberOverlayState(span, bands.fine, bands.daily, strip.up, strip.darkHours, ticks, id)
 
     private fun <K, V> LinkedHashMap<K, V>.getAndRefresh(key: K): V? =
         remove(key)?.also { this[key] = it }

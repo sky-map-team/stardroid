@@ -135,7 +135,9 @@ import com.google.android.stardroid.ui.startup.StartupViewModel
 import com.google.android.stardroid.ui.startup.VersionBanner
 import com.google.android.stardroid.ui.startup.WhatsNewDialog
 import com.google.android.stardroid.ui.theme.SkyMapTheme
+import com.google.android.stardroid.ui.timetravel.ScrubberObjectRef
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
+import com.google.android.stardroid.ui.timetravel.scrubberOverlaySource
 import com.google.android.stardroid.ui.tonight.TonightPickCache
 import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
 import com.google.android.stardroid.ui.tonight.TonightSheet
@@ -297,6 +299,19 @@ class MainActivity : ComponentActivity() {
                         },
                     analytics = analytics,
                     location = { locations.value },
+                    scrubberOverlaySource =
+                        scrubberOverlaySource(
+                            objectRef = { id ->
+                                catalogAccess
+                                    .repository()
+                                    .objectInfo(id, localeSource.current)
+                                    ?.let { ScrubberObjectRef(it.parent, it.position) }
+                            },
+                            locations = locations,
+                            logError = { message, cause ->
+                                Log.e("ScrubberOverlay", message, cause)
+                            },
+                        ),
                 )
             }
         }
