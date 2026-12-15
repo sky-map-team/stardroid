@@ -699,7 +699,7 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
   lets two trails hold different frames at once, which a follow-the-anchor rule could not
   express.
 
-## Build status (2026-12-14)
+## Build status (2026-12-15)
 
 Enough to pick this work up cold. Delete this section once the open items have moved into the
 design above.
@@ -711,11 +711,28 @@ design above.
 | 0, computed events | #1512 | merged |
 | 1, ground and sky anchors | #1513 | merged |
 | 2, player at the bottom | #1514 | merged |
-| 3, the scrubber | #1557 (tracking issue) | in progress, as stacked PRs |
+| 3, the scrubber | #1557 (tracking issue) | first half merged; items 6–9 to build |
+| 4, jump-to sheet | — | not started |
+| 5, object anchor | — | not started |
+| 6, trails | — | not started |
 
-Slice 3's first three pieces: `TimeController.seekTo` (#1575), the window model and
-view-model state below, then the track and span pill (#1579). Fling-to-play and the track's
-shading follow. Slices 4–6 are not started.
+Slice 3 is nine items. Merged:
+
+1. `TimeController.seekTo`, a seek with no glide (#1575).
+2. The window model and view-model state (#1577).
+3. The track, span pill and end labels in the player (#1579).
+4. Twilight levels and object-up spans in `:core` (#1576).
+5. Cached overlay data, computed off the main thread (#1578).
+
+Plus #1587, which moved the ground frame into the camera so the horizon and cardinals no
+longer jitter when time jumps (found while dragging on a device).
+
+Still to build:
+
+6. Draw the bands, object strip and tappable event ticks (#1563).
+7. The playback model with pinned named speeds (#1564).
+8. Play/pause, the rate pill and the speed menu (#1565).
+9. Fling to play, droppable (#1566).
 
 ### Scrubber model
 
