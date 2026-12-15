@@ -55,7 +55,7 @@ private fun nearestNeighbourGap(
     index: Int,
 ): Float {
     var nearest = Float.MAX_VALUE
-    xs.forEachIndexed { i, other ->
+    xs.forEach { other ->
         val gap = abs(other - xs[index])
         if (gap > 0f) nearest = minOf(nearest, gap)
     }
