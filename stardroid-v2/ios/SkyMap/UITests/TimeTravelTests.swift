@@ -21,7 +21,7 @@ final class TimeTravelTests: XCTestCase {
         XCTAssertTrue(open.waitForExistence(timeout: 10))
         open.tap()
         // The event picker is a read-only text field: a text view to accessibility.
-        let picker = app.textViews["Select a popular event…"]
+        let picker = app.textViews["Jump to an event…"]
         XCTAssertTrue(picker.waitForExistence(timeout: 5))
         picker.tap()
         let sunset = app.descendants(matching: .any)["Next evening sunset"].firstMatch
