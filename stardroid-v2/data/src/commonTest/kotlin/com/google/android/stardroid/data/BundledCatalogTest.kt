@@ -200,6 +200,13 @@ class BundledCatalogTest {
                     "ic 434" to "dso/horsehead_nebula",
                     "mira" to "star/mira",
                     "chi cygni" to "star/j195034+325451",
+                    "eta carinae" to "star/j104504-594103",
+                    "geminga" to "dso/geminga",
+                    "lgm-1" to "dso/psr_b1919_21",
+                    "psr j0108-1431" to "dso/psr_j0108_1431",
+                    "kepler 22b" to "dso/kepler_22b",
+                    "gaia bh2" to "dso/gaia_bh2",
+                    "gaia bh3" to "dso/gaia_bh3",
                 )
             for ((query, id) in expected) {
                 val hit = repository.searchByPrefix(query, english, 5).first()

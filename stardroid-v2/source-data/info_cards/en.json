@@ -2510,7 +2510,7 @@
    "image_credit": "ESO/Digitized Sky Survey 2"
   },
   "star/mira": {
-   "description": "Mira (Omicron Ceti) is a pulsating red giant in Cetus and the prototype of the long-period variable stars. Over about 332 days it swells, cools and dims, then brightens again. The map shows it near its usual peak, so tonight it may be far fainter.",
+   "description": "Mira (Omicron Ceti) is a pulsating red giant in Cetus and the prototype of the long-period variable stars. Over about 332 days it swells, cools and dims, then brightens again. The map shows it at about magnitude 3, a bright peak, so tonight it may be far fainter.",
    "fun_fact": "Its name is Latin for \"wonderful\". It was the first variable star discovered, apart from supernovae and possibly Algol: at its best it rivals the Pole Star, at its faintest you need a telescope.",
    "distance": "~300 light-years",
    "size": "332–402 solar radii",

@@ -376,9 +376,10 @@ names typed on non-English devices. The alias proposals from that sizing were re
 December 2026 pass (30 days of `search_failed_ev` by device language): the local names with
 clear evidence are built (es, pt, it, pl, de, da, nb, ja, ko, ar, th), and so is
 `names/en-in.csv` for the romanized Indian names. Only about 45% of those searches come from
-`en-IN` devices; the rest are `en-US` and `en-GB`, which `en-in` does not reach. Moving them
-to `en.csv` would reach everyone but marks five objects' names stale in every locale, so it
-is left for the maintainer. Article- and prefix-led forms ("la luna", Arabic "ال", Thai
+`en-IN` devices; the rest are `en-US` and `en-GB`, which `en-in` does not reach. Decided: the
+names stay out of `en.csv`, so British and American users are not shown them. Reaching the
+other English devices is left to a later opt-in regional-names setting or in-app guidance
+(#1596). Article- and prefix-led forms ("la luna", Arabic "ال", Thai
 "ดาว…", "grosser" for "großer") are a matching question, not aliases.
 
 ## Release plan (2026-12-12)
