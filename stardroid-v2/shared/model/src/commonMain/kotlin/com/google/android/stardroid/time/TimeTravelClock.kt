@@ -49,20 +49,44 @@ class TimeTravelClock(
     /** One step up the ladder: faster forward, or less fast backward. */
     fun accelerate() =
         lock.withLock {
-            if (speedIndex < SPEEDS.lastIndex) speedIndex++
+            changeSpeed((speedIndex + 1).coerceAtMost(SPEEDS.lastIndex))
         }
 
     /** One step down the ladder: faster backward, or less fast forward. */
     fun decelerate() =
         lock.withLock {
-            if (speedIndex > 0) speedIndex--
+            changeSpeed((speedIndex - 1).coerceAtLeast(0))
+        }
+
+    /**
+     * Plays at [rateSecondsPerSecond], which must be one of the ladder's thirteen speeds exactly
+     * (the public rate constants, their negatives, ±1 or 0).
+     */
+    fun setRate(rateSecondsPerSecond: Double) =
+        lock.withLock {
+            val index = SPEEDS.indexOfFirst { it == rateSecondsPerSecond }
+            require(index >= 0) { "$rateSecondsPerSecond s/s is not a ladder speed" }
+            changeSpeed(index)
         }
 
     /** Freezes simulated time. */
     fun pause() =
         lock.withLock {
-            speedIndex = STOPPED_INDEX
+            changeSpeed(STOPPED_INDEX)
         }
+
+    /**
+     * Banks the time played so far at the old speed, then starts the new one from the wall's
+     * now. Without this a speed chosen after a long unqueried pause would multiply that whole
+     * gap. Any sub-day remainder of whole-day stepping is dropped: the new speed starts from the
+     * time on screen. The same speed again keeps its remainder, so re-picking it can't stall it.
+     */
+    private fun changeSpeed(index: Int) {
+        if (index == speedIndex) return
+        timeInMillisSinceEpoch()
+        timeLastSetMillis = wallTimeMillis()
+        speedIndex = index
+    }
 
     fun timeInMillisSinceEpoch(): Long =
         lock.withLock {
