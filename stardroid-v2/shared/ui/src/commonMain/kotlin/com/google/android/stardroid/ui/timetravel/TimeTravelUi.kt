@@ -596,7 +596,7 @@ private fun LocalDateTime.toTravelInstant(zone: TimeZone): Instant =
     Instant.fromEpochMilliseconds(toInstant(zone).toEpochMilliseconds())
 
 /** The v1 speed-label ladder, keyed by the exact rate constants in [TimeTravelClock]. */
-private fun rateLabel(rateSecondsPerSecond: Double): StringResource =
+internal fun rateLabel(rateSecondsPerSecond: Double): StringResource =
     when (rateSecondsPerSecond) {
         -TimeTravelClock.SECONDS_PER_WEEK -> Res.string.time_travel_week_speed_back
         -TimeTravelClock.SECONDS_PER_DAY -> Res.string.time_travel_day_speed_back

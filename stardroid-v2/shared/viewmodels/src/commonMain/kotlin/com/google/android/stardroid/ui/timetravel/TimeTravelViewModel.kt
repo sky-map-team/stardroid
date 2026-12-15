@@ -45,6 +45,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DateTimeUnit
@@ -147,13 +148,18 @@ class TimeTravelViewModel(
                 }
             }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(), nowMark())
 
-    /** The travel-aware clock readout for the time-player bar (fast ticks while travelling). */
+    /**
+     * The travel-aware clock readout for the time-player bar (fast ticks while travelling). While
+     * it is collected it also pages the window along with playback.
+     */
     val currentTime: StateFlow<Instant> =
-        timeController.times.stateIn(
-            viewModelScope,
-            SharingStarted.WhileSubscribed(),
-            timeController.now(),
-        )
+        timeController.times
+            .onEach { pageAlong(it) }
+            .stateIn(
+                viewModelScope,
+                SharingStarted.WhileSubscribed(),
+                timeController.now(),
+            )
 
     private val _effects = MutableSharedFlow<TravelEffect>(extraBufferCapacity = 4)
 
@@ -419,11 +425,54 @@ class TimeTravelViewModel(
         span: ScrubberSpan,
     ): TimeSpan = ScrubberWindow.windowFor(centre, span, location(), ephemeris)
 
+    /**
+     * While playing, when [time] leaves the window the window recentres on it. Tonight holds whole
+     * nights, so in the day between two it waits on the night ahead in the direction of play.
+     */
+    private fun pageAlong(time: Instant) {
+        val rate = timeController.rateSecondsPerSecond.value
+        val window = _window.value
+        if (rate == 0.0 || state.value != TimeTravelState.TRAVELLING || time in window) return
+        when {
+            _span.value != ScrubberSpan.TONIGHT -> recentre(time)
+            rate > 0 && time > window.end -> recentre(time)
+            rate < 0 && time < window.start -> _window.value = nightAtOrBefore(time)
+        }
+    }
+
+    /** The Tonight window holding [time], or in daytime the night before it. */
+    private fun nightAtOrBefore(time: Instant): TimeSpan {
+        val night = windowAround(time, ScrubberSpan.TONIGHT)
+        return if (time < night.start) {
+            ScrubberWindow.adjacentNight(night, false, location(), ephemeris)
+        } else {
+            night
+        }
+    }
+
     fun accelerate() = timeController.accelerate()
 
     fun decelerate() = timeController.decelerate()
 
     fun pauseTime() = timeController.pauseTime()
+
+    /** Plays pinned at one of the ladder's named speeds (the speed menu). */
+    fun setRate(rateSecondsPerSecond: Double) = timeController.setRate(rateSecondsPerSecond)
+
+    /** Plays at the last speed used this session, or 10 minutes/sec the first time. */
+    fun play() = timeController.play()
+
+    fun togglePlay() = if (isPlaying()) pauseTime() else play()
+
+    /** The rate pill's tap: stops time if it is playing, else returns to the present. */
+    fun stopOrReturn() {
+        when {
+            isPlaying() -> pauseTime()
+            state.value != TimeTravelState.REAL_TIME -> returnToRealTime()
+        }
+    }
+
+    private fun isPlaying() = rateSecondsPerSecond.value != 0.0
 
     private fun trackTravel(eventKey: String?) {
         analytics.trackEvent(

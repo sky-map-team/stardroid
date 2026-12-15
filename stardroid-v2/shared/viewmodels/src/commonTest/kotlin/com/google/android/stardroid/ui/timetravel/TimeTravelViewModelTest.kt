@@ -23,6 +23,7 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.time.TimeController
+import com.google.android.stardroid.time.TimeTravelClock
 import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelState
 import com.google.android.stardroid.time.TransitioningClock
@@ -46,6 +47,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.test.assertNotNull
 import kotlin.test.assertTrue
+import kotlin.time.Duration
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
@@ -823,6 +825,225 @@ class TimeTravelViewModelTest {
             assertThat(targets).isEmpty()
             readout.cancel()
         }
+
+    @Test
+    fun `stopOrReturn stops time while it plays`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            val effects = mutableListOf<TravelEffect>()
+            backgroundScope.launch { vm.effects.collect { effects += it } }
+            vm.play()
+            vm.stopOrReturn()
+            runCurrent()
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+            assertThat(vm.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+            assertThat(effects).isEmpty()
+        }
+
+    @Test
+    fun `stopOrReturn returns to the present when time is frozen`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            val effects = mutableListOf<TravelEffect>()
+            backgroundScope.launch { vm.effects.collect { effects += it } }
+            runCurrent()
+            vm.stopOrReturn()
+            runCurrent()
+            assertThat(vm.state.value).isEqualTo(TimeTravelState.REAL_TIME)
+            assertThat(effects).containsExactly(TravelEffect.Return)
+
+            // Already home: nothing more to do.
+            vm.stopOrReturn()
+            runCurrent()
+            assertThat(effects).containsExactly(TravelEffect.Return)
+        }
+
+    @Test
+    fun `after returning while playing - nothing reads as playing at home`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            val effects = mutableListOf<TravelEffect>()
+            backgroundScope.launch { vm.effects.collect { effects += it } }
+            runCurrent()
+            vm.play()
+            vm.returnToRealTime()
+            runCurrent()
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+
+            vm.stopOrReturn()
+            vm.togglePlay()
+            runCurrent()
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+            assertThat(vm.state.value).isEqualTo(TimeTravelState.REAL_TIME)
+            assertThat(effects).containsExactly(TravelEffect.Return)
+        }
+
+    @Test
+    fun `togglePlay plays at the last speed and pauses`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            vm.togglePlay()
+            assertThat(
+                vm.rateSecondsPerSecond.value,
+            ).isEqualTo(TimeTravelClock.SECONDS_PER_10_MINUTES)
+            vm.setRate(-TimeTravelClock.SECONDS_PER_WEEK)
+            vm.togglePlay()
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+            vm.togglePlay()
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(-TimeTravelClock.SECONDS_PER_WEEK)
+        }
+
+    @Test
+    fun `dragging stops playback and it stays stopped after release`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            vm.setRate(TimeTravelClock.SECONDS_PER_HOUR)
+            vm.onScrub(0.6)
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+            vm.onScrubEnd(0.6)
+            advanceTimeBy(1_000L)
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+            vm.play()
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(TimeTravelClock.SECONDS_PER_HOUR)
+        }
+
+    @Test
+    fun `playing at an hour a second pages the window along`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            vm.setSpan(ScrubberSpan.THREE_HOURS)
+            val readout = launchReadout(vm)
+            vm.setRate(TimeTravelClock.SECONDS_PER_HOUR)
+
+            advanceTimeBy(2_900L)
+            runCurrent()
+            assertThat(vm.window.value).isEqualTo(TimeSpan(TARGET - 3.hours, TARGET + 3.hours))
+
+            // One tick past the edge is under two minutes of sky at this speed.
+            advanceTimeBy(200L)
+            runCurrent()
+            val paged = vm.window.value
+            val centre = paged.start + 3.hours
+            assertThat(paged.end - paged.start).isEqualTo(6.hours)
+            assertThat(centre - (TARGET + 3.hours)).isAtLeast(0.minutes)
+            assertThat(centre - (TARGET + 3.hours)).isAtMost(2.minutes)
+            assertThat(vm.currentTime.value in paged).isTrue()
+
+            // Paused, the window stays put even when time is moved outside it.
+            vm.pauseTime()
+            advanceTimeBy(10_000L)
+            runCurrent()
+            assertThat(vm.window.value).isEqualTo(paged)
+            readout.cancel()
+        }
+
+    @Test
+    fun `playing backward pages the window back`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            val readout = launchReadout(vm)
+            vm.setRate(-TimeTravelClock.SECONDS_PER_DAY)
+
+            // Whole-day steps: a day back is the window's start, still inside; two days is not.
+            advanceTimeBy(1_500L)
+            runCurrent()
+            assertThat(vm.window.value).isEqualTo(TimeSpan(TARGET - 1.days, TARGET + 1.days))
+            advanceTimeBy(1_000L)
+            runCurrent()
+            val paged = vm.window.value
+            assertThat(paged.end).isEqualTo(TARGET - 1.days)
+            assertThat(vm.currentTime.value in paged).isTrue()
+            assertThat(vm.currentTime.value).isEqualTo(paged.start + 1.days)
+            readout.cancel()
+        }
+
+    @Test
+    fun `tonight pages night by night forward - waiting through the day`() =
+        testScope.runTest {
+            val vm = viewModel(location = LONDON)
+            vm.setSpan(ScrubberSpan.TONIGHT)
+            travelTo(vm, TARGET)
+            val night = vm.window.value
+            val readout = launchReadout(vm)
+            vm.setRate(TimeTravelClock.SECONDS_PER_HOUR)
+
+            // Past the night's end and into the day: the window moves to the coming night.
+            advanceTimeBy(hourPerSecondWall(night.end - TARGET) + 100L)
+            runCurrent()
+            val next = vm.window.value
+            assertThat(next).isEqualTo(ScrubberWindow.adjacentNight(night, true, LONDON))
+            assertThat(vm.currentTime.value).isLessThan(next.start)
+
+            // Daylight to dusk leaves it alone; the next night's end moves it on again.
+            advanceTimeBy(hourPerSecondWall(next.start - vm.currentTime.value) - 100L)
+            runCurrent()
+            assertThat(vm.window.value).isEqualTo(next)
+            advanceTimeBy(hourPerSecondWall(next.end - vm.currentTime.value) + 100L)
+            runCurrent()
+            assertThat(vm.window.value).isEqualTo(ScrubberWindow.adjacentNight(next, true, LONDON))
+            readout.cancel()
+        }
+
+    @Test
+    fun `tonight pages back to the previous night - waiting through the day`() =
+        testScope.runTest {
+            val vm = viewModel(location = LONDON)
+            vm.setSpan(ScrubberSpan.TONIGHT)
+            travelTo(vm, TARGET)
+            val night = vm.window.value
+            val readout = launchReadout(vm)
+            vm.setRate(-TimeTravelClock.SECONDS_PER_HOUR)
+
+            advanceTimeBy(hourPerSecondWall(TARGET - night.start) + 100L)
+            runCurrent()
+            val previous = vm.window.value
+            assertThat((night.start - previous.start - 24.hours).absoluteValue).isAtMost(10.minutes)
+            assertThat(vm.currentTime.value).isGreaterThan(previous.end)
+
+            advanceTimeBy(4_000L)
+            runCurrent()
+            assertThat(vm.window.value).isEqualTo(previous)
+            advanceTimeBy(hourPerSecondWall(vm.currentTime.value - previous.start) + 100L)
+            runCurrent()
+            val before = vm.window.value
+            assertThat((previous.start - before.start - 24.hours).absoluteValue)
+                .isAtMost(10.minutes)
+            readout.cancel()
+        }
+
+    @Test
+    fun `tonight in the midnight sun pages a day at a time`() =
+        testScope.runTest {
+            val vm = viewModel(location = TROMSO, epochMillis = MIDSUMMER_MILLIS)
+            vm.setSpan(ScrubberSpan.TONIGHT)
+            val start = Instant.fromEpochMilliseconds(MIDSUMMER_MILLIS + 1_000L)
+            travelTo(vm, start)
+            assertThat(vm.window.value).isEqualTo(TimeSpan(start - 12.hours, start + 12.hours))
+            val readout = launchReadout(vm)
+            vm.setRate(TimeTravelClock.SECONDS_PER_HOUR)
+
+            advanceTimeBy(12_100L)
+            runCurrent()
+            val paged = vm.window.value
+            assertThat(paged.end - paged.start).isEqualTo(24.hours)
+            // Recentred on the first tick past the edge, under two minutes of sky beyond it.
+            val centre = paged.start + 12.hours
+            assertThat(centre).isGreaterThan(start + 12.hours)
+            assertThat(centre).isAtMost(start + 12.hours + 2.minutes)
+            assertThat(vm.currentTime.value in paged).isTrue()
+            readout.cancel()
+        }
+
+    /** Wall milliseconds that play [sky] of time at an hour a second. */
+    private fun hourPerSecondWall(sky: Duration): Long =
+        (sky.inWholeMilliseconds / TimeTravelClock.SECONDS_PER_HOUR).toLong()
 
     private fun TestScope.travelTo(
         vm: TimeTravelViewModel,
