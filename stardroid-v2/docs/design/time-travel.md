@@ -795,7 +795,7 @@ longer jitter when time jumps (found while dragging on a device).
 
 Still to build:
 
-8. Play/pause, the rate pill and the speed menu (#1565), in review (PR to be added).
+8. Play/pause, the rate pill and the speed menu (#1565), in review (#1601).
 9. Fling to play, droppable (#1566).
 
 ### Scrubber model
