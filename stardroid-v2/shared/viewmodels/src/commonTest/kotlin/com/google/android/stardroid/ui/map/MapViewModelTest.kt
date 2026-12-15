@@ -829,8 +829,7 @@ class MapViewModelTest {
             runCurrent()
             val target = Vector3(0.6, 0.5, 0.3)
             vm.aimAt(target)
-            // The slew itself ends level; the leveler hand-off has nothing left to do.
-            advanceTimeBy(MapViewModel.SLEW_MILLIS + 50)
+            advanceTimeBy(SLEW_SETTLE_MILLIS)
             runCurrent()
             val cam = vm.camera.value
             val zenith = SkyModel.localFrame(TIME, LocationController.DEFAULT_LOCATION).up
