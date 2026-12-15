@@ -60,6 +60,7 @@ constellation/norma,Norma,1
 constellation/octans,Ottante,1
 constellation/ophiuchus,Ofiuco,1
 constellation/orion,Orione,1
+constellation/orion,Cintura di Orione,0
 constellation/pavo,Pavone,1
 constellation/pegasus,Pegaso,1
 constellation/perseus,Perseo,1
@@ -84,7 +85,9 @@ constellation/triangulum,Triangolo,1
 constellation/triangulum_australe,Triangolo Australe,1
 constellation/tucana,Tucano,1
 constellation/ursa_major,Orsa Maggiore,1
+constellation/ursa_major,Grande Carro,0
 constellation/ursa_minor,Orsa Minore,1
+constellation/ursa_minor,Piccolo Carro,0
 constellation/vela,Vela,1
 constellation/virgo,Vergine,1
 constellation/volans,Pesce Volante,1

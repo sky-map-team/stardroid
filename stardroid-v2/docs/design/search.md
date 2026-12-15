@@ -363,7 +363,9 @@ metric.
 Also from slice F (2026-12-12): the Milky Way (#1292) is a search-only object
 (`dso/milky_way`) centred on the galactic centre with a 90° search field of view, the widest
 manual mode allows; #1525 covers framing regions properly. Fixed catalog gaps (#1288) are added
-in failed-search order; exoplanets are left out, as the catalog has no exoplanet type.
+in failed-search order. Exoplanets were left out at first, as the catalog had no exoplanet
+type; the December 2026 pass added `exoplanet` and `star.pulsar` types and the most-searched
+of each, all search-only like the black holes.
 
 Foreign-language failures, sized in GA4 the same day: #1201 fixed what it targeted. What
 remains is mostly local names missing from locale files, and romanized Indian names typed on
@@ -372,6 +374,15 @@ announcement searches carried an English name, so they failed in every translate
 (fixed by #1536: an announcement names its object by catalog id), and D33 hides English
 names typed on non-English devices. The alias proposals from that sizing were reported in
 #1529, not built, and await the maintainer.
+
+December 2026 pass (30 days of `search_failed_ev` by device language): the local names with
+clear evidence are built (es, pt, it, pl, de, da, nb, ja, ko, ar, th), and so is
+`names/en-in.csv` for the romanized Indian names. Only about 45% of those searches come from
+`en-IN` devices; the rest are `en-US` and `en-GB`, which `en-in` does not reach. Decided: the
+names stay out of `en.csv`, so British and American users are not shown them. Reaching the
+other English devices is left to a later opt-in regional-names setting or in-app guidance
+(#1596). Article- and prefix-led forms ("la luna", Arabic "ال", Thai
+"ดาว…", "grosser" for "großer") are a matching question, not aliases.
 
 ## Release plan (2026-12-12)
 

@@ -53,7 +53,7 @@ below.
 
 | | Count |
 |---|---|
-| Stars | **3,186** (v1's set, magnitude ≤ 5.6) |
+| Stars | **3,191** (v1's set plus five it missed, magnitude < 5.6) |
 | Stars with a searchable name | **2,195** — see the naming caveat below |
 | Stars with a proper name (map label) | **324**, including 268 new IAU primaries |
 | Deep-sky objects | **135** |
@@ -80,8 +80,8 @@ Bayer and Flamsteed designations are searchable ("Alpha Cygni", "α Cyg", "50 Cy
 Deneb) but do not appear as map labels. Deep-sky markers are an original, All-Rights-Reserved
 icon set (D62).
 
-Note: `source-data/stars.csv` holds 5,998 rows, but the generator filters to 3,186 for the
-bundled DB (D63). **Use 3,186 in copy** — the remainder is seed data for a future pack.
+Note: `source-data/stars.csv` holds 6,004 rows, but the generator filters to 3,191 for the
+bundled DB (D63). **Use 3,191 in copy** — the remainder is seed data for a future pack.
 
 ### Find and identify
 

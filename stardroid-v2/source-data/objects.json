@@ -436,7 +436,10 @@
    "featured": {
     "equipment": "telescope",
     "interest": 0.6
-   }
+   },
+   "see_also": [
+    "dso/crab_pulsar"
+   ]
   },
   "dso/m10": {
    "image_ref": "deep_sky_objects/hubble_m10.jpg"
@@ -797,6 +800,56 @@
   },
   "dso/willman_1": {
    "image_ref": "deep_sky_objects/willman_1.webp"
+  },
+  "dso/crab_pulsar": {
+   "type": "star.pulsar",
+   "parent": "dso/m1",
+   "magnitude": 16.65,
+   "see_also": [
+    "dso/m1"
+   ]
+  },
+  "dso/eta_carinae_nebula": {
+   "see_also": [
+    "star/j104504-594103"
+   ]
+  },
+  "dso/geminga": {
+   "type": "star.pulsar",
+   "ra": 98.47564,
+   "dec": 17.77025,
+   "magnitude": 25.5
+  },
+  "dso/j1407b": {
+   "type": "exoplanet",
+   "ra": 211.94971,
+   "dec": -39.76188
+  },
+  "dso/kepler_22b": {
+   "type": "exoplanet",
+   "ra": 289.21746,
+   "dec": 47.88443
+  },
+  "dso/kepler_452b": {
+   "type": "exoplanet",
+   "ra": 296.00369,
+   "dec": 44.27755
+  },
+  "dso/psr_b1919_21": {
+   "type": "star.pulsar",
+   "ra": 290.43673,
+   "dec": 21.88396
+  },
+  "dso/psr_j0108_1431": {
+   "type": "star.pulsar",
+   "ra": 17.03454,
+   "dec": -14.53014
+  },
+  "dso/vela_pulsar": {
+   "type": "star.pulsar",
+   "ra": 128.83606,
+   "dec": -45.17643,
+   "magnitude": 23.6
   },
   "moon/ariel": {
    "type": "moon",
@@ -1559,6 +1612,11 @@
   },
   "star/vindemiatrix": {
    "image_ref": "stars/eso_vindemiatrix.webp"
+  },
+  "star/j104504-594103": {
+   "see_also": [
+    "dso/eta_carinae_nebula"
+   ]
   }
  }
 }
