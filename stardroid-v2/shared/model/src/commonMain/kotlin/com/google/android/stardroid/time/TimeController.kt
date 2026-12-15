@@ -151,8 +151,8 @@ class TimeController(
         }
 
     /**
-     * Glides the clock back to the wall; the UI leaves travel mode immediately (v1). Playback
-     * stops, so nothing reads as playing at home; Play still resumes the speed from before.
+     * Glides the clock back to the wall; the UI leaves travel mode immediately (v1). Pauses too,
+     * so nothing reads as playing at home.
      */
     fun returnToRealTime() =
         lock.withLock {
@@ -173,19 +173,15 @@ class TimeController(
         }
 
     /**
-     * Plays at one of the ladder's named speeds, pinned: it holds until changed. Ignored on the
-     * wall clock, including the glide home.
+     * Plays at one of the ladder's named speeds, pinned: it holds until changed. Throws
+     * [IllegalArgumentException] for any other rate.
      */
     fun setRate(rateSecondsPerSecond: Double) =
         lock.withLock {
-            if (_state.value == TimeTravelState.REAL_TIME) return@withLock
             changeRate { travelClock.setRate(rateSecondsPerSecond) }
         }
 
-    /**
-     * Plays at the last non-zero speed of this session, or 10 minutes/sec the first time. Ignored
-     * on the wall clock.
-     */
+    /** Plays at the last non-zero speed of this session, or 10 minutes/sec the first time. */
     fun play() = lock.withLock { setRate(lastPlayedRate) }
 
     fun pauseTime() =
@@ -194,6 +190,8 @@ class TimeController(
         }
 
     private inline fun changeRate(change: () -> Unit) {
+        // Ignored on the wall clock, including the glide home, so nothing reads as playing there.
+        if (_state.value == TimeTravelState.REAL_TIME) return
         // A speed change banks the time played so far, but time played during the glide is never
         // shown (arrival re-anchors), so it must not be banked either.
         if (_state.value == TimeTravelState.TRANSITIONING) travelClock.resetAnchor()

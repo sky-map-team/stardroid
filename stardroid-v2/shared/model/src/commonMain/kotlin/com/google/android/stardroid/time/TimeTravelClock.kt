@@ -60,7 +60,7 @@ class TimeTravelClock(
 
     /**
      * Plays at [rateSecondsPerSecond], which must be one of the ladder's thirteen speeds exactly
-     * (the public rate constants, their negatives, ±1 or 0).
+     * (the public rate constants, their negatives, ±1 or 0); anything else throws.
      */
     fun setRate(rateSecondsPerSecond: Double) =
         lock.withLock {

@@ -435,21 +435,23 @@ class TimeControllerTest {
         }
 
     @Test
-    fun `setRate and play are ignored on the wall clock`() =
+    fun `speed changes are ignored on the wall clock`() =
         runTest {
             val controller = controller()
             collectTimes(controller, mutableListOf())
             controller.play()
             controller.setRate(TimeTravelClock.SECONDS_PER_DAY)
+            controller.accelerate()
             assertThat(controller.rateSecondsPerSecond.value).isEqualTo(0.0)
 
             // Nor during the glide home.
             arriveAt(controller, instantAt(5_000_000L))
             controller.returnToRealTime()
             controller.play()
+            controller.decelerate()
             assertThat(controller.rateSecondsPerSecond.value).isEqualTo(0.0)
 
-            // The ignored day/s was never a speed used: Play's first speed is still 10 min/s.
+            // The ignored speeds were never used: Play's first speed is still 10 min/s.
             arriveAt(controller, instantAt(7_000_000L))
             controller.play()
             assertThat(controller.rateSecondsPerSecond.value)

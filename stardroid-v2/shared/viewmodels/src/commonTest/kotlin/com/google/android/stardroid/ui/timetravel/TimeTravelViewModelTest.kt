@@ -1042,7 +1042,8 @@ class TimeTravelViewModelTest {
         }
 
     /** Wall milliseconds that play [sky] of time at an hour a second. */
-    private fun hourPerSecondWall(sky: Duration): Long = sky.inWholeMilliseconds / 3_600L
+    private fun hourPerSecondWall(sky: Duration): Long =
+        (sky.inWholeMilliseconds / TimeTravelClock.SECONDS_PER_HOUR).toLong()
 
     private fun TestScope.travelTo(
         vm: TimeTravelViewModel,
