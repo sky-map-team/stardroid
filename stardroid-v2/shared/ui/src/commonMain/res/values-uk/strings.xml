@@ -302,7 +302,6 @@
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">Відміна</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">Зараз</string>
     <string name="time_travel_second_speed">Подорож зі швидкістю &gt; @ 1 с/с</string>
     <string name="time_travel_minute_speed">Подорож зі швидкістю &gt; @ 1 хв/с</string>
     <string name="time_travel_10minute_speed">Подорож зі швидкістю &gt; @ 10 хв/с</string>

@@ -207,9 +207,10 @@ Two edge cases that must be handled or the gesture misfires:
 
 ### The ladder survives as a menu
 
-**Long-press the rate pill** for all thirteen v1 speeds, named, one tap each — the existing
-`time_travel_week_speed` … `time_travel_second_speed_back` strings, unchanged. Short-tap
-stops if playing, or returns to the present if frozen.
+**Tap the speed pill** for all thirteen v1 speeds, named, one tap each — the existing
+`time_travel_week_speed` … `time_travel_second_speed_back` strings, unchanged. The pill only
+opens the menu (a long press was dropped as undiscoverable); play/pause stops and starts time,
+and the exit button returns to the present. While paused the pill shows the speed Play resumes at.
 
 Nothing is lost from the shipped feature, and reaching a *named* rate becomes strictly
 fewer taps than stepping to it. The distinction that matters:
@@ -347,9 +348,8 @@ already does this; the new controls must keep it, including for a flung rate tha
   ladder step; the first time it is 10 minutes/sec. Pausing, a seek, returning to the present
   and a new trip all stop time but keep that speed for the next Play. `setRate` and `play` are
   ignored on the wall clock, including the glide home, so nothing reads as playing there.
-- `TimeTravelViewModel`: `setRate`, `play`, `pauseTime`, `togglePlay`, and `stopOrReturn`, the
-  pill's tap, which stops time if it is playing and otherwise returns to the present (nothing
-  on the wall clock). Dragging stops playback and time stays paused after release.
+- `TimeTravelViewModel`: `setRate`, `play`, `pauseTime`, `togglePlay`, and `playRate`, the speed Play resumes
+  at. Dragging stops playback and time stays paused after release.
 - While playing, the window pages along: when time leaves it, it recentres on that time. This
   runs on the readout's ticks (`currentTime`), so only while the player collects them. Tonight
   holds whole nights: going forward, past a night's end it moves to the night containing the
@@ -558,19 +558,19 @@ comparison surface, not a design. The shipping shape:
 |---|---|---|
 | **Real time** | 0 dp — does not exist | — |
 | **Travelling, collapsed** | ~30 dp (one chip) | **Bottom**, collapsed in place where the player sits |
-| **Travelling, expanded** | ~150 dp (header, pills, track row) | **Bottom**, thumb-reachable |
+| **Travelling, expanded** | ~150 dp (header, controls row, track) | **Bottom**, thumb-reachable |
 
-Expanded, the player is a header (clock readout over the rate line, collapse chevron), a row of
-the anchor and span pills, and the track row.
+Expanded, the player is a header (clock readout over the rate line, exit, collapse chevron), a
+row of play/pause and the speed, anchor and span pills, and the full-width track.
 
 **Built:** the bottom player, the chip, the scrubber track and the transport controls.
-Top to bottom: (1) the clock readout over the rate line, centred, with the collapse chevron at the
-right end; (2) the anchor pill and the span pill side by side, centred; (3) the track row, left
-to right: play/pause, the rate pill, the track with its end labels underneath (at least 180 dp
-wide), and a text Now button. That is about 150 dp, down from ~172 with the old button row. The
-rate pill shows the direction glyphs, sized by speed, or `0×` when stopped; a tap stops time (or
-returns to the present when stopped) and a long press, or the "Choose speed" accessibility
-action, opens the thirteen named speeds, fastest forward at the top. The readout slides per
+Top to bottom: (1) the clock readout over the rate line, at the left, with the exit button
+(a close icon: it returns to the present and ends the trip) and the collapse chevron at the right;
+(2) a centred, wrapping row of play/pause, the speed pill, the anchor pill and the span pill;
+(3) the track at the player's full width with its end labels under it, and nothing beside it.
+The speed pill shows the direction glyphs, sized by speed (while paused, those of the speed Play
+resumes at), and a tap opens the thirteen named speeds, fastest forward at the top; it carries a
+"Choose speed" accessibility click label. The readout slides per
 change only while the clock is slow enough for a slide to finish (`readoutAnimates`); at 10
 min/sec and faster it swaps at once, since overlapping slides showed two dates. The track draws a
 trough, bands, the object strip, a dashed now mark when the present is in the window, and the
@@ -825,6 +825,11 @@ only, so night mode stays red. `TimeTravelSpanControl` is the pill and menu of t
 - The ground stays held during the sweep back to now.
 - Picking a new date mid-trip keeps the chosen anchor; it resets to ground after returning to
   now. (As built; not yet confirmed.)
+- The speed pill's tap opens the speed menu, with no long press (undiscoverable); an exit
+  button (close icon, "Exit time travel (back to now)") replaces the Now text button and does
+  the same, and the track has its own full-width row (decided 2026-12-15 after a device test of
+  the first build, where the track was cramped). The maintainer found the old cassette-style
+  buttons easier to use and is happy to keep iterating on this layout.
 - The player arrives expanded and collapses in place to a chip at the bottom (changed from top
   centre 2026-12-15, after a device test).
 - In landscape the player is inset on both sides by the action column's width (was open

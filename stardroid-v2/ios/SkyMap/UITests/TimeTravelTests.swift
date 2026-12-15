@@ -36,7 +36,7 @@ final class TimeTravelTests: XCTestCase {
         sleep(3)
         capture(self, "3-arrived")
 
-        let home = app.buttons["Now"]
+        let home = app.buttons["Exit time travel (back to now)"]
         XCTAssertTrue(home.waitForExistence(timeout: 5))
         home.tap()
         sleep(3)

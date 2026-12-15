@@ -249,7 +249,6 @@
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">キャンセル</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">現在</string>
     <string name="time_travel_second_speed">1秒/秒で時間進行中</string>
     <string name="time_travel_minute_speed">1分/秒で時間進行中</string>
     <string name="time_travel_10minute_speed">10分/秒で時間進行中</string>

@@ -164,6 +164,9 @@ class TimeTravelViewModel(
     /** Playback rate in simulated seconds per wall second; 0 while frozen. */
     val rateSecondsPerSecond: StateFlow<Double> = timeController.rateSecondsPerSecond
 
+    /** The speed Play resumes at, shown on the rate pill while paused. */
+    val playRate: StateFlow<Double> = timeController.playRate
+
     private val _span = MutableStateFlow(ScrubberWindow.DEFAULT_SPAN)
 
     /** The scrubber's zoom; kept for this ViewModel's life, so a later trip reuses it. */
@@ -551,14 +554,6 @@ class TimeTravelViewModel(
     fun play() = timeController.play()
 
     fun togglePlay() = if (isPlaying()) pauseTime() else play()
-
-    /** The rate pill's tap: stops time if it is playing, else returns to the present. */
-    fun stopOrReturn() {
-        when {
-            isPlaying() -> pauseTime()
-            state.value != TimeTravelState.REAL_TIME -> returnToRealTime()
-        }
-    }
 
     private fun isPlaying() = rateSecondsPerSecond.value != 0.0
 

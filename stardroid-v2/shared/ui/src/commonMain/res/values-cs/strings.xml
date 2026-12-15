@@ -303,7 +303,6 @@ Jas čar: normální, jasný nebo nejjasnější, pro soumrak, denní světlo ne
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">Storno</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">Nyní</string>
     <string name="time_travel_second_speed">Rychlost cestování &gt; 1 s/s</string>
     <string name="time_travel_minute_speed">Rychlost cestování &gt; 1 min./s</string>
     <string name="time_travel_10minute_speed">Rychlost cestování &gt; 10 min./s</string>

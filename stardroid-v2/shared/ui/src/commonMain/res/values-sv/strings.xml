@@ -301,7 +301,6 @@ Linjens ljusstyrka: normal, ljus eller starkast, för skymning, dagsljus eller l
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">Avbryt</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">Nu</string>
     <string name="time_travel_second_speed">Reser &gt; @ 1 sek/sek</string>
     <string name="time_travel_minute_speed">Reser &gt; @ 1 min/sek</string>
     <string name="time_travel_10minute_speed">Reser &gt; @ 10 min/sek</string>

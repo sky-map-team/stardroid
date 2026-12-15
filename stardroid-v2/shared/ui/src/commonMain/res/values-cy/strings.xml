@@ -302,7 +302,6 @@ Disgleirdeb llinellau: arferol, llachar neu fwyaf llachar, ar gyfer awyr cyfnos,
     <string name="time_travel_ok">Iawn</string>
     <string name="time_travel_cancel">Diddymu</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">Nawr</string>
     <string name="time_travel_second_speed">Yn teithio &gt; 1 eil/eil</string>
     <string name="time_travel_minute_speed">Yn teithio &gt; 1 mun/eil</string>
     <string name="time_travel_10minute_speed">Yn teithio &gt; 10 mun/eil</string>

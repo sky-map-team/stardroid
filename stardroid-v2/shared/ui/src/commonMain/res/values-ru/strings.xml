@@ -203,7 +203,6 @@
     <string name="time_travel_ok">ОК</string>
     <string name="time_travel_cancel">Отмена</string>
     <string name="time_travel_pause">❚❚</string>
-    <string name="time_travel_return">Сейчас</string>
     <string name="time_travel_second_speed">Путешествие &gt; @ 1 с/с</string>
     <string name="time_travel_minute_speed">Путешествие &gt; @ 1 мин/с</string>
     <string name="time_travel_10minute_speed">Путешествие &gt; @ 10 мин/с</string>

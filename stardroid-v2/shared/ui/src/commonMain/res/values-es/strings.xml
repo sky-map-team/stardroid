@@ -364,7 +364,6 @@ Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz 
     <string name="time_travel_ok">Aceptar</string>
     <string name="time_travel_cancel">Cancelar</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">Ahora</string>
     <string name="time_travel_second_speed">Viajando a &gt; @ 1 seg/seg</string>
     <string name="time_travel_minute_speed">Viajando a &gt; @ 1 min/seg</string>
     <string name="time_travel_10minute_speed">Viajando a &gt; @ 10 min/seg</string>
