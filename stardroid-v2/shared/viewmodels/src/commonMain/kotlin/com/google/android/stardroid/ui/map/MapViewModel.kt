@@ -966,7 +966,8 @@ class MapViewModel(
 
     /**
      * Slews the camera to a search target over [SLEW_MILLIS]: a smoothstep-eased great-circle
-     * rotation carrying the up vector along (so orthogonality is preserved by construction),
+     * rotation carrying the up vector along (so orthogonality is preserved by construction;
+     * with Level horizon on, up is also rolled towards level in step with the swing),
      * with the FOV easing in step. Fired only in manual mode — in sensor mode the arrow guides
      * the user's arm instead, and the camera stays the sensors' (v1 `activateSearchTarget`).
      * v1's `TeleportingController.teleport` jumped instantly; the scroll is a deliberate v2
@@ -981,9 +982,10 @@ class MapViewModel(
         fovDeg: Double? = null,
     ) {
         if (_referenceFrame.value != ReferenceFrame.MANUAL) return
-        stopFling()
         val targetLos = direction.normalized()
         if (targetLos == Vector3.ZERO) return
+        stopFling()
+        stopLeveling()
         val start = _camera.value
         val targetFov = fovDeg?.coerceIn(MIN_FOV_DEG, MAX_FOV_DEG) ?: start.fovDeg
         val dot = (start.lineOfSight dot targetLos).coerceIn(-1.0, 1.0)
@@ -994,6 +996,8 @@ class MapViewModel(
         // up fixed.
         val cross = targetLos cross start.lineOfSight
         val axis = if (cross.length2 < SLEW_AXIS_DEGENERATE_TOL) start.up else cross.normalized()
+        // Read once: toggling Level horizon mid-slew takes effect on the next slew, not as a pop.
+        val levelling = autoLevelHorizon
         slewJob =
             viewModelScope.launch {
                 val began = frameTicker.awaitFrame()
@@ -1005,15 +1009,45 @@ class MapViewModel(
                             .coerceIn(0.0, 1.0)
                     val eased = t * t * (3.0 - 2.0 * t)
                     val rotation = rotationMatrix(angleDeg * eased, axis)
+                    val los = (rotation * start.lineOfSight).normalized()
+                    val carriedUp = (rotation * start.up).normalized()
+                    // Recomputed per frame because the zenith moves during time-travel glides.
+                    val up = if (levelling) levelledUp(carriedUp, los, eased) else carriedUp
                     // Copied from the current camera, not [start], to keep the latest ground frame.
                     _camera.value =
                         _camera.value.copy(
-                            lineOfSight = (rotation * start.lineOfSight).normalized(),
-                            up = (rotation * start.up).normalized(),
+                            lineOfSight = los,
+                            up = up,
                             fovDeg = start.fovDeg + (targetFov - start.fovDeg) * eased,
                         )
                 }
+                startLeveling()
             }
+    }
+
+    /** [up] rolled about [los] by [fraction] of the way to the zenith-level up. */
+    private fun levelledUp(
+        up: Vector3,
+        los: Vector3,
+        fraction: Double,
+    ): Vector3 {
+        val rollDeg =
+            rollToLevelDeg(up, los)
+                // No defined level: hold the current roll rather than snap back to the carried one.
+                ?: return (_camera.value.up - los * (_camera.value.up dot los)).normalized()
+        return (rotationMatrix(-rollDeg * fraction, los) * up).normalized()
+    }
+
+    /** Signed roll (degrees, about [los]) from [up] to the zenith-level up; null if undefined. */
+    private fun rollToLevelDeg(
+        up: Vector3,
+        los: Vector3,
+    ): Double? {
+        val zenith = localFrame.value.up
+        val projected = zenith - los * (zenith dot los)
+        if (projected.length2 < LEVEL_DEGENERATE_TOL) return null
+        val target = projected.normalized()
+        return atan2((up cross target) dot los, up dot target) * RADIANS_TO_DEGREES
     }
 
     /**
@@ -1041,6 +1075,10 @@ class MapViewModel(
             }
             return
         }
+        startLeveling()
+    }
+
+    private fun startLeveling() {
         if (_referenceFrame.value != ReferenceFrame.MANUAL || !autoLevelHorizon) return
         stopLeveling()
         levelJob =
@@ -1051,15 +1089,8 @@ class MapViewModel(
                     val dt = secondsSince(last, frame)
                     last = frame
                     val cam = _camera.value
-                    val zenith = localFrame.value.up
-                    val projected = zenith - cam.lineOfSight * (zenith dot cam.lineOfSight)
                     // Looking (nearly) straight up or down: no defined level, as in v1.
-                    if (projected.length2 < LEVEL_DEGENERATE_TOL) break
-                    val target = projected.normalized()
-                    // Signed right-handed angle about the line of sight from up to target.
-                    val sinAngle = (cam.up cross target) dot cam.lineOfSight
-                    val cosAngle = cam.up dot target
-                    val angleDeg = atan2(sinAngle, cosAngle) * RADIANS_TO_DEGREES
+                    val angleDeg = rollToLevelDeg(cam.up, cam.lineOfSight) ?: break
                     // A diagonal fling's pitch+yaw composition isn't a true combined rotation
                     // (MapViewModel#onDrag), so it reintroduces a little roll on every frame it
                     // runs. Don't declare victory on an instantaneous close-enough reading while
