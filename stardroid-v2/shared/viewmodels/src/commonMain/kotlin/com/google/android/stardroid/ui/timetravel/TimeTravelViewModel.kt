@@ -193,6 +193,7 @@ class TimeTravelViewModel(
                 scope = viewModelScope,
                 window = _window,
                 location = stableLocations(source.locations),
+                // Read once, as the player reads its own, so bands and day columns agree.
                 zone = flow { emit(zone()) },
                 showers = showers,
                 selected = _scrubberObject,

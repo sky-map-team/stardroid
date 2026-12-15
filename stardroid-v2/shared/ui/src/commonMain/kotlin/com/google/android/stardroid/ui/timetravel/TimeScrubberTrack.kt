@@ -55,7 +55,8 @@ import org.jetbrains.compose.resources.stringResource
  * [window], and a dashed mark where the present falls ([nowFraction], null when it is outside).
  * A press or drag reports a 0..1 fraction to [onScrub]; the release goes to [onScrubEnd] so the
  * caller can recentre the window. A tap on a tick, one that stays within touch slop, goes to
- * [onTickTap] instead of moving the thumb.
+ * [onTickTap] instead of moving the thumb. [selectedObject] is the object [overlay]'s strip was
+ * asked for (the ViewModel's `scrubberObject`); a strip for any other is not drawn.
  */
 @Composable
 fun TimeScrubberTrack(
@@ -76,8 +77,9 @@ fun TimeScrubberTrack(
     val scrub by rememberUpdatedState(onScrub)
     val scrubEnd by rememberUpdatedState(onScrubEnd)
     val tickTap by rememberUpdatedState(onTickTap)
-    // Only this window's data: one still computing draws nothing rather than another window's.
-    val current = overlay.forTrack(window, selectedObject)
+    // Remembered: a stripped copy made on every clock tick would defeat OverlayLayer's skipping.
+    val current =
+        remember(overlay, window, selectedObject) { overlay.forTrack(window, selectedObject) }
     val ticks = current?.ticks.orEmpty()
     val currentWindow by rememberUpdatedState(window)
     val currentTicks by rememberUpdatedState(ticks)

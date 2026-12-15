@@ -75,6 +75,13 @@ class ScrubberTicksTest {
     }
 
     @Test
+    fun `ticks at the same x keep their reach`() {
+        assertEquals(0, tickAt(105f, listOf(100f, 100f), 12f))
+        assertEquals(0, tickAt(110f, listOf(100f, 100f, 200f), 12f))
+        assertNull(tickAt(113f, listOf(100f, 100f, 200f), 12f))
+    }
+
+    @Test
     fun `no ticks is no hit`() {
         assertNull(tickAt(50f, emptyList(), 12f))
     }

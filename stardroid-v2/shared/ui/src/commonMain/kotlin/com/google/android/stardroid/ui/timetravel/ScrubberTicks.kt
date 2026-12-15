@@ -27,10 +27,10 @@ import kotlin.math.abs
 internal val TICK_TOUCH_WIDTH = 24.dp
 
 /**
- * The tick whose x is nearest [x] and within [tolerance] of it, as an index into [tickXs]; null
- * when none is. A tick's reach is also capped at a quarter of the distance to its nearest neighbour,
- * so the middle half of every gap still seeks. Units only have to agree between
- * the three. The earlier tick wins an exact tie.
+ * The tick whose x is nearest [x] and within its reach, as an index into [tickXs]; null when none
+ * is. A tick's reach is [tolerance], capped at a quarter of the gap to its nearest neighbour, so
+ * the middle half of any gap still seeks. Ticks at the same x count as one, and the earlier wins.
+ * [x], [tickXs] and [tolerance] share one unit.
  */
 internal fun tickAt(
     x: Float,
@@ -56,7 +56,8 @@ private fun nearestNeighbourGap(
 ): Float {
     var nearest = Float.MAX_VALUE
     xs.forEachIndexed { i, other ->
-        if (i != index) nearest = minOf(nearest, abs(other - xs[index]))
+        val gap = abs(other - xs[index])
+        if (gap > 0f) nearest = minOf(nearest, gap)
     }
     return nearest
 }
