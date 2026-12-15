@@ -232,9 +232,7 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="time_travel_from_now" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_cancel" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_slower" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_faster" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_return" reason="identical_to_source" -->
     <string name="time_travel_second_speed">Travelling &gt; @ 1 sec/sec</string>
     <string name="time_travel_minute_speed">Travelling &gt; @ 1 min/sec</string>

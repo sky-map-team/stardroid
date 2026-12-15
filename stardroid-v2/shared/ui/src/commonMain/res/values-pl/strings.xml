@@ -286,9 +286,7 @@ Jasność linii: normalna, jasna lub najjaśniejsza, odpowiednio do zmierzchu, d
     <string name="time_travel_from_now">Rozpocznij od teraz</string>
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">Anuluj</string>
-    <!-- tm:omitted name="time_travel_slower" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_faster" reason="identical_to_source" -->
     <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">Teraz</string>
     <string name="time_travel_second_speed">Podróżowanie &gt; 1 sek./sek.</string>
     <string name="time_travel_minute_speed">Podróżowanie &gt; 1 min./sek.</string>

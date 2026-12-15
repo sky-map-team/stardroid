@@ -303,9 +303,7 @@ Kecerahan garis: biasa, cerah atau paling cerah, untuk langit senja, siang hari 
     <string name="time_travel_from_now">Mulai dari Sekarang</string>
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">Batal</string>
-    <!-- tm:omitted name="time_travel_slower" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_faster" reason="identical_to_source" -->
     <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">Sekarang</string>
     <string name="time_travel_second_speed">Perjalanan &gt; @ 1 saat/saat</string>
     <string name="time_travel_minute_speed">Perjalanan &gt; @ 1 min/saat</string>

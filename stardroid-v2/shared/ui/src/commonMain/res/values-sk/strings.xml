@@ -299,9 +299,7 @@
     <string name="time_travel_from_now">Spustiť od teraz</string>
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">Zrušiť</string>
-    <!-- tm:omitted name="time_travel_slower" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_faster" reason="identical_to_source" -->
     <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">Teraz</string>
     <string name="time_travel_second_speed">Rýchlosť cestovania &gt; 1 s/s</string>
     <string name="time_travel_minute_speed">Rýchlosť cestovania &gt; 1 min/s</string>

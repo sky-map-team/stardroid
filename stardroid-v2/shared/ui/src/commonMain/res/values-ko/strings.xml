@@ -247,9 +247,7 @@
     <string name="time_travel_from_now" translation_description="Button that starts time travel from the present moment, letting the user play time forward or backward from now.">지금부터 시작</string>
     <string name="time_travel_ok" translation_description="Confirmation button in the date and time pickers.">확인</string>
     <string name="time_travel_cancel">취소</string>
-    <!-- tm:omitted name="time_travel_slower" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_faster" reason="identical_to_source" -->
     <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">현재</string>
     <string name="time_travel_second_speed">여행 &gt; @ 1 초/초</string>
     <string name="time_travel_minute_speed">여행 &gt; @ 1 분/초</string>

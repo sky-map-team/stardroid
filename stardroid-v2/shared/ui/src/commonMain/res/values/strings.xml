@@ -305,9 +305,12 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="time_travel_from_now" translation_description="Button that starts time travel from the present moment, letting the user play time forward or backward from now.">Start from now</string>
     <string name="time_travel_ok" translation_description="Confirmation button in the date and time pickers.">OK</string>
     <string name="time_travel_cancel" translation_description="Button that closes a time travel dialog without doing anything.">Cancel</string>
-    <string name="time_travel_slower" translation_description="Player button that steps the time travel playback rate one step backward (slower forward, or faster backward). Rendered as a double left-pointing symbol.">◀◀</string>
     <string name="time_travel_pause" translation_description="Player button that freezes time travel playback. Rendered as a pause symbol.">❚❚</string>
-    <string name="time_travel_faster" translation_description="Player button that steps the time travel playback rate one step forward (faster forward, or slower backward). Rendered as a double right-pointing symbol.">▶▶</string>
+    <string name="time_travel_play" translation_description="Player button that starts time travel playback. Rendered as a play symbol.">▶</string>
+    <string name="time_travel_play_description" translation_description="Screen reader label of the time travel button that starts playback.">Play</string>
+    <string name="time_travel_pause_description" translation_description="Screen reader label of the time travel button that freezes playback.">Pause</string>
+    <string name="time_travel_rate_pill_description" translation_description="Screen reader label of the time travel speed pill. Tapping it stops time, or returns to the present when time is already stopped.">Speed. Stops time, or returns to now if stopped.</string>
+    <string name="time_travel_rate_menu_action" translation_description="Screen reader action and long-press label that opens the list of time travel speeds.">Choose speed</string>
     <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">Now</string>
     <string name="time_travel_second_speed" translation_description="Label showing rate of travel through time. The symbol means forward.">Traveling &gt; @ 1 sec/sec</string>
     <string name="time_travel_minute_speed" translation_description="Label showing rate of travel through time. The symbol means forward.">Traveling &gt; @ 1 min/sec</string>

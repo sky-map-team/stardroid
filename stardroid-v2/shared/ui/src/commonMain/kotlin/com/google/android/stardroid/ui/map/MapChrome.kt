@@ -317,7 +317,6 @@ fun MapChrome(
     // no live pointing to show.
     hudState: HudState? = null,
     // Extra top offset for the HUD, so the host can push it below the time-travel chip.
-    hudTopClearance: Dp = 0.dp,
     // The expanded time-travel player's height, for what has to make room above it; 0 without.
     playerHeight: Dp = 0.dp,
     onResetAlignment: () -> Unit = {},
@@ -351,7 +350,7 @@ fun MapChrome(
     val gapPx = with(LocalDensity.current) { 8.dp.roundToPx() }
     // Centred, so the free space above the column is half the height it doesn't use.
     val roomAboveActionColumnPx = (chromeHeightPx - actionColumnHeightPx) / 2
-    val hudTopPx = with(LocalDensity.current) { (8.dp + hudTopClearance).roundToPx() }
+    val hudTopPx = with(LocalDensity.current) { 8.dp.roundToPx() }
     val fitsAboveActionColumn =
         topEndHeightPx > 0 &&
             actionColumnHeightPx > 0 &&
@@ -363,7 +362,7 @@ fun MapChrome(
         with(LocalDensity.current) {
             val reserve = arPanelBottomReserve(landscape, playerHeight, chromeHeightPx.toDp())
             if (chromeHeightPx > 0) {
-                (chromeHeightPx.toDp() - 8.dp - hudTopClearance - reserve).coerceAtLeast(0.dp)
+                (chromeHeightPx.toDp() - 8.dp - reserve).coerceAtLeast(0.dp)
             } else {
                 Dp.Unspecified
             }
@@ -397,7 +396,7 @@ fun MapChrome(
                     modifier =
                         Modifier
                             .onSizeChanged { topEndHeightPx = it.height }
-                            .padding(top = 8.dp + hudTopClearance, end = topEndMargin),
+                            .padding(top = 8.dp, end = topEndMargin),
                 )
             }
         } else if (hudState != null) {
@@ -408,7 +407,7 @@ fun MapChrome(
                     modifier =
                         Modifier
                             .onSizeChanged { topEndHeightPx = it.height }
-                            .padding(top = 8.dp + hudTopClearance, end = topEndMargin),
+                            .padding(top = 8.dp, end = topEndMargin),
                 )
             }
         }

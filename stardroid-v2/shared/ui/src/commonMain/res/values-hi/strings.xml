@@ -300,9 +300,7 @@
     <string name="time_travel_from_now">अभी से शुरू करें</string>
     <string name="time_travel_ok">ठीक है</string>
     <string name="time_travel_cancel">रद्द करें</string>
-    <!-- tm:omitted name="time_travel_slower" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_faster" reason="identical_to_source" -->
     <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">अभी</string>
     <string name="time_travel_second_speed">यात्रा &gt; @ 1 सेक/सेक</string>
     <string name="time_travel_minute_speed">यात्रा &gt; @ 1 मिनट/सेक</string>

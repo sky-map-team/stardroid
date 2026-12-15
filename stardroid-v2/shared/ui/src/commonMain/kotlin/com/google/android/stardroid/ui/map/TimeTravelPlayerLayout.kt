@@ -19,7 +19,7 @@ import androidx.compose.ui.unit.dp
 internal enum class TimeTravelPlayerForm {
     HIDDEN,
 
-    /** The time readout alone, at top centre. */
+    /** The time readout alone, collapsed in place at the bottom. */
     CHIP,
 
     /** The full controls, at the bottom. */

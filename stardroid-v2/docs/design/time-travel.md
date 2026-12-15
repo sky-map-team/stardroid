@@ -557,24 +557,31 @@ comparison surface, not a design. The shipping shape:
 | State | Cost | Where |
 |---|---|---|
 | **Real time** | 0 dp — does not exist | — |
-| **Travelling, collapsed** | ~30 dp (one chip) | Top centre, where the player is today |
-| **Travelling, expanded** | ~94 dp (two rows) | **Bottom**, thumb-reachable |
+| **Travelling, collapsed** | ~30 dp (one chip) | **Bottom**, collapsed in place where the player sits |
+| **Travelling, expanded** | ~150 dp (header, pills, track row) | **Bottom**, thumb-reachable |
 
-Expanded, the player is: **clock readout · anchor pill · rate pill**, with the scrubber
-beneath.
+Expanded, the player is a header (clock readout over the rate line, collapse chevron), a row of
+the anchor and span pills, and the track row.
 
-**Built, with the scrubber track:** the bottom player, the chip, and the scrubber's track and
-span pill. The first row is the clock readout over the rate label, the anchor pill, the span pill
-and a collapse button. The track (a 48 dp touch target) is the second row, and the slower / pause
-/ faster / Now buttons are a **temporary third row** until a later item folds them into the
-track's gestures, so the player is ~172 dp tall for now. The track draws a trough, a dashed now
-mark when the present is in the window, and the thumb; drags seek with no glide, clamp at the
-ends and recentre on a release in the outer 10%. Twilight bands, the object strip and event
-ticks are still to come. The player arrives expanded on every trip; collapsing it is never
-remembered. It sits 16 dp above the bottom edge in portrait and 8 dp in landscape, where it is
-inset on both sides by the action column's width so it stays centred. In portrait the layer rail
-moves up out of its way, shedding `ifroom` items on short screens. It claims the bottom edge, so
-the search chip sits above it.
+**Built:** the bottom player, the chip, the scrubber track and the transport controls.
+Top to bottom: (1) the clock readout over the rate line, centred, with the collapse chevron at the
+right end; (2) the anchor pill and the span pill side by side, centred; (3) the track row, left
+to right: play/pause, the rate pill, the track with its end labels underneath (at least 180 dp
+wide), and a text Now button. That is about 150 dp, down from ~172 with the old button row. The
+rate pill shows the direction glyphs, sized by speed, or `0×` when stopped; a tap stops time (or
+returns to the present when stopped) and a long press, or the "Choose speed" accessibility
+action, opens the thirteen named speeds, fastest forward at the top. The readout slides per
+change only while the clock is slow enough for a slide to finish (`readoutAnimates`); at 10
+min/sec and faster it swaps at once, since overlapping slides showed two dates. The track draws a
+trough, bands, the object strip, a dashed now mark when the present is in the window, and the
+thumb; drags seek with no glide, clamp at the ends and recentre on a release in the outer 10%.
+The player arrives expanded on every trip; collapsing it is never remembered. Collapsed, it
+becomes the chip in the same place (decided 2026-12-15 after a device test: a chip somewhere
+else makes the way back hard to find). It sits 16 dp above the bottom edge in portrait and 8 dp in
+landscape, where it is inset on both sides by the action column's width so it stays centred. In
+portrait the layer rail moves up out of its way (the chip's height when collapsed), shedding
+`ifroom` items on short screens. Both forms claim the bottom edge, so the search chip sits above
+them, and the AR shutter and snackbars stack above whichever is up.
 
 ### Why the expanded player moved to the bottom
 
@@ -589,8 +596,10 @@ Three reasons, in order of weight:
    the R2.2 collision in a new costume, and moving down avoids it rather than negotiating
    it.
 
-The collapsed chip stays top-centre because it is a *status* indicator, not a control —
-the role the player plays today, in the place users already look.
+The collapsed chip stays at the bottom, where the player was. It was top-centre in the first
+build, because it is a status indicator, but on a device the way back to the controls was hard to
+find; collapsing in place keeps the control where the thumb already is, and the HUD no longer
+needs to step down for it.
 
 ### Where the four rows went
 
@@ -765,7 +774,7 @@ design above.
 | 0, computed events | #1512 | merged |
 | 1, ground and sky anchors | #1513 | merged |
 | 2, player at the bottom | #1514 | merged |
-| 3, the scrubber | #1557 (tracking issue) | items 1–7 merged; 8–9 to build |
+| 3, the scrubber | #1557 (tracking issue) | items 1–7 merged; 8 in review; 9 to build |
 | 4, jump-to sheet | — | not started |
 | 5, object anchor | — | not started |
 | 6, trails | — | not started |
@@ -786,7 +795,7 @@ longer jitter when time jumps (found while dragging on a device).
 
 Still to build:
 
-8. Play/pause, the rate pill and the speed menu (#1565).
+8. Play/pause, the rate pill and the speed menu (#1565), in review (PR to be added).
 9. Fling to play, droppable (#1566).
 
 ### Scrubber model
@@ -816,7 +825,8 @@ only, so night mode stays red. `TimeTravelSpanControl` is the pill and menu of t
 - The ground stays held during the sweep back to now.
 - Picking a new date mid-trip keeps the chosen anchor; it resets to ground after returning to
   now. (As built; not yet confirmed.)
-- The player arrives expanded and collapses to a chip at top centre.
+- The player arrives expanded and collapses in place to a chip at the bottom (changed from top
+  centre 2026-12-15, after a device test).
 - In landscape the player is inset on both sides by the action column's width (was open
   question 2; checked on a device 2026-12-13).
 - Planet parade, conjunction, occultation and supermoon presets were dropped: nothing computes
