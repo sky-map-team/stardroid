@@ -150,10 +150,15 @@ class TimeController(
             _state.value = TimeTravelState.TRAVELLING
         }
 
-    /** Glides the clock back to the wall; the UI leaves travel mode immediately (v1). */
+    /**
+     * Glides the clock back to the wall; the UI leaves travel mode immediately (v1). Playback
+     * stops, so nothing reads as playing at home; Play still resumes the speed from before.
+     */
     fun returnToRealTime() =
         lock.withLock {
             clock.returnToRealTime()
+            travelClock.pause()
+            publishRate()
             _state.value = TimeTravelState.REAL_TIME
         }
 
@@ -167,13 +172,20 @@ class TimeController(
             changeRate { travelClock.decelerate() }
         }
 
-    /** Plays at one of the ladder's named speeds, pinned: it holds until changed. */
+    /**
+     * Plays at one of the ladder's named speeds, pinned: it holds until changed. Ignored on the
+     * wall clock, including the glide home.
+     */
     fun setRate(rateSecondsPerSecond: Double) =
         lock.withLock {
+            if (_state.value == TimeTravelState.REAL_TIME) return@withLock
             changeRate { travelClock.setRate(rateSecondsPerSecond) }
         }
 
-    /** Plays at the last non-zero speed of this session, or 10 minutes/sec the first time. */
+    /**
+     * Plays at the last non-zero speed of this session, or 10 minutes/sec the first time. Ignored
+     * on the wall clock.
+     */
     fun play() = lock.withLock { setRate(lastPlayedRate) }
 
     fun pauseTime() =

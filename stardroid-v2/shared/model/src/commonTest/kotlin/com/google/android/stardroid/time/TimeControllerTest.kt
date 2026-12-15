@@ -412,9 +412,48 @@ class TimeControllerTest {
             advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS)
             runCurrent()
             assertThat(controller.state.value).isEqualTo(TimeTravelState.TRAVELLING)
-            // Arrival is about 1.5 s back, so about 15 minutes played since, not the glide's hour.
-            assertThat(controller.now()).isAtMost(target + 20.minutes)
+            // Arrival is about 1 s back, so about 10 minutes played since, not the glide's hour.
+            assertThat(controller.now()).isAtMost(target + 12.minutes)
             assertThat(controller.now()).isAtLeast(target)
+        }
+
+    @Test
+    fun `returning home stops playback but play resumes the speed on the next trip`() =
+        runTest {
+            val controller = controller()
+            collectTimes(controller, mutableListOf())
+            arriveAt(controller, instantAt(5_000_000L))
+            controller.setRate(TimeTravelClock.SECONDS_PER_HOUR)
+
+            controller.returnToRealTime()
+            assertThat(controller.rateSecondsPerSecond.value).isEqualTo(0.0)
+
+            arriveAt(controller, instantAt(7_000_000L))
+            controller.play()
+            assertThat(controller.rateSecondsPerSecond.value)
+                .isEqualTo(TimeTravelClock.SECONDS_PER_HOUR)
+        }
+
+    @Test
+    fun `setRate and play are ignored on the wall clock`() =
+        runTest {
+            val controller = controller()
+            collectTimes(controller, mutableListOf())
+            controller.play()
+            controller.setRate(TimeTravelClock.SECONDS_PER_DAY)
+            assertThat(controller.rateSecondsPerSecond.value).isEqualTo(0.0)
+
+            // Nor during the glide home.
+            arriveAt(controller, instantAt(5_000_000L))
+            controller.returnToRealTime()
+            controller.play()
+            assertThat(controller.rateSecondsPerSecond.value).isEqualTo(0.0)
+
+            // The ignored day/s was never a speed used: Play's first speed is still 10 min/s.
+            arriveAt(controller, instantAt(7_000_000L))
+            controller.play()
+            assertThat(controller.rateSecondsPerSecond.value)
+                .isEqualTo(TimeTravelClock.SECONDS_PER_10_MINUTES)
         }
 
     @Test

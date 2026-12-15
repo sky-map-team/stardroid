@@ -318,8 +318,9 @@ already does this; the new controls must keep it, including for a flung rate tha
   the new speed starts from the time on screen; setting the same speed again keeps it. A
   change during the outbound glide banks nothing, since arrival starts play from the target.
 - `TimeController.play` resumes the last non-zero speed used this session, from the menu or a
-  ladder step; the first time it is 10 minutes/sec. Pausing, a seek and a new trip all stop time
-  but keep that speed for the next Play.
+  ladder step; the first time it is 10 minutes/sec. Pausing, a seek, returning to the present
+  and a new trip all stop time but keep that speed for the next Play. `setRate` and `play` are
+  ignored on the wall clock, including the glide home, so nothing reads as playing there.
 - `TimeTravelViewModel`: `setRate`, `play`, `pauseTime`, `togglePlay`, and `stopOrReturn`, the
   pill's tap, which stops time if it is playing and otherwise returns to the present (nothing
   on the wall clock). Dragging stops playback and time stays paused after release.

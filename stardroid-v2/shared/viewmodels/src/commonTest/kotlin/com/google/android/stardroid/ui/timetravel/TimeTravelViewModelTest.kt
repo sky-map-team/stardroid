@@ -861,6 +861,27 @@ class TimeTravelViewModelTest {
         }
 
     @Test
+    fun `after returning while playing - nothing reads as playing at home`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            val effects = mutableListOf<TravelEffect>()
+            backgroundScope.launch { vm.effects.collect { effects += it } }
+            runCurrent()
+            vm.play()
+            vm.returnToRealTime()
+            runCurrent()
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+
+            vm.stopOrReturn()
+            vm.togglePlay()
+            runCurrent()
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+            assertThat(vm.state.value).isEqualTo(TimeTravelState.REAL_TIME)
+            assertThat(effects).containsExactly(TravelEffect.Return)
+        }
+
+    @Test
     fun `togglePlay plays at the last speed and pauses`() =
         testScope.runTest {
             val vm = viewModel()

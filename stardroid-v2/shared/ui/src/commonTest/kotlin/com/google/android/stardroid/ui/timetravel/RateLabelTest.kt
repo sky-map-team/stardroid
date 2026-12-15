@@ -11,34 +11,46 @@ package com.google.android.stardroid.ui.timetravel
 
 import com.google.android.stardroid.time.TimeTravelClock
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.time_travel_10minute_speed
+import com.google.android.stardroid.ui.resources.time_travel_10minute_speed_back
+import com.google.android.stardroid.ui.resources.time_travel_day_speed
+import com.google.android.stardroid.ui.resources.time_travel_day_speed_back
+import com.google.android.stardroid.ui.resources.time_travel_hour_speed
+import com.google.android.stardroid.ui.resources.time_travel_hour_speed_back
+import com.google.android.stardroid.ui.resources.time_travel_minute_speed
+import com.google.android.stardroid.ui.resources.time_travel_minute_speed_back
+import com.google.android.stardroid.ui.resources.time_travel_second_speed
+import com.google.android.stardroid.ui.resources.time_travel_second_speed_back
 import com.google.android.stardroid.ui.resources.time_travel_stopped
+import com.google.android.stardroid.ui.resources.time_travel_week_speed
+import com.google.android.stardroid.ui.resources.time_travel_week_speed_back
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertNotEquals
 
 class RateLabelTest {
     @Test
-    fun everyLadderSpeedSetOnTheClockHasItsOwnLabel() {
-        val clock = TimeTravelClock { 0L }
-        val named =
+    fun everyLadderSpeedSetOnTheClockGetsItsOwnLabel() {
+        val expected =
             listOf(
-                TimeTravelClock.SECONDS_PER_MINUTE,
-                TimeTravelClock.SECONDS_PER_10_MINUTES,
-                TimeTravelClock.SECONDS_PER_HOUR,
-                TimeTravelClock.SECONDS_PER_DAY,
-                TimeTravelClock.SECONDS_PER_WEEK,
+                -TimeTravelClock.SECONDS_PER_WEEK to Res.string.time_travel_week_speed_back,
+                -TimeTravelClock.SECONDS_PER_DAY to Res.string.time_travel_day_speed_back,
+                -TimeTravelClock.SECONDS_PER_HOUR to Res.string.time_travel_hour_speed_back,
+                -TimeTravelClock.SECONDS_PER_10_MINUTES to
+                    Res.string.time_travel_10minute_speed_back,
+                -TimeTravelClock.SECONDS_PER_MINUTE to Res.string.time_travel_minute_speed_back,
+                -1.0 to Res.string.time_travel_second_speed_back,
+                0.0 to Res.string.time_travel_stopped,
+                1.0 to Res.string.time_travel_second_speed,
+                TimeTravelClock.SECONDS_PER_MINUTE to Res.string.time_travel_minute_speed,
+                TimeTravelClock.SECONDS_PER_10_MINUTES to Res.string.time_travel_10minute_speed,
+                TimeTravelClock.SECONDS_PER_HOUR to Res.string.time_travel_hour_speed,
+                TimeTravelClock.SECONDS_PER_DAY to Res.string.time_travel_day_speed,
+                TimeTravelClock.SECONDS_PER_WEEK to Res.string.time_travel_week_speed,
             )
-        val moving = named + named.map { -it } + listOf(1.0, -1.0)
-        val labels =
-            moving.map { rate ->
-                clock.setRate(rate)
-                rateLabel(clock.rateSecondsPerSecond).also {
-                    assertNotEquals(Res.string.time_travel_stopped, it, "no label for $rate")
-                }
-            }
-        assertEquals(moving.size, labels.toSet().size)
-
-        clock.setRate(0.0)
-        assertEquals(Res.string.time_travel_stopped, rateLabel(clock.rateSecondsPerSecond))
+        val clock = TimeTravelClock { 0L }
+        for ((rate, label) in expected) {
+            clock.setRate(rate)
+            assertEquals(label, rateLabel(clock.rateSecondsPerSecond), "label for $rate s/s")
+        }
     }
 }
