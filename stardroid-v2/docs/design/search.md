@@ -312,7 +312,7 @@ Slice E's questions, answered the same day:
     come from the real now, so only those that fall in the travelled night are kept, which is
     none unless the trip is short.
 
-## Finding satellites before they are on (decided 2026-12-15)
+## Finding satellites before they are on (decided and built 2026-12-15, #1593)
 
 The Satellites layer starts off, and nothing downloads until the user turns it on
 (satellite-tracking.md, §"Who downloads"). Search matches satellites against downloaded orbit
