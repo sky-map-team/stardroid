@@ -328,8 +328,10 @@ chip gave "Nothing to list here yet": no sign the app can show it, and no way th
       too if it is off. The row says it downloads, so the tap is the opt-in the privacy policy
       describes. Consent is off only for a gms user who switched it off in Settings: the flag is
       never turned on for F-Droid (satellite-tracking.md, §"Settings").
-    - **Nothing downloaded, layer on:** the same row, not tappable, saying the first download
-      can take a few minutes (as the Layers sheet's card does).
+    - **Nothing downloaded, layer on:** the same row, not tappable, with the Layers sheet
+      card's text: the data needs an internet connection, and the first time can take a few
+      minutes. A failed download leaves it there, with no retry: the fetcher retries what is
+      worth retrying, and a tap must never become a way round its limits on CelesTrak.
     - **Data downloaded:** an ordinary result, as before; picking it turns the layer on.
 
     When the data arrives the view re-runs the query, and the row becomes an ordinary result in

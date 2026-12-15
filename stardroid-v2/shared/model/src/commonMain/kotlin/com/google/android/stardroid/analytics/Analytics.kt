@@ -33,6 +33,18 @@ interface Analytics {
     )
 }
 
+/** v1's layer toggle event; the stable `LayerId` replaces the `source_provider.N` map. */
+fun Analytics.trackLayerToggled(
+    name: String,
+    enabled: Boolean,
+) = trackEvent(
+    AnalyticsEvents.LAYER_TOGGLED_EVENT,
+    mapOf(
+        AnalyticsEvents.LAYER_TOGGLED_NAME to name,
+        AnalyticsEvents.LAYER_TOGGLED_ENABLED to enabled.toString(),
+    ),
+)
+
 /** The fdroid analytics implementation, as in v1: nothing is ever collected or sent. */
 object NoOpAnalytics : Analytics {
     override fun setEnabled(enabled: Boolean) {}

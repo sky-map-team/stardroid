@@ -14,6 +14,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.android.stardroid.analytics.Analytics
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.NoOpAnalytics
+import com.google.android.stardroid.analytics.trackLayerToggled
 import com.google.android.stardroid.data.satellites.ElementFreshness
 import com.google.android.stardroid.layers.LayerParameter
 import com.google.android.stardroid.layers.LayerRegistry
@@ -378,22 +379,8 @@ class LayersViewModel(
         enabled: Boolean,
         write: suspend (Boolean) -> Unit,
     ) {
-        trackToggle(name, enabled)
+        analytics.trackLayerToggled(name, enabled)
         viewModelScope.launch { write(enabled) }
-    }
-
-    /** v1's layer toggle event; the stable `LayerId` replaces the `source_provider.N` map. */
-    private fun trackToggle(
-        name: String,
-        enabled: Boolean,
-    ) {
-        analytics.trackEvent(
-            AnalyticsEvents.LAYER_TOGGLED_EVENT,
-            mapOf(
-                AnalyticsEvents.LAYER_TOGGLED_NAME to name,
-                AnalyticsEvents.LAYER_TOGGLED_ENABLED to enabled.toString(),
-            ),
-        )
     }
 }
 

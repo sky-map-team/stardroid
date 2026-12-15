@@ -191,6 +191,8 @@ class SearchViewModelTest {
 
     private val satelliteStatus = MutableStateFlow<SatelliteUiStatus?>(null)
 
+    private var stationNamesFail = false
+
     private val stationNames =
         mapOf(
             SatelliteLayer.ISS_NORAD_ID to listOf("International Space Station", "ISS"),
@@ -225,7 +227,10 @@ class SearchViewModelTest {
             satellitesEnabled = { satellitesFlag },
             tonightPasses = { tonightPassList },
             satelliteStatus = satelliteStatus,
-            stationNames = { stationNames[it].orEmpty() },
+            stationNames = {
+                if (stationNamesFail) error("no resources")
+                stationNames[it].orEmpty()
+            },
             zone = { TimeZone.UTC },
             computeContext = EmptyCoroutineContext,
         ).also { createdViewModels += it }
@@ -1714,6 +1719,31 @@ class SearchViewModelTest {
                     AnalyticsEvents.LAYER_TOGGLED_ENABLED,
                     "true",
                 )
+        }
+
+    @Test
+    fun `with the flag off taking the offer changes and logs nothing`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+
+            vm.turnOnSatellites()
+            runCurrent()
+
+            assertThat(settings.satelliteDataEnabled.first()).isFalse()
+            assertThat(settings.layerEnabled(SatelliteLayer.LAYER_ID, false).first()).isFalse()
+            assertThat(analytics.events).isEmpty()
+        }
+
+    @Test
+    fun `a failed name lookup drops the offer but not the results`() =
+        testScope.runCurrentTest {
+            noOrbitData()
+            stationNamesFail = true
+
+            val results = browse(viewModel(), BrowseCategory.SATELLITES)
+
+            assertThat(results.satelliteOffers).isEmpty()
+            assertThat(results.isEmpty).isTrue()
         }
 
     @Test

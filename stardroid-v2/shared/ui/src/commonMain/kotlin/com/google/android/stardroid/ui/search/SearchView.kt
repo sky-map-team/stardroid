@@ -102,6 +102,7 @@ import com.google.android.stardroid.ui.resources.ic_layer_deep_sky
 import com.google.android.stardroid.ui.resources.ic_layer_meteor_showers
 import com.google.android.stardroid.ui.resources.ic_layer_satellites
 import com.google.android.stardroid.ui.resources.ic_layer_solar_system
+import com.google.android.stardroid.ui.resources.satellites_no_data
 import com.google.android.stardroid.ui.resources.search_browse_constellations
 import com.google.android.stardroid.ui.resources.search_browse_deep_sky
 import com.google.android.stardroid.ui.resources.search_browse_empty
@@ -127,7 +128,6 @@ import com.google.android.stardroid.ui.resources.search_recent
 import com.google.android.stardroid.ui.resources.search_recent_clear
 import com.google.android.stardroid.ui.resources.search_result_info_description
 import com.google.android.stardroid.ui.resources.search_row_detail
-import com.google.android.stardroid.ui.resources.search_satellite_downloading
 import com.google.android.stardroid.ui.resources.search_satellite_offer
 import com.google.android.stardroid.ui.resources.search_saved
 import com.google.android.stardroid.ui.resources.search_saved_all
@@ -412,12 +412,13 @@ private fun LazyListScope.satelliteOffers(
             detail =
                 stringResource(
                     if (offer.downloading) {
-                        Res.string.search_satellite_downloading
+                        Res.string.satellites_no_data
                     } else {
                         Res.string.search_satellite_offer
                     },
                 ),
-            detailMaxLines = 2,
+            // Never cut short: it is the privacy disclosure.
+            detailMaxLines = Int.MAX_VALUE,
             dot = null,
             nightMode = nightMode,
             onClick = if (offer.downloading) null else viewModel::turnOnSatellites,

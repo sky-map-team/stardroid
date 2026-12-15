@@ -14,6 +14,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.android.stardroid.analytics.Analytics
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.NoOpAnalytics
+import com.google.android.stardroid.analytics.trackLayerToggled
 import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.SolarSystemBody
@@ -165,10 +166,7 @@ class SearchViewModel(
      * none downloaded, search offers to turn Satellites on (search.md, decision 14).
      */
     private val satelliteStatus: Flow<SatelliteUiStatus?> = flowOf(null),
-    /**
-     * A tracked station's names, the one to show first, known without orbit data: what an offer
-     * row is matched by and titled with.
-     */
+    /** A tracked station's names, its title first. Known without orbit data. */
     private val stationNames: suspend (noradId: Int) -> List<String> = { emptyList() },
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
     // Where browsing and Up now work out each row's visibility: off the main thread.
@@ -361,19 +359,11 @@ class SearchViewModel(
         }
     }
 
-    /**
-     * An offer row's tap: turns the Satellites layer on, and the data consent if it is off, which
-     * starts the first download (decision 14). The row says it downloads, so this is the opt-in.
-     * Logged as the Layers sheet logs the same switch.
-     */
+    /** An offer row's tap. The row says it downloads, so the tap is the opt-in (decision 14). */
     fun turnOnSatellites() {
-        analytics.trackEvent(
-            AnalyticsEvents.LAYER_TOGGLED_EVENT,
-            mapOf(
-                AnalyticsEvents.LAYER_TOGGLED_NAME to SatelliteLayer.LAYER_ID.id,
-                AnalyticsEvents.LAYER_TOGGLED_ENABLED to true.toString(),
-            ),
-        )
+        // The flag is never on for F-Droid, so this must not write consent there, whoever calls.
+        if (!satellitesEnabled()) return
+        analytics.trackLayerToggled(SatelliteLayer.LAYER_ID.id, enabled = true)
         viewModelScope.launch {
             if (!settings.satelliteDataEnabled.first()) settings.setSatelliteDataEnabled(true)
             settings.setLayerEnabled(SatelliteLayer.LAYER_ID, enabled = true)
@@ -1199,7 +1189,6 @@ internal expect fun formatRaDecLabel(
     decDeg: Double,
 ): String
 
-/** No orbit data is downloaded: whether it is on its way, or the offer is still to be taken. */
 private data class OfferState(
     val downloading: Boolean,
 )
