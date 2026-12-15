@@ -18,6 +18,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
@@ -47,6 +48,7 @@ import kotlinx.datetime.atTime
 import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
 import org.jetbrains.compose.resources.stringResource
+import kotlin.time.ExperimentalTime
 
 /**
  * The draggable track under the player's top row (time-travel.md, Part 2): the twilight bands, the
@@ -81,15 +83,17 @@ fun TimeScrubberTrack(
     val currentTicks by rememberUpdatedState(ticks)
     val thumbFraction = ScrubberWindow.clamp(ScrubberWindow.fractionOf(window, time))
     val style =
-        TrackStyle(
-            trough = colors.surfaceContainerHighest,
-            line = colors.outline,
-            now = colors.onSurface,
-            thumb = colors.primary,
-            shades = twilightShades(colors),
-            strip = colors.tertiary,
-            tick = colors.secondary,
-        )
+        remember(colors) {
+            TrackStyle(
+                trough = colors.surfaceContainerHighest,
+                line = colors.outline,
+                now = colors.onSurface,
+                thumb = colors.primary,
+                shades = twilightShades(colors),
+                strip = colors.tertiary,
+                tick = colors.secondary,
+            )
+        }
     Box(
         modifier
             .fillMaxWidth()
@@ -100,10 +104,7 @@ fun TimeScrubberTrack(
                     if (ticks.isEmpty()) baseDescription else "$baseDescription $tickHint"
             },
     ) {
-        Canvas(Modifier.fillMaxSize()) {
-            drawTrough(style)
-            current?.let { drawOverlay(window, it, zone, style) }
-        }
+        OverlayLayer(window, current, zone, style)
         Canvas(
             Modifier
                 .fillMaxSize()
@@ -128,6 +129,7 @@ fun TimeScrubberTrack(
                                 tickAt(press.position.x, tickXs, TICK_TOUCH_WIDTH.toPx() / 2)
                             var fraction = trackFraction(press.position.x, width, inset)
                             // A press on a tick waits to learn whether it is a tap or a drag.
+                            val tapped = hit?.let { currentTicks[it] }
                             var dragging = hit == null
                             press.consume()
                             try {
@@ -148,7 +150,7 @@ fun TimeScrubberTrack(
                                     // recentre will look.
                                     if (dragging) scrub(fraction)
                                     if (!change.pressed) {
-                                        if (!dragging && hit != null) tickTap(currentTicks[hit])
+                                        if (!dragging && tapped != null) tickTap(tapped)
                                         break
                                     }
                                 }
@@ -165,6 +167,20 @@ fun TimeScrubberTrack(
             nowFraction?.let { drawNowMark(it, style) }
             drawThumb(thumbFraction, style)
         }
+    }
+}
+
+/** Its own composable so a clock tick, which changes only the thumb, skips redrawing it. */
+@Composable
+private fun OverlayLayer(
+    window: TimeSpan,
+    overlay: ScrubberOverlayState?,
+    zone: TimeZone,
+    style: TrackStyle,
+) {
+    Canvas(Modifier.fillMaxSize()) {
+        drawTrough(style)
+        overlay?.let { drawOverlay(window, it, zone, style) }
     }
 }
 
@@ -269,15 +285,20 @@ private fun DrawScope.drawOverlay(
     }
 }
 
-/** The x extent of the local [date], clamped to the track. */
+/**
+ * The x extent of the local [date], clamped to the track. `toInstant` returns kotlin.time.Instant
+ * under the iOS compat build of kotlinx-datetime (skymap.DatetimeCompat), hence the conversion.
+ */
+@OptIn(ExperimentalTime::class)
 private fun DrawScope.dayColumn(
     window: TimeSpan,
     date: LocalDate,
     zone: TimeZone,
 ): Pair<Float, Float> {
-    val start = date.atTime(0, 0).toInstant(zone)
-    val end = date.plus(1, DateTimeUnit.DAY).atTime(0, 0).toInstant(zone)
-    return timeX(window, start) to timeX(window, end)
+    val start = date.atTime(0, 0).toInstant(zone).toEpochMilliseconds()
+    val end = date.plus(1, DateTimeUnit.DAY).atTime(0, 0).toInstant(zone).toEpochMilliseconds()
+    return timeX(window, Instant.fromEpochMilliseconds(start)) to
+        timeX(window, Instant.fromEpochMilliseconds(end))
 }
 
 private fun DrawScope.drawNowMark(
