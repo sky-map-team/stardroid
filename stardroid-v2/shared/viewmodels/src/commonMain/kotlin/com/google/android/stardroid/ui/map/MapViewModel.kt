@@ -982,6 +982,7 @@ class MapViewModel(
     ) {
         if (_referenceFrame.value != ReferenceFrame.MANUAL) return
         stopFling()
+        stopLeveling()
         val targetLos = direction.normalized()
         if (targetLos == Vector3.ZERO) return
         val start = _camera.value
@@ -1005,15 +1006,38 @@ class MapViewModel(
                             .coerceIn(0.0, 1.0)
                     val eased = t * t * (3.0 - 2.0 * t)
                     val rotation = rotationMatrix(angleDeg * eased, axis)
+                    val los = (rotation * start.lineOfSight).normalized()
+                    val carriedUp = (rotation * start.up).normalized()
+                    // With auto-level on, roll the carried up towards the level up in step with
+                    // the swing (#1597). Recomputed per frame: during a time-travel glide the
+                    // zenith moves with the clock. Any residue is left to the leveler below.
+                    val up = if (autoLevelHorizon) levelledUp(carriedUp, los, eased) else carriedUp
                     // Copied from the current camera, not [start], to keep the latest ground frame.
                     _camera.value =
                         _camera.value.copy(
-                            lineOfSight = (rotation * start.lineOfSight).normalized(),
-                            up = (rotation * start.up).normalized(),
+                            lineOfSight = los,
+                            up = up,
                             fovDeg = start.fovDeg + (targetFov - start.fovDeg) * eased,
                         )
                 }
+                startLeveling()
             }
+    }
+
+    /** [up] rolled about [los] by [fraction] of the way to the zenith-level up. */
+    private fun levelledUp(
+        up: Vector3,
+        los: Vector3,
+        fraction: Double,
+    ): Vector3 {
+        val zenith = localFrame.value.up
+        val projected = zenith - los * (zenith dot los)
+        // Looking (nearly) straight up or down: no defined level, as in the leveler.
+        if (projected.length2 < LEVEL_DEGENERATE_TOL) return up
+        val target = projected.normalized()
+        val sinAngle = (up cross target) dot los
+        val angleDeg = atan2(sinAngle, up dot target) * RADIANS_TO_DEGREES
+        return (rotationMatrix(-angleDeg * fraction, los) * up).normalized()
     }
 
     /**
@@ -1041,6 +1065,10 @@ class MapViewModel(
             }
             return
         }
+        startLeveling()
+    }
+
+    private fun startLeveling() {
         if (_referenceFrame.value != ReferenceFrame.MANUAL || !autoLevelHorizon) return
         stopLeveling()
         levelJob =

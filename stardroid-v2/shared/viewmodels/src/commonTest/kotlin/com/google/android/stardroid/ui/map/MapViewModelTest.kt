@@ -823,6 +823,37 @@ class MapViewModelTest {
         }
 
     @Test
+    fun `aimAt arrives level when auto-level is on`() =
+        testScope.runCurrentTest {
+            val vm = viewModel(sensors = false)
+            runCurrent()
+            val target = Vector3(0.6, 0.5, 0.3)
+            vm.aimAt(target)
+            // The slew itself ends level; the leveler hand-off has nothing left to do.
+            advanceTimeBy(MapViewModel.SLEW_MILLIS + 50)
+            runCurrent()
+            val cam = vm.camera.value
+            val zenith = SkyModel.localFrame(TIME, LocationController.DEFAULT_LOCATION).up
+            val level = (zenith - cam.lineOfSight * (zenith dot cam.lineOfSight)).normalized()
+            assertThat(cam.up.distanceTo(level)).isLessThan(0.01)
+        }
+
+    @Test
+    fun `aimAt leaves the carried roll alone when auto-level is off`() =
+        testScope.runCurrentTest {
+            val vm = viewModel(sensors = false)
+            settings.setAutoLevelHorizon(false)
+            runCurrent()
+            vm.aimAt(Vector3(0.6, 0.5, 0.3))
+            advanceTimeBy(SLEW_SETTLE_MILLIS)
+            runCurrent()
+            val cam = vm.camera.value
+            val zenith = SkyModel.localFrame(TIME, LocationController.DEFAULT_LOCATION).up
+            val level = (zenith - cam.lineOfSight * (zenith dot cam.lineOfSight)).normalized()
+            assertThat(cam.up.distanceTo(level)).isGreaterThan(0.01)
+        }
+
+    @Test
     fun `aimAt eases to a clamped search FOV`() =
         testScope.runCurrentTest {
             val vm = viewModel(sensors = false)
@@ -856,6 +887,8 @@ class MapViewModelTest {
     fun `aimAt slews through an exact about-face`() =
         testScope.runCurrentTest {
             val vm = viewModel(sensors = false)
+            settings.setAutoLevelHorizon(false)
+            runCurrent()
             // Antiparallel to the initial line of sight: the cross product vanishes and the
             // slew pivots about the current up instead.
             vm.aimAt(Vector3(-1.0, 0.0, 0.0))
