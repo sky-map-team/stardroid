@@ -36,11 +36,13 @@ import com.google.android.stardroid.catalog.SatelliteIds
 import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.catalog.TypeCode
+import com.google.android.stardroid.data.satellites.ElementFreshness
 import com.google.android.stardroid.layers.CatalogLayers
 import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.layers.SolarSystemLayer
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RaDec
+import com.google.android.stardroid.satellites.SatelliteUiStatus
 import com.google.android.stardroid.satellites.TrackedSatellite
 import com.google.android.stardroid.search.FakeSearchEntryStore
 import com.google.android.stardroid.search.RECENT_SEARCHES_LIMIT
@@ -187,6 +189,14 @@ class SearchViewModelTest {
 
     private var tonightPassList = listOf<SatellitePass>()
 
+    private val satelliteStatus = MutableStateFlow<SatelliteUiStatus?>(null)
+
+    private val stationNames =
+        mapOf(
+            SatelliteLayer.ISS_NORAD_ID to listOf("International Space Station", "ISS"),
+            SatelliteLayer.TIANGONG_NORAD_ID to listOf("Tiangong Space Station", "CSS"),
+        )
+
     private fun viewModel(): SearchViewModel =
         SearchViewModel(
             catalog = {
@@ -214,6 +224,8 @@ class SearchViewModelTest {
             savedObjects = savedObjects,
             satellitesEnabled = { satellitesFlag },
             tonightPasses = { tonightPassList },
+            satelliteStatus = satelliteStatus,
+            stationNames = { stationNames[it].orEmpty() },
             zone = { TimeZone.UTC },
             computeContext = EmptyCoroutineContext,
         ).also { createdViewModels += it }
@@ -1582,6 +1594,142 @@ class SearchViewModelTest {
             vm.select(SIRIUS_HIT, SearchSource.SAVED)
             runCurrent()
             assertThat(vm.allSavedShown.value).isFalse()
+        }
+
+    /** The flag on and nothing downloaded: search.md decision 14's starting point. */
+    private fun noOrbitData() {
+        satellitesFlag = true
+        satelliteStatus.value = SatelliteUiStatus(ElementFreshness.ABSENT)
+    }
+
+    private fun TestScope.browse(
+        vm: SearchViewModel,
+        category: BrowseCategory,
+    ): SearchResults {
+        backgroundScope.launch { vm.results.collect {} }
+        vm.setCategory(category)
+        runCurrent()
+        return vm.results.value
+    }
+
+    @Test
+    fun `with no orbit data a station's name offers to turn satellites on`() =
+        testScope.runCurrentTest {
+            noOrbitData()
+
+            val results = search(viewModel(), "iss")
+
+            assertThat(results.satelliteOffers)
+                .containsExactly(
+                    SatelliteOffer(
+                        SatelliteLayer.ISS_NORAD_ID,
+                        "International Space Station",
+                        downloading = false,
+                    ),
+                )
+            assertThat(results.rows).isEmpty()
+            assertThat(results.isEmpty).isFalse()
+        }
+
+    @Test
+    fun `an offer matches every station a query names and no other query`() =
+        testScope.runCurrentTest {
+            noOrbitData()
+            val vm = viewModel()
+
+            assertThat(search(vm, "space").satelliteOffers.map { it.noradId })
+                .containsExactly(SatelliteLayer.ISS_NORAD_ID, SatelliteLayer.TIANGONG_NORAD_ID)
+                .inOrder()
+            assertThat(search(vm, "sirius").satelliteOffers).isEmpty()
+        }
+
+    @Test
+    fun `the satellites chip offers every station when there is no orbit data`() =
+        testScope.runCurrentTest {
+            noOrbitData()
+
+            val results = browse(viewModel(), BrowseCategory.SATELLITES)
+
+            assertThat(results.satelliteOffers.map { it.noradId })
+                .containsExactly(SatelliteLayer.ISS_NORAD_ID, SatelliteLayer.TIANGONG_NORAD_ID)
+            assertThat(results.isEmpty).isFalse()
+        }
+
+    @Test
+    fun `another chip shows no offer`() =
+        testScope.runCurrentTest {
+            noOrbitData()
+            val vm = viewModel()
+
+            assertThat(browse(vm, BrowseCategory.PLANETS).satelliteOffers).isEmpty()
+            assertThat(search(vm, "iss").satelliteOffers).isEmpty()
+        }
+
+    @Test
+    fun `no offer with the flag off - or once orbit data is downloaded`() =
+        testScope.runCurrentTest {
+            noOrbitData()
+            satellitesFlag = false
+            assertThat(search(viewModel(), "iss").satelliteOffers).isEmpty()
+
+            satellitesFlag = true
+            satelliteStatus.value = SatelliteUiStatus(ElementFreshness.STALE)
+            assertThat(search(viewModel(), "iss").satelliteOffers).isEmpty()
+        }
+
+    @Test
+    fun `an offer waits for the download only with both the layer and consent on`() =
+        testScope.runCurrentTest {
+            noOrbitData()
+            settings.setLayerEnabled(SatelliteLayer.LAYER_ID, enabled = true)
+            val vm = viewModel()
+
+            // Consent off: nothing will download, so the offer stays tappable.
+            assertThat(search(vm, "iss").satelliteOffers.single().downloading).isFalse()
+
+            settings.setSatelliteDataEnabled(true)
+            runCurrent()
+            assertThat(vm.results.value.satelliteOffers.single().downloading).isTrue()
+        }
+
+    @Test
+    fun `taking the offer turns on the layer and consent and logs the layer switch`() =
+        testScope.runCurrentTest {
+            noOrbitData()
+            val vm = viewModel()
+            search(vm, "iss")
+
+            vm.turnOnSatellites()
+            runCurrent()
+
+            assertThat(settings.satelliteDataEnabled.first()).isTrue()
+            assertThat(settings.layerEnabled(SatelliteLayer.LAYER_ID, false).first()).isTrue()
+            assertThat(vm.results.value.satelliteOffers.single().downloading).isTrue()
+            val event = analytics.events.single()
+            assertThat(event.name).isEqualTo(AnalyticsEvents.LAYER_TOGGLED_EVENT)
+            assertThat(event.params)
+                .containsExactly(
+                    AnalyticsEvents.LAYER_TOGGLED_NAME,
+                    SatelliteLayer.LAYER_ID.id,
+                    AnalyticsEvents.LAYER_TOGGLED_ENABLED,
+                    "true",
+                )
+        }
+
+    @Test
+    fun `the data landing turns the offer into a result in place`() =
+        testScope.runCurrentTest {
+            noOrbitData()
+            val vm = viewModel()
+            assertThat(search(vm, "iss").satelliteOffers).hasSize(1)
+
+            trackedSatellites = listOf(ISS)
+            satelliteStatus.value = SatelliteUiStatus(ElementFreshness.FRESH)
+            runCurrent()
+
+            assertThat(vm.results.value.satelliteOffers).isEmpty()
+            assertThat(vm.hits().map { it.id }).containsExactly(ISS_HIT.id)
+            assertThat(vm.target.value).isNull()
         }
 
     /** Comfortably past SearchViewModel's 150 ms debounce window. */

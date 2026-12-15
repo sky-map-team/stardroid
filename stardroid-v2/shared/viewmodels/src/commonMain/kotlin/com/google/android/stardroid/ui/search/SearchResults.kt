@@ -29,9 +29,21 @@ data class SearchResults(
     val rows: List<SearchRow> = emptyList(),
     val coordinates: CoordinateRow? = null,
     val nearThere: List<SearchRow> = emptyList(),
+    val satelliteOffers: List<SatelliteOffer> = emptyList(),
 ) {
-    val isEmpty: Boolean get() = rows.isEmpty() && coordinates == null
+    val isEmpty: Boolean get() = rows.isEmpty() && coordinates == null && satelliteOffers.isEmpty()
 }
+
+/**
+ * A tracked station search can't list because no orbit data is downloaded (search.md, decision
+ * 14). While [downloading], the layer and consent are on and the data is on its way; otherwise a
+ * tap turns them on.
+ */
+data class SatelliteOffer(
+    val noradId: Int,
+    val name: String,
+    val downloading: Boolean,
+)
 
 /** One result: the hit, whether it can be seen (null when unknown), and for Near there how far. */
 data class SearchRow(
