@@ -304,6 +304,33 @@ mark is drawn only when the present falls inside the window.
 At 1 day/sec and faster the sky must show whole-day steps, not a whirl. `TimeTravelClock`
 already does this; the new controls must keep it, including for a flung rate that fast.
 
+### Playback model (as built)
+
+- `TimeTravelClock.setRate` sets any of the thirteen ladder speeds directly; anything else is
+  refused. The ladder array stays private: callers pass the public rate constants (negated for
+  backward), ±1 or 0, so `rateLabel` matches every one of them.
+- A speed set this way is pinned: nothing decays it. At 1 day/sec and beyond it still steps in
+  whole days and keeps the sub-day remainder between ticks, so the clock neither runs slow nor
+  stalls.
+- Every speed change (set, a ladder step, pause) first banks the time played at the old speed,
+  then starts the new one from the wall's now. A speed chosen after a long frozen spell no
+  longer multiplies that whole gap. Leaving a whole-day speed drops its unshown remainder, so
+  the new speed starts from the time on screen; setting the same speed again keeps it. A
+  change during the outbound glide banks nothing, since arrival starts play from the target.
+- `TimeController.play` resumes the last non-zero speed used this session, from the menu or a
+  ladder step; the first time it is 10 minutes/sec. Pausing, a seek and a new trip all stop time
+  but keep that speed for the next Play.
+- `TimeTravelViewModel`: `setRate`, `play`, `pauseTime`, `togglePlay`, and `stopOrReturn`, the
+  pill's tap, which stops time if it is playing and otherwise returns to the present (nothing
+  on the wall clock). Dragging stops playback and time stays paused after release.
+- While playing, the window pages along: when time leaves it, it recentres on that time. This
+  runs on the readout's ticks (`currentTime`), so only while the player collects them. Tonight
+  holds whole nights: going forward, past a night's end it moves to the night containing the
+  time or the next one, and waits there through the day; going back, past a night's start it
+  moves to the night containing the time or the one before. The midnight-sun window is the 24
+  hours centred on the time, like any recentre. This is for pinned speeds; whether a fling
+  clamps at the edge instead ("Running off the end", above) is settled with the fling (#1566).
+
 ## Part 3 — Trails
 
 **Trails are a standalone feature that time travel makes more powerful — not a time-travel
@@ -730,7 +757,7 @@ longer jitter when time jumps (found while dragging on a device).
 Still to build:
 
 6. Draw the bands, object strip and tappable event ticks (#1563).
-7. The playback model with pinned named speeds (#1564).
+7. The playback model with pinned named speeds (#1564): built, see "Playback model (as built)".
 8. Play/pause, the rate pill and the speed menu (#1565).
 9. Fling to play, droppable (#1566).
 
