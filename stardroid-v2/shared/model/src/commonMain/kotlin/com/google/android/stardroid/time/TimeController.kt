@@ -89,6 +89,8 @@ class TimeController(
     /** The travel playback rate in simulated seconds per wall second; 0 while frozen. */
     val rateSecondsPerSecond: StateFlow<Double> = _rateSecondsPerSecond.asStateFlow()
 
+    private var lastPlayedRate = TimeTravelClock.SECONDS_PER_10_MINUTES
+
     /** The current instant on the app clock (travel-aware). */
     fun now(): Instant = Instant.fromEpochMilliseconds(clock.timeInMillisSinceEpoch())
 
@@ -132,7 +134,7 @@ class TimeController(
                 _trip.value = TimeTravelTrip(now(), (_trip.value?.number ?: 0) + 1)
             }
             clock.goTimeTravel(target.toEpochMilliseconds())
-            _rateSecondsPerSecond.value = travelClock.rateSecondsPerSecond
+            publishRate()
             _state.value = TimeTravelState.TRANSITIONING
         }
 
@@ -144,7 +146,7 @@ class TimeController(
         lock.withLock {
             if (_state.value == TimeTravelState.REAL_TIME) return@withLock
             clock.jumpTo(target.toEpochMilliseconds())
-            _rateSecondsPerSecond.value = travelClock.rateSecondsPerSecond
+            publishRate()
             _state.value = TimeTravelState.TRAVELLING
         }
 
@@ -157,21 +159,41 @@ class TimeController(
 
     fun accelerate() =
         lock.withLock {
-            travelClock.accelerate()
-            _rateSecondsPerSecond.value = travelClock.rateSecondsPerSecond
+            changeRate { travelClock.accelerate() }
         }
 
     fun decelerate() =
         lock.withLock {
-            travelClock.decelerate()
-            _rateSecondsPerSecond.value = travelClock.rateSecondsPerSecond
+            changeRate { travelClock.decelerate() }
         }
+
+    /** Plays at one of the ladder's named speeds, pinned: it holds until changed. */
+    fun setRate(rateSecondsPerSecond: Double) =
+        lock.withLock {
+            changeRate { travelClock.setRate(rateSecondsPerSecond) }
+        }
+
+    /** Plays at the last non-zero speed of this session, or 10 minutes/sec the first time. */
+    fun play() = lock.withLock { setRate(lastPlayedRate) }
 
     fun pauseTime() =
         lock.withLock {
-            travelClock.pause()
-            _rateSecondsPerSecond.value = travelClock.rateSecondsPerSecond
+            changeRate { travelClock.pause() }
         }
+
+    private inline fun changeRate(change: () -> Unit) {
+        // A speed change banks the time played so far, but time played during the glide is never
+        // shown (arrival re-anchors), so it must not be banked either.
+        if (_state.value == TimeTravelState.TRANSITIONING) travelClock.resetAnchor()
+        change()
+        publishRate()
+    }
+
+    private fun publishRate() {
+        val rate = travelClock.rateSecondsPerSecond
+        if (rate != 0.0) lastPlayedRate = rate
+        _rateSecondsPerSecond.value = rate
+    }
 
     /** TRANSITIONING resolves to TRAVELLING inside the pacer — no scope of its own needed. */
     private fun promoteArrival() =

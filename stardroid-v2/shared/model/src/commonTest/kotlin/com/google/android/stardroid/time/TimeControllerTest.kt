@@ -19,6 +19,8 @@ import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.datetime.Instant
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 
 /**
  * The wall clock is the test scheduler's virtual time (offset to a plausible epoch), so
@@ -316,6 +318,103 @@ class TimeControllerTest {
                 runCurrent()
             }
             assertThat(times).containsExactlyElementsIn(seeks).inOrder()
+        }
+
+    @Test
+    fun `play starts at ten minutes per second the first time`() =
+        runTest {
+            val controller = controller()
+            collectTimes(controller, mutableListOf())
+            val target = instantAt(5_000_000L)
+            arriveAt(controller, target)
+
+            controller.play()
+            assertThat(controller.rateSecondsPerSecond.value)
+                .isEqualTo(TimeTravelClock.SECONDS_PER_10_MINUTES)
+            advanceTimeBy(1_000L)
+            assertThat(controller.now()).isEqualTo(target + 10.minutes)
+        }
+
+    @Test
+    fun `play resumes the last speed used`() =
+        runTest {
+            val controller = controller()
+            collectTimes(controller, mutableListOf())
+            arriveAt(controller, instantAt(5_000_000L))
+
+            controller.setRate(-TimeTravelClock.SECONDS_PER_DAY)
+            assertThat(controller.rateSecondsPerSecond.value)
+                .isEqualTo(-TimeTravelClock.SECONDS_PER_DAY)
+            controller.pauseTime()
+            assertThat(controller.rateSecondsPerSecond.value).isEqualTo(0.0)
+            controller.play()
+            assertThat(controller.rateSecondsPerSecond.value)
+                .isEqualTo(-TimeTravelClock.SECONDS_PER_DAY)
+
+            // A step on the ladder counts as a speed used; stopping on it does not.
+            controller.accelerate()
+            controller.setRate(0.0)
+            controller.play()
+            assertThat(controller.rateSecondsPerSecond.value)
+                .isEqualTo(-TimeTravelClock.SECONDS_PER_HOUR)
+        }
+
+    @Test
+    fun `play after a seek or a new trip resumes the speed from before`() =
+        runTest {
+            val controller = controller()
+            collectTimes(controller, mutableListOf())
+            arriveAt(controller, instantAt(5_000_000L))
+            controller.setRate(TimeTravelClock.SECONDS_PER_HOUR)
+
+            controller.seekTo(instantAt(6_000_000L))
+            assertThat(controller.rateSecondsPerSecond.value).isEqualTo(0.0)
+            controller.play()
+            assertThat(controller.rateSecondsPerSecond.value)
+                .isEqualTo(TimeTravelClock.SECONDS_PER_HOUR)
+
+            controller.returnToRealTime()
+            arriveAt(controller, instantAt(7_000_000L))
+            assertThat(controller.rateSecondsPerSecond.value).isEqualTo(0.0)
+            controller.play()
+            assertThat(controller.rateSecondsPerSecond.value)
+                .isEqualTo(TimeTravelClock.SECONDS_PER_HOUR)
+        }
+
+    @Test
+    fun `a set speed plays the bus on without decaying`() =
+        runTest {
+            val controller = controller()
+            val times = mutableListOf<Instant>()
+            collectTimes(controller, times)
+            val target = instantAt(5_000_000L)
+            arriveAt(controller, target)
+
+            controller.setRate(TimeTravelClock.SECONDS_PER_HOUR)
+            advanceTimeBy(60_000L)
+            runCurrent()
+            assertThat(controller.rateSecondsPerSecond.value)
+                .isEqualTo(TimeTravelClock.SECONDS_PER_HOUR)
+            assertThat(controller.now()).isEqualTo(target + 60.hours)
+            assertThat(times.last()).isGreaterThan(target + 59.hours)
+        }
+
+    @Test
+    fun `speeds changed during the glide arrive without a jump`() =
+        runTest {
+            val controller = controller()
+            collectTimes(controller, mutableListOf())
+            val target = instantAt(5_000_000L)
+            controller.goTimeTravel(target)
+            controller.setRate(TimeTravelClock.SECONDS_PER_HOUR)
+            advanceTimeBy(1_000L)
+            controller.setRate(TimeTravelClock.SECONDS_PER_10_MINUTES)
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS)
+            runCurrent()
+            assertThat(controller.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+            // Arrival is about 1.5 s back, so about 15 minutes played since, not the glide's hour.
+            assertThat(controller.now()).isAtMost(target + 20.minutes)
+            assertThat(controller.now()).isAtLeast(target)
         }
 
     @Test
