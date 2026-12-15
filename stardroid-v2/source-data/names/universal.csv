@@ -24,6 +24,7 @@ dso/helix_nebula,NGC 7293,0
 dso/horsehead_nebula,Barnard 33,0
 dso/horsehead_nebula,B33,0
 dso/horsehead_nebula,LDN 1630,0
+dso/horsehead_nebula,IC 434,0
 dso/hyades,Caldwell 41,0
 dso/hyades,Mel 25,0
 dso/hyades,Melotte 25,0
@@ -5434,3 +5435,26 @@ star/vega,α Lyr,0
 star/vindemiatrix,47 Vir,0
 star/vindemiatrix,Epsilon Virginis,0
 star/vindemiatrix,ε Vir,0
+star/mira,ο Cet,0
+star/mira,68 Cet,0
+star/j195034+325451,χ Cyg,0
+star/j195034+325451,17 Cyg,0
+star/j104504-594103,η Car,0
+star/j094733+112544,R Leo,0
+dso/ngc_1433,NGC 1433,1
+dso/ic_1101,IC 1101,1
+dso/gaia_bh1,Gaia BH1,1
+dso/gaia_bh2,Gaia BH2,1
+dso/gaia_bh3,Gaia BH3,1
+dso/crab_pulsar,PSR B0531+21,0
+dso/crab_pulsar,PSR J0534+2200,0
+dso/vela_pulsar,PSR B0833-45,0
+dso/vela_pulsar,PSR J0835-4510,0
+dso/geminga,PSR J0633+1746,0
+dso/psr_b1919_21,PSR B1919+21,1
+dso/psr_b1919_21,CP 1919,0
+dso/psr_j0108_1431,PSR J0108-1431,1
+dso/j1407b,J1407b,1
+dso/j1407b,V1400 Cen b,0
+dso/kepler_22b,Kepler-22b,1
+dso/kepler_452b,Kepler-452b,1

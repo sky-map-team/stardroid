@@ -60,7 +60,7 @@ Entirely offline — no network needed for anything below.
 
 | | |
 |---|---|
-| Stars | **3,186** |
+| Stars | **3,191** |
 | …searchable by name or designation | **2,195** |
 | …carrying a proper name on the map | **324** (268 of them new IAU names) |
 | Deep-sky objects | **135** |

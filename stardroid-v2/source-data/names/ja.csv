@@ -18,6 +18,7 @@ constellation/canis_minor,こいぬ座,1
 constellation/capricornus,やぎ座,1
 constellation/carina,りゅうこつ座,1
 constellation/cassiopeia,カシオペヤ座,1
+constellation/cassiopeia,カシオペア座,0
 constellation/centaurus,ケンタウルス座,1
 constellation/cepheus,ケフェウス座,1
 constellation/cetus,くじら座,1
@@ -25,6 +26,7 @@ constellation/chamaeleon,カメレオン座,1
 constellation/circinus,コンパス座,1
 constellation/columba,はと座,1
 constellation/coma_berenices,かみのけ座,1
+constellation/coma_berenices,髪の毛座,0
 constellation/corona_australis,みなみのかんむり座,1
 constellation/corona_borealis,かんむり座,1
 constellation/corvus,からす座,1
@@ -38,6 +40,7 @@ constellation/equuleus,こうま座,1
 constellation/eridanus,エリダヌス座,1
 constellation/fornax,ろ座,1
 constellation/gemini,ふたご座,1
+constellation/gemini,双子座,0
 constellation/grus,つる座,1
 constellation/hercules,ヘルクレス座,1
 constellation/horologium,とけい座,1
@@ -46,6 +49,7 @@ constellation/hydrus,みずへび座,1
 constellation/indus,インディアン座,1
 constellation/lacerta,とかげ座,1
 constellation/leo,しし座,1
+constellation/leo,獅子座,0
 constellation/leo_minor,こじし座,1
 constellation/lepus,うさぎ座,1
 constellation/libra,てんびん座,1
@@ -84,6 +88,7 @@ constellation/triangulum,さんかく座,1
 constellation/triangulum_australe,みなみのさんかく座,1
 constellation/tucana,きょしちょう座,1
 constellation/ursa_major,おおぐま座,1
+constellation/ursa_major,北斗七星,0
 constellation/ursa_minor,こぐま座,1
 constellation/vela,ほ座,1
 constellation/virgo,おとめ座,1
@@ -132,6 +137,7 @@ dso/m44,蜂の巣星団,1
 dso/m44,プレセペ星団,0
 dso/m45,プレアデス星団,1
 dso/m45,すばる,0
+dso/m45,スバル,0
 dso/m51,渦状銀河,1
 dso/m57,環状星雲,1
 dso/m6,蝶々星団,1

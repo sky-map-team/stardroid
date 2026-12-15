@@ -596,6 +596,14 @@
    "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
    "observing_note": "A loose scatter of faint stars about nine full Moons across, best under dark skies. Too big for a telescope: the eye and binoculars show it best."
   },
+  "dso/crab_pulsar": {
+   "description": "The Crab Pulsar is the neutron star left by the supernova of 1054 that also made the Crab Nebula. It spins about 30 times a second, sweeping beams of radiation past Earth on every turn.",
+   "fun_fact": "It is one of very few pulsars seen in visible light, and its spin is slowing by about 38 nanoseconds a day.",
+   "distance": "~6,200 light-years",
+   "size": "~20 km across",
+   "mass": "1.5–2.5 solar masses",
+   "search_subtext": "In the Crab Nebula"
+  },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1 is a stellar-mass black hole about 7,200 light-years away in Cygnus, and one of the strongest X-ray sources in the sky. It forms a binary system with the blue supergiant star HDE 226868, orbiting each other every 5.6 days. The black hole strips gas from its companion, forming a superhot accretion disc that blazes in X-rays.",
    "fun_fact": "Cygnus X-1 was the first object widely accepted as a black hole. In 1975, Stephen Hawking made a famous scientific wager with Kip Thorne that it was NOT a black hole, a bet he later conceded.",
@@ -623,6 +631,33 @@
    "distance": "~5,000 light-years",
    "size": "~2 light-years across",
    "image_credit": "NASA, ESA, CSA, STScI/Joseph DePasquale"
+  },
+  "dso/gaia_bh1": {
+   "description": "Gaia BH1 is one of the nearest known black holes to Earth, a dormant one in Ophiuchus. It gives off no light: it was found from the wobble of the Sun-like star that orbits it, measured by the Gaia space telescope.",
+   "fun_fact": "The black hole has about nine times the mass of the Sun but an event horizon with a radius of only about 28 km.",
+   "distance": "~1,560 light-years",
+   "mass": "~9.3 solar masses",
+   "search_subtext": "Dormant black hole"
+  },
+  "dso/gaia_bh2": {
+   "description": "Gaia BH2 is a dormant black hole in Centaurus, orbited by a red giant star. It was the second black hole found from the Gaia space telescope's precise star positions.",
+   "fun_fact": "The black hole is invisible; only the star's slow orbit around nothing reveals it.",
+   "distance": "~3,800 light-years",
+   "mass": "~8.9 solar masses",
+   "search_subtext": "Dormant black hole"
+  },
+  "dso/gaia_bh3": {
+   "description": "Gaia BH3 is a dormant black hole in Aquila, found in 2024 from the orbit of an old giant star around it. When it was found, it was the most massive stellar black hole known in our galaxy.",
+   "fun_fact": "At about 33 solar masses it is more than three times heavier than Gaia BH1, yet it lies only about 1,900 light-years away.",
+   "distance": "~1,900 light-years",
+   "mass": "~33 solar masses",
+   "search_subtext": "Dormant black hole"
+  },
+  "dso/geminga": {
+   "description": "Geminga is a nearby neutron star in Gemini that shines strongly in gamma rays but gives off almost no radio waves. It spins about four times a second.",
+   "fun_fact": "Its name is short for \"Gemini gamma-ray source\" and also means \"it's not there\" in the Milanese dialect of its discoverer, because for years nothing could be seen at its position.",
+   "distance": "~815 light-years",
+   "search_subtext": "Gamma-ray pulsar"
   },
   "dso/ghost_of_jupiter": {
    "description": "The Ghost of Jupiter is a bright planetary nebula in Hydra whose apparent size is similar to the planet Jupiter — hence its name. At magnitude 8.6 it is one of the most accessible planetary nebulae in the sky for small telescopes, showing a clear disk and a hint of colour in moderate apertures.",
@@ -660,6 +695,19 @@
    "image_credit": "NOIRLab/NSF/AURA",
    "observing_note": "A V of stars that forms the face of Taurus, with orange Aldebaran at one tip. Binoculars fill with its stars."
   },
+  "dso/ic_1101": {
+   "description": "IC 1101 is a supergiant elliptical galaxy at the heart of the galaxy cluster Abell 2029 in Virgo, and one of the largest galaxies known.",
+   "fun_fact": "Its diffuse core is the largest of any galaxy known, and its black hole may weigh tens of billions of Suns.",
+   "distance": "~1.1 billion light-years",
+   "size": "~1.7 million light-years across",
+   "search_subtext": "One of the largest known galaxies"
+  },
+  "dso/j1407b": {
+   "description": "J1407b is a giant planet or brown dwarf with an enormous ring system, nicknamed \"Super Saturn\". In 2007 its rings passed in front of the young star V1400 Centauri, dimming it for 56 days. It probably does not orbit that star but drifts through space on its own.",
+   "fun_fact": "Its rings span a radius of about 90 million km, roughly 200 times larger than Saturn's E Ring.",
+   "mass": "5–20 Jupiter masses",
+   "search_subtext": "\"Super Saturn\" with giant rings"
+  },
   "dso/jewel_box": {
    "description": "The Jewel Box (NGC 4755) is a young, brilliant open cluster in the constellation Crux, easily visible to the naked eye as a hazy fourth-magnitude patch just southeast of Mimosa. When viewed through a telescope, its stars blaze in vivid contrasting colours — deep blue supergiants alongside a striking red supergiant — earning it the name John Herschel gave it: a superb piece of fancy jewellery. At only 14–16 million years old, it is one of the youngest and most colourful clusters in the sky.",
    "fun_fact": "The cluster's standout red star, κ Crucis, is a red supergiant so luminous it outshines the Sun by more than 100,000 times — a vivid reminder that star clusters are not all the same colour.",
@@ -667,6 +715,21 @@
    "size": "~19 light-years across",
    "image_credit": "ESO/Y. Beletsky",
    "observing_note": "Next to the Southern Cross, a small, bright knot of stars in binoculars. A telescope shows their colors, with one orange star among the blue-white."
+  },
+  "dso/kepler_22b": {
+   "description": "Kepler-22b orbits a Sun-like star in Cygnus once every 290 days. Found by NASA's Kepler telescope, it was the first known transiting planet in the habitable zone of a Sun-like star.",
+   "fun_fact": "It is about twice the size of Earth, but nobody knows yet whether it is rocky, watery or gassy.",
+   "distance": "~640 light-years",
+   "size": "~2.1 Earth radii",
+   "search_subtext": "Planet in the habitable zone"
+  },
+  "dso/kepler_452b": {
+   "description": "Kepler-452b is a candidate super-Earth in Cygnus that orbits a Sun-like star in its habitable zone, with a year of 385 days. It was announced in 2015 as Earth's \"older cousin\", though later studies have questioned whether it is real.",
+   "fun_fact": "It was the first potentially rocky super-Earth found in the habitable zone of a star very like the Sun.",
+   "distance": "~1,800 light-years",
+   "size": "~1.6 Earth radii",
+   "mass": "~5 Earth masses",
+   "search_subtext": "Candidate Earth-like planet"
   },
   "dso/lmc": {
    "description": "The Large Magellanic Cloud is an irregular satellite galaxy of the Milky Way, visible to the naked eye as a detached, glowing patch of sky. It is one of our closest galactic neighbors and one of the most active star-forming galaxies in the Local Group.",
@@ -1420,6 +1483,11 @@
    "image_credit": "ESO",
    "observing_note": "Beside the Small Magellanic Cloud, a fuzzy star to the eye. Binoculars show a bright, concentrated ball of light."
   },
+  "dso/ngc_1433": {
+   "description": "NGC 1433 is a barred spiral galaxy in Horologium with a bright ring of star formation around its central bar. Its active core makes it a Seyfert galaxy, and its portraits by the James Webb Space Telescope made it famous.",
+   "fun_fact": "Its core drives the smallest molecular outflow ever observed in a galaxy beyond our own.",
+   "distance": "~46 million light-years"
+  },
   "dso/ngc_2903": {
    "description": "NGC 2903 is a bright barred spiral galaxy in Leo, often called \"the Messier object that Messier missed\" — it is one of the most prominent galaxies in the sky not included in his famous catalogue. At magnitude 8.9 it is easily visible in binoculars and shows beautiful spiral structure in moderate telescopes.",
    "fun_fact": "NGC 2903 has one of the highest concentrations of star-forming \"hotspots\" known in a galaxy's central bar region — dense clusters of young massive stars lit up by intense star formation. It is used as a benchmark for studying starburst activity in barred spiral galaxies.",
@@ -1467,6 +1535,19 @@
    "mass": "~0.12 solar masses",
    "spectral_class": "M5.5Ve",
    "search_subtext": "Nearest star to the Sun"
+  },
+  "dso/psr_b1919_21": {
+   "description": "PSR B1919+21 in Vulpecula was the first pulsar ever discovered, by Jocelyn Bell Burnell on 28 November 1967. It pulses every 1.337 seconds.",
+   "fun_fact": "Its regular pulses were so unexpected that it was nicknamed LGM-1, for \"little green men\". A plot of its pulses became the cover of Joy Division's album Unknown Pleasures.",
+   "distance": "~1,000 light-years",
+   "mass": "~1.4 solar masses",
+   "search_subtext": "The first pulsar discovered"
+  },
+  "dso/psr_j0108_1431": {
+   "description": "PSR J0108-1431 is one of the closest known pulsars, in Cetus. It spins slowly, once every 0.8 seconds.",
+   "fun_fact": "About 166 million years old, it is young for a neutron star but very old for a pulsar.",
+   "distance": "~424 light-years",
+   "search_subtext": "Old, nearby pulsar"
   },
   "dso/r136a1": {
    "description": "R136a1 is among the most massive and luminous stars known, a hot Wolf-Rayet star in the dense cluster R136 at the heart of the Tarantula Nebula in the Large Magellanic Cloud, about 163,000 light-years away.",
@@ -1570,6 +1651,12 @@
    "fun_fact": "Its western arc, NGC 6960, is nicknamed the Witch's Broom and passes in front of the naked-eye star 52 Cygni.",
    "distance": "~2,400 light-years",
    "size": "~130 light-years across"
+  },
+  "dso/vela_pulsar": {
+   "description": "The Vela Pulsar is a neutron star in Vela left by a supernova that exploded roughly 11,000 to 12,000 years ago. It spins about 11 times a second and is one of the brightest pulsars in radio waves and gamma rays.",
+   "fun_fact": "It occasionally \"glitches\": its spin suddenly speeds up, a clue to the superfluid inside neutron stars.",
+   "distance": "~960 light-years",
+   "search_subtext": "Neutron star"
   },
   "dso/vy_canis_majoris": {
    "description": "VY Canis Majoris is a red hypergiant in Canis Major, about 3,800 light-years away and one of the largest and most luminous stars known, around 1,400 times the Sun's radius. It is shedding mass rapidly into a surrounding nebula, and its brightness varies between magnitude 6.5 and 9.6.",
@@ -2313,6 +2400,14 @@
    "mass": "3.9 solar masses",
    "spectral_class": "A1 III"
   },
+  "star/j104504-594103": {
+   "description": "Eta Carinae is a pair of massive, unstable stars wrapped in their own nebula, the Homunculus, deep inside the Carina Nebula. In its Great Eruption of the 1840s it briefly became one of the brightest stars in the sky, then faded from view for a century. It is now back to about magnitude 4.",
+   "fun_fact": "It is the only star known to produce ultraviolet laser emission, and it is expected to explode as a supernova in the astronomically near future.",
+   "distance": "~7,500 light-years",
+   "mass": "~100 solar masses (main star)",
+   "spectral_class": "LBV + O-type",
+   "search_subtext": "In the Carina Nebula"
+  },
   "star/j123112-570636": {
    "description": "Gacrux (Gamma Crucis) is the topmost star of the Southern Cross and the nearest red giant star to Earth.",
    "fun_fact": "Gacrux is the closest M-type red giant to us, and its name is simply a navigator's contraction of \"Gamma Crucis\" coined in the 1940s!",
@@ -2352,6 +2447,14 @@
    "size": "35 solar radii",
    "mass": "3.1 solar masses",
    "spectral_class": "F1 III"
+  },
+  "star/j195034+325451": {
+   "description": "Chi Cygni is a pulsating red giant in Cygnus with one of the largest brightness swings of any star, from magnitude 3.3 down to 14.2 over about 409 days. The map shows it near its peak; most of the year it is invisible without a telescope.",
+   "fun_fact": "Between maximum and minimum its brightness changes by a factor of more than 20,000.",
+   "distance": "~550 light-years",
+   "size": "348–480 solar radii",
+   "mass": "~2 solar masses",
+   "spectral_class": "S6+/1e"
   },
   "star/j202548-564348": {
    "description": "Peacock is the brightest star in Pavo (the Peacock), a hot blue-white star of the far southern sky.",
@@ -2405,6 +2508,14 @@
    "mass": "2.7 solar masses",
    "spectral_class": "A1V",
    "image_credit": "ESO/Digitized Sky Survey 2"
+  },
+  "star/mira": {
+   "description": "Mira (Omicron Ceti) is a pulsating red giant in Cetus and the prototype of the long-period variable stars. Over about 332 days it swells, cools and dims, then brightens again. The map shows it near its usual peak, so tonight it may be far fainter.",
+   "fun_fact": "Its name is Latin for \"wonderful\". It was the first variable star discovered, apart from supernovae and possibly Algol: at its best it rivals the Pole Star, at its faintest you need a telescope.",
+   "distance": "~300 light-years",
+   "size": "332–402 solar radii",
+   "mass": "~1 solar mass",
+   "spectral_class": "M7 IIIe"
   },
   "star/mirach": {
    "description": "Mirach is a red giant star in Andromeda, often used as a guide to find the Andromeda Galaxy.",

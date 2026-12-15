@@ -86,7 +86,7 @@ class BundledCatalogTest {
             // Deliberately duplicates SourceDataLoaderTest's exact pin: this one gates the
             // packaged skymap.db asset end-to-end, catching a stale or mis-generated bundle
             // that the JVM-side loader test cannot see.
-            assertThat(stars.size).isEqualTo(3186)
+            assertThat(stars.size).isEqualTo(3191)
             assertThat(stars.filter { it.magnitude!! >= 5.6 }).isEmpty()
             val sirius = stars.single { it.id.value == "star/sirius" }
             assertThat(sirius.name).isEqualTo("Sirius")
@@ -188,12 +188,66 @@ class BundledCatalogTest {
                     "vy canis majoris" to "dso/vy_canis_majoris",
                     "wolf 359" to "dso/wolf_359",
                     "veil nebula" to "dso/veil_nebula",
+                    // GA4 failed searches, 15 Nov to 14 Dec 2026.
+                    "j1407b" to "dso/j1407b",
+                    "super saturn" to "dso/j1407b",
+                    "crab pulsar" to "dso/crab_pulsar",
+                    "vela pulsar" to "dso/vela_pulsar",
+                    "ngc 1433" to "dso/ngc_1433",
+                    "ic 1101" to "dso/ic_1101",
+                    "kepler 452b" to "dso/kepler_452b",
+                    "gaia bh1" to "dso/gaia_bh1",
+                    "ic 434" to "dso/horsehead_nebula",
+                    "mira" to "star/mira",
+                    "chi cygni" to "star/j195034+325451",
                 )
             for ((query, id) in expected) {
                 val hit = repository.searchByPrefix(query, english, 5).first()
                 assertWithMessage(query).that(hit.id.value).isEqualTo(id)
                 assertWithMessage(query).that(hit.position).isNotNull()
             }
+        }
+
+    @Test
+    fun pulsarSearchListsThePulsars() =
+        runTest {
+            val ids = repository.searchByPrefix("pulsar", english, 10).map { it.id.value }
+            assertThat(ids).containsAtLeast("dso/crab_pulsar", "dso/vela_pulsar")
+        }
+
+    @Test
+    fun crabPulsarShowsTheNebulaItPowers() =
+        runTest {
+            val m1 = repository.searchByPrefix("crab nebula", english, 1).single()
+            val pulsar = repository.searchByPrefix("crab pulsar", english, 1).single()
+            assertThat(pulsar.position).isEqualTo(m1.position)
+            val links = repository.objectInfo(CelestialObjectId("dso/m1"), english)!!.links
+            assertThat(links.map { it.id.value }).contains("dso/crab_pulsar")
+        }
+
+    @Test
+    fun localNamesFromFailedSearchesResolve() =
+        runTest {
+            // Each typed on devices in that language (GA4 search_failed_ev, Dec 2026).
+            val expected =
+                listOf(
+                    Triple("es", "cinturón de orión", "constellation/orion"),
+                    Triple("es", "cruz del sur", "constellation/crux"),
+                    Triple("ja", "北斗七星", "constellation/ursa_major"),
+                    Triple("ja", "カシオペア", "constellation/cassiopeia"),
+                    Triple("ko", "북두칠성", "constellation/ursa_major"),
+                    Triple("de", "kleiner wagen", "constellation/ursa_minor"),
+                    Triple("th", "ดาวพุธ", "planet/mercury"),
+                    Triple("en-IN", "sukran", "planet/venus"),
+                    Triple("en-IN", "dhruv tara", "star/polaris"),
+                )
+            for ((tag, query, id) in expected) {
+                val hit = repository.searchByPrefix(query, LocaleSpec(tag), 5).firstOrNull()
+                assertWithMessage("$tag: $query").that(hit?.id?.value).isEqualTo(id)
+            }
+            // en-in carries whole objects, so the English names still match there.
+            assertThat(repository.searchByPrefix("venus", LocaleSpec("en-IN"), 5).first().id.value)
+                .isEqualTo("planet/venus")
         }
 
     @Test

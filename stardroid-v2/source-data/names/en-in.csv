@@ -1,0 +1,22 @@
+object_id,name,is_primary
+constellation/ursa_major,Ursa Major,1
+constellation/ursa_major,Big Dipper,0
+constellation/ursa_major,Plough,0
+constellation/ursa_major,Great Bear,0
+constellation/ursa_major,Saptarishi,0
+constellation/ursa_major,Saptarshi,0
+constellation/ursa_major,Saptha Rishi Mandalam,0
+planet/mars,Mars,1
+planet/mars,Mangal,0
+planet/moon,Moon,1
+planet/moon,Chand,0
+planet/venus,Venus,1
+planet/venus,Shukra,0
+planet/venus,Sukran,0
+planet/venus,Sukiran,0
+planet/venus,Sukkiran,0
+planet/venus,சுக்கிரன்,0
+star/polaris,Polaris,1
+star/polaris,North Star,0
+star/polaris,Pole Star,0
+star/polaris,Dhruv Tara,0

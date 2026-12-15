@@ -148,3 +148,8 @@ dso/trappist_1,346.62237,-5.0414,18.8,star,0.0,2MASS J23062928-0502285|K2-112,TR
 dso/vy_canis_majoris,110.74304,-25.76757,7.95,star,0.0,VY CMa|HD 58061|HIP 35793,VY Canis Majoris
 dso/wolf_359,164.1205,7.01472,13.51,star,0.0,GJ 406|CN Leo,Wolf 359
 dso/veil_nebula,311.40833,30.70833,7.0,nebula.supernova_remnant,180.0,NGC 6960|NGC 6992|NGC 6995|Caldwell 33|Caldwell 34,Veil Nebula|Cygnus Loop
+dso/ngc_1433,55.50619,-47.22192,10.0,galaxy.spiral,6.5,NGC 1433,
+dso/ic_1101,227.73375,5.74478,13.2,galaxy.elliptical,1.2,IC 1101,
+dso/gaia_bh1,262.17124,-0.58098,13.77,black_hole,0.0,Gaia BH1,Gaia BH1
+dso/gaia_bh2,207.56978,-59.23898,12.71,black_hole,0.0,Gaia BH2,Gaia BH2
+dso/gaia_bh3,294.82796,14.93167,11.23,black_hole,0.0,Gaia BH3,Gaia BH3

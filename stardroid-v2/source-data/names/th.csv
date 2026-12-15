@@ -131,6 +131,7 @@ dso/m44,กระจุกดาวรังผึ้ง,1
 dso/m44,Praesepe,0
 dso/m45,เพลียาดีส,1
 dso/m45,เจ็ดพี่น้องสาว,0
+dso/m45,ดาวลูกไก่,0
 dso/m51,ดาราจักรหมวนหมุน,1
 dso/m57,เนบิวลาวงแหวน,1
 dso/m6,กระจุกดาวผีเสื้อ,1
@@ -181,16 +182,23 @@ moon/titania,ทิทาเนีย,1
 moon/triton,ไทรตัน,1
 moon/umbriel,อัมเบรียล,1
 planet/earth,โลก,1
-planet/jupiter,พฤหัสบดี,1
-planet/mars,อังคาร,1
-planet/mercury,ปรอท,1
+planet/jupiter,ดาวพฤหัสบดี,1
+planet/jupiter,พฤหัสบดี,0
+planet/mars,ดาวอังคาร,1
+planet/mars,อังคาร,0
+planet/mercury,ดาวพุธ,1
 planet/moon,ดวงจันทร์,1
-planet/neptune,เนปจูน,1
-planet/pluto,พลูโต,1
-planet/saturn,เสาร์,1
+planet/neptune,ดาวเนปจูน,1
+planet/neptune,เนปจูน,0
+planet/pluto,ดาวพลูโต,1
+planet/pluto,พลูโต,0
+planet/saturn,ดาวเสาร์,1
+planet/saturn,เสาร์,0
 planet/sun,ดวงอาทิตย์,1
-planet/uranus,ยูเรนัส,1
-planet/venus,ศุกร์,1
+planet/uranus,ดาวยูเรนัส,1
+planet/uranus,ยูเรนัส,0
+planet/venus,ดาวศุกร์,1
+planet/venus,ศุกร์,0
 probe/bepicolombo,เบบีโคลอมโบ,1
 probe/bepicolombo,Bepi Colombo,0
 probe/voyager_1,วอยเอเจอร์ 1,1

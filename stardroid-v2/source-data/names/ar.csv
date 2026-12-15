@@ -84,6 +84,7 @@ constellation/triangulum,المثلث,1
 constellation/triangulum_australe,المثلث الجنوبي,1
 constellation/tucana,الطوقان,1
 constellation/ursa_major,الدب الأكبر,1
+constellation/ursa_major,بنات نعش,0
 constellation/ursa_minor,الدب الأصغر,1
 constellation/vela,الشراع,1
 constellation/virgo,العذراء,1
@@ -564,6 +565,7 @@ star/phad,الفخذ,1
 star/polaris,الجدي,1
 star/polaris,نجم الشمال,0
 star/polaris,نجم القطب,0
+star/polaris,النجم القطبي,0
 star/pollux,رأس التوأم المؤخر,1
 star/procyon,الشعرى الشامية الغميصاء,1
 star/rasalhague,رأس الحواء,1

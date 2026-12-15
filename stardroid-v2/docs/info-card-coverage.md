@@ -34,7 +34,7 @@ Two rules matter, and getting either wrong inflates the gap:
    search-only and never labelled, so they are not part of the gap.
 2. **Count against the shipped database, not `source-data/`.** The generator drops stars at
    or above `BUNDLED_STAR_MAX_MAGNITUDE` (5.6) from the bundled pack, along with their names
-   and cards. `source-data/stars.csv` holds 5,998 stars; only 3,186 ship. Auditing the CSVs
+   and cards. `source-data/stars.csv` holds 6,004 stars; only 3,191 ship. Auditing the CSVs
    directly overstates the gap by counting objects the app never draws.
 
 Card text for filtered-out stars is still worth writing — it travels with the future

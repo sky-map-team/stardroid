@@ -30,6 +30,7 @@ constellation/corona_borealis,Corona Boreal,1
 constellation/corvus,Cuervo,1
 constellation/crater,Copa,1
 constellation/crux,Cruz,1
+constellation/crux,Cruz del Sur,0
 constellation/cygnus,Cisne,1
 constellation/delphinus,Delfín,1
 constellation/dorado,Dorada,1
@@ -61,6 +62,7 @@ constellation/octans,Octante,1
 constellation/ophiuchus,Ofiuco,1
 constellation/orion,Orión,1
 constellation/orion,Tres Marías,0
+constellation/orion,Cinturón de Orión,0
 constellation/pavo,Pavo,1
 constellation/pegasus,Pegaso,1
 constellation/perseus,Perseo,1
@@ -168,6 +170,7 @@ dso/sculptor_galaxy,Galaxia de la Moneda de Plata,0
 dso/sgr_a_star,Sgr A*,1
 dso/sgr_a_star,Agujero Negro,0
 dso/sgr_a_star,Centro Galáctico,0
+dso/sgr_a_star,Sagitario A*,0
 dso/smc,PNM,1
 dso/smc,Pequeña Nube de Magallanes,0
 dso/smc,Nubécula Menor,0

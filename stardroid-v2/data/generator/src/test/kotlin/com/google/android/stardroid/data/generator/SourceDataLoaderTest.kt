@@ -133,14 +133,14 @@ class SourceDataLoaderTest {
         assertThat(ends.filter { it.ra == 0.0 || it.ra == 360.0 }).isEmpty()
     }
 
-    /** The bundled pack ships v1's star set: magnitude < 5.6 (StarAttributeCalculator). */
+    /** The bundled pack ships stars brighter than v1's cutoff, magnitude 5.6. */
     @Test
     fun `stars at or above the bundled magnitude cutoff are excluded`() {
         val loaded = SourceDataLoader.load(sourceData)
         val stars = loaded.objects.filter { it.id.startsWith("star/") }
         // The single exact-count parity pin; other tests derive their expectation from the
         // loader rather than repeating this hand-counted value.
-        assertThat(stars).hasSize(3186)
+        assertThat(stars).hasSize(3191)
         assertThat(
             stars.filter { it.magnitude!! >= SourceDataLoader.BUNDLED_STAR_MAX_MAGNITUDE },
         ).isEmpty()
