@@ -765,7 +765,7 @@ design above.
 | 0, computed events | #1512 | merged |
 | 1, ground and sky anchors | #1513 | merged |
 | 2, player at the bottom | #1514 | merged |
-| 3, the scrubber | #1557 (tracking issue) | items 1–5 and 7 merged; 6 in review as #1591; 8–9 to build |
+| 3, the scrubber | #1557 (tracking issue) | items 1–7 merged; 8–9 to build |
 | 4, jump-to sheet | — | not started |
 | 5, object anchor | — | not started |
 | 6, trails | — | not started |
@@ -777,6 +777,8 @@ Slice 3 is nine items. Merged:
 3. The track, span pill and end labels in the player (#1579).
 4. Twilight levels and object-up spans in `:core` (#1576).
 5. Cached overlay data, computed off the main thread (#1578).
+6. The bands, object strip and tappable event ticks (#1591). The ticks are built but off
+   (`EVENT_TICKS_ENABLED`), and the strip follows the search target only.
 7. The playback model with pinned named speeds (#1594), see "Playback model (as built)".
 
 Plus #1587, which moved the ground frame into the camera so the horizon and cardinals no
@@ -784,7 +786,6 @@ longer jitter when time jumps (found while dragging on a device).
 
 Still to build:
 
-6. Draw the bands, object strip and tappable event ticks (#1563, in review as #1591; the ticks are built but off).
 8. Play/pause, the rate pill and the speed menu (#1565).
 9. Fling to play, droppable (#1566).
 
