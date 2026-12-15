@@ -43,13 +43,14 @@ class ScrubberTicksTest {
     }
 
     @Test
-    fun `crowded ticks reach only half the way to their neighbour`() {
+    fun `a press midway between crowded ticks seeks`() {
         val xs = listOf(100f, 108f, 116f)
         assertEquals(1, tickAt(108f, xs, 12f))
-        assertEquals(0, tickAt(103f, xs, 12f))
-        // 4 px reach each side: a press 5 px past the last tick is no hit.
+        assertEquals(0, tickAt(101f, xs, 12f))
+        assertNull(tickAt(104f, xs, 12f))
+        assertNull(tickAt(112f, xs, 12f))
         assertNull(tickAt(121f, xs, 12f))
-        assertNull(tickAt(105.9f, listOf(100f, 112f, 140f), 5f))
+        assertNull(tickAt(106f, listOf(100f, 112f, 140f), 5f))
     }
 
     @Test
@@ -69,7 +70,7 @@ class ScrubberTicksTest {
 
     @Test
     fun `an exact tie goes to the earlier tick`() {
-        assertEquals(0, tickAt(105f, listOf(100f, 110f), 12f))
+        assertEquals(0, tickAt(100f, listOf(100f, 100f), 12f))
     }
 
     @Test

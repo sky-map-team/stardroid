@@ -28,8 +28,8 @@ internal val TICK_TOUCH_WIDTH = 24.dp
 
 /**
  * The tick whose x is nearest [x] and within [tolerance] of it, as an index into [tickXs]; null
- * when none is. A tick's reach is also capped at half the distance to its nearest neighbour, so
- * crowded ticks do not swallow the press that would have seeked. Units only have to agree between
+ * when none is. A tick's reach is also capped at a quarter of the distance to its nearest neighbour,
+ * so the middle half of every gap still seeks. Units only have to agree between
  * the three. The earlier tick wins an exact tie.
  */
 internal fun tickAt(
@@ -40,7 +40,7 @@ internal fun tickAt(
     var best: Int? = null
     var bestGap = Float.MAX_VALUE
     tickXs.forEachIndexed { i, tickX ->
-        val reach = minOf(tolerance, nearestNeighbourGap(tickXs, i) / 2)
+        val reach = minOf(tolerance, nearestNeighbourGap(tickXs, i) / 4)
         val gap = abs(tickX - x)
         if (gap <= reach && gap < bestGap) {
             best = i

@@ -274,8 +274,8 @@ runs on `Dispatchers.Default`.
 
 **Ticks.** Drawn 1.5 dp wide, touched 24 dp wide. A press within 12 dp of a tick (`tickAt`, the
 nearest wins, the earlier on a tie) waits: moving past touch slop turns it into a drag, as a
-press anywhere else is at once; each tick's reach is also capped at half the distance to its
-nearest neighbour, so crowded ticks do not swallow a press meant to seek; lifting inside the slop is a tap, which calls `goTo` on the
+press anywhere else is at once; each tick's reach is also capped at a quarter of the distance to
+its nearest neighbour, so the middle half of every gap still seeks; lifting inside the slop is a tap, which calls `goTo` on the
 tick's instant and search target, with the picker entry's analytics key.
 
 So "when should I go outside to see Mars?" is answered by *looking at the control* — the
