@@ -23,12 +23,14 @@ import com.google.android.stardroid.time.TimeTravelEvents
 import kotlinx.coroutines.flow.Flow
 import kotlin.math.abs
 
-/** Ticks are drawn thin but take a touch this wide, centred on the line (Material minimum). */
+/** Ticks are drawn thin but take a touch this wide, centred on the line (WCAG 2.2 AA, 2.5.8). */
 internal val TICK_TOUCH_WIDTH = 24.dp
 
 /**
  * The tick whose x is nearest [x] and within [tolerance] of it, as an index into [tickXs]; null
- * when none is. Units only have to agree between the three. The earlier tick wins an exact tie.
+ * when none is. A tick's reach is also capped at half the distance to its nearest neighbour, so
+ * crowded ticks do not swallow the press that would have seeked. Units only have to agree between
+ * the three. The earlier tick wins an exact tie.
  */
 internal fun tickAt(
     x: Float,
@@ -38,13 +40,25 @@ internal fun tickAt(
     var best: Int? = null
     var bestGap = Float.MAX_VALUE
     tickXs.forEachIndexed { i, tickX ->
+        val reach = minOf(tolerance, nearestNeighbourGap(tickXs, i) / 2)
         val gap = abs(tickX - x)
-        if (gap <= tolerance && gap < bestGap) {
+        if (gap <= reach && gap < bestGap) {
             best = i
             bestGap = gap
         }
     }
     return best
+}
+
+private fun nearestNeighbourGap(
+    xs: List<Float>,
+    index: Int,
+): Float {
+    var nearest = Float.MAX_VALUE
+    xs.forEachIndexed { i, other ->
+        if (i != index) nearest = minOf(nearest, abs(other - xs[index]))
+    }
+    return nearest
 }
 
 /** Where the 0..1 [fraction] of a track [width] px wide with [inset] px of margin falls. */
@@ -98,6 +112,22 @@ internal fun twilightShades(colors: ColorScheme): Map<SkyBrightness, Color> {
     )
 }
 
-/** The bands are for this window only, so one still computing draws none of another's. */
-internal fun ScrubberOverlayState.forWindow(window: TimeSpan): ScrubberOverlayState? =
-    takeIf { it.window == window }
+/**
+ * The overlay as the track may draw it: null unless it is for [window], so one still computing
+ * draws none of another's; and without the strip unless that is for [selected], so a changed
+ * object does not show the last one's up-times while its own compute.
+ */
+internal fun ScrubberOverlayState.forTrack(
+    window: TimeSpan,
+    selected: CelestialObjectId?,
+): ScrubberOverlayState? =
+    takeIf { it.window == window }?.let {
+        if (it.objectId == selected) {
+            it
+        } else {
+            it.copy(
+                objectUp = emptyList(),
+                dailyDarkHoursUp = emptyList(),
+            )
+        }
+    }

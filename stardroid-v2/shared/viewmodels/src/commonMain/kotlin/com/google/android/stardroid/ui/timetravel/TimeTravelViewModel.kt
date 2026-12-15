@@ -85,8 +85,9 @@ private fun LatLong.snapped() =
     )
 
 /**
- * Every overlay cache is keyed on the exact place, so a drifting fix must not reach them. The
- * first place goes straight through; later ones wait for the fix to settle.
+ * Every overlay cache is keyed on the exact place, so a drifting fix should rarely reach them;
+ * one sitting on a cell boundary can still flip cells. The first place goes straight through;
+ * later ones wait for the fix to settle.
  */
 @OptIn(FlowPreview::class)
 private fun stableLocations(raw: Flow<LatLong>): Flow<LatLong> {
@@ -172,11 +173,13 @@ class TimeTravelViewModel(
     /** The stretch of time the scrubber track shows. */
     val window: StateFlow<TimeSpan> = _window.asStateFlow()
 
-    private val scrubberObject = MutableStateFlow<CelestialObjectId?>(null)
+    private val _scrubberObject = MutableStateFlow<CelestialObjectId?>(null)
 
     /** The object whose up-times the track strip shows; null shows no strip. */
+    val scrubberObject: StateFlow<CelestialObjectId?> = _scrubberObject.asStateFlow()
+
     fun setScrubberObject(id: CelestialObjectId?) {
-        scrubberObject.value = id
+        _scrubberObject.value = id
     }
 
     /**
@@ -191,7 +194,7 @@ class TimeTravelViewModel(
                 location = stableLocations(source.locations),
                 zone = flow { emit(zone()) },
                 showers = showers,
-                selected = scrubberObject,
+                selected = _scrubberObject,
                 dispatcher = source.dispatcher,
                 presets = source.presets,
                 resolve = { preset, from, context ->

@@ -12,6 +12,7 @@ package com.google.android.stardroid.ui.timetravel
 import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
+import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.events.SkyBrightness
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.time.TimeTravelEventType
@@ -21,6 +22,7 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
 import kotlin.test.assertNull
+import kotlin.test.assertTrue
 
 class ScrubberTicksTest {
     @Test
@@ -38,6 +40,31 @@ class ScrubberTicksTest {
         val xs = listOf(100f, 110f, 118f)
         assertEquals(1, tickAt(108f, xs, 12f))
         assertEquals(2, tickAt(116f, xs, 12f))
+    }
+
+    @Test
+    fun `crowded ticks reach only half the way to their neighbour`() {
+        val xs = listOf(100f, 108f, 116f)
+        assertEquals(1, tickAt(108f, xs, 12f))
+        assertEquals(0, tickAt(103f, xs, 12f))
+        // 4 px reach each side: a press 5 px past the last tick is no hit.
+        assertNull(tickAt(121f, xs, 12f))
+        assertNull(tickAt(105.9f, listOf(100f, 112f, 140f), 5f))
+    }
+
+    @Test
+    fun `sparse ticks keep the full tolerance`() {
+        val xs = listOf(100f, 300f)
+        assertEquals(0, tickAt(112f, xs, 12f))
+        assertEquals(1, tickAt(288f, xs, 12f))
+        assertNull(tickAt(113f, xs, 12f))
+    }
+
+    @Test
+    fun `a lone tick and ticks at the track ends keep the full tolerance`() {
+        assertEquals(0, tickAt(0f, listOf(4f), 12f))
+        assertEquals(0, tickAt(8f, listOf(0f, 500f), 12f))
+        assertEquals(1, tickAt(495f, listOf(0f, 500f), 12f))
     }
 
     @Test
@@ -75,13 +102,37 @@ class ScrubberTicksTest {
     }
 
     @Test
+    fun `shades under a red night scheme stay red`() {
+        val night =
+            darkColorScheme(
+                primary = Color(0xFFC03030),
+                surfaceContainerHighest = Color(0xFF2D0000),
+            )
+        twilightShades(night).values.forEach {
+            assertTrue(it.red >= it.green - 0.02f && it.red >= it.blue - 0.02f, "$it")
+        }
+    }
+
+    @Test
+    fun `a strip for another object is not drawn`() {
+        val w = TimeSpan(Instant.fromEpochSeconds(0), Instant.fromEpochSeconds(100))
+        val mars = CelestialObjectId("planet/mars")
+        val up = listOf(w)
+        val state =
+            ScrubberOverlayState.EMPTY.copy(window = w, objectUp = up, objectId = mars)
+        assertEquals(up, state.forTrack(w, mars)?.objectUp)
+        assertEquals(emptyList(), state.forTrack(w, CelestialObjectId("planet/venus"))?.objectUp)
+        assertEquals(emptyList(), state.forTrack(w, null)?.objectUp)
+    }
+
+    @Test
     fun `overlay state for another window draws nothing`() {
         val a = TimeSpan(Instant.fromEpochSeconds(0), Instant.fromEpochSeconds(100))
         val b = TimeSpan(Instant.fromEpochSeconds(50), Instant.fromEpochSeconds(150))
         val state = ScrubberOverlayState.EMPTY.copy(window = a)
-        assertEquals(state, state.forWindow(a))
-        assertNull(state.forWindow(b))
-        assertNull(ScrubberOverlayState.EMPTY.forWindow(a))
+        assertEquals(state, state.forTrack(a, null))
+        assertNull(state.forTrack(b, null))
+        assertNull(ScrubberOverlayState.EMPTY.forTrack(a, null))
     }
 
     @Test

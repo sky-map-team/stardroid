@@ -35,6 +35,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.events.SkyBrightness
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.ui.resources.Res
@@ -46,9 +47,7 @@ import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atTime
 import kotlinx.datetime.plus
-import kotlinx.datetime.toInstant
 import org.jetbrains.compose.resources.stringResource
-import kotlin.time.ExperimentalTime
 
 /**
  * The draggable track under the player's top row (time-travel.md, Part 2): the twilight bands, the
@@ -64,6 +63,7 @@ fun TimeScrubberTrack(
     time: Instant,
     nowFraction: Double?,
     overlay: ScrubberOverlayState,
+    selectedObject: CelestialObjectId?,
     zone: TimeZone,
     onScrub: (Double) -> Unit,
     onScrubEnd: (Double) -> Unit,
@@ -77,7 +77,7 @@ fun TimeScrubberTrack(
     val scrubEnd by rememberUpdatedState(onScrubEnd)
     val tickTap by rememberUpdatedState(onTickTap)
     // Only this window's data: one still computing draws nothing rather than another window's.
-    val current = overlay.forWindow(window)
+    val current = overlay.forTrack(window, selectedObject)
     val ticks = current?.ticks.orEmpty()
     val currentWindow by rememberUpdatedState(window)
     val currentTicks by rememberUpdatedState(ticks)
@@ -195,7 +195,7 @@ private class TrackStyle(
 )
 
 private fun DrawScope.fractionX(fraction: Double): Float =
-    INSET.toPx() + (size.width - 2 * INSET.toPx()) * fraction.toFloat()
+    fractionToX(fraction, size.width, INSET.toPx())
 
 private fun DrawScope.troughTop(): Float = (size.height - TROUGH_HEIGHT.toPx()) / 2
 
@@ -285,20 +285,15 @@ private fun DrawScope.drawOverlay(
     }
 }
 
-/**
- * The x extent of the local [date], clamped to the track. `toInstant` returns kotlin.time.Instant
- * under the iOS compat build of kotlinx-datetime (skymap.DatetimeCompat), hence the conversion.
- */
-@OptIn(ExperimentalTime::class)
+/** The x extent of the local [date], clamped to the track. */
 private fun DrawScope.dayColumn(
     window: TimeSpan,
     date: LocalDate,
     zone: TimeZone,
 ): Pair<Float, Float> {
-    val start = date.atTime(0, 0).toInstant(zone).toEpochMilliseconds()
-    val end = date.plus(1, DateTimeUnit.DAY).atTime(0, 0).toInstant(zone).toEpochMilliseconds()
-    return timeX(window, Instant.fromEpochMilliseconds(start)) to
-        timeX(window, Instant.fromEpochMilliseconds(end))
+    val start = date.atTime(0, 0).toTravelInstant(zone)
+    val end = date.plus(1, DateTimeUnit.DAY).atTime(0, 0).toTravelInstant(zone)
+    return timeX(window, start) to timeX(window, end)
 }
 
 private fun DrawScope.drawNowMark(

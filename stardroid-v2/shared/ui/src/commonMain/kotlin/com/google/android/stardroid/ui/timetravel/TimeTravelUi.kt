@@ -141,6 +141,7 @@ fun TimeTravelPlayer(
     val window by viewModel.window.collectAsStateWithLifecycle()
     val nowMark by viewModel.liveNowMark.collectAsStateWithLifecycle()
     val overlay by viewModel.scrubberOverlay.collectAsStateWithLifecycle()
+    val selectedObject by viewModel.scrubberObject.collectAsStateWithLifecycle()
     val formatter = rememberDateTimeFormatter()
     val sweeping = rate != 0.0
     val density = LocalDensity.current
@@ -230,6 +231,7 @@ fun TimeTravelPlayer(
                 time = currentTime,
                 nowFraction = nowMark,
                 overlay = overlay,
+                selectedObject = selectedObject,
                 zone = remember { TimeZone.currentSystemDefault() },
                 onScrub = viewModel::onScrub,
                 onScrubEnd = viewModel::onScrubEnd,
@@ -602,7 +604,7 @@ private val eventSaver =
  * toInstant returns kotlin.time.Instant. The pickers carry minutes, so milliseconds lose nothing.
  */
 @OptIn(ExperimentalTime::class)
-private fun LocalDateTime.toTravelInstant(zone: TimeZone): Instant =
+internal fun LocalDateTime.toTravelInstant(zone: TimeZone): Instant =
     Instant.fromEpochMilliseconds(toInstant(zone).toEpochMilliseconds())
 
 /** The v1 speed-label ladder, keyed by the exact rate constants in [TimeTravelClock]. */

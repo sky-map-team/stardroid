@@ -132,16 +132,17 @@ class TimeTravelViewModelTest {
             runCurrent()
             val bands = vm.scrubberOverlay.value
             assertThat(bands.window).isEqualTo(vm.window.value)
-            assertThat(bands.bands.isNotEmpty()).isTrue()
-            assertThat(bands.objectUp.isEmpty()).isTrue()
+            assertThat(bands.bands).isNotEmpty()
+            assertThat(bands.objectUp).isEmpty()
 
             vm.setScrubberObject(SUN_ID)
             runCurrent()
-            assertThat(vm.scrubberOverlay.value.objectUp.isNotEmpty()).isTrue()
+            assertThat(vm.scrubberOverlay.value.objectUp).isNotEmpty()
+            assertThat(vm.scrubberOverlay.value.objectId).isEqualTo(SUN_ID)
 
             vm.setScrubberObject(null)
             runCurrent()
-            assertThat(vm.scrubberOverlay.value.objectUp.isEmpty()).isTrue()
+            assertThat(vm.scrubberOverlay.value.objectUp).isEmpty()
         }
 
     @Test
@@ -162,7 +163,7 @@ class TimeTravelViewModelTest {
             fix.value = TOKYO
             advanceTimeBy(5_000)
             runCurrent()
-            assertThat(ephemeris.calls > settled).isTrue()
+            assertThat(ephemeris.calls).isGreaterThan(settled)
         }
 
     @Test
