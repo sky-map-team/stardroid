@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.ui.timetravel
 
+import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.astronomy.LunarPhase
 import com.google.android.stardroid.astronomy.RiseSetIndicator
@@ -28,6 +29,8 @@ import com.google.android.stardroid.time.TimeTravelState
 import com.google.android.stardroid.time.TransitioningClock
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -80,6 +83,87 @@ class TimeTravelViewModelTest {
             location = { location },
             zone = { zone },
         )
+
+    private class CountingEphemeris : Ephemeris by KeplerianEphemeris {
+        var calls = 0
+
+        override fun topocentricPosition(
+            body: SolarSystemBody,
+            time: Instant,
+            observer: LatLong,
+        ) = KeplerianEphemeris.topocentricPosition(body, time, observer).also { calls++ }
+    }
+
+    private fun TestScope.overlayViewModel(
+        locations: Flow<LatLong>,
+        ephemeris: Ephemeris = KeplerianEphemeris,
+    ) = TimeTravelViewModel(
+        TimeController(
+            wallTimeMillis = { EPOCH_MILLIS + testScheduler.currentTime },
+            scope = backgroundScope,
+        ),
+        ephemeris,
+        meteorShowers = flowOf(emptyList()),
+        location = { LONDON },
+        zone = { TimeZone.UTC },
+        scrubberOverlaySource =
+            ScrubberOverlaySource(
+                presets = emptyList(),
+                objectRef = { ScrubberObjectRef(null, RaDec(90.0, 60.0)) },
+                locations = locations,
+                dispatcher = dispatcher,
+            ),
+    )
+
+    @Test
+    fun `the overlay is empty without a source`() =
+        testScope.runTest {
+            val vm = viewModel()
+            backgroundScope.launch { vm.scrubberOverlay.collect {} }
+            runCurrent()
+            assertThat(vm.scrubberOverlay.value).isEqualTo(ScrubberOverlayState.EMPTY)
+        }
+
+    @Test
+    fun `the overlay holds the shown window's bands and a strip only for a chosen object`() =
+        testScope.runTest {
+            val vm = overlayViewModel(MutableStateFlow(LONDON))
+            backgroundScope.launch { vm.scrubberOverlay.collect {} }
+            runCurrent()
+            val bands = vm.scrubberOverlay.value
+            assertThat(bands.window).isEqualTo(vm.window.value)
+            assertThat(bands.bands.isNotEmpty()).isTrue()
+            assertThat(bands.objectUp.isEmpty()).isTrue()
+
+            vm.setScrubberObject(SUN_ID)
+            runCurrent()
+            assertThat(vm.scrubberOverlay.value.objectUp.isNotEmpty()).isTrue()
+
+            vm.setScrubberObject(null)
+            runCurrent()
+            assertThat(vm.scrubberOverlay.value.objectUp.isEmpty()).isTrue()
+        }
+
+    @Test
+    fun `a jittering fix does not recompute the overlay but a move does`() =
+        testScope.runTest {
+            val ephemeris = CountingEphemeris()
+            val fix = MutableStateFlow(LONDON)
+            val vm = overlayViewModel(fix, ephemeris)
+            backgroundScope.launch { vm.scrubberOverlay.collect {} }
+            runCurrent()
+            val settled = ephemeris.calls
+
+            fix.value = LatLong(LONDON.latitudeDeg + 0.004, LONDON.longitudeDeg - 0.003)
+            advanceTimeBy(5_000)
+            runCurrent()
+            assertThat(ephemeris.calls).isEqualTo(settled)
+
+            fix.value = TOKYO
+            advanceTimeBy(5_000)
+            runCurrent()
+            assertThat(ephemeris.calls > settled).isTrue()
+        }
 
     @Test
     fun `walks normal - transitioning - travelling - and home again`() =

@@ -31,7 +31,10 @@ import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.time.TimeController
 import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelState
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
@@ -42,9 +45,13 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.emitAll
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.datetime.DateTimeUnit
@@ -55,14 +62,40 @@ import kotlinx.datetime.plus
 import kotlinx.datetime.toInstant
 import kotlinx.datetime.toLocalDateTime
 import kotlin.math.roundToInt
+import kotlin.math.roundToLong
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 /** About 20 years: places such as Tokyo can wait longer than the solver's default for one. */
 private const val SOLAR_ECLIPSE_NEW_MOONS_SEARCHED = 250
 
 private val NOW_MARK_REFRESH = 1.minutes
+
+/** About 5 km: bands and ticks move by seconds over that, and GPS jitter stays inside it. */
+private const val OVERLAY_LOCATION_STEP_DEG = 0.05
+
+private val OVERLAY_LOCATION_SETTLE = 1.seconds
+
+private fun LatLong.snapped() =
+    LatLong(
+        (latitudeDeg / OVERLAY_LOCATION_STEP_DEG).roundToLong() * OVERLAY_LOCATION_STEP_DEG,
+        (longitudeDeg / OVERLAY_LOCATION_STEP_DEG).roundToLong() * OVERLAY_LOCATION_STEP_DEG,
+    )
+
+/**
+ * Every overlay cache is keyed on the exact place, so a drifting fix must not reach them. The
+ * first place goes straight through; later ones wait for the fix to settle.
+ */
+@OptIn(FlowPreview::class)
+private fun stableLocations(raw: Flow<LatLong>): Flow<LatLong> {
+    val snapped = raw.map { it.snapped() }.distinctUntilChanged()
+    return flow {
+        emit(snapped.first())
+        emitAll(snapped.debounce(OVERLAY_LOCATION_SETTLE))
+    }
+}
 
 /** Only bounds the search: a lunar eclipse with the Moon up comes far sooner everywhere. */
 private val LUNAR_ECLIPSE_SEARCH = (20 * 365).days
@@ -81,6 +114,19 @@ data class ResolveContext(
     val observer: LatLong,
     val zone: TimeZone,
     val showers: List<MeteorShower>,
+)
+
+/**
+ * What the track overlay needs from the app: the picker's presets, how to look up an object's
+ * catalog facts, and where the observer is. [locations] may be noisy; the view-model rounds and
+ * debounces it. The work runs on [dispatcher].
+ */
+class ScrubberOverlaySource(
+    val presets: List<TimeTravelPreset>,
+    val objectRef: suspend (CelestialObjectId) -> ScrubberObjectRef?,
+    val locations: Flow<LatLong>,
+    val dispatcher: CoroutineDispatcher = Dispatchers.Default,
+    val logError: (message: String, cause: Throwable) -> Unit = { _, _ -> },
 )
 
 /** A one-shot cue the map screen renders as v1's travel flash + toast. */
@@ -105,6 +151,7 @@ class TimeTravelViewModel(
     private val analytics: Analytics = NoOpAnalytics,
     private val location: () -> LatLong = { LatLong(0.0, 0.0) },
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
+    private val scrubberOverlaySource: ScrubberOverlaySource? = null,
 ) : ViewModel() {
     // Loaded up front so that picking a preset can resolve synchronously.
     private val showers: StateFlow<List<MeteorShower>> =
@@ -124,6 +171,43 @@ class TimeTravelViewModel(
 
     /** The stretch of time the scrubber track shows. */
     val window: StateFlow<TimeSpan> = _window.asStateFlow()
+
+    private val scrubberObject = MutableStateFlow<CelestialObjectId?>(null)
+
+    /** The object whose up-times the track strip shows; null shows no strip. */
+    fun setScrubberObject(id: CelestialObjectId?) {
+        scrubberObject.value = id
+    }
+
+    /**
+     * What the track draws under the thumb for [window]; empty until the first compute, and
+     * for a window the state was not computed for, so the track never shows another window's.
+     */
+    val scrubberOverlay: StateFlow<ScrubberOverlayState> =
+        scrubberOverlaySource?.let { source ->
+            ScrubberOverlay(
+                scope = viewModelScope,
+                window = _window,
+                location = stableLocations(source.locations),
+                zone = flow { emit(zone()) },
+                showers = showers,
+                selected = scrubberObject,
+                dispatcher = source.dispatcher,
+                presets = source.presets,
+                resolve = { preset, from, context ->
+                    resolveDestination(
+                        preset.type,
+                        preset.timestamp,
+                        preset.searchTarget,
+                        from,
+                        context,
+                    )
+                },
+                objectRef = source.objectRef,
+                ephemeris = ephemeris,
+                logError = source.logError,
+            ).state
+        } ?: MutableStateFlow(ScrubberOverlayState.EMPTY)
 
     /** The clock when the current drag began; null between drags. Main thread only. */
     private var dragStart: Instant? = null

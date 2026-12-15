@@ -255,6 +255,26 @@ and each type stops at a cap sized for the widest (±1y) window. The fixed histo
 the window are added, and Sun rise/set ticks appear only on windows up to 3 days. Eclipse searches
 are the dear ones, hence off the main thread and cached.
 
+**As drawn** (`TimeScrubberTrack`, `ScrubberTicks.kt` in `shared/ui`). The layers, bottom to top:
+trough, bands, object strip, ticks, now mark, thumb. The first four sit in one canvas that
+redraws only when the overlay or window changes; the now mark and thumb are in the canvas above
+it, which also takes the touches. Every colour is from `MaterialTheme.colorScheme`, so night mode
+is red only: the five levels are one ramp from the trough colour (full night) toward `primary`
+(day), the strip is `tertiary` and the ticks `secondary`. Only the overlay computed for the
+window shown is drawn, so a window still computing is bare rather than showing the last one's.
+On the fine path the bands are rects and the strip is a 5 dp bar along the bottom. On the daily
+path each local day is a column: the five levels stacked by their share of the day, brightest at
+the top, with the strip a bar up from the bottom, 12 dark hours up filling the trough. The
+object is the search target's, else the open info card's (`setScrubberObject`; none draws no
+strip). The overlay is fed the app's `MeeusEphemeris`, a location rounded to 0.05 degrees (about
+5 km) and debounced by a second after the first (so GPS jitter never refills the caches), and
+runs on `Dispatchers.Default`.
+
+**Ticks.** Drawn 1.5 dp wide, touched 24 dp wide. A press within 12 dp of a tick (`tickAt`, the
+nearest wins, the earlier on a tie) waits: moving past touch slop turns it into a drag, as a
+press anywhere else is at once; lifting inside the slop is a tap, which calls `goTo` on the
+tick's instant and search target, with the picker entry's analytics key.
+
 So "when should I go outside to see Mars?" is answered by *looking at the control* — the
 amber strip overlapping the dark band. No dragging required, and it turns a control into
 the answer to the question the user actually has.
@@ -711,7 +731,7 @@ design above.
 | 0, computed events | #1512 | merged |
 | 1, ground and sky anchors | #1513 | merged |
 | 2, player at the bottom | #1514 | merged |
-| 3, the scrubber | #1557 (tracking issue) | first half merged; items 6–9 to build |
+| 3, the scrubber | #1557 (tracking issue) | items 1–6 built; 7–9 to build |
 | 4, jump-to sheet | — | not started |
 | 5, object anchor | — | not started |
 | 6, trails | — | not started |
@@ -723,13 +743,13 @@ Slice 3 is nine items. Merged:
 3. The track, span pill and end labels in the player (#1579).
 4. Twilight levels and object-up spans in `:core` (#1576).
 5. Cached overlay data, computed off the main thread (#1578).
+6. The bands, object strip and tappable event ticks drawn on the track (#1563).
 
 Plus #1587, which moved the ground frame into the camera so the horizon and cardinals no
 longer jitter when time jumps (found while dragging on a device).
 
 Still to build:
 
-6. Draw the bands, object strip and tappable event ticks (#1563).
 7. The playback model with pinned named speeds (#1564).
 8. Play/pause, the rate pill and the speed menu (#1565).
 9. Fling to play, droppable (#1566).
@@ -741,8 +761,8 @@ Built: `ScrubberWindow.kt` (the maths) and `TimeTravelViewModel`'s scrubber stat
 and "Where the scrubber is centred".
 
 `TimeScrubberTrack` (shared/ui) takes the window, time and now fraction as plain values and
-draws in layers (trough, now mark, thumb), so bands, the object strip and ticks slot in beneath
-the thumb. A press seeks at once; colours come from `MaterialTheme.colorScheme` only, so night
+draws in layers (trough, bands, object strip, ticks, now mark, thumb; see "As drawn"). A press
+seeks at once, except on a tick, where it waits to tell a tap from a drag; colours come from `MaterialTheme.colorScheme` only, so night
 mode stays red. `TimeTravelSpanControl` is the pill and menu of the five spans.
 
 ### Decided during the build
