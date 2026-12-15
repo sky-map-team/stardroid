@@ -102,6 +102,7 @@ import com.google.android.stardroid.ui.resources.ic_layer_deep_sky
 import com.google.android.stardroid.ui.resources.ic_layer_meteor_showers
 import com.google.android.stardroid.ui.resources.ic_layer_satellites
 import com.google.android.stardroid.ui.resources.ic_layer_solar_system
+import com.google.android.stardroid.ui.resources.satellites_no_data
 import com.google.android.stardroid.ui.resources.search_browse_constellations
 import com.google.android.stardroid.ui.resources.search_browse_deep_sky
 import com.google.android.stardroid.ui.resources.search_browse_empty
@@ -127,6 +128,7 @@ import com.google.android.stardroid.ui.resources.search_recent
 import com.google.android.stardroid.ui.resources.search_recent_clear
 import com.google.android.stardroid.ui.resources.search_result_info_description
 import com.google.android.stardroid.ui.resources.search_row_detail
+import com.google.android.stardroid.ui.resources.search_satellite_offer
 import com.google.android.stardroid.ui.resources.search_saved
 import com.google.android.stardroid.ui.resources.search_saved_all
 import com.google.android.stardroid.ui.resources.search_saved_hint
@@ -266,6 +268,7 @@ fun SearchView(
                         coordinateResults(results, nightMode, viewModel, onInfo)
                     }
                     !results.isEmpty -> {
+                        satelliteOffers(results.satelliteOffers, nightMode, viewModel)
                         items(results.rows, key = { it.hit.id.value }) { row ->
                             HitRow(
                                 row,
@@ -376,12 +379,51 @@ private fun LazyListScope.browseResults(
     viewModel: SearchViewModel,
     onInfo: (CelestialObjectId, SearchSource) -> Unit,
 ) {
-    if (results.rows.isEmpty()) {
+    satelliteOffers(results.satelliteOffers, nightMode, viewModel)
+    if (results.isEmpty) {
         item(key = "browse-empty") { Note(stringResource(Res.string.search_browse_empty)) }
         return
     }
     items(results.rows, key = { "browse/" + it.hit.id.value }) { row ->
         HitRow(row, "", SearchSource.BROWSE, nightMode, viewModel, onInfo)
+    }
+}
+
+/**
+ * A tracked station with no orbit data downloaded (decision 14): a tap turns Satellites on; once
+ * on, the row waits for the download and does nothing.
+ */
+private fun LazyListScope.satelliteOffers(
+    offers: List<SatelliteOffer>,
+    nightMode: Boolean,
+    viewModel: SearchViewModel,
+) {
+    items(offers, key = { "offer/" + it.noradId }) { offer ->
+        ResultRow(
+            icon = {
+                Icon(
+                    painterResource(Res.drawable.ic_layer_satellites),
+                    contentDescription = null,
+                    tint = MaterialTheme.colorScheme.primary,
+                    modifier = Modifier.size(KIND_ICON),
+                )
+            },
+            title = AnnotatedString(offer.name),
+            detail =
+                stringResource(
+                    if (offer.downloading) {
+                        Res.string.satellites_no_data
+                    } else {
+                        Res.string.search_satellite_offer
+                    },
+                ),
+            // Never cut short: it is the privacy disclosure.
+            detailMaxLines = Int.MAX_VALUE,
+            dot = null,
+            nightMode = nightMode,
+            onClick = if (offer.downloading) null else viewModel::turnOnSatellites,
+            onInfo = null,
+        )
     }
 }
 
@@ -770,8 +812,9 @@ private fun ResultRow(
     detail: String,
     dot: Visibility.Dot?,
     nightMode: Boolean,
-    onClick: () -> Unit,
+    onClick: (() -> Unit)?,
     onInfo: (() -> Unit)?,
+    detailMaxLines: Int = 1,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -779,7 +822,7 @@ private fun ResultRow(
         modifier =
             Modifier
                 .fillMaxWidth()
-                .clickable(onClick = onClick)
+                .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
                 .heightIn(min = ROW_MIN_HEIGHT)
                 .padding(start = 16.dp, end = if (onInfo == null) 16.dp else 4.dp),
     ) {
@@ -806,7 +849,7 @@ private fun ResultRow(
                     detail,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = detailMaxLines,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

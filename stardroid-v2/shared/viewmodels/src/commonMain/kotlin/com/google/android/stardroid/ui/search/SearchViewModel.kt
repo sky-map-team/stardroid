@@ -14,6 +14,7 @@ import androidx.lifecycle.viewModelScope
 import com.google.android.stardroid.analytics.Analytics
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.NoOpAnalytics
+import com.google.android.stardroid.analytics.trackLayerToggled
 import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.SolarSystemBody
@@ -29,8 +30,10 @@ import com.google.android.stardroid.catalog.SatelliteIds
 import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.catalog.toSearchHit
+import com.google.android.stardroid.data.satellites.ElementFreshness
 import com.google.android.stardroid.events.tonightSky
 import com.google.android.stardroid.layers.CatalogLayers
+import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.layers.MeteorShowerLayer
 import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.layers.SolarSystemLayer
@@ -39,6 +42,7 @@ import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.math.angularSeparationDeg
 import com.google.android.stardroid.render.api.LayerId
+import com.google.android.stardroid.satellites.SatelliteUiStatus
 import com.google.android.stardroid.satellites.TrackedSatellite
 import com.google.android.stardroid.search.SearchEntry
 import com.google.android.stardroid.search.SearchEntryStore
@@ -54,13 +58,16 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -154,6 +161,13 @@ class SearchViewModel(
     private val tonightPasses: suspend (LatLong) -> List<SatellitePass> = { emptyList() },
     /** Whether the satellites flag is on, which brings the Satellites chip (decision 4). */
     private val satellitesEnabled: () -> Boolean = { false },
+    /**
+     * How good the downloaded orbit data is, as the Layers sheet has it; null when unknown. With
+     * none downloaded, search offers to turn Satellites on (search.md, decision 14).
+     */
+    private val satelliteStatus: Flow<SatelliteUiStatus?> = flowOf(null),
+    /** A tracked station's names, its title first. Known without orbit data. */
+    private val stationNames: suspend (noradId: Int) -> List<String> = { emptyList() },
     private val zone: () -> TimeZone = { TimeZone.currentSystemDefault() },
     // Where browsing and Up now work out each row's visibility: off the main thread.
     private val computeContext: CoroutineContext = Dispatchers.Default,
@@ -192,6 +206,20 @@ class SearchViewModel(
     private val layerHitsLock = Mutex()
     private val layerHitsCache = mutableMapOf<Pair<LayerKind, LocaleSpec>, List<SearchHit>>()
 
+    /** Null unless the flag is on and no orbit data is downloaded (decision 14). */
+    private val satelliteOfferState: Flow<OfferState?> =
+        combine(
+            satelliteStatus,
+            LayerRegistry.layerEnabled(settings, SatelliteLayer.LAYER_ID),
+            settings.satelliteDataEnabled,
+        ) { status, layerOn, consented ->
+            if (satellitesEnabled() && status?.freshness == ElementFreshness.ABSENT) {
+                OfferState(downloading = layerOn && consented)
+            } else {
+                null
+            }
+        }.distinctUntilChanged()
+
     /** Whether to give haptic feedback, for the ring landing (the app-wide switch). */
     val hapticFeedback: StateFlow<Boolean> =
         settings.hapticFeedback.stateIn(viewModelScope, SharingStarted.Eagerly, true)
@@ -214,8 +242,10 @@ class SearchViewModel(
             // otherwise keep the old language's names until the next keystroke.
             locale,
             _category,
-        ) { q, spec, category -> Triple(q, spec, category) }
-            .mapLatest { (q, spec, category) -> resultsFor(q.trim(), spec, category) }
+            // The data landing turns an offer row into a result in place.
+            satelliteOfferState,
+        ) { q, spec, category, offer -> ResultsRequest(q.trim(), spec, category, offer) }
+            .mapLatest { resultsFor(it.query, it.spec, it.category, it.offer) }
             .stateIn(viewModelScope, SharingStarted.WhileSubscribed(), SearchResults())
 
     /**
@@ -262,6 +292,7 @@ class SearchViewModel(
         query: String,
         spec: LocaleSpec,
         category: BrowseCategory?,
+        offer: OfferState?,
     ): SearchResults {
         if (query.isEmpty() && category == null) return SearchResults()
         // One time and place for every row, so they cannot disagree.
@@ -269,7 +300,14 @@ class SearchViewModel(
         val observer = location()
         if (query.isEmpty()) {
             val browsed = category?.let { browseRows(it, spec, at, observer) }.orEmpty()
-            return SearchResults(category = category, at = at, rows = browsed)
+            val offers =
+                if (category == BrowseCategory.SATELLITES) satelliteOffers(offer) else emptyList()
+            return SearchResults(
+                category = category,
+                at = at,
+                rows = browsed,
+                satelliteOffers = offers,
+            )
         }
         CoordinateParser.parseCoordinates(query)?.let { raDec ->
             val visibility = SearchVisibility.of({ raDec }, at, observer)
@@ -283,12 +321,53 @@ class SearchViewModel(
             )
         }
         val hits = hitsFor(query, spec, category)
+        val offers =
+            if (category == null || category == BrowseCategory.SATELLITES) {
+                satelliteOffers(offer, query)
+            } else {
+                emptyList()
+            }
         return SearchResults(
             query = query,
             category = category,
             at = at,
             rows = rowsFor(hits, at, observer),
+            satelliteOffers = offers,
         )
+    }
+
+    /** The tracked stations to offer, those [query] matches when there is one (decision 14). */
+    private suspend fun satelliteOffers(
+        offer: OfferState?,
+        query: String? = null,
+    ): List<SatelliteOffer> {
+        if (offer == null) return emptyList()
+        return try {
+            SatelliteLayer.TRACKED_NORAD_IDS.mapNotNull { noradId ->
+                val names = stationNames(noradId)
+                val name = names.firstOrNull() ?: return@mapNotNull null
+                if (query != null && names.none { matchesWordPrefix(it, query) }) {
+                    return@mapNotNull null
+                }
+                SatelliteOffer(noradId, name, offer.downloading)
+            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logError("Satellite offer lookup failed", e)
+            emptyList()
+        }
+    }
+
+    /** An offer row's tap. The row says it downloads, so the tap is the opt-in (decision 14). */
+    fun turnOnSatellites() {
+        // The flag is never on for F-Droid, so this must not write consent there, whoever calls.
+        if (!satellitesEnabled()) return
+        analytics.trackLayerToggled(SatelliteLayer.LAYER_ID.id, enabled = true)
+        viewModelScope.launch {
+            if (!settings.satelliteDataEnabled.first()) settings.setSatelliteDataEnabled(true)
+            settings.setLayerEnabled(SatelliteLayer.LAYER_ID, enabled = true)
+        }
     }
 
     /** The ranked hits for [query], narrowed to [category] when a chip is on. */
@@ -1109,3 +1188,14 @@ internal expect fun formatRaDecLabel(
     minutes: Int,
     decDeg: Double,
 ): String
+
+private data class OfferState(
+    val downloading: Boolean,
+)
+
+private data class ResultsRequest(
+    val query: String,
+    val spec: LocaleSpec,
+    val category: BrowseCategory?,
+    val offer: OfferState?,
+)

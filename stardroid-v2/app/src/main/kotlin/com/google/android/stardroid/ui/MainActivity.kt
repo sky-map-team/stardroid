@@ -340,6 +340,11 @@ class MainActivity : ComponentActivity() {
                     savedObjects = searchLists.saved,
                     tonightPasses = { tonightSatellitePasses(appContext, it) },
                     satellitesEnabled = { experimentConfig.isEnabled(Experiment.SATELLITES) },
+                    satelliteStatus =
+                        satelliteUiStatusFlow(
+                            satelliteEntryPoint(appContext).satelliteElementsRepository(),
+                        ),
+                    stationNames = ::satelliteGallerySearchNames,
                 )
             }
         }

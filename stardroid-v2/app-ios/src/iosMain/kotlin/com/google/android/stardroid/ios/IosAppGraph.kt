@@ -674,6 +674,13 @@ class IosAppGraph(
             savedObjects = searchLists.saved,
             tonightPasses = ::tonightPasses,
             satellitesEnabled = { satellitesEnabled },
+            satelliteStatus =
+                if (satellitesEnabled) {
+                    satelliteUiStatusFlow(satellites.repository)
+                } else {
+                    flowOf(null)
+                },
+            stationNames = ::satelliteGallerySearchNames,
         )
 
     /** Search spans a hidden Satellites layer (and re-enables it for the hit), so no layer gate. */
