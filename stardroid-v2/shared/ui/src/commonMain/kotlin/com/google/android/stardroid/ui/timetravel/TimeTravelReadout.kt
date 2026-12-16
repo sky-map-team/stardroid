@@ -18,22 +18,23 @@ internal const val DATE_TICK_MS = 120
 /**
  * Whether the date readout may slide on a change. The readout shows minutes, so at a fast rate
  * it changes faster than a slide lasts and overlapping slides leave two dates on screen; it then
- * swaps instantly. Whole-day speeds step once a second. A frozen clock changes only on a jump.
+ * swaps instantly. At a day/sec and beyond the clock steps in whole days, so the readout changes
+ * once a day of simulated time: every second at a day/sec, every ~143 ms at a week/sec. A frozen
+ * clock changes only on a jump.
  */
 internal fun readoutAnimates(rateSecondsPerSecond: Double): Boolean {
     val rate = abs(rateSecondsPerSecond)
     if (rate == 0.0) return true
-    val changeGapMs =
+    val stepSeconds =
         if (rate >= TimeTravelClock.SECONDS_PER_DAY) {
-            WHOLE_DAY_STEP_MS
+            TimeTravelClock.SECONDS_PER_DAY
         } else {
-            READOUT_RESOLUTION_SECONDS / rate * 1000
+            READOUT_RESOLUTION_SECONDS
         }
-    return changeGapMs >= MIN_SLIDE_GAP_MS
+    return stepSeconds / rate * 1000 >= MIN_SLIDE_GAP_MS
 }
 
 private const val READOUT_RESOLUTION_SECONDS = 60.0
-private const val WHOLE_DAY_STEP_MS = 1000.0
 
 /** Twice a slide's length, so one has finished before the next starts. */
 private const val MIN_SLIDE_GAP_MS = 2.0 * DATE_TICK_MS

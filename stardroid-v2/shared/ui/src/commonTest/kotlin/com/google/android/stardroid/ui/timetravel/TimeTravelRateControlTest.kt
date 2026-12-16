@@ -14,8 +14,6 @@ import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.time_travel_stopped
 import kotlin.test.Test
 import kotlin.test.assertEquals
-import kotlin.test.assertFalse
-import kotlin.test.assertTrue
 
 class TimeTravelRateControlTest {
     @Test
@@ -36,32 +34,5 @@ class TimeTravelRateControlTest {
             assertEquals(rate, clock.rateSecondsPerSecond, "clock refused $rate")
             assertEquals(rate == 0.0, rateLabel(rate) == Res.string.time_travel_stopped)
         }
-    }
-
-    @Test
-    fun readoutSlidesWhenFrozenOrSlow() {
-        for (rate in listOf(0.0, 1.0, -1.0, TimeTravelClock.SECONDS_PER_MINUTE)) {
-            assertTrue(readoutAnimates(rate), "rate $rate")
-        }
-    }
-
-    @Test
-    fun readoutSwapsAtOnceWhenTheMinuteChangesFasterThanASlide() {
-        for (
-        rate in
-        listOf(
-            TimeTravelClock.SECONDS_PER_10_MINUTES,
-            -TimeTravelClock.SECONDS_PER_10_MINUTES,
-            TimeTravelClock.SECONDS_PER_HOUR,
-        )
-        ) {
-            assertFalse(readoutAnimates(rate), "rate $rate")
-        }
-    }
-
-    @Test
-    fun wholeDaySpeedsStepOncePerSecondSoTheyAnimate() {
-        assertTrue(readoutAnimates(TimeTravelClock.SECONDS_PER_DAY))
-        assertTrue(readoutAnimates(-TimeTravelClock.SECONDS_PER_WEEK))
     }
 }

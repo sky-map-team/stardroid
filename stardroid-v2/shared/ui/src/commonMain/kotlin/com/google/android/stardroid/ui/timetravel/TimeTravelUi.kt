@@ -125,7 +125,8 @@ import kotlin.time.ExperimentalTime
  * label, play/pause, the speed pill, the anchor and span pills, the full-width track, and the exit.
  * Travelling state is made unmistakable (UX feedback: the player read as a passive caption):
  * the surface turns `tertiaryContainer` while the clock sweeps, direction glyphs grow with
- * the speed step (v1's `<`/`>` labels), and the readout ticks in with a slide.
+ * the speed step (v1's `<`/`>` labels), and the readout ticks in with a slide when the rate
+ * allows (`readoutAnimates`).
  *
  * Drags that start on it never reach the sky beneath: a Material `Surface` takes the touch.
  */

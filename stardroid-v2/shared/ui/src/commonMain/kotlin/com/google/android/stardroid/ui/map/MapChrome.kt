@@ -316,7 +316,6 @@ fun MapChrome(
     // Null hides the HUD — the warm-welcome tour renders this chrome with canned state and
     // no live pointing to show.
     hudState: HudState? = null,
-    // Extra top offset for the HUD, so the host can push it below the time-travel chip.
     // The expanded time-travel player's height, for what has to make room above it; 0 without.
     playerHeight: Dp = 0.dp,
     onResetAlignment: () -> Unit = {},

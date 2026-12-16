@@ -10,10 +10,12 @@ Four interactive mockups accompany this doc:
 - **[`mockups/time-travel.html`](mockups/time-travel.html)** — the four concepts compared
   side by side: the scrubber, the anchor set, trails, and the shipped ladder for
   reference. Use this one to understand *what* is being proposed.
-- **[`mockups/time-travel-chrome.html`](mockups/time-travel-chrome.html)** — the shipping
-  shape: the bottom-anchored player, fling-to-play, the ladder as a long-press menu, the
-  popular-dates sheet, and an explicit pixel budget. Use this one to understand *how much
-  screen it costs*.
+- **[`mockups/time-travel-chrome.html`](mockups/time-travel-chrome.html)** — the bottom-anchored
+  player, fling-to-play, the ladder as a menu, the popular-dates sheet, and an explicit pixel
+  budget. Use this one to understand *how much screen it costs*. Superseded on the player's
+  controls (2026-12-15, #1601): the speed menu opens on a tap, not a long press; an exit ✕
+  replaces Now; the track has its own row; and the collapsed chip sits at the bottom. The
+  built player is the reference for those.
 - **[`mockups/trails.html`](mockups/trails.html)** — trails and reference frames: the two
   frames on a live sky, the star-collapse case, the rotation machinery, and the info-card
   affordance. Use this one for Part 3.
@@ -59,8 +61,8 @@ anything takes — where a planet rises, where it transits, whether it clears th
    to ground.
 3. **Trails** — the path an object takes, drawn in a chosen frame. **A standalone
    feature**: it works in real time, in sensor mode, with no time travel involved.
-4. **A re-housed player** — collapsed to a chip at rest, expanding to two rows at the
-   bottom of the screen; the ladder and the popular-dates picker both move to menus that
+4. **A re-housed player** — collapsed to a chip at rest, expanding at the bottom of the
+   screen to a readout, a row of controls and the track; the ladder and the popular-dates picker both move to menus that
    cost no permanent pixels.
 
 ## Part 1 — The anchor
@@ -609,7 +611,7 @@ needs to step down for it.
   ± affordances at the track's ends, not as a row. A **1 sidereal day** step is the
   astronomy-specific one worth revisiting — the stars land in exactly the same place and
   only the planets and Moon move, isolating solar-system motion.
-- **Transport row → the fling gesture**, with the named ladder on long-press.
+- **Transport row → the fling gesture**, with the named ladder a tap on the speed pill.
 - **Anchor chips → one pill** showing the current anchor, opening a menu. Most users will
   never leave Ground, so the common case shows one short word.
 - **Hint row → onboarding.** Show it the first few times an anchor changes through the
