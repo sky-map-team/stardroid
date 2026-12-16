@@ -20,6 +20,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.ui.common.rememberBadgeDateFormatter
@@ -64,12 +65,21 @@ fun TimeScrubberEndLabels(
         modifier = modifier.fillMaxWidth().padding(horizontal = INSET),
     ) {
         val style = MaterialTheme.typography.labelSmall
-        Text(label(window.start), style = style, modifier = Modifier.weight(1f))
+        // One line each: a wrapped label would move the pill off the row's centre line.
+        Text(
+            label(window.start),
+            style = style,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
         center()
         Text(
             label(window.end),
             style = style,
             textAlign = TextAlign.End,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
         )
     }

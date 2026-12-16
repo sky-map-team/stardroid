@@ -326,9 +326,9 @@ mark is drawn only when the present falls inside the window.
 - The track's ends are labelled with the window's start and end: times for ±3h, Tonight and
   ±1d (with the weekday when the ends fall on different days), dates for ±1mo and ±1y (with the
   year when it is not the current one). The span pill sits between them, centred under the
-track (moved there 2026-12-16: alone on a wrapped row it wasted a row in portrait), and names the
-total span: 6 hours, Tonight,
-  2 days, 2 months, 2 years.
+  track (moved there 2026-12-16: alone on a wrapped row it wasted a row in portrait), and names
+  the total span: 6 hours, Tonight, 2 days, 2 months, 2 years. The labels stay on one line and
+  ellipsize when the pill and a large font leave too little room.
 - The now mark is the present's fraction across the window, null when it is outside.
 - `nightWindow` runs on the calling thread at a span change, a trip or a release (one to three
   calls, each about 720 samples). Move it to `Dispatchers.Default` if a profile shows it.
