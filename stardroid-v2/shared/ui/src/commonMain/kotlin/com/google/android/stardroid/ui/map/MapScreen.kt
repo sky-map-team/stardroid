@@ -278,7 +278,6 @@ fun MapScreen(
     var chipHeightPx by remember { mutableIntStateOf(0) }
     // A drag on the time scrubber: the chrome fades so the sky being scrubbed shows.
     var timeScrubbing by remember { mutableStateOf(false) }
-    LaunchedEffect(travelling) { if (!travelling) timeScrubbing = false }
     // Identify needs px-per-dp to size its label-inclusive tap tolerance.
     val tapDensity = LocalDensity.current.density
 

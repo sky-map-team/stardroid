@@ -11,7 +11,6 @@ package com.google.android.stardroid.ui.map
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -1205,11 +1204,7 @@ fun LayersSheet(
     // but the slider fades, so the sky it is changing shows through.
     var scrubbing by remember { mutableStateOf(false) }
     val chrome by scrubChromeAlpha(scrubbing)
-    val sheetAlpha by animateFloatAsState(
-        targetValue = if (scrubbing) SCRUB_SHEET_ALPHA else 1f,
-        animationSpec = tween(durationMillis = 250),
-        label = "scrubSheet",
-    )
+    val sheetAlpha by scrubSheetAlpha(scrubbing)
     // Material re-targets a fully expanded sheet to half height whenever its content resizes,
     // so opening a section would undo the user's drag to full screen (#1122). Put it back.
     val keepExpanded: () -> Unit =

@@ -70,7 +70,8 @@ fun TimeScrubberTrack(
     onScrubEnd: (Double) -> Unit,
     onTickTap: (ScrubberTick) -> Unit,
     modifier: Modifier = Modifier,
-    // True once a press moves past touch slop, false at its release: a tap seeks without it.
+    // True once a press moves past touch slop, false at its release: a tap, or a slow scrub
+    // still within slop, seeks without it.
     onDraggingChange: (Boolean) -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme

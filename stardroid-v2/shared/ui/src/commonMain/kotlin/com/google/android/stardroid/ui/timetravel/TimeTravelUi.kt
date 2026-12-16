@@ -11,7 +11,6 @@ package com.google.android.stardroid.ui.timetravel
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -87,9 +86,9 @@ import com.google.android.stardroid.time.TimeTravelEvents
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberDateTimeFormatter
 import com.google.android.stardroid.ui.common.rememberIs24HourClock
-import com.google.android.stardroid.ui.map.SCRUB_SHEET_ALPHA
 import com.google.android.stardroid.ui.map.TimeTravelAnchor
 import com.google.android.stardroid.ui.map.scrubChromeAlpha
+import com.google.android.stardroid.ui.map.scrubSheetAlpha
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.time_travel_10minute_speed
 import com.google.android.stardroid.ui.resources.time_travel_10minute_speed_back
@@ -143,8 +142,8 @@ import kotlin.time.ExperimentalTime
  * Drags that start on it never reach the sky beneath: a Material `Surface` takes the touch.
  *
  * While the track is dragged everything but the readout, the track and its end labels fades and
- * the fill turns see-through, as the Faintest object slider does, so the sky being scrubbed shows
- * (time-travel.md, "Fade while scrubbing"). [onScrubbingChange] lets the map fade its chrome too.
+ * the fill turns see-through, so the sky being scrubbed shows (time-travel.md, "Fade while
+ * scrubbing"). [onScrubbingChange] lets the map fade its chrome too.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -170,14 +169,10 @@ fun TimeTravelPlayer(
     var widestPx by remember { mutableIntStateOf(0) }
     var scrubbing by remember { mutableStateOf(false) }
     val currentOnScrubbingChange by rememberUpdatedState(onScrubbingChange)
-    // The track ends a drag the player's removal cancels; this covers the map's flag regardless.
+    // Clears the map's flag when the player leaves mid-drag (collapse, trip end).
     DisposableEffect(Unit) { onDispose { currentOnScrubbingChange(false) } }
     val chrome by scrubChromeAlpha(scrubbing)
-    val fill by animateFloatAsState(
-        targetValue = if (scrubbing) SCRUB_SHEET_ALPHA else 1f,
-        animationSpec = tween(durationMillis = 250),
-        label = "scrubPlayerFill",
-    )
+    val fill by scrubSheetAlpha(scrubbing)
     val readoutCard by animateColorAsState(
         if (scrubbing) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent,
         animationSpec = tween(durationMillis = 120),
