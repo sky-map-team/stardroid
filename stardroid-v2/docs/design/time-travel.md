@@ -666,8 +666,14 @@ time plus something to look at. That is why the scrubber does not subsume it.
 What changes:
 
 - **The dialog becomes a sheet**, sibling to the Layers and ⋮ sheets (D57). It is the one
-  place to jump to a time: opened from today's time-travel entry point, and while travelling
-  by **tapping the date readout**, so no extra button is spent on it.
+  place to jump to a time, opened from the player: a **"Jump to…" pill** in the controls row
+  beside the anchor pill, and **tapping the date readout** as a shortcut.
+- **The clock button opens the player directly** (decided 2026-12-16), at now and paused, with
+  no dialog first: the scrubber is the main way to move in time, and the old dialog put a
+  choice and a tap ("Start from now") in front of it. Cancel and "Start from now" go; ✕ exits.
+  The events move one tap further away, which the pill makes up for; a sheet that opens
+  itself on the first trip was rejected as likely to grate. The pill fits because the span
+  pill moved between the end labels.
 - **Pick date and pick time stay**, at the top of the sheet, reusing the current pickers.
 - **Grouped by how you reach for them** — *Tonight* (computed, relative to where the clock
   already is), *Coming up* (dated, future), *From the past* (historical). The flat dropdown
@@ -729,7 +735,8 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
    b. twilight bands, object-up strip, event marks;
    c. play/pause and the speed menu; then fling-to-play as a separate change, so it can be
       tried on a device and dropped.
-4. **Jump-to sheet** (needs 0 and 3a) — date and time pickers, grouped presets,
+4. **Jump-to sheet** (needs 0 and 3a) — the clock button opens the player directly; a
+   "Jump to…" pill and the readout open the sheet: date and time pickers, grouped presets,
    window-zoom-on-arrival.
 5. **Object anchor** — "Track through time", auto-level suppression.
 6. **Trails**, last — frame math in `:core:astronomy`, drawing and info-card rows, then the
