@@ -771,7 +771,7 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
   lets two trails hold different frames at once, which a follow-the-anchor rule could not
   express.
 
-## Build status (2026-12-15)
+## Build status (2026-12-16)
 
 Enough to pick this work up cold. Delete this section once the open items have moved into the
 design above.
@@ -783,7 +783,7 @@ design above.
 | 0, computed events | #1512 | merged |
 | 1, ground and sky anchors | #1513 | merged |
 | 2, player at the bottom | #1514 | merged |
-| 3, the scrubber | #1557 (tracking issue) | items 1–7 merged; 8 in review; 9 to build |
+| 3, the scrubber | #1557 (tracking issue) | items 1–8 merged; fade while scrubbing, then 9, to build |
 | 4, jump-to sheet | — | not started |
 | 5, object anchor | — | not started |
 | 6, trails | — | not started |
@@ -798,14 +798,22 @@ Slice 3 is nine items. Merged:
 6. The bands, object strip and tappable event ticks (#1591). The ticks are built but off
    (`EVENT_TICKS_ENABLED`), and the strip follows the search target only.
 7. The playback model with pinned named speeds (#1594), see "Playback model (as built)".
+8. Play/pause, the speed pill and menu, the exit button, and the span pill between the end
+   labels; day bands ramp to sky blue (#1601).
 
 Plus #1587, which moved the ground frame into the camera so the horizon and cardinals no
 longer jitter when time jumps (found while dragging on a device).
 
 Still to build:
 
-8. Play/pause, the rate pill and the speed menu (#1565), in review (#1601).
-9. Fling to play, droppable (#1566).
+- Fade while scrubbing (added 2026-12-16, built before 9): while the thumb is dragged,
+  everything but the readout, the track and its end labels fades, the player's fill turns
+  see-through, and the layer rail, action column and HUD fade too, as the Faintest object
+  slider does. The search chip and ring stay.
+9. Fling to play, droppable (#1566): just another way to start the player, so it can be
+   dropped if it doesn't feel right.
+- The play button points the way it will play when the speed is reverse (#1602).
+- Try a gold object strip now that day bands are blue, to tie it to the search chip.
 
 ### Scrubber model
 
