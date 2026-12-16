@@ -96,7 +96,7 @@ class ScrubberTicksTest {
 
     @Test
     fun `the shades brighten from night to day and stay distinct`() {
-        val shades = twilightShades(darkColorScheme(primary = Color(0xFFC03030)))
+        val shades = twilightShades(darkColorScheme(secondary = Color(0xFF7EC8E3)))
         val order =
             listOf(
                 SkyBrightness.NIGHT,
@@ -115,6 +115,7 @@ class ScrubberTicksTest {
         val night =
             darkColorScheme(
                 primary = Color(0xFFC03030),
+                secondary = Color(0xFF904040),
                 surfaceContainerHighest = Color(0xFF2D0000),
             )
         twilightShades(night).values.forEach {

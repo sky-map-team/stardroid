@@ -262,9 +262,12 @@ are the dear ones, hence off the main thread and cached.
 trough, bands, object strip, ticks, now mark, thumb. The first four sit in one canvas that
 redraws only when the overlay or window changes; the now mark and thumb are in the canvas above
 it, which also takes the touches. Every colour is from `MaterialTheme.colorScheme`, so night mode
-is red only: the five levels are one ramp from the trough colour (full night) toward `primary`
-(day), the strip is `onSurface` at 70% alpha (starlight, since a warm hue read as daytime) and
-the ticks `secondary`. Only the overlay computed for the
+is red only: the five levels are one ramp from the trough colour (full night) toward `secondary`
+(day: sky blue, changed from the gold `primary` on 2026-12-16 because gold day bands looked
+muddy and fought the gold thumb), the strip is `onSurface` at 70% alpha (starlight, since a warm
+hue read as daytime) and the ticks `secondary`. The ticks now share the day bands' hue, so they
+need a new colour if they are turned back on. With blue days a gold strip is possible again, to
+tie it to the search chip; to try on a device after the blue bands. Only the overlay computed for the
 window shown is drawn, so a window still computing is bare rather than showing the last one's.
 On the fine path the bands are rects and the strip is a 5 dp bar along the bottom. On the daily
 path each local day is a column: the five levels stacked by their share of the day, brightest at
@@ -322,7 +325,9 @@ mark is drawn only when the present falls inside the window.
   the wall-clock time. ±3h, Tonight and ±1d stay continuous. The release recentre is unchanged.
 - The track's ends are labelled with the window's start and end: times for ±3h, Tonight and
   ±1d (with the weekday when the ends fall on different days), dates for ±1mo and ±1y (with the
-  year when it is not the current one). The span pill names the total span: 6 hours, Tonight,
+  year when it is not the current one). The span pill sits between them, centred under the
+track (moved there 2026-12-16: alone on a wrapped row it wasted a row in portrait), and names the
+total span: 6 hours, Tonight,
   2 days, 2 months, 2 years.
 - The now mark is the present's fraction across the window, null when it is outside.
 - `nightWindow` runs on the calling thread at a span change, a trip or a release (one to three
@@ -563,13 +568,15 @@ comparison surface, not a design. The shipping shape:
 | **Travelling, expanded** | ~150 dp (header, controls row, track) | **Bottom**, thumb-reachable |
 
 Expanded, the player is a header (clock readout over the rate line, exit, collapse chevron), a
-row of play/pause and the speed, anchor and span pills, and the full-width track.
+row of play/pause and the speed and anchor pills, and the full-width track over its end labels
+with the span pill between them.
 
 **Built:** the bottom player, the chip, the scrubber track and the transport controls.
 Top to bottom: (1) the clock readout over the rate line, at the left, with the exit button
 (a close icon: it returns to the present and ends the trip) and the collapse chevron at the right;
-(2) a centred, wrapping row of play/pause, the speed pill, the anchor pill and the span pill;
-(3) the track at the player's full width with its end labels under it, and nothing beside it.
+(2) a centred, wrapping row of play/pause, the speed pill and the anchor pill;
+(3) the track at the player's full width with nothing beside it, and under it the end labels
+with the span pill centred between them.
 The speed pill shows the direction glyphs, sized by speed (while paused, those of the speed Play
 resumes at), and a tap opens the thirteen named speeds, fastest forward at the top; it carries a
 "Choose speed" accessibility click label. The readout slides per
