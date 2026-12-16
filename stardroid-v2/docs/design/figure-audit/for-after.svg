@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 200" width="400" height="200"><rect width="100%" height="100%" fill="#0b1020"/>
+<circle cx="38" cy="65" r="1.6" fill="#dfe6f5"/>
+<circle cx="150" cy="135" r="1.4" fill="#dfe6f5"/>
+<circle cx="362" cy="74" r="1.2" fill="#dfe6f5"/>
+<circle cx="222" cy="44" r="1.1" fill="#dfe6f5"/>
+<circle cx="246" cy="167" r="1.0" fill="#dfe6f5"/>
+<circle cx="320" cy="102" r="1.0" fill="#dfe6f5"/>
+<circle cx="376" cy="91" r="1.0" fill="#dfe6f5"/>
+<circle cx="144" cy="37" r="1.0" fill="#dfe6f5"/>
+<polyline points="38,65 150,135 362,74" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Fornax (after)</text></svg>

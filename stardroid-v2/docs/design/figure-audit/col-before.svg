@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 361" width="400" height="361"><rect width="100%" height="100%" fill="#0b1020"/>
+<circle cx="303" cy="63" r="2.3" fill="#dfe6f5"/>
+<circle cx="235" cy="110" r="2.1" fill="#dfe6f5"/>
+<circle cx="49" cy="49" r="1.7" fill="#dfe6f5"/>
+<circle cx="351" cy="105" r="1.7" fill="#dfe6f5"/>
+<circle cx="191" cy="312" r="1.6" fill="#dfe6f5"/>
+<circle cx="197" cy="96" r="1.4" fill="#dfe6f5"/>
+<circle cx="86" cy="96" r="1.4" fill="#dfe6f5"/>
+<circle cx="11" cy="28" r="1.3" fill="#dfe6f5"/>
+<circle cx="223" cy="53" r="1.1" fill="#dfe6f5"/>
+<circle cx="209" cy="149" r="1.1" fill="#dfe6f5"/>
+<circle cx="141" cy="154" r="1.0" fill="#dfe6f5"/>
+<circle cx="266" cy="11" r="1.0" fill="#dfe6f5"/>
+<circle cx="1" cy="177" r="1.0" fill="#dfe6f5"/>
+<circle cx="287" cy="79" r="1.0" fill="#dfe6f5"/>
+<circle cx="303" cy="21" r="1.0" fill="#dfe6f5"/>
+<circle cx="337" cy="192" r="1.0" fill="#dfe6f5"/>
+<circle cx="144" cy="294" r="1.0" fill="#dfe6f5"/>
+<circle cx="130" cy="243" r="1.0" fill="#dfe6f5"/>
+<circle cx="174" cy="57" r="1.0" fill="#dfe6f5"/>
+<circle cx="88" cy="171" r="1.0" fill="#dfe6f5"/>
+<circle cx="60" cy="69" r="1.0" fill="#dfe6f5"/>
+<circle cx="213" cy="230" r="1.0" fill="#dfe6f5"/>
+<circle cx="365" cy="156" r="1.0" fill="#dfe6f5"/>
+<polyline points="49,49 197,96 235,110 303,63 351,105" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<polyline points="235,110 191,312" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Columba (before)</text></svg>

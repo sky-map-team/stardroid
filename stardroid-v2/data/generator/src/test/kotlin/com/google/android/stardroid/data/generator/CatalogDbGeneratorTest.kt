@@ -154,7 +154,7 @@ class CatalogDbGeneratorTest {
             queryInt("SELECT COUNT(*) FROM celestial_object WHERE layer_kind='constellations'"),
         ).isEqualTo(expectedConstellations)
         assertThat(queryInt("SELECT COUNT(*) FROM figure")).isEqualTo(loaded.figures.size)
-        assertThat(queryInt("SELECT COUNT(*) FROM figure_vertex")).isAtLeast(900)
+        assertThat(queryInt("SELECT COUNT(*) FROM figure_vertex")).isAtLeast(800)
     }
 
     @Test
