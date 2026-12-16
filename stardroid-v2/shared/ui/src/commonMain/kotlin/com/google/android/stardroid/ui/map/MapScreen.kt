@@ -987,7 +987,9 @@ fun MapScreen(
         // "Photograph the moment" while the camera is live (camera-ar-mode.md slice 4). Outside
         // the chrome gate so hiding the controls for a clear view doesn't take the shutter too.
         val shutterShown = arModeOn && hasArCamera && onShareSky != null
-        val expandedPlayerHeight =
+        // Unlike chromePlayerHeight this follows playerForm: with the chrome hidden the player
+        // shows as the chip, so that is what the shutter and snackbar clear.
+        val bottomPlayerHeight =
             when (playerForm) {
                 TimeTravelPlayerForm.HIDDEN -> 0.dp
                 TimeTravelPlayerForm.CHIP -> with(LocalDensity.current) { chipHeightPx.toDp() }
@@ -1018,7 +1020,7 @@ fun MapScreen(
                         Modifier
                             .align(Alignment.BottomCenter)
                             .navigationBarsPadding()
-                            .padding(bottom = shutterBottomPadding(expandedPlayerHeight))
+                            .padding(bottom = shutterBottomPadding(bottomPlayerHeight))
                             .claimsBottomEdge(bottomEdge)
                     },
             )
@@ -1035,7 +1037,7 @@ fun MapScreen(
                     .padding(horizontal = SNACKBAR_SIDE_CLEARANCE)
                     .padding(
                         bottom =
-                            snackbarBottomPadding(landscape, shutterShown, expandedPlayerHeight),
+                            snackbarBottomPadding(landscape, shutterShown, bottomPlayerHeight),
                     ).claimsBottomEdge(bottomEdge),
         )
     }

@@ -34,6 +34,7 @@ internal fun readoutAnimates(rateSecondsPerSecond: Double): Boolean {
     return stepSeconds / rate * 1000 >= MIN_SLIDE_GAP_MS
 }
 
+// The readout's finest unit: change it with the date formatter if that ever shows seconds.
 private const val READOUT_RESOLUTION_SECONDS = 60.0
 
 /** Twice a slide's length, so one has finished before the next starts. */
