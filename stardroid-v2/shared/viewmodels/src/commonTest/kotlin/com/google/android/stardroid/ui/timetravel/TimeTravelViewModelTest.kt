@@ -975,6 +975,31 @@ class TimeTravelViewModelTest {
         }
 
     @Test
+    fun `a fling plays at a pinned named speed and a slow release stays paused`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            vm.onScrub(0.6)
+            vm.onScrubEnd(0.6)
+            vm.onFling(0.2)
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+
+            vm.onScrub(0.5)
+            vm.onScrubEnd(0.5)
+            vm.onFling(-3.0)
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(-TimeTravelClock.SECONDS_PER_DAY)
+            advanceTimeBy(5_000L)
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(-TimeTravelClock.SECONDS_PER_DAY)
+
+            // A tap on the track stops it dead, and Play resumes the flung speed.
+            vm.onScrub(0.5)
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+            vm.onScrubEnd(0.5)
+            vm.play()
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(-TimeTravelClock.SECONDS_PER_DAY)
+        }
+
+    @Test
     fun `playing at an hour a second pages the window along`() =
         testScope.runTest {
             val vm = viewModel()

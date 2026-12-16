@@ -32,6 +32,8 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.input.pointer.PointerEventType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.input.pointer.util.addPointerInputChange
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -73,6 +75,8 @@ fun TimeScrubberTrack(
     // True once a press moves past touch slop, false at its release: a tap, or a slow scrub
     // still within slop, seeks without it.
     onDraggingChange: (Boolean) -> Unit = {},
+    // A drag released still moving, in track widths a second (positive forward), after onScrubEnd.
+    onFling: (Double) -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     val baseDescription = stringResource(Res.string.time_travel_scrubber_description)
@@ -81,6 +85,7 @@ fun TimeScrubberTrack(
     val scrubEnd by rememberUpdatedState(onScrubEnd)
     val tickTap by rememberUpdatedState(onTickTap)
     val draggingChange by rememberUpdatedState(onDraggingChange)
+    val fling by rememberUpdatedState(onFling)
     // Remembered: a stripped copy made on every clock tick would defeat OverlayLayer's skipping.
     val current =
         remember(overlay, window, selectedObject) { overlay.forTrack(window, selectedObject) }
@@ -140,6 +145,9 @@ fun TimeScrubberTrack(
                             val tapped = hit?.let { currentTicks[it] }
                             var dragging = hit == null
                             var moved = false
+                            var released = false
+                            val velocity = VelocityTracker()
+                            velocity.addPointerInputChange(press)
                             press.consume()
                             try {
                                 if (dragging) scrub(fraction)
@@ -148,6 +156,7 @@ fun TimeScrubberTrack(
                                     val change =
                                         event.changes.firstOrNull { it.id == press.id } ?: break
                                     fraction = trackFraction(change.position.x, width, inset)
+                                    velocity.addPointerInputChange(change)
                                     if (!moved &&
                                         (change.position - press.position).getDistance() >
                                         viewConfiguration.touchSlop
@@ -162,6 +171,7 @@ fun TimeScrubberTrack(
                                     if (dragging) scrub(fraction)
                                     if (!change.pressed) {
                                         if (!dragging && tapped != null) tickTap(tapped)
+                                        released = true
                                         break
                                     }
                                 }
@@ -171,6 +181,11 @@ fun TimeScrubberTrack(
                                 // right and it ends the drag's day snapping.
                                 if (dragging) scrubEnd(fraction)
                                 if (moved) draggingChange(false)
+                                // A finger held still before lifting reads as zero velocity.
+                                if (released && moved) {
+                                    val pxPerSecond = velocity.calculateVelocity().x
+                                    fling((pxPerSecond / (width - 2 * inset)).toDouble())
+                                }
                             }
                         }
                     }
