@@ -89,7 +89,10 @@ class TimeController(
     /** The travel playback rate in simulated seconds per wall second; 0 while frozen. */
     val rateSecondsPerSecond: StateFlow<Double> = _rateSecondsPerSecond.asStateFlow()
 
-    private var lastPlayedRate = TimeTravelClock.SECONDS_PER_10_MINUTES
+    private val _playRate = MutableStateFlow(TimeTravelClock.SECONDS_PER_10_MINUTES)
+
+    /** The speed [play] resumes at: the last non-zero one this session, 10 min/sec at first. */
+    val playRate: StateFlow<Double> = _playRate.asStateFlow()
 
     /** The current instant on the app clock (travel-aware). */
     fun now(): Instant = Instant.fromEpochMilliseconds(clock.timeInMillisSinceEpoch())
@@ -182,7 +185,7 @@ class TimeController(
         }
 
     /** Plays at the last non-zero speed of this session, or 10 minutes/sec the first time. */
-    fun play() = lock.withLock { setRate(lastPlayedRate) }
+    fun play() = lock.withLock { setRate(_playRate.value) }
 
     fun pauseTime() =
         lock.withLock {
@@ -201,7 +204,7 @@ class TimeController(
 
     private fun publishRate() {
         val rate = travelClock.rateSecondsPerSecond
-        if (rate != 0.0) lastPlayedRate = rate
+        if (rate != 0.0) _playRate.value = rate
         _rateSecondsPerSecond.value = rate
     }
 

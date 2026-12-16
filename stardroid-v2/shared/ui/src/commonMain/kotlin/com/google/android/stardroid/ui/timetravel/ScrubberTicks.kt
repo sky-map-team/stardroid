@@ -110,16 +110,17 @@ internal fun eventFor(tick: ScrubberTick): TimeTravelEvent? =
 
 /**
  * Five twilight shades from [colors] alone, night mode's red included: the trough itself for
- * full night, rising toward the accent as the sky brightens.
+ * full night, rising toward the sky-blue secondary as the sky brightens. Not the gold primary:
+ * day must stand apart from the gold thumb and the light object strip.
  */
 internal fun twilightShades(colors: ColorScheme): Map<SkyBrightness, Color> {
     val dark = colors.surfaceContainerHighest
     return mapOf(
         SkyBrightness.NIGHT to dark,
-        SkyBrightness.ASTRONOMICAL to lerp(dark, colors.primary, 0.14f),
-        SkyBrightness.NAUTICAL to lerp(dark, colors.primary, 0.28f),
-        SkyBrightness.CIVIL to lerp(dark, colors.primary, 0.45f),
-        SkyBrightness.DAY to lerp(dark, colors.primary, 0.62f),
+        SkyBrightness.ASTRONOMICAL to lerp(dark, colors.secondary, 0.14f),
+        SkyBrightness.NAUTICAL to lerp(dark, colors.secondary, 0.28f),
+        SkyBrightness.CIVIL to lerp(dark, colors.secondary, 0.45f),
+        SkyBrightness.DAY to lerp(dark, colors.secondary, 0.62f),
     )
 }
 

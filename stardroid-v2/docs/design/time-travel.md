@@ -10,10 +10,12 @@ Four interactive mockups accompany this doc:
 - **[`mockups/time-travel.html`](mockups/time-travel.html)** — the four concepts compared
   side by side: the scrubber, the anchor set, trails, and the shipped ladder for
   reference. Use this one to understand *what* is being proposed.
-- **[`mockups/time-travel-chrome.html`](mockups/time-travel-chrome.html)** — the shipping
-  shape: the bottom-anchored player, fling-to-play, the ladder as a long-press menu, the
-  popular-dates sheet, and an explicit pixel budget. Use this one to understand *how much
-  screen it costs*.
+- **[`mockups/time-travel-chrome.html`](mockups/time-travel-chrome.html)** — the bottom-anchored
+  player, fling-to-play, the ladder as a menu, the popular-dates sheet, and an explicit pixel
+  budget. Use this one to understand *how much screen it costs*. Superseded on the player's
+  controls (2026-12-15, #1601): the speed menu opens on a tap, not a long press; an exit ✕
+  replaces Now; the track has its own row; and the collapsed chip sits at the bottom. The
+  built player is the reference for those.
 - **[`mockups/trails.html`](mockups/trails.html)** — trails and reference frames: the two
   frames on a live sky, the star-collapse case, the rotation machinery, and the info-card
   affordance. Use this one for Part 3.
@@ -59,8 +61,8 @@ anything takes — where a planet rises, where it transits, whether it clears th
    to ground.
 3. **Trails** — the path an object takes, drawn in a chosen frame. **A standalone
    feature**: it works in real time, in sensor mode, with no time travel involved.
-4. **A re-housed player** — collapsed to a chip at rest, expanding to two rows at the
-   bottom of the screen; the ladder and the popular-dates picker both move to menus that
+4. **A re-housed player** — collapsed to a chip at rest, expanding at the bottom of the
+   screen to a readout, a row of controls and the track; the ladder and the popular-dates picker both move to menus that
    cost no permanent pixels.
 
 ## Part 1 — The anchor
@@ -207,9 +209,10 @@ Two edge cases that must be handled or the gesture misfires:
 
 ### The ladder survives as a menu
 
-**Long-press the rate pill** for all thirteen v1 speeds, named, one tap each — the existing
-`time_travel_week_speed` … `time_travel_second_speed_back` strings, unchanged. Short-tap
-stops if playing, or returns to the present if frozen.
+**Tap the speed pill** for all thirteen v1 speeds, named, one tap each — the existing
+`time_travel_week_speed` … `time_travel_second_speed_back` strings, unchanged. The pill only
+opens the menu (a long press was dropped as undiscoverable); play/pause stops and starts time,
+and the exit button returns to the present. While paused the pill shows the speed Play resumes at.
 
 Nothing is lost from the shipped feature, and reaching a *named* rate becomes strictly
 fewer taps than stepping to it. The distinction that matters:
@@ -259,9 +262,12 @@ are the dear ones, hence off the main thread and cached.
 trough, bands, object strip, ticks, now mark, thumb. The first four sit in one canvas that
 redraws only when the overlay or window changes; the now mark and thumb are in the canvas above
 it, which also takes the touches. Every colour is from `MaterialTheme.colorScheme`, so night mode
-is red only: the five levels are one ramp from the trough colour (full night) toward `primary`
-(day), the strip is `onSurface` at 70% alpha (starlight, since a warm hue read as daytime) and
-the ticks `secondary`. Only the overlay computed for the
+is red only: the five levels are one ramp from the trough colour (full night) toward `secondary`
+(day: sky blue, changed from the gold `primary` on 2026-12-16 because gold day bands looked
+muddy and fought the gold thumb), the strip is `onSurface` at 70% alpha (starlight, since a warm
+hue read as daytime) and the ticks `secondary`. The ticks now share the day bands' hue, so they
+need a new colour if they are turned back on. With blue days a gold strip is possible again, to
+tie it to the search chip; to try on a device after the blue bands. Only the overlay computed for the
 window shown is drawn, so a window still computing is bare rather than showing the last one's.
 On the fine path the bands are rects and the strip is a 5 dp bar along the bottom. On the daily
 path each local day is a column: the five levels stacked by their share of the day, brightest at
@@ -319,8 +325,10 @@ mark is drawn only when the present falls inside the window.
   the wall-clock time. ±3h, Tonight and ±1d stay continuous. The release recentre is unchanged.
 - The track's ends are labelled with the window's start and end: times for ±3h, Tonight and
   ±1d (with the weekday when the ends fall on different days), dates for ±1mo and ±1y (with the
-  year when it is not the current one). The span pill names the total span: 6 hours, Tonight,
-  2 days, 2 months, 2 years.
+  year when it is not the current one). The span pill sits between them, centred under the
+  track (moved there 2026-12-16: alone on a wrapped row it wasted a row in portrait), and names
+  the total span: 6 hours, Tonight, 2 days, 2 months, 2 years. The labels stay on one line and
+  ellipsize when the pill and a large font leave too little room.
 - The now mark is the present's fraction across the window, null when it is outside.
 - `nightWindow` runs on the calling thread at a span change, a trip or a release (one to three
   calls, each about 720 samples). Move it to `Dispatchers.Default` if a profile shows it.
@@ -347,9 +355,8 @@ already does this; the new controls must keep it, including for a flung rate tha
   ladder step; the first time it is 10 minutes/sec. Pausing, a seek, returning to the present
   and a new trip all stop time but keep that speed for the next Play. `setRate` and `play` are
   ignored on the wall clock, including the glide home, so nothing reads as playing there.
-- `TimeTravelViewModel`: `setRate`, `play`, `pauseTime`, `togglePlay`, and `stopOrReturn`, the
-  pill's tap, which stops time if it is playing and otherwise returns to the present (nothing
-  on the wall clock). Dragging stops playback and time stays paused after release.
+- `TimeTravelViewModel`: `setRate`, `play`, `pauseTime`, `togglePlay`, and `playRate`, the speed Play resumes
+  at. Dragging stops playback and time stays paused after release.
 - While playing, the window pages along: when time leaves it, it recentres on that time. This
   runs on the readout's ticks (`currentTime`), so only while the player collects them. Tonight
   holds whole nights: going forward, past a night's end it moves to the night containing the
@@ -557,24 +564,33 @@ comparison surface, not a design. The shipping shape:
 | State | Cost | Where |
 |---|---|---|
 | **Real time** | 0 dp — does not exist | — |
-| **Travelling, collapsed** | ~30 dp (one chip) | Top centre, where the player is today |
-| **Travelling, expanded** | ~94 dp (two rows) | **Bottom**, thumb-reachable |
+| **Travelling, collapsed** | ~30 dp (one chip) | **Bottom**, collapsed in place where the player sits |
+| **Travelling, expanded** | ~150 dp (header, controls row, track) | **Bottom**, thumb-reachable |
 
-Expanded, the player is: **clock readout · anchor pill · rate pill**, with the scrubber
-beneath.
+Expanded, the player is a header (clock readout over the rate line, exit, collapse chevron), a
+row of play/pause and the speed and anchor pills, and the full-width track over its end labels
+with the span pill between them.
 
-**Built, with the scrubber track:** the bottom player, the chip, and the scrubber's track and
-span pill. The first row is the clock readout over the rate label, the anchor pill, the span pill
-and a collapse button. The track (a 48 dp touch target) is the second row, and the slower / pause
-/ faster / Now buttons are a **temporary third row** until a later item folds them into the
-track's gestures, so the player is ~172 dp tall for now. The track draws a trough, a dashed now
-mark when the present is in the window, and the thumb; drags seek with no glide, clamp at the
-ends and recentre on a release in the outer 10%. Twilight bands, the object strip and event
-ticks are still to come. The player arrives expanded on every trip; collapsing it is never
-remembered. It sits 16 dp above the bottom edge in portrait and 8 dp in landscape, where it is
-inset on both sides by the action column's width so it stays centred. In portrait the layer rail
-moves up out of its way, shedding `ifroom` items on short screens. It claims the bottom edge, so
-the search chip sits above it.
+**Built:** the bottom player, the chip, the scrubber track and the transport controls.
+Top to bottom: (1) the clock readout over the rate line, at the left, with the exit button
+(a close icon: it returns to the present and ends the trip) and the collapse chevron at the right;
+(2) a centred, wrapping row of play/pause, the speed pill and the anchor pill;
+(3) the track at the player's full width with nothing beside it, and under it the end labels
+with the span pill centred between them.
+The speed pill shows the direction glyphs, sized by speed (while paused, those of the speed Play
+resumes at), and a tap opens the thirteen named speeds, fastest forward at the top; it carries a
+"Choose speed" accessibility click label. The readout slides per
+change only while the clock is slow enough for a slide to finish (`readoutAnimates`); at 10
+min/sec and faster it swaps at once, since overlapping slides showed two dates. The track draws a
+trough, bands, the object strip, a dashed now mark when the present is in the window, and the
+thumb; drags seek with no glide, clamp at the ends and recentre on a release in the outer 10%.
+The player arrives expanded on every trip; collapsing it is never remembered. Collapsed, it
+becomes the chip in the same place (decided 2026-12-15 after a device test: a chip somewhere
+else makes the way back hard to find). It sits 16 dp above the bottom edge in portrait and 8 dp in
+landscape, where it is inset on both sides by the action column's width so it stays centred. In
+portrait the layer rail moves up out of its way (the chip's height when collapsed), shedding
+`ifroom` items on short screens. Both forms claim the bottom edge, so the search chip sits above
+them, and the AR shutter and snackbars stack above whichever is up.
 
 ### Why the expanded player moved to the bottom
 
@@ -589,8 +605,10 @@ Three reasons, in order of weight:
    the R2.2 collision in a new costume, and moving down avoids it rather than negotiating
    it.
 
-The collapsed chip stays top-centre because it is a *status* indicator, not a control —
-the role the player plays today, in the place users already look.
+The collapsed chip stays at the bottom, where the player was. It was top-centre in the first
+build, because it is a status indicator, but on a device the way back to the controls was hard to
+find; collapsing in place keeps the control where the thumb already is, and the HUD no longer
+needs to step down for it.
 
 ### Where the four rows went
 
@@ -600,7 +618,7 @@ the role the player plays today, in the place users already look.
   ± affordances at the track's ends, not as a row. A **1 sidereal day** step is the
   astronomy-specific one worth revisiting — the stars land in exactly the same place and
   only the planets and Moon move, isolating solar-system motion.
-- **Transport row → the fling gesture**, with the named ladder on long-press.
+- **Transport row → the fling gesture**, with the named ladder a tap on the speed pill.
 - **Anchor chips → one pill** showing the current anchor, opening a menu. Most users will
   never leave Ground, so the common case shows one short word.
 - **Hint row → onboarding.** Show it the first few times an anchor changes through the
@@ -765,7 +783,7 @@ design above.
 | 0, computed events | #1512 | merged |
 | 1, ground and sky anchors | #1513 | merged |
 | 2, player at the bottom | #1514 | merged |
-| 3, the scrubber | #1557 (tracking issue) | items 1–7 merged; 8–9 to build |
+| 3, the scrubber | #1557 (tracking issue) | items 1–7 merged; 8 in review; 9 to build |
 | 4, jump-to sheet | — | not started |
 | 5, object anchor | — | not started |
 | 6, trails | — | not started |
@@ -786,7 +804,7 @@ longer jitter when time jumps (found while dragging on a device).
 
 Still to build:
 
-8. Play/pause, the rate pill and the speed menu (#1565).
+8. Play/pause, the rate pill and the speed menu (#1565), in review (#1601).
 9. Fling to play, droppable (#1566).
 
 ### Scrubber model
@@ -816,7 +834,13 @@ only, so night mode stays red. `TimeTravelSpanControl` is the pill and menu of t
 - The ground stays held during the sweep back to now.
 - Picking a new date mid-trip keeps the chosen anchor; it resets to ground after returning to
   now. (As built; not yet confirmed.)
-- The player arrives expanded and collapses to a chip at top centre.
+- The speed pill's tap opens the speed menu, with no long press (undiscoverable); an exit
+  button (close icon, "Exit time travel (back to now)") replaces the Now text button and does
+  the same, and the track has its own full-width row (decided 2026-12-15 after a device test of
+  the first build, where the track was cramped). The maintainer found the old cassette-style
+  buttons easier to use and is happy to keep iterating on this layout.
+- The player arrives expanded and collapses in place to a chip at the bottom (changed from top
+  centre 2026-12-15, after a device test).
 - In landscape the player is inset on both sides by the action column's width (was open
   question 2; checked on a device 2026-12-13).
 - Planet parade, conjunction, occultation and supermoon presets were dropped: nothing computes

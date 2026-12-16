@@ -273,10 +273,7 @@
     <string name="time_travel_from_now">เริ่มจากตอนนี้</string>
     <string name="time_travel_ok">ตกลง</string>
     <string name="time_travel_cancel">ยกเลิก</string>
-    <!-- tm:omitted name="time_travel_slower" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_faster" reason="identical_to_source" -->
-    <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">ปัจจุบัน</string>
     <string name="time_travel_second_speed">กำลังเดินทาง &gt; @ 1 วินาที/วินาที</string>
     <string name="time_travel_minute_speed">กำลังเดินทาง &gt; @ 1 นาที/วินาที</string>
     <string name="time_travel_10minute_speed">กำลังเดินทาง &gt; @ 10 นาที/วินาที</string>

@@ -286,10 +286,7 @@
     <string name="time_travel_from_now">ابدأ من الآن</string>
     <string name="time_travel_ok">حسناً</string>
     <string name="time_travel_cancel">إلغاء</string>
-    <!-- tm:omitted name="time_travel_slower" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_faster" reason="identical_to_source" -->
-    <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">الآن</string>
     <string name="time_travel_second_speed">السفر &gt; @ 1 ثانية/ثانية</string>
     <string name="time_travel_minute_speed">السفر &gt; @ 1 دقيقة/ثانية</string>
     <string name="time_travel_10minute_speed">السفر &gt; @ 10 دقائق/ثانية</string>

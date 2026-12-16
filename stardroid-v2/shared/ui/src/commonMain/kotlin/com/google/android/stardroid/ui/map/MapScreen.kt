@@ -20,7 +20,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.WindowInsetsSides
 import androidx.compose.foundation.layout.displayCutout
-import androidx.compose.foundation.layout.displayCutoutPadding
 import androidx.compose.foundation.layout.exclude
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -29,7 +28,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -607,10 +605,12 @@ fun MapScreen(
         // What the chrome makes room for. Keyed on the collapse choice rather than on
         // playerForm, so nothing jumps while the chrome is sliding away.
         val chromePlayerHeight =
-            if (travelling && !playerCollapsed) {
-                with(LocalDensity.current) { playerHeightPx.toDp() }
-            } else {
-                0.dp
+            with(LocalDensity.current) {
+                when {
+                    !travelling -> 0.dp
+                    playerCollapsed -> chipHeightPx.toDp()
+                    else -> playerHeightPx.toDp()
+                }
             }
         AnimatedVisibility(
             visible = chromeShown,
@@ -632,15 +632,6 @@ fun MapScreen(
             val hudEnabled by layersViewModel.hudEnabled.collectAsStateWithLifecycle()
             val arUi by mapViewModel.arUi.collectAsStateWithLifecycle()
             val arSpecs by mapViewModel.arCameraSpecs.collectAsStateWithLifecycle()
-            // The time-travel chip can reach into the HUD's top-right corner (always in
-            // portrait; in landscape once the HUD steps left of the action column), so the HUD
-            // steps down below it, whatever the width.
-            val hudTopClearance =
-                if (travelling && playerCollapsed) {
-                    with(LocalDensity.current) { chipHeightPx.toDp() } + 8.dp
-                } else {
-                    0.dp
-                }
             // The rail's teaching labels (D83). This content leaves composition whenever the
             // chrome hides (the same property that lets the HUD flow go cold above), so
             // entering it *is* a reveal and the count belongs here.
@@ -665,7 +656,6 @@ fun MapScreen(
             MapChrome(
                 visible = zonesVisible,
                 railLabels = railLabels,
-                hudTopClearance = hudTopClearance,
                 playerHeight = chromePlayerHeight,
                 toggles = layerToggles,
                 onToggleLayer = { id, enabled -> layersViewModel.setEnabled(id, enabled) },
@@ -730,15 +720,16 @@ fun MapScreen(
             TimeTravelPlayerForm.CHIP ->
                 Box(
                     Modifier
-                        .align(Alignment.TopCenter)
-                        // Android's fullscreen theme hides the status bar, so
-                        // statusBarsPadding() alone resolves to ~0 and the chip slides under a
-                        // camera cutout. Add the cutout inset so it clears the notch.
-                        .statusBarsPadding()
-                        .displayCutoutPadding()
-                        .padding(8.dp)
-                        // Measured after the padding, so this is the chip itself.
-                        .onSizeChanged { chipHeightPx = it.height },
+                        .align(Alignment.BottomCenter)
+                        .navigationBarsPadding()
+                        .windowInsetsPadding(
+                            WindowInsets.displayCutout.only(WindowInsetsSides.Horizontal),
+                        ).padding(
+                            start = playerSidePadding(landscape),
+                            end = playerSidePadding(landscape),
+                            bottom = playerBottomPadding(landscape),
+                        ).onSizeChanged { chipHeightPx = it.height }
+                        .claimsBottomEdge(bottomEdge),
                 ) {
                     TimeTravelChip(
                         timeTravelViewModel,
@@ -996,8 +987,14 @@ fun MapScreen(
         // "Photograph the moment" while the camera is live (camera-ar-mode.md slice 4). Outside
         // the chrome gate so hiding the controls for a clear view doesn't take the shutter too.
         val shutterShown = arModeOn && hasArCamera && onShareSky != null
-        val expandedPlayerHeight =
-            if (playerForm == TimeTravelPlayerForm.EXPANDED) chromePlayerHeight else 0.dp
+        // Unlike chromePlayerHeight this follows playerForm: with the chrome hidden the player
+        // shows as the chip, so that is what the shutter and snackbar clear.
+        val bottomPlayerHeight =
+            when (playerForm) {
+                TimeTravelPlayerForm.HIDDEN -> 0.dp
+                TimeTravelPlayerForm.CHIP -> with(LocalDensity.current) { chipHeightPx.toDp() }
+                TimeTravelPlayerForm.EXPANDED -> chromePlayerHeight
+            }
         if (shutterShown) {
             val formatDateTime = rememberDateTimeFormatter()
             val timeLabelTemplate = stringResource(Res.string.share_sky_time_label)
@@ -1023,7 +1020,7 @@ fun MapScreen(
                         Modifier
                             .align(Alignment.BottomCenter)
                             .navigationBarsPadding()
-                            .padding(bottom = shutterBottomPadding(expandedPlayerHeight))
+                            .padding(bottom = shutterBottomPadding(bottomPlayerHeight))
                             .claimsBottomEdge(bottomEdge)
                     },
             )
@@ -1040,7 +1037,7 @@ fun MapScreen(
                     .padding(horizontal = SNACKBAR_SIDE_CLEARANCE)
                     .padding(
                         bottom =
-                            snackbarBottomPadding(landscape, shutterShown, expandedPlayerHeight),
+                            snackbarBottomPadding(landscape, shutterShown, bottomPlayerHeight),
                     ).claimsBottomEdge(bottomEdge),
         )
     }

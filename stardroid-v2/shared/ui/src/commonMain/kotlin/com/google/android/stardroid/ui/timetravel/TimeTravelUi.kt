@@ -30,6 +30,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.DatePicker
@@ -64,8 +65,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.time.TimeTravelClock
@@ -83,8 +85,8 @@ import com.google.android.stardroid.ui.resources.time_travel_cancel
 import com.google.android.stardroid.ui.resources.time_travel_collapse
 import com.google.android.stardroid.ui.resources.time_travel_day_speed
 import com.google.android.stardroid.ui.resources.time_travel_day_speed_back
+import com.google.android.stardroid.ui.resources.time_travel_exit
 import com.google.android.stardroid.ui.resources.time_travel_expand
-import com.google.android.stardroid.ui.resources.time_travel_faster
 import com.google.android.stardroid.ui.resources.time_travel_from_now
 import com.google.android.stardroid.ui.resources.time_travel_go
 import com.google.android.stardroid.ui.resources.time_travel_hour_speed
@@ -93,13 +95,14 @@ import com.google.android.stardroid.ui.resources.time_travel_minute_speed
 import com.google.android.stardroid.ui.resources.time_travel_minute_speed_back
 import com.google.android.stardroid.ui.resources.time_travel_ok
 import com.google.android.stardroid.ui.resources.time_travel_pause
+import com.google.android.stardroid.ui.resources.time_travel_pause_description
 import com.google.android.stardroid.ui.resources.time_travel_pick_date
 import com.google.android.stardroid.ui.resources.time_travel_pick_time
-import com.google.android.stardroid.ui.resources.time_travel_return
+import com.google.android.stardroid.ui.resources.time_travel_play
+import com.google.android.stardroid.ui.resources.time_travel_play_description
 import com.google.android.stardroid.ui.resources.time_travel_second_speed
 import com.google.android.stardroid.ui.resources.time_travel_second_speed_back
 import com.google.android.stardroid.ui.resources.time_travel_select_event
-import com.google.android.stardroid.ui.resources.time_travel_slower
 import com.google.android.stardroid.ui.resources.time_travel_stopped
 import com.google.android.stardroid.ui.resources.time_travel_title
 import com.google.android.stardroid.ui.resources.time_travel_visiting
@@ -119,10 +122,11 @@ import kotlin.time.ExperimentalTime
 /**
  * The expanded time player, at the bottom of the map while time travel is engaged (v1
  * `time_player_view`; time-travel.md, Part 4): the simulated date/time readout, the playback-rate
- * label, the anchor, the scrubber track and its span, rate stepping, and the way home.
+ * label, play/pause, the speed pill, the anchor and span pills, the full-width track, and the exit.
  * Travelling state is made unmistakable (UX feedback: the player read as a passive caption):
  * the surface turns `tertiaryContainer` while the clock sweeps, direction glyphs grow with
- * the speed step (v1's `<`/`>` labels), and the readout ticks in with a slide.
+ * the speed step (v1's `<`/`>` labels), and the readout ticks in with a slide when the rate
+ * allows (`readoutAnimates`).
  *
  * Drags that start on it never reach the sky beneath: a Material `Surface` takes the touch.
  */
@@ -137,6 +141,7 @@ fun TimeTravelPlayer(
 ) {
     val currentTime by viewModel.currentTime.collectAsStateWithLifecycle()
     val rate by viewModel.rateSecondsPerSecond.collectAsStateWithLifecycle()
+    val playRate by viewModel.playRate.collectAsStateWithLifecycle()
     val span by viewModel.span.collectAsStateWithLifecycle()
     val window by viewModel.window.collectAsStateWithLifecycle()
     val nowMark by viewModel.liveNowMark.collectAsStateWithLifecycle()
@@ -163,60 +168,17 @@ fun TimeTravelPlayer(
                     .padding(horizontal = 8.dp, vertical = 4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                // Flowed so the pill drops below the readout only when a narrow screen, a
-                // long translation or a large font leaves no room beside it.
-                FlowRow(
-                    horizontalArrangement =
-                        Arrangement.spacedBy(12.dp, Alignment.CenterHorizontally),
-                    modifier = Modifier.weight(1f, fill = false),
-                ) {
-                    Column(
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        modifier = Modifier.align(Alignment.CenterVertically),
-                    ) {
-                        // The readout slides in per tick while sweeping so the motion itself
-                        // is visible; frozen time produces one stable string and therefore no
-                        // animation.
-                        AnimatedContent(
-                            targetState = formatter(currentTime),
-                            transitionSpec = {
-                                (
-                                    slideInVertically(tween(DATE_TICK_MS)) { it / 2 } +
-                                        fadeIn(tween(DATE_TICK_MS))
-                                ).togetherWith(
-                                    slideOutVertically(tween(DATE_TICK_MS)) { -it / 2 } +
-                                        fadeOut(tween(DATE_TICK_MS)),
-                                )
-                            },
-                            label = "timeTravelDateTicker",
-                        ) { readout ->
-                            Text(readout, style = MaterialTheme.typography.titleSmall)
-                        }
-                        Row(verticalAlignment = Alignment.CenterVertically) {
-                            if (sweeping) {
-                                Text(
-                                    directionGlyphs(rate),
-                                    style = MaterialTheme.typography.bodySmall,
-                                    fontSize = (10 + 2 * speedStep(rate)).sp,
-                                    modifier = Modifier.padding(end = 4.dp),
-                                )
-                            }
-                            Text(
-                                stringResource(rateLabel(rate)),
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                        }
-                    }
-                    TimeTravelAnchorControl(
-                        anchor = anchor,
-                        selectable = anchorSelectable,
-                        onSelect = onAnchorSelected,
-                        modifier = Modifier.align(Alignment.CenterVertically),
+                Column(modifier = Modifier.weight(1f).padding(start = 8.dp)) {
+                    ReadoutText(formatter(currentTime), animate = readoutAnimates(rate))
+                    Text(
+                        stringResource(rateLabel(rate)),
+                        style = MaterialTheme.typography.bodySmall,
                     )
-                    TimeTravelSpanControl(
-                        span = span,
-                        onSelect = viewModel::setSpan,
-                        modifier = Modifier.align(Alignment.CenterVertically),
+                }
+                IconButton(onClick = viewModel::returnToRealTime) {
+                    Icon(
+                        Icons.Filled.Close,
+                        contentDescription = stringResource(Res.string.time_travel_exit),
                     )
                 }
                 IconButton(onClick = onCollapse) {
@@ -225,6 +187,39 @@ fun TimeTravelPlayer(
                         contentDescription = stringResource(Res.string.time_travel_collapse),
                     )
                 }
+            }
+            // Flowed so the controls wrap on a narrow screen or a large font.
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
+                verticalArrangement = Arrangement.Center,
+                itemVerticalAlignment = Alignment.CenterVertically,
+                modifier = Modifier.fillMaxWidth(),
+            ) {
+                val playPauseDescription =
+                    stringResource(
+                        if (sweeping) {
+                            Res.string.time_travel_pause_description
+                        } else {
+                            Res.string.time_travel_play_description
+                        },
+                    )
+                TextButton(
+                    onClick = viewModel::togglePlay,
+                    modifier = Modifier.semantics { contentDescription = playPauseDescription },
+                ) {
+                    val glyph =
+                        if (sweeping) Res.string.time_travel_pause else Res.string.time_travel_play
+                    Text(stringResource(glyph))
+                }
+                TimeTravelRateControl(
+                    rate = if (sweeping) rate else playRate,
+                    onSelect = viewModel::setRate,
+                )
+                TimeTravelAnchorControl(
+                    anchor = anchor,
+                    selectable = anchorSelectable,
+                    onSelect = onAnchorSelected,
+                )
             }
             TimeScrubberTrack(
                 window = window,
@@ -246,26 +241,40 @@ fun TimeTravelPlayer(
             // Remembered, so the labels skip recomposition on clock ticks. Stale only by a year
             // boundary, which just changes whether a year is shown.
             val today = remember { viewModel.wallTime() }
-            TimeScrubberEndLabels(window, span, today)
-            Row {
-                FilledTonalButton(
-                    onClick = { viewModel.decelerate() },
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                ) { Text(stringResource(Res.string.time_travel_slower)) }
-                FilledTonalButton(
-                    onClick = { viewModel.pauseTime() },
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                ) { Text(stringResource(Res.string.time_travel_pause)) }
-                FilledTonalButton(
-                    onClick = { viewModel.accelerate() },
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                ) { Text(stringResource(Res.string.time_travel_faster)) }
-                FilledTonalButton(
-                    onClick = { viewModel.returnToRealTime() },
-                    modifier = Modifier.padding(horizontal = 4.dp),
-                ) { Text(stringResource(Res.string.time_travel_return)) }
+            TimeScrubberEndLabels(window, span, today) {
+                TimeTravelSpanControl(span = span, onSelect = viewModel::setSpan)
             }
         }
+    }
+}
+
+/**
+ * The date readout. It slides per tick while the clock is slow enough to read, so the motion is
+ * visible; at fast rates it swaps at once, since overlapping slides show two dates at a time.
+ */
+@Composable
+private fun ReadoutText(
+    readout: String,
+    animate: Boolean,
+) {
+    if (!animate) {
+        Text(readout, style = MaterialTheme.typography.titleSmall)
+        return
+    }
+    AnimatedContent(
+        targetState = readout,
+        transitionSpec = {
+            (
+                slideInVertically(tween(DATE_TICK_MS)) { it / 2 } +
+                    fadeIn(tween(DATE_TICK_MS))
+            ).togetherWith(
+                slideOutVertically(tween(DATE_TICK_MS)) { -it / 2 } +
+                    fadeOut(tween(DATE_TICK_MS)),
+            )
+        },
+        label = "timeTravelDateTicker",
+    ) { text ->
+        Text(text, style = MaterialTheme.typography.titleSmall)
     }
 }
 
@@ -319,9 +328,6 @@ private fun playerContentColor(sweeping: Boolean): Color =
     } else {
         MaterialTheme.colorScheme.onSurface
     }
-
-private fun directionGlyphs(rateSecondsPerSecond: Double): String =
-    if (rateSecondsPerSecond < 0) "◀◀" else "▶▶"
 
 /**
  * v1's time-travel dialog in Compose: pick a date, a time, or an event, then Go —
@@ -563,23 +569,6 @@ private fun EventPicker(
         }
     }
 }
-
-/** One step of the readout's slide-in tick — brisk enough for the fastest sweep rates. */
-private const val DATE_TICK_MS = 120
-
-/**
- * The magnitude rung of the v1 rate ladder (0 = 1 s/s … 5 = week/s), sizing the player's
- * direction glyphs so faster travel reads bigger.
- */
-private fun speedStep(rateSecondsPerSecond: Double): Int =
-    when (kotlin.math.abs(rateSecondsPerSecond)) {
-        TimeTravelClock.SECONDS_PER_WEEK -> 5
-        TimeTravelClock.SECONDS_PER_DAY -> 4
-        TimeTravelClock.SECONDS_PER_HOUR -> 3
-        TimeTravelClock.SECONDS_PER_10_MINUTES -> 2
-        TimeTravelClock.SECONDS_PER_MINUTE -> 1
-        else -> 0
-    }
 
 /** The DatePicker year span — wide enough for historical and far-future sky-watching. */
 private val TIME_TRAVEL_YEAR_RANGE = 1600..3000

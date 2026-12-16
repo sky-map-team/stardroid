@@ -97,10 +97,7 @@
     <string name="time_travel_from_now" translation_description="Button that starts time travel from the present moment, letting the user play time forward or backward from now.">Comezar dende agora</string>
     <string name="time_travel_ok" translation_description="Confirmation button in the date and time pickers.">Aceptar</string>
     <string name="time_travel_cancel" translation_description="Button that closes a time travel dialog without doing anything.">Cancelar</string>
-    <string name="time_travel_slower" translation_description="Player button that steps the time travel playback rate one step backward (slower forward, or faster backward). Rendered as a double left-pointing symbol.">◀◀</string>
     <string name="time_travel_pause" translation_description="Player button that freezes time travel playback. Rendered as a pause symbol.">❚❚</string>
-    <string name="time_travel_faster" translation_description="Player button that steps the time travel playback rate one step forward (faster forward, or slower backward). Rendered as a double right-pointing symbol.">▶▶</string>
-    <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">Agora</string>
     <string name="time_travel_second_speed" translation_description="Label showing rate of travel through time. The symbol means forward.">Viaxando a &gt; @ 1 seg/seg</string>
     <string name="time_travel_minute_speed" translation_description="Label showing rate of travel through time. The symbol means forward.">Viaxando a &gt; @ 1 min/seg</string>
     <string name="time_travel_10minute_speed" translation_description="Label showing rate of travel through time. The symbol means forward.">Viaxando a &gt; @ 10 min/seg</string>

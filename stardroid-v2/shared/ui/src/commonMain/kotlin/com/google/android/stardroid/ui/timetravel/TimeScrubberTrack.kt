@@ -93,6 +93,8 @@ fun TimeScrubberTrack(
                 thumb = colors.primary,
                 shades = twilightShades(colors),
                 strip = colors.onSurface.copy(alpha = STRIP_ALPHA),
+                // The day bands ramp toward secondary too: pick another colour if the ticks
+                // (EVENT_TICKS_ENABLED) are turned back on.
                 tick = colors.secondary,
             )
         }

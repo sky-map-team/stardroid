@@ -17,7 +17,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.ui.common.rememberBadgeDateFormatter
 import com.google.android.stardroid.ui.common.rememberTimeFormatter
@@ -27,7 +31,8 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 
 /**
- * The window's start and end under the track's ends. [today] picks which dates need a year.
+ * The window's start and end under the track's ends, with [center] (the span pill) between
+ * them. [today] picks which dates need a year.
  */
 @Composable
 fun TimeScrubberEndLabels(
@@ -35,6 +40,7 @@ fun TimeScrubberEndLabels(
     span: ScrubberSpan,
     today: Instant,
     modifier: Modifier = Modifier,
+    center: @Composable () -> Unit = {},
 ) {
     val zone = remember { TimeZone.currentSystemDefault() }
     val time = rememberTimeFormatter()
@@ -52,12 +58,29 @@ fun TimeScrubberEndLabels(
                 time
             else -> weekdayTime
         }
+    // Equal weights keep the pill centred under the track whatever the labels' widths.
     Row(
-        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         modifier = modifier.fillMaxWidth().padding(horizontal = INSET),
     ) {
         val style = MaterialTheme.typography.labelSmall
-        Text(label(window.start), style = style)
-        Text(label(window.end), style = style)
+        // One line each: a wrapped label would move the pill off the row's centre line.
+        Text(
+            label(window.start),
+            style = style,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
+        center()
+        Text(
+            label(window.end),
+            style = style,
+            textAlign = TextAlign.End,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f),
+        )
     }
 }

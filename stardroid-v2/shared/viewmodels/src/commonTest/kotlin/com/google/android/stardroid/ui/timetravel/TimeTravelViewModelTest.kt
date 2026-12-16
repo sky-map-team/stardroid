@@ -912,37 +912,15 @@ class TimeTravelViewModelTest {
         }
 
     @Test
-    fun `stopOrReturn stops time while it plays`() =
+    fun `playRate follows the last speed set and survives a pause`() =
         testScope.runTest {
             val vm = viewModel()
             travelTo(vm, TARGET)
-            val effects = mutableListOf<TravelEffect>()
-            backgroundScope.launch { vm.effects.collect { effects += it } }
-            vm.play()
-            vm.stopOrReturn()
-            runCurrent()
+            assertThat(vm.playRate.value).isEqualTo(TimeTravelClock.SECONDS_PER_10_MINUTES)
+            vm.setRate(TimeTravelClock.SECONDS_PER_HOUR)
+            vm.pauseTime()
             assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
-            assertThat(vm.state.value).isEqualTo(TimeTravelState.TRAVELLING)
-            assertThat(effects).isEmpty()
-        }
-
-    @Test
-    fun `stopOrReturn returns to the present when time is frozen`() =
-        testScope.runTest {
-            val vm = viewModel()
-            travelTo(vm, TARGET)
-            val effects = mutableListOf<TravelEffect>()
-            backgroundScope.launch { vm.effects.collect { effects += it } }
-            runCurrent()
-            vm.stopOrReturn()
-            runCurrent()
-            assertThat(vm.state.value).isEqualTo(TimeTravelState.REAL_TIME)
-            assertThat(effects).containsExactly(TravelEffect.Return)
-
-            // Already home: nothing more to do.
-            vm.stopOrReturn()
-            runCurrent()
-            assertThat(effects).containsExactly(TravelEffect.Return)
+            assertThat(vm.playRate.value).isEqualTo(TimeTravelClock.SECONDS_PER_HOUR)
         }
 
     @Test
@@ -958,7 +936,6 @@ class TimeTravelViewModelTest {
             runCurrent()
             assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
 
-            vm.stopOrReturn()
             vm.togglePlay()
             runCurrent()
             assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)

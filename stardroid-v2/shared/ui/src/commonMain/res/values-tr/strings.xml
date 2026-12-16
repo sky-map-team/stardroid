@@ -303,10 +303,7 @@ Tutulma uyarıları: Ay veya güneş tutulmasından önce bir bildirim.
     <string name="time_travel_from_now">Şimdi Başla</string>
     <string name="time_travel_ok">Tamam</string>
     <string name="time_travel_cancel">İptal</string>
-    <!-- tm:omitted name="time_travel_slower" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_faster" reason="identical_to_source" -->
-    <string name="time_travel_return" translation_description="Player button that ends time travel and returns the map to the present.">Şimdi</string>
     <string name="time_travel_second_speed">Yolculuk &gt; @ 1 sn/sn</string>
     <string name="time_travel_minute_speed">Yolculuk &gt; @ 1 dak/sn</string>
     <string name="time_travel_10minute_speed">Yolculuk &gt; @ 10 dak/sn</string>
