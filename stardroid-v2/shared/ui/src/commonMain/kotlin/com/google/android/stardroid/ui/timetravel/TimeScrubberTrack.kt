@@ -70,6 +70,8 @@ fun TimeScrubberTrack(
     onScrubEnd: (Double) -> Unit,
     onTickTap: (ScrubberTick) -> Unit,
     modifier: Modifier = Modifier,
+    // True once a press moves past touch slop, false at its release: a tap seeks without it.
+    onDraggingChange: (Boolean) -> Unit = {},
 ) {
     val colors = MaterialTheme.colorScheme
     val baseDescription = stringResource(Res.string.time_travel_scrubber_description)
@@ -77,6 +79,7 @@ fun TimeScrubberTrack(
     val scrub by rememberUpdatedState(onScrub)
     val scrubEnd by rememberUpdatedState(onScrubEnd)
     val tickTap by rememberUpdatedState(onTickTap)
+    val draggingChange by rememberUpdatedState(onDraggingChange)
     // Remembered: a stripped copy made on every clock tick would defeat OverlayLayer's skipping.
     val current =
         remember(overlay, window, selectedObject) { overlay.forTrack(window, selectedObject) }
@@ -135,6 +138,7 @@ fun TimeScrubberTrack(
                             // A press on a tick waits to learn whether it is a tap or a drag.
                             val tapped = hit?.let { currentTicks[it] }
                             var dragging = hit == null
+                            var moved = false
                             press.consume()
                             try {
                                 if (dragging) scrub(fraction)
@@ -143,11 +147,13 @@ fun TimeScrubberTrack(
                                     val change =
                                         event.changes.firstOrNull { it.id == press.id } ?: break
                                     fraction = trackFraction(change.position.x, width, inset)
-                                    if (!dragging &&
+                                    if (!moved &&
                                         (change.position - press.position).getDistance() >
                                         viewConfiguration.touchSlop
                                     ) {
+                                        moved = true
                                         dragging = true
+                                        draggingChange(true)
                                     }
                                     change.consume()
                                     // The release position counts too, so the clock is where the
@@ -163,6 +169,7 @@ fun TimeScrubberTrack(
                                 // already sits at the drag's end, so treating it as a release is
                                 // right and it ends the drag's day snapping.
                                 if (dragging) scrubEnd(fraction)
+                                if (moved) draggingChange(false)
                             }
                         }
                     }

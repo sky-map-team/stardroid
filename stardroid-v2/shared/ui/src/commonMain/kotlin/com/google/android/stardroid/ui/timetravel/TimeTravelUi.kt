@@ -10,6 +10,8 @@
 package com.google.android.stardroid.ui.timetravel
 
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -17,6 +19,7 @@ import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -53,16 +56,23 @@ import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.material3.rememberDatePickerState
 import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
@@ -77,7 +87,9 @@ import com.google.android.stardroid.time.TimeTravelEvents
 import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberDateTimeFormatter
 import com.google.android.stardroid.ui.common.rememberIs24HourClock
+import com.google.android.stardroid.ui.map.SCRUB_SHEET_ALPHA
 import com.google.android.stardroid.ui.map.TimeTravelAnchor
+import com.google.android.stardroid.ui.map.scrubChromeAlpha
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.time_travel_10minute_speed
 import com.google.android.stardroid.ui.resources.time_travel_10minute_speed_back
@@ -129,6 +141,10 @@ import kotlin.time.ExperimentalTime
  * allows (`readoutAnimates`).
  *
  * Drags that start on it never reach the sky beneath: a Material `Surface` takes the touch.
+ *
+ * While the track is dragged everything but the readout, the track and its end labels fades and
+ * the fill turns see-through, as the Faintest object slider does, so the sky being scrubbed shows
+ * (time-travel.md, "Fade while scrubbing"). [onScrubbingChange] lets the map fade its chrome too.
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -138,6 +154,7 @@ fun TimeTravelPlayer(
     anchorSelectable: Boolean,
     onAnchorSelected: (TimeTravelAnchor) -> Unit,
     onCollapse: () -> Unit,
+    onScrubbingChange: (Boolean) -> Unit = {},
 ) {
     val currentTime by viewModel.currentTime.collectAsStateWithLifecycle()
     val rate by viewModel.rateSecondsPerSecond.collectAsStateWithLifecycle()
@@ -151,8 +168,25 @@ fun TimeTravelPlayer(
     val sweeping = rate != 0.0
     val density = LocalDensity.current
     var widestPx by remember { mutableIntStateOf(0) }
+    var scrubbing by remember { mutableStateOf(false) }
+    val currentOnScrubbingChange by rememberUpdatedState(onScrubbingChange)
+    // The track ends a drag the player's removal cancels; this covers the map's flag regardless.
+    DisposableEffect(Unit) { onDispose { currentOnScrubbingChange(false) } }
+    val chrome by scrubChromeAlpha(scrubbing)
+    val fill by animateFloatAsState(
+        targetValue = if (scrubbing) SCRUB_SHEET_ALPHA else 1f,
+        animationSpec = tween(durationMillis = 250),
+        label = "scrubPlayerFill",
+    )
+    val readoutCard by animateColorAsState(
+        if (scrubbing) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent,
+        animationSpec = tween(durationMillis = 120),
+        label = "scrubReadoutCard",
+    )
+    val faded = Modifier.graphicsLayer { alpha = chrome }
+    val baseColor = playerColor(sweeping)
     Surface(
-        color = playerColor(sweeping),
+        color = baseColor.copy(alpha = baseColor.alpha * fill),
         contentColor = playerContentColor(sweeping),
         shape = MaterialTheme.shapes.medium,
     ) {
@@ -169,19 +203,33 @@ fun TimeTravelPlayer(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(modifier = Modifier.weight(1f).padding(start = 8.dp)) {
-                    ReadoutText(formatter(currentTime), animate = readoutAnimates(rate))
+                    // Drawn, not laid out, so nothing shifts under the dragging finger.
+                    Box(
+                        Modifier.drawBehind {
+                            val pad = Offset(6.dp.toPx(), 2.dp.toPx())
+                            drawRoundRect(
+                                readoutCard,
+                                topLeft = -pad,
+                                size = Size(size.width + 2 * pad.x, size.height + 2 * pad.y),
+                                cornerRadius = CornerRadius(8.dp.toPx()),
+                            )
+                        },
+                    ) {
+                        ReadoutText(formatter(currentTime), animate = readoutAnimates(rate))
+                    }
                     Text(
                         stringResource(rateLabel(rate)),
                         style = MaterialTheme.typography.bodySmall,
+                        modifier = faded,
                     )
                 }
-                IconButton(onClick = viewModel::returnToRealTime) {
+                IconButton(onClick = viewModel::returnToRealTime, modifier = faded) {
                     Icon(
                         Icons.Filled.Close,
                         contentDescription = stringResource(Res.string.time_travel_exit),
                     )
                 }
-                IconButton(onClick = onCollapse) {
+                IconButton(onClick = onCollapse, modifier = faded) {
                     Icon(
                         Icons.Filled.KeyboardArrowDown,
                         contentDescription = stringResource(Res.string.time_travel_collapse),
@@ -193,7 +241,7 @@ fun TimeTravelPlayer(
                 horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.Center,
                 itemVerticalAlignment = Alignment.CenterVertically,
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier.fillMaxWidth().then(faded),
             ) {
                 val playPauseDescription =
                     stringResource(
@@ -230,6 +278,10 @@ fun TimeTravelPlayer(
                 zone = remember { TimeZone.currentSystemDefault() },
                 onScrub = viewModel::onScrub,
                 onScrubEnd = viewModel::onScrubEnd,
+                onDraggingChange = {
+                    scrubbing = it
+                    currentOnScrubbingChange(it)
+                },
                 onTickTap = { tick ->
                     viewModel.goTo(
                         tick.at,
@@ -242,7 +294,11 @@ fun TimeTravelPlayer(
             // boundary, which just changes whether a year is shown.
             val today = remember { viewModel.wallTime() }
             TimeScrubberEndLabels(window, span, today) {
-                TimeTravelSpanControl(span = span, onSelect = viewModel::setSpan)
+                TimeTravelSpanControl(
+                    span = span,
+                    onSelect = viewModel::setSpan,
+                    modifier = faded,
+                )
             }
         }
     }

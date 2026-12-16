@@ -56,6 +56,7 @@ import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onSizeChanged
@@ -275,6 +276,9 @@ fun MapScreen(
     LaunchedEffect(travelling) { if (!travelling) playerCollapsed = false }
     var playerHeightPx by remember { mutableIntStateOf(0) }
     var chipHeightPx by remember { mutableIntStateOf(0) }
+    // A drag on the time scrubber: the chrome fades so the sky being scrubbed shows.
+    var timeScrubbing by remember { mutableStateOf(false) }
+    LaunchedEffect(travelling) { if (!travelling) timeScrubbing = false }
     // Identify needs px-per-dp to size its label-inclusive tap tolerance.
     val tapDensity = LocalDensity.current.density
 
@@ -653,7 +657,9 @@ fun MapScreen(
                 railLabels = thisReveal
                 if (thisReveal.visible) mapViewModel.onRailLabelsRevealed()
             }
+            val scrubFade by scrubChromeAlpha(timeScrubbing)
             MapChrome(
+                modifier = Modifier.graphicsLayer { alpha = scrubFade },
                 visible = zonesVisible,
                 railLabels = railLabels,
                 playerHeight = chromePlayerHeight,
@@ -762,6 +768,7 @@ fun MapScreen(
                         anchorSelectable = referenceFrame == ReferenceFrame.MANUAL,
                         onAnchorSelected = mapViewModel::setTimeTravelAnchor,
                         onCollapse = { playerCollapsed = true },
+                        onScrubbingChange = { timeScrubbing = it },
                     )
                 }
         }
