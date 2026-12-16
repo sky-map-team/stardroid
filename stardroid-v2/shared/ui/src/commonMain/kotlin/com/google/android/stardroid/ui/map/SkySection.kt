@@ -98,7 +98,7 @@ import org.jetbrains.compose.resources.stringResource
 private const val SCRUB_CHROME_ALPHA = 0.1f
 
 /** The sheet's own fill while the slider is dragged, so the map shows through. */
-internal const val SCRUB_SHEET_ALPHA = 0.12f
+private const val SCRUB_SHEET_ALPHA = 0.12f
 
 @Composable
 internal fun scrubChromeAlpha(scrubbing: Boolean): State<Float> =
@@ -106,6 +106,14 @@ internal fun scrubChromeAlpha(scrubbing: Boolean): State<Float> =
         targetValue = if (scrubbing) SCRUB_CHROME_ALPHA else 1f,
         animationSpec = tween(durationMillis = 120),
         label = "scrubChrome",
+    )
+
+@Composable
+internal fun scrubSheetAlpha(scrubbing: Boolean): State<Float> =
+    animateFloatAsState(
+        targetValue = if (scrubbing) SCRUB_SHEET_ALPHA else 1f,
+        animationSpec = tween(durationMillis = 250),
+        label = "scrubSheet",
     )
 
 /**
