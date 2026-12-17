@@ -178,10 +178,12 @@ fun TimeScrubberTrack(
                                         if (!dragging && tapped != null) tickTap(tapped)
                                         // A finger held still before lifting is a stop, not a
                                         // fling.
-                                        val sinceMove = change.uptimeMillis - lastMoveMillis
-                                        if (moved && sinceMove <= STALE_FLING_MS) {
+                                        val fresh =
+                                            change.uptimeMillis - lastMoveMillis <= STALE_FLING_MS
+                                        val trackWidth = width - 2 * inset
+                                        if (moved && fresh && trackWidth > 0) {
                                             flingVelocity =
-                                                velocity.calculateVelocity().x / (width - 2 * inset)
+                                                velocity.calculateVelocity().x / trackWidth
                                         }
                                         break
                                     }

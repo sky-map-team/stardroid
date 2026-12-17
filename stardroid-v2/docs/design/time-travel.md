@@ -210,8 +210,9 @@ broken velocity (NaN) is no fling.
 Two edge cases that must be handled or the gesture misfires:
 
 - **Stale velocity** — drag, pause with the finger down, then lift. That is a stop, not a
-  fling at the velocity from a second ago. Guarded in the track: a finger still for more than
-  120 ms before lifting is no fling.
+  fling at the velocity from a second ago. Compose's velocity tracker already decays a still
+  finger toward zero; as a backstop, a finger still for more than 120 ms before lifting is no
+  fling.
 - **Running off the end** — a flung speed is pinned, so it pages the window along like any
   menu speed rather than clamping at the edge.
 
