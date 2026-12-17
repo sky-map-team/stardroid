@@ -81,6 +81,15 @@ sealed interface LayerParameter {
     }
 
     companion object {
+        /**
+         * Every layer's "Labels" switch; applied by `RenderBinder`, not by the layer. The key
+         * shares each layer's parameter namespace, so no layer may declare its own `"labels"`.
+         */
+        const val LABELS = "labels"
+
+        /** On by default: labels are how the map has always looked. */
+        val LABELS_PARAMETER = Toggle(key = LABELS, defaultOn = true)
+
         /** The Solar System layer's disc-size choice. */
         const val DISC_SIZE = "disc_size"
 

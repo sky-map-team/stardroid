@@ -9,7 +9,6 @@
 
 package com.google.android.stardroid.ios
 
-import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.render.RenderBinder
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
@@ -172,9 +171,7 @@ class MapViewController(
         binder.bindCamera(scope, mapViewModel.camera)
         binder.bindRenderState(scope, mapViewModel.renderState)
         scope.launch {
-            for (layer in graph.layerRegistry().layers) {
-                binder.bindLayer(this, layer) { LayerRegistry.layerEnabled(graph.settings, it) }
-            }
+            binder.bindLayers(this, graph.layerRegistry().layers, graph.settings)
         }
     }
 

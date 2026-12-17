@@ -44,6 +44,8 @@
     <string name="layer_solar_system" translation_description="Toggle label for the layer showing the Sun, Moon, and planets.">Solar system</string>
     <string name="layer_meteor_showers" translation_description="Toggle label for the layer showing the radiant points of annual meteor showers.">Meteor showers</string>
     <string name="layer_satellites" translation_description="Toggle label for the layer showing artificial satellites such as the International Space Station.">Satellites</string>
+    <string name="layer_param_labels" translation_description="Label for the per-layer setting that shows or hides the text names drawn next to objects in that layer.">Labels</string>
+    <string name="layer_param_labels_description" translation_description="Explains the per-layer Labels setting: turning it off hides the names but keeps the objects themselves.">Show names next to objects</string>
     <string name="layer_param_shower_alerts" translation_description="Label for the setting that turns on a notification on the evening a meteor shower peaks.">Peak alerts</string>
     <string name="layer_param_shower_alerts_description" translation_description="Explains what the meteor-shower alert setting does: a notification on the evening a shower reaches its annual peak.">Notify me on the evening a shower peaks</string>
     <string name="layer_param_pass_alerts" translation_description="Label for the setting that turns on a notification shortly before a satellite passes overhead.">Pass alerts</string>

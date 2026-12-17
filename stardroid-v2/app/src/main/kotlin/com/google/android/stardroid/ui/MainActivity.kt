@@ -71,7 +71,6 @@ import com.google.android.stardroid.astronomy.MeeusEphemeris
 import com.google.android.stardroid.camera.SkyCameraPreview
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.LayerKind
-import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.locale.LocaleSource
 import com.google.android.stardroid.location.AndroidGeocoding
 import com.google.android.stardroid.location.LocationController
@@ -710,9 +709,7 @@ class MainActivity : ComponentActivity() {
                 repeatOnLifecycle(Lifecycle.State.STARTED) {
                     binder.bindCamera(this, mapViewModel.camera)
                     binder.bindRenderState(this, mapViewModel.renderState)
-                    for (layer in layers) {
-                        binder.bindLayer(this, layer) { LayerRegistry.layerEnabled(settings, it) }
-                    }
+                    binder.bindLayers(this, layers, settings)
                 }
             } catch (e: Exception) {
                 // TODO: Handle database/registry load failure gracefully per D24
