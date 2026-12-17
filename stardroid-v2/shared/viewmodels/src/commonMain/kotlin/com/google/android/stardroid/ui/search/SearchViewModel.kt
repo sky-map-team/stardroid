@@ -640,7 +640,7 @@ class SearchViewModel(
         )
     }
 
-    /** [bodyOf] without the catalog row at hand: read only for a position-less non-body. */
+    /** The body that places [hit], reading its catalog row only for a position-less moon. */
     private suspend fun bodyOf(hit: SearchHit): SolarSystemBody? {
         if (hit.position != null) return null
         return SolarSystemIds.bodyFor(hit.id)
