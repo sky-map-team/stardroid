@@ -56,7 +56,7 @@ anything takes — where a planet rises, where it transits, whether it clears th
 ## What we're building
 
 1. **A time scrubber** — a position control that doubles as an information display, with
-   playback folded into it as a fling gesture.
+   playback started from it by a fling (or the play button) and pinned at a named speed.
 2. **An explicit anchor** — ground / sky / object, exposed in manual mode only, defaulting
    to ground.
 3. **Trails** — the path an object takes, drawn in a chosen frame. **A standalone
@@ -166,7 +166,7 @@ Dragging sets position. Releasing while still moving sets velocity — and a vel
 time axis *is* a playback rate. Fling the thumb and the player starts; tap the track to stop
 dead.
 
-**As built (#1566, 2026-12-16): a fling is just another way to start the player.** The
+**As built (#1566): a fling is just another way to start the player.** The
 release velocity picks one of the named speeds, which is then pinned exactly as if chosen from
 the speed menu: no decay, the pill shows it, the window pages along, whole days step at 1
 day/sec and beyond, and Play resumes it after a stop. The first design had a flung rate decay
@@ -197,14 +197,15 @@ rate = (pxPerSecond / trackWidth) * windowSpan * GAIN     // GAIN ≈ 0.35
 
 What the user is manipulating is the span they can see, so the gesture feels identical at
 every zoom — only the sky moves faster. With that gain a gentle ~150 px/s flick crosses
-the visible window in ~14 s and a hard ~1200 px/s fling in ~1.7 s, whether the window is
-±12 h or ±4 months.
+the visible window in ~14 s and a hard ~1200 px/s fling in ~1.7 s, before rounding to a named
+speed, whether the window is ±12 h or ±4 months.
 
 As built (`ScrubberFling`): the rate from that formula rounds *down* to the fastest named
 speed not faster than it, since the ladder's steps are up to 24x apart and rounding up
 overshoots. A release slower than half a track width a second is a drop, not a fling, so an
 ordinary drag still ends paused. A gentle flick over ±1 d plays at 1 hour/sec and a hard one
-at 1 day/sec; at ±3 h every fling is 1 hour/sec; at ±1 mo and ±1 y, 1 week/sec.
+at 1 day/sec; at ±3 h every realistic fling is 1 hour/sec; at ±1 mo and ±1 y, 1 week/sec. A
+broken velocity (NaN) is no fling.
 
 Two edge cases that must be handled or the gesture misfires:
 
@@ -625,7 +626,8 @@ needs to step down for it.
   ± affordances at the track's ends, not as a row. A **1 sidereal day** step is the
   astronomy-specific one worth revisiting — the stars land in exactly the same place and
   only the planets and Moon move, isolating solar-system motion.
-- **Transport row → the fling gesture**, with the named ladder a tap on the speed pill.
+- **Transport row → play/pause and the speed menu**, with a fling as another way to start the
+  player.
 - **Anchor chips → one pill** showing the current anchor, opening a menu. Most users will
   never leave Ground, so the common case shows one short word.
 - **Hint row → onboarding.** Show it the first few times an anchor changes through the

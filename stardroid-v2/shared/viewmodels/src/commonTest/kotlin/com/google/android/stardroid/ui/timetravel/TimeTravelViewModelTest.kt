@@ -1000,6 +1000,52 @@ class TimeTravelViewModelTest {
         }
 
     @Test
+    fun `a fling after an outer-tenth release plays from the recentred window`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            val window = vm.window.value
+
+            vm.onScrub(0.95)
+            vm.onScrubEnd(0.95)
+            vm.onFling(2.0)
+            val released = window.start + (window.end - window.start) * 0.95
+            assertThat(vm.window.value).isEqualTo(TimeSpan(released - 1.days, released + 1.days))
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(TimeTravelClock.SECONDS_PER_DAY)
+        }
+
+    @Test
+    fun `a fling at a tonight edge plays from the adjacent night`() =
+        testScope.runTest {
+            val vm = viewModel(location = LONDON)
+            vm.setSpan(ScrubberSpan.TONIGHT)
+            travelTo(vm, TARGET)
+            val readout = launchReadout(vm)
+            val night = vm.window.value
+
+            vm.onScrubEnd(0.95)
+            vm.onFling(1.0)
+            val next = vm.window.value
+            assertThat(next).isEqualTo(ScrubberWindow.adjacentNight(night, true, LONDON))
+            assertThat(vm.rateSecondsPerSecond.value).isNotEqualTo(0.0)
+            runCurrent()
+            assertThat(vm.currentTime.value).isAtLeast(next.start)
+            readout.cancel()
+        }
+
+    @Test
+    fun `a fling while playing replaces the speed`() =
+        testScope.runTest {
+            val vm = viewModel()
+            travelTo(vm, TARGET)
+            vm.setRate(TimeTravelClock.SECONDS_PER_WEEK)
+            vm.onScrub(0.5)
+            vm.onScrubEnd(0.5)
+            vm.onFling(-1.0)
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(-TimeTravelClock.SECONDS_PER_HOUR)
+        }
+
+    @Test
     fun `playing at an hour a second pages the window along`() =
         testScope.runTest {
             val vm = viewModel()

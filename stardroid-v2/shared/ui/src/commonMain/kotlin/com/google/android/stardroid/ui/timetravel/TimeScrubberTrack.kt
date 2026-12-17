@@ -145,9 +145,9 @@ fun TimeScrubberTrack(
                             val tapped = hit?.let { currentTicks[it] }
                             var dragging = hit == null
                             var moved = false
-                            var released = false
                             var lastMoveMillis = press.uptimeMillis
-                            var releaseMillis = press.uptimeMillis
+                            // Set only on a real release, never on cancellation.
+                            var flingVelocity: Float? = null
                             val velocity = VelocityTracker()
                             velocity.addPointerInputChange(press)
                             press.consume()
@@ -176,8 +176,13 @@ fun TimeScrubberTrack(
                                     if (dragging) scrub(fraction)
                                     if (!change.pressed) {
                                         if (!dragging && tapped != null) tickTap(tapped)
-                                        released = true
-                                        releaseMillis = change.uptimeMillis
+                                        // A finger held still before lifting is a stop, not a
+                                        // fling.
+                                        val sinceMove = change.uptimeMillis - lastMoveMillis
+                                        if (moved && sinceMove <= STALE_FLING_MS) {
+                                            flingVelocity =
+                                                velocity.calculateVelocity().x / (width - 2 * inset)
+                                        }
                                         break
                                     }
                                 }
@@ -187,12 +192,7 @@ fun TimeScrubberTrack(
                                 // right and it ends the drag's day snapping.
                                 if (dragging) scrubEnd(fraction)
                                 if (moved) draggingChange(false)
-                                // A finger held still before lifting is a stop, not a fling.
-                                val stale = releaseMillis - lastMoveMillis > STALE_FLING_MS
-                                if (released && moved && !stale) {
-                                    val pxPerSecond = velocity.calculateVelocity().x
-                                    fling((pxPerSecond / (width - 2 * inset)).toDouble())
-                                }
+                                flingVelocity?.let { fling(it.toDouble()) }
                             }
                         }
                     }

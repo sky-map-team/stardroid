@@ -15,15 +15,14 @@ import kotlin.math.sign
 
 /**
  * Fling to play (time-travel.md, "Fling to play"): a release still moving starts the player at a
- * named speed, pinned like a menu pick. Velocity maps to window-crossings per second, so a flick
- * feels the same at every span.
+ * named speed, pinned like a menu pick.
  */
 object ScrubberFling {
     /** Below this many track widths a second a release is a drop, not a fling. */
-    const val MIN_WIDTHS_PER_SECOND = 0.5
+    private const val MIN_WIDTHS_PER_SECOND = 0.5
 
-    /** Sky rate per thumb velocity: a fling at v widths/s would cross the window in 1/(v·GAIN) s. */
-    const val GAIN = 0.35
+    /** Sky seconds a second = widths a second × window seconds × GAIN. */
+    internal const val GAIN = 0.35
 
     private val FORWARD_SPEEDS =
         doubleArrayOf(
@@ -37,15 +36,18 @@ object ScrubberFling {
 
     /**
      * The ladder speed for a release at [widthsPerSecond] (positive forward) over a window of
-     * [windowSeconds], or null for no fling. Rounds down to the fastest named speed not faster than
-     * the fling: the ladder's steps are up to 24x apart, and rounding up overshoots.
+     * [windowSeconds], or null for no fling. Velocity maps to window-crossings a second, so a flick
+     * feels the same at every span. Rounds down to the fastest named speed not faster than the
+     * fling: the ladder's steps are up to 24x apart, and rounding up overshoots.
      */
     fun rateFor(
         widthsPerSecond: Double,
         windowSeconds: Double,
     ): Double? {
-        if (abs(widthsPerSecond) < MIN_WIDTHS_PER_SECOND || windowSeconds <= 0.0) return null
+        // Negated so NaN (a zero-width track, a tracker glitch) is no fling rather than a crash.
+        if (!(abs(widthsPerSecond) >= MIN_WIDTHS_PER_SECOND) || !(windowSeconds > 0.0)) return null
         val wanted = abs(widthsPerSecond) * windowSeconds * GAIN
+        // Only a window under a few seconds wants less than real time: floor at 1 s/s.
         val speed = FORWARD_SPEEDS.lastOrNull { it <= wanted } ?: FORWARD_SPEEDS.first()
         return speed * sign(widthsPerSecond)
     }

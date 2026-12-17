@@ -68,7 +68,6 @@ import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
-import kotlin.time.DurationUnit
 
 /** About 20 years: places such as Tokyo can wait longer than the solver's default for one. */
 private const val SOLAR_ECLIPSE_NEW_MOONS_SEARCHED = 250
@@ -514,7 +513,7 @@ class TimeTravelViewModel(
      */
     fun onFling(widthsPerSecond: Double) {
         val window = _window.value
-        val seconds = (window.end - window.start).toDouble(DurationUnit.SECONDS)
+        val seconds = (window.end - window.start).inWholeSeconds.toDouble()
         ScrubberFling.rateFor(widthsPerSecond, seconds)?.let(timeController::setRate)
     }
 
