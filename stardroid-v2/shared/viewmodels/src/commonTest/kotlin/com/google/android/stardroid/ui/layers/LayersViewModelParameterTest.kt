@@ -12,6 +12,7 @@ package com.google.android.stardroid.ui.layers
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.FakeAnalytics
 import com.google.android.stardroid.layers.LayerParameter
+import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.layers.SolarSystemLayer
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.SkySettings
@@ -67,6 +68,22 @@ class LayersViewModelParameterTest {
             assertThat(keys).doesNotContain(LayerParameter.ECLIPSE_ALERTS)
             assertThat(keys).doesNotContain(LayerParameter.PASS_ALERTS)
             assertThat(keys).contains(LayerParameter.DISC_SIZE)
+        }
+
+    @Test
+    fun `every toggleable layer offers a labels switch that defaults on`() =
+        runTest {
+            val vm =
+                LayersViewModel(
+                    settings,
+                    SkySettings(settings),
+                    analytics,
+                    satellitesEnabled = true,
+                    notificationsEnabled = true,
+                )
+            val labels = vm.parameters.first().filter { it.parameter.key == LayerParameter.LABELS }
+            assertThat(labels.map { it.id }).containsExactlyElementsIn(LayerRegistry.TOGGLEABLE_IDS)
+            assertThat(labels.map { it.selected }.distinct()).containsExactly("true")
         }
 
     @Test

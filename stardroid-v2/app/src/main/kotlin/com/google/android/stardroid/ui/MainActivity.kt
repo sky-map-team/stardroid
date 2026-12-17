@@ -711,7 +711,11 @@ class MainActivity : ComponentActivity() {
                     binder.bindCamera(this, mapViewModel.camera)
                     binder.bindRenderState(this, mapViewModel.renderState)
                     for (layer in layers) {
-                        binder.bindLayer(this, layer) { LayerRegistry.layerEnabled(settings, it) }
+                        binder.bindLayer(
+                            this,
+                            layer,
+                            labelsEnabled = { LayerRegistry.labelsEnabled(settings, it) },
+                        ) { LayerRegistry.layerEnabled(settings, it) }
                     }
                 }
             } catch (e: Exception) {

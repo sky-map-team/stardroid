@@ -217,6 +217,8 @@ import com.google.android.stardroid.ui.resources.layer_param_grid_brightness_bri
 import com.google.android.stardroid.ui.resources.layer_param_grid_brightness_brightest_desc
 import com.google.android.stardroid.ui.resources.layer_param_grid_brightness_normal
 import com.google.android.stardroid.ui.resources.layer_param_grid_brightness_normal_desc
+import com.google.android.stardroid.ui.resources.layer_param_labels
+import com.google.android.stardroid.ui.resources.layer_param_labels_description
 import com.google.android.stardroid.ui.resources.layer_param_pass_alerts
 import com.google.android.stardroid.ui.resources.layer_param_pass_alerts_description
 import com.google.android.stardroid.ui.resources.layer_param_radec_grid_density
@@ -1607,6 +1609,7 @@ private fun LayerRowContent(
 /** Layer-parameter keys → their sheet labels; the same split as [layerName]. */
 private fun parameterLabel(key: String): StringResource =
     when (key) {
+        LayerParameter.LABELS -> Res.string.layer_param_labels
         LayerParameter.DISC_SIZE -> Res.string.layer_param_disc_size
         LayerParameter.PASS_ALERTS -> Res.string.layer_param_pass_alerts
         LayerParameter.ECLIPSE_ALERTS -> Res.string.layer_param_eclipse_alerts
@@ -1620,6 +1623,7 @@ private fun parameterLabel(key: String): StringResource =
 /** The one-line explanation under a [LayerParameter.Toggle]'s switch. */
 private fun parameterDescription(key: String): StringResource =
     when (key) {
+        LayerParameter.LABELS -> Res.string.layer_param_labels_description
         LayerParameter.PASS_ALERTS -> Res.string.layer_param_pass_alerts_description
         LayerParameter.ECLIPSE_ALERTS -> Res.string.layer_param_eclipse_alerts_description
         LayerParameter.SHOWER_ALERTS -> Res.string.layer_param_shower_alerts_description

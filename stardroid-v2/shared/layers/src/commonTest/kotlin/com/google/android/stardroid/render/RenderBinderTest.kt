@@ -11,9 +11,13 @@ package com.google.android.stardroid.render
 
 import com.google.android.stardroid.layers.SkyLayer
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.render.api.LabelPrimitive
+import com.google.android.stardroid.render.api.LabelSize
+import com.google.android.stardroid.render.api.LabelStyle
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.RenderState
+import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyRenderer
 import com.google.android.stardroid.testing.assertThat
@@ -104,6 +108,36 @@ class RenderBinderTest {
             testScheduler.runCurrent()
             assertThat(renderer.submissions).containsExactly(layer.id to null)
             assertThat(layer.subscriptions).isEqualTo(0)
+        }
+
+    @Test
+    fun `labels off strips labels from scenes - and back on restores them live`() =
+        runTest {
+            val labels = MutableStateFlow(false)
+            val labelled =
+                LayerScene(
+                    depth = 42,
+                    labels =
+                        listOf(
+                            LabelPrimitive(
+                                pos = Vector3(1.0, 0.0, 0.0),
+                                text = "Vega",
+                                style = LabelStyle(LabelSize.STANDARD, Rgba.WHITE),
+                                priority = 1,
+                            ),
+                        ),
+                )
+            binder.bindLayer(backgroundScope, layer, labelsEnabled = { labels }) {
+                MutableStateFlow(true)
+            }
+            testScheduler.runCurrent()
+            layer.emissions.emit(labelled)
+            testScheduler.runCurrent()
+            assertThat(renderer.submissions.last().second!!.labels).isEmpty()
+
+            labels.value = true
+            testScheduler.runCurrent()
+            assertThat(renderer.submissions.last().second).isEqualTo(labelled)
         }
 
     @Test

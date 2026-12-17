@@ -173,7 +173,11 @@ class MapViewController(
         binder.bindRenderState(scope, mapViewModel.renderState)
         scope.launch {
             for (layer in graph.layerRegistry().layers) {
-                binder.bindLayer(this, layer) { LayerRegistry.layerEnabled(graph.settings, it) }
+                binder.bindLayer(
+                    this,
+                    layer,
+                    labelsEnabled = { LayerRegistry.labelsEnabled(graph.settings, it) },
+                ) { LayerRegistry.layerEnabled(graph.settings, it) }
             }
         }
     }
