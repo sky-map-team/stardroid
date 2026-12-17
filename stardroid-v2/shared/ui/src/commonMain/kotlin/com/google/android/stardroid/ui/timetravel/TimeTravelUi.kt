@@ -277,6 +277,7 @@ fun TimeTravelPlayer(
                     scrubbing = it
                     currentOnScrubbingChange(it)
                 },
+                onFling = viewModel::onFling,
                 onTickTap = { tick ->
                     viewModel.goTo(
                         tick.at,

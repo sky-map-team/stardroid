@@ -507,6 +507,16 @@ class TimeTravelViewModel(
         }
     }
 
+    /**
+     * After [onScrubEnd], a release still moving at [widthsPerSecond] track widths a second
+     * (positive forward) plays at the named speed [ScrubberFling] maps it to; slower does nothing.
+     */
+    fun onFling(widthsPerSecond: Double) {
+        val window = _window.value
+        val seconds = (window.end - window.start).inWholeSeconds.toDouble()
+        ScrubberFling.rateFor(widthsPerSecond, seconds)?.let(timeController::setRate)
+    }
+
     private fun recentre(centre: Instant) {
         _window.value = windowAround(centre, _span.value)
     }
