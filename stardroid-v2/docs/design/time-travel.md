@@ -789,7 +789,7 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
   lets two trails hold different frames at once, which a follow-the-anchor rule could not
   express.
 
-## Build status (2026-12-16)
+## Build status (2026-12-17)
 
 Enough to pick this work up cold. Delete this section once the open items have moved into the
 design above.
@@ -801,7 +801,7 @@ design above.
 | 0, computed events | #1512 | merged |
 | 1, ground and sky anchors | #1513 | merged |
 | 2, player at the bottom | #1514 | merged |
-| 3, the scrubber | #1557 (tracking issue) | items 1–8 and the fade merged; 9 in review |
+| 3, the scrubber | #1557 (tracking issue) | merged: all nine items and the fade |
 | 4, jump-to sheet | — | not started |
 | 5, object anchor | — | not started |
 | 6, trails | — | not started |
@@ -823,7 +823,7 @@ Slice 3 is nine items. Merged:
   action column and HUD fade too, as the Faintest object slider does. The search chip and
   ring stay.
 9. Fling to play (#1566): a release still moving starts the player at a pinned named speed;
-   see "The scrubber is the ladder". In review.
+   see "The scrubber is the ladder" (#1604).
 
 Plus #1587, which moved the ground frame into the camera so the horizon and cardinals no
 longer jitter when time jumps (found while dragging on a device).
