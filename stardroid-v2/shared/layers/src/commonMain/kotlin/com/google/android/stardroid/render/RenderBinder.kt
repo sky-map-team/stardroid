@@ -9,11 +9,14 @@
 
 package com.google.android.stardroid.render
 
+import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.layers.SkyLayer
 import com.google.android.stardroid.render.api.LayerId
+import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyRenderer
+import com.google.android.stardroid.settings.Settings
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
@@ -48,16 +51,8 @@ class RenderBinder(
                 .distinctUntilChanged()
                 .flatMapLatest { on ->
                     if (on) {
-                        // Stripped here once, rather than in every layer's scene builder.
-                        layer.scenes().combine(labelsEnabled(layer.id).distinctUntilChanged()) {
-                                scene,
-                                labels,
-                            ->
-                            if (labels || scene.labels.isEmpty()) {
-                                scene
-                            } else {
-                                scene.copy(labels = emptyList())
-                            }
+                        layer.scenes().combine(labelsEnabled(layer.id)) { scene, labels ->
+                            scene.withLabels(labels)
                         }
                     } else {
                         flowOf(null)
@@ -65,6 +60,24 @@ class RenderBinder(
                 }.collect { renderer.submit(layer.id, it) }
         }
     }
+
+    /** [bindLayer] for every layer in [layers], with enablement read from [settings]. */
+    fun bindLayers(
+        scope: CoroutineScope,
+        layers: List<SkyLayer>,
+        settings: Settings,
+    ) {
+        for (layer in layers) {
+            bindLayer(
+                scope,
+                layer,
+                labelsEnabled = { LayerRegistry.labelsEnabled(settings, it) },
+            ) { LayerRegistry.layerEnabled(settings, it) }
+        }
+    }
+
+    private fun LayerScene.withLabels(on: Boolean): LayerScene =
+        if (on || labels.isEmpty()) this else copy(labels = emptyList())
 
     fun bindCamera(
         scope: CoroutineScope,

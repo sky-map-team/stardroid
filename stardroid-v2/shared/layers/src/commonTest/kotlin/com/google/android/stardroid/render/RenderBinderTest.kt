@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.render
 
+import com.google.android.stardroid.layers.LayerParameter
 import com.google.android.stardroid.layers.SkyLayer
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.LabelPrimitive
@@ -20,6 +21,7 @@ import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyRenderer
+import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.flow.Flow
@@ -66,6 +68,19 @@ class RenderBinderTest {
     private val binder = RenderBinder(renderer)
     private val layer = FakeLayer()
     private val scene = LayerScene(depth = 42)
+    private val labelledScene =
+        LayerScene(
+            depth = 42,
+            labels =
+                listOf(
+                    LabelPrimitive(
+                        pos = Vector3(1.0, 0.0, 0.0),
+                        text = "Vega",
+                        style = LabelStyle(LabelSize.STANDARD, Rgba.WHITE),
+                        priority = 1,
+                    ),
+                ),
+        )
 
     @Test
     fun `enabled layer's scenes reach the renderer`() =
@@ -114,30 +129,78 @@ class RenderBinderTest {
     fun `labels off strips labels from scenes - and back on restores them live`() =
         runTest {
             val labels = MutableStateFlow(false)
-            val labelled =
-                LayerScene(
-                    depth = 42,
-                    labels =
-                        listOf(
-                            LabelPrimitive(
-                                pos = Vector3(1.0, 0.0, 0.0),
-                                text = "Vega",
-                                style = LabelStyle(LabelSize.STANDARD, Rgba.WHITE),
-                                priority = 1,
-                            ),
-                        ),
-                )
             binder.bindLayer(backgroundScope, layer, labelsEnabled = { labels }) {
                 MutableStateFlow(true)
             }
             testScheduler.runCurrent()
-            layer.emissions.emit(labelled)
+            layer.emissions.emit(labelledScene)
             testScheduler.runCurrent()
             assertThat(renderer.submissions.last().second!!.labels).isEmpty()
 
             labels.value = true
             testScheduler.runCurrent()
-            assertThat(renderer.submissions.last().second).isEqualTo(labelled)
+            assertThat(renderer.submissions.last().second).isEqualTo(labelledScene)
+        }
+
+    @Test
+    fun `labels off from the start - first scene arrives already stripped`() =
+        runTest {
+            binder.bindLayer(backgroundScope, layer, labelsEnabled = { MutableStateFlow(false) }) {
+                MutableStateFlow(true)
+            }
+            testScheduler.runCurrent()
+            layer.emissions.emit(labelledScene)
+            testScheduler.runCurrent()
+            assertThat(
+                renderer.submissions.map {
+                    it.second!!.labels
+                },
+            ).containsExactly(emptyList<LabelPrimitive>())
+        }
+
+    @Test
+    fun `layer re-enabled while labels are off stays stripped`() =
+        runTest {
+            val enabled = MutableStateFlow(true)
+            binder.bindLayer(backgroundScope, layer, labelsEnabled = { MutableStateFlow(false) }) {
+                enabled
+            }
+            testScheduler.runCurrent()
+            enabled.value = false
+            testScheduler.runCurrent()
+            enabled.value = true
+            testScheduler.runCurrent()
+            layer.emissions.emit(labelledScene)
+            testScheduler.runCurrent()
+            assertThat(renderer.submissions.last().second!!.labels).isEmpty()
+        }
+
+    @Test
+    fun `a scene without labels passes through untouched`() =
+        runTest {
+            binder.bindLayer(backgroundScope, layer, labelsEnabled = { MutableStateFlow(false) }) {
+                MutableStateFlow(true)
+            }
+            testScheduler.runCurrent()
+            layer.emissions.emit(scene)
+            testScheduler.runCurrent()
+            assertThat(renderer.submissions.last().second === scene).isTrue()
+        }
+
+    @Test
+    fun `bindLayers reads labels and enablement from settings`() =
+        runTest {
+            val settings = FakeSettings()
+            settings.setLayerParameter(layer.id, LayerParameter.LABELS, "false")
+            binder.bindLayers(backgroundScope, listOf(layer), settings)
+            testScheduler.runCurrent()
+            layer.emissions.emit(labelledScene)
+            testScheduler.runCurrent()
+            assertThat(renderer.submissions.last().second!!.labels).isEmpty()
+
+            settings.setLayerParameter(layer.id, LayerParameter.LABELS, "true")
+            testScheduler.runCurrent()
+            assertThat(renderer.submissions.last().second).isEqualTo(labelledScene)
         }
 
     @Test

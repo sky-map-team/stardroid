@@ -18,6 +18,7 @@ import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.settings.Settings
 import com.google.android.stardroid.settings.SkySettings
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.map
 import kotlinx.datetime.Instant
@@ -63,7 +64,10 @@ class LayerRegistry(
         private val DEFAULT_DISABLED_IDS: Set<LayerId> =
             setOf(AltAzGridLayer.LAYER_ID, SatelliteLayer.LAYER_ID)
 
-        /** Whether [id]'s labels are drawn; on unless the user has switched them off. */
+        /**
+         * Whether [id]'s labels are drawn: on unless the stored value is exactly `"false"`, so a
+         * layer with nothing stored (the search pin has no switch) keeps its labels.
+         */
         fun labelsEnabled(
             settings: Settings,
             id: LayerId,
@@ -73,7 +77,8 @@ class LayerRegistry(
                     id,
                     LayerParameter.LABELS,
                     LayerParameter.LABELS_PARAMETER.defaultValue,
-                ).map { it.toBoolean() }
+                ).map { it != "false" }
+                .distinctUntilChanged()
 
         /** Whether [id] should be visible the first time a user ever sees it. */
         fun defaultEnabled(id: LayerId): Boolean = id !in DEFAULT_DISABLED_IDS
