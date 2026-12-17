@@ -163,14 +163,15 @@ glide home's last tick is still carried if the trip clears before the map handle
 
 They are the same control read two ways. The thumb has a **position** and a **velocity**.
 Dragging sets position. Releasing while still moving sets velocity — and a velocity on a
-time axis *is* a playback rate. So playback needs no transport row: fling the thumb and
-time plays, decaying to a stop; tap the track to stop dead.
+time axis *is* a playback rate. Fling the thumb and the player starts; tap the track to stop
+dead.
 
-This is a port, not an invention. `MapViewModel` already has fling handling — `onFling`,
-a `flingJob`, and a `stopFling()` that touch-down cancels — with v1's constants (20
-updates/second, velocity ÷ 1.1 per tick, stop below √10 px/s). The scrubber becomes a
-second consumer of a physics model the map already applies to the sky itself, so the decay
-feel is consistent between panning the sky and scrubbing time.
+**As built (#1566, 2026-12-16): a fling is just another way to start the player.** The
+release velocity picks one of the named speeds, which is then pinned exactly as if chosen from
+the speed menu: no decay, the pill shows it, the window pages along, whole days step at 1
+day/sec and beyond, and Play resumes it after a stop. The first design had a flung rate decay
+to a stop like the map's own fling, at any rate between the named ones (with an "About …"
+label); the maintainer chose the simpler model, and on a device it worked well.
 
 **Dragging seeks the clock, with no glide.** Each drag move calls `TimeController.seekTo`,
 which lands the clock on the instant at once (a 2.5 s sweep per move would trail the thumb),
@@ -197,15 +198,21 @@ rate = (pxPerSecond / trackWidth) * windowSpan * GAIN     // GAIN ≈ 0.35
 What the user is manipulating is the span they can see, so the gesture feels identical at
 every zoom — only the sky moves faster. With that gain a gentle ~150 px/s flick crosses
 the visible window in ~14 s and a hard ~1200 px/s fling in ~1.7 s, whether the window is
-±12 h or ±4 months. The decay cutoff is likewise scale-relative (6 px/s of thumb travel)
-so playback does not feel stuck at wide zooms.
+±12 h or ±4 months.
+
+As built (`ScrubberFling`): the rate from that formula rounds *down* to the fastest named
+speed not faster than it, since the ladder's steps are up to 24x apart and rounding up
+overshoots. A release slower than half a track width a second is a drop, not a fling, so an
+ordinary drag still ends paused. A gentle flick over ±1 d plays at 1 hour/sec and a hard one
+at 1 day/sec; at ±3 h every fling is 1 hour/sec; at ±1 mo and ±1 y, 1 week/sec.
 
 Two edge cases that must be handled or the gesture misfires:
 
 - **Stale velocity** — drag, pause with the finger down, then lift. That is a stop, not a
-  fling at the velocity from a second ago. Guard with a staleness check (~120 ms).
-- **Running off the end** — playback clamps at the window edge rather than scrolling into
-  unbounded time.
+  fling at the velocity from a second ago. Guarded in the track: a finger still for more than
+  120 ms before lifting is no fling.
+- **Running off the end** — a flung speed is pinned, so it pages the window along like any
+  menu speed rather than clamping at the edge.
 
 ### The ladder survives as a menu
 
@@ -219,7 +226,8 @@ fewer taps than stepping to it. The distinction that matters:
 
 - A rate picked from the menu is **pinned** — it does not decay, because it was asked for
   precisely.
-- A flung rate **decays**, because it is a gesture, not a declaration.
+- A flung rate was to **decay**, as a gesture rather than a declaration. As built it is a
+  named speed and pinned too (see above).
 
 This also preserves the ≥ 1 day/sec whole-day stepping, which is genuinely different
 behavior — it shows the annual procession of the stars instead of a dizzying blur — and
@@ -362,8 +370,7 @@ already does this; the new controls must keep it, including for a flung rate tha
   holds whole nights: going forward, past a night's end it moves to the night containing the
   time or the next one, and waits there through the day; going back, past a night's start it
   moves to the night containing the time or the one before. The midnight-sun window is the 24
-  hours centred on the time, like any recentre. This is for pinned speeds; whether a fling
-  clamps at the edge instead ("Running off the end", above) is settled with the fling (#1566).
+  hours centred on the time, like any recentre. A flung speed is pinned, so it pages too.
 
 ## Part 3 — Trails
 
@@ -744,7 +751,8 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
 
 ## Open questions
 
-1. **Fling-to-play** — undecided until it can be tried on a device (slice 3c).
+1. **Fling-to-play** — decided 2026-12-16 after a device test: kept, as a way to start the
+   player at a named speed (see "The scrubber is the ladder").
 2. **Trails**, to be settled when slice 6 starts: whether they survive a restart and how many
    are allowed; how long each trail is per object and frame; whether satellites get them;
    sample density (fixed or adaptive).
@@ -790,7 +798,7 @@ design above.
 | 0, computed events | #1512 | merged |
 | 1, ground and sky anchors | #1513 | merged |
 | 2, player at the bottom | #1514 | merged |
-| 3, the scrubber | #1557 (tracking issue) | items 1–8 and the fade merged; 9 on a device |
+| 3, the scrubber | #1557 (tracking issue) | items 1–8 and the fade merged; 9 in review |
 | 4, jump-to sheet | — | not started |
 | 5, object anchor | — | not started |
 | 6, trails | — | not started |
@@ -811,14 +819,14 @@ Slice 3 is nine items. Merged:
   track and its end labels fades, the player's fill turns see-through, and the layer rail,
   action column and HUD fade too, as the Faintest object slider does. The search chip and
   ring stay.
+9. Fling to play (#1566): a release still moving starts the player at a pinned named speed;
+   see "The scrubber is the ladder". In review.
 
 Plus #1587, which moved the ground frame into the camera so the horizon and cardinals no
 longer jitter when time jumps (found while dragging on a device).
 
 Still to build:
 
-9. Fling to play, droppable (#1566): just another way to start the player, so it can be
-   dropped if it doesn't feel right.
 - The play button points the way it will play when the speed is reverse (#1602).
 - Try a gold object strip now that day bands are blue, to tie it to the search chip.
 

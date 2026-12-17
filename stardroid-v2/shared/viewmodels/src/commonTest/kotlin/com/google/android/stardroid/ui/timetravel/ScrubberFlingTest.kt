@@ -33,7 +33,7 @@ class ScrubberFlingTest {
     }
 
     @Test
-    fun `a harder fling plays faster, never past the ladder`() {
+    fun `a harder fling plays faster - never past the ladder`() {
         assertThat(ScrubberFling.rateFor(0.5, twoDays)).isEqualTo(TimeTravelClock.SECONDS_PER_HOUR)
         assertThat(ScrubberFling.rateFor(3.0, twoDays)).isEqualTo(TimeTravelClock.SECONDS_PER_DAY)
         assertThat(ScrubberFling.rateFor(50.0, twoYears))

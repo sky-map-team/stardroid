@@ -146,6 +146,8 @@ fun TimeScrubberTrack(
                             var dragging = hit == null
                             var moved = false
                             var released = false
+                            var lastMoveMillis = press.uptimeMillis
+                            var releaseMillis = press.uptimeMillis
                             val velocity = VelocityTracker()
                             velocity.addPointerInputChange(press)
                             press.consume()
@@ -157,6 +159,9 @@ fun TimeScrubberTrack(
                                         event.changes.firstOrNull { it.id == press.id } ?: break
                                     fraction = trackFraction(change.position.x, width, inset)
                                     velocity.addPointerInputChange(change)
+                                    if (change.position != change.previousPosition) {
+                                        lastMoveMillis = change.uptimeMillis
+                                    }
                                     if (!moved &&
                                         (change.position - press.position).getDistance() >
                                         viewConfiguration.touchSlop
@@ -172,6 +177,7 @@ fun TimeScrubberTrack(
                                     if (!change.pressed) {
                                         if (!dragging && tapped != null) tickTap(tapped)
                                         released = true
+                                        releaseMillis = change.uptimeMillis
                                         break
                                     }
                                 }
@@ -181,8 +187,9 @@ fun TimeScrubberTrack(
                                 // right and it ends the drag's day snapping.
                                 if (dragging) scrubEnd(fraction)
                                 if (moved) draggingChange(false)
-                                // A finger held still before lifting reads as zero velocity.
-                                if (released && moved) {
+                                // A finger held still before lifting is a stop, not a fling.
+                                val stale = releaseMillis - lastMoveMillis > STALE_FLING_MS
+                                if (released && moved && !stale) {
                                     val pxPerSecond = velocity.calculateVelocity().x
                                     fling((pxPerSecond / (width - 2 * inset)).toDouble())
                                 }
@@ -363,6 +370,10 @@ internal fun trackFraction(
 }
 
 private val TRACK_HEIGHT = 48.dp
+
+/** A finger still this long before lifting ends the drag without a fling (time-travel.md). */
+private const val STALE_FLING_MS = 120L
+
 internal val INSET = 12.dp
 private val TROUGH_HEIGHT = 28.dp
 private val TROUGH_RADIUS = 9.dp
