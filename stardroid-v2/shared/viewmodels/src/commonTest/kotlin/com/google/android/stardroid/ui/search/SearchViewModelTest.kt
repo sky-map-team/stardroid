@@ -1008,6 +1008,36 @@ class SearchViewModelTest {
         }
 
     @Test
+    fun `a cancelled planet search stops following the clock`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.select(JUPITER_HIT)
+            runCurrent()
+            vm.cancelSearch()
+
+            clock.value = NOW + 90.days
+            runCurrent()
+
+            assertThat(vm.target.value).isNull()
+        }
+
+    @Test
+    fun `a satellite target is not moved by the clock`() =
+        testScope.runCurrentTest {
+            trackedSatellites = listOf(ISS)
+            val vm = viewModel()
+            vm.selectById(ISS_HIT.id)
+            runCurrent()
+            val before = vm.target.value
+
+            clock.value = NOW + 90.days
+            runCurrent()
+
+            assertThat(before!!.body).isNull()
+            assertThat(vm.target.value).isEqualTo(before)
+        }
+
+    @Test
     fun `a card-only moon resolves to its parent planet's position`() =
         testScope.runCurrentTest {
             repository.infos[IO_HIT.id] =

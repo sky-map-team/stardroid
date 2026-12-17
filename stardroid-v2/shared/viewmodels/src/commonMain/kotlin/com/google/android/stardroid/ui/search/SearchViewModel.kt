@@ -92,11 +92,12 @@ import kotlin.time.TimeSource
  * The active search target: a **static celestial snapshot**, exactly as v1's `SearchHelper`
  * copied the target on activation, except a satellite ([trackedId]) or a solar-system [body]
  * whose [direction] is refreshed while the search lasts, so the ring stays on it as time
- * travels (#1600). A card-only moon follows its parent planet. [fovDeg] is the catalog's `search_level`, `null` for
- * coordinates and objects without one. [objectId] is the catalog entry the target came from, so
- * the search bar can open its card; `null` for coordinates and ids the catalog doesn't know.
- * [session] tells one search from the next, even for the same object, and survives [direction]
- * updates, so the guide ring can key on it; 0 until a search engages the target.
+ * travels; a card-only moon follows its parent planet. [fovDeg] is the catalog's
+ * `search_level`, `null` for coordinates and objects without one. [objectId] is the catalog
+ * entry the target came from, so the search bar can open its card; `null` for coordinates and
+ * ids the catalog doesn't know. [session] tells one search from the next, even for the same
+ * object, and survives [direction] updates, so the guide ring can key on it; 0 until a search
+ * engages the target.
  */
 data class SearchTarget(
     val name: String,
@@ -125,7 +126,6 @@ class SearchViewModel(
     private val locale: StateFlow<LocaleSpec>,
     private val ephemeris: Ephemeris,
     private val now: () -> Instant,
-    /** The shared clock bus, which a solar-system target is re-resolved on. */
     private val times: Flow<Instant>,
     private val settings: Settings,
     // The platform log for a failed query (Android's Log.e). Shared code has no logger of its own.
@@ -607,7 +607,7 @@ class SearchViewModel(
             return SearchVisibility.ofSatellite(hit.position, passes, at, observer)
         }
         if (hit.id == SolarSystemIds.EARTH_ID) return null
-        val body = SolarSystemIds.bodyFor(hit.id) ?: parentBodyOf(hit)
+        val body = bodyOf(hit)
         if (body != null) {
             return SearchVisibility.of(
                 position = { ephemeris.topocentricPosition(body, it, observer) },
@@ -640,10 +640,11 @@ class SearchViewModel(
         )
     }
 
-    /** The planet a position-less moon (or probe) is shown at, read from its catalog row. */
-    private suspend fun parentBodyOf(hit: SearchHit): SolarSystemBody? {
+    /** [bodyOf] without the catalog row at hand: read only for a position-less non-body. */
+    private suspend fun bodyOf(hit: SearchHit): SolarSystemBody? {
         if (hit.position != null) return null
-        return catalog().objectInfo(hit.id, locale.value)?.parent?.let(SolarSystemIds::bodyFor)
+        return SolarSystemIds.bodyFor(hit.id)
+            ?: bodyOf(hit, catalog().objectInfo(hit.id, locale.value))
     }
 
     /**
@@ -1007,8 +1008,7 @@ class SearchViewModel(
         }
     }
 
-    // Every tick, as the layer draws the body at the tick's instant: a snapshot from the search's
-    // own instant leaves the ring degrees off once time travel moves the clock.
+    // Per tick, as the layer draws it: a snapshot from the search's instant drifts as time travels.
     private suspend fun follow(body: SolarSystemBody) {
         times
             .map { bodyDirection(body, it) }
