@@ -826,7 +826,10 @@ Slice 3 is nine items. Merged:
    see "The scrubber is the ladder" (#1604).
 
 Plus #1587, which moved the ground frame into the camera so the horizon and cardinals no
-longer jitter when time jumps (found while dragging on a device).
+longer jitter when time jumps (found while dragging on a device). And #1600: a planet search
+target (or a card-only moon, through its parent) was a snapshot from the search's instant, so
+the ring sat degrees off the body once time moved. It now follows the clock bus, as the
+Solar System layer does.
 
 Still to build:
 
