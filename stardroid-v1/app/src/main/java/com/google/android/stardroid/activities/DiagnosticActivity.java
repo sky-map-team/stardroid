@@ -10,6 +10,7 @@ import android.graphics.Color;
 import com.google.android.stardroid.activities.util.NightModeHelper;
 import android.hardware.Sensor;
 
+import androidx.annotation.VisibleForTesting;
 import androidx.core.app.ActivityCompat;
 import android.hardware.SensorEvent;
 import android.hardware.SensorEventListener;
@@ -303,9 +304,9 @@ public class DiagnosticActivity extends androidx.fragment.app.FragmentActivity
     setArrayValuesInUi(valuesViewId, values);
 
     // Something special for rotation sensor - convert to a matrix.
-    if (sensor == rotationVectorSensor) {
+    if (sensor == rotationVectorSensor && values != null && values.length >= 3) {
       float[] matrix = new float[9];
-      SensorManager.getRotationMatrixFromVector(matrix, event.values);
+      SensorManager.getRotationMatrixFromVector(matrix, values);
       for (int row = 0; row < 3; ++row) {
         switch(row) {
           case 0:
@@ -325,14 +326,23 @@ public class DiagnosticActivity extends androidx.fragment.app.FragmentActivity
     }
   }
 
-  private void setArrayValuesInUi(int valuesViewId, float[] values) {
-    StringBuilder valuesText = new StringBuilder();
-    for (float value : values) {
-      valuesText.append(String.format("%.2f", value));
-      valuesText.append(',');
+  private void setArrayValuesInUi(int valuesViewId, @Nullable float[] values) {
+    setText(valuesViewId, formatArrayValues(values));
+  }
+
+  @VisibleForTesting
+  static String formatArrayValues(@Nullable float[] values) {
+    if (values == null || values.length == 0) {
+      return "";
     }
-    valuesText.setLength(valuesText.length() - 1);
-    setText(valuesViewId, valuesText.toString());
+    StringBuilder valuesText = new StringBuilder();
+    for (int i = 0; i < values.length; i++) {
+      if (i > 0) {
+        valuesText.append(',');
+      }
+      valuesText.append(String.format(Locale.ROOT, "%.2f", values[i]));
+    }
+    return valuesText.toString();
   }
 
   private void updateNetwork() {
