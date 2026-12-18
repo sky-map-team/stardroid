@@ -128,7 +128,7 @@ class SearchViewModel(
     private val ephemeris: Ephemeris,
     private val now: () -> Instant,
     private val skyTimes: Flow<SkyTime>,
-    private val skyNow: () -> SkyTime = { SkyTime(now()) },
+    private val skyNow: () -> SkyTime,
     private val settings: Settings,
     // The platform log for a failed query (Android's Log.e). Shared code has no logger of its own.
     private val logError: (message: String, cause: Throwable) -> Unit,

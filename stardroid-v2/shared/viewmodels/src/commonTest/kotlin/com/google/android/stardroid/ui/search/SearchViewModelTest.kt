@@ -214,6 +214,7 @@ class SearchViewModelTest {
             now = { NOW },
             skyTimes = skyTimes,
             skyNow = { clock.value },
+            location = { TEST_OBSERVER },
             settings = settings,
             logError = { _, _ -> },
             analytics = analytics,
@@ -1991,7 +1992,6 @@ class SearchViewModelTest {
         val JUPITER_HIT =
             SearchHit(CelestialObjectId("planet/jupiter"), "Jupiter", "Planet", null, 15.0)
 
-        // SearchViewModel's default location, which viewModel() leaves in place.
         val TEST_OBSERVER = LatLong(0.0, 0.0)
         val MOON_HIT = SearchHit(CelestialObjectId("planet/moon"), "Moon", "Moon", null, 15.0)
         val ISS_POSITION = RaDec(210.0, 35.0)
