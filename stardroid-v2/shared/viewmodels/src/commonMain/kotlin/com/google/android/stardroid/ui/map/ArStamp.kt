@@ -185,7 +185,8 @@ object ArStampFormat {
                     val t = (sample.epochMillis - before.epochMillis) / 1000.0
                     "${fixed(t, 1)}s:" +
                         "${signed(wrap180(sample.azDeg - before.azDeg), 1)}/" +
-                        signed(sample.altDeg - before.altDeg, 1)
+                        "${signed(sample.altDeg - before.altDeg, 1)}/" +
+                        signed(wrap180(sample.rollDeg - before.rollDeg), 1)
                 },
         )
     }
