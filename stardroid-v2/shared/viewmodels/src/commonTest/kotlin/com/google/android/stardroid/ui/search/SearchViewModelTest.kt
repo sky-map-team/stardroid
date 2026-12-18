@@ -88,6 +88,9 @@ class SearchViewModelTest {
     private val settings = FakeSettings()
     private val timeSource = TestTimeSource()
 
+    // The clock bus, as `TimeController.times` replays its latest tick.
+    private val clock = MutableStateFlow(NOW)
+
     private class FakeSearchRepository : CatalogRepository {
         var hits = listOf<SearchHit>()
         val infos = mutableMapOf<CelestialObjectId, ObjectInfo>()
@@ -208,6 +211,7 @@ class SearchViewModelTest {
             locale = locale,
             ephemeris = KeplerianEphemeris,
             now = { NOW },
+            times = clock,
             settings = settings,
             logError = { _, _ -> },
             analytics = analytics,
@@ -942,6 +946,95 @@ class SearchViewModelTest {
                     .geocentricPosition(SolarSystemBody.JUPITER, NOW)
                     .toGeocentricVector()
             assertThat(vm.target.value!!.direction.distanceTo(expected)).isLessThan(TOL)
+        }
+
+    @Test
+    fun `a planet target follows the clock as time travels`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.select(JUPITER_HIT)
+            runCurrent()
+            val session = vm.target.value!!.session
+
+            val travelled = NOW - 37.days
+            clock.value = travelled
+            runCurrent()
+
+            val expected =
+                KeplerianEphemeris
+                    .geocentricPosition(SolarSystemBody.JUPITER, travelled)
+                    .toGeocentricVector()
+            val target = vm.target.value!!
+            assertThat(target.direction.distanceTo(expected)).isLessThan(TOL)
+            // The same search, so the map isn't re-aimed.
+            assertThat(target.session).isEqualTo(session)
+        }
+
+    @Test
+    fun `a card-only moon follows its parent planet as time travels`() =
+        testScope.runCurrentTest {
+            repository.infos[IO_HIT.id] =
+                objectInfo(IO_HIT.id, parent = CelestialObjectId("planet/jupiter"))
+            val vm = viewModel()
+            vm.select(IO_HIT)
+            runCurrent()
+
+            val travelled = NOW + 90.days
+            clock.value = travelled
+            runCurrent()
+
+            val expected =
+                KeplerianEphemeris
+                    .geocentricPosition(SolarSystemBody.JUPITER, travelled)
+                    .toGeocentricVector()
+            assertThat(vm.target.value!!.direction.distanceTo(expected)).isLessThan(TOL)
+        }
+
+    @Test
+    fun `a planet target stops following the clock once replaced`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.select(JUPITER_HIT)
+            runCurrent()
+            vm.select(SIRIUS_HIT)
+            runCurrent()
+            val star = vm.target.value
+
+            clock.value = NOW + 90.days
+            runCurrent()
+
+            assertThat(vm.target.value).isEqualTo(star)
+            assertThat(star!!.body).isNull()
+        }
+
+    @Test
+    fun `a cancelled planet search stops following the clock`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.select(JUPITER_HIT)
+            runCurrent()
+            vm.cancelSearch()
+
+            clock.value = NOW + 90.days
+            runCurrent()
+
+            assertThat(vm.target.value).isNull()
+        }
+
+    @Test
+    fun `a satellite target is not moved by the clock`() =
+        testScope.runCurrentTest {
+            trackedSatellites = listOf(ISS)
+            val vm = viewModel()
+            vm.selectById(ISS_HIT.id)
+            runCurrent()
+            val before = vm.target.value
+
+            clock.value = NOW + 90.days
+            runCurrent()
+
+            assertThat(before!!.body).isNull()
+            assertThat(vm.target.value).isEqualTo(before)
         }
 
     @Test

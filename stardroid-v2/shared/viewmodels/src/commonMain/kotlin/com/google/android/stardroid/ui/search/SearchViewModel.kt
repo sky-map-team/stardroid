@@ -68,6 +68,8 @@ import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.mapLatest
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
@@ -88,12 +90,14 @@ import kotlin.time.TimeSource
 
 /**
  * The active search target: a **static celestial snapshot**, exactly as v1's `SearchHelper`
- * copied the target on activation, except a satellite ([trackedId]) whose [direction] is
- * refreshed while the search lasts. [fovDeg] is the catalog's `search_level`, `null` for
- * coordinates and objects without one. [objectId] is the catalog entry the target came from, so
- * the search bar can open its card; `null` for coordinates and ids the catalog doesn't know.
- * [session] tells one search from the next, even for the same object, and survives [direction]
- * updates, so the guide ring can key on it; 0 until a search engages the target.
+ * copied the target on activation, except a satellite ([trackedId]) or a solar-system [body]
+ * whose [direction] is refreshed while the search lasts, so the ring stays on it as time
+ * travels; a card-only moon follows its parent planet. [fovDeg] is the catalog's
+ * `search_level`, `null` for coordinates and objects without one. [objectId] is the catalog
+ * entry the target came from, so the search bar can open its card; `null` for coordinates and
+ * ids the catalog doesn't know. [session] tells one search from the next, even for the same
+ * object, and survives [direction] updates, so the guide ring can key on it; 0 until a search
+ * engages the target.
  */
 data class SearchTarget(
     val name: String,
@@ -102,6 +106,7 @@ data class SearchTarget(
     val trackedId: CelestialObjectId? = null,
     val objectId: CelestialObjectId? = null,
     val session: Int = 0,
+    val body: SolarSystemBody? = null,
 )
 
 /**
@@ -121,6 +126,7 @@ class SearchViewModel(
     private val locale: StateFlow<LocaleSpec>,
     private val ephemeris: Ephemeris,
     private val now: () -> Instant,
+    private val times: Flow<Instant>,
     private val settings: Settings,
     // The platform log for a failed query (Android's Log.e). Shared code has no logger of its own.
     private val logError: (message: String, cause: Throwable) -> Unit,
@@ -601,7 +607,7 @@ class SearchViewModel(
             return SearchVisibility.ofSatellite(hit.position, passes, at, observer)
         }
         if (hit.id == SolarSystemIds.EARTH_ID) return null
-        val body = SolarSystemIds.bodyFor(hit.id) ?: parentBodyOf(hit)
+        val body = bodyOf(hit)
         if (body != null) {
             return SearchVisibility.of(
                 position = { ephemeris.topocentricPosition(body, it, observer) },
@@ -634,10 +640,11 @@ class SearchViewModel(
         )
     }
 
-    /** The planet a position-less moon (or probe) is shown at, read from its catalog row. */
-    private suspend fun parentBodyOf(hit: SearchHit): SolarSystemBody? {
+    /** The body that places [hit], reading its catalog row only for a position-less moon. */
+    private suspend fun bodyOf(hit: SearchHit): SolarSystemBody? {
         if (hit.position != null) return null
-        return catalog().objectInfo(hit.id, locale.value)?.parent?.let(SolarSystemIds::bodyFor)
+        return SolarSystemIds.bodyFor(hit.id)
+            ?: bodyOf(hit, catalog().objectInfo(hit.id, locale.value))
     }
 
     /**
@@ -763,7 +770,8 @@ class SearchViewModel(
                     picked
                 }
             val info = catalog().objectInfo(hit.id, locale.value)
-            val direction = resolveDirection(hit, info)
+            val body = bodyOf(hit, info)
+            val direction = resolveDirection(hit, info, body)
             if (direction != null) {
                 // Search spans hidden layers (D43); re-enable the hit's layer so the arrow
                 // never guides the user to empty sky (PR #23 review).
@@ -772,7 +780,14 @@ class SearchViewModel(
                 // A live satellite has a card even with no catalog row.
                 val objectId = hit.id.takeIf { isSatellite || info != null }
                 activate(
-                    SearchTarget(hit.name, direction, hit.searchFovDeg, trackedId, objectId),
+                    SearchTarget(
+                        hit.name,
+                        direction,
+                        hit.searchFovDeg,
+                        trackedId,
+                        objectId,
+                        body = body,
+                    ),
                     source,
                 )
                 if (addToRecent && objectId != null) {
@@ -947,7 +962,12 @@ class SearchViewModel(
         reachedLogged = false
         trackingJob?.cancel()
         _target.value = target.copy(session = ++sessions)
-        target.trackedId?.let { trackingJob = viewModelScope.launch { track(it) } }
+        trackingJob =
+            when {
+                target.trackedId != null -> viewModelScope.launch { track(target.trackedId) }
+                target.body != null -> viewModelScope.launch { follow(target.body) }
+                else -> null
+            }
         clearView()
     }
 
@@ -986,6 +1006,16 @@ class SearchViewModel(
                 if (it?.trackedId == id) it.copy(direction = position.toGeocentricVector()) else it
             }
         }
+    }
+
+    // Per tick, as the layer draws it: a snapshot from the search's instant drifts as time travels.
+    private suspend fun follow(body: SolarSystemBody) {
+        times
+            .map { bodyDirection(body, it) }
+            .flowOn(computeContext)
+            .collect { direction ->
+                _target.update { if (it?.body == body) it.copy(direction = direction) else it }
+            }
     }
 
     /**
@@ -1082,15 +1112,23 @@ class SearchViewModel(
     private fun resolveDirection(
         hit: SearchHit,
         info: ObjectInfo?,
+        body: SolarSystemBody?,
     ): Vector3? {
         hit.position?.let { return it.toGeocentricVector() }
-        SolarSystemIds.bodyFor(hit.id)?.let { return bodyDirection(it) }
-        if (info == null) return null
-        info.parent?.let { parent ->
-            SolarSystemIds.bodyFor(parent)?.let { return bodyDirection(it) }
-        }
-        return info.position?.toGeocentricVector()
+        body?.let { return bodyDirection(it, now()) }
+        return info?.position?.toGeocentricVector()
     }
+
+    /** The body whose ephemeris places [hit]: its own, or a card-only moon's parent's. */
+    private fun bodyOf(
+        hit: SearchHit,
+        info: ObjectInfo?,
+    ): SolarSystemBody? =
+        if (hit.position != null) {
+            null
+        } else {
+            SolarSystemIds.bodyFor(hit.id) ?: info?.parent?.let(SolarSystemIds::bodyFor)
+        }
 
     /** The toggleable layer that draws [hit], `null` for coordinate-only/card-only targets. */
     private fun layerIdFor(
@@ -1111,8 +1149,10 @@ class SearchViewModel(
                 }
         }
 
-    private fun bodyDirection(body: SolarSystemBody): Vector3 =
-        ephemeris.topocentricPosition(body, now(), location()).toGeocentricVector()
+    private fun bodyDirection(
+        body: SolarSystemBody,
+        time: Instant,
+    ): Vector3 = ephemeris.topocentricPosition(body, time, location()).toGeocentricVector()
 
     companion object {
         private val PINNABLE_KINDS = setOf(LayerKind.STARS, LayerKind.DEEP_SKY)
