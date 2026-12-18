@@ -329,7 +329,7 @@ class MainActivity : ComponentActivity() {
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,
-                    times = timeController.times,
+                    skyTimes = timeController.skyTimes,
                     settings = settings,
                     logError = { message, cause -> Log.e("SearchViewModel", message, cause) },
                     analytics = analytics,

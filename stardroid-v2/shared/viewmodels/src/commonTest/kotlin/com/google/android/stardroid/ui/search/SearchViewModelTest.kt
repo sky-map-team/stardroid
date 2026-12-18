@@ -18,6 +18,7 @@ import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.FakeAnalytics
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.astronomy.SatellitePass
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.Tle
 import com.google.android.stardroid.astronomy.meanSiderealTimeDeg
@@ -88,8 +89,8 @@ class SearchViewModelTest {
     private val settings = FakeSettings()
     private val timeSource = TestTimeSource()
 
-    // The clock bus, as `TimeController.times` replays its latest tick.
-    private val clock = MutableStateFlow(NOW)
+    // The clock bus, as `TimeController.skyTimes` replays its latest tick.
+    private val clock = MutableStateFlow(SkyTime(NOW))
 
     private class FakeSearchRepository : CatalogRepository {
         var hits = listOf<SearchHit>()
@@ -211,7 +212,7 @@ class SearchViewModelTest {
             locale = locale,
             ephemeris = KeplerianEphemeris,
             now = { NOW },
-            times = clock,
+            skyTimes = clock,
             settings = settings,
             logError = { _, _ -> },
             analytics = analytics,
@@ -957,7 +958,7 @@ class SearchViewModelTest {
             val session = vm.target.value!!.session
 
             val travelled = NOW - 37.days
-            clock.value = travelled
+            clock.value = SkyTime(travelled)
             runCurrent()
 
             val expected =
@@ -980,7 +981,7 @@ class SearchViewModelTest {
             runCurrent()
 
             val travelled = NOW + 90.days
-            clock.value = travelled
+            clock.value = SkyTime(travelled)
             runCurrent()
 
             val expected =
@@ -988,6 +989,37 @@ class SearchViewModelTest {
                     .geocentricPosition(SolarSystemBody.JUPITER, travelled)
                     .toGeocentricVector()
             assertThat(vm.target.value!!.direction.distanceTo(expected)).isLessThan(TOL)
+        }
+
+    @Test
+    fun `the Moon target follows the sky's gliding time in whole-day playback`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.select(MOON_HIT)
+            runCurrent()
+
+            // Mid-glide: the screen still shows the whole day, the sky is 8 h past it.
+            val shown = NOW + 10.days
+            val sky = SkyTime.holdingTimeOfDay(shown, shown + 8.hours)
+            clock.value = sky
+            runCurrent()
+
+            val observer = LatLong(0.0, 0.0)
+            val expected =
+                KeplerianEphemeris
+                    .topocentricPosition(
+                        SolarSystemBody.MOON,
+                        sky.instant,
+                        sky.observerFor(observer),
+                    )
+                    .toGeocentricVector()
+            val direction = vm.target.value!!.direction
+            assertThat(direction.distanceTo(expected)).isLessThan(TOL)
+            val atShown =
+                KeplerianEphemeris
+                    .topocentricPosition(SolarSystemBody.MOON, shown, observer)
+                    .toGeocentricVector()
+            assertThat(direction.distanceTo(atShown)).isGreaterThan(0.01)
         }
 
     @Test
@@ -1000,7 +1032,7 @@ class SearchViewModelTest {
             runCurrent()
             val star = vm.target.value
 
-            clock.value = NOW + 90.days
+            clock.value = SkyTime(NOW + 90.days)
             runCurrent()
 
             assertThat(vm.target.value).isEqualTo(star)
@@ -1015,7 +1047,7 @@ class SearchViewModelTest {
             runCurrent()
             vm.cancelSearch()
 
-            clock.value = NOW + 90.days
+            clock.value = SkyTime(NOW + 90.days)
             runCurrent()
 
             assertThat(vm.target.value).isNull()
@@ -1030,7 +1062,7 @@ class SearchViewModelTest {
             runCurrent()
             val before = vm.target.value
 
-            clock.value = NOW + 90.days
+            clock.value = SkyTime(NOW + 90.days)
             runCurrent()
 
             assertThat(before!!.body).isNull()
@@ -1942,6 +1974,7 @@ class SearchViewModelTest {
             SearchHit(CelestialObjectId("star/sirius"), "Sirius", "Star", SIRIUS_POSITION, 20.0)
         val JUPITER_HIT =
             SearchHit(CelestialObjectId("planet/jupiter"), "Jupiter", "Planet", null, 15.0)
+        val MOON_HIT = SearchHit(CelestialObjectId("planet/moon"), "Moon", "Moon", null, 15.0)
         val ISS_POSITION = RaDec(210.0, 35.0)
         val ISS_TLE =
             Tle.parse(

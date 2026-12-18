@@ -17,6 +17,7 @@ import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.analytics.trackLayerToggled
 import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.SatellitePass
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.horizonAltitudeDeg
 import com.google.android.stardroid.catalog.CatalogRepository
@@ -126,7 +127,7 @@ class SearchViewModel(
     private val locale: StateFlow<LocaleSpec>,
     private val ephemeris: Ephemeris,
     private val now: () -> Instant,
-    private val times: Flow<Instant>,
+    private val skyTimes: Flow<SkyTime>,
     private val settings: Settings,
     // The platform log for a failed query (Android's Log.e). Shared code has no logger of its own.
     private val logError: (message: String, cause: Throwable) -> Unit,
@@ -1008,10 +1009,11 @@ class SearchViewModel(
         }
     }
 
-    // Per tick, as the layer draws it: a snapshot from the search's instant drifts as time travels.
+    // Per tick, as SolarSystemLayer draws it: the gliding instant in whole-day playback, and the
+    // observer moved for the held rotation, so the ring stays on the Moon's parallax too.
     private suspend fun follow(body: SolarSystemBody) {
-        times
-            .map { bodyDirection(body, it) }
+        skyTimes
+            .map { bodyDirection(body, it.instant, it.observerFor(location())) }
             .flowOn(computeContext)
             .collect { direction ->
                 _target.update { if (it?.body == body) it.copy(direction = direction) else it }
@@ -1152,7 +1154,8 @@ class SearchViewModel(
     private fun bodyDirection(
         body: SolarSystemBody,
         time: Instant,
-    ): Vector3 = ephemeris.topocentricPosition(body, time, location()).toGeocentricVector()
+        observer: LatLong = location(),
+    ): Vector3 = ephemeris.topocentricPosition(body, time, observer).toGeocentricVector()
 
     companion object {
         private val PINNABLE_KINDS = setOf(LayerKind.STARS, LayerKind.DEEP_SKY)
