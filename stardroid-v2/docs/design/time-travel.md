@@ -848,7 +848,7 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
   lets two trails hold different frames at once, which a follow-the-anchor rule could not
   express.
 
-## Build status (2026-12-17)
+## Build status (2026-12-18)
 
 Enough to pick this work up cold. Delete this section once the open items have moved into the
 design above.
@@ -864,7 +864,7 @@ design above.
 | 4, jump-to sheet | — | not started |
 | 5, object anchor | — | deferred past Euclid (2.8.0) |
 | 6, trails | — | deferred past Euclid (2.8.0) |
-| Whole-day glide | #1607 | in review |
+| Whole-day glide | #1607 | merged |
 
 Slice 3 is nine items. Merged:
 
