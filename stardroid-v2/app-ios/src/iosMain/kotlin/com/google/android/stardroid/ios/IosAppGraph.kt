@@ -664,6 +664,7 @@ class IosAppGraph(
             ephemeris = MeeusEphemeris,
             now = timeController::now,
             skyTimes = timeController.skyTimes,
+            skyNow = timeController::skyNow,
             settings = settings,
             // Android's Log.e; stdout reaches the device console (devicectl --console).
             logError = { message, cause -> println("SearchViewModel: $message: $cause") },

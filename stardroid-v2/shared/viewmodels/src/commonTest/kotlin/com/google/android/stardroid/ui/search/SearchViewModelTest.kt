@@ -203,7 +203,7 @@ class SearchViewModelTest {
             SatelliteLayer.TIANGONG_NORAD_ID to listOf("Tiangong Space Station", "CSS"),
         )
 
-    private fun viewModel(): SearchViewModel =
+    private fun viewModel(skyTimes: Flow<SkyTime> = clock): SearchViewModel =
         SearchViewModel(
             catalog = {
                 catalogFailure?.let { throw it() }
@@ -212,7 +212,8 @@ class SearchViewModelTest {
             locale = locale,
             ephemeris = KeplerianEphemeris,
             now = { NOW },
-            skyTimes = clock,
+            skyTimes = skyTimes,
+            skyNow = { clock.value },
             settings = settings,
             logError = { _, _ -> },
             analytics = analytics,
@@ -998,29 +999,44 @@ class SearchViewModelTest {
             vm.select(MOON_HIT)
             runCurrent()
 
-            // Mid-glide: the screen still shows the whole day, the sky is 8 h past it.
             val shown = NOW + 10.days
-            val sky = SkyTime.holdingTimeOfDay(shown, shown + 8.hours)
+            val sky = midGlide(shown)
             clock.value = sky
             runCurrent()
 
-            val observer = LatLong(0.0, 0.0)
-            val expected =
-                KeplerianEphemeris
-                    .topocentricPosition(
-                        SolarSystemBody.MOON,
-                        sky.instant,
-                        sky.observerFor(observer),
-                    )
-                    .toGeocentricVector()
             val direction = vm.target.value!!.direction
-            assertThat(direction.distanceTo(expected)).isLessThan(TOL)
-            val atShown =
-                KeplerianEphemeris
-                    .topocentricPosition(SolarSystemBody.MOON, shown, observer)
-                    .toGeocentricVector()
-            assertThat(direction.distanceTo(atShown)).isGreaterThan(0.01)
+            assertThat(direction.distanceTo(moonAsDrawn(sky))).isLessThan(TOL)
+            // Not stepping with the time on screen, as before...
+            assertThat(direction.distanceTo(moonAt(shown, TEST_OBSERVER))).isGreaterThan(0.01)
+            // ...and the parallax is for the held rotation, not the real observer.
+            assertThat(direction.distanceTo(moonAt(sky.instant, TEST_OBSERVER)))
+                .isGreaterThan(1e-3)
         }
+
+    @Test
+    fun `a Moon search made mid-glide aims at the Moon as drawn`() =
+        testScope.runCurrentTest {
+            val sky = midGlide(NOW + 10.days)
+            clock.value = sky
+            // No ticks, so only the activation's own direction is seen.
+            val vm = viewModel(skyTimes = emptyFlow())
+            vm.select(MOON_HIT)
+            runCurrent()
+
+            assertThat(vm.target.value!!.direction.distanceTo(moonAsDrawn(sky))).isLessThan(TOL)
+        }
+
+    // The screen shows the whole day, the sky is 8 h past it.
+    private fun midGlide(shown: Instant) = SkyTime.holdingTimeOfDay(shown, shown + 8.hours)
+
+    private fun moonAsDrawn(sky: SkyTime) = moonAt(sky.instant, sky.observerFor(TEST_OBSERVER))
+
+    private fun moonAt(
+        time: Instant,
+        observer: LatLong,
+    ) = KeplerianEphemeris
+        .topocentricPosition(SolarSystemBody.MOON, time, observer)
+        .toGeocentricVector()
 
     @Test
     fun `a planet target stops following the clock once replaced`() =
@@ -1974,6 +1990,9 @@ class SearchViewModelTest {
             SearchHit(CelestialObjectId("star/sirius"), "Sirius", "Star", SIRIUS_POSITION, 20.0)
         val JUPITER_HIT =
             SearchHit(CelestialObjectId("planet/jupiter"), "Jupiter", "Planet", null, 15.0)
+
+        // SearchViewModel's default location, which viewModel() leaves in place.
+        val TEST_OBSERVER = LatLong(0.0, 0.0)
         val MOON_HIT = SearchHit(CelestialObjectId("planet/moon"), "Moon", "Moon", null, 15.0)
         val ISS_POSITION = RaDec(210.0, 35.0)
         val ISS_TLE =

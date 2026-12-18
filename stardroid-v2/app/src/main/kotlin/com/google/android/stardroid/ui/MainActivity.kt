@@ -330,6 +330,7 @@ class MainActivity : ComponentActivity() {
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,
                     skyTimes = timeController.skyTimes,
+                    skyNow = timeController::skyNow,
                     settings = settings,
                     logError = { message, cause -> Log.e("SearchViewModel", message, cause) },
                     analytics = analytics,

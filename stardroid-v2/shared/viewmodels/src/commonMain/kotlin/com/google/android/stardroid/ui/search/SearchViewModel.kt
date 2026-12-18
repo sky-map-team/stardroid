@@ -128,6 +128,7 @@ class SearchViewModel(
     private val ephemeris: Ephemeris,
     private val now: () -> Instant,
     private val skyTimes: Flow<SkyTime>,
+    private val skyNow: () -> SkyTime = { SkyTime(now()) },
     private val settings: Settings,
     // The platform log for a failed query (Android's Log.e). Shared code has no logger of its own.
     private val logError: (message: String, cause: Throwable) -> Unit,
@@ -682,8 +683,8 @@ class SearchViewModel(
             emptyList()
         }
 
-    /** The map's time, which time travel moves: what the results' visibility is for. */
-    fun skyTime(): Instant = now()
+    /** The time on screen, which time travel moves: what the results' visibility is for. */
+    fun shownTime(): Instant = now()
 
     fun setQuery(text: String) {
         _query.value = text
@@ -1009,11 +1010,9 @@ class SearchViewModel(
         }
     }
 
-    // Per tick, as SolarSystemLayer draws it: the gliding instant in whole-day playback, and the
-    // observer moved for the held rotation, so the ring stays on the Moon's parallax too.
     private suspend fun follow(body: SolarSystemBody) {
         skyTimes
-            .map { bodyDirection(body, it.instant, it.observerFor(location())) }
+            .map { bodyDirection(body, it) }
             .flowOn(computeContext)
             .collect { direction ->
                 _target.update { if (it?.body == body) it.copy(direction = direction) else it }
@@ -1117,7 +1116,7 @@ class SearchViewModel(
         body: SolarSystemBody?,
     ): Vector3? {
         hit.position?.let { return it.toGeocentricVector() }
-        body?.let { return bodyDirection(it, now()) }
+        body?.let { return bodyDirection(it, skyNow()) }
         return info?.position?.toGeocentricVector()
     }
 
@@ -1151,11 +1150,15 @@ class SearchViewModel(
                 }
         }
 
+    // As SolarSystemLayer draws it: the gliding instant, with the observer moved for the held
+    // rotation (the Moon's parallax).
     private fun bodyDirection(
         body: SolarSystemBody,
-        time: Instant,
-        observer: LatLong = location(),
-    ): Vector3 = ephemeris.topocentricPosition(body, time, observer).toGeocentricVector()
+        sky: SkyTime,
+    ): Vector3 =
+        ephemeris
+            .topocentricPosition(body, sky.instant, sky.observerFor(location()))
+            .toGeocentricVector()
 
     companion object {
         private val PINNABLE_KINDS = setOf(LayerKind.STARS, LayerKind.DEEP_SKY)
