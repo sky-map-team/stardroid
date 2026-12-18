@@ -11,6 +11,7 @@ package com.google.android.stardroid.ui.map
 
 import androidx.lifecycle.viewModelScope
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.layers.HorizonLayer
 import com.google.android.stardroid.layers.LayerStrings
@@ -41,6 +42,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.resetMain
@@ -145,8 +147,8 @@ class GroundFrameCameraTest {
                 settings = settings,
                 skySettings = SkySettings(settings),
                 ephemeris = KeplerianEphemeris,
-                timeFlow = times,
-                now = { times.value },
+                timeFlow = times.map(::SkyTime),
+                now = { SkyTime(times.value) },
                 timeTravelTrip = trip,
                 frameTicker =
                     object : FrameTicker {

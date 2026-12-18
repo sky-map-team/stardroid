@@ -11,6 +11,7 @@ package com.google.android.stardroid.layers
 
 import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.MeeusEphemeris
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.brightLimbAngleDeg
 import com.google.android.stardroid.astronomy.equatorialRadiusKm
@@ -68,7 +69,7 @@ import kotlin.time.DurationUnit
  */
 class SolarSystemLayer(
     private val ephemeris: Ephemeris,
-    private val clock: Flow<Instant>,
+    private val clock: Flow<SkyTime>,
     private val strings: Flow<LayerStrings>,
     private val location: Flow<LatLong>,
     private val discSize: Flow<String> =
@@ -115,14 +116,26 @@ class SolarSystemLayer(
                         lastLocation != loc ||
                         lastDiscSize != size ||
                         lastPinned != pin ||
-                        due(lastTime, time)
+                        due(lastTime, time.instant)
                     ) {
                         lastPinned = pin
-                        lastTime = time
+                        lastTime = time.instant
                         lastStrings = str
                         lastLocation = loc
                         lastDiscSize = size
-                        emit(buildScene(time, str, loc, size, pin.body, pin.limit, pin.zenith))
+                        // Moved in longitude so the Moon's parallax follows the held rotation.
+                        val observer = time.observerFor(loc)
+                        emit(
+                            buildScene(
+                                time.instant,
+                                str,
+                                observer,
+                                size,
+                                pin.body,
+                                pin.limit,
+                                pin.zenith,
+                            ),
+                        )
                     }
                 }
         }.flowOn(mapContext)
@@ -140,7 +153,7 @@ class SolarSystemLayer(
 
     /** The inputs a scene is rebuilt from; a parameter change counts, like a locale change. */
     private data class Scene(
-        val time: Instant,
+        val time: SkyTime,
         val strings: LayerStrings,
         val location: LatLong,
         val discSize: String,
@@ -430,7 +443,7 @@ class SolarSystemLayer(
          */
         fun create(
             ephemeris: Ephemeris,
-            clock: Flow<Instant>,
+            clock: Flow<SkyTime>,
             strings: Flow<LayerStrings>,
             location: Flow<LatLong>,
             settings: Settings,

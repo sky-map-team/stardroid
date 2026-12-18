@@ -10,6 +10,7 @@
 package com.google.android.stardroid.layers
 
 import com.google.android.stardroid.astronomy.MeeusEphemeris
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.render.api.ImagePrimitive
@@ -33,7 +34,7 @@ class DiscSizeParameterTest {
     private fun jupiterIn(mode: String): ImagePrimitive =
         SolarSystemLayer(
             MeeusEphemeris,
-            MutableStateFlow(time),
+            MutableStateFlow(SkyTime(time)),
             MutableStateFlow(FakeLayerStrings()),
             MutableStateFlow(london),
             MutableStateFlow(mode),
@@ -121,7 +122,7 @@ class DiscSizeParameterTest {
             val neptune =
                 SolarSystemLayer(
                     MeeusEphemeris,
-                    MutableStateFlow(time),
+                    MutableStateFlow(SkyTime(time)),
                     MutableStateFlow(FakeLayerStrings()),
                     MutableStateFlow(london),
                     MutableStateFlow(mode),
@@ -142,7 +143,7 @@ class DiscSizeParameterTest {
             val moon =
                 SolarSystemLayer(
                     MeeusEphemeris,
-                    MutableStateFlow(time),
+                    MutableStateFlow(SkyTime(time)),
                     MutableStateFlow(FakeLayerStrings()),
                     MutableStateFlow(london),
                     MutableStateFlow(mode),
@@ -160,7 +161,7 @@ class DiscSizeParameterTest {
             val venus =
                 SolarSystemLayer(
                     MeeusEphemeris,
-                    MutableStateFlow(time),
+                    MutableStateFlow(SkyTime(time)),
                     MutableStateFlow(FakeLayerStrings()),
                     MutableStateFlow(london),
                     MutableStateFlow(mode),
@@ -177,7 +178,7 @@ class DiscSizeParameterTest {
         val trueScale =
             SolarSystemLayer(
                 MeeusEphemeris,
-                MutableStateFlow(time),
+                MutableStateFlow(SkyTime(time)),
                 MutableStateFlow(FakeLayerStrings()),
                 MutableStateFlow(london),
                 MutableStateFlow(LayerParameter.DISC_SIZE_TRUE),
@@ -195,7 +196,7 @@ class DiscSizeParameterTest {
         val glyphs =
             SolarSystemLayer(
                 MeeusEphemeris,
-                MutableStateFlow(time),
+                MutableStateFlow(SkyTime(time)),
                 MutableStateFlow(FakeLayerStrings()),
                 MutableStateFlow(london),
                 MutableStateFlow(LayerParameter.DISC_SIZE_GLYPHS),
@@ -226,7 +227,7 @@ class DiscSizeParameterTest {
         fun scene(mode: String) =
             SolarSystemLayer(
                 MeeusEphemeris,
-                MutableStateFlow(time),
+                MutableStateFlow(SkyTime(time)),
                 MutableStateFlow(FakeLayerStrings()),
                 MutableStateFlow(london),
                 MutableStateFlow(mode),
@@ -241,7 +242,7 @@ class DiscSizeParameterTest {
         val sixMonthsOn =
             SolarSystemLayer(
                 MeeusEphemeris,
-                MutableStateFlow(time),
+                MutableStateFlow(SkyTime(time)),
                 MutableStateFlow(FakeLayerStrings()),
                 MutableStateFlow(london),
                 MutableStateFlow(LayerParameter.DISC_SIZE_GLYPHS),
@@ -261,7 +262,7 @@ class DiscSizeParameterTest {
         val glyphs =
             SolarSystemLayer(
                 MeeusEphemeris,
-                MutableStateFlow(time),
+                MutableStateFlow(SkyTime(time)),
                 MutableStateFlow(FakeLayerStrings()),
                 MutableStateFlow(london),
                 MutableStateFlow(LayerParameter.DISC_SIZE_GLYPHS),
@@ -287,7 +288,7 @@ class DiscSizeParameterTest {
         val glyphs =
             SolarSystemLayer(
                 MeeusEphemeris,
-                MutableStateFlow(time),
+                MutableStateFlow(SkyTime(time)),
                 MutableStateFlow(FakeLayerStrings()),
                 MutableStateFlow(london),
                 MutableStateFlow(LayerParameter.DISC_SIZE_GLYPHS),

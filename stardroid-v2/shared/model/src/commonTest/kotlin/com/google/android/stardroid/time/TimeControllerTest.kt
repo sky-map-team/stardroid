@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.time
 
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.Job
@@ -456,6 +457,43 @@ class TimeControllerTest {
             controller.play()
             assertThat(controller.rateSecondsPerSecond.value)
                 .isEqualTo(TimeTravelClock.SECONDS_PER_10_MINUTES)
+        }
+
+    @Test
+    fun `whole-day playback glides the sky while the time shown holds the time of day`() =
+        runTest {
+            val controller = controller()
+            val start = instantAt(5_000_000L)
+            val shown = mutableListOf<Instant>()
+            val sky = mutableListOf<SkyTime>()
+            collectTimes(controller, shown)
+            backgroundScope.launch { controller.skyTimes.collect { sky += it } }
+            arriveAt(controller, start)
+
+            controller.setRate(TimeTravelClock.SECONDS_PER_DAY)
+            // 0.3 of a wall second at a day/sec: 0.3 of a day on, nearest whole day still today.
+            advanceTimeBy(300L)
+            runCurrent()
+            assertThat(shown.last()).isEqualTo(start)
+            // The last tick, and a read between ticks, agree on the shape.
+            for (held in listOf(sky.last(), controller.skyNow())) {
+                assertThat(held.instant).isGreaterThan(start + 6.hours)
+                // The Earth's rotation creeps by the sidereal drift only: about a minute.
+                assertThat(held.rotation).isGreaterThan(start)
+                assertThat(held.rotation).isLessThan(start + 2.minutes)
+            }
+        }
+
+    @Test
+    fun `off the whole-day speeds the sky time is the time shown`() =
+        runTest {
+            val controller = controller()
+            collectTimes(controller, mutableListOf())
+            arriveAt(controller, instantAt(5_000_000L))
+            controller.setRate(TimeTravelClock.SECONDS_PER_HOUR)
+            advanceTimeBy(300L)
+            runCurrent()
+            assertThat(controller.skyNow()).isEqualTo(SkyTime(controller.now()))
         }
 
     @Test

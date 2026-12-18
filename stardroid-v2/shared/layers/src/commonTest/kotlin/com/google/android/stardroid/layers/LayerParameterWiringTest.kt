@@ -11,6 +11,7 @@ package com.google.android.stardroid.layers
 
 import com.google.android.stardroid.astronomy.MeeusEphemeris
 import com.google.android.stardroid.astronomy.SkyModel
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.CatalogObject
 import com.google.android.stardroid.catalog.CelestialObjectId
@@ -61,6 +62,7 @@ class LayerParameterWiringTest {
         locale = flowOf(LocaleSpec("en")),
         strings = flowOf(FakeLayerStrings()),
         clock = MutableStateFlow(time),
+        skyClock = MutableStateFlow(SkyTime(time)),
         location = MutableStateFlow(london),
         ephemeris = MeeusEphemeris,
         settings = settings,

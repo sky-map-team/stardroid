@@ -168,8 +168,8 @@ dead.
 
 **As built (#1566): a fling is just another way to start the player.** The
 release velocity picks one of the named speeds, which is then pinned exactly as if chosen from
-the speed menu: no decay, the pill shows it, the window pages along, whole days step at 1
-day/sec and beyond, and Play resumes it after a stop. The first design had a flung rate decay
+the speed menu: no decay, the pill shows it, the window pages along, whole-day playback holds
+the time of day at 1 day/sec and beyond, and Play resumes it after a stop. The first design had a flung rate decay
 to a stop like the map's own fling, at any rate between the named ones (with an "About …"
 label); the maintainer chose the simpler model, and on a device it worked well.
 
@@ -231,7 +231,7 @@ fewer taps than stepping to it. The distinction that matters:
 - A flung rate was to **decay**, as a gesture rather than a declaration. As built it is a
   named speed and pinned too (see above).
 
-This also preserves the ≥ 1 day/sec whole-day stepping, which is genuinely different
+This also preserves ≥ 1 day/sec whole-day playback, which is genuinely different
 behavior — it shows the annual procession of the stars instead of a dizzying blur — and
 deserves deliberate access rather than being reachable only by flinging hard enough.
 
@@ -345,21 +345,71 @@ mark is drawn only when the present falls inside the window.
 
 ### Whole-day playback
 
-At 1 day/sec and faster the sky must show whole-day steps, not a whirl. `TimeTravelClock`
-already does this; the new controls must keep it, including for a flung rate that fast.
+At 1 day/sec and faster the sky must not whirl. Run the clock straight through and the Earth
+turns once a second at 1 day/sec, seven times at 1 week/sec: the horizon spins, and the
+daylight sky flashes between day and night at 1 to 7 Hz. Above 3 Hz a full-screen flash
+breaks the WCAG photosensitivity threshold. Holding the sky fixed doesn't help: it moves the
+spin onto the ground and the daylight.
+
+v1 stepped in whole days, and so did v2 at first: the clock held for a whole day's worth of
+wall time, then jumped a day. The time of day held, but everything that moves against the
+stars jumped. The Moon moved 13° once a second at 1 day/sec, and 7 times a second at
+1 week/sec. That is worst exactly where the motion is the point: the sky anchor, and later
+the object anchor.
+
+**As built: the date glides, the time of day holds.** Each tick carries two times
+(`SkyTime`, in `:core:astronomy`):
+
+- **`instant`**, the exact clock time, runs straight through. The Sun, Moon and planets are
+  computed at it, so they glide: at 1 day/sec the Moon moves about 0.4° per 32 ms tick.
+- **`rotation`**, the instant the Earth's spin is taken from, holds the time of day playback
+  started at. Between whole days it only creeps by the sidereal drift (0.99° a day), so the
+  stars turn slowly against the horizon (the seasons rolling) instead of spinning.
+
+Every whole-day frame is a real instant. The frames in between are a smooth path through
+them, not real moments: "22:00 on day 3.4" doesn't exist. Nobody can read that difference
+at these speeds.
+
+The details:
+
+- **The time on screen** is the nearest whole day to the exact time, counted from where the
+  speed began. The readout, the scrubber thumb and the window paging follow it
+  (`TimeController.times`), so the date ticks with the time of day fixed. Nearest, not
+  floor, so the readout names the day the planets are closest to.
+- **Pausing or changing speed lands on the time shown**, so it always stops on a real
+  instant. The planets settle by up to half a day's motion when it does. Picking the same
+  speed again changes nothing.
+- **The rotation instant** is `shown + (exact − shown) × 0.98564737 / 360.98564737`. When
+  the day shown moves on it jumps by one sidereal day (a day less 236 s): exactly one turn,
+  so local sidereal time stays continuous.
+- **Who reads which time.** The map's local frame, the ground anchor, the horizon and
+  cardinals, the sky gradient's zenith and the horizon dimming take `rotation`; the sky
+  gradient's Sun and the solar system take `instant` (`TimeController.skyTimes`). The Moon's
+  parallax depends on the Earth's turn, so `SolarSystemLayer` computes it for the observer
+  moved in longitude by the held rotation's sidereal offset (`SkyTime.observerFor`). An
+  observer's place in the equatorial frame depends on longitude only through local sidereal
+  time, so this is exact, with no change to `Ephemeris`. Without it the Moon would wobble
+  by up to a degree once a day.
+- **Satellites and meteor showers keep the time on screen.** A satellite gliding at 1 day/sec
+  would lap the sky 16 times a second, which is no better than one position per day, and
+  its elements go stale within days anyway.
+- Below 1 day/sec both times are the same instant, and nothing changes.
+
+The 2.5 s glide to a date picked from the jump-to sheet still spins the Earth for distant
+dates. Holding the rotation there too is possible, but it is a separate change.
 
 ### Playback model (as built)
 
 - `TimeTravelClock.setRate` sets any of the thirteen ladder speeds directly; anything else is
   refused. The ladder array stays private: callers pass the public rate constants (negated for
   backward), ±1 or 0, so `rateLabel` matches every one of them.
-- A speed set this way is pinned: nothing decays it. At 1 day/sec and beyond it still steps in
-  whole days and keeps the sub-day remainder between ticks, so the clock neither runs slow nor
-  stalls.
+- A speed set this way is pinned: nothing decays it. At 1 day/sec and beyond the exact time
+  keeps running and the time shown is the nearest whole day (see "Whole-day playback"), so
+  the clock neither runs slow nor stalls.
 - Every speed change (set, a ladder step, pause) first banks the time played at the old speed,
   then starts the new one from the wall's now. A speed chosen after a long frozen spell no
-  longer multiplies that whole gap. Leaving a whole-day speed drops its unshown remainder, so
-  the new speed starts from the time on screen; setting the same speed again keeps it. A
+  longer multiplies that whole gap. Leaving a whole-day speed starts the new one from the time
+  on screen, the nearest whole day; setting the same speed again keeps the exact time. A
   change during the outbound glide banks nothing, since arrival starts play from the target.
 - `TimeController.play` resumes the last non-zero speed used this session, from the menu or a
   ladder step; the first time it is 10 minutes/sec. Pausing, a seek, returning to the present
@@ -748,8 +798,9 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
 4. **Jump-to sheet** (needs 0 and 3a) — the clock button opens the player directly; a
    "Jump to…" pill and the readout open the sheet: date and time pickers, grouped presets,
    window-zoom-on-arrival.
-5. **Object anchor** — "Track through time", auto-level suppression.
-6. **Trails**, last — frame math in `:core:astronomy`, drawing and info-card rows, then the
+5. **Object anchor** — "Track through time", auto-level suppression. Deferred past Euclid
+   (2.8.0), decided 2026-12-18: its best use is with trails.
+6. **Trails**, last, also deferred past Euclid — frame math in `:core:astronomy`, drawing and info-card rows, then the
    list in the Layers sheet and tap-to-remove.
 
 ## Open questions
@@ -759,6 +810,11 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
 2. **Trails**, to be settled when slice 6 starts: whether they survive a restart and how many
    are allowed; how long each trail is per object and frame; whether satellites get them;
    sample density (fixed or adaptive).
+3. **Which objects the object anchor offers**, to be settled when slice 5 starts. Proposed
+   2026-12-18: only bodies that move against the stars (Sun, Moon, planets, comets), and not
+   satellites. Anchoring to a star or galaxy is exactly the sky anchor, so offering it is a
+   dead end. This would reverse "Object anchors are universal" above. The entry point would
+   be the selected object, from search or a tap on the map, not search alone.
 
 ### Decided 2026-12-11
 
@@ -767,7 +823,8 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
 - **Nothing here persists across sessions**, the anchor included.
 - **No "back to 10pm"** after returning to now, for now.
 - **The 2.5 s transition sweep stays as it is.**
-- **Whole-day steps at 1 day/sec and faster stay.**
+- **Whole-day steps at 1 day/sec and faster stay.** Revised 2026-12-18: the time of day
+  still holds, but the date glides instead of stepping (see "Whole-day playback").
 - **Tap-to-travel from the Tonight timeline or an info card's Upcoming rows** is deferred.
 - **Trails are built last.**
 
@@ -803,8 +860,9 @@ design above.
 | 2, player at the bottom | #1514 | merged |
 | 3, the scrubber | #1557 (tracking issue) | merged: all nine items and the fade |
 | 4, jump-to sheet | — | not started |
-| 5, object anchor | — | not started |
-| 6, trails | — | not started |
+| 5, object anchor | — | deferred past Euclid (2.8.0) |
+| 6, trails | — | deferred past Euclid (2.8.0) |
+| Whole-day glide | — | in progress (`feature/time-travel-glide`) |
 
 Slice 3 is nine items. Merged:
 

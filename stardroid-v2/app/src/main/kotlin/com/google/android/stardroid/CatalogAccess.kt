@@ -89,6 +89,7 @@ class CatalogAccess
                                     ResourceLayerStrings(application.resources)
                                 },
                             clock = timeController.times,
+                            skyClock = timeController.skyTimes,
                             location = locationController.locations,
                             ephemeris = MeeusEphemeris,
                             settings = settings,

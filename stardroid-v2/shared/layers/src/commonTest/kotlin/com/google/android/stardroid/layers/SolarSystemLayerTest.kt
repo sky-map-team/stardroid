@@ -12,6 +12,7 @@ package com.google.android.stardroid.layers
 import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.astronomy.MeeusEphemeris
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RADIANS_TO_DEGREES
@@ -25,6 +26,7 @@ import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
@@ -48,7 +50,7 @@ class SolarSystemLayerTest {
     private fun TestScope.layer() =
         SolarSystemLayer(
             ephemeris,
-            clock,
+            clock.map(::SkyTime),
             strings,
             location,
             mapContext = UnconfinedTestDispatcher(testScheduler),
@@ -359,7 +361,7 @@ class SolarSystemLayerTest {
         sun: RaDec,
     ) = SolarSystemLayer(
         FakeGeometryEphemeris(moon = moon, sun = sun),
-        clock,
+        clock.map(::SkyTime),
         strings,
         location,
         mapContext = UnconfinedTestDispatcher(testScheduler),

@@ -9,6 +9,9 @@
 
 package com.google.android.stardroid.time
 
+import kotlin.math.abs
+import kotlin.math.floor
+
 /**
  * The simulated clock while time travel is engaged: a port of v1's `TimeTravelClock`. Time
  * plays through a thirteen-step speed ladder (a week/sec backward through frozen to a
@@ -22,7 +25,13 @@ class TimeTravelClock(
     private val lock = ReentrantLock()
     private var speedIndex = STOPPED_INDEX
     private var timeLastSetMillis = 0L
+
+    // Continuous, even at the whole-day speeds: [read] rounds it to whole days for display.
     private var simulatedTimeMillis = 0L
+
+    // Where the current speed began. At the whole-day speeds the time shown is a whole number of
+    // days from here, so playback keeps the time of day it started at.
+    private var dayOriginMillis = 0L
 
     /** The current playback rate in simulated seconds per wall second; negative is backward. */
     val rateSecondsPerSecond: Double
@@ -78,39 +87,41 @@ class TimeTravelClock(
     /**
      * Banks the time played so far at the old speed, then starts the new one from the wall's
      * now. Without this a speed chosen after a long unqueried pause would multiply that whole
-     * gap. Any sub-day remainder of whole-day stepping is dropped: the new speed starts from the
-     * time on screen. The same speed again keeps its remainder, so re-picking it can't stall it.
+     * gap. Leaving a whole-day speed starts the next from the time on screen, the nearest whole
+     * day, dropping the unshown part. The same speed again keeps it, so re-picking can't stall.
      */
     private fun changeSpeed(index: Int) {
         if (index == speedIndex) return
-        timeInMillisSinceEpoch()
-        timeLastSetMillis = wallTimeMillis()
+        simulatedTimeMillis = read().shownMillis
+        dayOriginMillis = simulatedTimeMillis
         speedIndex = index
     }
 
-    fun timeInMillisSinceEpoch(): Long =
+    /** The time on screen: [read]'s [ClockReading.shownMillis]. */
+    fun timeInMillisSinceEpoch(): Long = read().shownMillis
+
+    /**
+     * Advances the simulated time by the wall time since the last query and reads it. At a
+     * day/sec and beyond the shown time is the nearest whole day from where that speed began,
+     * so the readout and the Earth's rotation hold the time of day (time-travel.md, "Whole-day
+     * playback"); the exact time keeps running so the Sun, Moon and planets glide.
+     */
+    internal fun read(): ClockReading =
         lock.withLock {
             val now = wallTimeMillis()
             // Guard a backward wall-clock adjustment (NTP) from running simulated time backward.
             val elapsedMillis = (now - timeLastSetMillis).coerceAtLeast(0L)
+            timeLastSetMillis = now
             val rate = SPEEDS[speedIndex]
-            var timeDeltaMillis = (rate * elapsedMillis).toLong()
-            if (rate >= SECONDS_PER_DAY || rate <= -SECONDS_PER_DAY) {
-                // At a day/sec and beyond, step in whole days so the map isn't dizzyingly fast —
-                // this shows the slow annual procession of the stars (v1).
-                val days = timeDeltaMillis / MILLISECONDS_PER_DAY
-                if (days == 0L) {
-                    return@withLock simulatedTimeMillis
+            simulatedTimeMillis += (rate * elapsedMillis).toLong()
+            val shown =
+                if (abs(rate) >= SECONDS_PER_DAY) {
+                    val days = floor((simulatedTimeMillis - dayOriginMillis) / DAY_MILLIS + 0.5)
+                    dayOriginMillis + days.toLong() * MILLISECONDS_PER_DAY
+                } else {
+                    simulatedTimeMillis
                 }
-                timeDeltaMillis = days * MILLISECONDS_PER_DAY
-                // Advance the wall anchor only by the time the whole days actually consumed,
-                // preserving the sub-day remainder — otherwise the clock runs slow at these rates.
-                timeLastSetMillis += (timeDeltaMillis / rate).toLong()
-            } else {
-                timeLastSetMillis = now
-            }
-            simulatedTimeMillis += timeDeltaMillis
-            return@withLock simulatedTimeMillis
+            ClockReading(shownMillis = shown, exactMillis = simulatedTimeMillis)
         }
 
     companion object {
@@ -120,6 +131,7 @@ class TimeTravelClock(
         const val SECONDS_PER_DAY = 24.0 * SECONDS_PER_HOUR
         const val SECONDS_PER_WEEK = 7.0 * SECONDS_PER_DAY
         private const val MILLISECONDS_PER_DAY = 24L * 3600L * 1000L
+        private const val DAY_MILLIS = MILLISECONDS_PER_DAY.toDouble()
 
         /** v1's ladder; the UI maps each rate to its label via the public rate constants above. */
         private val SPEEDS =
@@ -142,3 +154,13 @@ class TimeTravelClock(
         private val STOPPED_INDEX = SPEEDS.size / 2
     }
 }
+
+/**
+ * One read of the travel clock. [shownMillis] is the time on screen and the Earth's rotation;
+ * [exactMillis] is where the Sun, Moon and planets are. They differ only at the whole-day speeds,
+ * by under half a day.
+ */
+internal data class ClockReading(
+    val shownMillis: Long,
+    val exactMillis: Long = shownMillis,
+)
