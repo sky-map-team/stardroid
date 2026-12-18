@@ -10,6 +10,7 @@
 package com.google.android.stardroid.layers
 
 import com.google.android.stardroid.astronomy.MeeusEphemeris
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.data.satellites.ElementFreshness
 import com.google.android.stardroid.data.satellites.SatelliteElements
@@ -42,6 +43,7 @@ class LayerDepthOrderTest {
             locale = flowOf(LocaleSpec("en")),
             strings = flowOf(FakeLayerStrings()),
             clock = MutableStateFlow(Instant.parse("2026-08-14T22:00:00Z")),
+            skyClock = MutableStateFlow(SkyTime(Instant.parse("2026-08-14T22:00:00Z"))),
             location = MutableStateFlow(LatLong(51.5, -0.13)),
             ephemeris = MeeusEphemeris,
             settings = FakeSettings(),

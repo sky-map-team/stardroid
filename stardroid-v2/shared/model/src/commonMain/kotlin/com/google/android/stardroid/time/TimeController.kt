@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.time
 
+import com.google.android.stardroid.astronomy.SkyTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -22,6 +23,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.shareIn
 import kotlinx.datetime.Clock
 import kotlinx.datetime.Instant
@@ -50,16 +52,16 @@ data class TimeTravelTrip(
 /**
  * The app's single time source — the D13 "shared clock bus" that D41 flagged as debt. Every
  * time consumer (layers via the registry, `MapViewModel`'s local frame and sky gradient,
- * `TimeTravelViewModel`'s readout) sees the same instant stream, so the dome, horizon, and
- * solar system can never disagree about what time it is.
+ * `TimeTravelViewModel`'s readout) sees the same ticks, so the dome, horizon, and solar system
+ * can never disagree about what time it is. The sky reads them as [skyTimes], the readout and
+ * the date-keyed UI as [times].
  *
- * [times] paces itself by state: a lazy real-time tick (the horizon drifts ~0.25°/min of sky),
+ * The bus paces itself by state: a lazy real-time tick (the horizon drifts ~0.25°/min of sky),
  * or a fast tick while transitioning/travelling, when a second of wall time can mean a week
  * of sky (D13 lets dynamic layers re-submit at up to per-frame rates; scenes are small).
- * Emissions are distinct, so frozen travel time and the ≥ day/sec whole-day steps of
- * [TimeTravelClock] cost consumers nothing between changes.
+ * Emissions are distinct, so frozen travel time costs consumers nothing.
  *
- * The stream is shared ([shareIn]): a single pacer feeds every consumer the *same* [Instant]
+ * The stream is shared ([shareIn]): a single pacer feeds every consumer the *same*
  * emissions. This matters under fast travel — at a week/sec even a few ms of phase skew
  * between independent pacers would sample the clock hours of sky-time apart, visibly
  * desynchronising the dome, horizon, stars, and planets within one frame.
@@ -94,8 +96,11 @@ class TimeController(
     /** The speed [play] resumes at: the last non-zero one this session, 10 min/sec at first. */
     val playRate: StateFlow<Double> = _playRate.asStateFlow()
 
-    /** The current instant on the app clock (travel-aware). */
+    /** The current instant on the app clock (travel-aware): the time on screen. */
     fun now(): Instant = Instant.fromEpochMilliseconds(clock.timeInMillisSinceEpoch())
+
+    /** [now] as the sky draws it, with whole-day playback's gliding date (see [skyTimes]). */
+    fun skyNow(): SkyTime = clock.read().toSkyTime()
 
     /** The real wall-clock now regardless of travel state (picker seeding, preset math). */
     fun wallNow(): Instant = Instant.fromEpochMilliseconds(wallTimeMillis())
@@ -106,12 +111,12 @@ class TimeController(
      * a real-time collector parked in its lazy tick picks up the transition immediately.
      */
     @OptIn(ExperimentalCoroutinesApi::class)
-    val times: Flow<Instant> =
+    private val readings: Flow<ClockReading> =
         _state
             .flatMapLatest { state ->
                 flow {
                     while (true) {
-                        emit(now())
+                        emit(clock.read())
                         // May flip state → flatMapLatest restarts this pacer under the new
                         // cadence rules; the loop below never sees a stale state.
                         promoteArrival()
@@ -129,6 +134,20 @@ class TimeController(
                 }
             }.distinctUntilChanged()
             .shareIn(scope, SharingStarted.WhileSubscribed(), replay = 1)
+
+    /**
+     * The time on screen, for the readout, the scrubber and anything keyed to the date. At the
+     * whole-day speeds it moves in whole days.
+     */
+    val times: Flow<Instant> =
+        readings.map { Instant.fromEpochMilliseconds(it.shownMillis) }.distinctUntilChanged()
+
+    /**
+     * The same ticks as the sky draws them, for the map and the layers. At the whole-day speeds
+     * the date glides while the Earth's rotation holds the time of day (time-travel.md,
+     * "Whole-day playback"); otherwise each is just [times]' instant.
+     */
+    val skyTimes: Flow<SkyTime> = readings.map { it.toSkyTime() }
 
     /** Glides the clock to [target], arriving frozen (v1: entering travel pauses playback). */
     fun goTimeTravel(target: Instant) =
@@ -234,5 +253,14 @@ class TimeController(
 
         /** ~30 Hz while the clock is in flight — v1 queried its clock every rendered frame. */
         const val TRAVEL_TICK_MS = 32L
+    }
+}
+
+private fun ClockReading.toSkyTime(): SkyTime {
+    val shown = Instant.fromEpochMilliseconds(shownMillis)
+    return if (exactMillis == shownMillis) {
+        SkyTime(shown)
+    } else {
+        SkyTime.holdingTimeOfDay(shown, Instant.fromEpochMilliseconds(exactMillis))
     }
 }

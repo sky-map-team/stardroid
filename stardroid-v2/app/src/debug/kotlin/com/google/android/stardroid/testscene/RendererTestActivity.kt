@@ -32,6 +32,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.astronomy.SkyModel
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.data.RoomCatalogRepository
@@ -68,6 +69,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.job
 import kotlinx.coroutines.launch
@@ -543,7 +545,7 @@ class RendererTestActivity : Activity() {
                 HorizonLayer(strings),
                 SolarSystemLayer(
                     KeplerianEphemeris,
-                    clock,
+                    clock.map(::SkyTime),
                     strings,
                     location,
                 ),

@@ -68,7 +68,10 @@ class TransitioningClock(
             startTransitionWallTimeMillis = wallTimeMillis()
         }
 
-    fun timeInMillisSinceEpoch(): Long =
+    fun timeInMillisSinceEpoch(): Long = read().shownMillis
+
+    /** Shown and exact differ only in [TimeTravelClock]'s whole-day playback. */
+    internal fun read(): ClockReading =
         lock.withLock {
             resolveTransition()
             if (currentMode == Mode.TRANSITION) {
@@ -78,15 +81,17 @@ class TransitioningClock(
                 val elapsedMillis =
                     (wallTimeMillis() - startTransitionWallTimeMillis)
                         .coerceIn(0L, TRANSITION_TIME_MILLIS)
-                return@withLock interpolate(
-                    startTimeMillis.toDouble(),
-                    endTimeMillis.toDouble(),
-                    elapsedMillis.toDouble() / TRANSITION_TIME_MILLIS,
-                ).toLong()
+                return@withLock ClockReading(
+                    interpolate(
+                        startTimeMillis.toDouble(),
+                        endTimeMillis.toDouble(),
+                        elapsedMillis.toDouble() / TRANSITION_TIME_MILLIS,
+                    ).toLong(),
+                )
             }
             return@withLock when (currentMode) {
-                Mode.TIME_TRAVEL -> timeTravelClock.timeInMillisSinceEpoch()
-                else -> wallTimeMillis()
+                Mode.TIME_TRAVEL -> timeTravelClock.read()
+                else -> ClockReading(wallTimeMillis())
             }
         }
 

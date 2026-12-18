@@ -10,6 +10,7 @@
 package com.google.android.stardroid.time
 
 import com.google.android.stardroid.testing.assertThat
+import kotlin.math.floor
 import kotlin.test.Test
 import kotlin.test.assertFailsWith
 
@@ -67,35 +68,70 @@ class TimeTravelClockTest {
     }
 
     @Test
-    fun `day-per-second rates step in whole days`() {
-        val dayMillis = 24L * 3600L * 1000L
+    fun `day-per-second rates show the nearest whole day`() {
         clock.setTimeTravelDate(0L)
         while (clock.rateSecondsPerSecond < TimeTravelClock.SECONDS_PER_DAY) clock.accelerate()
-        // Half a wall second is half a simulated day: not yet a whole day, so time holds.
-        wallMillis += 500L
+        // 0.4 of a wall second is 0.4 of a simulated day: nearer today than tomorrow.
+        wallMillis += 400L
         assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(0L)
-        // The next half second completes the day, which lands in one whole-day jump.
-        wallMillis += 500L
-        assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(dayMillis)
+        // Past the half day, tomorrow is nearer.
+        wallMillis += 200L
+        assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(DAY_MILLIS)
     }
 
     @Test
-    fun `whole-day stepping keeps the fractional remainder so the rate holds`() {
-        val dayMillis = 24L * 3600L * 1000L
+    fun `whole-day playback keeps the exact time running between the days shown`() {
         clock.setTimeTravelDate(0L)
-        while (clock.rateSecondsPerSecond < TimeTravelClock.SECONDS_PER_DAY) clock.accelerate()
-        // At a day/sec, one simulated day is exactly one wall second. Poll every 600 ms so each
-        // day is crossed mid-poll with a 0.2-day remainder that must carry over, not be
-        // discarded. After k polls the simulated time must be the whole-day floor of 0.6·k days.
-        var lastSim = 0L
+        clock.setRate(TimeTravelClock.SECONDS_PER_DAY)
+        wallMillis += 300L
+        val reading = clock.read()
+        assertThat(reading.shownMillis).isEqualTo(0L)
+        assertThat(reading.exactMillis).isEqualTo(3 * DAY_MILLIS / 10)
+    }
+
+    @Test
+    fun `whole-day playback keeps the time of day it started at`() {
+        val fivePm = 17L * 3600L * 1000L
+        clock.setTimeTravelDate(fivePm)
+        clock.setRate(TimeTravelClock.SECONDS_PER_DAY)
+        wallMillis += 2_300L
+        assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(fivePm + 2 * DAY_MILLIS)
+    }
+
+    @Test
+    fun `whole-day playback keeps its rate however it is polled`() {
+        clock.setTimeTravelDate(0L)
+        clock.setRate(TimeTravelClock.SECONDS_PER_DAY)
+        // At a day/sec, one simulated day is exactly one wall second. Poll every 600 ms, so the
+        // days are crossed mid-poll; after k polls the time shown is the nearest day to 0.6·k.
         for (k in 1..10) {
             wallMillis += 600L
-            lastSim = clock.timeInMillisSinceEpoch()
-            val expectedDays = 600L * k / 1000L
-            assertThat(lastSim).isEqualTo(expectedDays * dayMillis)
+            val reading = clock.read()
+            assertThat(reading.exactMillis).isEqualTo(6 * k * DAY_MILLIS / 10)
+            assertThat(reading.shownMillis).isEqualTo(floor(0.6 * k + 0.5).toLong() * DAY_MILLIS)
         }
-        // 6 wall seconds elapsed → 6 whole simulated days, with no accumulated drift.
-        assertThat(lastSim).isEqualTo(6L * dayMillis)
+    }
+
+    @Test
+    fun `backward whole-day playback shows the nearest whole day too`() {
+        clock.setTimeTravelDate(10 * DAY_MILLIS)
+        clock.setRate(-TimeTravelClock.SECONDS_PER_DAY)
+        wallMillis += 400L
+        assertThat(clock.read()).isEqualTo(ClockReading(10 * DAY_MILLIS, 96 * DAY_MILLIS / 10))
+        wallMillis += 200L
+        assertThat(clock.read()).isEqualTo(ClockReading(9 * DAY_MILLIS, 94 * DAY_MILLIS / 10))
+    }
+
+    @Test
+    fun `pausing whole-day playback stays on the day shown`() {
+        clock.setTimeTravelDate(0L)
+        clock.setRate(TimeTravelClock.SECONDS_PER_DAY)
+        wallMillis += 1_400L
+        clock.pause()
+        wallMillis += 5_000L
+        val reading = clock.read()
+        assertThat(reading.shownMillis).isEqualTo(DAY_MILLIS)
+        assertThat(reading.exactMillis).isEqualTo(DAY_MILLIS)
     }
 
     @Test
@@ -120,16 +156,17 @@ class TimeTravelClockTest {
     }
 
     @Test
-    fun `whole-day ladder speeds step in whole days and keep the remainder`() {
+    fun `whole-day ladder speeds show the nearest whole day at their rate`() {
         for (rate in LADDER.filter { kotlin.math.abs(it) >= TimeTravelClock.SECONDS_PER_DAY }) {
             clock.setTimeTravelDate(0L)
             clock.setRate(rate)
             assertThat(clock.rateSecondsPerSecond).isEqualTo(rate)
-            // 600 ms polls leave a fraction of a day to carry each time, as on a device.
+            // 600 ms polls land between whole days, as on a device.
             for (k in 1..20) {
                 wallMillis += 600L
-                val expectedDays = (rate * 0.6 * k / TimeTravelClock.SECONDS_PER_DAY).toLong()
-                assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(expectedDays * DAY_MILLIS)
+                val days = rate * 0.6 * k / TimeTravelClock.SECONDS_PER_DAY
+                assertThat(clock.timeInMillisSinceEpoch())
+                    .isEqualTo(floor(days + 0.5).toLong() * DAY_MILLIS)
             }
         }
     }
@@ -186,20 +223,21 @@ class TimeTravelClockTest {
         clock.setTimeTravelDate(0L)
         clock.setRate(TimeTravelClock.SECONDS_PER_DAY)
         wallMillis += 600L
-        assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(0L)
         clock.setRate(TimeTravelClock.SECONDS_PER_DAY)
-        wallMillis += 400L
-        assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(DAY_MILLIS)
+        wallMillis += 600L
+        // Snapping to the day shown at the re-pick would have made this 1.6 days.
+        assertThat(clock.read().exactMillis).isEqualTo(12 * DAY_MILLIS / 10)
     }
 
     @Test
     fun `leaving a whole-day speed starts the next from the time shown`() {
         clock.setTimeTravelDate(0L)
         clock.setRate(TimeTravelClock.SECONDS_PER_DAY)
+        // 0.6 of a day shows as tomorrow, and the next speed starts there.
         wallMillis += 600L
         clock.setRate(TimeTravelClock.SECONDS_PER_HOUR)
         wallMillis += 1_000L
-        assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(3_600_000L)
+        assertThat(clock.timeInMillisSinceEpoch()).isEqualTo(DAY_MILLIS + 3_600_000L)
     }
 
     private companion object {

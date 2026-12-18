@@ -10,6 +10,7 @@
 package com.google.android.stardroid.layers
 
 import com.google.android.stardroid.astronomy.Ephemeris
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.data.satellites.SatelliteElements
@@ -128,12 +129,17 @@ class LayerRegistry(
          * Wires every layer to its declared dependencies — no shared context bundle. [settings]
          * is one such dependency: a layer with user-settable parameters (D87) reads its own
          * values from it, so the registry never names an individual parameter (D91).
+         *
+         * [clock] and [skyClock] are `TimeController.times` and `skyTimes`. The Sun, Moon and
+         * planets and the horizon dimming take the sky's time, so they glide in whole-day
+         * playback; satellites and meteor showers keep the time on screen.
          */
         fun create(
             catalog: CatalogRepository,
             locale: Flow<LocaleSpec>,
             strings: Flow<LayerStrings>,
             clock: Flow<Instant>,
+            skyClock: Flow<SkyTime>,
             location: Flow<LatLong>,
             ephemeris: Ephemeris,
             settings: Settings,
@@ -141,8 +147,9 @@ class LayerRegistry(
             satelliteElements: Flow<SatelliteElements>,
             satellitesEnabled: Boolean,
             realTime: Flow<Boolean> = flowOf(false),
-        ): LayerRegistry =
-            LayerRegistry(
+        ): LayerRegistry {
+            val rotations = skyClock.map { it.rotation }
+            return LayerRegistry(
                 CatalogLayers.create(catalog, locale, settings.starColors) +
                     listOfNotNull(
                         // Not registered at all when the experiment is off, so the feature is
@@ -153,7 +160,7 @@ class LayerRegistry(
                         SearchPinLayer(
                             skySettings.searchPin.pinned,
                             skySettings.effectiveLimit,
-                            skySettings.horizonZeniths(clock, location),
+                            skySettings.horizonZeniths(rotations, location),
                             settings.starColors,
                             strings,
                         ),
@@ -163,15 +170,16 @@ class LayerRegistry(
                         AltAzGridLayer.create(strings, settings),
                         SolarSystemLayer.create(
                             ephemeris,
-                            clock,
+                            skyClock,
                             strings,
                             location,
                             settings,
                             skySettings.searchPin.body,
                             skySettings.effectiveLimit,
-                            skySettings.horizonZeniths(clock, location),
+                            skySettings.horizonZeniths(rotations, location),
                         ),
                     ),
             )
+        }
     }
 }

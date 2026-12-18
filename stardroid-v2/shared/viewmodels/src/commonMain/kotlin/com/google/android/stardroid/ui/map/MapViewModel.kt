@@ -17,6 +17,7 @@ import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.LocalFrame
 import com.google.android.stardroid.astronomy.SkyModel
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.ViewDirectionMode
 import com.google.android.stardroid.layers.SkyColors
@@ -99,9 +100,11 @@ data class RailLabelState(
  * interfaces/flows; no GL or Android types. Devices without usable sensors boot into
  * [ReferenceFrame.MANUAL] and stay there ([sensorsAvailable] drives the UI warning).
  *
- * Time comes from the shared clock bus (`TimeController`, D42): [timeFlow] paces the local
- * frame and the sky gradient — a lazy tick on the wall clock, fast ticks under time travel —
- * and [now] samples the same clock, so the map, dome, and layers always agree on the instant.
+ * Time comes from the shared clock bus (`TimeController.skyTimes`, D42): [timeFlow] paces the
+ * local frame and the sky gradient — a lazy tick on the wall clock, fast ticks under time
+ * travel — and [now] samples the same clock, so the map, dome, and layers always agree on the
+ * instant. The local frame follows each tick's [SkyTime.rotation], which whole-day playback
+ * holds at one time of day.
  */
 class MapViewModel(
     private val orientationSource: OrientationSource,
@@ -110,8 +113,8 @@ class MapViewModel(
     private val settings: Settings,
     private val skySettings: SkySettings,
     private val ephemeris: Ephemeris,
-    private val timeFlow: Flow<Instant>,
-    private val now: () -> Instant,
+    private val timeFlow: Flow<SkyTime>,
+    private val now: () -> SkyTime,
     // `TimeController.trip`: non-null while off the wall clock, including both sweeps.
     private val timeTravelTrip: StateFlow<TimeTravelTrip?>,
     private val analytics: Analytics = NoOpAnalytics,
@@ -135,7 +138,10 @@ class MapViewModel(
                 INITIAL_LOS,
                 INITIAL_UP,
                 INITIAL_FOV_DEG,
-                SkyModel.localFrame(now(), LocationController.DEFAULT_LOCATION).groundToSky(),
+                SkyModel.localFrame(
+                    now().rotation,
+                    LocationController.DEFAULT_LOCATION,
+                ).groundToSky(),
             ),
         )
     val camera: StateFlow<SkyCamera> = _camera.asStateFlow()
@@ -362,7 +368,7 @@ class MapViewModel(
         combine(
             skySettings.magnitudeLimit,
             // Same instant and location as [skyGradients]' zenith.
-            skySettings.horizonZeniths(timeFlow, locations),
+            skySettings.horizonZeniths(timeFlow.map { it.rotation }, locations),
             settings.zoomReveals,
             settings.firstMagnitudeGlow,
             ::SkyStyle,
@@ -430,12 +436,12 @@ class MapViewModel(
                 SkyGradient(
                     sunDirection =
                         ephemeris
-                            .geocentricPosition(SolarSystemBody.SUN, time)
+                            .geocentricPosition(SolarSystemBody.SUN, time.instant)
                             .toGeocentricVector(),
                     // Only a fallback: backends take the zenith from the camera's ground frame
                     // (SkyGradient.alignedWith), so the dome and ground share the horizon
                     // scenes' camera snapshot. Used for a camera without one.
-                    zenithDirection = SkyModel.localFrame(time, location).up,
+                    zenithDirection = SkyModel.localFrame(time.rotation, location).up,
                     ground =
                         Ground(
                             nightColor = SkyColors.GROUND_NIGHT,
@@ -463,7 +469,7 @@ class MapViewModel(
     private var slewJob: Job? = null
 
     private val _localFrame =
-        MutableStateFlow(SkyModel.localFrame(now(), LocationController.DEFAULT_LOCATION))
+        MutableStateFlow(SkyModel.localFrame(now().rotation, LocationController.DEFAULT_LOCATION))
 
     /** The frame the sensor and HUD pointing math is resolved against — exposed for diagnostics. */
     val localFrame: StateFlow<LocalFrame> = _localFrame.asStateFlow()
@@ -492,10 +498,10 @@ class MapViewModel(
         // ~0.25°/min), every tick under time travel so sensor pointing sweeps with the clock.
         viewModelScope.launch {
             timeFlow.collect { time ->
-                updateLocalFrame(time)
+                updateLocalFrame(time.rotation)
                 // One camera assignment per tick, so no frame shows the new ground frame with
                 // the old line of sight.
-                if (!reanchor(time, _localFrame.value)) followLocalFrame()
+                if (!reanchor(time.rotation, _localFrame.value)) followLocalFrame()
             }
         }
         viewModelScope.launch {
@@ -767,7 +773,7 @@ class MapViewModel(
         val raDec = RaDec.fromGeocentricVector(cam.lineOfSight)
         val azAlt = frame.azAlt(cam.lineOfSight)
         val location = currentLocation
-        val skyTime = now()
+        val skyTime = now().instant
         val declination =
             if (useMagneticCorrection) {
                 declinationFor(location, skyTime) - azimuthAdjustment.value
@@ -1233,9 +1239,9 @@ class MapViewModel(
             to.trueEast * (v dot from.trueEast)
 
     // For non-clock triggers (location, declination, alignment); the clock-bus collector updates
-    // the local frame itself with the tick's Instant.
+    // the local frame itself from the tick's rotation.
     private fun refreshLocalFrame() {
-        updateLocalFrame(now())
+        updateLocalFrame(now().rotation)
         followLocalFrame()
     }
 

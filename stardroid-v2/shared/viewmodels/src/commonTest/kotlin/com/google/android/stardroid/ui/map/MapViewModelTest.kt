@@ -12,6 +12,7 @@ package com.google.android.stardroid.ui.map
 import androidx.lifecycle.viewModelScope
 import com.google.android.stardroid.astronomy.KeplerianEphemeris
 import com.google.android.stardroid.astronomy.SkyModel
+import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.ViewDirectionMode
 import com.google.android.stardroid.location.LocationController
@@ -38,6 +39,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
@@ -74,6 +76,9 @@ class MapViewModelTest {
 
     /** The shared clock bus, driven by hand (D42). */
     private val times = MutableStateFlow(TIME)
+
+    // Whole-day playback's held Earth rotation; null means it follows [times].
+    private val heldRotation = MutableStateFlow<Instant?>(null)
 
     /** `TimeController.trip`, driven by hand. */
     private val trip = MutableStateFlow<TimeTravelTrip?>(null)
@@ -126,8 +131,8 @@ class MapViewModelTest {
         settings = settings,
         skySettings = skySettings,
         ephemeris = KeplerianEphemeris,
-        timeFlow = times,
-        now = { times.value },
+        timeFlow = combine(times, heldRotation) { time, held -> SkyTime(time, held ?: time) },
+        now = { SkyTime(times.value, heldRotation.value ?: times.value) },
         timeTravelTrip = trip,
         frameTicker = TestFrameTicker(dispatcher.scheduler, frameMillis),
         wallClockMillis = wallClockMillis,
@@ -214,6 +219,25 @@ class MapViewModelTest {
             assertThat(cam.lineOfSight.distanceTo(expected.lineOfSight)).isLessThan(TOL)
             assertThat(cam.groundToSky)
                 .isEqualTo(groundToSky(later, LocationController.DEFAULT_LOCATION))
+        }
+
+    @Test
+    fun `in whole-day playback the ground frame follows the held rotation and not the date`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            runCurrent()
+            orientations.emit(Matrix3.IDENTITY)
+            runCurrent()
+
+            // A third of a day on in date, but the Earth's turn held at the start's time of day.
+            heldRotation.value = TIME
+            times.value = TIME + 8.hours
+            runCurrent()
+
+            assertThat(vm.localFrame.value)
+                .isEqualTo(SkyModel.localFrame(TIME, LocationController.DEFAULT_LOCATION))
+            assertThat(vm.camera.value.groundToSky)
+                .isEqualTo(groundToSky(TIME, LocationController.DEFAULT_LOCATION))
         }
 
     @Test
