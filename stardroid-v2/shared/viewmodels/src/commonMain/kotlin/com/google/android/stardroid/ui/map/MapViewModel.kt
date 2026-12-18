@@ -498,7 +498,6 @@ class MapViewModel(
         // ~0.25°/min), every tick under time travel so sensor pointing sweeps with the clock.
         viewModelScope.launch {
             timeFlow.collect { time ->
-                // The Earth's rotation, which whole-day playback holds at one time of day.
                 updateLocalFrame(time.rotation)
                 // One camera assignment per tick, so no frame shows the new ground frame with
                 // the old line of sight.
@@ -1240,7 +1239,7 @@ class MapViewModel(
             to.trueEast * (v dot from.trueEast)
 
     // For non-clock triggers (location, declination, alignment); the clock-bus collector updates
-    // the local frame itself with the tick's Instant.
+    // the local frame itself from the tick's rotation.
     private fun refreshLocalFrame() {
         updateLocalFrame(now().rotation)
         followLocalFrame()

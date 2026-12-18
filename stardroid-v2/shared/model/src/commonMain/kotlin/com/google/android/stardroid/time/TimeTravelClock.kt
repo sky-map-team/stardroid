@@ -85,10 +85,8 @@ class TimeTravelClock(
         }
 
     /**
-     * Banks the time played so far at the old speed, then starts the new one from the wall's
-     * now. Without this a speed chosen after a long unqueried pause would multiply that whole
-     * gap. Leaving a whole-day speed starts the next from the time on screen, the nearest whole
-     * day, dropping the unshown part. The same speed again keeps it, so re-picking can't stall.
+     * Banks the old speed's time, so a speed chosen after a long unqueried pause doesn't multiply
+     * the gap, and starts the new one from the time on screen.
      */
     private fun changeSpeed(index: Int) {
         if (index == speedIndex) return
@@ -100,12 +98,7 @@ class TimeTravelClock(
     /** The time on screen: [read]'s [ClockReading.shownMillis]. */
     fun timeInMillisSinceEpoch(): Long = read().shownMillis
 
-    /**
-     * Advances the simulated time by the wall time since the last query and reads it. At a
-     * day/sec and beyond the shown time is the nearest whole day from where that speed began,
-     * so the readout and the Earth's rotation hold the time of day (time-travel.md, "Whole-day
-     * playback"); the exact time keeps running so the Sun, Moon and planets glide.
-     */
+    /** Advances by the wall time since the last query; whole-day speeds: see [ClockReading]. */
     internal fun read(): ClockReading =
         lock.withLock {
             val now = wallTimeMillis()
@@ -156,9 +149,9 @@ class TimeTravelClock(
 }
 
 /**
- * One read of the travel clock. [shownMillis] is the time on screen and the Earth's rotation;
- * [exactMillis] is where the Sun, Moon and planets are. They differ only at the whole-day speeds,
- * by under half a day.
+ * One read of the travel clock. [shownMillis] is the time on screen; at the whole-day speeds it
+ * is the nearest whole day from where the speed began, while [exactMillis] runs straight through
+ * (time-travel.md, "Whole-day playback").
  */
 internal data class ClockReading(
     val shownMillis: Long,

@@ -169,9 +169,9 @@ dead.
 **As built (#1566): a fling is just another way to start the player.** The
 release velocity picks one of the named speeds, which is then pinned exactly as if chosen from
 the speed menu: no decay, the pill shows it, the window pages along, whole-day playback holds
-the time of day at 1 day/sec and beyond, and Play resumes it after a stop. The first design had a flung rate decay
-to a stop like the map's own fling, at any rate between the named ones (with an "About …"
-label); the maintainer chose the simpler model, and on a device it worked well.
+the time of day at 1 day/sec and beyond, and Play resumes it after a stop. The first design had
+a flung rate decay to a stop like the map's own fling, at any rate between the named ones (with
+an "About …" label); the maintainer chose the simpler model, and on a device it worked well.
 
 **Dragging seeks the clock, with no glide.** Each drag move calls `TimeController.seekTo`,
 which lands the clock on the instant at once (a 2.5 s sweep per move would trail the thumb),
@@ -377,8 +377,10 @@ The details:
   (`TimeController.times`), so the date ticks with the time of day fixed. Nearest, not
   floor, so the readout names the day the planets are closest to.
 - **Pausing or changing speed lands on the time shown**, so it always stops on a real
-  instant. The planets settle by up to half a day's motion when it does. Picking the same
-  speed again changes nothing.
+  instant. The planets settle by up to half a day's motion when it does, and the horizon by
+  up to 0.5° (the held rotation's drift). Picking the same speed again changes nothing.
+- **The info card and search use the time shown.** They take a snapshot, and the time the
+  readout names is a real moment; the gliding frames between whole days are not.
 - **The rotation instant** is `shown + (exact − shown) × 0.98564737 / 360.98564737`. When
   the day shown moves on it jumps by one sidereal day (a day less 236 s): exactly one turn,
   so local sidereal time stays continuous.
@@ -800,8 +802,8 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
    window-zoom-on-arrival.
 5. **Object anchor** — "Track through time", auto-level suppression. Deferred past Euclid
    (2.8.0), decided 2026-12-18: its best use is with trails.
-6. **Trails**, last, also deferred past Euclid — frame math in `:core:astronomy`, drawing and info-card rows, then the
-   list in the Layers sheet and tap-to-remove.
+6. **Trails**, last, also deferred past Euclid — frame math in `:core:astronomy`, drawing and
+   info-card rows, then the list in the Layers sheet and tap-to-remove.
 
 ## Open questions
 
@@ -862,7 +864,7 @@ design above.
 | 4, jump-to sheet | — | not started |
 | 5, object anchor | — | deferred past Euclid (2.8.0) |
 | 6, trails | — | deferred past Euclid (2.8.0) |
-| Whole-day glide | — | in progress (`feature/time-travel-glide`) |
+| Whole-day glide | #1607 | in review |
 
 Slice 3 is nine items. Merged:
 

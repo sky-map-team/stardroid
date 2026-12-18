@@ -70,7 +70,7 @@ class TransitioningClock(
 
     fun timeInMillisSinceEpoch(): Long = read().shownMillis
 
-    /** The clock's time; shown and exact differ only in [TimeTravelClock]'s whole-day playback. */
+    /** Shown and exact differ only in [TimeTravelClock]'s whole-day playback. */
     internal fun read(): ClockReading =
         lock.withLock {
             resolveTransition()

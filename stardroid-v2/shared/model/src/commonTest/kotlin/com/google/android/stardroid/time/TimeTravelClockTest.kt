@@ -113,6 +113,16 @@ class TimeTravelClockTest {
     }
 
     @Test
+    fun `backward whole-day playback shows the nearest whole day too`() {
+        clock.setTimeTravelDate(10 * DAY_MILLIS)
+        clock.setRate(-TimeTravelClock.SECONDS_PER_DAY)
+        wallMillis += 400L
+        assertThat(clock.read()).isEqualTo(ClockReading(10 * DAY_MILLIS, 96 * DAY_MILLIS / 10))
+        wallMillis += 200L
+        assertThat(clock.read()).isEqualTo(ClockReading(9 * DAY_MILLIS, 94 * DAY_MILLIS / 10))
+    }
+
+    @Test
     fun `pausing whole-day playback stays on the day shown`() {
         clock.setTimeTravelDate(0L)
         clock.setRate(TimeTravelClock.SECONDS_PER_DAY)

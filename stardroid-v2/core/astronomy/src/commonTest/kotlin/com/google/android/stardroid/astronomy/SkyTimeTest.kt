@@ -43,6 +43,13 @@ class SkyTimeTest {
     }
 
     @Test
+    fun `sidereal time is continuous when backward playback moves the day shown back`() {
+        val before = SkyTime.holdingTimeOfDay(shown, shown - 0.5.days + 1.milliseconds)
+        val after = SkyTime.holdingTimeOfDay(shown - 1.days, shown - 0.5.days - 1.milliseconds)
+        assertThat(turnDeg(before.rotation, after.rotation)).isWithin(tolerance).of(0.0)
+    }
+
+    @Test
     fun `the held rotation lands on the true sky at each whole day`() {
         val held = SkyTime.holdingTimeOfDay(shown + 3.days, shown + 3.days)
         assertThat(turnDeg(shown + 3.days, held.rotation)).isWithin(1e-9).of(0.0)

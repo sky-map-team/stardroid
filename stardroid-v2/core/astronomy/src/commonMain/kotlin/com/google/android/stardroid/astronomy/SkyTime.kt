@@ -23,10 +23,8 @@ data class SkyTime(
     val rotation: Instant = instant,
 ) {
     /**
-     * [location] moved in longitude so that its local sidereal time at [instant] is the one at
-     * [rotation]. An observer's position in the equatorial frame depends on longitude only
-     * through local sidereal time, so a topocentric position computed at [instant] for this
-     * observer is the one the held rotation puts there.
+     * [location] moved in longitude so its local sidereal time at [instant] is [rotation]'s.
+     * Longitude enters topocentric positions only through local sidereal time, so this is exact.
      */
     fun observerFor(location: LatLong): LatLong =
         if (rotation == instant) {
@@ -46,14 +44,9 @@ data class SkyTime(
             (SIDEREAL_DEG_PER_DAY - 360.0) / SIDEREAL_DEG_PER_DAY
 
         /**
-         * The time [exact] with the Earth's rotation held at [shown]'s time of day, for
-         * whole-day playback (time-travel.md, "Whole-day playback"). [shown] is a whole number of
-         * days from where playback began and within half a day of [exact].
-         *
-         * Between whole days the rotation only creeps by the sidereal drift, about 0.99° a day,
-         * so the stars turn slowly against the horizon instead of spinning once a day. When
-         * [shown] moves on by a day the rotation instant jumps by a day less 236 s, which is
-         * exactly one turn: local sidereal time stays continuous.
+         * [exact] with the Earth's rotation held at [shown]'s time of day; [shown] is within half
+         * a day of it (time-travel.md, "Whole-day playback"). When [shown] moves on a day the
+         * rotation jumps by a day less 236 s, exactly one turn, so sidereal time is continuous.
          */
         fun holdingTimeOfDay(
             shown: Instant,
