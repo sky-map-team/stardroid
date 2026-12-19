@@ -742,9 +742,12 @@ What changes:
   The events move one tap further away; a sheet that opens itself on the first trip was
   rejected as likely to grate. Pressing the clock mid-trip only reopens the player.
 - **Pick date and pick time stay**, at the top of the sheet, reusing the current pickers.
-- **Every choice is a jump.** A picked date (at the clock's time of day), a picked time (on the
-  clock's date) or an event travels at once and closes the sheet; there is no Go button. Opening
-  the sheet pauses playback, since the rows are measured from the clock as it opens.
+- **The date and time are staged; an event is a jump.** The date and time buttons show the
+  destination, starting at the clock, and their pickers change it in place; **Go** travels
+  there and closes the sheet, and is off until something changed. An event is a whole
+  destination, so tapping one travels at once (decided 2026-12-19, after a first build jumped
+  on each pick, which closed the sheet between the date and the time). Opening the sheet pauses
+  playback, since the rows are measured from the clock as it opens.
 - **Grouped by how you reach for them** — *Tonight* (computed, relative to where the clock
   already is), *Coming up* (dated, future), *From the past* (historical). The flat dropdown
   put a 1969 Moon landing adjacent to tonight's sunset.

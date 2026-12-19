@@ -303,6 +303,7 @@ Linienhelligkeit: normal, hell oder am hellsten für Dämmerung, Tageslicht oder
     <string name="search_standing_on_earth" translation_description="Friendly message shown when the user searches for Earth, which cannot be pointed at because they are standing on it.">Du stehst drauf!</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">Datum festlegen</string>
     <string name="time_travel_pick_time" translation_description="Button in the time travel dialog that opens a time picker.">Uhrzeit festlegen</string>
+    <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Los</string>
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">Abbrechen</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->

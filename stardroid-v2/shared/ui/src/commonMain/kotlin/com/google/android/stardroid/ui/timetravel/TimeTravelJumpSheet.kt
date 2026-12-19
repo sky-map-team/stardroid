@@ -11,19 +11,27 @@ package com.google.android.stardroid.ui.timetravel
 
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
@@ -40,20 +48,27 @@ import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.time.TimeTravelEvent
 import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelEvents
 import com.google.android.stardroid.ui.common.formattedStringResource
+import com.google.android.stardroid.ui.common.rememberDateFormatter
 import com.google.android.stardroid.ui.common.rememberDateTimeFormatter
 import com.google.android.stardroid.ui.common.rememberIs24HourClock
+import com.google.android.stardroid.ui.common.rememberTimeFormatter
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.ic_time_travel
 import com.google.android.stardroid.ui.resources.sun_wont_set_message
 import com.google.android.stardroid.ui.resources.time_travel_cancel
 import com.google.android.stardroid.ui.resources.time_travel_event_unavailable
+import com.google.android.stardroid.ui.resources.time_travel_go
 import com.google.android.stardroid.ui.resources.time_travel_group_coming_up
 import com.google.android.stardroid.ui.resources.time_travel_group_past
 import com.google.android.stardroid.ui.resources.time_travel_group_tonight
@@ -73,6 +88,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.StringResource
+import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.roundToInt
 import kotlin.time.Duration
@@ -152,9 +168,11 @@ private sealed interface Resolution {
 
 /**
  * The one place to jump to a time, opened from the player's readout (time-travel.md, Part 5):
- * date and time pickers, then the events grouped as Tonight, Coming up and From the past. Each
- * row shows when its event is, so a choice is a jump: it travels and closes the sheet. Relative
- * events resolve from the app clock when the sheet opens, which is why opening it pauses playback.
+ * a date and a time, then the events grouped as Tonight, Coming up and From the past. The date
+ * and time buttons show the destination and their pickers change it in place; Go travels there.
+ * An event is a whole destination, so tapping one travels at once. Either way the sheet closes.
+ * Relative events resolve from the app clock when the sheet opens, which is why opening it
+ * pauses playback.
  *
  * ExperimentalTime: `atStartOfDayIn` returns kotlin.time.Instant under the iOS compat build of
  * kotlinx-datetime (skymap.DatetimeCompat).
@@ -170,6 +188,9 @@ fun TimeTravelJumpSheet(
     // Taken once: the rows' "in 5 h" and their destinations are both measured from it.
     val from = rememberSaveable(saver = instantSaver) { viewModel.pickerSeed() }
     val wallNow = remember { viewModel.wallTime() }
+    var target by rememberSaveable(stateSaver = instantSaver) { mutableStateOf(from) }
+    val dateFormatter = rememberDateFormatter()
+    val timeFormatter = rememberTimeFormatter()
     var showDatePicker by rememberSaveable { mutableStateOf(false) }
     var showTimePicker by rememberSaveable { mutableStateOf(false) }
 
@@ -197,13 +218,29 @@ fun TimeTravelJumpSheet(
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
+                itemVerticalAlignment = Alignment.CenterVertically,
                 modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
             ) {
-                FilledTonalButton(onClick = { showDatePicker = true }) {
-                    Text(stringResource(Res.string.time_travel_pick_date))
-                }
-                FilledTonalButton(onClick = { showTimePicker = true }) {
-                    Text(stringResource(Res.string.time_travel_pick_time))
+                PickerButton(
+                    label = stringResource(Res.string.time_travel_pick_date),
+                    value = dateFormatter(target),
+                    icon = { Icon(Icons.Filled.DateRange, contentDescription = null) },
+                    onClick = { showDatePicker = true },
+                )
+                PickerButton(
+                    label = stringResource(Res.string.time_travel_pick_time),
+                    value = timeFormatter(target),
+                    icon = {
+                        Icon(
+                            painterResource(Res.drawable.ic_time_travel),
+                            contentDescription = null,
+                        )
+                    },
+                    onClick = { showTimePicker = true },
+                )
+                // Off until something changed: Go would land where the clock already is.
+                Button(onClick = { jump(target) }, enabled = target != from) {
+                    Text(stringResource(Res.string.time_travel_go))
                 }
             }
             for ((group, events) in jumpGroups(TimeTravelEvents.ALL, wallNow)) {
@@ -236,7 +273,7 @@ fun TimeTravelJumpSheet(
         // it highlights the local day, not the UTC day (they can differ near midnight); the pick
         // keeps the local time of day the clock is at.
         val initialMillis =
-            from
+            target
                 .toLocalDateTime(zone)
                 .date
                 .atStartOfDayIn(TimeZone.UTC)
@@ -259,8 +296,8 @@ fun TimeTravelJumpSheet(
                                     .fromEpochMilliseconds(millis)
                                     .toLocalDateTime(TimeZone.UTC)
                                     .date
-                            val time = from.toLocalDateTime(zone).time
-                            jump(LocalDateTime(date, time).toTravelInstant(zone))
+                            val time = target.toLocalDateTime(zone).time
+                            target = LocalDateTime(date, time).toTravelInstant(zone)
                         }
                     },
                 ) { Text(stringResource(Res.string.time_travel_ok)) }
@@ -276,7 +313,7 @@ fun TimeTravelJumpSheet(
     }
 
     if (showTimePicker) {
-        val local = from.toLocalDateTime(zone)
+        val local = target.toLocalDateTime(zone)
         val is24Hour = rememberIs24HourClock()
         val pickerState =
             rememberTimePickerState(
@@ -294,7 +331,7 @@ fun TimeTravelJumpSheet(
                     onClick = {
                         showTimePicker = false
                         val time = LocalTime(pickerState.hour, pickerState.minute)
-                        jump(LocalDateTime(local.date, time).toTravelInstant(zone))
+                        target = LocalDateTime(local.date, time).toTravelInstant(zone)
                     },
                 ) { Text(stringResource(Res.string.time_travel_ok)) }
             },
@@ -304,6 +341,31 @@ fun TimeTravelJumpSheet(
                 }
             },
         )
+    }
+}
+
+/**
+ * A date or time button showing the destination's [value]; [label] ("Set date") leads what a
+ * screen reader says, since the visible text alone does not say what tapping it does.
+ */
+@Composable
+private fun PickerButton(
+    label: String,
+    value: String,
+    icon: @Composable () -> Unit,
+    onClick: () -> Unit,
+) {
+    FilledTonalButton(
+        onClick = onClick,
+        contentPadding = ButtonDefaults.ButtonWithIconContentPadding,
+        modifier =
+            Modifier.semantics(
+                mergeDescendants = true,
+            ) { contentDescription = "$label, $value" },
+    ) {
+        Box(Modifier.size(ButtonDefaults.IconSize)) { icon() }
+        Spacer(Modifier.width(ButtonDefaults.IconSpacing))
+        Text(value)
     }
 }
 

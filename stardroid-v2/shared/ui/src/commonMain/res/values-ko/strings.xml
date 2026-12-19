@@ -240,6 +240,7 @@
     <string name="search_standing_on_earth" translation_description="Friendly message shown when the user searches for Earth, which cannot be pointed at because they are standing on it.">지금 딛고 서 계신 곳입니다!</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">날짜 설정</string>
     <string name="time_travel_pick_time" translation_description="Button in the time travel dialog that opens a time picker.">시간 설정</string>
+    <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">이동</string>
     <string name="time_travel_ok" translation_description="Confirmation button in the date and time pickers.">확인</string>
     <string name="time_travel_cancel">취소</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->

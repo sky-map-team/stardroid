@@ -50,3 +50,8 @@ final class TimeTravelTests: XCTestCase {
 func timeTravelReadout(_ app: XCUIApplication) -> XCUIElement {
     app.buttons.matching(NSPredicate(format: "label MATCHES %@", ".*[0-9]{4}.*")).firstMatch
 }
+
+/// A date or time button in the jump sheet, labelled "Set date, Dec 19, 2026" and the like.
+func sheetButton(_ app: XCUIApplication, _ label: String) -> XCUIElement {
+    app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", label)).firstMatch
+}

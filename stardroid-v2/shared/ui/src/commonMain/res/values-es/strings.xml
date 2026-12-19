@@ -356,6 +356,7 @@ Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz 
     <string name="search_chip_stop_description" translation_description="Accessibility label for the close button on the search chip, which stops guiding the user to the object.">Dejar de guiar</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">Establecer fecha</string>
     <string name="time_travel_pick_time" translation_description="Button in the time travel dialog that opens a time picker.">Establecer hora</string>
+    <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Ir</string>
     <string name="time_travel_ok">Aceptar</string>
     <string name="time_travel_cancel">Cancelar</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->

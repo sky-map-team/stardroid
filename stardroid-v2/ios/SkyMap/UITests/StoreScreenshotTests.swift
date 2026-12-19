@@ -171,7 +171,7 @@ final class StoreScreenshotTests: XCTestCase {
         app.buttons["Time travel"].tap()
         sleep(1)
         timeTravelReadout(app).tap()
-        app.buttons["Set date"].tap()
+        sheetButton(app, "Set date").tap()
         let day = app.buttons["Friday, November 20, 2026"]
         for _ in 0..<12 where !day.exists {
             app.buttons["Change to previous month"].tap()
@@ -179,16 +179,16 @@ final class StoreScreenshotTests: XCTestCase {
         }
         day.tap()
         app.buttons["OK"].tap()
-        sleep(4)
-        // Each pick jumps and closes the sheet.
-        timeTravelReadout(app).tap()
-        app.buttons["Set time"].tap()
+        sleep(1)
+        sheetButton(app, "Set time").tap()
         sleep(1)
         app.buttons["AM"].tap()
         app.buttons["7 o'clock"].tap()
         sleep(1)
         app.buttons["50 minutes"].tap()
         app.buttons["OK"].tap()
+        sleep(1)
+        app.buttons["Go"].tap()
         sleep(6)
         if app.buttons["Cancel"].exists { app.buttons["Cancel"].tap() }
         sleep(2)

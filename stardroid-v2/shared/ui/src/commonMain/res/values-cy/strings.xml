@@ -294,6 +294,7 @@ Disgleirdeb llinellau: arferol, llachar neu fwyaf llachar, ar gyfer awyr cyfnos,
     <string name="search_standing_on_earth" translation_description="Friendly message shown when the user searches for Earth, which cannot be pointed at because they are standing on it.">Rydych chi\'n sefyll arno!</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">Gosod dyddiad</string>
     <string name="time_travel_pick_time" translation_description="Button in the time travel dialog that opens a time picker.">Gosod amser</string>
+    <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Ewch</string>
     <string name="time_travel_ok">Iawn</string>
     <string name="time_travel_cancel">Diddymu</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->

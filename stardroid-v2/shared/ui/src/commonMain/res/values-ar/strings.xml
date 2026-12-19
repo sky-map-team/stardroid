@@ -279,6 +279,7 @@
     <string name="search_standing_on_earth" translation_description="Friendly message shown when the user searches for Earth, which cannot be pointed at because they are standing on it.">أنت تقف عليه!</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">تعيين التاريخ</string>
     <string name="time_travel_pick_time" translation_description="Button in the time travel dialog that opens a time picker.">تعيين الوقت</string>
+    <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">انطلق</string>
     <string name="time_travel_ok">حسناً</string>
     <string name="time_travel_cancel">إلغاء</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
