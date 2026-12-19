@@ -659,6 +659,49 @@ class TimeTravelViewModelTest {
         }
 
     @Test
+    fun `enter starts a paused trip at the present`() =
+        testScope.runTest {
+            val vm = viewModel()
+            vm.enter()
+            assertThat(vm.state.value).isEqualTo(TimeTravelState.TRANSITIONING)
+            assertThat(vm.rateSecondsPerSecond.value).isEqualTo(0.0)
+            assertThat(vm.nowMark()).isEqualTo(0.5)
+        }
+
+    @Test
+    fun `enter mid-trip keeps the time travelled to`() =
+        testScope.runTest {
+            val vm = viewModel()
+            vm.goTo(TARGET)
+            val readout = launchReadout(vm)
+            advanceTimeBy(TransitioningClock.TRANSITION_TIME_MILLIS * 2)
+            runCurrent()
+
+            vm.enter()
+            runCurrent()
+            assertThat(vm.state.value).isEqualTo(TimeTravelState.TRAVELLING)
+            assertThat(vm.currentTime.value).isEqualTo(TARGET)
+            assertThat(vm.window.value).isEqualTo(TimeSpan(TARGET - 1.days, TARGET + 1.days))
+            readout.cancel()
+        }
+
+    @Test
+    fun `a daytime jump on the Tonight span widens to the day span`() =
+        testScope.runTest {
+            val vm = viewModel(location = LONDON)
+            vm.setSpan(ScrubberSpan.TONIGHT)
+            // 18:20 UTC in December is night in London, so Tonight holds it.
+            vm.goTo(TARGET)
+            assertThat(vm.span.value).isEqualTo(ScrubberSpan.TONIGHT)
+            assertTrue(TARGET in vm.window.value)
+
+            val noon = TARGET + 18.hours
+            vm.goTo(noon)
+            assertThat(vm.span.value).isEqualTo(ScrubberSpan.ONE_DAY)
+            assertThat(vm.window.value).isEqualTo(TimeSpan(noon - 1.days, noon + 1.days))
+        }
+
+    @Test
     fun `start from now recentres on the present`() =
         testScope.runTest {
             val vm = viewModel()

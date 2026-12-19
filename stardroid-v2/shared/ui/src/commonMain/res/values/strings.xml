@@ -288,13 +288,17 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="search_status_with_angle" translation_description="Search chip status line: a direction in words, then the angle to turn in degrees. %1$s is the direction words such as Up and to the left, %2$d is the angle in degrees.">%1$s · %2$d°</string>
     <string name="search_chip_info_description" translation_description="Accessibility label for the info button on the search chip, which opens the info card of the object being looked for.">Open info card</string>
     <string name="search_chip_stop_description" translation_description="Accessibility label for the close button on the search chip, which stops guiding the user to the object.">Stop guiding</string>
-    <string name="time_travel_title" translation_description="Title of the time travel dialog.">Time travel</string>
-    <string name="time_travel_visiting" translation_description="Readout in the time travel dialog showing the currently chosen destination date and time. %1$s is the formatted date and time.">Visiting: %1$s</string>
+    <string name="time_travel_jump_title" translation_description="Title of the time travel sheet, which lists dates, times and astronomical events to jump to.">Jump to</string>
+    <string name="time_travel_jump_action" translation_description="Screen reader action for tapping the date and time shown in the time travel controls. It opens a list of dates, times and events to jump to.">Choose a date, time or event</string>
+    <string name="time_travel_group_tonight" translation_description="Heading in the time travel sheet over the soonest events: now, the next sunset and the next sunrise.">Tonight</string>
+    <string name="time_travel_group_coming_up" translation_description="Heading in the time travel sheet over upcoming astronomical events, such as the next full moon or eclipse.">Coming up</string>
+    <string name="time_travel_group_past" translation_description="Heading in the time travel sheet over historical astronomical events, such as the Apollo 11 Moon landing.">From the past</string>
+    <string name="time_travel_in_minutes" translation_description="After an event\'s date in the time travel sheet: how soon it is. %1$d is a number of minutes, 1 to 60. \'min\' abbreviates minutes.">in %1$d min</string>
+    <string name="time_travel_in_hours" translation_description="After an event\'s date in the time travel sheet: how soon it is. %1$d is a number of hours, 1 to 48. \'h\' abbreviates hours.">in %1$d h</string>
+    <string name="time_travel_in_days" translation_description="After an event\'s date in the time travel sheet: how soon it is. %1$d is a number of days, always 2 or more.">in %1$d days</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">Set date</string>
     <string name="time_travel_pick_time" translation_description="Button in the time travel dialog that opens a time picker.">Set time</string>
-    <string name="time_travel_select_event" translation_description="Placeholder hint for the dropdown list of astronomical events in the time travel dialog. Picking one sets the date and time to travel to.">Jump to an event…</string>
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Go</string>
-    <string name="time_travel_from_now" translation_description="Button that starts time travel from the present moment, letting the user play time forward or backward from now.">Start from now</string>
     <string name="time_travel_ok" translation_description="Confirmation button in the date and time pickers.">OK</string>
     <string name="time_travel_cancel" translation_description="Button that closes a time travel dialog without doing anything.">Cancel</string>
     <string name="time_travel_pause" translation_description="Player button that freezes time travel playback. Rendered as a pause symbol.">❚❚</string>

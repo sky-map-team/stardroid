@@ -279,13 +279,9 @@
     <string name="layer_param_expand">Afficher les options pour %1$s</string>
     <string name="search_hint" translation_description="Placeholder text in the search field showing example search targets.">ex. Mars ou M31</string>
     <string name="search_standing_on_earth" translation_description="Friendly message shown when the user searches for Earth, which cannot be pointed at because they are standing on it.">Vous êtes dessus !</string>
-    <string name="time_travel_title">Voyage dans le temps</string>
-    <string name="time_travel_visiting" translation_description="Readout in the time travel dialog showing the currently chosen destination date and time. %1$s is the formatted date and time.">Visite : %1$s</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">Définir la date</string>
     <string name="time_travel_pick_time" translation_description="Button in the time travel dialog that opens a time picker.">Définir l\'heure</string>
-    <string name="time_travel_select_event" translation_description="Placeholder hint for the dropdown list of popular astronomical events in the time travel dialog.">Sélectionner un événement populaire…</string>
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Aller</string>
-    <string name="time_travel_from_now">Partir de maintenant</string>
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">Annuler</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->

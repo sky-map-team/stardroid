@@ -204,13 +204,9 @@
     <!-- tm:omitted name="layer_param_expand" reason="identical_to_source" -->
     <!-- tm:omitted name="search_hint" reason="identical_to_source" -->
     <!-- tm:omitted name="search_standing_on_earth" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_title" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_visiting" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pick_date" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pick_time" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_select_event" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_go" reason="identical_to_source" -->
-    <!-- tm:omitted name="time_travel_from_now" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_cancel" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->

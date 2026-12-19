@@ -277,13 +277,9 @@
     <string name="layer_param_expand">Εμφάνιση επιλογών για %1$s</string>
     <string name="search_hint" translation_description="Placeholder text in the search field showing example search targets.">π.χ. Άρης ή M31</string>
     <string name="search_standing_on_earth" translation_description="Friendly message shown when the user searches for Earth, which cannot be pointed at because they are standing on it.">Στέκεστε πάνω της!</string>
-    <string name="time_travel_title">Ταξίδι στο χρόνο</string>
-    <string name="time_travel_visiting" translation_description="Readout in the time travel dialog showing the currently chosen destination date and time. %1$s is the formatted date and time.">Επίσκεψη: %1$s</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">Ορισμός ημερομηνίας</string>
     <string name="time_travel_pick_time" translation_description="Button in the time travel dialog that opens a time picker.">Ορισμός ώρας</string>
-    <string name="time_travel_select_event" translation_description="Placeholder hint for the dropdown list of popular astronomical events in the time travel dialog.">Επιλέξτε ένα δημοφιλές γεγονός…</string>
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Μετάβαση</string>
-    <string name="time_travel_from_now">Έναρξη από τώρα</string>
     <string name="time_travel_ok">ΟΚ</string>
     <string name="time_travel_cancel">Ακύρωση</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->

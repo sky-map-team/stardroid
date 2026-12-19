@@ -72,7 +72,6 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.catalog.ObjectInfo
-import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelState
 import com.google.android.stardroid.ui.calibration.CompassCalibrationViewModel
 import com.google.android.stardroid.ui.common.SystemBackHandler
@@ -102,10 +101,8 @@ import com.google.android.stardroid.ui.resources.no_sensor_warning
 import com.google.android.stardroid.ui.resources.no_sensor_warning_dismiss
 import com.google.android.stardroid.ui.resources.share_sky_time_label
 import com.google.android.stardroid.ui.resources.snackbar_action_undo
-import com.google.android.stardroid.ui.resources.sun_wont_set_message
 import com.google.android.stardroid.ui.resources.time_travel_anchor_ground_hint
 import com.google.android.stardroid.ui.resources.time_travel_anchor_sky_hint
-import com.google.android.stardroid.ui.resources.time_travel_event_unavailable
 import com.google.android.stardroid.ui.search.GuidancePhase
 import com.google.android.stardroid.ui.search.SearchChip
 import com.google.android.stardroid.ui.search.SearchGeometry
@@ -116,8 +113,8 @@ import com.google.android.stardroid.ui.search.SearchViewModel
 import com.google.android.stardroid.ui.search.TargetStatus
 import com.google.android.stardroid.ui.search.rememberSearchRingState
 import com.google.android.stardroid.ui.timetravel.TimeTravelChip
-import com.google.android.stardroid.ui.timetravel.TimeTravelDialog
 import com.google.android.stardroid.ui.timetravel.TimeTravelFlash
+import com.google.android.stardroid.ui.timetravel.TimeTravelJumpSheet
 import com.google.android.stardroid.ui.timetravel.TimeTravelPlayer
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
 import com.google.android.stardroid.ui.timetravel.sharedSkyTimeLabel
@@ -231,7 +228,7 @@ fun MapScreen(
     // The layer whose options the sheet opens expanded, from the rail's help popup.
     var layersSheetFocus by rememberSaveable { mutableStateOf<String?>(null) }
     var showOverflowSheet by rememberSaveable { mutableStateOf(false) }
-    var showTimeTravelDialog by rememberSaveable { mutableStateOf(false) }
+    var showTimeTravelSheet by rememberSaveable { mutableStateOf(false) }
     var showSearchView by rememberSaveable { mutableStateOf(false) }
     // Which part of the search view a card was opened from, for its Find's `search_source`.
     var searchInfoSource by remember { mutableStateOf(SearchSource.TYPED) }
@@ -354,7 +351,7 @@ fun MapScreen(
         }
     }
     val mapIdle =
-        !covered && !showSearchView && !showTimeTravelDialog && !showLayersSheet &&
+        !covered && !showSearchView && !showTimeTravelSheet && !showLayersSheet &&
             !showOverflowSheet && !showLocationSheet && !showManualLocationDialog &&
             objectInfoCard == null && expandedImage == null
     LaunchedEffect(mapIdle) { onIdleChanged(mapIdle) }
@@ -700,7 +697,7 @@ fun MapScreen(
                 },
                 onOpenTimeTravel = {
                     mapViewModel.logMenuItem(AnalyticsEvents.TIME_TRAVEL_OPENED_LABEL)
-                    showTimeTravelDialog = true
+                    timeTravelViewModel.enter()
                     playerCollapsed = false
                     // The player rides the chrome, so the entry flash mustn't hide it.
                     chromeToggledByUser = true
@@ -766,6 +763,11 @@ fun MapScreen(
                         anchorSelectable = referenceFrame == ReferenceFrame.MANUAL,
                         onAnchorSelected = mapViewModel::setTimeTravelAnchor,
                         onCollapse = { playerCollapsed = true },
+                        onOpenJump = {
+                            // The sheet's rows are measured from the clock as it opens.
+                            timeTravelViewModel.pauseTime()
+                            showTimeTravelSheet = true
+                        },
                         onScrubbingChange = { timeScrubbing = it },
                     )
                 }
@@ -847,30 +849,10 @@ fun MapScreen(
             )
         }
 
-        if (showTimeTravelDialog) {
-            val sunWontSetMessage = stringResource(Res.string.sun_wont_set_message)
-            val unavailableMessage = stringResource(Res.string.time_travel_event_unavailable)
-            TimeTravelDialog(
+        if (showTimeTravelSheet) {
+            TimeTravelJumpSheet(
                 timeTravelViewModel,
-                onUnresolved = { type ->
-                    val message =
-                        when (type) {
-                            TimeTravelEventType.NEXT_SUNRISE,
-                            TimeTravelEventType.NEXT_SUNSET,
-                            -> sunWontSetMessage
-                            TimeTravelEventType.NEXT_LUNAR_ECLIPSE,
-                            TimeTravelEventType.NEXT_SOLAR_ECLIPSE,
-                            TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK,
-                            // These always resolve; listed so a new type needs a message.
-                            TimeTravelEventType.NOW,
-                            TimeTravelEventType.NEXT_FULL_MOON,
-                            TimeTravelEventType.NEXT_NEW_MOON,
-                            TimeTravelEventType.FIXED,
-                            -> unavailableMessage
-                        }
-                    scope.launch { snackbarHostState.showSnackbar(message) }
-                },
-                onDismiss = { showTimeTravelDialog = false },
+                onDismiss = { showTimeTravelSheet = false },
             )
         }
 

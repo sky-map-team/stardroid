@@ -169,7 +169,9 @@ final class StoreScreenshotTests: XCTestCase {
         app.buttons["Sky coloring"].tap()
 
         app.buttons["Time travel"].tap()
-        app.buttons["Set date"].tap()
+        sleep(1)
+        timeTravelReadout(app).tap()
+        sheetButton(app, "Set date").tap()
         let day = app.buttons["Friday, November 20, 2026"]
         for _ in 0..<12 where !day.exists {
             app.buttons["Change to previous month"].tap()
@@ -178,7 +180,7 @@ final class StoreScreenshotTests: XCTestCase {
         day.tap()
         app.buttons["OK"].tap()
         sleep(1)
-        app.buttons["Set time"].tap()
+        sheetButton(app, "Set time").tap()
         sleep(1)
         app.buttons["AM"].tap()
         app.buttons["7 o'clock"].tap()
