@@ -105,7 +105,7 @@ private val LUNAR_ECLIPSE_SEARCH = (20 * 365).days
 /** An event this close to the time searched from is the one it is already at, not the next one. */
 internal val ARRIVAL_SLACK = 1.minutes
 
-/** Where a picker event leads: the instant, and the object to aim at on arrival. */
+/** Where a jump-sheet event leads: the instant, and the object to aim at on arrival. */
 data class TimeTravelDestination(
     val time: Instant,
     val searchTarget: CelestialObjectId?,
@@ -272,13 +272,13 @@ class TimeTravelViewModel(
     fun wallTime(): Instant = timeController.wallNow()
 
     /**
-     * Seeds the picker at the live app clock: the simulated instant while travelling (so
-     * re-opening the dialog adjusts from where you are, not the present), else the wall now.
+     * Seeds the jump sheet at the live app clock: the simulated instant while travelling (so
+     * re-opening it adjusts from where you are, not the present), else the wall now.
      */
     fun pickerSeed(): Instant = timeController.now()
 
     /**
-     * Resolves a picker event to where it leads: [resolve]'s instant, and the object to aim at,
+     * Resolves a jump-sheet event to where it leads: [resolve]'s instant, and the object to aim at,
      * which is the event's own [searchTarget] except for the next major shower, whose radiant
      * depends on which shower that turns out to be.
      */
@@ -298,7 +298,7 @@ class TimeTravelViewModel(
         }
 
     /**
-     * Resolves a picker event (its [type], and its [timestamp] if fixed) to its target instant.
+     * Resolves a jump-sheet event (its [type], and its [timestamp] if fixed) to its target instant.
      * Relative events ("next full moon") resolve from [from], by default the app clock's now, so
      * while travelling they look forward from the visited time rather than snapping back to the
      * present. Eclipses and shower peaks are always later than [from], so picking one again after
@@ -328,6 +328,9 @@ class TimeTravelViewModel(
             TimeTravelEventType.NEXT_MAJOR_SHOWER_PEAK -> nextMajorShowerHere(from, context)?.second
             TimeTravelEventType.FIXED -> requireNotNull(timestamp) { "FIXED needs a timestamp" }
         }
+
+    /** The live location, zone and showers, to read on the main thread and resolve with elsewhere. */
+    fun resolveContext(): ResolveContext = currentContext()
 
     private fun currentContext() = ResolveContext(location(), zone(), showers.value)
 

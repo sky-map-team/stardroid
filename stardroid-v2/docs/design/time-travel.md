@@ -758,7 +758,8 @@ What changes:
 - **A jump recentres the scrubber on where it lands**, so you arrive with context: the
   twilight bands and the hours either side of the eclipse, rather than an unmoored instant. The
   span is kept, except that Tonight widens to 2 days when the jump lands in daytime (a solar
-  eclipse), where the Tonight window would leave it out.
+  eclipse), where the Tonight window would leave it out. It stays widened after; the span pill
+  sets it back.
 
 Relative presets keep D50's behavior of resolving from the *app clock's* now, so while
 travelling "next full moon" looks forward from the visited time.

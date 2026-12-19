@@ -182,12 +182,12 @@ fun TimeTravelPlayer(
                             .clickable(
                                 onClickLabel = stringResource(Res.string.time_travel_jump_action),
                                 role = Role.Button,
+                                // A second finger mid-drag shouldn't open the sheet.
+                                enabled = !scrubbing,
                                 onClick = onOpenJump,
                             ).padding(start = 4.dp, top = 2.dp, bottom = 2.dp),
                 ) {
-                    // A tonal box with a calendar icon, so the readout reads as the way to pick a
-                    // date or event. The icon leads: the date grows rightwards from it, so it
-                    // never moves as the readout ticks, and it stays apart from exit and collapse.
+                    // The icon leads so it never moves as the date ticks, and stays apart from ✕ and ⌄.
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -410,5 +410,4 @@ internal fun rateLabel(rateSecondsPerSecond: Double): StringResource =
         else -> Res.string.time_travel_stopped
     }
 
-/** The readout box's tint of the player's content colour, enough to read as a control. */
 private const val READOUT_BOX_ALPHA = 0.12f

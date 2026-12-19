@@ -51,6 +51,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
@@ -167,12 +168,8 @@ private sealed interface Resolution {
 }
 
 /**
- * The one place to jump to a time, opened from the player's readout (time-travel.md, Part 5):
- * a date and a time, then the events grouped as Tonight, Coming up and From the past. The date
- * and time buttons show the destination and their pickers change it in place; Go travels there.
- * An event is a whole destination, so tapping one travels at once. Either way the sheet closes.
- * Relative events resolve from the app clock when the sheet opens, which is why opening it
- * pauses playback.
+ * The one place to jump to a time, opened from the player's readout (time-travel.md, Part 5).
+ * The date and time are staged behind Go; an event is a whole destination, so it jumps at once.
  *
  * ExperimentalTime: `atStartOfDayIn` returns kotlin.time.Instant under the iOS compat build of
  * kotlinx-datetime (skymap.DatetimeCompat).
@@ -188,6 +185,9 @@ fun TimeTravelJumpSheet(
     // Taken once: the rows' "in 5 h" and their destinations are both measured from it.
     val from = rememberSaveable(saver = instantSaver) { viewModel.pickerSeed() }
     val wallNow = remember { viewModel.wallTime() }
+    // Read here, on the main thread; every row searches from the same place.
+    val context = remember { viewModel.resolveContext() }
+    val groups = remember(wallNow) { jumpGroups(TimeTravelEvents.ALL, wallNow) }
     var target by rememberSaveable(stateSaver = instantSaver) { mutableStateOf(from) }
     val dateFormatter = rememberDateFormatter()
     val timeFormatter = rememberTimeFormatter()
@@ -243,7 +243,7 @@ fun TimeTravelJumpSheet(
                     Text(stringResource(Res.string.time_travel_go))
                 }
             }
-            for ((group, events) in jumpGroups(TimeTravelEvents.ALL, wallNow)) {
+            for ((group, events) in groups) {
                 Text(
                     stringResource(group.title),
                     style = MaterialTheme.typography.labelLarge,
@@ -251,7 +251,7 @@ fun TimeTravelJumpSheet(
                     modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp),
                 )
                 for (event in events) {
-                    EventRow(event, from, viewModel, formatter) { destination ->
+                    EventRow(event, from, context, viewModel, formatter) { destination ->
                         // Now is the wall clock at the tap, not when the sheet opened.
                         val time =
                             if (event.type == TimeTravelEventType.NOW) {
@@ -377,6 +377,7 @@ private fun PickerButton(
 private fun EventRow(
     event: TimeTravelEvent,
     from: Instant,
+    context: ResolveContext,
     viewModel: TimeTravelViewModel,
     formatter: (Instant) -> String,
     onPick: (TimeTravelDestination) -> Unit,
@@ -384,7 +385,13 @@ private fun EventRow(
     val resolution by produceState<Resolution>(Resolution.Loading, event, from) {
         value =
             withContext(Dispatchers.Default) {
-                viewModel.resolveDestination(event.type, event.timestamp, event.searchTarget, from)
+                viewModel.resolveDestination(
+                    event.type,
+                    event.timestamp,
+                    event.searchTarget,
+                    from,
+                    context,
+                )
             }?.let(Resolution::Resolved) ?: Resolution.Unresolved
     }
     val resolved = resolution as? Resolution.Resolved
@@ -407,7 +414,9 @@ private fun EventRow(
         colors = ListItemDefaults.colors(containerColor = MaterialTheme.colorScheme.surface),
         modifier =
             Modifier
-                .clickable(enabled = resolved != null) { resolved?.let { onPick(it.destination) } }
+                .clickable(enabled = resolved != null, role = Role.Button) {
+                    resolved?.let { onPick(it.destination) }
+                }
                 .alpha(if (resolved != null) 1f else DISABLED_ALPHA)
                 .padding(horizontal = 8.dp),
     )
