@@ -113,32 +113,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Mostra la telecamera dal vivo dietro la mappa del cielo in modo che il cielo disegnato si sovrapponga a quello reale. Richiede i sensori di movimento.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Colori delle stelle: colora le stelle luminose in base al loro colore reale.\nBagliore delle stelle luminose: un tenue bagliore intorno alle stelle e ai pianeti più luminosi.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Dimensioni del disco: quanto grandi vengono disegnati Sole, Luna e pianeti.
-Avvisi di eclissi: una notifica prima di un\'eclissi lunare o solare.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">
-    Avvisi di passaggio: una notifica prima del miglior passaggio visibile ogni notte.
-    </string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">
-    Avvisi di picco: una notifica la sera in cui uno sciame raggiunge il suo picco annuale.
-    </string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Numero di linee: una linea ogni 3, 2 o 1 ora e ogni 30°, 15° o 10°.
-Luminosità delle linee: normale, luminosa o luminosissima, per il crepuscolo, la luce del giorno o cieli inquinati luminosamente.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Numero di linee: 8, 12 o 24 linee di direzione.
-Luminosità delle linee: normale, luminosa o luminosissima, per il crepuscolo, la luce del giorno o cieli inquinati luminosamente.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Cosa puoi personalizzare</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Tocca la freccia sulla riga per modificarli.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Personalizza</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Ho capito</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Mostra cosa fa</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Livelli</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Oggetti</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Riferimento</string>

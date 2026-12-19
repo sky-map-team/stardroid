@@ -31,9 +31,12 @@ sky, hairline outline), sitting where v1's sliding sidebar sat. Contents, top to
 2. *Thin divider*, then the non-object reference elements: grid, horizon.
 3. *Thin divider*, then an **expand button** (M3 "tune"/sliders glyph — a chevron on a
    left-edge rail reads as "move this panel") that opens the Layers sheet. Long-press on
-   a rail layer opens a help popup (what it draws, what is customizable, and a Customize
-   button into that layer's options in the sheet). It originally opened the sheet — a
-   duplicate of this button that nobody discovered.
+   a rail layer opens the sheet scrolled to that layer, with its row expanded: a one-line
+   description of what the layer draws, then its options. It briefly opened a help popup
+   (description, a hand-written list of what was customizable, and a Customize button),
+   dropped because a long-press means "let me change it", and the list went stale. Every
+   sheet row expands, so layers without options (horizon, ecliptic) still show their
+   description. The sheet rows have no long-press of their own.
 
 Icons are v1's metaphors (`star_on/off`, `planet_on/off`, `b_meteor_on`, `grid_on`,
 `horizon_on`, `stars_on` = constellations, `deep_sky_objects_on`…) redrawn as stroke

@@ -45,13 +45,13 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.relocation.BringIntoViewRequester
 import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
-import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -69,7 +69,6 @@ import androidx.compose.material3.SheetValue
 import androidx.compose.material3.SingleChoiceSegmentedButtonRow
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TooltipAnchorPosition
 import androidx.compose.material3.TooltipBox
 import androidx.compose.material3.TooltipDefaults
@@ -168,30 +167,20 @@ import com.google.android.stardroid.ui.resources.layer_ecliptic
 import com.google.android.stardroid.ui.resources.layer_grid
 import com.google.android.stardroid.ui.resources.layer_help_altaz_grid
 import com.google.android.stardroid.ui.resources.layer_help_camera
-import com.google.android.stardroid.ui.resources.layer_help_close
 import com.google.android.stardroid.ui.resources.layer_help_constellations
-import com.google.android.stardroid.ui.resources.layer_help_customizable
-import com.google.android.stardroid.ui.resources.layer_help_customize
 import com.google.android.stardroid.ui.resources.layer_help_deep_sky
 import com.google.android.stardroid.ui.resources.layer_help_ecliptic
-import com.google.android.stardroid.ui.resources.layer_help_expand_hint
 import com.google.android.stardroid.ui.resources.layer_help_grid
 import com.google.android.stardroid.ui.resources.layer_help_horizon
 import com.google.android.stardroid.ui.resources.layer_help_hud
-import com.google.android.stardroid.ui.resources.layer_help_long_click_label
 import com.google.android.stardroid.ui.resources.layer_help_meteor_showers
-import com.google.android.stardroid.ui.resources.layer_help_options_altaz_grid
-import com.google.android.stardroid.ui.resources.layer_help_options_grid
-import com.google.android.stardroid.ui.resources.layer_help_options_meteor_showers
-import com.google.android.stardroid.ui.resources.layer_help_options_satellites
-import com.google.android.stardroid.ui.resources.layer_help_options_solar_system
-import com.google.android.stardroid.ui.resources.layer_help_options_stars
 import com.google.android.stardroid.ui.resources.layer_help_satellites
 import com.google.android.stardroid.ui.resources.layer_help_sky_gradient
 import com.google.android.stardroid.ui.resources.layer_help_solar_system
 import com.google.android.stardroid.ui.resources.layer_help_stars
 import com.google.android.stardroid.ui.resources.layer_horizon
 import com.google.android.stardroid.ui.resources.layer_hud
+import com.google.android.stardroid.ui.resources.layer_long_click_label
 import com.google.android.stardroid.ui.resources.layer_meteor_showers
 import com.google.android.stardroid.ui.resources.layer_param_altaz_grid_density
 import com.google.android.stardroid.ui.resources.layer_param_altaz_grid_density_coarse
@@ -310,8 +299,8 @@ fun MapChrome(
     onOpenSearch: () -> Unit,
     onOpenTimeTravel: () -> Unit,
     onOpenLayersSheet: () -> Unit,
-    // The help popup's Customize button: the Layers sheet, opened on that layer's options.
-    onCustomizeLayer: (LayerId) -> Unit,
+    // Long-press on a rail item: opens the Layers sheet on that row.
+    onOpenLayerOptions: (String) -> Unit,
     onOpenOverflow: () -> Unit,
     modifier: Modifier = Modifier,
     // Null hides the HUD — the warm-welcome tour renders this chrome with canned state and
@@ -418,7 +407,7 @@ fun MapChrome(
                         RailDisplayItem(
                             icon = Res.drawable.ic_layer_sky_gradient,
                             label = Res.string.layer_sky_gradient,
-                            help = LayerHelp(Res.string.layer_help_sky_gradient),
+                            key = DISPLAY_SKY_GRADIENT_KEY,
                             checked = skyGradientOn,
                             onClick = { onSetSkyGradient(!skyGradientOn) },
                             modifier = tourTargetModifier(ChromeTourTarget.SkyGradient),
@@ -430,7 +419,7 @@ fun MapChrome(
                         RailDisplayItem(
                             icon = Res.drawable.ic_layer_camera,
                             label = Res.string.layer_camera,
-                            help = LayerHelp(Res.string.layer_help_camera),
+                            key = DISPLAY_CAMERA_KEY,
                             checked = arModeOn && sensorsAvailable,
                             // Needs sensors, as in the sheet.
                             dimmed = !sensorsAvailable,
@@ -453,7 +442,7 @@ fun MapChrome(
                 nightMode = nightMode,
                 onToggleLayer = onToggleLayer,
                 onOpenLayersSheet = onOpenLayersSheet,
-                onCustomizeLayer = onCustomizeLayer,
+                onOpenLayerOptions = onOpenLayerOptions,
                 tourTargetModifier = tourTargetModifier,
                 railLabels = railLabels,
                 modifier = Modifier.fillMaxHeight().padding(start = 8.dp),
@@ -545,7 +534,7 @@ const val CHROME_ZONE_EXIT_MS = 420
  * Zone A: a slim vertical column of layer toggles in a translucent pill where v1's sliding
  * sidebar sat. State is shown v1-style by tint (checked = primary + faint pill; unchecked =
  * outline grey), and the expand button at the foot opens the Layers sheet. Long-press on a
- * layer explains it (and what can be customized) rather than opening the sheet.
+ * layer opens the sheet on that layer's options.
  *
  * Rail membership borrows the action-bar mechanism (D56): `always` items and the expand
  * button are unconditional; `ifroom` items drop from the end of the rail — never from the
@@ -561,36 +550,11 @@ private fun LayerRail(
     nightMode: Boolean,
     onToggleLayer: (LayerId, Boolean) -> Unit,
     onOpenLayersSheet: () -> Unit,
-    onCustomizeLayer: (LayerId) -> Unit,
+    onOpenLayerOptions: (String) -> Unit,
     tourTargetModifier: (ChromeTourTarget) -> Modifier,
     railLabels: RailLabelState?,
     modifier: Modifier = Modifier,
 ) {
-    var helpFor by rememberSaveable { mutableStateOf<String?>(null) }
-    helpFor?.let { raw ->
-        val id = LayerId(raw)
-        LayerHelpDialog(
-            icon = layerIcon(id),
-            label = layerName(id),
-            help = layerHelp(id),
-            onDismiss = { helpFor = null },
-            onCustomize = {
-                helpFor = null
-                onCustomizeLayer(id)
-            },
-        )
-    }
-    var displayHelpFor by rememberSaveable { mutableStateOf<String?>(null) }
-    displayHelpFor?.let { key ->
-        displayItems.firstOrNull { it.label.key == key }?.let { item ->
-            LayerHelpDialog(
-                icon = item.icon,
-                label = item.label,
-                help = item.help,
-                onDismiss = { displayHelpFor = null },
-            )
-        }
-    }
     val byId = toggles.associateBy { it.id }
     val always = RAIL_ALWAYS_IDS.mapNotNull { byId[it] }
     val ifroom = RAIL_IFROOM_IDS.mapNotNull { byId[it] }
@@ -634,7 +598,7 @@ private fun LayerRail(
                         nightMode,
                         onToggleLayer,
                         tourTargetModifier,
-                    ) { helpFor = toggle.id.id }
+                    ) { onOpenLayerOptions(toggle.id.id) }
                 }
                 if (shownIfroom.isNotEmpty()) {
                     RailDivider()
@@ -644,7 +608,7 @@ private fun LayerRail(
                             nightMode,
                             onToggleLayer,
                             tourTargetModifier,
-                        ) { helpFor = toggle.id.id }
+                        ) { onOpenLayerOptions(toggle.id.id) }
                     }
                 }
                 if (shownDisplay.isNotEmpty()) {
@@ -655,7 +619,7 @@ private fun LayerRail(
                             contentDescription = stringResource(item.label),
                             checked = item.checked,
                             onClick = item.onClick,
-                            onLongClick = { displayHelpFor = item.label.key },
+                            onLongClick = { onOpenLayerOptions(item.key) },
                             modifier = item.modifier,
                             dimmed = item.dimmed,
                         )
@@ -828,8 +792,7 @@ private fun RailDivider() {
 /**
  * One rail slot: the 48 dp minimum touch target (M3/accessibility baseline) around a ~36 dp
  * visual pill, so the rail still reads slim (D56). A hand-rolled `IconToggleButton`: the M3
- * component has no long-press slot, and long-press-to-explain-the-layer is part of the
- * agreed design.
+ * component has no long-press slot, and long-press → that layer's options is by design.
  *
  * [tint] overrides the checked/unchecked icon colour; the expand button uses it to sit outside
  * the toggle vocabulary altogether (D90).
@@ -859,7 +822,7 @@ private fun RailItem(
                 .combinedClickable(
                     onClick = onClick,
                     onLongClickLabel =
-                        onLongClick?.let { stringResource(Res.string.layer_help_long_click_label) },
+                        onLongClick?.let { stringResource(Res.string.layer_long_click_label) },
                     onLongClick = onLongClick,
                 )
                 .semantics {
@@ -1164,8 +1127,8 @@ fun LayersSheet(
     hasCamera: Boolean = false,
     sensorsAvailable: Boolean = false,
     onSetArMode: (Boolean) -> Unit = {},
-    // Opens with this layer's options already expanded (the rail's help popup → Customize).
-    expandLayer: LayerId? = null,
+    // Opens with this row already expanded (the rail's long-press): a layer id or a DISPLAY_* key.
+    expandRow: String? = null,
 ) {
     val toggles by layersViewModel.toggles.collectAsStateWithLifecycle()
     val parameters by layersViewModel.parameters.collectAsStateWithLifecycle()
@@ -1198,9 +1161,9 @@ fun LayersSheet(
     // Reference elements are a fixed set; anything else (all object layers, and whatever
     // future layers land) stays in the object group in registry order.
     val (reference, objects) = toggles.partition { it.id in REFERENCE_LAYER_IDS }
-    // Full height when opened via Customize: at half height the expanded row is usually below
+    // Full height when opened on a row: at half height the expanded row is usually below
     // the visible part, so scrolling can't reach it.
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = expandLayer != null)
+    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = expandRow != null)
     val scope = rememberCoroutineScope()
     // While the Faintest object slider is dragged the sheet turns see-through and everything
     // but the slider fades, so the sky it is changing shows through.
@@ -1302,8 +1265,8 @@ fun LayersSheet(
                         onParameterChange = { key, option ->
                             layersViewModel.setParameter(toggle.id, key, option)
                         },
-                        help = layerHelp(toggle.id),
-                        initiallyExpanded = toggle.id == expandLayer,
+                        description = layerDescription(toggle.id),
+                        initiallyExpanded = toggle.id.id == expandRow,
                         onExpandToggled = keepExpanded,
                         extraOptions = extraOptions,
                     )
@@ -1341,14 +1304,16 @@ fun LayersSheet(
                     label = Res.string.layer_sky_gradient,
                     checked = skyGradientEnabled,
                     onCheckedChange = { layersViewModel.setSkyGradientEnabled(it) },
-                    help = LayerHelp(Res.string.layer_help_sky_gradient),
+                    description = Res.string.layer_help_sky_gradient,
+                    initiallyExpanded = expandRow == DISPLAY_SKY_GRADIENT_KEY,
                 )
                 LayerRow(
                     icon = Res.drawable.ic_layer_hud,
                     label = Res.string.layer_hud,
                     checked = hudEnabled,
                     onCheckedChange = { layersViewModel.setHudEnabled(it) },
-                    help = LayerHelp(Res.string.layer_help_hud),
+                    description = Res.string.layer_help_hud,
+                    initiallyExpanded = expandRow == DISPLAY_HUD_KEY,
                 )
                 if (hasCamera) {
                     LayerRow(
@@ -1359,7 +1324,8 @@ fun LayersSheet(
                         enabled = sensorsAvailable,
                         subtitle =
                             if (sensorsAvailable) null else Res.string.layer_camera_needs_sensors,
-                        help = LayerHelp(Res.string.layer_help_camera),
+                        description = Res.string.layer_help_camera,
+                        initiallyExpanded = expandRow == DISPLAY_CAMERA_KEY,
                     )
                 }
             }
@@ -1389,17 +1355,13 @@ private fun LayerRow(
     subtitle: StringResource? = null,
     parameters: List<LayerParameterState> = emptyList(),
     onParameterChange: (String, String) -> Unit = { _, _ -> },
-    help: LayerHelp,
+    description: StringResource,
     initiallyExpanded: Boolean = false,
     onExpandToggled: () -> Unit = {},
     // Layer-specific switches that are not LayerParameters (e.g. star appearance).
     extraOptions: (@Composable () -> Unit)? = null,
 ) {
     var expanded by rememberSaveable(label) { mutableStateOf(initiallyExpanded) }
-    var showHelp by rememberSaveable(label) { mutableStateOf(false) }
-    if (showHelp) {
-        LayerHelpDialog(icon = icon, label = label, help = help, onDismiss = { showHelp = false })
-    }
     val bringIntoView = remember { BringIntoViewRequester() }
     // Once only: a rotation must not undo the user's own scrolling.
     var scrolledIntoView by rememberSaveable(label) { mutableStateOf(false) }
@@ -1419,15 +1381,19 @@ private fun LayerRow(
             onCheckedChange = onCheckedChange,
             enabled = enabled,
             subtitle = subtitle,
-            expandable = parameters.isNotEmpty() || extraOptions != null,
             expanded = expanded,
             onExpandToggle = {
                 onExpandToggled()
                 expanded = !expanded
             },
-            onLongClick = { showHelp = true },
         )
         if (expanded) {
+            Text(
+                stringResource(description),
+                style = MaterialTheme.typography.bodyMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                modifier = Modifier.padding(start = 40.dp, bottom = 8.dp),
+            )
             for (state in parameters) {
                 LayerParameterChooser(
                     state = state,
@@ -1529,7 +1495,6 @@ private fun LayerParameterChooser(
     }
 }
 
-@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun LayerRowContent(
     icon: DrawableResource,
@@ -1538,10 +1503,8 @@ private fun LayerRowContent(
     onCheckedChange: (Boolean) -> Unit,
     enabled: Boolean,
     subtitle: StringResource?,
-    expandable: Boolean,
     expanded: Boolean,
     onExpandToggle: () -> Unit,
-    onLongClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
     Row(
@@ -1550,20 +1513,11 @@ private fun LayerRowContent(
         modifier =
             Modifier
                 .fillMaxWidth()
-                // combinedClickable rather than toggleable, which has no long-press slot. The
-                // row must stay long-pressable when disabled (the camera row explains why it is
-                // unavailable), so the gestures are enabled regardless and only the tap is gated.
-                .semantics {
-                    toggleableState = ToggleableState(checked)
-                    // The gestures stay live so the row can still be long-pressed, which means
-                    // the row itself must say it is disabled; only the visual Switch did.
-                    if (!enabled) disabled()
-                }
-                .combinedClickable(
+                .toggleable(
+                    value = checked,
+                    enabled = enabled,
                     role = Role.Switch,
-                    onLongClickLabel = stringResource(Res.string.layer_help_long_click_label),
-                    onLongClick = onLongClick,
-                    onClick = { if (enabled) onCheckedChange(!checked) },
+                    onValueChange = onCheckedChange,
                 )
                 .padding(vertical = 8.dp),
     ) {
@@ -1586,21 +1540,19 @@ private fun LayerRowContent(
                 )
             }
         }
-        if (expandable) {
-            // Its own click target inside the clickable row: tapping the chevron opens the
-            // options, tapping anywhere else still toggles the layer.
-            IconButton(onClick = onExpandToggle) {
-                Icon(
-                    imageVector =
-                        if (expanded) {
-                            Icons.Filled.KeyboardArrowUp
-                        } else {
-                            Icons.Filled.KeyboardArrowDown
-                        },
-                    contentDescription = formattedStringResource(Res.string.layer_param_expand, ""),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
+        // Its own click target inside the toggleable row: tapping the chevron opens the
+        // options, tapping anywhere else still toggles the layer.
+        IconButton(onClick = onExpandToggle) {
+            Icon(
+                imageVector =
+                    if (expanded) {
+                        Icons.Filled.KeyboardArrowUp
+                    } else {
+                        Icons.Filled.KeyboardArrowDown
+                    },
+                contentDescription = formattedStringResource(Res.string.layer_param_expand, ""),
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
         }
         Switch(checked = checked, onCheckedChange = null, enabled = enabled)
     }
@@ -1672,95 +1624,25 @@ private fun parameterOptionDescription(option: String): StringResource =
         else -> Res.string.layer_param_altaz_grid_density_fine_desc
     }
 
-/**
- * What the long-press popup on a layer row says: what the layer draws, and (when it has any)
- * what the user can change about it.
- */
-private class LayerHelp(
-    val description: StringResource,
-    val options: StringResource? = null,
-)
-
-private fun layerHelp(id: LayerId): LayerHelp =
+private fun layerDescription(id: LayerId): StringResource =
     when (id) {
-        CatalogLayers.STARS_LAYER_ID ->
-            LayerHelp(Res.string.layer_help_stars, Res.string.layer_help_options_stars)
-        CatalogLayers.CONSTELLATIONS_LAYER_ID -> LayerHelp(Res.string.layer_help_constellations)
-        CatalogLayers.DEEP_SKY_LAYER_ID -> LayerHelp(Res.string.layer_help_deep_sky)
-        SolarSystemLayer.LAYER_ID ->
-            LayerHelp(
-                Res.string.layer_help_solar_system,
-                Res.string.layer_help_options_solar_system,
-            )
-        MeteorShowerLayer.LAYER_ID ->
-            LayerHelp(
-                Res.string.layer_help_meteor_showers,
-                Res.string.layer_help_options_meteor_showers,
-            )
-        SatelliteLayer.LAYER_ID ->
-            LayerHelp(Res.string.layer_help_satellites, Res.string.layer_help_options_satellites)
-        GridLayer.LAYER_ID ->
-            LayerHelp(Res.string.layer_help_grid, Res.string.layer_help_options_grid)
-        HorizonLayer.LAYER_ID -> LayerHelp(Res.string.layer_help_horizon)
-        EclipticLayer.LAYER_ID -> LayerHelp(Res.string.layer_help_ecliptic)
-        AltAzGridLayer.LAYER_ID ->
-            LayerHelp(Res.string.layer_help_altaz_grid, Res.string.layer_help_options_altaz_grid)
-        else -> error("No help text for layer ${id.id}")
+        CatalogLayers.STARS_LAYER_ID -> Res.string.layer_help_stars
+        CatalogLayers.CONSTELLATIONS_LAYER_ID -> Res.string.layer_help_constellations
+        CatalogLayers.DEEP_SKY_LAYER_ID -> Res.string.layer_help_deep_sky
+        SolarSystemLayer.LAYER_ID -> Res.string.layer_help_solar_system
+        MeteorShowerLayer.LAYER_ID -> Res.string.layer_help_meteor_showers
+        SatelliteLayer.LAYER_ID -> Res.string.layer_help_satellites
+        GridLayer.LAYER_ID -> Res.string.layer_help_grid
+        HorizonLayer.LAYER_ID -> Res.string.layer_help_horizon
+        EclipticLayer.LAYER_ID -> Res.string.layer_help_ecliptic
+        AltAzGridLayer.LAYER_ID -> Res.string.layer_help_altaz_grid
+        else -> error("No description for layer ${id.id}")
     }
 
-/** The popup a long-press on a layer row opens. */
-@Composable
-private fun LayerHelpDialog(
-    icon: DrawableResource,
-    label: StringResource,
-    help: LayerHelp,
-    onDismiss: () -> Unit,
-    // Null inside the sheet itself, where the options are already a tap away.
-    onCustomize: (() -> Unit)? = null,
-) {
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        icon = { Icon(painterResource(icon), contentDescription = null) },
-        title = { Text(stringResource(label)) },
-        text = {
-            Column(Modifier.verticalScroll(rememberScrollState())) {
-                Text(stringResource(help.description), style = MaterialTheme.typography.bodyMedium)
-                if (help.options != null) {
-                    Text(
-                        stringResource(Res.string.layer_help_customizable),
-                        style = MaterialTheme.typography.labelLarge,
-                        modifier = Modifier.padding(top = 16.dp, bottom = 4.dp),
-                    )
-                    Text(
-                        stringResource(help.options),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    if (onCustomize == null) {
-                        Text(
-                            stringResource(Res.string.layer_help_expand_hint),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.padding(top = 8.dp),
-                        )
-                    }
-                }
-            }
-        },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(Res.string.layer_help_close)) }
-        },
-        dismissButton =
-            if (help.options != null && onCustomize != null) {
-                {
-                    TextButton(onClick = onCustomize) {
-                        Text(stringResource(Res.string.layer_help_customize))
-                    }
-                }
-            } else {
-                null
-            },
-    )
-}
+/** Row keys for the Display group, which has no [LayerId]s; see `expandRow`. */
+private const val DISPLAY_SKY_GRADIENT_KEY = "display:sky_gradient"
+private const val DISPLAY_HUD_KEY = "display:hud"
+private const val DISPLAY_CAMERA_KEY = "display:camera"
 
 /** Core object layers — `always` in the rail (D56). */
 private val RAIL_ALWAYS_IDS: List<LayerId> =
@@ -1880,7 +1762,7 @@ internal fun railSlotsThatFit(
 private class RailDisplayItem(
     val icon: DrawableResource,
     val label: StringResource,
-    val help: LayerHelp,
+    val key: String,
     val checked: Boolean,
     val onClick: () -> Unit,
     val modifier: Modifier = Modifier,

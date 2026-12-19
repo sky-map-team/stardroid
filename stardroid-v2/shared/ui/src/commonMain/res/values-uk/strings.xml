@@ -107,29 +107,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Відображає реальну камеру позаду Sky Map, щоб намальоване зоряне небо накладалося на справжнє. Потрібні датчики руху.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Кольори зір: забарвлювати яскраві зорі в їхній справжній колір.\nСяйво яскравих зір: м\'яке сяйво навколо найяскравіших зір і планет.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Розмір дисків: наскільки великими малюються Сонце, Місяць і планети.\nСповіщення про затемнення: сповіщення перед місячним або сонячним затемненням.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">Сповіщення про прольоти: сповіщення перед найкращим видимим прольотом щоночі.</string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">
-    Сповіщення про максимуми: сповіщення ввечері в день, коли зорепад досягає річного максимуму.
-    </string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Кількість ліній: лінія кожні 3, 2 або 1 годину та кожні 30°, 15° або 10°.
-Яскравість ліній: звичайна, яскравіша або найяскравіша (для сутінок, денного світла чи засвіченого неба).
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Кількість ліній: 8, 12 або 24 лінії напрямку.
-Яскравість ліній: звичайна, ясна чи найяскравіша для сутінків, дня або неба із сильним світловим забрудненням.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Що можна налаштувати</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Торкніться стрілки в рядку, щоб змінити це.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Налаштувати</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Зрозуміло</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Показати, що це робить</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Шари</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Об\'єкти</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Довідкові лінії</string>

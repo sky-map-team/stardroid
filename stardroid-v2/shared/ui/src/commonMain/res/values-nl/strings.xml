@@ -109,32 +109,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Toont de live camera achter de sterrenhemel zodat de getekende hemel over de echte wordt gelegd. Heeft bewegingssensoren nodig.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Sterkleuren: geef heldere sterren hun ware kleur.\nGloed van heldere sterren: een zachte gloed rond de helderste sterren en planeten.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Schijfgrootte: hoe groot de Zon, Maan en planeten worden getekend.
-Verduisteringsmeldingen: een melding voorafgaand aan een maan- of zonsverduistering.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">
-    Passagemeldingen: een melding voorafgaand aan de best zichtbare passage elke nacht.
-    </string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">
-    Piekwaarschuwingen: een melding op de avond dat een zwerm zijn jaarlijkse piek bereikt.
-    </string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Lijndichtheid: een lijn om de 3, 2 of 1 uur en om de 30°, 15° of 10°.
-Lijnbeschikbaarheid: normaal, helder of helderst, voor schemering, daglicht of lichtveruilde hemels.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Lijntelling: 8, 12 of 24 richtinglijnen.
-Lijnhelderheid: normaal, helder of helderst, voor de schemering, daglicht of een door licht vervuilde hemel.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Wat je kunt aanpassen</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Tik op de pijl in de rij om dit te wijzigen.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Aanpassen</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Begrepen</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Laat zien wat dit doet</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Lagen</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Objecten</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Referentie</string>

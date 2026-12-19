@@ -72,7 +72,6 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.catalog.ObjectInfo
-import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelState
 import com.google.android.stardroid.ui.calibration.CompassCalibrationViewModel
@@ -710,8 +709,8 @@ fun MapScreen(
                     layersSheetFocus = null
                     showLayersSheet = true
                 },
-                onCustomizeLayer = {
-                    layersSheetFocus = it.id
+                onOpenLayerOptions = {
+                    layersSheetFocus = it
                     showLayersSheet = true
                 },
                 onOpenOverflow = { showOverflowSheet = true },
@@ -779,7 +778,7 @@ fun MapScreen(
                     showLayersSheet = false
                     layersSheetFocus = null
                 },
-                expandLayer = layersSheetFocus?.let { LayerId(it) },
+                expandRow = layersSheetFocus,
                 arModeOn = arModeOn,
                 hasCamera = hasArCamera,
                 sensorsAvailable = mapViewModel.sensorsAvailable,
