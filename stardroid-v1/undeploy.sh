@@ -18,4 +18,4 @@ for arg in "$@"; do
   esac
 done
 
-adb $ADB_FLAGS uninstall com.google.android.stardroid
+adb $ADB_FLAGS uninstall com.google.android.stardroid.classic

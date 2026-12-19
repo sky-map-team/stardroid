@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Please add  translation_description="" attributes to Strings to assist the translators. -->
 <resources>
-    <string name="app_name" translation_description="Application Title">Sky Map</string>
+    <string name="app_name" translation_description="Application Title">Classic Sky Map</string>
     <string name="menu_settings" translation_description="Settings menu item in the options menu">Settings</string>
     <string name="menu_search" translation_description="Search menu item in the options menu">Search</string>
     <string name="cancel" translation_description="Generic cancel button label used in dialogs">Cancel</string>
@@ -92,7 +92,7 @@
     <string name="menu_credits" translation_description="menu item to show \'Credits\' box">Credits</string>
     <string name="credits_dialog_title" translation_description="Title of the credits dialog showing acknowledgements and contributors">Credits</string>
     <string name="menu_help" translation_description="menu item to show \'Help\' box">Help</string>
-    <string name="help_dialog_title" translation_description="Title of the help dialog">Help for Sky Map</string>
+    <string name="help_dialog_title" translation_description="Title of the help dialog">Help for Classic Sky Map</string>
     <string name="set_manual" translation_description="Toast message shown when the user switches to manual (touch-drag) mode">Switching to manual mode</string>
     <string name="set_auto" translation_description="Toast message shown when the user switches to automatic (sensor/gyroscope) mode">Switching to automatic mode</string>
     <string name="menu_toggle_dim" translation_description="Menu item to toggle night mode (red tint that preserves night vision)">Toggle night mode</string>

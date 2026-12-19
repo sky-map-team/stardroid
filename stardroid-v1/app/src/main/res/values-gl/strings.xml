@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Please add  translation_description="" attributes to Strings to assist the translators. -->
 <resources>
-    <string name="app_name" translation_description="Application Title">Sky Map</string>
     <string name="menu_settings" translation_description="Settings menu item in the options menu">Axustes</string>
     <string name="menu_search" translation_description="Search menu item in the options menu">Buscar</string>
     <string name="cancel" translation_description="Generic cancel button label used in dialogs">Cancelar</string>
