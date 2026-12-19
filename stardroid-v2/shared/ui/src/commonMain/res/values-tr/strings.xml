@@ -111,29 +111,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Gökyüzü haritasının arkasında canlı kamerayı gösterir, böylece çizilen gökyüzü gerçeğinin üzerine biner. Hareket sensörleri gerektirir.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Yıldız renkleri: parlak yıldızları gerçek renklerine göre renklendirir.\nParlak yıldız ışıltısı: en parlak yıldızların ve gezegenlerin çevresinde yumuşak bir ışıltı.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Disk boyutu: Güneş, Ay ve gezegenlerin ne kadar büyük çizileceği.
-Tutulma uyarıları: Ay veya güneş tutulmasından önce bir bildirim.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">Geçiş uyarıları: her gecenin en iyi görünen geçişinden önce bir bildirim.</string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">
-    Zirve uyarıları: bir meteor yağmurunun yıllık zirvesine ulaştığı akşam bir bildirim.
-    </string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Çizgi sayısı: Her 3, 2 veya 1 saatte ve her 30°, 15° veya 10°\'de bir çizgi.
-Çizgi parlaklığı: Alacakaranlık, gündüz veya ışık kirliliği olan gökyüzü için normal, parlak veya en parlak.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Çizgi sayısı: 8, 12 veya 24 yön çizgisi.\nÇizgi parlaklığı: alacakaranlık, gündüz veya ışık kirliliği olan gökyüzü için normal, parlak veya en parlak.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Neleri özelleştirebilirsiniz</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Bunları değiştirmek için satırdaki ok simgesine dokunun.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Özelleştir</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Anladım</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Bunun ne işe yaradığını göster</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Katmanlar</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Cisimler</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Referans</string>

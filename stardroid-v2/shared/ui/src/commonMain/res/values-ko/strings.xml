@@ -87,21 +87,6 @@
     <string name="layer_help_sky_gradient" translation_description="Long-press explanation of the sky coloring toggle.">시간대에 맞춰 하늘 색상을 낮에는 밝고 밤에는 어둡게 음영 처리하고 지면 색상을 표현합니다.</string>
     <string name="layer_help_hud" translation_description="Long-press explanation of the pointing readout toggle.">휴대전화가 향하고 있는 방향: 나침반 방향과 고도를 표시합니다.</string>
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">실제 하늘 위에 그려진 밤하늘이 겹쳐 보이도록 밤하늘 뒤에 실시간 카메라 화면을 표시합니다. 모션 센서가 필요합니다.</string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">별 색상: 밝은 별에 실제 색상을 입힙니다.\n밝은 별 빛무리: 가장 밝은 별과 행성 주위에 은은한 빛을 더합니다.</string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">원반 크기: 태양, 달, 행성이 그려지는 크기입니다.\n일식/월식 알림: 월식 또는 일식 전에 알림을 받습니다.</string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">패스 알림: 매일 밤 가장 잘 보이는 패스 직전에 알림을 보냅니다.</string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">극대기 알림: 유성우가 연중 최고조에 달하는 저녁에 알림을 보냅니다.</string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    선 개수: 3시간, 2시간 또는 1시간마다, 그리고 30°, 15° 또는 10°마다 선 표시.
-선 밝기: 박명, 주간 또는 광공해 하늘을 위한 보통, 밝음 또는 가장 밝음.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">선 개수: 8개, 12개 또는 24개의 방향 선.
-선 밝기: 박명, 주간 또는 광해 지역의 하늘을 위한 보통, 밝음 또는 가장 밝음.</string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">맞춤 설정 가능한 항목</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">이 항목을 변경하려면 행의 화살표를 누르세요.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">맞춤 설정</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">확인</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">이 기능의 용도 보기</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">레이어</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">천체</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">참조</string>

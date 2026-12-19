@@ -86,30 +86,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     แสดงภาพจากกล้องถ่ายรูปจริงไว้ด้านหลังแผนที่ดาว เพื่อให้เส้นแผนที่ดาวทับซ้อนกับท้องฟ้าจริง ต้องใช้เซ็นเซอร์จับการเคลื่อนไหว
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    สีของดาว: เติมสีให้ดาวสว่างตามสีจริง\nแสงเรืองของดาวสว่าง: แสงเรืองนุ่มนวลรอบดาวฤกษ์และดาวเคราะห์ที่สว่างที่สุด
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    ขนาดแผ่นดิสก์: ขนาดที่วาดดวงอาทิตย์ ดวงจันทร์ และดาวเคราะห์ต่างๆ
-การแจ้งเตือนอุปราคา: การแจ้งเตือนก่อนเกิดสุริยุปราคาหรือจันทรุปราคา
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">
-    การแจ้งเตือนการโคจรผ่าน: การแจ้งเตือนก่อนการโคจรผ่านที่มองเห็นได้ดีที่สุดในแต่ละคืน
-    </string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">การแจ้งเตือนช่วงพีค: การแจ้งเตือนในเย็นวันที่ฝนดาวตกถึงจุดสูงสุดประจำปี</string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    จำนวนเส้น: เส้นทุกๆ 3, 2 หรือ 1 ชั่วโมง และทุกๆ 30°, 15° หรือ 10°
-ความสว่างของเส้น: ปกติ, สว่าง หรือสว่างที่สุด สำหรับท้องฟ้าในเวลาพลบค่ำ, กลางวัน หรือมีมลภาวะทางแสง
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    จำนวนเส้น: 8, 12 หรือ 24 เส้นทิศทาง
-ความสว่างของเส้น: ปกติ สว่าง หรือสว่างที่สุด สำหรับท้องฟ้าช่วงพลบค่ำ กลางวัน หรือมีมลภาวะทางแสง
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">สิ่งที่คุณสามารถปรับแต่งได้</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">แตะลูกศรบนแถวเพื่อเปลี่ยนการตั้งค่าเหล่านี้</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">ปรับแต่ง</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">เข้าใจแล้ว</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">แสดงว่าสิ่งนี้ทำหน้าที่อะไร</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">เลเยอร์</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">วัตถุ</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">อ้างอิง</string>

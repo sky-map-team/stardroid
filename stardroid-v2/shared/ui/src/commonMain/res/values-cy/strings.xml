@@ -109,27 +109,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Dangos y camera fyw y tu ôl i Sky Map fel bod y awyr wedi\'i ddwyn yn gorgyffwrdd â\'r un go iawn. Mae angen synwyryddion symudiad.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Lliwiau sêr: arlliwio sêr disglair yn ôl eu gwir liw.\nLlewyrch sêr disglair: llewyrch meddal o amgylch y sêr a\'r planedau disgleiriaf.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Maint y ddisg: pa mor fawr y mae\'r Haul, y Lleuad a\'r planedau\'n cael eu darlunio.\nRhybuddion eclips: hysbysiad cyn eclips lleuad neu haul.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">Rhybuddion pasio: hysbysiad cyn y pas amlycaf bob nos.</string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">Rhybuddion uwchbwynt: hysbysiad noswaith uwchbwynt blynyddol y gawod.</string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Cyfrif llinellau: llinell bob 3, 2 neu 1 awr a bob 30°, 15° neu 10°.
-Disgleirdeb llinellau: arferol, llachar neu fwyaf llachar, ar gyfer awyr gyfnos, golau dydd neu lygredig gan olau.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Cyfrif llinellau: 8, 12 neu 24 llinell gyfeiriad.
-Disgleirdeb llinellau: arferol, llachar neu fwyaf llachar, ar gyfer awyr cyfnos, dydd neu awyr wedi\'i llygru gan olau.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Yr hyn y gallwch ei addasu</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Tapiwch y saeth ar y rhes i newid y rhain.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Addasu</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Deall</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Dangos beth mae hwn yn ei wneud</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Haenau</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Gwrthrychau</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Cyfeirnod</string>
