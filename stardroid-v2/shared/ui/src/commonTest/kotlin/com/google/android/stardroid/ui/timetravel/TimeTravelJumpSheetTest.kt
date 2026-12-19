@@ -81,4 +81,33 @@ class TimeTravelJumpSheetTest {
         assertEquals(TimeAway.Days(2), timeAway(48.hours))
         assertEquals(TimeAway.Days(30), timeAway(29.days + 13.hours))
     }
+
+    @Test
+    fun tonightSortsSoonestFirstWithNowOnTopAndUnresolvedLast() {
+        val tonight = TimeTravelEvents.ALL.filter { jumpGroup(it, wallNow) == JumpGroup.TONIGHT }
+        val times =
+            mapOf(
+                TimeTravelEventType.NOW to wallNow + 5.days,
+                TimeTravelEventType.NEXT_SUNSET to wallNow + 23.hours,
+                TimeTravelEventType.NEXT_SUNRISE to wallNow + 15.hours,
+            )
+        assertEquals(
+            listOf(
+                TimeTravelEventType.NOW,
+                TimeTravelEventType.NEXT_SUNRISE,
+                TimeTravelEventType.NEXT_SUNSET,
+            ),
+            inTimeOrder(tonight) { times[it.type] }.map { it.type },
+        )
+        assertEquals(
+            listOf(
+                TimeTravelEventType.NOW,
+                TimeTravelEventType.NEXT_SUNSET,
+                TimeTravelEventType.NEXT_SUNRISE,
+            ),
+            inTimeOrder(tonight) {
+                if (it.type == TimeTravelEventType.NEXT_SUNRISE) null else times[it.type]
+            }.map { it.type },
+        )
+    }
 }

@@ -752,6 +752,9 @@ What changes:
   already is), *Coming up* (dated, future), *From the past* (historical). The flat dropdown
   put a 1969 Moon landing adjacent to tonight's sunset.
 - **Relative times on the computed rows** ("in 2.3 h"), because that is the question.
+  *Tonight* is sorted soonest first, Now on top (decided 2026-12-19: sunset listed above an
+  earlier sunrise read as a bug). It sorts once all its rows have resolved, so they move at most
+  once.
 - **Past events go under *From the past*** rather than greying out (the grouping says it). A
   row greys out only while it resolves, or for good when there is nothing to go to, with the
   reason ("The sun will not set…") in place of the old snackbar.

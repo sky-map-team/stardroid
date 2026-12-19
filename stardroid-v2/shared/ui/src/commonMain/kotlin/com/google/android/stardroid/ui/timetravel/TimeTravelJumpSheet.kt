@@ -81,6 +81,8 @@ import com.google.android.stardroid.ui.resources.time_travel_ok
 import com.google.android.stardroid.ui.resources.time_travel_pick_date
 import com.google.android.stardroid.ui.resources.time_travel_pick_time
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.coroutineScope
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDateTime
@@ -157,9 +159,16 @@ internal fun timeAway(ahead: Duration): TimeAway =
         else -> TimeAway.Days((ahead / 1.days).roundToInt())
     }
 
-private sealed interface Resolution {
-    data object Loading : Resolution
+/** [events] soonest first by [timeOf], with Now kept at the top and those with no time last. */
+internal fun inTimeOrder(
+    events: List<TimeTravelEvent>,
+    timeOf: (TimeTravelEvent) -> Instant?,
+): List<TimeTravelEvent> {
+    val (now, rest) = events.partition { it.type == TimeTravelEventType.NOW }
+    return now + rest.sortedWith(compareBy(nullsLast()) { timeOf(it) })
+}
 
+private sealed interface Resolution {
     data object Unresolved : Resolution
 
     data class Resolved(
@@ -188,6 +197,26 @@ fun TimeTravelJumpSheet(
     // Read here, on the main thread; every row searches from the same place.
     val context = remember { viewModel.resolveContext() }
     val groups = remember(wallNow) { jumpGroups(TimeTravelEvents.ALL, wallNow) }
+    // Off the main thread, as eclipse searches can take a while; an event is absent until done.
+    val resolutions by produceState(emptyMap<TimeTravelEvent, Resolution>(), from, context) {
+        coroutineScope {
+            for (event in TimeTravelEvents.ALL) {
+                launch {
+                    val resolution =
+                        withContext(Dispatchers.Default) {
+                            viewModel.resolveDestination(
+                                event.type,
+                                event.timestamp,
+                                event.searchTarget,
+                                from,
+                                context,
+                            )
+                        }?.let(Resolution::Resolved) ?: Resolution.Unresolved
+                    value = value + (event to resolution)
+                }
+            }
+        }
+    }
     var target by rememberSaveable(stateSaver = instantSaver) { mutableStateOf(from) }
     val dateFormatter = rememberDateFormatter()
     val timeFormatter = rememberTimeFormatter()
@@ -243,7 +272,16 @@ fun TimeTravelJumpSheet(
                     Text(stringResource(Res.string.time_travel_go))
                 }
             }
-            for ((group, events) in groups) {
+            for ((group, listed) in groups) {
+                // Tonight sorts by time once all of it is in, so its rows move at most once.
+                val events =
+                    if (group == JumpGroup.TONIGHT && listed.all { it in resolutions }) {
+                        inTimeOrder(listed) {
+                            (resolutions[it] as? Resolution.Resolved)?.destination?.time
+                        }
+                    } else {
+                        listed
+                    }
                 Text(
                     stringResource(group.title),
                     style = MaterialTheme.typography.labelLarge,
@@ -251,7 +289,7 @@ fun TimeTravelJumpSheet(
                     modifier = Modifier.padding(start = 24.dp, end = 24.dp, top = 16.dp),
                 )
                 for (event in events) {
-                    EventRow(event, from, context, viewModel, formatter) { destination ->
+                    EventRow(event, resolutions[event], from, formatter) { destination ->
                         // Now is the wall clock at the tap, not when the sheet opened.
                         val time =
                             if (event.type == TimeTravelEventType.NOW) {
@@ -370,34 +408,21 @@ private fun PickerButton(
 }
 
 /**
- * One event, resolved off the main thread (eclipse searches can take a while). It is greyed and
- * untappable until resolved, and stays so with the reason when there is nothing to go to.
+ * One event: greyed and untappable while [resolution] is null (still resolving), and for good,
+ * with the reason, when there is nothing to go to.
  */
 @Composable
 private fun EventRow(
     event: TimeTravelEvent,
+    resolution: Resolution?,
     from: Instant,
-    context: ResolveContext,
-    viewModel: TimeTravelViewModel,
     formatter: (Instant) -> String,
     onPick: (TimeTravelDestination) -> Unit,
 ) {
-    val resolution by produceState<Resolution>(Resolution.Loading, event, from) {
-        value =
-            withContext(Dispatchers.Default) {
-                viewModel.resolveDestination(
-                    event.type,
-                    event.timestamp,
-                    event.searchTarget,
-                    from,
-                    context,
-                )
-            }?.let(Resolution::Resolved) ?: Resolution.Unresolved
-    }
     val resolved = resolution as? Resolution.Resolved
     val supporting: String? =
         when (val r = resolution) {
-            Resolution.Loading -> null
+            null -> null
             Resolution.Unresolved -> stringResource(unresolvedMessage(event.type))
             is Resolution.Resolved ->
                 when (event.type) {
