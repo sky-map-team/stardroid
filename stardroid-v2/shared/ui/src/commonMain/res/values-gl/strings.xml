@@ -88,13 +88,8 @@
     <string name="layer_param_disc_size_auto_desc">Mantén un tamaño fixo en pantalla ao facer zoom, logo cambia ao tamaño real.</string>
     <string name="layer_param_expand">Amosar opcións para %1$s</string>
     <string name="search_hint" translation_description="Placeholder text in the search field showing example search targets.">p. ex. Marte ou M31</string>
-    <string name="time_travel_title" translation_description="Title of the time travel dialog.">Viaxe no tempo</string>
-    <string name="time_travel_visiting" translation_description="Readout in the time travel dialog showing the currently chosen destination date and time. %1$s is the formatted date and time.">Visitando: %1$s</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">Establecer data</string>
     <string name="time_travel_pick_time" translation_description="Button in the time travel dialog that opens a time picker.">Establecer hora</string>
-    <string name="time_travel_select_event" translation_description="Placeholder hint for the dropdown list of popular astronomical events in the time travel dialog.">Seleccionar un evento popular…</string>
-    <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Ir</string>
-    <string name="time_travel_from_now" translation_description="Button that starts time travel from the present moment, letting the user play time forward or backward from now.">Comezar dende agora</string>
     <string name="time_travel_ok" translation_description="Confirmation button in the date and time pickers.">Aceptar</string>
     <string name="time_travel_cancel" translation_description="Button that closes a time travel dialog without doing anything.">Cancelar</string>
     <string name="time_travel_pause" translation_description="Player button that freezes time travel playback. Rendered as a pause symbol.">❚❚</string>

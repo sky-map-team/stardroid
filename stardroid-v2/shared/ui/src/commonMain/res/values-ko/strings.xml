@@ -238,13 +238,8 @@
     <string name="layer_param_expand">%1$s에 대한 옵션 표시</string>
     <string name="search_hint" translation_description="Placeholder text in the search field showing example search targets.">예: 화성 또는 M31</string>
     <string name="search_standing_on_earth" translation_description="Friendly message shown when the user searches for Earth, which cannot be pointed at because they are standing on it.">지금 딛고 서 계신 곳입니다!</string>
-    <string name="time_travel_title">시간 여행</string>
-    <string name="time_travel_visiting" translation_description="Readout in the time travel dialog showing the currently chosen destination date and time. %1$s is the formatted date and time.">방문 중: %1$s</string>
     <string name="time_travel_pick_date" translation_description="Button in the time travel dialog that opens a date picker.">날짜 설정</string>
     <string name="time_travel_pick_time" translation_description="Button in the time travel dialog that opens a time picker.">시간 설정</string>
-    <string name="time_travel_select_event" translation_description="Placeholder hint for the dropdown list of popular astronomical events in the time travel dialog.">인기 이벤트 선택…</string>
-    <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">이동</string>
-    <string name="time_travel_from_now" translation_description="Button that starts time travel from the present moment, letting the user play time forward or backward from now.">지금부터 시작</string>
     <string name="time_travel_ok" translation_description="Confirmation button in the date and time pickers.">확인</string>
     <string name="time_travel_cancel">취소</string>
     <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->

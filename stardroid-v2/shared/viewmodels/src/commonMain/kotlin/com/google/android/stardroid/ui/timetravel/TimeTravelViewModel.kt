@@ -425,7 +425,7 @@ class TimeTravelViewModel(
     ) {
         trackTravel(eventKey)
         timeController.goTimeTravel(target)
-        recentre(target)
+        recentreToContain(target)
         _effects.tryEmit(TravelEffect.Travel(target))
         searchJob?.cancel()
         if (searchTarget != null) {
@@ -440,7 +440,15 @@ class TimeTravelViewModel(
         }
     }
 
-    /** v1's "Start from now": travel to the present instant, frozen — no effects, as in v1. */
+    /**
+     * The clock button: starts a trip at the present instant, paused, so the player opens on now.
+     * Mid-trip it changes nothing, so reopening the player keeps the time travelled to.
+     */
+    fun enter() {
+        if (state.value == TimeTravelState.REAL_TIME) goToNow()
+    }
+
+    /** Travel to the present instant, frozen, with no effects (v1's "Start from now"). */
     fun goToNow() {
         trackTravel("now")
         searchJob?.cancel()
@@ -519,6 +527,18 @@ class TimeTravelViewModel(
 
     private fun recentre(centre: Instant) {
         _window.value = windowAround(centre, _span.value)
+    }
+
+    /**
+     * Recentres on [time], widening to the day span when the Tonight window around it would leave
+     * it out (a daytime solar eclipse), so a jump arrives with the thumb on the track.
+     */
+    private fun recentreToContain(time: Instant) {
+        recentre(time)
+        if (time !in _window.value) {
+            _span.value = ScrubberSpan.ONE_DAY
+            recentre(time)
+        }
     }
 
     private fun windowAround(

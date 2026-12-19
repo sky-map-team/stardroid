@@ -17,8 +17,9 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
@@ -33,27 +34,15 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.ArrowDropDown
 import androidx.compose.material.icons.filled.Close
+import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.KeyboardArrowDown
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.DatePicker
-import androidx.compose.material3.DatePickerDialog
-import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.ExposedDropdownMenuAnchorType
-import androidx.compose.material3.ExposedDropdownMenuBox
-import androidx.compose.material3.ExposedDropdownMenuDefaults
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.TimePicker
 import androidx.compose.material3.minimumInteractiveComponentSize
-import androidx.compose.material3.rememberDatePickerState
-import androidx.compose.material3.rememberTimePickerState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -62,70 +51,50 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.Saver
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.CornerRadius
-import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.time.TimeTravelClock
-import com.google.android.stardroid.time.TimeTravelEvent
-import com.google.android.stardroid.time.TimeTravelEventType
-import com.google.android.stardroid.time.TimeTravelEvents
-import com.google.android.stardroid.ui.common.formattedStringResource
 import com.google.android.stardroid.ui.common.rememberDateTimeFormatter
-import com.google.android.stardroid.ui.common.rememberIs24HourClock
 import com.google.android.stardroid.ui.map.TimeTravelAnchor
 import com.google.android.stardroid.ui.map.scrubChromeAlpha
 import com.google.android.stardroid.ui.map.scrubSheetAlpha
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.time_travel_10minute_speed
 import com.google.android.stardroid.ui.resources.time_travel_10minute_speed_back
-import com.google.android.stardroid.ui.resources.time_travel_cancel
 import com.google.android.stardroid.ui.resources.time_travel_collapse
 import com.google.android.stardroid.ui.resources.time_travel_day_speed
 import com.google.android.stardroid.ui.resources.time_travel_day_speed_back
 import com.google.android.stardroid.ui.resources.time_travel_exit
 import com.google.android.stardroid.ui.resources.time_travel_expand
-import com.google.android.stardroid.ui.resources.time_travel_from_now
-import com.google.android.stardroid.ui.resources.time_travel_go
 import com.google.android.stardroid.ui.resources.time_travel_hour_speed
 import com.google.android.stardroid.ui.resources.time_travel_hour_speed_back
+import com.google.android.stardroid.ui.resources.time_travel_jump_action
 import com.google.android.stardroid.ui.resources.time_travel_minute_speed
 import com.google.android.stardroid.ui.resources.time_travel_minute_speed_back
-import com.google.android.stardroid.ui.resources.time_travel_ok
 import com.google.android.stardroid.ui.resources.time_travel_pause
 import com.google.android.stardroid.ui.resources.time_travel_pause_description
-import com.google.android.stardroid.ui.resources.time_travel_pick_date
-import com.google.android.stardroid.ui.resources.time_travel_pick_time
 import com.google.android.stardroid.ui.resources.time_travel_play
 import com.google.android.stardroid.ui.resources.time_travel_play_description
 import com.google.android.stardroid.ui.resources.time_travel_second_speed
 import com.google.android.stardroid.ui.resources.time_travel_second_speed_back
-import com.google.android.stardroid.ui.resources.time_travel_select_event
 import com.google.android.stardroid.ui.resources.time_travel_stopped
-import com.google.android.stardroid.ui.resources.time_travel_title
-import com.google.android.stardroid.ui.resources.time_travel_visiting
 import com.google.android.stardroid.ui.resources.time_travel_week_speed
 import com.google.android.stardroid.ui.resources.time_travel_week_speed_back
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDateTime
-import kotlinx.datetime.LocalTime
 import kotlinx.datetime.TimeZone
-import kotlinx.datetime.atStartOfDayIn
 import kotlinx.datetime.toInstant
-import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.time.ExperimentalTime
@@ -153,6 +122,7 @@ fun TimeTravelPlayer(
     anchorSelectable: Boolean,
     onAnchorSelected: (TimeTravelAnchor) -> Unit,
     onCollapse: () -> Unit,
+    onOpenJump: () -> Unit,
     onScrubbingChange: (Boolean) -> Unit = {},
 ) {
     val currentTime by viewModel.currentTime.collectAsStateWithLifecycle()
@@ -173,10 +143,15 @@ fun TimeTravelPlayer(
     DisposableEffect(Unit) { onDispose { currentOnScrubbingChange(false) } }
     val chrome by scrubChromeAlpha(scrubbing)
     val fill by scrubSheetAlpha(scrubbing)
-    val readoutCard by animateColorAsState(
-        if (scrubbing) MaterialTheme.colorScheme.surfaceContainerHigh else Color.Transparent,
+    // Solid while scrubbing, so the readout stays legible over the see-through player.
+    val readoutBox by animateColorAsState(
+        if (scrubbing) {
+            MaterialTheme.colorScheme.surfaceContainerHigh
+        } else {
+            playerContentColor(sweeping).copy(alpha = READOUT_BOX_ALPHA)
+        },
         animationSpec = tween(durationMillis = 120),
-        label = "scrubReadoutCard",
+        label = "readoutBox",
     )
     val faded = Modifier.graphicsLayer { alpha = chrome }
     val baseColor = playerColor(sweeping)
@@ -197,25 +172,42 @@ fun TimeTravelPlayer(
                     .padding(horizontal = 8.dp, vertical = 4.dp),
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Column(modifier = Modifier.weight(1f).padding(start = 8.dp)) {
-                    // Drawn, not laid out, so nothing shifts under the dragging finger.
-                    Box(
-                        Modifier.drawBehind {
-                            val pad = Offset(6.dp.toPx(), 2.dp.toPx())
-                            drawRoundRect(
-                                readoutCard,
-                                topLeft = -pad,
-                                size = Size(size.width + 2 * pad.x, size.height + 2 * pad.y),
-                                cornerRadius = CornerRadius(8.dp.toPx()),
-                            )
-                        },
+                // The whole column takes the tap, a comfortable target where the box alone is
+                // short; the box is what marks it as a control.
+                Column(
+                    modifier =
+                        Modifier
+                            .weight(1f)
+                            .clip(MaterialTheme.shapes.small)
+                            .clickable(
+                                onClickLabel = stringResource(Res.string.time_travel_jump_action),
+                                role = Role.Button,
+                                onClick = onOpenJump,
+                            ).padding(start = 4.dp, top = 2.dp, bottom = 2.dp),
+                ) {
+                    // A tonal box with a calendar icon, so the readout reads as the way to pick a
+                    // date or event. The icon leads: the date grows rightwards from it, so it
+                    // never moves as the readout ticks, and it stays apart from exit and collapse.
+                    Row(
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(6.dp),
+                        modifier =
+                            Modifier
+                                .clip(MaterialTheme.shapes.small)
+                                .background(readoutBox)
+                                .padding(horizontal = 8.dp, vertical = 4.dp),
                     ) {
+                        Icon(
+                            Icons.Filled.DateRange,
+                            contentDescription = null,
+                            modifier = Modifier.size(18.dp),
+                        )
                         ReadoutText(formatter(currentTime), animate = readoutAnimates(rate))
                     }
                     Text(
                         stringResource(rateLabel(rate)),
                         style = MaterialTheme.typography.bodySmall,
-                        modifier = faded,
+                        modifier = faded.padding(start = 8.dp),
                     )
                 }
                 IconButton(onClick = viewModel::returnToRealTime, modifier = faded) {
@@ -381,262 +373,14 @@ private fun playerContentColor(sweeping: Boolean): Color =
         MaterialTheme.colorScheme.onSurface
     }
 
-/**
- * v1's time-travel dialog in Compose: pick a date, a time, or an event, then Go —
- * or just "Start from now" if nothing was touched (v1's two-mode Go button).
- *
- * ExperimentalTime: `atStartOfDayIn` returns kotlin.time.Instant under the iOS compat build of
- * kotlinx-datetime (skymap.DatetimeCompat).
- */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class, ExperimentalTime::class)
-@Composable
-fun TimeTravelDialog(
-    viewModel: TimeTravelViewModel,
-    onUnresolved: (TimeTravelEventType) -> Unit,
-    onDismiss: () -> Unit,
-) {
-    val zone = remember { TimeZone.currentSystemDefault() }
-    val formatter = rememberDateTimeFormatter()
-    // Saved across configuration changes: rotating the device mustn't discard the date the user
-    // has been dialing in. Instant/event ride as their primitive forms (epoch millis, list index).
-    var target by
-        rememberSaveable(stateSaver = instantSaver) { mutableStateOf(viewModel.pickerSeed()) }
-    var userModified by rememberSaveable { mutableStateOf(false) }
-    var selectedEvent by
-        rememberSaveable(stateSaver = eventSaver) { mutableStateOf<TimeTravelEvent?>(null) }
-    // Resolved with the event: the next major shower aims at whichever shower it found.
-    var searchTargetId by rememberSaveable { mutableStateOf<String?>(null) }
-    var showDatePicker by rememberSaveable { mutableStateOf(false) }
-    var showTimePicker by rememberSaveable { mutableStateOf(false) }
-
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(Res.string.time_travel_title)) },
-        text = {
-            Column {
-                Text(
-                    formattedStringResource(Res.string.time_travel_visiting, formatter(target)),
-                    modifier = Modifier.padding(bottom = 12.dp),
-                )
-                // FlowRow rather than Row: long translations (e.g. Greek) can outgrow the
-                // dialog's width side by side, which squeezed the second button into an
-                // unreadably narrow, many-line sliver instead of simply wrapping.
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.padding(bottom = 12.dp),
-                ) {
-                    FilledTonalButton(
-                        onClick = { showDatePicker = true },
-                    ) { Text(stringResource(Res.string.time_travel_pick_date)) }
-                    FilledTonalButton(
-                        onClick = { showTimePicker = true },
-                    ) { Text(stringResource(Res.string.time_travel_pick_time)) }
-                }
-                EventPicker(
-                    selectedEvent = selectedEvent,
-                    pastAt = viewModel.wallTime(),
-                    onSelect = { event ->
-                        val resolved =
-                            viewModel.resolveDestination(
-                                event.type,
-                                event.timestamp,
-                                event.searchTarget,
-                            )
-                        if (resolved != null) {
-                            selectedEvent = event
-                            searchTargetId = resolved.searchTarget?.value
-                            target = resolved.time
-                            userModified = true
-                        } else {
-                            // Nothing to go to, so the destination stays put, as in v1.
-                            onUnresolved(event.type)
-                        }
-                    },
-                )
-            }
-        },
-        confirmButton = {
-            TextButton(
-                onClick = {
-                    if (userModified) {
-                        // The preset's resource entry name keys the analytics funnel;
-                        // locale-independent, unlike the display string.
-                        viewModel.goTo(
-                            target,
-                            eventKey =
-                                selectedEvent?.let {
-                                    it.displayNameRes.key
-                                },
-                            searchTarget =
-                                searchTargetId
-                                    ?.takeIf { selectedEvent != null }
-                                    ?.let(::CelestialObjectId),
-                        )
-                    } else {
-                        viewModel.goToNow()
-                    }
-                    onDismiss()
-                },
-            ) {
-                val label =
-                    if (userModified) Res.string.time_travel_go else Res.string.time_travel_from_now
-                Text(stringResource(label))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(Res.string.time_travel_cancel))
-            }
-        },
-    )
-
-    if (showDatePicker) {
-        // The picker works in UTC epoch-day millis; carry the picked calendar date over and
-        // keep the previously chosen local wall time (v1: date and time set independently).
-        // Seed with the local date at midnight UTC so the picker highlights the local day, not
-        // the UTC day of `target` (which can differ near midnight).
-        val initialMillis =
-            target
-                .toLocalDateTime(zone)
-                .date
-                .atStartOfDayIn(TimeZone.UTC)
-                .toEpochMilliseconds()
-        val pickerState =
-            rememberDatePickerState(
-                initialSelectedDateMillis = initialMillis,
-                // The default 1900..2100 is too narrow for a planetarium — open the range so the
-                // user can visit historical and far-future skies.
-                yearRange = TIME_TRAVEL_YEAR_RANGE,
-            )
-        DatePickerDialog(
-            onDismissRequest = { showDatePicker = false },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        pickerState.selectedDateMillis?.let { millis ->
-                            val date =
-                                Instant
-                                    .fromEpochMilliseconds(millis)
-                                    .toLocalDateTime(TimeZone.UTC)
-                                    .date
-                            val time = target.toLocalDateTime(zone).time
-                            target = LocalDateTime(date, time).toTravelInstant(zone)
-                            selectedEvent = null
-                            userModified = true
-                        }
-                        showDatePicker = false
-                    },
-                ) { Text(stringResource(Res.string.time_travel_ok)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showDatePicker = false }) {
-                    Text(stringResource(Res.string.time_travel_cancel))
-                }
-            },
-        ) {
-            DatePicker(state = pickerState)
-        }
-    }
-
-    if (showTimePicker) {
-        val local = target.toLocalDateTime(zone)
-        val is24Hour = rememberIs24HourClock()
-        val pickerState =
-            rememberTimePickerState(
-                initialHour = local.hour,
-                initialMinute = local.minute,
-                is24Hour = is24Hour,
-            )
-        AlertDialog(
-            // Wrap the wide M3 TimePicker so it isn't clipped inside the dialog's default width.
-            modifier = Modifier.width(IntrinsicSize.Min),
-            onDismissRequest = { showTimePicker = false },
-            text = { TimePicker(state = pickerState) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        target =
-                            LocalDateTime(
-                                local.date,
-                                LocalTime(pickerState.hour, pickerState.minute),
-                            ).toTravelInstant(zone)
-                        selectedEvent = null
-                        userModified = true
-                        showTimePicker = false
-                    },
-                ) { Text(stringResource(Res.string.time_travel_ok)) }
-            },
-            dismissButton = {
-                TextButton(onClick = { showTimePicker = false }) {
-                    Text(stringResource(Res.string.time_travel_cancel))
-                }
-            },
-        )
-    }
-}
-
-/** The popular-events dropdown; past fixed events grey out but stay selectable (v1). */
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun EventPicker(
-    selectedEvent: TimeTravelEvent?,
-    pastAt: Instant,
-    onSelect: (TimeTravelEvent) -> Unit,
-) {
-    var expanded by remember { mutableStateOf(false) }
-    ExposedDropdownMenuBox(expanded = expanded, onExpandedChange = { expanded = it }) {
-        OutlinedTextField(
-            value =
-                selectedEvent?.let { stringResource(it.displayNameRes) }
-                    ?: stringResource(Res.string.time_travel_select_event),
-            onValueChange = {},
-            readOnly = true,
-            trailingIcon = { ExposedDropdownMenuDefaults.TrailingIcon(expanded = expanded) },
-            modifier =
-                Modifier
-                    .menuAnchor(ExposedDropdownMenuAnchorType.PrimaryNotEditable)
-                    .fillMaxWidth(),
-        )
-        ExposedDropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            for (event in TimeTravelEvents.ALL) {
-                DropdownMenuItem(
-                    text = {
-                        Text(
-                            stringResource(event.displayNameRes),
-                            color =
-                                if (event.isPastAt(pastAt)) {
-                                    MaterialTheme.colorScheme.onSurfaceVariant
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                        )
-                    },
-                    onClick = {
-                        onSelect(event)
-                        expanded = false
-                    },
-                )
-            }
-        }
-    }
-}
-
 /** The DatePicker year span — wide enough for historical and far-future sky-watching. */
-private val TIME_TRAVEL_YEAR_RANGE = 1600..3000
+internal val TIME_TRAVEL_YEAR_RANGE = 1600..3000
 
 /** Persists a picked [Instant] across configuration changes as epoch millis. */
-private val instantSaver =
+internal val instantSaver =
     Saver<Instant, Long>(
         save = { it.toEpochMilliseconds() },
         restore = { Instant.fromEpochMilliseconds(it) },
-    )
-
-/** Persists the selected event across configuration changes as its index in [TimeTravelEvents]. */
-private val eventSaver =
-    Saver<TimeTravelEvent?, Int>(
-        save = { event -> event?.let { TimeTravelEvents.ALL.indexOf(it) } ?: -1 },
-        restore = { index -> TimeTravelEvents.ALL.getOrNull(index) },
     )
 
 /**
@@ -665,3 +409,6 @@ internal fun rateLabel(rateSecondsPerSecond: Double): StringResource =
         TimeTravelClock.SECONDS_PER_WEEK -> Res.string.time_travel_week_speed
         else -> Res.string.time_travel_stopped
     }
+
+/** The readout box's tint of the player's content colour, enough to read as a control. */
+private const val READOUT_BOX_ALPHA = 0.12f

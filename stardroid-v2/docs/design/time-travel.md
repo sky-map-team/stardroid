@@ -730,24 +730,32 @@ time plus something to look at. That is why the scrubber does not subsume it.
 What changes:
 
 - **The dialog becomes a sheet**, sibling to the Layers and ⋮ sheets (D57). It is the one
-  place to jump to a time, opened from the player: a **"Jump to…" pill** in the controls row
-  beside the anchor pill, and **tapping the date readout** as a shortcut.
+  place to jump to a time, opened by **tapping the date readout**. The readout sits in a tonal
+  box with a calendar icon before the date, so it reads as a control: the icon leads so it never
+  moves as the date ticks, and it stays apart from the exit (✕) and collapse (⌄) buttons on the
+  same row, which a ▾ would have been confused with. A separate "Jump to…" pill in the controls
+  row was planned; it is left out to try the readout alone (decided 2026-12-19), and comes back
+  if the events turn out hard to find.
 - **The clock button opens the player directly** (decided 2026-12-16), at now and paused, with
   no dialog first: the scrubber is the main way to move in time, and the old dialog put a
   choice and a tap ("Start from now") in front of it. Cancel and "Start from now" go; ✕ exits.
-  The events move one tap further away, which the pill makes up for; a sheet that opens
-  itself on the first trip was rejected as likely to grate. The pill fits because the span
-  pill moved between the end labels.
+  The events move one tap further away; a sheet that opens itself on the first trip was
+  rejected as likely to grate. Pressing the clock mid-trip only reopens the player.
 - **Pick date and pick time stay**, at the top of the sheet, reusing the current pickers.
+- **Every choice is a jump.** A picked date (at the clock's time of day), a picked time (on the
+  clock's date) or an event travels at once and closes the sheet; there is no Go button. Opening
+  the sheet pauses playback, since the rows are measured from the clock as it opens.
 - **Grouped by how you reach for them** — *Tonight* (computed, relative to where the clock
   already is), *Coming up* (dated, future), *From the past* (historical). The flat dropdown
   put a 1969 Moon landing adjacent to tonight's sunset.
 - **Relative times on the computed rows** ("in 2.3 h"), because that is the question.
-- **Past events grey out** — `TimeTravelEvent.isPastAt()` already computes this and a
-  dropdown had nowhere to show it.
-- **Picking an event outside the window zooms the scrubber to contain it**, so you arrive
-  with context: the twilight bands and the hours either side of the eclipse, rather than an
-  unmoored instant.
+- **Past events go under *From the past*** rather than greying out (the grouping says it). A
+  row greys out only while it resolves, or for good when there is nothing to go to, with the
+  reason ("The sun will not set…") in place of the old snackbar.
+- **A jump recentres the scrubber on where it lands**, so you arrive with context: the
+  twilight bands and the hours either side of the eclipse, rather than an unmoored instant. The
+  span is kept, except that Tonight widens to 2 days when the jump lands in daytime (a solar
+  eclipse), where the Tonight window would leave it out.
 
 Relative presets keep D50's behavior of resolving from the *app clock's* now, so while
 travelling "next full moon" looks forward from the visited time.
@@ -799,9 +807,8 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
    b. twilight bands, object-up strip, event marks;
    c. play/pause and the speed menu; then fling-to-play as a separate change, so it can be
       tried on a device and dropped.
-4. **Jump-to sheet** (needs 0 and 3a) — the clock button opens the player directly; a
-   "Jump to…" pill and the readout open the sheet: date and time pickers, grouped presets,
-   window-zoom-on-arrival.
+4. **Jump-to sheet** (needs 0 and 3a) — the clock button opens the player directly; the
+   readout opens the sheet: date and time pickers, grouped presets, recentre-on-arrival.
 5. **Object anchor** — "Track through time", auto-level suppression. Deferred past Euclid
    (2.8.0), decided 2026-12-18: its best use is with trails.
 6. **Trails**, last, also deferred past Euclid — frame math in `:core:astronomy`, drawing and
@@ -850,7 +857,7 @@ sheet, event solvers) wherever it makes sense, rather than building to the mocku
   lets two trails hold different frames at once, which a follow-the-anchor rule could not
   express.
 
-## Build status (2026-12-18)
+## Build status (2026-12-19)
 
 Enough to pick this work up cold. Delete this section once the open items have moved into the
 design above.
@@ -863,7 +870,7 @@ design above.
 | 1, ground and sky anchors | #1513 | merged |
 | 2, player at the bottom | #1514 | merged |
 | 3, the scrubber | #1557 (tracking issue) | merged: all nine items and the fade |
-| 4, jump-to sheet | — | not started |
+| 4, jump-to sheet | — | in review (`feature/time-travel-jump-sheet`) |
 | 5, object anchor | — | deferred past Euclid (2.8.0) |
 | 6, trails | — | deferred past Euclid (2.8.0) |
 | Whole-day glide | #1607 | merged |
@@ -918,7 +925,6 @@ only, so night mode stays red. `TimeTravelSpanControl` is the pill and menu of t
   (decided 2026-12-13). Major means ZHR 20 or more, as in Tonight's "Coming up"; it picks the
   soonest such peak whose radiant gets above 20° in a dark sky that night from the user's
   location (the timeline's test for a shower's lane), and aims at that shower's radiant.
-- The picker's placeholder is "Jump to an event…", not "Select a popular event…".
 - "Next lunar eclipse" only picks eclipses with the Moon up here at some point during them.
 - It lands on greatest eclipse even when the Moon is down then (was open item 2, decided
   2026-12-13).

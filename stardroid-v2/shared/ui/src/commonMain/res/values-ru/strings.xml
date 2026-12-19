@@ -193,13 +193,8 @@
     <string name="search_standing_on_earth">Вы на ней стоите!</string>
 
     <!-- Путешествие во времени -->
-    <string name="time_travel_title">Путешествие во времени</string>
-    <string name="time_travel_visiting">Текущий момент: %1$s</string>
     <string name="time_travel_pick_date">Выбрать дату</string>
     <string name="time_travel_pick_time">Выбрать время</string>
-    <string name="time_travel_select_event">Выберите популярное событие…</string>
-    <string name="time_travel_go">Перейти</string>
-    <string name="time_travel_from_now">Начать с текущего момента</string>
     <string name="time_travel_ok">ОК</string>
     <string name="time_travel_cancel">Отмена</string>
     <string name="time_travel_pause">❚❚</string>
