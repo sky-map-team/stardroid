@@ -194,7 +194,7 @@ fun SearchView(
     // Read once: the flag doesn't change while the view is open.
     val categories = remember { viewModel.browseCategories() }
     // The map's time when the view opened, for the band until the first results carry theirs.
-    val openedAt = remember { viewModel.skyTime() }
+    val openedAt = remember { viewModel.shownTime() }
     // After process death the field is restored but the view model starts empty: catch it up.
     LaunchedEffect(Unit) {
         if (viewModel.query.value != field.text) viewModel.setQuery(field.text)

@@ -380,7 +380,9 @@ The details:
   instant. The planets settle by up to half a day's motion when it does, and the horizon by
   up to 0.5° (the held rotation's drift). Picking the same speed again changes nothing.
 - **The info card and search use the time shown.** They take a snapshot, and the time the
-  readout names is a real moment; the gliding frames between whole days are not.
+  readout names is a real moment; the gliding frames between whole days are not. The
+  exception is the search ring on a planet or the Moon: like `SolarSystemLayer`, it uses
+  `skyTimes` and `observerFor`, so it glides with the body instead of stepping a day at a time.
 - **The rotation instant** is `shown + (exact − shown) × 0.98564737 / 360.98564737`. When
   the day shown moves on it jumps by one sidereal day (a day less 236 s): exactly one turn,
   so local sidereal time stays continuous.
@@ -888,8 +890,8 @@ Slice 3 is nine items. Merged:
 Plus #1587, which moved the ground frame into the camera so the horizon and cardinals no
 longer jitter when time jumps (found while dragging on a device). And #1600: a planet search
 target (or a card-only moon, through its parent) was a snapshot from the search's instant, so
-the ring sat degrees off the body once time moved. It now follows the clock bus, as the
-Solar System layer does.
+the ring sat degrees off the body once time moved. It now follows `skyTimes`, as
+the Solar System layer does.
 
 Still to build:
 
