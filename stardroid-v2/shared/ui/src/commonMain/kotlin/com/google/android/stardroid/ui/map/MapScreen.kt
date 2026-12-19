@@ -72,8 +72,6 @@ import androidx.lifecycle.flowWithLifecycle
 import androidx.lifecycle.repeatOnLifecycle
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.catalog.ObjectInfo
-import com.google.android.stardroid.render.api.LayerId
-import com.google.android.stardroid.time.TimeTravelEventType
 import com.google.android.stardroid.time.TimeTravelState
 import com.google.android.stardroid.ui.calibration.CompassCalibrationViewModel
 import com.google.android.stardroid.ui.common.SystemBackHandler
