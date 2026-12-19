@@ -197,7 +197,8 @@ fun TimeTravelJumpSheet(
     // Read here, on the main thread; every row searches from the same place.
     val context = remember { viewModel.resolveContext() }
     val groups = remember(wallNow) { jumpGroups(TimeTravelEvents.ALL, wallNow) }
-    // Off the main thread, as eclipse searches can take a while; an event is absent until done.
+    // Searched off the main thread, as eclipses can take a while; an event is absent until done.
+    // The map is written back on the main thread, so rows finishing together lose nothing.
     val resolutions by produceState(emptyMap<TimeTravelEvent, Resolution>(), from, context) {
         coroutineScope {
             for (event in TimeTravelEvents.ALL) {

@@ -751,7 +751,7 @@ What changes:
 - **Grouped by how you reach for them** — *Tonight* (computed, relative to where the clock
   already is), *Coming up* (dated, future), *From the past* (historical). The flat dropdown
   put a 1969 Moon landing adjacent to tonight's sunset.
-- **Relative times on the computed rows** ("in 2.3 h"), because that is the question.
+- **Relative times on the computed rows** ("in 15 h", "in 12 days"), because that is the question.
   *Tonight* is sorted soonest first, Now on top (decided 2026-12-19: sunset listed above an
   earlier sunrise read as a bug). It sorts once all its rows have resolved, so they move at most
   once.
