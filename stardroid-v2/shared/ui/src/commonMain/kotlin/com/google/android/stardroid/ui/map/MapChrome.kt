@@ -299,8 +299,7 @@ fun MapChrome(
     onOpenSearch: () -> Unit,
     onOpenTimeTravel: () -> Unit,
     onOpenLayersSheet: () -> Unit,
-    // Long-press on a rail item: the Layers sheet, opened on that row (a layer id or a
-    // DISPLAY_* key).
+    // Long-press on a rail item: opens the Layers sheet on that row.
     onOpenLayerOptions: (String) -> Unit,
     onOpenOverflow: () -> Unit,
     modifier: Modifier = Modifier,
@@ -793,8 +792,7 @@ private fun RailDivider() {
 /**
  * One rail slot: the 48 dp minimum touch target (M3/accessibility baseline) around a ~36 dp
  * visual pill, so the rail still reads slim (D56). A hand-rolled `IconToggleButton`: the M3
- * component has no long-press slot, and long-press-to-open-the-layer's-options is part
- * of the agreed design.
+ * component has no long-press slot, and long-press → that layer's options is by design.
  *
  * [tint] overrides the checked/unchecked icon colour; the expand button uses it to sit outside
  * the toggle vocabulary altogether (D90).
@@ -1542,7 +1540,7 @@ private fun LayerRowContent(
                 )
             }
         }
-        // Its own click target inside the clickable row: tapping the chevron opens the
+        // Its own click target inside the toggleable row: tapping the chevron opens the
         // options, tapping anywhere else still toggles the layer.
         IconButton(onClick = onExpandToggle) {
             Icon(
@@ -1626,7 +1624,6 @@ private fun parameterOptionDescription(option: String): StringResource =
         else -> Res.string.layer_param_altaz_grid_density_fine_desc
     }
 
-/** One sentence on what the layer draws, shown at the top of its expanded sheet row. */
 private fun layerDescription(id: LayerId): StringResource =
     when (id) {
         CatalogLayers.STARS_LAYER_ID -> Res.string.layer_help_stars
