@@ -111,28 +111,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Viser live-kameraet bak stjernekartet slik at det tegnede himmelrommet ligger oppå det ekte. Krever bevegelsessensorer.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Stjernefarger: gi klare stjerner deres virkelige farge.\nGlød rundt klare stjerner: en myk glød rundt de klareste stjernene og planetene.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Skivestørrelse: hvor store sola, månen og planetene tegnes.
-Formørkelsesvarsler: et varsel før en måne- eller solformørkelse.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">Passeringsvarsler: et varsel før den best synlige passeringen hver kveld.</string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">Maksimumsvarsler: et varsel på kvelden en sverm når sitt årlige maksimum.</string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Linjeantall: en linje hver 3., 2. eller 1. time og hver 30°, 15° eller 10°.
-Linjelysstyrke: normal, sterk eller sterkest, for skumring, dagslys eller lysforurenset himmel.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Linjeantall: 8, 12 eller 24 retningslinjer.
-Linjelysstyrke: normal, sterk eller sterkest, for skumring, dagslys eller lysforurenset himmel.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Hva du kan tilpasse</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Trykk på pilen på raden for å endre disse.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Tilpass</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Oppfattet</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Vis hva dette gjør</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Lag</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Objekter</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Referanse</string>

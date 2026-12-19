@@ -109,29 +109,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Zobrazí živý obraz z kamery pod mapou oblohy, takže nakreslená obloha sa prekrýva so skutočnou. Vyžaduje snímače pohybu.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Farby hviezd: zafarbiť jasné hviezdy podľa ich skutočnej farby.\nŽiara jasných hviezd: jemná žiara okolo najjasnejších hviezd a planét.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Veľkosť kotúča: ako veľké sa vykresľujú Slnko, Mesiac a planéty.\nUpozornenia na zatmenia: oznámenie pred zatmením Mesiaca alebo Slnka.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">
-    Upozornenia na prelety: oznámenie pred každým najlepšie viditeľným preletom v noci.
-    </string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">
-    Upozornenia na maximum: oznámenie večer v deň, keď roje dosahujú svoje ročné maximum.
-    </string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Počet čiar: čiara každé 3, 2 alebo 1 hodinu a každých 30°, 15° alebo 10°.\nJas čiar: normálny, jasný alebo najjasnejší pre súmrak, denné svetlo alebo oblohu so svetelným znečistením.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Počet čiar: 8, 12 alebo 24 smerových čiar.\nJas čiar: normálny, jasný alebo najjasnejší, pre súmrak, denné svetlo alebo svetelne znečistenú oblohu.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Možnosti prispôsobenia</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Zmeníte ich klepnutím na šípku v riadku.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Upraviť</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Rozumiem</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Zobraziť popis</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Vrstvy</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Objekty</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Referencia</string>

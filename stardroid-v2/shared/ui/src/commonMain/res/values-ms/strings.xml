@@ -109,31 +109,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Menunjukkan kamera langsung di belakang Sky Map sehingga peta langit yang digambar melapisi yang asli. Memerlukan sensor gerak.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Warna bintang: warnakan bintang terang mengikut warna sebenarnya.\nKilauan bintang terang: kilauan lembut di sekeliling bintang dan planet paling terang.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Saiz cakera: betapa besar Matahari, Bulan dan planet dilukis.\nMakluman gerhana: pemberitahuan sebelum gerhana bulan atau matahari.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">
-    Pemberitahuan lintasan: pemberitahuan sebelum lintasan kelihatan terbaik setiap malam.
-    </string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">
-    Pemberitahuan kemuncak: pemberitahuan pada petang hujan meteor mencapai kemuncak tahunannya.
-    </string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Bilangan garis: satu garis setiap 3, 2 atau 1 jam dan setiap 30°, 15° atau 10°.
-Kecerahan garis: biasa, cerah atau paling cerah, untuk langit senja, siang hari atau yang tercemar cahaya.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Bilangan garis: 8, 12 atau 24 garis arah.
-Kecerahan garis: biasa, cerah atau paling cerah, untuk langit senja, siang hari atau yang tercemar cahaya.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Perkara yang boleh anda sesuaikan</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Ketik anak panah pada baris untuk menukar tetapan ini.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Sesuaikan</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Faham</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Tunjukkan fungsi ini</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Lapisan</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Objek</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Rujukan</string>

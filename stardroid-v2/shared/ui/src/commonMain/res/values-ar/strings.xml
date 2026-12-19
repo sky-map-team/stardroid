@@ -101,28 +101,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     يعرض الكاميرا الحية خلف خريطة السماء بحيث تتراكب السماء المرسومة مع الحقيقية. يتطلب مستشعرات حركات.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    ألوان النجوم: تلوين النجوم الساطعة بلونها الحقيقي.\nتوهج النجوم الساطعة: توهج خفيف حول النجوم والكواكب الأكثر سطوعًا.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    حجم القرص: مدى ظهور الشمس والقمر والكواكب.
-تنبيهات الخسوف والكسوف: إشعار قبل حدوث خسوف القمر أو كسوف الشمس.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">تنبيهات المرور: إشعار قبل أفضل مرور مرئي في كل ليلة.</string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">تنبيهات الذروة: إشعار في مساء يوم وصول زخة شهب إلى ذروتها السنوية.</string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    عدد الخطوط: خط كل 3 أو 2 أو 1 ساعة وكل 30° أو 15° أو 10°.
-سطوع الخط: عادي، ساطع أو الأشد سطوعاً، لأوقات الشفق أو النهار أو الأجواء الملوثة ضوئياً.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    عدد الخطوط: 8، 12 أو 24 خط اتجاه.
-سطوع الخطوط: عادي، ساطع أو الأشد سطوعاً، من أجل الشفق، ضوء النهار أو السماوات الملوثة بالضوء.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">ما يمكنك تخصيصه</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">انقر على السهم الموجود في السطر لتغيير هذه الإعدادات.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">تخصيص</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">فهمت</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">عرض وظيفة هذا العنصر</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">الطبقات</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">الأجرام</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">المراجع</string>

@@ -113,31 +113,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Εμφανίζει την ζωντανή κάμερα πίσω από τον χάρτη ουρανού, ώστε ο σχεδιασμένος ουρανός να επικαλύπτει τον πραγματικό. Απαιτεί αισθητήρες κίνησης.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Χρώματα αστεριών: χρωματισμός των φωτεινών αστεριών με το πραγματικό τους χρώμα.\nΛάμψη φωτεινών αστεριών: απαλή λάμψη γύρω από τα φωτεινότερα αστέρια και τους πλανήτες.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Μέγεθος δίσκου: πόσο μεγάλοι σχεδιάζονται ο Ήλιος, η Σελήνη και οι πλανήτες.\nΕιδοποιήσεις έκλειψης: μια ειδοποίηση πριν από μια σεληνιακή ή ηλιακή έκλειψη.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">
-    Ειδοποιήσεις διέλευσης: ειδοποίηση πριν από την καλύτερη ορατή διέλευση κάθε βράδυ.
-    </string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">
-    Ειδοποιήσεις κορύφωσης: ειδοποίηση το βράδυ που μια βροχή μετεώρων φτάνει στην ετήσια κορύφωσή της.
-    </string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Αριθμός γραμμών: μία γραμμή κάθε 3, 2 ή 1 ώρα και κάθε 30°, 15° ή 10°.
-Φωτεινότητα γραμμών: κανονική, φωτεινή ή φωτεινότερη, για λυκόφως, φως της ημέρας ή ουρανούς με φωτορύπανση.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Αριθμός γραμμών: 8, 12 ή 24 γραμμές κατεύθυνσης.
-Φτεινότητα γραμμών: κανονική, φωτεινή ή η φωτεινότερη, για λυκόφως, φως ημέρας ή ουρανούς με φωτορύπανση.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Τι μπορείτε να προσαρμόσετε</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Πατήστε το βέλος στη γραμμή για να τα αλλάξετε.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Προσαρμογή</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Κατάλαβα</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Εμφάνιση λειτουργίας</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Επίπεδα</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Αντικείμενα</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Αναφορά</string>

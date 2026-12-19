@@ -94,19 +94,6 @@
     <string name="layer_help_sky_gradient">Окрашивает небо по времени суток — светло днём и темно ночью, а также раскрашивает землю.</string>
     <string name="layer_help_hud">Показывает, куда направлен телефон: сторону света и высоту над горизонтом.</string>
     <string name="layer_help_camera">Показывает живое изображение с камеры под картой неба, чтобы нарисованное небо легло поверх настоящего. Нужны датчики движения.</string>
-    <string name="layer_help_options_solar_system">Размер дисков: насколько крупно рисовать Солнце, Луну и планеты.
-Оповещения о затмениях: уведомление перед лунным затмением.</string>
-    <string name="layer_help_options_satellites">Оповещения о пролётах: уведомление перед лучшим видимым пролётом за ночь.</string>
-    <string name="layer_help_options_meteor_showers">Оповещения о максимуме: уведомление вечером в день годового максимума потока.</string>
-    <string name="layer_help_options_grid">Число линий: линия каждые 3, 2 или 1 час и каждые 30°, 15° или 10°.
-Яркость линий: обычная, яркая или максимальная — для сумерек, дня или засвеченного неба.</string>
-    <string name="layer_help_options_altaz_grid">Число линий: 8, 12 или 24 линии направлений.
-Яркость линий: обычная, яркая или максимальная — для сумерек, дня или засвеченного неба.</string>
-    <string name="layer_help_customizable">Что можно настроить</string>
-    <string name="layer_help_expand_hint">Нажмите стрелку в строке, чтобы изменить эти параметры.</string>
-    <string name="layer_help_customize">Настроить</string>
-    <string name="layer_help_close">Понятно</string>
-    <string name="layer_help_long_click_label">Показать, что делает этот слой</string>
     <string name="layers_sheet_title">Слои</string>
     <string name="layers_group_objects">Объекты</string>
     <string name="layers_group_reference">Ориентиры</string>

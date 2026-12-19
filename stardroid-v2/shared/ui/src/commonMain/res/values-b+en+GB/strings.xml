@@ -71,25 +71,6 @@
     </string>
     <!-- tm:omitted name="layer_help_hud" reason="identical_to_source" -->
     <!-- tm:omitted name="layer_help_camera" reason="identical_to_source" -->
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Star colours: tint bright stars by their true colour.\nBright star glow: a soft glow around the brightest stars and planets.
-    </string>
-    <!-- tm:omitted name="layer_help_options_solar_system" reason="identical_to_source" -->
-    <!-- tm:omitted name="layer_help_options_satellites" reason="identical_to_source" -->
-    <!-- tm:omitted name="layer_help_options_meteor_showers" reason="identical_to_source" -->
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Line count: a line every 3, 2 or 1 hours and every 30°, 15° or 10°.
-Line brightness: normal, bright or brightest, for twilight, daylight or light-polluted skies.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Line count: 8, 12 or 24 direction lines.
-Line brightness: normal, bright or brightest, for twilight, daylight or light-polluted skies.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">What you can customise</string>
-    <!-- tm:omitted name="layer_help_expand_hint" reason="identical_to_source" -->
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Customise</string>
-    <!-- tm:omitted name="layer_help_close" reason="identical_to_source" -->
-    <!-- tm:omitted name="layer_help_long_click_label" reason="identical_to_source" -->
     <!-- tm:omitted name="layers_sheet_title" reason="identical_to_source" -->
     <!-- tm:omitted name="layers_group_objects" reason="identical_to_source" -->
     <!-- tm:omitted name="layers_group_reference" reason="identical_to_source" -->

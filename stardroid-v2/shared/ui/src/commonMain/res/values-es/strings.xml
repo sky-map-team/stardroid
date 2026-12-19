@@ -113,29 +113,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Muestra la cámara en directo detrás del mapa estelar para que el cielo dibujado se superponga al real. Requiere sensores de movimiento.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Colores de estrellas: tiñe las estrellas brillantes con su color real.\nResplandor de estrellas brillantes: un suave resplandor alrededor de las estrellas y planetas más brillantes.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Tamaño de los discos: el tamaño con el que se dibujan el Sol, la Luna y los planetas.\nAlertas de eclipses: una notificación antes de un eclipse lunar o solar.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">Alertas de pases: una notificación antes del mejor pase visible de cada noche.</string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">
-    Alertas de picos: una notificación en la tarde en que una lluvia de meteoros alcanza su pico anual.
-    </string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Número de líneas: una línea cada 3, 2 o 1 horas y cada 30°, 15° o 10°.
-Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz diurna o cielos con contaminación lumínica.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Número de líneas: 8, 12 o 24 líneas de dirección.
-Brillo de las líneas: normal, brillante o muy brillante, para crepúsculo, luz diurna o cielos con contaminación lumínica.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Lo que puedes personalizar</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Toca la flecha en la fila para cambiar esto.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Personalizar</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Entendido</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Mostrar para qué sirve esto</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Capas</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Objetos</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Referencia</string>

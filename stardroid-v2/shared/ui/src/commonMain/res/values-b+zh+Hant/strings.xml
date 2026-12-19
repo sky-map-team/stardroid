@@ -87,20 +87,6 @@
     <string name="layer_help_sky_gradient" translation_description="Long-press explanation of the sky coloring toggle.">根據時間為天空著色（白天明亮、夜晚黑暗），並為地面著色。</string>
     <string name="layer_help_hud" translation_description="Long-press explanation of the pointing readout toggle.">顯示手機指向位置的讀數：方位與高度。</string>
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">在星圖後方顯示即時相機畫面，讓繪製出的星空與實際景物重疊。需要動作感測器。</string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">恆星顏色：依真實色彩為亮星著色。\n亮星光暈：在最亮的恆星與行星周圍呈現柔和光暈。</string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">圓盤大小：繪製太陽、月球與行星的大小。
-日食與月食提醒：在日食或月食發生前發送通知。</string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">過境提醒：在每晚最佳可見過境前發送通知。</string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">極大期提醒：在流星雨達到年度極大期的當天傍晚發送通知。</string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">線條密度：每 3、2 或 1 小時與每 30°、15° 或 10° 顯示一條線。
-線條亮度：一般、明亮或最亮，適用於暮光、日間或受光害影響的天空。</string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">線條數量：8、12 或 24 條方位線。
-線條亮度：一般、明亮或最亮，適用於黃昏、白天或光害嚴重的夜空。</string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">您可以自訂的項目</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">點擊該列上的箭頭即可進行變更。</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">自訂</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">知道了</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">顯示此功能的作用</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">圖層</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">物體</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">參考</string>

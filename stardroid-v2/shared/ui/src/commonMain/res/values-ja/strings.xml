@@ -87,22 +87,6 @@
     <string name="layer_help_sky_gradient" translation_description="Long-press explanation of the sky coloring toggle.">時刻に合わせて空の色を変化させ（昼は明るく夜は暗く）、地面の色も着色します。</string>
     <string name="layer_help_hud" translation_description="Long-press explanation of the pointing readout toggle.">スマートフォンが向いている方向（方位と高度）の読み取り値です。</string>
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">実際の空に星図を重ねて表示するため、スカイマップの背景にライブカメラを表示します。モーションセンサーが必要です。</string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">星の色：明るい星に本来の色味を付けます。\n明るい星の輝き：最も明るい星や惑星の周りに柔らかな輝きを表示します。</string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">円盤のサイズ：太陽、月、惑星を描画する大きさ。
-日食・月食アラート：日食または月食の前に通知を受け取ります。</string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">パスのアラート: 毎晩最もよく見えるパスの前に通知します。</string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">極大アラート: 流星群が年間最大となる極大日の夕方に通知します。</string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    線の数: 3時間、2時間、または1時間ごと、および30°、15°、または10°ごと。
-線の明るさ: 薄暮、日中、または光害のある空に合わせて、標準、明るい、または最も明るい。
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">方位線の数: 8、12、または24本。
-線の明るさ: 通常、明るい、最も明るい（薄明、日中、または光害の深刻な空用）。</string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">カスタマイズ可能な項目</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">行の矢印をタップして変更します。</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">カスタマイズ</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">了解</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">機能の説明を表示</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">レイヤー</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">天体</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">基準</string>

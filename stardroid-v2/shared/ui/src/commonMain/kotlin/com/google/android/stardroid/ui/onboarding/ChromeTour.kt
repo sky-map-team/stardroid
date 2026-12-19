@@ -132,7 +132,7 @@ internal fun ChromeTourDemo(
                 onOpenSearch = {},
                 onOpenTimeTravel = {},
                 onOpenLayersSheet = {},
-                onCustomizeLayer = {},
+                onOpenLayerOptions = {},
                 onOpenOverflow = {},
                 tourTargetModifier = { target ->
                     Modifier.onGloballyPositioned { targetCoordinates[target] = it }

@@ -111,32 +111,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Zeigt das Live-Kamerabild hinter Sky Map, sodass die eingezeichnete Himmelskarte über die reale Welt gelegt wird. Erfordert Bewegungssensoren.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Sternfarben: helle Sterne in ihrer wahren Farbe einfärben.\nLeuchten heller Sterne: ein sanftes Leuchten um die hellsten Sterne und Planeten.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Scheibengröße: Wie groß die Sonne, der Mond und die Planeten gezeichnet werden.
-Finsternis-Benachrichtigungen: Eine Benachrichtigung vor einer Mond- oder Sonnenfinsternis.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">
-    Überflugs-Benachrichtigungen: Eine Benachrichtigung vor dem jeweils bestens sichtbaren Überflug jede Nacht.
-    </string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">
-    Maximums-Benachrichtigungen: Eine Benachrichtigung am Abend, an dem ein Meteorstrom sein jährliches Maximum erreicht.
-    </string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Linienanzahl: Eine Linie alle 3, 2 oder 1 Stunden und alle 30°, 15° oder 10°.
-Linienhelligkeit: normal, hell oder am hellsten, für Dämmerung, Tageslicht oder lichtverschmutzte Himmel.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Anzahl der Linien: 8, 12 oder 24 Himmelsrichtungs-Linien.
-Linienhelligkeit: normal, hell oder am hellsten für Dämmerung, Tageslicht oder lichtverschmutzten Himmel.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Anpassbare Optionen</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Tippe auf den Pfeil in der Zeile, um diese zu ändern.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Anpassen</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Verstanden</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Funktionsweise anzeigen</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Ebenen</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Objekte</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Referenz</string>

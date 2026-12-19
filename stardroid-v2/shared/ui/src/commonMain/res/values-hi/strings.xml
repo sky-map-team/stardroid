@@ -109,28 +109,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     आकाश मानचित्र के पीछे लाइव कैमरा दिखाता है ताकि खींचा गया आकाश वास्तविक आकाश के ऊपर दिखाई दे। गति सेंसर की आवश्यकता है।
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    तारों के रंग: चमकीले तारों को उनके असली रंग में हल्का रंग दें।\nचमकीले तारों की चमक: सबसे चमकीले तारों और ग्रहों के चारों ओर हल्की चमक।
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    बिम्ब का आकार: सूर्य, चन्द्रमा और ग्रहों को कितना बड़ा दिखाया जाता है।
-ग्रहण की सूचनाएं: चंद्र या सूर्य ग्रहण से पहले एक सूचना।
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">पास अलर्ट: प्रत्येक रात सबसे अच्छे दृश्य पास से पहले एक सूचना।</string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">चरम अलर्ट: बौछार के अपने वार्षिक चरम पर पहुंचने की शाम को एक सूचना।</string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    लाइन की संख्या: हर 3, 2 या 1 घंटे और हर 30°, 15° या 10° पर एक लाइन।
-लाइन की चमक: गोधूलि, दिन के उजाले या प्रकाश प्रदूषण वाले आसमान के लिए सामान्य, चमकीला या सबसे चमकीला।
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    पंक्ति संख्या: 8, 12 या 24 दिशा रेखाएँ।
-रेखा चमक: गोधूलि, दिन के उजाले या प्रकाश से दूषित आसमान के लिए सामान्य, चमकीला या सबसे चमकीला।
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">आप क्या कस्टमाइज़ कर सकते हैं</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">इन्हें बदलने के लिए पंक्ति पर तीर पर टैप करें।</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">कस्टमाइज़ करें</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">समझ गया</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">यह क्या करता है दिखाएं</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">परतें</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">वस्तुएँ</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">संदर्भ</string>

@@ -105,27 +105,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Prikaže živo sliko kamere za zemljevidom neba, tako da se narisano nebo prekriva s pravim. Potrebuje senzorje gibanja.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Barve zvezd: obarva svetle zvezde v njihovo pravo barvo.\nSij svetlih zvezd: mehak sij okoli najsvetlejših zvezd in planetov.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Velikost diska: kako veliko so narisani Sonce, Luna in planeti.\nOpozorila o mrkih: obvestilo pred Luninim ali Sončnim mrkom.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">Opozorila o preletih: obvestilo pred najboljšim vidnim preletom vsako noč.</string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">Opozorila o vrhu: obvestilo na večer, ko mejni meteorni roj doseže letni vrh.</string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Število črt: črta vsake 3, 2 ali 1 uro in vsakih 30°, 15° ali 10°.
-Svetlost črt: običajna, svetla ali najsvetlejša, za mrak, dnevno svetlobo ali svetlobno onesnaženo nebo.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Število črt: 8, 12 ali 24 smeri.
-Svetlost črt: običajna, svetla ali najsvetlejša, za mrak, dan ali svetlobno onesnaženo nebo.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Kaj lahko prilagodite</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Tapnite puščico v vrstici, da to spremenite.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Prilagodi</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Razumem</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Pokaži, kaj to počne</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Plasti</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Predmeti</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Referenca</string>

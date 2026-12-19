@@ -94,29 +94,6 @@
     <string name="layer_help_camera" translation_description="Long-press explanation of the through-camera toggle.">
     Wyświetla obraz z kamery na żywo za mapą nieba, dzięki czemu narysowane niebo nakłada się na rzeczywiste. Wymaga czujników ruchu.
     </string>
-    <string name="layer_help_options_stars" translation_description="Long-press note listing what can be customized on the stars layer.">
-    Kolory gwiazd: zabarwianie jasnych gwiazd ich rzeczywistym kolorem.\nPoświata jasnych gwiazd: delikatna poświata wokół najjaśniejszych gwiazd i planet.
-    </string>
-    <string name="layer_help_options_solar_system" translation_description="Long-press note listing what can be customized on the solar system layer.">
-    Rozmiar tarczy: jak duże są rysowane Słońce, Księżyc i planety.\nPowiadomienia o zaćmieniach: powiadomienie przed zaćmieniem Słońca lub Księżyca.
-    </string>
-    <string name="layer_help_options_satellites" translation_description="Long-press note listing what can be customized on the satellites layer.">Alerty przelotów: powiadomienie przed najlepiej widocznym przelotem każdej nocy.</string>
-    <string name="layer_help_options_meteor_showers" translation_description="Long-press note listing what can be customized on the meteor showers layer.">
-    Alerty o maksimum: powiadomienie wieczorem w dniu, w którym rój osiąga roczne maksimum.
-    </string>
-    <string name="layer_help_options_grid" translation_description="Long-press note listing what can be customized on the celestial grid layer.">
-    Liczba linii: linia co 3, 2 lub 1 godzinę oraz co 30°, 15° lub 10°.
-Jasność linii: normalna, jasna lub najjaśniejsza, do obserwacji o zmierzchu, w dzień lub przy jasnym niebie zanieczyszczonym światłem.
-    </string>
-    <string name="layer_help_options_altaz_grid" translation_description="Long-press note listing what can be customized on the alt/az grid layer.">
-    Liczba linii: 8, 12 lub 24 linie kierunkowe.
-Jasność linii: normalna, jasna lub najjaśniejsza, odpowiednio do zmierzchu, dnia lub nieba zanieczyszczonego światłem.
-    </string>
-    <string name="layer_help_customizable" translation_description="Heading in the layer help popup above the list of customizable options.">Co możesz dostosować</string>
-    <string name="layer_help_expand_hint" translation_description="Hint in the layer help popup for layers with options, pointing to the arrow button on the row.">Stuknij strzałkę w wierszu, aby to zmienić.</string>
-    <string name="layer_help_customize" translation_description="Button in the layer help popup that opens the Layers sheet on that layer's options.">Dostosuj</string>
-    <string name="layer_help_close" translation_description="Button that dismisses the layer help popup.">Rozumiem</string>
-    <string name="layer_help_long_click_label" translation_description="Accessibility label for the long-press action on a layer row, which shows an explanation of the layer.">Pokaż, co to robi</string>
     <string name="layers_sheet_title" translation_description="Title of the bottom sheet listing sky map layers the user can show or hide.">Warstwy</string>
     <string name="layers_group_objects" translation_description="Layers-sheet group header for layers that draw sky objects (stars, planets, deep-sky objects).">Obiekty</string>
     <string name="layers_group_reference" translation_description="Layers-sheet group header for reference elements drawn over the sky (coordinate grid, horizon, ecliptic).">Odnośniki</string>
