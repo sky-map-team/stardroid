@@ -265,6 +265,17 @@ only used for a few extras (v2):
 
 ---
 
+## What is Classic Sky Map?
+
+Classic Sky Map is the original Sky Map look, kept as it was and published as a separate app on
+Google Play. It is frozen: no new features, and only essential fixes. The new Sky Map gets all new
+features and ongoing support, so if you want things like the camera overlay, use that one.
+
+Classic shares the new app's sensors and location handling, so compass, location and time
+problems behave the same way in both, and the advice on this page applies to either.
+
+---
+
 ## Can I help test the latest features?
 
 Yes! Join the [beta testing program](https://play.google.com/apps/testing/com.google.android.stardroid)
