@@ -57,6 +57,7 @@ import com.google.android.stardroid.startup.FlagSourceExperimentConfig
 import com.google.android.stardroid.startup.SerializedFlagSource
 import com.google.android.stardroid.startup.StartupRouter
 import com.google.android.stardroid.startup.StartupState
+import com.google.android.stardroid.startup.marketingVersionKey
 import com.google.android.stardroid.surfaces.NotificationText
 import com.google.android.stardroid.time.TimeController
 import com.google.android.stardroid.ui.calibration.CompassCalibrationViewModel
@@ -179,12 +180,19 @@ class IosAppGraph(
 
     private val satellites = IosSatellites("$supportDirectory/satellites", analytics)
 
-    // The build number stands in for Android's versionCode in the startup gates; at least 1, the
-    // warm-welcome floor below.
+    // Stands in for Android's versionCode in the startup gates. Build numbers restart with each
+    // release, so 2.1.3 and 2.5.0 both shipped as build 2 and What's New never showed; the
+    // version string only rises. The build number is the fallback if it can't be read, and the
+    // key is at least 1, the warm-welcome floor below.
     private val appVersion: Long =
         (
-            (NSBundle.mainBundle.objectForInfoDictionaryKey("CFBundleVersion") as? String)
-                ?.toLongOrNull() ?: 1L
+            marketingVersionKey(
+                NSBundle.mainBundle.objectForInfoDictionaryKey("CFBundleShortVersionString")
+                    as? String,
+            )
+                ?: (NSBundle.mainBundle.objectForInfoDictionaryKey("CFBundleVersion") as? String)
+                    ?.toLongOrNull()
+                ?: 1L
         ).coerceAtLeast(1L)
 
     // Android's floor is one of its own versionCodes; against it a tour seen at an iOS build
