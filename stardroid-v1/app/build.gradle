@@ -57,7 +57,7 @@ android {
 
     defaultConfig {
         // Uniquely identifies the package for publishing.
-        applicationId 'com.google.android.stardroid.classic'
+        applicationId 'io.penterakt.skymap.classic'
         minSdk 26
         targetSdk 36
         versionCode 1900
@@ -119,7 +119,8 @@ android {
     productFlavors {
         // includes gms Google services
         gms {
-            resValue "string", "analytics_enabled", "true"
+            // Classic has no analytics for now; the Firebase config still belongs to Sky Map v2.
+            resValue "string", "analytics_enabled", "false"
             dimension "sourciness"
         }
 
