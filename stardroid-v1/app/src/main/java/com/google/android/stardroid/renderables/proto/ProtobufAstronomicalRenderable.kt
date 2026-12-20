@@ -18,6 +18,7 @@ package com.google.android.stardroid.renderables.proto
 
 import android.content.res.Resources
 import android.util.Log
+import com.google.android.stardroid.BuildConfig
 import com.google.android.stardroid.R
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.math.getGeocentricCoords
@@ -45,10 +46,8 @@ class ProtobufAstronomicalRenderable(
         private val TAG = MiscUtil.getTag(ProtobufAstronomicalRenderable::class.java)
         private val shapeMap: MutableMap<SourceProto.Shape, PointPrimitive.Shape> = HashMap()
 
-        // Ideally we'd get this from Context.getPackageName but for some reason passing it in as a
-        // string via the contructor results in it always being null when I need it. Buggered if
-        // I know why - it's certainly a concern. Hopefully this class won't be around for much longer.
-        const val PACKAGE = "com.google.android.stardroid"
+        // Resources are registered under the applicationId, not the namespace.
+        const val PACKAGE = BuildConfig.APPLICATION_ID
         private fun getCoords(proto: SourceProto.GeocentricCoordinatesProto): Vector3 {
             return getGeocentricCoords(proto.rightAscension, proto.declination)
         }
