@@ -1,10 +1,10 @@
 <b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>
 
-Looking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. Please install that one if you want the newest Sky Map.
+Looking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.
 
 <b>About this edition:</b>
 • It will not receive new features.
-• It is released only for users who appreciate the older app's look and feel.
+• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.
 • Essential fixes will be made where practical.
 
 Classic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.
