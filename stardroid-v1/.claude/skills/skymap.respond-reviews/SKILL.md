@@ -14,6 +14,13 @@ troubleshooting guide, presents them for approval, then posts the approved repli
 
 Package name: `com.google.android.stardroid`
 
+**Classic Sky Map** is a second, separate Play listing: `io.penterakt.skymap.classic` (v1 under a
+new id, "Eclipse" build, no new features, essential fixes only). **Always fetch and respond to
+both Play packages**, with the same filters, and keep the two lists separate (label each
+proposal `[Play]` or `[Play Classic]`). `reply_to_review` must get the package the review came
+from. If the Classic call returns 403 (the reviews API account has not been granted that app,
+or the listing is not published yet), say so in one line and carry on with the main listing.
+
 ---
 
 ## Step 1 — Fetch reviews
@@ -52,6 +59,8 @@ gsutil cp $BUCKET/reviews_com.google.android.stardroid_202610.csv /tmp/skymap-re
 - Columns of interest: `Review Text`, `Star Rating`, `Reviewer Language`, `Developer Reply Text`
   (empty = unanswered) and `Review Link`, whose `reviewId=` query parameter is the ID
   `reply_to_review` needs. Reviewer names are **not** in the CSV, so don't promise to thank by name.
+- Classic's exports use the same bucket with the Classic package id in the file name
+  (`reviews_io.penterakt.skymap.classic_YYYYMM.csv`); check with `gsutil ls` first.
 - This replaces the MCP `list_historical_reviews` and the old local
   `~/Code/production/stardroidreviews/` copy.
 
@@ -75,6 +84,7 @@ the sub-classes below have different response framing.
 | **jitter** | "jittery", "shaky", "jumpy", "wobbles", "stutters", "jerky" |
 | **location** | "wrong location", "wrong city", "Polaris near horizon", "latitude", "permission" |
 | **time/timezone** | "wrong time", "time zone", "off by hours", "clock" |
+| **wants-old-look** | dislikes the v2 look or clutter, "worked better before", "liked the old version", asks for the old app back |
 | **very-negative** | 1–2 stars with no specific technical complaint, "useless", "garbage" |
 | **positive** | 4–5 stars with no complaint |
 | **other** | anything else |
@@ -121,6 +131,18 @@ might have been the cause. If in doubt, ask me. Replies need to be limited to 35
   the Permissions section of `troubleshooting-llm.md`). Link
   `github.com/sky-map-team/stardroid/blob/master/troubleshooting.md` (Permissions section). App
   auto-updates are a Play Store setting the user controls, not something Sky Map does; say so.
+
+### Classic Sky Map
+
+- **Wants-old-look reviews** (on the main listing): once Classic is public, acknowledge the
+  preference and point them to **Classic Sky Map** on Google Play. Say it is the original look, kept
+  as is, and that the new Sky Map gets all new features and support. Don't oversell it or
+  disparage either app. Do not suggest Classic for compass, location or other complaints, which it
+  shares with v2, or for people wanting new features such as the camera overlay.
+- **Reviews on the Classic listing:** it is frozen, with no new features and essential fixes only.
+  Never promise a feature or a fix date. For feature requests, say Classic won't get them and point
+  to the new Sky Map. Troubleshooting advice is the same as for v2 unless the guide says otherwise.
+- Classic is quiet by design, so don't mention it to reviewers who haven't hinted at the old look.
 
 ### Positive replies
 
