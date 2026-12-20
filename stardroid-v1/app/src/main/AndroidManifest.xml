@@ -66,6 +66,7 @@
             android:theme="@style/Theme.AppCompat.Light.NoActionBar" />
         <activity
             android:name=".activities.DynamicStarMapActivity"
+            android:label="@string/toolbar_title"
             android:configChanges="keyboardHidden|orientation"
             android:launchMode="singleTask"
             android:screenOrientation="nosensor"
