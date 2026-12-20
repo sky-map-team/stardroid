@@ -33,18 +33,17 @@ class MarketingVersionKeyTest {
             listOf(
                 "2.1.2",
                 "2.1.3",
+                "2.1.99",
+                "2.2.0",
                 "2.5.0",
                 "2.6.0",
                 "2.7.0",
+                "2.99.99",
+                "3.0.0",
             ).map { marketingVersionKey(it)!! }
 
         assertThat(keys).isEqualTo(keys.sorted())
         assertThat(keys.toSet().size).isEqualTo(keys.size)
-    }
-
-    @Test
-    fun `a suffix after the digits is ignored`() {
-        assertThat(marketingVersionKey("2.6.0-beta1")).isEqualTo(20_600L)
     }
 
     @Test
@@ -55,6 +54,12 @@ class MarketingVersionKeyTest {
         assertThat(marketingVersionKey("two.six")).isNull()
         assertThat(marketingVersionKey("2.100.0")).isNull()
         assertThat(marketingVersionKey("1.2.3.4")).isNull()
+        assertThat(marketingVersionKey("2..")).isNull()
+        assertThat(marketingVersionKey("2.6.")).isNull()
+        assertThat(marketingVersionKey("2.x.3")).isNull()
+        assertThat(marketingVersionKey("2.0.100")).isNull()
+        assertThat(marketingVersionKey("2.6.0-beta1")).isNull()
+        assertThat(marketingVersionKey("2.-6.0")).isNull()
     }
 
     // The 2.5.0 bug: the stored value was a build number, and 2.1.3 and 2.5.0 both shipped
@@ -91,5 +96,18 @@ class MarketingVersionKeyTest {
             assertThat(
                 StartupRouter(state, marketingVersionKey("2.6.0")!!, 1L).needsWhatsNew.first(),
             ).isTrue()
+        }
+
+    @Test
+    fun `a build-number-era install keeps its warm welcome and sees What's New`() =
+        runTest {
+            val state = FakeStartupState()
+            state.warmWelcomeSeenVersionState.value = 2L
+            state.whatsNewSeenVersionState.value = 2L
+
+            val router = StartupRouter(state, marketingVersionKey("2.6.0")!!, 1L)
+
+            assertThat(router.needsWarmWelcome.first()).isFalse()
+            assertThat(router.needsWhatsNew.first()).isTrue()
         }
 }

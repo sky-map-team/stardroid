@@ -180,10 +180,9 @@ class IosAppGraph(
 
     private val satellites = IosSatellites("$supportDirectory/satellites", analytics)
 
-    // Stands in for Android's versionCode in the startup gates. Build numbers restart with each
-    // release, so 2.1.3 and 2.5.0 both shipped as build 2 and What's New never showed; the
-    // version string only rises. The build number is the fallback if it can't be read, and the
-    // key is at least 1, the warm-welcome floor below.
+    // Stands in for Android's versionCode in the startup gates. A rising key from the version:
+    // build numbers restart each release (2.1.3 and 2.5.0 were both build 2). Falls back to the
+    // build number, and is at least 1, the warm-welcome floor below.
     private val appVersion: Long =
         (
             marketingVersionKey(
