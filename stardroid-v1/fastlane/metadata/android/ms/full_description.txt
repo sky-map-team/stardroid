@@ -1,9 +1,18 @@
-Sky Map membantu anda mengenal pasti bintang, planet, nebula, dan konstelasi secara real-time.
+<b>Classic Sky Map ialah Sky Map asal, dikehendaki untuk mereka yang menggemari rupa bentuk retro dan kesederhanaannya.</b>
 
-Asalnya dikembangkan sebagai Google Sky Map, kini ia adalah sumber terbuka.
+Mencari versi terkini? Sky Map telah ditulis semula sepenuhnya. Semua ciri baharu, penambahbaikan dan sokongan disalurkan kepada aplikasi baharu, yang merupakan senarai berasingan di Google Play. Kami amat mengesyorkan Sky Map baharu berbanding versi ini.
+
+<b>Mengenai edisi ini:</b>
+• Ia tidak akan menerima ciri baharu.
+• Ia dikeluarkan sebagai tanda penghormatan kepada pengguna setia kami yang merindui rupa bentuk, gaya dan kesederhanaan aplikasi lama.
+• Pembaikan penting akan dibuat apabila praktikal.
+
+Classic Sky Map membantu anda mengenal pasti bintang, planet, nebula, dan buruj dalam masa nyata. Halakan telefon anda ke langit dan peta akan mengikutinya.
+
+Asalnya dibangunkan sebagai Google Sky Map, ia kini merupakan sumber terbuka.
 <h3>Cari kami dalam talian:</h3>
 ⭐ <b>Laman Web Rasmi:</b> <u><a href="https://stardroid.app">stardroid.app</a></u>
-⭐ <b>Sumber Terbuka:</b> <u><a href="https://github.com/sky-map-team/stardroid">Sumbang di GitHub</a></u>
+⭐ <b>Sumber Terbuka:</b> <u><a href="https://github.com/sky-map-team/stardroid">Sumbangkan di GitHub</a></u>
 ⭐ <b>Sertai Komuniti:</b>
 &nbsp;&nbsp;&nbsp; • <u><a href="https://www.facebook.com/groups/stardroidapp/">Facebook @stardroidapp</a></u>
 &nbsp;&nbsp;&nbsp; • <u><a href="http://x.com/skymapdevs">X @skymapdevs</a></u>

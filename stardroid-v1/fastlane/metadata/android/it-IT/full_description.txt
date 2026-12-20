@@ -1,9 +1,18 @@
-Sky Map ti aiuta a identificare stelle, pianeti, nebulose e costellazioni in tempo reale.
+<b>Classic Sky Map è l'app Sky Map originale, conservata per chi preferisce il suo aspetto e la sua semplicità in stile retro.</b>
 
-Originariamente sviluppato come Google Sky Map, è ora open source.
-<h3>Trovaci online:</h3>
-⭐ <b>Sito ufficiale:</b> <u><a href="https://stardroid.app">stardroid.app</a></u>
+Cerchi l'ultima versione? Sky Map è stata completamente riscritta. Tutte le nuove funzioni, i miglioramenti e il supporto sono dedicati alla nuova app, presente come scheda separata su Google Play. Consigliamo vivamente la nuova Sky Map rispetto a questa versione.
+
+<b>Informazioni su questa edizione:</b>
+• Non riceverà nuove funzioni.
+• Viene rilasciata per gentile concessione ai nostri utenti di vecchia data che sentono la mancanza dello stile, dell'atmosfera e della semplicità della vecchia app.
+• Saranno applicate le correzioni essenziali quando possibile.
+
+Classic Sky Map ti aiuta a identificare stelle, pianeti, nebulose e costellazioni in tempo reale. Punta il telefono verso il cielo e la mappa seguirà i tuoi movimenti.
+
+Originariamente sviluppata come Google Sky Map, ora è open source.
+<h3>Trovarci online:</h3>
+⭐ <b>Sito web ufficiale:</b> <u><a href="https://stardroid.app">stardroid.app</a></u>
 ⭐ <b>Open Source:</b> <u><a href="https://github.com/sky-map-team/stardroid">Contribuisci su GitHub</a></u>
-⭐ <b>Unisciti alla comunità:</b>
+⭐ <b>Unisciti alla community:</b>
 &nbsp;&nbsp;&nbsp; • <u><a href="https://www.facebook.com/groups/stardroidapp/">Facebook @stardroidapp</a></u>
 &nbsp;&nbsp;&nbsp; • <u><a href="http://x.com/skymapdevs">X @skymapdevs</a></u>

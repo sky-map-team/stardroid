@@ -1,2 +1,0 @@
-<b><font color="#F67E81">Algoritma matahari dan bulan yang lebih tepat</font></b>
-Memasang algoritma yang lebih moden untuk kedudukan Matahari/Bulan bagi menjadikan masa gerhana lebih tepat lagi.

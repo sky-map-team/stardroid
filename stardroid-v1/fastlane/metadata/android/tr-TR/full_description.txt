@@ -1,9 +1,18 @@
-Sky Map, yıldızları, gezegenleri, nebülaları ve takımyıldızları gerçek zamanlı olarak tanımlamanıza yardımcı olur.
+<b>Classic Sky Map, retro görünümünü ve sadeliğini tercih edenler için tutulan orijinal Sky Map sürümüdür.</b>
 
-Başlangıçta Google Sky Map olarak geliştirilmiş, şimdi açık kaynaktır.
-<h3>Bizi çevrimiçi bulun:</h3>
+En son sürümü mü arıyorsunuz? Sky Map tamamen yeniden yazıldı. Tüm yeni özellikler, geliştirmeler ve destek, Google Play'de ayrı bir liste olan yeni uygulamaya gidiyor. Bu sürüm yerine yeni Sky Map uygulamasını şiddetle tavsiye ediyoruz.
+
+<b>Bu sürüm hakkında:</b>
+• Yeni özellikler almayacaktır.
+• Eski uygulamanın retro görünümünü, hissiyatını ve sadeliğini özleyen uzun süreli kullanıcılarımız için bir jest olarak yayınlanmıştır.
+• Mümkün olan durumlarda temel düzeltmeler yapılacaktır.
+
+Classic Sky Map; yıldızları, gezegenleri, bulutsuları ve takımyıldızlarını gerçek zamanlı olarak tanımlamanıza yardımcı olur. Telefonunuzu gökyüzüne doğru tutun ve harita sizi takip etsin.
+
+Orijinal olarak Google Sky Map adıyla geliştirilmiş olup artık açık kaynaklıdır.
+<h3>Çevrimiçi bulun:</h3>
 ⭐ <b>Resmi Web Sitesi:</b> <u><a href="https://stardroid.app">stardroid.app</a></u>
-⭐ <b>Açık Kaynak:</b> <u><a href="https://github.com/sky-map-team/stardroid">GitHub'da Katkıda Bulunun</a></u>
+⭐ <b>Açık Kaynak:</b> <u><a href="https://github.com/sky-map-team/stardroid">GitHub'da Katkıda Bulununn</a></u>
 ⭐ <b>Topluluğa Katılın:</b>
 &nbsp;&nbsp;&nbsp; • <u><a href="https://www.facebook.com/groups/stardroidapp/">Facebook @stardroidapp</a></u>
 &nbsp;&nbsp;&nbsp; • <u><a href="http://x.com/skymapdevs">X @skymapdevs</a></u>

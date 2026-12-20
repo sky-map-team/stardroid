@@ -1,15 +1,5 @@
 version = 1
 
-# NOTE: es-ES is deliberately NOT listed here. Although it derives from es-419,
-# Spain uses the formal register ("su ubicación") while es-419 uses the informal
-# ("tu ubicación"), so its changelog must be translated separately rather than
-# treated as identical to its parent.
-
-[same_as_parent.fastlane.en-GB]
-keys = [
-    "changelogs/default.txt",
-]
-
 [same_as_parent.fastlane.en-AU]
 keys = [
     "changelogs/default.txt",
@@ -34,3 +24,316 @@ keys = [
 keys = [
     "changelogs/default.txt",
 ]
+
+[same_as_parent.fastlane."title.txt".sk]
+keys = [
+    "title.txt",
+]
+
+[same_as_parent.fastlane."title.txt".en-GB]
+keys = [
+    "changelogs/default.txt",
+    "title.txt",
+]
+
+[same_as_parent.fastlane."title.txt".el]
+keys = [
+    "title.txt",
+]
+
+[same_as_parent.fastlane."title.txt".es]
+keys = [
+    "title.txt",
+]
+
+[same_as_parent.fastlane."title.txt".hi]
+keys = [
+    "title.txt",
+]
+
+[same_as_parent.fastlane."title.txt".id]
+keys = [
+    "title.txt",
+]
+
+[same_as_parent.fastlane."title.txt".ms]
+keys = [
+    "title.txt",
+]
+
+[same_as_parent.fastlane."title.txt".tr]
+keys = [
+    "title.txt",
+]
+
+[same_as_parent.fastlane."title.txt".es-ES]
+keys = [
+    "title.txt",
+]
+
+[same_as_parent.fastlane."title.txt".ja]
+keys = [
+    "title.txt",
+]
+
+[same_as_parent.fastlane."short_description.txt".en-GB]
+keys = [
+    "short_description.txt",
+]
+
+[same_as_parent.fastlane."full_description.txt".en-GB]
+keys = [
+    "full_description.txt",
+]
+
+[source_snapshot.fastlane."title.txt".sk]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".ar]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".en-GB]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".zh-Hant]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".zh-Hans]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".cs]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".da]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".de]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".el]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".es]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".fa]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".fr]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".hi]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".id]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".it]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".ms]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".nb]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".nl]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".pl]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".sl]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".sv]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".th]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".tr]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".uk]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".pt-BR]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".pt-PT]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".es-ES]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."title.txt".ja]
+"title.txt" = "Classic Sky Map"
+
+[source_snapshot.fastlane."short_description.txt".sk]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".ar]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".en-GB]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".zh-Hant]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".zh-Hans]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".cs]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".da]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".de]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".el]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".es]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".fa]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".fr]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".hi]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".id]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".it]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".ms]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".nb]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".nl]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".pl]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".sl]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".sv]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".th]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".tr]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".uk]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".pt-BR]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".pt-PT]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."short_description.txt".es-ES]
+"short_description.txt" = "El Sky Map original: una ventana sencilla y retro al cielo nocturno."
+
+[source_snapshot.fastlane."short_description.txt".ja]
+"short_description.txt" = "The original Sky Map: a simple, retro window on the night sky."
+
+[source_snapshot.fastlane."full_description.txt".sk]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".ar]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".en-GB]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".zh-Hant]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".zh-Hans]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".cs]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".da]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".de]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".el]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".es]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".fa]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".fr]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".hi]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".id]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".it]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".ms]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".nb]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".nl]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".pl]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".sl]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".sv]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".th]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".tr]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".uk]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".pt-BR]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".pt-PT]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".es-ES]
+"full_description.txt" = "<b>Classic Sky Map es la versión original de Sky Map, conservada para quienes prefieren su aspecto retro y su sencillez.</b>\n\n¿Buscas la última versión? Sky Map se ha reescrito por completo. Todas las nuevas funciones, mejoras y el soporte se destinan a la nueva aplicación, que aparece como una ficha independiente en Google Play. Recomendamos encarecidamente la nueva versión de Sky Map frente a esta.\n\n<b>Sobre esta edición:</b>\n• No recibirá nuevas funciones.\n• Se lanza por cortesía para nuestros usuarios de toda la vida que echan de menos el aspecto retro, la sensación y la sencillez de la aplicación anterior.\n• Se realizarán correcciones esenciales cuando sea viable.\n\nClassic Sky Map te ayuda a identificar estrellas, planetas, nebulosas y constelaciones en tiempo real. Apunta con tu teléfono hacia el cielo y el mapa le seguirá.\n\nDesarrollado originalmente como Google Sky Map, ahora es de código abierto.\n<h3>Encuéntranos en línea:</h3>\n⭐ <b>Sitio web oficial:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Código abierto:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Colabora en GitHub</a></u>\n⭐ <b>Únete a la comunidad:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"
+
+[source_snapshot.fastlane."full_description.txt".ja]
+"full_description.txt" = "<b>Classic Sky Map is the original Sky Map, kept for people who prefer its retro look and simplicity.</b>\n\nLooking for the latest version? Sky Map has been completely rewritten. All new features, improvements and support go to the new app, which is a separate listing on Google Play. We strongly recommend the new Sky Map over this version.\n\n<b>About this edition:</b>\n• It will not receive new features.\n• It is released as a courtesy for our long time users who miss the older app's retro look, feel and simplicity.\n• Essential fixes will be made where practical.\n\nClassic Sky Map helps you identify stars, planets, nebulae, and constellations in real-time. Hold your phone up to the sky and the map follows.\n\nOriginally developed as Google Sky Map, it is now open source.\n<h3>Find us online:</h3>\n⭐ <b>Official Website:</b> <u><a href=\"https://stardroid.app\">stardroid.app</a></u>\n⭐ <b>Open Source:</b> <u><a href=\"https://github.com/sky-map-team/stardroid\">Contribute on GitHub</a></u>\n⭐ <b>Join the Community:</b>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"https://www.facebook.com/groups/stardroidapp/\">Facebook @stardroidapp</a></u>\n&nbsp;&nbsp;&nbsp; • <u><a href=\"http://x.com/skymapdevs\">X @skymapdevs</a></u>"

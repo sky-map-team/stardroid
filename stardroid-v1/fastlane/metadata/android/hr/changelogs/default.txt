@@ -1,2 +1,0 @@
-<b><font color="#F67E81">Precizniji algoritam za Sunce i Mjesec</font></b>
-Implementiran je moderniji algoritam za položaj Sunca/Mjeseca kako bi se vrijeme pomrčina učinilo još preciznijim.

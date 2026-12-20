@@ -1,2 +1,0 @@
-<b><font color="#F67E81">Algoritm pli precis per sulegl e glina</font></b>
-Installà in algoritm pli modern per la posiziun dal sulegl/da la glina per render ils temps d'eclipsa anc pli precis.

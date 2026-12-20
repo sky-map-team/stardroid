@@ -1,8 +1,17 @@
-Sky Map hjelper deg med å identifisere stjerner, planeter, nebloser og stjernebilder i sanntid.
+<b>Classic Sky Map er den opprinnelige Sky Map, beholdt for de som foretrekker dens retro-utseende og enkeltheten.</b>
 
-Opprinnelig utviklet som Google Sky Map, er det nå åpen kildekode.
+Leter du etter den nyeste versjonen? Sky Map har blitt fullstendig omskrevet. Alle nye funksjoner, forbedringer og støtte går til den nye appen, som er en egen oppføring på Google Play. Vi anbefaler på det sterkeste den nye Sky Map fremfor denne versjonen.
+
+<b>Om denne utgaven:</b>
+• Den vil ikke motta nye funksjoner.
+• Den utgis som en tjeneste for våre trofaste brukere som savner den eldre appens retro-utseende, følelse og enkelhet.
+• Viktige feilrettinger vil bli utført der det er praktisk mulig.
+
+Classic Sky Map hjelper deg med å identifisere stjerner, planeter, tåker og stjernebilder i sanntid. Hold telefonen opp mot himmelen, så følger kartet med.
+
+Opprinnelig utviklet som Google Sky Map, er den nå åpen kildekode.
 <h3>Finn oss på nettet:</h3>
-⭐ <b>Offisiell nettside:</b> <u><a href="https://stardroid.app">stardroid.app</a></u>
+⭐ <b>Offisielt nettsted:</b> <u><a href="https://stardroid.app">stardroid.app</a></u>
 ⭐ <b>Åpen kildekode:</b> <u><a href="https://github.com/sky-map-team/stardroid">Bidra på GitHub</a></u>
 ⭐ <b>Bli med i fellesskapet:</b>
 &nbsp;&nbsp;&nbsp; • <u><a href="https://www.facebook.com/groups/stardroidapp/">Facebook @stardroidapp</a></u>
