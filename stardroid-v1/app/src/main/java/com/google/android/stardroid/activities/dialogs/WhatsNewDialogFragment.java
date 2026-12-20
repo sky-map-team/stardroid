@@ -75,7 +75,7 @@ public class WhatsNewDialogFragment extends DialogFragment {
             });
 
     String whatsNewContent = parentActivity.getString(R.string.whats_new_content);
-    String betaUserHelpText = parentActivity.getString(R.string.beta_user_help_text);
+    String betaUserHelpText = parentActivity.getString(R.string.classic_notice_text);
     String whatsNewText = String.format(parentActivity.getString(R.string.whats_new_text),
         application.getVersionName(), whatsNewContent, betaUserHelpText);
     boolean isNight = ActivityLightLevelManager.isNightMode(preferences);

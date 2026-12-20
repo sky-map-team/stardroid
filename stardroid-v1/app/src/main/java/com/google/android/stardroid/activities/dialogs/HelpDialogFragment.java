@@ -58,7 +58,7 @@ public class HelpDialogFragment extends DialogFragment {
         activity.getString(R.string.contributors_text));
 
     String whatsNewContentText = activity.getString(R.string.whats_new_content);
-    String betaTesterHelp = activity.getString(R.string.beta_user_help_text);
+    String betaTesterHelp = activity.getString(R.string.classic_notice_text);
 
     String helpText = String.format(activity.getString(R.string.help_text),
         application.getVersionName(), creditsText, whatsNewContentText, betaTesterHelp);

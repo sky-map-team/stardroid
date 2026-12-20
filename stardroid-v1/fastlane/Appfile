@@ -1,2 +1,2 @@
-json_key_file("fastlane/play-store-credentials.json")
-package_name("com.google.android.stardroid")
+json_key_file("../stardroid-v2/fastlane/play-store-credentials.json")
+package_name("io.penterakt.skymap.classic")
