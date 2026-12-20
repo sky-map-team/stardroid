@@ -1,9 +1,18 @@
-Sky Map 幫助您實時識別星星、行星、星雲和星座。
+<b>Classic Sky Map 是最初的 Sky Map，保留給喜愛其復古外觀與簡約風格的使用者。</b>
 
-最初由 Google 開發為 Google Sky Map，現已開源。
-<h3>在線找到我們：</h3>
+尋找最新版本嗎？Sky Map 已完全重新編寫。所有新功能、改善與支援都將集中在 Google Play 上的另一個獨立新應用程式中。我們強烈建議您選擇新版的 Sky Map，而非此版本。
+
+<b>關於此版本：</b>
+• 本版本將不再新增功能。
+• 這是為了回饋懷念舊版應用程式之外觀、質感與簡約風格的長期使用者而特別保留的。
+• 在可行範圍內，將會進行必要的錯誤修正。
+
+Classic Sky Map 能協助您即時辨識恆星、行星、星雲與星座。將您的手機舉起對準天空，地圖便會隨之移動。
+
+本應用程式最初作為 Google Sky Map 開發，現已成為開源專案。
+<h3>線上尋找我們：</h3>
 ⭐ <b>官方網站：</b> <u><a href="https://stardroid.app">stardroid.app</a></u>
-⭐ <b>開源：</b> <u><a href="https://github.com/sky-map-team/stardroid">在 GitHub 上貢獻</a></u>
+⭐ <b>開源專案：</b> <u><a href="https://github.com/sky-map-team/stardroid">在 GitHub 上貢獻</a></u>
 ⭐ <b>加入社群：</b>
 &nbsp;&nbsp;&nbsp; • <u><a href="https://www.facebook.com/groups/stardroidapp/">Facebook @stardroidapp</a></u>
 &nbsp;&nbsp;&nbsp; • <u><a href="http://x.com/skymapdevs">X @skymapdevs</a></u>

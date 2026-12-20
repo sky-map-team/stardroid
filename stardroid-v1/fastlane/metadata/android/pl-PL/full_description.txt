@@ -1,9 +1,18 @@
-Sky Map pomoże Ci identyfikować gwiazdy, planety, mgławice i konstelacje w czasie rzeczywistym.
+<b>Classic Sky Map to oryginalna aplikacja Sky Map, zachowana dla osób, które cenią jej retro wygląd i prostotę.</b>
 
-Pierwotnie stworzony jako Google Sky Map, obecnie jest otwartoźródłowy.
+Szukasz najnowszej wersji? Sky Map została całkowicie napisana na nowo. Wszystkie nowe funkcje, ulepszenia i wsparcie trafiają do nowej aplikacji, która jest osobną pozycją w Google Play. Gorąco polecamy nową wersję Sky Map zamiast tej.
+
+<b>O tej edycji:</b>
+• Nie będzie otrzymywać nowych funkcji.
+• Została wydana z myślą o naszych wieloletnich użytkownikach, którzy tęsknią za retro wyglądem, klimatem i prostotą starszej aplikacji.
+• W miarę możliwości będą wprowadzane najważniejsze poprawki.
+
+Classic Sky Map pomaga identyfikować gwiazdy, planety, mgławice i konstelacje w czasie rzeczywistym. Skieruj telefon w stronę nieba, a mapa podąży za nim.
+
+Początkowo stworzona jako Google Sky Map, obecnie ma otwarty kod źródłowy.
 <h3>Znajdź nas w sieci:</h3>
-⭐ <b>Oficjalna strona internetowa:</b> <u><a href="https://stardroid.app">stardroid.app</a></u>
-⭐ <b>Otwarte źródło:</b> <u><a href="https://github.com/sky-map-team/stardroid">Wnieś swój wkład na GitHubie</a></u>
+⭐ <b>Oficjalna strona:</b> <u><a href="https://stardroid.app">stardroid.app</a></u>
+⭐ <b>Kod źródłowy:</b> <u><a href="https://github.com/sky-map-team/stardroid">Współtwórz na GitHubie</a></u>
 ⭐ <b>Dołącz do społeczności:</b>
 &nbsp;&nbsp;&nbsp; • <u><a href="https://www.facebook.com/groups/stardroidapp/">Facebook @stardroidapp</a></u>
 &nbsp;&nbsp;&nbsp; • <u><a href="http://x.com/skymapdevs">X @skymapdevs</a></u>

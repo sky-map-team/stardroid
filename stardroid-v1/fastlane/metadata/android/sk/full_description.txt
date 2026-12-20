@@ -1,9 +1,18 @@
-Sky Map vám pomáha identifikovať hviezdy, planéty, hmloviny a súhvezdia v reálnom čase.
+<b>Classic Sky Map je pôvodná aplikácia Sky Map, zachovaná pre ľudí, ktorí uprednostňujú jej retro vzhľad a jednoduchosť.</b>
 
-Pôvodne vyvinuté ako Google Sky Map, je teraz open source.
-<h3>Nájdite nás online:</h3>
+Hľadáte najnovšiu verziu? Sky Map bola kompletne prepísaná. Všetky nové funkcie, vylepšenia a podpora smerujú do novej aplikácie, ktorá je samostatným záznamom v obchode Google Play. Dôrazne odporúčame novú verziu Sky Map namiesto tejto.
+
+<b>O tejto edícii:</b>
+• Nebude dostávať nové funkcie.
+• Je vydaná ako ústretový krok pre našich verných používateľov, ktorým chýba retro vzhľad, pocit a jednoduchosť staršej aplikácie.
+• Základné opravy budú robené tam, kde to bude možné.
+
+Classic Sky Map vám pomáha identifikovať hviezdy, planéty, hmloviny a súhvezdia v reálnom čase. Namierte telefón na oblohu a mapa vás bude nasledovať.
+
+Pôvodne vyvinutá ako Google Sky Map, teraz je s otvoreným zdrojovým kódom (open source).
+<h3>Nájdete nás online:</h3>
 ⭐ <b>Oficiálna webová stránka:</b> <u><a href="https://stardroid.app">stardroid.app</a></u>
-⭐ <b>Open Source:</b> <u><a href="https://github.com/sky-map-team/stardroid">Prispievajte na GitHube</a></u>
-⭐ <b>Pripojte sa ku komunite:</b>
+⭐ <b>Otvorený zdrojový kód (Open Source):</b> <u><a href="https://github.com/sky-map-team/stardroid">Prispieť na GitHub-e</a></u>
+⭐ <b>Pridajte sa do komunity:</b>
 &nbsp;&nbsp;&nbsp; • <u><a href="https://www.facebook.com/groups/stardroidapp/">Facebook @stardroidapp</a></u>
 &nbsp;&nbsp;&nbsp; • <u><a href="http://x.com/skymapdevs">X @skymapdevs</a></u>
