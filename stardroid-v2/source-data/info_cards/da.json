@@ -4,7 +4,8 @@
    "description": "Andromeda Prinsessen indeholder Andromedagalaksen (M31), den nærmeste store spiralgalakse til vores Mælkevej.",
    "fun_fact": "Andromedagalaksen nærmer sig os med 110 km/s og vil smelte sammen med Mælkevejen om omkring 4,5 milliarder år!",
    "size": "722 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "To rækker af stjerner, der spreder sig ud fra et hjørne af den store firkant i Pegasus. Brug dem til at finde Andromedagalaksen."
   },
   "constellation/antlia": {
    "description": "Antlia (luftpumpen) er et svagt sydligt stjernebillede, som Nicolas-Louis de Lacaille skabte i det 18. århundrede for at ære luftpumpen opfundet af Robert Boyle.",
@@ -28,7 +29,8 @@
    "description": "Ørnen er et stjernebillede på himmelækvatoren med den lyse stjerne Altair i sit centrum.",
    "fun_fact": "Altair i Ørnen er en af de hurtigst roterende stjerner kendt og spinner så hurtigt, at den buler ud ved ækvator!",
    "size": "652 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En ørn i flugt hen over Mælkevejen med den lysstærke Altair mellem to svagere stjerner."
   },
   "constellation/ara": {
    "description": "Ara (Alteret) er et sydligt stjernebillede kendt siden oldtiden. I græsk mytologi repræsenterer det alteret, hvor guderne svor ed før kampen mod titanerne.",
@@ -46,13 +48,15 @@
    "description": "Kusken er et nordligt stjernebillede med Capella, den sjette lyseste stjerne, og flere åbne stjernehobe.",
    "fun_fact": "Epsilon Aurigae er en af de mærkeligste stjerner kendt, den bliver svagere i to år hvert 27. år på grund af en mystisk mørk skive!",
    "size": "657 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En femkant af stjerner med den klare, gule Capella i toppen."
   },
   "constellation/bootes": {
    "description": "Bjørnevogteren er et stjernebillede med Arcturus, den fjerde lyseste stjerne på nattehimlen.",
    "fun_fact": "Følg buen på Karlsvognens håndtag for at \"bue til Arcturus\" - et af de mest berømte navigationstips!",
    "size": "907 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En drage af stjerner, der rejser sig fra den klare, orange Arcturus."
   },
   "constellation/caelum": {
    "description": "Caelum (mejselen) er en af de svageste stjernebilleder på himlen, skabt af Lacaille i det 18. århundrede for at repræsentere et graverings-værktøj.",
@@ -82,7 +86,8 @@
    "description": "Store Hund følger Orion over himlen og indeholder Sirius, den lyseste stjerne synlig fra Jorden.",
    "fun_fact": "Gamle egyptere baserede deres kalender på Sirius' heliakiske opgang, som faldt sammen med Nilens årlige oversvømmelse!",
    "size": "380 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Hjemsted for Sirius, den klareste stjerne, med en stregfigur af en hund under den."
   },
   "constellation/canis_minor": {
    "description": "Lille Hund er et lille stjernebillede kendt for Procyon, den ottende lyseste stjerne på himlen.",
@@ -100,19 +105,22 @@
    "description": "Kølen var en del af det enorme Argo Navis-stjernebillede og indeholder den strålende stjerne Canopus.",
    "fun_fact": "Eta Carinae i Kølen er en af de mest lysende stjerner kendt og kan eksplodere som supernova i vores levetid!",
    "size": "494 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Kølen af et skib med den strålende Canopus i den ene ende og Mælkevejen på sit tætteste langs den."
   },
   "constellation/cassiopeia": {
    "description": "Cassiopeia er et karakteristisk W-formet stjernebillede på den nordlige himmel, opkaldt efter en forfængelig dronning i græsk mytologi.",
    "fun_fact": "Tycho Brahes supernova fra 1572 dukkede op i Cassiopeia og hjalp med at bevise, at himlene kunne ændre sig!",
    "size": "598 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Et klart W eller M af fem stjerner på den modsatte side af Nordstjernen i forhold til Karlsvognen."
   },
   "constellation/centaurus": {
    "description": "Kentauren er et stort sydligt stjernebillede med Alpha Centauri, det nærmeste stjernesystem til vores Sol.",
    "fun_fact": "Proxima Centauri i Kentauren er kun 4,24 lysår væk, hvilket gør den til den nærmeste stjerne til vores solsystem!",
    "size": "1.060 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Et stort sydligt stjernebillede, der rummer Alfa Centauri, det stjernesystem der ligger tættest på Solen. Den og Hadar peger mod Sydkorset."
   },
   "constellation/cepheus": {
    "description": "Cepheus Kongen er et nordligt stjernebillede, hvis stjerner inkluderer Delta Cephei, prototypen for Cepheid-variable stjerner.",
@@ -160,7 +168,8 @@
    "description": "Nordlige Krone er et lille halvcirkelformet stjernebillede, der repræsenterer Ariadnes krone fra græsk mytologi.",
    "fun_fact": "T Coronae Borealis er en tilbagevendende nova, der bryder ud ca. hvert 80. år - et andet udbrud kan ske snart!",
    "size": "179 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En lille, fin halvcirkel af stjerner som en krone mellem Arcturus og Vega."
   },
   "constellation/corvus": {
    "description": "Ravnen er et lille firkantet stjernebillede syd for Jomfruen, der repræsenterer Apollons hellige fugl.",
@@ -178,13 +187,15 @@
    "description": "Sydkorset er det mindste stjernebillede men et af de mest karakteristiske, brugt til navigation på den sydlige halvkugle.",
    "fun_fact": "Selvom det er det mindste stjernebillede, har Sydkorset flere lyse stjerner pr. arealenhed end noget andet stjernebillede!",
    "size": "68 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Sydkorset: fire klare stjerner formet som en lille drage. Dets lange akse peger mod himlens sydpol."
   },
   "constellation/cygnus": {
    "description": "Svanen flyver langs Mælkevejen og indeholder Nordkorset-asterismen og den lyse stjerne Deneb.",
    "fun_fact": "Cygnus X-1 i dette stjernebillede var det første bredt accepterede sorte hul, identificeret i begyndelsen af 1970'erne!",
    "size": "804 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Et stort kors af stjerner, Nordkorset, der flyver langs Mælkevejen med Deneb i halen."
   },
   "constellation/delphinus": {
    "description": "Delfinen er et lille men karakteristisk stjernebillede, hvis stjerner danner formen af en springende delfin.",
@@ -226,7 +237,8 @@
    "description": "Tvillingerne har de lyse stjerner Castor og Pollux, der repræsenterer tvillingebrødrene fra græsk mytologi.",
    "fun_fact": "Selvom de kaldes tvillinger, er Castor faktisk seks stjerner og Pollux en orange kæmpe - de ligner slet ikke hinanden!",
    "size": "514 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "To klare stjerner side om side, Castor og Pollux, som hovederne på to lange rækker af stjerner: tvillingerne."
   },
   "constellation/grus": {
    "description": "Tranen er et sydligt stjernebillede introduceret i slutningen af det 16. århundrede af europæiske navigatører.",
@@ -238,7 +250,8 @@
    "description": "Herkules er et stort stjernebillede, der repræsenterer den græske helt og indeholder den store kuglehob M13.",
    "fun_fact": "Vores solsystem bevæger sig mod et punkt i Herkules kaldet solapex med omkring 20 km/s!",
    "size": "1.225 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Se efter Slutstenen, en skæv firkant af fire beskedne stjerner mellem Vega og Arcturus."
   },
   "constellation/horologium": {
    "description": "Horologium (Penduluret) blev skabt af Lacaille for at hædre Christiaan Huygens' opfindelse af penduluret i 1656.",
@@ -274,7 +287,8 @@
    "description": "Løven er et zodiakstjernebillede med Regulus ved løvens hjerte og den karakteristiske Segl-asterisme.",
    "fun_fact": "Leonidernes meteorregn i november ser ud til at stråle ud fra Løven og kan producere spektakulære storme!",
    "size": "947 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Et omvendt spørgsmålstegn af stjerner markerer Løvens hoved og ender i den lysstærke Regulus, med en trekant af stjerner som dens bagpart."
   },
   "constellation/leo_minor": {
    "description": "Leo Minor (den mindre løve) er en svag konstellation mellem Leo og Ursa Major, introduceret af Hevelius i 1687.",
@@ -310,7 +324,8 @@
    "description": "Lyren er et lille men fremtrædende stjernebillede med Vega, den femte lyseste stjerne på nattehimlen.",
    "fun_fact": "Vega var Nordstjernen omkring 12.000 f.Kr. og vil være det igen om omkring 12.000 år på grund af Jordens præcession!",
    "size": "286 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Et lille parallelogram af svage stjerner, der hænger under den strålende Vega."
   },
   "constellation/mensa": {
    "description": "Mensa (Bordet) blev skabt af Lacaille for at ære Table Mountain i Cape Town, Sydafrika, hvor han foretog sine observationer af den sydlige himmel.",
@@ -358,7 +373,8 @@
    "description": "Orion Jægeren er et af de mest genkendelige stjernebilleder, synligt fra begge halvkugler med sit karakteristiske Bælte af tre stjerner.",
    "fun_fact": "Orions Bælte peger mod Sirius (den lyseste stjerne) i én retning og Aldebaran (i Tyren) i den anden!",
    "size": "594 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Se efter tre stjerner på en kort, lige række, Orions bælte, inde i en stor firkant af fire klare stjerner."
   },
   "constellation/pavo": {
    "description": "Påfuglen er et sydligt stjernebillede med den lyse stjerne Peacock og flere interessante galakser.",
@@ -370,13 +386,15 @@
    "description": "Pegasus den vingede hest er et stort stjernebillede med Pegasus-firkanten, en fremtrædende efterårs-asterisme.",
    "fun_fact": "51 Pegasi b, opdaget i 1995 i dette stjernebillede, var den første exoplanet fundet i kredsløb om en sollignende stjerne!",
    "size": "1.121 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Den Store Firkant: fire stjerner, der markerer en stor, næsten tom firkant på himlen."
   },
   "constellation/perseus": {
    "description": "Perseus Helten er hjem for den berømte variable stjerne Algol og Dobbelthoben, et fantastisk par åbne stjernehobe.",
    "fun_fact": "Algol (Dæmonstjernen) blev betragtet som ond i oldtiden, fordi den mystisk blev svagere hver 2,87 dag!",
    "size": "615 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En buet kæde af stjerner mellem Cassiopeia og Plejaderne, hjemsted for Dobbeltklyngen og Algol."
   },
   "constellation/phoenix": {
    "description": "Føniks er et sydligt stjernebillede, der repræsenterer den mytiske fugl, der genopstår fra sin egen aske.",
@@ -430,13 +448,15 @@
    "description": "Skytten peger mod centrum af vores Mælkevej, hvilket gør det rigt på tåger og stjernehobe.",
    "fun_fact": "Når du ser på Skytten, kigger du mod Sagittarius A*, det supermassive sorte hul i vores galakses centrum!",
    "size": "867 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Se efter en tekande af otte stjerner. Mælkevejen stiger op fra dens tud som damp; vores galakses centrum ligger lige bag den."
   },
   "constellation/scorpius": {
    "description": "Skorpionen er et fremtrædende zodiakstjernebillede med en karakteristisk buet hale, domineret af den røde superkæmpe Antares.",
    "fun_fact": "I mytologien blev Skorpionen placeret på himlen modsat Orion, så jægeren aldrig ville blive stukket igen!",
    "size": "497 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En lang, buet krog af stjerner med den røde Antares i hjertet og brodden ved halen."
   },
   "constellation/sculptor": {
    "description": "Sculptor (Billedhuggeren) blev skabt af Lacaille og repræsenterer oprindeligt en billedhuggerstue. Den indeholder den sydlige galaktiske pol.",
@@ -472,7 +492,8 @@
    "description": "Tyren er et zodiakstjernebillede med Plejaderne og Hyaderne stjernehobe samt den lyse stjerne Aldebaran.",
    "fun_fact": "Krabbetågen i Tyren er resterne af en supernova, som kinesiske astronomer var vidne til og dokumenterede i 1054!",
    "size": "797 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Find Hyadernes V med den orange Aldebaran og derefter Plejaderne lige efter."
   },
   "constellation/telescopium": {
    "description": "Telescopium (Teleskopet) blev skabt af Lacaille for at ære opfindelsen af det refraktive teleskop. Det ligger syd for Skytten og Sydlig Krone.",
@@ -502,13 +523,15 @@
    "description": "Store Bjørn indeholder Karlsvognens asterisme, et af de mest genkendte stjernemønstre på den nordlige himmel.",
    "fun_fact": "Fem af Karlsvognens stjerner er fysisk relaterede og bevæger sig sammen gennem rummet som Store Bjørns Bevægende Gruppe!",
    "size": "1.280 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Karlsvognens syv stjerner er det nemmeste mønster på den nordlige himmel. Dens to yderste stjerner peger mod Nordstjernen."
   },
   "constellation/ursa_minor": {
    "description": "Lille Bjørn indeholder Lille Vogn og Polaris, den nuværende Nordstjerne der markerer Jordens himmelske nordpol.",
    "fun_fact": "På grund af præcession vil Polaris ikke altid være Nordstjernen - om 14.000 år vil Vega tage dens plads!",
    "size": "256 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Lille Karlsvogn, med Nordstjernen for enden af vognstangen. De fleste af dens stjerner er lyssvage, så den kræver en mørkere himmel."
   },
   "constellation/vela": {
    "description": "Sejlene var engang en del af det store skib Argo Navis, beliggende i en rig region af Mælkevejen.",
@@ -546,21 +569,24 @@
    "fun_fact": "Centaurus A er en af de mest kraftfulde naturlige radiosendetransmittere på himlen — dens stråler blæser plasma udad med næsten lysets hastighed, og det fulde omfang af dens radioluber spænder over et område svarende til omkring 100 fuldmåner lagt ende til ende på tværs af himlen.",
    "distance": "~12 millioner lysår",
    "size": "~123.000 lysår på tværs",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Et teleskop viser et rundt skær gennemskåret af et mørkt bånd. På den sydlige himmel viser en kikkert en svag plet."
   },
   "dso/coathanger": {
    "description": "Coathanger er en slående asterisme af ti stjerner i Vulpecula, der danner en umiskendelig form: seks stjerner i en lige linje med fire hængende nedenfor i en krog, som nøjagtigt ligner en omvendt bøjle. Det er et af de bedste kikkertobjekter på sommerhimlen og passer perfekt ind i et typisk kikkertsyn.",
    "fun_fact": "På trods af at det ligner en stjernehob, er Bøjlens stjerner ikke fysisk forbundne – de ligger på meget forskellige afstande og er blot en tilfældig linje-af-sigt sammenfald. Broccis Klynge blev katalogiseret af Dalmiro Brocchi i 1920'erne, og det første rumteleskop, der afbildede det, var Hipparcos, som bekræftede, at stjernerne er uafhængige.",
    "distance": "~420 lysår (lysstærkeste stjerne)",
    "size": "~1° på tværs",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "I en kikkert ligner den en omvendt bøjle: en lige række på seks stjerner med en krog af fire under sig."
   },
   "dso/coma_star_cluster": {
    "description": "Coma Berenices-stjernethoben er en nærliggende åben stjernehob med omkring 40 stjerner spredt løst over næsten 5° af himlen, let synlig for det blotte øje som en svag tåge under mørke forhold. Det er den tredje nærmeste åben stjernehob til solsystemet og kilden til stjernebilledet Coma Berenices.",
    "fun_fact": "Gamle iagttagere så denne stjernehob som håret på dronning Berenice II af Egypten, som efter legenden klippede sit gyldne hår af som en offergave for hendes mands sikre hjemkomst fra krig. Ptolemæus III skal angiveligt have navngivet det usædvanlige stjernebillede officielt til ære for hende omkring 245 f.Kr.",
    "distance": "288 lysår",
    "size": "~5° på tværs",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "En løs samling af svage stjerner omkring ni fuldmåner på tværs, bedst under en mørk himmel. For stor til et teleskop: det blotte øje og en håndkikkert viser den bedst."
   },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1 er et sort hul med stjernemasse omkring 7.200 lysår væk i Cygnus og en af de stærkeste røntgenkilder på himlen. Det danner et binært system med den blå superkæmpe-stjerne HDE 226868, som kredser omkring hinanden hver 5,6 dag. Det sorte hul fjerner gas fra sin ledsager-stjerne og danner en glødende akkretionsskive, der stråler i røntgenstråling.",
@@ -574,7 +600,8 @@
    "fun_fact": "Med kun 14 millioner år er Dobbeltklyngen ekstraordinært ung — så nylig født, at dens mest massive stjerner stadig er glødende blå supergianter, og nogle få er allerede udviklet til sjældne, gloende røde supergianter.",
    "distance": "~7.500 lysår",
    "size": "Hver klynge ~70 lysår på tværs; parret adskilt af ~1.000 lysår",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "To tætte stjernegrupper side om side, hver omtrent på størrelse med fuldmånen. Lette at se i kikkert, selv fra en by."
   },
   "dso/eta_carinae_nebula": {
    "description": "Eta Carinae-tågen (NGC 3372) er en af de største og lyseste tåger på himlen og spænder over 300 lysår. I dens hjerte sidder Eta Carinae, en af de mest massive og lysende stjerner, der kendes, med en vægt på over 100 solmasser.",
@@ -608,35 +635,40 @@
    "fun_fact": "I centrum af Helix-tågen ligger en af de nærmeste kendte hvide dværge til Jorden — en intenst varm stjerneruin af størrelse som Jorden, men med Solens masse. Dette er skæbnen, der venter på vores egen Sol om cirka fem milliarder år.",
    "distance": "650 lysår",
    "size": "~3 lysår diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En af de nærmeste planetariske tåger, men lyssvag. Fra et mørkt sted viser en kikkert en bleg, rund plet omkring halvt så stor som fuldmånen."
   },
   "dso/hyades": {
    "description": "Hyader-klyngen er den nærmeste åbne stjerneklynge til solsystemet og en af de mest studerede inden for astronomi. Den er synlig for det blotte øje som det V-formede mønster af stjerner, der danner ansigtet på Tyren, og den indeholder flere hundrede stjerner spredt over omkring 5° af himlen.",
    "fun_fact": "Den glimrende orange stjerne Aldebaran ser ud til at sidde inden for Hyader, men er faktisk et forgrundsobjekt i halv afstand — en tilfældig justering. Den sande klynge ligger omkring 153 lysår væk og indeholder de første stjerner, hvis afstande blev målt ved parallakse fra Hipparcos-satellitten.",
    "distance": "153 lysår",
    "size": "~5° på tværs",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "Et V af stjerner, der danner Tyrens ansigt, med den orange Aldebaran i den ene spids. En kikkert fyldes med dets stjerner."
   },
   "dso/jewel_box": {
    "description": "Juvelkassen (NGC 4755) er en ung, strålende åben stjernehob i stjernebilledet Crux, let synlig for det blotte øje som en svag fjerde-magnitude plet lige sydøst for Mimosa. Når man ser den gennem et teleskop, lyser dens stjerner i levende kontrasterende farver — dybe blå superkæmper ved siden af en slående rød superkæmpe — hvilket gav den det navn, som John Herschel gav den: et pragtfuldt stykke smykker. Med en alder på kun 14–16 millioner år er den en af himmelens yngste og mest farverige stjernehobe.",
    "fun_fact": "Klyngens fremtrædende røde stjerne, κ Crucis, er en rød superkæmpe, der er så luminøs, at den overstråler Solen mere end 100.000 gange — en levende påmindelse om, at stjernehoben ikke alle har samme farve.",
    "distance": "~6.500 lysår",
    "size": "~19 lysår på tværs",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "Ved siden af Sydkorset, en lille, lysstærk stjernegruppe i en kikkert. Et teleskop viser deres farver, med én orange stjerne blandt de blåhvide."
   },
   "dso/lmc": {
    "description": "Den Store Magellanske Sky er en uregelmæssig satellitgalakse af Mælkevejen, synlig for det blotte øje som en isoleret, lysende plet på himlen. Det er en af vores nærmeste galaktiske naboer og en af de mest aktive stjernedannende galakser i den lokale gruppe.",
    "fun_fact": "I 1987 eksploderede en stjerne i LMC som Supernova 1987A — den første supernovaeksplosion set med det blotte øje siden 1604. Neutriner fra eksplosionen nåede Jorden tre timer før lyset og bekræftede vores modeller for kollaps af stjernekerner.",
    "distance": "160.000 lysår",
    "size": "14.000 lysår på tværs",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "Et løsrevet stykke af Mælkevejen, let at se med det blotte øje under en mørk sydlig himmel. Lad kikkerten glide hen over den for at finde stjernehobe og glødende skyer."
   },
   "dso/m1": {
    "description": "Krabbetågen er en supernovaremnant i Tyren, resultatet af en stjerneeksplosion optaget af kinesiske astronomer i 1054.",
    "fun_fact": "Krabbetågen indeholder en pulsar, der spinner 30 gange i sekundet, den kollapsede kerne af den eksploderede stjerne!",
    "distance": "6.500 lysår",
    "size": "11 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Nær spidsen af Tyrens sydlige horn viser et teleskop et svagt ovalt skær: resterne af en stjerne, der blev set eksplodere i 1054."
   },
   "dso/m10": {
    "description": "M10 er en lys kuglehob i Slangebæreren, en af de nærmere kuglehobe til vores solsystem.",
@@ -673,7 +705,8 @@
    "fun_fact": "Sombrerogalaksen har et supermassivt sort hul i centrum anslået til 1 milliard solmasser!",
    "distance": "31 millioner lysår",
    "size": "50.000 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Et teleskop viser en lille ten af lys og, med rolig luft og mørk himmel, et tyndt mørkt bånd tværs over den."
   },
   "dso/m105": {
    "description": "Messier 105 er en elliptisk galakse i Løven, den største elliptiske i Messier-kataloget uden for Virgo-hoben.",
@@ -711,7 +744,8 @@
    "fun_fact": "M11 indeholder næsten 3.000 stjerner pakket på et lille område, hvilket skaber et spektakulært syn gennem teleskoper!",
    "distance": "6.200 lysår",
    "size": "20 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "I en kikkert ses et lille, lysstærkt, vifteformet skær i et rigt område af Mælkevejen. Et teleskop viser hundredvis af stjerner, som en flok ænder i flugt."
   },
   "dso/m110": {
    "description": "M110 er en dværgelliptisk galakse og satellit til Andromedagalaksen, det sidste objekt tilføjet Messier-kataloget.",
@@ -732,7 +766,8 @@
    "fun_fact": "I 1974 blev Arecibo-beskeden sendt mod M13 som et forsøg på at kontakte udenjordisk intelligens!",
    "distance": "22.200 lysår",
    "size": "145 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "I en kikkert ses en sløret kugle, som en stjerne ude af fokus, på den ene side af Nøglestenen i Herkules. Et teleskop begynder at opløse dens kant i stjerner."
   },
   "dso/m14": {
    "description": "M14 er en kuglehob i Slangebæreren med flere hundrede tusinde stjerner.",
@@ -746,21 +781,24 @@
    "fun_fact": "M15 kan indeholde et centralt sort hul på omkring 4.000 solmasser, selvom dette stadig diskuteres!",
    "distance": "33.600 lysår",
    "size": "175 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ud for snuden af Pegasus, en lille, tåget stjerne i en kikkert, med en lysstærk, koncentreret kerne i et teleskop."
   },
   "dso/m16": {
    "description": "Ørnetågen er en stjernedannende tåge i Slangen, berømt for Skabelsens Søjler fotograferet af Hubble.",
    "fun_fact": "Skabelsens Søjler i M16 er omkring 5 lysår høje og eroderes langsomt af stråling fra nærliggende stjerner!",
    "distance": "7.000 lysår",
    "size": "70 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En kikkert viser en lille stjernehob indhyllet i en svag dis. De berømte Skabelsens søjler derinde er til fotografier, ikke okularer."
   },
   "dso/m17": {
    "description": "Omegatågen (også Svanetågen) er en stjernedannende region i Skytten, en af de lyseste emissionstågerne.",
    "fun_fact": "Omegatågen indeholder en åben stjernehob med omkring 800 unge stjerner skjult i dens gas og støv!",
    "distance": "5.500 lysår",
    "size": "15 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En klar stribe af glødende gas med en krog i den ene ende, som en svane, set i kikkert fra et mørkt sted."
   },
   "dso/m18": {
    "description": "Messier 18 er en lille åben stjernehob af unge stjerner i Skytten, også kendt som Den Sorte Svane-hoben.",
@@ -779,14 +817,16 @@
    "fun_fact": "M2 indeholder omkring 150.000 stjerner og har en diameter på 175 lysår, hvilket gør den til en af de største kuglehobe!",
    "distance": "37.500 lysår",
    "size": "175 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En uklar stjerne i kikkert i en tom del af Vandmanden. Et teleskop viser en stor, lysstærk kerne."
   },
   "dso/m20": {
    "description": "Trifidtågen er en kombination af emissions-, refleksions- og mørke tåger i Skytten, delt af mørke støvstriber.",
    "fun_fact": "Trifidtågen viser tre forskellige typer tåger i ét objekt: rød emission, blå refleksion og mørk absorption!",
    "distance": "5.200 lysår",
    "size": "20 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Lige nord for Lagunetågen, et svagt skær omkring en stjerne. Et teleskop under en mørk himmel viser mørke bånd, der deler den i tre."
   },
   "dso/m21": {
    "description": "M21 er en kompakt åben stjernehob i Skytten, der ligger lige en halv grad nord for Trifid-tågen (M20), hvilket gør de to til en slående kikertparring. Hoben indeholder omkring 57 stjerner koncentreret til et mindre område end mange Messier-hobes, med flere lyse blåhvide stjerner som de dominerende medlemmer.",
@@ -799,7 +839,8 @@
    "fun_fact": "M22 var en af de første kuglehobe opdaget, fundet af Abraham Ihle i 1665!",
    "distance": "10.600 lysår",
    "size": "70 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Lige over låget på Skyttens tekande, et klart, rundt skær i håndkikkert. Et teleskop opløser kanterne i stjerner."
   },
   "dso/m23": {
    "description": "M23 er en rig åben stjernehob i Skytten, indlejret i de tætte stjernebilleder på sommerens Mælkevej. Omkring 150 stjerner er spredt over et halvgradsfelt i kikkerter, hvilket gør den til et generøst kikkertobjekt i samme himmelregion som mange andre Messier-perler.",
@@ -830,7 +871,8 @@
    "fun_fact": "Håndvægttågen blev opdaget af Charles Messier i 1764, hvilket gør den til den første planetariske tåge nogensinde opdaget!",
    "distance": "1.360 lysår",
    "size": "2,5 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "I en kikkert ses et svagt, lille, let firkantet skær. Et teleskop viser dens form som et æbleskrog: den gas, der er udstødt af en døende stjerne."
   },
   "dso/m28": {
    "description": "M28 er en kompakt kuglestjernehob i Skytten, beliggende tæt ved den lyse stjerne Lambda Sagittarii i de rige sommerstarfelter. Med en størrelse på 6,9 er det et givende mål for kikert og er velløst i små teleskoper, der viser en lys kondenseret kerne omgivet af en moderat halo af stjerner.",
@@ -849,7 +891,8 @@
    "fun_fact": "M3 indeholder omkring 500.000 stjerner og anslås at være 11,4 milliarder år gammel!",
    "distance": "33.900 lysår",
    "size": "180 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Halvvejs mellem Arcturus og Cor Caroli viser en kikkert et lille, rundt, sløret skær. Et teleskop begynder at opløse det i stjerner."
   },
   "dso/m30": {
    "description": "M30 er en kompakt kuglestjernehob i Stenbukken — et fint objekt i små teleskoper, der viser en lys, tæt kerne og svage ydre stjernestrenge. Med en lysstyrke på 7,5 kræver det mørke himmel i kikkerter og belønner et lille teleskop med sin delvist opløste ydre halo.",
@@ -863,7 +906,8 @@
    "distance": "2,5 millioner lysår",
    "size": "220.000 lysår på tværs",
    "mass": "1,5 billioner solmasser",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "Fra et mørkt sted en svag, aflang plet for det blotte øje. En kikkert viser en lysstærk kerne inde i et langt, ovalt skær: lys, der forlod den for 2,5 millioner år siden."
   },
   "dso/m32": {
    "description": "M32 er en kompakt dværgelliptisk galakse og tæt satellit til Andromedagalaksen.",
@@ -877,7 +921,8 @@
    "fun_fact": "Trekantgalaksen kan være gravitationelt bundet til Andromedagalaksen som en fjern satellit!",
    "distance": "2,7 millioner lysår",
    "size": "60.000 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Et stort, meget svagt, rundt skær, der kræver en rigtig mørk himmel. Kig lidt ved siden af det: kanten af dit syn er mere følsom."
   },
   "dso/m34": {
    "description": "M34 er en lys, spredt åben stjernehob i Perseus, let at se i kikkerter som en rig samling af stjerner mod vinterens Mælkevej. Dens cirka 400 stjerner dækker et område næsten lige så bredt som fuldmånen, med en håndfuld brede dobbeltstjerner synlige for omhyggelige kikkertkiggere.",
@@ -890,7 +935,8 @@
    "fun_fact": "M35 indeholder omkring 200 stjerner og vises nær en meget ældre hob NGC 2158 i samme synsfelt!",
    "distance": "2.800 lysår",
    "size": "24 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ved Tvillingernes fødder viser en kikkert en rig stjernehob på størrelse med fuldmånen."
   },
   "dso/m36": {
    "description": "M36 er den mindste og yngste af de tre åbne stjernehobe, som Messier katalogiserede i Auriga. Dens cirka 60 stjerner er samlet i et tæt, glitrende felt, der er synligt i kikkerter og godt opløst til individuelle stjerner i et lille teleskop, domineret af varme blåhvide stjerner.",
@@ -921,7 +967,8 @@
    "fun_fact": "M4 indeholder en hvid dværg anslået til at være 13 milliarder år gammel - en af de ældste kendte stjerner i Mælkevejen!",
    "distance": "7.200 lysår",
    "size": "75 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Et rundt, blødt skær lige ved siden af den røde Antares, nemt at finde i en kikkert. Et teleskop viser en bjælke af stjerner tværs gennem midten."
   },
   "dso/m40": {
    "description": "M40 er unik i Messier-kataloget — det er ikke en tåge, stjernehob eller galakse, men en bred dobbeltstjerne. Messier katalogiserede det i 1764 under søgningen efter en tåge rapporteret af Johann Hevelius i Ursa Major, fandt kun dette stjerneparr og registrerede det, så fremtidige observatører ikke ville forveksle det med noget mere interessant.",
@@ -940,7 +987,8 @@
    "fun_fact": "Oriontågen er et stjernekammer, hvor nye stjerner fødes lige nu. Over 700 stjerner dannes indeni!",
    "distance": "1.344 lysår",
    "size": "24 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Den midterste \"stjerne\" i Orions sværd ser sløret ud for øjet. En kikkert viser en glødende sky; et lille teleskop viser fire stjerner i dens hjerte, Trapezet."
   },
   "dso/m43": {
    "description": "De Mairans Tågenebula er en adskilt del af det store Orion-tågenebulakompleks, adskilt fra M42 af en mørk støvbane, men tilhørende den samme enorme molekylsky. Opkaldt efter den franske astronom Jean-Jacques Dortous de Mairan, som bemærkede det i 1731, er det en emissionstågenebula ioniseret af den varme unge stjerne NU Orionis indlejret i dens centrum.",
@@ -953,14 +1001,16 @@
    "fun_fact": "Gamle astronomer brugte Bikubens synlighed til at forudsige vejret - hvis den var usynlig, kom der regn!",
    "distance": "577 lysår",
    "size": "15 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En svag, tåget plet for øjet under en mørk himmel. En kikkert opløser den i en sværm af nogle få dusin stjerner, bredere end fuldmånen."
   },
   "dso/m45": {
    "description": "Plejaderne er en åben stjernehob i Tyren, også kendt som Syvstjernen, synlig med det blotte øje siden oldtiden.",
    "fun_fact": "Plejaderne er blandt de nærmeste stjernehobe til Jorden og er blevet genkendt af praktisk talt alle gamle civilisationer!",
    "distance": "444 lysår",
    "size": "17 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En lille, tæt øse af seks eller syv stjerner, let at se selv fra byen. En kikkert viser dusinvis flere, blåhvide og funklende."
   },
   "dso/m46": {
    "description": "M46 er en rig, tæt åben stjernehob i Puppis med omkring 500 stjerner pakket ind i et bredt felt, slående i kikkerter og smuk i små teleskoper. En bemærkelsesværdig bonus flyder ved dens nordlige kant: NGC 2438, en lille planetarisk tåge, der ser ud til at være indlejret i hoben — en dramatisk synslinjesammenfald.",
@@ -992,7 +1042,8 @@
    "fun_fact": "M5 indeholder over 100.000 stjerner og har et af de højeste antal kendte variable stjerner af nogen kuglehob!",
    "distance": "24.500 lysår",
    "size": "165 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En uklar stjerne i kikkert. Et teleskop viser en lysstærk kerne og en glorie af stjerner."
   },
   "dso/m50": {
    "description": "M50 er en lys åben stjernehob i Monoceros med omkring 200 stjerner pakket ind i et slående kompakt felt, der er idealt for kikkerter og små teleskoper. Den findes let på en linje mellem Sirius og Procyon og indeholder en bemærkelsesværdig rød kæmpe – en varm orange brik, der skiller sig klart ud blandt hobens blåhvide stjerner.",
@@ -1005,7 +1056,8 @@
    "fun_fact": "Hvirvlgalaksen var den første galakse, der blev anerkendt som havende spiralstruktur, opdaget af Lord Rosse i 1845!",
    "distance": "23 millioner lysår",
    "size": "76.000 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Nær enden af Karlsvognens vognstang viser et teleskop to runde lysskær af forskellig størrelse: galaksen og dens ledsager."
   },
   "dso/m52": {
    "description": "M52 er en rig åben stjernehob i Cassiopeia med omkring 200 stjerner pakket ind i en kompakt region af den nordlige Mælkevej. Det er en smuk kikkertkikkert-hob og viser et smukt, tæt stjernefelt i små teleskoper, med en mærkbart lysere orange stjerne, der skiller sig ud nær hobens sydlige kant.",
@@ -1043,7 +1095,8 @@
    "fun_fact": "Ringtågen udvider sig med omkring 20 km/s og vil til sidst spredes i rummet over de næste 10.000 år!",
    "distance": "2.300 lysår",
    "size": "1,3 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Mellem de to nederste stjerner i Lyrens lille parallelogram. Et lille teleskop viser en lillebitte, bleg røgring."
   },
   "dso/m58": {
    "description": "Messier 58 er en bjælkegalakse i Jomfruen og et af de klareste medlemmer af Virgo-hoben.",
@@ -1062,7 +1115,8 @@
    "fun_fact": "M6 er omkring 100 millioner år gammel og indeholder over 300 stjerner, inklusive den orange kæmpe BM Scorpii!",
    "distance": "1.600 lysår",
    "size": "25 lysår på tværs",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "Tæt på M7, en mindre hob, der i en kikkert ses som en gruppe stjerner formet lidt som en sommerfugl."
   },
   "dso/m60": {
    "description": "Messier 60 er en kæmpe elliptisk galakse i Jomfruen, den tredjeklareste kæmpe elliptiske i Virgo-hoben.",
@@ -1092,14 +1146,16 @@
    "fun_fact": "De ydre regioner af M64 roterer i den modsatte retning af dens indre regioner, sandsynligvis fra en tidligere galaksesammenlægning!",
    "distance": "17 millioner lysår",
    "size": "70.000 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Et teleskop viser et klart ovalt skær; større teleskoper viser en mørk plet ved siden af kernen: det \"sorte øje\"."
   },
   "dso/m65": {
    "description": "M65 er en spiralgalakse i Løven, del af den berømte Leo Triplet sammen med M66 og NGC 3628.",
    "fun_fact": "Leo Triplet-galakserne interagerer gravitationelt, hvilket forårsager tidevandshaler og forvredne strukturer!",
    "distance": "35 millioner lysår",
    "size": "90.000 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Under Løvens bagben viser et teleskop to svage ovaler side om side, M65 og M66."
   },
   "dso/m66": {
    "description": "M66 er det største medlem af Leo Triplet, en spiralgalakse med asymmetriske spiralarme.",
@@ -1131,7 +1187,8 @@
    "fun_fact": "M7 blev først optegnet af Ptolemæus i 130 e.Kr. og er blevet observeret i næsten 2.000 år!",
    "distance": "980 lysår",
    "size": "25 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En lysstærk, spredt stjernehob nær Skorpionens hale, som er let at se med det blotte øje. En kikkert viser snesevis af stjerner mod Mælkevejen."
   },
   "dso/m70": {
    "description": "M70 er en kompakt kuglehob i Skytten, der ligner sin nærtwin M69 meget både i udseende og afstand. Med en magnitude på 8,1 er det et fint objekt for små teleskoper, der viser en kompakt kerne og antydninger af opløsning i den ydre halo. Det ligger lige 2° fra M69, og begge kan observeres i det samme kikkertkikertfelt.",
@@ -1199,7 +1256,8 @@
    "fun_fact": "Lagunetågen indeholder Herschel 36, en af de mest massive og lysende stjerner kendt!",
    "distance": "4.100 lysår",
    "size": "55 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Over tuden på Skyttens tekande, en diset plet tre fuldmåner lang med en lille stjernehob indeni. Synlig med det blotte øje fra et mørkt sted."
   },
   "dso/m80": {
    "description": "M80 er en af de tættest pakmede kuglehobe i Mælkevejen, en kompakt, rig kugle med flere hundredetusinde stjerner i Skorpionen. Med størrelse 7,2 er det et fint kikkertkikert-mål og afslører en strålende, meget koncentreret kerne i små teleskoper.",
@@ -1212,7 +1270,8 @@
    "fun_fact": "M81 interagerer gravitationelt med nabogalaksen M82, hvilket udløser intens stjernedannelse i M82!",
    "distance": "12 millioner lysår",
    "size": "90.000 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Under en mørk himmel viser en kikkert et lille ovalt skær med den svagere, cigarformede M82 i samme synsfelt: to galakser 12 millioner lysår væk."
   },
   "dso/m82": {
    "description": "Cigargalaksen er en starburst-galakse i Store Bjørn, kendt for sin kant-på-orientering og intense stjernedannelse.",
@@ -1286,7 +1345,8 @@
    "fun_fact": "M92 er en af de ældste kuglehobe med omkring 13,8 milliarder år - næsten lige så gammel som universet!",
    "distance": "26.700 lysår",
    "size": "109 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ofte overset ved siden af M13 i Herkules: et mindre, rundt skær i en kikkert."
   },
   "dso/m93": {
    "description": "M93 er en lys, kompakt åben stjernehob i Puppis, beliggende i den rige sydlige Mælkevej og let at finde i kikkerter. Dens cirka 80 stjerner er arrangeret i en slående kile- eller sommerfugleform og omfatter flere varme blå superkæmper, hvilket gør den til en af de mere attraktive åbne stjernehobe på vinterhimlen.",
@@ -1336,7 +1396,8 @@
    "fun_fact": "47 Tucanae er en kosmisk pulsarfabrik: astronomer har fundet mindst 35 millisekund-pulsarer, der spinner hundredvis af gange pr. sekund inde i den — mere end i nogen anden kendt kuglestjerne — resultatet af stellare tætte møder, der genbrugerer gamle neutronstjerner ved at få dem til at spinde hurtigere.",
    "distance": "~14.500 lysår",
    "size": "~120 lysår på tværs",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Ved siden af Den Lille Magellanske Sky, en sløret stjerne for det blotte øje. En kikkert viser en lysstærk, koncentreret kugle af lys."
   },
   "dso/ngc_2903": {
    "description": "NGC 2903 er en lysstærk stangspiral-galakse i Løven, ofte kaldet \"det Messier-objekt som Messier glemte\" — den er en af de mest fremtrædende galakser på himlen, som ikke er inkluderet i hans berømte katalog. Med en størrelse på 8,9 er den let synlig i kikkerter og viser smuk spiralstruktur i moderate teleskoper.",
@@ -1350,35 +1411,40 @@
    "fun_fact": "I 1864 vendte astronomen William Huggins et spektroskop mod Kattøjet og opdagede, at det var lavet af glødende gas i stedet for uopløste stjerner — første gang, at karakteren af en planetarisk tåge blev bekræftet. Denne opdagelse grundlagde området for tågespektroskopi og omstødte den fremherskende opfattelse af, at alle tåger var fjerne stjernehobes.",
    "distance": "~3.300 lysår",
    "size": "~0,5 lysår i diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Et lille teleskop viser en lille blågrøn skive, der er mere lysstærk end de fleste planetariske tåger."
   },
   "dso/north_america_nebula": {
    "description": "Nordamerika-Nebula (NGC 7000) er en stor emissionsnebula i Cygnus, hvis form bemærkelsesværdigt ligner kontinentet Nordamerika, komplet med en Mexicogolf-region. Den spænder omkring 120 bueminutter på tværs — cirka fire gange diameteren af fuldmånen — og ligger omkring 2.600 lysår væk og er over 100 lysår bred.",
    "fun_fact": "På trods af sin visuelle magnitude på 4 er nebulosaen for stor og diffus til at kunne ses med det blotte øje under de fleste himmelforhold — men den fotograferes smukt, hvilket afslører Cygnus Wall, en tæt bue af intens stjernedannelse langs dens sydlige kant.",
    "distance": "~2.590 lysår",
    "size": "~140 lysår på tværs",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "Tæt på Deneb, en stor, meget svag glød formet som Nordamerika, der kræver en virkelig mørk himmel. Den er for stor til de fleste teleskoper."
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri er den største og mest massive kuglestjernehob, der kredser omkring Mælkevejen, og indeholder cirka 10 millioner stjerner pakket sammen i en kugle på omkring 150 lysår på tværs. Det er let synligt for det blotte øje som en utydeligt stjerne i Centaurus, og opløses til en betagende stjernekugle gennem kikkerter eller ethvert teleskop.",
    "fun_fact": "I modsætning til typiske kuglehobe indeholder Omega Centauri stjerner af mange forskellige aldre og kemiske sammensætninger — et tegn på, at det kan være den afklædt kerne af en dværggalakse, der blev revet fra hinanden og slugt af Mælkevejen for milliarder af år siden. Det kan endda indeholde et centralt sort hul af mellemstørrelse.",
    "distance": "17.090 lysår",
    "size": "~150 lysår diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Den største kuglehob på himlen. For øjet en sløret stjerne, i en kikkert et stort, rundt skær og i et teleskop en masse stjerner."
   },
   "dso/saturn_nebula": {
    "description": "Saturnnebulosa er en planetarisk nebulosa i Vandmanden, opkaldt efter sin lighed med planeten Saturn – udvidelser kaldet ansae stikker ud fra begge sider som ringhanke, synlige i moderate teleskoper. Med en lysstyrke på 8,0 er den en af de lyseste planetariske nebulosaer på himlen og viser kompleks struktur i større instrumenter.",
    "fun_fact": "William Herschel opdagede Saturn-tågen i 1782 og bemærkede dens Saturn-lignende udseende. Moderne observationer afslører mindst fire forskellige gaslagskaller omkring den centrale hvide dværg, som afspejler flere episoder med massetab i stjernens sidste livsfaser.",
    "distance": "~5.000 lysår",
    "size": "~1 lysår på tværs",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "I et teleskop en lille, lysstærk, blågrøn oval. Større teleskoper viser de svage udløbere, der gav den dens navn."
   },
   "dso/sculptor_galaxy": {
    "description": "Sculptor-galaksen er en af de lyseste og smukkeste kantsyn-spiralgalakser, der er synlige fra Jorden, og fremtræder som en aflang glød i det sydlige stjernebillede Sculptor. Det er en af de nærmeste starburst-galakser — en galakse, der gennemgår en intens stjernedannelsesburst — synlig for amatørastronomer med kikkerter fra mørke himle.",
    "fun_fact": "Sculptor-galaksen er et af de lyseste medlemmer af Sculptor-gruppen — galaksegruppens nærmeste til vores egen Lokale Gruppe. Dens centrale starburst-region producerer nye stjerner med en hastighed flere gange højere end Mælkevejen, drevet af tidligere interaktioner med naboer-galakser.",
    "distance": "11,4 millioner lysår",
    "size": "~90.000 lysår på tværs",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "Under en mørk himmel viser en kikkert en svag, aflang stribe. Et teleskop viser en lang, spættet oval."
   },
   "dso/sgr_a_star": {
    "description": "Sagittarius A* (Sgr A*) er det supermassive sorte hul i centrum af Mælkevejen, beliggende 26.000 lysår væk i retningen af Skytten. Med en masse på omkring 4 millioner solmasser komprimeret til et område mindre end vores solsystem, er det så tæt, at selv lys ikke kan undslippe dets begivenhedshorisont.",
@@ -1392,7 +1458,8 @@
    "fun_fact": "Ved at studere Cepheid-variable stjerner i SMC i 1908–12 opdagede Henrietta Swan Leavitt periode-luminositet-loven — det gennembrud, der først gjorde det muligt for astronomer at måle afstande på tværs af universet!",
    "distance": "200.000 lysår",
    "size": "7.000 lysår på tværs",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "En lille sky af lys for øjet under en mørk sydlig himmel: en nabogalakse omkring 200.000 lysår væk."
   },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB) er en tilbagevendende nova i Corona Borealis — et binært system bestående af en rød kæmpe og en hvid dværg. Den hvide dværg akkumulerer periodisk nok brint fra sin ledsager til at udløse en termonuklear eksplosion.",
@@ -1405,7 +1472,8 @@
    "fun_fact": "Hvis Tarantula-tågen var så tæt på som Orion-tågen, ville den være så lys, at den kunne kaste skygger om natten og ville spænde halvdelen af den synlige himmel!",
    "distance": "163.000 lysår",
    "size": "600 lysår på tværs",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "En sløret plet i Den Store Magellanske Sky, lysstærk nok til at ses i en kikkert, selvom den ligger i en anden galakse."
   },
   "dso/ton_618": {
    "description": "TON 618 er en hyperluminiscerende kvasar nær grænsen mellem Jakthundene og Berenikes Hår, drevet af et af de mest massive kendte sorte huller, anslået til omkring 40 milliarder solmasser. Når gas falder ind, lyser kvasarer med lyset fra cirka 140 billioner Sole.",
@@ -1739,7 +1807,8 @@
    "size": "7,3 solradier",
    "mass": "6,7 solmasser",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Enden af den lange flod Eridanus, en klar blåhvid stjerne på den sydlige himmel."
   },
   "star/acrux": {
    "description": "Acrux (Alpha Crucis) er den lyseste stjerne i Sydkorset og den 13. lyseste stjerne på himlen.",
@@ -1748,7 +1817,8 @@
    "size": "7,8 solradier",
    "mass": "18 solmasser",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Foden af Sydkorset og dets klareste stjerne. Et lille teleskop deler den i to."
   },
   "star/adhara": {
    "description": "Adhara (Epsilon Canis Majoris) er den næstlyseste stjerne i Store Hund efter Sirius.",
@@ -1775,7 +1845,8 @@
    "size": "44 solradier",
    "mass": "1,2 solmasser",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Tyrens orange øje, ved den ene spids af de V-formede Hyader."
   },
   "star/alderamin": {
    "description": "Alderamin er den lyseste stjerne i Cepheus (Kongen). Dens navn kommer fra arabisk og betyder \"den højre arm.\"",
@@ -1811,7 +1882,8 @@
    "size": "2,7 solradier",
    "mass": "3,2 solmasser",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "\"Dæmonstjernen\" i Perseus. Med 2 dages og 21 timers mellemrum aftager den til en tredjedel af sin lysstyrke i nogle timer, når en lyssvagere ledsager passerer foran den."
   },
   "star/alhena": {
    "description": "Alhena markerer foden på Pollux, en af tvillingerne i Gemini. Det er en lys hvid undergiant-stjerne og en af Geminis mest fremtrædende stjerner.",
@@ -1901,7 +1973,8 @@
    "size": "1,8 solradier",
    "mass": "1,8 solmasser",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Det sydlige hjørne af Sommertrekanten, med en svagere stjerne tæt på hver side."
   },
   "star/ankaa": {
    "description": "Ankaa er den lyseste stjerne i Føniks, et stjernebillede, der ses bedst fra den sydlige halvkugle. Dens navn kommer fra det arabiske ord for \"føniks\".",
@@ -1919,7 +1992,8 @@
    "size": "~680 solradier",
    "mass": "~12 solmasser",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "Skorpionens røde hjerte. Dens navn betyder \"rival til Mars\", og den kan se lige så rød ud som planeten."
   },
   "star/arcturus": {
    "description": "Arcturus er den lyseste stjerne på den nordlige halvkugle, en orange kæmpe i stjernebilledet Bjørnevogteren (Boötes).",
@@ -1928,7 +2002,8 @@
    "size": "26 solradier",
    "mass": "1,1 solmasser",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Følg krumningen af Karlsvognens vognstang: \"bue til Arcturus\". Dens varme orange farve er let at se."
   },
   "star/arneb": {
    "description": "Arneb er den lyseste stjerne i Lepus (Haren), det stjernebillede, der ligger under Orions fødder. Det er en sjælden hvid superkæmpe.",
@@ -1946,7 +2021,8 @@
    "size": "~900 solradier",
    "mass": "~12 solmasser",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "Orions skulder. Sammenlign dens orangerøde farve med den blåhvide Rigel i det modsatte hjørne af Orion."
   },
   "star/canopus": {
    "description": "Canopus er den næstlyseste stjerne på nattehimlen. Den er hovedsageligt synlig fra den sydlige halvkugle.",
@@ -1955,7 +2031,8 @@
    "size": "72 solradier",
    "mass": "8,0 solmasser",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Den næstklareste stjerne på nattehimlen, strålende hvid, ses bedst fra den sydlige halvkugle."
   },
   "star/capella": {
    "description": "Capella er den lyseste stjerne i Kusken og den sjette lyseste på nattehimlen. Det er faktisk et system af fire stjerner.",
@@ -1964,7 +2041,8 @@
    "size": "12 solradier",
    "mass": "2,6 solmasser",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "En klar gul stjerne med samme farve som Solen, højt over hovedet på vinteraftener i nord."
   },
   "star/caph": {
    "description": "Caph er den næstlysstærkeste stjerne i Cassiopeia og danner det højreste punkt i det ikoniske W-formet mønster. Dens navn betyder \"håndfladen\" på arabisk.",
@@ -1982,7 +2060,8 @@
    "size": "2,4 solradier",
    "mass": "2,8 solmasser",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Den ene tvilling i Tvillingerne, ved siden af den lysstærkere Pollux. Et lille teleskop deler den i to tætte, hvide stjerner."
   },
   "star/deneb": {
    "description": "Deneb markerer halen af Svanen (Cygnus). Den er del af Sommertrekantens asterisme sammen med Vega og Altair.",
@@ -1991,7 +2070,8 @@
    "size": "~200 solradier",
    "mass": "~19 solmasser",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Svanens hale og det svageste hjørne af Sommertrekanten, men alligevel titusindvis af gange lysstærkere end Solen. Den ser kun svag ud, fordi den er så langt væk."
   },
   "star/denebola": {
    "description": "Denebola markerer halen på Løven (Leo). Dens navn betyder bogstaveligt \"løvens hale\" på arabisk.",
@@ -2050,7 +2130,8 @@
    "size": "1,8 solradier",
    "mass": "1,9 solmasser",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "En enlig, klar stjerne lavt på den sydlige himmel uden klare naboer, hvilket gør den nem at genkende."
   },
   "star/hadar": {
    "description": "Hadar (Beta Centauri) er den næstlyseste stjerne i Kentauren og den 11. lyseste på nattehimlen.",
@@ -2277,7 +2358,8 @@
    "size": "~44 solradier",
    "mass": "~5,4 solmasser",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Følg de to yderste stjerner i Karlsvognens vognkasse for at finde den. Den bevæger sig næsten ikke hele natten, mens alle andre stjerner kredser om den."
   },
   "star/pollux": {
    "description": "Pollux er den lysere af tvillingstjernerne i Tvillingerne. I modsætning til Castor er det en enkelt orange kæmpestjerne.",
@@ -2313,7 +2395,8 @@
    "size": "4,4 solradier",
    "mass": "3,8 solmasser",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Den klare stjerne nederst i det spejlvendte spørgsmålstegn, der danner Løvens hoved."
   },
   "star/rigel": {
    "description": "Rigel er en blå superkæmpe, der markerer Orions fod. Selvom den er længere væk end Betelgeuse, ser den lige så lys ud.",
@@ -2322,7 +2405,8 @@
    "size": "~79 solradier",
    "mass": "~23 solmasser",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Orions blåhvide fod. Sammenlign dens farve med den orangerøde Betelgeuse tværs over stjernebilledet."
   },
   "star/rigil_kentaurus_a": {
    "description": "Alpha Centauri er det nærmeste stjernesystem til Solen, bestående af tre stjerner inklusive Proxima Centauri.",
@@ -2376,7 +2460,8 @@
    "size": "1,7 solradier",
    "mass": "2,1 solmasser",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Den klareste stjerne på nattehimlen. Lavt på himlen funkler den i farveglimt, når luften bryder dens lys."
   },
   "star/spica": {
    "description": "Spica er den lyseste stjerne i Jomfruen og en af de 20 lyseste stjerner på nattehimlen. Det er et dobbeltstjernesystem.",
@@ -2385,7 +2470,8 @@
    "size": "7,5 solradier",
    "mass": "11 solmasser",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Følg Karlsvognens vognstang til Arcturus, og \"sus videre til Spica\", en blåhvid stjerne."
   },
   "star/unukalhai": {
    "description": "Unukalhai er den lyseste stjerne i Serpens Caput (Serpentens Hoved). Dens navn betyder \"serpentens hals\" på arabisk.",
@@ -2403,7 +2489,8 @@
    "size": "2,4 solradier",
    "mass": "2,1 solmasser",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "En strålende blåhvid stjerne. En kikkert viser Lyrens lille parallelogram lige ved siden af den."
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix er den tredje-lyseste stjerne i Jomfruen (Virgo). Dens navn betyder \"drueplukkeren\" på latin.",

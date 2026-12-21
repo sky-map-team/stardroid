@@ -81,6 +81,8 @@
     <!-- tm:omitted name="moon_widget_promo_subtitle" reason="identical_to_source" -->
     <!-- tm:omitted name="sun_widget_promo_title" reason="identical_to_source" -->
     <!-- tm:omitted name="sun_widget_promo_subtitle" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_widget_promo_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_widget_promo_subtitle" reason="identical_to_source" -->
     <string name="moon_widget_preview_next" translation_description="Representative next-phase line in the widget picker\'s preview of the moon and sun widget; the next full moon and a short date">Full moon 4 Dec</string>
     <!-- tm:omitted name="moon_widget_preview_moonrise" reason="identical_to_source" -->
     <!-- tm:omitted name="moon_widget_preview_moonset" reason="identical_to_source" -->

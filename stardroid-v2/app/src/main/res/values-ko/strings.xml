@@ -66,7 +66,6 @@
     <string name="widgets_sheet_title" translation_description="Title of the sheet listing the home-screen widgets the app offers">홈 화면 위젯</string>
     <string name="widgets_sheet_subtitle" translation_description="Subtitle of the widgets sheet, explaining what the listed widgets are for">오늘 밤 하늘을 홈 화면에 유지하세요. 추가할 위젯을 선택하세요.</string>
 
-    <!-- Moon-phase home-screen widget (D69). -->
     <!-- tm:omitted name="moon_widget_illumination_short" reason="identical_to_source" -->
     <string name="moon_widget_rise_time" translation_description="Widget fragment showing today\'s moonrise time; %1$s is a clock time like 17:42">%1$s에 뜸</string>
     <string name="moon_widget_time_day_offset" translation_description="Compact suffix appended after a widget rise/set time that falls on a later day than today, so a reader doesn\'t mistake it for today\'s crossing; %1$d is the number of days ahead (almost always 1). Keep it short — the widget is very narrow. Note the leading space.">+%1$d일</string>
@@ -87,6 +86,8 @@
     <string name="moon_widget_promo_subtitle" translation_description="Subtitle of the row offering the moon and sun widget, summarizing what the widget shows">달의 위상, 밝기, 월출 시각과 함께 위젯을 넓히면 일출과 일몰도 표시</string>
     <string name="sun_widget_promo_title" translation_description="Title of the row on the Sun\'s info card offering to add the moon and sun widget to the home screen">홈 화면에서 일출과 일몰 확인하기</string>
     <string name="sun_widget_promo_subtitle" translation_description="Subtitle of the row on the Sun\'s info card offering the moon and sun widget, summarizing what it shows">낮 길이, 일출과 일몰, 그리고 달 정보까지 함께 표시</string>
+    <string name="tonight_widget_promo_title" translation_description="Title of the row at the bottom of the Tonight sheet offering to add the tonight\'s-sky widget to the home screen">홈 화면에 오늘 밤 하늘 추가하기</string>
+    <string name="tonight_widget_promo_subtitle" translation_description="Subtitle of the row at the bottom of the Tonight sheet offering the tonight\'s-sky widget, summarizing what the widget shows">오늘 밤 볼 만한 천체를 한눈에, 매일 업데이트</string>
     <string name="moon_widget_preview_next" translation_description="Representative next-phase line in the widget picker\'s preview of the moon and sun widget; the next full moon and a short date">보름달 12월 4일</string>
     <string name="moon_widget_preview_moonrise" translation_description="Representative moonrise line in the widget picker\'s preview of the moon and sun widget">월출 17:42</string>
     <string name="moon_widget_preview_moonset" translation_description="Representative moonset line in the widget picker\'s preview of the moon and sun widget">월몰 06:15</string>

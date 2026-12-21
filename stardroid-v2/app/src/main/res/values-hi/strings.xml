@@ -68,7 +68,6 @@
     <string name="widgets_sheet_title" translation_description="Title of the sheet listing the home-screen widgets the app offers">होम स्क्रीन विजेट</string>
     <string name="widgets_sheet_subtitle" translation_description="Subtitle of the widgets sheet, explaining what the listed widgets are for">आज रात के आकाश को अपनी होम स्क्रीन पर रखें। जोड़ने के लिए एक चुनें।</string>
 
-    <!-- Moon-phase home-screen widget (D69). -->
     <!-- tm:omitted name="moon_widget_illumination_short" reason="identical_to_source" -->
     <string name="moon_widget_rise_time" translation_description="Widget fragment showing today\'s moonrise time; %1$s is a clock time like 17:42">उदय होता है %1$s</string>
     <string name="moon_widget_time_day_offset" translation_description="Compact suffix appended after a widget rise/set time that falls on a later day than today, so a reader doesn\'t mistake it for today\'s crossing; %1$d is the number of days ahead (almost always 1). Keep it short — the widget is very narrow. Note the leading space.">+%1$d</string>
@@ -89,6 +88,8 @@
     <string name="moon_widget_promo_subtitle" translation_description="Subtitle of the row offering the moon and sun widget, summarizing what the widget shows">कला, चमक और उदय का समय, साथ ही चौड़ा होने पर सूर्योदय और सूर्यास्त</string>
     <string name="sun_widget_promo_title" translation_description="Title of the row on the Sun\'s info card offering to add the moon and sun widget to the home screen">सूर्योदय और सूर्यास्त को अपनी होम स्क्रीन पर रखें</string>
     <string name="sun_widget_promo_subtitle" translation_description="Subtitle of the row on the Sun\'s info card offering the moon and sun widget, summarizing what it shows">दिन का प्रकाश, सूर्योदय और सूर्यास्त, साथ में चन्द्रमा</string>
+    <string name="tonight_widget_promo_title" translation_description="Title of the row at the bottom of the Tonight sheet offering to add the tonight\'s-sky widget to the home screen">आज रात का आकाश अपनी होम स्क्रीन पर रखें</string>
+    <string name="tonight_widget_promo_subtitle" translation_description="Subtitle of the row at the bottom of the Tonight sheet offering the tonight\'s-sky widget, summarizing what the widget shows">आज रात के बेहतरीन नज़ारे एक नज़र में, हर दिन अपडेट</string>
     <string name="moon_widget_preview_next" translation_description="Representative next-phase line in the widget picker\'s preview of the moon and sun widget; the next full moon and a short date">पूर्णिमा 4 दिस॰</string>
     <string name="moon_widget_preview_moonrise" translation_description="Representative moonrise line in the widget picker\'s preview of the moon and sun widget">उदय 17:42</string>
     <string name="moon_widget_preview_moonset" translation_description="Representative moonset line in the widget picker\'s preview of the moon and sun widget">अस्त 06:15</string>

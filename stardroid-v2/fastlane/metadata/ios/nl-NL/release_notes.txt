@@ -1,5 +1,6 @@
-• Kies hoeveel zwakke sterren je ziet: voorinstellingen voor waar je bent, van een verlichte stad tot een donkere nacht op het platteland, plus een schuifregelaar voor Zwakste object.
-• Controleer mijn hemel: vertel ons welke sterren je kunt zien en de schuifregelaar wordt voor je ingesteld.
-• Een natuurlijkere hemel: stergroottes en -kleuren zijn realistischer en richting de horizon worden de sterren schaarser.
-• Infokaarten tonen de huidige magnituden; Sky Map volgt je iOS-taalinstelling per app.
+• Een nieuwe weergave Vanavond: bekijk wanneer de zon ondergaat, wanneer het echt donker wordt en wat er de hele nacht te zien is.
+• Tip van vanavond: iets dat de moeite waard is om op te zoeken, en wat je nodig hebt om het te zien.
+• Vernieuwde infokaarten, met grotere foto's die je op volledig scherm kunt openen.
+• Doorzoek de afbeeldingengalerij.
+• Tik op een gelabeld object op de kaart om er meer over te weten te komen.
 • Diverse verbeteringen en bugfixes.

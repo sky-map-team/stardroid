@@ -4,7 +4,8 @@
    "description": "Prenses Andromeda, Samyolu'na en yakın büyük spiral galaksi olan Andromeda Galaksisi'ni (M31) içerir.",
    "fun_fact": "Andromeda Galaksisi bize doğru 110 km/s hızla yaklaşıyor ve yaklaşık 4,5 milyar yıl içinde Samanyolu ile birleşecek!",
    "size": "722 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Büyük Pegasus Karesi'nin bir köşesinden yayılan iki yıldız sırası. Andromeda Galaksisi'ni bulmak için bunları kullanın."
   },
   "constellation/antlia": {
    "description": "Antlia (Hava Pompası), 18. yüzyılda Nicolas-Louis de Lacaille tarafından Robert Boyle'nin icat ettiği hava pompasını onurlandırmak için oluşturulan soluk bir güney takımyıldızıdır.",
@@ -28,7 +29,8 @@
    "description": "Kartal Aquila, gök ekvatorunda yer alan ve merkezinde parlak yıldız Altair'ı içeren bir takımyıldızdır.",
    "fun_fact": "Aquila'da Altair, bilinen en hızlı dönen yıldızlardan biridir ve ekvatorunda şişkinlik oluşturacak kadar hızlı döner!",
    "size": "652 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Samanyolu boyunca uçan bir kartal; iki sönük yıldızın arasında parlak Altair yer alır."
   },
   "constellation/ara": {
    "description": "Ara (Sunak), antik çağlardan beri bilinen bir güney takımyıldızıdır. Yunan mitolojisinde, tanrıların Titanlarla savaşmadan önce yemin ettikleri sunağı temsil eder.",
@@ -46,13 +48,15 @@
    "description": "Arabacı Auriga, Altıncı en parlak yıldız olan Capella'yı ve birkaç açık yıldız kümesini içeren kuzey takımyıldızıdır.",
    "fun_fact": "Epsilon Aurigae, her 27 yılda iki yıl boyunca kararan en garip yıldızlardan biridir ve bu kararmaya gizemli bir koyu disk neden olmaktadır!",
    "size": "657 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Üstünde parlak sarı Capella'nın bulunduğu bir yıldız beşgeni."
   },
   "constellation/bootes": {
    "description": "Çoban Boötes, gece gökyüzünün dördüncü en parlak yıldızı olan Arcturus'u içeren bir takımyıldızdır.",
    "fun_fact": "Büyük Kepçe'nin sapının yayını takip ederek \"Arkturusun yayına\" ulaşın - en ünlü navigasyon ipuçlarından biri!==/TRANSLATION ITEM==",
    "size": "907 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Parlak turuncu Arcturus'tan yükselen bir yıldız uçurtması."
   },
   "constellation/caelum": {
    "description": "Caelum (Keski), gökyüzündeki en soluk takımyıldızlarından biridir ve 18. yüzyılda Lacaille tarafından bir gravür aracını temsil etmek için oluşturulmuştur.",
@@ -82,7 +86,8 @@
    "description": "Canis Major (Büyük Köpek), Orion'u gökyüzünde takip eder ve Dünya'dan görülebilen en parlak yıldız olan Sirius'u içerir.",
    "fun_fact": "Antik Mısırlılar takvimlerini Sirius'un heliyak doğuşuna dayandırdılar; bu olay Nil'in yıllık taşkınıyla çakışırdı!",
    "size": "380 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En parlak yıldız Sirius'un yeri; altında çizgilerden oluşan bir köpek figürü uzanır."
   },
   "constellation/canis_minor": {
    "description": "Canis Minor (Küçük Köpek), gökyüzündeki sekizinci en parlak yıldız olan Procyon'u içeren küçük bir takımyıldızdır.",
@@ -100,19 +105,22 @@
    "description": "Carina (Gemi) Argo Navis'in devasa takımyıldızının bir parçasıydı ve parlak yıldız Canopus'u içeriyordu.",
    "fun_fact": "Carina takımyıldızındaki Eta Carinae, bilinen en parlak yıldızlardan biri olup yaşamımız boyunca bir süpernova olarak patlamış olabilir!",
    "size": "494 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Bir geminin omurgası; bir ucunda göz kamaştırıcı Canopus, boyunca ise Samanyolu'nun en zengin bölgesi yer alır."
   },
   "constellation/cassiopeia": {
    "description": "Cassiopeia, Yunan mitolojisinde kibirli bir kraliçenin adını taşıyan, kuzey gökyüzünde belirgin bir W şeklindeki takımyıldızdır.",
    "fun_fact": "Tycho Brahe'nin 1572 yılındaki süpernova'sı Cassiopeia'da ortaya çıktı ve gökyüzünün değişebileceğini kanıtlamaya yardımcı oldu!",
    "size": "598 derece kare",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Büyük Kepçe'nin Polaris'e göre karşı tarafında, beş yıldızdan oluşan parlak bir W veya M şekli."
   },
   "constellation/centaurus": {
    "description": "Centaurus (Kentaur) büyük bir güney takımyıldızıdır ve Güneş'imize en yakın yıldız sistemi olan Alpha Centauri'yi içerir.",
    "fun_fact": "Centaurus'ta Proxima Centauri, yalnızca 4,24 ışık yılı uzaklıkta olup, güneş sistemimize en yakın yıldızdır!",
    "size": "1.060 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Güneş'e en yakın yıldız sistemi olan Alfa Centauri'yi barındıran büyük bir güney takımyıldızı. Alfa Centauri ve Hadar, Güneyhaçı'nı işaret eder."
   },
   "constellation/cepheus": {
    "description": "Kral Cepheus, yıldızları arasında Cepheid değişken yıldızlarının prototipi olan Delta Cephei'nin bulunduğu kuzey takımyıldızıdır.",
@@ -160,7 +168,8 @@
    "description": "Corona Borealis (Kuzey Tacı), Yunan mitolojisinden Ariadne'nin tacını temsil eden küçük bir yarım daire şeklindeki takımyıldızdır.",
    "fun_fact": "T Coronae Borealis, yaklaşık 80 yılda bir patlayan yinelenen bir novadır - yakında başka bir patlama olabilir!",
    "size": "179 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Arcturus ile Vega arasında, taca benzeyen küçük ve düzgün bir yıldız yarım dairesi."
   },
   "constellation/corvus": {
    "description": "Corvus Kargası, Virgo'nun güneyinde yer alan ve Apollo'nun kutsal kuşunu temsil eden küçük bir dörtgen takımyıldızdır.",
@@ -178,13 +187,15 @@
    "description": "Crux (Güney Haçı), en küçük takımyıldız olmasına rağmen en belirgin olanlardan biridir ve Güney Yarımküre'de navigasyon için kullanılır.",
    "fun_fact": "En küçük takımyıldız olmasına rağmen, Crux birim alan başına diğer herhangi bir takımyıldızdan daha fazla parlak yıldıza sahiptir!",
    "size": "68 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Güney Haçı: küçük bir uçurtma biçiminde dört parlak yıldız. Uzun ekseni gökyüzünün güney kutbunu gösterir."
   },
   "constellation/cygnus": {
    "description": "Kuğu Cygnus, Samanyolu boyunca uçar ve Kuzey Haçı asterizmini ve parlak Deneb yıldızını içerir.",
    "fun_fact": "Bu takımyıldızda yer alan Cygnus X-1, 1970'lerin başında tanımlanan ve yaygın olarak kabul gören ilk kara delik olmuştur!",
    "size": "804 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Kuyruğunda Deneb ile Samanyolu boyunca süzülen, yıldızlardan oluşan büyük bir haç; Kuzey Haçı."
   },
   "constellation/delphinus": {
    "description": "Delphinus Yunusu, küçük ama belirgin bir takımyıldızdır ve yıldızları sıçrayan bir yunusun şeklini oluşturur.",
@@ -226,7 +237,8 @@
    "description": "İkizler Gemini, Yunan mitolojisindeki ikiz kardeşleri temsil eden parlak yıldızlar Castor ve Pollux'u içerir.",
    "fun_fact": "İkiz olarak adlandırılmasına rağmen, Castor aslında altı yıldızdan oluşur ve Pollux turuncu bir dev yıldızdır - hiç birbirine benzemezler!",
    "size": "514 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Yan yana iki parlak yıldız, Castor ve Pollux, iki uzun yıldız sırasının başında: ikizler."
   },
   "constellation/grus": {
    "description": "Grus Turnası, 16. yüzyılın sonlarında Avrupa navigatörleri tarafından tanıtılan bir güney takımyıldızıdır.",
@@ -238,7 +250,8 @@
    "description": "Hercules, Yunan kahramanını temsil eden geniş bir takımyıldızdır ve büyük küresel yığın M13'i içerir.",
    "fun_fact": "Güneş sistemimiz Hercules'teki güneş tepesi adı verilen bir noktaya doğru saniyede yaklaşık 20 km hızla hareket ediyor!",
    "size": "1.225 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Vega ile Arcturus arasında orta parlaklıkta dört yıldızdan oluşan çarpık bir dörtgen olan Kilit Taşı'nı arayın."
   },
   "constellation/horologium": {
    "description": "Horologium (Sarkaç Saati), Lacaille tarafından Christiaan Huygens'in 1656'da sarkaç saatini icat etmesini onurlandırmak için oluşturulmuştur.",
@@ -274,7 +287,8 @@
    "description": "Aslan Leo, Aslan'ın kalbinde Regulus'u ve karakteristik Orak yıldız deseni içeren bir burç takımyıldızıdır.",
    "fun_fact": "Kasım ayındaki Leonid meteor yağmuru Aslan takımyıldızından radyasyon gösterir ve muhteşem fırtınalar oluşturabilir!",
    "size": "947 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ters bir soru işareti şeklindeki yıldızlar Aslan'ın başını oluşturur ve parlak Regulus ile biter; arka kısmında ise bir yıldız üçgeni yer alır."
   },
   "constellation/leo_minor": {
    "description": "Leo Minor (Küçük Aslan), 1687'de Hevelius tarafından tanıtılan, Leo ve Ursa Major arasında yer alan soluk bir takımyıldızdır.",
@@ -310,7 +324,8 @@
    "description": "Lir Lyra, gökyüzündeki beşinci en parlak yıldız olan Vega'yı içeren küçük ama belirgin bir takımyıldızdır.",
    "fun_fact": "Vega, Dünya'nın presesyonu nedeniyle yaklaşık 12.000 yıl önce Kuzey Yıldızı idi ve yaklaşık 12.000 yıl sonra yeniden olacak!=",
    "size": "286 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Parlak Vega'dan sarkan, sönük yıldızlardan oluşan küçük bir paralelkenar."
   },
   "constellation/mensa": {
    "description": "Mensa (Masa Dağı), Lacaille tarafından Güney Afrika'nın Cape Town'unda yer alan ve güney gökyüzünün gözlemlerini yaptığı Masa Dağı'nı onurlandırmak için oluşturulmuştur.",
@@ -358,7 +373,8 @@
    "description": "Avcı Orion, her iki yarımkürede görülebilen ve üç yıldızdan oluşan karakteristik Kuşağı ile en tanınabilir takımyıldızlardan biridir.",
    "fun_fact": "Orion'un Kuşağı bir yöne Sirius'u (en parlak yıldız) ve diğer yöne Aldebaran'ı (Boğa takımyıldızında) gösterir!",
    "size": "594 derece kare",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dört parlak yıldızdan oluşan büyük bir dörtgenin içinde, kısa ve düz bir sıra halindeki üç yıldızı, yani Avcı'nın kuşağını arayın."
   },
   "constellation/pavo": {
    "description": "Pavo Tavusu, parlak Tavus yıldızını ve birkaç ilginç galaksiyi içeren güney takımyıldızıdır.",
@@ -370,13 +386,15 @@
    "description": "Pegasus Kanatları Olan At, Pegasus'un Büyük Karesi'ni içeren geniş bir takımyıldızdır ve sonbahar mevsiminde belirgin bir asterizmdir.",
    "fun_fact": "51 Pegasi b, 1995 yılında bu takımyıldızda keşfedilen, Güneş benzeri bir yıldızın etrafında dönen ilk gezegendir!",
    "size": "1.121 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Büyük Kare: Gökyüzünde büyük ve neredeyse boş bir kare oluşturan dört yıldız."
   },
   "constellation/perseus": {
    "description": "Kahraman Perseus, ünlü değişken yıldız Algol'a ve muhteşem bir açık yıldız kümesi çifti olan Çift Küme'ye ev sahipliği yapar.",
    "fun_fact": "Algol (Şeytan Yıldızı) antik çağlarda her 2,87 günde bir gizemli bir şekilde kararttığı için kötü olarak kabul ediliyordu!",
    "size": "615 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Kraliçe ile Ülker arasında kıvrılan, Çift Küme ve Algol'e ev sahipliği yapan bir yıldız zinciri."
   },
   "constellation/phoenix": {
    "description": "Phoenix, mitolojik kuşun kendi küllerinden yükselişini temsil eden güney takımyıldızıdır.",
@@ -430,13 +448,15 @@
    "description": "Yay Savcısı Sagittarius, Samanyolu galaksimizin merkezine doğru işaret ederek, onu nebulalar ve yıldız kümeleriyle zengin kılmaktadır.",
    "fun_fact": "Sagittarius'a baktığında, galaksimizin merkezindeki süperkütleli kara delik olan Sagittarius A*'a doğru bakıyorsunuz!=",
    "size": "867 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Sekiz yıldızdan oluşan bir çaydanlık arayın. Samanyolu, emziğinden buhar gibi yükselir; galaksimizin merkezi hemen ötesindedir."
   },
   "constellation/scorpius": {
    "description": "Akrep, kırmızı süpergigant Antares tarafından yönetilen, belirgin bir kavisli kuyruklu göze çarpan bir burç takımyıldızıdır.",
    "fun_fact": "Mitolojide, Avcı'nın bir daha asla sokulmaması için Scorpius gökyüzüne Orion'un karşısına yerleştirilmiştir!",
    "size": "497 derece kare",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Kalbinde kırmızı Antares ve kuyruğunda iğnesiyle uzun, kıvrık bir yıldız kancası."
   },
   "constellation/sculptor": {
    "description": "Heykeltıraş (Heykeltıraş) Lacaille tarafından oluşturulmuş olup, orijinal olarak bir heykeltıraşın stüdyosunu temsil etmektedir. Güney galaktik kutbunu içerir.",
@@ -472,7 +492,8 @@
    "description": "Boğa Taurus, Pleiades ve Hyades yıldız kümelerini ve parlak yıldız Aldebaran'ı içeren bir burç takımyıldızıdır.",
    "fun_fact": "Boğa takımyıldızındaki Yengeç Nebulası, 1054 yılında Çin astronomları tarafından gözlemlenen ve kaydedilen bir süpernovanın kalıntısıdır!",
    "size": "797 kare derece",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Turuncu Aldebaran ile Hyades'in oluşturduğu V şeklini, hemen ilerisinde de Ülker'i bulun."
   },
   "constellation/telescopium": {
    "description": "Telescopium (Teleskop), kırıcı teleskobun icadını onurlandırmak için Lacaille tarafından oluşturulmuştur. Sagittarius ve Corona Australis'in güneyinde yer alır.",
@@ -502,13 +523,15 @@
    "description": "Ursa Major (Büyük Ayı), kuzey gökyüzünde en tanınan yıldız desenlerinden biri olan Büyük Kepçe asterizmini içerir.",
    "fun_fact": "Büyük Kepçe'nin beş yıldızı fiziksel olarak ilişkilidir ve Büyük Ayı Hareketli Grubu olarak uzayda birlikte hareket ederler!",
    "size": "1.280 derece kare",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Büyük Kepçe'nin yedi yıldızı, kuzey gökyüzünde fark edilmesi en kolay desendir. Uçtaki iki yıldızı Kutup Yıldızı'nı gösterir."
   },
   "constellation/ursa_minor": {
    "description": "Ursa Minor (Küçük Ayı), Küçük Kepçe ve mevcut Kuzey Yıldızı olan Polaris'i içerir ve Dünya'nın gök kuzey kutbunu işaretler.",
    "fun_fact": "Presesyon nedeniyle, Polaris her zaman Kuzey Yıldızı olmayacak - 14.000 yıl sonra, Vega onun yerini alacak!",
    "size": "256 derece kare",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Sapının ucunda Kutup Yıldızı bulunan Küçük Kepçe. Yıldızlarının çoğu sönük olduğu için daha karanlık bir gökyüzü gerekir."
   },
   "constellation/vela": {
    "description": "Vela (Yelkenler) bir zamanlar Samanyolu'nun zengin bir bölgesinde bulunan büyük gemi Argo Navis'in bir parçasıydı.",
@@ -546,21 +569,24 @@
    "fun_fact": "Centaurus A, gökyüzündeki en güçlü doğal radyo yayıncılarından biridir — jetleri plazmaları ışık hızına yakın bir hızla dışarı fırlatır ve radyo loblarının tam uzantısı, gökyüzü boyunca uçtan uca dizilmiş yaklaşık 100 tam ay kadar bir alanı kaplar.",
    "distance": "~12 milyon ışık yılı",
    "size": "~123.000 ışık yılı çapında",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Teleskop, karanlık bir şeridin kestiği yuvarlak bir parıltı gösterir. Güney gökyüzünden dürbünle soluk bir leke görülür."
   },
   "dso/coathanger": {
    "description": "Coathanger, Vulpecula takımyıldızında on yıldızdan oluşan ve ayırt edilmesi kolay bir şekil oluşturan görkemli bir asterizmdir: altı yıldız düz bir çizgi halinde ve dört yıldız aşağıda kanca şeklinde asılı, tam olarak ters çevrilmiş bir elbise askısına benzer. Yaz gökyüzünde en iyi dürbün nesnelerinden biridir ve tipik bir dürbün görüş alanına mükemmel şekilde sığar.",
    "fun_fact": "Bir küme gibi görünmesine rağmen, Coathanger'ın yıldızları fiziksel olarak ilişkili değildir — çok farklı mesafelerde yer alırlar ve basitçe bir görüş hattı tesadüfüdür. Brocchi's Cluster, 1920'lerde Dalmiro Brocchi tarafından kataloglandı ve onu görüntüleyen ilk uzay teleskopu Hipparcos'tu; bu teleskop yıldızların ilişkisiz olduğunu doğruladı.",
    "distance": "~420 ışık yılı (en parlak yıldız)",
    "size": "~1° genişliğinde",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "Dürbünle bakıldığında baş aşağı bir elbise askısı: altı yıldızdan oluşan düz bir sıra ve altında dört yıldızlı bir kanca."
   },
   "dso/coma_star_cluster": {
    "description": "Coma Berenices Yıldız Kümesi, güneş sistemine yakın bir açık küme olup yaklaşık 40 yıldızdan oluşmakta ve gökyüzünün neredeyse 5° lik bir alanına dağılmıştır. Koyu koşullarda çıplak gözle yumuşak bir sis olarak kolayca görülebilir. Güneş sistemine en yakın üçüncü açık küme olup Coma Berenices takımyıldızının kaynağıdır.",
    "fun_fact": "Antik gözlemciler bu yıldız kümesini, efsaneye göre savaştan kocasının güvenli dönüşü için altın saçlarını kesen Mısır Kraliçesi Berenice II'nin saçları olarak gördüler. Ptolemy III, yaklaşık 245 BCE'de bu olağandışı takımyıldızı onun onuruna resmi olarak adlandırdığı bildirilmektedir.",
    "distance": "288 ışık yılı",
    "size": "~5° genişliğinde",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "Yaklaşık dokuz dolunay genişliğinde, sönük yıldızlardan oluşan seyrek bir dağılım; en iyi karanlık gökyüzünde seçilir. Teleskop için fazla büyük: en iyi çıplak gözle ve dürbünle görülür."
   },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1, Cygnus takımyıldızında yaklaşık 7.200 ışık yılı uzaklıkta bulunan ve gökyüzündeki en güçlü X-ışını kaynaklarından biri olan yıldızsal kütleli bir kara deliktir. Mavi süpergigant yıldız HDE 226868 ile ikili bir sistem oluşturur ve her 5,6 günde bir birbirinin etrafında dönerler. Kara delik, yoldaşından gazı sıyırarak, X-ışınlarında parlayan süper sıcak bir akkresiyon diski oluşturur.",
@@ -574,7 +600,8 @@
    "fun_fact": "Sadece 14 milyon yaşında olan Çift Küme olağanüstü derecede genç — o kadar yakın zamanda doğmuş ki en kütleli yıldızları hâlâ parlak mavi süpergigantlar ve bir kısmı zaten nadir, ateşli kırmızı süpergigantlara evrilmiş.",
    "distance": "~7.500 ışık yılı",
    "size": "Her küme ~70 ışık yılı çapında; çiftler ~1.000 ışık yılı ayrı",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "Yan yana iki yıldız öbeği, her biri yaklaşık dolunay büyüklüğünde. Kasabadan bile dürbünle kolayca görülebilir."
   },
   "dso/eta_carinae_nebula": {
    "description": "Eta Carinae Nebulası (NGC 3372), gökyüzündeki en büyük ve en parlak nebulalardan biridir ve 300 ışık-yılından fazla bir alana yayılmıştır. Merkezinde, bilinen en kütleli ve en parlak yıldızlardan biri olan Eta Carinae yer alır ve 100 güneş kütlesinden fazla bir ağırlığa sahiptir.",
@@ -608,35 +635,40 @@
    "fun_fact": "Helix Nebulası'nın merkezinde, Dünya'ya en yakın bilinen beyaz cücelerden biri yer alır — Dünya kadar büyük ancak Güneş'in kütlesine sahip, son derece sıcak bir yıldız kalıntısı. Bu, yaklaşık beş milyar yıl içinde kendi Güneşimizi bekleyen kaderdır.",
    "distance": "650 ışık yılı",
    "size": "~3 ışık yılı çap",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En yakın gezegenimsi bulutsulardan biri ama sönük. Karanlık bir yerden dürbünle bakıldığında dolunayın yaklaşık yarısı büyüklüğünde soluk, yuvarlak bir leke görülür."
   },
   "dso/hyades": {
    "description": "Hyades, güneş sistemine en yakın açık yıldız kümesidir ve astronomide en çok çalışılan kümelerden biridir. Çıplak gözle Boğa takımyıldızının yüzünü oluşturan V şeklindeki yıldız deseni olarak görülebilir ve gökyüzünün yaklaşık 5° lik bir alanına yayılmış birkaç yüz yıldız içerir.",
    "fun_fact": "Parlak turuncu yıldız Aldebaran, Hyades içinde yer almış gibi görünse de aslında yarı mesafede yer alan bir ön plan nesnesidir — tesadüfi bir hizalanmadır. Gerçek küme yaklaşık 153 ışık yılı uzaklıkta yer almakta ve Hipparcos uydusu tarafından paralaks yöntemiyle mesafeleri ölçülen ilk yıldızları içermektedir.",
    "distance": "153 ışık yılı",
    "size": "~5° genişliğinde",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "Bir ucunda turuncu Aldebaran bulunan, Boğa takımyıldızının yüzünü oluşturan V biçimindeki yıldızlar. Dürbünün görüş alanı yıldızlarıyla dolar."
   },
   "dso/jewel_box": {
    "description": "Jewel Box (NGC 4755), Crux takımyıldızında yer alan genç ve parlak bir açık yıldız kümesidir. Mimosa'nın güneydoğusunda, çıplak gözle dördüncü büyüklükteki bulanık bir leke olarak kolayca görülebilir. Teleskopla görüldüğünde, yıldızları canlı renklerde parlar — derin mavi süpergigantlar yanında çarpıcı bir kırmızı süpergigant — bu da John Herschel'in ona verdiği adı açıklar: harika bir mücevher. Sadece 14–16 milyon yaşında olması, gökyüzündeki en genç ve en renkli kümelerden biri olmasını sağlar.",
    "fun_fact": "Kümenin göze çarpan kırmızı yıldızı κ Crucis, Güneş'i 100.000 kattan fazla parlaklıkla gölgede bırakan kırmızı bir süpergigant olup, yıldız kümelerinin hepsi aynı renkte olmadığının canlı bir hatırlatıcısıdır.",
    "distance": "~6.500 ışık yılı",
    "size": "~19 ışık yılı çapında",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "Güneyhaçı takımyıldızının yanında, dürbünle küçük, parlak bir yıldız öbeği. Teleskop, mavi-beyaz yıldızlar arasındaki bir turuncu yıldızla renklerini gösterir."
   },
   "dso/lmc": {
    "description": "Büyük Macellan Bulutu, Samanyolu'nun düzensiz bir uydu gökadası olup, çıplak gözle gökyüzünde ayrı, parlayan bir yama olarak görülebilir. En yakın galaktik komşularımızdan biri ve Yerel Grup'ta en aktif yıldız oluşturan gökadalardan biridir.",
    "fun_fact": "1987'de, LMC'deki bir yıldız Süpernova 1987A olarak patladı — 1604'ten beri çıplak gözle görülen ilk süpernova. Patlamadan gelen nötrino'lar ışından üç saat önce Dünya'ya ulaştı ve bu da yıldız çekirdeği çöküşü modellerimizi doğruladı.",
    "distance": "160.000 ışık yılı",
    "size": "14.000 ışık yılı çapında",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "Samanyolu galaksisinden kopmuş bir parça; karanlık güney gökyüzünde çıplak gözle kolayca görülür. Kümeler ve ışıldayan bulutlar bulmak için dürbünle tarayın."
   },
   "dso/m1": {
    "description": "Crab Nebula (Yengeç Nebulası), Boğa takımyıldızında yer alan ve 1054 yılında Çin astronomları tarafından kaydedilen bir yıldız patlamasının sonucu olan bir süpernova kalıntısıdır.",
    "fun_fact": "Yengeç Nebulası, patlamış yıldızın çökmüş çekirdeği olan ve saniyede 30 kez dönen bir pulsarı içerir!",
    "distance": "6.500 ışık yılı",
    "size": "11 ışık yılı çapında",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Boğa'nın güney boynuzunun ucu yakınında, teleskopla soluk, oval bir parıltı görülür: 1054'te patladığı görülen bir yıldızın kalıntısı."
   },
   "dso/m10": {
    "description": "M10, Ophiuchus takımyıldızında yer alan ve güneş sistemimize en yakın küresel yığınlardan biri olan parlak bir küresel yığındır.",
@@ -673,7 +705,8 @@
    "fun_fact": "Sombrero Galaksisi'nin merkezinde tahminen 1 milyar güneş kütlesine sahip süperkütleli bir kara delik vardır!",
    "distance": "31 milyon ışık yılı",
    "size": "50.000 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Bir teleskop küçük bir ışık iği; durgun hava ve karanlık gökyüzünde ise üzerinden geçen ince, karanlık bir şerit gösterir."
   },
   "dso/m105": {
    "description": "Messier 105, Aslan takımyıldızında yer alan eliptik bir gökadadır ve Başak Kümesi dışındaki Messier kataloğundaki en büyük eliptik gökadadır.",
@@ -711,7 +744,8 @@
    "fun_fact": "M11 yaklaşık 3.000 yıldızı küçük bir alana sıkıştırarak teleskoplar aracılığıyla muhteşem bir görüntü oluşturuyor!",
    "distance": "6.200 ışık yılı",
    "size": "20 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Dürbünle, Samanyolu içindeki zengin bir bölgede küçük, parlak, yelpaze şeklinde bir parıltı. Teleskop, uçan bir ördek sürüsü gibi yüzlerce yıldız gösterir."
   },
   "dso/m110": {
    "description": "M110, Andromeda Galaksisi'nin bir cüce eliptik galaksisi ve uydusu olup, Messier kataloğuna eklenen son nesnedir.",
@@ -732,7 +766,8 @@
    "fun_fact": "1974'te, Arecibo mesajı uzaylı zekasıyla iletişim kurmak amacıyla M13'e gönderildi!",
    "distance": "22.200 ışık yılı",
    "size": "145 ışık yılı çapında",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Dürbünle, Herkül'ün Kilit Taşı'nın bir kenarında odak dışı bir yıldız gibi bulanık bir top olarak görünür. Teleskop kenarını yıldızlara ayırmaya başlar."
   },
   "dso/m14": {
    "description": "M14, Ophiuchus takımyıldızında birkaç yüz bin yıldız içeren bir küresel yığındır.",
@@ -746,21 +781,24 @@
    "fun_fact": "M15 merkezinde yaklaşık 4.000 güneş kütlesine sahip bir kara delik içerebilir, ancak bu hala tartışılmaktadır!",
    "distance": "33.600 ışık yılı",
    "size": "175 ışık yılı çapında",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Kanatlı At'ın burnunun hemen ötesinde; dürbünle küçük ve bulanık bir yıldız gibi görünür, teleskopla ise parlak, yoğun bir çekirdeğe sahiptir."
   },
   "dso/m16": {
    "description": "Kartal Nebulası, Serpens takımyıldızında yer alan ve Hubble tarafından görüntülenen Yaratılış Sütunları ile ünlü bir yıldız oluşum nebulasıdır.",
    "fun_fact": "M16'deki Yaratılışın Sütunları yaklaşık 5 ışık yılı yüksekliğindedir ve yakındaki yıldızlardan gelen radyasyon tarafından yavaş yavaş aşınmaktadır!",
    "distance": "7.000 ışık yılı",
    "size": "70 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Dürbün, soluk bir pusla sarılı küçük bir yıldız kümesi gösterir. İçindeki ünlü Yaratılış Sütunları göz mercekleri için değil, fotoğraflar içindir."
   },
   "dso/m17": {
    "description": "Omega Nebulası (aynı zamanda Swan Nebulası olarak da bilinir), Sagittarius'ta yer alan ve en parlak emisyon nebulalarından biri olan bir yıldız oluşum bölgesidir.",
    "fun_fact": "Omega Nebulası, gaz ve toz içinde gizli olan yaklaşık 800 genç yıldızdan oluşan açık bir kümeyi içerir!",
    "distance": "5.500 ışık yılı",
    "size": "15 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Karanlık bir yerden dürbünle bakıldığında, bir ucunda kuğu gibi kancası olan parlak, ışıldayan bir gaz çubuğu."
   },
   "dso/m18": {
    "description": "Messier 18, Yay takımyıldızında yer alan ve Kara Kuğu Kümesi olarak da bilinen genç yıldızlardan oluşan küçük bir açık yıldız kümesidir.",
@@ -779,14 +817,16 @@
    "fun_fact": "M2 yaklaşık 150.000 yıldız içerir ve 175 ışık yılı çapına sahiptir, bu da onu en büyük küresel yığınlardan biri yapar!",
    "distance": "37.500 ışık yılı",
    "size": "175 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Kova'nın boş bir bölgesinde, dürbünle bulanık bir yıldız gibi görünür. Teleskop ise büyük ve parlak bir çekirdek gösterir."
   },
   "dso/m20": {
    "description": "Trifid Nebulası, Sagittarius'ta bulunan ve koyu toz hatları tarafından bölünen emisyon, yansıma ve koyu nebulalarının bir kombinasyonudur.",
    "fun_fact": "Trifid, bir nesnede üç farklı nebula türünü gösterir: kırmızı emisyon, mavi yansıma ve koyu absorpsiyon!",
    "distance": "5.200 ışık yılı",
    "size": "20 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Lagün'ün hemen kuzeyinde, bir yıldızın etrafında soluk bir parıltı. Karanlık gökyüzü altında bir teleskop, onu üçe bölen karanlık şeritleri gösterir."
   },
   "dso/m21": {
    "description": "M21, Yay Yöneticisi'nde Trifid Nebulası'nın (M20) tam olarak yarım derece kuzeyinde yer alan kompakt bir açık yıldız kümesidir ve bu iki nesne çarpıcı bir dürbün çifti oluşturur. Küme, birçok Messier kümesinden daha küçük bir alana yoğunlaştırılmış yaklaşık 57 yıldız içerir ve baskın üyeler olarak birkaç parlak mavi-beyaz yıldız vardır.",
@@ -799,7 +839,8 @@
    "fun_fact": "M22, 1665 yılında Abraham Ihle tarafından keşfedilen ilk küresel yığınlardan biriydi!",
    "distance": "10.600 ışık yılı",
    "size": "70 ışık yılı çapında",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Yay takımyıldızındaki çaydanlığın kapağının hemen üzerinde, dürbünle parlak, yuvarlak bir parıltı. Bir teleskop kenarlarını yıldızlara ayırır."
   },
   "dso/m23": {
    "description": "M23, Yay yıldız kümesi olup Sagittarius takımyıldızında yer almaktadır ve yaz Samanyolu'nun yoğun yıldız alanlarına gömülüdür. Yaklaşık 150 yıldız, dürbün alanında yarım derece genişliğinde dağılmış olup, gökyüzünün aynı bölgesinde birçok diğer Messier nesnesiyle birlikte cömert bir dürbün nesnesi haline gelmektedir.",
@@ -830,7 +871,8 @@
    "fun_fact": "Dumbbell Nebulası, Charles Messier tarafından 1764'te keşfedilmiş olup, keşfedilen ilk gezegensel nebula olmuştur!",
    "distance": "1.360 ışık yılı",
    "size": "2,5 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Dürbünde soluk, küçük, hafifçe karemsi bir parıltı. Teleskop ise elma koçanı şeklini gösterir: ölmekte olan bir yıldızın saçtığı gaz."
   },
   "dso/m28": {
    "description": "M28, Yay takımyıldızında Lambda Sagittarii parlak yıldızının yakınında yer alan, zengin yaz yıldız alanlarında bulunan kompakt bir küresel yığındır. Büyüklüğü 6,9 olan M28, dürbün için ödüllendirici bir hedef olup, küçük teleskoplarda iyi çözülür ve etrafında orta düzeyde bir yıldız halesi bulunan parlak bir yoğun çekirdek gösterir.",
@@ -849,7 +891,8 @@
    "fun_fact": "M3 yaklaşık 500.000 yıldız içerir ve 11,4 milyar yaşında olduğu tahmin edilmektedir!",
    "distance": "33.900 ışık yılı",
    "size": "180 ışık yılı çapında",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Arkturus ile Cor Caroli arasında, tam ortada dürbünle küçük, yuvarlak, bulanık bir parıltı görülür. Teleskopla yıldızlarına ayrılmaya başlar."
   },
   "dso/m30": {
    "description": "M30, Oğlak takımyıldızında yer alan kompakt bir küresel yığındır — küçük teleskoplarda parlak, yoğun bir çekirdek ve soluk dış yıldız zincirlerini gösteren güzel bir nesnedir. Büyüklüğü 7,5 olan M30, dürbinlerde karanlık gökyüzü gerektirir ve küçük bir teleskopla kısmen çözülmüş dış halesini ortaya çıkarır.",
@@ -863,7 +906,8 @@
    "distance": "2,5 milyon ışık yılı",
    "size": "220.000 ışık yılı genişliğinde",
    "mass": "1,5 trilyon güneş kütlesi",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "Karanlık bir yerden bakıldığında çıplak gözle soluk, uzun bir leke gibidir. Dürbünle uzun oval bir parıltının içinde parlak bir çekirdek görülür: 2,5 milyon yıl önce oradan ayrılan ışık."
   },
   "dso/m32": {
    "description": "M32, Andromeda Galaksisi'nin kompakt cüce eliptik galaksisi ve yakın uydusudur.",
@@ -877,7 +921,8 @@
    "fun_fact": "Üçgen Galaksisi, Andromeda Galaksisi'ne uzak bir uydu olarak yerçekimi bağlı olabilir!",
    "distance": "2,7 milyon ışık yılı",
    "size": "60.000 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Gerçekten karanlık bir gökyüzü gerektiren büyük, çok sönük, yuvarlak bir parıltı. Hafifçe bir yanına bakın: görüşünüzün kenarı daha hassastır."
   },
   "dso/m34": {
    "description": "M34, Perseus'te yer alan parlak ve dağınık bir açık yıldız kümesidir. Kış Samyolu'na karşı zengin bir yıldız sürüsü olarak dürbün ile kolayca görülebilir. Yaklaşık 400 yıldızı tam Ay kadar geniş bir alanı kaplar ve dikkatli dürbün gözlemcileri tarafından görülebilecek birkaç geniş çift yıldız içerir.",
@@ -890,7 +935,8 @@
    "fun_fact": "M35 yaklaşık 200 yıldız içerir ve aynı görüş alanında çok daha eski bir küme olan NGC 2158'in yakınında görünür!",
    "distance": "2.800 ışık yılı",
    "size": "24 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "İkizler'in ayak ucunda dürbün, yaklaşık dolunay büyüklüğünde zengin bir küme gösterir."
   },
   "dso/m36": {
    "description": "M36, Auriga'da Messier tarafından kataloglanmış üç açık yıldız kümesinin en küçüğü ve en gencesidir. Yaklaşık 60 yıldızı sıkı, parlak bir alan içinde toplanmıştır ve dürbün ile görülebilir, küçük bir teleskopla bireysel yıldızlara iyi bir şekilde ayrılabilir ve sıcak mavi-beyaz yıldızlar tarafından domine edilir.",
@@ -921,7 +967,8 @@
    "fun_fact": "M4, Samanyolu'nda bilinen en eski yıldızlardan biri olan tahminen 13 milyar yaşında bir beyaz cüce içerir!",
    "distance": "7.200 ışık yılı",
    "size": "75 ışık yılı çapında",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Kızıl Antares yıldızının hemen yanında yuvarlak, yumuşak bir parıltı; dürbünle kolayca bulunur. Teleskopla ortasından boydan boya uzanan bir yıldız çubuğu görülür."
   },
   "dso/m40": {
    "description": "M40, Messier kataloğunda benzersizdir — ne bir nebula, ne bir küme, ne de bir galaksi, fakat geniş bir çift yıldızdır. Messier, 1764'te Ursa Major'da Johann Hevelius tarafından bildirilen bir nebulayı ararken, sadece bu yıldız çiftini bulmuş ve gelecekteki gözlemcilerin bunu daha ilginç bir şey olarak yanılmasını önlemek için kaydını tutmuştur.",
@@ -940,7 +987,8 @@
    "fun_fact": "Orion Nebulası, şu anda yeni yıldızların doğduğu bir yıldız üretim alanıdır. İçinde 700'den fazla yıldız oluşmaktadır!",
    "distance": "1.344 ışık yılı",
    "size": "24 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Avcı takımyıldızının kılıcındaki ortanca \"yıldız\" çıplak gözle bulanık görünür. Dürbün ışıldayan bir bulut gösterir; küçük bir teleskop ise kalbindeki dört yıldızı (Trapezium) gösterir."
   },
   "dso/m43": {
    "description": "De Mairan's Nebulası, büyük Orion Nebulası kompleksinin ayrılmış bir parçasıdır; koyu bir toz bandı tarafından M42'den ayrılmış olsa da aynı geniş moleküler buluta aittir. Bunu 1731'de fark eden Fransız gökbilimci Jean-Jacques Dortous de Mairan'ın adını taşıyan bu emisyon nebulası, merkezine gömülü olan sıcak genç yıldız NU Orionis tarafından iyonize edilmiştir.",
@@ -953,14 +1001,16 @@
    "fun_fact": "Antik gökbilimciler Arı Kovanı Yığını'nın görünürlüğünü hava durumunu tahmin etmek için kullanıyorlardı - görünmezse yağmur geliyordu!",
    "distance": "577 ışık yılı",
    "size": "15 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Karanlık gökyüzünde çıplak gözle sönük, puslu bir leke gibi görünür. Dürbünle dolunaydan daha geniş, birkaç düzine yıldızdan oluşan bir kümeye ayrılır."
   },
   "dso/m45": {
    "description": "Pleiades, Taurus'ta bulunan açık bir yıldız kümesidir ve aynı zamanda Yedi Kız olarak da bilinir, antik çağlardan beri çıplak gözle görülebilir.",
    "fun_fact": "Pleiades yıldız kümesi Dünya'ya en yakın yıldız kümelerinden biri olup, neredeyse her antik medeniyetin tanıdığı bir kümedir!",
    "distance": "444 ışık yılı",
    "size": "17 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Altı veya yedi yıldızdan oluşan minik, sık bir kepçe; şehirden bile kolayca görülebilir. Dürbünle mavi-beyaz ve ışıl ışıl onlarca yıldız daha görülür."
   },
   "dso/m46": {
    "description": "M46, Puppis takımyıldızında yer alan, yaklaşık 500 yıldızı geniş bir alana sıkıştırılmış zengin ve yoğun bir açık yıldız kümesidir; dürbünlerde görkemli, küçük teleskoplarda ise güzeldir. Dikkat çekici bir bonus, kümesinin kuzey kenarında yüzer: NGC 2438, kümeye gömülü görünen küçük bir gezegen nebulasıdır — dramatik bir görüş hattı tesadüfü.",
@@ -992,7 +1042,8 @@
    "fun_fact": "M5, 100.000'den fazla yıldız içerir ve herhangi bir küresel yığının bilinen değişken yıldızlarının en yüksek sayılarından birine sahiptir!",
    "distance": "24.500 ışık yılı",
    "size": "165 ışık yılı çapında",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Dürbünle bulanık bir yıldız gibi görünür. Teleskop parlak bir çekirdek ve bir yıldız halesi gösterir."
   },
   "dso/m50": {
    "description": "M50, Tek Boynuzlu Hayvan takımyıldızında parlak bir açık yıldız kümesidir ve yaklaşık 200 yıldızı çarpıcı bir kompakt alan içinde barındırır; dürbün ve küçük teleskoplarla kolayca gözlemlenebilir. Sirius ve Procyon arasında bir çizgi üzerinde kolayca bulunur ve dikkate değer bir kırmızı dev içerir — kümenin mavi-beyaz yıldızları arasında canlı bir şekilde öne çıkan sıcak turuncu bir işaret.",
@@ -1005,7 +1056,8 @@
    "fun_fact": "Girdap, spiral yapısına sahip olduğu ilk tanınan galaksi olup, 1845'te Lord Rosse tarafından keşfedilmiştir!",
    "distance": "23 milyon ışık yılı",
    "size": "76.000 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Büyük Kepçe'nin sapının ucu yakınlarında, bir teleskop farklı büyüklükte iki yuvarlak parıltı gösterir: gökada ve eşlikçisi."
   },
   "dso/m52": {
    "description": "M52, Cassiopeia'da yer alan ve kuzey Samanyolu'nun kompakt bir bölgesine sıkışmış yaklaşık 200 yıldız içeren zengin bir açık yıldız kümesidir. İyi bir çift gözlü kümedir ve küçük teleskoplarda güzel, yoğun bir yıldız alanı gösterir; kümenin güney kenarına yakın, belirgin şekilde daha parlak turuncu bir yıldız öne çıkar.",
@@ -1043,7 +1095,8 @@
    "fun_fact": "Halka Nebulası saniyede yaklaşık 20 km hızla genişlemekte ve önümüzdeki 10.000 yıl içinde sonunda uzaya dağılacaktır!",
    "distance": "2.300 ışık yılı",
    "size": "1,3 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Çalgı takımyıldızının küçük paralelkenarının alttaki iki yıldızı arasında. Küçük bir teleskop minik, soluk bir duman halkası gösterir."
   },
   "dso/m58": {
    "description": "Messier 58, Başak takımyıldızında bulunan çubuklu sarmal bir galaksidir ve Başak Kümesi'nin en parlak üyelerinden biridir.",
@@ -1062,7 +1115,8 @@
    "fun_fact": "M6 yaklaşık 100 milyon yaşında ve turuncu dev yıldız BM Scorpii dahil olmak üzere 300'den fazla yıldız içerir!",
    "distance": "1.600 ışık yılı",
    "size": "25 ışık yılı genişliğinde",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "M7 yakınlarında, dürbünle biraz kelebeğe benzeyen bir yıldız grubu olarak görünen daha küçük bir küme."
   },
   "dso/m60": {
    "description": "Messier 60, Başak takımyıldızında yer alan dev bir eliptik galaksidir ve Başak Kümesi'ndeki en parlak üçüncü dev eliptik galaksidir.",
@@ -1092,14 +1146,16 @@
    "fun_fact": "M64'nin dış bölgeleri iç bölgelerine zıt yönde döner, muhtemelen geçmiş bir galaksi birleşmesinden dolayı!",
    "distance": "17 milyon ışık yılı",
    "size": "70.000 ışık yılı çapında",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Bir teleskopta parlak, oval bir parıltı görünür; daha büyüklerinde çekirdeğinin yanında koyu bir leke seçilir: \"kara göz\"."
   },
   "dso/m65": {
    "description": "M65, Aslan takımyıldızında bir spiral galaksi olup, M66 ve NGC 3628 ile birlikte ünlü Aslan Üçlüsünün parçasıdır.",
    "fun_fact": "Aslan Üçlüsü galaksileri yerçekimi etkileşimi içindedir ve bu da gelgit kuyrukları ve bozuk yapılar oluşturmaktadır!",
    "distance": "35 milyon ışık yılı",
    "size": "90.000 ışık yılı çapında",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Aslan'ın arka bacağının altında teleskop, yan yana iki sönük oval gösterir: M65 ve M66."
   },
   "dso/m66": {
    "description": "M66, Aslan Üçlüsünün en büyük üyesi olup, asimetrik spiral kolları olan bir spiral galaksidir.",
@@ -1131,7 +1187,8 @@
    "fun_fact": "M7 ilk olarak Ptolemy tarafından 130 AD'de kaydedilmiş ve yaklaşık 2.000 yıldır gözlemlenmiştir!",
    "distance": "980 ışık yılı",
    "size": "25 ışık yılı çapında",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Akrep takımyıldızının kuyruğu yakınında, çıplak gözle kolayca görülebilen parlak ve dağınık bir küme. Dürbünle Samanyolu fonunda onlarca yıldız seçilebilir."
   },
   "dso/m70": {
    "description": "M70, Yay Yıldızı'nda yer alan kompakt bir küresel yığındır ve hem görünüş hem de uzaklık açısından yakın ikizi M69'a çok benzer. Büyüklüğü 8,1 olan bu nesne, kompakt bir çekirdeği ve dış haloda çözünürlüğün ipuçlarını gösteren güzel bir küçük teleskop nesnesidir. M69'dan sadece 2° uzakta yer alır ve her ikisi de aynı dürbün alanında görülebilir.",
@@ -1199,7 +1256,8 @@
    "fun_fact": "Lagoon Nebulası, bilinen en kütleli ve parlak yıldızlardan biri olan Herschel 36'ı içerir!",
    "distance": "4.100 ışık yılı",
    "size": "55 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Yay çaydanlığının emziğinin üzerinde, içinde küçük bir yıldız kümesi bulunan, üç dolunay uzunluğunda puslu bir leke. Karanlık bir yerden çıplak gözle görülebilir."
   },
   "dso/m80": {
    "description": "M80, Samanyolu'nda en yoğun şekilde paketlenmiş küresel yığınlarından biridir; Akrep takımyıldızında birkaç yüz bin yıldızdan oluşan kompakt, zengin bir yıldız topluluğudur. Büyüklüğü 7,2 olan M80, çift gözlükle gözlemlemek için mükemmel bir hedef olup, küçük teleskoplarda parlak ve oldukça yoğunlaşmış bir çekirdeği ortaya koymaktadır.",
@@ -1212,7 +1270,8 @@
    "fun_fact": "M81, komşu galaksi M82 ile gravitasyonel etkileşim halindedir ve bu, M82'de yoğun yıldız oluşumunu tetiklemektedir!",
    "distance": "12 milyon ışık yılı",
    "size": "90.000 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Karanlık gökyüzünde dürbün küçük, oval bir parıltı gösterir; aynı görüş alanında daha sönük, puro şeklindeki M82 de yer alır: 12 milyon ışık yılı uzaklıkta iki galaksi."
   },
   "dso/m82": {
    "description": "Puro Galaksisi, Ursa Major'da yer alan ve kenar-on yönelimi ile yoğun yıldız oluşumu ile bilinen bir patlama galaksisidir.",
@@ -1286,7 +1345,8 @@
    "fun_fact": "M92, yaklaşık 13,8 milyar yaşıyla evrenin yaşına neredeyse eşit olan en eski küresel yığınlardan biridir!",
    "distance": "26.700 ışık yılı",
    "size": "109 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Herkül'deki M13'ün yanında sıkça gözden kaçar: dürbünle daha küçük, yuvarlak bir parıltı."
   },
   "dso/m93": {
    "description": "M93, Puppis takımyıldızında yer alan parlak ve kompakt bir açık yıldız kümesidir. Zengin güney Samanyolu'nda yer alan bu küme dürbünle kolayca bulunabilir. Yaklaşık 80 yıldızı çarpıcı bir kama veya kelebek şekli oluşturur ve birkaç sıcak mavi süpergigant yıldız içerir; bu da onu kış gökyüzündeki en çekici açık yıldız kümelerinden biri yapar.",
@@ -1336,7 +1396,8 @@
    "fun_fact": "47 Tucanae kozmik bir pulsar fabrikasıdır: astronomlar içinde en az 35 milisaniye pulsarı saniyede yüzlerce kez dönerken bulmuşlardır — başka herhangi bir bilinen küresel yığında olduğundan daha fazla — eski nötron yıldızlarını hızlandırarak geri dönüştüren yıldız yakın karşılaşmalarının sonucu.",
    "distance": "~14.500 ışık yılı",
    "size": "~120 ışık yılı çapında",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Küçük Macellan Bulutu yakınında, çıplak gözle bulanık bir yıldız gibidir. Dürbünle parlak, yoğun bir ışık topu görülür."
   },
   "dso/ngc_2903": {
    "description": "NGC 2903, Aslan takımyıldızında yer alan parlak bir çubuklu spiral galaksidir ve sıklıkla \"Messier'in kaçırdığı Messier nesnesi\" olarak adlandırılır — ünlü kataloğuna dahil olmayan gökyüzündeki en belirgin galaksilerden biridir. 8,9 büyüklüğünde olması nedeniyle dürbünle kolayca görülebilir ve orta seviye teleskoplarda güzel spiral yapısını gösterir.",
@@ -1350,35 +1411,40 @@
    "fun_fact": "1864'te, gökbilimci William Huggins Kedi's Gözü'ne bir spektroskop yöneltti ve bunun çözülmemiş yıldızlar yerine parlayan gazdan oluştuğunu buldu — herhangi bir gezegen nebülasının doğasının ilk kez doğrulandığı an. Bu keşif, nebüler spektroskopi alanını kurdu ve tüm nebülaların uzak yıldız kümeleri olduğu yaygın görüşü tersine çevirdi.",
    "distance": "~3.300 ışık yılı",
    "size": "~0,5 ışık yılı çapında",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Küçük bir teleskop, çoğu gezegenimsi bulutsudan daha parlak, minik mavi-yeşil bir disk gösterir."
   },
   "dso/north_america_nebula": {
    "description": "Kuzey Amerika Nebulası (NGC 7000), Kuzey Amerika kıtasının şekline dikkat çekici bir şekilde benzeyen ve Meksika Körfezi bölgesini de içeren Kuğu takımyıldızında yer alan geniş bir emisyon nebulasıdır. Yaklaşık 120 arkdakika genişliğinde — kabaca Dolunay'ın çapının dört katı — yaklaşık 2.600 ışık yılı uzaklıkta yer almakta ve 100 ışık yılından daha geniştir.",
    "fun_fact": "Görsel büyüklüğü 4 olmasına rağmen, nebula çoğu gökyüzü koşullarında çıplak gözle görmek için çok geniş ve dağınıktır — ancak fotoğraflanması güzeldir ve güney kenarı boyunca yoğun yıldız oluşumunun yoğun bir yayı olan Cygnus Duvarı'nı ortaya çıkarır.",
    "distance": "~2.590 ışık yılı",
    "size": "~140 ışık yılı çapında",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "Deneb yakınlarında, gerçekten karanlık bir gökyüzü gerektiren, Kuzey Amerika şeklinde büyük ve çok soluk bir parıltı. Çoğu teleskop için fazla büyüktür."
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri, Samanyolu'nun etrafında dönen en büyük ve en kütleli küresel yıldız kümesidir ve yaklaşık 150 ışık yılı çapında bir küre içine sıkışmış kabaca 10 milyon yıldız içerir. Centaurus takımyıldızında çıplak gözle bulanık bir yıldız olarak kolayca görülebilir ve dürbün veya herhangi bir teleskopla nefes kesici bir yıldız topuna dönüşür.",
    "fun_fact": "Tipik küresel yığınlardan farklı olarak, Omega Centauri birçok farklı yaş ve kimyasal bileşime sahip yıldızlar içerir — bu, milyarlarca yıl önce Samanyolu tarafından parçalanıp yutulmuş bir cüce galaksinin soyulmuş çekirdeği olabileceğinin bir işaretidir. Hatta merkezi bir ara kütleli kara delik barındırabileceği bile mümkündür.",
    "distance": "17.090 ışık yılı",
    "size": "~150 ışık yılı çap",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Gökyüzündeki en büyük küresel yıldız kümesi. Çıplak gözle bulanık bir yıldız, dürbünle büyük yuvarlak bir parıltı, teleskopla ise bir yıldız yığını gibi görünür."
   },
   "dso/saturn_nebula": {
    "description": "Satürn Nebulası, Satürn gezegenine benzerliğinden dolayı adlandırılan Kova takımyıldızında yer alan bir gezegen nebulasıdır — ansae adı verilen uzantılar her iki taraftan halka tutamaçları gibi çıkıntı yapar ve orta büyüklükteki teleskoplarda görülebilir. 8.0 büyüklüğünde, gökyüzündeki en parlak gezegen nebulalarından biridir ve daha büyük araçlarda karmaşık bir yapı gösterir.",
    "fun_fact": "William Herschel, Satürn Nebulası'nı 1782'de keşfetti ve Satürn benzeri görünümünü not etti. Modern gözlemler, merkezi beyaz cüceyi çevreleyen en az dört farklı gaz kabuğu ortaya koymakta ve yıldızın yaşamının son aşamalarında meydana gelen çoklu kütle kaybı olaylarını yansıtmaktadır.",
    "distance": "~5.000 ışık yılı",
    "size": "~1 ışık yılı genişliğinde",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Teleskopta küçük, parlak, mavi-yeşil bir oval. Daha büyük teleskoplar ona adını veren soluk uzantıları gösterir."
   },
   "dso/sculptor_galaxy": {
    "description": "Sculptor Galaksisi, Dünya'dan görülebilen en parlak ve en güzel kenar-açılı spiral galaksilerinden biridir ve güney takımyıldızı Sculptor'da uzun bir ışıltı olarak görünür. Karanlık gökyüzünden dürbün ile amatör astronomlar tarafından görülebilen en yakın patlayan yıldız galaksilerinden biridir — yoğun bir yıldız oluşum patlaması yaşayan bir galaksi.",
    "fun_fact": "Sculptor Galaksisi, Sculptor Grubu'nun en parlak üyelerinden biridir — kendi Yerel Grubumuz'a en yakın galaksi grubu. Merkezi patlama bölgesi, komşu galaksilerle geçmiş etkileşimler tarafından yönlendirilen, Samanyolu'ndan birkaç kat daha yüksek bir hızda yeni yıldızlar üretir.",
    "distance": "11,4 milyon ışık yılı",
    "size": "~90.000 ışık yılı genişliğinde",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "Karanlık gökyüzünde dürbün sönük, uzunca bir iz gösterir. Teleskop ise uzun, benekli bir oval gösterir."
   },
   "dso/sgr_a_star": {
    "description": "Sagittarius A* (Sgr A*), Samyway's merkezinde yer alan süperkütleli kara delik olup, Yay yönünde 26.000 ışık yılı uzaklıktadır. Güneş sistemimizden daha küçük bir bölgeye sıkıştırılmış yaklaşık 4 milyon güneş kütlesi ile, o kadar yoğundur ki ışık bile olay ufkundan kaçamaz.",
@@ -1392,7 +1458,8 @@
    "fun_fact": "1908–12 yıllarında SMC'deki Cepheid değişken yıldızlarını inceleyerek, Henrietta Swan Leavitt periyot-parlaklık yasasını keşfetti — astronomların evren genelinde mesafeleri ölçmesini ilk kez mümkün kılan çığır açan buluş!",
    "distance": "200.000 ışık yılı",
    "size": "7.000 ışık yılı çapında",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "Karanlık güney gökyüzünde gözle bakıldığında küçük bir ışık bulutu: yaklaşık 200.000 ışık yılı uzaklıkta komşu bir galaksi."
   },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB), Corona Borealis takımyıldızında yer alan tekrarlayan bir novadır — kırmızı dev ve beyaz cüce'nin oluşturduğu ikili bir sistemdir. Beyaz cüce, periyodik olarak yoldaşından yeterli miktarda hidrojen biriktirir ve bu da termonükleer bir patlamayı tetikler.",
@@ -1405,7 +1472,8 @@
    "fun_fact": "Tarantula Nebulası, Orion Nebulası kadar yakın olsaydı, gece gölge düşürecek kadar parlak olurdu ve görünür gökyüzünün yarısını kaplayacaktı!",
    "distance": "163.000 ışık yılı",
    "size": "600 ışık yılı çapında",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "Büyük Macellan Bulutu içinde, başka bir galakside yer almasına rağmen dürbünle görülebilecek kadar parlak, bulanık bir düğüm."
   },
   "dso/ton_618": {
    "description": "TON 618, Av Köpekleri ile Berenis'in Saçı takımyıldızlarının sınırına yakın, bilinen en büyük kütleli kara deliklerden biri tarafından barındırılan ve kütlesinin yaklaşık 40 milyar Güneş kütlesi olduğu tahmin edilen aşırı parlak bir kuasardır. Gaz içeri doğru düştükçe, kuasar yaklaşık 140 trilyon Güneş'in ışığıyla parlar.",
@@ -1739,7 +1807,8 @@
    "size": "7,3 güneş yarıçapı",
    "mass": "6,7 güneş kütlesi",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Uzun Irmak nehrinin sonu, güney gökyüzünün parlak mavi-beyaz bir yıldızı."
   },
   "star/acrux": {
    "description": "Acrux (Alfa Crucis), Güney Haçı'nın en parlak yıldızı ve gökyüzünün 13. en parlak yıldızıdır.",
@@ -1748,7 +1817,8 @@
    "size": "7,8 güneş yarıçapı",
    "mass": "18 güneş kütlesi",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Güney Haçı'nın ayağı ve en parlak yıldızı. Küçük bir teleskop onu ikiye ayırır."
   },
   "star/adhara": {
    "description": "Adhara (Epsilon Canis Majoris), Canis Major'da Sirius'tan sonra en parlak ikinci yıldızdır.",
@@ -1775,7 +1845,8 @@
    "size": "44 güneş yarıçapı",
    "mass": "1,2 güneş kütlesi",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "V şeklindeki Hyades'in bir ucunda yer alan, Boğa'nın turuncu gözü."
   },
   "star/alderamin": {
    "description": "Alderamin, Cepheus (Kral) takımyıldızındaki en parlak yıldızdır. Adı Arapçadan gelmekte olup \"sağ kol\" anlamına gelir.",
@@ -1811,7 +1882,8 @@
    "size": "2,7 güneş yarıçapı",
    "mass": "3,2 güneş kütlesi",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Perseus takımyıldızındaki \"Şeytan Yıldızı\". Her 2 gün 21 saatte bir, daha sönük bir eş yıldız önünden geçerken parlaklığı birkaç saatliğine üçte birine düşer."
   },
   "star/alhena": {
    "description": "Alhena, Gemini'deki ikizlerden biri olan Pollux'un ayağını işaretler. Parlak beyaz bir alt dev yıldız ve Gemini'nin en belirgin yıldızlarından biridir.",
@@ -1901,7 +1973,8 @@
    "size": "1,8 güneş yarıçapı",
    "mass": "1,8 güneş kütlesi",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Yaz Üçgeni'nin güney köşesi; her iki yanında da hemen yakınında daha sönük birer yıldız bulunur."
   },
   "star/ankaa": {
    "description": "Ankaa, Güney Yarımküre'den en iyi görülen Phoenix takımyıldızında en parlak yıldızdır. Adı, Arapça \"anka\" (anka kuşu) sözcüğünden gelir.",
@@ -1919,7 +1992,8 @@
    "size": "~680 güneş yarıçapı",
    "mass": "~12 güneş kütlesi",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "Akrep'in kırmızı kalbi. Adı \"Mars'ın rakibi\" anlamına gelir ve gezegen kadar kırmızı görünebilir."
   },
   "star/arcturus": {
    "description": "Arcturus, kuzey yarımkürede en parlak yıldız olup, Boötes takımyıldızında (Çoban) yer alan turuncu bir devdir.",
@@ -1928,7 +2002,8 @@
    "size": "26 güneş yarıçapı",
    "mass": "1,1 güneş kütlesi",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Büyük Kepçe'nin sapındaki kavisi takip edin: \"yay çizerek Arcturus'a\". Sıcak turuncu rengi kolayca görülür."
   },
   "star/arneb": {
    "description": "Arneb, Lepus (Tavşan) takımyıldızında en parlak yıldızdır ve Orion'un ayakları altında çömelen bu takımyıldızda yer alır. Nadir bir beyaz süper dev yıldızdır.",
@@ -1946,7 +2021,8 @@
    "size": "~900 güneş yarıçapı",
    "mass": "~12 güneş kütlesi",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "Avcı'nın omzu. Turuncu-kırmızı rengini, Avcı'nın karşı köşesindeki mavi-beyaz Rigel ile karşılaştırın."
   },
   "star/canopus": {
    "description": "Canopus, gece gökyüzündeki ikinci en parlak yıldızdır. Esas olarak Güney Yarımküre'den görülebilir.",
@@ -1955,7 +2031,8 @@
    "size": "72 güneş yarıçapı",
    "mass": "8,0 güneş kütlesi",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Gece gökyüzünün en parlak ikinci yıldızı; parlak beyaz renkte, en iyi güney yarımküreden görülür."
   },
   "star/capella": {
    "description": "Capella, Auriga takımyıldızında en parlak yıldız ve gece gökyüzünde altıncı en parlak yıldızdır. Aslında dört yıldızdan oluşan bir sistemdir.",
@@ -1964,7 +2041,8 @@
    "size": "12 güneş yarıçapı",
    "mass": "2,6 güneş kütlesi",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Güneş'le aynı renkte, parlak sarı bir yıldız; kuzeyde kış akşamları gökyüzünde yüksekte görülür."
   },
   "star/caph": {
    "description": "Caph, Cassiopeia'da ikinci en parlak yıldızdır ve ikonik W şeklinin en sağdaki noktasını oluşturur. Adı Arapçada \"avuç içi\" anlamına gelir.",
@@ -1982,7 +2060,8 @@
    "size": "2,4 güneş yarıçapı",
    "mass": "2,8 güneş kütlesi",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "İkizler takımyıldızının ikizlerinden biri, daha parlak Pollux ile yan yana. Küçük bir teleskop onu birbirine yakın iki beyaz yıldıza ayırır."
   },
   "star/deneb": {
    "description": "Deneb, Kuğu (Cygnus) takımyıldızının kuyruğunu işaretler. Vega ve Altair ile birlikte Yaz Üçgeni asterizminin bir parçasıdır.",
@@ -1991,7 +2070,8 @@
    "size": "~200 güneş yarıçapı",
    "mass": "~19 güneş kütlesi",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Kuğu'nun kuyruğu ve Yaz Üçgeni'nin en sönük köşesi, yine de Güneş'ten on binlerce kat daha parlak. Sadece çok uzakta olduğu için sönük görünüyor."
   },
   "star/denebola": {
    "description": "Denebola, Aslan'ın (Leo) kuyruğunu işaretler. Adı Arapçada tam anlamıyla \"aslanın kuyruğu\" anlamına gelir.",
@@ -2050,7 +2130,8 @@
    "size": "1,8 güneş yarıçapı",
    "mass": "1,9 güneş kütlesi",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Güney gökyüzünde alçakta tek başına bulunan parlak bir yıldız; parlak komşularının olmaması onu tanımayı kolaylaştırır."
   },
   "star/hadar": {
    "description": "Hadar (Beta Centauri), Centaurus takımyıldızında ikinci en parlak yıldız ve gece gökyüzünde 11. en parlak yıldızdır.",
@@ -2277,7 +2358,8 @@
    "size": "~44 güneş yarıçapı",
    "mass": "~5,4 güneş kütlesi",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Onu bulmak için Büyük Kepçe çanağının ucundaki iki yıldızı takip edin. Diğer tüm yıldızlar etrafında dönerken o gece boyunca neredeyse hiç hareket etmez."
   },
   "star/pollux": {
    "description": "Pollux, Gemini'deki ikiz yıldızlardan daha parlak olanıdır. Castor'un aksine, tek bir turuncu dev yıldızdır.",
@@ -2313,7 +2395,8 @@
    "size": "4,4 güneş yarıçapı",
    "mass": "3,8 güneş kütlesi",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Aslan'ın başını oluşturan ters soru işaretinin alt ucundaki parlak yıldız."
   },
   "star/rigel": {
    "description": "Rigel, Orion'un ayağını işaretleyen mavi bir süpergigant yıldızdır. Betelgeuse'den daha uzak olmasına rağmen, benzer şekilde parlak görünür.",
@@ -2322,7 +2405,8 @@
    "size": "~79 güneş yarıçapı",
    "mass": "~23 güneş kütlesi",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Avcı'nın mavi-beyaz ayağı. Rengini, takımyıldızın karşı tarafındaki turuncu-kırmızı Betelgeuse ile karşılaştırın."
   },
   "star/rigil_kentaurus_a": {
    "description": "Alpha Centauri, Proxima Centauri dahil olmak üzere üç yıldızdan oluşan Güneş'e en yakın yıldız sistemidir.",
@@ -2376,7 +2460,8 @@
    "size": "1,7 güneş yarıçapı",
    "mass": "2,1 güneş kütlesi",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Gece gökyüzündeki en parlak yıldız. Alçaktayken hava ışığını kırdığı için renkli parıltılarla titreşir."
   },
   "star/spica": {
    "description": "Spica, Virgo takımyıldızında en parlak yıldız ve gece gökyüzündeki en parlak 20 yıldızdan biridir. İkili bir yıldız sistemidir.",
@@ -2385,7 +2470,8 @@
    "size": "7,5 güneş yarıçapı",
    "mass": "11 güneş kütlesi",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Büyük Kepçe'nin sapını izleyerek Arcturus'a gidin, ardından mavi-beyaz bir yıldız olan \"Spica'ya doğru hızla ilerleyin\"."
   },
   "star/unukalhai": {
    "description": "Unukalhai, Serpens Caput (Yılanın Başı) takımyıldızında en parlak yıldızdır. Adı Arapçada \"yılanın boynu\" anlamına gelir.",
@@ -2403,7 +2489,8 @@
    "size": "2,4 güneş yarıçapı",
    "mass": "2,1 güneş kütlesi",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "Parlak mavi-beyaz bir yıldız. Dürbün, hemen yanında Çalgı'nın küçük paralelkenarını gösterir."
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix, Virgo (Bakire) takımyıldızında üçüncü en parlak yıldızdır. Adı Latincede \"üzüm toplayıcı\" anlamına gelir.",
