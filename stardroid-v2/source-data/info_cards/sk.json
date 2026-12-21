@@ -4,7 +4,8 @@
    "description": "Andromeda, Princezná obsahuje Galaxiu Andromedy (M31), najbližšiu veľkú špirálnu galaxiu k našej Mliečnej ceste.",
    "fun_fact": "Galaxia Andromedy sa k nám približuje rýchlosťou 110 km/s a zlúči sa s Mliečnou dráhou za približne 4,5 miliardy rokov!",
    "size": "722 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dva rady hviezd rozbiehajúce sa z jedného rohu Veľkého Pegasovho štvorca. Pomocou nich nájdete Galaxiu v Andromede."
   },
   "constellation/antlia": {
    "description": "Antlia (Vzdušná pumpa) je slabá južná konštelácia vytvorená Nicolasom-Louisom de Lacaillom v 18. storočí na počesť vzdušnej pumpy vynájdenej Robertom Boylom.",
@@ -28,7 +29,8 @@
    "description": "Orol (Aquila) je súhvezdie na nebeskom rovníku, ktoré obsahuje jasnu hviezdu Altair v jeho strede.",
    "fun_fact": "Altair v Orle je jednou z najrýchlejšie rotujúcich hviezd, ktoré poznáme, rotuje tak rýchlo, že sa vypuklina na jej rovníku!",
    "size": "652 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Orol letiaci naprieč Mliečnou cestou s jasným Altairom medzi dvoma slabšími hviezdami."
   },
   "constellation/ara": {
    "description": "Ara (Oltár) je južná konštelácia známa od staroveku. V gréckej mytológii predstavuje oltár, na ktorom si bohovia prisahali pred bitkou s Titánmi.",
@@ -46,13 +48,15 @@
    "description": "Vozár je severná konštelácia s hviezdou Capella, šiestou najjasnejšou hviezdou, a niekoľkými otvoreným hviezdnymi zhlukmi.",
    "fun_fact": "Epsilon Aurigae je jednou z najčudnejších hviezd, ktoré poznáme, pretože sa na dva roky stmavuje každých 27 rokov kvôli tajomnej tmavej disku!",
    "size": "657 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Päťuholník hviezd s jasnou žltou Capellou na vrchole."
   },
   "constellation/bootes": {
    "description": "Pastier (Bootes) je súhvezdie obsahujúce Arktur, štvrtú najjasnejšiu hviezdu na nočnej oblohe.",
    "fun_fact": "Nasleduj oblúk rukoväte Veľkého voza a \"oblúkom k Arkturovi\" - jeden z najslávnejších navigačných tipov!==/TRANSLATION ITEM==",
    "size": "907 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Šarkan z hviezd dvíhajúci sa od jasného oranžového Arktúra."
   },
   "constellation/caelum": {
    "description": "Caelum (Dláto) je jednou z najslabších súhvezdí na oblohe, ktorú vytvoril Lacaille v 18. storočí, aby reprezentoval gravírovací nástroj.",
@@ -82,7 +86,8 @@
    "description": "Canis Major (Veľký pes) nasleduje Orióna po oblohe a obsahuje Sírius, najjasnejšiu hviezdu viditeľnú zo Zeme.",
    "fun_fact": "Starí Egypťania založili svoj kalendár na heliakálnom vychode Siriusa, ktorý sa zhodoval s ročným povodňom Nílu!=",
    "size": "380 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Domov Síria, najjasnejšej hviezdy, s jednoduchým obrysom psa tiahnucim sa pod ním."
   },
   "constellation/canis_minor": {
    "description": "Canis Minor (Malý pes) je malá konštelácia pozoruhodná vďaka Procyonu, ôsmej najjasnejšej hviezde na oblohe.",
@@ -100,19 +105,22 @@
    "description": "Carina (Kľúč) bola súčasťou obrovskej súhvezdia Argo Navis, ktorá obsahuje žiarivú hviezdu Canopus.",
    "fun_fact": "Eta Carinae v Karine je jednou z najjasnejších známych hviezd a môže explodovať ako supernova počas nášho života!",
    "size": "494 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Kýl lode so žiarivým Canopom na jednom konci, popri ktorom sa tiahne najbohatšia časť Mliečnej cesty."
   },
   "constellation/cassiopeia": {
    "description": "Cassiopeia je charakteristické W-tvarované súhvezdie na severnej oblohe, pomenované podľa domýšľavej kráľovnej z gréckej mytológie.",
    "fun_fact": "Tycho Braheho supernova z roku 1572 sa objavila v Kasiopei, čo pomohlo dokázať, že sa nebeské telesá môžu meniť!",
    "size": "598 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Jasné W alebo M z piatich hviezd na opačnej strane Polárky od Veľkého voza."
   },
   "constellation/centaurus": {
    "description": "Centaurus, Kentaur, je veľké južné súhvezdie obsahujúce Alpha Centauri, najbližší hviezdny systém k našmu Slnku.",
    "fun_fact": "Proxima Centauri v Centaure je vzdialená len 4,24 svetelného roku, čo ju robí najbližšou hviezdou k našej slnečnej sústave!",
    "size": "1 060 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Veľké južné súhvezdie, v ktorom sa nachádza Alfa Centauri, najbližšia hviezdna sústava k Slnku. Spolu s Hadarom ukazujú na Južný kríž."
   },
   "constellation/cepheus": {
    "description": "Cepheus Kráľ je severná konštelácia, ktorej hviezdy zahŕňajú Delta Cephei, prototyp cefeíd premenných hviezd.",
@@ -160,7 +168,8 @@
    "description": "Corona Borealis (Severná koruna) je malá polkruhová konstellácia predstavujúca korunu Ariadny z gréckej mytológie.",
    "fun_fact": "T Coronae Borealis je opakujúca sa nová, ktorá vybuchuje približne každých 80 rokov – ďalší výbuch sa môže stať čoskoro!",
    "size": "179 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Malý úhľadný polkruh hviezd pripomínajúci korunu medzi Arktúrom a Vegou."
   },
   "constellation/corvus": {
    "description": "Corvus, Vrana, je malá štvoruholníková konštelácia na juh od Panny, ktorá predstavuje posvätného vtáka Apolla.",
@@ -178,13 +187,15 @@
    "description": "Crux (Južný kríž) je najmenšie súhvezdie, ale jedno z najvýraznejších, používané na navigáciu na južnej pologuli.",
    "fun_fact": "Napriek tomu, že je Crux najmenšou súhvezdím, má viac jasných hviezd na jednotku plochy ako akékoľvek iné súhvezdie!",
    "size": "68 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Južný kríž: štyri jasné hviezdy v tvare malého šarkana. Jeho dlhá os smeruje k južnému pólu oblohy."
   },
   "constellation/cygnus": {
    "description": "Labuť Cygnus letí pozdĺž Mliečnej cesty a obsahuje asterizmus Severný kríž a jasnu hviezdu Deneb.",
    "fun_fact": "Cygnus X-1 v tejto konsteláciI bol prvou široko akceptovanou čiernou dierou, identifikovanou na začiatku 70. rokov!=",
    "size": "804 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Veľký kríž z hviezd, Severný kríž, letiaci pozdĺž Mliečnej cesty s Denebom na chvoste."
   },
   "constellation/delphinus": {
    "description": "Delphinus, Delfín, je malá, ale výrazná konštelácia, ktorej hviezdy tvoria tvar skáčuceho delfína.",
@@ -226,7 +237,8 @@
    "description": "Gemini Dvojčatá obsahuje jasné hviezdy Kastor a Pollux, ktoré predstavujú bratov dvojčatá z gréckej mytológie.",
    "fun_fact": "Napriek tomu, že sa nazývajú dvojičkami, Castor je vlastne šesť hviezd a Pollux je oranžový obor - vôbec sa nepodobajú!",
    "size": "514 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dve jasné hviezdy vedľa seba, Castor a Pollux, na čele dvoch dlhých radov hviezd: blíženci."
   },
   "constellation/grus": {
    "description": "Grus, Žeriav, je južná konštelácia predstavená v neskorom 16. storočí európskymi navigátormi.",
@@ -238,7 +250,8 @@
    "description": "Hercules je veľké súhvezdie predstavujúce gréckeho hrdinu a obsahuje veľkú guľovitú hviezdokôpu M13.",
    "fun_fact": "Naša slnečná sústava sa pohybuje smerom k bodu v Herkulovi nazývanom solárny apex rýchlosťou približne 20 km/s!",
    "size": "1 225 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Hľadajte Klenák, nesúmerný štvorec štyroch nenápadných hviezd medzi Vegou a Arktúrom."
   },
   "constellation/horologium": {
    "description": "Horologium (Kyvadlové hodiny) vytvoril Lacaille na počesť vynálezu kyvadlových hodín Christiaana Huygensa v roku 1656.",
@@ -274,7 +287,8 @@
    "description": "Leo Lev je zverokruhová konstelacia s Regulusom v srdci leva a charakteristickým asterizmom Srp.",
    "fun_fact": "Leonidný meteorický roj v novembri sa javí ako vychádzajúci z Leva a môže produkovať spektakulárne búrky!",
    "size": "947 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Obrátený otáznik z hviezd vyznačuje hlavu Leva, končí sa jasným Regulom a jeho zadnú časť tvorí trojuholník hviezd."
   },
   "constellation/leo_minor": {
    "description": "Leo Minor (Malý Lev) je slabá súhvezdia medzi Levom a Veľkou medvedicou, ktorú predstavil Hevelius v roku 1687.",
@@ -310,7 +324,8 @@
    "description": "Lýra (Harfa) je malá, ale výrazná konstelácia obsahujúca Vegu, piatu najjasnejšiu hviezdu na nočnej oblohe.",
    "fun_fact": "Vega bola Severnou hviezdou okolo roku 12 000 pred n. l. a bude ňou opäť za približne 12 000 rokov kvôli precesii Zeme!",
    "size": "286 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Malý rovnobežník zo slabých hviezd zavesený pod žiarivou Vegou."
   },
   "constellation/mensa": {
    "description": "Mensa (Tabuľa) bola vytvorená Lacailleom na počesť Tabuľovej hory v Kapskom Meste v Južnej Afrike, kde robil svoje pozorovania južnej oblohy.",
@@ -358,7 +373,8 @@
    "description": "Orión Poľovník je jednou z najpoznateľnejších súhvezdí, viditeľnou z oboch hemisfér so svojím charakteristickým Pásom troch hviezd.",
    "fun_fact": "Orionov pás ukazuje na Sírius (najjasnejšiu hviezdu) v jednom smere a na Aldebaran (v Býkovi) v druhom smere!",
    "size": "594 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Hľadajte tri hviezdy v krátkom rovnom rade, Oriónov pás, vo vnútri veľkého obdĺžnika zo štyroch jasných hviezd."
   },
   "constellation/pavo": {
    "description": "Pavo, Páv, je južná konštelácia obsahujúca jasnu hviezdu Peacock a niekoľko zaujímavých galaxií.",
@@ -370,13 +386,15 @@
    "description": "Pegasus, Okrídlený kôň, je veľké súhvezdie s Veľkým štvorcom Pegasa, ktorý je výrazným jesenným asterizmom.",
    "fun_fact": "51 Pegasi b, objavená v roku 1995 v tejto konsteláci, bola prvou exoplanetou nájdenou obiehajúcou okolo hviezdy podobnej Slnku!",
    "size": "1 121 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Veľký štvorec: štyri hviezdy tvoriace veľký, takmer prázdny štvorec na oblohe."
   },
   "constellation/perseus": {
    "description": "Perseus Hrdina je domovom slávnej premennej hviezdy Algol a Dvojhviezdy, úžasnej dvojice otvorených hviezdokôp.",
    "fun_fact": "Algol (Hviezda démona) bola v staroveku považovaná za zlú, pretože záhadne slabne každých 2,87 dňa!",
    "size": "615 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Zakrivená reťaz hviezd medzi Kasiopejou a Plejádami, domov Dvojitej hviezdokopy a Algolu."
   },
   "constellation/phoenix": {
    "description": "Phoenix je južná konštelácia predstavujúca mytologického vtáka, ktorý vstáva z vlastného popola.",
@@ -430,13 +448,15 @@
    "description": "Strelec Strelec smeruje k stredu našej galaxie Mliečna cesta, čo ho robí bohatým na hmloviny a hviezdne zhluky.",
    "fun_fact": "Keď sa pozeráte na Strelca, pozeráte sa smerom k Sagittarius A*, supermasívnej čiernej diere v centre našej galaxie!",
    "size": "867 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Hľadajte čajník z ôsmich hviezd. Mliečna cesta stúpa z jeho hubice ako para; stred našej galaxie leží hneď za ňou."
   },
   "constellation/scorpius": {
    "description": "Škorpión je výrazné zverokruhové súhvezdie s charakteristickým zakriveným chvostom, ktoré dominuje červený supergigant Antares.",
    "fun_fact": "V mytológii bol Škorpión umiestnený na oblohe oproti Orionovi, aby ho lovec nikdy znova neuštipol!=",
    "size": "497 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dlhý zakrivený hák z hviezd s červeným Antaresom v srdci a žihadlom na chvoste."
   },
   "constellation/sculptor": {
    "description": "Sculptor (Sochár) vytvoril Lacaille a pôvodne predstavoval sochársku dielňu. Obsahuje južný galaktický pól.",
@@ -472,7 +492,8 @@
    "description": "Býk Taurus je zverokruhová súhvezdia obsahujúca hviezdne zhluky Plejády a Hyády, a jasná hviezda Aldebaran.",
    "fun_fact": "Krabová hmla v Býkovi je zvyšok supernovy, ktorú pozorovania a zaznamenali čínski astronómovia v roku 1054 n. l.!",
    "size": "797 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Nájdite písmeno V Hyád s oranžovým Aldebaranom a hneď za nimi Plejády."
   },
   "constellation/telescopium": {
    "description": "Telescopium (Ďalekohľad) vytvoril Lacaille na počesť vynálezu refrakčného ďalekohľadu. Nachádza sa južne od Strelca a Austrálenej koruny.",
@@ -502,13 +523,15 @@
    "description": "Ursa Major (Veľký medveď) obsahuje asterizmus Veľký voz, jeden z najznámejších hviezdnych vzorcov na severnej oblohe.",
    "fun_fact": "Päť hviezd Veľkého voza sú fyzicky prepojené a pohybujú sa spolu vesmírom ako Pohybujúca sa skupina Veľkej medvedice!",
    "size": "1 280 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Sedem hviezd Veľkého voza tvorí najľahšie rozoznateľný obrazec na severnej oblohe. Jeho dve krajné hviezdy ukazujú na Polárku."
   },
   "constellation/ursa_minor": {
    "description": "Ursa Minor (Malý medveď) obsahuje Malú naberačku a Polaris, súčasnú Severnú hviezdu označujúcu nebeský severný pól Zeme.",
    "fun_fact": "Vďaka precesii nebude Polaris vždy Severnou hviezdou – za 14 000 rokov ju nahradí Vega!",
    "size": "256 štvorcových stupňov",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Malý voz s Polárkou na konci oja. Väčšina jeho hviezd je slabá, preto potrebuje tmavšiu oblohu."
   },
   "constellation/vela": {
    "description": "Vela (Plachty) bola kedysi súčasťou veľkej lode Argo Navis, ktorá sa nachádza v bohatej oblasti Mliečnej dráhy.",
@@ -546,21 +569,24 @@
    "fun_fact": "Centaurus A je jedným z najsilnejších prirodzených rádiových vysielačov na oblohe — jej prúdy vymršťujú plazmu von takmer rýchlosťou svetla a celkový rozsah jej rádiových lalokov pokrýva plochu ekvivalentnú približne 100 úplným mesiacom položeným za sebou naprieč oblohou.",
    "distance": "~12 miliónov svetelných rokov",
    "size": "~123 000 svetelných rokov v priemere",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Ďalekohľad ukáže okrúhlu žiaru preťatú tmavým pásom. Na južnej oblohe sa v triedri javí ako slabá šmuha."
   },
   "dso/coathanger": {
    "description": "Coathanger je pôsobivý asterizmus desiatich hviezd vo Vulpekule, ktoré tvoria nezameniteľný tvar: šesť hviezd v priamej línii so štyrmi visiacimi nižšie v háčiku, presne ako obrátený vešiak na kabáty. Je to jeden z najlepších objektov na ďalekohľad v letnej oblohe, ktorý sa dokonale zmestí do typického zorného poľa ďalekohľadu.",
    "fun_fact": "Napriek tomu, že vyzerá ako hviezdokopa, hviezdy Vešiaka nie sú fyzicky spojené — nachádzajú sa v veľmi rôznych vzdialenostiach a sú len náhodným zarovnaním v smere pohľadu. Brocchiho hviezdokopa bola katalogizovaná Dalmírom Broccim v 20. rokoch 20. storočia a prvý vesmírny teleskop, ktorý ju odfotografoval, bol Hipparcos, ktorý potvrdil, že hviezdy spolu nesúvisia.",
    "distance": "~420 svetelných rokov (najjasnejšia hviezda)",
    "size": "~1° v priemere",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "V triédri vyzerá ako obrátený vešiak: rovný rad šiestich hviezd s háčikom zo štyroch pod ním."
   },
   "dso/coma_star_cluster": {
    "description": "Hviezdokopa Coma Berenices je blízka otvorená hviezdokopa s približne 40 hviezdami rozptýlenými voľne cez takmer 5° oblohy, ľahko viditeľná voľným okom ako jemná hmla v tmavých podmienkach. Je to tretia najbližšia otvorená hviezdokopa k slnečnej sústave a zdroj súhvezdia Coma Berenices.",
    "fun_fact": "Starí pozorovatelia videli v tomto hvezdokupe vlasy kráľovnej Berenice II z Egypta, ktorá podľa legendy odsekla svoje zlaté vlasy ako dar za bezpečný návrat svojho manžela z vojny. Ptolemaios III údajne dal túto neobvyklú konstelácií oficiálne pomenovať na jej počesť okolo roku 245 pred n. l.",
    "distance": "288 svetelných rokov",
    "size": "~5° v priemere",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "Riedke zoskupenie slabých hviezd široké asi ako deväť splnov, najlepšie pod tmavou oblohou. Príliš veľké pre ďalekohľad: najlepšie vynikne voľným okom a triédrom."
   },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1 je čierna diera hviezdnej hmotnosti vzdialená asi 7 200 svetelných rokov v súhvezdí Labuť a jeden z najsilnejších zdrojov röntgenového žiarenia na oblohe. Tvorí binárny systém s modrou supergigantickou hviezdou HDE 226868, ktoré sa navzájom obiehajú každých 5,6 dňa. Čierna diera odstraňuje plyn z jej spoločníka a vytvára superhorúci akrecčný disk, ktorý žiari v röntgenových lúčoch.",
@@ -574,7 +600,8 @@
    "fun_fact": "Dvojitá hviezdokopa je s vekom len 14 miliónov rokov mimoriadne mladá — narodila sa tak nedávno, že jej najmasívnejšie hviezdy stále žiaria ako modré supergianty, pričom niekoľko z nich sa už vyvinulo na vzácne, ohnivé červené supergianty.",
    "distance": "~7 500 svetelných rokov",
    "size": "Každá hviezdokopa ~70 svetelných rokov v priemere; dvojica oddelená ~1 000 svetelných rokov",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "Dva zhluky hviezd vedľa seba, každý veľký asi ako Mesiac v splne. Ľahko pozorovateľné triédrom, dokonca aj z mesta."
   },
   "dso/eta_carinae_nebula": {
    "description": "Hmlovina Eta Carinae (NGC 3372) je jednou z najväčších a najjasnejších hmlovín na oblohe, rozprestierajúca sa na viac ako 300 svetelných rokov. V jej srdci sa nachádza Eta Carinae, jedna z najmasívnejších a najjasnejších známych hviezd, ktorá váži viac ako 100 slnečných hmotností.",
@@ -608,35 +635,40 @@
    "fun_fact": "V centre Helix Nebuly sa nachádza jeden z najbližších známych bielych trpaslíkov k Zemi — mimoriadne horúci zvyšok hviezdy veľkosti Zeme, ale s hmotnosťou Slnka. Toto je osud, ktorý čaká naše vlastné Slnko za približne päť miliárd rokov.",
    "distance": "650 svetelných rokov",
    "size": "~3 svetelné roky priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Jedna z najbližších planetárnych hmlovín, ale slabá. Z tmavého miesta v triédri uvidíte bledú okrúhlu škvrnu veľkú asi ako polovica Mesiaca v splne."
   },
   "dso/hyades": {
    "description": "Hyády sú najbližšou otvorenou hviezdnou kôpou k slnečnej sústave a jednou z najviac študovaných v astronómii. Viditeľné voľným okom ako V-tvar hviezd tvoriacich tvár Býka, obsahujú niekoľko stoviek hviezd rozložených na približne 5° oblohy.",
    "fun_fact": "Jasný oranžový hviezd Aldebaran sa zdá byť v Hyádach, ale v skutočnosti je to predný objekt na polovičnej vzdialenosti — náhodná zhoda. Skutočný hviezd je vzdialený asi 153 svetelných rokov a obsahuje prvé hviezdy, ktorých vzdialenosti boli merané paralaxou zo satelitu Hipparcos.",
    "distance": "153 svetelných rokov",
    "size": "~5° v priemere",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "Zoskupenie hviezd v tvare V, ktoré tvorí tvár Býka, s oranžovým Aldebaranom na jednom konci. Triéder sa naplní jeho hviezdami."
   },
   "dso/jewel_box": {
    "description": "Jewel Box (NGC 4755) je mladá, žiarivá otvorená hviezdokopa v súhvezdí Kríž, ľahko viditeľná voľným okom ako hmlistá zložka štvrtej magnitúdy tesne juhovýchodne od Mimosy. Pri pozorovaní ďalekohľadom sa jej hviezdy žiaria v živých kontrastných farbách — hlboké modré superobri vedľa nápadného červeného superobra — čo jej dalo meno, ktoré jej dal John Herschel: nádherný kus luxusného šperkárstva. S vekom iba 14–16 miliónov rokov je jednou z najmladších a najfarbistejších hviezdokôp na oblohe.",
    "fun_fact": "Vynikajúca červená hviezda klastra κ Crucis je červený supergigant taký jasný, že prekáša Slnko viac ako 100 000-krát — živá pripomienka, že hviezdne klastre nemajú všetky rovnakú farbu.",
    "distance": "~6 500 svetelných rokov",
    "size": "~19 svetelných rokov v priemere",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "Vedľa Južného kríža, v triedri malý, jasný zhluk hviezd. Ďalekohľad ukáže ich farby s jednou oranžovou hviezdou medzi modrobielymi."
   },
   "dso/lmc": {
    "description": "Veľký Magellanov oblak je nepravidelná satelitná galaxia Mliečnej dráhy, viditeľná voľným okom ako oddelená, žiariaca škvrna na oblohe. Je jednou z našich najbližších galaktických susedov a jednou z najaktívnejších galaxií tvoriace hviezdy v Miestnej skupine.",
    "fun_fact": "V roku 1987 hviezda v Malom Magellánovom oblaku explodovala ako Supernova 1987A — prvá supernova viditeľná voľným okom od roku 1604. Neutríná z výbuchu dorazili na Zem tri hodiny pred svetlom, čím potvrdili naše modely kolapsu jadra hviezdy.",
    "distance": "160 000 svetelných rokov",
    "size": "14 000 svetelných rokov v priemere",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "Oddelená časť Mliečnej cesty, ľahko viditeľná voľným okom na tmavej južnej oblohe. Prehľadajte ju triédrom, aby ste našli hviezdokopy a žiariace mračná."
   },
   "dso/m1": {
    "description": "Krabová hmla je zvyšok supernovy v súhvezdí Býka, výsledok hviezdy explózie zaznamenanej čínskymi astronómami v roku 1054 n. l.",
    "fun_fact": "Krabová hmla obsahuje pulzar rotujúci 30-krát za sekundu, zrútený jadro explodovanej hviezdy!",
    "distance": "6 500 svetelných rokov",
    "size": "11 svetelných rokov na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Blízko špičky južného roha Býka ukáže ďalekohľad slabú oválnu žiaru: trosky hviezdy, ktorú v roku 1054 videli vybuchnúť."
   },
   "dso/m10": {
    "description": "M10 je jasný guľový zhluk v Hadonošovi, jeden z bližších guľových zhlukov k našej slnečnej sústave.",
@@ -673,7 +705,8 @@
    "fun_fact": "Galaxia Sombrero má v centre supermasívnu čiernu dieru s odhadovanou hmotnosťou 1 miliardy slnečných hmotností!",
    "distance": "31 miliónov svetelných rokov",
    "size": "50 000 svetelných rokov v priemere",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ďalekohľad ukáže malé svetelné vretienko a pri pokojnom vzduchu a tmavej oblohe tenký tmavý pás naprieč ním."
   },
   "dso/m105": {
    "description": "Messier 105 je eliptická galaxia v súhvezdí Lev, najväčšia eliptická galaxia v Messierovom katalógu mimo Kopy Panny.",
@@ -711,7 +744,8 @@
    "fun_fact": "M11 obsahuje takmer 3 000 hviezd stlačených na malej ploche, čo vytvára nádherný pohľad cez ďalekohľady!",
    "distance": "6 200 svetelných rokov",
    "size": "20 svetelných rokov v priemere",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "V triédri malá, jasná žiara v tvare vejára v bohatej oblasti Mliečnej cesty. Ďalekohľad ukáže stovky hviezd ako letiaci kŕdeľ kačíc."
   },
   "dso/m110": {
    "description": "M110 je trpasličia eliptická galaxia a satelit galaxie Andromedy, posledný objekt pridaný do katalógu Messiera.",
@@ -732,7 +766,8 @@
    "fun_fact": "V roku 1974 bola správa Arecibo vyslaná smerom k M13 ako pokus o kontakt s mimozemskou inteligenciou!",
    "distance": "22 200 svetelných rokov",
    "size": "145 svetelných rokov",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "V triédri je to rozmazaná guľôčka ako nezaostrená hviezda, na jednej strane Herkulovho lichobežníka. Teleskop začína rozkladať jej okraj na hviezdy."
   },
   "dso/m14": {
    "description": "M14 je guľovitá hviezdokopa v Hadonoši obsahujúca niekoľko stotisíc hviezd.",
@@ -746,21 +781,24 @@
    "fun_fact": "M15 môže obsahovať centrálnu čiernu dieru s hmotnosťou približne 4 000 slnečných hmotností, hoci je to stále diskutované!",
    "distance": "33 600 svetelných rokov",
    "size": "175 svetelných rokov na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Kúsok od nosa Pegasa, v triédri malá hmlistá hviezda, v teleskope s jasným, koncentrovaným jadrom."
   },
   "dso/m16": {
    "description": "Orlia hmla je hviezdotvorná hmla v Hadovi, slávna vďaka Stĺpom tvorby, ktoré odfotografoval Hubble.",
    "fun_fact": "Piliere Tvorenia v M16 sú vysoké asi 5 svetelných rokov a pomaly sa erodujú radiáciou z blízkych hviezd!",
    "distance": "7 000 svetelných rokov",
    "size": "70 svetelných rokov v priemere",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Triéder ukáže malú hviezdokopu zahalenú do slabého oparu. Slávne Stĺpy stvorenia vo vnútri patria na fotografie, nie do okulára."
   },
   "dso/m17": {
    "description": "Omega Nebula (tiež Swan Nebula) je oblasť tvorby hviezd v Strelcovi, jedna z najjasnejších emisných hmlovín.",
    "fun_fact": "Omega hmlovina obsahuje otvorenú hviezdokôpku s približne 800 mladými hviezdami skrytými v jej plyne a prachu!",
    "distance": "5 500 svetelných rokov",
    "size": "15 svetelných rokov v priemere",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Jasný pruh žiariaceho plynu s háčikom na jednom konci, podobný labuti, viditeľný v triédri z tmavého miesta."
   },
   "dso/m18": {
    "description": "Messier 18 je malá otvorená hviezdokopa mladých hviezd v súhvezdí Strelec, známa aj ako Hviezdokopa Čierna labuť.",
@@ -779,14 +817,16 @@
    "fun_fact": "M2 obsahuje približne 150 000 hviezd a má priemer 175 svetelných rokov, čo z neho robí jednu z najväčších guľovitých hviezdokôp!",
    "distance": "37 500 svetelných rokov",
    "size": "175 svetelných rokov v priemere",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "V triédri rozmazaná hviezda v prázdnej časti Vodnára. Teleskop odhalí veľké, jasné jadro."
   },
   "dso/m20": {
    "description": "Trifidná hmlovina je kombinácia emisnej, reflexnej a tmavej hmliny v Strelcovi, rozdelená tmavými prachových pásmi.",
    "fun_fact": "Trifid ukazuje tri odlišné typy hmlovín v jednom objekte: červenú emisnú, modrú reflexnú a tmavú absorpčnú!",
    "distance": "5 200 svetelných rokov",
    "size": "20 svetelných rokov v priemere",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Tesne severne od Lagúny, slabá žiara okolo hviezdy. Ďalekohľad pod tmavou oblohou ukáže tmavé pásy, ktoré ju delia na tri časti."
   },
   "dso/m21": {
    "description": "M21 je kompaktný otvorený hviezdokôp v Strelcovi nachádzajúci sa len pol stupňa severne od Trifidovej hmloviny (M20), čo z týchto dvoch objektov robí pútavú dvojicu pre ďalekohľad. Hviezdokôp obsahuje približne 57 hviezd sústredených do menšieho poľa ako mnohé Messieroove hviezdokôpy, s niekoľkými jasnými modro-bielymi hviezdami ako dominantnými členmi.",
@@ -799,7 +839,8 @@
    "fun_fact": "M22 bola jednou z prvých objavených guľovitých hviezdokôp, ktorú objavil Abraham Ihle v roku 1665!",
    "distance": "10 600 svetelných rokov",
    "size": "70 svetelných rokov na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Hneď nad vrchnákom čajníka Strelca, v triédri jasná, okrúhla žiara. Ďalekohľad rozlíši jej okraje na hviezdy."
   },
   "dso/m23": {
    "description": "M23 je bohatá otvorená hviezdna kopa v Strelcovi, vložená do hustých polí hviezd letného Mliečneho pásu. Približne 150 hviezd je rozptýlených na poli pol stupňa v ďalekohľadoch, čo z nej robí veľkorysý objekt pre ďalekohľady v tej istej oblasti oblohy ako mnoho ďalších Messierovcov pokladov.",
@@ -830,7 +871,8 @@
    "fun_fact": "Hmlovitá hmlovina Činky bola objavená Charlom Messierom v roku 1764, čím sa stala prvou planetárnou hmluvinou, ktorá bola kedy objavená!",
    "distance": "1 360 svetelných rokov",
    "size": "2,5 svetelného roku na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "V triédri je to slabá, malá, mierne štvorcová žiara. Ďalekohľad ukáže jej tvar ohryzka jablka: plyn odvrhnutý umierajúcou hviezdou."
   },
   "dso/m28": {
    "description": "M28 je kompaktný guľový hviezd­ny zhluk v Strelcovi, umiestnený blízko jasnej hviezdy Lambda Sagittarii v bohatých letných poliach hviezd. Pri magnitúde 6,9 je atraktívnym cieľom pre ďalekohľad a je dobre rozlíšiteľný v malých ďalekohľadoch, pričom vykazuje jasné kondenzované jadro obklopené miernym halom hviezd.",
@@ -849,7 +891,8 @@
    "fun_fact": "M3 obsahuje približne 500 000 hviezd a odhaduje sa, že je stará 11,4 miliardy rokov!",
    "distance": "33 900 svetelných rokov",
    "size": "180 svetelných rokov na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Na polceste medzi Arktúrom a Cor Caroli ukáže triéder malú, okrúhlu, hmlistú žiaru. Ďalekohľad ju začína rozkladať na hviezdy."
   },
   "dso/m30": {
    "description": "M30 je kompaktný guľový zhluk v Kozorožcovi — pekný objekt v malých ďalekohľadoch, ktorý vykazuje jasné, zhutnené jadro a slabé vonkajšie reťazce hviezd. Pri magnitúde 7,5 vyžaduje tmavé oblohy v ďalekohľadoch a malý ďalekohľad odmeňuje jeho čiastočne rozlíšenou vonkajšou halou.",
@@ -863,7 +906,8 @@
    "distance": "2,5 milióna svetelných rokov",
    "size": "220 000 svetelných rokov",
    "mass": "1,5 bilióna slnečných hmôt",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "Z tmavého miesta vyzerá voľným okom ako slabá, pretiahnutá šmuha. Triéder ukáže jasné jadro v dlhej oválnej žiari: svetlo, ktoré ju opustilo pred 2,5 milióna rokmi."
   },
   "dso/m32": {
    "description": "M32 je kompaktná trpasličia eliptická galaxia a blízky satelit galaxie Andromeda.",
@@ -877,7 +921,8 @@
    "fun_fact": "Galaxia Trojuholníka môže byť gravitačne viazaná na galaxiu Andromedy ako vzdialený satelit!",
    "distance": "2,7 milióna svetelných rokov",
    "size": "60 000 svetelných rokov na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Veľká, veľmi slabá, okrúhla žiara, ktorá si vyžaduje naozaj tmavú oblohu. Pozrite sa mierne vedľa nej: okraj vášho videnia je citlivejší."
   },
   "dso/m34": {
    "description": "M34 je jasný, rozptýlený otvorený hviezdokôp v Perseovi, ľahko viditeľný v ďalekohľade ako bohatá sprška hviezd proti zimnej Mliečnej dráhe. Jeho približne 400 hviezd pokrýva plochu takmer tak širokú ako úplný Mesiac, s hŕstkou širokých dvojhviezd viditeľných pozorným pozorovateľom s ďalekohľadom.",
@@ -890,7 +935,8 @@
    "fun_fact": "M35 obsahuje približne 200 hviezd a objavuje sa blízko oveľa staršieho zhluku NGC 2158 v rovnakom zornom poli!",
    "distance": "2 800 svetelných rokov",
    "size": "24 svetelných rokov na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pri nohách Blížencov odhalí triéder bohatú hviezdokopu veľkú asi ako spln Mesiaca."
   },
   "dso/m36": {
    "description": "M36 je najmenší a najmladší z troch otvorených hviezdokôp, ktoré Messier katalogizoval v Aurige. Jeho približne 60 hviezd je zhromaždených v tesnom, lesklom poli viditeľnom v ďalekohľade a dobre rozlíšiteľnom na jednotlivé hviezdy v malom teleskope, ktoré dominujú horúce modro-biele hviezdy.",
@@ -921,7 +967,8 @@
    "fun_fact": "M4 obsahuje bieleho trpaslíka, ktorý sa odhaduje na 13 miliárd rokov - jednu z najstarších známych hviezd v Mliečnej dráhe!",
    "distance": "7 200 svetelných rokov",
    "size": "75 svetelných rokov na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Okrúhla, jemná žiara hneď vedľa červeného Antaresu, ktorú ľahko nájdete v triédri. Ďalekohľad ukáže pás hviezd cez jej stred."
   },
   "dso/m40": {
    "description": "M40 je jedinečný v Messierovom katalógu — nie je to hmlovina, hvezdokopa ani galaxia, ale široka dvojhviezda. Messier ju katalogizoval v roku 1764 počas hľadania hmloviny, ktorú hlásil Johann Hevelius v Veľkej medvedici, našiel len tento pár hviezd a zaznamenal ho, aby budúci pozorovatelia ho nezamieňali za niečo zaujímavejšie.",
@@ -940,7 +987,8 @@
    "fun_fact": "Orionová hmla je hviezdna jaskyňa, kde sa práve teraz roďajú nové hviezdy. Vo vnútri sa formuje viac ako 700 hviezd!",
    "distance": "1 344 svetelných rokov",
    "size": "24 svetelných rokov",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Prostredná „hviezda“ Oriónovho meča vyzerá voľným okom rozmazane. Triéder ukáže žiariaci oblak; malý ďalekohľad odhalí v jeho strede štyri hviezdy – Trapéz."
   },
   "dso/m43": {
    "description": "De Mairanová hmlovina je oddelená časť veľkého komplexu Oriónnej hmloviny, oddelená od M42 tmavou prašnou páskou, ale patriaca do tej istej rozsiahleho molekulárneho oblaku. Pomenovaná podľa francúzskeho astronóma Jeana-Jacquesa Dortous de Mairanu, ktorý ju zaznamenal v roku 1731, je to emisná hmlovina ionizovaná horúcou mladou hviezdou NU Orionis vložená v jej centre.",
@@ -953,14 +1001,16 @@
    "fun_fact": "Starí astronómovia používali viditeľnosť Rojiska Včiel na predpovedanie počasia - ak bolo neviditeľné, prichádzal dážď!",
    "distance": "577 svetelných rokov",
    "size": "15 svetelných rokov na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pod tmavou oblohou sa voľným okom javí ako slabá hmlistá škvrna. Trieder ju rozlíši na roj niekoľkých desiatok hviezd, širší než Mesiac v splne."
   },
   "dso/m45": {
    "description": "Plejády sú otvorená hviezdna kopa v Býkovi, známa aj ako Sedem sestier, viditeľná voľným okom od staroveku.",
    "fun_fact": "Plejády patria medzi najbližšie hviezdne zhluky k Zemi a boli uznané prakticky každou starou civilizáciou!",
    "distance": "444 svetelných rokov",
    "size": "17 svetelných rokov",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Drobná, kompaktná naberačka zo šiestich či siedmich hviezd, ľahko viditeľná aj z mesta. Triéder ukáže desiatky ďalších, modrobielych a trblietavých."
   },
   "dso/m46": {
    "description": "M46 je bohatá, hustá otvorená hviezdokopa v Puppis obsahujúca okolo 500 hviezd stlačených do širokého poľa, pôsobivá v ďalekohľadoch a krásna v malých teleskopoch. Pozoruhodný bonus sa nachádza na jej severnom okraji: NGC 2438, malá planetárna hmlovina, ktorá sa zdá byť vložená do hviezdokupy — dramatická náhoda v línii pohľadu.",
@@ -992,7 +1042,8 @@
    "fun_fact": "M5 obsahuje viac ako 100 000 hviezd a má jeden z najvyšších počtov známych premenných hviezd zo všetkých guľovitých zhlukov!",
    "distance": "24 500 svetelných rokov",
    "size": "165 svetelných rokov na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "V triédri rozmazaná hviezda. Teleskop ukáže jasné jadro a halo z hviezd."
   },
   "dso/m50": {
    "description": "M50 je jasný otvorený hviezdokop v Jednorožci, obsahujúci okolo 200 hviezd stlačených do nápadného kompaktného poľa vhodného pre ďalekohľady a malé ďalekohľady. Ľahko sa nachádza na línii medzi Siriusom a Procyonom a obsahuje pozoruhodného červeného obra — teplý oranžový maják, ktorý sa výrazne odlišuje medzi modrobielo farbami hviezdami hviezdokupu.",
@@ -1005,7 +1056,8 @@
    "fun_fact": "Galaxia Vír bola prvou galaxiou, ktorej bola rozpoznaná špirálová štruktúra, ktorú objavil Lord Rosse v roku 1845!",
    "distance": "23 miliónov svetelných rokov",
    "size": "76 000 svetelných rokov",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pri konci oja Veľkého voza ukáže ďalekohľad dve okrúhle žiary nerovnakej veľkosti: galaxiu a jej sprievodcu."
   },
   "dso/m52": {
    "description": "M52 je bohatá otvorená hviezdna kopa v Kasiopei, obsahujúca okolo 200 hviezd stlačených do kompaktnej oblasti severnej Mliečnej dráhy. Je to výborná hviezdna kopa pozorovateľná ďalekohľadom a v malých ďalekohľadoch ukazuje krásne, husté hviezdne pole s výrazne jasnejšou oranžovou hviezdou vyčnievajúcou blízko južného okraja kopy.",
@@ -1043,7 +1095,8 @@
    "fun_fact": "Planetárna hmla Krúžok sa rozpína rýchlosťou približne 20 km/s a v priebehu nasledujúcich 10 000 rokov sa postupne rozptýli do vesmíru!",
    "distance": "2 300 svetelných rokov",
    "size": "1,3 svetelného roku",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Medzi dvoma spodnými hviezdami malého rovnobežníka Lýry. Malý ďalekohľad ukáže drobný, bledý dymový prstenec."
   },
   "dso/m58": {
    "description": "Messier 58 je špirálová galaxia s priečkou v súhvezdí Panna a jeden z najjasnejších členov Kopy Panny.",
@@ -1062,7 +1115,8 @@
    "fun_fact": "M6 má približne 100 miliónov rokov a obsahuje viac ako 300 hviezd, vrátane oranžového obra BM Scorpii!",
    "distance": "1 600 svetelných rokov",
    "size": "25 svetelných rokov v priemere",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "Blízko M7, menšia hviezdokopa, ktorú v triédri vidieť ako skupinu hviezd tvarom trochu pripomínajúcu motýľa."
   },
   "dso/m60": {
    "description": "Messier 60 je obria eliptická galaxia v súhvezdí Panna, tretia najjasnejšia obria eliptická v Kope Panny.",
@@ -1092,14 +1146,16 @@
    "fun_fact": "Vonkajšie oblasti M64 sa otáčajú v opačnom smere ako jej vnútorné oblasti, pravdepodobne v dôsledku minulej zástupy galaxií!",
    "distance": "17 miliónov svetelných rokov",
    "size": "70 000 svetelných rokov na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ďalekohľad ukáže jasnú oválnu žiaru; väčšie prístroje odhalia vedľa jej jadra tmavú škvrnu: „čierne oko“."
   },
   "dso/m65": {
    "description": "M65 je špirálna galaxia v Lve, súčasť slávnej Lvovskej trojice spolu s M66 a NGC 3628.",
    "fun_fact": "Galaxie Lvovskej trojice na seba gravitačne pôsobia, čo spôsobuje prílivové chvosty a deformované štruktúry!",
    "distance": "35 miliónov svetelných rokov",
    "size": "90 000 svetelných rokov na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pod zadnou nohou Leva ukáže teleskop dva slabé ovály vedľa seba, M65 a M66."
   },
   "dso/m66": {
    "description": "M66 je najväčší člen Lvovskej trojice, špirálna galaxia s asymetrickými špirálnymi ramenami.",
@@ -1131,7 +1187,8 @@
    "fun_fact": "M7 bola prvýkrát zaznamenaná Ptolemaiem v roku 130 n. l. a pozoruje sa takmer 2 000 rokov!",
    "distance": "980 svetelných rokov",
    "size": "25 svetelných rokov v priemere",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Jasná, rozptýlená hviezdokopa pri chvoste Škorpióna, ľahko viditeľná voľným okom. Triéder ukáže desiatky hviezd na pozadí Mliečnej cesty."
   },
   "dso/m70": {
    "description": "M70 je kompaktný guľový zhluk v Strelcovi, ktorý sa veľmi podobá svojmu blízkemu dvojčaťu M69 vzhľadom aj vzdialenosťou. Pri magnitúde 8,1 je to pekný objekt pre malý ďalekohľad, ktorý ukazuje kompaktné jadro a náznak rozlíšenia v vonkajšej hale. Nachádza sa len 2° od M69 a oba je možné zachytiť v rovnakom poli ďalekohľadu.",
@@ -1199,7 +1256,8 @@
    "fun_fact": "Lagúnová hmlovina obsahuje Herschel 36, jednu z najmasívnejších a najsvetlejších známych hviezd!",
    "distance": "4 100 svetelných rokov",
    "size": "55 svetelných rokov v priemere",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Nad hubičkou Strelcovho čajníka, hmlistá škvrna dlhá ako tri splny Mesiaca, s malou hviezdokopou vnútri. Viditeľná voľným okom z tmavého miesta."
   },
   "dso/m80": {
    "description": "M80 je jedným z najhustejšie zhusteným guľovitých zhlukov v Mliečnej ceste, kompaktná, bohatá guľa niekoľko stotisíc hviezd v Škorpiónovi. Pri magnitúde 7,2 je to výborný cieľ pre ďalekohľad a v malých ďalekohľadoch odhaľuje brilantné, vysoko koncentrované jadro.",
@@ -1212,7 +1270,8 @@
    "fun_fact": "M81 gravitačne interaguje so susednou galaxiou M82, čo spúšťa intenzívnu tvorbu hviezd v M82!",
    "distance": "12 miliónov svetelných rokov",
    "size": "90 000 svetelných rokov",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pod tmavou oblohou ukáže triéder malú oválnu žiaru a v tom istom zornom poli aj slabšiu M82 v tvare cigary: dve galaxie vzdialené 12 miliónov svetelných rokov."
   },
   "dso/m82": {
    "description": "Cigárová galaxia je galaxia s tvorením hviezd v Malej medvedici, známa svojou orientáciou na hranu a intenzívnym tvorením hviezd.",
@@ -1286,7 +1345,8 @@
    "fun_fact": "M92 je jeden z najstarších guľovitých zhlukov s vekom približne 13,8 miliardy rokov - takmer taký starý ako vesmír!",
    "distance": "26 700 svetelných rokov",
    "size": "109 svetelných rokov na priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Popri M13 v Herkulovi často prehliadaná: v triédri menšia okrúhla žiara."
   },
   "dso/m93": {
    "description": "M93 je jasná, kompaktná otvorená hviezdokopa v Puppis, ktorá sa nachádza v bohatej južnej Mliečnej dráhe a ľahko sa dá nájsť ďalekohľadom. Jej približne 80 hviezd je usporiadaných v nápadnom klinovom alebo motýľom tvare a obsahuje niekoľko horúcich modrých supergigantov, čo z nej robí jednu z atraktívnejších otvorených hviezdokôp zimnej oblohy.",
@@ -1336,7 +1396,8 @@
    "fun_fact": "47 Tucanae je kozmická továreň na pulzary: astronómovia v nej našli najmenej 35 milisekundových pulzarov rotujúcich stovky krát za sekundu — viac ako v akomkoľvek inom známom guľovom hvezdokupe — výsledok blízkych stretnutí hviezd, ktoré recyklujú staré neutróny hviezdy ich urýchľovaním.",
    "distance": "~14 500 svetelných rokov",
    "size": "~120 svetelných rokov v priemere",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Vedľa Malého Magellanovho mraku vyzerá voľným okom ako hmlistá hviezda. Triéder ukáže jasnú, koncentrovanú guľu svetla."
   },
   "dso/ngc_2903": {
    "description": "NGC 2903 je jasná stĺpovitá špirálna galaxia v súhvezdí Leva, často nazývaná \"Messieroov objekt, ktorý Messier vynechal\" — je to jedna z najvýraznejších galaxií na oblohe, ktorá nie je zaradená v jeho slávnom katalógu. Pri magnitúde 8,9 je ľahko viditeľná ďalekohľadom a v stredne silných ďalekohľadoch vykazuje krásnu špirálnu štruktúru.",
@@ -1350,35 +1411,40 @@
    "fun_fact": "V roku 1864 astronóm William Huggins nasmeroval spektroskop na Cat's Eye a zistil, že sa skladá zo žiariaceho plynu namiesto nerozlíšených hviezd — prvýkrát bola potvrdená povaha akejkoľvek planetárnej hmloviny. Tento objav založil oblasť hmlovinnej spektroskopie a zvrhol prevládajúci názor, že všetky hmloviny sú vzdialené hviezdne zhluky.",
    "distance": "~3 300 svetelných rokov",
    "size": "~0,5 svetelného roku priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Malý teleskop ukáže drobný modrozelený kotúčik, jasnejší než väčšina planetárnych hmlovín."
   },
   "dso/north_america_nebula": {
    "description": "Hmlovitá hmlovina Severná Amerika (NGC 7000) je veľká emisná hmlovina v súhvezdí Labuť, ktorej tvar pozoruhodne pripomína kontinent Severná Amerika, vrátane oblasti Mexického zálivu. Rozprestiera sa na približne 120 oblúkových minút – zhruba štyrikrát väčší priemer ako úplný Mesiac – a nachádza sa vo vzdialenosti okolo 2 600 svetelných rokov a má šírku viac ako 100 svetelných rokov.",
    "fun_fact": "Napriek svojej zdanlivej magnitúde 4 je hmlovinka príliš veľká a rozptýlená na to, aby bola viditeľná voľným okom za väčšiny podmienok — avšak na fotografiách vyzerá krásne a odhaľuje Cygnus Wall, hustý oblúk intenzívneho vzniku hviezd pozdĺž jej južného okraja.",
    "distance": "~2 590 svetelných rokov",
    "size": "~140 svetelných rokov v priemere",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "Blízko Denebu, veľká, veľmi slabá žiara v tvare Severnej Ameriky, ktorá vyžaduje naozaj tmavú oblohu. Pre väčšinu ďalekohľadov je príliš veľká."
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri je najväčší a najhmotnejší guľový zhluk obiehajúci Mliečnu cestu a obsahuje približne 10 miliónov hviezd stlačených do gule s priemerom asi 150 svetelných rokov. Je ľahko viditeľný voľným okom ako rozmazaná hviezda v súhvezdí Centaurus a cez ďalekohľad alebo ľubovoľný teleskop sa rozpadá na úchvatný zhluk hviezd.",
    "fun_fact": "Na rozdiel od typických guľových zhlukov obsahuje Omega Centauri hviezdy mnohých rôznych vekových kategórií a chemických zložení — čo naznačuje, že by mohla byť obnaženým jadrom trpasličej galaxie, ktorá bola roztrhaná a pohltená Mliečnou cestou pred miliardami rokov. Môže dokonca obsahovať centrálnu čiernu dieru strednej hmotnosti.",
    "distance": "17 090 svetelných rokov",
    "size": "~150 svetelných rokov priemer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Najväčšia guľová hviezdokopa na oblohe. Voľným okom rozmazaná hviezda, v triédri veľká okrúhla žiara a v teleskope množstvo hviezd."
   },
   "dso/saturn_nebula": {
    "description": "Saturnova hmla je planetárna hmla v Aquariuse pomenovaná podľa jej podobnosti s planétou Saturn — výčnelky nazývané ansae vyčnievajú z oboch strán ako rukoväte krúžkov, viditeľné v stredne výkonných ďalekohľadoch. Pri magnitúde 8,0 je jednou z najjasnejších planetárnych hmiel na oblohe a vykazuje komplexnú štruktúru vo väčších prístrojoch.",
    "fun_fact": "William Herschel objavil Saturn Nebulu v roku 1782 a poznamenal jej podobnosť so Saturnom. Moderné pozorovania odhaľujú najmenej štyri odlišné vrstvy plynu obklopujúce centrálny biely trpaslík, čo odráža viacero epizód straty hmoty v záverečných fázach života hviezdy.",
    "distance": "~5 000 svetelných rokov",
    "size": "~1 svetelný rok v priemere",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "V ďalekohľade malý, jasný modrozelený ovál. Väčšie ďalekohľady ukážu slabé výbežky, ktoré jej dali meno."
   },
   "dso/sculptor_galaxy": {
    "description": "Galaxia Sochára je jednou z najjasnejších a najkrajších galaxií viditeľných z Zeme v polohe hrany, ktorá sa javí ako predĺžený lesk v južnom súhvezdí Sochár. Je to jedna z najbližších galaxií so vzplanutím hviezd — galaxia prechádzajúca intenzívnym vzplanutím tvorby hviezd — viditeľná pre amatérskych astronómov s ďalekohľadmi z tmavého neba.",
    "fun_fact": "Galaxia Sochára je jedným z najjasnejších členov Skupiny Sochára — skupiny galaxií najbližšej k našej vlastnej Miestnej skupine. Jej centrálna oblasť hvezdneho výbuchu produkuje nové hviezdy rýchlosťou niekoľkokrát vyššou ako Mliečna cesta, čo je spôsobené minulými interakciami so susednými galaxiami.",
    "distance": "11,4 milióna svetelných rokov",
    "size": "~90 000 svetelných rokov v priemere",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "Pod tmavou oblohou ukáže triéder slabý pretiahnutý pás. Teleskop zobrazí dlhý škvrnitý ovál."
   },
   "dso/sgr_a_star": {
    "description": "Sagittarius A* (Sgr A*) je supermasívna čierna diera v centre Mliečnej dráhy, ktorá sa nachádza 26 000 svetelných rokov ďaleko v smere súhvezdia Strelca. S hmotnosťou približne 4 milióny slnečných hmotností stlačenej do oblasti menšej ako naša slnečná sústava je taká hustá, že ani svetlo nemôže uniknúť jej udalostnému horizontu.",
@@ -1392,7 +1458,8 @@
    "fun_fact": "Štúdiom premenných hviezd typu Cefeíd v Malom Magellanovom oblaku v rokoch 1908–12 Henrietta Swan Leavittová objavila zákon periódy a svietivosti — prelomový objav, ktorý prvýkrát umožnil astronómom merať vzdialenosti v celom vesmíre!",
    "distance": "200 000 svetelných rokov",
    "size": "7 000 svetelných rokov v priemere",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "Voľným okom malý obláčik svetla na tmavej južnej oblohe: susedná galaxia vzdialená približne 200 000 svetelných rokov."
   },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB) je opakujúca sa nová v súhvezdí Severná Koruna — binárny systém pozostávajúci z červeného obra a bieleho trpaslíka. Biely trpaslík periodicky nazbiera dostatok vodíka od svojho spoločníka, čo spustí termonukleárnu explóziu.",
@@ -1405,7 +1472,8 @@
    "fun_fact": "Keby bola Tarantulová hmlovina tak blízko ako Orionova hmlovina, bola by dosť jasná na to, aby vrhala tiene v noci a zaberala by polovicu viditeľnej oblohy!",
    "distance": "163 000 svetelných rokov",
    "size": "600 svetelných rokov v priemere",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "Hmlistý uzlík vo Veľkom Magellanovom mraku, dostatočne jasný na pozorovanie triédrom, hoci leží v inej galaxii."
   },
   "dso/ton_618": {
    "description": "TON 618 je hyperluminousny kvasar blízko hranice súhvezdí Poľovné psy a Vlasy Bereniky, ktorý poháňa jedna z najmasívnejších známych čiernych dier s odhadovanou hmotnosťou približne 40 miliárd sĺnk. Keď do nej padá plyn, kvasar svieti svetlom približne 140 biliónov sĺnk.",
@@ -1739,7 +1807,8 @@
    "size": "7,3 slnečných polomerov",
    "mass": "6,7 slnečných hmôt",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Koniec dlhej rieky Eridana, jasná modrobiela hviezda južnej oblohy."
   },
   "star/acrux": {
    "description": "Acrux (Alpha Crucis) je najjasnejšia hviezda v Južnom kríži a 13. najjasnejšia hviezda na oblohe.",
@@ -1748,7 +1817,8 @@
    "size": "7,8 slnečných polomerov",
    "mass": "18 slnečnej hmotnosti",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Päta Južného kríža a jeho najjasnejšia hviezda. Malý teleskop ju rozlíši na dve."
   },
   "star/adhara": {
    "description": "Adhara (Epsilon Canis Majoris) je druhou najjasnejšou hviezdou v Canis Major, hneď po Siriusovi.",
@@ -1775,7 +1845,8 @@
    "size": "44 slnečných polomerov",
    "mass": "1,2 slnečnej hmoty",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Oranžové oko Býka na jednom konci Hyád v tvare písmena V."
   },
   "star/alderamin": {
    "description": "Alderamin je najjasnejšia hviezda v Cepheovi (Kráľ). Jej názov pochádza z arabčiny a znamená \"pravá ruka\".",
@@ -1811,7 +1882,8 @@
    "size": "2,7 slnečného polomeru",
    "mass": "3,2 slnečnej hmotnosti",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "„Diablova hviezda“ v Perzeovi. Každé 2 dni a 21 hodín zoslabne na niekoľko hodín na tretinu svojej jasnosti, keď popred ňu prechádza slabší sprievodca."
   },
   "star/alhena": {
    "description": "Alhena označuje nohu Polluxu, jedného z dvojičiek v Gemini. Je to jasná biela subgiant hviezda a jedna z najvýznamnejších hviezd Gemini.",
@@ -1901,7 +1973,8 @@
    "size": "1,8 slnečných polomerov",
    "mass": "1,8 slnečných hmôt",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Južný vrchol Letného trojuholníka so slabšou hviezdou tesne po oboch stranách."
   },
   "star/ankaa": {
    "description": "Ankaa je najjasnejšia hviezda v Phoenixe, súhvezdí, ktoré je najlepšie viditeľné z južnej pologule. Jej názov pochádza z arabského slova pre \"fénix\".",
@@ -1919,7 +1992,8 @@
    "size": "~680 slnečných polomerov",
    "mass": "~12 slnečných hmôt",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "Červené srdce Škorpióna. Jej meno znamená „súper Marsu“ a môže vyzerať rovnako červeno ako táto planéta."
   },
   "star/arcturus": {
    "description": "Arcturus je najjasnejšia hviezda v severnej pologuli, oranžový obor v súhvezdí Boötes (Pastier).",
@@ -1928,7 +2002,8 @@
    "size": "26 slnečných polomerov",
    "mass": "1,1 slnečnej hmoty",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Nasledujte krivku oja Veľkého voza: „oblúkom k Arktúrovi“. Jeho teplú oranžovú farbu je ľahko vidieť."
   },
   "star/arneb": {
    "description": "Arneb je najjasnejšia hviezda v Lepuse (Zajac), súhvezdí krčiacom sa pod nohami Orióna. Je to vzácny biely supergigant.",
@@ -1946,7 +2021,8 @@
    "size": "~900 slnečných polomerov",
    "mass": "~12 slnečných hmotností",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "Rameno Orióna. Porovnajte jej oranžovočervenú farbu s modrobielym Rigelom v opačnom rohu Orióna."
   },
   "star/canopus": {
    "description": "Canopus je druhá najjasnejšia hviezda na nočnej oblohe. Je viditeľná hlavne z južnej pologule.",
@@ -1955,7 +2031,8 @@
    "size": "72 slnečných polomerov",
    "mass": "8,0 slnečných hmôt",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Druhá najjasnejšia hviezda na nočnej oblohe, žiarivo biela, najlepšie viditeľná z južnej pologule."
   },
   "star/capella": {
    "description": "Capella je najjasnejšia hviezda v súhvezdí Vozár a šiesta najjasnejšia hviezda na nočnej oblohe. V skutočnosti ide o systém štyroch hviezd.",
@@ -1964,7 +2041,8 @@
    "size": "12 slnečných polomerov",
    "mass": "2,6 slnečných hmôt",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Jasná žltá hviezda rovnakej farby ako Slnko, vysoko nad hlavou počas zimných večerov na severe."
   },
   "star/caph": {
    "description": "Caph je druhou najjasnejšou hviezdou v Kasiopei a tvorí najpravejší bod ikonickej W-formy. Jej názov znamená \"dlaň\" v arabčine.",
@@ -1982,7 +2060,8 @@
    "size": "2,4 slnečných polomerov",
    "mass": "2,8 slnečnej hmotnosti",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Jedno z dvojčiat v Blížencoch, vedľa jasnejšieho Polluxa. Malý ďalekohľad ho rozlíši na dve blízke biele hviezdy."
   },
   "star/deneb": {
    "description": "Deneb označuje chvost Labuťa (Cygnus). Je súčasťou letného trojuholníka asterizmu spolu s Vegou a Altairom.",
@@ -1991,7 +2070,8 @@
    "size": "~200 slnečných polomerov",
    "mass": "~19 slnečných hmôt",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Chvost Labute a najslabší vrchol Letného trojuholníka, no predsa desiatky tisíckrát jasnejší ako Slnko. Vyzerá slabo len preto, že je tak ďaleko."
   },
   "star/denebola": {
    "description": "Denebola označuje chvost Leva (Leva). Jej názov doslova znamená \"chvost leva\" v arabčine.",
@@ -2050,7 +2130,8 @@
    "size": "1,8 slnečného polomeru",
    "mass": "1,9 slnečnej hmotnosti",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Osamelá jasná hviezda nízko na južnej oblohe bez jasných susedov, vďaka čomu sa dá ľahko rozpoznať."
   },
   "star/hadar": {
    "description": "Hadar (Beta Centauri) je druhou najjasnejšou hviezdou v Centaure a 11. najjasnejšou hviezdou na nočnej oblohe.",
@@ -2277,7 +2358,8 @@
    "size": "~44 slnečných polomerov",
    "mass": "~5,4 slnečnej hmotnosti",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Nájdete ju v smere dvoch krajných hviezd korby Veľkého voza. Počas celej noci sa takmer nepohne, zatiaľ čo všetky ostatné hviezdy okolo nej krúžia."
   },
   "star/pollux": {
    "description": "Pollux je jasnejšia z dvojhviezd v Blížencoch. Na rozdiel od Castora je to jediná oranžová obrie hviezda.",
@@ -2313,7 +2395,8 @@
    "size": "4,4 slnečných polomerov",
    "mass": "3,8 slnečnej hmotnosti",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Jasná hviezda na spodku obráteného otáznika, ktorý tvorí hlavu Leva."
   },
   "star/rigel": {
    "description": "Rigel je modrá supergigantická hviezda označujúca nohu Orióna. Napriek tomu, že je vzdialenejšia ako Betelgeuse, vyzerá podobne jasne.",
@@ -2322,7 +2405,8 @@
    "size": "~79 slnečných polomerov",
    "mass": "~23 slnečných hmotností",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Modrobiela noha Orióna. Porovnajte jej farbu s oranžovočervenou Betelgeuze na opačnej strane súhvezdia."
   },
   "star/rigil_kentaurus_a": {
    "description": "Alpha Centauri je najbližší hviezdy systém k Slnku, pozostávajúci z troch hviezd vrátane Proxima Centauri.",
@@ -2376,7 +2460,8 @@
    "size": "1,7 slnečného polomeru",
    "mass": "2,1 slnečnej hmotnosti",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Najjasnejšia hviezda na nočnej oblohe. Nízko nad obzorom sa mihotá farebnými zábleskami, pretože vzduch láme jej svetlo."
   },
   "star/spica": {
    "description": "Spica je najjasnejšia hviezda v Panne a jedna z 20 najjasnejších hviezd na nočnej oblohe. Je to binárny systém hviezd.",
@@ -2385,7 +2470,8 @@
    "size": "7,5 slnečných polomerov",
    "mass": "11 slnečných hmôt",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Sledujte oje Veľkého voza k Arktúru a potom „pokračujte ďalej k Spike“, modrobielej hviezde."
   },
   "star/unukalhai": {
    "description": "Unukalhai je najjasnejšia hviezda v Serpens Caput (Hlave Hada). Jej názov znamená \"krk hada\" v arabčine.",
@@ -2403,7 +2489,8 @@
    "size": "2,4 slnečného polomeru",
    "mass": "2,1 slnečnej hmotnosti",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "Žiarivá modrobiela hviezda. Triéder ukáže hneď vedľa nej malý rovnobežník Lýry."
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix je tretia najjasnejšia hviezda v Panne (Panne). Jej názov znamená \"zberač hrozna\" v latinčine.",

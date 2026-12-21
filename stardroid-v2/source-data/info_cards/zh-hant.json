@@ -4,7 +4,8 @@
    "description": "仙女座公主包含仙女座星系（M31），這是距離我們銀河系最近的大型螺旋星系。",
    "fun_fact": "仙女座星系正以每秒110公里的速度朝我們靠近，將在約45億年後與銀河系合併！",
    "size": "722 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "從飛馬座四邊形的一角向外延伸出兩列恆星，可順著它們找到仙女座星系。"
   },
   "constellation/antlia": {
    "description": "Antlia（空氣泵）是一個微弱的南方星座，由十八世紀的尼古拉-路易·德拉卡伊創建，以紀念羅伯特·波義耳發明的空氣泵。",
@@ -28,7 +29,8 @@
    "description": "鷲座（天鷹座）是位於天赤道上的星座，中心包含明亮的恆星牛郎星。",
    "fun_fact": "天鷹座中的牛郎星是已知自轉最快的恆星之一，自轉速度之快使其在赤道處隆起！",
    "size": "652 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "一隻飛越銀河的雄鷹，明亮的牛郎星就夾在兩顆較暗的恆星之間。"
   },
   "constellation/ara": {
    "description": "天壇座（祭壇）是自古以來就為人所知的南方星座。在希臘神話中，它代表眾神在與泰坦族戰鬥前發誓的祭壇。",
@@ -46,13 +48,15 @@
    "description": "御夫座是一個北方星座，以第六亮星五車二和多個疏散星團為特色。",
    "fun_fact": "Epsilon Aurigae 是已知最奇異的恆星之一，每 27 年會因為一個神祕的暗盤而變暗 2 年！",
    "size": "657 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "由恆星組成的五邊形，頂端是明亮的黃色恆星五車二。"
   },
   "constellation/bootes": {
    "description": "牧夫座是一個包含大角星的星座，大角星是夜空中第四亮的恆星。",
    "fun_fact": "沿著北斗七星斗柄的弧線「弧向大角星」- 最著名的導航技巧之一！",
    "size": "907 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "從明亮的橘色大角星向上展開的風箏狀星群。"
   },
   "constellation/caelum": {
    "description": "Caelum（鑿子）是天空中最暗淡的星座之一，由18世紀的拉卡伊創造，用來代表一種雕刻工具。",
@@ -82,7 +86,8 @@
    "description": "大犬座（大狗）跟隨獵戶座橫越天空，並包含天狼星，這是從地球上看得見最亮的恆星。",
    "fun_fact": "古埃及人根據天狼星的偕日升（heliacal rising）制定他們的日曆，這與尼羅河的年度洪水相吻合！",
    "size": "380 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "夜空中最亮恆星天狼星的所在之處，下方延伸出宛如簡筆小狗的輪廓。"
   },
   "constellation/canis_minor": {
    "description": "小犬座（小狗）是一個小星座，以天狼星之後的第八亮星南河三而聞名。",
@@ -100,19 +105,22 @@
    "description": "船底座（Carina）是巨大的南船星座（Argo Navis）的一部分，包含了明亮的星星南門二（Canopus）。",
    "fun_fact": "船底座中的海山二（Eta Carinae）是已知最亮的恆星之一，可能在我們的有生之年爆炸成超新星！",
    "size": "494 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "船隻的龍骨，一端是耀眼的老人星，銀河最豐富濃密的區段沿著它綿延展開。"
   },
   "constellation/cassiopeia": {
    "description": "仙后座是北方天空中一個獨特的W形星座，以希臘神話中一位虛榮的皇后命名。",
    "fun_fact": "第谷·布拉赫在1572年的超新星出現在仙后座，有助於證明天體是可以改變的！",
    "size": "598平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "五顆亮星組成的 W 或 M 字形，位在北斗七星與北極星連線的另一側。"
   },
   "constellation/centaurus": {
    "description": "半人馬座是一個龐大的南方星座，包含半人馬座α（南門二），這是距離我們太陽最近的恆星系統。",
    "fun_fact": "半人馬座中的比鄰星距離我們太陽系只有4.24光年，是離我們最近的恆星！",
    "size": "1,060 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "大型南天星座，包含距離太陽最近的恆星系統半人馬座α（南門二）。它與馬腹一指向南十字座。"
   },
   "constellation/cepheus": {
    "description": "仙王（Cepheus）是北天星座，其星體包括造父增一（Delta Cephei），它是造父變星的原型。",
@@ -160,7 +168,8 @@
    "description": "北冕座（北冕）是一個小型半圓形星座，代表希臘神話中亞莉亞德妮的皇冠。",
    "fun_fact": "北冕座T星是一顆週期性新星，大約每80年爆發一次——另一次爆發可能即將發生！",
    "size": "179 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "位於大角星與織女星之間，由恆星排成如皇冠般小巧整齊的半圓形。"
   },
   "constellation/corvus": {
    "description": "烏鴉座（Corvus）是位於室女座南方的小型四邊形星座，代表阿波羅的聖鳥。",
@@ -178,13 +187,15 @@
    "description": "南十字座（南十字星）是最小的星座之一，但也是最具特色的星座，在南半球用於導航。",
    "fun_fact": "儘管南十字座是最小的星座，但它的單位面積內擁有比任何其他星座更多的亮星！",
    "size": "68 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "南十字星：四顆亮星構成一個小風箏形狀，長軸指向天球南極。"
   },
   "constellation/cygnus": {
    "description": "天鵝座沿著銀河飛行，包含北十字星群和亮星天津四。",
    "fun_fact": "這個星座中的天鵝座X-1是第一個被廣泛接受的黑洞，於1970年代初被確認！",
    "size": "804 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "由恆星組成的大型十字——「北十字」，沿著銀河飛翔，尾部正是天津四。"
   },
   "constellation/delphinus": {
    "description": "海豚座是一個小而獨特的星座，其星星形成了一隻躍起海豚的形狀。",
@@ -226,7 +237,8 @@
    "description": "雙子座的雙胞胎兄弟由明亮的星星卡斯托和波呂克斯代表，源自希臘神話。",
    "fun_fact": "儘管被稱為雙子，卡斯托實際上是六顆星，波呂克斯是一顆橙色巨星 - 它們看起來完全不同！",
    "size": "514 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "兩顆並排的亮星——北河二與北河三，位在兩列長長星群的頭部：這對雙胞胎。"
   },
   "constellation/grus": {
    "description": "鶴座（Grus）是一個南方星座，由歐洲航海家在16世紀晚期引入。",
@@ -238,7 +250,8 @@
    "description": "大力神座是一個代表希臘英雄的大型星座，包含偉大的球狀星團M13。",
    "fun_fact": "我們的太陽系正以約 20 公里/秒的速度朝向大力神座中稱為太陽頂點的一點移動！",
    "size": "1,225 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "在織女星與大角星之間尋找「拱心石」——由四顆亮度中等的恆星組成的歪斜四邊形。"
   },
   "constellation/horologium": {
    "description": "Horologium（擺鐘）是由Lacaille創建的，以紀念Christiaan Huygens在1656年發明擺鐘的成就。",
@@ -274,7 +287,8 @@
    "description": "獅子座是一個黃道星座，以獅子心臟的軒轅十四星和獨特的鐮刀星群為特色。",
    "fun_fact": "11月的獅子座流星雨似乎從獅子座輻射而出，可以產生壯觀的流星暴！",
    "size": "947平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "一組呈反寫問號狀的星星標示出獅子的頭部，末端是明亮的軒轅十四，後軀則是一個由星星構成的三角形。"
   },
   "constellation/leo_minor": {
    "description": "小獅座（小獅）是位於獅子座和大熊座之間的微弱星座，由赫維留斯在1687年引入。",
@@ -310,7 +324,8 @@
    "description": "天琴座是一個小但顯著的星座，包含織女星，這是夜空中第五亮的恆星。",
    "fun_fact": "由於地球歲差，織女星在西元前12,000年左右曾是北極星，並將在約12,000年後再次成為北極星！",
    "size": "286 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "從耀眼的織女星旁垂掛而下、由暗星組成的小型平行四邊形。"
   },
   "constellation/mensa": {
    "description": "Mensa（桌山）由拉卡伊創建，以紀念他在南非開普敦的桌山進行南天觀測的地點。",
@@ -358,7 +373,8 @@
    "description": "獵戶座是最容易辨認的星座之一，從兩個半球都能看到，其特徵是有三顆星組成的獵戶腰帶。",
    "fun_fact": "獵戶座腰帶在一個方向指向天狼星（最亮的星星），在另一個方向指向畢宿五（金牛座）！",
    "size": "594平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "在四顆亮星組成的大方框內，尋找排成短短一直線的三顆星，也就是獵戶座腰帶。"
   },
   "constellation/pavo": {
    "description": "孔雀座是一個南方星座，包含亮星孔雀星和幾個有趣的星系。",
@@ -370,13 +386,15 @@
    "description": "飛馬座是一個大星座，以飛馬大四邊形為特色，這是一個著名的秋季星群。",
    "fun_fact": "51 Pegasi b，於1995年在此星座中發現，是首顆發現繞著類日恆星公轉的系外行星！",
    "size": "1,121 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "秋季四邊形：四顆恆星在天空中標示出一個幾乎空曠的大方形。"
   },
   "constellation/perseus": {
    "description": "英仙座英雄是著名的變星大陵五和雙星團的所在地，雙星團是一對壯觀的疏散星團。",
    "fun_fact": "Algol（惡魔星）在古代被認為是邪惡的，因為它每 2.87 天就會神祕地變暗！",
    "size": "615 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "位於仙后座與昴宿星團之間的彎曲星鏈，是雙星團與大陵五的所在之處。"
   },
   "constellation/phoenix": {
    "description": "鳳凰座是一個南方星座，代表神話中從自己的灰燼中重生的鳳凰。",
@@ -430,13 +448,15 @@
    "description": "射手座弓箭手指向我們銀河系的中心，使其富含星雲和星團。",
    "fun_fact": "當你看著射手座時，你正在看向人馬座A*，我們銀河系中心的超大質量黑洞！",
    "size": "867 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "尋找由八顆星組成的茶壺。銀河像蒸氣一樣從壺嘴升起；我們銀河系的中心就在其後方不遠處。"
   },
   "constellation/scorpius": {
    "description": "天蠍座是一個著名的黃道星座，具有獨特的彎曲尾部，由紅色超巨星心宿二主導。",
    "fun_fact": "在神話中，天蠍座被放在天空中獵戶座的對面，這樣獵人就永遠不會再被螫傷了！",
    "size": "497平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "一道長而彎曲的鉤狀星列，心臟位置是紅色的心宿二，尾部則是毒刺。"
   },
   "constellation/sculptor": {
    "description": "雕刻家（雕刻家座）由拉卡伊創建，最初代表一個雕刻家的工作室。它包含南銀河極。",
@@ -472,7 +492,8 @@
    "description": "金牛座是一個黃道星座，包含昴宿星團和畢宿星團，以及明亮的恆星畢宿五。",
    "fun_fact": "金牛座的蟹狀星雲是西元1054年被中國天文學家目睹並記錄的超新星遺跡！",
    "size": "797 平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "先找到帶有橘色畢宿五的 V 字形畢宿星團，再往旁一點就是昴宿星團。"
   },
   "constellation/telescopium": {
    "description": "Telescopium（望遠鏡）是由拉卡伊創造的，以紀念折射望遠鏡的發明。它位於人馬座和南冕座的南方。",
@@ -502,13 +523,15 @@
    "description": "大熊座（大熊）包含北斗七星星群，是北方天空中最容易辨認的星群之一。",
    "fun_fact": "北斗七星中有五顆星在物理上相關聯，作為大熊星群一起在太空中運動！",
    "size": "1,280平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "北斗七星是北方天空中最容易辨認的星群。它末端的兩顆星指向北極星。"
   },
   "constellation/ursa_minor": {
    "description": "小熊座（小熊）包含小北斗和北極星，這是標記地球天球北極的現在北極星。",
    "fun_fact": "由於歲差，北極星不會永遠是北極星 - 14,000年後，織女星將取代它！",
    "size": "256平方度",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "小北斗，斗柄末端就是北極星。它大多數的恆星都較暗淡，因此需要較暗的夜空。"
   },
   "constellation/vela": {
    "description": "帆座（Vela）曾是偉大的阿爾戈號船（Argo Navis）的一部分，位於銀河系的豐富區域。",
@@ -546,21 +569,24 @@
    "fun_fact": "半人馬座A是天空中最強大的天然無線電發射源之一——它的噴流以接近光速的速度向外噴射電漿，其無線電瓣的完整範圍跨越的面積相當於約100個滿月在天空中首尾相連排列的面積。",
    "distance": "~1,200 萬光年",
    "size": "~123,000 光年寬",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "透過望遠鏡可見被一條暗帶橫貫的圓形光暈。在南天以雙筒望遠鏡觀察，則呈現模糊的微弱光斑。"
   },
   "dso/coathanger": {
    "description": "衣架星群是狐狸座中十顆星組成的引人注目的星群，形成一個清晰可辨的形狀：六顆星排成一條直線，下方有四顆星呈鉤狀懸掛，完全像一個倒掛的衣架。它是夏季天空中最好的雙筒望遠鏡觀測天體之一，恰好適合典型的雙筒望遠鏡視場。",
    "fun_fact": "儘管看起來像星團，衣架星團的恆星並無物理關聯——它們距離我們的距離差異很大，只是視線上的巧合。布羅基星團由達爾米羅·布羅基在1920年代編目，第一個對其成像的太空望遠鏡是依巴谷衛星，它確認了這些恆星是無關的。",
    "distance": "約 420 光年（最亮恆星）",
    "size": "約 1° 寬",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "在雙筒望遠鏡中看起來像倒掛的衣架：一排六顆筆直的恆星，下方連著四顆星組成的掛鉤。"
   },
   "dso/coma_star_cluster": {
    "description": "后髮座星團是一個附近的疏散星團，由約40顆恆星組成，散佈在將近5°的天空中，在黑暗環境下肉眼可輕易看到柔和的光暈。它是太陽系第三近的疏散星團，也是后髮座星座的來源。",
    "fun_fact": "古代觀測者將這個星團視為埃及王后貝雷尼基二世的頭髮，她傳說中為了丈夫從戰爭中安全歸來而剪下了她的金色長髮作為祭品。托勒密三世據報在西元前245年左右為了紀念她而正式將這個不尋常的星座命名。",
    "distance": "288 光年",
    "size": "約 5° 寬",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "一群鬆散分布的微暗恆星，寬約九個滿月，在黑暗夜空下觀賞最佳。對望遠鏡來說範圍太大：用肉眼和雙筒望遠鏡觀看效果最好。"
   },
   "dso/cygnus_x_1": {
    "description": "天鵝座X-1是一個距離約7,200光年遠的恆星質量黑洞，位於天鵝座，是天空中最強的X射線源之一。它與藍色超巨星HDE 226868形成聯星系統，彼此每5.6天繞行一次。黑洞從伴星中剝離氣體，形成超熱吸積盤，在X射線中熾烈發光。",
@@ -574,7 +600,8 @@
    "fun_fact": "雙星團僅有1400萬年的歷史，年紀非常年輕——誕生得如此之近，以至於其最大質量的恆星仍然是熾熱的藍色超巨星，其中少數已經演化成罕見的、熾熱的紅色超巨星。",
    "distance": "~7,500 光年",
    "size": "每個星團~70 光年寬；兩個星團相隔~1,000 光年",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "兩團並排的星群，每團大小約與滿月相當。即使在城鎮中，用雙筒望遠鏡也很容易看見。"
   },
   "dso/eta_carinae_nebula": {
    "description": "Eta Carinae 星雲（NGC 3372）是天空中最大且最亮的星雲之一，跨越超過 300 光年。其中心坐落著 Eta Carinae，這是已知最巨大且最發光的恆星之一，質量超過 100 個太陽質量。",
@@ -608,35 +635,40 @@
    "fun_fact": "螺旋星雲的中心有一顆距離地球最近的已知白矮星——一個極其炙熱的恆星殘骸，大小約與地球相當，但質量卻與太陽相同。這就是我們的太陽在約50億年後的命運。",
    "distance": "650 光年",
    "size": "直徑約 3 光年",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "距離最近的行星狀星雲之一，但相當暗淡。在無光害的地點，用雙筒望遠鏡可看見一團淡淡的圓形模糊光斑，大小約為滿月的一半。"
   },
   "dso/hyades": {
    "description": "畢宿星團是距離太陽系最近的疏散星團，也是天文學中研究最廣泛的星團之一。肉眼可見其形成金牛座面孔的V形星群圖案，包含數百顆恆星，分布在約5°的天空範圍內。",
    "fun_fact": "耀眼的橙色星體畢宿五看似位於畢宿星團內，但實際上它是一個前景天體，距離只有星團的一半——這是一種巧合的排列。真正的星團距離約 153 光年，包含了第一批由喜帕恰斯衛星通過視差測量距離的恆星。",
    "distance": "153 光年",
    "size": "約 5° 寬",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "構成金牛座臉部的 V 字形星群，其中一端是橙色的畢宿五。透過雙筒望遠鏡觀看，視野會佈滿其中的恆星。"
   },
   "dso/jewel_box": {
    "description": "寶石盒星團（NGC 4755）是南十字座中一個年輕、璀璨的疏散星團，肉眼可輕易看見其位於米莫薩東南方的朦朧四等星。透過望遠鏡觀看時，其星辰以鮮豔對比的色彩閃耀——深藍色的超巨星與引人注目的紅色超巨星並肩而立——這正是約翰·赫歇爾為其命名的原因：一件超凡的珠寶飾品。年僅1400至1600萬年，它是天空中最年輕、色彩最豐富的星團之一。",
    "fun_fact": "星團中最突出的紅星 κ Crucis 是一顆紅超巨星，其亮度超過太陽 100,000 倍以上——生動提醒我們星團並非都是同一種顏色。",
    "distance": "~6,500 光年",
    "size": "~19 光年寬",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "在南十字座旁，用雙筒望遠鏡看起來是一小團明亮的星群。透過望遠鏡則能看見它們的色彩，在藍白色的恆星中有一顆橙色的星。"
   },
   "dso/lmc": {
    "description": "大麥哲倫星雲是銀河系的一個不規則衛星星系，肉眼可見為天空中一個分離的、發光的斑塊。它是我們最近的星系鄰居之一，也是本星系群中最活躍的恆星形成星系之一。",
    "fun_fact": "1987年，大麦哲伦星云中的一颗恒星爆炸成为超新星1987A——这是自1604年以来首次用肉眼观测到的超新星。爆炸产生的中微子比光线提前三小时到达地球，证实了我们对恒星核心坍缩的模型。",
    "distance": "160,000光年",
    "size": "14,000光年寬",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "像是從銀河分離出來的一塊，在黑暗的南天夜空中肉眼就能輕易看見。用雙筒望遠鏡掃視其中，即可發現星團和發光的雲氣。"
   },
   "dso/m1": {
    "description": "蟹狀星雲是金牛座中的一個超新星遺跡，是1054年被中國天文學家記錄的恆星爆炸的結果。",
    "fun_fact": "蟹狀星雲包含一個每秒自轉30次的脈衝星，是爆炸恆星的坍縮核心！",
    "distance": "6,500 光年",
    "size": "11 光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在金牛南角尖端附近，用望遠鏡可以看到一團微弱的橢圓形光暈：那是1054年曾被目擊爆發的恆星殘骸。"
   },
   "dso/m10": {
    "description": "M10 是蛇夫座中一個明亮的球狀星團，是距離我們太陽系較近的球狀星團之一。",
@@ -673,7 +705,8 @@
    "fun_fact": "草帽星系的中心有一個超大質量黑洞，估計質量為10億個太陽質量！",
    "distance": "3,100萬光年",
    "size": "50,000光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "透過望遠鏡可看見一個紡錘狀的小光斑，在大氣穩定且夜空漆黑時，還能看到一條細窄的暗帶橫貫其中。"
   },
   "dso/m105": {
    "description": "梅西爾 105 是位於獅子座的一個橢圓星系，也是梅西爾星表中，室女座星系團之外最大的橢圓星系。",
@@ -711,7 +744,8 @@
    "fun_fact": "M11 在一個小區域內包含近 3,000 顆恆星，通過望遠鏡呈現出壯觀的景象！",
    "distance": "6,200光年",
    "size": "寬度20光年",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在雙筒望遠鏡中，它是銀河密集區域裡一團小而明亮的扇形光斑。使用望遠鏡則可看見數百顆恆星，宛如飛翔的鴨群。"
   },
   "dso/m110": {
    "description": "M110是一個矮橢圓星系，是仙女座星系的衛星星系，也是最後加入梅西耶星表的天體。",
@@ -732,7 +766,8 @@
    "fun_fact": "1974年，阿雷西博信息被發送到M13，試圖與外星智慧生命接觸！",
    "distance": "22,200 光年",
    "size": "145 光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在雙筒望遠鏡中，它像是顆失焦恆星般的模糊光球，位於武仙座「楔石」一側。使用望遠鏡觀察，其邊緣便開始能分辨出顆顆恆星。"
   },
   "dso/m14": {
    "description": "M14是蛇夫座中的球狀星團，包含數十萬顆恆星。",
@@ -746,21 +781,24 @@
    "fun_fact": "M15可能包含一個約4,000太陽質量的中心黑洞，但這仍有爭議！",
    "distance": "33,600光年",
    "size": "175光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "位於飛馬座鼻端附近，在雙筒望遠鏡中呈現為一顆模糊的小星點，在望遠鏡中則可見明亮而集中的核心。"
   },
   "dso/m16": {
    "description": "鷹星雲是位於巨蛇座的一個恆星形成星雲，以哈伯太空望遠鏡拍攝的創造之柱而聞名。",
    "fun_fact": "M16 中的創造之柱高約 5 光年，正在被附近恆星的輻射緩慢侵蝕！",
    "distance": "7,000光年",
    "size": "寬度70光年",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "用雙筒望遠鏡可看到被微弱霧氣包圍的小星團。其中著名的「創生之柱」適合攝影呈現，而非透過目鏡觀看。"
   },
   "dso/m17": {
    "description": "Omega 星雲（也稱為天鵝星雲）是人馬座中的一個恆星形成區，是最明亮的發射星雲之一。",
    "fun_fact": "歐米茄星雲在其氣體和塵埃中隱藏著約800顆年輕恆星組成的疏散星團！",
    "distance": "5,500光年",
    "size": "15光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在無光害的地點使用雙筒望遠鏡觀測，可見一道發光氣體構成的明亮光條，一端帶有彎鉤，宛如一隻天鵝。"
   },
   "dso/m18": {
    "description": "梅西爾18是位於射手座的一個由年輕恆星組成的小型疏散星團，也被稱為黑天鵝星團。",
@@ -779,14 +817,16 @@
    "fun_fact": "M2 包含約 150,000 顆恆星，直徑為 175 光年，是最大的球狀星團之一！",
    "distance": "37,500光年",
    "size": "寬度175光年",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在雙筒望遠鏡中像是寶瓶座空曠天區裡的一顆模糊恆星；改用望遠鏡則可看見大而明亮的核心。"
   },
   "dso/m20": {
    "description": "三裂星雲是位於人馬座的發射星雲、反射星雲和暗星雲的組合，由暗塵埃帶分割。",
    "fun_fact": "三裂星雲展示了三種不同類型的星雲在一個天體中：紅色發射星雲、藍色反射星雲和暗黑吸收星雲！",
    "distance": "5,200光年",
    "size": "20光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "就在礁湖星雲北方不遠處，是一片圍繞恆星的微弱光暈。在黑暗夜空下透過望遠鏡觀察，可見暗帶將其分成三部分。"
   },
   "dso/m21": {
    "description": "M21 是人馬座中一個緊密的疏散星團，位於三裂星雲 (M20) 北方約半度處，使這兩個天體成為引人注目的雙筒望遠鏡配對。該星團包含約 57 顆恆星，集中在比許多梅西耶星團更小的視場中，其中幾顆明亮的藍白色恆星是主要成員。",
@@ -799,7 +839,8 @@
    "fun_fact": "M22是最早被發現的球狀星團之一，由亞伯拉罕·伊赫勒在1665年發現！",
    "distance": "10,600光年",
    "size": "70光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "就在人馬座茶壺蓋的正上方，透過雙筒望遠鏡看是一團明亮的圓形光暈。使用望遠鏡則可將其邊緣解析成顆顆恆星。"
   },
   "dso/m23": {
    "description": "M23 是人馬座中一個豐富的疏散星團，位於夏季銀河密集的星場中。約 150 顆恆星分散在雙筒望遠鏡視野的半度範圍內，使其成為一個慷慨的雙筒望遠鏡觀測對象，與同一天區中許多其他梅西耶天體位於相同區域。",
@@ -830,7 +871,8 @@
    "fun_fact": "啞鈴星雲由查爾斯·梅西耶在1764年發現，是有史以來發現的第一個行星狀星雲！",
    "distance": "1,360光年",
    "size": "2.5光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在雙筒望遠鏡中，是微弱、細小且略呈方形的光暈。望遠鏡可顯現其蘋果核般的形狀：這是垂死恆星拋出的氣體。"
   },
   "dso/m28": {
    "description": "M28 是人馬座中的一個緊密球狀星團，位於明亮的人馬座λ星附近，處於豐富的夏季星場中。其星等為 6.9，是一個值得用雙筒望遠鏡觀測的目標，在小型望遠鏡中清晰可見，呈現出一個明亮的緊密核心，周圍環繞著適度的星暈。",
@@ -849,7 +891,8 @@
    "fun_fact": "M3 包含約 50 萬顆恆星，估計年齡為 114 億年！",
    "distance": "33,900 光年",
    "size": "180 光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "位於大角星與常陳一之間的中點，透過雙筒望遠鏡可以看到一團小而圓的模糊光斑；使用望遠鏡則開始能分辨出其中的恆星。"
   },
   "dso/m30": {
    "description": "M30 是摩羯座中的一個緊密球狀星團——在小型望遠鏡中是一個精美的天體，展現出明亮、濃縮的核心和微弱的外圍星鏈。在 7.5 等星等下，它在雙筒望遠鏡中需要黑暗的天空，而小型望遠鏡則能看到其部分解析的外暈。",
@@ -863,7 +906,8 @@
    "distance": "250 萬光年",
    "size": "22 萬光年寬",
    "mass": "1.5 兆個太陽質量",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "在無光害的地方，肉眼看來是一抹微弱細長的模糊光影。透過雙筒望遠鏡，可見長橢圓光暈中有個明亮的核心：那是 250 萬年前從它發出的光芒。"
   },
   "dso/m32": {
    "description": "M32是一個緊湊的矮橢圓星系，也是仙女座星系的近距衛星。",
@@ -877,7 +921,8 @@
    "fun_fact": "三角星系可能在引力上與仙女座星系相連，是其遙遠的衛星！",
    "distance": "270 萬光年",
    "size": "6 萬光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "一團大而非常暗淡的圓形光暈，需要非常漆黑的夜空才能看見。試著稍微看向它的一側：視野邊緣更敏銳。"
   },
   "dso/m34": {
    "description": "M34 是英仙座中一個明亮、分散的疏散星團，用雙筒望遠鏡很容易看到，在冬季銀河背景下呈現豐富的星星閃爍。它大約 400 顆恆星覆蓋的區域幾乎與滿月一樣寬，仔細觀察的雙筒望遠鏡觀測者可以看到少數寬闊的雙星。",
@@ -890,7 +935,8 @@
    "fun_fact": "M35 包含約 200 顆恆星，在同一視野中與年代久遠的星團 NGC 2158 相鄰！",
    "distance": "2,800 光年",
    "size": "24 光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "位於雙子座足部，用雙筒望遠鏡可看見一個大小約與滿月相當的豐富星團。"
   },
   "dso/m36": {
    "description": "M36是梅西耶在御夫座編目的三個疏散星團中最小且最年輕的。它大約60顆恆星聚集在一個緊密、閃爍的視場中，用雙筒望遠鏡可見，用小型望遠鏡可清晰分辨為單個恆星，由炙熱的藍白色恆星主導。",
@@ -921,7 +967,8 @@
    "fun_fact": "M4 包含一顆估計有 130 億年歷史的白矮星 - 是銀河系中已知最古老的恆星之一！",
    "distance": "7,200光年",
    "size": "75光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "就在紅色心宿二旁的一團圓形柔和光暈，用雙筒望遠鏡很容易找到。透過望遠鏡可以看到一列橫貫中央的恆星。"
   },
   "dso/m40": {
    "description": "M40 在梅西耶星表中獨一無二——它不是星雲、星團或星系，而是一個寬雙星。梅西耶在 1764 年搜尋約翰·赫維留斯在大熊座報告的星雲時，只發現了這對恆星，並將其記錄下來，以便未來的觀測者不會將其誤認為更有趣的天體。",
@@ -940,7 +987,8 @@
    "fun_fact": "獵戶座星雲是一個恆星搖籃，新星正在那裡誕生。超過700顆星星正在其中形成！",
    "distance": "1,344 光年",
    "size": "24 光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "獵戶座佩劍中間那顆「星」用肉眼看來有些模糊。透過雙筒望遠鏡可以看到一團發光的雲氣；用小型望遠鏡則能看見中心有四顆星，也就是四邊形星團。"
   },
   "dso/m43": {
    "description": "德梅朗星雲是偉大獵戶座星雲複合體的一個分離部分，由暗塵埃帶與M42分隔開，但屬於同一廣闊分子雲。它以法國天文學家讓-雅克·多圖斯·德梅朗的名字命名，他在1731年發現了它。這是一個發射星雲，由其中心嵌入的炙熱年輕恆星獵戶座NU電離。",
@@ -953,14 +1001,16 @@
    "fun_fact": "古代天文學家利用蜂巢星團的可見性來預測天氣 - 如果看不見，就表示要下雨了！",
    "distance": "577 光年",
    "size": "15 光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在漆黑的夜空下，肉眼看來是一片微弱朦朧的光斑。透過雙筒望遠鏡可分辨出數十顆群聚的恆星，範圍比滿月還寬。"
   },
   "dso/m45": {
    "description": "昴星團是金牛座的一個疏散星團，也被稱為七姐妹星團，自古以來就能用肉眼看到。",
    "fun_fact": "昴宿星團是距離地球最近的星團之一，幾乎被所有古代文明所認識！",
    "distance": "444 光年",
    "size": "17 光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "由六、七顆星緊密排成的小勺子，即使在城鎮中也很容易看到。使用雙筒望遠鏡還能看到另外數十顆閃亮的藍白色恆星。"
   },
   "dso/m46": {
    "description": "M46 是船帆座中一個豐富、密集的疏散星團，包含約 500 顆恆星密集分佈在寬廣的視場中，用雙筒望遠鏡觀看令人驚豔，用小型望遠鏡觀看則美不勝收。在其北邊緣有一個非凡的額外收穫：NGC 2438，一個小型行星狀星雲，看起來嵌入在星團中——這是一個戲劇性的視線巧合。",
@@ -992,7 +1042,8 @@
    "fun_fact": "M5 包含超過 100,000 顆恆星，並擁有任何球狀星團中已知變星數量最多的之一！",
    "distance": "24,500光年",
    "size": "165光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在雙筒望遠鏡中像是一顆模糊的恆星；使用望遠鏡則可看見明亮的核心與外圍的星暈。"
   },
   "dso/m50": {
    "description": "M50 是麒麟座中一個明亮的疏散星團，包含約 200 顆恆星，緊密地聚集在一個引人注目的視場中，適合雙筒望遠鏡和小型望遠鏡觀測。它很容易在天狼星和南河三之間的連線上找到，並包含一顆著名的紅巨星——一個溫暖的橙色信標，在星團的藍白色恆星中生動地脫穎而出。",
@@ -1005,7 +1056,8 @@
    "fun_fact": "漩渦星系是第一個被認識為具有螺旋結構的星系，由羅塞勳爵在1845年發現！",
    "distance": "2,300 萬光年",
    "size": "76,000 光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在北斗七星斗柄末端附近，透過望遠鏡可以看到兩個大小不一的圓形光斑：這座星系和它的伴星系。"
   },
   "dso/m52": {
    "description": "M52 是仙后座中一個豐富的疏散星團，包含約 200 顆恆星，密集地聚集在北銀河的一個緊湊區域內。它是一個很好的雙筒望遠鏡星團，在小型望遠鏡中展現出美麗、密集的恆星場，在星團南邊緣附近有一顆明顯較亮的橙色恆星突出。",
@@ -1043,7 +1095,8 @@
    "fun_fact": "環狀星雲以約 20 公里/秒的速度膨脹，將在未來 10,000 年內逐漸散開到太空中！",
    "distance": "2,300 光年",
    "size": "1.3 光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "位於天琴座小平行四邊形下方兩顆星之間。用小型望遠鏡可看到一個微小的淡色煙圈。"
   },
   "dso/m58": {
    "description": "梅西耶 58 是室女座的一個棒旋星系，也是室女座星系團中最亮成員之一。",
@@ -1062,7 +1115,8 @@
    "fun_fact": "M6 約有 1 億年的歷史，包含超過 300 顆恆星，其中包括橙色巨星 BM 天蠍座!=",
    "distance": "1,600光年",
    "size": "25光年寬",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "鄰近 M7，是一個較小的星團，透過雙筒望遠鏡可以看到一群形狀有點像蝴蝶的恆星。"
   },
   "dso/m60": {
    "description": "梅西爾60是一個位於室女座的巨型橢圓星系，是室女座星系團中第三亮的巨型橢圓星系。",
@@ -1092,14 +1146,16 @@
    "fun_fact": "M64的外層區域與其內層區域的旋轉方向相反，可能是由於過去的星系合併所致！",
    "distance": "1,700 萬光年",
    "size": "70,000 光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "透過望遠鏡可看到明亮的橢圓形光暈；較大的望遠鏡則能看到核心旁有一塊暗斑：這就是「黑眼」。"
   },
   "dso/m65": {
    "description": "M65 是獅子座的一個螺旋星系，與 M66 和 NGC 3628 一起組成著名的獅子座三重星系。",
    "fun_fact": "獅子座三重星系正在引力相互作用，造成潮汐尾和扭曲的結構！",
    "distance": "3,500 萬光年",
    "size": "90,000 光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在獅子座後腿下方，透過望遠鏡可看見兩個並排的暗淡橢圓形天體，分別是 M65 與 M66。"
   },
   "dso/m66": {
    "description": "M66 是獅子座三重星系中最大的成員，是一個具有不對稱螺旋臂的螺旋星系。",
@@ -1131,7 +1187,8 @@
    "fun_fact": "M7首次由托勒密在130年記錄，已被觀測近2,000年！",
    "distance": "980光年",
    "size": "25光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "位於天蠍座尾端附近明亮而鬆散的星團，肉眼即可輕鬆看見。透過雙筒望遠鏡，可在銀河背景中看見數十顆恆星。"
   },
   "dso/m70": {
    "description": "M70是人馬座中一個緊密的球狀星團，在外觀和距離上都與其孿生星團M69非常相似。在8.1等級下，它是一個很好的小型望遠鏡觀測對象，展現出緊密的核心和外暈邊緣的分解跡象。它距離M69僅2°，兩者都可以在同一個雙筒望遠鏡視野中掃過。",
@@ -1199,7 +1256,8 @@
    "fun_fact": "礁湖星雲包含赫歇爾36，是已知最大質量和最亮的恆星之一！",
    "distance": "4,100光年",
    "size": "55光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在人馬座茶壺的壺嘴上方，有一片長約三個滿月的朦朧光斑，裡面有一個小星團。在無光害的暗處肉眼可見。"
   },
   "dso/m80": {
    "description": "M80是銀河系中密度最高的球狀星團之一，位於天蠍座，是一個緊密、富有的星球，包含數十萬顆恆星。在7.2等級下，它是一個很好的雙筒望遠鏡目標，在小型望遠鏡中可以看到一個明亮、高度集中的核心。",
@@ -1212,7 +1270,8 @@
    "fun_fact": "M81 正在與鄰近的星系 M82 發生重力相互作用，引發 M82 中的劇烈恆星形成！",
    "distance": "1,200 萬光年",
    "size": "90,000 光年寬",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在黑暗的夜空下，使用雙筒望遠鏡可見一小片橢圓形光暈，同一視野中還有較暗、呈雪茄狀的 M82：這是兩個位於 1,200 萬光年外的星系。"
   },
   "dso/m82": {
    "description": "雪茄星系是大熊座中的一個星爆星系，以其邊緣朝向和強烈的恆星形成而聞名。",
@@ -1286,7 +1345,8 @@
    "fun_fact": "M92 是最古老的球狀星團之一，距今約 138 億年 - 幾乎與宇宙一樣古老！",
    "distance": "2 萬 6,700 光年",
    "size": "109 光年",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "位在武仙座 M13 旁而常被忽略：在雙筒望遠鏡中呈現為較小、圓形的微弱光暈。"
   },
   "dso/m93": {
    "description": "M93 是船尾座中一個明亮、緊湊的疏散星團，位於南方銀河系豐富的區域，用雙筒望遠鏡很容易找到。它大約 80 顆恆星排列成引人注目的楔形或蝴蝶形，並包括幾顆炎熱的藍色超巨星，使其成為冬季天空中最具吸引力的疏散星團之一。",
@@ -1336,7 +1396,8 @@
    "fun_fact": "47 Tucanae 是一個宇宙脈衝星工廠：天文學家在其中發現了至少 35 顆毫秒脈衝星，每秒旋轉數百次——比任何其他已知的球狀星團都多——這是恆星近距離相遇的結果，通過加速旋轉來回收老中子星。",
    "distance": "~14,500 光年",
    "size": "~120 光年寬",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "在小麥哲倫星雲旁，肉眼看來像一顆模糊的星星。用雙筒望遠鏡看則是一團明亮且集中的光球。"
   },
   "dso/ngc_2903": {
    "description": "NGC 2903 是獅子座中一個明亮的棒旋星系，常被稱為「梅西葉遺漏的梅西葉天體」——它是天空中最突出的星系之一，但未被列入他著名的星表中。在 8.9 等級時，它很容易用雙筒望遠鏡看到，在中等倍率的望遠鏡中展現出美麗的螺旋結構。",
@@ -1350,35 +1411,40 @@
    "fun_fact": "1864年，天文學家威廉·哈金斯用分光鏡觀察貓眼星雲，發現它是由發光氣體組成，而非未解析的恆星——這是首次確認任何行星狀星雲的性質。這項發現開創了星雲分光學領域，推翻了所有星雲都是遙遠星團的普遍觀點。",
    "distance": "~3,300光年",
    "size": "~0.5光年直徑",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "小型望遠鏡即可看見一個微小的藍綠色圓盤，比大多數行星狀星雲都更明亮。"
   },
   "dso/north_america_nebula": {
    "description": "北美星雲（NGC 7000）是天鵝座中一個龐大的發射星雲，其形狀非常像北美洲大陸，甚至包括墨西哥灣地區。它跨越約 120 弧分——大約是滿月直徑的四倍——距離我們約 2,600 光年，寬度超過 100 光年。",
    "fun_fact": "儘管其視星等為 4，但該星雲過於龐大且分散，在大多數天空下肉眼無法看到——然而它拍攝效果極佳，揭示了天鵝牆，這是沿著其南邊緣密集的強烈恆星形成的弧形。",
    "distance": "~2,590 光年",
    "size": "~140 光年寬",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "位於天津四附近，是一片很大、極為微弱且形狀像北美洲的輝光，需要非常黑暗的夜空才看得見。對大多數望遠鏡來說，它的範圍太大了。"
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri 是環繞銀河系的最大且最具質量的球狀星團，包含約 1000 萬顆恆星，密集地排列在一個直徑約 150 光年的球體中。在肉眼觀察中，它在半人馬座中呈現為一個模糊的星點，容易看見；透過雙筒望遠鏡或任何望遠鏡觀察，則會解析成令人驚嘆的恆星球體。",
    "fun_fact": "與典型的球狀星團不同，南門二星團包含許多不同年齡和化學成分的恆星——這表明它可能是一個矮星系的被剝離的核心，該矮星系在數十億年前被銀河系撕裂並吞噬。它甚至可能包含一個中等質量的黑洞。",
    "distance": "17,090 光年",
    "size": "直徑約 150 光年",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "天空中最大的球狀星團。肉眼看像一顆模糊的星星，雙筒望遠鏡中是一大片圓形光暈，望遠鏡中則是密集的群星。"
   },
   "dso/saturn_nebula": {
    "description": "土星星雲是位於寶瓶座的行星狀星雲，因其與土星的相似性而得名——稱為「ansa」的延伸物從兩側突出，如同光環把手，在中等望遠鏡中可見。其亮度為 8.0 等，是天空中最亮的行星狀星雲之一，在大型儀器中呈現複雜的結構。",
    "fun_fact": "威廉·赫歇爾在1782年發現了土星星雲，並注意到其土星般的外觀。現代觀測揭示了至少四層不同的氣殼環繞著中央白矮星，反映了恆星生命最後階段多次質量損失的過程。",
    "distance": "約 5,000 光年",
    "size": "寬約 1 光年",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "在望遠鏡中呈現為小而明亮的藍綠色橢圓。較大的望遠鏡則可看見使其得名的微弱延伸結構。"
   },
   "dso/sculptor_galaxy": {
    "description": "雕塑星系是從地球可見最明亮、最美麗的邊緣螺旋星系之一，在南方星座雕塑座中呈現為細長的光暈。它是最近的星爆星系之一——一個正在經歷劇烈恆星形成爆發的星系——業餘天文學家可以在黑暗天空中用雙筒望遠鏡看到。",
    "fun_fact": "雕塑星系是雕塑星系群中最亮的成員之一——該星系群是距離我們本地星系群最近的星系群。其中心爆發星形成區以比銀河系高數倍的速率產生新恆星，這是由與鄰近星系過去的相互作用所驅動的。",
    "distance": "1,140 萬光年",
    "size": "寬約 90,000 光年",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "在黑暗的夜空下，用雙筒望遠鏡可見微弱細長的光帶；用望遠鏡則可見細長且斑駁的橢圓形。"
   },
   "dso/sgr_a_star": {
    "description": "人馬座A* (Sgr A*) 是銀河系中心的超大質量黑洞，位於人馬座方向約26,000光年遠處。它的質量約為400萬個太陽質量，被壓縮在比我們太陽系還小的區域內，密度極高，連光都無法逃脫其事件視界。",
@@ -1392,7 +1458,8 @@
    "fun_fact": "通過在1908–12年間研究小麥哲倫星雲中的造父變星，亨麗埃塔·斯旺·勒維特發現了週期-光度關係——這是一項突破性發現，首次讓天文學家能夠測量宇宙中的距離！",
    "distance": "200,000光年",
    "size": "7,000光年寬",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "在漆黑的南天夜空中，肉眼看來就像一小團光雲：一個距離約 20 萬光年的鄰近星系。"
   },
   "dso/t_crb": {
    "description": "北冕座T星（T CrB）是北冕座中的一顆週期性新星——由一顆紅巨星和一顆白矮星組成的聯星系統。白矮星定期從伴星積累足夠的氫氣，引發熱核爆炸。",
@@ -1405,7 +1472,8 @@
    "fun_fact": "如果蜘蛛星雲距離我們如同獵戶星雲一樣近，它將足夠明亮到在夜間投射陰影，並且會跨越半個可見的天空！",
    "distance": "163,000光年",
    "size": "600光年寬",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "大麥哲倫星雲中一團模糊的光斑，雖然位於另一個星系，卻亮到足以用雙筒望遠鏡看見。"
   },
   "dso/ton_618": {
    "description": "TON 618 是一顆極度明亮的類星體，位於獵犬座與后髮座的交界附近，由已知質量最大的黑洞之一驅動，估計質量約為 40 間太陽質量。隨著氣體落入，該類星體釋放出大約相當於 140 兆顆太陽的光芒。",
@@ -1739,7 +1807,8 @@
    "size": "7.3 太陽半徑",
    "mass": "6.7 太陽質量",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "長河般的波江座盡頭，是南天一顆明亮的藍白色恆星。"
   },
   "star/acrux": {
    "description": "Acrux（南十字星α）是南十字星座中最亮的星，也是天空中第13亮的星。",
@@ -1748,7 +1817,8 @@
    "size": "7.8 太陽半徑",
    "mass": "18 太陽質量",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "南十字座的底部，也是該星座最亮的恆星。用小型望遠鏡即可將它分辨成兩顆星。"
   },
   "star/adhara": {
    "description": "天狼星之後，大犬座第二亮的星是軒轅十四（大犬座ε）。",
@@ -1775,7 +1845,8 @@
    "size": "44 太陽半徑",
    "mass": "1.2 太陽質量",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "金牛座橙色的眼睛，位於V字形畢宿星團的其中一端。"
   },
   "star/alderamin": {
    "description": "Alderamin 是仙王座中最亮的星。它的名字来自阿拉伯语，意思是\"右臂\"。",
@@ -1811,7 +1882,8 @@
    "size": "2.7 太陽半徑",
    "mass": "3.2 太陽質量",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "英仙座的「魔星」。每隔2天21小時，因一顆較暗的伴星從前方經過，它會變暗至原本亮度的三分之一並持續數小時。"
   },
   "star/alhena": {
    "description": "Alhena 標記了雙子星座中孿生兄弟之一 Pollux 的腳部。它是一顆明亮的白色亞巨星，也是雙子星座最突出的恆星之一。",
@@ -1901,7 +1973,8 @@
    "size": "1.8 太陽半徑",
    "mass": "1.8 太陽質量",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "夏季大三角南端的頂點，兩側各緊鄰著一顆較暗的星。"
   },
   "star/ankaa": {
    "description": "Ankaa 是鳳凰座中最亮的星，這個星座最適合從南半球觀看。它的名字來自阿拉伯語中「鳳凰」的詞彙。",
@@ -1919,7 +1992,8 @@
    "size": "~680 太陽半徑",
    "mass": "~12 太陽質量",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "天蠍座紅色的心臟。它的名字意為「火星的對手」，看起來可以像這顆行星一樣紅。"
   },
   "star/arcturus": {
    "description": "大角星是北半球最亮的恆星，位於牧夫座（牧人）中的一顆橙色巨星。",
@@ -1928,7 +2002,8 @@
    "size": "26 太陽半徑",
    "mass": "1.1 太陽質量",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "順著北斗七星斗柄的弧線延伸：「循弧線找大角星」。它溫暖的橙色很容易看見。"
   },
   "star/arneb": {
    "description": "Arneb 是天兔座（兔子）中最亮的星，該星座蹲伏在獵戶座的腳下。它是一顆罕見的白色超巨星。",
@@ -1946,7 +2021,8 @@
    "size": "~900 太陽半徑",
    "mass": "~12 太陽質量",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "獵戶座的肩膀。可以將它的橙紅色與獵戶座對角藍白色的參宿七作比較。"
   },
   "star/canopus": {
    "description": "南極老人星是夜空中第二亮的恆星。它主要在南半球可見。",
@@ -1955,7 +2031,8 @@
    "size": "72 太陽半徑",
    "mass": "8.0 太陽質量",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "夜空中第二亮的恆星，呈耀眼的白色，最適合從南半球觀測。"
   },
   "star/capella": {
    "description": "五車二是御夫座中最亮的恆星，也是夜空中第六亮的恆星。它實際上是一個由四顆恆星組成的系統。",
@@ -1964,7 +2041,8 @@
    "size": "12 太陽半徑",
    "mass": "2.6 太陽質量",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "一顆明亮的黃色恆星，顏色與太陽相同，在北方的冬季夜晚高掛於頭頂上方。"
   },
   "star/caph": {
    "description": "Caph 是仙后座中第二亮的恒星，形成标志性 W 形的最右端点。其名称在阿拉伯语中意为「手掌」。",
@@ -1982,7 +2060,8 @@
    "size": "2.4 太陽半徑",
    "mass": "2.8 太陽質量",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "雙子座的雙胞胎之一，位在較亮的北河三旁。用小型望遠鏡就能將它分辨為兩顆緊鄰的白色恆星。"
   },
   "star/deneb": {
    "description": "天津四標記著天鵝座（天鵝）的尾部。它與織女星和牛郎星一起構成夏季大三角星群。",
@@ -1991,7 +2070,8 @@
    "size": "~200 太陽半徑",
    "mass": "~19 太陽質量",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "天鵝座的尾部，也是夏季大三角中最暗的一角，但亮度卻是太陽的數萬倍。它之所以看起來暗淡，只是因為距離太遙遠。"
   },
   "star/denebola": {
    "description": "軒轅十四標示獅子座（獅子）的尾巴。它的名字在阿拉伯語中字面意思是「獅子的尾巴」。",
@@ -2050,7 +2130,8 @@
    "size": "1.8 太陽半徑",
    "mass": "1.9 太陽質量",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "一顆位於南方低空的孤立亮星，周圍沒有其他亮星，因此很容易辨認。"
   },
   "star/hadar": {
    "description": "Hadar（南門二）是半人馬座中第二亮的恆星，也是夜空中第11亮的恆星。",
@@ -2277,7 +2358,8 @@
    "size": "~44 太陽半徑",
    "mass": "~5.4 太陽質量",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "沿著北斗七星斗口末端的兩顆星延伸就能找到它。它整晚幾乎不會移動，其他所有星星都繞著它旋轉。"
   },
   "star/pollux": {
    "description": "北河三是雙子座中較亮的雙星。與北河二不同，它是一顆單獨的橙色巨星。",
@@ -2313,7 +2395,8 @@
    "size": "4.4 太陽半徑",
    "mass": "3.8 太陽質量",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "位於構成獅子座頭部的反問號底端的亮星。"
   },
   "star/rigel": {
    "description": "參宿七是一顆藍色超巨星，標誌著獵戶座的腳。儘管比參宿四更遠，但它的亮度看起來相似。",
@@ -2322,7 +2405,8 @@
    "size": "~79 太陽半徑",
    "mass": "~23 太陽質量",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "獵戶座藍白色的腳。可以將它的顏色與星座對面橙紅色的參宿四作比較。"
   },
   "star/rigil_kentaurus_a": {
    "description": "南門二是距離太陽最近的恆星系統，由三顆恆星組成，包括比鄰星。",
@@ -2376,7 +2460,8 @@
    "size": "1.7 太陽半徑",
    "mass": "2.1 太陽質量",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "夜空中最亮的恆星。在低空時，空氣會折射它的光線，讓它閃爍著彩色的光芒。"
   },
   "star/spica": {
    "description": "Spica 是室女座中最亮的星星，也是夜空中最亮的 20 颗星星之一。它是一个双星系统。",
@@ -2385,7 +2470,8 @@
    "size": "7.5 太陽半徑",
    "mass": "11 太陽質量",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "沿著北斗七星的斗柄找到大角星，再「直奔角宿一」這顆藍白色恆星。"
   },
   "star/unukalhai": {
    "description": "Unukalhai 是巨蛇座頭部（蛇頭）中最亮的恆星。其名稱在阿拉伯語中意為「蛇的頸部」。",
@@ -2403,7 +2489,8 @@
    "size": "2.4 太陽半徑",
    "mass": "2.1 太陽質量",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "一顆耀眼的藍白色恆星。用雙筒望遠鏡就能看見緊鄰一旁的天琴座小平行四邊形。"
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix 是室女座（處女）中第三亮的恆星。其名稱在拉丁文中意為「葡萄採集者」。",
