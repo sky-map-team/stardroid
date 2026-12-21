@@ -4,7 +4,8 @@
    "description": "Andromeda de Prinses bevat het Andromedastelsel (M31), het dichtstbijzijnde grote spiraalstelsel bij onze Melkweg.",
    "fun_fact": "Het Andromedastelsel komt met 110 km/s op ons af en zal over ongeveer 4,5 miljard jaar samensmelten met de Melkweg!",
    "size": "722 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Twee rijen sterren die uitwaaieren vanuit een hoek van het Grote Vierkant van Pegasus. Gebruik ze om het Andromedastelsel te vinden."
   },
   "constellation/antlia": {
    "description": "Antlia (de Luchtpomp) is een zwakke zuidelijke sterrenbeeld gemaakt door Nicolas-Louis de Lacaille in de 18e eeuw ter ere van de luchtpomp uitgevonden door Robert Boyle.",
@@ -28,7 +29,8 @@
    "description": "Aquila de Adelaar is een sterrenbeeld op de hemelevenaar, met de heldere ster Altair in het midden.",
    "fun_fact": "Altair in Aquila is een van de snelst draaiende sterren die we kennen, zo snel dat hij uitpuilt aan zijn evenaar!",
    "size": "652 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Een vliegende adelaar dwars door de Melkweg, met de heldere Altair tussen twee zwakkere sterren."
   },
   "constellation/ara": {
    "description": "Ara (het Altaar) is een zuidelijk sterrenbeeld dat sinds de oudheid bekend is. In de Griekse mythologie vertegenwoordigt het het altaar waarop de goden een eed zwoeren voordat zij tegen de Titanen streden.",
@@ -46,13 +48,15 @@
    "description": "Auriga de Wagenmenner is een noordelijk sterrenbeeld met Capella, de zesde helderste ster, en verscheidene open sterrenhopen.",
    "fun_fact": "Epsilon Aurigae is een van de vreemdste sterren die we kennen; hij wordt elke 27 jaar twee jaar lang zwakker door een mysterieuze donkere schijf!",
    "size": "657 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Een vijfhoek van sterren met bovenaan de heldergele Capella."
   },
   "constellation/bootes": {
    "description": "Boötes de Ossenhoeder is een sterrenbeeld dat Arcturus bevat, de vierde helderste ster aan de nachtelijke hemel.",
    "fun_fact": "Volg de boog van het handvat van de Grote Beer om \"de boog naar Arcturus te maken\" - een van de beroemdste navigatietips!",
    "size": "907 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Een vlieger van sterren die oprijst vanuit de helderoranje Arcturus."
   },
   "constellation/caelum": {
    "description": "Caelum (de Beitel) is een van de zwakste sterrenbeelden aan de hemel, gemaakt door Lacaille in de 18e eeuw om een graveergereedschap voor te stellen.",
@@ -82,7 +86,8 @@
    "description": "Canis Major (de Grote Hond) volgt Orion over de hemel en bevat Sirius, de helderste ster zichtbaar vanaf de Aarde.",
    "fun_fact": "De oude Egyptenaren baseerden hun kalender op de heliakische opkomst van Sirius, die samenviel met de jaarlijkse overstroming van de Nijl!",
    "size": "380 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Thuisbasis van Sirius, de helderste ster, met daaronder een stokfiguur van een hond."
   },
   "constellation/canis_minor": {
    "description": "Canis Minor (de Kleine Hond) is een klein sterrenbeeld dat opvalt door Procyon, de achtste helderste ster aan de hemel.",
@@ -100,19 +105,22 @@
    "description": "Carina de Kiel maakte ooit deel uit van het enorme sterrenbeeld Argo Navis en bevat de schitterende ster Canopus.",
    "fun_fact": "Eta Carinae in Carina is een van de meest lichtgevende sterren die we kennen en kan tijdens ons leven als supernova ontploffen!",
    "size": "494 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "De kiel van een schip, met de schitterende Canopus aan het ene uiteinde en de Melkweg op zijn rijkst erlangs."
   },
   "constellation/cassiopeia": {
    "description": "Cassiopeia is een opvallend W-vormig sterrenbeeld aan de noordelijke hemel, vernoemd naar een ijdele koningin uit de Griekse mythologie.",
    "fun_fact": "De supernova van Tycho Brahe uit 1572 verscheen in Cassiopeia en hielp bewijzen dat de hemel kon veranderen!",
    "size": "598 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Een heldere W of M van vijf sterren, aan de overzijde van de Poolster ten opzichte van de Grote Beer."
   },
   "constellation/centaurus": {
    "description": "Centaurus de Centaur is een groot zuidelijk sterrenbeeld dat Alpha Centauri bevat, het dichtstbijzijnde sterrensysteem bij onze Zon.",
    "fun_fact": "Proxima Centauri in Centaurus is slechts 4,24 lichtjaar van ons verwijderd, waarmee het de dichtstbijzijnde ster bij ons zonnestelsel is!",
    "size": "1.060 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Een groot zuidelijk sterrenbeeld met Alpha Centauri, het stersysteem dat het dichtst bij de zon staat. Samen met Hadar wijst Alpha Centauri naar het Zuiderkruis."
   },
   "constellation/cepheus": {
    "description": "Cepheus de Koning is een noordelijk sterrenbeeld waarvan de sterren onder andere Delta Cephei omvatten, het prototype voor Cepheïden-veranderlijke sterren.",
@@ -160,7 +168,8 @@
    "description": "Corona Borealis (de Noorderkroon) is een klein halfrond sterrenbeeld dat de kroon van Ariadne uit de Griekse mythologie voorstelt.",
    "fun_fact": "T Coronae Borealis is een terugkerende nova die ongeveer elke 80 jaar uitbarst - een nieuwe uitbarsting kan binnenkort plaatsvinden!",
    "size": "179 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Een kleine, nette halve cirkel van sterren als een kroon, tussen Arcturus en Wega."
   },
   "constellation/corvus": {
    "description": "Corvus de Kraai is een klein vierhoekig sterrenbeeld ten zuiden van Virgo, dat de heilige vogel van Apollo voorstelt.",
@@ -178,13 +187,15 @@
    "description": "Crux (het Zuiderkruis) is het kleinste sterrenbeeld maar een van de meest kenmerkende, gebruikt voor navigatie op het zuidelijk halfrond.",
    "fun_fact": "Ondanks dat het het kleinste sterrenbeeld is, heeft Crux meer heldere sterren per oppervlakte-eenheid dan elk ander sterrenbeeld!",
    "size": "68 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Het Zuiderkruis: vier heldere sterren in de vorm van een kleine vlieger. De lange as wijst naar de zuidelijke hemelpool."
   },
   "constellation/cygnus": {
    "description": "Cygnus de Zwaan vliegt langs de Melkweg en bevat het Noorderkruis-asterisme en de heldere ster Deneb.",
    "fun_fact": "Cygnus X-1 in dit sterrenbeeld was het eerste breed geaccepteerde zwarte gat, geïdentificeerd in het begin van de jaren 1970!",
    "size": "804 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Een groot kruis van sterren, het Noordelijk Kruis, dat langs de Melkweg vliegt met Deneb in zijn staart."
   },
   "constellation/delphinus": {
    "description": "Delphinus de Dolfijn is een klein maar kenmerkend sterrenbeeld waarvan de sterren de vorm van een springende dolfijn vormen.",
@@ -226,7 +237,8 @@
    "description": "Gemini de Tweelingen bevat de heldere sterren Castor en Pollux, die de tweelingbroers uit de Griekse mythologie voorstellen.",
    "fun_fact": "Ondanks dat ze tweelingen worden genoemd, bestaat Castor eigenlijk uit zes sterren en is Pollux een oranje reus - ze lijken helemaal niet op elkaar!",
    "size": "514 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Twee heldere sterren naast elkaar, Castor en Pollux, aan het hoofd van twee lange rijen sterren: de tweeling."
   },
   "constellation/grus": {
    "description": "Grus de Kraanvogel is een zuidelijk sterrenbeeld dat eind 16e eeuw werd geïntroduceerd door Europese zeevaarders.",
@@ -238,7 +250,8 @@
    "description": "Hercules is een groot sterrenbeeld dat de Griekse held voorstelt en de grote bolhoop M13 bevat.",
    "fun_fact": "Ons zonnestelsel beweegt richting een punt in Hercules dat het zonne-apex wordt genoemd, met een snelheid van ongeveer 20 km/s!",
    "size": "1.225 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Zoek naar de Sluitsteen, een scheef vierkant van vier bescheiden sterren tussen Wega en Arcturus."
   },
   "constellation/horologium": {
    "description": "Horologium (de Slingerklok) werd door Lacaille gemaakt ter ere van Christiaan Huygens' uitvinding van de slingerklok in 1656.",
@@ -274,7 +287,8 @@
    "description": "Leo de Leeuw is een sterrenbeeld van de dierenriem met Regulus in het hart van de leeuw en het kenmerkende Sikkel-asterisme.",
    "fun_fact": "De Leoniden-meteorenregen in november lijkt vanuit Leo te komen en kan spectaculaire buien produceren!",
    "size": "947 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Een omgekeerd vraagteken van sterren markeert de kop van de Leeuw, eindigend bij de heldere Regulus, met een driehoek van sterren voor zijn achterlijf."
   },
   "constellation/leo_minor": {
    "description": "Leo Minor (de Kleine Leeuw) is een zwak sterrenbeeld tussen Leo en Ursa Major, geïntroduceerd door Hevelius in 1687.",
@@ -310,7 +324,8 @@
    "description": "Lyra de Lier is een klein maar prominent sterrenbeeld dat Vega bevat, de vijfde helderste ster aan de nachtelijke hemel.",
    "fun_fact": "Vega was rond 12.000 v.Chr. de Poolster en zal over ongeveer 12.000 jaar weer de Poolster zijn door de precessie van de Aarde!",
    "size": "286 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Een klein parallellogram van zwakke sterren dat onder de schitterende Wega hangt."
   },
   "constellation/mensa": {
    "description": "Mensa (Tafelberg) werd door Lacaille gecreëerd ter ere van de Tafelberg in Kaapstad, Zuid-Afrika, waar hij zijn waarnemingen van de zuidelijke hemel maakte.",
@@ -358,7 +373,8 @@
    "description": "Orion de Jager is een van de meest herkenbare sterrenbeelden, zichtbaar vanaf beide halfronden met zijn kenmerkende Gordel van drie sterren.",
    "fun_fact": "De Gordel van Orion wijst in de ene richting naar Sirius (de helderste ster) en in de andere richting naar Aldebaran (in Taurus)!",
    "size": "594 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Zoek naar drie sterren op een korte, rechte rij, de gordel van Orion, binnen een grote rechthoek van vier heldere sterren."
   },
   "constellation/pavo": {
    "description": "Pavo de Pauw is een zuidelijk sterrenbeeld dat de heldere ster Peacock en verscheidene interessante sterrenstelsels bevat.",
@@ -370,13 +386,15 @@
    "description": "Pegasus het Gevleugelde Paard is een groot sterrenbeeld met het Grote Vierkant van Pegasus, een prominent herfst-asterisme.",
    "fun_fact": "51 Pegasi b, ontdekt in 1995 in dit sterrenbeeld, was de eerste exoplaneet gevonden rond een zonachtige ster!",
    "size": "1.121 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Het Grote Vierkant: vier sterren die een groot, bijna leeg vierkant aan de hemel markeren."
   },
   "constellation/perseus": {
    "description": "Perseus de Held herbergt de beroemde veranderlijke ster Algol en de Dubbele Cluster, een prachtig paar open sterrenhopen.",
    "fun_fact": "Algol (de Demonster) werd in de oudheid als kwaadaardig beschouwd omdat hij elke 2,87 dagen op mysterieuze wijze zwakker werd!",
    "size": "615 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Een gebogen keten van sterren tussen Cassiopeia en de Plejaden, de thuisbasis van het Dubbelcluster en Algol."
   },
   "constellation/phoenix": {
    "description": "Phoenix is een zuidelijk sterrenbeeld dat de mythische vogel voorstelt die uit zijn eigen as herrijst.",
@@ -430,13 +448,15 @@
    "description": "Sagittarius de Boogschutter wijst in de richting van het centrum van onze Melkweg, waardoor hij rijk is aan nevels en sterrenhopen.",
    "fun_fact": "Als je naar Sagittarius kijkt, kijk je richting Sagittarius A*, het superzware zwarte gat in het centrum van ons sterrenstelsel!",
    "size": "867 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Zoek naar een theepot van acht sterren. De Melkweg stijgt als stoom uit de tuit op; het centrum van ons sterrenstelsel ligt vlak daarachter."
   },
   "constellation/scorpius": {
    "description": "Scorpius is een prominent sterrenbeeld van de dierenriem met een kenmerkende gebogen staart, gedomineerd door de rode superreus Antares.",
    "fun_fact": "In de mythologie werd Scorpius tegenover Orion aan de hemel geplaatst, zodat de jager nooit meer gestoken zou worden!",
    "size": "497 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Een lange, gebogen haak van sterren, met de rode Antares in het hart en de angel aan zijn staart."
   },
   "constellation/sculptor": {
    "description": "Sculptor (de Beeldhouwer) werd door Lacaille gecreëerd en stelde oorspronkelijk een beeldhouwersatelier voor. Het bevat de zuidelijke galactische pool.",
@@ -472,7 +492,8 @@
    "description": "Taurus de Stier is een sterrenbeeld van de dierenriem dat de Pleiaden en Hyaden sterrenhopen bevat, en de heldere ster Aldebaran.",
    "fun_fact": "De Krabnevel in Taurus is het restant van een supernova die in 1054 n.Chr. door Chinese astronomen werd waargenomen en opgetekend!",
    "size": "797 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Zoek de V van de Hyaden met de oranje Aldebaran, en vlak daarachter de Plejaden."
   },
   "constellation/telescopium": {
    "description": "Telescopium (de Telescoop) werd door Lacaille gemaakt ter ere van de uitvinding van de refractortelescoop. Het ligt ten zuiden van Sagittarius en Corona Australis.",
@@ -502,13 +523,15 @@
    "description": "Ursa Major (de Grote Beer) bevat het asterisme van de Steelpan, een van de meest herkende sterpatronen aan de noordelijke hemel.",
    "fun_fact": "Vijf van de sterren van de Grote Beer zijn fysiek gerelateerd en bewegen samen door de ruimte als de Ursa Major Bewegende Groep!",
    "size": "1.280 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "De zeven sterren van de Steelpan zijn het makkelijkste patroon aan de noordelijke hemel. De twee buitenste sterren wijzen naar de Poolster."
   },
   "constellation/ursa_minor": {
    "description": "Ursa Minor (de Kleine Beer) bevat de Kleine Steelpan en Polaris, de huidige Poolster die de hemelse noordpool van de Aarde markeert.",
    "fun_fact": "Door precessie zal Polaris niet altijd de Poolster zijn - over 14.000 jaar neemt Vega zijn plaats in!",
    "size": "256 vierkante graden",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Het kleine steelpannetje, met de Poolster aan het uiteinde van de steel. De meeste sterren ervan zijn zwak, dus je hebt een donkerdere hemel nodig."
   },
   "constellation/vela": {
    "description": "Vela de Zeilen maakte ooit deel uit van het grote schip Argo Navis, gelegen in een rijk gebied van de Melkweg.",
@@ -546,21 +569,24 @@
    "fun_fact": "Centaurus A is een van de krachtigste natuurlijke radiozenders aan de hemel — de jets blazen plasma naar buiten met bijna de snelheid van het licht, en de volledige uitbreiding van de radiokwabben beslaat een gebied dat gelijk is aan ongeveer 100 volle manen die van begin tot eind over de hemel zijn gelegd.",
    "distance": "~12 miljoen lichtjaar",
    "size": "~123.000 lichtjaar in doorsnee",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Een telescoop toont een ronde gloed die wordt doorsneden door een donkere band. Aan de zuidelijke hemel laat een verrekijker een vaag vlekje zien."
   },
   "dso/coathanger": {
    "description": "De Kledinghangers is een opvallend asterisme van tien sterren in Vulpecula die een onmiskenbare vorm vormen: zes sterren in een rechte lijn met vier eronder hangend in een haak, precies lijkend op een ondersteboven kledinghangers. Het is een van de beste binoculaire objecten in de zomerhemel, perfect passend in een typisch binoculair gezichtsveld.",
    "fun_fact": "Ondanks het uiterlijk van een cluster zijn de sterren van de Coathanger niet fysiek gerelateerd — ze bevinden zich op zeer verschillende afstanden en zijn slechts een toevallige lijnzichtcombinatie. Brocchi's Cluster werd in de jaren 1920 door Dalmiro Brocchi gecatalogiseerd, en de eerste ruimtetelescoop die het afbeeldde was Hipparcos, die bevestigde dat de sterren niet gerelateerd zijn.",
    "distance": "~420 lichtjaar (helderste ster)",
    "size": "~1° groot",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "In een verrekijker een omgekeerde kledinghanger: een rechte rij van zes sterren met een haak van vier sterren eronder."
   },
   "dso/coma_star_cluster": {
    "description": "Het Coma Berenices Sterrenhoop is een nabijgelegen open sterrenhoop met ongeveer 40 sterren die losjes verspreid zijn over bijna 5° van de hemel, gemakkelijk zichtbaar voor het blote oog als een zachte nevel onder donkere omstandigheden. Het is de derde dichtst bijzijnde open sterrenhoop voor het zonnestelsel en de bron van het sterrenbeeld Coma Berenices.",
    "fun_fact": "Oude waarnemers zagen deze sterrenhoop als het haar van koningin Berenice II van Egypte, die volgens de legende haar gouden lokken afsneed als offer voor de veilige terugkeer van haar man uit de oorlog. Ptolemaeus III zou de ongebruikelijke sterrenbeeld rond 245 v.Chr. officieel naar haar hebben genoemd.",
    "distance": "288 lichtjaar",
    "size": "~5° groot",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "Een losse groep zwakke sterren van ongeveer negen volle manen breed, het best onder een donkere hemel. Te groot voor een telescoop: met het blote oog en een verrekijker zie je hem het best."
   },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1 is een stellaire zwarte gat op ongeveer 7.200 lichtjaar afstand in Cygnus en een van de sterkste röntgenbronnen aan de hemel. Het vormt een dubbelster met de blauwe superreus HDE 226868, die elkaar elke 5,6 dagen omcirkelen. Het zwarte gat onttrekt gas aan zijn begeleider, waardoor een superhete accretieschijf ontstaat die in röntgenstraling oplicht.",
@@ -574,7 +600,8 @@
    "fun_fact": "Met slechts 14 miljoen jaar oud is het Dubbele Cluster buitengewoon jong — zo recent geboren dat de meest massieve sterren nog steeds blauwe superreuzen zijn, met enkele al geëvolueerd tot zeldzame, vurige rode superreuzen.",
    "distance": "~7.500 lichtjaar",
    "size": "Elk cluster ~70 lichtjaar in doorsnee; het paar gescheiden door ~1.000 lichtjaar",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "Twee kluwens sterren naast elkaar, elk ongeveer zo groot als de volle maan. Makkelijk te zien met een verrekijker, zelfs vanuit een stad."
   },
   "dso/eta_carinae_nebula": {
    "description": "De Eta Carinae Nevel (NGC 3372) is een van de grootste en helderste nevels aan de hemel, met een omvang van meer dan 300 lichtjaar. In het hart ervan bevindt zich Eta Carinae, een van de meest massieve en helderste sterren die bekend zijn, met een gewicht van meer dan 100 zonnemassa's.",
@@ -608,35 +635,40 @@
    "fun_fact": "In het centrum van de Helix-nevel bevindt zich een van de dichtstbijzijnde bekende witte dwergen van de Aarde — een extreem hete stellaire overblijfsel ongeveer ter grootte van de Aarde maar met de massa van de Zon. Dit is het lot dat onze eigen Zon over ongeveer vijf miljard jaar wacht.",
    "distance": "650 lichtjaar",
    "size": "~3 lichtjaar diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Een van de dichtstbijzijnde planetaire nevels, maar lichtzwak. Vanaf een donkere plek toont een verrekijker een bleke, ronde vlek, ongeveer half zo groot als de volle maan."
   },
   "dso/hyades": {
    "description": "De Hyaden is het dichtstbijzijnde open sterrenhoop bij ons zonnestelsel en een van de meest bestudeerde in de astronomie. Zichtbaar voor het blote oog als het V-vormige patroon van sterren dat het gezicht van Stier vormt, bevat het enkele honderden sterren verspreid over ongeveer 5° van de hemel.",
    "fun_fact": "De briljante oranje ster Aldebaran lijkt in de Hyaden te liggen, maar is eigenlijk een voorgrondsobject op halve afstand — een toevallige uitlijning. Het echte cluster ligt ongeveer 153 lichtjaar ver weg en bevat de eerste sterren waarvan de afstanden door parallax van de Hipparcos-satelliet werden gemeten.",
    "distance": "153 lichtjaar",
    "size": "~5° groot",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "Een V van sterren die het gezicht van de Stier vormt, met de oranje Aldebaran aan één punt. Een verrekijker vult zich met de sterren ervan."
   },
   "dso/jewel_box": {
    "description": "De Juwelendoos (NGC 4755) is een jong, schitterend open sterrenhoop in het sterrenbeeld Crux, gemakkelijk zichtbaar voor het blote oog als een wazig sterkte-4-patch net ten zuidoosten van Mimosa. Wanneer je erdoorheen kijkt met een telescoop, stralen de sterren in levendige contrasterende kleuren — diepe blauwe superreuzen naast een opvallende rode superreus — wat hem de naam gaf die John Herschel eraan gaf: een prachtig stuk juwelierwerk. Met slechts 14–16 miljoen jaar oud is het een van de jongste en kleurigste sterrenhopen aan de hemel.",
    "fun_fact": "De opvallende rode ster van de cluster, κ Crucis, is een rode superreus die zo lumineus is dat hij de Zon meer dan 100.000 keer overstraalt — een levendige herinnering dat sterrenhopen niet allemaal dezelfde kleur hebben.",
    "distance": "~6.500 lichtjaar",
    "size": "~19 lichtjaar in doorsnee",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "Naast het Zuiderkruis, een klein, helder groepje sterren door een verrekijker. Een telescoop laat hun kleuren zien, met één oranje ster tussen de blauwwitte."
   },
   "dso/lmc": {
    "description": "De Grote Magelhaense Wolk is een onregelmatige satellietsterrenstelsel van de Melkweg, zichtbaar voor het blote oog als een losstaande, gloeiende plek aan de hemel. Het is een van onze dichtstbijzijnde galactische buren en een van de meest actieve sterrenvormende sterrenstelsels in de Lokale Groep.",
    "fun_fact": "In 1987 explodeerde een ster in de Grote Magelhaense Wolk als Supernova 1987A — de eerste supernova die met het blote oog zichtbaar was sinds 1604. Neutrino's van de explosie bereikten de Aarde drie uur voordat het licht arriveerde, wat onze modellen van stellaire kerninstorting bevestigde.",
    "distance": "160.000 lichtjaar",
    "size": "14.000 lichtjaar groot",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "Een losgeraakt stuk van de Melkweg, goed te zien met het blote oog onder een donkere zuidelijke hemel. Speur het af met een verrekijker om sterrenhopen en gloeiende wolken te vinden."
   },
   "dso/m1": {
    "description": "De Krabnevel is een supernovarestant in Taurus, het resultaat van een sterexplosie die in 1054 n.Chr. door Chinese astronomen werd opgetekend.",
    "fun_fact": "De Krabnevel bevat een pulsar die 30 keer per seconde draait, de ineengestorte kern van de ontplofte ster!",
    "distance": "6.500 lichtjaar",
    "size": "11 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Vlak bij de punt van de zuidelijke hoorn van de Stier toont een telescoop een zwakke ovale gloed: het restant van een ster die men in 1054 zag exploderen."
   },
   "dso/m10": {
    "description": "M10 is een heldere bolhoop in Ophiuchus, een van de dichtstbijzijnde bolhopen bij ons zonnestelsel.",
@@ -673,7 +705,8 @@
    "fun_fact": "Het Sombrerostelsel heeft een superzwaar zwart gat in zijn centrum met een geschatte massa van 1 miljard zonnemassa's!",
    "distance": "31 miljoen lichtjaar",
    "size": "50.000 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Een telescoop toont een kleine spoel van licht en, bij rustige lucht en een donkere hemel, een dunne donkere band eroverheen."
   },
   "dso/m105": {
    "description": "Messier 105 is een elliptisch sterrenstelsel in Leeuw, het grootste elliptische in de Messiercatalogus buiten de Virgocluster.",
@@ -711,7 +744,8 @@
    "fun_fact": "M11 bevat bijna 3.000 sterren samengeperst in een klein gebied, wat een spectaculair beeld oplevert door telescopen!",
    "distance": "6.200 lichtjaar",
    "size": "20 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Door een verrekijker een kleine, heldere, waaiervormige gloed in een rijk deel van de Melkweg. Een telescoop toont honderden sterren, als een vlucht eenden."
   },
   "dso/m110": {
    "description": "M110 is een dwergelliptisch sterrenstelsel en satelliet van het Andromedastelsel, het laatste object dat aan de Messier-catalogus werd toegevoegd.",
@@ -732,7 +766,8 @@
    "fun_fact": "In 1974 werd het Arecibo-bericht richting M13 gezonden als een poging om contact te maken met buitenaards intelligent leven!",
    "distance": "22.200 lichtjaar",
    "size": "145 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "In een verrekijker een wazig bolletje als een onscherpe ster, aan één zijde van de Sluitsteen van Hercules. Een telescoop begint de rand ervan in sterren op te lossen."
   },
   "dso/m14": {
    "description": "M14 is een bolhoop in Ophiuchus die enkele honderdduizenden sterren bevat.",
@@ -746,21 +781,24 @@
    "fun_fact": "M15 bevat mogelijk een centraal zwart gat van ongeveer 4.000 zonnemassa's, hoewel dit nog wordt betwist!",
    "distance": "33.600 lichtjaar",
    "size": "175 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Vlak bij de neus van Pegasus, een kleine, wazige ster in een verrekijker, met een heldere, geconcentreerde kern in een telescoop."
   },
   "dso/m16": {
    "description": "De Adelaarsnevel is een stervormingsnevel in Serpens, beroemd om de Pilaren van de Schepping gefotografeerd door Hubble.",
    "fun_fact": "De Pilaren van de Schepping in M16 zijn ongeveer 5 lichtjaar hoog en worden langzaam geërodeerd door straling van nabijgelegen sterren!",
    "distance": "7.000 lichtjaar",
    "size": "70 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Met een verrekijker zie je een kleine sterrenhoop omgeven door een zwakke waas. De beroemde Zuilen der Schepping daarin zijn voor foto's, niet voor oculairs."
   },
   "dso/m17": {
    "description": "De Omeganevel (ook Zwaannevel) is een stervormingsgebied in Sagittarius, een van de helderste emissienevels.",
    "fun_fact": "De Omeganevel bevat een open sterrenhoop van ongeveer 800 jonge sterren verborgen in het gas en stof!",
    "distance": "5.500 lichtjaar",
    "size": "15 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Een heldere balk van gloeiend gas met een haak aan één uiteinde, als een zwaan, zichtbaar in een verrekijker vanaf een donkere plek."
   },
   "dso/m18": {
    "description": "Messier 18 is een kleine open sterrenhoop van jonge sterren in Boogschutter, ook bekend als de Zwarte Zwaancluster.",
@@ -779,14 +817,16 @@
    "fun_fact": "M2 bevat ongeveer 150.000 sterren en heeft een doorsnede van 175 lichtjaar, waarmee het een van de grootste bolhopen is!",
    "distance": "37.500 lichtjaar",
    "size": "175 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Een wazige ster in een verrekijker, in een leeg deel van Waterman. Een telescoop toont een grote, heldere kern."
   },
   "dso/m20": {
    "description": "De Trifidnevel is een combinatie van emissie-, reflectie- en donkere nevels in Sagittarius, verdeeld door donkere stofbanen.",
    "fun_fact": "De Trifidnevel toont drie verschillende soorten nevels in één object: rode emissie, blauwe reflectie en donkere absorptie!",
    "distance": "5.200 lichtjaar",
    "size": "20 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Net ten noorden van de Lagunenevel, een zwakke gloed rond een ster. Een telescoop onder een donkere hemel laat donkere banden zien die hem in drieën verdelen."
   },
   "dso/m21": {
    "description": "M21 is een compacte open sterrenhoop in Sagittarius, gelegen op slechts een halve graad ten noorden van de Trifid-nevel (M20), waardoor de twee een opvallend verrekijker-paar vormen. De hoop bevat ongeveer 57 sterren geconcentreerd in een kleiner veld dan veel Messier-hopen, met verschillende heldere blauwwitte sterren als dominante leden.",
@@ -799,7 +839,8 @@
    "fun_fact": "M22 was een van de eerste bolhopen die werd ontdekt, gevonden door Abraham Ihle in 1665!",
    "distance": "10.600 lichtjaar",
    "size": "70 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Net boven het deksel van de theepot van Boogschutter, een heldere, ronde gloed in een verrekijker. Een telescoop lost de randen op in sterren."
   },
   "dso/m23": {
    "description": "M23 is een rijke open sterrenhoop in Sagittarius, ingebed in de dichte stervelden van de zomermelkweg. Ongeveer 150 sterren zijn verspreid over een halve graad in verrekijkers, waardoor het een genereus object voor verrekijkers is in dezelfde hemelstreek als veel andere Messier-objecten.",
@@ -830,7 +871,8 @@
    "fun_fact": "De Halternevel werd in 1764 ontdekt door Charles Messier, waarmee het de eerste planetaire nevel was die ooit werd ontdekt!",
    "distance": "1.360 lichtjaar",
    "size": "2,5 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Door een verrekijker zie je een zwakke, kleine, enigszins vierkante gloed. Een telescoop toont de klokhuisvorm: het gas dat door een stervende ster is uitgestoten."
   },
   "dso/m28": {
    "description": "M28 is een compacte bolvormige sterrenhoop in Sagittarius, gelegen dicht bij de heldere ster Lambda Sagittarii in de rijke zomerse sterrenvelden. Met een magnitude van 6,9 is het een lonend doel voor verrekijkers en is het goed opgelost in kleine telescopen, met een heldere samengetrokken kern omgeven door een matige halo van sterren.",
@@ -849,7 +891,8 @@
    "fun_fact": "M3 bevat ongeveer 500.000 sterren en is naar schatting 11,4 miljard jaar oud!",
    "distance": "33.900 lichtjaar",
    "size": "180 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Halverwege Arcturus en Cor Caroli laat een verrekijker een kleine, ronde, wazige gloed zien. Een telescoop begint hem in sterren op te lossen."
   },
   "dso/m30": {
    "description": "M30 is een compacte bolvormige sterrenhoop in Steenbok — een fraai object in kleine telescopen dat een helder, samengeperst centrum en zwakke uitstekende sterrenkettingen toont. Met magnitude 7,5 vereist het donkere hemel in verrekijkers en beloont een kleine telescoop met zijn gedeeltelijk opgeloste buitenste halo.",
@@ -863,7 +906,8 @@
    "distance": "2,5 miljoen lichtjaar",
    "size": "220.000 lichtjaar doorsnede",
    "mass": "1,5 biljoen zonnemassa's",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "Vanaf een donkere plek een zwak, langwerpig vlekje voor het oog. Door een verrekijker zie je een heldere kern in een lange ovale gloed: licht dat daar 2,5 miljoen jaar geleden vertrok."
   },
   "dso/m32": {
    "description": "M32 is een compact dwergelliptisch sterrenstelsel en naaste satelliet van het Andromedastelsel.",
@@ -877,7 +921,8 @@
    "fun_fact": "Het Driehoekstelsel is mogelijk gravitationeel gebonden aan het Andromedastelsel als een verre satelliet!",
    "distance": "2,7 miljoen lichtjaar",
    "size": "60.000 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Een grote, heel zwakke, ronde gloed waarvoor een echt donkere hemel nodig is. Kijk iets ernaast: de rand van je gezichtsveld is gevoeliger."
   },
   "dso/m34": {
    "description": "M34 is een helder, verspreide open sterrenhoop in Perseus, gemakkelijk zichtbaar in verrekijkers als een rijke verzameling sterren tegen de winterse Melkweg. De ongeveer 400 sterren beslaan een gebied bijna zo breed als de volle maan, met een handvol brede dubbelsterren zichtbaar voor aandachtige verrekijkersobservers.",
@@ -890,7 +935,8 @@
    "fun_fact": "M35 bevat ongeveer 200 sterren en verschijnt naast een veel oudere sterrenhoop NGC 2158 in hetzelfde gezichtsveld!",
    "distance": "2.800 lichtjaar",
    "size": "24 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Aan de voeten van de Tweelingen toont een verrekijker een rijke sterrenhoop, ongeveer zo groot als de volle maan."
   },
   "dso/m36": {
    "description": "M36 is de kleinste en jongste van de drie open sterrenhopen die Messier in de Auriga catalogiseerde. De ongeveer 60 sterren ervan zijn verzameld in een strak, glitterend veld dat met verrekijkers zichtbaar is en in een kleine telescoop goed opgelost in individuele sterren, gedomineerd door hete blauwwitte sterren.",
@@ -921,7 +967,8 @@
    "fun_fact": "M4 bevat een witte dwerg die naar schatting 13 miljard jaar oud is - een van de oudste bekende sterren in de Melkweg!",
    "distance": "7.200 lichtjaar",
    "size": "75 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Een ronde, zachte gloed vlak naast rode Antares, makkelijk te vinden met een verrekijker. Een telescoop laat een balk van sterren dwars door het midden zien."
   },
   "dso/m40": {
    "description": "M40 is uniek in de Messier-catalogus — het is geen nevel, cluster of sterrenstelsel, maar een wijde dubbelster. Messier catalogiseerde het in 1764 terwijl hij naar een nevel zocht die door Johann Hevelius in Ursa Major was gemeld, vond alleen dit sterpaar en noteerde het zodat toekomstige waarnemers het niet voor iets interessanters zouden aanzien.",
@@ -940,7 +987,8 @@
    "fun_fact": "De Orionnevel is een stellaire kraamkamer waar op dit moment nieuwe sterren worden geboren. Er zijn meer dan 700 sterren aan het vormen!",
    "distance": "1.344 lichtjaar",
    "size": "24 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "De middelste \"ster\" van het zwaard van Orion ziet er voor het oog wazig uit. Een verrekijker toont een gloeiende wolk; een kleine telescoop toont vier sterren in het hart, het Trapezium."
   },
   "dso/m43": {
    "description": "De Mairan's Nebula is een afgescheiden deel van het grote Orion Nebula-complex, gescheiden van M42 door een donkere stofband maar behorend tot dezelfde uitgebreide moleculaire wolk. Genoemd naar de Franse astronoom Jean-Jacques Dortous de Mairan, die het in 1731 opmerkte, is het een emissienebulose die wordt geïoniseerd door de hete jonge ster NU Orionis die in het centrum is ingebed.",
@@ -953,14 +1001,16 @@
    "fun_fact": "Oude astronomen gebruikten de zichtbaarheid van de Bijenkorfhoop om het weer te voorspellen - als hij onzichtbaar was, kwam er regen!",
    "distance": "577 lichtjaar",
    "size": "15 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Een zwak, nevelig vlekje voor het blote oog onder een donkere hemel. Een verrekijker lost het op in een zwerm van enkele tientallen sterren, breder dan de volle maan."
   },
   "dso/m45": {
    "description": "De Pleiaden zijn een open sterrenhoop in Taurus, ook bekend als de Zeven Zusters, sinds de oudheid met het blote oog zichtbaar.",
    "fun_fact": "De Pleiaden behoren tot de dichtstbijzijnde sterrenhopen bij de Aarde en werden door vrijwel elke oude beschaving herkend!",
    "distance": "444 lichtjaar",
    "size": "17 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Een piepklein, compact steelpannetje van zes of zeven sterren, zelfs vanuit de stad makkelijk te zien. Met een verrekijker zie je er nog tientallen meer, blauwwit en fonkelend."
   },
   "dso/m46": {
    "description": "M46 is een rijke, dichte open sterrenhoop in Puppis met ongeveer 500 sterren dicht opeengepakt in een breed gezichtsveld, indrukwekkend in verrekijkers en prachtig in kleine telescopen. Een opmerkelijke bonus zweeft aan de noordelijke rand: NGC 2438, een kleine planetaire nevel die lijkt ingebed in de sterrenhoop — een dramatische gezichtslijntoeval.",
@@ -992,7 +1042,8 @@
    "fun_fact": "M5 bevat meer dan 100.000 sterren en heeft een van de hoogste aantallen bekende veranderlijke sterren van alle bolhopen!",
    "distance": "24.500 lichtjaar",
    "size": "165 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Een wazige ster in een verrekijker. Een telescoop toont een heldere kern en een halo van sterren."
   },
   "dso/m50": {
    "description": "M50 is een helder open sterrenhoop in Monoceros met ongeveer 200 sterren dicht opeengepakt in een opvallend compact veld voor verrekijkers en kleine telescopen. Het is gemakkelijk te vinden op een lijn tussen Sirius en Procyon en bevat een opmerkelijke rode reus — een warm oranje baken dat levendig opvalt tussen de blauwwitte sterren van de hoop.",
@@ -1005,7 +1056,8 @@
    "fun_fact": "Het Draaikolkstelsel was het eerste sterrenstelsel waarvan de spiraalstructuur werd herkend, ontdekt door Lord Rosse in 1845!",
    "distance": "23 miljoen lichtjaar",
    "size": "76.000 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Vlak bij het uiteinde van de steel van de Steelpan laat een telescoop twee ronde lichtvlekken van ongelijke grootte zien: het sterrenstelsel en zijn begeleider."
   },
   "dso/m52": {
    "description": "M52 is een rijke open sterrenhoop in Cassiopeia, met ongeveer 200 sterren dicht opeengepakt in een compact gebied van de noordelijke Melkweg. Het is een prachtige verrekijkersterrenhoop en toont een mooi, dicht stellair veld in kleine telescopen, met een opvallend helderder oranje ster die dicht bij de zuidelijke rand van de sterrenhoop uitsteekt.",
@@ -1043,7 +1095,8 @@
    "fun_fact": "De Ringnevel dijt uit met ongeveer 20 km/s en zal uiteindelijk in de komende 10.000 jaar in de ruimte oplossen!",
    "distance": "2.300 lichtjaar",
    "size": "1,3 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Tussen de twee onderste sterren van het kleine parallellogram van de Lier. Een kleine telescoop laat een piepkleine, bleke rookring zien."
   },
   "dso/m58": {
    "description": "Messier 58 is een balkspiraalstelsel in de Maagd en een van de helderste leden van de Virgo-cluster.",
@@ -1062,7 +1115,8 @@
    "fun_fact": "M6 is ongeveer 100 miljoen jaar oud en bevat meer dan 300 sterren, waaronder de oranje reus BM Scorpii!",
    "distance": "1.600 lichtjaar",
    "size": "25 lichtjaar doorsnede",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "Vlak bij M7, een kleinere sterrenhoop die door een verrekijker te zien is als een groepje sterren dat een beetje op een vlinder lijkt."
   },
   "dso/m60": {
    "description": "Messier 60 is een reusachtig elliptisch sterrenstelsel in Maagd, het op twee na helderste reusachtige elliptische sterrenstelsel in de Virgocluster.",
@@ -1092,14 +1146,16 @@
    "fun_fact": "De buitenste gebieden van M64 draaien in de tegenovergestelde richting van de binnenste gebieden, waarschijnlijk door een eerdere samensmeling van sterrenstelsels!",
    "distance": "17 miljoen lichtjaar",
    "size": "70.000 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Een telescoop toont een heldere ovale gloed; grotere telescopen laten een donkere vlek naast de kern zien: het \"zwarte oog\"."
   },
   "dso/m65": {
    "description": "M65 is een spiraalstelsel in Leo, onderdeel van het beroemde Leo Triplet samen met M66 en NGC 3628.",
    "fun_fact": "De sterrenstelsels van het Leo Triplet staan in gravitationele wisselwerking, wat getijdenstaarten en vervormde structuren veroorzaakt!",
    "distance": "35 miljoen lichtjaar",
    "size": "90.000 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Onder de achterpoot van de Leeuw toont een telescoop twee zwakke ovalen naast elkaar, M65 en M66."
   },
   "dso/m66": {
    "description": "M66 is het grootste lid van het Leo Triplet, een spiraalstelsel met asymmetrische spiraalarmen.",
@@ -1131,7 +1187,8 @@
    "fun_fact": "M7 werd voor het eerst opgetekend door Ptolemaeus in 130 n.Chr. en wordt al bijna 2.000 jaar waargenomen!",
    "distance": "980 lichtjaar",
    "size": "25 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Een heldere, verspreide sterrenhoop bij de staart van de Schorpioen, gemakkelijk met het blote oog te zien. Met een verrekijker zie je tientallen sterren tegen de Melkweg."
   },
   "dso/m70": {
    "description": "M70 is een compacte bolvormige sterrenhoop in Sagittarius, sterk gelijkend op zijn bijna-tweelingbroer M69 in zowel uiterlijk als afstand. Met magnitude 8,1 is het een prachtig object voor kleine telescopen dat een compacte kern toont en aanwijzingen van resolutie in de buitenste halo. Het ligt slechts 2° van M69 af en beide kunnen in hetzelfde verrekijkerveld worden waargenomen.",
@@ -1199,7 +1256,8 @@
    "fun_fact": "De Lagunenevel bevat Herschel 36, een van de zwaarste en meest lichtgevende sterren die we kennen!",
    "distance": "4.100 lichtjaar",
    "size": "55 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Boven de tuit van de theepot van Boogschutter, een wazige vlek van drie volle manen lang, met een kleine sterrenhoop erin. Zichtbaar met het blote oog vanaf een donkere plek."
   },
   "dso/m80": {
    "description": "M80 is een van de meest dicht opeengepakte bolvormige sterrenhopen in de Melkweg, een compacte, rijke bal van enkele honderdduizenden sterren in Scorpius. Met magnitude 7,2 is het een uitstekend binoculair doelwit en toont een briljante, sterk geconcentreerde kern in kleine telescopen.",
@@ -1212,7 +1270,8 @@
    "fun_fact": "M81 staat in gravitationele wisselwerking met het naburige sterrenstelsel M82, wat intense stervorming in M82 veroorzaakt!",
    "distance": "12 miljoen lichtjaar",
    "size": "90.000 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Onder een donkere hemel laat een verrekijker een kleine ovale gloed zien, met het zwakkere, sigaarvormige M82 in hetzelfde beeldveld: twee sterrenstelsels op 12 miljoen lichtjaar afstand."
   },
   "dso/m82": {
    "description": "Het Sigaarstelsel is een starburst-sterrenstelsel in Ursa Major, bekend om zijn zijdelingse oriëntatie en intense stervorming.",
@@ -1286,7 +1345,8 @@
    "fun_fact": "M92 is een van de oudste bolhopen met een leeftijd van ongeveer 13,8 miljard jaar - bijna net zo oud als het heelal!",
    "distance": "26.700 lichtjaar",
    "size": "109 lichtjaar doorsnede",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Vaak over het hoofd gezien naast M13 in Hercules: een kleinere, ronde gloed in een verrekijker."
   },
   "dso/m93": {
    "description": "M93 is een helder, compact open sterrenhoop in Puppis, gelegen in de rijke zuidelijke Melkweg en gemakkelijk te vinden met verrekijkers. De ongeveer 80 sterren zijn gerangschikt in een opvallende wig- of vlindervorm en omvatten verschillende hete blauwe superreuzen, waardoor het een van de aantrekkelijkere open sterhopen in de winterhemel is.",
@@ -1336,7 +1396,8 @@
    "fun_fact": "47 Tucanae is een kosmische pulsarfabriek: astronomen hebben er minstens 35 millisecondepulsars gevonden die honderden keren per seconde draaien — meer dan in enig ander bekend bolvormig sterrenstelsel — het resultaat van stellaire dichte ontmoetingen die oude neutronensterren recyclen door ze op te spinnen.",
    "distance": "~14.500 lichtjaar",
    "size": "~120 lichtjaar in doorsnee",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Naast de Kleine Magelhaense Wolk, voor het blote oog een wazige ster. Een verrekijker toont een heldere, geconcentreerde lichtbol."
   },
   "dso/ngc_2903": {
    "description": "NGC 2903 is een heldere spiraalsterrenstelsel met balkstructuur in de Leeuw, vaak aangeduid als \"het Messier-object dat Messier miste\" — het is een van de meest opvallende sterrenstelsels aan de hemel die niet in zijn beroemde catalogus zijn opgenomen. Met een magnitude van 8,9 is het gemakkelijk zichtbaar met verrekijkers en toont het een prachtige spiraalstructuur in matige telescopen.",
@@ -1350,35 +1411,40 @@
    "fun_fact": "In 1864 richtte astronoom William Huggins een spectroscoop op de Kattenoog en ontdekte dat deze uit gloeiend gas bestond in plaats van onopgeloste sterren — de eerste keer dat de aard van een planetaire nevel werd bevestigd. Deze ontdekking legde de grondslag voor het vakgebied van nebulair spectroscopie en weerlegde het heersende idee dat alle nevels verre sterrenhopen waren.",
    "distance": "~3.300 lichtjaar",
    "size": "~0,5 lichtjaar diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Een kleine telescoop toont een piepklein blauwgroen schijfje, helderder dan de meeste planetaire nevels."
   },
   "dso/north_america_nebula": {
    "description": "De Noordamerika-nevel (NGC 7000) is een grote emissienevel in Cygnus waarvan de vorm opmerkelijk lijkt op het continent Noord-Amerika, compleet met een Golfvan Mexico-regio. Met een omvang van ongeveer 120 boogminuten — ruwweg vier keer de diameter van de volle maan — ligt deze op ongeveer 2.600 lichtjaar afstand en is meer dan 100 lichtjaar breed.",
    "fun_fact": "Ondanks de schijnbare magnitude van 4 is de nevel te groot en te diffuus om met het blote oog onder de meeste hemelomstandigheden te zien — maar op foto's ziet het er prachtig uit en onthult het de Cygnus Wall, een dichte boog van intense stervorming langs de zuidelijke rand.",
    "distance": "~2.590 lichtjaar",
    "size": "~140 lichtjaar in doorsnee",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "Vlak bij Deneb, een grote, heel zwakke gloed in de vorm van Noord-Amerika waarvoor een echt donkere hemel nodig is. Hij is te groot voor de meeste telescopen."
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri is de grootste en meest massieve bolvormige sterrenhoop die rond de Melkweg draait. Deze bevat ongeveer 10 miljoen sterren die in een bol van ongeveer 150 lichtjaar doorsnee zijn samengeperst. Het is met het blote oog zichtbaar als een vage ster in Centaurus en lost op in een adembenemende bal van sterren wanneer je er met een verrekijker of telescoop naar kijkt.",
    "fun_fact": "In tegenstelling tot typische bolvormige sterrenhopen bevat Omega Centauri sterren van veel verschillende leeftijden en chemische samenstelling — een teken dat het mogelijk de ontmantelde kern is van een dwergsterrenstelsel dat miljarden jaren geleden uit elkaar werd gescheurd en door de Melkweg werd opgeslokt. Het zou zelfs een centraal zwart gat van intermediaire massa kunnen herbergen.",
    "distance": "17.090 lichtjaar",
    "size": "~150 lichtjaar diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "De grootste bolvormige sterrenhoop aan de hemel. Met het blote oog een wazige ster, door een verrekijker een grote ronde gloed en door een telescoop een massa sterren."
   },
   "dso/saturn_nebula": {
    "description": "De Saturnusnevel is een planetaire nevel in Waterman die naar de planeet Saturnus is genoemd vanwege de gelijkenis — uitsteeksels genaamd ansae steken aan beide zijden uit als ringgrepen, zichtbaar in matige telescopen. Met een magnitude van 8,0 is het een van de helderste planetaire nevels aan de hemel en toont complexe structuur in grotere instrumenten.",
    "fun_fact": "William Herschel ontdekte de Saturnusnevel in 1782 en merkte de Saturnusachtige verschijning op. Moderne waarnemingen onthullen minstens vier verschillende gasschillen rond de centrale witte dwerg, wat meerdere episodes van massaverlies in de laatste stadia van het leven van de ster weerspiegelt.",
    "distance": "~5.000 lichtjaar",
    "size": "~1 lichtjaar groot",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "In een telescoop een klein, helder, blauwgroen ovaal. Grotere telescopen laten de zwakke uitlopers zien waaraan hij zijn naam dankt."
   },
   "dso/sculptor_galaxy": {
    "description": "Het Sculptor-sterrenstelsel is een van de helderste en mooiste edge-on spiraalstelsels zichtbaar vanaf de Aarde en verschijnt als een langgerekte gloed in het zuidelijke sterrenbeeld Sculptor. Het is een van de dichtstbijzijnde starburst-stelsels — een sterrenstelsel dat een intense uitbarsting van stervorming ondergaat — zichtbaar voor amateurastronomen met verrekijkers vanuit donkere hemel.",
    "fun_fact": "Het Sculptorgalaxie is een van de helderste leden van de Sculptorgroep — de galaxiegroep het dichtst bij onze eigen Lokale Groep. De centrale starburst-regio produceert nieuwe sterren met een snelheid enkele keren hoger dan de Melkweg, aangedreven door eerdere interacties met naburige galaxieën.",
    "distance": "11,4 miljoen lichtjaar",
    "size": "~90.000 lichtjaar groot",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "Onder een donkere hemel toont een verrekijker een zwakke, langwerpige streep. Een telescoop laat een lang, gevlekt ovaal zien."
   },
   "dso/sgr_a_star": {
    "description": "Sagittarius A* (Sgr A*) is het superzware zwarte gat in het centrum van de Melkweg, op ongeveer 26.000 lichtjaar afstand in de richting van Boogschutter. Met een massa van ongeveer 4 miljoen zonnemassa's samengeperst in een gebied kleiner dan ons zonnestelsel, is het zo dicht dat zelfs licht niet aan de gebeurtenishorizon kan ontsnappen.",
@@ -1392,7 +1458,8 @@
    "fun_fact": "Door in 1908–12 Cepheïde-variabelen in de Kleine Magelhaense Wolk te bestuderen, ontdekte Henrietta Swan Leavitt de periode-luminositeitsrelatie — de doorbraak die astronomen voor het eerst in staat stelde afstanden in het universum te meten!",
    "distance": "200.000 lichtjaar",
    "size": "7.000 lichtjaren in doorsnee",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "Een klein wolkje licht voor het oog aan een donkere zuidelijke hemel: een naburig sterrenstelsel op ongeveer 200.000 lichtjaar afstand."
   },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB) is een terugkerende nova in Corona Borealis — een binair systeem van een rode reus en een witte dwerg. De witte dwerg accumuleert periodiek genoeg waterstof van zijn begeleider om een thermonucleaire explosie uit te lokken.",
@@ -1405,7 +1472,8 @@
    "fun_fact": "Als de Tarantula-nevel zo dicht bij ons zou zijn als de Orion-nevel, zou het helder genoeg zijn om 's nachts schaduwen te werpen en zou het half de zichtbare hemel beslaan!",
    "distance": "163.000 lichtjaar",
    "size": "600 lichtjaar groot",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "Een wazige knoop in de Grote Magelhaense Wolk, helder genoeg om met een verrekijker te zien, hoewel hij in een ander sterrenstelsel ligt."
   },
   "dso/ton_618": {
    "description": "TON 618 is een hyperluminieke quasar nabij de grens van Jachthonden en Hoofdhaar, aangedreven door een van de zwaarst bekende zwarte gaten, geschat op ongeveer 40 miljard zonsmassa's. Terwijl gas naar binnen valt, straalt de quasar met het licht van ruwweg 140 biljoen zonnen.",
@@ -1739,7 +1807,8 @@
    "size": "7,3 zonnestralen",
    "mass": "6,7 zonnemassa's",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Het uiteinde van de lange rivier Eridanus, een heldere blauwwitte ster aan de zuidelijke hemel."
   },
   "star/acrux": {
    "description": "Acrux (Alpha Crucis) is de helderste ster in het Zuiderkruis en de 13e helderste ster aan de hemel.",
@@ -1748,7 +1817,8 @@
    "size": "7,8 zonnestralen",
    "mass": "18 zonnemassa's",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "De voet van het Zuiderkruis en de helderste ster ervan. Een kleine telescoop splitst hem in tweeën."
   },
   "star/adhara": {
    "description": "Adhara (Epsilon Canis Majoris) is de op één na helderste ster in Canis Major, na Sirius.",
@@ -1775,7 +1845,8 @@
    "size": "44 zonnestralen",
    "mass": "1,2 zonnemassa's",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Het oranje oog van de Stier, aan een punt van de V-vormige Hyaden."
   },
   "star/alderamin": {
    "description": "Alderamin is de helderste ster in Cepheus (de Koning). De naam komt uit het Arabisch en betekent \"de rechterarm.\"",
@@ -1811,7 +1882,8 @@
    "size": "2,7 zonnestralen",
    "mass": "3,2 zonnemassa's",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "De \"Duivelsster\" in Perseus. Elke 2 dagen en 21 uur zwakt hij een paar uur lang af tot een derde van zijn helderheid, wanneer een zwakkere begeleider ervoor langs trekt."
   },
   "star/alhena": {
    "description": "Alhena markeert de voet van Pollux, een van de tweelingen in Gemini. Het is een heldere witte subgiant-ster en een van de meest opvallende sterren van Gemini.",
@@ -1901,7 +1973,8 @@
    "size": "1,8 zonnestralen",
    "mass": "1,8 zonnemassa's",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "De zuidelijke hoek van de Zomerdriehoek, met aan weerszijden vlakbij een zwakkere ster."
   },
   "star/ankaa": {
    "description": "Ankaa is de helderste ster in Phoenix, een sterrenbeeld dat het best vanuit het zuidelijk halfrond kan worden gezien. De naam komt van het Arabische woord voor \"de feniks.\"",
@@ -1919,7 +1992,8 @@
    "size": "~680 zonnestralen",
    "mass": "~12 zonnemassa's",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "Het rode hart van de Schorpioen. Zijn naam betekent \"rivaal van Mars\" en hij kan er net zo rood uitzien als de planeet."
   },
   "star/arcturus": {
    "description": "Arcturus is de helderste ster op het noordelijk halfrond, een oranje reus in het sterrenbeeld Boötes (de Ossenhoeder).",
@@ -1928,7 +2002,8 @@
    "size": "26 zonnestralen",
    "mass": "1,1 zonnemassa's",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Volg de kromming van de steel van het Steelpannetje: \"in een boog naar Arcturus\". De warme oranje kleur is makkelijk te zien."
   },
   "star/arneb": {
    "description": "Arneb is de helderste ster in Lepus (de Haas), het sterrenbeeld dat onder Orions voeten hurkt. Het is een zeldzame witte supergigant.",
@@ -1946,7 +2021,8 @@
    "size": "~900 zonnestralen",
    "mass": "~12 zonnemassa's",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "De schouder van Orion. Vergelijk zijn oranjerode kleur met de blauwwitte Rigel in de tegenovergestelde hoek van Orion."
   },
   "star/canopus": {
    "description": "Canopus is de op één na helderste ster aan de nachtelijke hemel. Hij is voornamelijk zichtbaar vanaf het zuidelijk halfrond.",
@@ -1955,7 +2031,8 @@
    "size": "72 zonnestralen",
    "mass": "8,0 zonnemassa's",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "De op een na helderste ster aan de nachthemel, stralend wit, het best te zien vanaf het zuidelijk halfrond."
   },
   "star/capella": {
    "description": "Capella is de helderste ster in Auriga en de zesde helderste aan de nachtelijke hemel. Het is eigenlijk een systeem van vier sterren.",
@@ -1964,7 +2041,8 @@
    "size": "12 zonnestralen",
    "mass": "2,6 zonnemassa's",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Een heldere gele ster, met dezelfde kleur als de zon, hoog boven je hoofd op winteravonden in het noorden."
   },
   "star/caph": {
    "description": "Caph is de tweede helderste ster in Cassiopeia en vormt het rechterpunt van de iconische W-vorm. De naam betekent \"de palm\" in het Arabisch.",
@@ -1982,7 +2060,8 @@
    "size": "2,4 zonnestralen",
    "mass": "2,8 zonnemassa's",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Een van de tweelingsterren van Tweelingen, naast de helderdere Pollux. Een kleine telescoop splitst hem in twee dicht bij elkaar staande witte sterren."
   },
   "star/deneb": {
    "description": "Deneb markeert de staart van Cygnus (de Zwaan). Het maakt deel uit van de Zomerdriehoek samen met Vega en Altair.",
@@ -1991,7 +2070,8 @@
    "size": "~200 zonnestralen",
    "mass": "~19 zonnemassa's",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "De staart van de Zwaan en de zwakste hoek van de Zomerdriehoek, maar toch tienduizenden keren helderder dan de zon. Hij lijkt alleen zwak omdat hij zo ver weg staat."
   },
   "star/denebola": {
    "description": "Denebola markeert de staart van Leo (de Leeuw). Zijn naam betekent letterlijk \"staart van de leeuw\" in het Arabisch.",
@@ -2050,7 +2130,8 @@
    "size": "1,8 zonnestralen",
    "mass": "1,9 zonnemassa's",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Een eenzame heldere ster laag aan de zuidelijke hemel, zonder heldere buren, waardoor hij makkelijk te herkennen is."
   },
   "star/hadar": {
    "description": "Hadar (Beta Centauri) is de op één na helderste ster in Centaurus en de 11e helderste aan de nachtelijke hemel.",
@@ -2277,7 +2358,8 @@
    "size": "~44 zonnestralen",
    "mass": "~5,4 zonnemassa's",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Volg de twee buitenste sterren van de bak van de Steelpan om hem te vinden. Hij beweegt de hele nacht nauwelijks, terwijl elke andere ster eromheen draait."
   },
   "star/pollux": {
    "description": "Pollux is de helderste van de tweelingsterren in Gemini. Anders dan Castor is het een enkele oranje reuzenster.",
@@ -2313,7 +2395,8 @@
    "size": "4,4 zonnestralen",
    "mass": "3,8 zonnemassa's",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "De heldere ster onderaan het omgekeerde vraagteken dat de kop van de Leeuw vormt."
   },
   "star/rigel": {
    "description": "Rigel is een blauwe superreus die de voet van Orion markeert. Ondanks dat hij verder weg staat dan Betelgeuse, lijkt hij even helder.",
@@ -2322,7 +2405,8 @@
    "size": "~79 zonnestralen",
    "mass": "~23 zonnemassa's",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "De blauwwitte voet van Orion. Vergelijk zijn kleur met de oranjerode Betelgeuze aan de andere kant van het sterrenbeeld."
   },
   "star/rigil_kentaurus_a": {
    "description": "Alpha Centauri is het dichtstbijzijnde sterrensysteem bij de Zon, bestaande uit drie sterren waaronder Proxima Centauri.",
@@ -2376,7 +2460,8 @@
    "size": "1,7 zonnestralen",
    "mass": "2,1 zonnemassa's",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "De helderste ster aan de nachthemel. Laag aan de hemel fonkelt hij in kleurflitsen doordat de lucht zijn licht afbuigt."
   },
   "star/spica": {
    "description": "Spica is de helderste ster in Virgo en een van de 20 helderste sterren aan de nachtelijke hemel. Het is een dubbelster.",
@@ -2385,7 +2470,8 @@
    "size": "7,5 zonnestralen",
    "mass": "11 zonnemassa's",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Volg de steel van de Steelpan naar Arcturus en \"schiet door naar Spica\", een blauwwitte ster."
   },
   "star/unukalhai": {
    "description": "Unukalhai is de helderste ster in Serpens Caput (het Hoofd van de Slang). De naam betekent \"de nek van de slang\" in het Arabisch.",
@@ -2403,7 +2489,8 @@
    "size": "2,4 zonnestralen",
    "mass": "2,1 zonnemassa's",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "Een schitterende blauwwitte ster. Een verrekijker toont het kleine parallellogram van de Lier vlak ernaast."
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix is de derde helderste ster in Maagd (de Maagd). De naam betekent \"de druivenplukker\" in het Latijn.",

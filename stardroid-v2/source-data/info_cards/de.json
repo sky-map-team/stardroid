@@ -4,7 +4,8 @@
    "description": "Die Andromeda (Prinzessin) enthält die Andromedagalaxie (M31), die nächste große Spiralgalaxie zu unserer Milchstraße.",
    "fun_fact": "Die Andromedagalaxie nähert sich uns mit 110 km/s und wird in etwa 4,5 Milliarden Jahren mit der Milchstraße verschmelzen!",
    "size": "722 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Zwei Sternenketten, die von einer Ecke des Pegasusquadrats ausgehen. Nutze sie, um die Andromedagalaxie zu finden."
   },
   "constellation/antlia": {
    "description": "Antlia (die Luftpumpe) ist ein schwaches südliches Sternbild, das Nicolas-Louis de Lacaille im 18. Jahrhundert zu Ehren der von Robert Boyle erfundenen Luftpumpe schuf.",
@@ -28,7 +29,8 @@
    "description": "Der Adler (Aquila) ist ein Sternbild am Himmelsäquator mit dem hellen Stern Altair in seiner Mitte.",
    "fun_fact": "Altair im Adler ist einer der am schnellsten rotierenden bekannten Sterne - er dreht sich so schnell, dass er am Äquator ausbeult!",
    "size": "652 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ein Adler im Flug quer über die Milchstraße, mit dem hellen Altair zwischen zwei schwächeren Sternen."
   },
   "constellation/ara": {
    "description": "Ara (der Altar) ist ein südliches Sternbild, das seit der Antike bekannt ist. In der griechischen Mythologie stellt es den Altar dar, auf dem die Götter einen Eid schworen, bevor sie gegen die Titanen kämpften.",
@@ -46,13 +48,15 @@
    "description": "Der Fuhrmann (Auriga) ist ein nördliches Sternbild mit Capella, dem sechsthellsten Stern, und mehreren offenen Sternhaufen.",
    "fun_fact": "Epsilon Aurigae ist einer der rätselhaftesten Sterne - er wird alle 27 Jahre für zwei Jahre dunkler, durch eine mysteriöse dunkle Scheibe!",
    "size": "657 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ein Fünfeck aus Sternen mit der hellgelben Capella an der Spitze."
   },
   "constellation/bootes": {
    "description": "Der Bärenhüter (Bootes) ist ein Sternbild mit Arcturus, dem vierthellsten Stern am Nachthimmel.",
    "fun_fact": "Folge dem Bogen der Deichsel des Großen Wagens, um \"dem Bogen zu Arcturus zu folgen\" - einer der berühmtesten Navigationstipps!",
    "size": "907 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ein Drachen aus Sternen, der vom hellorangen Arktur aufsteigt."
   },
   "constellation/caelum": {
    "description": "Caelum (der Meißel) ist eines der schwächsten Sternbilder am Himmel und wurde von Lacaille im 18. Jahrhundert geschaffen, um ein Gravurwerkzeug darzustellen.",
@@ -82,7 +86,8 @@
    "description": "Der Große Hund (Canis Major) folgt Orion über den Himmel und enthält Sirius, den hellsten von der Erde aus sichtbaren Stern.",
    "fun_fact": "Die alten Ägypter richteten ihren Kalender nach dem heliakischen Aufgang von Sirius aus, der mit der jährlichen Nilflut zusammenfiel!",
    "size": "380 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Heimat von Sirius, dem hellsten Stern, mit einem als Strichfigur dargestellten Hund darunter."
   },
   "constellation/canis_minor": {
    "description": "Der Kleine Hund (Canis Minor) ist ein kleines Sternbild, bemerkenswert für Procyon, den achthellsten Stern am Himmel.",
@@ -100,19 +105,22 @@
    "description": "Der Kiel (Carina) war Teil des riesigen Sternbilds Argo Navis und enthält den brillanten Stern Canopus.",
    "fun_fact": "Eta Carinae im Kiel ist einer der leuchtkräftigsten bekannten Sterne und könnte zu unseren Lebzeiten als Supernova explodieren!",
    "size": "494 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Der Kiel eines Schiffs mit dem strahlenden Canopus an einem Ende, an dem entlang die Milchstraße besonders sternreich verläuft."
   },
   "constellation/cassiopeia": {
    "description": "Cassiopeia ist ein markantes W-förmiges Sternbild am nördlichen Himmel, benannt nach einer eitlen Königin der griechischen Mythologie.",
    "fun_fact": "Tycho Brahes Supernova von 1572 erschien in Cassiopeia und half zu beweisen, dass sich der Himmel verändern kann!",
    "size": "598 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ein helles W oder M aus fünf Sternen auf der dem Großen Wagen gegenüberliegenden Seite des Polarsterns."
   },
   "constellation/centaurus": {
    "description": "Der Zentaur (Centaurus) ist ein großes südliches Sternbild mit Alpha Centauri, dem nächsten Sternsystem zu unserer Sonne.",
    "fun_fact": "Proxima Centauri im Zentauren ist nur 4,24 Lichtjahre entfernt und damit der nächste Stern zu unserem Sonnensystem!",
    "size": "1.060 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ein großes südliches Sternbild mit Alpha Centauri, dem der Sonne nächstgelegenen Sternsystem. Zusammen mit Hadar zeigt es auf das Kreuz des Südens."
   },
   "constellation/cepheus": {
    "description": "Kepheus (Cepheus) ist ein nördliches Sternbild, dessen Sterne Delta Cephei einschließen, den Prototyp der Cepheiden-Veränderlichen.",
@@ -160,7 +168,8 @@
    "description": "Die Nördliche Krone (Corona Borealis) ist ein kleines halbkreisförmiges Sternbild, das Ariadnes Krone aus der griechischen Mythologie darstellt.",
    "fun_fact": "T Coronae Borealis ist eine wiederkehrende Nova, die etwa alle 80 Jahre ausbricht - ein weiterer Ausbruch könnte bald bevorstehen!",
    "size": "179 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ein kleiner, klarer Halbkreis aus Sternen wie eine Krone, zwischen Arktur und Wega."
   },
   "constellation/corvus": {
    "description": "Der Rabe (Corvus) ist ein kleines viereckiges Sternbild südlich der Jungfrau, das Apollos heiligen Vogel darstellt.",
@@ -178,13 +187,15 @@
    "description": "Das Kreuz des Südens (Crux) ist das kleinste Sternbild, aber eines der markantesten, und wird auf der Südhalbkugel zur Navigation verwendet.",
    "fun_fact": "Obwohl es das kleinste Sternbild ist, hat Crux mehr helle Sterne pro Flächeneinheit als jedes andere Sternbild!",
    "size": "68 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Das Kreuz des Südens: vier helle Sterne in Form eines kleinen Drachens. Seine lange Achse zeigt zum Himmelssüdpol."
   },
   "constellation/cygnus": {
    "description": "Der Schwan (Cygnus) fliegt entlang der Milchstraße, enthält den Asterismus des Nördlichen Kreuzes und den hellen Stern Deneb.",
    "fun_fact": "Cygnus X-1 in diesem Sternbild war das erste weithin akzeptierte Schwarze Loch, identifiziert in den frühen 1970er Jahren!",
    "size": "804 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ein großes Kreuz aus Sternen, das Kreuz des Nordens, das mit Deneb am Schwanz entlang der Milchstraße fliegt."
   },
   "constellation/delphinus": {
    "description": "Der Delphin (Delphinus) ist ein kleines, aber markantes Sternbild, dessen Sterne die Form eines springenden Delphins bilden.",
@@ -226,7 +237,8 @@
    "description": "Die Zwillinge (Gemini) zeigen die hellen Sterne Castor und Pollux, die die Zwillingsbrüder der griechischen Mythologie darstellen.",
    "fun_fact": "Obwohl sie Zwillinge heißen, ist Castor eigentlich sechs Sterne und Pollux ein orangefarbener Riese - sie sehen völlig verschieden aus!",
    "size": "514 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Zwei helle Sterne nebeneinander, Castor und Pollux, an den Köpfen zweier langer Sternreihen: die Zwillinge."
   },
   "constellation/grus": {
    "description": "Der Kranich (Grus) ist ein südliches Sternbild, das im späten 16. Jahrhundert von europäischen Seefahrern eingeführt wurde.",
@@ -238,7 +250,8 @@
    "description": "Herkules (Hercules) ist ein großes Sternbild, das den griechischen Helden darstellt, und enthält den großen Kugelsternhaufen M13.",
    "fun_fact": "Unser Sonnensystem bewegt sich auf einen Punkt im Herkules zu, den sogenannten Sonnenapex, mit etwa 20 km/s!",
    "size": "1.225 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Halte Ausschau nach dem Schlussstein, einem schiefen Viereck aus vier unauffälligen Sternen zwischen Wega und Arktur."
   },
   "constellation/horologium": {
    "description": "Horologium (die Pendeluhr) wurde von Lacaille geschaffen, um Christiaan Huygens' Erfindung der Pendeluhr im Jahr 1656 zu ehren.",
@@ -274,7 +287,8 @@
    "description": "Der Löwe (Leo) ist ein Tierkreissternbild mit Regulus im Herzen des Löwen und dem markanten Sichel-Asterismus.",
    "fun_fact": "Der Leoniden-Meteorschauer im November scheint aus dem Löwen auszustrahlen und kann spektakuläre Schauer erzeugen!",
    "size": "947 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ein spiegelverkehrtes Fragezeichen aus Sternen markiert den Kopf des Löwen und endet im hellen Regulus, wobei ein Dreieck aus Sternen sein Hinterteil bildet."
   },
   "constellation/leo_minor": {
    "description": "Leo Minor (der Kleine Löwe) ist eine schwache Konstellation zwischen Leo und Ursa Major, die 1687 von Hevelius eingeführt wurde.",
@@ -310,7 +324,8 @@
    "description": "Die Leier (Lyra) ist ein kleines, aber markantes Sternbild mit Vega, dem fünfthellsten Stern am Nachthimmel.",
    "fun_fact": "Vega war um 12.000 v. Chr. der Polarstern und wird es in etwa 12.000 Jahren wieder sein - wegen der Präzession der Erde!",
    "size": "286 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ein kleines Parallelogramm aus schwachen Sternen, das an der strahlenden Wega hängt."
   },
   "constellation/mensa": {
    "description": "Mensa (Tafelberg) wurde von Lacaille geschaffen, um den Tafelberg in Kapstadt, Südafrika, zu ehren, wo er seine Beobachtungen des südlichen Himmels machte.",
@@ -358,7 +373,8 @@
    "description": "Orion, der Jäger, ist eines der bekanntesten Sternbilder, von beiden Hemisphären aus sichtbar, mit seinem markanten Gürtel aus drei Sternen.",
    "fun_fact": "Der Oriongürtel zeigt in eine Richtung auf Sirius (den hellsten Stern) und in die andere auf Aldebaran (im Stier)!",
    "size": "594 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Suche nach drei Sternen in einer kurzen, geraden Reihe, dem Gürtel des Orion, innerhalb eines großen Vierecks aus vier hellen Sternen."
   },
   "constellation/pavo": {
    "description": "Der Pfau (Pavo) ist ein südliches Sternbild mit dem hellen Stern Peacock und mehreren interessanten Galaxien.",
@@ -370,13 +386,15 @@
    "description": "Pegasus, das gefliegelte Pferd, ist ein großes Sternbild mit dem Großen Quadrat des Pegasus, einem markanten Herbst-Asterismus.",
    "fun_fact": "51 Pegasi b, 1995 in diesem Sternbild entdeckt, war der erste Exoplanet, der um einen sonnenähnlichen Stern gefunden wurde!",
    "size": "1.121 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Das Herbstviereck: vier Sterne, die ein großes, fast leeres Quadrat am Himmel markieren."
   },
   "constellation/perseus": {
    "description": "Perseus, der Held, beherbergt den berühmten veränderlichen Stern Algol und den Doppelhaufen, ein beeindruckendes Paar offener Sternhaufen.",
    "fun_fact": "Algol (der Teufelsstern) galt in der Antike als böse, weil er alle 2,87 Tage auf mysteriöse Weise dunkler wird!",
    "size": "615 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Eine geschwungene Sternenkette zwischen Kassiopeia und den Plejaden, Heimat des Doppelsternhaufens und von Algol."
   },
   "constellation/phoenix": {
    "description": "Der Phoenix ist ein südliches Sternbild, das den mythischen Vogel darstellt, der aus seiner eigenen Asche emporsteigt.",
@@ -430,13 +448,15 @@
    "description": "Der Schütze (Sagittarius) zeigt in Richtung des Zentrums unserer Milchstraße, weshalb er reich an Nebeln und Sternhaufen ist.",
    "fun_fact": "Wenn du in Richtung Schütze schaust, blickst du auf Sagittarius A*, das supermassive Schwarze Loch im Zentrum unserer Galaxie!",
    "size": "867 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Halte Ausschau nach einer Teekanne aus acht Sternen. Die Milchstraße steigt wie Dampf aus ihrer Tülle auf; das Zentrum unserer Galaxie liegt direkt dahinter."
   },
   "constellation/scorpius": {
    "description": "Der Skorpion (Scorpius) ist ein markantes Tierkreissternbild mit einem unverwechselbaren gebogenen Schwanz, dominiert vom Roten Überriesen Antares.",
    "fun_fact": "In der Mythologie wurde der Skorpion am Himmel gegenüber von Orion platziert, damit der Jäger nie wieder gestochen werden würde!",
    "size": "497 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ein langer, geschwungener Haken aus Sternen mit dem roten Antares im Herzen und dem Stachel am Schwanz."
   },
   "constellation/sculptor": {
    "description": "Sculptor (der Bildhauer) wurde von Lacaille erschaffen und stellte ursprünglich ein Bildhauer-Atelier dar. Er enthält den südlichen galaktischen Pol.",
@@ -472,7 +492,8 @@
    "description": "Der Stier (Taurus) ist ein Tierkreissternbild mit den Plejaden und Hyaden-Sternhaufen und dem hellen Stern Aldebaran.",
    "fun_fact": "Der Krebsnebel im Stier ist der Überrest einer Supernova, die chinesische Astronomen im Jahr 1054 beobachteten und aufzeichneten!",
    "size": "797 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Finde das V der Hyaden mit dem orangen Aldebaran und gleich dahinter die Plejaden."
   },
   "constellation/telescopium": {
    "description": "Telescopium (das Teleskop) wurde von Lacaille geschaffen, um die Erfindung des Refraktorteleskops zu würdigen. Es liegt südlich von Schütze und Südliche Krone.",
@@ -502,13 +523,15 @@
    "description": "Der Große Bär (Ursa Major) enthält den Asterismus des Großen Wagens, eines der bekanntesten Sternmuster am nördlichen Himmel.",
    "fun_fact": "Fünf der Sterne des Großen Wagens sind physisch miteinander verbunden und bewegen sich gemeinsam als Ursa-Major-Bewegungsgruppe durch den Raum!",
    "size": "1.280 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Die sieben Sterne des Großen Wagens sind das am leichtesten erkennbare Muster am Nordhimmel. Seine beiden hinteren Sterne zeigen auf den Polarstern."
   },
   "constellation/ursa_minor": {
    "description": "Der Kleine Bär (Ursa Minor) enthält den Kleinen Wagen und Polaris, den aktuellen Polarstern am himmlischen Nordpol der Erde.",
    "fun_fact": "Wegen der Präzession wird Polaris nicht immer der Polarstern sein - in 14.000 Jahren wird Vega seinen Platz einnehmen!",
    "size": "256 Quadratgrad",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Der Kleine Wagen mit dem Polarstern am Ende seiner Deichsel. Die meisten seiner Sterne sind lichtschwach, daher ist ein dunklerer Himmel nötig."
   },
   "constellation/vela": {
    "description": "Die Segel (Vela) waren einst Teil des großen Schiffs Argo Navis, gelegen in einer reichen Region der Milchstraße.",
@@ -546,21 +569,24 @@
    "fun_fact": "Centaurus A ist einer der stärksten natürlichen Radiosender am Himmel – seine Jets schleudern Plasma mit nahezu Lichtgeschwindigkeit hinaus, und die volle Ausdehnung seiner Radiostrahlung erstreckt sich über eine Fläche, die etwa 100 Vollmonden entspricht, die hintereinander über den Himmel gelegt sind.",
    "distance": "~12 Millionen Lichtjahre",
    "size": "~123.000 Lichtjahre Durchmesser",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Im Teleskop zeigt sich ein runder Lichtschein, durchschnitten von einem dunklen Band. Am Südhimmel ist im Fernglas ein schwacher Fleck zu sehen."
   },
   "dso/coathanger": {
    "description": "Der Kleiderbügel ist ein auffälliges Asterismus aus zehn Sternen im Sternbild Vulpecula, die eine unverwechselbare Form bilden: sechs Sterne in einer geraden Linie mit vier darunter hängenden Sternen in einer Hakenform, die genau einem umgekehrten Kleiderbügel ähnelt. Es ist eines der besten Objekte für Ferngläser am Sommerhimmel und passt perfekt in ein typisches Gesichtsfeld eines Fernglases.",
    "fun_fact": "Obwohl der Kleiderbügel wie ein Sternhaufen aussieht, sind seine Sterne nicht physikalisch miteinander verbunden – sie befinden sich in sehr unterschiedlichen Entfernungen und sind einfach eine Zufallsausrichtung. Broccis Sternhaufen wurde in den 1920er Jahren von Dalmiro Brocchi katalogisiert, und das erste Weltraumteleskop, das ihn abbildete, war Hipparcos, das bestätigte, dass die Sterne nicht miteinander verwandt sind.",
    "distance": "~420 Lichtjahre (hellster Stern)",
    "size": "~1° Durchmesser",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "Im Fernglas ein umgedrehter Kleiderbügel: eine gerade Reihe aus sechs Sternen mit einem Haken aus vier Sternen darunter."
   },
   "dso/coma_star_cluster": {
    "description": "Der Sternhaufen Coma Berenices ist ein nahegelegener offener Sternhaufen mit etwa 40 Sternen, die sich locker über fast 5° des Himmels verteilen und unter dunklem Himmel leicht mit bloßem Auge als sanfter Dunst sichtbar sind. Er ist der drittnächste offene Sternhaufen zum Sonnensystem und die Quelle des Sternbildes Coma Berenices.",
    "fun_fact": "Antike Beobachter sahen diesen Sternhaufen als das Haar der ägyptischen Königin Berenice II., die der Legende nach ihre goldenen Locken als Opfer für die sichere Rückkehr ihres Mannes aus dem Krieg abschnitt. Der Ptolemäus III. ließ die ungewöhnliche Konstellation um 245 v. Chr. angeblich offiziell zu ihren Ehren benennen.",
    "distance": "288 Lichtjahre",
    "size": "~5° Durchmesser",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "Eine lockere Ansammlung lichtschwacher Sterne, etwa neun Vollmonde im Durchmesser, am besten unter dunklem Himmel. Zu groß für ein Teleskop: Mit bloßem Auge und Fernglas am besten zu sehen."
   },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1 ist ein stellarer schwarzes Loch etwa 7.200 Lichtjahre entfernt im Sternbild Schwan und eine der stärksten Röntgenquellen am Himmel. Es bildet ein Doppelsternsystem mit dem blauen Überriesen HDE 226868, die sich gegenseitig alle 5,6 Tage umkreisen. Das schwarze Loch entzieht seinem Begleiter Gas und bildet eine überheizte Akkretionsscheibe, die in Röntgenstrahlung leuchtet.",
@@ -574,7 +600,8 @@
    "fun_fact": "Mit nur 14 Millionen Jahren ist der Doppelsternhaufen außergewöhnlich jung – so jung, dass seine massereichsten Sterne noch immer als leuchtend blaue Überriesen leuchten, wobei einige bereits zu seltenen, glühend roten Überriesen entwickelt haben.",
    "distance": "~7.500 Lichtjahre",
    "size": "Jeder Sternhaufen ~70 Lichtjahre Durchmesser; das Paar durch ~1.000 Lichtjahre getrennt",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "Zwei Sternansammlungen nebeneinander, jede etwa so groß wie der Vollmond. Im Fernglas leicht zu erkennen, selbst aus der Stadt."
   },
   "dso/eta_carinae_nebula": {
    "description": "Der Eta-Carinae-Nebel (NGC 3372) ist einer der größten und hellsten Nebel am Himmel und erstreckt sich über mehr als 300 Lichtjahre. In seinem Zentrum befindet sich Eta Carinae, einer der massereichsten und leuchtkräftigsten bekannten Sterne mit einer Masse von über 100 Sonnenmassen.",
@@ -608,35 +635,40 @@
    "fun_fact": "Im Zentrum des Helix-Nebels befindet sich einer der nächstgelegenen bekannten Weißen Zwerge der Erde – ein intensiv heißer Sternrest etwa so groß wie die Erde, aber mit der Masse der Sonne. Dies ist das Schicksal, das unsere eigene Sonne in etwa fünf Milliarden Jahren erwartet.",
    "distance": "650 Lichtjahre",
    "size": "~3 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Einer der nächstgelegenen planetarischen Nebel, aber lichtschwach. Von einem dunklen Standort aus zeigt ein Fernglas einen blassen, runden Fleck von etwa der halben Größe des Vollmonds."
   },
   "dso/hyades": {
    "description": "Die Hyaden sind der nächste offene Sternhaufen zum Sonnensystem und einer der am meisten untersuchten in der Astronomie. Mit bloßem Auge sichtbar als das V-förmige Muster von Sternen, das das Gesicht des Stiers bildet, enthält er mehrere hundert Sterne, die sich über etwa 5° des Himmels verteilen.",
    "fun_fact": "Der glänzend orange Stern Aldebaran scheint sich innerhalb der Hyaden zu befinden, ist aber tatsächlich ein Objekt im Vordergrund in halber Entfernung – eine zufällige Ausrichtung. Der echte Sternhaufen ist etwa 153 Lichtjahre entfernt und enthält die ersten Sterne, deren Entfernungen vom Hipparcos-Satelliten mittels Parallaxe gemessen wurden.",
    "distance": "153 Lichtjahre",
    "size": "~5° Durchmesser",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "Ein V aus Sternen, das das Gesicht des Stiers bildet, mit dem orangefarbenen Aldebaran an einer Spitze. Im Fernglas füllt sich das Blickfeld mit seinen Sternen."
   },
   "dso/jewel_box": {
    "description": "Der Schmuckkasten (NGC 4755) ist ein junger, brillanter offener Sternhaufen im Sternbild Kreuz, mit bloßem Auge leicht als nebliger Fleck vierter Größenordnung südöstlich von Mimosa sichtbar. Durch ein Teleskop betrachtet, leuchten seine Sterne in lebhaften kontrastierenden Farben – tiefblaue Überriesen neben einem auffälligen roten Überriesen – was ihm den Namen einbrachte, den John Herschel ihm gab: ein herrliches Stück Schmuckkunst. Mit nur 14–16 Millionen Jahren ist er einer der jüngsten und farbigsten Sternhaufen am Himmel.",
    "fun_fact": "Der herausragende rote Stern des Sternhaufens, κ Crucis, ist ein roter Überriese, der so leuchtend ist, dass er die Sonne um mehr als das 100.000-fache überstrahlt – eine lebendige Erinnerung daran, dass Sternhaufen nicht alle die gleiche Farbe haben.",
    "distance": "~6.500 Lichtjahre",
    "size": "~19 Lichtjahre Durchmesser",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "Neben dem Kreuz des Südens im Fernglas ein kleiner, heller Knoten aus Sternen. Ein Teleskop zeigt ihre Farben, mit einem orangefarbenen Stern unter den blauweißen."
   },
   "dso/lmc": {
    "description": "Die Große Magellansche Wolke ist eine irreguläre Satellitengalaxie der Milchstraße, die mit bloßem Auge als ein isolierter, leuchtender Fleck am Himmel sichtbar ist. Sie ist einer unserer nächsten galaktischen Nachbarn und eine der aktivsten sternenbildenden Galaxien in der Lokalen Gruppe.",
    "fun_fact": "1987 explodierte ein Stern in der Großen Magellanschen Wolke als Supernova 1987A – die erste mit bloßem Auge sichtbare Supernova seit 1604. Neutrinos aus der Explosion erreichten die Erde drei Stunden vor dem Licht und bestätigten unsere Modelle des stellaren Kernkollapses.",
    "distance": "160.000 Lichtjahre",
    "size": "14.000 Lichtjahre Durchmesser",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "Ein abgetrenntes Stück der Milchstraße, bei dunklem Südhimmel leicht mit bloßem Auge zu erkennen. Streife mit dem Fernglas darüber, um Sternhaufen und leuchtende Wolken zu finden."
   },
   "dso/m1": {
    "description": "Der Krebsnebel ist ein Supernovaüberrest im Stier, das Ergebnis einer Sternexplosion, die chinesische Astronomen im Jahr 1054 aufzeichneten.",
    "fun_fact": "Der Krebsnebel enthält einen Pulsar, der sich 30 Mal pro Sekunde dreht - der kollabierte Kern des explodierten Sterns!",
    "distance": "6.500 Lichtjahre",
    "size": "11 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Nahe der Spitze des südlichen Horns des Stiers zeigt ein Teleskop einen schwachen ovalen Schimmer: den Überrest eines Sterns, dessen Explosion im Jahr 1054 beobachtet wurde."
   },
   "dso/m10": {
    "description": "M10 ist ein heller Kugelsternhaufen im Schlangenträger, einer der näher gelegenen Kugelsternhaufen zu unserem Sonnensystem.",
@@ -673,7 +705,8 @@
    "fun_fact": "Die Sombrerogalaxie hat ein supermassives Schwarzes Loch in ihrem Zentrum mit geschätzten 1 Milliarde Sonnenmassen!",
    "distance": "31 Millionen Lichtjahre",
    "size": "50.000 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ein Teleskop zeigt eine kleine Lichtspindel und bei ruhiger Luft und dunklem Himmel ein schmales, dunkles Band quer darüber."
   },
   "dso/m105": {
    "description": "Messier 105 ist eine elliptische Galaxie im Löwen, die größte elliptische im Messier-Katalog außerhalb des Virgo-Galaxienhaufens.",
@@ -711,7 +744,8 @@
    "fun_fact": "M11 enthält fast 3.000 Sterne auf engem Raum und bietet einen spektakulären Anblick durch Teleskope!",
    "distance": "6.200 Lichtjahre",
    "size": "20 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Im Fernglas ein kleiner, heller, fächerförmiger Schimmer in einem sternreichen Abschnitt der Milchstraße. Ein Teleskop zeigt Hunderte von Sternen, wie ein Schwarm fliegender Enten."
   },
   "dso/m110": {
    "description": "M110 ist eine elliptische Zwerggalaxie und Satellit der Andromedagalaxie, das letzte Objekt, das dem Messier-Katalog hinzugefügt wurde.",
@@ -732,7 +766,8 @@
    "fun_fact": "1974 wurde die Arecibo-Botschaft in Richtung M13 gesendet - ein Versuch, außerirdische Intelligenz zu kontaktieren!",
    "distance": "22.200 Lichtjahre",
    "size": "145 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Im Fernglas eine verwaschene Kugel wie ein unscharfer Stern, an einer Seite des Schlusssteins des Herkules. Ein Teleskop beginnt, seinen Rand in Sterne aufzulösen."
   },
   "dso/m14": {
    "description": "M14 ist ein Kugelsternhaufen im Schlangenträger mit mehreren Hunderttausend Sternen.",
@@ -746,21 +781,24 @@
    "fun_fact": "M15 könnte ein zentrales Schwarzes Loch von etwa 4.000 Sonnenmassen enthalten, was allerdings noch umstritten ist!",
    "distance": "33.600 Lichtjahre",
    "size": "175 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Vor der Nase des Pegasus, ein kleiner, verwaschener Stern im Fernglas, mit einem hellen, konzentrierten Kern im Teleskop."
   },
   "dso/m16": {
    "description": "Der Adlernebel ist ein Sternentstehungsnebel in der Schlange, berühmt für die vom Hubble-Teleskop aufgenommenen Säulen der Schöpfung.",
    "fun_fact": "Die Säulen der Schöpfung in M16 sind etwa 5 Lichtjahre hoch und werden langsam durch Strahlung naher Sterne erodiert!",
    "distance": "7.000 Lichtjahre",
    "size": "70 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Im Fernglas zeigt sich ein kleiner Sternhaufen, eingehüllt in schwachen Dunst. Die berühmten Säulen der Schöpfung darin sind etwas für Fotos, nicht fürs Okular."
   },
   "dso/m17": {
    "description": "Der Omeganebel (auch Schwanennebel) ist ein Sternentstehungsgebiet im Schützen, einer der hellsten Emissionsnebel.",
    "fun_fact": "Der Omeganebel enthält einen offenen Sternhaufen mit etwa 800 jungen Sternen, die in seinem Gas und Staub verborgen sind!",
    "distance": "5.500 Lichtjahre",
    "size": "15 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "An einem dunklen Standort im Fernglas ein heller Balken aus leuchtendem Gas mit einem Haken an einem Ende, wie ein Schwan."
   },
   "dso/m18": {
    "description": "Messier 18 ist ein kleiner offener Sternhaufen junger Sterne im Schützen, auch bekannt als Schwarzer Schwan-Haufen.",
@@ -779,14 +817,16 @@
    "fun_fact": "M2 enthält etwa 150.000 Sterne und hat einen Durchmesser von 175 Lichtjahren - einer der größten Kugelsternhaufen!",
    "distance": "37.500 Lichtjahre",
    "size": "175 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Im Fernglas ein verwaschener Stern in einem leeren Teil des Wassermanns. Ein Teleskop zeigt einen großen, hellen Kern."
   },
   "dso/m20": {
    "description": "Der Trifidnebel ist eine Kombination aus Emissions-, Reflexions- und Dunkelnebel im Schützen, durch dunkle Staubbahnen unterteilt.",
    "fun_fact": "Der Trifidnebel zeigt drei verschiedene Nebeltypen in einem Objekt: rote Emission, blaue Reflexion und dunkle Absorption!",
    "distance": "5.200 Lichtjahre",
    "size": "20 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Knapp nördlich des Lagunennebels ein schwacher Schimmer um einen Stern. Ein Teleskop zeigt bei dunklem Himmel dunkle Bänder, die ihn dreiteilen."
   },
   "dso/m21": {
    "description": "M21 ist ein kompakter offener Sternhaufen im Schützen, der sich knapp eine halbe Grad nördlich des Trifid-Nebels (M20) befindet und die beiden zu einer beeindruckenden Fernglas-Paarung macht. Der Haufen enthält etwa 57 Sterne, die in einem kleineren Feld konzentriert sind als viele Messier-Haufen, mit mehreren hellen blauweißen Sternen als dominante Mitglieder.",
@@ -799,7 +839,8 @@
    "fun_fact": "M22 war einer der ersten entdeckten Kugelsternhaufen, gefunden von Abraham Ihle im Jahr 1665!",
    "distance": "10.600 Lichtjahre",
    "size": "70 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Knapp über dem Deckel der Teekanne des Schützen, ein heller, runder Schimmer im Fernglas. Ein Teleskop löst seine Ränder in Sterne auf."
   },
   "dso/m23": {
    "description": "M23 ist ein reichhaltiger offener Sternhaufen im Schützen, eingebettet in die dichten Sternfelder der sommerlichen Milchstraße. Etwa 150 Sterne sind über ein halbgradiges Feld in Ferngläsern verteilt, was ihn zu einem großzügigen Fernglasobjekt in derselben Himmelsgegend wie viele andere Messier-Objekte macht.",
@@ -830,7 +871,8 @@
    "fun_fact": "Der Hantelnebel wurde 1764 von Charles Messier entdeckt und war damit der erste jemals entdeckte planetarische Nebel!",
    "distance": "1.360 Lichtjahre",
    "size": "2,5 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Im Fernglas ein schwacher, kleiner, leicht quadratischer Schimmer. Ein Teleskop zeigt seine Apfelbutzenform: das Gas, das ein sterbender Stern abgestoßen hat."
   },
   "dso/m28": {
    "description": "M28 ist ein kompakter Kugelsternhaufen im Schützen, gelegen in der Nähe des hellen Sterns Lambda Sagittarii in den reichen Sommersternenfeldern. Mit einer Helligkeit von 6,9 ist er ein lohnendes Fernglas-Ziel und ist in kleinen Teleskopen gut aufgelöst, wobei ein heller verdichteter Kern von einem mäßigen Sternenhalo umgeben ist.",
@@ -849,7 +891,8 @@
    "fun_fact": "M3 enthält etwa 500.000 Sterne und ist schätzungsweise 11,4 Milliarden Jahre alt!",
    "distance": "33.900 Lichtjahre",
    "size": "180 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Auf halbem Weg zwischen Arktur und Cor Caroli zeigt sich im Fernglas ein kleiner, runder, verschwommener Schimmer. Ein Teleskop beginnt, ihn in Sterne aufzulösen."
   },
   "dso/m30": {
    "description": "M30 ist ein kompakter Kugelsternhaufen im Steinbock — ein schönes Objekt in kleinen Teleskopen, das einen hellen, verdichteten Kern und schwache äußere Sternenketten zeigt. Mit einer Helligkeit von 7,5 erfordert er dunkle Himmel für Ferngläser und belohnt ein kleines Teleskop mit seinem teilweise aufgelösten äußeren Halo.",
@@ -863,7 +906,8 @@
    "distance": "2,5 Millionen Lichtjahre",
    "size": "220.000 Lichtjahre Durchmesser",
    "mass": "1,5 Billionen Sonnenmassen",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "Von einem dunklen Standort aus für das bloße Auge ein schwacher, länglicher Fleck. Im Fernglas zeigt sich ein heller Kern in einem langen ovalen Leuchten: Licht, das vor 2,5 Millionen Jahren von dort aufgebrochen ist."
   },
   "dso/m32": {
    "description": "M32 ist eine kompakte elliptische Zwerggalaxie und enger Satellit der Andromedagalaxie.",
@@ -877,7 +921,8 @@
    "fun_fact": "Die Dreiecksgalaxie könnte gravitativ an die Andromedagalaxie gebunden sein - als entfernter Satellit!",
    "distance": "2,7 Millionen Lichtjahre",
    "size": "60.000 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ein großer, sehr lichtschwacher, runder Schimmer, der einen wirklich dunklen Himmel braucht. Schau leicht daran vorbei: Der Rand deines Blickfelds ist empfindlicher."
   },
   "dso/m34": {
    "description": "M34 ist ein heller, zerstreuter offener Sternhaufen im Perseus, der mit Ferngläsern leicht als reiche Ansammlung von Sternen gegen die winterliche Milchstraße zu sehen ist. Seine etwa 400 Sterne bedecken eine Fläche, die fast so breit wie der Vollmond ist, mit einer Handvoll breiter Doppelsterne, die für sorgfältige Beobachter mit Ferngläsern sichtbar sind.",
@@ -890,7 +935,8 @@
    "fun_fact": "M35 enthält etwa 200 Sterne und erscheint neben dem viel älteren Sternhaufen NGC 2158 im selben Gesichtsfeld!",
    "distance": "2.800 Lichtjahre",
    "size": "24 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Zu Füßen der Zwillinge zeigt das Fernglas einen sternreichen Haufen, etwa so groß wie der Vollmond."
   },
   "dso/m36": {
    "description": "M36 ist der kleinste und jüngste der drei offenen Sternhaufen, die Messier im Sternbild Auriga katalogisierte. Seine etwa 60 Sterne sind in einem engen, glitzernden Feld zusammengefasst, das in Ferngläsern sichtbar ist und in einem kleinen Teleskop gut in einzelne Sterne aufgelöst wird, dominiert von heißen blauweißen Sternen.",
@@ -921,7 +967,8 @@
    "fun_fact": "M4 enthält einen Weißen Zwerg, der auf 13 Milliarden Jahre geschätzt wird - einer der ältesten bekannten Sterne der Milchstraße!",
    "distance": "7.200 Lichtjahre",
    "size": "75 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ein runder, sanfter Schimmer direkt neben dem roten Antares, im Fernglas leicht zu finden. Ein Teleskop zeigt einen Balken aus Sternen quer durch seine Mitte."
   },
   "dso/m40": {
    "description": "M40 ist einzigartig im Messier-Katalog – es ist weder ein Nebel, noch ein Sternhaufen oder eine Galaxie, sondern ein weites Doppelsternsystem. Messier katalogisierte es 1764, während er nach einem von Johann Hevelius in der Großen Bärin gemeldeten Nebel suchte, fand aber nur dieses Sternenpaar und verzeichnete es, damit zukünftige Beobachter es nicht mit etwas Interessanterem verwechseln würden.",
@@ -940,7 +987,8 @@
    "fun_fact": "Der Orionnebel ist eine Sternkinderstube, in der gerade jetzt neue Sterne geboren werden. Über 700 Sterne entstehen darin!",
    "distance": "1.344 Lichtjahre",
    "size": "24 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Der mittlere „Stern“ im Schwert des Orion sieht für das Auge unscharf aus. Ein Fernglas zeigt eine leuchtende Wolke; ein kleines Teleskop zeigt vier Sterne in ihrem Zentrum, das Trapez."
   },
   "dso/m43": {
    "description": "De Mairans Nebel ist ein abgelöster Teil des großen Orion-Nebel-Komplexes, getrennt von M42 durch eine dunkle Staubspur, aber Teil derselben riesigen Molekülwolke. Benannt nach dem französischen Astronomen Jean-Jacques Dortous de Mairan, der ihn 1731 entdeckte, ist es ein Emissionsnebel, der durch den heißen jungen Stern NU Orionis ionisiert wird, der in seinem Zentrum eingebettet ist.",
@@ -953,14 +1001,16 @@
    "fun_fact": "Antike Astronomen nutzten die Sichtbarkeit des Bienenkorbhaufens zur Wettervorhersage - war er unsichtbar, kam Regen!",
    "distance": "577 Lichtjahre",
    "size": "15 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Unter dunklem Himmel für das Auge ein schwacher, nebliger Fleck. Im Fernglas löst er sich in einen Schwarm aus ein paar Dutzend Sternen auf, breiter als der Vollmond."
   },
   "dso/m45": {
    "description": "Die Plejaden sind ein offener Sternhaufen im Stier, auch als Siebengestirn bekannt, seit der Antike mit bloßem Auge sichtbar.",
    "fun_fact": "Die Plejaden gehören zu den erdnächsten Sternhaufen und wurden von praktisch jeder antiken Zivilisation erkannt!",
    "distance": "444 Lichtjahre",
    "size": "17 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Eine winzige, kompakte Schöpfkelle aus sechs oder sieben Sternen, selbst aus der Stadt gut zu sehen. Ein Fernglas zeigt Dutzende weitere, blauweiß und funkelnd."
   },
   "dso/m46": {
    "description": "M46 ist ein reichhaltiger, dichter offener Sternhaufen im Sternbild Puppis mit etwa 500 Sternen, die in einem weiten Feld gepackt sind. Er ist beeindruckend in Ferngläsern und wunderschön in kleinen Teleskopen. Ein bemerkenswerter Bonus schwebt an seinem nördlichen Rand: NGC 2438, ein kleiner Planetarischer Nebel, der in den Sternhaufen eingebettet zu sein scheint – eine dramatische Sichtlinienkoinzidenz.",
@@ -992,7 +1042,8 @@
    "fun_fact": "M5 enthält über 100.000 Sterne und hat eine der höchsten Zahlen bekannter veränderlicher Sterne aller Kugelsternhaufen!",
    "distance": "24.500 Lichtjahre",
    "size": "165 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Im Fernglas ein verwaschener Stern. Ein Teleskop zeigt einen hellen Kern und einen Halo aus Sternen."
   },
   "dso/m50": {
    "description": "M50 ist ein heller offener Sternhaufen im Einhorn, der etwa 200 Sterne enthält, die in einem auffälligen kompakten Feld für Ferngläser und kleine Teleskope gepackt sind. Er lässt sich leicht auf einer Linie zwischen Sirius und Prokyon finden und enthält einen bemerkenswerten roten Riesen – ein warmes orangefarbenes Leuchtfeuer, das unter den blauweißen Sternen des Haufens lebhaft hervortritt.",
@@ -1005,7 +1056,8 @@
    "fun_fact": "Die Strudelgalaxie war die erste Galaxie, bei der eine Spiralstruktur erkannt wurde, entdeckt von Lord Rosse im Jahr 1845!",
    "distance": "23 Millionen Lichtjahre",
    "size": "76.000 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Nahe dem Ende der Deichsel des Großen Wagens zeigt ein Teleskop zwei runde, ungleich große Lichtflecke: die Galaxie und ihren Begleiter."
   },
   "dso/m52": {
    "description": "M52 ist ein reichhaltiger offener Sternhaufen in der Kassiopeia mit etwa 200 Sternen, die in einer kompakten Region der nördlichen Milchstraße gepackt sind. Es ist ein schöner Fernglas-Sternhaufen und zeigt ein wunderschönes, dichtes Sternfeld in kleinen Teleskopen, wobei ein auffallend hellerer orangefarbener Stern in der Nähe der südlichen Kante des Haufens hervorragt.",
@@ -1043,7 +1095,8 @@
    "fun_fact": "Der Ringnebel dehnt sich mit etwa 20 km/s aus und wird sich in den nächsten 10.000 Jahren im Weltraum auflösen!",
    "distance": "2.300 Lichtjahre",
    "size": "1,3 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Zwischen den beiden unteren Sternen des kleinen Parallelogramms der Leier. Ein kleines Teleskop zeigt einen winzigen, blassen Rauchring."
   },
   "dso/m58": {
    "description": "Messier 58 ist eine Balkenspiralgalaxie in der Jungfrau und eines der hellsten Mitglieder des Virgo-Galaxienhaufens.",
@@ -1062,7 +1115,8 @@
    "fun_fact": "M6 ist etwa 100 Millionen Jahre alt und enthält über 300 Sterne, darunter den orangefarbenen Riesen BM Scorpii!",
    "distance": "1.600 Lichtjahre",
    "size": "25 Lichtjahre Durchmesser",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "In der Nähe von M7, ein kleinerer Sternhaufen, der im Fernglas als Sterngruppe erscheint, die ein wenig wie ein Schmetterling geformt ist."
   },
   "dso/m60": {
    "description": "Messier 60 ist eine riesige elliptische Galaxie in der Jungfrau, die dritthellste riesige elliptische Galaxie im Virgo-Galaxienhaufen.",
@@ -1092,14 +1146,16 @@
    "fun_fact": "Die äußeren Regionen von M64 rotieren in die entgegengesetzte Richtung wie die inneren - wahrscheinlich von einer früheren Galaxienverschmelzung!",
    "distance": "17 Millionen Lichtjahre",
    "size": "70.000 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ein Teleskop zeigt ein helles, ovales Leuchten; größere zeigen einen dunklen Fleck neben dem Kern: das „schwarze Auge“."
   },
   "dso/m65": {
    "description": "M65 ist eine Spiralgalaxie im Löwen, Teil des berühmten Leo-Tripletts zusammen mit M66 und NGC 3628.",
    "fun_fact": "Die Galaxien des Leo-Tripletts interagieren gravitativ, was Gezeitenschweife und verzerrte Strukturen verursacht!",
    "distance": "35 Millionen Lichtjahre",
    "size": "90.000 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Unter dem Hinterbein des Löwen zeigt ein Teleskop zwei schwache Ovale nebeneinander, M65 und M66."
   },
   "dso/m66": {
    "description": "M66 ist das größte Mitglied des Leo-Tripletts, eine Spiralgalaxie mit asymmetrischen Spiralarmen.",
@@ -1131,7 +1187,8 @@
    "fun_fact": "M7 wurde erstmals von Ptolemaeus im Jahr 130 n. Chr. aufgezeichnet und wird seit fast 2.000 Jahren beobachtet!",
    "distance": "980 Lichtjahre",
    "size": "25 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ein heller, lockerer Sternhaufen nahe dem Schwanz des Skorpions, mit bloßem Auge leicht zu sehen. Ein Fernglas zeigt Dutzende Sterne vor der Milchstraße."
   },
   "dso/m70": {
    "description": "M70 ist ein kompakter Kugelsternhaufen im Schützen, der seinem nahen Zwilling M69 in Erscheinung und Entfernung sehr ähnelt. Mit einer Helligkeit von 8,1 ist er ein schönes Objekt für kleine Teleskope, das einen kompakten Kern und Andeutungen von Auflösung im äußeren Halo zeigt. Er sitzt nur 2° von M69 entfernt und beide können im gleichen Feldstecher-Gesichtsfeld erfasst werden.",
@@ -1199,7 +1256,8 @@
    "fun_fact": "Der Lagunennebel enthält Herschel 36, einen der massereichsten und leuchtkräftigsten bekannten Sterne!",
    "distance": "4.100 Lichtjahre",
    "size": "55 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Über dem Ausguss der Teekanne des Schützen ein nebliger Fleck, drei Vollmonde lang, mit einem kleinen Sternhaufen darin. An einem dunklen Ort mit bloßem Auge sichtbar."
   },
   "dso/m80": {
    "description": "M80 ist einer der dichtesten Kugelsternhaufen in der Milchstraße, eine kompakte, reiche Ansammlung von mehreren hunderttausend Sternen im Skorpion. Mit einer Helligkeit von 7,2 ist er ein ausgezeichnetes Ziel für Ferngläser und zeigt in kleinen Teleskopen einen brillanten, hochkonzentrierten Kern.",
@@ -1212,7 +1270,8 @@
    "fun_fact": "M81 interagiert gravitativ mit der Nachbargalaxie M82 und löst dort intensive Sternentstehung aus!",
    "distance": "12 Millionen Lichtjahre",
    "size": "90.000 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Unter dunklem Himmel zeigt ein Fernglas einen kleinen ovalen Schimmer, mit der lichtschwächeren, zigarrenförmigen M82 im selben Blickfeld: zwei Galaxien in 12 Millionen Lichtjahren Entfernung."
   },
   "dso/m82": {
    "description": "Die Zigarrengalaxie ist eine Starburst-Galaxie im Großen Bären, bekannt für ihre Kantenlage und intensive Sternentstehung.",
@@ -1286,7 +1345,8 @@
    "fun_fact": "M92 ist einer der ältesten Kugelsternhaufen mit etwa 13,8 Milliarden Jahren - fast so alt wie das Universum!",
    "distance": "26.700 Lichtjahre",
    "size": "109 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Neben M13 im Herkules oft übersehen: ein kleineres, rundes Leuchten im Fernglas."
   },
   "dso/m93": {
    "description": "M93 ist ein heller, kompakter offener Sternhaufen im Puppis, der in der reichen südlichen Milchstraße liegt und leicht mit Ferngläsern zu finden ist. Seine etwa 80 Sterne sind in einer auffälligen Keil- oder Schmetterlingsform angeordnet und enthalten mehrere heiße blaue Überriesen, was ihn zu einem der attraktiveren offenen Sternhaufen am Winterhimmel macht.",
@@ -1336,7 +1396,8 @@
    "fun_fact": "47 Tucanae ist eine kosmische Pulsar-Fabrik: Astronomen haben darin mindestens 35 Millisekunden-Pulsare gefunden, die sich hunderte Male pro Sekunde drehen – mehr als in jedem anderen bekannten Kugelsternhaufen – das Ergebnis von stellaren Nahbegegnungen, die alte Neutronensterne durch Beschleunigung recyceln.",
    "distance": "~14.500 Lichtjahre",
    "size": "~120 Lichtjahre Durchmesser",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Neben der Kleinen Magellanschen Wolke, mit bloßem Auge ein verwaschener Stern. Ein Fernglas zeigt einen hellen, konzentrierten Lichtball."
   },
   "dso/ngc_2903": {
    "description": "NGC 2903 ist eine helle Balkenspiralgalaxie im Löwen, oft \"das Messier-Objekt, das Messier verpasst hat\" genannt – sie ist eine der prominentesten Galaxien am Himmel, die nicht in seinem berühmten Katalog enthalten ist. Mit einer Helligkeit von 8,9 ist sie leicht mit Ferngläsern sichtbar und zeigt in mittleren Teleskopen eine wunderbare Spiralstruktur.",
@@ -1350,35 +1411,40 @@
    "fun_fact": "1864 richtete der Astronom William Huggins ein Spektroskop auf den Katzenauge-Nebel und stellte fest, dass er aus leuchtendem Gas bestand und nicht aus unaufgelösten Sternen – das erste Mal, dass die Natur eines Planetarischen Nebels bestätigt wurde. Diese Entdeckung begründete das Feld der Nebel-Spektroskopie und widerlegte die damals vorherrschende Ansicht, dass alle Nebel entfernte Sternhaufen seien.",
    "distance": "~3.300 Lichtjahre",
    "size": "~0,5 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ein kleines Teleskop zeigt eine winzige blaugrüne Scheibe, heller als die meisten planetarischen Nebel."
   },
   "dso/north_america_nebula": {
    "description": "Der Nordamerika-Nebel (NGC 7000) ist ein großer Emissionsnebel im Schwan, dessen Form bemerkenswert dem Kontinent Nordamerika ähnelt, komplett mit einer Golf-von-Mexiko-Region. Mit einer Ausdehnung von etwa 120 Bogenminuten – ungefähr viermal der Durchmesser des Vollmonds – liegt er etwa 2.600 Lichtjahre entfernt und ist über 100 Lichtjahre breit.",
    "fun_fact": "Trotz ihrer visuellen Helligkeit von 4 ist der Nebel zu groß und diffus, um ihn unter den meisten Himmelsbedingungen mit bloßem Auge zu sehen – doch auf Fotografien offenbart er sich wunderbar und zeigt die Cygnus Wall, einen dichten Bogen intensiver Sternentstehung entlang seiner südlichen Kante.",
    "distance": "~2.590 Lichtjahre",
    "size": "~140 Lichtjahre Durchmesser",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "In der Nähe von Deneb, ein großes, sehr schwaches Leuchten in Form Nordamerikas, das einen wirklich dunklen Himmel braucht. Für die meisten Teleskope ist es zu groß."
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri ist der größte und massivste Kugelsternhaufen, der die Milchstraße umkreist. Er enthält etwa 10 Millionen Sterne, die in eine Sphäre von etwa 150 Lichtjahren Durchmesser gepackt sind. Er ist mit bloßem Auge als unscharfer Stern im Sternbild Zentaurus leicht sichtbar und löst sich durch Ferngläser oder ein beliebiges Teleskop in eine atemberaubende Sternenkugel auf.",
    "fun_fact": "Im Gegensatz zu typischen Kugelsternhaufen enthält Omega Centauri Sterne vieler verschiedener Alter und chemischer Zusammensetzungen – ein Zeichen dafür, dass es möglicherweise der entblößte Kern einer Zwerggalaxie ist, die vor Milliarden von Jahren von der Milchstraße zerrissen und verschluckt wurde. Es könnte sogar ein zentrales Schwarzes Loch mittlerer Masse beherbergen.",
    "distance": "17.090 Lichtjahre",
    "size": "~150 Lichtjahre Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Der größte Kugelsternhaufen am Himmel. Für das bloße Auge ein verschwommener Stern, im Fernglas ein großer, runder Schimmer und im Teleskop eine Fülle von Sternen."
   },
   "dso/saturn_nebula": {
    "description": "Der Saturnnebel ist ein Planetarischer Nebel im Wassermann, benannt nach seiner Ähnlichkeit mit dem Planeten Saturn – Ausläufer, sogenannte Ansae, ragen von beiden Seiten wie Ringgriffe hervor und sind in mittleren Teleskopen sichtbar. Mit einer Helligkeit von 8,0 ist er einer der hellsten Planetarischen Nebel am Himmel und zeigt in größeren Instrumenten eine komplexe Struktur.",
    "fun_fact": "William Herschel entdeckte den Saturnnebel 1782 und bemerkte das Saturn-ähnliche Aussehen. Moderne Beobachtungen zeigen mindestens vier unterschiedliche Gasschalen um den zentralen weißen Zwerg, die mehrere Phasen des Massenverlusts in den letzten Stadien des Sternlebens widerspiegeln.",
    "distance": "~5.000 Lichtjahre",
    "size": "~1 Lichtjahr Durchmesser",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Im Teleskop ein kleines, helles, blaugrünes Oval. Größere Teleskope zeigen die lichtschwachen Ausläufer, die ihm seinen Namen gaben."
   },
   "dso/sculptor_galaxy": {
    "description": "Die Sculptor-Galaxie ist eine der hellsten und schönsten kantengerichteten Spiralgalaxien, die von der Erde aus sichtbar sind. Sie erscheint als ein längliches Leuchten im südlichen Sternbild Sculptor. Sie ist eine der nächsten Starburst-Galaxien – eine Galaxie, die einen intensiven Ausbruch der Sternentstehung durchläuft – die für Amateurastronomen mit Ferngläsern unter dunklem Himmel sichtbar sind.",
    "fun_fact": "Die Sculptor-Galaxie ist eines der hellsten Mitglieder der Sculptor-Gruppe – der Galaxiengruppe, die unserer eigenen Lokalen Gruppe am nächsten liegt. Ihre zentrale Starburst-Region erzeugt neue Sterne mit einer Rate, die mehrmals höher ist als in der Milchstraße, angetrieben durch frühere Wechselwirkungen mit benachbarten Galaxien.",
    "distance": "11,4 Millionen Lichtjahre",
    "size": "~90.000 Lichtjahre Durchmesser",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "Bei dunklem Himmel zeigt das Fernglas einen schwachen, länglichen Streifen. Ein Teleskop zeigt ein langes, fleckiges Oval."
   },
   "dso/sgr_a_star": {
    "description": "Sagittarius A* (Sgr A*) ist das supermassive schwarze Loch im Zentrum der Milchstraße, das sich 26.000 Lichtjahre entfernt in Richtung des Schützen befindet. Mit einer Masse von etwa 4 Millionen Sonnenmassen, die in eine Region komprimiert ist, die kleiner als unser Sonnensystem ist, ist es so dicht, dass nicht einmal Licht seinen Ereignishorizont verlassen kann.",
@@ -1392,7 +1458,8 @@
    "fun_fact": "Durch das Studium von Cepheiden-Veränderlichen im SMC in den Jahren 1908–12 entdeckte Henrietta Swan Leavitt das Perioden-Leuchtkraft-Gesetz — den Durchbruch, der Astronomen erstmals ermöglichte, Entfernungen im Universum zu messen!",
    "distance": "200.000 Lichtjahre",
    "size": "7.000 Lichtjahre Durchmesser",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "Am dunklen Südhimmel mit bloßem Auge eine kleine Lichtwolke: eine etwa 200.000 Lichtjahre entfernte Nachbargalaxie."
   },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB) ist eine wiederkehrende Nova in Corona Borealis – ein Doppelsternsystem aus einem roten Riesen und einem weißen Zwerg. Der weiße Zwerg sammelt periodisch genug Wasserstoff von seinem Begleiter an, um eine thermonukleare Explosion auszulösen.",
@@ -1405,7 +1472,8 @@
    "fun_fact": "Wenn der Tarantelnebel so nah wäre wie der Orionnebel, wäre er hell genug, um nachts Schatten zu werfen, und würde die Hälfte des sichtbaren Himmels einnehmen!",
    "distance": "163.000 Lichtjahre",
    "size": "600 Lichtjahre Durchmesser",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "Ein verwaschener Knoten in der Großen Magellanschen Wolke, hell genug, um ihn im Fernglas zu sehen, obwohl er in einer anderen Galaxie liegt."
   },
   "dso/ton_618": {
    "description": "TON 618 ist ein hyperleuchtkräftiger Quasar nahe der Grenze zwischen den Jagdhunden (Canes Venatici) und dem Haupthaar der Berenike (Coma Berenices), der von einem der massereichsten bekannten Schwarzen Löcher angetrieben wird, das auf etwa 40 Milliarden Sonnenmassen geschätzt wird. Wenn Gas hineinfällt, leuchtet der Quasar mit dem Licht von rund 140 Billionen Sonnen.",
@@ -1739,7 +1807,8 @@
    "size": "7,3 Sonnenradien",
    "mass": "6,7 Sonnenmassen",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Das Ende des langen Flusses Eridanus, ein heller blau-weißer Stern des Südhimmels."
   },
   "star/acrux": {
    "description": "Acrux (Alpha Crucis) ist der hellste Stern im Kreuz des Südens und der dreizehnthellste Stern am Himmel.",
@@ -1748,7 +1817,8 @@
    "size": "7,8 Sonnenradien",
    "mass": "18 Sonnenmassen",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Der Fuß des Kreuzes des Südens und sein hellster Stern. Ein kleines Teleskop trennt ihn in zwei Sterne."
   },
   "star/adhara": {
    "description": "Adhara (Epsilon Canis Majoris) ist der zweithellste Stern im Großen Hund, nach Sirius.",
@@ -1775,7 +1845,8 @@
    "size": "44 Sonnenradien",
    "mass": "1,2 Sonnenmassen",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Das orangefarbene Auge des Stiers, an einer Spitze der V-förmigen Hyaden."
   },
   "star/alderamin": {
    "description": "Alderamin ist der hellste Stern im Kepheus (der König). Sein Name stammt aus dem Arabischen und bedeutet \"der rechte Arm\".",
@@ -1811,7 +1882,8 @@
    "size": "2,7 Sonnenradien",
    "mass": "3,2 Sonnenmassen",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Der „Teufelsstern“ im Perseus. Alle 2 Tage und 21 Stunden sinkt seine Helligkeit für einige Stunden auf ein Drittel, wenn ein lichtschwächerer Begleiter vor ihm vorbeizieht."
   },
   "star/alhena": {
    "description": "Alhena markiert den Fuß des Pollux, einem der Zwillinge in den Zwillingen. Es ist ein heller weißer Unterriese und einer der prominentesten Sterne der Zwillinge.",
@@ -1901,7 +1973,8 @@
    "size": "1,8 Sonnenradien",
    "mass": "1,8 Sonnenmassen",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Die südliche Ecke des Sommerdreiecks, auf beiden Seiten dicht flankiert von je einem schwächeren Stern."
   },
   "star/ankaa": {
    "description": "Ankaa ist der hellste Stern im Phönix, einem Sternbild, das am besten von der südlichen Hemisphäre aus zu sehen ist. Sein Name stammt vom arabischen Wort für \"der Phönix.\"",
@@ -1919,7 +1992,8 @@
    "size": "~680 Sonnenradien",
    "mass": "~12 Sonnenmassen",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "Das rote Herz des Skorpions. Sein Name bedeutet „Rivale des Mars“, und er kann so rot aussehen wie der Planet."
   },
   "star/arcturus": {
    "description": "Arcturus ist der hellste Stern der nördlichen Hemisphäre, ein orangefarbener Riese im Sternbild Bootes (dem Bärenhüter).",
@@ -1928,7 +2002,8 @@
    "size": "26 Sonnenradien",
    "mass": "1,1 Sonnenmassen",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Folge der Krümmung der Deichsel des Großen Wagens: „im Bogen zu Arktur“. Seine warme orange Farbe ist leicht zu erkennen."
   },
   "star/arneb": {
    "description": "Arneb ist der hellste Stern im Lepus (dem Hasen), dem Sternbild, das unter Orions Füßen kauert. Es ist ein seltener weißer Überriese.",
@@ -1946,7 +2021,8 @@
    "size": "~900 Sonnenradien",
    "mass": "~12 Sonnenmassen",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "Orions Schulter. Vergleiche das Orangerot mit dem blau-weißen Rigel in der gegenüberliegenden Ecke des Orion."
   },
   "star/canopus": {
    "description": "Canopus ist der zweithellste Stern am Nachthimmel. Er ist hauptsächlich von der Südhalbkugel aus sichtbar.",
@@ -1955,7 +2031,8 @@
    "size": "72 Sonnenradien",
    "mass": "8,0 Sonnenmassen",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Der zweithellste Stern am Nachthimmel, strahlend weiß, am besten von der Südhalbkugel aus zu sehen."
   },
   "star/capella": {
    "description": "Capella ist der hellste Stern im Fuhrmann (Auriga) und der sechsthellste am Nachthimmel. Es ist eigentlich ein System aus vier Sternen.",
@@ -1964,7 +2041,8 @@
    "size": "12 Sonnenradien",
    "mass": "2,6 Sonnenmassen",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Ein heller gelber Stern, von derselben Farbe wie die Sonne, an Winterabenden im Norden hoch über uns."
   },
   "star/caph": {
    "description": "Caph ist der zweithellste Stern in der Kassiopeia und bildet den rechtesten Punkt der ikonischen W-Form. Sein Name bedeutet \"die Handfläche\" auf Arabisch.",
@@ -1982,7 +2060,8 @@
    "size": "2,4 Sonnenradien",
    "mass": "2,8 Sonnenmassen",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Einer der Zwillinge im gleichnamigen Sternbild, neben dem helleren Pollux. Ein kleines Teleskop trennt ihn in zwei eng stehende weiße Sterne."
   },
   "star/deneb": {
    "description": "Deneb markiert den Schwanz von Cygnus (dem Schwan). Er ist Teil des Sommerdreiecks zusammen mit Vega und Altair.",
@@ -1991,7 +2070,8 @@
    "size": "~200 Sonnenradien",
    "mass": "~19 Sonnenmassen",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Der Schwanz des Schwans und die lichtschwächste Ecke des Sommerdreiecks, und doch mehrere zehntausend Mal heller als die Sonne. Er wirkt nur so lichtschwach, weil er so weit entfernt ist."
   },
   "star/denebola": {
    "description": "Denebola markiert den Schwanz des Löwen (Leo). Sein Name bedeutet auf Arabisch wörtlich \"Schwanz des Löwen\".",
@@ -2050,7 +2130,8 @@
    "size": "1,8 Sonnenradien",
    "mass": "1,9 Sonnenmassen",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Ein einzelner heller Stern tief am Südhimmel ohne helle Nachbarn, wodurch er leicht zu erkennen ist."
   },
   "star/hadar": {
    "description": "Hadar (Beta Centauri) ist der zweithellste Stern im Zentauren und der elfthellste am Nachthimmel.",
@@ -2277,7 +2358,8 @@
    "size": "~44 Sonnenradien",
    "mass": "~5,4 Sonnenmassen",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Folge den beiden äußeren Sternen im Kasten des Großen Wagens, um ihn zu finden. Er bewegt sich die ganze Nacht kaum, während jeder andere Stern um ihn kreist."
   },
   "star/pollux": {
    "description": "Pollux ist der hellere der Zwillingssterne in den Zwillingen. Im Gegensatz zu Castor ist er ein einzelner orangefarbener Riesenstern.",
@@ -2313,7 +2395,8 @@
    "size": "4,4 Sonnenradien",
    "mass": "3,8 Sonnenmassen",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Der helle Stern am Fuß des spiegelverkehrten Fragezeichens, das den Kopf des Löwen bildet."
   },
   "star/rigel": {
    "description": "Rigel ist ein Blauer Überriese, der den Fuß des Orion markiert. Obwohl er weiter entfernt ist als Betelgeuse, erscheint er ähnlich hell.",
@@ -2322,7 +2405,8 @@
    "size": "~79 Sonnenradien",
    "mass": "~23 Sonnenmassen",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Orions blau-weißer Fuß. Vergleiche seine Farbe mit dem orangeroten Beteigeuze auf der anderen Seite des Sternbilds."
   },
   "star/rigil_kentaurus_a": {
    "description": "Alpha Centauri ist das nächstgelegene Sternsystem zur Sonne und besteht aus drei Sternen, darunter Proxima Centauri.",
@@ -2376,7 +2460,8 @@
    "size": "1,7 Sonnenradien",
    "mass": "2,1 Sonnenmassen",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Der hellste Stern am Nachthimmel. Tief am Himmel funkelt er in farbigen Blitzen, weil die Luft sein Licht bricht."
   },
   "star/spica": {
    "description": "Spica ist der hellste Stern in der Jungfrau (Virgo) und einer der 20 hellsten Sterne am Nachthimmel. Es ist ein Doppelsternsystem.",
@@ -2385,7 +2470,8 @@
    "size": "7,5 Sonnenradien",
    "mass": "11 Sonnenmassen",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Folge der Deichsel des Großen Wagens bis zu Arktur und dann weiter bis zu Spica, einem blau-weißen Stern."
   },
   "star/unukalhai": {
    "description": "Unukalhai ist der hellste Stern in Serpens Caput (dem Kopf der Schlange). Sein Name bedeutet \"der Hals der Schlange\" auf Arabisch.",
@@ -2403,7 +2489,8 @@
    "size": "2,4 Sonnenradien",
    "mass": "2,1 Sonnenmassen",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "Ein strahlend blau-weißer Stern. Im Fernglas zeigt sich direkt daneben das kleine Parallelogramm der Leier."
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix ist der dritthellste Stern in der Jungfrau (Virgo). Sein Name bedeutet \"die Traubenernterin\" im Lateinischen.",

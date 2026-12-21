@@ -4,7 +4,8 @@
    "description": "Andromeda, princesa, vsebuje Andromedino galaksijo (M31), najbližjo veliko spiralno galaksijo naši Rimski cesti.",
    "fun_fact": "Galaksija Andromeda se nam približuje s hitrostjo 110 km/s in se bo v približno 4,5 milijarde let zlila z Mlečno potjo!",
    "size": "722 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dve vrsti zvezd, ki se širita iz enega ogla Velikega Pegazovega kvadrata. Uporabite ju za iskanje Andromedine galaksije."
   },
   "constellation/antlia": {
    "description": "Antlia (Zračna črpalka) je šibka južna konstelacija, ki jo je v 18. stoletju ustvaril Nicolas-Louis de Lacaille v čast zračni črpalki, ki jo je izumil Robert Boyle.",
@@ -28,7 +29,8 @@
    "description": "Aquila, Orel, je konstelacija na nebesnem ekvatorju, ki vsebuje svetlo zvezdo Altair v svojem središču.",
    "fun_fact": "Altair v Aquili je ena najhitreje vrteče se zvezd, ki jih poznamo, vrti se tako hitro, da se na ekvatorju izbočuje!",
    "size": "652 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Orel v letu čez Rimsko cesto s svetlim Altairjem med dvema šibkejšima zvezdama."
   },
   "constellation/ara": {
    "description": "Ara (Oltar) je južna konstelacija, znana od antike. V grški mitologiji predstavlja oltar, na katerem so se bogovi prisegali pred bitko s Titani.",
@@ -46,13 +48,15 @@
    "description": "Voznik Auriga je severna konstelacija, ki vsebuje Capello, šesto najsvetlejšo zvezdo, in več odprtih kopic.",
    "fun_fact": "Epsilon Aurigae je ena izmed najbolj čudnih znanih zvezd, ki se za dve leti zatemi vsakih 27 let zaradi skrivnostnega temnega diska!",
    "size": "657 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Peterokotnik zvezd s svetlo rumeno Kapelo na vrhu."
   },
   "constellation/bootes": {
    "description": "Bootes, Pastir, je sozvezdje, ki vsebuje Arktur, četrto najsvetlejšo zvezdo na nočnem nebu.",
    "fun_fact": "Sledite loku ročaja Velikega medveda do \"loka do Arkturusa\" - enega najbolj znanih navigacijskih nasvetov!==/TRANSLATION ITEM==",
    "size": "907 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Zmaj iz zvezd, ki se dviga iz svetlo oranžnega Arkturja."
   },
   "constellation/caelum": {
    "description": "Caelum (Dleto) je ena izmed najšibkejših konstelacij na nebu, ki jo je Lacaille v 18. stoletju ustvaril, da bi predstavljal gravurni nož.",
@@ -82,7 +86,8 @@
    "description": "Canis Major (Veliki pes) sledi Orionu čez nebo in vsebuje Sirius, najsvetlejšo zvezdo, vidno z Zemlje.",
    "fun_fact": "Stari Egipčani so svoj koledar temeljili na heliakičnem vzhodu Sirija, ki se je ujemalo z letnim poplavami Nila!",
    "size": "380 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Domovanje Sirija, najsvetlejše zvezde, pod katero se razteza paličasti lik psa."
   },
   "constellation/canis_minor": {
    "description": "Canis Minor (Manjši pes) je majhna konstelacija, znana po zvezdi Procyon, osmi najsvetlejši zvezdi na nebu.",
@@ -100,19 +105,22 @@
    "description": "Carina, Krmilo, je bila del ogromnega ozvezdja Argo Navis, ki vsebuje svetlo zvezdo Kanop.",
    "fun_fact": "Eta Carinae v Carini je ena izmed najbolj svetlečih znanih zvezd in se lahko v našem času eksplodira kot supernova!",
    "size": "494 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Gredelj ladje z bleščečim Kanopom na enem koncu in najbogatejšim delom Rimske ceste vzdolž njega."
   },
   "constellation/cassiopeia": {
    "description": "Kasiopeja je značilna W-oblikovana konstelacija na severnem nebu, poimenovana po ponos polni kraljici iz grške mitologije.",
    "fun_fact": "Tychojeva supernova iz leta 1572 se je pojavila v Kasiopeji in s tem dokazala, da se lahko nebesni svet spreminja!",
    "size": "598 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Svetla črka W ali M iz petih zvezd, na nasprotni strani Severnice od Velikega voza."
   },
   "constellation/centaurus": {
    "description": "Kentaver Kentavr je velika južna konstelacija, ki vsebuje Alfa Kentavra, najbližji zvezdni sistem našemu Soncu.",
    "fun_fact": "Proxima Centauri v Kentavru je oddaljena le 4,24 svetlobnih let, kar jo naredi najbližjo zvezdo našemu Osončju!",
    "size": "1.060 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Veliko južno ozvezdje, v katerem je Alfa Kentavra, Soncu najbližji zvezdni sistem. Ta in Hadar kažeta proti Južnemu križu."
   },
   "constellation/cepheus": {
    "description": "Cefej Kralj je severna konstelacija, katere zvezde vključujejo Delta Cefeja, prototip za spremenljive zvezde tipa Cefeid.",
@@ -160,7 +168,8 @@
    "description": "Corona Borealis (Severna krona) je majhna polkrožna konstelacija, ki predstavlja Ariadnino krono iz grške mitologije.",
    "fun_fact": "T Coronae Borealis je ponavljajoča se nova, ki izbruhne približno vsakih 80 let - naslednji izbruh se lahko zgodi kmalu!",
    "size": "179 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Majhen, lep polkrog zvezd v obliki krone med Arkturjem in Vego."
   },
   "constellation/corvus": {
    "description": "Corvus, Vrana, je majhna štirikotna konstelacija južno od Device, ki predstavlja Apolonovega svetega ptiča.",
@@ -178,13 +187,15 @@
    "description": "Crux (Južni križ) je najmanjše ozvezdje, vendar eno izmed najbolj značilnih, ki se uporablja za navigacijo na južni polobli.",
    "fun_fact": "Kljub temu da je Crux najmanjše ozvezdje, ima več svetlih zvezd na enoto površine kot katero koli drugo ozvezdje!",
    "size": "68 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Južni križ: štiri svetle zvezde v obliki majhnega zmaja. Njegova daljša os kaže proti južnemu nebesnemu polu."
   },
   "constellation/cygnus": {
    "description": "Labod Cygnus leti vzdolž Rimske ceste in vsebuje asterizem Severni križ ter svetlo zvezdo Deneb.",
    "fun_fact": "Cygnus X-1 v tej konstelaciji je bila prva široko sprejeta črna luknja, identificirana v zgodnjih 1970-ih!",
    "size": "804 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Velik križ iz zvezd, Severni križ, ki leti vzdolž Rimske ceste z Denebom v repu."
   },
   "constellation/delphinus": {
    "description": "Delphinus, delfin, je majhna, a vendar značilna konstelacija, katere zvezde tvorijo obliko skačočega delfina.",
@@ -226,7 +237,8 @@
    "description": "Gemini, Dvojčka, ima svetli zvezdi Kastor in Poluh, ki predstavljata bratca dvojčka iz grške mitologije.",
    "fun_fact": "Čeprav se imenujeta dvojčka, je Kastor pravzaprav šest zvezd, Polluks pa je oranžni velikan - sploh se ne podobata!",
    "size": "514 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dve svetli zvezdi druga ob drugi, Kastor in Poluks, na čelu dveh dolgih vrst zvezd: dvojčka."
   },
   "constellation/grus": {
    "description": "Grus, Ţapă, je južna konstelacija, ki so jo evropski navigatorji uvedli v poznem 16. stoletju.",
@@ -238,7 +250,8 @@
    "description": "Herkul je velika konstelacija, ki predstavlja grškega junaka, in vsebuje velik kroglasti zvezdni kopič M13.",
    "fun_fact": "Naš sončni sistem se premika proti točki v Herkulu, ki se imenuje sončni vrh, s hitrostjo približno 20 km/s!",
    "size": "1.225 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Poiščite Sklepnik, poševni štirikotnik štirih skromnih zvezd med Vego in Arkturjem."
   },
   "constellation/horologium": {
    "description": "Horologium (Nihajni ročaj) je ustvaril Lacaille v čast Christiaanu Huygensu za izum nihajnega ročaja leta 1656.",
@@ -274,7 +287,8 @@
    "description": "Lev je zodiakalno ozvezdje, ki ima Regulusa v srcu leva in značilno asterizmo Srp.",
    "fun_fact": "Leonidski meteorski tok v novembru se zdi, da seva iz Leona in lahko proizvede spektakularne nevihte!",
    "size": "947 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Zrcalno obrnjen vprašaj iz zvezd označuje glavo Leva in se konča pri svetlem Regulu, zadnji del telesa pa tvori trikotnik zvezd."
   },
   "constellation/leo_minor": {
    "description": "Leo Minor (Mali lev) je šibka konstelacija med Levom in Veliko medvedico, ki jo je Hevelius predstavil leta 1687.",
@@ -310,7 +324,8 @@
    "description": "Lira je majhna, a vendar vidna konstelacija, ki vsebuje Vego, peto najsvetlejšo zvezdo na nočnem nebu.",
    "fun_fact": "Vega je bila Severnica okoli leta 12.000 pr. n. št. in bo spet v približno 12.000 letih zaradi precesije Zemlje!",
    "size": "286 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Majhen paralelogram šibkih zvezd, ki visi z bleščeče Vege."
   },
   "constellation/mensa": {
    "description": "Mensa (Miza) je ustvaril Lacaille v čast Tabli (Table Mountain) v Kapstadu, Južna Afrika, kjer je opazoval južno nebo.",
@@ -358,7 +373,8 @@
    "description": "Orion Lovac je ena od najbolj prepoznavnih konstelacij, vidna z obeh polobel s svojo značilno Pasom treh zvezd.",
    "fun_fact": "Orionov pas kaže na Sirij (najsvetlejšo zvezdo) v eno smer in Aldebaran (v Biku) v drugo smer!",
    "size": "594 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Poiščite tri zvezde v kratki ravni vrsti, Orionov pas, znotraj velikega štirikotnika štirih svetlih zvezd."
   },
   "constellation/pavo": {
    "description": "Pavo, Pav, je južna konstelacija, ki vsebuje svetlo zvezdo Pav in več zanimivih galaksij.",
@@ -370,13 +386,15 @@
    "description": "Pegaz, Krilatica konj, je velika konstelacija, ki vsebuje Veliki kvadrat Pegaza, vidno jesensko asterizmo.",
    "fun_fact": "51 Pegasi b, odkrita leta 1995 v tej konstelaciji, je bil prvi eksoplanet, ki je bil odkrit v orbiti okrog Soncu podobne zvezde!",
    "size": "1.121 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Veliki kvadrat: štiri zvezde, ki označujejo velik, skoraj prazen kvadrat na nebu."
   },
   "constellation/perseus": {
    "description": "Perzej Junak je dom znamenitega spremenljivega zvezdnega Algola in Dvojnega gruče, čudovitega para odprtih grozdov.",
    "fun_fact": "Algol (Demon Star) je bil v antiki veljal za zlo, ker se skrivnostno zatema vsakih 2,87 dni!",
    "size": "615 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ukrivljena veriga zvezd med Kasiopejo in Plejadami, kjer sta Dvojna kopica in Algol."
   },
   "constellation/phoenix": {
    "description": "Feniks je južno ozvezdje, ki predstavlja mitično ptico, ki se dvigne iz lastnega pepela.",
@@ -430,13 +448,15 @@
    "description": "Strelec Sagittarius kaže proti središču naše galaksije Rimska cesta, zato je bogat z meglicami in zvezdnimi kopicami.",
    "fun_fact": "Ko gledate Strelca, gledate proti Sagittarius A*, supermasivni črni luknji v središču naše galaksije!=",
    "size": "867 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Poiščite čajnik iz osmih zvezd. Rimska cesta se dviga iz njegovega dulca kot para; središče naše galaksije leži tik za njim."
   },
   "constellation/scorpius": {
    "description": "Škorpijon je izrazita zodiakalna konstelacija z značilnim ukrivljenim repom, ki ga dominira rdeči supergigant Antares.",
    "fun_fact": "V mitologiji je bil Škorpijon postavljen na nebo nasproti Orionu, da bi se lovca nikoli več ne pičil!=",
    "size": "497 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dolg, ukrivljen kavelj iz zvezd z rdečim Antaresom v osrčju in želom na koncu repa."
   },
   "constellation/sculptor": {
    "description": "Kipar (Kipar) je ustvaril Lacaille in je prvotno predstavljal kiparsko delavnico. Vsebuje južni galaktični pol.",
@@ -472,7 +492,8 @@
    "description": "Bik (Taurus) je zodiakalno ozvezdje, ki vsebuje zvezdni skupini Plejad in Hiad ter svetlo zvezdo Aldebaran.",
    "fun_fact": "Rakovična meglica v Biku je ostanki supernove, ki so jo kitajski astronomi opazovali in zabeležili leta 1054 n. št.!",
    "size": "797 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Poiščite črko V Hijad z oranžnim Aldebaranom, nato pa takoj naprej še Plejade."
   },
   "constellation/telescopium": {
    "description": "Teleskopij (Teleskop) je ustvaril Lacaille v čast izuma lomnega teleskopa. Leži južno od Strelca in Avstralske krone.",
@@ -502,13 +523,15 @@
    "description": "Ursa Major (Veliki medved) vsebuje asterizem Veliki voz, enega najbolj prepoznavnih zvezdnih vzorcev na severnem nebu.",
    "fun_fact": "Pet zvezd Velikega vozička je fizično povezanih, premikajo se skozi vesolje skupaj kot Skupina Ursa Major!=",
    "size": "1.280 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Sedem zvezd Velikega voza je najlažje prepoznaven vzorec na severnem nebu. Njegovi dve skrajni zvezdi kažeta proti Severnici."
   },
   "constellation/ursa_minor": {
    "description": "Ursa Minor (Mali medved) vsebuje Mali Voziček in Polarko, trenutno Severno zvezdo, ki označuje nebesni severni pol Zemlje.",
    "fun_fact": "Zaradi precesije Polaris ne bo vedno Severnica - čez 14.000 let bo njeno mesto prevzela Vega!",
    "size": "256 kvadratnih stopinj",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Mali voz s Severnico na koncu ojesa. Večina njegovih zvezd je šibkih, zato potrebuje temnejše nebo."
   },
   "constellation/vela": {
    "description": "Vela, Jadra, je bila nekoč del velikega plovila Argo Navis, ki se nahaja v bogatem območju Rimske ceste.",
@@ -546,21 +569,24 @@
    "fun_fact": "Centaurus A je eden izmed najmočnejših naravnih radijskih oddajnikov na nebu — njegovi curki izstrelijo plazmo navzven s hitrostjo blizu svetlobne hitrosti, celoten obseg njegovih radijskih lopatk pa zajema območje, ki je enakovredno približno 100 polnih lun, postavljenih druga za drugo čez nebo.",
    "distance": "~12 milijonov svetlobnih let",
    "size": "~123.000 svetlobnih let v premeru",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Teleskop pokaže okrogel sij, ki ga prečka temen pas. Z južnega neba daljnogled razkrije šibak madež."
   },
   "dso/coathanger": {
    "description": "Coathanger je presenetljiv asterizem desetih zvezd v Vulpekuli, ki tvorijo nezmotljivo obliko: šest zvezd v ravni črti s štirimi, ki visijo spodaj v kljuki, popolnoma podobno obrnjenemu obešalniku. Je eden najboljših predmetov za daljnogled v poletnem nebu, ki se lepo prilega tipičnemu polju vida daljnogleda.",
    "fun_fact": "Čeprav izgleda kot kopica, zvezde Obešalnika niso fizično povezane — nahajajo se na zelo različnih razdaljah in so zgolj naključje vidne črte. Brocchijev zvezdni red je v 1920-ih letih katalogiziral Dalmiro Brocchi, prvi vesoljski teleskop, ki ga je fotografiral, pa je bil Hipparcos, ki je potrdil, da so zvezde nepovezane.",
    "distance": "~420 svetlobnih let (najsvetlejša zvezda)",
    "size": "~1° širine",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "V daljnogledu je videti kot na glavo obrnjen obešalnik: ravna vrsta šestih zvezd s kavljem iz štirih pod njo."
   },
   "dso/coma_star_cluster": {
    "description": "Zvezdna kopica Koma Berenike je bližnja odprta kopica z približno 40 zvezd, razpršenih ohlapno čez skoraj 5° neba, zlahka vidna s prostim očesom kot mehka megla v temnih pogojih. Je tretja najbližja odprta kopica Sončnemu sistemu in vir ozvezdja Koma Berenike.",
    "fun_fact": "Starodavni opazovalci so to skupino videli kot lase kraljice Berenice II. Egipta, ki je po legendi odrezala svoje zlate lase kot daritev za varno vrnitev svojega moža iz vojne. Ptolemej III. je naj bi to nenavadno konstelacijo uradno poimenoval v njeno čast okrog leta 245 pr. n. št.",
    "distance": "288 svetlobnih let",
    "size": "~5° širine",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "Razpršena skupina šibkih zvezd s premerom približno devetih polnih Lun, najbolje vidna pod temnim nebom. Prevelika za teleskop: najbolje jo pokažeta prosto oko in daljnogled."
   },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1 je črna luknja zvezdne mase, oddaljena približno 7.200 svetlobnih let v ozvezdju Laboda, in eden najmočnejših virov rentgenskih žarkov na nebu. Tvori binarni sistem z modro supergigantsko zvezdo HDE 226868, ki se medsebojno obideta vsakih 5,6 dni. Črna luknja odvzema plin svojemu spremljevalnemu zvezdnemu telesu in tvori superhvaljav akreacijski disk, ki blešči v rentgenskih žarkih.",
@@ -574,7 +600,8 @@
    "fun_fact": "Star skupini Double Cluster je star le 14 milijonov let, kar je izjemno mlado — tako nedavno rojen, da so njegovi najbolj masivni zvezde še vedno žareče modre supergiganti, nekaj pa se je že razvilo v redke, žareče rdeče supergigante.",
    "distance": "~7.500 svetlobnih let",
    "size": "Vsak gruč ~70 svetlobnih let v premeru; par ločen za ~1.000 svetlobnih let",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "Dva skupka zvezd drug ob drugem, vsak približno velikosti polne Lune. Zlahka vidna z daljnogledom, celo iz mesta."
   },
   "dso/eta_carinae_nebula": {
    "description": "Meglina Eta Carinae (NGC 3372) je ena največjih in najsvetlejših meglih na nebu, ki se razteza čez več kot 300 svetlobnih let. V njenem srcu se nahaja Eta Carinae, ena najbolj masivnih in svetlih zvezd, ki jih poznamo, s težo več kot 100 sončnih mas.",
@@ -608,35 +635,40 @@
    "fun_fact": "V srcu Helix meglice se nahaja eden od najbližjih znanih belih pritlikavcev do Zemlje — izjemno vroč zvezdni ostanki velikosti Zemlje, vendar z maso Sonca. To je usoda, ki čaka naše lastno Sonce v približno petih milijardah let.",
    "distance": "650 svetlobnih let",
    "size": "~3 svetlobnih let premer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ena najbližjih planetarnih meglic, a šibka. S temnega kraja daljnogled pokaže bledo okroglo liso približno polovične velikosti polne Lune."
   },
   "dso/hyades": {
    "description": "Hyade so najbližje odprto zvezdno kopico Sončnega sistema in ena najbolj proučevanih v astronomiji. Vidna s prostim očesom kot V-oblikovani vzorec zvezd, ki tvorijo obraz Bika, vsebuje več sto zvezd, razporejenih na približno 5° neba.",
    "fun_fact": "Svetleča oranžna zvezda Aldebaran se zdi, da je v Hiadah, vendar je v resnici prednji predmet na polovici razdalje – naključna poravnava. Pravi skupek je oddaljen približno 153 svetlobnih let in vsebuje prve zvezde, katerih razdalje je izmerila satelitska misija Hipparcos s pomočjo paralakse.",
    "distance": "153 svetlobnih let",
    "size": "~5° širine",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "Skupina zvezd v obliki črke V, ki tvori obraz Bika, z oranžnim Aldebaranom na eni konici. Daljnogled se napolni z njenimi zvezdami."
   },
   "dso/jewel_box": {
    "description": "Škatla draguljev (NGC 4755) je mlado, svetlo odprto zvezdno jato v ozvezdju Južni križ, ki je s prostim očesom vidno kot meglena četrte magnitude pega malo jugovzhodno od zvezde Mimoza. Ko ga opazujemo skozi teleskop, njegove zvezde blestijo v živih nasprotnih barvah — globoki modri supergiganti ob strani udarne rdeče supergigantke — kar mu je prineslo ime, ki ga je dal John Herschel: odličen kos dragocene nakit. Staro je le 14–16 milijonov let, zato je eno najmladših in najbolj barvitih zvezdnih jat na nebu.",
    "fun_fact": "Izstopna rdeča zvezda v gruči, κ Crucis, je rdeči supergigant, ki je tako svetel, da presija Sonce za več kot 100.000-krat — živahno opominjanje, da niso vsi zvezdni gruči enake barve.",
    "distance": "~6.500 svetlobnih let",
    "size": "~19 svetlobnih let v premeru",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "Poleg Južnega križa, majhen, svetel skupek zvezd v daljnogledu. Teleskop pokaže njihove barve, z eno oranžno zvezdo med modrobelimi."
   },
   "dso/lmc": {
    "description": "Velika Magellanovo oblaka je nepravilna satelitska galaksija Mlečne poti, vidna s prostim očesom kot ločena, svetleča pegla neba. Je ena izmed naših najbližjih galaktičnih sosedov in ena izmed najbolj aktivnih galaksij, ki tvorijo zvezde v Lokalni skupini.",
    "fun_fact": "Leta 1987 je zvezda v Velikem Magelanovem oblaku eksplodirala kot Supernova 1987A — prva supernova, vidna s prostim očesom od leta 1604. Nevtrini iz eksplozije so na Zemljo prispeli tri ure pred svetlobo, kar je potrdilo naše modele kolapsa zvezdnih jeder.",
    "distance": "160.000 svetlobnih let",
    "size": "14.000 svetlobnih let v premeru",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "Ločen del Rimske ceste, zlahka viden s prostim očesom na temnem južnem nebu. Preglejte ga z daljnogledom in poiščite kopice ter žareče oblake."
   },
   "dso/m1": {
    "description": "Rakovična meglica je ostatek supernove v Biku, rezultat zvezdnega izbruha, ki so ga kitajski astronomi zabeležili leta 1054 n. št.",
    "fun_fact": "Rakovična meglica vsebuje pulzar, ki se vrti 30-krat na sekundo, zrušeno jedro eksplodirane zvezde!",
    "distance": "6.500 svetlobnih let",
    "size": "11 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Blizu konice južnega roga Bika teleskop pokaže šibek ovalen sij: ostanek zvezde, ki so jo videli eksplodirati leta 1054."
   },
   "dso/m10": {
    "description": "M10 je svetel kroglasti kopič v Ophiuchu, eden od bližjih kroglastih kopičev našega sončnega sistema.",
@@ -673,7 +705,8 @@
    "fun_fact": "Galaksija Sombrero ima v svojem središču supermasivno črno luknjo, katere masa je ocenjena na 1 milijardo sončnih mas!",
    "distance": "31 milijonov svetlobnih let",
    "size": "50.000 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Teleskop pokaže majhno vreteno svetlobe, pri mirnem zraku in temnem nebu pa tudi tanek temen pas čezenj."
   },
   "dso/m105": {
    "description": "Messier 105 je eliptična galaksija v ozvezdjih Lev, največja eliptična galaksija v Messierovem katalogu zunaj kope v Devici.",
@@ -711,7 +744,8 @@
    "fun_fact": "M11 vsebuje skoraj 3.000 zvezd, stisnjenih na majhnem območju, kar ustvari spektakularen pogled skozi teleskope!",
    "distance": "6.200 svetlobnih let",
    "size": "20 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "V daljnogledu majhen, svetel pahljačast sij v bogatem delu Rimske ceste. Teleskop pokaže na stotine zvezd, kot jato rac v letu."
   },
   "dso/m110": {
    "description": "M110 je pritlikava eliptična galaksija in satelit Andromedine galaksije, zadnji predmet, dodan v Messierov katalog.",
@@ -732,7 +766,8 @@
    "fun_fact": "Leta 1974 je bila Arecibojeva sporočila usmerjena proti M13 kot poskus vzpostavitve stika z izvenzemeljsko inteligenco!",
    "distance": "22.200 svetlobnih let",
    "size": "145 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "V daljnogledu zamegljena kroglica, podobna neostri zvezdi, na eni strani Herkulovega štirikotnika. Teleskop začne njen rob razločevati v zvezde."
   },
   "dso/m14": {
    "description": "M14 je kroglasta kopica v Ofiuhu, ki vsebuje več sto tisoč zvezd.",
@@ -746,21 +781,24 @@
    "fun_fact": "M15 morda vsebuje osrednjo črno luknjo z maso približno 4.000 sončnih mas, čeprav je to še vedno predmet razprave!",
    "distance": "33.600 svetlobnih let",
    "size": "175 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ob nosu Pegaza, v daljnogledu majhna meglena zvezda, v teleskopu pa s svetlim, zgoščenim jedrom."
   },
   "dso/m16": {
    "description": "Orlova meglica je meglica nastajanja zvezd v Kačarju, znana po Stebrih stvarjanja, ki jih je fotografiral Hubble.",
    "fun_fact": "Stebri stvarjenja v M16 so visoki približno 5 svetlobnih let in se počasi erodirajo zaradi sevanja bližnjih zvezd!",
    "distance": "7.000 svetlobnih let",
    "size": "70 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Daljnogled pokaže majhno kopico zvezd, ovito v rahlo meglico. Slavni Stebri stvarjenja v notranjosti so za fotografije, ne za okularje."
   },
   "dso/m17": {
    "description": "Omega meglica (znana tudi kot Labodova meglica) je regija nastajanja zvezd v Strelcu, ena od najsvetlejših emisijskih meglič.",
    "fun_fact": "Omegina meglica vsebuje odprto kopico približno 800 mladih zvezd, skritih v njeni plini in prahu!",
    "distance": "5.500 svetlobnih let",
    "size": "15 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Svetel pas žarečega plina s kavljem na enem koncu, podoben labodu, viden v daljnogledu s temnega mesta."
   },
   "dso/m18": {
    "description": "Messier 18 je majhna odprta kopica mladih zvezd v Strelcu, znana tudi kot kopica Črni labod.",
@@ -779,14 +817,16 @@
    "fun_fact": "M2 vsebuje približno 150.000 zvezd in ima premer 175 svetlobnih let, kar ga uvršča med največje globularne kopice!",
    "distance": "37.500 svetlobnih let",
    "size": "175 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "V daljnogledu je kot zabrisana zvezda v praznem delu Vodnarja. Teleskop pokaže veliko, svetlo jedro."
   },
   "dso/m20": {
    "description": "Trifidna meglica je kombinacija emisijske, refleksivne in temne meglice v Strelcu, deljene s temnimi prašnimi pasovi.",
    "fun_fact": "Trifid kaže tri različne vrste meglice v enem objektu: rdečo emisijsko, modro refleksijsko in temno absorpcijsko!",
    "distance": "5.200 svetlobnih let",
    "size": "20 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Tik severno od Lagune, šibek sij okoli zvezde. Teleskop pod temnim nebom pokaže temne pasove, ki jo delijo na tri dele."
   },
   "dso/m21": {
    "description": "M21 je kompaktna odprta zvezdna kopica v Strelcu, ki se nahaja le pol stopinje severno od Trifidne meglice (M20), kar ju naredi izjemno binokularno kombinacijo. Kopica vsebuje približno 57 zvezd, koncentriranih na manjšem področju kot številne Messierove kopice, z več svetlimi modro-belimi zvezdam kot prevladujočimi člani.",
@@ -799,7 +839,8 @@
    "fun_fact": "M22 je bila ena prvih kroglastih kopic, ki so jo odkrili, Abraham Ihle jo je odkril leta 1665!",
    "distance": "10.600 svetlobnih let",
    "size": "70 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Tik nad pokrovom Strelčevega čajnika je v daljnogledu svetel, okrogel sij. Teleskop njegove robove razloči v zvezde."
   },
   "dso/m23": {
    "description": "M23 je bogat odprt zvezdni kopič v Strelcu, vgrajen v gostih zvezdnih poljih poletne Rimske ceste. Približno 150 zvezd je razporejenih na polstopinjskem polju v daljnogledu, kar ga naredi velikodušen predmet za daljnogled v istem območju neba kot mnogi drugi Messierjev dragulji.",
@@ -830,7 +871,8 @@
    "fun_fact": "Meglino meglino je bila odkrita s strani Charlesa Messiera leta 1764, kar jo je naredilo prvo planetarno meglico, ki je bila kdaj odkrita!",
    "distance": "1.360 svetlobnih let",
    "size": "2,5 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "V daljnogledu šibek, majhen, rahlo kvadratast sij. Teleskop razkrije obliko jabolčnega ogrizka: plin, ki ga je odvrgla umirajoča zvezda."
   },
   "dso/m28": {
    "description": "M28 je kompakten globularni zvezdni kopič v Strelcu, ki se nahaja blizu svetle zvezde Lambda Sagittarii v bogatih poletnih zvezdnih poljih. Pri magnitudi 6,9 je privlačen cilj za dvogled in je dobro razločljiv v majhnih teleskopih, pri čemer je viden svetel zbiti jedro, obdano z zmerno aureolo zvezd.",
@@ -849,7 +891,8 @@
    "fun_fact": "M3 vsebuje približno 500.000 zvezd in je ocenjena na 11,4 milijarde let stara!",
    "distance": "33.900 svetlobnih let",
    "size": "180 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Na pol poti med Arkturjem in Cor Caroli daljnogled pokaže majhen, okrogel, meglen sij. Teleskop ga začne ločevati na zvezde."
   },
   "dso/m30": {
    "description": "M30 je kompakten kroglasti zvezdni kopič v Kozorcu — odličen predmet za majhove teleskope, ki kaže svetel, zgoščen jedro in šibke obrobne verige zvezd. Pri magnitudi 7,5 zahteva temno nebo za daljnogled in nagrajuje majhen teleskop s svojo delno razločeno zunanjo haloto.",
@@ -863,7 +906,8 @@
    "distance": "2,5 milijona svetlobnih let",
    "size": "220.000 svetlobnih let v premeru",
    "mass": "1,5 bilijona sončnih mas",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "S temnega opazovališča je za oko šibek, podolgovat madež. Daljnogled pokaže svetlo jedro v dolgem ovalnem siju: svetloba, ki je od tam krenila pred 2,5 milijona let."
   },
   "dso/m32": {
    "description": "M32 je kompaktna pritlikava eliptična galaksija in blizu satelit Galaksije Andromeda.",
@@ -877,7 +921,8 @@
    "fun_fact": "Galaksija Trikotnik je morda gravitacijsko vezana na Andromedino galaksijo kot oddaljen satelit!",
    "distance": "2,7 milijona svetlobnih let",
    "size": "60.000 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Velik, zelo šibek, okrogel sij, ki zahteva res temno nebo. Poglejte nekoliko vstran od njega: rob vašega vida je občutljivejši."
   },
   "dso/m34": {
    "description": "M34 je svetel, razpršen odprt zvezdni kopič v Perzeeju, ki ga je mogoče zlahka videti v daljnogledu kot bogato razpršitev zvezd pred zimsko Rimsko cesto. Njegovih približno 400 zvezd pokriva območje, ki je skoraj tako široko kot polna Luna, z nekaj vidnimi dvojnimi zvezdam za pozorne opazovalce z daljnogledom.",
@@ -890,7 +935,8 @@
    "fun_fact": "M35 vsebuje približno 200 zvezd in se pojavi blizu veliko starejšega zvezdnega jata NGC 2158 v istem vidnem polju!",
    "distance": "2.800 svetlobnih let",
    "size": "24 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pri nogah Dvojčkov daljnogled pokaže bogato kopico približno v velikosti polne Lune."
   },
   "dso/m36": {
    "description": "M36 je najmanjša in najmlajša od treh odprtih kopic, ki jih je Messier katalogiziral v Aurigii. Približno 60 njenih zvezd je zbrano v tesno, svetlečo polje, vidno v daljnogledu in dobro razločeno na posamezne zvezde v majhnem teleskopu, ki ga prevladujejo vroče modro-bele zvezde.",
@@ -921,7 +967,8 @@
    "fun_fact": "M4 vsebuje beli pritlikavec, ki je star približno 13 milijard let - ena najstarejših znanih zvezd v Rimski cesti!",
    "distance": "7.200 svetlobnih let",
    "size": "75 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Okrogel, mehak sij tik ob rdečem Antaresu, ki ga je z daljnogledom zlahka najti. Teleskop pokaže prečko zvezd čez njegovo sredino."
   },
   "dso/m40": {
    "description": "M40 je edinstven v Messierjevem katalogu — ni meglica, kopica ali galaksija, temveč široki dvojni zvezdni sistem. Messier ga je katalogiziral leta 1764 med iskanjem meglice, ki jo je poročal Johann Hevelius v Veliki medvedici, našel pa je le ta par zvezd in ga zapisal, da bi prihodnji opazovalci ne bi zamenjali za kaj bolj zanimivega.",
@@ -940,7 +987,8 @@
    "fun_fact": "Orionova meglica je zvezdna jaslica, kjer se nove zvezde rojevajo ravno zdaj. V njej se oblikuje več kot 700 zvezd!",
    "distance": "1.344 svetlobnih let",
    "size": "24 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Srednja „zvezda“ Orionovega meča je s prostim očesom videti meglena. Daljnogled pokaže žareč oblak; majhen teleskop v njegovem središču pokaže štiri zvezde, Trapez."
   },
   "dso/m43": {
    "description": "De Mairanove meglice je odtrgana del velikega kompleksa Orionove meglice, ločena od M42 s temno prašno linijo, vendar pripada istemu ogromnem molekulskemu oblaku. Poimenovana je po francoskem astronomu Jean-Jacquesu Dortousu de Mairanu, ki jo je opazil leta 1731. Gre za emisijsko meglico, ioniziran s toplo mlado zvezdo NU Orionis, ki je vdelana v njeno sredino.",
@@ -953,14 +1001,16 @@
    "fun_fact": "Starodavni astronomi so uporabljali vidnost Čebeljega jata za napovedovanje vremena - če je bilo nevidno, je bila kiša na poti!",
    "distance": "577 svetlobnih let",
    "size": "15 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pod temnim nebom je s prostim očesom videti kot bleda, meglena lisa. Daljnogled jo razloči v roj nekaj deset zvezd, širši od polne lune."
   },
   "dso/m45": {
    "description": "Plejadi so odprto zvezdno kopico v Biku, znano tudi kot Sedem sester, vidno s prostim očesom že od antike.",
    "fun_fact": "Plejadi so med najbližjimi zvezdnimi kopicami Zemlji in jih je prepoznala praktično vsaka starodavna civilizacija!",
    "distance": "444 svetlobnih let",
    "size": "17 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Drobna, strnjena zajemalka iz šestih ali sedmih zvezd, zlahka vidna celo iz mesta. Daljnogled jih pokaže še na desetine, modrobelih in iskrivih."
   },
   "dso/m46": {
    "description": "M46 je bogato in gosto odprto zvezdno kopico v Puppisu s približno 500 zvezd, stisnjenih v široko polje, ki je presenetljiva v daljnogledi in lepa v majhnih teleskopih. Izjemna posebnost plava na njegovem severnem robu: NGC 2438, majhna planetarna meglica, ki se zdi, da je vgrajena v kopico — dramatična naključna poravnava vzdolž vidne črte.",
@@ -992,7 +1042,8 @@
    "fun_fact": "M5 vsebuje več kot 100.000 zvezd in ima eno od največjih števil znanih spremenljivih zvezd med katerimikoli kroglastim jatom!",
    "distance": "24.500 svetlobnih let",
    "size": "165 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "V daljnogledu je kot zabrisana zvezda. Teleskop pokaže svetlo jedro in halo zvezd."
   },
   "dso/m50": {
    "description": "M50 je svetel odprt zvezdni kopič v Enorogu, ki vsebuje približno 200 zvezd stisnjenih v presenetljivo kompaktno polje, primerno za daljnogled in majhove teleskope. Enostavno ga najdete na črti med Siriusom in Procyonom in vsebuje opazno rdečo orjakinjo — toplo oranžno svetilko, ki se živahno izstopa med modro-belimi zvezdam kopička.",
@@ -1005,7 +1056,8 @@
    "fun_fact": "Vrtinec je bila prva galaksija, za katero je bila ugotovljena spiralna struktura, ki jo je odkril Lord Rosse leta 1845!=",
    "distance": "23 milijonov svetlobnih let",
    "size": "76.000 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Blizu konca ojesa Velikega voza teleskop pokaže dva okrogla sija neenake velikosti: galaksijo in njeno spremljevalko."
   },
   "dso/m52": {
    "description": "M52 je bogat odprt zvezdni kopič v Kasiopeji, ki vsebuje približno 200 zvezd, stisnjenih v kompaktno območje severne Rimske ceste. Je odličen dvogledi kopič in v majhnih teleskopih kaže lepo, gosto zvezdno polje s posebej svetlejšo oranžno zvezdo, ki izstopa blizu južnega roba kopička.",
@@ -1043,7 +1095,8 @@
    "fun_fact": "Obročna meglica se širi s hitrostjo približno 20 km/s in se bo v naslednjih 10.000 let sčasoma razpršila v vesolje!",
    "distance": "2.300 svetlobnih let",
    "size": "1,3 svetlobnega leta v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Med spodnjima zvezdama majhnega paralelograma Lire. Majhen teleskop pokaže droben, bled dimni obroč."
   },
   "dso/m58": {
    "description": "Messier 58 je prečkasta spiralna galaksija v Devici in eden najsvetlejših članov jate v Devici.",
@@ -1062,7 +1115,8 @@
    "fun_fact": "M6 je star približno 100 milijonov let in vsebuje več kot 300 zvezd, vključno z oranžnim velikanom BM Scorpii!",
    "distance": "1.600 svetlobnih let",
    "size": "25 svetlobnih let v premeru",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "Blizu M7 je manjša kopica, ki se v daljnogledu pokaže kot skupina zvezd, po obliki nekoliko podobna metulju."
   },
   "dso/m60": {
    "description": "Messier 60 je velika eliptična galaksija v Devici, tretja najsvetlejša velika eliptična galaksija v Deviški jati.",
@@ -1092,14 +1146,16 @@
    "fun_fact": "Zunanje regije M64 se vrtijo v nasprotni smeri kot njene notranje regije, verjetno kot posledica prejšnjega trka galaksij!",
    "distance": "17 milijonov svetlobnih let",
    "size": "70.000 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Teleskop pokaže svetel ovalen sij; večji razkrijejo temno liso ob njenem jedru: „črno oko“."
   },
   "dso/m65": {
    "description": "M65 je spiralna galaksija v Levu, del znamenitega Levjega trojčka skupaj z M66 in NGC 3628.",
    "fun_fact": "Galaksije Levjega trojčka gravitacijsko medsebojno delujejo, kar povzroča plimske repe in deformirane strukture!",
    "distance": "35 milijonov svetlobnih let",
    "size": "90.000 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pod zadnjo nogo Leva teleskop pokaže dva šibka ovala drugega ob drugem, M65 in M66."
   },
   "dso/m66": {
    "description": "M66 je največji član Levjega trojčka, spiralna galaksija z asimetrično spiralno strukturo.",
@@ -1131,7 +1187,8 @@
    "fun_fact": "M7 je prvi zabeležio Ptolemej leta 130 n.š. in je bil opazovan že skoraj 2000 let!",
    "distance": "980 svetlobnih let",
    "size": "25 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Svetla, razpršena kopica blizu Škorpijonovega repa, zlahka vidna s prostim očesom. Daljnogled pokaže na desetine zvezd na ozadju Rimske ceste."
   },
   "dso/m70": {
    "description": "M70 je kompakten globularni zvezdni kopič v Strelcu, ki je po videzu in razdalji zelo podoben svojemu bližnjemu dvojniku M69. Pri magnitudi 8,1 je odličen predmet za majhove teleskope, ki kaže kompaktno jedro in naznake ločljivosti v zunanjem haloju. Nahaja se le 2° od M69 in oba lahko zajamete v istem polju dvogled.",
@@ -1199,7 +1256,8 @@
    "fun_fact": "Lagoonska meglica vsebuje Herschel 36, eno najbolj masivnih in svetlih zvezd, ki jih poznamo!",
    "distance": "4.100 svetlobnih let",
    "size": "55 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Nad dulcem Strelčevega čajnika je meglena lisa, dolga za tri polne lune, z majhno zvezdno kopico v notranjosti. Vidna s prostim očesom s temnega mesta."
   },
   "dso/m80": {
    "description": "M80 je eno od najbolj gosto pakiranih kroglastih kopic v Rimski cesti, kompaktna, bogata krogla več sto tisoč zvezd v Škorpijonu. Pri magnitudi 7,2 je odličen cilj za dvogled in razkrije bleščeče, visoko koncentrirano jedro v majhnih teleskopih.",
@@ -1212,7 +1270,8 @@
    "fun_fact": "M81 gravitacijsko deluje z sosednjo galaksijo M82, kar sprožča intenzivno tvorbo zvezd v M82!",
    "distance": "12 milijonov svetlobnih let",
    "size": "90.000 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pod temnim nebom daljnogled pokaže majhen ovalen sij, v istem vidnem polju pa je tudi šibkejša M82 v obliki cigare: dve galaksiji, oddaljeni 12 milijonov svetlobnih let."
   },
   "dso/m82": {
    "description": "Galaksija Cigara je galaksija z intenzivnim nastajanjem zvezd v ozvezdju Veliki medved, znana po svojem pogledu od roba in intenzivnem nastajanju zvezd.",
@@ -1286,7 +1345,8 @@
    "fun_fact": "M92 je eno izmed najstarejših kroglastih kopic, stara približno 13,8 milijarde let - skoraj tako stara kot vesolje!",
    "distance": "26.700 svetlobnih let",
    "size": "109 svetlobnih let v premeru",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pogosto spregledan ob M13 v Herkulu: manjši, okrogel sij v daljnogledu."
   },
   "dso/m93": {
    "description": "M93 je svetel, kompakten odprti zvezdni kopič v Puppisu, ki se nahaja v bogatem južnem Rimski poti in ga je mogoče enostavno najti s daljnogledom. Njegovih približno 80 zvezd je razporejenih v presenetljivo klinasto ali metuljevo obliko in vključuje več vročih modrih supergigantov, kar ga naredi enega bolj privlačnih odprtih zvezdnih kopičev na zimskem nebu.",
@@ -1336,7 +1396,8 @@
    "fun_fact": "47 Tucanae je kozmična tovarna pulsarjev: astronomi so v njej našli najmanj 35 milisekundnih pulsarjev, ki se vrtijo stokrat na sekundo — več kot v katerem koli drugem znanem globularnem jatu — rezultat bližnjih srečanj zvezd, ki reciklirajo stare nevtronske zvezde z njihovim pospeševanjem.",
    "distance": "~14.500 svetlobnih let",
    "size": "~120 svetlobnih let v premeru",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Ob Malem Magellanovem oblaku, za oko meglena zvezda. Daljnogled pokaže svetlo, zgoščeno kroglo svetlobe."
   },
   "dso/ngc_2903": {
    "description": "NGC 2903 je svetla prečna spiralna galaksija v Levu, pogosto imenovana »Messierov predmet, ki ga je Messier zamudil« — je ena izmed najbolj vidnih galaksij na nebu, ki ni vključena v njegov znameniti katalog. Pri magnitudi 8,9 je zlahka vidna v daljnogledu in v zmerno močnih teleskopih kaže lepo spiralno strukturo.",
@@ -1350,35 +1411,40 @@
    "fun_fact": "Leta 1864 je astronom William Huggins usmeril spektroskop na Mačje oko in odkril, da je sestavljeno iz svetlečega plina in ne iz nerazrešenih zvezd — prvič je bila potrjena narava kateregakoli planetarne meglice. To odkritje je utemeljilo področje spektroskopije meglice in ovrglo prevladujočo predstavo, da so vse meglice oddaljeni zvezdni kopički.",
    "distance": "~3.300 svetlobnih let",
    "size": "~0,5 svetlobnih let premera",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Majhen teleskop pokaže droben modrozelen disk, svetlejši od večine planetarnih meglic."
   },
   "dso/north_america_nebula": {
    "description": "Meglenska megla Severna Amerika (NGC 7000) je velika emisijska megla v ozvezdju Laboda, katere oblika presenetljivo spominja na celino Severne Amerike, vključno z regijo Mehiškega zaliva. Razprostira se čez približno 120 ločnih minut — približno štirikrat večji premer kot polna Luna — in se nahaja približno 2600 svetlobnih let stran ter je široka več kot 100 svetlobnih let.",
    "fun_fact": "Kljub vizualni magnitudi 4 je meglica premajhna in razpršena, da bi jo videli s prostim očesom pod večino neba — vendar se fotografira čudovito in razkriva Cygnus Wall, gost lok intenzivnega nastajanja zvezd ob njenem južnem robu.",
    "distance": "~2.590 svetlobnih let",
    "size": "~140 svetlobnih let v premeru",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "Blizu Deneba je velik, zelo šibek sij v obliki Severne Amerike, ki potrebuje res temno nebo. Za večino teleskopov je prevelik."
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri je največja in najbolj masivna kroglasta kopica, ki kroži okrog Rimske ceste, in vsebuje približno 10 milijonov zvezd, stisnjenih v kroglo, ki je velika približno 150 svetlobnih let. Golemu očesu je vidna kot nejasna zvezda v Kentavru, skozi daljnogled ali teleskop pa se razkrije kot dih jemajoča krogla zvezd.",
    "fun_fact": "Za razliko od tipičnih kroglastih kopic, Omega Centauri vsebuje zvezde različnih starosti in kemijskih sestav — znak, da je morda jedro razdete pritlikave galaksije, ki jo je Mlečna pot pred milijardami let raztrganila in pogoltnila. Morda celo skriva osrednje črno luknjo srednje mase.",
    "distance": "17.090 svetlobnih let",
    "size": "~150 svetlobnih let premer",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Največja kroglasta kopica na nebu. S prostim očesom meglena zvezda, v daljnogledu velik okrogel sij, v teleskopu pa množica zvezd."
   },
   "dso/saturn_nebula": {
    "description": "Saturnova meglica je planetarna meglica v Vodnarju, poimenovana po podobnosti s planetom Saturn — razširitve, imenovane ansae, štrlijo z obeh strani kot ročaji prstanov, vidne v zmerno močnih teleskopih. Z magnitudo 8,0 je ena od najsvetlejših planetarnih meglic na nebu in kaže kompleksno strukturo v večjih instrumentih.",
    "fun_fact": "William Herschel je odkril Saturnovo meglico leta 1782 in opazil njeno podobnost s Saturnom. Sodobna opazovanja razkrivajo najmanj štiri različne plasti plina, ki obdajajo osrednji beli pritlikavi, kar odraža več epizod izgube mase v končnih fazah življenja zvezde.",
    "distance": "~5.000 svetlobnih let",
    "size": "~1 svetlobno leto širine",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "V teleskopu majhen, svetel modrozelen oval. Večji teleskopi pokažejo šibke podaljške, po katerih je dobila ime."
   },
   "dso/sculptor_galaxy": {
    "description": "Galaksija Kipar je ena od najsvetlejših in najlepših galaksij vidnih s strani Zemlje, ki se pojavi kot podolgovata svetloba v južnem ozvezdju Kipar. Je ena od najbližjih galaksij z izbruhom zvezd — galaksija, ki doživlja intenziven izbruh nastajanja zvezd — vidna amaterskim astronomom z daljnogledi s temnega neba.",
    "fun_fact": "Galaksija Kipar je eden od najsvetlejših članov Kiparjeve skupine — skupine galaksij, ki je najbližja naši Lokalni skupini. Njeno osrednje območje z izbruhom zvezd proizvaja nove zvezde s hitrostjo, ki je večkratnik hitrosti Rimske ceste, kar je posledica preteklih interakcij s sosednjimi galaksijami.",
    "distance": "11,4 milijona svetlobnih let",
    "size": "~90.000 svetlobnih let širine",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "Pod temnim nebom daljnogled pokaže šibko, podolgovato progo. Teleskop razkrije dolg, lisast oval."
   },
   "dso/sgr_a_star": {
    "description": "Sagittarius A* (Sgr A*) je supermasivna črna luknja v središču Rimske ceste, ki se nahaja 26.000 svetlobnih let stran v smeri Strelca. Z maso približno 4 milijonov sončnih mas, stisnjene v območje manjše od našega sončnega sistema, je tako gosta, da niti svetloba ne more pobegniti njenemu dogodkovnemu obzorju.",
@@ -1392,7 +1458,8 @@
    "fun_fact": "Z proučavanjem spremenljivih zvezd Cefeide v Magellanovih oblakih v letih 1908–12 je Henrietta Swan Leavitt odkrila zakon period-svetilnosti — preboj, ki je astronomom prvič omogočil merjenje razdalj po vesolju!",
    "distance": "200.000 svetlobnih let",
    "size": "7.000 svetlobnih let v premeru",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "Majhen oblak svetlobe, viden s prostim očesom pod temnim južnim nebom: sosednja galaksija, oddaljena približno 200.000 svetlobnih let."
   },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB) je ponavljajoča se nova v Severni kroni — binarni sistem rdečega velikana in belega pritlika. Beli pritlik periodično nabira dovolj vodika od svojega spremljevalca, da sproži termonuklearno eksplozijo.",
@@ -1405,7 +1472,8 @@
    "fun_fact": "Če bi bila Tarantulina meglica tako blizu kot Orionova meglica, bi bila dovolj svetla, da bi metala sence ponoči in bi zajemala polovico vidnega neba!",
    "distance": "163.000 svetlobnih let",
    "size": "600 svetlobnih let v premeru",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "Meglen vozel v Velikem Magellanovem oblaku, dovolj svetel, da ga vidimo z daljnogledom, čeprav leži v drugi galaksiji."
   },
   "dso/ton_618": {
    "description": "TON 618 je hiperluminozni kvazar blizu meje med Lovskima psovoma in Berenikinimi kodri, ki ga poganja ena največjih znanih črnih lukenj, ocenjena na približno 40 milijard sončnih mas. Ko plin pada vanj, kvazar sije z svetlobo približno 140 tisoč milijard Sonc.",
@@ -1739,7 +1807,8 @@
    "size": "7,3 sončnih radijev",
    "mass": "6,7 sončne mase",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Konec dolge reke Eridan, svetla modrobela zvezda južnega neba."
   },
   "star/acrux": {
    "description": "Acrux (Alfa Crucis) je najsvetlejša zvezda v Južnem križu in 13. najsvetlejša zvezda na nebu.",
@@ -1748,7 +1817,8 @@
    "size": "7,8 sončnih radijev",
    "mass": "18 sončnih mas",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Vznožje Južnega križa in njegova najsvetlejša zvezda. Majhen teleskop jo loči na dve."
   },
   "star/adhara": {
    "description": "Adhara (Epsilon Canis Majoris) je druga najsvetlejša zvezda v Velikem psu, takoj za Siriusom.",
@@ -1775,7 +1845,8 @@
    "size": "44 sončnih radijev",
    "mass": "1,2 sončne mase",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Oranžno oko Bika na eni konici Hijad v obliki črke V."
   },
   "star/alderamin": {
    "description": "Alderamin je najsvetlejša zvezda v Cefeju (Kralj). Njegovo ime izvira iz arabščine in pomeni »desna roka«.",
@@ -1811,7 +1882,8 @@
    "size": "2,7 sončnih radijev",
    "mass": "3,2 sončne mase",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "»Demonska zvezda« v Perzeju. Vsaka 2 dneva in 21 ur za nekaj ur zbledi na tretjino svojega sija, ko gre pred njo temnejša spremljevalka."
   },
   "star/alhena": {
    "description": "Alhena označuje nogo Polluksa, enega od dvojčkov v Dvojčkih. To je svetla bela podgigantska zvezda in ena izmed najbolj vidnih zvezd v Dvojčkih.",
@@ -1901,7 +1973,8 @@
    "size": "1,8 sončnih radijev",
    "mass": "1,8 sončne mase",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Južno oglišče Poletnega trikotnika s šibkejšo zvezdo tik ob vsaki strani."
   },
   "star/ankaa": {
    "description": "Ankaa je najsvetlejša zvezda v Feniksu, ozvezdju, ki se najbolje vidi z južne poloble. Njegovo ime izvira iz arabske besede za »feniks«.",
@@ -1919,7 +1992,8 @@
    "size": "~680 sončnih radijev",
    "mass": "~12 sončnih mas",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "Rdeče srce Škorpijona. Njegovo ime pomeni „Marsov tekmec“ in lahko je videti tako rdeče kot sam planet."
   },
   "star/arcturus": {
    "description": "Arcturus je najsvetlejša zvezda na severni polobli, oranžni velikan v ozvezdju Boötes (Pastir).",
@@ -1928,7 +2002,8 @@
    "size": "26 sončnih radijev",
    "mass": "1,1 sončne mase",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Sledite krivulji ojesa Velikega voza: \"v loku do Arkturja\". Njegova topla oranžna barva je zlahka vidna."
   },
   "star/arneb": {
    "description": "Arneb je najsvetlejša zvezda v Lepusu (Zajcu), ozvezdju, ki se skriva pod Orionovimi nogami. To je redka bela supergigantska zvezda.",
@@ -1946,7 +2021,8 @@
    "size": "~900 sončnih radijev",
    "mass": "~12 sončnih mas",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "Orionova rama. Primerjajte njeno oranžnordečo barvo z modrobelim Riglom na nasprotnem oglišču Oriona."
   },
   "star/canopus": {
    "description": "Kanopus je druga najsvetlejša zvezda na nočnem nebu. Vidna je predvsem z južne poloble.",
@@ -1955,7 +2031,8 @@
    "size": "72 sončnih radijev",
    "mass": "8,0 sončne mase",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Druga najsvetlejša zvezda na nočnem nebu, bleščeče bela, najbolje vidna z južne poloble."
   },
   "star/capella": {
    "description": "Kapela je najsvetlejša zvezda v Aurigu in šesta najsvetlejša na nočnem nebu. Pravzaprav je sistem štirih zvezd.",
@@ -1964,7 +2041,8 @@
    "size": "12 sončnih radijev",
    "mass": "2,6 sončne mase",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Svetla rumena zvezda enake barve kot Sonce, visoko nad glavo ob zimskih večerih na severu."
   },
   "star/caph": {
    "description": "Kaph je druga najsvetlejša zvezda v Kasiopeji in tvori desno točko ikonične W-oblike. Njegovo ime pomeni »dlan« v arabščini.",
@@ -1982,7 +2060,8 @@
    "size": "2,4 sončnih radijev",
    "mass": "2,8 sončne mase",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Eden od dvojčkov v Dvojčkih, poleg svetlejšega Poluksa. Majhen teleskop ga loči v dve tesni beli zvezdi."
   },
   "star/deneb": {
    "description": "Deneb označuje rep Laboda (Labod). Je del poletnega trikotnika skupaj z Vego in Altairom.",
@@ -1991,7 +2070,8 @@
    "size": "~200 sončnih radijev",
    "mass": "~19 sončnih mas",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Rep Laboda in najšibkejše oglišče Poletnega trikotnika, pa vendar več deset tisočkrat svetlejši od Sonca. Šibek je videti le zato, ker je tako daleč."
   },
   "star/denebola": {
    "description": "Denebola označuje rep Leona (Leva). Njeno ime dobesedno pomeni »rep leva« v arabščini.",
@@ -2050,7 +2130,8 @@
    "size": "1,8 sončnih radijev",
    "mass": "1,9 sončne mase",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Osamljena svetla zvezda nizko na južnem nebu, brez svetlih sosednjih zvezd, zaradi česar jo je preprosto prepoznati."
   },
   "star/hadar": {
    "description": "Hadar (Beta Centauri) je druga najsvetlejša zvezda v Kentavru in 11. najsvetlejša v nočnem nebu.",
@@ -2277,7 +2358,8 @@
    "size": "~44 sončnih radijev",
    "mass": "~5,4 sončnih mas",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Sledite zunanjima zvezdama štirikotnika Velikega voza, da jo najdete. Vso noč se komaj premakne, medtem ko vse druge zvezde krožijo okoli nje."
   },
   "star/pollux": {
    "description": "Pollux je svetlejša od dvojne zvezde v Dvojčkih. Za razliko od Castor-ja je samotna oranžna orjakinja.",
@@ -2313,7 +2395,8 @@
    "size": "4,4 sončnih radijev",
    "mass": "3,8 sončne mase",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Svetla zvezda na dnu obrnjenega vprašaja, ki tvori Levovo glavo."
   },
   "star/rigel": {
    "description": "Rigel je modra supergigantska zvezda, ki označuje nogo Oriona. Čeprav je bolj oddaljena od Betelgeuzeja, se zdi enako svetla.",
@@ -2322,7 +2405,8 @@
    "size": "~79 sončnih radijev",
    "mass": "~23 sončnih mas",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Orionova modrobela noga. Primerjajte njeno barvo z oranžnordečo Betelgezo na drugi strani ozvezdja."
   },
   "star/rigil_kentaurus_a": {
    "description": "Alpha Centauri je najbližji zvezdni sistem Soncu, sestavljen iz treh zvezd, vključno s Proxima Centauri.",
@@ -2376,7 +2460,8 @@
    "size": "1,7 sončnih radijev",
    "mass": "2,1 sončne mase",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Najsvetlejša zvezda na nočnem nebu. Ko je nizko, utripa v barvnih bliskih, saj zrak lomi njeno svetlobo."
   },
   "star/spica": {
    "description": "Spica je najsvetlejša zvezda v Devici in ena od 20 najsvetlejših zvezd na nočnem nebu. To je dvojni zvezdni sistem.",
@@ -2385,7 +2470,8 @@
    "size": "7,5 sončnih radijev",
    "mass": "11 sončnih mas",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Sledite ojnici Velikega voza do Arkturja, nato pa „pohitite do Spike“, modrobele zvezde."
   },
   "star/unukalhai": {
    "description": "Unukalhai je najsvetlejša zvezda v Serpens Caput (Glava Kače). Njegovo ime pomeni »vrat kače« v arabščini.",
@@ -2403,7 +2489,8 @@
    "size": "2,4 sončnih radijev",
    "mass": "2,1 sončne mase",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "Bleščeča modrobela zvezda. Daljnogled pokaže majhen paralelogram Lire tik ob njej."
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix je tretja najsvetlejša zvezda v Devici (Devi). Njeno ime v latinščini pomeni »trgalka grozdja«.",
