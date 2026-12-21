@@ -202,6 +202,8 @@
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">
     Aplikace Sky Map obsahuje widgety pro vaši domovskou obrazovku a obrazovku uzamčení. Systém iOS neumožňuje aplikacím přidávat widgety automaticky, takže si je musíte přidat sami.
     </string>
+    <!-- Widget names and descriptions: Android's widget picker, the iOS widget gallery
+         (exportWidgetStrings) and the iOS explainer sheet. -->
     <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">Měsíc a Slunce</string>
     <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">
     Fáze Měsíce, jeho osvětlení a časy východu a západu. Při větší šířce přidává východ a západ Slunce a délku dne.
@@ -212,10 +214,13 @@
     </string>
     <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">Odpočet oblohy</string>
     <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">Dny do vrcholu dalšího meteorického roje nebo měsíční události.</string>
+    <!-- tm:omitted name="widgets_explainer_step_number" reason="identical_to_source" -->
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">
     Podržte prst na prázdném místě na domovské obrazovce, dokud ikony nezačnou se třást.
     </string>
-    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">Klepněte na tlačítko + v levém horním rohu.</string>
+    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen, via the button in the top-left corner: Edit then Add Widget from iOS 18, a plus button before that. Use the iOS wording for Edit and Add Widget">
+    Klepněte na Upravit vlevo nahoře a poté na Přidat widget. Před iOS 18 klepněte na tlačítko +.
+    </string>
     <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Vyhledejte Sky Map, vyberte widget a klepněte na Přidat widget.</string>
     <string name="widgets_explainer_lock_screen" translation_description="Note on how to add a widget to the iPhone Lock Screen. Use the iOS wording for Customize">
     Chcete-li upravit zamykací obrazovku, podržte na ní prst, klepněte na Upravit a poté na oblast pod časem.
@@ -300,6 +305,7 @@
     <string name="sun_wont_set_message">Při vaší poloze slunce během následujících 24 hodin nezapadne.</string>
     <string name="time_travel_start_message" translation_description="Toast message when time travel starts toward a chosen destination. %1$s is the formatted destination date and time.">Cestuji časem do %1$s ...</string>
     <string name="time_travel_close_message">Zpět do současnosti...</string>
+    <string name="satellite_pass_summary" translation_description="Second line of a satellite pass row on its info card. %1$s is the compass direction it rises from (e.g. WSW), %2$d the highest altitude in degrees, %3$s its peak magnitude (e.g. -3.4).">Od %1$s · až %2$d° · mag %3$s</string>
     <string name="satellite_pass_shadow" translation_description="Tells the user the satellite will fade out mid-pass when it enters the Earth\'s shadow. %1$s is a time.">Zaniká ve stínu Země v %1$s</string>
     <string name="satellite_no_pass" translation_description="Shown on a satellite info card when no bright, high pass is coming up in the next few days.">V nejbližších dnech nejsou naplánovány žádné dobré průlety</string>
     <string name="satellite_pass_unknown" translation_description="Shown on a satellite info card when the downloaded orbit data is too old to predict pass times reliably.">Data o oběžné dráze jsou příliš stará na předpověď přeletů</string>
@@ -310,6 +316,18 @@
     <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">Ohnivý prstenec %1$s – %2$s</string>
     <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">Nikdy se nedívejte do Slunce bez brýlí pro pozorování zatmění.</string>
     <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">Obrázek: %1$s</string>
+    <string name="object_info_fun_fact_label" translation_description="Accessibility description of the lightbulb icon beside the fun fact on the object info card">Zajímavost</string>
+    <string name="object_info_observing_note" translation_description="Line on an object\'s info card saying what you will really see through the equipment it names. %1$s is a one or two sentence description, e.g. a faint smudge to the eye, or a bright core in binoculars.">Co uvidíte: %1$s</string>
+    <string name="object_info_tonight" translation_description="Small heading above tonight\'s facts about an object on its info card: when it rises and sets, and its brightness. Shown in capitals, so keep it short.">Dnes v noci</string>
+    <string name="object_info_details" translation_description="Small heading above an object\'s fixed facts on its info card: distance, size, mass. Shown in capitals, so keep it short.">Podrobnosti</string>
+    <string name="object_info_radiant_rises" translation_description="Label on a meteor shower\'s info card for the time its radiant (the point in the sky the meteors seem to come from) next rises above the horizon. Ends with a colon.">Radiant vychází:</string>
+    <string name="object_info_radiant_sets" translation_description="Label on a meteor shower\'s info card for the time its radiant (the point in the sky the meteors seem to come from) next sets below the horizon. Ends with a colon.">Radiant zapadá:</string>
+    <string name="object_info_today" translation_description="On an upcoming event in an object\'s info card, after its weekday and time: the event is today. Lowercase, as it follows a separator mid-line.">dnes</string>
+    <string name="object_info_tomorrow" translation_description="On an upcoming event in an object\'s info card, after its weekday and time: the event is tomorrow. Lowercase, as it follows a separator mid-line.">zítra</string>
+    <string name="object_info_in_days" translation_description="On an upcoming event in an object\'s info card, after its weekday and time: how many days away the event is; %1$d is a number of days, always 2 or more">za %1$d dní</string>
+    <string name="object_info_peaks_at" translation_description="On an upcoming lunar eclipse on the Moon\'s info card: when the eclipse is deepest; %1$s is a short weekday and a time, like \'Sat 11:12 PM\'">Vrcholí %1$s</string>
+    <string name="object_info_deepest_at" translation_description="On an upcoming solar eclipse on the Sun\'s info card: when the Moon covers most of the Sun; %1$s is a short weekday and a time, like \'Wed 1:52 PM\'">Největší fáze %1$s</string>
+    <string name="upcoming_shower_peak_title" translation_description="Title of the row for a meteor shower\'s next peak in the Upcoming list on its info card; the date is shown beside it. Keep it short.">Maximum</string>
     <string name="object_info_distance">Vzdálenost:</string>
     <string name="object_info_size">Velikost:</string>
     <string name="object_info_mass">Hmotnost:</string>
@@ -414,7 +432,7 @@
     <string name="warm_welcome_slide2_title">Navigace po obloze</string>
     <string name="warm_welcome_slide2_desc" translation_description="Description for the second slide of the Warm Welcome onboarding. Please do not change the &lt; and &gt; markup"><![CDATA[Namiřte telefon, abyste se rozhlédli v <b>automatickém režimu</b>, nebo klepněte pro přepnutí na <b>Ruční</b> a prozkoumávejte přejetím a stažením prstů.]]></string>
     <string name="warm_welcome_slide2_info_desc" translation_description="Description about info cards on the second slide of the Warm Welcome onboarding">
-    Klepněte na libovolný označený objekt pro otevření informační karty, jako je tato, s fotografií, zajímavostmi a nebeskými detaily.
+    Klepnutím na libovolný popsaný objekt zobrazíte podrobnosti. Mnohé mají informační kartu, jako je tato.
     </string>
     <string name="warm_welcome_card_name">Krabí mlhovina</string>
     <string name="warm_welcome_card_description" translation_description="Description of the Crab Nebula on the sample info card on the second Warm Welcome slide">
@@ -616,6 +634,11 @@
     <!-- tm:omitted name="support_email" reason="identical_to_source" -->
     <string name="gallery_title" translation_description="Title of the screen showing a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">Galerie oblohy</string>
     <string name="gallery_back" translation_description="Content description for the back arrow leaving the gallery screen">Zpět</string>
+    <string name="gallery_search" translation_description="Accessibility label for the magnifying-glass button on the gallery screen that opens a text field for filtering the photos by object name">Prohledat galerii</string>
+    <string name="gallery_search_hint" translation_description="Placeholder in the gallery screen\'s search box, which filters the photos of celestial objects by name as the user types">Hledat v galerii</string>
+    <string name="gallery_search_clear" translation_description="Accessibility label for the button that clears the gallery screen\'s search box">Vymazat hledání</string>
+    <string name="gallery_search_close" translation_description="Accessibility label for the back arrow that closes the gallery screen\'s search box and shows all the photos again">Zavřít hledání</string>
+    <string name="gallery_search_no_results" translation_description="Shown on the gallery screen when no photo\'s object name matches the search. %1$s is the text the user typed">Žádné obrázky neodpovídají „%1$s“.</string>
     <!-- tm:omitted name="app_name" reason="identical_to_source" -->
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">Zavřít</string>
@@ -751,11 +774,46 @@
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">Dnes večer</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">Dnes večer</string>
     <string name="tonight_announcements_heading" translation_description="Heading above messages from the Sky Map team in the Tonight sheet">Od týmu Sky Map</string>
+    <string name="tonight_header_sunset" translation_description="Tonight sheet header: small caption under the sunset time">Západ Slunce</string>
+    <string name="tonight_header_dark" translation_description="Tonight sheet header: small caption under the span of time the sky is fully dark">Tmavá obloha</string>
+    <string name="tonight_header_sunrise" translation_description="Tonight sheet header: small caption under the sunrise time">Východ Slunce</string>
+    <!-- tm:omitted name="tonight_dark_span" reason="identical_to_source" -->
+    <string name="tonight_no_darkness" translation_description="Tonight sheet header: line shown when, at the user\'s latitude, the sky never gets fully dark tonight (short summer nights)">Dnes v noci bez úplné tmy</string>
+    <string name="tonight_midnight_sun" translation_description="Tonight sheet header: line shown instead of sun times when the Sun stays above the horizon all night (midnight sun)">Slunce dnes v noci nezapadne</string>
+    <string name="tonight_polar_night" translation_description="Tonight sheet header: line shown when the Sun stays below the horizon all day (polar night)">Slunce dnes nevyjde</string>
+    <string name="tonight_timeline_dark" translation_description="Tonight sheet timeline: one word written on the stretch of the night strip where the sky is fully dark">Tma</string>
+    <string name="tonight_timeline_moon" translation_description="Tonight sheet timeline: label of the Moon bar when the Moon rises during the night; %1$d is how much of the Moon is lit as a percentage, %2$s the time it rises">Měsíc %1$d%% · vychází %2$s</string>
+    <string name="tonight_timeline_moon_sets" translation_description="Tonight sheet timeline: label of the Moon bar when the Moon is already up at sunset and sets during the night; %1$d is how much of the Moon is lit as a percentage, %2$s the time it sets">Měsíc %1$d%% · zapadá %2$s</string>
+    <string name="tonight_timeline_moon_up" translation_description="Tonight sheet timeline: label of the Moon bar when the Moon is up the whole night; %1$d is how much of the Moon is lit as a percentage">Měsíc %1$d%% · celou noc</string>
+    <string name="tonight_timeline_description_dark" translation_description="Screen-reader summary of the Tonight sheet timeline, first sentence: when the sky is fully dark; %1$s is the time it gets dark, %2$s the time it stops being dark">Tma od %1$s do %2$s.</string>
+    <string name="tonight_timeline_description_moon_all_night" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon is up the whole night">Měsíc nad obzorem celou noc.</string>
+    <string name="tonight_timeline_description_moon_from" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon rises during the night and stays up; %1$s is the time it rises">Měsíc nad obzorem od %1$s.</string>
+    <string name="tonight_timeline_description_moon_until" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon is up at sunset and sets during the night; %1$s is the time it sets">Měsíc nad obzorem do %1$s.</string>
+    <string name="tonight_timeline_description_moon_between" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon rises and sets during the night; %1$s is the time it rises, %2$s the time it sets">Měsíc nad obzorem od %1$s do %2$s.</string>
     <string name="tonight_widget_header" translation_description="Small header label on the tonight widget; %1$s is a short date like \'Wed 30 Jul\'">Dnes · %1$s</string>
     <string name="tonight_widget_sun_times" translation_description="Header line on the tonight widget; %1$s is the sunset time, %2$s the time the sky becomes fully dark">západ slunce %1$s · tma %2$s</string>
     <string name="tonight_widget_sunset_only" translation_description="Header fragment when only the sunset time is known; %1$s is the sunset time">západ slunce %1$s</string>
     <string name="tonight_quiet" translation_description="Tonight-widget line shown when nothing notable is visible tonight">Klidná obloha dnes večer</string>
+    <string name="tonight_find" translation_description="Button on each Tonight-sheet highlight row that closes the sheet and points the sky map at that object">Najít</string>
     <string name="tonight_quiet_next" translation_description="Tonight-widget line under the quiet-night message; %1$s is an event name, %2$d the days until it">Další: %1$s za %2$d dní</string>
+    <string name="tonight_quiet_detail" translation_description="Tonight sheet, under the quiet-night message: nothing is worth looking for tonight">Žádné planety ani úkazy nevynikají.</string>
+    <string name="tonight_coming_up_heading" translation_description="Heading above the list of the next few sky events in the Tonight sheet">Nadcházející</string>
+    <string name="tonight_in_days" translation_description="Right-hand note on a Coming up row in the Tonight sheet: days until the event; %1$d is a number of days, 2 or more">za %1$d dní</string>
+    <string name="tonight_tomorrow" translation_description="Right-hand note on a Coming up row in the Tonight sheet: the event is tomorrow">zítra</string>
+    <string name="tonight_coming_up_new_moon_detail" translation_description="Second line of the new Moon row in the Tonight sheet\'s Coming up list, after its date: a new Moon gives the darkest skies of the month">Nejtmavší obloha v měsíci</string>
+    <string name="tonight_pick_heading" translation_description="Heading of the Tonight sheet section showing one object chosen for the user to go and find tonight">Tip na dnešní noc</string>
+    <string name="tonight_equipment_naked_eye" translation_description="Small label on tonight\'s pick in the Tonight sheet: the object can be seen with the eyes alone, no binoculars or telescope">Pouhým okem</string>
+    <string name="tonight_equipment_binoculars" translation_description="Small label on tonight\'s pick in the Tonight sheet: binoculars are needed to see the object">Triedr</string>
+    <string name="tonight_equipment_telescope" translation_description="Small label on tonight\'s pick in the Tonight sheet: a telescope is needed to see the object">Dalekohled</string>
+    <string name="tonight_pick_where" translation_description="Where and when to look for tonight\'s pick in the Tonight sheet; %1$s is a compass point abbreviation like NE or ESE, %2$s the time it is first high enough, %3$s the time it is best placed">Vysoko na %1$s od %2$s · nejlépe kolem %3$s</string>
+    <string name="tonight_pick_where_now" translation_description="Where to look for tonight\'s pick in the Tonight sheet when it is already high enough; %1$s is a compass point abbreviation like NE or ESE, %2$s the time it is best placed">Nyní vysoko na %1$s · nejlépe kolem %2$s</string>
+    <string name="tonight_pick_more" translation_description="Button on tonight\'s pick in the Tonight sheet that opens the object\'s information card">Číst více</string>
+    <string name="tonight_pick_no_location" translation_description="Line in the Tonight sheet, in place of tonight\'s pick, when the app has no location; tapping it opens the location settings">Nastavte polohu pro zobrazení tipu na dnešní noc</string>
+    <string name="tonight_pick_algol" translation_description="Reason shown on tonight\'s pick when it is the variable star Algol and it dims tonight; %1$s is the time it is dimmest">Pohasne na minimum kolem %1$s</string>
+    <string name="tonight_pick_radiant" translation_description="Reason shown on tonight\'s pick when the constellation holds the point a meteor shower seems to come from; %1$s is the shower\'s name, like \'Perseids\'">Domov roje %1$s s dnešním maximem</string>
+    <string name="tonight_pick_near_moon" translation_description="Reason shown on tonight\'s pick when it appears close to the Moon in the sky tonight">Dnes v noci blízko Měsíce</string>
+    <string name="tonight_pick_best" translation_description="Reason shown on tonight\'s pick when it is highest in the sky in the middle of the night, as it is only at this time of year">Tento měsíc v nejlepší poloze</string>
+    <string name="tonight_pick_bright_moon" translation_description="Reason shown on tonight\'s pick when a bright Moon washes out faint objects, so a bright object was chosen">Dnes svítí jasný Měsíc, proto jasný cíl</string>
     <string name="countdown_shower_peak" translation_description="Countdown-widget event name; %1$s is a meteor shower name">Vrchol %1$s</string>
     <string name="countdown_new_moon" translation_description="Countdown-widget event name for the next new moon">Nov</string>
     <string name="countdown_full_moon" translation_description="Countdown-widget event name for the next full moon">Úplněk</string>

@@ -1,5 +1,6 @@
-• Vyberte si, koľko slabých hviezd uvidíte: predvoľby podľa miesta, kde sa nachádzate, od jasného mesta až po tmavú vidiecku noc, a k tomu posuvník Najslabší objekt.
-• Skontrolovať moju oblohu: povedzte nám, ktoré hviezdy vidíte, a posuvník sa nastaví za vás.
-• Prirodzenejšia obloha: veľkosti a farby hviezd sú realistickejšie a smerom k obzoru hviezd ubúda.
-• Informačné karty zobrazujú aktuálne magnitúdy; Sky Map sa riadi nastavením jazyka pre jednotlivé aplikácie v systéme iOS.
+• Nové zobrazenie Dnes v noci: pozrite si, kedy zapadá Slnko, kedy sa poriadne zotmie a čo bude na oblohe počas noci.
+• Tip na dnešnú noc: niečo, čo sa oplatí vyhľadať, a čo budete potrebovať, aby ste to videli.
+• Prepracované informačné karty s väčšími fotkami, ktoré si môžete otvoriť na celú obrazovku.
+• Vyhľadávanie v galérii obrázkov.
+• Ťuknite na ľubovoľný označený objekt na mape a dozviete sa o ňom viac.
 • Rôzne vylepšenia a opravy chýb.

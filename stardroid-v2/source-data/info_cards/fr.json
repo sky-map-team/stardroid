@@ -4,7 +4,8 @@
    "description": "Andromède la Princesse contient la Galaxie d'Andromède (M31), la galaxie spirale géante la plus proche de notre Voie lactée.",
    "fun_fact": "La Galaxie d'Andromède s'approche de nous à 110 km/s et fusionnera avec la Voie lactée dans environ 4,5 milliards d'années !",
    "size": "722 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Deux lignes d'étoiles partant d'un coin du Grand Carré de Pégase. Utilisez-les pour trouver la Galaxie d'Andromède."
   },
   "constellation/antlia": {
    "description": "Antlia (la Machine pneumatique) est une faible constellation australe créée par Nicolas-Louis de Lacaille au XVIIIe siècle en l'honneur de la machine pneumatique inventée par Robert Boyle.",
@@ -28,7 +29,8 @@
    "description": "L'Aigle est une constellation sur l'équateur céleste, contenant l'étoile brillante Altaïr en son centre.",
    "fun_fact": "Altaïr dans l'Aigle est l'une des étoiles à rotation la plus rapide connues, tournant si vite qu'elle est bombée à son équateur !",
    "size": "652 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un aigle en plein vol à travers la Voie lactée, avec la brillante Altaïr entre deux étoiles plus faibles."
   },
   "constellation/ara": {
    "description": "Ara (l'Autel) est une constellation australe connue depuis l'Antiquité. Dans la mythologie grecque, elle représente l'autel sur lequel les dieux ont prêté serment avant de combattre les Titans.",
@@ -46,13 +48,15 @@
    "description": "Auriga le Cocher est une constellation boréale qui abrite Capella, la sixième étoile la plus brillante, et plusieurs amas ouverts.",
    "fun_fact": "Epsilon Aurigae est l'une des étoiles les plus étranges connues, s'assombrissant pendant deux ans tous les 27 ans à cause d'un mystérieux disque sombre !",
    "size": "657 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un pentagone d'étoiles surmonté par la brillante Capella jaune."
   },
   "constellation/bootes": {
    "description": "Le Bouvier est une constellation qui contient Arcturus, la quatrième étoile la plus brillante du ciel nocturne.",
    "fun_fact": "Suivez l'arc de la queue de la Grande Casserole jusqu'à \"arc vers Arcturus\" – l'un des conseils de navigation les plus célèbres !",
    "size": "907 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un cerf-volant d'étoiles s'élevant depuis la brillante Arcturus orange."
   },
   "constellation/caelum": {
    "description": "Caelum (le Burin) est l'une des constellations les plus faibles du ciel, créée par Lacaille au XVIIIe siècle pour représenter un outil de gravure.",
@@ -82,7 +86,8 @@
    "description": "Le Grand Chien suit Orion dans le ciel et contient Sirius, l'étoile la plus brillante visible depuis la Terre.",
    "fun_fact": "Les anciens Égyptiens ont basé leur calendrier sur le lever héliaque de Sirius, qui coïncidait avec la crue annuelle du Nil !",
    "size": "380 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Elle abrite Sirius, l'étoile la plus brillante, avec un chien stylisé qui s'étend en dessous."
   },
   "constellation/canis_minor": {
    "description": "Canis Minor (le Petit Chien) est une petite constellation notable pour Procyon, la huitième étoile la plus brillante du ciel.",
@@ -100,19 +105,22 @@
    "description": "La Carène faisait partie de l'immense constellation du Navire Argo, contenant la brillante étoile Canopus.",
    "fun_fact": "Êta Carinae dans la Carène est l'une des étoiles les plus lumineuses connues et pourrait exploser en supernova de notre vivant !",
    "size": "494 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "La carène d'un navire, avec la brillante Canopus à une extrémité et la Voie lactée, dans toute sa richesse, qui la longe."
   },
   "constellation/cassiopeia": {
    "description": "Cassiopée est une constellation distinctive en forme de W dans le ciel boréal, nommée d'après une reine vaniteuse de la mythologie grecque.",
    "fun_fact": "La supernova de Tycho Brahe de 1572 est apparue dans Cassiopée, contribuant à prouver que les cieux pouvaient changer !",
    "size": "598 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un W ou un M brillant formé de cinq étoiles, de l'autre côté de l'Étoile polaire par rapport à la Grande Casserole."
   },
   "constellation/centaurus": {
    "description": "Centaure le Centaure est une grande constellation australe contenant Alpha Centauri, le système stellaire le plus proche de notre Soleil.",
    "fun_fact": "Proxima du Centaure dans le Centaure n'est qu'à 4,24 années-lumière, ce qui en fait l'étoile la plus proche de notre système solaire !",
    "size": "1 060 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Une grande constellation australe abritant Alpha Centauri, le système stellaire le plus proche du Soleil. Alpha Centauri et Hadar pointent vers la Croix du Sud."
   },
   "constellation/cepheus": {
    "description": "Céphée le Roi est une constellation boréale dont les étoiles incluent Delta Cephei, le prototype des étoiles variables céphéides.",
@@ -160,7 +168,8 @@
    "description": "Corona Borealis (la Couronne Boréale) est une petite constellation semi-circulaire représentant la couronne d'Ariane de la mythologie grecque.",
    "fun_fact": "T Coronae Borealis est une nova récurrente qui entre en éruption environ tous les 80 ans – une autre éruption pourrait se produire bientôt !",
    "size": "179 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un petit demi-cercle d'étoiles bien dessiné, comme une couronne, entre Arcturus et Véga."
   },
   "constellation/corvus": {
    "description": "Corvus le Corbeau est une petite constellation quadrilatère au sud de la Vierge, représentant l'oiseau sacré d'Apollon.",
@@ -178,13 +187,15 @@
    "description": "Crux (la Croix du Sud) est la plus petite constellation mais l'une des plus distinctives, utilisée pour la navigation dans l'hémisphère sud.",
    "fun_fact": "Bien qu'étant la plus petite constellation, la Croix du Sud possède plus d'étoiles brillantes par unité de surface que toute autre constellation !",
    "size": "68 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "La Croix du Sud : quatre étoiles brillantes en forme de petit cerf-volant. Son grand axe pointe vers le pôle sud céleste."
   },
   "constellation/cygnus": {
    "description": "Le Cygne parcourt la Voie lactée, contenant l'astérisme de la Croix du Nord et l'étoile brillante Deneb.",
    "fun_fact": "Cygnus X-1 dans cette constellation a été le premier trou noir largement accepté, identifié au début des années 1970 !",
    "size": "804 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Une grande croix d'étoiles, la Croix du Nord, qui vole le long de la Voie lactée avec Deneb à sa queue."
   },
   "constellation/delphinus": {
    "description": "Delphinus le Dauphin est une petite constellation mais distinctive dont les étoiles forment la silhouette d'un dauphin bondissant.",
@@ -226,7 +237,8 @@
    "description": "Gémeaux les Jumeaux abrite les étoiles brillantes Castor et Pollux, représentant les frères jumeaux de la mythologie grecque.",
    "fun_fact": "Bien qu'appelés jumeaux, Castor est en réalité six étoiles et Pollux est une géante orange – ils ne se ressemblent pas du tout !",
    "size": "514 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Deux étoiles brillantes côte à côte, Castor et Pollux, à la tête de deux longues lignes d'étoiles : les jumeaux."
   },
   "constellation/grus": {
    "description": "Grus la Grue est une constellation australe introduite à la fin du XVIe siècle par les navigateurs européens.",
@@ -238,7 +250,8 @@
    "description": "Hercule est une grande constellation représentant le héros grec, contenant le grand amas globulaire M13.",
    "fun_fact": "Notre système solaire se déplace vers un point dans Hercule appelé l'apex solaire à environ 20 km/s !",
    "size": "1 225 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Cherchez le Trapèze, un carré irrégulier de quatre étoiles modestes entre Véga et Arcturus."
   },
   "constellation/horologium": {
    "description": "Horologium (l'Horloge à pendule) a été créée par Lacaille pour honorer l'invention de l'horloge à pendule par Christiaan Huygens en 1656.",
@@ -274,7 +287,8 @@
    "description": "Le Lion est une constellation du zodiaque qui abrite Régulus au cœur du Lion et l'astérisme distinctif de la Faucille.",
    "fun_fact": "La pluie de météores des Léonides en novembre semble rayonner du Lion et peut produire des tempêtes spectaculaires !",
    "size": "947 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un point d'interrogation inversé formé d'étoiles marque la tête du Lion, se terminant par la brillante Régulus, avec un triangle d'étoiles pour son arrière-train."
   },
   "constellation/leo_minor": {
    "description": "Le Petit Lion (le Lion mineur) est une constellation faible entre le Lion et la Grande Ourse, introduite par Hevelius en 1687.",
@@ -310,7 +324,8 @@
    "description": "La Lyre est une petite mais proéminente constellation contenant Véga, la cinquième étoile la plus brillante du ciel nocturne.",
    "fun_fact": "Véga était l'Étoile Polaire vers 12 000 av. J.-C. et le sera de nouveau dans environ 12 000 ans en raison de la précession de la Terre !",
    "size": "286 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un petit parallélogramme d'étoiles faibles suspendu à la brillante Véga."
   },
   "constellation/mensa": {
    "description": "Mensa (Table) a été créée par Lacaille en l'honneur de la Table, au Cap, en Afrique du Sud, où il a effectué ses observations du ciel austral.",
@@ -358,7 +373,8 @@
    "description": "Orion le Chasseur est l'une des constellations les plus reconnaissables, visible depuis les deux hémisphères avec sa Ceinture distinctive de trois étoiles.",
    "fun_fact": "La Ceinture d'Orion pointe vers Sirius (l'Étoile la plus brillante) dans une direction et Aldébaran (dans le Taureau) dans l'autre !",
    "size": "594 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Cherchez trois étoiles formant une courte ligne droite, la ceinture d'Orion, à l'intérieur d'un grand rectangle de quatre étoiles brillantes."
   },
   "constellation/pavo": {
    "description": "Le Paon est une constellation australe contenant l'étoile brillante Paon et plusieurs galaxies intéressantes.",
@@ -370,13 +386,15 @@
    "description": "Pégase, le Cheval Ailé, est une grande constellation qui comprend le Grand Carré de Pégase, un astérisme proéminent de l'automne.",
    "fun_fact": "51 Pegasi b, découverte en 1995 dans cette constellation, a été la première exoplanète trouvée en orbite autour d'une étoile de type solaire !",
    "size": "1 121 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Le Grand Carré : quatre étoiles dessinant un vaste carré de ciel presque vide."
   },
   "constellation/perseus": {
    "description": "Persée le Héros abrite la célèbre étoile variable Algol et le Double amas de Persée, une magnifique paire d'amas ouverts.",
    "fun_fact": "Algol (l'Étoile du Démon) était considérée comme maléfique dans l'Antiquité car elle s'assombrit mystérieusement tous les 2,87 jours !",
    "size": "615 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Une chaîne courbe d'étoiles entre Cassiopée et les Pléiades, qui abrite le Double amas de Persée et Algol."
   },
   "constellation/phoenix": {
    "description": "Le Phénix est une constellation australe représentant l'oiseau mythique qui renaît de ses cendres.",
@@ -430,13 +448,15 @@
    "description": "Le Sagittaire, l'Archer, pointe vers le centre de notre galaxie, la Voie lactée, ce qui la rend riche en nébuleuses et amas d'étoiles.",
    "fun_fact": "Lorsque vous regardez le Sagittaire, vous regardez vers Sagittarius A*, le trou noir supermassif au centre de notre galaxie !",
    "size": "867 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Cherchez une théière formée de huit étoiles. La Voie lactée s'élève de son bec verseur comme de la vapeur ; le centre de notre galaxie se trouve juste au-delà."
   },
   "constellation/scorpius": {
    "description": "Le Scorpion est une constellation zodiacale proéminente avec une queue courbée distinctive, dominée par la supergéante rouge Antarès.",
    "fun_fact": "Dans la mythologie, le Scorpion fut placé dans le ciel à l'opposé d'Orion afin que le chasseur ne soit plus jamais piqué !",
    "size": "497 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Un long crochet courbe d'étoiles, avec la rouge Antarès en son cœur et le dard à sa queue."
   },
   "constellation/sculptor": {
    "description": "Le Sculpteur (le sculpteur) a été créée par Lacaille, représentant à l'origine l'atelier d'un sculpteur. Elle contient le pôle galactique sud.",
@@ -472,7 +492,8 @@
    "description": "Le Taureau est une constellation du Zodiaque contenant les amas d'étoiles des Pléiades et des Hyades, et la brillante étoile Aldébaran.",
    "fun_fact": "La Nébuleuse du Crabe dans le Taureau est le rémanent d'une supernova observée et enregistrée par des astronomes chinois en 1054 après J.-C.!",
    "size": "797 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Trouvez le V des Hyades avec Aldébaran orange, puis les Pléiades juste au-delà."
   },
   "constellation/telescopium": {
    "description": "Télescope (le Télescope) a été créée par Lacaille pour honorer l'invention du télescope réfracteur. Elle se trouve au sud du Sagittaire et de la Couronne australe.",
@@ -502,13 +523,15 @@
    "description": "La Grande Ourse contient l'astérisme de la Grande Casserole, l'un des motifs d'étoiles les plus reconnus dans le ciel boréal.",
    "fun_fact": "Cinq des étoiles de la Grande Casserole sont physiquement liées, se déplaçant ensemble dans l'espace, formant le Groupe mouvant de la Grande Ourse!",
    "size": "1 280 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Les sept étoiles de la Grande Casserole forment le motif le plus facile à repérer dans le ciel boréal. Les deux étoiles à son extrémité pointent vers l'Étoile polaire."
   },
   "constellation/ursa_minor": {
    "description": "La Petite Ourse contient la Petite Casserole et l'Étoile polaire, l'actuelle Étoile Polaire marquant le pôle nord céleste de la Terre.",
    "fun_fact": "En raison de la précession, l'Étoile polaire ne sera pas toujours l'Étoile Polaire – dans 14 000 ans, Véga prendra sa place !",
    "size": "256 degrés carrés",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "La Petite Casserole, avec l'Étoile polaire au bout de son manche. La plupart de ses étoiles sont peu lumineuses, il lui faut donc un ciel plus sombre."
   },
   "constellation/vela": {
    "description": "Voiles faisait autrefois partie du grand Navire Argo, située dans une région riche de la Voie lactée.",
@@ -546,21 +569,24 @@
    "fun_fact": "Centaure A est l'une des plus puissantes sources radio naturelles du ciel — ses jets propulsent du plasma vers l'extérieur à une vitesse proche de celle de la lumière, et l'étendue totale de ses lobes radio couvre une zone équivalente à environ 100 pleines lunes alignées bout à bout dans le ciel.",
    "distance": "Environ 12 millions d'années-lumière",
    "size": "~123 000 années-lumière de diamètre",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Un télescope révèle une lueur ronde traversée par une bande sombre. Sous le ciel austral, des jumelles montrent une faible tache floue."
   },
   "dso/coathanger": {
    "description": "Le Cintre est un astérisme remarquable de dix étoiles situé dans la constellation du Petit Renard, formant une figure caractéristique : six étoiles alignées et quatre autres suspendues en dessous en forme de crochet, rappelant exactement un cintre inversé. C'est l'un des meilleurs objets à observer aux jumelles dans le ciel d'été, car il tient parfaitement dans un champ de vision typique de jumelles.",
    "fun_fact": "Bien qu'il ressemble à un amas, les étoiles du Cintre ne sont pas physiquement liées — elles se trouvent à des distances très différentes et ne sont qu'une coïncidence de ligne de visée. L'Amas de Brocchi a été catalogué par Dalmiro Brocchi dans les années 1920, et le premier télescope spatial à l'imager fut Hipparcos, qui a confirmé que les étoiles ne sont pas liées.",
    "distance": "~420 années-lumière (Étoile la plus brillante)",
    "size": "~1° de diamètre",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "Aux jumelles, un cintre à l'envers : une rangée droite de six étoiles avec un crochet de quatre en dessous."
   },
   "dso/coma_star_cluster": {
    "description": "L'Amas de la Chevelure de Bérénice est un amas ouvert proche d'environ 40 étoiles dispersées lâchement sur près de 5° du ciel, facilement visible à l'œil nu comme un voile diffus dans un ciel sombre. C'est le troisième amas ouvert le plus proche du système solaire et la source de la constellation de la Chevelure de Bérénice.",
    "fun_fact": "Les observateurs de l'Antiquité voyaient cet amas comme la chevelure de la reine Bérénice II d'Égypte, qui, selon la légende, coupa ses boucles d'or en offrande pour le retour sain et sauf de son mari de la guerre. Ptolémée III aurait fait officiellement nommer cette constellation inhabituelle en son honneur vers 245 av. J.-C.",
    "distance": "288 années-lumière",
    "size": "~5° de diamètre",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "Un semis lâche d'étoiles peu brillantes d'environ neuf pleines Lunes de large, idéal sous un ciel noir. Trop vaste pour un télescope : l'œil nu et les jumelles en offrent la meilleure vue."
   },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1 est un trou noir de masse stellaire situé à environ 7 200 années-lumière dans la constellation du Cygne, et l'une des sources de rayons X les plus puissantes du ciel. Il forme un système binaire avec l'étoile supergéante bleue HDE 226868, orbitant l'une autour de l'autre tous les 5,6 jours. Le trou noir arrache du gaz à son compagnon, formant un disque d'accrétion superchaud qui brille en rayons X.",
@@ -574,7 +600,8 @@
    "fun_fact": "À seulement 14 millions d'années, le Double amas de Persée est extraordinairement jeune — si récemment né que ses étoiles les plus massives sont encore des supergéantes bleues flamboyantes, avec une poignée déjà évoluée en supergéantes rouges rares et ardentes.",
    "distance": "~7 500 années-lumière",
    "size": "Chaque amas ~70 années-lumière de diamètre ; la paire séparée par ~1 000 années-lumière",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "Deux amas d'étoiles côte à côte, chacun faisant environ la taille de la pleine Lune. Faciles aux jumelles, même en ville."
   },
   "dso/eta_carinae_nebula": {
    "description": "La Nébuleuse d'Eta Carinae (NGC 3372) est l'une des nébuleuses les plus grandes et les plus brillantes du ciel, s'étendant sur plus de 300 années-lumière. En son cœur se trouve Eta Carinae, l'une des étoiles les plus massives et les plus lumineuses connues, pesant plus de 100 masses solaires.",
@@ -608,35 +635,40 @@
    "fun_fact": "Au centre de la Nébuleuse de l'Hélice se trouve l'une des naines blanches connues les plus proches de la Terre — un vestige stellaire intensément chaud de la taille de la Terre mais avec la masse du Soleil. C'est le destin qui attend notre propre Soleil dans environ cinq milliards d'années.",
    "distance": "650 années-lumière",
    "size": "~3 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Une des nébuleuses planétaires les plus proches, mais peu lumineuse. Depuis un site sombre, des jumelles montrent une tache ronde pâle mesurant environ la moitié de la taille de la pleine Lune."
   },
   "dso/hyades": {
    "description": "Les Hyades sont l'amas ouvert d'étoiles le plus proche du système solaire et l'un des plus étudiés en astronomie. Visibles à l'œil nu sous la forme d'un motif d'étoiles en V formant le visage du Taureau, elles contiennent plusieurs centaines d'étoiles réparties sur environ 5° du ciel.",
    "fun_fact": "L'étoile orange brillante Aldébaran semble se trouver au sein des Hyades, mais est en réalité un objet d'avant-plan à la moitié de la distance — un alignement fortuit. Le véritable amas se trouve à environ 153 années-lumière et contient les premières étoiles dont les distances ont été mesurées par parallaxe grâce au satellite Hipparcos.",
    "distance": "153 années-lumière",
    "size": "~5° de diamètre",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "Un V d'étoiles qui forme la face du Taureau, avec Aldébaran orange à l'une des pointes. Ses étoiles remplissent le champ des jumelles."
   },
   "dso/jewel_box": {
    "description": "La Boîte à Bijoux (NGC 4755) est un jeune et brillant amas ouvert dans la constellation de la Croix du Sud, facilement visible à l'œil nu comme une tache floue de quatrième magnitude juste au sud-est de Mimosa. Observées à travers un télescope, ses étoiles brillent de couleurs vives et contrastées — des supergéantes d'un bleu profond côtoient une impressionnante supergéante rouge — ce qui lui a valu le nom que John Herschel lui a donné : un superbe bijou fantaisie. Âgé de seulement 14 à 16 millions d'années, c'est l'un des amas les plus jeunes et les plus colorés du ciel.",
    "fun_fact": "L'étoile rouge remarquable de l'amas, κ Crucis, est une supergéante rouge si lumineuse qu'elle éclipse le Soleil par plus de 100 000 fois — un rappel frappant que les amas d'étoiles n'ont pas tous la même couleur.",
    "distance": "~6 500 années-lumière",
    "size": "~19 années-lumière de diamètre",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "À côté de la Croix du Sud, un petit groupe brillant d'étoiles aux jumelles. Un télescope montre leurs couleurs, avec une étoile orange parmi les bleu-blanc."
   },
   "dso/lmc": {
    "description": "Le Grand Nuage de Magellan est une galaxie satellite irrégulière de la Voie lactée, visible à l'œil nu comme une tache lumineuse détachée dans le ciel. C'est l'une de nos plus proches voisines galactiques et l'une des galaxies les plus actives en formation d'étoiles du Groupe Local.",
    "fun_fact": "En 1987, une étoile dans le LMC a explosé comme la Supernova 1987A — la première supernova visible à l'œil nu observée depuis 1604. Des neutrinos de l'explosion ont atteint la Terre trois heures avant la lumière, confirmant nos modèles d'effondrement du cœur stellaire.",
    "distance": "160 000 années-lumière",
    "size": "14 000 années-lumière de diamètre",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "Un fragment détaché de la Voie lactée, facilement visible à l'œil nu sous un ciel austral sombre. Balayez-le aux jumelles pour trouver des amas et des nuages lumineux."
   },
   "dso/m1": {
    "description": "La Nébuleuse du Crabe est un rémanent de supernova dans le Taureau, le résultat d'une explosion stellaire enregistrée par des astronomes chinois en 1054 apr. J.-C.",
    "fun_fact": "La Nébuleuse du Crabe contient un pulsar tournant 30 fois par seconde, le noyau effondré de l'étoile explosée!",
    "distance": "6 500 années-lumière",
    "size": "11 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Près de la pointe de la corne sud du Taureau, un télescope révèle une faible lueur ovale : les vestiges d'une étoile dont l'explosion a été observée en 1054."
   },
   "dso/m10": {
    "description": "M10 est un amas globulaire brillant dans le Serpentaire, l'un des amas globulaires les plus proches de notre système solaire.",
@@ -673,7 +705,8 @@
    "fun_fact": "La Galaxie du Sombrero possède un trou noir supermassif en son centre, estimé à 1 milliard de masses solaires !",
    "distance": "31 millions d'années-lumière",
    "size": "50 000 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Un télescope montre un petit fuseau lumineux et, avec un air stable et un ciel sombre, une fine bande sombre qui le traverse."
   },
   "dso/m105": {
    "description": "Messier 105 est une galaxie elliptique dans la constellation du Lion, la plus grande galaxie elliptique du catalogue Messier en dehors de l'Amas de la Vierge.",
@@ -711,7 +744,8 @@
    "fun_fact": "M11 contient près de 3 000 étoiles concentrées dans une petite zone, offrant un spectacle magnifique à travers les télescopes !",
    "distance": "6 200 années-lumière",
    "size": "20 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Aux jumelles, une petite lueur brillante en forme d'éventail dans une région riche de la Voie lactée. Un télescope montre des centaines d'étoiles, comme un vol de canards."
   },
   "dso/m110": {
    "description": "M110 est une galaxie elliptique naine et un satellite de la Galaxie d'Andromède, le dernier objet ajouté au catalogue Messier.",
@@ -732,7 +766,8 @@
    "fun_fact": "En 1974, le message d'Arecibo a été envoyé vers M13 dans une tentative de contacter une intelligence extraterrestre !",
    "distance": "22 200 années-lumière",
    "size": "145 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Aux jumelles, une boule floue comme une étoile défocalisée, sur un côté du Trapèze d'Hercule. Un télescope commence à résoudre son bord en étoiles."
   },
   "dso/m14": {
    "description": "M14 est un amas globulaire dans le Serpentaire contenant plusieurs centaines de milliers d'étoiles.",
@@ -746,21 +781,24 @@
    "fun_fact": "M15 pourrait contenir un trou noir central d'environ 4 000 masses solaires, bien que cela soit encore débattu !",
    "distance": "33 600 années-lumière",
    "size": "175 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Près du museau de Pégase, une petite étoile floue aux jumelles, avec un noyau brillant et concentré au télescope."
   },
   "dso/m16": {
    "description": "La Nébuleuse de l'Aigle est une nébuleuse à formation d'étoiles dans le Serpent, célèbre pour les Piliers de la Création photographiés par Hubble.",
    "fun_fact": "Les Piliers de la Création dans M16 mesurent environ 5 années-lumière de haut et sont lentement érodés par le rayonnement des étoiles proches !",
    "distance": "7 000 années-lumière",
    "size": "70 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Les jumelles montrent un petit amas d'étoiles enveloppé d'une légère brume. Les célèbres Piliers de la Création qui s'y trouvent sont réservés aux photographies, pas aux oculaires."
   },
   "dso/m17": {
    "description": "La Nébuleuse Oméga (également Nébuleuse du Cygne) est une région de formation d'étoiles dans le Sagittaire, l'une des nébuleuses à émission les plus brillantes.",
    "fun_fact": "La Nébuleuse Oméga contient un amas ouvert d'environ 800 jeunes étoiles caché dans son gaz et sa poussière !",
    "distance": "5 500 années-lumière",
    "size": "15 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Une barre brillante de gaz lumineux avec un crochet à une extrémité, comme un cygne, aux jumelles depuis un site sombre."
   },
   "dso/m18": {
    "description": "Messier 18 est un petit amas ouvert de jeunes étoiles dans le Sagittaire, également connu sous le nom de l'Amas du Cygne Noir.",
@@ -779,14 +817,16 @@
    "fun_fact": "M2 contient environ 150 000 étoiles et a un diamètre de 175 années-lumière, ce qui en fait l'un des plus grands amas globulaires !",
    "distance": "37 500 années-lumière",
    "size": "175 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Une étoile floue aux jumelles, dans une zone vide du Verseau. Un télescope révèle un grand noyau brillant."
   },
   "dso/m20": {
    "description": "La Nébuleuse Trifide est une combinaison de nébuleuses à émission, à réflexion et obscures dans le Sagittaire, divisée par des bandes de poussière sombres.",
    "fun_fact": "La Trifide présente trois types distincts de nébuleuses en un seul objet : l'émission rouge, la réflexion bleue et l'absorption sombre !",
    "distance": "5 200 années-lumière",
    "size": "20 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Juste au nord de la Lagune, une faible lueur entourant une étoile. Un télescope sous un ciel noir montre des bandes sombres la divisant en trois."
   },
   "dso/m21": {
    "description": "M21 est un amas ouvert compact dans le Sagittaire, situé à seulement un demi-degré au nord de la Nébuleuse Trifide (M20), ce qui en fait un couple saisissant à observer aux jumelles. L'amas contient environ 57 étoiles concentrées dans un champ plus petit que de nombreux amas de Messier, avec plusieurs étoiles bleu-blanc brillantes comme membres dominants.",
@@ -799,7 +839,8 @@
    "fun_fact": "M22 fut l'un des premiers amas globulaires découverts, trouvé par Abraham Ihle en 1665 !",
    "distance": "10 600 années-lumière",
    "size": "70 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Juste au-dessus du couvercle de la théière du Sagittaire, une lueur brillante et ronde aux jumelles. Un télescope résout ses bords en étoiles."
   },
   "dso/m23": {
    "description": "M23 est un amas ouvert riche dans le Sagittaire, noyé dans les champs d'étoiles denses de la Voie lactée estivale. Environ 150 étoiles sont réparties sur un champ d'un demi-degré aux jumelles, ce qui en fait un objet généreux aux jumelles dans la même région du ciel que de nombreux autres joyaux de Messier.",
@@ -830,7 +871,8 @@
    "fun_fact": "La Nébuleuse de l'Haltère a été découverte par Charles Messier en 1764, ce qui en fait la première nébuleuse planétaire jamais découverte !",
    "distance": "1 360 années-lumière",
    "size": "2,5 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Aux jumelles, une petite lueur faible et légèrement carrée. Un télescope révèle sa forme de trognon de pomme : le gaz rejeté par une étoile mourante."
   },
   "dso/m28": {
    "description": "M28 est un amas globulaire compact dans le Sagittaire, situé près de la brillante étoile Lambda Sagittarii dans les riches champs d'étoiles d'été. Avec une magnitude de 6,9, c'est une cible gratifiante aux jumelles et il est bien résolu dans les petits télescopes, montrant un noyau brillant et condensé entouré d'un halo modéré d'étoiles.",
@@ -849,7 +891,8 @@
    "fun_fact": "M3 contient environ 500 000 Étoiles et est estimé à 11,4 milliards d'années !",
    "distance": "33 900 années-lumière",
    "size": "180 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "À mi-chemin entre Arcturus et Cor Caroli, les jumelles montrent une petite lueur ronde et floue. Un télescope commence à la résoudre en étoiles."
   },
   "dso/m30": {
    "description": "M30 est un amas globulaire compact dans le Capricorne — un bel objet dans de petits télescopes qui montre un noyau brillant et condensé et de faibles chaînes d'étoiles périphériques. De magnitude 7,5, il nécessite un ciel sombre pour être vu aux jumelles et récompense un petit télescope par son halo extérieur partiellement résolu.",
@@ -863,7 +906,8 @@
    "distance": "2,5 millions d'années-lumière",
    "size": "220 000 années-lumière de diamètre",
    "mass": "1 500 milliards de masses solaires",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "Sous un ciel noir, une faible tache allongée à l'œil nu. Les jumelles révèlent un noyau brillant au sein d'une longue lueur ovale : une lumière partie il y a 2,5 millions d'années."
   },
   "dso/m32": {
    "description": "M32 est une galaxie naine elliptique compacte et un satellite proche de la Galaxie d'Andromède.",
@@ -877,7 +921,8 @@
    "fun_fact": "La Galaxie du Triangle pourrait être liée gravitationnellement à la Galaxie d'Andromède en tant que satellite lointain !",
    "distance": "2,7 millions d'années-lumière",
    "size": "60 000 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Une grande lueur ronde, très faible, qui demande un ciel vraiment sombre. Regardez légèrement à côté : le bord de votre vision est plus sensible."
   },
   "dso/m34": {
    "description": "M34 est un amas ouvert brillant et dispersé dans Persée, facilement visible aux jumelles comme une riche éclaboussure d'étoiles sur la Voie lactée hivernale. Ses quelque 400 étoiles couvrent une zone presque aussi large que la pleine Lune, avec une poignée d'étoiles doubles larges visibles pour les observateurs attentifs aux jumelles.",
@@ -890,7 +935,8 @@
    "fun_fact": "M35 contient environ 200 étoiles et apparaît près d'un amas beaucoup plus ancien, NGC 2158, dans le même champ de vision !",
    "distance": "2 800 années-lumière",
    "size": "24 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Aux pieds des Gémeaux, les jumelles révèlent un amas riche d'environ la taille de la pleine Lune."
   },
   "dso/m36": {
    "description": "M36 est le plus petit et le plus jeune des trois amas ouverts catalogués par Messier dans le Cocher. Ses quelque 60 étoiles sont rassemblées en un champ serré et scintillant, visible aux jumelles et bien résolu en étoiles individuelles dans un petit télescope, dominé par des étoiles chaudes bleu-blanc.",
@@ -921,7 +967,8 @@
    "fun_fact": "M4 contient une naine blanche estimée à 13 milliards d'années – l'une des plus anciennes étoiles connues de la Voie lactée !",
    "distance": "7 200 années-lumière",
    "size": "75 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Une lueur ronde et douce juste à côté de la rouge Antarès, facile à repérer aux jumelles. Un télescope montre une barre d'étoiles en son centre."
   },
   "dso/m40": {
    "description": "M40 est unique dans le catalogue de Messier — ce n'est pas une nébuleuse, un amas ou une galaxie, mais une étoile double optique. Messier l'a catalogué en 1764 alors qu'il recherchait une nébuleuse signalée par Johann Hevelius dans la Grande Ourse, il n'a trouvé que cette paire d'étoiles, et l'a enregistrée afin que les futurs observateurs ne la confondent pas avec quelque chose de plus intéressant.",
@@ -940,7 +987,8 @@
    "fun_fact": "La Nébuleuse d'Orion est une pouponnière stellaire où de nouvelles étoiles naissent en ce moment même. Plus de 700 étoiles sont en formation à l'intérieur !",
    "distance": "1 344 années-lumière",
    "size": "24 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "L'« étoile » du milieu de l'épée d'Orion paraît floue à l'œil nu. Des jumelles montrent un nuage lumineux ; un petit télescope révèle quatre étoiles en son cœur, le Trapèze."
   },
   "dso/m43": {
    "description": "La Nébuleuse de De Mairan est une portion détachée du grand complexe de la Nébuleuse d'Orion, séparée de M42 par une bande de poussière sombre mais appartenant au même vaste nuage moléculaire. Nommée d'après l'astronome français Jean-Jacques Dortous de Mairan, qui l'a observée en 1731, c'est une nébuleuse en émission ionisée par la jeune étoile chaude NU Orionis intégrée en son centre.",
@@ -953,14 +1001,16 @@
    "fun_fact": "Les astronomes de l'Antiquité utilisaient la visibilité de l'Amas de la Ruche pour prédire la météo – s'il était invisible, la pluie arrivait !",
    "distance": "577 années-lumière",
    "size": "15 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Une faible tache brumeuse à l'œil nu sous un ciel sombre. Des jumelles la résolvent en un essaim de quelques dizaines d'étoiles, plus large que la pleine Lune."
   },
   "dso/m45": {
    "description": "Les Pléiades sont un amas ouvert d'étoiles dans le Taureau, également connu sous le nom des Sept Sœurs, visible à l'œil nu depuis l'Antiquité.",
    "fun_fact": "Les Pléiades comptent parmi les amas d'étoiles les plus proches de la Terre et ont été reconnues par pratiquement toutes les civilisations antiques !",
    "distance": "444 années-lumière",
    "size": "17 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Une minuscule casserole compacte de six ou sept étoiles, facile à voir même en ville. Les jumelles en révèlent des dizaines de plus, bleu-blanc et étincelantes."
   },
   "dso/m46": {
    "description": "M46 est un amas ouvert riche et dense dans la constellation de la Poupe, contenant environ 500 étoiles réparties sur un large champ, impressionnant aux jumelles et magnifique dans les petits télescopes. Un bonus remarquable flotte à son bord nord : NGC 2438, une petite nébuleuse planétaire qui semble être intégrée à l'amas — une coïncidence spectaculaire de ligne de visée.",
@@ -992,7 +1042,8 @@
    "fun_fact": "M5 contient plus de 100 000 étoiles et possède l'un des plus grands nombres d'étoiles variables connues de tous les amas globulaires !",
    "distance": "24 500 années-lumière",
    "size": "165 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Une étoile floue aux jumelles. Un télescope révèle un noyau brillant et un halo d'étoiles."
   },
   "dso/m50": {
    "description": "M50 est un amas ouvert brillant dans la Licorne, contenant environ 200 étoiles regroupées dans un champ compact et saisissant, idéal pour les jumelles et les petits télescopes. Il est facilement repérable sur une ligne entre Sirius et Procyon et contient une géante rouge notable — un phare orange chaud se détachant vivement parmi les étoiles bleu-blanc de l'amas.",
@@ -1005,7 +1056,8 @@
    "fun_fact": "La Galaxie du Tourbillon fut la première galaxie à être reconnue comme ayant une structure spirale, découverte par Lord Rosse en 1845 !",
    "distance": "23 millions d'années-lumière",
    "size": "76 000 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Près du bout du manche de la Grande Casserole, un télescope montre deux lueurs rondes de taille inégale : la galaxie et son compagnon."
   },
   "dso/m52": {
    "description": "M52 est un amas ouvert riche dans Cassiopée, contenant environ 200 étoiles regroupées dans une région compacte de la Voie lactée boréale. C'est un bel amas pour jumelles et il montre un champ stellaire magnifique et dense dans les petits télescopes, avec une étoile orange nettement plus brillante qui se distingue près du bord sud de l'amas.",
@@ -1043,7 +1095,8 @@
    "fun_fact": "La Nébuleuse de l'Anneau s'étend à environ 20 km/s et finira par se disperser dans l'espace au cours des 10 000 prochaines années !",
    "distance": "2 300 années-lumière",
    "size": "1,3 année-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Entre les deux étoiles inférieures du petit parallélogramme de la Lyre. Un petit télescope montre un minuscule anneau de fumée pâle."
   },
   "dso/m58": {
    "description": "Messier 58 est une galaxie spirale barrée dans la Vierge et l'un des membres les plus brillants de l'Amas de la Vierge.",
@@ -1062,7 +1115,8 @@
    "fun_fact": "M6 a environ 100 millions d'années et contient plus de 300 étoiles, dont la géante orange BM Scorpii!",
    "distance": "1 600 années-lumière",
    "size": "25 années-lumière de diamètre",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "Près de M7, un amas plus petit que les jumelles montrent comme un groupe d'étoiles ayant un peu la forme d'un papillon."
   },
   "dso/m60": {
    "description": "Messier 60 est une galaxie elliptique géante dans la Vierge, la troisième galaxie elliptique géante la plus brillante de l'Amas de la Vierge.",
@@ -1092,14 +1146,16 @@
    "fun_fact": "Les régions extérieures de M64 tournent en sens inverse de ses régions intérieures, probablement le résultat d'une ancienne fusion de galaxies !",
    "distance": "17 millions d'années-lumière",
    "size": "70 000 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Un télescope montre une lueur ovale brillante ; les plus grands révèlent une tache sombre à côté de son noyau : l'« œil noir »."
   },
   "dso/m65": {
    "description": "M65 est une galaxie spirale dans le Lion, faisant partie du célèbre Triplet du Lion avec M66 et NGC 3628.",
    "fun_fact": "Les galaxies du Triplet du Lion interagissent gravitationnellement, provoquant des queues de marée et des structures déformées !",
    "distance": "35 millions d'années-lumière",
    "size": "90 000 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Sous la patte arrière du Lion, un télescope révèle deux faibles ovales côte à côte, M65 et M66."
   },
   "dso/m66": {
    "description": "M66 est le plus grand membre du Triplet du Lion, une galaxie spirale avec des bras spiraux asymétriques.",
@@ -1131,7 +1187,8 @@
    "fun_fact": "M7 a été enregistré pour la première fois par Ptolémée en 130 après J.-C. et a été observé pendant près de 2 000 ans !",
    "distance": "980 années-lumière",
    "size": "25 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Un amas brillant et dispersé près de la queue du Scorpion, facilement visible à l'œil nu. Des jumelles montrent des dizaines d'étoiles sur fond de Voie lactée."
   },
   "dso/m70": {
    "description": "M70 est un amas globulaire compact dans le Sagittaire, ressemblant étroitement à son quasi-jumeau M69 tant par son apparence que par sa distance. De magnitude 8,1, c'est un bel objet pour petit télescope qui montre un noyau compact et des indices de résolution dans le halo extérieur. Il se trouve à seulement 2° de M69 et les deux peuvent être observés dans le même champ de jumelles.",
@@ -1199,7 +1256,8 @@
    "fun_fact": "La nébuleuse de la Lagune contient Herschel 36, l'une des étoiles les plus massives et les plus lumineuses connues !",
    "distance": "4 100 années-lumière",
    "size": "55 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Au-dessus du bec verseur de la théière du Sagittaire, une tache floue longue de trois pleines Lunes, avec un petit amas d'étoiles à l'intérieur. Visible à l'œil nu depuis un site sombre."
   },
   "dso/m80": {
    "description": "M80 est l'un des amas globulaires les plus denses de la Voie lactée, une boule compacte et riche de plusieurs centaines de milliers d'étoiles dans le Scorpion. D'une magnitude de 7,2, c'est une excellente cible pour les jumelles et il révèle un noyau brillant et très concentré dans les petits télescopes.",
@@ -1212,7 +1270,8 @@
    "fun_fact": "M81 interagit gravitationnellement avec la galaxie voisine M82, déclenchant une intense formation d'étoiles dans M82 !",
    "distance": "12 millions d'années-lumière",
    "size": "90 000 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Sous un ciel sombre, des jumelles montrent une petite lueur ovale, avec M82, plus faible et en forme de cigare, dans le même champ : deux galaxies situées à 12 millions d'années-lumière."
   },
   "dso/m82": {
    "description": "La Galaxie du Cigare est une galaxie à flambée d'étoiles dans la Grande Ourse, connue pour son orientation de profil et sa formation stellaire intense.",
@@ -1286,7 +1345,8 @@
    "fun_fact": "M92 est l'un des plus anciens amas globulaires, âgé d'environ 13,8 milliards d'années – presque aussi vieux que l'univers !",
    "distance": "26 700 années-lumière",
    "size": "109 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Souvent négligé à côté de M13 dans Hercule : une lueur ronde plus petite aux jumelles."
   },
   "dso/m93": {
    "description": "M93 est un amas ouvert brillant et compact dans la Poupe, situé dans la riche Voie lactée australe et facilement observable aux jumelles. Ses quelque 80 étoiles sont disposées en une forme frappante de coin ou de papillon et comprennent plusieurs supergéantes bleues chaudes, ce qui en fait l'un des amas ouverts les plus attrayants du ciel d'hiver.",
@@ -1336,7 +1396,8 @@
    "fun_fact": "47 Tucanae est une usine cosmique à pulsars : les astronomes y ont découvert au moins 35 pulsars millisecondes tournant des centaines de fois par seconde en son sein — plus que dans tout autre amas globulaire connu — le résultat de rencontres stellaires rapprochées qui recyclent de vieilles étoiles à neutrons en les faisant tourner plus vite.",
    "distance": "~14 500 années-lumière",
    "size": "~120 années-lumière de diamètre",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "À côté du Petit Nuage de Magellan, une étoile floue à l'œil nu. Les jumelles montrent une boule de lumière brillante et concentrée."
   },
   "dso/ngc_2903": {
    "description": "NGC 2903 est une galaxie spirale barrée brillante située dans le Lion, souvent appelée « l'objet de Messier que Messier a manqué » — c'est l'une des galaxies les plus proéminentes du ciel qui n'a pas été incluse dans son célèbre catalogue. Avec une magnitude de 8,9, elle est facilement visible aux jumelles et révèle une magnifique structure spirale dans des télescopes de taille moyenne.",
@@ -1350,35 +1411,40 @@
    "fun_fact": "En 1864, l'astronome William Huggins a pointé un spectroscope sur la Nébuleuse de l'Œil de Chat et a découvert qu'elle était composée de gaz incandescent plutôt que d'étoiles non résolues — la première fois que la nature d'une nébuleuse planétaire était confirmée. Cette découverte a fondé le domaine de la spectroscopie nébulaire et a renversé l'idée dominante selon laquelle toutes les nébuleuses étaient des amas d'étoiles lointains.",
    "distance": "~3 300 années-lumière",
    "size": "~0,5 année-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Un petit télescope révèle un minuscule disque bleu-vert, plus brillant que la plupart des nébuleuses planétaires."
   },
   "dso/north_america_nebula": {
    "description": "La Nébuleuse de l'Amérique du Nord (NGC 7000) est une grande nébuleuse en émission dans le Cygne dont la forme ressemble remarquablement au continent nord-américain, avec une région du golfe du Mexique. S'étendant sur environ 120 minutes d'arc — soit environ quatre fois le diamètre de la pleine Lune — elle se trouve à environ 2 600 années-lumière et mesure plus de 100 années-lumière de large.",
    "fun_fact": "Malgré sa magnitude visuelle de 4, la nébuleuse est trop grande et diffuse pour être vue à l'œil nu sous la plupart des cieux — pourtant elle se photographie magnifiquement, révélant le Mur du Cygne, un arc dense de formation d'Étoiles intense le long de son bord sud.",
    "distance": "~2 590 années-lumière",
    "size": "~140 années-lumière de diamètre",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "Près de Deneb, une grande lueur très faible en forme d'Amérique du Nord qui demande un ciel vraiment sombre. Elle est trop grande pour la plupart des télescopes."
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri est l'amas globulaire le plus grand et le plus massif en orbite autour de la Voie lactée, contenant environ 10 millions d'étoiles regroupées dans une sphère d'environ 150 années-lumière de diamètre. Il est facilement visible à l'œil nu comme une étoile floue dans le Centaure, et se résout en une boule d'étoiles à couper le souffle à travers des jumelles ou n'importe quel télescope.",
    "fun_fact": "Contrairement aux amas globulaires typiques, Omega Centauri contient des étoiles d'âges et de compositions chimiques très différents — un signe qu'il pourrait être le noyau dépouillé d'une galaxie naine qui a été déchirée et avalée par la Voie lactée il y a des milliards d'années. Il pourrait même abriter un trou noir central de masse intermédiaire.",
    "distance": "17 090 années-lumière",
    "size": "~150 années-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Le plus grand amas globulaire du ciel. À l'œil nu, une étoile floue ; aux jumelles, une grande lueur ronde ; et au télescope, une multitude d'étoiles."
   },
   "dso/saturn_nebula": {
    "description": "La Nébuleuse de la Saturne est une nébuleuse planétaire située dans le Verseau, nommée pour sa ressemblance avec la planète Saturne — des extensions appelées anses dépassent de chaque côté comme des poignées d'anneau, visibles dans des télescopes de taille moyenne. D'une magnitude de 8,0, c'est l'une des nébuleuses planétaires les plus brillantes du ciel et elle montre une structure complexe dans des instruments plus grands.",
    "fun_fact": "William Herschel a découvert la Nébuleuse de Saturne en 1782 et a noté son apparence saturnienne. Les observations modernes révèlent au moins quatre enveloppes de gaz distinctes entourant la naine blanche centrale, reflétant de multiples épisodes de perte de masse dans les dernières étapes de la vie de l'étoile.",
    "distance": "~5 000 années-lumière",
    "size": "~1 année-lumière de diamètre",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Dans un télescope, un petit ovale bleu-vert brillant. De plus grands télescopes montrent les faibles extensions qui lui ont donné son nom."
   },
   "dso/sculptor_galaxy": {
    "description": "La Galaxie du Sculpteur est l'une des galaxies spirales vues par la tranche les plus brillantes et les plus belles, visible depuis la Terre. Elle apparaît comme une lueur allongée dans la constellation australe du Sculpteur. C'est l'une des galaxies à sursaut de formation d'étoiles les plus proches — une galaxie subissant un intense sursaut de formation d'étoiles — visible aux astronomes amateurs munis de jumelles depuis des cieux sombres.",
    "fun_fact": "La Galaxie du Sculpteur est l'un des membres les plus brillants du Groupe du Sculpteur — le groupe de galaxies le plus proche de notre propre Groupe Local. Sa région centrale à sursaut de formation d'étoiles produit de nouvelles étoiles à un rythme plusieurs fois supérieur à celui de la Voie lactée, entraînée par des interactions passées avec des galaxies voisines.",
    "distance": "11,4 millions d'années-lumière",
    "size": "~90 000 années-lumière de diamètre",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "Sous un ciel sombre, les jumelles révèlent une faible traînée allongée. Un télescope montre un long ovale marbré."
   },
   "dso/sgr_a_star": {
    "description": "Sagittarius A* (Sgr A*) est le trou noir supermassif au centre de la Voie lactée, situé à 26 000 années-lumière en direction du Sagittaire. Avec une masse d'environ 4 millions de masses solaires compressée dans une région plus petite que notre système solaire, il est si dense que même la lumière ne peut échapper à son horizon des événements.",
@@ -1392,7 +1458,8 @@
    "fun_fact": "En étudiant les étoiles variables céphéides dans le Petit Nuage de Magellan entre 1908 et 1912, Henrietta Swan Leavitt a découvert la loi période-luminosité — la percée qui a permis pour la première fois aux astronomes de mesurer les distances à travers l'univers !",
    "distance": "200 000 années-lumière",
    "size": "7 000 années-lumière de diamètre",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "Un petit nuage de lumière visible sous un ciel austral sombre : une galaxie voisine située à environ 200 000 années-lumière."
   },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB) est une nova récurrente dans la Couronne boréale — un système binaire composé d'une géante rouge et d'une naine blanche. La naine blanche accumule périodiquement suffisamment d'hydrogène de son compagnon pour déclencher une explosion thermonucléaire.",
@@ -1405,7 +1472,8 @@
    "fun_fact": "Si la Nébuleuse de la Tarentule était aussi proche que la Nébuleuse d'Orion, elle serait assez brillante pour projeter des ombres la nuit et couvrirait la moitié du ciel visible !",
    "distance": "163 000 années-lumière",
    "size": "600 années-lumière de diamètre",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "Un nœud flou dans le Grand Nuage de Magellan, assez brillant pour être visible aux jumelles bien que situé dans une autre galaxie."
   },
   "dso/ton_618": {
    "description": "TON 618 est un quasar hyperlumineux situé près de la frontière entre les Chiens de Chasse et la Chevelure de Berenice, alimenté par l'un des trous noirs les plus massifs connus, estimé à environ 40 milliards de masses solaires. Lorsque le gaz s'y engouffre, le quasar brille avec l'éclat d'environ 140 billions de Soleils.",
@@ -1739,7 +1807,8 @@
    "size": "7,3 rayons solaires",
    "mass": "6,7 masses solaires",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "L'extrémité du long fleuve Éridan, une brillante étoile bleu-blanc du ciel austral."
   },
   "star/acrux": {
    "description": "Acrux (Alpha Crucis) est l'étoile la plus brillante de la Croix du Sud et la 13e étoile la plus brillante du ciel.",
@@ -1748,7 +1817,8 @@
    "size": "7,8 rayons solaires",
    "mass": "18 masses solaires",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Le pied de la Croix du Sud et son étoile la plus brillante. Un petit télescope la sépare en deux."
   },
   "star/adhara": {
    "description": "Adhara (Epsilon Canis Majoris) est la deuxième étoile la plus brillante du Grand Chien, après Sirius.",
@@ -1775,7 +1845,8 @@
    "size": "44 rayons solaires",
    "mass": "1,2 masses solaires",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "L'œil orange du Taureau, à une pointe du V formé par les Hyades."
   },
   "star/alderamin": {
    "description": "Alderamin est l'étoile la plus brillante de Céphée (le Roi). Son nom vient de l'arabe signifiant « le bras droit ».",
@@ -1811,7 +1882,8 @@
    "size": "2,7 rayons solaires",
    "mass": "3,2 masses solaires",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "L'« Étoile du Démon » dans Persée. Tous les 2 jours et 21 heures, elle faiblit jusqu'au tiers de son éclat pendant quelques heures, lorsqu'un compagnon moins lumineux passe devant elle."
   },
   "star/alhena": {
    "description": "Alhéna marque le pied de Pollux, l'un des jumeaux des Gémeaux. C'est une étoile sous-géante blanche brillante et l'une des étoiles les plus proéminentes des Gémeaux.",
@@ -1901,7 +1973,8 @@
    "size": "1,8 rayons solaires",
    "mass": "1,8 masses solaires",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Le sommet sud du Triangle d'été, avec une étoile plus faible tout près de chaque côté."
   },
   "star/ankaa": {
    "description": "Ankaa est l'étoile la plus brillante de la constellation du Phénix, une constellation mieux observée depuis l'hémisphère sud. Son nom vient du mot arabe signifiant « le phénix ».",
@@ -1919,7 +1992,8 @@
    "size": "~680 rayons solaires",
    "mass": "~12 masses solaires",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "Le cœur rouge du Scorpion. Son nom signifie « rival de Mars », et elle peut paraître aussi rouge que la planète."
   },
   "star/arcturus": {
    "description": "Arcturus est l'étoile la plus brillante de l'hémisphère nord, une géante orange dans la constellation du Bouvier (le Bouvier).",
@@ -1928,7 +2002,8 @@
    "size": "26 rayons solaires",
    "mass": "1,1 masses solaires",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Suivez la courbe du manche de la Grande Casserole : « tracez un arc vers Arcturus ». Sa chaude couleur orange est facile à voir."
   },
   "star/arneb": {
    "description": "Arneb est l'Étoile la plus brillante de Lepus (le Lièvre), la constellation accroupie sous les pieds d'Orion. C'est une supergéante blanche rare.",
@@ -1946,7 +2021,8 @@
    "size": "~900 rayons solaires",
    "mass": "~12 masses solaires",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "L'épaule d'Orion. Comparez son rouge-orangé au bleu-blanc de Rigel, au coin opposé d'Orion."
   },
   "star/canopus": {
    "description": "Canopus est la deuxième étoile la plus brillante du ciel nocturne. Elle est principalement visible depuis l'hémisphère sud.",
@@ -1955,7 +2031,8 @@
    "size": "72 rayons solaires",
    "mass": "8,0 masses solaires",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "La deuxième étoile la plus brillante du ciel nocturne, d'un blanc éclatant, mieux visible depuis l'hémisphère sud."
   },
   "star/capella": {
    "description": "Capella est l'étoile la plus brillante d'Auriga et la sixième plus brillante du ciel nocturne. C'est en fait un système de quatre étoiles.",
@@ -1964,7 +2041,8 @@
    "size": "12 rayons solaires",
    "mass": "2,6 masses solaires",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Une étoile jaune brillante, de la même couleur que le Soleil, haut dans le ciel les soirs d'hiver dans l'hémisphère nord."
   },
   "star/caph": {
    "description": "Caph est la deuxième étoile la plus brillante de Cassiopée, formant le point le plus à droite de la forme en W emblématique. Son nom signifie « la paume » en arabe.",
@@ -1982,7 +2060,8 @@
    "size": "2,4 rayons solaires",
    "mass": "2,8 masses solaires",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Un des jumeaux des Gémeaux, à côté de Pollux, plus brillante. Un petit télescope la sépare en deux étoiles blanches rapprochées."
   },
   "star/deneb": {
    "description": "Deneb marque la queue du Cygne. Elle fait partie de l'astérisme du Triangle d'été avec Véga et Altaïr.",
@@ -1991,7 +2070,8 @@
    "size": "~200 rayons solaires",
    "mass": "~19 masses solaires",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "La queue du Cygne et le sommet le moins brillant du Triangle d'été, pourtant des dizaines de milliers de fois plus brillante que le Soleil. Elle ne paraît faible que parce qu'elle est si éloignée."
   },
   "star/denebola": {
    "description": "Dénébola marque la queue du Lion. Son nom signifie littéralement « queue du lion » en arabe.",
@@ -2050,7 +2130,8 @@
    "size": "1,8 rayons solaires",
    "mass": "1,9 masses solaires",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Une étoile brillante isolée, basse dans le ciel austral, sans voisines brillantes, ce qui la rend facile à reconnaître."
   },
   "star/hadar": {
    "description": "Hadar (Beta Centauri) est la deuxième étoile la plus brillante du Centaure et la 11e plus brillante du ciel nocturne.",
@@ -2277,7 +2358,8 @@
    "size": "~44 rayons solaires",
    "mass": "~5,4 masses solaires",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Suivez les deux étoiles au bout du bol de la Grande Casserole pour la trouver. Elle bouge à peine de toute la nuit tandis que toutes les autres étoiles lui tournent autour."
   },
   "star/pollux": {
    "description": "Pollux est la plus brillante des étoiles jumelles des Gémeaux. Contrairement à Castor, c'est une étoile géante orange unique.",
@@ -2313,7 +2395,8 @@
    "size": "4,4 rayons solaires",
    "mass": "3,8 masses solaires",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "L'étoile brillante au bas du point d'interrogation inversé qui forme la tête du Lion."
   },
   "star/rigel": {
    "description": "Rigel est une étoile supergéante bleue marquant le pied d'Orion. Bien qu'elle soit plus éloignée que Bételgeuse, elle apparaît d'une luminosité similaire.",
@@ -2322,7 +2405,8 @@
    "size": "~79 rayons solaires",
    "mass": "~23 masses solaires",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Le pied bleu-blanc d'Orion. Comparez sa couleur avec le rouge-orangé de Bételgeuse à l'autre bout de la constellation."
   },
   "star/rigil_kentaurus_a": {
    "description": "Alpha Centauri est le système stellaire le plus proche du Soleil, composé de trois étoiles dont Proxima Centauri.",
@@ -2376,7 +2460,8 @@
    "size": "1,7 rayons solaires",
    "mass": "2,1 masses solaires",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "L'étoile la plus brillante du ciel nocturne. Basse sur l'horizon, elle scintille avec des éclats de couleur tandis que l'air dévie sa lumière."
   },
   "star/spica": {
    "description": "Spica est l'Étoile la plus brillante de la Vierge et l'une des 20 Étoiles les plus brillantes du ciel nocturne. C'est un système stellaire binaire.",
@@ -2385,7 +2470,8 @@
    "size": "7,5 rayons solaires",
    "mass": "11 masses solaires",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Suivez le manche de la Grande Casserole jusqu'à Arcturus, puis « filez vers Spica », une étoile bleu-blanc."
   },
   "star/unukalhai": {
    "description": "Unukalhai est l'étoile la plus brillante du Serpent (Tête) (la Tête du Serpent). Son nom signifie \"le cou du serpent\" en arabe.",
@@ -2403,7 +2489,8 @@
    "size": "2,4 rayons solaires",
    "mass": "2,1 masses solaires",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "Une brillante étoile bleu-blanc. Les jumelles révèlent le petit parallélogramme de la Lyre juste à côté."
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix est la troisième étoile la plus lumineuse de la Vierge (la Vierge). Son nom signifie \"la vendangeuse\" en latin.",
