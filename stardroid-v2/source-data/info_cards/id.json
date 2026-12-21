@@ -4,7 +4,8 @@
    "description": "Andromeda sang Putri berisi Galaksi Andromeda (M31), galaksi spiral besar terdekat dengan Bima Sakti kita.",
    "fun_fact": "Galaksi Andromeda mendekati kita dengan kecepatan 110 km/s dan akan bergabung dengan Bima Sakti dalam sekitar 4,5 miliar tahun!",
    "size": "722 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dua deretan bintang yang membentang dari salah satu sudut Persegi Besar Pegasus. Gunakan keduanya untuk menemukan Galaksi Andromeda."
   },
   "constellation/antlia": {
    "description": "Antlia (Pompa Udara) adalah konstelasi selatan yang redup yang diciptakan oleh Nicolas-Louis de Lacaille pada abad ke-18 untuk menghormati pompa udara yang ditemukan oleh Robert Boyle.",
@@ -28,7 +29,8 @@
    "description": "Aquila si Elang adalah rasi di ekuator langit, dengan bintang terang Altair di pusatnya.",
    "fun_fact": "Altair di Aquila adalah salah satu bintang yang berputar paling cepat yang diketahui, berputar sangat cepat sehingga menonjol di ekuatornya!",
    "size": "652 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Seekor elang yang terbang melintasi Bima Sakti, dengan bintang terang Altair di antara dua bintang yang lebih redup."
   },
   "constellation/ara": {
    "description": "Ara (Altar) adalah konstelasi selatan yang dikenal sejak zaman kuno. Dalam mitologi Yunani, ia mewakili altar tempat para dewa bersumpah sebelum berperang melawan para Titan.",
@@ -46,13 +48,15 @@
    "description": "Auriga si Kusir adalah rasi utara yang menampilkan Capella, bintang keenam paling terang, dan beberapa gugus terbuka.",
    "fun_fact": "Epsilon Aurigae adalah salah satu bintang paling aneh yang diketahui, meredup selama dua tahun setiap 27 tahun karena cakram gelap misterius!",
    "size": "657 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Segi lima bintang dengan bintang kuning terang Capella di puncaknya."
   },
   "constellation/bootes": {
    "description": "Boötes si Penggembala adalah rasi yang berisi Arcturus, bintang keempat paling terang di langit malam.",
    "fun_fact": "Ikuti busur pegangan Biduk untuk \"berbusur ke Arcturus\" - salah satu tips navigasi paling terkenal!",
    "size": "907 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Layang-layang bintang yang membentang dari bintang jingga terang Arcturus."
   },
   "constellation/caelum": {
    "description": "Caelum (Pahat) adalah salah satu konstelasi paling redup di langit, diciptakan oleh Lacaille pada abad ke-18 untuk mewakili alat ukir.",
@@ -82,7 +86,8 @@
    "description": "Canis Major (Anjing Besar) mengikuti Orion melintasi langit dan berisi Sirius, bintang paling terang yang terlihat dari Bumi.",
    "fun_fact": "Orang Mesir kuno mendasarkan kalender mereka pada terbit heliakis Sirius, yang bertepatan dengan banjir tahunan Sungai Nil!",
    "size": "380 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Rumah bagi Sirius, bintang paling terang, dengan bentuk anjing sederhana yang terbentang di bawahnya."
   },
   "constellation/canis_minor": {
    "description": "Canis Minor (Anjing Kecil) adalah rasi kecil yang terkenal dengan Procyon, bintang kedelapan paling terang di langit.",
@@ -100,19 +105,22 @@
    "description": "Carina si Lunas adalah bagian dari rasi besar Argo Navis, berisi bintang cemerlang Canopus.",
    "fun_fact": "Eta Carinae di Carina adalah salah satu bintang paling bercahaya yang diketahui dan mungkin meledak sebagai supernova dalam hidup kita!",
    "size": "494 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Lunas sebuah kapal, dengan Canopus yang cemerlang di satu ujung dan bagian terpadat Bima Sakti membentang di sepanjangnya."
   },
   "constellation/cassiopeia": {
    "description": "Cassiopeia adalah rasi berbentuk W yang khas di langit utara, dinamai menurut ratu yang sombong dalam mitologi Yunani.",
    "fun_fact": "Supernova Tycho Brahe tahun 1572 muncul di Cassiopeia, membantu membuktikan bahwa langit bisa berubah!",
    "size": "598 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Bentuk W atau M terang dari lima bintang, di sisi berlawanan Polaris dari Biduk."
   },
   "constellation/centaurus": {
    "description": "Centaurus adalah rasi selatan besar yang berisi Alpha Centauri, sistem bintang terdekat dengan Matahari kita.",
    "fun_fact": "Proxima Centauri di Centaurus hanya berjarak 4,24 tahun cahaya, menjadikannya bintang terdekat dengan tata surya kita!",
    "size": "1.060 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Rasi bintang besar di langit selatan yang memuat Alpha Centauri, sistem bintang terdekat dengan Matahari. Bintang ini dan Hadar menunjuk ke arah Salib Selatan."
   },
   "constellation/cepheus": {
    "description": "Cepheus sang Raja adalah rasi utara yang bintang-bintangnya termasuk Delta Cephei, prototipe untuk bintang variabel Cepheid.",
@@ -160,7 +168,8 @@
    "description": "Corona Borealis (Mahkota Utara) adalah rasi setengah lingkaran kecil yang mewakili mahkota Ariadne dari mitologi Yunani.",
    "fun_fact": "T Coronae Borealis adalah nova berulang yang meletus kira-kira setiap 80 tahun - letusan lain mungkin terjadi segera!",
    "size": "179 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Setengah lingkaran bintang kecil yang rapi seperti mahkota, di antara Arcturus dan Vega."
   },
   "constellation/corvus": {
    "description": "Corvus si Gagak adalah rasi segiempat kecil di selatan Virgo, mewakili burung suci Apollo.",
@@ -178,13 +187,15 @@
    "description": "Crux (Salib Selatan) adalah rasi terkecil tetapi salah satu yang paling khas, digunakan untuk navigasi di Belahan Bumi Selatan.",
    "fun_fact": "Meskipun rasi terkecil, Crux memiliki lebih banyak bintang terang per satuan luas dibandingkan rasi mana pun!",
    "size": "68 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Salib Selatan: empat bintang terang berbentuk layang-layang kecil. Sumbu panjangnya mengarah ke kutub selatan langit."
   },
   "constellation/cygnus": {
    "description": "Cygnus si Angsa terbang di sepanjang Bima Sakti, berisi asterisme Salib Utara dan bintang terang Deneb.",
    "fun_fact": "Cygnus X-1 di rasi ini adalah lubang hitam pertama yang diterima secara luas, diidentifikasi pada awal 1970-an!",
    "size": "804 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Salib bintang yang besar, Salib Utara, terbang menyusuri Bima Sakti dengan Deneb di ekornya."
   },
   "constellation/delphinus": {
    "description": "Delphinus si Lumba-lumba adalah rasi kecil tapi khas yang bintang-bintangnya membentuk bentuk lumba-lumba yang melompat.",
@@ -226,7 +237,8 @@
    "description": "Gemini si Kembar menampilkan bintang terang Castor dan Pollux, mewakili saudara kembar dari mitologi Yunani.",
    "fun_fact": "Meskipun disebut kembar, Castor sebenarnya enam bintang dan Pollux adalah raksasa oranye - mereka tidak mirip sama sekali!",
    "size": "514 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dua bintang terang berdampingan, Castor dan Pollux, di kepala dua barisan bintang panjang: si kembar."
   },
   "constellation/grus": {
    "description": "Grus si Bangau adalah rasi selatan yang diperkenalkan pada akhir abad ke-16 oleh navigator Eropa.",
@@ -238,7 +250,8 @@
    "description": "Hercules adalah rasi besar yang mewakili pahlawan Yunani, berisi gugus bola besar M13.",
    "fun_fact": "Tata surya kita bergerak menuju titik di Hercules yang disebut apex matahari dengan kecepatan sekitar 20 km/s!",
    "size": "1.225 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Cari Keystone, segi empat miring dari empat bintang redup di antara Vega dan Arcturus."
   },
   "constellation/horologium": {
    "description": "Horologium (Jam Pendulum) diciptakan oleh Lacaille untuk menghormati penemuan jam pendulum Christiaan Huygens' pada tahun 1656.",
@@ -274,7 +287,8 @@
    "description": "Leo sang Singa adalah rasi zodiak yang menampilkan Regulus di jantung singa dan asterisme Sabit yang khas.",
    "fun_fact": "Hujan meteor Leonid di November tampak memancar dari Leo dan dapat menghasilkan badai yang spektakuler!",
    "size": "947 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Susunan bintang berbentuk tanda tanya terbalik menandai kepala Singa, berujung pada Regulus yang terang, dengan segitiga bintang untuk bagian belakang tubuhnya."
   },
   "constellation/leo_minor": {
    "description": "Leo Minor (Singa Kecil) adalah konstelasi redup antara Leo dan Ursa Major, diperkenalkan oleh Hevelius pada tahun 1687.",
@@ -310,7 +324,8 @@
    "description": "Lyra si Kecapi adalah rasi kecil tapi menonjol yang berisi Vega, bintang kelima paling terang di langit malam.",
    "fun_fact": "Vega adalah Bintang Utara sekitar 12.000 SM dan akan menjadi lagi dalam sekitar 12.000 tahun karena presesi Bumi!",
    "size": "286 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Jajar genjang kecil dari bintang-bintang redup yang menggantung di bawah Vega yang cemerlang."
   },
   "constellation/mensa": {
    "description": "Mensa (Gunung Meja) diciptakan oleh Lacaille untuk menghormati Table Mountain di Cape Town, Afrika Selatan, tempat dia melakukan pengamatan langit selatan.",
@@ -358,7 +373,8 @@
    "description": "Orion sang Pemburu adalah salah satu rasi bintang paling dikenal, terlihat dari kedua belahan bumi dengan Sabuk tiga bintangnya yang khas.",
    "fun_fact": "Sabuk Orion menunjuk ke Sirius (bintang paling terang) di satu arah dan Aldebaran (di Taurus) di arah lain!",
    "size": "594 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Cari tiga bintang dalam deretan lurus yang pendek, Sabuk Orion, di dalam kotak besar dari empat bintang terang."
   },
   "constellation/pavo": {
    "description": "Pavo si Merak adalah rasi selatan yang berisi bintang terang Peacock dan beberapa galaksi menarik.",
@@ -370,13 +386,15 @@
    "description": "Pegasus si Kuda Bersayap adalah rasi besar yang menampilkan Segi Empat Besar Pegasus, asterisme musim gugur yang menonjol.",
    "fun_fact": "51 Pegasi b, ditemukan pada 1995 di rasi ini, adalah exoplanet pertama yang ditemukan mengorbit bintang mirip Matahari!",
    "size": "1.121 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Segi Empat Besar: empat bintang yang menandai area langit berbentuk persegi besar yang hampir kosong."
   },
   "constellation/perseus": {
    "description": "Perseus sang Pahlawan adalah rumah bagi bintang variabel terkenal Algol dan Gugus Ganda, pasangan spektakuler gugus terbuka.",
    "fun_fact": "Algol (Bintang Setan) dianggap jahat di zaman kuno karena secara misterius meredup setiap 2,87 hari!",
    "size": "615 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Rangkaian bintang melengkung di antara Cassiopeia dan Pleiades, tempat Gugus Ganda dan Algol berada."
   },
   "constellation/phoenix": {
    "description": "Phoenix adalah rasi selatan yang mewakili burung mitos yang bangkit dari abunya sendiri.",
@@ -430,13 +448,15 @@
    "description": "Sagittarius sang Pemanah menunjuk ke pusat galaksi Bima Sakti kita, menjadikannya kaya akan nebula dan gugus bintang.",
    "fun_fact": "Ketika Anda melihat Sagittarius, Anda melihat ke arah Sagittarius A*, lubang hitam supermasif di pusat galaksi kita!",
    "size": "867 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Carilah teko dari delapan bintang. Bima Sakti membubung dari ceratnya seperti uap; pusat galaksi kita terletak tepat di baliknya."
   },
   "constellation/scorpius": {
    "description": "Scorpius adalah rasi zodiak yang menonjol dengan ekor melengkung yang khas, didominasi oleh superraksasa merah Antares.",
    "fun_fact": "Dalam mitologi, Scorpius ditempatkan di langit berlawanan dengan Orion agar pemburu tidak pernah tersengat lagi!",
    "size": "497 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Kait bintang yang panjang dan melengkung, dengan Antares merah di jantungnya dan sengat di ekornya."
   },
   "constellation/sculptor": {
    "description": "Sculptor (sang Pemahat) diciptakan oleh Lacaille, awalnya mewakili sebuah studio pemahat. Ia mengandung kutub galaksi selatan.",
@@ -472,7 +492,8 @@
    "description": "Taurus sang Banteng adalah rasi zodiak yang berisi gugus bintang Pleiades dan Hyades, dan bintang terang Aldebaran.",
    "fun_fact": "Nebula Kepiting di Taurus adalah sisa supernova yang disaksikan dan dicatat oleh astronom Tiongkok pada tahun 1054 M!",
    "size": "797 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Temukan bentuk V dari Hyades bersama Aldebaran yang berwarna jingga, lalu Pleiades tepat di dekatnya."
   },
   "constellation/telescopium": {
    "description": "Telescopium (Teleskop) diciptakan oleh Lacaille untuk menghormati penemuan teleskop bias. Terletak di selatan Sagittarius dan Corona Australis.",
@@ -502,13 +523,15 @@
    "description": "Ursa Major (Beruang Besar) berisi asterisme Biduk, salah satu pola bintang paling dikenal di langit utara.",
    "fun_fact": "Lima bintang Biduk secara fisik terkait, bergerak bersama melalui angkasa sebagai Grup Bergerak Ursa Major!",
    "size": "1.280 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Tujuh bintang Biduk adalah pola yang paling mudah dikenali di langit utara. Dua bintang di ujungnya menunjuk ke Polaris."
   },
   "constellation/ursa_minor": {
    "description": "Ursa Minor (Beruang Kecil) berisi Biduk Kecil dan Polaris, Bintang Utara saat ini yang menandai kutub utara langit Bumi.",
    "fun_fact": "Karena presesi, Polaris tidak akan selalu menjadi Bintang Utara - dalam 14.000 tahun, Vega akan menggantikannya!",
    "size": "256 derajat persegi",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Biduk Kecil, dengan Polaris di ujung gagangnya. Sebagian besar bintangnya redup, sehingga membutuhkan langit yang lebih gelap."
   },
   "constellation/vela": {
    "description": "Vela si Layar dulunya bagian dari kapal besar Argo Navis, terletak di wilayah kaya Bima Sakti.",
@@ -546,21 +569,24 @@
    "fun_fact": "Centaurus A adalah salah satu pemancar radio alami paling kuat di langit — jetnya menyemburkan plasma ke luar dengan kecepatan hampir cahaya, dan jangkauan penuh lobus radionya mencakup area setara dengan sekitar 100 bulan purnama yang disusun ujung ke ujung di langit.",
    "distance": "~12 juta tahun cahaya",
    "size": "~123.000 tahun cahaya lintang",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Teleskop memperlihatkan pendaran bulat yang terbelah oleh jalur gelap. Dari langit selatan, binokuler menunjukkan bercak samar."
   },
   "dso/coathanger": {
    "description": "Coathanger adalah sebuah asterisme yang mencolok terdiri dari sepuluh bintang di Vulpecula yang membentuk bentuk yang tak terlupakan: enam bintang dalam garis lurus dengan empat menggantung di bawah dalam bentuk kait, persis menyerupai sebuah gantungan pakaian yang terbalik. Ini adalah salah satu objek binokular terbaik di langit musim panas, pas sempurna dalam bidang pandang binokular yang khas.",
    "fun_fact": "Meskipun terlihat seperti gugus, bintang-bintang Coathanger tidak terkait secara fisik — mereka berada pada jarak yang sangat berbeda dan hanya merupakan kebetulan garis pandang. Brocchi's Cluster dikatalogkan oleh Dalmiro Brocchi pada tahun 1920-an, dan teleskop luar angkasa pertama yang menangkapnya adalah Hipparcos, yang mengkonfirmasi bahwa bintang-bintang tersebut tidak terkait.",
    "distance": "~420 tahun cahaya (bintang paling terang)",
    "size": "~1° melintang",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "Melalui binokular, terlihat seperti gantungan baju terbalik: deretan lurus enam bintang dengan kait empat bintang di bawahnya."
   },
   "dso/coma_star_cluster": {
    "description": "Gugus Bintang Coma Berenices adalah gugus terbuka terdekat dengan sekitar 40 bintang yang tersebar longgar di hampir 5° langit, mudah terlihat dengan mata telanjang sebagai kabut lembut dalam kondisi gelap. Ini adalah gugus terbuka terdekat ketiga ke sistem tata surya dan sumber konstelasi Coma Berenices.",
    "fun_fact": "Pengamat kuno melihat gugus ini sebagai rambut Ratu Berenice II dari Mesir, yang menurut legenda memotong rambutnya yang emas sebagai persembahan untuk keselamatan suaminya kembali dari perang. Ptolemy III dilaporkan telah secara resmi memberi nama konstelasi yang tidak biasa ini untuk menghormatinya sekitar 245 SM.",
    "distance": "288 tahun cahaya",
    "size": "~5° melintang",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "Sebaran renggang bintang-bintang redup selebar sekitar sembilan Bulan purnama, terbaik di bawah langit gelap. Terlalu besar untuk teleskop: paling baik dilihat dengan mata dan binokular."
   },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1 adalah lubang hitam bermassa bintang sekitar 7.200 tahun cahaya jauhnya di Cygnus, dan salah satu sumber sinar-X terkuat di langit. Ia membentuk sistem biner dengan bintang supergigant biru HDE 226868, mengorbit satu sama lain setiap 5,6 hari. Lubang hitam ini menyerap gas dari bintang pendampingnya, membentuk cakram akresi yang sangat panas yang bersinar dalam sinar-X.",
@@ -574,7 +600,8 @@
    "fun_fact": "Dengan usia hanya 14 juta tahun, Gugus Ganda sangat muda — baru saja terbentuk sehingga bintang-bintang paling masifnya masih bersinar sebagai raksasa biru, dengan beberapa sudah berkembang menjadi raksasa merah yang langka dan berapi-api.",
    "distance": "~7.500 tahun cahaya",
    "size": "Setiap gugus ~70 tahun cahaya lintang; pasangan terpisah ~1.000 tahun cahaya",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "Dua gugusan bintang berdampingan, masing-masing kira-kira seukuran Bulan purnama. Mudah diamati dengan teropong, bahkan dari dalam kota."
   },
   "dso/eta_carinae_nebula": {
    "description": "Nebula Eta Carinae (NGC 3372) adalah salah satu nebula terbesar dan paling terang di langit, membentang lebih dari 300 tahun cahaya. Di jantungnya terdapat Eta Carinae, salah satu bintang paling masif dan paling bercahaya yang diketahui, dengan massa lebih dari 100 massa matahari.",
@@ -608,35 +635,40 @@
    "fun_fact": "Di pusat Nebula Helix terdapat salah satu katai putih terdekat yang dikenal dari Bumi — sisa bintang yang sangat panas berukuran sekitar Bumi tetapi dengan massa Matahari. Ini adalah nasib yang menanti Matahari kita sendiri dalam sekitar lima miliar tahun.",
    "distance": "650 tahun cahaya",
    "size": "~3 tahun cahaya diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Salah satu nebula planet terdekat, tetapi redup. Dari lokasi yang gelap, binokular memperlihatkan bercak bulat pucat sekitar setengah ukuran Bulan purnama."
   },
   "dso/hyades": {
    "description": "Hyades adalah gugus bintang terbuka terdekat dengan tata surya dan salah satu yang paling banyak dipelajari dalam astronomi. Terlihat dengan mata telanjang sebagai pola berbentuk V dari bintang-bintang yang membentuk wajah Taurus, gugus ini mengandung beberapa ratus bintang yang tersebar di sekitar 5° langit.",
    "fun_fact": "Bintang oranye cemerlang Aldebaran tampak berada di dalam Hyades tetapi sebenarnya adalah objek latar depan pada jarak setengahnya — sebuah keselarasan kebetulan. Gugus sejati berada sekitar 153 tahun cahaya jauhnya dan berisi bintang-bintang pertama yang jaraknya diukur dengan paralaks dari satelit Hipparcos.",
    "distance": "153 tahun cahaya",
    "size": "~5° melintang",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "Susunan bintang berbentuk V yang membentuk wajah Taurus, dengan Aldebaran berwarna jingga di salah satu ujungnya. Teropong binokuler akan dipenuhi bintang-bintangnya."
   },
   "dso/jewel_box": {
    "description": "Jewel Box (NGC 4755) adalah gugus terbuka muda yang cemerlang di konstelasi Crux, mudah terlihat dengan mata telanjang sebagai bercak magnitudo keempat yang samar-samar tepat di tenggara Mimosa. Ketika diamati melalui teleskop, bintang-bintangnya bersinar dalam warna-warna kontras yang hidup — raksasa biru dalam yang dalam berdampingan dengan raksasa merah yang mencolok — membuatnya layak mendapat nama yang diberikan John Herschel: perhiasan mewah yang luar biasa. Pada usia hanya 14–16 juta tahun, ini adalah salah satu gugus termuda dan paling berwarna di langit.",
    "fun_fact": "Bintang merah istimewa di gugus ini, κ Crucis, adalah raksasa merah super yang sangat bercahaya sehingga melampaui kecerahan Matahari lebih dari 100.000 kali — pengingat yang jelas bahwa gugus bintang tidak semuanya berwarna sama.",
    "distance": "~6.500 tahun cahaya",
    "size": "~19 tahun cahaya lintang",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "Di sebelah Salib Selatan, tampak sekumpulan kecil bintang terang melalui binokuler. Teleskop memperlihatkan warnanya, dengan satu bintang oranye di antara bintang biru-putih."
   },
   "dso/lmc": {
    "description": "Large Magellanic Cloud adalah galaksi satelit tak beraturan dari Bima Sakti, terlihat dengan mata telanjang sebagai sebuah bercak langit yang bersinar dan terpisah. Ini adalah salah satu tetangga galaksi terdekat kami dan salah satu galaksi pembentuk bintang paling aktif di Kelompok Lokal.",
    "fun_fact": "Pada tahun 1987, sebuah bintang di LMC meledak sebagai Supernova 1987A — supernova pertama yang terlihat dengan mata telanjang sejak 1604. Neutrino dari ledakan tersebut mencapai Bumi tiga jam sebelum cahayanya, mengkonfirmasi model kami tentang keruntuhan inti bintang.",
    "distance": "160.000 tahun cahaya",
    "size": "14.000 tahun cahaya melintang",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "Bagian terpisah dari Bima Sakti, mudah terlihat oleh mata dari langit selatan yang gelap. Telusuri dengan teropong untuk menemukan gugus bintang dan awan bercahaya."
   },
   "dso/m1": {
    "description": "Nebula Kepiting adalah sisa supernova di Taurus, hasil ledakan bintang yang dicatat oleh astronom Tiongkok pada tahun 1054 M.",
    "fun_fact": "Nebula Kepiting berisi pulsar yang berputar 30 kali per detik, inti yang runtuh dari bintang yang meledak!",
    "distance": "6.500 tahun cahaya",
    "size": "Lebar 11 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Di dekat ujung tanduk selatan Sang Banteng, teleskop memperlihatkan pendar oval samar: sisa-sisa bintang yang terlihat meledak pada tahun 1054."
   },
   "dso/m10": {
    "description": "M10 adalah gugus bola terang di Ophiuchus, salah satu gugus bola yang lebih dekat ke tata surya kita.",
@@ -673,7 +705,8 @@
    "fun_fact": "Galaksi Sombrero memiliki lubang hitam supermasif di pusatnya yang diperkirakan memiliki 1 miliar massa matahari!",
    "distance": "31 juta tahun cahaya",
    "size": "Lebar 50.000 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Teleskop memperlihatkan gelendong cahaya kecil dan, saat udara tenang serta langit gelap, jalur gelap tipis yang melintasinya."
   },
   "dso/m105": {
    "description": "Messier 105 adalah galaksi elips di Leo, galaksi elips terbesar dalam katalog Messier di luar Gugus Virgo.",
@@ -711,7 +744,8 @@
    "fun_fact": "M11 berisi hampir 3.000 bintang yang terkemas di area kecil, menciptakan pemandangan spektakuler melalui teleskop!",
    "distance": "6.200 tahun cahaya",
    "size": "Lebar 20 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Melalui binokuler, tampak pendar kecil terang berbentuk kipas di bagian Bima Sakti yang kaya bintang. Teleskop memperlihatkan ratusan bintang, seperti kawanan bebek yang sedang terbang."
   },
   "dso/m110": {
    "description": "M110 adalah galaksi elips katai dan satelit dari Galaksi Andromeda, objek terakhir yang ditambahkan ke katalog Messier.",
@@ -732,7 +766,8 @@
    "fun_fact": "Pada tahun 1974, pesan Arecibo dipancarkan ke M13 sebagai upaya untuk menghubungi kecerdasan luar angkasa!",
    "distance": "22.200 tahun cahaya",
    "size": "Lebar 145 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Dengan binokuler, tampak seperti bola kabur layaknya bintang yang tidak fokus, di salah satu sisi Keystone Hercules. Teleskop mulai dapat mengurai tepiannya menjadi bintang-bintang."
   },
   "dso/m14": {
    "description": "M14 adalah gugus bola di Ophiuchus yang berisi beberapa ratus ribu bintang.",
@@ -746,21 +781,24 @@
    "fun_fact": "M15 mungkin berisi lubang hitam pusat sekitar 4.000 massa matahari, meskipun ini masih diperdebatkan!",
    "distance": "33.600 tahun cahaya",
    "size": "Lebar 175 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Di dekat hidung Pegasus, tampak seperti bintang kecil yang kabur melalui binokuler, dengan inti terang yang padat melalui teleskop."
   },
   "dso/m16": {
    "description": "Nebula Elang adalah nebula pembentuk bintang di Serpens, terkenal karena Pilar Penciptaan yang dicitrakan oleh Hubble.",
    "fun_fact": "Pilar Penciptaan di M16 tingginya sekitar 5 tahun cahaya dan perlahan terkikis oleh radiasi dari bintang-bintang terdekat!",
    "distance": "7.000 tahun cahaya",
    "size": "Lebar 70 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Binokuler memperlihatkan gugus bintang kecil yang diselimuti kabut samar. Pilar Penciptaan yang terkenal di dalamnya hanya untuk foto, bukan lensa okuler."
   },
   "dso/m17": {
    "description": "Nebula Omega (juga Nebula Angsa) adalah wilayah pembentukan bintang di Sagittarius, salah satu nebula emisi paling terang.",
    "fun_fact": "Nebula Omega berisi gugus terbuka sekitar 800 bintang muda yang tersembunyi di dalam gas dan debunya!",
    "distance": "5.500 tahun cahaya",
    "size": "Lebar 15 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Batang gas bercahaya yang terang dengan kait di salah satu ujungnya, menyerupai angsa, terlihat dengan binokular dari lokasi gelap."
   },
   "dso/m18": {
    "description": "Messier 18 adalah gugus terbuka kecil bintang-bintang muda di Sagitarius, juga dikenal sebagai Gugus Angsa Hitam.",
@@ -779,14 +817,16 @@
    "fun_fact": "M2 berisi sekitar 150.000 bintang dan memiliki diameter 175 tahun cahaya, menjadikannya salah satu globular terbesar!",
    "distance": "37.500 tahun cahaya",
    "size": "Lebar 175 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Tampak seperti bintang kabur di binokular, di bagian langit Aquarius yang kosong. Teleskop memperlihatkan inti yang besar dan terang."
   },
   "dso/m20": {
    "description": "Nebula Trifid adalah kombinasi nebula emisi, refleksi, dan gelap di Sagittarius, dibagi oleh jalur debu gelap.",
    "fun_fact": "Trifid menunjukkan tiga jenis nebula berbeda dalam satu objek: emisi merah, refleksi biru, dan absorpsi gelap!",
    "distance": "5.200 tahun cahaya",
    "size": "Lebar 20 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Tepat di utara Nebula Laguna, tampak cahaya redup di sekitar sebuah bintang. Teleskop di bawah langit gelap memperlihatkan jalur gelap yang membaginya menjadi tiga."
   },
   "dso/m21": {
    "description": "M21 adalah gugus bintang terbuka yang kompak di Sagitarius yang terletak tepat setengah derajat di utara Nebula Trifid (M20), menjadikan keduanya pasangan binokular yang mencolok. Gugus ini mengandung sekitar 57 bintang yang terkonsentrasi dalam medan yang lebih kecil daripada banyak gugus Messier lainnya, dengan beberapa bintang biru-putih terang sebagai anggota dominan.",
@@ -799,7 +839,8 @@
    "fun_fact": "M22 adalah salah satu gugus bola pertama yang ditemukan, ditemukan oleh Abraham Ihle pada tahun 1665!",
    "distance": "10.600 tahun cahaya",
    "size": "Lebar 70 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Tepat di atas tutup teko Sagitarius, tampak pendaran bulat terang melalui binokular. Teleskop menguraikan tepinya menjadi bintang-bintang."
   },
   "dso/m23": {
    "description": "M23 adalah gugus terbuka yang kaya di Sagitarius, tertanam dalam medan bintang yang padat dari Bima Sakti musim panas. Sekitar 150 bintang tersebar di atas medan setengah derajat dalam teropong, menjadikannya objek teropong yang murah hati di wilayah langit yang sama dengan banyak permata Messier lainnya.",
@@ -830,7 +871,8 @@
    "fun_fact": "Nebula Halter ditemukan oleh Charles Messier pada tahun 1764, menjadikannya nebula planet pertama yang pernah ditemukan!",
    "distance": "1.360 tahun cahaya",
    "size": "Lebar 2,5 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Dengan binokuler, terlihat pendaran redup, kecil, dan agak persegi. Teleskop memperlihatkan bentuknya yang seperti inti apel: gas yang dilepaskan oleh bintang yang sekarat."
   },
   "dso/m28": {
    "description": "M28 adalah gugus bola kompak di Sagittarius, terletak dekat bintang terang Lambda Sagittarii di medan bintang musim panas yang kaya. Dengan magnitudo 6,9, ini adalah target binokular yang memuaskan dan terselesaikan dengan baik di teleskop kecil, menampilkan inti yang padat dan terang dikelilingi oleh halo bintang yang sedang.",
@@ -849,7 +891,8 @@
    "fun_fact": "M3 berisi sekitar 500.000 bintang dan diperkirakan berusia 11,4 miliar tahun!",
    "distance": "33.900 tahun cahaya",
    "size": "Lebar 180 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Di tengah-tengah antara Arcturus dan Cor Caroli, binokular memperlihatkan pendar kecil, bulat, dan kabur. Teleskop mulai menguraikannya menjadi bintang-bintang."
   },
   "dso/m30": {
    "description": "M30 adalah gugus bola kompak di Capricornus — objek yang indah di teleskop kecil yang menampilkan inti terang yang padat dan rantai bintang samar di sekitarnya. Dengan magnitudo 7,5, diperlukan langit gelap untuk binokular dan memberikan hadiah kepada teleskop kecil dengan halo luar yang sebagian teratasi.",
@@ -863,7 +906,8 @@
    "distance": "2,5 juta tahun cahaya",
    "size": "Lebar 220.000 tahun cahaya",
    "mass": "1,5 triliun massa matahari",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "Dari lokasi gelap, tampak sebagai bercak samar memanjang dengan mata telanjang. Binokuler menunjukkan inti terang di dalam pendaran oval memanjang: cahaya yang meninggalkannya 2,5 juta tahun lalu."
   },
   "dso/m32": {
    "description": "M32 adalah galaksi elips katai kompak dan satelit dekat dari Galaksi Andromeda.",
@@ -877,7 +921,8 @@
    "fun_fact": "Galaksi Triangulum mungkin terikat secara gravitasi ke Galaksi Andromeda sebagai satelit jauh!",
    "distance": "2,7 juta tahun cahaya",
    "size": "Lebar 60.000 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Cahaya bulat besar yang sangat redup dan membutuhkan langit yang benar-benar gelap. Lihat sedikit ke salah satu sisinya: tepi penglihatan Anda lebih peka."
   },
   "dso/m34": {
    "description": "M34 adalah gugus bintang terbuka yang cerah dan tersebar di Perseus, mudah terlihat dengan binokular sebagai percikan kaya bintang melawan Bima Sakti musim dingin. Sekitar 400 bintangnya mencakup area hampir selebar Bulan purnama, dengan segelintir bintang ganda lebar yang terlihat oleh pengamat binokular yang cermat.",
@@ -890,7 +935,8 @@
    "fun_fact": "M35 berisi sekitar 200 bintang dan tampak dekat gugus yang jauh lebih tua NGC 2158 dalam bidang pandang yang sama!",
    "distance": "2.800 tahun cahaya",
    "size": "Lebar 24 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Di kaki Gemini, binokular menampakkan gugus bintang padat berukuran sekitar Bulan purnama."
   },
   "dso/m36": {
    "description": "M36 adalah gugus bintang terbuka terkecil dan termuda dari tiga gugus yang dikatalogkan Messier di Auriga. Sekitar 60 bintangnya terkumpul dalam medan yang rapat dan berkilau, terlihat dengan binokular dan terurai dengan baik menjadi bintang-bintang individual dalam teleskop kecil, didominasi oleh bintang-bintang biru-putih panas.",
@@ -921,7 +967,8 @@
    "fun_fact": "M4 berisi katai putih yang diperkirakan berusia 13 miliar tahun - salah satu bintang tertua yang dikenal di Bima Sakti!",
    "distance": "7.200 tahun cahaya",
    "size": "Lebar 75 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pendaran bulat lembut tepat di sebelah Antares yang merah, mudah ditemukan dengan binokuler. Teleskop memperlihatkan deretan bintang yang melintang di bagian tengahnya."
   },
   "dso/m40": {
    "description": "M40 unik dalam katalog Messier — bukan nebula, gugus, atau galaksi, melainkan bintang ganda lebar. Messier mencatalognya pada 1764 saat mencari nebula yang dilaporkan oleh Johann Hevelius di Ursa Major, hanya menemukan pasangan bintang ini, dan mencatatnya agar pengamat masa depan tidak akan mengira sebagai sesuatu yang lebih menarik.",
@@ -940,7 +987,8 @@
    "fun_fact": "Nebula Orion adalah tempat kelahiran bintang di mana bintang-bintang baru sedang lahir sekarang. Lebih dari 700 bintang sedang terbentuk di dalamnya!",
    "distance": "1.344 tahun cahaya",
    "size": "Lebar 24 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "\"Bintang\" tengah di pedang Orion tampak kabur oleh mata. Binokuler menunjukkan awan bercahaya; teleskop kecil menunjukkan empat bintang di pusatnya, Trapezium."
   },
   "dso/m43": {
    "description": "Nebula De Mairan adalah bagian terpisah dari kompleks Nebula Orion yang besar, dipisahkan dari M42 oleh jalur debu gelap tetapi termasuk dalam awan molekul yang luas. Dinamai menurut astronom Prancis Jean-Jacques Dortous de Mairan, yang mencatatnya pada tahun 1731, ini adalah nebula emisi yang diionisasi oleh bintang muda panas NU Orionis yang tertanam di pusatnya.",
@@ -953,14 +1001,16 @@
    "fun_fact": "Astronom kuno menggunakan visibilitas Gugus Sarang Lebah untuk memprediksi cuaca - jika tidak terlihat, hujan akan datang!",
    "distance": "577 tahun cahaya",
    "size": "Lebar 15 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Terlihat sebagai bercak samar berkabut dengan mata telanjang di bawah langit gelap. Binokular menguraikannya menjadi kerumunan beberapa puluh bintang, lebih lebar dari Bulan purnama."
   },
   "dso/m45": {
    "description": "Pleiades adalah gugus bintang terbuka di Taurus, juga dikenal sebagai Tujuh Saudari, terlihat dengan mata telanjang sejak zaman kuno.",
    "fun_fact": "Pleiades termasuk gugus bintang terdekat ke Bumi dan telah diakui oleh hampir setiap peradaban kuno!",
    "distance": "444 tahun cahaya",
    "size": "Lebar 17 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Gayung mungil yang rapat berisi enam atau tujuh bintang, mudah dilihat bahkan dari kota. Binokuler memperlihatkan puluhan bintang lainnya, biru-putih dan berkilauan."
   },
   "dso/m46": {
    "description": "M46 adalah gugus bintang terbuka yang kaya dan padat di Puppis yang berisi sekitar 500 bintang yang terpacked dalam bidang lebar, mencolok dalam teropong dan indah dalam teleskop kecil. Bonus yang luar biasa mengapung di tepi utaranya: NGC 2438, nebula planet kecil yang tampak tertanam dalam gugus — kebetulan garis pandang yang dramatis.",
@@ -992,7 +1042,8 @@
    "fun_fact": "M5 berisi lebih dari 100.000 bintang dan memiliki salah satu jumlah bintang variabel terbanyak dari gugus bola mana pun!",
    "distance": "24.500 tahun cahaya",
    "size": "Lebar 165 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Tampak seperti bintang kabur di binokular. Teleskop memperlihatkan inti yang terang dan lingkaran bintang di sekelilingnya."
   },
   "dso/m50": {
    "description": "M50 adalah gugus bintang terbuka yang terang di Monoceros, berisi sekitar 200 bintang yang padat dalam medan yang mencolok untuk teropong dan teleskop kecil. Mudah ditemukan pada garis antara Sirius dan Procyon dan berisi raksasa merah yang terkenal — sebuah mercusuar oranye hangat yang menonjol jelas di antara bintang-bintang biru-putih gugus ini.",
@@ -1005,7 +1056,8 @@
    "fun_fact": "Galaksi Pusaran adalah galaksi pertama yang diakui memiliki struktur spiral, ditemukan oleh Lord Rosse pada tahun 1845!",
    "distance": "23 juta tahun cahaya",
    "size": "Lebar 76.000 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Di dekat ujung gagang Bintang Biduk, teleskop memperlihatkan dua pendaran bulat yang ukurannya tidak sama: galaksi itu dan pendampingnya."
   },
   "dso/m52": {
    "description": "M52 adalah gugus bintang terbuka yang kaya di Cassiopeia, berisi sekitar 200 bintang yang terpacked dalam wilayah kompak di Bima Sakti utara. Ini adalah gugus binokular yang indah dan menunjukkan medan bintang yang padat dan cantik dalam teleskop kecil, dengan bintang oranye yang terlihat lebih terang menonjol di dekat tepi selatan gugus.",
@@ -1043,7 +1095,8 @@
    "fun_fact": "Nebula Cincin mengembang sekitar 20 km/s dan akhirnya akan menghilang ke angkasa selama 10.000 tahun ke depan!",
    "distance": "2.300 tahun cahaya",
    "size": "Lebar 1,3 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Di antara dua bintang bagian bawah jajar genjang kecil Lyra. Teleskop kecil memperlihatkan cincin asap mungil yang pucat."
   },
   "dso/m58": {
    "description": "Messier 58 adalah galaksi spiral berbatang di Virgo dan salah satu anggota paling terang dari Gugus Virgo.",
@@ -1062,7 +1115,8 @@
    "fun_fact": "M6 berusia sekitar 100 juta tahun dan berisi lebih dari 300 bintang, termasuk raksasa oranye BM Scorpii!",
    "distance": "1.600 tahun cahaya",
    "size": "Lebar 25 tahun cahaya",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "Di dekat M7, gugus lebih kecil yang tampak melalui teropong sebagai sekelompok bintang berbentuk agak mirip kupu-kupu."
   },
   "dso/m60": {
    "description": "Messier 60 adalah galaksi elips raksasa di Virgo, galaksi elips raksasa ketiga paling terang di Gugus Virgo.",
@@ -1092,14 +1146,16 @@
    "fun_fact": "Wilayah luar M64 berotasi berlawanan arah dari wilayah dalamnya, kemungkinan dari penggabungan galaksi masa lalu!",
    "distance": "17 juta tahun cahaya",
    "size": "Lebar 70.000 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Teleskop menunjukkan cahaya oval yang terang; teleskop yang lebih besar menampakkan bercak gelap di samping intinya: \"mata hitam\"."
   },
   "dso/m65": {
    "description": "M65 adalah galaksi spiral di Leo, bagian dari Leo Triplet yang terkenal bersama dengan M66 dan NGC 3628.",
    "fun_fact": "Galaksi-galaksi Leo Triplet berinteraksi secara gravitasi, menyebabkan ekor pasang surut dan struktur terdistorsi!",
    "distance": "35 juta tahun cahaya",
    "size": "Lebar 90.000 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Di bawah kaki belakang Leo, teleskop memperlihatkan dua oval redup berdampingan, M65 dan M66."
   },
   "dso/m66": {
    "description": "M66 adalah anggota terbesar dari Leo Triplet, galaksi spiral dengan lengan spiral asimetris.",
@@ -1131,7 +1187,8 @@
    "fun_fact": "M7 pertama kali dicatat oleh Ptolemy pada tahun 130 M dan telah diamati selama hampir 2.000 tahun!",
    "distance": "980 tahun cahaya",
    "size": "Lebar 25 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Gugus terang yang tersebar di dekat ekor Kalajengking, mudah dilihat dengan mata telanjang. Binokular memperlihatkan puluhan bintang berlatar Bima Sakti."
   },
   "dso/m70": {
    "description": "M70 adalah gugus bola kompak di Sagitarius, sangat mirip dengan kembarannya M69 dalam penampilan dan jarak. Dengan magnitudo 8,1, ini adalah objek teleskop kecil yang indah yang menunjukkan inti kompak dan tanda-tanda resolusi di halo luar. Terletak hanya 2° dari M69 dan keduanya dapat diamati dalam bidang binokular yang sama.",
@@ -1199,7 +1256,8 @@
    "fun_fact": "Nebula Laguna berisi Herschel 36, salah satu bintang paling masif dan bercahaya yang diketahui!",
    "distance": "4.100 tahun cahaya",
    "size": "Lebar 55 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Di atas cerat teko Sagitarius, terdapat bercak kabur sepanjang tiga Bulan purnama dengan gugus bintang kecil di dalamnya. Terlihat dengan mata telanjang dari lokasi yang gelap."
   },
   "dso/m80": {
    "description": "M80 adalah salah satu gugus bola paling padat di Galaksi Bimasakti, bola kompak yang kaya dengan beberapa ratus ribu bintang di Skorpius. Pada magnitudo 7,2, ini adalah target binokular yang indah dan menampilkan inti yang cemerlang dan sangat terkonsentrasi dalam teleskop kecil.",
@@ -1212,7 +1270,8 @@
    "fun_fact": "M81 berinteraksi secara gravitasi dengan galaksi tetangga M82, memicu pembentukan bintang yang intens di M82!",
    "distance": "12 juta tahun cahaya",
    "size": "Lebar 90.000 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Di bawah langit gelap, binokuler memperlihatkan pendaran lonjong kecil, dengan M82 yang lebih redup dan berbentuk cerutu dalam pandangan yang sama: dua galaksi yang berjarak 12 juta tahun cahaya."
   },
   "dso/m82": {
    "description": "Galaksi Cerutu adalah galaksi starburst di Ursa Major, dikenal karena orientasi tepinya dan pembentukan bintang yang intens.",
@@ -1286,7 +1345,8 @@
    "fun_fact": "M92 adalah salah satu gugus bola tertua dengan usia sekitar 13,8 miliar tahun - hampir setua alam semesta!",
    "distance": "26.700 tahun cahaya",
    "size": "Lebar 109 tahun cahaya",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Sering terlewatkan di sebelah M13 di Hercules: cahaya bulat yang lebih kecil dalam binokular."
   },
   "dso/m93": {
    "description": "M93 adalah gugus bintang terbuka yang cerah dan kompak di Puppis, terletak di Bima Sakti selatan yang kaya dan mudah ditemukan dengan teropong. Sekitar 80 bintangnya tersusun dalam bentuk baji atau kupu-kupu yang mencolok dan mencakup beberapa raksasa biru panas, menjadikannya salah satu gugus bintang terbuka yang paling menarik di langit musim dingin.",
@@ -1336,7 +1396,8 @@
    "fun_fact": "47 Tucanae adalah pabrik pulsar kosmik: para astronom telah menemukan setidaknya 35 pulsar milidetik yang berputar ratusan kali per detik di dalamnya — lebih banyak daripada di gugus bola mana pun yang diketahui — hasil dari pertemuan dekat bintang yang mendaur ulang bintang neutron tua dengan membuatnya berputar lebih cepat.",
    "distance": "~14.500 tahun cahaya",
    "size": "~120 tahun cahaya lintang",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Di samping Awan Magellan Kecil, tampak seperti bintang kabur bagi mata. Binokuler memperlihatkan bola cahaya yang terang dan terpusat."
   },
   "dso/ngc_2903": {
    "description": "NGC 2903 adalah galaksi spiral berpalang yang terang di Leo, sering disebut \"objek Messier yang terlewatkan Messier\" — ini adalah salah satu galaksi paling menonjol di langit yang tidak termasuk dalam katalognya yang terkenal. Pada magnitudo 8,9, mudah terlihat dengan binokular dan menunjukkan struktur spiral yang indah di teleskop berukuran sedang.",
@@ -1350,35 +1411,40 @@
    "fun_fact": "Pada tahun 1864, astronom William Huggins mengarahkan spektroskop ke Cat's Eye dan menemukan bahwa ia terbuat dari gas yang bersinar, bukan bintang-bintang yang tidak terselesaikan — pertama kalinya sifat nebula planet apa pun dikonfirmasi. Penemuan ini mendirikan bidang spektroskopi nebula dan menggoyahkan pandangan yang berlaku bahwa semua nebula adalah gugus bintang yang jauh.",
    "distance": "~3.300 tahun cahaya",
    "size": "~0,5 tahun cahaya diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Teleskop kecil memperlihatkan cakram kecil biru-hijau yang lebih terang daripada kebanyakan nebula planet."
   },
   "dso/north_america_nebula": {
    "description": "Nebula Amerika Utara (NGC 7000) adalah nebula emisi besar di Cygnus yang bentuknya luar biasa menyerupai benua Amerika Utara, lengkap dengan wilayah Teluk Meksiko. Membentang sekitar 120 arcmenit — kira-kira empat kali diameter Bulan purnama — terletak sekitar 2.600 tahun cahaya jauhnya dan lebarnya lebih dari 100 tahun cahaya.",
    "fun_fact": "Meskipun magnitudo visualnya 4, nebula ini terlalu besar dan tersebar untuk dilihat dengan mata telanjang di sebagian besar langit — namun ia terfoto dengan indah, mengungkapkan Dinding Cygnus, busur padat pembentukan bintang intens di sepanjang tepi selatannya.",
    "distance": "~2.590 tahun cahaya",
    "size": "~140 tahun cahaya lintang",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "Di dekat Deneb, cahaya besar yang sangat redup berbentuk seperti Amerika Utara yang membutuhkan langit yang benar-benar gelap. Ukurannya terlalu besar untuk sebagian besar teleskop."
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri adalah gugus bola terbesar dan paling masif yang mengorbit Bima Sakti, berisi kira-kira 10 juta bintang yang terpacked dalam bola dengan diameter sekitar 150 tahun cahaya. Mudah terlihat dengan mata telanjang sebagai bintang kabur di Centaurus, dan terbentuk menjadi bola bintang yang menakjubkan melalui teropong atau teleskop apa pun.",
    "fun_fact": "Tidak seperti gugus bola khas lainnya, Omega Centauri mengandung bintang-bintang dengan berbagai usia dan komposisi kimia yang berbeda — tanda bahwa inti telanjang galaksi kerdil yang terkoyak dan ditelan oleh Bima Sakti miliaran tahun lalu. Bahkan mungkin mengandung lubang hitam bermassa menengah di pusatnya.",
    "distance": "17.090 tahun cahaya",
    "size": "~150 tahun cahaya diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Gugus bola terbesar di langit. Dengan mata telanjang tampak seperti bintang buram, melalui binokuler berupa pendaran bulat besar, dan melalui teleskop berupa kumpulan bintang."
   },
   "dso/saturn_nebula": {
    "description": "Nebula Saturnus adalah nebula planet di Aquarius yang dinamai karena kemiripannya dengan planet Saturnus — perpanjangan yang disebut ansae menonjol dari kedua sisi seperti pegangan cincin, terlihat di teleskop sedang. Dengan magnitudo 8,0, ini adalah salah satu nebula planet paling terang di langit dan menunjukkan struktur kompleks di instrumen yang lebih besar.",
    "fun_fact": "William Herschel menemukan Nebula Saturnus pada tahun 1782 dan mencatat penampilannya yang mirip Saturnus. Pengamatan modern mengungkapkan setidaknya empat lapisan gas yang berbeda mengelilingi katai putih pusat, mencerminkan beberapa episode kehilangan massa pada tahap akhir kehidupan bintang tersebut.",
    "distance": "~5.000 tahun cahaya",
    "size": "~1 tahun cahaya melintang",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Melalui teleskop, tampak oval kecil yang terang berwarna biru kehijauan. Teleskop yang lebih besar memperlihatkan juluran redup yang menjadi asal namanya."
   },
   "dso/sculptor_galaxy": {
    "description": "Galaksi Sculptor adalah salah satu galaksi spiral tepi-on yang paling terang dan terindah yang terlihat dari Bumi, muncul sebagai cahaya memanjang di konstelasi selatan Sculptor. Ini adalah salah satu galaksi ledakan bintang terdekat — galaksi yang mengalami ledakan pembentukan bintang yang intens — yang terlihat untuk astronom amatir dengan teropong dari langit gelap.",
    "fun_fact": "Galaksi Sculptor adalah salah satu anggota paling terang dari Kelompok Sculptor — kelompok galaksi terdekat dengan Kelompok Lokal kita sendiri. Wilayah ledakan bintang pusatnya menghasilkan bintang-bintang baru dengan laju beberapa kali lebih tinggi daripada Bima Sakti, didorong oleh interaksi masa lalu dengan galaksi-galaksi tetangga.",
    "distance": "11,4 juta tahun cahaya",
    "size": "~90.000 tahun cahaya melintang",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "Di bawah langit gelap, binokular memperlihatkan guratan redup yang memanjang. Teleskop memperlihatkan bentuk oval panjang yang berbintik-bintik."
   },
   "dso/sgr_a_star": {
    "description": "Sagittarius A* (Sgr A*) adalah lubang hitam supermasif di pusat Galaksi Bimasakti, terletak 26.000 tahun cahaya jauhnya ke arah Sagittarius. Dengan massa sekitar 4 juta massa matahari yang dimampatkan ke dalam wilayah yang lebih kecil dari sistem tata surya kita, ia sangat padat sehingga bahkan cahaya pun tidak dapat melarikan diri dari cakrawala peristiwanya.",
@@ -1392,7 +1458,8 @@
    "fun_fact": "Dengan mempelajari bintang variabel Cepheid di SMC pada tahun 1908–12, Henrietta Swan Leavitt menemukan hukum periode-luminositas — terobosan yang pertama kali memungkinkan astronom mengukur jarak di seluruh alam semesta!",
    "distance": "200.000 tahun cahaya",
    "size": "7.000 tahun cahaya melintang",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "Awan cahaya kecil yang tampak oleh mata di langit selatan yang gelap: galaksi tetangga berjarak sekitar 200.000 tahun cahaya."
   },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB) adalah nova berulang di Corona Borealis — sistem biner dari raksasa merah dan katai putih. Katai putih secara berkala mengumpulkan cukup hidrogen dari bintang pendampingnya untuk memicu ledakan termonuklir.",
@@ -1405,7 +1472,8 @@
    "fun_fact": "Jika Nebula Tarantula sedekat Nebula Orion, itu akan cukup terang untuk menimbulkan bayangan di malam hari dan akan membentang setengah langit yang terlihat!",
    "distance": "163.000 tahun cahaya",
    "size": "600 tahun cahaya melintang",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "Gumpalan kabur di Awan Magellan Besar, cukup terang untuk dilihat dengan binokuler meskipun berada di galaksi lain."
   },
   "dso/ton_618": {
    "description": "TON 618 adalah quasar super terang di dekat perbatasan rasi bintang Canes Venatici dan Coma Berenices, yang ditenagai oleh salah satu lubang hitam paling masif yang pernah diketahui, diperkirakan mencapai sekitar 40 miliar massa matahari. Saat gas jatuh ke dalamnya, quasar ini memancarkan cahaya yang setara dengan sekitar 140 triliun Matahari.",
@@ -1739,7 +1807,8 @@
    "size": "7,3 radius matahari",
    "mass": "6,7 massa matahari",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Ujung sungai panjang Eridanus, bintang biru-putih terang di langit selatan."
   },
   "star/acrux": {
    "description": "Acrux (Alpha Crucis) adalah bintang paling terang di Salib Selatan dan bintang ke-13 paling terang di langit.",
@@ -1748,7 +1817,8 @@
    "size": "7,8 radius matahari",
    "mass": "18 massa matahari",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Kaki Salib Selatan sekaligus bintang paling terangnya. Teleskop kecil dapat memisahkannya menjadi dua."
   },
   "star/adhara": {
    "description": "Adhara (Epsilon Canis Majoris) adalah bintang kedua paling terang di Canis Major, setelah Sirius.",
@@ -1775,7 +1845,8 @@
    "size": "44 radius matahari",
    "mass": "1,2 massa matahari",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Mata jingga Taurus, di salah satu ujung Hyades yang berbentuk huruf V."
   },
   "star/alderamin": {
    "description": "Alderamin adalah bintang paling terang di Cepheus (Raja). Namanya berasal dari bahasa Arab yang berarti \"lengan kanan.\"",
@@ -1811,7 +1882,8 @@
    "size": "2,7 radius matahari",
    "mass": "3,2 massa matahari",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "\"Bintang Iblis\" di Perseus. Setiap 2 hari dan 21 jam, bintang ini meredup hingga sepertiga kecerahannya selama beberapa jam, saat pendamping yang lebih redup melintas di depannya."
   },
   "star/alhena": {
    "description": "Alhena menandai kaki Pollux, salah satu kembar di Gemini. Ini adalah bintang subgiant putih yang terang dan salah satu bintang paling menonjol di Gemini.",
@@ -1901,7 +1973,8 @@
    "size": "1,8 radius matahari",
    "mass": "1,8 massa matahari",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Sudut selatan Segitiga Musim Panas, dengan bintang yang lebih redup di kedua sisinya."
   },
   "star/ankaa": {
    "description": "Ankaa adalah bintang paling terang di Phoenix, sebuah konstelasi yang paling baik dilihat dari Belahan Bumi Selatan. Namanya berasal dari kata Arab yang berarti \"the phoenix.\"",
@@ -1919,7 +1992,8 @@
    "size": "~680 radius matahari",
    "mass": "~12 massa matahari",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "Jantung merah Kalajengking. Namanya berarti \"pesaing Mars\", dan bintang ini bisa tampak semerah planet tersebut."
   },
   "star/arcturus": {
    "description": "Arcturus adalah bintang paling terang di belahan bumi utara, raksasa oranye di rasi Boötes (Penggembala).",
@@ -1928,7 +2002,8 @@
    "size": "26 radius matahari",
    "mass": "1,1 massa matahari",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Ikuti lengkungan gagang Bintang Biduk: \"melengkung ke Arcturus\". Warna jingga hangatnya mudah terlihat."
   },
   "star/arneb": {
    "description": "Arneb adalah bintang paling terang di Lepus (Kelinci), konstelasi yang berjongkok di bawah kaki Orion. Ini adalah raksasa putih yang langka.",
@@ -1946,7 +2021,8 @@
    "size": "~900 radius matahari",
    "mass": "~12 massa matahari",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "Bahu Orion. Bandingkan warna merah-jingganya dengan Rigel yang berwarna biru-putih di sudut seberang Orion."
   },
   "star/canopus": {
    "description": "Canopus adalah bintang kedua paling terang di langit malam. Bintang ini terutama terlihat dari Belahan Bumi Selatan.",
@@ -1955,7 +2031,8 @@
    "size": "72 radius matahari",
    "mass": "8,0 massa matahari",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Bintang paling terang kedua di langit malam, berwarna putih cemerlang, paling baik dilihat dari belahan bumi selatan."
   },
   "star/capella": {
    "description": "Capella adalah bintang paling terang di Auriga dan keenam paling terang di langit malam. Sebenarnya adalah sistem empat bintang.",
@@ -1964,7 +2041,8 @@
    "size": "12 radius matahari",
    "mass": "2,6 massa matahari",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Bintang kuning terang, sewarna dengan Matahari, berada tinggi di atas kepala pada malam musim dingin di belahan utara."
   },
   "star/caph": {
    "description": "Caph adalah bintang kedua paling terang di Cassiopeia, membentuk titik paling kanan dari bentuk W yang ikonik. Namanya berarti \"telapak tangan\" dalam bahasa Arab.",
@@ -1982,7 +2060,8 @@
    "size": "2,4 radius matahari",
    "mass": "2,8 massa matahari",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Salah satu bintang kembar Gemini, di samping Pollux yang lebih terang. Teleskop kecil dapat memisahkannya menjadi dua bintang putih yang berdekatan."
   },
   "star/deneb": {
    "description": "Deneb menandai ekor Cygnus (Angsa). Bintang ini adalah bagian dari asterisme Segitiga Musim Panas bersama dengan Vega dan Altair.",
@@ -1991,7 +2070,8 @@
    "size": "~200 radius matahari",
    "mass": "~19 massa matahari",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Ekor Cygnus dan sudut paling redup dari Segitiga Musim Panas, namun puluhan ribu kali lebih terang daripada Matahari. Bintang ini hanya tampak redup karena jaraknya sangat jauh."
   },
   "star/denebola": {
    "description": "Denebola menandai ekor Leo (Singa). Namanya secara harfiah berarti \"ekor singa\" dalam bahasa Arab.",
@@ -2050,7 +2130,8 @@
    "size": "1,8 radius matahari",
    "mass": "1,9 massa matahari",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Bintang terang tunggal yang rendah di langit selatan, tanpa bintang terang di sekitarnya, sehingga mudah dikenali."
   },
   "star/hadar": {
    "description": "Hadar (Beta Centauri) adalah bintang kedua paling terang di Centaurus dan ke-11 paling terang di langit malam.",
@@ -2277,7 +2358,8 @@
    "size": "~44 radius matahari",
    "mass": "~5,4 massa matahari",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ikuti dua bintang di ujung mangkuk Big Dipper untuk menemukannya. Bintang ini hampir tidak bergerak sepanjang malam sementara semua bintang lain berputar mengelilinginya."
   },
   "star/pollux": {
    "description": "Pollux adalah yang lebih terang dari bintang kembar di Gemini. Tidak seperti Castor, ia adalah raksasa oranye tunggal.",
@@ -2313,7 +2395,8 @@
    "size": "4,4 radius matahari",
    "mass": "3,8 massa matahari",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Bintang terang di bagian bawah tanda tanya terbalik yang membentuk kepala Singa."
   },
   "star/rigel": {
    "description": "Rigel adalah bintang superraksasa biru yang menandai kaki Orion. Meskipun lebih jauh dari Betelgeuse, tampilannya sama terangnya.",
@@ -2322,7 +2405,8 @@
    "size": "~79 radius matahari",
    "mass": "~23 massa matahari",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Kaki biru-putih Orion. Bandingkan warnanya dengan Betelgeuse yang berwarna merah-jingga di seberang rasi."
   },
   "star/rigil_kentaurus_a": {
    "description": "Alpha Centauri adalah sistem bintang terdekat dengan Matahari, terdiri dari tiga bintang termasuk Proxima Centauri.",
@@ -2376,7 +2460,8 @@
    "size": "1,7 radius matahari",
    "mass": "2,1 massa matahari",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Bintang paling terang di langit malam. Saat posisinya rendah, bintang ini berkelap-kelip dalam kilatan warna ketika udara membiaskan cahayanya."
   },
   "star/spica": {
    "description": "Spica adalah bintang paling terang di Virgo dan salah satu dari 20 bintang paling terang di langit malam. Ini adalah sistem bintang ganda.",
@@ -2385,7 +2470,8 @@
    "size": "7,5 radius matahari",
    "mass": "11 massa matahari",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Ikuti gagang Bintang Biduk menuju Arcturus, lalu \"melaju ke Spica\", bintang biru-putih."
   },
   "star/unukalhai": {
    "description": "Unukalhai adalah bintang paling terang di Serpens Caput (Kepala Ular). Namanya berarti \"leher ular\" dalam bahasa Arab.",
@@ -2403,7 +2489,8 @@
    "size": "2,4 radius matahari",
    "mass": "2,1 massa matahari",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "Bintang biru-putih yang cemerlang. Binokular memperlihatkan jajar genjang kecil Lyra tepat di sebelahnya."
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix adalah bintang ketiga paling terang di Virgo (sang Perawan). Namanya berarti \"pemetik anggur\" dalam bahasa Latin.",

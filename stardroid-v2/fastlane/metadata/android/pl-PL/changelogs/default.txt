@@ -1,0 +1,1 @@
+<b><font color="#F67E81">Nowości w wersji 2.6</font></b> Nowy widok Dziś w nocy pokazuje, kiedy zapada zmrok, co widać przez całą noc i co warto wypatrzyć. Odświeżone karty informacyjne ze zdjęciami na pełnym ekranie, wyszukiwanie w galerii obrazów, a teraz można też dotknąć każdego podpisanego obiektu.

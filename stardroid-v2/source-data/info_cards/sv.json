@@ -4,7 +4,8 @@
    "description": "Andromeda Prinsessan innehåller Andromedagalaxen (M31), den närmaste stora spiralgalaxen till vår Vintergatan.",
    "fun_fact": "Andromedagalaxen närmar sig oss med 110 km/s och kommer att slås samman med Vintergatan om ungefär 4,5 miljarder år!",
    "size": "722 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Två rader av stjärnor som sträcker sig ut från ett hörn av Pegasus kvadrat. Använd dem för att hitta Andromedagalaxen."
   },
   "constellation/antlia": {
    "description": "Antlia (luftpumpen) är en svag sydlig konstellation skapad av Nicolas-Louis de Lacaille på 1700-talet för att hedra luftpumpen uppfunnen av Robert Boyle.",
@@ -28,7 +29,8 @@
    "description": "Örnen är en stjärnbild på himmelsekvatorn, med den ljusa stjärnan Altair i sitt centrum.",
    "fun_fact": "Altair i Örnen är en av de snabbast roterande stjärnorna som är kända och snurrar så snabbt att den buktar ut vid ekvatorn!",
    "size": "652 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En örn i flykt tvärs över Vintergatan, med ljusstarka Altair mellan två svagare stjärnor."
   },
   "constellation/ara": {
    "description": "Ara (Altaret) är en sydlig konstellation som är känd sedan antiken. I den grekiska mytologin representerar den altaret på vilket gudarna svurit ed innan de stred mot titanerna.",
@@ -46,13 +48,15 @@
    "description": "Kusken är en nordlig stjärnbild med Capella, den sjätte ljusaste stjärnan, och flera öppna stjärnhopar.",
    "fun_fact": "Epsilon Aurigae är en av de märkligaste stjärnorna som är kända, den blir svagare i två år vart 27:e år på grund av en mystisk mörk skiva!",
    "size": "657 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En femhörning av stjärnor med ljusstarka gula Capella i toppen."
   },
   "constellation/bootes": {
    "description": "Björnvaktaren är en stjärnbild som innehåller Arcturus, den fjärde ljusaste stjärnan på natthimlen.",
    "fun_fact": "Följ bågen på Karlavagnens handtag för att \"båga till Arcturus\" - ett av de mest kända navigationstipsen!",
    "size": "907 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En drake av stjärnor som reser sig från den klart orangea Arcturus."
   },
   "constellation/caelum": {
    "description": "Caelum (mejseln) är en av de svagaste stjärnbilderna på himlen, skapad av Lacaille på 1700-talet för att representera ett gravyrstål.",
@@ -82,7 +86,8 @@
    "description": "Stora hunden följer Orion över himlen och innehåller Sirius, den ljusaste stjärnan synlig från jorden.",
    "fun_fact": "Forntida egyptier baserade sin kalender på Sirius heliska uppgång, som sammanföll med Nilens årliga översvämning!",
    "size": "380 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Hemvist för Sirius, den ljusstarkaste stjärnan, med en enkel streckfigur av en hund nedanför."
   },
   "constellation/canis_minor": {
    "description": "Lilla hunden är en liten stjärnbild känd för Procyon, den åttonde ljusaste stjärnan på himlen.",
@@ -100,19 +105,22 @@
    "description": "Kölen var en del av den enorma stjärnbilden Argo Navis och innehåller den strålande stjärnan Canopus.",
    "fun_fact": "Eta Carinae i Kölen är en av de mest lysande stjärnorna som är kända och kan explodera som supernova under vår livstid!",
    "size": "494 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Kölen på ett skepp, med strålande Canopus i ena änden och Vintergatan som rikast längs med den."
   },
   "constellation/cassiopeia": {
    "description": "Cassiopeia är en distinkt W-formad stjärnbild på norra himlen, uppkallad efter en fåfäng drottning i grekisk mytologi.",
    "fun_fact": "Tycho Brahes supernova 1572 dök upp i Cassiopeia och hjälpte till att bevisa att himlarna kunde förändras!",
    "size": "598 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ett tydligt W eller M av fem stjärnor, på motsatt sida om Polstjärnan från Karlavagnen."
   },
   "constellation/centaurus": {
    "description": "Kentauren är en stor sydlig stjärnbild som innehåller Alfa Centauri, det närmaste stjärnsystemet till vår sol.",
    "fun_fact": "Proxima Centauri i Kentauren är bara 4,24 ljusår bort, vilket gör den till den närmaste stjärnan till vårt solsystem!",
    "size": "1 060 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En stor sydlig stjärnbild som innehåller Alfa Centauri, det stjärnsystem som ligger närmast solen. Den och Hadar pekar mot Södra korset."
   },
   "constellation/cepheus": {
    "description": "Cepheus Kungen är en nordlig stjärnbild vars stjärnor inkluderar Delta Cephei, prototypen för Cefeidvariabla stjärnor.",
@@ -160,7 +168,8 @@
    "description": "Norra kronan är en liten halvbågsformad stjärnbild som representerar Ariadnes krona från grekisk mytologi.",
    "fun_fact": "T Coronae Borealis är en återkommande nova som bryter ut ungefär vart 80:e år - ett annat utbrott kan hända snart!",
    "size": "179 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En liten, prydlig halvcirkel av stjärnor likt en krona, mellan Arcturus och Vega."
   },
   "constellation/corvus": {
    "description": "Korpen är en liten fyrkantig stjärnbild söder om Jungfrun, som representerar Apollons heliga fågel.",
@@ -178,13 +187,15 @@
    "description": "Södra korset är den minsta stjärnbilden men en av de mest distinkta, använd för navigation på södra halvklotet.",
    "fun_fact": "Trots att det är den minsta stjärnbilden har Södra korset fler ljusa stjärnor per ytenhet än någon annan stjärnbild!",
    "size": "68 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Södra korset: fyra ljusstarka stjärnor i form av en liten drake. Dess långa axel pekar mot himlens sydpol."
   },
   "constellation/cygnus": {
    "description": "Svanen flyger längs Vintergatan och innehåller Nordkorsets asterism och den ljusa stjärnan Deneb.",
    "fun_fact": "Cygnus X-1 i denna stjärnbild var det första allmänt accepterade svarta hålet, identifierat i början av 1970-talet!",
    "size": "804 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ett stort kors av stjärnor, Norra korset, som flyger längs Vintergatan med Deneb i stjärten."
   },
   "constellation/delphinus": {
    "description": "Delfinen är en liten men distinkt stjärnbild vars stjärnor bildar formen av en hoppande delfin.",
@@ -226,7 +237,8 @@
    "description": "Tvillingarna har de ljusa stjärnorna Castor och Pollux, som representerar tvillingbröderna från grekisk mytologi.",
    "fun_fact": "Trots att de kallas tvillingar är Castor faktiskt sex stjärnor och Pollux är en orange jätte - de ser inte alls lika ut!",
    "size": "514 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Två ljusstarka stjärnor sida vid sida, Castor och Pollux, vid huvudena på två långa rader av stjärnor: tvillingarna."
   },
   "constellation/grus": {
    "description": "Tranan är en sydlig stjärnbild introducerad i slutet av 1500-talet av europeiska navigatörer.",
@@ -238,7 +250,8 @@
    "description": "Herkules är en stor stjärnbild som representerar den grekiska hjälten och innehåller den stora klothopen M13.",
    "fun_fact": "Vårt solsystem rör sig mot en punkt i Herkules som kallas solapex med ungefär 20 km/s!",
    "size": "1 225 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Leta efter Slutstenen, en sned fyrkant av fyra diskreta stjärnor mellan Vega och Arcturus."
   },
   "constellation/horologium": {
    "description": "Horologium (Pendelklockan) skapades av Lacaille för att hedra Christiaan Huygens' uppfinning av pendelklockan 1656.",
@@ -274,7 +287,8 @@
    "description": "Lejonet är en zodiakstjärnbild med Regulus vid lejonets hjärta och den distinkta Skärans asterism.",
    "fun_fact": "Leonidernas meteorskur i november verkar stråla ut från Lejonet och kan producera spektakulära stormar!",
    "size": "947 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ett bakvänt frågetecken av stjärnor markerar Lejonets huvud och avslutas med den ljusstarka Regulus, med en triangel av stjärnor som bakkropp."
   },
   "constellation/leo_minor": {
    "description": "Leo Minor (den mindre lejonet) är en svag stjärnbild mellan Leo och Stora björnen, introducerad av Hevelius 1687.",
@@ -310,7 +324,8 @@
    "description": "Lyran är en liten men framträdande stjärnbild som innehåller Vega, den femte ljusaste stjärnan på natthimlen.",
    "fun_fact": "Vega var Polstjärnan omkring 12 000 f.Kr. och kommer att vara det igen om ungefär 12 000 år på grund av jordens precession!",
    "size": "286 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Ett litet parallellogram av svaga stjärnor som hänger från strålande Vega."
   },
   "constellation/mensa": {
    "description": "Mensa (Bordsberget) skapades av Lacaille för att hedra Table Mountain i Kapstaden, Sydafrika, där han gjorde sina observationer av södra himlen.",
@@ -358,7 +373,8 @@
    "description": "Orion Jägaren är en av de mest igenkännliga stjärnbilderna, synlig från båda halvkloten med sitt distinkta Bälte av tre stjärnor.",
    "fun_fact": "Orions bälte pekar mot Sirius (den ljusaste stjärnan) i en riktning och Aldebaran (i Oxen) i den andra!",
    "size": "594 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Leta efter tre stjärnor i en kort, rak rad, Orions bälte, inuti en stor fyrkant av fyra ljusstarka stjärnor."
   },
   "constellation/pavo": {
    "description": "Påfågeln är en sydlig stjärnbild som innehåller den ljusa stjärnan Peacock och flera intressanta galaxer.",
@@ -370,13 +386,15 @@
    "description": "Pegasus den bevingade hästen är en stor stjärnbild med Pegasusfyrkanten, en framträdande höstasterism.",
    "fun_fact": "51 Pegasi b, upptäckt 1995 i denna stjärnbild, var den första exoplaneten som hittades i omloppsbana runt en solliknande stjärna!",
    "size": "1 121 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Stora kvadraten: fyra stjärnor som markerar en stor, nästan tom kvadrat på himlen."
   },
   "constellation/perseus": {
    "description": "Perseus Hjälten är hem för den berömda variabla stjärnan Algol och Dubbelklustret, ett fantastiskt par öppna stjärnhopar.",
    "fun_fact": "Algol (Djävulsstjärnan) ansågs ond i antiken eftersom den mystiskt blev svagare var 2,87:e dag!",
    "size": "615 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En böjd kedja av stjärnor mellan Cassiopeja och Plejaderna, hemvist för Dubbelhopen och Algol."
   },
   "constellation/phoenix": {
    "description": "Fenix är en sydlig stjärnbild som representerar den mytiska fågeln som reser sig ur sin egen aska.",
@@ -430,13 +448,15 @@
    "description": "Skytten pekar mot centrum av vår Vintergatan, vilket gör den rik på nebulosor och stjärnhopar.",
    "fun_fact": "När du tittar på Skytten tittar du mot Sagittarius A*, det supermassiva svarta hålet i vår galaxs centrum!",
    "size": "867 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Leta efter en tekanna av åtta stjärnor. Vintergatan stiger upp ur pipen som ånga; vår galax centrum ligger strax bortom den."
   },
   "constellation/scorpius": {
    "description": "Skorpionen är en framträdande zodiakstjärnbild med en distinkt böjd stjärt, dominerad av den röda superjätten Antares.",
    "fun_fact": "I mytologin placerades Skorpionen på himlen mittemot Orion så att jägaren aldrig skulle bli stungen igen!",
    "size": "497 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "En lång, böjd krok av stjärnor, med röda Antares i sitt hjärta och gadden i svansen."
   },
   "constellation/sculptor": {
    "description": "Sculptor (Skulptören) skapades av Lacaille och representerade ursprungligen en skulptörs studio. Den innehåller den södra galaktiska polen.",
@@ -472,7 +492,8 @@
    "description": "Oxen är en zodiakstjärnbild som innehåller Plejaderna och Hyaderna stjärnhopar, samt den ljusa stjärnan Aldebaran.",
    "fun_fact": "Krabbnebulan i Oxen är resten av en supernova som bevittnades och dokumenterades av kinesiska astronomer år 1054!",
    "size": "797 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Hitta Hyadernas V med orangea Aldebaran, och sedan Plejaderna strax bortom."
   },
   "constellation/telescopium": {
    "description": "Telescopium (Teleskopet) skapades av Lacaille för att hedra uppfinningen av det brytande teleskopet. Det ligger söder om Sagittarius och Corona Australis.",
@@ -502,13 +523,15 @@
    "description": "Stora björnen innehåller Karlavagnens asterism, ett av de mest igenkända stjärnmönstren på norra himlen.",
    "fun_fact": "Fem av Karlavagnens stjärnor är fysiskt relaterade och rör sig tillsammans genom rymden som Stora björnens rörliga grupp!",
    "size": "1 280 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "De sju stjärnorna i Karlavagnen är det enklaste mönstret på norra himlen. Dess två yttersta stjärnor pekar mot Polstjärnan."
   },
   "constellation/ursa_minor": {
    "description": "Lilla björnen innehåller Lilla vagnen och Polaris, den nuvarande Polstjärnan som markerar jordens himmelska nordpol.",
    "fun_fact": "På grund av precession kommer Polaris inte alltid att vara Polstjärnan - om 14 000 år kommer Vega att ta dess plats!",
    "size": "256 kvadratgrader",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Lilla karlavagnen, med Polstjärnan längst ut på skakeln. De flesta av dess stjärnor är ljussvaga, så den kräver en mörkare himmel."
   },
   "constellation/vela": {
    "description": "Seglen var en gång del av det stora skeppet Argo Navis, belägen i en rik region av Vintergatan.",
@@ -546,21 +569,24 @@
    "fun_fact": "Centaurus A är en av de kraftigaste naturliga radiosändarna på himlen — dess jetstrålar blåser plasma utåt med nästan ljusets hastighet, och dess radiologer sträcker sig över ett område motsvarande cirka 100 fullmånar placerade tätt efter varandra över himlen.",
    "distance": "~12 miljoner ljusår",
    "size": "~123 000 ljusår i diameter",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Ett teleskop visar ett runt sken som klyvs av ett mörkt band. På södra stjärnhimlen visar en kikare en svag suddig fläck."
   },
   "dso/coathanger": {
    "description": "Coathanger är en slående asterism av tio stjärnor i Vulpecula som bildar en omissbar form: sex stjärnor i en rät linje med fyra hängande nedan i en krok, vilket exakt liknar en upp-och-ned vänd klädkrok. Det är ett av de bästa kikareobserven på sommarhimlen och passar perfekt in i ett typiskt kikarfält.",
    "fun_fact": "Trots att det ser ut som ett kluster är Klädklyftans stjärnor inte fysiskt relaterade – de ligger på mycket olika avstånd och är helt enkelt en slumpmässig linjekoincidens. Broccis kluster katalogiserades av Dalmiro Brocchi på 1920-talet, och det första rymdteleskopet som avbildade det var Hipparcos, vilket bekräftade att stjärnorna är orelaterade.",
    "distance": "~420 ljusår (ljusaste stjärnan)",
    "size": "~1° över",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "I kikare ser den ut som en upp-och-nedvänd klädhängare: en rak rad av sex stjärnor med en krok av fyra under sig."
   },
   "dso/coma_star_cluster": {
    "description": "Coma Berenices stjärnhop är ett närliggande öppet stjärnhop med cirka 40 stjärnor utspridda löst över nästan 5° av himlen, lätt synligt för blotta ögat som en mjuk dis under mörka förhållanden. Det är det tredje närmaste öppna stjärnhopet till solsystemet och källan till stjärnbilden Coma Berenices.",
    "fun_fact": "Antika observatörer såg denna stjärnhop som håret på drottning Berenice II av Egypten, som enligt legenden klippte av sitt gyllene hår som en gåva för att hennes makes säkra återkomst från krig. Ptolemaios III rapporterades officiellt ha döpt denna ovanliga konstellation till hennes ära omkring 245 f.Kr.",
    "distance": "288 ljusår",
    "size": "~5° över",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "En gles samling ljussvaga stjärnor, ungefär nio fullmånar bred, som syns bäst under mörk himmel. För stor för ett teleskop: blotta ögat och kikare visar den bäst."
   },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1 är ett svart hål med stjärnmassa ungefär 7 200 ljusår bort i Cygnus och en av de starkaste röntgenkällorna på himlen. Det bildar ett dubbelstjärnssystem med den blå superjätten HDE 226868, som kretsar omkring varandra var 5,6:e dag. Det svarta hålet river gas från sin följeslagare och bildar en överhettad ackretionsskiva som lyser upp i röntgenstrålning.",
@@ -574,7 +600,8 @@
    "fun_fact": "Med endast 14 miljoner år är Dubbelklustret extraordinärt ungt — så nyligen fött att dess mest massiva stjärnor fortfarande är glödande blå superjättar, med ett fåtal redan utvecklade till sällsynta, eldiga röda superjättar.",
    "distance": "~7 500 ljusår",
    "size": "Varje kluster ~70 ljusår i diameter; paret separerat med ~1 000 ljusår",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "Två samlingar av stjärnor sida vid sida, var och en ungefär lika stor som fullmånen. Lätt att se i kikare, även från en stad."
   },
   "dso/eta_carinae_nebula": {
    "description": "Eta Carinae-nebulosan (NGC 3372) är en av de största och ljusaste nebulosorna på himlen och sträcker sig över 300 ljusår. I dess hjärta ligger Eta Carinae, en av de mest massiva och lysande stjärnorna som är kända, med en vikt på över 100 solmassor.",
@@ -608,35 +635,40 @@
    "fun_fact": "I hjärtat av Helix-nebulosan ligger en av de närmaste kända vita dvärgarna till jorden — en intensivt het stjärnrest ungefär jordens storlek men med solens massa. Detta är det öde som väntar vår egen sol om ungefär fem miljarder år.",
    "distance": "650 ljusår",
    "size": "~3 ljusår diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En av de närmaste planetariska nebulosorna, men ljussvag. Från en mörk plats visar en handkikare en blek, rund fläck, ungefär hälften så stor som fullmånen."
   },
   "dso/hyades": {
    "description": "Hyades är det närmaste öppna stjärnhopen till solsystemet och en av de mest studerade inom astronomin. Den är synlig för blotta ögat som det V-formade mönstret av stjärnor som bildar ansiktet på Taurus och innehåller flera hundra stjärnor utspridda över cirka 5° på himlen.",
    "fun_fact": "Den glödande orange stjärnan Aldebaran verkar sitta inom Hyader men är faktiskt ett föremål i förgrunden på halva avståndet — en slumpmässig överensstämmelse. Det verkliga klustret ligger cirka 153 ljusår bort och innehåller de första stjärnorna vars avstånd mättes genom parallax från Hipparcos-satelliten.",
    "distance": "153 ljusår",
    "size": "~5° över",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "Ett V av stjärnor som bildar Oxens ansikte, med orangea Aldebaran i ena spetsen. En kikare fylls av dess stjärnor."
   },
   "dso/jewel_box": {
    "description": "Juvelklustret (NGC 4755) är ett ungt, glänstande öppet stjärnkluster i stjärnbilden Crux, lätt synligt för blotta ögat som en dimmig fjärdegradspatch precis sydöst om Mimosa. När det observeras genom ett teleskop, lyser dess stjärnor i levande kontrastfärger — djupa blå superjättar tillsammans med en slående röd superjätte — vilket gav det namnet som John Herschel gav det: en utmärkt bit smycken. Med endast 14–16 miljoner år är det ett av de yngsta och mest färgglada klustren på himlen.",
    "fun_fact": "Klustrets framstående röda stjärna, κ Crucis, är en röd superjätte så lysande att den överglänser Solen mer än 100 000 gånger — en levande påminnelse om att stjärnkluster inte alla är samma färg.",
    "distance": "~6 500 ljusår",
    "size": "~19 ljusår i diameter",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "Bredvid Södra korset, en liten, ljusstark klunga av stjärnor i kikare. Ett teleskop visar deras färger, med en orange stjärna bland de blåvita."
   },
   "dso/lmc": {
    "description": "Stora Magellanska molnet är en oregelbunden satellitgalax till Vintergatan, synlig för blotta ögat som ett avskilt, lysande område på himlen. Det är en av våra närmaste galaktiska grannar och en av de mest aktiva stjärnbildande galaxerna i den lokala gruppen.",
    "fun_fact": "År 1987 exploderade en stjärna i SMC som Supernova 1987A — den första supernovaexplosion synlig för blotta ögat sedan 1604. Neutriner från explosionen nådde jorden tre timmar före ljuset, vilket bekräftade våra modeller för kollaps av stjärnkärnor.",
    "distance": "160 000 ljusår",
    "size": "14 000 ljusår i diameter",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "En avskild del av Vintergatan, lätt att se med blotta ögat under en mörk sydlig himmel. Svep över den med kikare för att hitta stjärnhopar och lysande moln."
   },
   "dso/m1": {
    "description": "Krabbnebulan är en supernovarest i Oxen, resultatet av en stjärnexplosion som kinesiska astronomer dokumenterade år 1054.",
    "fun_fact": "Krabbnebulan innehåller en pulsar som snurrar 30 gånger per sekund, den kollapsade kärnan av den exploderade stjärnan!",
    "distance": "6 500 ljusår",
    "size": "11 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Nära spetsen av Oxens södra horn visar ett teleskop ett svagt ovalt sken: resterna av en stjärna som sågs explodera år 1054."
   },
   "dso/m10": {
    "description": "M10 är en ljus klotformig stjärnhop i Ormbäraren, en av de närmare klothoparna till vårt solsystem.",
@@ -673,7 +705,8 @@
    "fun_fact": "Sombrerogalaxen har ett supermassivt svart hål i sitt centrum som uppskattas till 1 miljard solmassor!",
    "distance": "31 miljoner ljusår",
    "size": "50 000 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ett teleskop visar en liten spole av ljus och, vid lugn luft och mörk himmel, ett tunt mörkt band tvärs över den."
   },
   "dso/m105": {
    "description": "Messier 105 är en elliptisk galax i Lejonet, den största elliptiska galaxen i Messierkatalogens utkant utanför Virgohopen.",
@@ -711,7 +744,8 @@
    "fun_fact": "M11 innehåller nästan 3 000 stjärnor packade på ett litet område, vilket skapar en spektakulär vy genom teleskop!",
    "distance": "6 200 ljusår",
    "size": "20 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "I kikare syns ett litet, ljusstarkt, solfjäderformat sken i en stjärnrik del av Vintergatan. Ett teleskop visar hundratals stjärnor, som en flock flygande änder."
   },
   "dso/m110": {
    "description": "M110 är en dvärg elliptisk galax och satellit till Andromedagalaxen, det sista objektet som lades till Messierkatalogen.",
@@ -732,7 +766,8 @@
    "fun_fact": "1974 sändes Arecibo-meddelandet mot M13 som ett försök att kontakta utomjordisk intelligens!",
    "distance": "22 200 ljusår",
    "size": "145 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "I kikare en suddig boll, likt en stjärna ur fokus, på ena sidan av Slutstenen i Herkules. Ett teleskop börjar lösa upp kanten i stjärnor."
   },
   "dso/m14": {
    "description": "M14 är en klotformig stjärnhop i Ormbäraren som innehåller flera hundra tusen stjärnor.",
@@ -746,21 +781,24 @@
    "fun_fact": "M15 kan innehålla ett centralt svart hål på ungefär 4 000 solmassor, även om detta fortfarande debatteras!",
    "distance": "33 600 ljusår",
    "size": "175 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Utanför Pegasus nos, en liten suddig stjärna i kikare, med en ljusstark, koncentrerad kärna i ett teleskop."
   },
   "dso/m16": {
    "description": "Örnnebulosan är en stjärnbildande nebulosa i Ormen, känd för Skapelsens pelare som fotograferats av Hubble.",
    "fun_fact": "Skapelsens pelare i M16 är ungefär 5 ljusår höga och eroderas långsamt av strålning från närliggande stjärnor!",
    "distance": "7 000 ljusår",
    "size": "70 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En kikare visar en liten stjärnhop insvept i ett svagt dis. De berömda Skapelsens pelare därinne är till för fotografier, inte okular."
   },
   "dso/m17": {
    "description": "Omeganebulan (även Svannebulosan) är en stjärnbildande region i Skytten, en av de ljusaste emissionsnebulorna.",
    "fun_fact": "Omeganebulan innehåller en öppen stjärnhop med ungefär 800 unga stjärnor dolda i dess gas och damm!",
    "distance": "5 500 ljusår",
    "size": "15 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ett ljust band av glödande gas med en krok i ena änden, som en svan, synligt i kikare från en mörk plats."
   },
   "dso/m18": {
    "description": "Messier 18 är en liten öppen stjärnhop av unga stjärnor i Skytten, även känd som Svart svan-hopen.",
@@ -779,14 +817,16 @@
    "fun_fact": "M2 innehåller ungefär 150 000 stjärnor och har en diameter på 175 ljusår, vilket gör den till en av de största klothoparna!",
    "distance": "37 500 ljusår",
    "size": "175 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En suddig stjärna i kikare, i en tom del av Vattumannen. Ett teleskop visar en stor, ljusstark kärna."
   },
   "dso/m20": {
    "description": "Trifidnebulosan är en kombination av emissions-, reflektions- och mörka nebulosor i Skytten, delad av mörka dammstråk.",
    "fun_fact": "Trifidnebulosan visar tre distinkta typer av nebulosor i ett objekt: röd emission, blå reflektion och mörk absorption!",
    "distance": "5 200 ljusår",
    "size": "20 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Strax norr om Lagunnebulosan, ett svagt sken kring en stjärna. Ett teleskop under mörk himmel visar mörka stråk som delar den i tre delar."
   },
   "dso/m21": {
    "description": "M21 är ett kompakt öppet stjärnhop i Skytten som ligger drygt en halv grad norr om Trifidnebulosan (M20), vilket gör de två till ett slående kikarepar. Hopen innehåller omkring 57 stjärnor koncentrerade till ett mindre område än många Messier-hoper, med flera ljusa blåvita stjärnor som de dominerande medlemmarna.",
@@ -799,7 +839,8 @@
    "fun_fact": "M22 var en av de första klotformiga hoparna som upptäcktes, hittad av Abraham Ihle 1665!",
    "distance": "10 600 ljusår",
    "size": "70 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Strax ovanför locket på Skyttens tekanna, ett ljusstarkt, runt sken i kikare. Ett teleskop löser upp kanterna i stjärnor."
   },
   "dso/m23": {
    "description": "M23 är ett rikt öppet stjärnhop i Sagittarius, inbäddat i de täta stjärnfälten i sommarens Vintergatan. Ungefär 150 stjärnor är spridda över ett halvgradsområde i kikare, vilket gör det till ett generöst kikareföremål i samma himmelregion som många andra Messier-pärlor.",
@@ -830,7 +871,8 @@
    "fun_fact": "Hantelnebulan upptäcktes av Charles Messier 1764, vilket gör den till den första planetariska nebulosan som någonsin upptäcktes!",
    "distance": "1 360 ljusår",
    "size": "2,5 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "I en kikare syns ett svagt, litet, något fyrkantigt sken. Ett teleskop visar formen av ett äppelskrutt: gasen som stötts bort av en döende stjärna."
   },
   "dso/m28": {
    "description": "M28 är ett kompakt klotformat stjärnhop i Sagittarius, beläget nära den ljusa stjärnan Lambda Sagittarii i de rika sommarfälten. Med magnitud 6,9 är det ett givande kikare-objekt och är väl upplöst i små teleskop, vilket visar en ljus kondenserad kärna omgiven av en måttlig halo av stjärnor.",
@@ -849,7 +891,8 @@
    "fun_fact": "M3 innehåller ungefär 500 000 stjärnor och uppskattas vara 11,4 miljarder år gammal!",
    "distance": "33 900 ljusår",
    "size": "180 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Halvvägs mellan Arcturus och Cor Caroli visar en kikare ett litet, runt, suddigt sken. Ett teleskop börjar lösa upp det i stjärnor."
   },
   "dso/m30": {
    "description": "M30 är ett kompakt klotformat stjärnhop i Stenbocken — ett vackert objekt i små teleskop som visar en ljus, tät kärna och svaga yttre stjärnkedjor. Med magnitud 7,5 kräver det mörka himlar för kikare och belönar ett litet teleskop med sin delvis upplösta yttre halo.",
@@ -863,7 +906,8 @@
    "distance": "2,5 miljoner ljusår",
    "size": "220 000 ljusår tvärsöver",
    "mass": "1,5 biljoner solmassor",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "Från en mörk plats syns en svag, avlång fläck för ögat. En kikare visar en ljusstark kärna inuti ett långt ovalt sken: ljus som lämnade den för 2,5 miljoner år sedan."
   },
   "dso/m32": {
    "description": "M32 är en kompakt dvärg elliptisk galax och nära satellit till Andromedagalaxen.",
@@ -877,7 +921,8 @@
    "fun_fact": "Triangelgalaxen kan vara gravitationellt bunden till Andromedagalaxen som en avlägsen satellit!",
    "distance": "2,7 miljoner ljusår",
    "size": "60 000 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ett stort, mycket svagt, runt sken som kräver en riktigt mörk himmel. Titta lite vid sidan av det: utkanten av ditt synfält är känsligare."
   },
   "dso/m34": {
    "description": "M34 är ett ljust, utspritt öppet stjärnhop i Perseus, lätt att se i kikare som en rik skur av stjärnor mot vinterens Vintergatan. Dess ungefär 400 stjärnor täcker ett område nästan lika brett som fullmånen, med en handfull breda dubbelstjärnor synliga för noggranna kikareiakttagare.",
@@ -890,7 +935,8 @@
    "fun_fact": "M35 innehåller ungefär 200 stjärnor och syns nära en mycket äldre stjärnhop NGC 2158 i samma synfält!",
    "distance": "2 800 ljusår",
    "size": "24 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Vid Tvillingarnas fötter visar en kikare en rik stjärnhop ungefär stor som fullmånen."
   },
   "dso/m36": {
    "description": "M36 är det minsta och yngsta av de tre öppna stjärnhoparna som Messier katalogiserade i Auriga. Dess ungefär 60 stjärnor är samlade i ett tätt, glitterande fält som är synligt i kikare och väl upplöst i enskilda stjärnor i ett litet teleskop, dominerat av heta blåvita stjärnor.",
@@ -921,7 +967,8 @@
    "fun_fact": "M4 innehåller en vit dvärg som uppskattas vara 13 miljarder år gammal - en av de äldsta kända stjärnorna i Vintergatan!",
    "distance": "7 200 ljusår",
    "size": "75 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ett runt, mjukt sken precis intill röda Antares, lätt att hitta i kikare. Ett teleskop visar ett band av stjärnor tvärs över mitten."
   },
   "dso/m40": {
    "description": "M40 är unik i Messier-katalogen — det är inte en nebulosa, stjärnhop eller galax, utan en vid dubbelstjärna. Messier katalogiserade den 1764 medan han sökte efter en nebulosa rapporterad av Johann Hevelius i Stora björnen, fann endast detta stjärnpar och registrerade det så att framtida observatörer inte skulle förväxla det med något mer intressant.",
@@ -940,7 +987,8 @@
    "fun_fact": "Orionnebulosan är en stjärnkammare där nya stjärnor föds just nu. Över 700 stjärnor bildas inuti!",
    "distance": "1 344 ljusår",
    "size": "24 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Den mellersta \"stjärnan\" i Orions svärd ser suddig ut för ögat. En kikare visar ett lysande moln; ett litet teleskop visar fyra stjärnor i dess hjärta, Trapetset."
   },
   "dso/m43": {
    "description": "De Mairans nebulosa är en avskild del av den stora Orionnebulosan, separerad från M42 av ett mörkt dammband men tillhörande samma enorma molekylmoln. Uppkallad efter den franske astronomen Jean-Jacques Dortous de Mairan, som noterade den 1731, är det en emissionsnebulosa joniserad av den het unga stjärnan NU Orionis inbäddad i dess centrum.",
@@ -953,14 +1001,16 @@
    "fun_fact": "Forntida astronomer använde Bikupans synlighet för att förutsäga väder - om osynlig var regn på väg!",
    "distance": "577 ljusår",
    "size": "15 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En svag, disig fläck för ögat under mörk himmel. En kikare löser upp den i en svärm av några dussin stjärnor, bredare än fullmånen."
   },
   "dso/m45": {
    "description": "Plejaderna är en öppen stjärnhop i Oxen, även känd som Sjustjärnorna, synlig för blotta ögat sedan antiken.",
    "fun_fact": "Plejaderna är bland de närmaste stjärnhoparna till jorden och har erkänts av praktiskt taget varje forntida civilisation!",
    "distance": "444 ljusår",
    "size": "17 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En pytteliten, tät skopa av sex eller sju stjärnor, lätt att se även från stan. En kikare visar dussintals fler, blåvita och gnistrande."
   },
   "dso/m46": {
    "description": "M46 är ett rikt, tätt öppet stjärnhop i Puppis som innehåller omkring 500 stjärnor packade i ett brett synfält, slående i kikare och vackert i små teleskop. En anmärkningsvärd bonus flyter vid dess norra kant: NGC 2438, en liten planetarisk nebulosa som verkar vara inbäddad i hopen — en dramatisk synlinjesammanträffning.",
@@ -992,7 +1042,8 @@
    "fun_fact": "M5 innehåller över 100 000 stjärnor och har ett av de högsta antalen kända variabla stjärnor av någon klotformig hop!",
    "distance": "24 500 ljusår",
    "size": "165 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En suddig stjärna i kikare. Ett teleskop visar en ljusstark kärna och en halo av stjärnor."
   },
   "dso/m50": {
    "description": "M50 är en ljus öppen stjärnhop i Enhörningen, innehållande omkring 200 stjärnor packade i ett slående kompakt fält för kikare och små teleskop. Den är lätt att hitta på en linje mellan Sirius och Procyon och innehåller en anmärkningsvärd röd jätte — en varm orange fyrbåk som sticker ut levande bland hopens blåvita stjärnor.",
@@ -1005,7 +1056,8 @@
    "fun_fact": "Virvelgalaxen var den första galaxen som erkändes ha spiralstruktur, upptäckt av Lord Rosse 1845!",
    "distance": "23 miljoner ljusår",
    "size": "76 000 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Nära änden av Karlavagnens handtag visar ett teleskop två runda ljussken av olika storlek: galaxen och dess följeslagare."
   },
   "dso/m52": {
    "description": "M52 är ett rikt öppet stjärnhop i Cassiopeja, innehållande omkring 200 stjärnor packade i en kompakt region av den norra Vintergatan. Det är ett vackert kikarhop och visar ett vackert, tätt stjärnfält i små teleskop, med en märkbart ljusare orange stjärna som sticker ut nära hopets södra kant.",
@@ -1043,7 +1095,8 @@
    "fun_fact": "Ringnebulosan expanderar med ungefär 20 km/s och kommer så småningom att skingras i rymden under de kommande 10 000 åren!",
    "distance": "2 300 ljusår",
    "size": "1,3 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Mellan de två nedre stjärnorna i Lyrans lilla parallellogram. Ett litet teleskop visar en pytteliten, blek rökring."
   },
   "dso/m58": {
    "description": "Messier 58 är en stavgalax i Jungfrun och en av de ljusstarkaste medlemmarna i Virgohopen.",
@@ -1062,7 +1115,8 @@
    "fun_fact": "M6 är ungefär 100 miljoner år gammal och innehåller över 300 stjärnor, inklusive den orange jätten BM Scorpii!",
    "distance": "1 600 ljusår",
    "size": "25 ljusår tvärsöver",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "Nära M7, en mindre stjärnhop som i kikare ser ut som en grupp stjärnor formad lite som en fjäril."
   },
   "dso/m60": {
    "description": "Messier 60 är en jätteelliptisk galax i stjärnbilden Jungfrun och den tredje ljusstarkaste jätteelliptiska galaxen i Virgohopen.",
@@ -1092,14 +1146,16 @@
    "fun_fact": "De yttre regionerna av M64 roterar i motsatt riktning från dess inre regioner, troligen från en tidigare galaxsammanslagning!",
    "distance": "17 miljoner ljusår",
    "size": "70 000 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ett teleskop visar ett ljusstarkt ovalt sken; större teleskop visar en mörk fläck bredvid kärnan: det \"svarta ögat\"."
   },
   "dso/m65": {
    "description": "M65 är en spiralgalax i Lejonet, del av den berömda Leotripletten tillsammans med M66 och NGC 3628.",
    "fun_fact": "Leotriplettens galaxer interagerar gravitationellt, vilket orsakar tidvattenssvansar och förvrängda strukturer!",
    "distance": "35 miljoner ljusår",
    "size": "90 000 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Under Lejonets bakben visar ett teleskop två svaga ovaler sida vid sida, M65 och M66."
   },
   "dso/m66": {
    "description": "M66 är den största medlemmen i Leotripletten, en spiralgalax med asymmetriska spiralarmar.",
@@ -1131,7 +1187,8 @@
    "fun_fact": "M7 dokumenterades först av Ptolemaios år 130 e.Kr. och har observerats i nästan 2 000 år!",
    "distance": "980 ljusår",
    "size": "25 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "En ljusstark, utspridd stjärnhop nära Skorpionens svans, lätt att se med blotta ögat. Med kikare syns dussintals stjärnor mot Vintergatan."
   },
   "dso/m70": {
    "description": "M70 är ett kompakt klotformat stjärnhop i Skytten, som påminner mycket om sitt närliggande motsvarighet M69 både i utseende och avstånd. Med magnitud 8,1 är det ett utmärkt objekt för små teleskop som visar en kompakt kärna och antydningar om upplösning i den yttre haloregionen. Det ligger bara 2° från M69 och båda kan observeras i samma kikares synfält.",
@@ -1199,7 +1256,8 @@
    "fun_fact": "Lagunnebulan innehåller Herschel 36, en av de mest massiva och lysande stjärnorna som är kända!",
    "distance": "4 100 ljusår",
    "size": "55 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ovanför pipen på Skyttens tekanna, en disig fläck tre fullmånar lång, med en liten stjärnhop inuti. Synlig för blotta ögat från en mörk plats."
   },
   "dso/m80": {
    "description": "M80 är en av de tätast packade klothopar i Vintergatan, en kompakt, rik boll med flera hundratusen stjärnor i Skorpionen. Med magnitud 7,2 är det ett utmärkt kikare-mål och avslöjar en lysande, mycket koncentrerad kärna i små teleskop.",
@@ -1212,7 +1270,8 @@
    "fun_fact": "M81 interagerar gravitationellt med grannegalaxen M82, vilket utlöser intensiv stjärnbildning i M82!",
    "distance": "12 miljoner ljusår",
    "size": "90 000 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Under mörk himmel visar en kikare ett litet ovalt sken, med den ljussvagare, cigarrformade M82 i samma synfält: två galaxer 12 miljoner ljusår bort."
   },
   "dso/m82": {
    "description": "Cigarrgalaxen är en starburst-galax i Stora björnen, känd för sin siluettorientering och intensiva stjärnbildning.",
@@ -1286,7 +1345,8 @@
    "fun_fact": "M92 är en av de äldsta klothoparna med ungefär 13,8 miljarder år - nästan lika gammal som universum!",
    "distance": "26 700 ljusår",
    "size": "109 ljusår tvärsöver",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Förbises ofta bredvid M13 i Herkules: ett mindre, runt sken i kikare."
   },
   "dso/m93": {
    "description": "M93 är ett ljust, kompakt öppet stjärnhop i Puppis, beläget i den rika södra Vintergatan och lätt att hitta med kikare. Dess ungefär 80 stjärnor är arrangerade i en slående kil- eller fjärilsform och innehåller flera heta blå superjättar, vilket gör det till ett av de mer attraktiva öppna stjärnhopen på vinterns himmel.",
@@ -1336,7 +1396,8 @@
    "fun_fact": "47 Tucanae är en kosmisk pulsarfabrik: astronomer har hittat minst 35 millisekundpulsarer som snurrar hundratals gånger per sekund inuti den — mer än i något annat känt klotformat stjärnhop — resultatet av nära stellära möten som återvinner gamla neutronstjärnor genom att snurra upp dem.",
    "distance": "~14 500 ljusår",
    "size": "~120 ljusår i diameter",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Intill Lilla magellanska molnet, en suddig stjärna för ögat. En kikare visar ett ljusstarkt, koncentrerat klot av ljus."
   },
   "dso/ngc_2903": {
    "description": "NGC 2903 är en ljus spiralgalax med stjärnkors i Lejonet, ofta kallad \"det Messier-objekt som Messier missade\" — den är en av de mest framträdande galaxerna på himlen som inte ingår i hans berömda katalog. Med magnitud 8,9 är den lätt synlig i kikare och visar vacker spiralstruktur i måttliga teleskop.",
@@ -1350,35 +1411,40 @@
    "fun_fact": "År 1864 riktade astronomen William Huggins en spektroskop mot Kattögats nebulosa och upptäckte att den bestod av lysande gas snarare än olösta stjärnor — första gången som arten av någon planetarisk nebulosa bekräftades. Denna upptäckt grundade området nebulär spektroskopi och omkullkastade den rådande uppfattningen att alla nebulosor var avlägsna stjärnhopar.",
    "distance": "~3 300 ljusår",
    "size": "~0,5 ljusår i diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Ett litet teleskop visar en mycket liten blågrön skiva, ljusare än de flesta planetära nebulosor."
   },
   "dso/north_america_nebula": {
    "description": "Nordamerika-nebulosan (NGC 7000) är en stor emissionsnebulosa i Cygnus vars form anmärkningsvärt liknar kontinenten Nordamerika, komplett med en Mexikanska golfen-region. Den sträcker sig över cirka 120 bågminuter – ungefär fyra gånger fullmånens diameter – och ligger omkring 2 600 ljusår bort och är över 100 ljusår bred.",
    "fun_fact": "Trots sin visuella magnitud på 4 är nebulosan för stor och diffus för att ses med blotta ögat under de flesta himlar — men den fotograferas vackert och avslöjar Cygnus Wall, en tät båge av intensiv stjärnbildning längs dess södra kant.",
    "distance": "~2 590 ljusår",
    "size": "~140 ljusår i diameter",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "Nära Deneb, ett stort, mycket svagt sken format som Nordamerika som kräver en riktigt mörk himmel. Det är för stort för de flesta teleskop."
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri är den största och mest massiva klothopar som kretsar omkring Vintergatan och innehåller ungefär 10 miljoner stjärnor packade i en sfär cirka 150 ljusår i diameter. Det är lätt synligt för det blotta ögat som en suddig stjärna i Centaurus och löser sig upp till en andedräktande stjärnklunga genom kikare eller vilket teleskop som helst.",
    "fun_fact": "Till skillnad från typiska klothopar innehåller Omega Centauri stjärnor av många olika åldrar och kemiska sammansättningar — ett tecken på att det kan vara den avslitna kärnan i en dvärggalax som slitits sönder och uppslukats av Vintergatan för miljarder år sedan. Det kan till och med hysa ett centralt svart hål av mellanliggande massa.",
    "distance": "17 090 ljusår",
    "size": "~150 ljusår diameter",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Den största klotformiga stjärnhopen på himlen. För ögat en suddig stjärna, i kikare ett stort runt sken och i ett teleskop en mängd stjärnor."
   },
   "dso/saturn_nebula": {
    "description": "Saturnus-nebulosan är en planetarisk nebulosa i Vattumannen uppkallad efter sin likhet med planeten Saturnus — förlängningar kallade ansae sticker ut från båda sidorna som ringhandtag, synliga i måttliga teleskop. Med magnitud 8,0 är den en av de ljusaste planetariska nebulosorna på himlen och visar komplex struktur i större instrument.",
    "fun_fact": "William Herschel upptäckte Saturnusnebulosan 1782 och noterade dess saturnusliknande utseende. Moderna observationer avslöjar minst fyra distinkta gasklot som omger den centrala vita dvärgen, vilket återspeglar flera episoder av massförlust i stjärnans slutliga stadier.",
    "distance": "~5 000 ljusår",
    "size": "~1 ljusår över",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "I ett teleskop en liten, ljusstark, blågrön oval. Större teleskop visar de svaga utlöpare som gav den dess namn."
   },
   "dso/sculptor_galaxy": {
    "description": "Sculptor-galaxen är en av de ljusaste och vackraste kantställda spiralgalaxerna som är synliga från jorden och framträder som en långsträckt glöd i södra stjärnbilden Sculptor. Det är en av de närmaste starburst-galaxerna — en galax som genomgår en intensiv stjärnbildningsburst — synlig för amatörastronomer med kikare från mörka himlar.",
    "fun_fact": "Sculptor-galaxen är en av de ljusaste medlemmarna i Sculptor-gruppen — galaxgruppen närmast vår egen Lokala gruppen. Dess centrala starburst-region producerar nya stjärnor i en takt flera gånger högre än Vintergatan, driven av tidigare växelverkningar med närliggande galaxer.",
    "distance": "11,4 miljoner ljusår",
    "size": "~90 000 ljusår över",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "Under mörk himmel visar kikare en svag, avlång strimma. Ett teleskop visar en lång, fläckig oval."
   },
   "dso/sgr_a_star": {
    "description": "Sagittarius A* (Sgr A*) är det supermassiva svarta hålet i centrum av Vintergatan, beläget 26 000 ljusår bort i riktningen mot Skytten. Med en massa på cirka 4 miljoner solmassor komprimerad till en region mindre än vårt solsystem är det så tätt att inte ens ljus kan undkomma dess händelsehorisont.",
@@ -1392,7 +1458,8 @@
    "fun_fact": "Genom att studera Cepheid-variabler i SMC 1908–12 upptäckte Henrietta Swan Leavitt period-luminositetslagen — genombrotten som först gjorde det möjligt för astronomer att mäta avstånd över universum!",
    "distance": "200 000 ljusår",
    "size": "7 000 ljusår i diameter",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "Ett litet ljusmoln för ögat under en mörk sydlig himmel: en granngalax ungefär 200 000 ljusår bort."
   },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB) är en återkommande nova i Corona Borealis — ett binärt system bestående av en röd jätte och en vit dvärgstjärna. Den vita dvärgstjärnan ackumulerar periodvis tillräckligt mycket väte från sin följeslagare för att utlösa en termonukleär explosion.",
@@ -1405,7 +1472,8 @@
    "fun_fact": "Om Tarantelnebulosan vore lika nära som Orionnebulosan skulle den vara tillräckligt ljus för att kasta skuggor på natten och skulle sträcka sig över halva den synliga himlen!",
    "distance": "163 000 ljusår",
    "size": "600 ljusår i diameter",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "En suddig knut i Stora magellanska molnet, ljusstark nog att ses i kikare trots att den ligger i en annan galax."
   },
   "dso/ton_618": {
    "description": "TON 618 är en hyperluminös kvasar nära gränsen mellan Jakthundarna och Berenikes hår, som drivs av ett av de mest massiva svarta hålen man känner till, uppskattat till cirka 40 miljarder solmassor. När gas faller in lyser kvasaren med ett sken som motsvarar ungefär 140 biljoner solar.",
@@ -1739,7 +1807,8 @@
    "size": "7,3 solradier",
    "mass": "6,7 solmassor",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Slutet på den långa floden Eridanus, en ljusstark blåvit stjärna på södra himlen."
   },
   "star/acrux": {
    "description": "Acrux (Alfa Crucis) är den ljusaste stjärnan i Södra korset och den 13:e ljusaste stjärnan på himlen.",
@@ -1748,7 +1817,8 @@
    "size": "7,8 solradier",
    "mass": "18 solmassor",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Foten av Södra korset och dess ljusstarkaste stjärna. Ett litet teleskop delar upp den i två."
   },
   "star/adhara": {
    "description": "Adhara (Epsilon Canis Majoris) är den näst ljusaste stjärnan i Stora hunden, efter Sirius.",
@@ -1775,7 +1845,8 @@
    "size": "44 solradier",
    "mass": "1,2 solmassor",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Oxens orangea öga, vid ena spetsen av de V-formade Hyaderna."
   },
   "star/alderamin": {
    "description": "Alderamin är den ljusaste stjärnan i Cepheus (Kungen). Dess namn kommer från arabiska och betyder \"den högra armen.\"",
@@ -1811,7 +1882,8 @@
    "size": "2,7 solradier",
    "mass": "3,2 solmassor",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "\"Demonstjärnan\" i Perseus. Med 2 dygn och 21 timmars mellanrum avtar den till en tredjedel av sin ljusstyrka under några timmar, när en ljussvagare följeslagare passerar framför."
   },
   "star/alhena": {
    "description": "Alhena markerar foten på Pollux, en av tvillingarna i Gemini. Det är en ljus vit undergiant-stjärna och en av Geminis mest framträdande stjärnor.",
@@ -1901,7 +1973,8 @@
    "size": "1,8 solradier",
    "mass": "1,8 solmassor",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Sommartriangelns södra hörn, med en ljussvagare stjärna tätt intill på vardera sidan."
   },
   "star/ankaa": {
    "description": "Ankaa är den ljusaste stjärnan i Phoenix, en konstellation som ses bäst från södra halvklotet. Dess namn kommer från det arabiska ordet för \"fenixen\".",
@@ -1919,7 +1992,8 @@
    "size": "~680 solradier",
    "mass": "~12 solmassor",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "Skorpionens röda hjärta. Dess namn betyder \"Mars rival\", och den kan se lika röd ut som planeten."
   },
   "star/arcturus": {
    "description": "Arcturus är den ljusaste stjärnan på norra halvklotet, en orange jätte i stjärnbilden Björnvaktaren (Boötes).",
@@ -1928,7 +2002,8 @@
    "size": "26 solradier",
    "mass": "1,1 solmassor",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Följ kurvan på Karlavagnens skaft: \"i en båge till Arcturus\". Dess varma orangea färg är lätt att se."
   },
   "star/arneb": {
    "description": "Arneb är den ljusaste stjärnan i Lepus (Haren), konstellation som skymtar under Orions fötter. Det är en sällsynt vit superjätte.",
@@ -1946,7 +2021,8 @@
    "size": "~900 solradier",
    "mass": "~12 solmassor",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "Orions axel. Jämför dess orangeröda färg med blåvita Rigel i det motsatta hörnet av Orion."
   },
   "star/canopus": {
    "description": "Canopus är den näst ljusaste stjärnan på natthimlen. Den syns huvudsakligen från södra halvklotet.",
@@ -1955,7 +2031,8 @@
    "size": "72 solradier",
    "mass": "8,0 solmassor",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Den näst ljusstarkaste stjärnan på natthimlen, strålande vit, bäst synlig från södra halvklotet."
   },
   "star/capella": {
    "description": "Capella är den ljusaste stjärnan i Kusken och den sjätte ljusaste på natthimlen. Det är faktiskt ett system av fyra stjärnor.",
@@ -1964,7 +2041,8 @@
    "size": "12 solradier",
    "mass": "2,6 solmassor",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "En ljusstark gul stjärna, med samma färg som solen, högt upp på himlen under vinterkvällar i norr."
   },
   "star/caph": {
    "description": "Caph är den näst ljusaste stjärnan i Cassiopeja och bildar den högra spetsen av den ikoniska W-formen. Dess namn betyder \"handflatan\" på arabiska.",
@@ -1982,7 +2060,8 @@
    "size": "2,4 solradier",
    "mass": "2,8 solmassor",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "En av tvillingarna i Tvillingarna, bredvid den ljusstarkare Pollux. Ett litet teleskop delar upp den i två tätt liggande vita stjärnor."
   },
   "star/deneb": {
    "description": "Deneb markerar stjärten på Svanen (Cygnus). Den är del av Sommartriangelns asterism tillsammans med Vega och Altair.",
@@ -1991,7 +2070,8 @@
    "size": "~200 solradier",
    "mass": "~19 solmassor",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Svanens stjärt och det ljussvagaste hörnet i Sommartriangeln, men ändå tiotusentals gånger ljusstarkare än solen. Den ser bara ljussvag ut eftersom den ligger så långt bort."
   },
   "star/denebola": {
    "description": "Denebola markerar stjärten på Lejonet (Leo). Dess namn betyder bokstavligen \"lejonets stjärt\" på arabiska.",
@@ -2050,7 +2130,8 @@
    "size": "1,8 solradier",
    "mass": "1,9 solmassor",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "En ensam ljusstark stjärna lågt på södra himlen, utan ljusstarka grannar, vilket gör den lätt att känna igen."
   },
   "star/hadar": {
    "description": "Hadar (Beta Centauri) är den näst ljusaste stjärnan i Kentauren och den 11:e ljusaste på natthimlen.",
@@ -2277,7 +2358,8 @@
    "size": "~44 solradier",
    "mass": "~5,4 solmassor",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Följ de två yttersta stjärnorna i Karlavagnens korg för att hitta den. Den rör sig knappt på hela natten medan alla andra stjärnor kretsar runt den."
   },
   "star/pollux": {
    "description": "Pollux är den ljusare av tvillingstjärnorna i Tvillingarna. Till skillnad från Castor är det en enda orange jättestjärna.",
@@ -2313,7 +2395,8 @@
    "size": "4,4 solradier",
    "mass": "3,8 solmassor",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Den ljusstarka stjärnan längst ned i det bakvända frågetecknet som bildar Lejonets huvud."
   },
   "star/rigel": {
    "description": "Rigel är en blå superjätte som markerar Orions fot. Trots att den är längre bort än Betelgeuse ser den lika ljus ut.",
@@ -2322,7 +2405,8 @@
    "size": "~79 solradier",
    "mass": "~23 solmassor",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Orions blåvita fot. Jämför dess färg med orangeröda Betelgeuse tvärs över stjärnbilden."
   },
   "star/rigil_kentaurus_a": {
    "description": "Alfa Centauri är det närmaste stjärnsystemet till solen, bestående av tre stjärnor inklusive Proxima Centauri.",
@@ -2376,7 +2460,8 @@
    "size": "1,7 solradier",
    "mass": "2,1 solmassor",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Den ljusstarkaste stjärnan på natthimlen. Lågt ner tindrar den i färgblixtar när luften bryter dess ljus."
   },
   "star/spica": {
    "description": "Spica är den ljusaste stjärnan i Jungfrun och en av de 20 ljusaste stjärnorna på natthimlen. Det är ett dubbelstjärnsystem.",
@@ -2385,7 +2470,8 @@
    "size": "7,5 solradier",
    "mass": "11 solmassor",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Följ Karlavagnens skaft till Arcturus och \"skynda vidare till Spica\", en blåvit stjärna."
   },
   "star/unukalhai": {
    "description": "Unukalhai är den ljusaste stjärnan i Serpens Caput (Serpentens huvud). Dess namn betyder \"serpentens nacke\" på arabiska.",
@@ -2403,7 +2489,8 @@
    "size": "2,4 solradier",
    "mass": "2,1 solmassor",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "En strålande blåvit stjärna. Kikare visar Lyrans lilla parallellogram precis bredvid den."
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix är den tredje ljusaste stjärnan i Jungfrun. Dess namn betyder \"druvinsamlaren\" på latin.",

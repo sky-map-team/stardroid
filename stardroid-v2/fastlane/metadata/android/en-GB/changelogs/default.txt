@@ -1,0 +1,1 @@
+<b><font color="#F67E81">New in 2.6</font></b> A new Tonight view shows when it gets dark, what's up through the night and something worth looking for. Redesigned info cards with full-screen photos, search in the image gallery, and every labelled object is now tappable.

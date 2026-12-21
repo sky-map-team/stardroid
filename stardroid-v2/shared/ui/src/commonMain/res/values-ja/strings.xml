@@ -193,14 +193,17 @@
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">新機能</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">ウィジェット</string>
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">Sky Mapにはホーム画面とロック画面用のウィジェットがあります。iOSではアプリが自動でウィジェットを追加できないため、手動で追加する必要があります。</string>
+    <!-- Widget names and descriptions: Android's widget picker, the iOS widget gallery
+         (exportWidgetStrings) and the iOS explainer sheet. -->
     <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">月と太陽</string>
     <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">月の満ち欠け、輝面比、月の出・月の入り時刻。幅の広いサイズでは、日の出・日の入り時刻と昼の長さも表示されます。</string>
     <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">今夜の空</string>
     <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">今夜の見どころ：見やすい惑星、流星群、月のイベントを毎日更新。</string>
     <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">天体カウントダウン</string>
     <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">次の流星群のピークまたは月のイベントまでの日数。</string>
+    <!-- tm:omitted name="widgets_explainer_step_number" reason="identical_to_source" -->
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">ホーム画面の何もない場所をアイコンが揺れるまで長押しします。</string>
-    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">左上の「+」ボタンをタップします。</string>
+    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen, via the button in the top-left corner: Edit then Add Widget from iOS 18, a plus button before that. Use the iOS wording for Edit and Add Widget">左上の「編集」、次に「ウィジェットを追加」をタップします。iOS 18より前の場合は、代わりに「+」ボタンをタップしてください。</string>
     <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">Sky Mapを検索し、ウィジェットを選択して「ウィジェットを追加」をタップします。</string>
     <string name="widgets_explainer_lock_screen" translation_description="Note on how to add a widget to the iPhone Lock Screen. Use the iOS wording for Customize">ロック画面の場合は、画面を長押しして「カスタマイズ」をタップし、時刻の下のエリアをタップします。</string>
     <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">Sky Mapをサポート</string>
@@ -298,6 +301,7 @@
     <string name="sun_wont_set_message">この場所では今後24時間以内に太陽が沈むことはありません。</string>
     <string name="time_travel_start_message" translation_description="Toast message when time travel starts toward a chosen destination. %1$s is the formatted destination date and time.">%1$sへタイムトラベル中...</string>
     <string name="time_travel_close_message">現在へ...</string>
+    <string name="satellite_pass_summary" translation_description="Second line of a satellite pass row on its info card. %1$s is the compass direction it rises from (e.g. WSW), %2$d the highest altitude in degrees, %3$s its peak magnitude (e.g. -3.4).">%1$sから · 最大高度 %2$d° · %3$s等</string>
     <string name="satellite_pass_shadow" translation_description="Tells the user the satellite will fade out mid-pass when it enters the Earth\'s shadow. %1$s is a time.">%1$sに地球の影に入り見えなくなります</string>
     <string name="satellite_no_pass" translation_description="Shown on a satellite info card when no bright, high pass is coming up in the next few days.">数日以内に好条件のパスはありません</string>
     <string name="satellite_pass_unknown" translation_description="Shown on a satellite info card when the downloaded orbit data is too old to predict pass times reliably.">通過を予測するには軌道データが古すぎます</string>
@@ -308,6 +312,18 @@
     <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">金環日食 %1$s – %2$s</string>
     <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">日食グラスを使用せずに太陽を直接見ないでください。</string>
     <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">画像: %1$s</string>
+    <string name="object_info_fun_fact_label" translation_description="Accessibility description of the lightbulb icon beside the fun fact on the object info card">豆知識</string>
+    <string name="object_info_observing_note" translation_description="Line on an object\'s info card saying what you will really see through the equipment it names. %1$s is a one or two sentence description, e.g. a faint smudge to the eye, or a bright core in binoculars.">見え方: %1$s</string>
+    <string name="object_info_tonight" translation_description="Small heading above tonight\'s facts about an object on its info card: when it rises and sets, and its brightness. Shown in capitals, so keep it short.">今夜</string>
+    <string name="object_info_details" translation_description="Small heading above an object\'s fixed facts on its info card: distance, size, mass. Shown in capitals, so keep it short.">詳細</string>
+    <string name="object_info_radiant_rises" translation_description="Label on a meteor shower\'s info card for the time its radiant (the point in the sky the meteors seem to come from) next rises above the horizon. Ends with a colon.">放射点の出:</string>
+    <string name="object_info_radiant_sets" translation_description="Label on a meteor shower\'s info card for the time its radiant (the point in the sky the meteors seem to come from) next sets below the horizon. Ends with a colon.">放射点の入り:</string>
+    <string name="object_info_today" translation_description="On an upcoming event in an object\'s info card, after its weekday and time: the event is today. Lowercase, as it follows a separator mid-line.">今日</string>
+    <string name="object_info_tomorrow" translation_description="On an upcoming event in an object\'s info card, after its weekday and time: the event is tomorrow. Lowercase, as it follows a separator mid-line.">明日</string>
+    <string name="object_info_in_days" translation_description="On an upcoming event in an object\'s info card, after its weekday and time: how many days away the event is; %1$d is a number of days, always 2 or more">%1$d日後</string>
+    <string name="object_info_peaks_at" translation_description="On an upcoming lunar eclipse on the Moon\'s info card: when the eclipse is deepest; %1$s is a short weekday and a time, like \'Sat 11:12 PM\'">食の最大 %1$s</string>
+    <string name="object_info_deepest_at" translation_description="On an upcoming solar eclipse on the Sun\'s info card: when the Moon covers most of the Sun; %1$s is a short weekday and a time, like \'Wed 1:52 PM\'">食の最大 %1$s</string>
+    <string name="upcoming_shower_peak_title" translation_description="Title of the row for a meteor shower\'s next peak in the Upcoming list on its info card; the date is shown beside it. Keep it short.">極大</string>
     <string name="object_info_distance">距離:</string>
     <string name="object_info_size">サイズ:</string>
     <string name="object_info_mass">質量:</string>
@@ -407,7 +423,7 @@
     </string>
     <string name="warm_welcome_slide2_title">空をナビゲートする</string>
     <string name="warm_welcome_slide2_desc" translation_description="Description for the second slide of the Warm Welcome onboarding. Please do not change the &lt; and &gt; markup"><![CDATA[スマートフォンを向けて<b>自動モード</b>で周囲を見回すか、タップして<b>手動</b>に切り替えて、スワイプやピンチで探索します。]]></string>
-    <string name="warm_welcome_slide2_info_desc" translation_description="Description about info cards on the second slide of the Warm Welcome onboarding">ラベル付きのオブジェクトをタップすると、写真、楽しい事実、天体の詳細が記載された、このような情報カードが開きます。</string>
+    <string name="warm_welcome_slide2_info_desc" translation_description="Description about info cards on the second slide of the Warm Welcome onboarding">ラベルが付いた天体をタップすると詳細が表示されます。多くの天体にこのような情報カードがあります。</string>
     <string name="warm_welcome_card_name">カニ星雲</string>
     <string name="warm_welcome_card_description" translation_description="Description of the Crab Nebula on the sample info card on the second Warm Welcome slide">かに星雲は、西暦1054年に中国の天文学者によって記録された恒星爆発の結果である、おうし座の超新星残骸です。</string>
     <string name="warm_welcome_card_fun_fact" translation_description="Fun fact about the Crab Nebula on the sample info card on the second Warm Welcome slide">かに星雲には、1秒間に30回自転するパルサー（爆発した星の崩壊した中心核）が含まれています！</string>
@@ -586,6 +602,11 @@
     <!-- tm:omitted name="support_email" reason="identical_to_source" -->
     <string name="gallery_title" translation_description="Title of the screen showing a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">天体ギャラリー</string>
     <string name="gallery_back" translation_description="Content description for the back arrow leaving the gallery screen">戻る</string>
+    <string name="gallery_search" translation_description="Accessibility label for the magnifying-glass button on the gallery screen that opens a text field for filtering the photos by object name">ギャラリーを検索</string>
+    <string name="gallery_search_hint" translation_description="Placeholder in the gallery screen\'s search box, which filters the photos of celestial objects by name as the user types">ギャラリーを検索</string>
+    <string name="gallery_search_clear" translation_description="Accessibility label for the button that clears the gallery screen\'s search box">検索をクリア</string>
+    <string name="gallery_search_close" translation_description="Accessibility label for the back arrow that closes the gallery screen\'s search box and shows all the photos again">検索を閉じる</string>
+    <string name="gallery_search_no_results" translation_description="Shown on the gallery screen when no photo\'s object name matches the search. %1$s is the text the user typed">「%1$s」に一致する画像はありません。</string>
     <string name="app_name">Skyマップ</string>
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">閉じる</string>
@@ -705,11 +726,46 @@
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">今夜</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">今夜</string>
     <string name="tonight_announcements_heading" translation_description="Heading above messages from the Sky Map team in the Tonight sheet">Sky Map チームより</string>
+    <string name="tonight_header_sunset" translation_description="Tonight sheet header: small caption under the sunset time">日の入り</string>
+    <string name="tonight_header_dark" translation_description="Tonight sheet header: small caption under the span of time the sky is fully dark">暗い夜空</string>
+    <string name="tonight_header_sunrise" translation_description="Tonight sheet header: small caption under the sunrise time">日の出</string>
+    <!-- tm:omitted name="tonight_dark_span" reason="identical_to_source" -->
+    <string name="tonight_no_darkness" translation_description="Tonight sheet header: line shown when, at the user\'s latitude, the sky never gets fully dark tonight (short summer nights)">今夜は完全に暗くなりません</string>
+    <string name="tonight_midnight_sun" translation_description="Tonight sheet header: line shown instead of sun times when the Sun stays above the horizon all night (midnight sun)">今夜は太陽が沈みません</string>
+    <string name="tonight_polar_night" translation_description="Tonight sheet header: line shown when the Sun stays below the horizon all day (polar night)">今日は太陽が昇りません</string>
+    <string name="tonight_timeline_dark" translation_description="Tonight sheet timeline: one word written on the stretch of the night strip where the sky is fully dark">暗夜</string>
+    <string name="tonight_timeline_moon" translation_description="Tonight sheet timeline: label of the Moon bar when the Moon rises during the night; %1$d is how much of the Moon is lit as a percentage, %2$s the time it rises">月 %1$d%% · 月の出 %2$s</string>
+    <string name="tonight_timeline_moon_sets" translation_description="Tonight sheet timeline: label of the Moon bar when the Moon is already up at sunset and sets during the night; %1$d is how much of the Moon is lit as a percentage, %2$s the time it sets">月 %1$d%% · 月の入り %2$s</string>
+    <string name="tonight_timeline_moon_up" translation_description="Tonight sheet timeline: label of the Moon bar when the Moon is up the whole night; %1$d is how much of the Moon is lit as a percentage">月 %1$d%% · 一晩中</string>
+    <string name="tonight_timeline_description_dark" translation_description="Screen-reader summary of the Tonight sheet timeline, first sentence: when the sky is fully dark; %1$s is the time it gets dark, %2$s the time it stops being dark">%1$sから%2$sまで暗くなります。</string>
+    <string name="tonight_timeline_description_moon_all_night" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon is up the whole night">月は一晩中出ています。</string>
+    <string name="tonight_timeline_description_moon_from" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon rises during the night and stays up; %1$s is the time it rises">月は%1$sから出ています。</string>
+    <string name="tonight_timeline_description_moon_until" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon is up at sunset and sets during the night; %1$s is the time it sets">月は%1$sまで出ています。</string>
+    <string name="tonight_timeline_description_moon_between" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon rises and sets during the night; %1$s is the time it rises, %2$s the time it sets">月は%1$sから%2$sまで出ています。</string>
     <string name="tonight_widget_header" translation_description="Small header label on the tonight widget; %1$s is a short date like \'Wed 30 Jul\'">今夜 · %1$s</string>
     <string name="tonight_widget_sun_times" translation_description="Header line on the tonight widget; %1$s is the sunset time, %2$s the time the sky becomes fully dark">日没 %1$s · 暗くなる %2$s</string>
     <string name="tonight_widget_sunset_only" translation_description="Header fragment when only the sunset time is known; %1$s is the sunset time">日没 %1$s</string>
     <string name="tonight_quiet" translation_description="Tonight-widget line shown when nothing notable is visible tonight">今夜は静かな空</string>
+    <string name="tonight_find" translation_description="Button on each Tonight-sheet highlight row that closes the sheet and points the sky map at that object">探す</string>
     <string name="tonight_quiet_next" translation_description="Tonight-widget line under the quiet-night message; %1$s is an event name, %2$d the days until it">次のイベント: %1$sまであと%2$d日</string>
+    <string name="tonight_quiet_detail" translation_description="Tonight sheet, under the quiet-night message: nothing is worth looking for tonight">目立つ惑星や天文現象はありません。</string>
+    <string name="tonight_coming_up_heading" translation_description="Heading above the list of the next few sky events in the Tonight sheet">今後の天文現象</string>
+    <string name="tonight_in_days" translation_description="Right-hand note on a Coming up row in the Tonight sheet: days until the event; %1$d is a number of days, 2 or more">%1$d日後</string>
+    <string name="tonight_tomorrow" translation_description="Right-hand note on a Coming up row in the Tonight sheet: the event is tomorrow">明日</string>
+    <string name="tonight_coming_up_new_moon_detail" translation_description="Second line of the new Moon row in the Tonight sheet\'s Coming up list, after its date: a new Moon gives the darkest skies of the month">今月で最も暗い夜空</string>
+    <string name="tonight_pick_heading" translation_description="Heading of the Tonight sheet section showing one object chosen for the user to go and find tonight">今夜のおすすめ</string>
+    <string name="tonight_equipment_naked_eye" translation_description="Small label on tonight\'s pick in the Tonight sheet: the object can be seen with the eyes alone, no binoculars or telescope">肉眼</string>
+    <string name="tonight_equipment_binoculars" translation_description="Small label on tonight\'s pick in the Tonight sheet: binoculars are needed to see the object">双眼鏡</string>
+    <string name="tonight_equipment_telescope" translation_description="Small label on tonight\'s pick in the Tonight sheet: a telescope is needed to see the object">望遠鏡</string>
+    <string name="tonight_pick_where" translation_description="Where and when to look for tonight\'s pick in the Tonight sheet; %1$s is a compass point abbreviation like NE or ESE, %2$s the time it is first high enough, %3$s the time it is best placed">%2$sから%1$sの高い空 · 見頃は%3$s頃</string>
+    <string name="tonight_pick_where_now" translation_description="Where to look for tonight\'s pick in the Tonight sheet when it is already high enough; %1$s is a compass point abbreviation like NE or ESE, %2$s the time it is best placed">現在%1$sの高い空 · 見頃は%2$s頃</string>
+    <string name="tonight_pick_more" translation_description="Button on tonight\'s pick in the Tonight sheet that opens the object\'s information card">詳しく見る</string>
+    <string name="tonight_pick_no_location" translation_description="Line in the Tonight sheet, in place of tonight\'s pick, when the app has no location; tapping it opens the location settings">現在地を設定すると今夜のおすすめが表示されます</string>
+    <string name="tonight_pick_algol" translation_description="Reason shown on tonight\'s pick when it is the variable star Algol and it dims tonight; %1$s is the time it is dimmest">%1$s頃に最も暗くなります</string>
+    <string name="tonight_pick_radiant" translation_description="Reason shown on tonight\'s pick when the constellation holds the point a meteor shower seems to come from; %1$s is the shower\'s name, like \'Perseids\'">今夜極大を迎える%1$sの放射点</string>
+    <string name="tonight_pick_near_moon" translation_description="Reason shown on tonight\'s pick when it appears close to the Moon in the sky tonight">今夜は月の近くに見えます</string>
+    <string name="tonight_pick_best" translation_description="Reason shown on tonight\'s pick when it is highest in the sky in the middle of the night, as it is only at this time of year">今月が見頃です</string>
+    <string name="tonight_pick_bright_moon" translation_description="Reason shown on tonight\'s pick when a bright Moon washes out faint objects, so a bright object was chosen">今夜は月が明るいため、明るい天体を選出</string>
     <string name="countdown_shower_peak" translation_description="Countdown-widget event name; %1$s is a meteor shower name">%1$sのピーク</string>
     <string name="countdown_new_moon" translation_description="Countdown-widget event name for the next new moon">新月</string>
     <string name="countdown_full_moon" translation_description="Countdown-widget event name for the next full moon">満月</string>

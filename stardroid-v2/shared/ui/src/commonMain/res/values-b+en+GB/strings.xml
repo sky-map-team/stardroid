@@ -182,6 +182,7 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="tonight_widget_description" reason="identical_to_source" -->
     <!-- tm:omitted name="countdown_widget_label" reason="identical_to_source" -->
     <!-- tm:omitted name="countdown_widget_description" reason="identical_to_source" -->
+    <!-- tm:omitted name="widgets_explainer_step_number" reason="identical_to_source" -->
     <!-- tm:omitted name="widgets_explainer_step_1" reason="identical_to_source" -->
     <!-- tm:omitted name="widgets_explainer_step_2" reason="identical_to_source" -->
     <!-- tm:omitted name="widgets_explainer_step_3" reason="identical_to_source" -->
@@ -281,6 +282,7 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="sun_wont_set_message" reason="identical_to_source" -->
     <string name="time_travel_start_message" translation_description="Toast message when time travel starts toward a chosen destination. %1$s is the formatted destination date and time.">Travelling through time to %1$s ...</string>
     <!-- tm:omitted name="time_travel_close_message" reason="identical_to_source" -->
+    <!-- tm:omitted name="satellite_pass_summary" reason="identical_to_source" -->
     <!-- tm:omitted name="satellite_pass_shadow" reason="identical_to_source" -->
     <!-- tm:omitted name="satellite_no_pass" reason="identical_to_source" -->
     <!-- tm:omitted name="satellite_pass_unknown" reason="identical_to_source" -->
@@ -291,6 +293,18 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="object_info_solar_eclipse_annularity" reason="identical_to_source" -->
     <!-- tm:omitted name="object_info_solar_eclipse_safety" reason="identical_to_source" -->
     <!-- tm:omitted name="object_info_image_credit" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_fun_fact_label" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_observing_note" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_tonight" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_details" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_radiant_rises" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_radiant_sets" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_today" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_tomorrow" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_in_days" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_peaks_at" reason="identical_to_source" -->
+    <!-- tm:omitted name="object_info_deepest_at" reason="identical_to_source" -->
+    <!-- tm:omitted name="upcoming_shower_peak_title" reason="identical_to_source" -->
     <!-- tm:omitted name="object_info_distance" reason="identical_to_source" -->
     <!-- tm:omitted name="object_info_size" reason="identical_to_source" -->
     <!-- tm:omitted name="object_info_mass" reason="identical_to_source" -->
@@ -386,9 +400,7 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="warm_welcome_slide1_desc" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_slide2_title" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_slide2_desc" reason="identical_to_source" -->
-    <string name="warm_welcome_slide2_info_desc" translation_description="Description about info cards on the second slide of the Warm Welcome onboarding">
-    Tap any labelled object to open an Info Card like this one, with a photo, fun facts, and celestial details.
-    </string>
+    <string name="warm_welcome_slide2_info_desc" translation_description="Description about info cards on the second slide of the Warm Welcome onboarding">Tap any labelled object for details. Many have an Info Card like this one.</string>
     <!-- tm:omitted name="warm_welcome_card_name" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_card_description" reason="identical_to_source" -->
     <!-- tm:omitted name="warm_welcome_card_fun_fact" reason="identical_to_source" -->
@@ -561,6 +573,11 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="support_email" reason="identical_to_source" -->
     <!-- tm:omitted name="gallery_title" reason="identical_to_source" -->
     <!-- tm:omitted name="gallery_back" reason="identical_to_source" -->
+    <!-- tm:omitted name="gallery_search" reason="identical_to_source" -->
+    <!-- tm:omitted name="gallery_search_hint" reason="identical_to_source" -->
+    <!-- tm:omitted name="gallery_search_clear" reason="identical_to_source" -->
+    <!-- tm:omitted name="gallery_search_close" reason="identical_to_source" -->
+    <!-- tm:omitted name="gallery_search_no_results" reason="identical_to_source" -->
     <!-- tm:omitted name="app_name" reason="identical_to_source" -->
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <!-- tm:omitted name="splash_dismiss" reason="identical_to_source" -->
@@ -678,11 +695,46 @@ Line brightness: normal, bright or brightest, for twilight, daylight or light-po
     <!-- tm:omitted name="tonight_sheet_title" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_button" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_announcements_heading" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_header_sunset" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_header_dark" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_header_sunrise" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_dark_span" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_no_darkness" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_midnight_sun" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_polar_night" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_timeline_dark" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_timeline_moon" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_timeline_moon_sets" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_timeline_moon_up" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_timeline_description_dark" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_timeline_description_moon_all_night" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_timeline_description_moon_from" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_timeline_description_moon_until" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_timeline_description_moon_between" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_widget_header" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_widget_sun_times" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_widget_sunset_only" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_quiet" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_find" reason="identical_to_source" -->
     <!-- tm:omitted name="tonight_quiet_next" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_quiet_detail" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_coming_up_heading" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_in_days" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_tomorrow" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_coming_up_new_moon_detail" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_pick_heading" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_equipment_naked_eye" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_equipment_binoculars" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_equipment_telescope" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_pick_where" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_pick_where_now" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_pick_more" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_pick_no_location" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_pick_algol" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_pick_radiant" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_pick_near_moon" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_pick_best" reason="identical_to_source" -->
+    <!-- tm:omitted name="tonight_pick_bright_moon" reason="identical_to_source" -->
     <!-- tm:omitted name="countdown_shower_peak" reason="identical_to_source" -->
     <!-- tm:omitted name="countdown_new_moon" reason="identical_to_source" -->
     <!-- tm:omitted name="countdown_full_moon" reason="identical_to_source" -->

@@ -1,0 +1,1 @@
+<b><font color="#F67E81">Nytt i 2.6</font></b> En ny I kväll-vy visar när det blir mörkt, vad som syns under natten och något värt att titta efter. Omarbetade infokort med foton i helskärm, sök i bildgalleriet och alla objekt med etikett går nu att trycka på.

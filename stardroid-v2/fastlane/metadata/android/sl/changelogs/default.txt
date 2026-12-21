@@ -1,0 +1,1 @@
+<b><font color="#F67E81">Novo v 2.6</font></b> Nov pogled Nocoj prikazuje, kdaj se stemni, kaj je na nebu čez noč in kaj si je vredno ogledati. Prenovljene informacijske kartice s celozaslonskimi fotografijami, iskanje v galeriji slik, vsakega označenega objekta pa se zdaj lahko dotaknete.

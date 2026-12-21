@@ -189,14 +189,17 @@
     <string name="whats_new_button" translation_description="Map-screen menu item that opens the What's New and Credits screen">新功能</string>
     <string name="widgets_button" translation_description="Map-screen menu item that opens the list of home-screen widgets the app offers">小组件</string>
     <string name="widgets_explainer_intro" translation_description="Intro of the sheet that explains Sky Map\'s home-screen widgets on iOS, where an app cannot add a widget itself. The three widgets are listed below it">Sky Map 提供了适用于主屏幕和小组件的的小组件。iOS 不允许应用自动添加小组件，因此您需要自行添加。</string>
+    <!-- Widget names and descriptions: Android's widget picker, the iOS widget gallery
+         (exportWidgetStrings) and the iOS explainer sheet. -->
     <string name="moon_widget_label" translation_description="Name of the home-screen widget showing the Moon\'s phase and, at its wider size, the Sun\'s rise and set; shown in the launcher\'s widget picker. Keep it short">月亮与太阳</string>
     <string name="moon_widget_description" translation_description="Description of the moon and sun widget, shown under its preview in the launcher\'s widget picker">月相、亮面比例及月出月落时间。在较宽尺寸下，还会显示日出、日落和白昼时长。</string>
     <string name="tonight_widget_label" translation_description="Name of the tonight\'s-sky home-screen widget, shown in the launcher\'s widget picker">今晚的天空</string>
     <string name="tonight_widget_description" translation_description="Description of the tonight\'s-sky widget, shown under its preview in the launcher\'s widget picker">今晚的最佳景观：位置良好的行星、流星雨和月球事件，每日更新。</string>
     <string name="countdown_widget_label" translation_description="Name of the countdown home-screen widget, shown in the launcher\'s widget picker">天空倒计时</string>
     <string name="countdown_widget_description" translation_description="Description of the countdown widget, shown under its preview in the launcher\'s widget picker">距离下一次流星雨高峰或月球事件的天数。</string>
+    <!-- tm:omitted name="widgets_explainer_step_number" reason="identical_to_source" -->
     <string name="widgets_explainer_step_1" translation_description="Step 1 of adding a widget on an iPhone Home Screen. Use the iOS wording for jiggle mode">长按主屏幕上的空白区域，直到图标开始抖动。</string>
-    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen: the plus button in the top-left corner">点击左上角的 + 按钮。</string>
+    <string name="widgets_explainer_step_2" translation_description="Step 2 of adding a widget on an iPhone Home Screen, via the button in the top-left corner: Edit then Add Widget from iOS 18, a plus button before that. Use the iOS wording for Edit and Add Widget">轻点左上角的“编辑”，然后轻点“添加小组件”。在 iOS 18 之前，请轻点“+”按钮。</string>
     <string name="widgets_explainer_step_3" translation_description="Step 3 of adding a widget on an iPhone Home Screen. Use the iOS wording for the Add Widget button">搜索 Sky Map，选择一个小组件，然后点击“添加小组件”。</string>
     <string name="widgets_explainer_lock_screen" translation_description="Note on how to add a widget to the iPhone Lock Screen. Use the iOS wording for Customize">对于锁定屏幕，长按屏幕，点击“自定”，然后点击时间下方的区域。</string>
     <string name="support_button" translation_description="Map-screen menu item that opens the screen listing ways to support Sky Map">支持 Sky Map</string>
@@ -294,6 +297,7 @@
     <string name="sun_wont_set_message">在未来 24 小时内太阳不会在您当前所在的位置落下。</string>
     <string name="time_travel_start_message" translation_description="Toast message when time travel starts toward a chosen destination. %1$s is the formatted destination date and time.">正在穿越时空到 %1$s ...</string>
     <string name="time_travel_close_message">回到现在...</string>
+    <string name="satellite_pass_summary" translation_description="Second line of a satellite pass row on its info card. %1$s is the compass direction it rises from (e.g. WSW), %2$d the highest altitude in degrees, %3$s its peak magnitude (e.g. -3.4).">从 %1$s 升起 · 最高 %2$d° · 星等 %3$s</string>
     <string name="satellite_pass_shadow" translation_description="Tells the user the satellite will fade out mid-pass when it enters the Earth\'s shadow. %1$s is a time.">在%1$s没入地球阴影</string>
     <string name="satellite_no_pass" translation_description="Shown on a satellite info card when no bright, high pass is coming up in the next few days.">未来几天没有明亮且高仰角的过境</string>
     <string name="satellite_pass_unknown" translation_description="Shown on a satellite info card when the downloaded orbit data is too old to predict pass times reliably.">轨道数据过旧，无法预测过境</string>
@@ -304,6 +308,18 @@
     <string name="object_info_solar_eclipse_annularity" translation_description="The start and end time of the ring of fire phase of an annular solar eclipse. %1$s and %2$s are times.">金环日食 %1$s – %2$s</string>
     <string name="object_info_solar_eclipse_safety" translation_description="Safety warning shown with an upcoming solar eclipse on the Sun\'s info card.">切勿在没有日食眼镜的情况下直视太阳。</string>
     <string name="object_info_image_credit" translation_description="Attribution line under the object\'s photo; %1$s is the credited source, e.g. NASA/ESA">图片：%1$s</string>
+    <string name="object_info_fun_fact_label" translation_description="Accessibility description of the lightbulb icon beside the fun fact on the object info card">趣味知识</string>
+    <string name="object_info_observing_note" translation_description="Line on an object\'s info card saying what you will really see through the equipment it names. %1$s is a one or two sentence description, e.g. a faint smudge to the eye, or a bright core in binoculars.">实际所见：%1$s</string>
+    <string name="object_info_tonight" translation_description="Small heading above tonight\'s facts about an object on its info card: when it rises and sets, and its brightness. Shown in capitals, so keep it short.">今夜</string>
+    <string name="object_info_details" translation_description="Small heading above an object\'s fixed facts on its info card: distance, size, mass. Shown in capitals, so keep it short.">详情</string>
+    <string name="object_info_radiant_rises" translation_description="Label on a meteor shower\'s info card for the time its radiant (the point in the sky the meteors seem to come from) next rises above the horizon. Ends with a colon.">辐射点升起：</string>
+    <string name="object_info_radiant_sets" translation_description="Label on a meteor shower\'s info card for the time its radiant (the point in the sky the meteors seem to come from) next sets below the horizon. Ends with a colon.">辐射点落下：</string>
+    <string name="object_info_today" translation_description="On an upcoming event in an object\'s info card, after its weekday and time: the event is today. Lowercase, as it follows a separator mid-line.">今天</string>
+    <string name="object_info_tomorrow" translation_description="On an upcoming event in an object\'s info card, after its weekday and time: the event is tomorrow. Lowercase, as it follows a separator mid-line.">明天</string>
+    <string name="object_info_in_days" translation_description="On an upcoming event in an object\'s info card, after its weekday and time: how many days away the event is; %1$d is a number of days, always 2 or more">%1$d 天后</string>
+    <string name="object_info_peaks_at" translation_description="On an upcoming lunar eclipse on the Moon\'s info card: when the eclipse is deepest; %1$s is a short weekday and a time, like \'Sat 11:12 PM\'">食甚 %1$s</string>
+    <string name="object_info_deepest_at" translation_description="On an upcoming solar eclipse on the Sun\'s info card: when the Moon covers most of the Sun; %1$s is a short weekday and a time, like \'Wed 1:52 PM\'">食甚 %1$s</string>
+    <string name="upcoming_shower_peak_title" translation_description="Title of the row for a meteor shower\'s next peak in the Upcoming list on its info card; the date is shown beside it. Keep it short.">极大</string>
     <string name="object_info_distance">距离：</string>
     <string name="object_info_size">大小：</string>
     <string name="object_info_mass">质量：</string>
@@ -401,7 +417,7 @@
     <string name="warm_welcome_slide1_desc" translation_description="Description for the first slide of the Warm Welcome onboarding, shown under a guided tour of the map controls">使用左侧图层筛选恒星、星座、行星等。右下角的按钮可搜索天空、穿越时间并切换显示模式。随时点击天空可隐藏或显示控件。</string>
     <string name="warm_welcome_slide2_title">导航星空</string>
     <string name="warm_welcome_slide2_desc" translation_description="Description for the second slide of the Warm Welcome onboarding. Please do not change the &lt; and &gt; markup"><![CDATA[在<b>自动模式</b>下，举起手机即可环顾四周；或轻触切换到<b>手动模式</b>，并通过滑动和双指缩放来探索。]]></string>
-    <string name="warm_welcome_slide2_info_desc" translation_description="Description about info cards on the second slide of the Warm Welcome onboarding">轻触任何带标签的物体以打开一个像这样的信息卡，其中包含照片、趣味知识和天体详情。</string>
+    <string name="warm_welcome_slide2_info_desc" translation_description="Description about info cards on the second slide of the Warm Welcome onboarding">轻点任意带有名称的天体即可查看详情，许多天体都配有这样的信息卡。</string>
     <string name="warm_welcome_card_name">蟹状星云</string>
     <string name="warm_welcome_card_description" translation_description="Description of the Crab Nebula on the sample info card on the second Warm Welcome slide">蟹状星云是金牛座中的一个超新星遗迹，是公元1054年中国天文学家记录的一次恒星爆炸的产物。</string>
     <string name="warm_welcome_card_fun_fact" translation_description="Fun fact about the Crab Nebula on the sample info card on the second Warm Welcome slide">蟹状星云包含一颗每秒旋转30次的脉冲星，它是那颗爆发恒星坍缩后的核心！</string>
@@ -574,6 +590,11 @@
     <!-- tm:omitted name="support_email" reason="identical_to_source" -->
     <string name="gallery_title" translation_description="Title of the screen showing a gallery of photographs of celestial objects. Not the user\'s own photos - these are catalog images from sources such as NASA and ESA.">星空图库</string>
     <string name="gallery_back" translation_description="Content description for the back arrow leaving the gallery screen">返回</string>
+    <string name="gallery_search" translation_description="Accessibility label for the magnifying-glass button on the gallery screen that opens a text field for filtering the photos by object name">搜索图库</string>
+    <string name="gallery_search_hint" translation_description="Placeholder in the gallery screen\'s search box, which filters the photos of celestial objects by name as the user types">搜索图库</string>
+    <string name="gallery_search_clear" translation_description="Accessibility label for the button that clears the gallery screen\'s search box">清除搜索</string>
+    <string name="gallery_search_close" translation_description="Accessibility label for the back arrow that closes the gallery screen\'s search box and shows all the photos again">关闭搜索</string>
+    <string name="gallery_search_no_results" translation_description="Shown on the gallery screen when no photo\'s object name matches the search. %1$s is the text the user typed">没有与“%1$s”匹配的图片。</string>
     <string name="app_name">星空地图</string>
     <!-- tm:omitted name="splash_version" reason="identical_to_source" -->
     <string name="splash_dismiss" translation_description="Accessibility label for the action that dismisses the launch splash when it is tapped">关闭</string>
@@ -691,11 +712,46 @@
     <string name="tonight_sheet_title" translation_description="Title of the sheet listing what is worth seeing in tonight\'s sky">今夜星空</string>
     <string name="tonight_button" translation_description="Map-screen menu item that opens the Tonight sheet: what is worth seeing in tonight\'s sky">今夜星空</string>
     <string name="tonight_announcements_heading" translation_description="Heading above messages from the Sky Map team in the Tonight sheet">来自 Sky Map 团队</string>
+    <string name="tonight_header_sunset" translation_description="Tonight sheet header: small caption under the sunset time">日落</string>
+    <string name="tonight_header_dark" translation_description="Tonight sheet header: small caption under the span of time the sky is fully dark">全黑夜空</string>
+    <string name="tonight_header_sunrise" translation_description="Tonight sheet header: small caption under the sunrise time">日出</string>
+    <!-- tm:omitted name="tonight_dark_span" reason="identical_to_source" -->
+    <string name="tonight_no_darkness" translation_description="Tonight sheet header: line shown when, at the user\'s latitude, the sky never gets fully dark tonight (short summer nights)">今夜天空不会完全变黑</string>
+    <string name="tonight_midnight_sun" translation_description="Tonight sheet header: line shown instead of sun times when the Sun stays above the horizon all night (midnight sun)">今夜太阳不会落下</string>
+    <string name="tonight_polar_night" translation_description="Tonight sheet header: line shown when the Sun stays below the horizon all day (polar night)">今日太阳不会升起</string>
+    <string name="tonight_timeline_dark" translation_description="Tonight sheet timeline: one word written on the stretch of the night strip where the sky is fully dark">全黑</string>
+    <string name="tonight_timeline_moon" translation_description="Tonight sheet timeline: label of the Moon bar when the Moon rises during the night; %1$d is how much of the Moon is lit as a percentage, %2$s the time it rises">月亮 %1$d%% · %2$s 升起</string>
+    <string name="tonight_timeline_moon_sets" translation_description="Tonight sheet timeline: label of the Moon bar when the Moon is already up at sunset and sets during the night; %1$d is how much of the Moon is lit as a percentage, %2$s the time it sets">月亮 %1$d%% · %2$s 落下</string>
+    <string name="tonight_timeline_moon_up" translation_description="Tonight sheet timeline: label of the Moon bar when the Moon is up the whole night; %1$d is how much of the Moon is lit as a percentage">月亮 %1$d%% · 整夜可见</string>
+    <string name="tonight_timeline_description_dark" translation_description="Screen-reader summary of the Tonight sheet timeline, first sentence: when the sky is fully dark; %1$s is the time it gets dark, %2$s the time it stops being dark">天空从 %1$s 至 %2$s 完全黑暗。</string>
+    <string name="tonight_timeline_description_moon_all_night" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon is up the whole night">月亮整夜可见。</string>
+    <string name="tonight_timeline_description_moon_from" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon rises during the night and stays up; %1$s is the time it rises">月亮从 %1$s 起可见。</string>
+    <string name="tonight_timeline_description_moon_until" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon is up at sunset and sets during the night; %1$s is the time it sets">月亮可见至 %1$s。</string>
+    <string name="tonight_timeline_description_moon_between" translation_description="Screen-reader summary of the Tonight sheet timeline: the Moon rises and sets during the night; %1$s is the time it rises, %2$s the time it sets">月亮从 %1$s 至 %2$s 可见。</string>
     <string name="tonight_widget_header" translation_description="Small header label on the tonight widget; %1$s is a short date like \'Wed 30 Jul\'">今晚 · %1$s</string>
     <string name="tonight_widget_sun_times" translation_description="Header line on the tonight widget; %1$s is the sunset time, %2$s the time the sky becomes fully dark">日落 %1$s · 天黑 %2$s</string>
     <string name="tonight_widget_sunset_only" translation_description="Header fragment when only the sunset time is known; %1$s is the sunset time">日落 %1$s</string>
     <string name="tonight_quiet" translation_description="Tonight-widget line shown when nothing notable is visible tonight">今晚天空平静</string>
+    <string name="tonight_find" translation_description="Button on each Tonight-sheet highlight row that closes the sheet and points the sky map at that object">定位</string>
     <string name="tonight_quiet_next" translation_description="Tonight-widget line under the quiet-night message; %1$s is an event name, %2$d the days until it">下一次：%1$s 在 %2$d 天后</string>
+    <string name="tonight_quiet_detail" translation_description="Tonight sheet, under the quiet-night message: nothing is worth looking for tonight">没有特别突出的行星或天象。</string>
+    <string name="tonight_coming_up_heading" translation_description="Heading above the list of the next few sky events in the Tonight sheet">即将发生</string>
+    <string name="tonight_in_days" translation_description="Right-hand note on a Coming up row in the Tonight sheet: days until the event; %1$d is a number of days, 2 or more">%1$d 天后</string>
+    <string name="tonight_tomorrow" translation_description="Right-hand note on a Coming up row in the Tonight sheet: the event is tomorrow">明天</string>
+    <string name="tonight_coming_up_new_moon_detail" translation_description="Second line of the new Moon row in the Tonight sheet\'s Coming up list, after its date: a new Moon gives the darkest skies of the month">本月最暗夜空</string>
+    <string name="tonight_pick_heading" translation_description="Heading of the Tonight sheet section showing one object chosen for the user to go and find tonight">今晚精选</string>
+    <string name="tonight_equipment_naked_eye" translation_description="Small label on tonight\'s pick in the Tonight sheet: the object can be seen with the eyes alone, no binoculars or telescope">肉眼可见</string>
+    <string name="tonight_equipment_binoculars" translation_description="Small label on tonight\'s pick in the Tonight sheet: binoculars are needed to see the object">双筒望远镜</string>
+    <string name="tonight_equipment_telescope" translation_description="Small label on tonight\'s pick in the Tonight sheet: a telescope is needed to see the object">天文望远镜</string>
+    <string name="tonight_pick_where" translation_description="Where and when to look for tonight\'s pick in the Tonight sheet; %1$s is a compass point abbreviation like NE or ESE, %2$s the time it is first high enough, %3$s the time it is best placed">%2$s起位于%1$s高空 · %3$s前后最佳</string>
+    <string name="tonight_pick_where_now" translation_description="Where to look for tonight\'s pick in the Tonight sheet when it is already high enough; %1$s is a compass point abbreviation like NE or ESE, %2$s the time it is best placed">现位于%1$s高空 · %2$s前后最佳</string>
+    <string name="tonight_pick_more" translation_description="Button on tonight\'s pick in the Tonight sheet that opens the object\'s information card">了解更多</string>
+    <string name="tonight_pick_no_location" translation_description="Line in the Tonight sheet, in place of tonight\'s pick, when the app has no location; tapping it opens the location settings">设置位置以查看今晚精选</string>
+    <string name="tonight_pick_algol" translation_description="Reason shown on tonight\'s pick when it is the variable star Algol and it dims tonight; %1$s is the time it is dimmest">%1$s前后降至最暗</string>
+    <string name="tonight_pick_radiant" translation_description="Reason shown on tonight\'s pick when the constellation holds the point a meteor shower seems to come from; %1$s is the shower\'s name, like \'Perseids\'">%1$s辐射点所在，今晚迎来极大</string>
+    <string name="tonight_pick_near_moon" translation_description="Reason shown on tonight\'s pick when it appears close to the Moon in the sky tonight">今晚靠近月亮</string>
+    <string name="tonight_pick_best" translation_description="Reason shown on tonight\'s pick when it is highest in the sky in the middle of the night, as it is only at this time of year">本月观测最佳</string>
+    <string name="tonight_pick_bright_moon" translation_description="Reason shown on tonight\'s pick when a bright Moon washes out faint objects, so a bright object was chosen">今晚月光明亮，精选明亮天体</string>
     <string name="countdown_shower_peak" translation_description="Countdown-widget event name; %1$s is a meteor shower name">%1$s 极大</string>
     <string name="countdown_new_moon" translation_description="Countdown-widget event name for the next new moon">新月</string>
     <string name="countdown_full_moon" translation_description="Countdown-widget event name for the next full moon">满月</string>

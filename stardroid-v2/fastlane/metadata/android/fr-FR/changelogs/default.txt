@@ -1,0 +1,1 @@
+<b><font color="#F67E81">Nouveautés de la 2.6</font></b> Une nouvelle vue Ce soir indique quand il fait nuit, ce qui est visible au fil de la nuit et quelque chose d'intéressant à observer. Fiches d'info repensées avec photos en plein écran, recherche dans la galerie d'images, et vous pouvez désormais appuyer sur chaque objet nommé.

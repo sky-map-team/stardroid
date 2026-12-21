@@ -1,0 +1,1 @@
+<b><font color="#F67E81">Novità nella 2.6</font></b> Una nuova vista Stasera mostra quando fa buio, cosa è visibile durante la notte e qualcosa che vale la pena osservare. Schede informative ridisegnate con foto a schermo intero, ricerca nella galleria immagini e ogni oggetto con etichetta è ora toccabile.
