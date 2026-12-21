@@ -85,6 +85,7 @@ import com.google.android.stardroid.ui.resources.time_travel_minute_speed_back
 import com.google.android.stardroid.ui.resources.time_travel_pause
 import com.google.android.stardroid.ui.resources.time_travel_pause_description
 import com.google.android.stardroid.ui.resources.time_travel_play
+import com.google.android.stardroid.ui.resources.time_travel_play_back
 import com.google.android.stardroid.ui.resources.time_travel_play_description
 import com.google.android.stardroid.ui.resources.time_travel_second_speed
 import com.google.android.stardroid.ui.resources.time_travel_second_speed_back
@@ -242,9 +243,7 @@ fun TimeTravelPlayer(
                     onClick = viewModel::togglePlay,
                     modifier = Modifier.semantics { contentDescription = playPauseDescription },
                 ) {
-                    val glyph =
-                        if (sweeping) Res.string.time_travel_pause else Res.string.time_travel_play
-                    Text(stringResource(glyph))
+                    Text(stringResource(playPauseGlyph(sweeping, playRate)))
                 }
                 TimeTravelRateControl(
                     rate = if (sweeping) rate else playRate,
@@ -391,6 +390,17 @@ internal val instantSaver =
 @OptIn(ExperimentalTime::class)
 internal fun LocalDateTime.toTravelInstant(zone: TimeZone): Instant =
     Instant.fromEpochMilliseconds(toInstant(zone).toEpochMilliseconds())
+
+/** When paused, Play points in the direction the clock will resume. */
+internal fun playPauseGlyph(
+    sweeping: Boolean,
+    playRate: Double,
+): StringResource =
+    when {
+        sweeping -> Res.string.time_travel_pause
+        playRate < 0 -> Res.string.time_travel_play_back
+        else -> Res.string.time_travel_play
+    }
 
 /** The v1 speed-label ladder, keyed by the exact rate constants in [TimeTravelClock]. */
 internal fun rateLabel(rateSecondsPerSecond: Double): StringResource =
