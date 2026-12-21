@@ -1,0 +1,1 @@
+<b><font color="#F67E81">Neu in 2.6</font></b> Eine neue „Heute Nacht“-Ansicht zeigt, wann es dunkel wird, was die Nacht über am Himmel zu sehen ist und was sich zu beobachten lohnt. Neu gestaltete Infokarten mit Vollbildfotos, eine Suche in der Bildergalerie und jedes beschriftete Objekt lässt sich jetzt antippen.

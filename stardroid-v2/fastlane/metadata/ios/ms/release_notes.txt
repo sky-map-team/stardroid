@@ -1,5 +1,6 @@
-• Pilih berapa banyak bintang malap yang anda lihat: praset untuk lokasi anda, daripada bandar yang terang hingga malam di desa yang gelap, serta peluncur Objek paling malap.
-• Semak langit saya: beritahu kami bintang mana yang boleh anda lihat dan ia akan menetapkan peluncur untuk anda.
-• Langit yang lebih semula jadi: saiz dan warna bintang lebih realistik, dan bintang semakin jarang ke arah ufuk.
-• Kad info memaparkan magnitud semasa; Sky Map mengikut tetapan bahasa setiap aplikasi iOS anda.
-• Pelbagai penambahbaikan dan pembaikan pepijat.
+• Paparan Malam Ini yang baharu: lihat waktu Matahari terbenam, bila langit betul-betul gelap dan apa yang boleh dilihat sepanjang malam.
+• Pilihan malam ini: sesuatu yang menarik untuk dicari, dan apa yang anda perlukan untuk melihatnya.
+• Kad maklumat yang direka bentuk semula, dengan foto lebih besar yang boleh dibuka dalam skrin penuh.
+• Cari galeri imej.
+• Ketik mana-mana objek berlabel pada peta untuk mengetahui maklumat mengenainya.
+• Pelbagai penambahbaikan dan pembetulan pepijat.

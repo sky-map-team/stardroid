@@ -1,0 +1,1 @@
+<b><font color="#F67E81">Novedades en 2.6</font></b> Una nueva vista Esta noche muestra cuándo anochece, qué hay visible durante la noche y algo que vale la pena buscar. Tarjetas de información rediseñadas con fotos a pantalla completa, búsqueda en la galería de imágenes y ahora todos los objetos etiquetados se pueden tocar.

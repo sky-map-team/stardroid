@@ -1,0 +1,1 @@
+<b><font color="#F67E81">Novinky ve verzi 2.6</font></b> Nový přehled Dnes večer ukazuje, kdy se setmí, co je během noci na obloze a co stojí za to vyhledat. Přepracované informační karty s fotkami přes celou obrazovku, vyhledávání v galerii obrázků a na každý popsaný objekt lze nyní klepnout.

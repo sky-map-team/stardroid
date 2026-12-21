@@ -1,0 +1,1 @@
+<b><font color="#F67E81">Novinky v 2.6</font></b> Nový prehľad Dnes v noci ukazuje, kedy sa zotmie, čo je počas noci na oblohe a niečo, čo sa oplatí vyhľadať. Prepracované informačné karty s fotografiami na celú obrazovku, vyhľadávanie v galérii obrázkov a na každý označený objekt sa teraz dá ťuknúť.

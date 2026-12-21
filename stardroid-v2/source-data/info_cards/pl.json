@@ -4,7 +4,8 @@
    "description": "Andromeda, Księżniczka, zawiera Galaktykę Andromedy (M31), najbliższą dużą galaktykę spiralną naszej Drogi Mlecznej.",
    "fun_fact": "Galaktyka Andromedy zbliża się do nas z prędkością 110 km/s i połączy się z Drogą Mleczną za około 4,5 miliarda lat!",
    "size": "722 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dwie linie gwiazd rozchodzące się z jednego rogu Wielkiego Kwadratu Pegaza. Użyj ich, aby znaleźć Galaktykę Andromedy."
   },
   "constellation/antlia": {
    "description": "Antlia (Pompa Powietrzna) to słaba konstelacja południowa utworzona przez Nicolasa-Louisa de Lacaille'a w XVIII wieku na cześć pompy powietrznej wynalezionej przez Roberta Boyle'a.",
@@ -28,7 +29,8 @@
    "description": "Orzeł (Aquila) to gwiazdozbiór na równiku niebieskim, zawierający jasną gwiazdę Altair w swoim centrum.",
    "fun_fact": "Altair w Orle jest jedną z najszybciej obracających się znanych gwiazd, rotując tak szybko, że wybrzusza się na równiku!",
    "size": "652 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Orzeł lecący przez Drogę Mleczną, z jasnym Altairem między dwiema słabszymi gwiazdami."
   },
   "constellation/ara": {
    "description": "Ara (Ołtarz) to konstelacja południowa znana od starożytności. W mitologii greckiej reprezentuje ołtarz, na którym bogowie złożyli przysięgę przed bitwą z Tytanami.",
@@ -46,13 +48,15 @@
    "description": "Woźnica (Auriga) to północny gwiazdozbiór z Kapellą, szóstą najjaśniejszą gwiazdą, i kilkoma otwartymi gromadami.",
    "fun_fact": "Epsilon Aurigae to jedna z najdziwniejszych znanych gwiazd — przyciemnia na dwa lata co 27 lat z powodu tajemniczego ciemnego dysku!",
    "size": "657 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Pięciokąt gwiazd zwieńczony jasną, żółtą Capellą."
   },
   "constellation/bootes": {
    "description": "Wolarz (Boötes) to gwiazdozbiór zawierający Arktura, czwartą najjaśniejszą gwiazdę na nocnym niebie.",
    "fun_fact": "Podążaj za łukiem dyszla Wielkiego Wozu, aby „łukiem do Arktura\" — jedna z najsłynniejszych wskazówek nawigacyjnych!",
    "size": "907 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Latawiec z gwiazd wznoszący się od jasnego, pomarańczowego Arktura."
   },
   "constellation/caelum": {
    "description": "Caelum (Dłuto) to jedna z najsłabszych konstelacji na niebie, utworzona przez Lacaille'a w XVIII wieku, aby reprezentować narzędzie do grawerowania.",
@@ -82,7 +86,8 @@
    "description": "Wielki Pies (Canis Major) podąża za Orionem po niebie i zawiera Syriusza, najjaśniejszą gwiazdę widoczną z Ziemi.",
    "fun_fact": "Starożytni Egipcjanie oparli swój kalendarz na heliakalnym wschodzie Syriusza, który zbiegał się z corocznym wylewem Nilu!",
    "size": "380 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Tu świeci Syriusz, najjaśniejsza gwiazda, a poniżej rozciąga się schematyczna sylwetka psa."
   },
   "constellation/canis_minor": {
    "description": "Mały Pies (Canis Minor) to mały gwiazdozbiór znany z Procjona, ósmej najjaśniejszej gwiazdy na niebie.",
@@ -100,19 +105,22 @@
    "description": "Kil (Carina) był częścią ogromnego gwiazdozbioru Okręt Argo, zawiera wspaniałą gwiazdę Kanopus.",
    "fun_fact": "Eta Carinae w Kilu to jedna z najjaśniejszych znanych gwiazd i może eksplodować jako supernowa jeszcze za naszego życia!",
    "size": "494 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Kil statku z olśniewającym Kanopusem na jednym końcu i najbogatszą częścią Drogi Mlecznej wzdłuż niego."
   },
   "constellation/cassiopeia": {
    "description": "Kasjopeja to charakterystyczny gwiazdozbiór w kształcie litery W na północnym niebie, nazwany imieniem próżnej królowej z mitologii greckiej.",
    "fun_fact": "Supernowa Tycho Brahego z 1572 roku pojawiła się w Kasjopei, pomagając udowodnić, że niebo może się zmieniać!",
    "size": "598 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Jasne W lub M z pięciu gwiazd, po przeciwnej stronie Gwiazdy Polarnej niż Wielki Wóz."
   },
   "constellation/centaurus": {
    "description": "Centaur (Centaurus) to duży południowy gwiazdozbiór zawierający Alfę Centauri, najbliższy Słońcu układ gwiazdowy.",
    "fun_fact": "Proxima Centauri w Centaurze jest oddalona od nas zaledwie o 4,24 lat świetlnych, co czyni ją najbliższą gwiazdą naszego Układu Słonecznego!",
    "size": "1 060 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Duży gwiazdozbiór nieba południowego, w którym znajduje się Alfa Centauri, najbliższy Słońcu układ gwiezdny. Wraz z Hadarem wskazują Krzyż Południa."
   },
   "constellation/cepheus": {
    "description": "Cefeusz (Cepheus) to północny gwiazdozbiór, którego gwiazdy obejmują Delta Cephei, prototyp cefeidy — gwiazdy zmiennej.",
@@ -160,7 +168,8 @@
    "description": "Korona Północna (Corona Borealis) to mały półkolisty gwiazdozbiór reprezentujący koronę Ariadny z mitologii greckiej.",
    "fun_fact": "T Coronae Borealis to nowa powracająca, która wybucha mniej więcej co 80 lat — kolejny wybuch może nastąpić wkrótce!",
    "size": "179 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Mały, zgrabny półokrąg gwiazd przypominający koronę, między Arkturem a Wegą."
   },
   "constellation/corvus": {
    "description": "Kruk (Corvus) to mały czworoboczny gwiazdozbiór na południe od Panny, reprezentujący świętego ptaka Apolla.",
@@ -178,13 +187,15 @@
    "description": "Krzyż Południa (Crux) to najmniejszy gwiazdozbiór, ale jeden z najbardziej charakterystycznych, używany do nawigacji na półkuli południowej.",
    "fun_fact": "Mimo że jest najmniejszym gwiazdozbiorem, Krzyż Południa ma więcej jasnych gwiazd na jednostkę powierzchni niż jakikolwiek inny gwiazdozbiór!",
    "size": "68 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Krzyż Południa: cztery jasne gwiazdy w kształcie małego latawca. Jego dłuższa oś wskazuje południowy biegun niebieski."
   },
   "constellation/cygnus": {
    "description": "Łabędź (Cygnus) leci wzdłuż Drogi Mlecznej, zawierając asteryzm Krzyża Północnego i jasną gwiazdę Deneb.",
    "fun_fact": "Cygnus X-1 w tym gwiazdozbiorze była pierwszą powszechnie zaakceptowaną czarną dziurą, zidentyfikowaną na początku lat 70.!",
    "size": "804 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Wielki krzyż z gwiazd – Krzyż Północy – lecący wzdłuż Drogi Mlecznej z Denebem w ogonie."
   },
   "constellation/delphinus": {
    "description": "Delfin (Delphinus) to mały, ale wyrazisty gwiazdozbiór, którego gwiazdy tworzą kształt skaczącego delfina.",
@@ -226,7 +237,8 @@
    "description": "Bliźnięta (Gemini) to gwiazdozbiór z jasnymi gwiazdami Kastorem i Polluksem, reprezentującymi braci bliźniaków z mitologii greckiej.",
    "fun_fact": "Mimo że nazywają się bliźniakami, Kastor to w rzeczywistości sześć gwiazd, a Polluks jest pomarańczowym olbrzymem — zupełnie do siebie nie pasują!",
    "size": "514 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Dwie jasne gwiazdy obok siebie, Kastor i Polluks, na czele dwóch długich linii gwiazd: bliźniąt."
   },
   "constellation/grus": {
    "description": "Żuraw (Grus) to południowy gwiazdozbiór wprowadzony pod koniec XVI wieku przez europejskich żeglarzy.",
@@ -238,7 +250,8 @@
    "description": "Herkules to duży gwiazdozbiór reprezentujący greckiego herosa, zawierający wspaniałą gromadę kulistą M13.",
    "fun_fact": "Nasz Układ Słoneczny porusza się w kierunku punktu w Herkulesie zwanego wierzchołkiem słonecznym z prędkością około 20 km/s!",
    "size": "1 225 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Szukaj Zwornika – skośnego czworoboku z czterech skromnych gwiazd między Wegą a Arkturem."
   },
   "constellation/horologium": {
    "description": "Horologium (Zegar Wahadłowy) został stworzony przez Lacaille'a na cześć wynalezienia zegara wahadłowego przez Christiaana Huygensa w 1656 roku.",
@@ -274,7 +287,8 @@
    "description": "Lew (Leo) to gwiazdozbiór zodiaku z Regulusem w sercu lwa i charakterystycznym asteryzem Sierpa.",
    "fun_fact": "Rój meteorów Leonidy w listopadzie wydaje się promieniować z gwiazdozbioru Lwa i może wytwarzać spektakularne burze meteorowe!",
    "size": "947 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Odwrócony znak zapytania z gwiazd wyznacza głowę Lwa, kończąc się jasnym Regulusem, a trójkąt gwiazd tworzy jego zad."
   },
   "constellation/leo_minor": {
    "description": "Leo Minor (Mały Lew) to słaba konstelacja położona między Lwem a Wielką Niedźwiedzicą, wprowadzona przez Heveliusza w 1687 roku.",
@@ -310,7 +324,8 @@
    "description": "Lutnia (Lyra) to mały, ale wyrazisty gwiazdozbiór zawierający Wegę, piątą najjaśniejszą gwiazdę na nocnym niebie.",
    "fun_fact": "Wega była Gwiazdą Polarną około 12 000 lat p.n.e. i będzie nią znowu za około 12 000 lat dzięki precesji Ziemi!",
    "size": "286 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Mały równoległobok ze słabych gwiazd zwisający spod olśniewającej Wegi."
   },
   "constellation/mensa": {
    "description": "Mensa (Góra Stołowa) została utworzona przez Lacaille'a na cześć Góry Stołowej w Kapsztadzie, Afryka Południowa, gdzie dokonywał obserwacji południowego nieba.",
@@ -358,7 +373,8 @@
    "description": "Orion, Myśliwy, to jeden z najbardziej rozpoznawalnych gwiazdozbiorów, widoczny z obu półkul dzięki charakterystycznemu Pasowi z trzech gwiazd.",
    "fun_fact": "Pas Oriona wskazuje w jednym kierunku na Syriusza (najjaśniejszą gwiazdę), a w drugim na Aldebarana (w Byku)!",
    "size": "594 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Szukaj trzech gwiazd w krótkiej, prostej linii – Pasa Oriona – wewnątrz dużego czworokąta z czterech jasnych gwiazd."
   },
   "constellation/pavo": {
    "description": "Paw (Pavo) to południowy gwiazdozbiór zawierający jasną gwiazdę Peacock i kilka interesujących galaktyk.",
@@ -370,13 +386,15 @@
    "description": "Pegaz (Pegasus) to duży gwiazdozbiór ze słynnym Wielkim Kwadratem Pegaza, wyrazistym asteryzem jesiennego nieba.",
    "fun_fact": "51 Pegasi b, odkryta w 1995 roku w tym gwiazdozbiorze, była pierwszą egzoplanetą znalezioną wokół gwiazdy podobnej do Słońca!",
    "size": "1 121 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Wielki Kwadrat: cztery gwiazdy wyznaczające duży, niemal pusty kwadrat na niebie."
   },
   "constellation/perseus": {
    "description": "Perseusz, Heros, jest domem słynnej gwiazdy zmiennej Algol i Podwójnej Gromady, oszałamiającej pary otwartych gromad.",
    "fun_fact": "Algol (Gwiazda Demona) był uważany za zły w starożytności, ponieważ tajemniczo przyciemniał co 2,87 dnia!",
    "size": "615 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Wygięty łańcuch gwiazd między Kasjopeją a Plejadami, gdzie znajduje się Podwójna gromada Perseusza i Algol."
   },
   "constellation/phoenix": {
    "description": "Feniks (Phoenix) to południowy gwiazdozbiór reprezentujący mitycznego ptaka, który powstaje z własnych popiołów.",
@@ -430,13 +448,15 @@
    "description": "Strzelec (Sagittarius) wskazuje w kierunku centrum naszej galaktyki Drogi Mlecznej, co sprawia, że jest bogaty w mgławice i gromady gwiazd.",
    "fun_fact": "Gdy patrzysz na Strzelca, spoglądasz w kierunku Sagittarius A*, supermasywnej czarnej dziury w centrum naszej galaktyki!",
    "size": "867 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Szukaj czajniczka z ośmiu gwiazd. Droga Mleczna unosi się z jego dzióbka jak para; centrum naszej galaktyki leży tuż za nim."
   },
   "constellation/scorpius": {
    "description": "Skorpion to wyrazisty gwiazdozbiór zodiaku z charakterystycznym zakrzywionym ogonem, zdominowany przez czerwonego nadolbrzyma Antaresa.",
    "fun_fact": "W mitologii Skorpion został umieszczony na niebie naprzeciwko Oriona, by myśliwy nigdy więcej nie został ukąszony!",
    "size": "497 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Długi, zakrzywiony hak z gwiazd, z czerwonym Antaresem w sercu i żądłem na końcu ogona."
   },
   "constellation/sculptor": {
    "description": "Rzeźbiarz (Rzeźbiarz) został stworzony przez Lacaille'a, pierwotnie reprezentując pracownię rzeźbiarza. Zawiera południowy biegun galaktyki.",
@@ -472,7 +492,8 @@
    "description": "Byk (Taurus) to gwiazdozbiór zodiaku zawierający gromady Plejad i Hiad oraz jasną gwiazdę Aldebaran.",
    "fun_fact": "Mgławica Krab w Byku to pozostałość po supernowej zaobserwowanej i opisanej przez chińskich astronomów w 1054 roku n.e.!",
    "size": "797 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Znajdź kształt litery V tworzony przez Hiady z pomarańczowym Aldebaranem, a tuż za nimi Plejady."
   },
   "constellation/telescopium": {
    "description": "Teleskopium (Teleskop) został stworzony przez Lacaille'a na cześć wynalezienia teleskopu refrakcyjnego. Znajduje się na południe od Strzelca i Korony Południowej.",
@@ -502,13 +523,15 @@
    "description": "Wielka Niedźwiedzica (Ursa Major) zawiera asteryzm Wielkiego Wozu, jeden z najbardziej rozpoznawalnych wzorów gwiazdowych na północnym niebie.",
    "fun_fact": "Pięć gwiazd Wielkiego Wozu jest fizycznie ze sobą związanych i porusza się razem przez przestrzeń jako Grupa Ruchowa Wielkiej Niedźwiedzicy!",
    "size": "1 280 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Siedem gwiazd Wielkiego Wozu to najłatwiejszy do rozpoznania układ na północnym niebie. Jego dwie skrajne gwiazdy wskazują Gwiazdę Polarną."
   },
   "constellation/ursa_minor": {
    "description": "Mała Niedźwiedzica (Ursa Minor) zawiera Mały Wóz i Polaris, obecną Gwiazdę Polarną wyznaczającą północny biegun nieba.",
    "fun_fact": "Z powodu precesji Polaris nie zawsze będzie Gwiazdą Polarną — za 14 000 lat jej miejsce zajmie Wega!",
    "size": "256 stopni kwadratowych",
-   "image_credit": "IAU/Sky & Telescope"
+   "image_credit": "IAU/Sky & Telescope",
+   "observing_note": "Mały Wóz z Gwiazdą Polarną na końcu dyszla. Większość jego gwiazd jest słaba, więc wymaga ciemniejszego nieba."
   },
   "constellation/vela": {
    "description": "Żagle (Vela) były niegdyś częścią wielkiego okrętu Argo Navis, położone w bogatym regionie Drogi Mlecznej.",
@@ -546,21 +569,24 @@
    "fun_fact": "Centaurus A jest jednym z najpotężniejszych naturalnych nadajników radiowych na niebie — jego dżety wyrzucają plazmę z prędkością zbliżoną do prędkości światła, a całkowity zasięg jego radiowych płatów obejmuje obszar równoważny około 100 pełnym księżycom ułożonym jeden za drugim na niebie.",
    "distance": "~12 milionów lat świetlnych",
    "size": "~123 000 lat świetlnych średnicy",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Przez teleskop widać okrągłą poświatę przeciętą ciemnym pasmem. Na południowym niebie przez lornetkę widać słabą plamkę."
   },
   "dso/coathanger": {
    "description": "Wieszak to uderzająca asteryzm dziesięciu gwiazd w Lisiczce, które tworzą niezapomniany kształt: sześć gwiazd w linii prostej z czterema zwisającymi poniżej w haczyku, dokładnie przypominającymi odwrócony wieszak na ubrania. Jest to jeden z najlepszych obiektów do obserwacji lornetką na letnim niebie, idealnie pasujący do typowego pola widzenia lornetki.",
    "fun_fact": "Pomimo że wygląda jak gromada, gwiazdy Wieszaka nie są ze sobą fizycznie powiązane — znajdują się w bardzo różnych odległościach i są jedynie przypadkowym zbiegiem linii widzenia. Gromada Brocchiego została skatalogowana przez Dalmiro Brocchiego w latach 20. XX wieku, a pierwszy teleskop kosmiczny, który ją sfotografował, to Hipparcos, który potwierdził, że gwiazdy są niezwiązane.",
    "distance": "~420 lat świetlnych (najjaśniejsza gwiazda)",
    "size": "~1° średnicy",
-   "image_credit": "DSS/Giuseppe Donatiello"
+   "image_credit": "DSS/Giuseppe Donatiello",
+   "observing_note": "W lornetce przypomina odwrócony wieszak na ubrania: prosty rząd sześciu gwiazd z haczykiem z czterech gwiazd poniżej."
   },
   "dso/coma_star_cluster": {
    "description": "Gromada Włosów Bereniki to pobliski otwarty skup około 40 gwiazd rozrzuconych luźno na niemal 5° nieba, łatwo widoczny gołym okiem jako miękka poświata w ciemnych warunkach. Jest trzecią najbliższą otwartą skupą dla Układu Słonecznego i źródłem konstelacji Włosów Bereniki.",
    "fun_fact": "Starożytni obserwatorzy widzieli w tej gromadzie włosy królowej Bereniki II z Egiptu, która legendarnie obcięła swoje złote loki jako ofiarę za bezpieczny powrót swojego męża z wojny. Ptolemeusz III podobno oficjalnie nazwał tę niezwykłą konstelację na jej cześć około 245 roku p.n.e.",
    "distance": "288 lat świetlnych",
    "size": "~5° średnicy",
-   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0"
+   "image_credit": "Alberto Pisabarro/CC BY-SA 4.0",
+   "observing_note": "Luźne skupisko słabych gwiazd o średnicy około dziewięciu tarcz Księżyca w pełni, najlepiej widoczne pod ciemnym niebem. Za duże na teleskop: najlepiej widać je gołym okiem i przez lornetkę."
   },
   "dso/cygnus_x_1": {
    "description": "Cygnus X-1 to czarna dziura o masie gwiazdy, odległa o około 7200 lat świetlnych w gwiazdozbiorze Łabędzia, i jedno z najsilniejszych źródeł promieni X na niebie. Tworzy układ podwójny z błękitnym supergiantem HDE 226868, orbitując wokół siebie co 5,6 dnia. Czarna dziura wyrywa gaz z towarzyszącej gwiazdy, tworząc rozgrzaną tarczę akrecyjną, która błyska w promieniach X.",
@@ -574,7 +600,8 @@
    "fun_fact": "Mając zaledwie 14 milionów lat, Gromada Podwójna jest niezwykle młoda — tak niedawno powstała, że jej największe gwiazdy są jeszcze błyszczącymi niebieskimi supergigantami, a kilka już ewoluowało w rzadkie, ogniste czerwone supergigianty.",
    "distance": "~7 500 lat świetlnych",
    "size": "Każde skupisko ~70 lat świetlnych średnicy; para oddalona o ~1 000 lat świetlnych",
-   "image_credit": "Genuson/CC BY-SA 3.0"
+   "image_credit": "Genuson/CC BY-SA 3.0",
+   "observing_note": "Dwa skupiska gwiazd obok siebie, każde mniej więcej wielkości Księżyca w pełni. Łatwe do obserwacji przez lornetkę, nawet z miasta."
   },
   "dso/eta_carinae_nebula": {
    "description": "Mgławica Eta Carinae (NGC 3372) jest jedną z największych i najjaśniejszych mgławic na niebie, rozciągając się na ponad 300 lat świetlnych. W jej centrum znajduje się Eta Carinae, jedna z najbardziej masywnych i luminicznych gwiazd znanych nauce, ważąca ponad 100 mas słonecznych.",
@@ -608,35 +635,40 @@
    "fun_fact": "W centrum Mgławicy Helix znajduje się jeden z najbliższych Ziemi znanych białych karłów — intensywnie gorący pozostałość gwiazdy o wielkości Ziemi, ale o masie Słońca. To los, który czeka nasze własne Słońce za około pięć miliardów lat.",
    "distance": "650 lat świetlnych",
    "size": "~3 lata świetlne średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Jedna z najbliższych mgławic planetarnych, ale słaba. Z ciemnego miejsca przez lornetkę widać bladą, okrągłą plamkę wielkości około połowy Księżyca w pełni."
   },
   "dso/hyades": {
    "description": "Hiady to najbliżej położona otwarta gromada gwiazd względem Układu Słonecznego i jedna z najlepiej zbadanych w astronomii. Widoczna gołym okiem jako kształt litery V utworzony przez gwiazdy tworzące twarz Byka, zawiera kilkaset gwiazd rozciągających się na około 5° nieba.",
    "fun_fact": "Błyszczący pomarańczowy gwiazda Aldebaran wydaje się znajdować wewnątrz Hyad, ale w rzeczywistości jest obiektem na pierwszym planie w połowie odległości — przypadkowe wyrównanie. Prawdziwe skupisko znajduje się około 153 lat świetlnych od nas i zawiera pierwsze gwiazdy, których odległości zmierzono za pomocą paralaksy z satelity Hipparcos.",
    "distance": "153 lata świetlne",
    "size": "~5° średnicy",
-   "image_credit": "NOIRLab/NSF/AURA"
+   "image_credit": "NOIRLab/NSF/AURA",
+   "observing_note": "Gwiazdy w kształcie litery V, tworzące głowę Byka, z pomarańczowym Aldebaranem na jednym z końców. W lornetce wypełniają pole widzenia."
   },
   "dso/jewel_box": {
    "description": "Pudełko Klejnotów (NGC 4755) to młoda, błyszcząca otwarta gromada w konstelacji Krzyża Południa, łatwo widoczna gołym okiem jako mgławy patch czwartej wielkości gwiazdowej tuż na południowy wschód od Mimozy. Patrząc przez teleskop, jej gwiazdy błyszczą w żywych, kontrastujących kolorach — głębokie niebieskie supergiganci obok uderzającego czerwonego supergianta — co dało jej nazwę, które nadał jej John Herschel: wspaniały kawałek biżuterii. Mając zaledwie 14–16 milionów lat, jest jedną z najmłodszych i najbardziej kolorowych gromad na niebie.",
    "fun_fact": "Wyróżniająca się czerwona gwiazda skupienia, κ Crucis, to czerwony nadolbrzym tak jasny, że przewyższa Słońce ponad 100 000 razy — żywe przypomnienie, że skupienia gwiazd nie mają wszystkie tego samego koloru.",
    "distance": "~6 500 lat świetlnych",
    "size": "~19 lat świetlnych średnicy",
-   "image_credit": "ESO/Y. Beletsky"
+   "image_credit": "ESO/Y. Beletsky",
+   "observing_note": "Obok Krzyża Południa – w lornetce małe, jasne skupisko gwiazd. Teleskop ukazuje ich kolory, z jedną pomarańczową gwiazdą wśród niebieskobiałych."
   },
   "dso/lmc": {
    "description": "Wielki Obłok Magellana to nieregularna galaktyka satelitarna Drogi Mlecznej, widoczna gołym okiem jako oddzielna, świecąca plama na niebie. Jest jedną z naszych najbliższych galaktyk sąsiednich i jedną z najbardziej aktywnych galaktyk tworzących gwiazdy w Grupie Lokalnej.",
    "fun_fact": "W 1987 roku gwiazda w Wielkim Obłoku Magellana eksplodowała jako Supernowa 1987A — pierwsza supernowa widoczna gołym okiem od 1604 roku. Neutrina z wybuchu dotarły na Ziemię trzy godziny przed światłem, potwierdzając nasze modele kolapsu jądra gwiazdy.",
    "distance": "160 000 lat świetlnych",
    "size": "14 000 lat świetlnych średnicy",
-   "image_credit": "ESO/C. Bardon"
+   "image_credit": "ESO/C. Bardon",
+   "observing_note": "Oderwany fragment Drogi Mlecznej, łatwo widoczny gołym okiem na ciemnym południowym niebie. Przeszukaj go lornetką, aby znaleźć gromady i świecące obłoki."
   },
   "dso/m1": {
    "description": "Mgławica Krab to pozostałość po supernowej w gwiazdozbiorze Byka, wynik eksplozji gwiazdy zanotowanej przez chińskich astronomów w 1054 roku n.e.",
    "fun_fact": "Mgławica Krab zawiera pulsar obracający się 30 razy na sekundę — to skollapsowane jądro eksplodowanej gwiazdy!",
    "distance": "6 500 lat świetlnych",
    "size": "11 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "W pobliżu czubka południowego rogu Byka przez teleskop widać słabą, owalną poświatę: szczątki gwiazdy, której wybuch zaobserwowano w 1054 roku."
   },
   "dso/m10": {
    "description": "M10 to jasna gromada kulista w gwiazdozbiorze Wężownika, jedna z bliższych gromad kulistych naszemu Układowi Słonecznemu.",
@@ -673,7 +705,8 @@
    "fun_fact": "Galaktyka Sombrero ma w swoim centrum supermasywną czarną dziurę o szacowanej masie miliarda mas Słońca!",
    "distance": "31 milionów lat świetlnych",
    "size": "50 000 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Przez teleskop widać małe wrzeciono światła, a przy spokojnym powietrzu i ciemnym niebie – przecinające je cienkie ciemne pasmo."
   },
   "dso/m105": {
    "description": "Messier 105 to galaktyka eliptyczna w konstelacji Lwa, największa galaktyka eliptyczna w Katalogu Messiera poza Gromadą w Pannie.",
@@ -711,7 +744,8 @@
    "fun_fact": "M11 zawiera niemal 3000 gwiazd stłoczonych na małej powierzchni, tworząc spektakularny widok w teleskopie!",
    "distance": "6 200 lat świetlnych",
    "size": "20 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "W lornetce mała, jasna poświata w kształcie wachlarza w bogatym fragmencie Drogi Mlecznej. Teleskop pokazuje setki gwiazd, jak klucz kaczek."
   },
   "dso/m110": {
    "description": "M110 to karłowata galaktyka eliptyczna i satelita Galaktyki Andromedy, ostatni obiekt dodany do katalogu Messiera.",
@@ -732,7 +766,8 @@
    "fun_fact": "W 1974 roku w kierunku M13 nadano Wiadomość z Arecibo jako próbę nawiązania kontaktu z pozaziemską inteligencją!",
    "distance": "22 200 lat świetlnych",
    "size": "145 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "W lornetce to rozmyta kulka jak nieostra gwiazda, na jednym z boków Trapezu Herkulesa. Teleskop zaczyna rozdzielać jej brzeg na gwiazdy."
   },
   "dso/m14": {
    "description": "M14 to gromada kulista w gwiazdozbiorze Wężownika, zawierająca kilkaset tysięcy gwiazd.",
@@ -746,21 +781,24 @@
    "fun_fact": "M15 może zawierać centralną czarną dziurę o masie około 4000 mas Słońca, choć jest to nadal przedmiotem dyskusji!",
    "distance": "33 600 lat świetlnych",
    "size": "175 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Obok nosa Pegaza: w lornetce to mała, rozmyta gwiazda, a w teleskopie ma jasne, skoncentrowane jądro."
   },
   "dso/m16": {
    "description": "Mgławica Orzeł to region formowania się gwiazd w gwiazdozbiorze Węża, słynąca z Filarów Stworzenia sfotografowanych przez teleskop Hubble'a.",
    "fun_fact": "Filary Stworzenia w M16 mają około 5 lat świetlnych wysokości i są powoli niszczone przez promieniowanie pobliskich gwiazd!",
    "distance": "7 000 lat świetlnych",
    "size": "70 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Przez lornetkę widać małą gromadę gwiazd spowitą słabą mgiełką. Słynne Filary Stworzenia w jej wnętrzu widać na zdjęciach, nie przez okular."
   },
   "dso/m17": {
    "description": "Mgławica Omega (zwana też Mgławicą Łabędź) to region formowania się gwiazd w gwiazdozbiorze Strzelca, jedna z najjaśniejszych mgławic emisyjnych.",
    "fun_fact": "Mgławica Omega zawiera otwartą gromadę około 800 młodych gwiazd ukrytych w jej gazie i pyle!",
    "distance": "5 500 lat świetlnych",
    "size": "15 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Jasny pas świecącego gazu z haczykiem na jednym końcu, przypominający łabędzia – widoczny w lornetce z ciemnego miejsca."
   },
   "dso/m18": {
    "description": "Messier 18 to mała gromada otwarta młodych gwiazd w Strzelcu, znana również jako Gromada Czarny Łabędź.",
@@ -779,14 +817,16 @@
    "fun_fact": "M2 zawiera około 150 000 gwiazd i ma średnicę 175 lat świetlnych, co czyni ją jedną z największych gromad kulistych!",
    "distance": "37 500 lat świetlnych",
    "size": "175 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Rozmyta gwiazda w lornetce, w pustej części Wodnika. Teleskop ukazuje duże, jasne jądro."
   },
   "dso/m20": {
    "description": "Mgławica Trójlistna to kombinacja mgławicy emisyjnej, refleksyjnej i ciemnej w gwiazdozbiorze Strzelca, podzielona ciemnymi pasami pyłu.",
    "fun_fact": "Mgławica Trójlistna pokazuje trzy odrębne typy mgławic w jednym obiekcie: czerwoną emisyjną, niebieską refleksyjną i ciemną absorpcyjną!",
    "distance": "5 200 lat świetlnych",
    "size": "20 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Tuż na północ od Laguny widać słabą poświatę wokół gwiazdy. Przez teleskop pod ciemnym niebem można dostrzec ciemne pasma dzielące ją na trzy części."
   },
   "dso/m21": {
    "description": "M21 to zwarty otwarty gromad gwiazd w Strzelcu, położony zaledwie pół stopnia na północ od Mgławicy Trójdzielnej (M20), co czyni te dwa obiekty uderzającą parą do obserwacji lornetką. Gromada zawiera około 57 gwiazd skoncentrowanych na mniejszym obszarze niż wiele gromad Messiera, z kilkoma jasnymi niebiesko-białymi gwiazdami jako dominującymi członkami.",
@@ -799,7 +839,8 @@
    "fun_fact": "M22 była jedną z pierwszych odkrytych gromad kulistych — znalazł ją Abraham Ihle w 1665 roku!",
    "distance": "10 600 lat świetlnych",
    "size": "70 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Tuż nad pokrywką Czajnika w Strzelcu — jasna, okrągła poświata w lornetce. Teleskop rozdziela jej brzegi na gwiazdy."
   },
   "dso/m23": {
    "description": "M23 to bogata gromada otwarta w Strzelcu, osadzona w gęstych polach gwiazdowych letniego Mlecznego Pasa. Około 150 gwiazd rozprzestrzenia się na polu o szerokości pół stopnia w lornetkach, co czyni ją hojnym obiektem do obserwacji lornetkami w tym samym obszarze nieba co wiele innych klejnotów Messiera.",
@@ -830,7 +871,8 @@
    "fun_fact": "Mgławicę Hantel odkrył Charles Messier w 1764 roku, co czyni ją pierwszą odkrytą mgławicą planetarną w historii!",
    "distance": "1 360 lat świetlnych",
    "size": "2,5 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "W lornetce to słaba, mała, lekko kwadratowa poświata. Teleskop ukazuje jej kształt ogryzka jabłka: gaz odrzucony przez umierającą gwiazdę."
   },
   "dso/m28": {
    "description": "M28 to zwarty gromada kulista w Strzelcu, położona blisko jasnej gwiazdy Lambda Sagittarii w bogatych polach gwiezdnych lata. Przy magnitudzie 6,9 jest atrakcyjnym celem dla obserwacji lornetką i jest dobrze rozdzielona w małych teleskopach, wykazując jasne, zagęszczone jądro otoczone umiarkowanym halo gwiazd.",
@@ -849,7 +891,8 @@
    "fun_fact": "M3 zawiera około 500 000 gwiazd i ma szacunkowo 11,4 miliarda lat!",
    "distance": "33 900 lat świetlnych",
    "size": "180 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "W połowie drogi między Arkturem a Cor Caroli przez lornetkę widać małą, okrągłą, rozmytą poświatę. Teleskop zaczyna rozbijać ją na gwiazdy."
   },
   "dso/m30": {
    "description": "M30 to zwarta gromada kulista w Koziorożcu — piękny obiekt w małych teleskopach, wykazujący jasne, zagęszczone jądro i słabe łańcuchy gwiazd na obrzeżach. Przy magnitudzie 7,5 wymaga ciemnego nieba w lornetkach i nagradza mały teleskop swoją częściowo rozdzielzoną zewnętrzną halo.",
@@ -863,7 +906,8 @@
    "distance": "2,5 miliona lat świetlnych",
    "size": "220 000 lat świetlnych średnicy",
    "mass": "1,5 biliona mas Słońca",
-   "image_credit": "Adam Kennett/Wikimedia Commons"
+   "image_credit": "Adam Kennett/Wikimedia Commons",
+   "observing_note": "Z ciemnego miejsca dla gołego oka to słaba, wydłużona smuga. Przez lornetkę widać jasne jądro wewnątrz długiej, owalnej poświaty: światło, które opuściło ją 2,5 miliona lat temu."
   },
   "dso/m32": {
    "description": "M32 to kompaktowa karłowata galaktyka eliptyczna i bliski satelita Galaktyki Andromedy.",
@@ -877,7 +921,8 @@
    "fun_fact": "Galaktyka Trójkąta może być grawitacyjnie związana z Galaktyką Andromedy jako jej odległy satelita!",
    "distance": "2,7 miliona lat świetlnych",
    "size": "60 000 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Duża, bardzo słaba, okrągła poświata, która wymaga naprawdę ciemnego nieba. Spójrz nieco obok niej: obrzeże pola widzenia jest bardziej czułe."
   },
   "dso/m34": {
    "description": "M34 to jasny, rozproszony otwarty gromad w Perseuszu, łatwo widoczny w lornetce jako bogata plama gwiazd na tle zimowej Drogi Mlecznej. Jego około 400 gwiazd zajmuje obszar prawie tak szeroki jak pełnia Księżyca, z kilkoma widocznymi dla uważnych obserwatorów lornetki szerokimi gwiazdami podwójnymi.",
@@ -890,7 +935,8 @@
    "fun_fact": "M35 zawiera około 200 gwiazd i w tym samym polu widzenia jest blisko znacznie starszej gromady NGC 2158!",
    "distance": "2 800 lat świetlnych",
    "size": "24 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "U stóp Bliźniąt lornetka ukazuje bogatą gromadę wielkości mniej więcej pełni Księżyca."
   },
   "dso/m36": {
    "description": "M36 jest najmniejszym i najmłodszym z trzech gromad otwartych, które Messier skatalogował w Aurigie. Jego około 60 gwiazd jest zgromadzonych w ciasnym, błyszczącym polu widocznym w lornetce i dobrze rozdzielonym na poszczególne gwiazdy w małym teleskopie, zdominowanym przez gorące, niebiesko-białe gwiazdy.",
@@ -921,7 +967,8 @@
    "fun_fact": "M4 zawiera białego karła o szacowanym wieku 13 miliardów lat — jedną z najstarszych znanych gwiazd w Drodze Mlecznej!",
    "distance": "7 200 lat świetlnych",
    "size": "75 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Okrągła, delikatna poświata tuż obok czerwonego Antaresa, łatwa do znalezienia przez lornetkę. W teleskopie widać poprzeczkę z gwiazd biegnącą przez jej środek."
   },
   "dso/m40": {
    "description": "M40 jest wyjątkowy w katalogu Messiera — nie jest mgławicą, gromadą ani galaktyką, ale szeroką gwiazdą podwójną. Messier skatalogował ją w 1764 roku podczas poszukiwania mgławicy zgłoszonej przez Johanna Heveliusa w Wielkiej Niedźwiedzicy, znalazł tylko tę parę gwiazd i zanotował ją, aby przyszli obserwatorzy nie pomylili jej z czymś bardziej interesującym.",
@@ -940,7 +987,8 @@
    "fun_fact": "Mgławica Oriona to gwiezdna kuźnia, w której właśnie teraz rodzą się nowe gwiazdy. W jej wnętrzu formuje się ponad 700 gwiazd!",
    "distance": "1 344 lat świetlnych",
    "size": "24 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Środkowa „gwiazda” Miecza Oriona gołym okiem wydaje się rozmyta. Lornetka ukazuje świecący obłok; mały teleskop pokazuje w jego sercu cztery gwiazdy – Trapez."
   },
   "dso/m43": {
    "description": "Mgławica De Mairana to oddzielona część wielkiego kompleksu Mgławicy Oriona, oddzielona od M42 ciemnym pasem pyłu, ale należąca do tej samej ogromnej chmury molekularnej. Nazwana na cześć francuskiego astronoma Jean-Jacques'a Dortous de Mairana, który zaobserwował ją w 1731 roku, jest mgławicą emisyjną jonizowaną przez gorącą młodą gwiazdę NU Orionis osadzoną w jej centrum.",
@@ -953,14 +1001,16 @@
    "fun_fact": "Starożytni astronomowie wykorzystywali widoczność gromady Żłób do przewidywania pogody — jeśli była niewidoczna, nadciągał deszcz!",
    "distance": "577 lat świetlnych",
    "size": "15 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Słaba, mglista plamka widoczna gołym okiem pod ciemnym niebem. Lornetka rozdziela ją na rój kilkudziesięciu gwiazd, szerszy niż Księżyc w pełni."
   },
   "dso/m45": {
    "description": "Plejady to otwarta gromada gwiazd w gwiazdozbiorze Byka, znana również jako Siedem Sióstr, widoczna gołym okiem od starożytności.",
    "fun_fact": "Plejady są jedną z najbliższych gromad gwiazd Ziemi i były rozpoznawane przez praktycznie każdą starożytną cywilizację!",
    "distance": "444 lat świetlnych",
    "size": "17 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Maleńki, zwarty czerpak z sześciu lub siedmiu gwiazd, łatwy do zobaczenia nawet z miasta. Przez lornetkę widać dziesiątki kolejnych, błękitnobiałych i iskrzących się."
   },
   "dso/m46": {
    "description": "M46 to bogata, gęsta gromada otwarta w Rufie zawierająca około 500 gwiazd upakowanych na szerokim polu, uderzająca w lornetki i piękna w małych teleskopach. Niezwykły bonus unosi się na jej północnej krawędzi: NGC 2438, mała mgławica planetarna, która wydaje się być osadzona w gromadzie — dramatyczne zbiegiem linii widzenia.",
@@ -992,7 +1042,8 @@
    "fun_fact": "M5 zawiera ponad 100 000 gwiazd i ma jedną z największych liczb znanych gwiazd zmiennych spośród wszystkich gromad kulistych!",
    "distance": "24 500 lat świetlnych",
    "size": "165 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Rozmyta gwiazda w lornetce. Teleskop ukazuje jasne jądro i halo z gwiazd."
   },
   "dso/m50": {
    "description": "M50 to jasna gromada otwarta w Jednorożcu, zawierająca około 200 gwiazd upakowanych w uderzająco zwartym polu dostępnym dla lornetki i małych teleskopów. Łatwo ją znaleźć na linii między Syriuszem a Procjonem i zawiera godną uwagi czerwonego olbrzyma — ciepłą pomarańczową latarnię wyróżniającą się żywo wśród niebiesko-białych gwiazd gromady.",
@@ -1005,7 +1056,8 @@
    "fun_fact": "Galaktyka Wir była pierwszą galaktyką, w której rozpoznano strukturę spiralną — odkrył ją Lord Rosse w 1845 roku!",
    "distance": "23 miliony lat świetlnych",
    "size": "76 000 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "W pobliżu końca dyszla Wielkiego Wozu przez teleskop widać dwie okrągłe poświaty nierównej wielkości: galaktykę i jej towarzyszkę."
   },
   "dso/m52": {
    "description": "M52 to bogata otwarta gromada gwiazd w Kasjopeji, zawierająca około 200 gwiazd upakowanych w zwartym obszarze północnej Drogi Mlecznej. Jest to piękna gromada dostępna dla obserwacji lornetką i wykazuje piękne, gęste pole gwiezdne w małych teleskopach, z wyraźnie jaśniejszą pomarańczową gwiazdą wyróżniającą się na południowej krawędzi gromady.",
@@ -1043,7 +1095,8 @@
    "fun_fact": "Mgławica Pierścień rozszerza się z prędkością około 20 km/s i w ciągu najbliższych 10 000 lat ostatecznie rozpłynie się w przestrzeni!",
    "distance": "2 300 lat świetlnych",
    "size": "1,3 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Między dwiema dolnymi gwiazdami małego równoległoboku Lutni. W małym teleskopie widać maleńki, blady pierścień dymu."
   },
   "dso/m58": {
    "description": "Messier 58 to galaktyka spiralna z poprzeczką w Pannie i jeden z najjaśniejszych członków Gromady w Pannie.",
@@ -1062,7 +1115,8 @@
    "fun_fact": "M6 ma około 100 milionów lat i zawiera ponad 300 gwiazd, w tym pomarańczowego olbrzyma BM Scorpii!",
    "distance": "1 600 lat świetlnych",
    "size": "25 lat świetlnych średnicy",
-   "image_credit": "NOAO/AURA/NSF"
+   "image_credit": "NOAO/AURA/NSF",
+   "observing_note": "Blisko M7 znajduje się mniejsza gromada, którą przez lornetkę widać jako grupę gwiazd kształtem nieco przypominającą motyla."
   },
   "dso/m60": {
    "description": "Messier 60 to olbrzymia galaktyka eliptyczna w konstelacji Panny, trzecia najjaśniejsza olbrzymia galaktyka eliptyczna w Gromadzie w Pannie.",
@@ -1092,14 +1146,16 @@
    "fun_fact": "Zewnętrzne regiony M64 obracają się w przeciwnym kierunku niż wewnętrzne, prawdopodobnie w wyniku dawnego połączenia galaktyk!",
    "distance": "17 milionów lat świetlnych",
    "size": "70 000 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Teleskop ukazuje jasną, owalną poświatę; przez większe widać ciemną plamę obok jądra: „czarne oko”."
   },
   "dso/m65": {
    "description": "M65 to galaktyka spiralna w gwiazdozbiorze Lwa, część słynnego Trójkąta Lwa wraz z M66 i NGC 3628.",
    "fun_fact": "Galaktyki Trójkąta Lwa oddziałują na siebie grawitacyjnie, powodując powstawanie ogonów pływowych i zniekształconych struktur!",
    "distance": "35 milionów lat świetlnych",
    "size": "90 000 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pod tylną łapą Lwa teleskop ukazuje dwa słabe owale obok siebie: M65 i M66."
   },
   "dso/m66": {
    "description": "M66 to największy członek Trójkąta Lwa, galaktyka spiralna z asymetrycznymi ramionami spiralnymi.",
@@ -1131,7 +1187,8 @@
    "fun_fact": "M7 została po raz pierwszy opisana przez Ptolemeusza w 130 roku n.e. i jest obserwowana od niemal 2000 lat!",
    "distance": "980 lat świetlnych",
    "size": "25 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Jasna, rozproszona gromada w pobliżu ogona Skorpiona, łatwo widoczna gołym okiem. Przez lornetkę widać dziesiątki gwiazd na tle Drogi Mlecznej."
   },
   "dso/m70": {
    "description": "M70 to zwarta gromada kulista w Strzelcu, bardzo podobna do swojej bliźniaczki M69 zarówno wyglądem, jak i odległością. Przy jasności 8,1 jest pięknym obiektem dla małych teleskopów, wykazującym zwartą jądro i ślady rozdzielczości w zewnętrznym halo. Znajduje się zaledwie 2° od M69 i oba obiekty można obserwować w tym samym polu lornetki.",
@@ -1199,7 +1256,8 @@
    "fun_fact": "Mgławica Laguna zawiera Herschel 36, jedną z najmasywniejszych i najjaśniejszych znanych gwiazd!",
    "distance": "4 100 lat świetlnych",
    "size": "55 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Nad dzióbkiem czajnika Strzelca – mglista plamka długa na trzy Księżyce w pełni, z małą gromadą gwiazd w środku. Widoczna gołym okiem z ciemnego miejsca."
   },
   "dso/m80": {
    "description": "M80 jest jednym z najgęściej upakowanych gromad kulistych w Drodze Mlecznej, zwartą, bogatą kulą kilkuset tysięcy gwiazd w Skorpionie. Przy wielkości 7,2 jest doskonałym celem dla obserwacji lornetką i ujawnia błyszczące, wysoce skoncentrowane jądro w małych teleskopach.",
@@ -1212,7 +1270,8 @@
    "fun_fact": "M81 oddziałuje grawitacyjnie z sąsiednią galaktyką M82, powodując w niej intensywne powstawanie nowych gwiazd!",
    "distance": "12 milionów lat świetlnych",
    "size": "90 000 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Pod ciemnym niebem przez lornetkę widać małą, owalną poświatę, a w tym samym polu widzenia słabszą M82 w kształcie cygara: dwie galaktyki oddalone o 12 milionów lat świetlnych."
   },
   "dso/m82": {
    "description": "Galaktyka Cygaro to galaktyka z gwałtownym powstawaniem gwiazd w gwiazdozbiorze Wielkiej Niedźwiedzicy, znana z orientacji z boku i intensywnej formacji gwiazdowej.",
@@ -1286,7 +1345,8 @@
    "fun_fact": "M92 to jedna z najstarszych gromad kulistych — ma około 13,8 miliarda lat, prawie tyle co sam wszechświat!",
    "distance": "26 700 lat świetlnych",
    "size": "109 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Często pomijana przy M13 w Herkulesie: w lornetce wygląda jak mniejsza, okrągła poświata."
   },
   "dso/m93": {
    "description": "M93 to jasna, zwarta gromada otwarta w Rufie, położona w bogatej południowej Drodze Mlecznej i łatwa do znalezienia w lornetce. Jej około 80 gwiazd ułożonych jest w uderzającym kształcie klina lub motyla i zawiera kilka gorących niebieskich supergigantów, co czyni ją jedną z bardziej atrakcyjnych gromad otwartych na zimowym niebie.",
@@ -1336,7 +1396,8 @@
    "fun_fact": "47 Tucanae to kosmiczna fabryka pulsarów: astronomowie znaleźli w niej co najmniej 35 pulsarów milisekundowych wirujących setki razy na sekundę — więcej niż w jakimkolwiek innym znanym gromadzie kulistej — wynik bliskich spotkań gwiazd, które odnawiają stare gwiazdy neutronowe, przyspieszając ich rotację.",
    "distance": "~14 500 lat świetlnych",
    "size": "~120 lat świetlnych średnicy",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Obok Małego Obłoku Magellana gołym okiem wygląda jak rozmyta gwiazda. Przez lornetkę widać jasną, zwartą kulę światła."
   },
   "dso/ngc_2903": {
    "description": "NGC 2903 to jasna galaktyka spiralna z poprzeczką w konstelacji Lwa, często nazywana \"obiektem Messiera, który Messier pominął\" — jest jedną z najbardziej widocznych galaktyk na niebie, która nie znalazła się w jego słynnym katalogu. Przy jasności 8,9 jest łatwo widoczna w lornetce i wykazuje piękną strukturę spiralną w teleskopach o średniej mocy.",
@@ -1350,35 +1411,40 @@
    "fun_fact": "W 1864 roku astronom William Huggins skierował spektroskop na Mgławicę Oko Kota i odkrył, że składa się z świecącego gazu, a nie z nierozdzielonych gwiazd — po raz pierwszy potwierdzono naturę jakiejkolwiek mgławicy planetarnej. To odkrycie założyło dziedzinę spektroskopii mgławic i obalił panujący pogląd, że wszystkie mgławice to odległe gromady gwiazd.",
    "distance": "~3 300 lat świetlnych",
    "size": "~0,5 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Mały teleskop ukazuje maleńką niebieskozieloną tarczkę, jaśniejszą niż większość mgławic planetarnych."
   },
   "dso/north_america_nebula": {
    "description": "Mgławica Ameryka Północna (NGC 7000) to duża mgławica emisyjna w gwiazdozbiorze Łabędzia, której kształt niezwykle przypomina kontynent Ameryki Północnej, wraz z regionem Zatoki Meksykańskiej. Rozciąga się na około 120 minut łuku — mniej więcej cztery razy średnicę pełni Księżyca — i znajduje się w odległości około 2600 lat świetlnych, a jej szerokość wynosi ponad 100 lat świetlnych.",
    "fun_fact": "Pomimo wielkości gwiazdowej 4, mgławica jest zbyt duża i rozproszona, aby zobaczyć ją gołym okiem na większości nieb — jednak fotografuje się pięknie, ujawniając Ścianę Łabędzia, gęsty łuk intensywnego powstawania gwiazd wzdłuż jej południowej krawędzi.",
    "distance": "~2 590 lat świetlnych",
    "size": "~140 lat świetlnych średnicy",
-   "image_credit": "Giuseppe Donatiello/CC0"
+   "image_credit": "Giuseppe Donatiello/CC0",
+   "observing_note": "W pobliżu Deneba – duża, bardzo słaba poświata w kształcie Ameryki Północnej, która wymaga naprawdę ciemnego nieba. Jest zbyt duża dla większości teleskopów."
   },
   "dso/omega_centauri": {
    "description": "Omega Centauri jest największym i najbardziej masywnym gromadzeniem kulistym krążącym wokół Drogi Mlecznej, zawierającym około 10 milionów gwiazd upakowanych w sferę o średnicy około 150 lat świetlnych. Jest łatwo widoczna gołym okiem jako rozmyta gwiazda w Centaurze i rozkłada się na zapierającą dech w piersiach kulę gwiazd przez lornetkę lub każdy teleskop.",
    "fun_fact": "W przeciwieństwie do typowych gromad kulistych, Omega Centauri zawiera gwiazdy o wielu różnych wiekach i składach chemicznych — znak, że może to być obnażone jądro galaktyki karłowatej, która została rozerwana i pochłonięta przez Drogę Mleczną miliardy lat temu. Może nawet zawierać centralną czarną dziurę o pośredniej masie.",
    "distance": "17090 lat świetlnych",
    "size": "~150 lat świetlnych średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Największa gromada kulista na niebie. Gołym okiem to rozmyta gwiazda, w lornetce duża okrągła poświata, a w teleskopie mnóstwo gwiazd."
   },
   "dso/saturn_nebula": {
    "description": "Mgławica Saturna to mgławica planetarna w Wodnika, nazwana ze względu na jej podobieństwo do planety Saturn — rozszerzenia zwane ansae wystawają z obu stron jak uchwyty pierścieni, widoczne w teleskopach o umiarkowanej mocy. Przy wielkości 8,0 jest jedną z najjaśniejszych mgławic planetarnych na niebie i wykazuje złożoną strukturę w większych instrumentach.",
    "fun_fact": "William Herschel odkrył Mgławicę Saturna w 1782 roku i zauważył jej podobieństwo do Saturna. Nowoczesne obserwacje ujawniają co najmniej cztery odrębne powłoki gazu otaczające centralnego białego karła, odzwierciedlające wiele epizodów utraty masy w ostatnich etapach życia gwiazdy.",
    "distance": "~5000 lat świetlnych",
    "size": "~1 rok świetlny średnicy",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "W teleskopie widać mały, jasny, niebieskozielony owal. Większe teleskopy ukazują słabe wypustki, którym zawdzięcza swoją nazwę."
   },
   "dso/sculptor_galaxy": {
    "description": "Galaktyka Rzeźbnika jest jedną z najjaśniejszych i najpiękniejszych galaktyk spiralnych widzianych krawędzią z Ziemi, pojawiając się jako wydłużona poświata w południowym gwiazdozbiorze Rzeźbnika. Jest jedną z najbliższych galaktyk wybuchowych — galaktyką przechodzącą intensywny wybuch formacji gwiazd — widoczną dla astronomów amatorów z lornetkami z ciemnych nieba.",
    "fun_fact": "Galaktyka Rzeźbnika jest jednym z najjaśniejszych członków Grupy Rzeźbnika — grupy galaktyk najbliższej naszej Grupie Lokalnej. Jej centralna strefa wybuchu gwiezdnego produkuje nowe gwiazdy w tempie kilkakrotnie wyższym niż Droga Mleczna, napędzane poprzednimi interakcjami z sąsiednimi galaktykami.",
    "distance": "11,4 miliona lat świetlnych",
    "size": "~90000 lat świetlnych średnicy",
-   "image_credit": "ESO/VST"
+   "image_credit": "ESO/VST",
+   "observing_note": "Pod ciemnym niebem przez lornetkę widać słabą, wydłużoną smugę. Teleskop ukazuje długi, plamisty owal."
   },
   "dso/sgr_a_star": {
    "description": "Sagittarius A* (Sgr A*) to supermasywna czarna dziura w centrum Drogi Mlecznej, położona 26 000 lat świetlnych od nas w kierunku Strzelca. Mając masę około 4 milionów mas słonecznych skompresowaną w obszar mniejszy niż nasz Układ Słoneczny, jest tak gęsta, że nawet światło nie może uciec z jej horyzontu zdarzeń.",
@@ -1392,7 +1458,8 @@
    "fun_fact": "Badając zmienne gwiazdy Cefeidy w Małym Obłoku Magellana w latach 1908–12, Henrietta Swan Leavitt odkryła prawo okres-jasność — przełom, który po raz pierwszy pozwolił astronomom mierzyć odległości w całym wszechświecie!",
    "distance": "200 000 lat świetlnych",
    "size": "7000 lat świetlnych średnicy",
-   "image_credit": "ESO/VISTA VMC"
+   "image_credit": "ESO/VISTA VMC",
+   "observing_note": "Mały obłoczek światła widoczny gołym okiem pod ciemnym południowym niebem: sąsiednia galaktyka oddalona o około 200 000 lat świetlnych."
   },
   "dso/t_crb": {
    "description": "T Coronae Borealis (T CrB) to zmienna nowa w gwiazdozbiorze Korony Północnej — układ podwójny złożony z czerwonego olbrzyma i białego karła. Biały karzeł okresowo gromadzi wystarczającą ilość wodoru od swojego towarzysza, aby wyzwolić wybuch termonuklearny.",
@@ -1405,7 +1472,8 @@
    "fun_fact": "Gdyby Mgławica Tarantula była tak bliska jak Mgławica Oriona, byłaby wystarczająco jasna, aby rzucać cienie w nocy i zajmowałaby połowę widocznego nieba!",
    "distance": "163 000 lat świetlnych",
    "size": "600 lat świetlnych średnicy",
-   "image_credit": "ESO/R. Fosbury/ST-ECF"
+   "image_credit": "ESO/R. Fosbury/ST-ECF",
+   "observing_note": "Rozmyty węzeł w Wielkim Obłoku Magellana, wystarczająco jasny, by zobaczyć go przez lornetkę, choć leży w innej galaktyce."
   },
   "dso/ton_618": {
    "description": "TON 618 to hiperjasny kwazar w pobliżu granicy gwiazdozbiorów Psów Gończych i Wark Hery, napędzany przez jedną z największych znanych czarnych dziur, szacowaną na około 40 miliardów mas Słońca. Gdy gaz opada do wnętrza, kwazar świeci światłem odpowiadającym w przybliżeniu 140 bilionom Słońc.",
@@ -1739,7 +1807,8 @@
    "size": "7,3 promieni Słońca",
    "mass": "6,7 mas Słońca",
    "spectral_class": "B6 Vep",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Koniec długiej rzeki Erydan, jasna błękitnobiała gwiazda nieba południowego."
   },
   "star/acrux": {
    "description": "Acrux (Alfa Crucis) to najjaśniejsza gwiazda Krzyża Południa i trzynasta najjaśniejsza gwiazda na niebie.",
@@ -1748,7 +1817,8 @@
    "size": "7,8 promieni Słońca",
    "mass": "18 mas Słońca",
    "spectral_class": "B0.5 IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Podstawa Krzyża Południa i jego najjaśniejsza gwiazda. Mały teleskop rozdziela ją na dwie."
   },
   "star/adhara": {
    "description": "Adhara (Epsilon Canis Majoris) to druga najjaśniejsza gwiazda w gwiazdozbiorze Wielkiego Psa, po Syriuszu.",
@@ -1775,7 +1845,8 @@
    "size": "44 promieni Słońca",
    "mass": "1,2 mas Słońca",
    "spectral_class": "K5+ III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Pomarańczowe oko Byka, na jednym z końców Hiad w kształcie litery V."
   },
   "star/alderamin": {
    "description": "Alderamin to najjaśniejsza gwiazda w Cepheusie (Królu). Jej nazwa pochodzi z arabskiego i oznacza \"prawe ramię\".",
@@ -1811,7 +1882,8 @@
    "size": "2,7 promieni Słońca",
    "mass": "3,2 mas Słońca",
    "spectral_class": "B8 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "„Gwiazda Demona” w Perseuszu. Co 2 dni i 21 godzin jej jasność spada na kilka godzin do jednej trzeciej, gdy przechodzi przed nią słabszy towarzysz."
   },
   "star/alhena": {
    "description": "Alhena oznacza stopę Polluksa, jednego z bliźniaków w Bliźniętach. To jasna biała gwiazda podolbrzym i jedna z najbardziej widocznych gwiazd Bliźniąt.",
@@ -1901,7 +1973,8 @@
    "size": "1,8 promieni Słońca",
    "mass": "1,8 mas Słońca",
    "spectral_class": "A7 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Południowy wierzchołek Trójkąta Letniego, ze słabszą gwiazdą blisko po obu stronach."
   },
   "star/ankaa": {
    "description": "Ankaa to najjaśniejsza gwiazda w Feniksie, gwiazdozbiorze najlepiej widocznym z Półkuli Południowej. Jego nazwa pochodzi z arabskiego słowa oznaczającego \"feniks\".",
@@ -1919,7 +1992,8 @@
    "size": "~680 promieni Słońca",
    "mass": "~12 mas Słońca",
    "spectral_class": "M1.5 Iab",
-   "image_credit": "ESO/K. Ohnaka"
+   "image_credit": "ESO/K. Ohnaka",
+   "observing_note": "Czerwone serce Skorpiona. Nazwa ta oznacza „rywal Marsa”, a gwiazda potrafi wyglądać równie czerwono jak ta planeta."
   },
   "star/arcturus": {
    "description": "Arktur to najjaśniejsza gwiazda na półkuli północnej, pomarańczowy olbrzym w gwiazdozbiorze Wolarza (Boötes).",
@@ -1928,7 +2002,8 @@
    "size": "26 promieni Słońca",
    "mass": "1,1 mas Słońca",
    "spectral_class": "K1.5 III",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Podążaj za krzywizną dyszla Wielkiego Wozu: „łukiem do Arktura”. Jego ciepły, pomarańczowy kolor łatwo dostrzec."
   },
   "star/arneb": {
    "description": "Arneb to najjaśniejsza gwiazda w Lepusie (Zając), konstelacji kucającej pod stopami Oriona. To rzadki biały supergigant.",
@@ -1946,7 +2021,8 @@
    "size": "~900 promieni Słońca",
    "mass": "~12 mas Słońca",
    "spectral_class": "M1-M2 Iab",
-   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella"
+   "image_credit": "ALMA (ESO/NAOJ/NRAO)/E. O'Gorman/P. Kervella",
+   "observing_note": "Ramię Oriona. Porównaj jej pomarańczowoczerwoną barwę z błękitnobiałym Rigelem w przeciwnym rogu Oriona."
   },
   "star/canopus": {
    "description": "Kanopus to druga najjaśniejsza gwiazda na nocnym niebie. Jest widoczna głównie z półkuli południowej.",
@@ -1955,7 +2031,8 @@
    "size": "72 promieni Słońca",
    "mass": "8,0 mas Słońca",
    "spectral_class": "A9 II",
-   "image_credit": "ESO"
+   "image_credit": "ESO",
+   "observing_note": "Druga najjaśniejsza gwiazda na nocnym niebie, lśniąco biała, najlepiej widoczna z półkuli południowej."
   },
   "star/capella": {
    "description": "Kapella to najjaśniejsza gwiazda w gwiazdozbiorze Woźnicy i szósta najjaśniejsza na nocnym niebie. W rzeczywistości jest to układ czterech gwiazd.",
@@ -1964,7 +2041,8 @@
    "size": "12 promieni Słońca",
    "mass": "2,6 mas Słońca",
    "spectral_class": "G3 III + G0 III",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Jasna żółta gwiazda o tej samej barwie co Słońce, wysoko nad głową w zimowe wieczory na północy."
   },
   "star/caph": {
    "description": "Caph to druga najjaśniejsza gwiazda w Kasjopeji, tworząca prawy punkt ikonicznego kształtu litery W. Jej nazwa oznacza \"dłoń\" w języku arabskim.",
@@ -1982,7 +2060,8 @@
    "size": "2,4 promieni Słońca",
    "mass": "2,8 mas Słońca",
    "spectral_class": "A1 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Jeden z bliźniaków w gwiazdozbiorze Bliźniąt, obok jaśniejszego Polluksa. Mały teleskop rozdziela go na dwie bliskie białe gwiazdy."
   },
   "star/deneb": {
    "description": "Deneb wyznacza ogon Łabędzia (Cygnus). Jest częścią asteryzmu Trójkąta Letniego razem z Wegą i Altairem.",
@@ -1991,7 +2070,8 @@
    "size": "~200 promieni Słońca",
    "mass": "~19 mas Słońca",
    "spectral_class": "A2 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Ogon Łabędzia i najsłabszy wierzchołek Trójkąta Letniego, a jednak dziesiątki tysięcy razy jaśniejszy od Słońca. Wydaje się słaby tylko dlatego, że jest tak daleko."
   },
   "star/denebola": {
    "description": "Denebola wyznacza ogon Lwa (Leo). Jej nazwa dosłownie oznacza po arabsku „ogon lwa\".",
@@ -2050,7 +2130,8 @@
    "size": "1,8 promieni Słońca",
    "mass": "1,9 mas Słońca",
    "spectral_class": "A3 V",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Samotna jasna gwiazda nisko na południowym niebie, bez jasnych sąsiadów, dzięki czemu łatwo ją rozpoznać."
   },
   "star/hadar": {
    "description": "Hadar (Beta Centauri) to druga najjaśniejsza gwiazda w gwiazdozbiorze Centaura i jedenasta najjaśniejsza na nocnym niebie.",
@@ -2277,7 +2358,8 @@
    "size": "~44 promieni Słońca",
    "mass": "~5,4 mas Słońca",
    "spectral_class": "F7 Ib",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Aby ją znaleźć, poprowadź wzrok wzdłuż dwóch skrajnych gwiazd czworoboku Wielkiego Wozu. Przez całą noc prawie się nie porusza, podczas gdy wszystkie inne gwiazdy krążą wokół niej."
   },
   "star/pollux": {
    "description": "Polluks to jaśniejsza z gwiazd-bliźniaków w gwiazdozbiorze Bliźniąt. W przeciwieństwie do Kastora, jest to pojedynczy pomarańczowy olbrzym.",
@@ -2313,7 +2395,8 @@
    "size": "4,4 promieni Słońca",
    "mass": "3,8 mas Słońca",
    "spectral_class": "B8 IVn",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Jasna gwiazda u podstawy odwróconego znaku zapytania tworzącego głowę Lwa."
   },
   "star/rigel": {
    "description": "Rigel to niebieski nadolbrzym wyznaczający stopę Oriona. Mimo że jest dalej niż Betelgeza, świeci podobnie jasno.",
@@ -2322,7 +2405,8 @@
    "size": "~79 promieni Słońca",
    "mass": "~23 mas Słońca",
    "spectral_class": "B8 Ia",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Błękitnobiała stopa Oriona. Porównaj jej barwę z pomarańczowoczerwoną Betelgezą po przeciwnej stronie gwiazdozbioru."
   },
   "star/rigil_kentaurus_a": {
    "description": "Alfa Centauri to najbliższy Słońcu układ gwiazdowy, składający się z trzech gwiazd, w tym Proxima Centauri.",
@@ -2376,7 +2460,8 @@
    "size": "1,7 promieni Słońca",
    "mass": "2,1 mas Słońca",
    "spectral_class": "A1V",
-   "image_credit": "NASA/ESA/Hubble"
+   "image_credit": "NASA/ESA/Hubble",
+   "observing_note": "Najjaśniejsza gwiazda na nocnym niebie. Nisko nad horyzontem migocze kolorowymi błyskami, gdy powietrze załamuje jej światło."
   },
   "star/spica": {
    "description": "Spika to najjaśniejsza gwiazda w gwiazdozbiorze Panny i jedna z 20 najjaśniejszych gwiazd na nocnym niebie. Jest to układ podwójny.",
@@ -2385,7 +2470,8 @@
    "size": "7,5 promieni Słońca",
    "mass": "11 mas Słońca",
    "spectral_class": "B1 III-IV",
-   "image_credit": "ESO/Digitized Sky Survey 2"
+   "image_credit": "ESO/Digitized Sky Survey 2",
+   "observing_note": "Podążaj wzdłuż dyszla Wielkiego Wozu do Arktura, a potem „pędź do Spiki”, błękitnobiałej gwiazdy."
   },
   "star/unukalhai": {
    "description": "Unukalhai jest najjaśniejszą gwiazdą w Serpens Caput (Głowa Węża). Jego nazwa oznacza \"szyję węża\" w języku arabskim.",
@@ -2403,7 +2489,8 @@
    "size": "2,4 promieni Słońca",
    "mass": "2,1 mas Słońca",
    "spectral_class": "A0V",
-   "image_credit": "Stephen Rahn (CC0)"
+   "image_credit": "Stephen Rahn (CC0)",
+   "observing_note": "Olśniewająca błękitnobiała gwiazda. Przez lornetkę widać tuż obok niej mały równoległobok Lutni."
   },
   "star/vindemiatrix": {
    "description": "Vindemiatrix to trzecia najjaśniejsza gwiazda w Pannie (Dziewicy). Jej nazwa oznacza \"zbierającą winogrona\" w łacinie.",

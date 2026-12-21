@@ -1,6 +1,10 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <resources>
+    <string name="whats_new_content" translation_description="HTML content listing new features in this release, shown in the What's new dialog and appended to the Help screen. Please do not change the &lt; and &gt; markup."><![CDATA[<h1>Dawn: plan your night</h1> <h2>A new Tonight view</h2> <p>See when the Sun sets, when it gets properly dark and what\'s up through the night, with a pick of something worth looking for and what you\'ll need to see it.</p> <h2>Redesigned info cards</h2> <p>Bigger photos you can open full screen, with tonight\'s details, upcoming events and fun facts laid out more clearly.</p> <h2>And more</h2> <p>Search the image gallery, tap any labelled object on the map to learn about it, plus assorted fixes.</p>]]></string>
+    <string name="whats_new_content_ios" translation_description="HTML content for the iPhone release, shown in the What's new screen and the post-update dialog in place of the longer release notes of earlier versions. Please do not change the &lt; and &gt; markup."><![CDATA[<h1>What\'s new on iPhone and iPad</h1> <ul> <li><b>A new Tonight view:</b> see when the Sun sets, when it gets properly dark and what\'s up through the night, with a pick of something worth looking for and what you\'ll need to see it.</li> <li><b>Redesigned info cards:</b> bigger photos you can open full screen, with tonight\'s details, upcoming events and fun facts laid out more clearly.</li> <li><b>And more:</b> search the image gallery, tap any labelled object on the map to learn about it, plus assorted fixes.</li> </ul>]]></string>
+    <!-- tm:omitted name="whats_new_release_name" reason="identical_to_source" -->
     <!-- tm:omitted name="whats_new_ios_announcement" reason="identical_to_source" -->
     <!-- tm:omitted name="whats_new_support_link" reason="identical_to_source" -->
     <!-- tm:omitted name="whats_new_support_coffee" reason="identical_to_source" -->
+    <!-- tm:omitted name="beta_user_help_text" reason="identical_to_source" -->
 </resources>
