@@ -1,12 +1,10 @@
-import { CIRCUIT_OPEN_SECONDS, type UpstreamResult } from "./limiter";
+import { CIRCUIT_OPEN_SECONDS, UPSTREAM_TIMEOUT_SECONDS, type UpstreamResult } from "./limiter";
 
 export { UpstreamLimiter } from "./limiter";
 
 // Never log here: the URL holds the user's grid cell. See README.md, "Logging must stay off".
 
 const CACHE_SECONDS = 3 * 60 * 60;
-/** Under the app's own 5 s limit, so that it hears about the failure. */
-const UPSTREAM_TIMEOUT_MS = 4_000;
 const LIMITER_DOWN_RETRY_SECONDS = 5 * 60;
 const USER_AGENT = "SkyMap-api/1.0 (+https://getskymap.app)";
 const CREDIT = { text: "Weather data by Open-Meteo.com", url: "https://open-meteo.com/" };
@@ -39,6 +37,7 @@ type Outcome =
   | "upstream_rate_limited"
   | "capped"
   | "circuit_open"
+  | "busy"
   | "internal_error";
 
 interface Answer {
@@ -96,7 +95,7 @@ async function fetchAndCache(cell: Cell, key: string, env: Env): Promise<Answer>
   const forecast = await fetchForecast(cell);
   const result: UpstreamResult = typeof forecast === "string" ? forecast : "ok";
   try {
-    await limiter.report(result);
+    await limiter.report(permit.lease, result);
   } catch {
     // The call is already counted, and its answer is still good.
   }
@@ -145,7 +144,7 @@ async function fetchForecast({ lat, lon }: Cell): Promise<Forecast | "failed" | 
     const response = await fetch(url, {
       headers: { "User-Agent": USER_AGENT },
       redirect: "manual",
-      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_MS),
+      signal: AbortSignal.timeout(UPSTREAM_TIMEOUT_SECONDS * 1000),
     });
     if (response.status !== 200) {
       await response.body?.cancel();

@@ -147,6 +147,9 @@ describe("cache", () => {
 
 describe("upstream failure", () => {
   const good = upstreamBody();
+  const shifted = (seconds: number) => ({
+    hourly: { ...good.hourly, time: good.hourly.time.map((t) => t + seconds) },
+  });
   it.each([
     ["not JSON", () => new Response("<html>")],
     ["null", () => Response.json(null)],
@@ -161,6 +164,8 @@ describe("upstream failure", () => {
       "times as text",
       () => Response.json({ hourly: { ...good.hourly, time: Array(HOURS).fill("2026-12-22T00:00") } }),
     ],
+    ["hours not starting on the hour", () => Response.json(shifted(1800))],
+    ["hours starting at 0", () => Response.json(shifted(-START))],
     [
       "a gap in the hours",
       () => {
@@ -186,6 +191,23 @@ describe("upstream failure", () => {
     });
     expect((await get(LONDON)).status).toBe(502);
     expect(timeout).toHaveBeenCalledWith(4_000);
+  });
+
+  it("still answers when the report is lost", async () => {
+    const report = vi.fn(() => Promise.reject(new Error("unreachable")));
+    const LIMITER = {
+      getByName: () => ({ acquire: async () => ({ allowed: true, lease: "a" }), report }),
+    } as unknown as Env["LIMITER"];
+    expect((await get(LONDON, undefined, { LIMITER })).status).toBe(200);
+    expect(report).toHaveBeenCalledWith("a", "ok");
+    expect(outcomes).toEqual(["upstream_ok"]);
+  });
+
+  it("still answers when the cache can't be written", async () => {
+    const put = vi.spyOn(caches.default, "put").mockRejectedValue(new Error("full"));
+    expect((await get(LONDON)).status).toBe(200);
+    expect(put).toHaveBeenCalledTimes(1);
+    expect(outcomes).toEqual(["upstream_ok"]);
   });
 
   it("calls nobody when the limiter can't be reached", async () => {
@@ -216,11 +238,12 @@ describe("privacy", () => {
   });
 });
 
-it("an unmocked request fails instead of reaching the network", async () => {
+it("an unmocked request is stopped by the network block", async () => {
   vi.unstubAllGlobals();
-  const reached = await fetch("https://api.open-meteo.com/v1/forecast").then(
-    (r) => r.ok,
-    () => false,
+  const result = await fetch("https://example.com/").then(
+    async (r) => `${r.status} ${await r.text()}`,
+    (e: unknown) => String(e),
   );
-  expect(reached).toBe(false);
+  expect(result).toContain("Tests must not use the network");
+  expect(result).not.toMatch(/^200/);
 });

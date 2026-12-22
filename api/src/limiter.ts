@@ -4,26 +4,38 @@ const MINUTE = 60;
 const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-// Below Open-Meteo's free limits of 600 a minute, 5,000 an hour and 10,000 a day. Longest first,
-// so that a refusal reports the longest wait. Windows are aligned to the UTC clock.
+// Below Open-Meteo's free limits of 600 a minute, 5,000 an hour and 10,000 a day. Windows are aligned
+// to the UTC clock, so the minute cap is half the limit: two adjacent windows total at most 600.
+// Longest first, so that a refusal reports the longest wait.
 export const CAPS = [
   { seconds: DAY, max: 9_000 },
   { seconds: HOUR, max: 4_500 },
-  { seconds: MINUTE, max: 500 },
+  { seconds: MINUTE, max: 300 },
 ] as const;
 
 export const MAX_CONSECUTIVE_FAILURES = 5;
 export const CIRCUIT_OPEN_SECONDS = HOUR;
 
+// Open-Meteo allows a free client 1 running call and 5 in total, and sees this Worker as one client.
+// A sixth would get a 429, which stops all calls for an hour.
+export const MAX_IN_FLIGHT = 4;
+/** Under the app's own 5 s limit, so that it hears about the failure. */
+export const UPSTREAM_TIMEOUT_SECONDS = 4;
+/** Outlasts the call, so a lease expires only if its report was lost. */
+export const LEASE_SECONDS = UPSTREAM_TIMEOUT_SECONDS + 2;
+export const BUSY_RETRY_SECONDS = 5;
+
 export type Permit =
-  | { allowed: true }
-  | { allowed: false; reason: "capped" | "circuit_open"; retryAfter: number };
+  | { allowed: true; lease: string }
+  | { allowed: false; reason: "capped" | "circuit_open" | "busy"; retryAfter: number };
 
 export type UpstreamResult = "ok" | "failed" | "rate_limited";
 
 export interface LimiterState {
   /** One per entry in CAPS; `window` is the number of whole windows since the epoch. */
   counts: { window: number; calls: number }[];
+  /** Calls in flight; `expires` is in epoch seconds. */
+  leases: { id: string; expires: number }[];
   consecutiveFailures: number;
   /** Epoch seconds; upstream calls are refused before this. */
   openUntil: number;
@@ -34,7 +46,10 @@ export interface LimiterState {
  * instance worldwide. Its methods never await, so concurrent requests can't interleave in them.
  */
 export class UpstreamLimiter extends DurableObject<Env> {
-  /** Call before each upstream request; an allowed call is counted whether or not it succeeds. */
+  /**
+   * Call before each upstream request, and pass the lease to `report` after it. An allowed call is
+   * counted whether or not it succeeds.
+   */
   acquire(): Permit {
     const now = Date.now() / 1000;
     const state = this.load();
@@ -55,16 +70,23 @@ export class UpstreamLimiter extends DurableObject<Env> {
       }
     }
 
+    const leases = state.leases.filter(({ expires }) => expires > now);
+    if (leases.length >= MAX_IN_FLIGHT) {
+      return { allowed: false, reason: "busy", retryAfter: BUSY_RETRY_SECONDS };
+    }
+
+    const lease = crypto.randomUUID();
     for (const count of counts) count.calls++;
-    this.save({ ...state, counts });
-    return { allowed: true };
+    this.save({ ...state, counts, leases: [...leases, { id: lease, expires: now + LEASE_SECONDS }] });
+    return { allowed: true, lease };
   }
 
-  report(result: UpstreamResult): void {
-    const state = this.load();
+  /** A late or repeated report finds no lease of its own, and so releases nothing. */
+  report(lease: string, result: UpstreamResult): void {
+    const loaded = this.load();
+    const state = { ...loaded, leases: loaded.leases.filter(({ id }) => id !== lease) };
     if (result === "ok") {
-      // Skips the write in the usual case, to save the free plan's row writes.
-      if (state.consecutiveFailures > 0) this.save({ ...state, consecutiveFailures: 0 });
+      this.save({ ...state, consecutiveFailures: 0 });
       return;
     }
     const consecutiveFailures = state.consecutiveFailures + 1;
@@ -80,6 +102,7 @@ export class UpstreamLimiter extends DurableObject<Env> {
     return (
       this.ctx.storage.kv.get<LimiterState>("state") ?? {
         counts: [],
+        leases: [],
         consecutiveFailures: 0,
         openUntil: 0,
       }

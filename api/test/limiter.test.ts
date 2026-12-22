@@ -1,7 +1,18 @@
 import { evictDurableObject } from "cloudflare:test";
 import { describe, expect, it } from "vitest";
-import { CAPS, type LimiterState } from "../src/limiter";
-import { NOW, advanceSeconds, cell, get, limiter, outcomes, seedLimiter, setUpWorld, upstream } from "./helpers";
+import { CAPS, LEASE_SECONDS, MAX_IN_FLIGHT, type LimiterState, type Permit } from "../src/limiter";
+import {
+  NOW,
+  advanceSeconds,
+  cell,
+  get,
+  limiter,
+  outcomes,
+  seedLimiter,
+  setUpWorld,
+  upstream,
+  upstreamBody,
+} from "./helpers";
 
 setUpWorld();
 
@@ -15,23 +26,107 @@ function used(day: number, hour: number, minute: number): LimiterState {
       window: Math.floor(NOW / 1000 / seconds),
       calls: calls[i]!,
     })),
+    leases: [],
     consecutiveFailures: 0,
     openUntil: 0,
   };
 }
 
+/** Fewer than MAX_IN_FLIGHT, so that it is the cap that refuses. */
+const LEFT = 3;
 const cases = [
-  { name: "day", state: used(DAY.max - 5, 0, 0), wait: 13 * 3600 + 39 * 60 + 30 },
-  { name: "hour", state: used(HOUR.max - 5, HOUR.max - 5, 0), wait: 39 * 60 + 30 },
-  { name: "minute", state: used(MINUTE.max - 5, MINUTE.max - 5, MINUTE.max - 5), wait: 30 },
+  { name: "day", state: used(DAY.max - LEFT, 0, 0), wait: 13 * 3600 + 39 * 60 + 30 },
+  { name: "hour", state: used(HOUR.max - LEFT, HOUR.max - LEFT, 0), wait: 39 * 60 + 30 },
+  { name: "minute", state: used(MINUTE.max - LEFT, MINUTE.max - LEFT, MINUTE.max - LEFT), wait: 30 },
 ];
+
+async function lease(): Promise<string> {
+  const permit: Permit = await limiter().acquire();
+  if (!permit.allowed) throw new Error(`refused: ${permit.reason}`);
+  return permit.lease;
+}
+
+function leases(): Promise<string[]> {
+  return Promise.all(Array.from({ length: MAX_IN_FLIGHT }, lease));
+}
+
+const BUSY = { allowed: false, reason: "busy", retryAfter: 5 };
+
+describe("calls in flight", () => {
+  it("are at most four; the rest are refused without opening the circuit", async () => {
+    let finish!: () => void;
+    const finished = new Promise<void>((resolve) => (finish = resolve));
+    upstream.mockImplementation(async () => {
+      await finished;
+      return Response.json(upstreamBody());
+    });
+    const pending = Array.from({ length: 30 }, (_, i) =>
+      get(cell(i)).then((response) => {
+        // Every refusal arrives while the allowed calls are still waiting.
+        if (outcomes.length === 26) finish();
+        return response;
+      }),
+    );
+    const responses = await Promise.all(pending);
+
+    expect(upstream).toHaveBeenCalledTimes(4);
+    expect(responses.filter((r) => r.status === 200)).toHaveLength(4);
+    const refused = responses.filter((r) => r.status === 503);
+    expect(refused).toHaveLength(26);
+    for (const r of refused) expect(r.headers.get("Retry-After")).toBe("5");
+    expect(outcomes.slice(0, 26)).toEqual(Array(26).fill("busy"));
+
+    expect((await get(cell(30))).status).toBe(200);
+  });
+
+  it.each(["ok", "failed"] as const)("are released by a report of '%s'", async (result) => {
+    const [first] = await leases();
+    expect(await limiter().acquire()).toEqual(BUSY);
+    await limiter().report(first!, result);
+    await lease();
+    expect(await limiter().acquire()).toEqual(BUSY);
+  });
+
+  it("a refusal is not counted as a call", async () => {
+    await seedLimiter(used(DAY.max - MAX_IN_FLIGHT - 1, 0, 0));
+    const [first] = await leases();
+    for (let i = 0; i < 3; i++) expect(await limiter().acquire()).toEqual(BUSY);
+    await limiter().report(first!, "ok");
+    await lease();
+    expect(await limiter().acquire()).toMatchObject({ reason: "capped" });
+  });
+
+  it("a lost report frees its place when the lease expires", async () => {
+    await leases();
+    advanceSeconds(LEASE_SECONDS - 1);
+    expect(await limiter().acquire()).toEqual(BUSY);
+    advanceSeconds(1);
+    await lease();
+  });
+
+  it("a late report does not release another call's lease", async () => {
+    const [late] = await leases();
+    advanceSeconds(LEASE_SECONDS);
+    await leases();
+    await limiter().report(late!, "ok");
+    expect(await limiter().acquire()).toEqual(BUSY);
+  });
+
+  it("a repeated report does not release another call's lease", async () => {
+    const [first] = await leases();
+    await limiter().report(first!, "ok");
+    await limiter().report(first!, "ok");
+    await lease();
+    expect(await limiter().acquire()).toEqual(BUSY);
+  });
+});
 
 describe("caps", () => {
   it("has the agreed limits", () => {
     expect(CAPS).toEqual([
       { seconds: 86_400, max: 9_000 },
       { seconds: 3_600, max: 4_500 },
-      { seconds: 60, max: 500 },
+      { seconds: 60, max: 300 },
     ]);
   });
 
@@ -39,35 +134,33 @@ describe("caps", () => {
     await seedLimiter(state);
     const responses = await Promise.all(Array.from({ length: 30 }, (_, i) => get(cell(i))));
 
-    expect(upstream).toHaveBeenCalledTimes(5);
-    expect(responses.filter((r) => r.status === 200)).toHaveLength(5);
+    expect(upstream).toHaveBeenCalledTimes(LEFT);
+    expect(responses.filter((r) => r.status === 200)).toHaveLength(LEFT);
     const refused = responses.filter((r) => r.status === 503);
-    expect(refused).toHaveLength(25);
+    expect(refused).toHaveLength(30 - LEFT);
     for (const r of refused) expect(r.headers.get("Retry-After")).toBe(String(wait));
-    expect(outcomes.filter((o) => o === "capped")).toHaveLength(25);
+    expect(outcomes.filter((o) => o === "capped")).toHaveLength(30 - LEFT);
   });
 
   it.each(cases)("the $name cap lifts when its window ends, not before", async ({ state, wait }) => {
     await seedLimiter(state);
-    await Promise.all(Array.from({ length: 5 }, (_, i) => get(cell(i))));
+    await Promise.all(Array.from({ length: LEFT }, (_, i) => get(cell(i))));
 
     advanceSeconds(wait - 1);
     // Later windows of the shorter caps are empty by now, so only this cap can refuse.
     expect(await limiter().acquire()).toEqual({ allowed: false, reason: "capped", retryAfter: 1 });
     advanceSeconds(1);
-    expect(await limiter().acquire()).toEqual({ allowed: true });
+    expect(await limiter().acquire()).toMatchObject({ allowed: true });
   });
 
   it("counts from zero to the minute cap", async () => {
-    const permits = await Promise.all(
-      Array.from({ length: MINUTE.max + 20 }, () => limiter().acquire()),
-    );
-    expect(permits.filter((p) => p.allowed)).toHaveLength(MINUTE.max);
+    for (let i = 0; i < MINUTE.max; i++) await limiter().report(await lease(), "ok");
+    expect(await limiter().acquire()).toMatchObject({ allowed: false, reason: "capped" });
   });
 
   it("keeps its counts when the object is evicted", async () => {
     await seedLimiter(used(DAY.max - 1, 0, 0));
-    expect(await limiter().acquire()).toEqual({ allowed: true });
+    expect(await limiter().acquire()).toMatchObject({ allowed: true });
     await evictDurableObject(limiter());
     expect(await limiter().acquire()).toMatchObject({ allowed: false, reason: "capped" });
   });
@@ -125,8 +218,9 @@ describe("circuit", () => {
   });
 
   it("a late success does not close it", async () => {
-    await limiter().report("rate_limited");
-    await limiter().report("ok");
+    const [first, second] = [await lease(), await lease()];
+    await limiter().report(first, "rate_limited");
+    await limiter().report(second, "ok");
     expect(await limiter().acquire()).toMatchObject({ allowed: false, reason: "circuit_open" });
   });
 });
