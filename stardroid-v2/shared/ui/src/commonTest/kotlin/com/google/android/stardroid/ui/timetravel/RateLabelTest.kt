@@ -19,6 +19,9 @@ import com.google.android.stardroid.ui.resources.time_travel_hour_speed
 import com.google.android.stardroid.ui.resources.time_travel_hour_speed_back
 import com.google.android.stardroid.ui.resources.time_travel_minute_speed
 import com.google.android.stardroid.ui.resources.time_travel_minute_speed_back
+import com.google.android.stardroid.ui.resources.time_travel_pause
+import com.google.android.stardroid.ui.resources.time_travel_play
+import com.google.android.stardroid.ui.resources.time_travel_play_back
 import com.google.android.stardroid.ui.resources.time_travel_second_speed
 import com.google.android.stardroid.ui.resources.time_travel_second_speed_back
 import com.google.android.stardroid.ui.resources.time_travel_stopped
@@ -28,6 +31,21 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class RateLabelTest {
+    @Test
+    fun pausedPlayPointsInTheRememberedDirectionAndSweepingShowsPause() {
+        assertEquals(
+            Res.string.time_travel_play_back,
+            playPauseGlyph(sweeping = false, playRate = -1.0),
+        )
+        assertEquals(Res.string.time_travel_play, playPauseGlyph(sweeping = false, playRate = 1.0))
+        for (rate in listOf(-1.0, 1.0)) {
+            assertEquals(
+                Res.string.time_travel_pause,
+                playPauseGlyph(sweeping = true, playRate = rate),
+            )
+        }
+    }
+
     @Test
     fun everyLadderSpeedSetOnTheClockGetsItsOwnLabel() {
         val expected =
