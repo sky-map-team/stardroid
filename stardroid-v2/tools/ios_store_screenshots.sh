@@ -1,7 +1,7 @@
 #!/bin/sh
 # Captures App Store screenshots on a simulator; see docs/play-store-screenshots.md.
 set -eu
-[ $# -eq 2 ] || { echo "usage: $0 <simulator-udid> <testShots|testSunset|testNight|testMoonGrouping>" >&2; exit 2; }
+[ $# -eq 2 ] || { echo "usage: $0 <simulator-udid> <testShots|testSunset|testNight|testTonight|testMoonGrouping>" >&2; exit 2; }
 udid=$1
 test=$2
 cd "$(dirname "$0")/../ios/SkyMap"
@@ -25,6 +25,8 @@ print(round(((16.67 - (n.hour + (n.minute + 3) / 60)) * 15 + 180) % 360 - 180, 3
 location="51.5074,$longitude"
 # Where the Moon grouping is rising at the moment that test travels to.
 [ "$test" = testMoonGrouping ] && location="5.0,134.5"
+# The simulator's clock is UTC and the Tonight sheet shows times in it, so use London.
+[ "$test" = testTonight ] && location="51.5074,-0.1278"
 # The app only picks up a simulated fix that arrives while it is running.
 (while true; do xcrun simctl location "$udid" set "$location"; sleep 3; done) &
 loop=$!
