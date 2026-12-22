@@ -21,7 +21,7 @@ export const CIRCUIT_OPEN_SECONDS = HOUR;
 export const MAX_IN_FLIGHT = 4;
 /** Under the app's own 5 s limit, so that it hears about the failure. */
 export const UPSTREAM_TIMEOUT_SECONDS = 4;
-/** Outlasts the call, so a lease expires only if its report was lost. */
+/** The extra 2 s covers the round trips to and from this object, before and after the call. */
 export const LEASE_SECONDS = UPSTREAM_TIMEOUT_SECONDS + 2;
 export const BUSY_RETRY_SECONDS = 5;
 

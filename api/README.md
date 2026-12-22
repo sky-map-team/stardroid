@@ -80,18 +80,19 @@ copy, and have no CORS headers, so other sites' pages can't read them.
    some of its own. Attach a throwaway Worker to a temporary hostname in the same zone, with only this:
 
    ```js
-   export default { fetch: () => fetch("https://httpbin.org/headers") };
+   export default { fetch: () => fetch("https://httpbin.org/headers?show_env=1") };
    ```
 
-   Open it and look for your own IP address in any header. There should be none: Cloudflare
-   [documents](https://developers.cloudflare.com/fundamentals/reference/http-headers/) a fixed address,
-   `2a06:98c0:3600::103`, in `CF-Connecting-IP` for calls to another Cloudflare zone. Then delete the
-   Worker and the hostname. If your address does appear, don't launch.
+   Keep `show_env=1`: without it httpbin hides the proxy headers, and the check can pass wrongly. Open
+   the page and look for your own address, both IPv4 and IPv6. It passes only if neither appears
+   anywhere in the output; if one does, don't launch. Then delete the Worker and the hostname.
+7. **See what the zone's analytics show.** After a few requests, open Security > Analytics for the
+   `getskymap.app` zone and note whether the query string appears. See "Logging must stay off".
 
 ## Logging must stay off
 
 The URL holds the user's grid cell, and Cloudflare's request logs would put it next to an IP address.
-When the feature ships, the app's privacy policy will say we keep no record of who asked. So:
+We don't want to keep a record of who asked. So:
 
 - `wrangler.jsonc` turns off observability, invocation logs, traces, Issues and Logpush. Keep
   them there: a deploy overrides the dashboard. New Workers have logs on by default.
@@ -102,9 +103,9 @@ When the feature ships, the app's privacy policy will say we keep no record of w
 - Never log URLs, cells or IP addresses in the code, or put them in a data point.
 
 **These settings do not cover the zone's own analytics.** Whatever `wrangler.jsonc` says, Cloudflare
-keeps a sample of the requests to `getskymap.app` hostnames, with the source IP address and the path
-and query, and so the grid cell. Anyone with analytics access to the zone can read them. Settle this
-before the privacy policy says that no record is kept.
+keeps sampled request logs for `getskymap.app` hostnames, for up to 31 days on the free plan, and its
+dashboards show the IP address and path. They may also hold the query string, and so the grid cell:
+Cloudflare's docs don't say. The cell stays in the URL, so the privacy policy must allow for this.
 
 ## Totals
 
