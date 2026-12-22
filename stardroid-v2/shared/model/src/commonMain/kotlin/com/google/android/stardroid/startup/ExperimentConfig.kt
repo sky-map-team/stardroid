@@ -66,6 +66,9 @@ enum class Experiment(val key: String) {
      * the shared image. Debug builds always have it.
      */
     AR_DEBUG_STAMP("ar_debug_stamp_enabled"),
+
+    /** The cloud forecast on the Tonight sheet, its setting and its requests (cloud-forecast.md). */
+    CLOUD_FORECAST("cloud_forecast_enabled"),
 }
 
 /** The outcome of [ExperimentConfig.fetchNow]. */
@@ -131,6 +134,7 @@ fun interface ExperimentConfig {
                     Experiment.GLES3_RENDERER -> true
                     Experiment.ANNOUNCEMENTS -> false
                     Experiment.AR_DEBUG_STAMP -> false
+                    Experiment.CLOUD_FORECAST -> false
                 }
             }
     }

@@ -324,6 +324,18 @@ class FakeSettings : Settings {
         satelliteDataEnabledState.value = enabled
     }
 
+    val cloudForecastState = MutableStateFlow(CloudForecastChoice.NOT_ASKED)
+
+    override val cloudForecast: Flow<CloudForecastChoice> = cloudForecastState
+
+    override suspend fun agreeToCloudForecast() {
+        cloudForecastState.value = CloudForecastChoice.ON
+    }
+
+    override suspend fun declineCloudForecast() {
+        cloudForecastState.value = CloudForecastChoice.OFF
+    }
+
     val labelSizeHintShownState = MutableStateFlow(false)
 
     override val labelSizeHintShown: Flow<Boolean> = labelSizeHintShownState

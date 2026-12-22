@@ -286,6 +286,17 @@ class DataStoreSettings(
         dataStore.edit { it[SATELLITE_DATA_ENABLED] = enabled }
     }
 
+    override val cloudForecast: Flow<CloudForecastChoice> =
+        enum(CLOUD_FORECAST, CloudForecastChoice.NOT_ASKED)
+
+    override suspend fun agreeToCloudForecast() {
+        dataStore.edit { it[CLOUD_FORECAST] = CloudForecastChoice.ON.name }
+    }
+
+    override suspend fun declineCloudForecast() {
+        dataStore.edit { it[CLOUD_FORECAST] = CloudForecastChoice.OFF.name }
+    }
+
     override val tonightDigestEnabled: Flow<Boolean> =
         boolean(TONIGHT_DIGEST_ENABLED, default = false)
 
@@ -454,6 +465,8 @@ class DataStoreSettings(
         private val ENABLE_ANALYTICS = booleanPreferencesKey("enable_analytics")
 
         private val SATELLITE_DATA_ENABLED = booleanPreferencesKey("satellite_data_enabled")
+
+        private val CLOUD_FORECAST = stringPreferencesKey("cloud_forecast")
 
         private val TONIGHT_DIGEST_ENABLED = booleanPreferencesKey("tonight_digest_enabled")
 
