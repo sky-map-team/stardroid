@@ -909,7 +909,8 @@ Listed in #1469; not part of this design.
 - "I saw it", starting an observing log (#1468).
 - The pick in the widget or the digest.
 - Hand-written tie-ins for anniversaries and news.
-- Weather (#1468): a new network service and a privacy-policy change.
+- Weather (#1468): a new network service and a privacy-policy change. Now designed in
+  [cloud-forecast.md](cloud-forecast.md).
 
 ## 9. Analytics
 
