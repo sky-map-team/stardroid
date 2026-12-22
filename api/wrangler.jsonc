@@ -9,7 +9,10 @@
   "observability": {
     "enabled": false,
     "logs": { "enabled": false, "invocation_logs": false },
-    "traces": { "enabled": false }
+    "traces": { "enabled": false },
+    "issues": { "enabled": false },
+    // Only matters if someone turns one of these on.
+    "redact_query_string": true
   },
   "logpush": false,
 
