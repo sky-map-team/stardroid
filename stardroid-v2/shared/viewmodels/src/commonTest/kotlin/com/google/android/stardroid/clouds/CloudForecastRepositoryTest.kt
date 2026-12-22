@@ -98,15 +98,16 @@ class CloudForecastRepositoryTest {
     private val requests get() = source.requests.size
 
     private fun TestScope.repository(
-        source: CloudForecastSource = this@CloudForecastRepositoryTest.source,
+        experiments: ExperimentConfig = flags,
+        onRequestFailed: () -> Unit = { failuresReported++ },
     ) = CloudForecastRepository(
         source = source,
         files = files,
-        experiments = flags,
+        experiments = experiments,
         settings = settings,
         startupRouter = StartupRouter(startupState, appVersion = 1),
         scope = backgroundScope,
-        onRequestFailed = { failuresReported++ },
+        onRequestFailed = onRequestFailed,
         clock = clock,
         ioContext = StandardTestDispatcher(testScheduler),
     )
@@ -305,12 +306,34 @@ class CloudForecastRepositoryTest {
         }
 
     @Test
-    fun aFailedWriteStillReturnsTheForecast() =
+    fun aForecastThatCannotBeWrittenIsKeptInMemory() =
         runTest {
             files.failWrites = true
             val repository = repository()
             assertThat(repository.fetch(LONDON)).isEqualTo(forecast())
+
+            clock.now = start + 3.hours - 1.minutes
+            assertThat(repository.fetch(LONDON)).isEqualTo(forecast())
+            assertThat(requests).isEqualTo(1)
+
+            clock.now = start + 3.hours
             assertThat(repository.cached(LONDON)).isEqualTo(CachedClouds(null, true))
+        }
+
+    @Test
+    fun aWriteThatWorksAgainReplacesTheCopyInMemory() =
+        runTest {
+            files.failWrites = true
+            val repository = repository()
+            repository.fetch(LONDON)
+            clock.now = start + 4.hours
+            files.failWrites = false
+            source.respond = { Body(body(cover = 90)) }
+            repository.fetch(LONDON)
+
+            val saved = CachedClouds(forecast(90, clock.now), false)
+            assertThat(repository.cached(LONDON)).isEqualTo(saved)
+            assertThat(repository().cached(LONDON)).isEqualTo(saved)
         }
 
     // Failures
@@ -346,6 +369,77 @@ class CloudForecastRepositoryTest {
 
     @Test
     fun aShorterRetryAfterIsObeyed() = waitsAfter(Failure(retryAfter = 1.minutes), 1.minutes)
+
+    @Test
+    fun aRetryAfterIsCutToADay() = waitsAfter(Failure(retryAfter = 1000.hours), 24.hours)
+
+    @Test
+    fun aNegativeRetryAfterCountsAsNone() = waitsAfter(Failure(retryAfter = -(1.hours)), 15.minutes)
+
+    @Test
+    fun aStoredWaitIsCutToADay() =
+        runTest {
+            files.text = "failedAt=$start\nretryAt=${start + 1000.hours}\n\n"
+            clock.now = start + 24.hours - 1.seconds
+            assertThat(repository().cached(LONDON)).isEqualTo(CachedClouds(null, false))
+            clock.now = start + 24.hours
+            assertThat(repository().cached(LONDON)).isEqualTo(CachedClouds(null, true))
+        }
+
+    @Test
+    fun aFailureStopsRequestsForEveryLocation() =
+        runTest {
+            source.respond = { Failure() }
+            val repository = repository()
+            repository.fetch(LONDON)
+
+            assertThat(repository.cached(PARIS)).isEqualTo(CachedClouds(null, false))
+            assertThat(repository.fetch(PARIS)).isNull()
+            assertThat(requests).isEqualTo(1)
+        }
+
+    /** London fails with a 6 h wait while a request for Paris, answered by [paris], is out. */
+    private fun londonsWaitOutlasts(paris: CloudForecastResponse) =
+        runTest {
+            source.respond = {
+                if (requests == 1) {
+                    delay(1.seconds).let { Failure(retryAfter = 6.hours) }
+                } else {
+                    delay(2.seconds).let { paris }
+                }
+            }
+            val repository = repository()
+            val calls = listOf(LONDON, PARIS).map { async { repository.fetch(it) } }
+            calls.forEach { it.await() }
+            assertThat(requests).isEqualTo(2)
+
+            clock.now = start + 6.hours - 1.seconds
+            for (each in listOf(repository, repository())) {
+                assertThat(each.cached(LONDON).requestFollows).isFalse()
+            }
+            clock.now = start + 6.hours
+            assertThat(repository.cached(LONDON).requestFollows).isTrue()
+        }
+
+    @Test
+    fun anotherCellsSuccessKeepsTheWait() = londonsWaitOutlasts(paris = Body(body()))
+
+    @Test
+    fun anotherCellsFailureDoesNotShortenTheWait() = londonsWaitOutlasts(paris = Failure())
+
+    @Test
+    fun aThrowingFailureHookLosesNothing() =
+        runTest {
+            val repository = repository(onRequestFailed = { error("analytics") })
+            repository.fetch(LONDON)
+            clock.now = start + 4.hours
+            source.respond = { Failure() }
+            assertThat(repository.fetch(LONDON)).isEqualTo(forecast())
+
+            clock.now = start + 5.hours
+            source.respond = { Body(body(cover = 90)) }
+            assertThat(repository.fetch(LONDON)).isEqualTo(forecast(90, clock.now))
+        }
 
     @Test
     fun aFailureIsNotRetriedOnItsOwn() =
@@ -483,9 +577,13 @@ class CloudForecastRepositoryTest {
         }
 
     @Test
-    fun theFDroidSourceYieldsNothing() =
+    fun theFDroidConfigMakesNoRequest() =
         runTest {
-            assertThat(repository(CloudForecastSource.None).fetch(LONDON)).isNull()
+            val repository = repository(experiments = ExperimentConfig.Static)
+            assertThat(repository.cached(LONDON)).isEqualTo(CachedClouds(null, false))
+            assertThat(repository.fetch(LONDON)).isNull()
+            assertThat(requests).isEqualTo(0)
+            assertThat(failuresReported).isEqualTo(0)
         }
 
     private companion object {

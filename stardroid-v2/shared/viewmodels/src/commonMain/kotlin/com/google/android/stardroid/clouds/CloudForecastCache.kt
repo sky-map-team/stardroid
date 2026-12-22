@@ -15,6 +15,7 @@ import com.google.android.stardroid.events.CloudGridCell
 import com.google.android.stardroid.events.parseCloudForecast
 import kotlinx.datetime.Instant
 import kotlin.time.Duration
+import kotlin.time.Duration.Companion.hours
 
 /** The last forecast downloaded, for the grid cell [cellKey]. */
 internal data class CloudCopy(
@@ -33,13 +34,24 @@ internal data class CloudCopy(
     fun age(now: Instant): Duration? = sinceDownload(now)?.let { maxOf(it, now - forecast.fetched) }
 }
 
-/** No requests from [failedAt] until [retryAt]. */
-internal data class CloudWait(
+/** No requests, for any cell, from [failedAt] until [retryAt]. */
+@ConsistentCopyVisibility
+internal data class CloudWait private constructor(
     val failedAt: Instant,
     val retryAt: Instant,
 ) {
     // Before failedAt the clock has been set back, and the wait could last indefinitely.
     fun isOver(now: Instant): Boolean = now < failedAt || now >= retryAt
+
+    companion object {
+        private val LONGEST: Duration = 24.hours
+
+        /** At most a day long, so that one bad value can't turn the forecast off for weeks. */
+        operator fun invoke(
+            failedAt: Instant,
+            retryAt: Instant,
+        ) = CloudWait(failedAt, minOf(retryAt, failedAt + LONGEST))
+    }
 }
 
 internal data class CloudCacheState(
@@ -53,19 +65,20 @@ internal val CloudGridCell.key: String get() = "$lat,$lon"
 internal class CloudForecastCache(
     private val files: TextFiles,
 ) {
-    // Kept in memory too, so that a full disk doesn't mean a request on every open.
-    private var lastWait: CloudWait? = null
+    // What the file doesn't hold because a write failed, so that a full disk doesn't mean a
+    // request on every open.
+    private var unsaved: CloudCacheState? = null
 
     /** Anything missing or unreadable reads as absent. */
-    fun read(): CloudCacheState {
-        val stored = runCatching { files.read(FILE) }.getOrNull()?.let(::decode)
-        return CloudCacheState(stored?.copy, lastWait ?: stored?.wait)
-    }
+    fun read(): CloudCacheState =
+        unsaved
+            ?: runCatching { files.read(FILE) }.getOrNull()?.let(::decode)
+            ?: CloudCacheState()
 
-    /** Never throws; a failed write leaves the previous file in place. */
+    /** Never throws; if the write fails, [state] is kept for this process only. */
     fun write(state: CloudCacheState) {
-        lastWait = state.wait
-        runCatching { files.replace(FILE, encode(state)) }
+        val written = runCatching { files.replace(FILE, encode(state)) }
+        unsaved = if (written.isSuccess) null else state
     }
 
     private fun encode(state: CloudCacheState): String =

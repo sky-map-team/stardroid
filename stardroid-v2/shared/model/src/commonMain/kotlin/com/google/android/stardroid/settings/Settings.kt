@@ -369,7 +369,10 @@ interface Settings {
 
     suspend fun setSatelliteDataEnabled(enabled: Boolean)
 
-    /** Whether to send a coarse location for the cloud forecast (cloud-forecast.md §6). Opt-in. */
+    /**
+     * The user's answer on sending a coarse location for the cloud forecast: not asked yet, on or
+     * off (cloud-forecast.md §6). Only [CloudForecastChoice.ON] permits a request.
+     */
     val cloudForecast: Flow<CloudForecastChoice>
 
     /**
