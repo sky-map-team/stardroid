@@ -293,6 +293,12 @@ class DataStoreSettings(
         dataStore.edit { it[TONIGHT_DIGEST_ENABLED] = enabled }
     }
 
+    override val sharingEnabled: Flow<Boolean> = boolean(SHARING_ENABLED, default = true)
+
+    override suspend fun setSharingEnabled(enabled: Boolean) {
+        dataStore.edit { it[SHARING_ENABLED] = enabled }
+    }
+
     override val hapticFeedback: Flow<Boolean> = boolean(HAPTIC_FEEDBACK, default = true)
 
     override suspend fun setHapticFeedback(enabled: Boolean) {
@@ -458,6 +464,8 @@ class DataStoreSettings(
         private val TONIGHT_DIGEST_ENABLED = booleanPreferencesKey("tonight_digest_enabled")
 
         private val ANNOUNCEMENTS_ENABLED = booleanPreferencesKey("announcements_enabled")
+
+        private val SHARING_ENABLED = booleanPreferencesKey("sharing_enabled")
 
         private val HAPTIC_FEEDBACK = booleanPreferencesKey("haptic_feedback")
 

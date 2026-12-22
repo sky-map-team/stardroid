@@ -191,9 +191,14 @@ private fun SkyMapScreen(
     val diagnosticsPlatform = remember { iosDiagnosticsPlatform() }
     val supportEmail = stringResource(Res.string.support_email)
     val shareMessage = formattedStringResource(Res.string.support_share_message, shareLink())
+    val sharingEnabled = settingsViewModel.state.collectAsState().value.sharing
     val tonightShare =
-        remember(experiments) {
-            if (experiments.isEnabled(Experiment.SHARE_OBJECT)) tonightShareAction() else null
+        remember(experiments, sharingEnabled) {
+            if (sharingEnabled && experiments.isEnabled(Experiment.SHARE_OBJECT)) {
+                tonightShareAction()
+            } else {
+                null
+            }
         }
     LaunchedEffect(Unit) {
         // A tapped notification: back to the map (the gallery shows cards itself), then the card.
