@@ -349,9 +349,8 @@ interface Settings {
     suspend fun setAnnouncementsEnabled(enabled: Boolean)
 
     /**
-     * Every way of sending something out of the app: the Tonight/info-card share and the AR
-     * photo's share sheet. On by default; off hides the buttons and the share step. Check it
-     * from any new share feature (see social-sharing.md).
+     * Off hides every share entry point and keeps AR photos save-only. New share features must
+     * check it.
      */
     val sharingEnabled: Flow<Boolean>
 

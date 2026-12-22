@@ -144,8 +144,9 @@ fun MapRoute(
     LaunchedEffect(arModeOn) { if (!arModeOn) capture.shareLayouts = null }
     val shareFailedMessage = stringResource(R.string.share_failed_message)
     val photoSavedMessage = stringResource(R.string.photo_saved_message)
+    val saveFailedMessage = stringResource(R.string.photo_save_failed_message)
     val startShare: (String?) -> Unit = { timeLabel ->
-        mapViewModel.logMenuItem(AnalyticsEvents.SHARE_SKY_LABEL)
+        if (sharingEnabled) mapViewModel.logMenuItem(AnalyticsEvents.SHARE_SKY_LABEL)
         scope.launch {
             val map = if (arModeOn) SkyShare.captureMap(glSurfaceView) else null
             val pointingBefore = if (map != null) mapViewModel.arStampPointing() else null
@@ -195,6 +196,7 @@ fun MapRoute(
                     capture.shareLayouts =
                         SkyShare.arShareLayouts(context, map, still, scrim, timeLabel, stamp)
                 } else if (
+                    // Reached only when the AR capture failed; the non-AR path is share-only.
                     !sharingEnabled || !SkyShare.shareSky(context, glSurfaceView, timeLabel)
                 ) {
                     snackbarHostState.showSnackbar(shareFailedMessage)
@@ -341,14 +343,13 @@ fun MapRoute(
                 scope.launch(NonCancellable) {
                     // Saved so it can be shared again later; the saved copy is what is sent.
                     val saved = SkyShare.saveToGallery(context, picked)
-                    if (!sharingEnabled) {
-                        snackbarHostState.showSnackbar(
-                            if (saved != null) photoSavedMessage else shareFailedMessage,
-                        )
-                    } else if (saved != null) {
-                        SkyShare.sendUri(context, saved)
-                    } else {
-                        SkyShare.sendBitmap(context, picked)
+                    when {
+                        !sharingEnabled ->
+                            snackbarHostState.showSnackbar(
+                                if (saved != null) photoSavedMessage else saveFailedMessage,
+                            )
+                        saved != null -> SkyShare.sendUri(context, saved)
+                        else -> SkyShare.sendBitmap(context, picked)
                     }
                 }
             },
