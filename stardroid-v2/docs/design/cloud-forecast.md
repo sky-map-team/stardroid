@@ -1,6 +1,6 @@
 # Detailed Design: Cloud Forecast on the Tonight Sheet
 
-**Status: PROPOSED.** Nothing here is built. Decision numbers are unassigned.
+**Status: IN PROGRESS.** Decision numbers are unassigned.
 
 **Release:** the code merges when it is ready and ships with the flag off in whichever release is
 next. Turning the flag on is a separate decision (§11, step 5).
@@ -197,11 +197,13 @@ backups.
   old by `fetched`. It goes on being used during the wait after a failure.
 - A different cell: never used.
 - A file that can't be read, or dated in the future, counts as no cache.
+- If the file can't be written, the forecast and any wait are kept in memory instead.
 
 **After a failure.** No automatic retry. The next sheet open may try again after 15 minutes, or
-after `Retry-After` if the proxy sent one, whether shorter or longer. The wait is saved, so a
-restart doesn't end it. No answer in 5 s and an unusable answer are failures too; a closed sheet is
-not. CelesTrak's days-long circuit breaker is not needed here, because the proxy is ours and
+after `Retry-After` if the proxy sent one, whether shorter or longer, up to 24 hours; a negative one
+is ignored. The wait covers every cell, and another cell's answer never shortens it. It is saved, so
+a restart doesn't end it. No answer in 5 s and an unusable answer are failures too; a closed sheet
+is not. CelesTrak's days-long circuit breaker is not needed here, because the proxy is ours and
 protects the provider itself.
 
 **Where the code goes.**

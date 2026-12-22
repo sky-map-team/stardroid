@@ -51,7 +51,8 @@ data class CachedClouds(
  * Call it only when the Tonight sheet opens: never from a widget, worker, notification or app
  * start.
  *
- * Requests run in [scope], which must outlive the sheet: closing it must not waste a request.
+ * Requests run in [scope], which must outlive the sheet, so that closing it doesn't waste a
+ * request, and have a SupervisorJob, so that one failure can't end every later request.
  * [files] belongs in the platform's cache directory. Use one instance per process.
  */
 class CloudForecastRepository(
@@ -131,14 +132,29 @@ class CloudForecastRepository(
         val body = (response as? CloudForecastResponse.Body)?.text
         val forecast = body?.let(::parseCloudForecast)
         if (forecast != null) {
-            update { CloudCacheState(CloudCopy(cell.key, clock.now(), body, forecast)) }
+            val now = clock.now()
+            // Another cell's request may have failed meanwhile, and its wait still holds.
+            update {
+                CloudCacheState(
+                    copy = CloudCopy(cell.key, now, body, forecast),
+                    wait = it.wait?.takeUnless { wait -> wait.isOver(now) },
+                )
+            }
             return forecast
         }
 
         val now = clock.now()
-        val pause = (response as? CloudForecastResponse.Failure)?.retryAfter ?: RETRY_AFTER
-        val state = update { it.copy(wait = CloudWait(now, now + pause)) }
-        onRequestFailed()
+        val pause =
+            (response as? CloudForecastResponse.Failure)?.retryAfter?.takeUnless { it.isNegative() }
+                ?: RETRY_AFTER
+        val wait = CloudWait(now, now + pause)
+        val state =
+            update {
+                val earlier = it.wait?.takeUnless { other -> other.isOver(now) }
+                it.copy(wait = listOfNotNull(earlier, wait).maxBy(CloudWait::retryAt))
+            }
+        // Only a report: if it throws, the caller still gets its answer.
+        runCatching(onRequestFailed)
         return state.copy?.takeIf { it.cellKey == cell.key }.fallback(now)
     }
 
