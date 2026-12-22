@@ -46,6 +46,8 @@ data class CloudHour(
 data class CloudNight(
     val hours: List<CloudHour>,
     val outlook: CloudOutlook?,
+    /** [outlook] is then about the rest of the night, not all of it. */
+    val darkHasBegun: Boolean,
 )
 
 private const val CLEAR_BELOW_PERCENT = 30
@@ -56,14 +58,15 @@ private val HOUR = 1.hours
 /**
  * [forecast] across [window]: the forecast's hours, clipped to the window, and an outlook for the
  * dark ones, or the whole window if it has no dark span. An hour counts when its midpoint is
- * inside that span, and there is no outlook if any that counts has no value. Nothing at all under
- * a midnight sun.
+ * inside that span and it hasn't ended by [now], and there is no outlook once the span is over or
+ * if any hour that counts has no value. Nothing at all under a midnight sun.
  */
 fun cloudNight(
     forecast: CloudForecast,
     window: NightWindow,
+    now: Instant,
 ): CloudNight {
-    if (window.kind == NightKind.MIDNIGHT_SUN) return CloudNight(emptyList(), null)
+    if (window.kind == NightKind.MIDNIGHT_SUN) return CloudNight(emptyList(), null, false)
     val darkStart = window.darkStart
     val darkEnd = window.darkEnd
     val dark =
@@ -83,12 +86,13 @@ fun cloudNight(
         val shown = TimeSpan(maxOf(start, window.start), minOf(start + HOUR, window.end))
         hours += CloudHour(shown, cover)
         val midpoint = start + HOUR / 2
-        if (midpoint >= dark.start && midpoint < dark.end) {
+        val isLeft = start + HOUR > now && now < dark.end
+        if (isLeft && midpoint >= dark.start && midpoint < dark.end) {
             counted += CloudHour(TimeSpan(start, start + HOUR), cover)
         }
         index++
     }
-    return CloudNight(hours, outlook(counted))
+    return CloudNight(hours, outlook(counted), darkHasBegun = now >= dark.start)
 }
 
 private fun outlook(hours: List<CloudHour>): CloudOutlook? {
@@ -101,7 +105,7 @@ private fun outlook(hours: List<CloudHour>): CloudOutlook? {
 
     // maxByOrNull keeps the first of equals: the earliest of the longest runs.
     val longest =
-        indexRuns(clear, 0, clear.lastIndex)
+        indexRuns(clear)
             .filter { it.second }
             .map { it.first }
             .maxByOrNull { it.count() }

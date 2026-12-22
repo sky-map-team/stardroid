@@ -43,8 +43,12 @@ private val PLAUSIBLE_EPOCH_SECONDS = 1_577_836_800L..4_102_444_800L
 // Sixteen days, the most Open-Meteo forecasts, plus the past day.
 private const val MAX_HOURS = 17 * 24
 
+// The JSON parser recurses into arrays, and running out of stack is fatal on iOS.
+private const val MAX_DEPTH = 32
+
 /** Null for a body that is malformed or implausible; unknown fields are ignored. */
 fun parseCloudForecast(body: String): CloudForecast? {
+    if (nestsDeeperThan(body, MAX_DEPTH)) return null
     val root =
         try {
             Json.parseToJsonElement(body) as? JsonObject
@@ -69,6 +73,29 @@ fun parseCloudForecast(body: String): CloudForecast? {
     return CloudForecast(start, cover, fetched, CloudCredit(text, url))
 }
 
+/** Brackets inside strings don't nest. */
+private fun nestsDeeperThan(
+    json: String,
+    limit: Int,
+): Boolean {
+    var depth = 0
+    var inString = false
+    var escaped = false
+    for (c in json) {
+        if (inString) {
+            if (!escaped && c == '"') inString = false
+            escaped = !escaped && c == '\\'
+        } else {
+            when (c) {
+                '"' -> inString = true
+                '[', '{' -> if (++depth > limit) return true
+                ']', '}' -> depth--
+            }
+        }
+    }
+    return false
+}
+
 private fun JsonElement?.integer(): Long? =
     (this as? JsonPrimitive)?.takeUnless { it.isString }?.longOrNull
 
@@ -89,8 +116,8 @@ private fun String.isHttpsUrl(): Boolean {
 private const val CELLS_PER_DEGREE = 4
 
 /**
- * A 0.25° grid point, the only form of the location that is sent. [lat] and [lon] are the
- * query values, two decimals with a '.' in every locale.
+ * A location rounded to the 0.25° grid. [lat] and [lon] are the query values, two decimals with a
+ * '.' in every locale.
  */
 @ConsistentCopyVisibility
 data class CloudGridCell private constructor(

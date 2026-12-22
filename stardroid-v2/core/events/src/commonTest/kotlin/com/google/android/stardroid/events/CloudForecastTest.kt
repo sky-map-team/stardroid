@@ -32,7 +32,10 @@ class CloudForecastTest {
         val extended =
             body().replaceFirst("{", """{"low": [1, 2], "model": {"name": "icon"},""")
 
-        assertThat(parseCloudForecast(extended)).isEqualTo(parseCloudForecast(body()))
+        val forecast = parseCloudForecast(extended)
+
+        assertThat(forecast).isNotNull()
+        assertThat(forecast).isEqualTo(parseCloudForecast(body()))
     }
 
     @Test
@@ -77,7 +80,50 @@ class CloudForecastTest {
     }
 
     @Test
-    fun onlyAnHttpsCreditUrl_isKept() {
+    fun theEdgesOfWhatIsPlausible_areAccepted() {
+        assertThat(parseCloudForecast(body(cover = List(408) { 0 }.toString()))!!.cover)
+            .hasSize(408)
+        for (seconds in listOf(1_577_836_800L, 4_102_444_800L)) {
+            val forecast = parseCloudForecast(body(start = "$seconds", fetched = "$seconds"))!!
+
+            assertThat(forecast.start).isEqualTo(Instant.fromEpochSeconds(seconds))
+            assertThat(forecast.fetched).isEqualTo(Instant.fromEpochSeconds(seconds))
+        }
+        for (outside in listOf("1577836799", "4102444801")) {
+            assertThat(parseCloudForecast(body(start = outside))).isNull()
+            assertThat(parseCloudForecast(body(fetched = outside))).isNull()
+        }
+    }
+
+    @Test
+    fun deeplyNestedBodies_giveNull() {
+        val deep = 100_000
+        val bodies =
+            listOf(
+                "[".repeat(deep),
+                "[".repeat(deep) + "]".repeat(deep),
+                "{\"a\":".repeat(deep),
+                body(cover = "[".repeat(deep) + "]".repeat(deep)),
+                withExtra("[".repeat(deep) + "]".repeat(deep)),
+                // A closing bracket in a string must not offset the nesting.
+                "[\"]\",".repeat(deep),
+                withExtra("[".repeat(32) + "]".repeat(32)),
+            )
+
+        for (bad in bodies) assertThat(parseCloudForecast(bad)).isNull()
+    }
+
+    @Test
+    fun modestNestingAndBracketsInStrings_areAccepted() {
+        assertThat(parseCloudForecast(withExtra("[".repeat(31) + "]".repeat(31)))).isNotNull()
+        val quoted = "\"\\\"" + "[{".repeat(100) + "\\\\\""
+        assertThat(parseCloudForecast(withExtra(quoted))).isNotNull()
+    }
+
+    private fun withExtra(value: String) = body().replaceFirst("{", "{\"extra\": $value, ")
+
+    @Test
+    fun unsafeCreditUrls_areDropped() {
         val refused =
             listOf(
                 "\"http://open-meteo.com/\"",

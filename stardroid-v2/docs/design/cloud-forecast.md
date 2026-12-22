@@ -31,7 +31,11 @@ Non-goals:
   tints it like the rest.
 - **One sentence** under the card, about the dark part of the night (`darkStart` to `darkEnd` in
   `NightWindow`, or the whole window if it never gets dark). It is also added to the timeline's
-  content description, so nothing depends on seeing the shading.
+  content description, so nothing depends on seeing the shading. It describes only what is left of
+  the night: dark hours that have ended don't count, and one in progress does, so "starts the
+  night" means starting with the first hour still counted. Once dark has begun, "all night" reads
+  "for the rest of the night". After dark ends there is no sentence. The lane still covers the
+  whole night.
 - **The credit**, "Weather data by Open-Meteo.com", linked, next to the sentence. The provider
   requires a link beside the data.
 
