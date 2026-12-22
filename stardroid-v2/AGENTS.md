@@ -153,6 +153,13 @@ pipeline; that note was written before this was wired up.
   leaves nothing to translate at all — coverage stays at 100% because there is no new
   English source — so check before assuming a run is needed.
 
+## Sharing
+
+Settings → Sharing (`Settings.sharingEnabled`, default on) turns off everything that sends
+content out of the app. Any new share feature must hide its entry point when it is off — gate on
+it in addition to any experiment flag — and never launch a share sheet while it is off. See
+`docs/design/social-sharing.md`.
+
 ## Privacy
 
 [`PRIVACY_POLICY.md`](../PRIVACY_POLICY.md) says what the app collects and which services it

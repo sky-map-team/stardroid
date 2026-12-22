@@ -109,6 +109,8 @@ import com.google.android.stardroid.ui.resources.settings_section_controls
 import com.google.android.stardroid.ui.resources.settings_section_notifications
 import com.google.android.stardroid.ui.resources.settings_section_other
 import com.google.android.stardroid.ui.resources.settings_section_sensors
+import com.google.android.stardroid.ui.resources.settings_sharing
+import com.google.android.stardroid.ui.resources.settings_sharing_summary
 import com.google.android.stardroid.ui.resources.settings_shower_alerts
 import com.google.android.stardroid.ui.resources.settings_shower_alerts_summary
 import com.google.android.stardroid.ui.resources.settings_smoothing
@@ -335,6 +337,12 @@ fun SettingsScreen(
                         onCheckedChange = viewModel::setAnnouncements,
                     )
                 }
+                SwitchRow(
+                    title = stringResource(Res.string.settings_sharing),
+                    summary = stringResource(Res.string.settings_sharing_summary),
+                    checked = state.sharing,
+                    onCheckedChange = viewModel::setSharing,
+                )
                 // Relocated from the ⋮ overflow sheet: a sensor/location readout is a
                 // support tool, not something most people need most of the time, and it
                 // was crowding out Help there (Hannah's feedback, 2026-08). "Settings →
