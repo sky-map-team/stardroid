@@ -111,7 +111,7 @@ proxy answers 400 to anything out of range, off the grid, or with other paramete
 ```
 
 `start` is the first hour (epoch seconds, UTC), and `cover` is total cloud cover in percent, one
-entry per hour. The proxy asks Open-Meteo for `hourly=cloud_cover`, `past_days=1`,
+entry per hour, or `null` for an hour the provider has no value for. The proxy asks Open-Meteo for `hourly=cloud_cover`, `past_days=1`,
 `forecast_days=3`, `timeformat=unixtime`: the past day is needed because at 2 a.m. "tonight" began
 yesterday. That is one call by their counting.
 
@@ -166,6 +166,10 @@ upstream calls, errors.
 The totals go to Workers Analytics Engine: one data point per request, holding only a label for how
 the request ended (such as `cache_hit` or `capped`). The free plan allows 100,000 data points a day,
 the same as Worker requests. `api/README.md` lists the labels and how to read them.
+
+Our settings don't cover Cloudflare's own analytics for the zone. On the free plan it may keep sampled
+request logs for up to 31 days, with the IP address and path, and possibly the query, which holds the
+grid cell. The privacy policy must say so.
 
 ### Cost
 

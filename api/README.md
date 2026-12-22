@@ -57,8 +57,9 @@ copy, and have no CORS headers, so other sites' pages can't read them.
 
 1. **Workers & Pages > Create > import this repository.** Name `skymap-api` (it must match
    `wrangler.jsonc`), root directory `api`, production branch `master`, no build command, deploy
-   command `npx wrangler deploy`. Then set Settings > Build > Build watch paths to include `api/*`, so
-   that app changes don't redeploy it. Workers Analytics Engine needs no setup according to
+   command `npx wrangler deploy`. Then, in Settings > Build > Build watch paths, *replace* the
+   default include path `*` with `api/*`, so that app changes don't redeploy it. Adding `api/*` beside
+   `*` does nothing. Workers Analytics Engine needs no setup according to
    Cloudflare's [guide](https://developers.cloudflare.com/analytics/analytics-engine/get-started/): the
    dataset is created on the first write. If the first deploy still asks for it to be enabled, do that
    in the dashboard and deploy again.
@@ -88,6 +89,11 @@ copy, and have no CORS headers, so other sites' pages can't read them.
    anywhere in the output; if one does, don't launch. Then delete the Worker and the hostname.
 7. **See what the zone's analytics show.** After a few requests, open Security > Analytics for the
    `getskymap.app` zone and note whether the query string appears. See "Logging must stay off".
+8. **Check that bot protection doesn't block the app.** The app can't solve a challenge. In the
+   `getskymap.app` zone's Security settings, look at Bot Fight Mode, which covers the whole zone, and
+   at any custom, rate limiting or managed rules, Security Level and Under Attack Mode. None may block
+   or challenge requests to `api.getskymap.app`. Then request a forecast with the app's own HTTP
+   clients, from a phone on mobile data, and look for challenges in Security > Analytics.
 
 ## Logging must stay off
 
