@@ -32,10 +32,10 @@ Non-goals:
 - **One sentence** under the card, about the dark part of the night (`darkStart` to `darkEnd` in
   `NightWindow`, or the whole window if it never gets dark). It is also added to the timeline's
   content description, so nothing depends on seeing the shading. It describes only what is left of
-  the night: dark hours that have ended don't count, and one in progress does, so "starts the
-  night" means starting with the first hour still counted. Once dark has begun, "all night" reads
-  "for the rest of the night". The lane still covers the whole night. After dark ends there is no
-  sentence, and so no lane or credit either, and no offer or request.
+  the night: dark hours that have ended don't count, and one in progress does, so "starts the night"
+  means starting with the first hour still counted. Once dark has begun, "all night" reads "for the
+  rest of the night". The lane still covers the whole night. After dark ends there is no sentence,
+  and so no lane or credit either, and no offer or request.
 - **The credit**, "Weather data by Open-Meteo.com", linked, next to the sentence. The provider
   requires a link beside the data.
 
@@ -68,11 +68,13 @@ How hours are counted (`cloudNight`):
 takes the place of the lane: "Cloud forecast", "See when the sky may be clear tonight". It needs the
 flag on and a timeline to put the forecast on, and requests nothing. Tapping it opens the first-use
 dialog, which says that the forecast needs the approximate location, rounded to about 28 km (17
-miles) and sent to Sky Map's server; that it comes from Open-Meteo; and that it can be turned off in Settings.
+miles) and sent to Sky Map's server; that it comes from Open-Meteo; and that it can be turned off in
+Settings.
 
 - *Turn on* saves the agreement, then loads the forecast into the open sheet.
 - *Not now* saves off. The offer doesn't come back; Settings can still turn the forecast on.
-- Dismissing the dialog saves nothing, so the offer stays.
+- Dismissing the dialog saves nothing, so the offer stays. If an answer can't be saved, the offer
+  comes back.
 
 Settings shows the same dialog (`CloudForecastDialog`) before turning the forecast on.
 

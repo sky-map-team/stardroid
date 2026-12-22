@@ -105,6 +105,7 @@ class TonightViewModelTest {
         // A fake: the real replay takes seconds on the iOS simulator; TonightPickStateTest has it.
         pick: suspend (NightWindow, PickInputs) -> TonightPick? = { _, _ -> null },
         clouds: TonightClouds? = null,
+        formatTime: (Instant) -> String = { "t" },
     ) = TonightViewModel(
         now = { at },
         location = { location },
@@ -114,7 +115,7 @@ class TonightViewModelTest {
         words = {
             TonightWords(
                 NotificationText(TextSource { id, args -> "$id(${args.joinToString()})" }) { "t" },
-                formatTime = { "t" },
+                formatTime = formatTime,
                 formatDate = { it.toString() },
                 formatDateMedium = { "${it.year} $it" },
                 formatHour = { "h$it" },
@@ -954,10 +955,16 @@ class TonightViewModelTest {
     ) : TonightClouds {
         var answer: suspend () -> CloudForecast? = { null }
         var save: suspend () -> Unit = {}
+        var offeredGate = CompletableDeferred(Unit)
         val asked = mutableListOf<LatLong>()
         val choices = mutableListOf<String>()
 
-        override suspend fun offered() = offer
+        // What it answers is read before the wait, so it can be out of date by the time it returns.
+        override suspend fun offered(): Boolean {
+            val read = offer
+            offeredGate.await()
+            return read
+        }
 
         override suspend fun cached(location: LatLong) = cached
 
@@ -1138,11 +1145,13 @@ class TonightViewModelTest {
                 FakeClouds(
                     cached = CachedClouds(forecast().copy(cover = cover), requestFollows = false),
                 )
-            val vm = viewModel(clouds = clouds)
+            val vm = viewModel(clouds = clouds, formatTime = { "at $it" })
             vm.open(SOURCE)
             runCurrent()
 
-            assertThat(vm.sentence).isEqualTo(CloudSentence.ClearUntil("t"))
+            // The first cloudy hour: [now] is on the hour, so the forecast's hours are too.
+            val until = now - 1.days + cover.indexOf(100).hours
+            assertThat(vm.sentence).isEqualTo(CloudSentence.ClearUntil("at $until"))
         }
 
     @Test
@@ -1421,6 +1430,65 @@ class TonightViewModelTest {
             gate.complete(Unit)
             runCurrent()
             assertThat(vm.sentence).isEqualTo(CloudSentence.ClearAllNight)
+        }
+
+    @Test
+    fun `turning it on after the offer was read but before it shows loads the forecast`() =
+        runTest(dispatcher) {
+            for (savedFirst in listOf(true, false)) {
+                val saved = CompletableDeferred<Unit>()
+                val clouds =
+                    FakeClouds(offer = true).apply {
+                        answer = { forecast() }
+                        save = { saved.await() }
+                        offeredGate = CompletableDeferred()
+                    }
+                val vm = viewModel(clouds = clouds)
+                vm.open(SOURCE)
+                runCurrent()
+                assertThat(vm.state.value).isNull()
+
+                vm.agreeToClouds()
+                if (savedFirst) saved.complete(Unit)
+                runCurrent()
+                clouds.offeredGate.complete(Unit)
+                runCurrent()
+                if (!savedFirst) {
+                    assertThat(vm.clouds).isEqualTo(CloudsState.Loading)
+                    assertThat(clouds.asked).isEmpty()
+                    saved.complete(Unit)
+                    runCurrent()
+                }
+                assertThat(vm.sentence).isEqualTo(CloudSentence.ClearAllNight)
+                assertThat(clouds.asked).hasSize(1)
+            }
+        }
+
+    @Test
+    fun `an answer that can't be saved brings the offer back and requests nothing`() =
+        runTest(dispatcher) {
+            val answers =
+                listOf(TonightViewModel::agreeToClouds, TonightViewModel::declineClouds)
+            for (answer in answers) {
+                val clouds = FakeClouds(offer = true).apply { save = { error("disk full") } }
+                val vm = viewModel(clouds = clouds)
+                vm.open(SOURCE)
+                runCurrent()
+
+                answer(vm)
+                runCurrent()
+                assertThat(vm.clouds).isEqualTo(CloudsState.Offer)
+                vm.close()
+                vm.open(SOURCE)
+                runCurrent()
+                assertThat(vm.clouds).isEqualTo(CloudsState.Offer)
+                assertThat(clouds.asked).isEmpty()
+
+                clouds.save = {}
+                answer(vm)
+                runCurrent()
+                assertThat(clouds.offer).isFalse()
+            }
         }
 
     @Test

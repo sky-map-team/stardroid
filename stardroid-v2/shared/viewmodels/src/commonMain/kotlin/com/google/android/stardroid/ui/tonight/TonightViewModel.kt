@@ -184,8 +184,8 @@ class TonightViewModel(
     private var cloudInputs: CloudInputs? = null
     private var cloudLoad: Job? = null
 
-    // Set at the tap, as a sheet that has already read the offer may still be loading.
-    private var cloudsAnswered = false
+    // The last answer to the offer. Waited for before reading the setting; if saving failed, the
+    // setting still says unasked and the offer comes back.
     private var savingAnswer: Job? = null
 
     private var loading: Job? = null
@@ -232,12 +232,14 @@ class TonightViewModel(
                 // doesn't flash back to the placeholder; the rest is fresh.
                 val oldPick = _state.value?.pick?.takeIf { built?.finish != null }
                 val fresh = built?.state ?: EMPTY
+                val answerBefore = savingAnswer
                 val firstClouds = built?.clouds?.let { cloudsWithoutRequest(it) }
-                clouds = firstClouds
+                // Then what was read is out of date, and [clouds] already reflects the tap.
+                val answeredSince = built?.clouds != null && savingAnswer !== answerBefore
+                if (!answeredSince) clouds = firstClouds
                 emit(if (oldPick != null) fresh.copy(pick = oldPick) else fresh)
                 if (built == null) return@launch
                 cloudInputs = built.clouds
-                val answeredSince = firstClouds == CloudsState.Offer && cloudsAnswered
                 if (firstClouds == CloudsState.Loading || answeredSince) loadClouds()
                 // Off the first render's path: the Moon and the photo lookups would delay the sheet.
                 val share = built.share()
@@ -258,7 +260,7 @@ class TonightViewModel(
         savingAnswer?.join()
         return guarded {
             if (!forecastCanHelp(inputs.window, now())) return@guarded null
-            if (!cloudsAnswered && source.offered()) return@guarded CloudsState.Offer
+            if (source.offered()) return@guarded CloudsState.Offer
             val cached = source.cached(inputs.location)
             cached.forecast?.let { shownClouds(it, inputs) }
                 ?: CloudsState.Loading.takeIf { cached.requestFollows }
@@ -304,7 +306,6 @@ class TonightViewModel(
         save: suspend (TonightClouds) -> Unit,
     ) {
         val source = cloudSource ?: return
-        cloudsAnswered = true
         clouds = meanwhile
         // Not cloudLoad: closing the sheet must not lose the answer.
         savingAnswer = viewModelScope.launch { guarded { save(source) } }
