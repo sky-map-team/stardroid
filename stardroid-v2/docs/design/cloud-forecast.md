@@ -2,8 +2,8 @@
 
 **Status: PROPOSED.** Nothing here is built. Decision numbers are unassigned.
 
-**Release:** none assigned. After 2.7.0 (Discovery) and 2.8.0 (Euclid), which ship only their own
-work.
+**Release:** the code merges when it is ready and ships with the flag off in whichever release is
+next. Turning the flag on is a separate decision (§11, step 5).
 
 The Tonight sheet says what is up tonight but not whether you will be able to see it. This adds
 the hourly cloud cover to the sheet's night timeline, from Open-Meteo, through a small caching
@@ -288,3 +288,11 @@ New strings are left for the release's translation pass.
    doesn't say. If not, launch with the cap alone.
 2. **How many opens come from widgets and notifications?** `tonight_sheet_opened_ev` will show it
    once Dawn is widely installed. Check before step 5: the estimate in §4 depends on it.
+
+## Decisions
+
+- 2026-12-22: Build order as in §11. The first build covers steps 1 to 4, on Android and iOS;
+  CelesTrak (§10), widgets and rollout are not part of it.
+- 2026-12-22: The setting is on by default.
+- 2026-12-22: App changes merge when ready, flag off, rather than waiting for a release to ship.
+- 2026-12-22: The proxy launches without a per-IP limit unless the free plan is shown to have one.
