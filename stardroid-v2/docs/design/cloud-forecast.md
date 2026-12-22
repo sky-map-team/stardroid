@@ -50,6 +50,16 @@ that matches gives the sentence:
 
 The thresholds are a starting point, to be checked against real nights before rollout.
 
+How hours are counted (`cloudNight`):
+- Entry `i` of the forecast covers `[start + i h, start + (i + 1) h)`. It counts as dark when its
+  midpoint is inside the dark span, start included and end excluded.
+- A clear run starts or ends the night when it includes the first or last counted hour. Of equally
+  long runs, the earliest is used.
+- There is no sentence if any counted hour has no value, or if the dark span is too short to hold
+  an hour's midpoint.
+- The lane's cells are clipped to the window. Under a midnight sun there are no cells and no
+  sentence.
+
 **Loading and failure.** The sheet never waits for the forecast. A cached forecast is drawn with
 the sheet; otherwise the lane is held empty while the request runs (as `pickPending` does for the
 pick) and the request gives up after 5 s. With no forecast, the lane, sentence and credit are all
@@ -173,19 +183,26 @@ no forecast.
 ## 5. In the app
 
 **When it fetches.** Only when the Tonight sheet opens, and only if all of these hold: the
-flag is on, the setting is on, the terms are accepted, there is a location, and no usable forecast
-is cached. Never from a widget, worker, notification or app start.
+flag is on, the user has turned the forecast on (§6; not asked yet counts as off), the terms are
+accepted, there is a location, and no usable forecast is cached. Never from a widget, worker,
+notification or app start. With the flag or the setting off, a cached forecast isn't shown either.
+
+Calls for the same cell share one request. It carries on if the sheet closes, so its answer is
+cached for the next open.
 
 **Cache.** One forecast, for one cell, in the platform's cache directory so that it is left out of
 backups.
 - Under 3 hours since download, same cell: used without a request.
-- Older: a new request, falling back to the cached one if that fails and it is under 12 hours old
-  by `fetched`.
+- Older: a new request, falling back to the cached one only if that fails and it is under 12 hours
+  old by `fetched`. It goes on being used during the wait after a failure.
 - A different cell: never used.
+- A file that can't be read, or dated in the future, counts as no cache.
 
 **After a failure.** No automatic retry. The next sheet open may try again after 15 minutes, or
-after `Retry-After` if the proxy sent one. CelesTrak's days-long circuit breaker is not needed
-here, because the proxy is ours and protects the provider itself.
+after `Retry-After` if the proxy sent one, whether shorter or longer. The wait is saved, so a
+restart doesn't end it. No answer in 5 s and an unusable answer are failures too; a closed sheet is
+not. CelesTrak's days-long circuit breaker is not needed here, because the proxy is ours and
+protects the provider itself.
 
 **Where the code goes.**
 
@@ -193,7 +210,7 @@ here, because the proxy is ours and protects the provider itself.
 |---|---|
 | `CloudForecast`, parsing, the sentence rule, grid rounding | common code, beside `NightTimeline` |
 | `CloudForecastSource` interface, with a `None` | `shared/model` |
-| Cache and fetch policy | common code, tested with a fake source and clock |
+| Cache and fetch policy (`CloudForecastRepository`) | `shared/viewmodels`, tested with a fake source and clock |
 | Android HTTP client | `app/src/gms` |
 | iOS HTTP client | `app-ios` |
 | State | `TonightViewModel`, a new constructor parameter, as `passes` and `notices` are |
@@ -209,8 +226,11 @@ The sheet always uses the real clock, not the map's, so time travel needs no spe
 - **Flag:** `Experiment.CLOUD_FORECAST("cloud_forecast_enabled")`, false in every shipped default.
   `isEnabled` decides whether the lane and setting exist; `isEnabledNow` is checked again just
   before a request. On iOS it must be added to the `serverControlled` set.
-- **Setting:** "Cloud forecast", on by default, shown only when the flag is on. The location sent
-  is coarse and we keep no record of who asked, and few people would find an opt-in.
+- **Setting:** "Cloud forecast", opt-in, shown only when the flag is on. It has three states: not
+  asked yet (the default, which counts as off), on and off.
+- **First use:** a dialog says what is sent and to whom, and asks. Agreeing is the only way to turn
+  the forecast on: `Settings` has `agreeToCloudForecast()` and `declineCloudForecast()`, and no
+  plain setter.
 - **F-Droid: never.** Three independent things ensure it:
   1. `ExperimentConfig.Static` has the flag off, and nothing can change it remotely.
   2. `FlavorEdges.cloudForecastSource()` returns `CloudForecastSource.None` there.
@@ -224,7 +244,11 @@ In the same change as the feature, `PRIVACY_POLICY.md` needs:
 - The summary's statement that location leaves the device only for the map picture corrected.
 - A new section: when the request is made, that it carries a location rounded to about 28 km, that
   it goes to our server on Cloudflare (which sees the IP address), that we keep no record of who
-  asked, that Open-Meteo gets the rounded location only, and how to turn it off.
+  asked, that Open-Meteo gets the rounded location only, that nothing is sent until the user agrees
+  in the first-use dialog (§6), and how to turn it off again.
+
+The terms text is updated too, without making anyone accept the terms again: the dialog is where
+the user agrees to this.
 
 Also check the terms text (`eula.xml`), `TERMS.md` section 3, `PrivacyInfo.xcprivacy`, and the Play
 and App Store answers on approximate location. Those depend on the stores' definitions of
@@ -293,6 +317,10 @@ New strings are left for the release's translation pass.
 
 - 2026-12-22: Build order as in §11. The first build covers steps 1 to 4, on Android and iOS;
   CelesTrak (§10), widgets and rollout are not part of it.
-- 2026-12-22: The setting is on by default.
+- 2026-12-22: The forecast is opt-in, with a dialog on first use that says what is sent. This
+  replaces an earlier decision the same day to have it on by default.
+- 2026-12-22: The terms text is updated without asking anyone to accept the terms again.
+- 2026-12-22: No sentence if any dark hour is missing, and nothing at all under a midnight sun.
+- 2026-12-22: A cached forecast 3 to 12 hours old is used only if a new request fails.
 - 2026-12-22: App changes merge when ready, flag off, rather than waiting for a release to ship.
 - 2026-12-22: The proxy launches without a per-IP limit unless the free plan is shown to have one.
