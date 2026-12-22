@@ -39,6 +39,8 @@ import com.google.android.stardroid.surfaces.targetObjectId
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -87,6 +89,8 @@ data class TonightState(
     val comingUp: List<ComingUpRow>,
     /** What the share card draws beyond the rest of the state; null without a location. */
     val share: TonightShareCard? = null,
+    /** The cloud forecast, or the offer of it; null draws nothing. */
+    val clouds: CloudsState? = null,
 )
 
 enum class ComingUpKind { SHOWER_PEAK, NEW_MOON, FULL_MOON, ECLIPSE }
@@ -146,6 +150,8 @@ class TonightViewModel(
     private val analytics: Analytics = NoOpAnalytics,
     // The app's one TonightPickCache, which the warm-up also fills (D151m).
     private val pick: suspend (NightWindow, PickInputs) -> TonightPick? = TonightPickCache()::pick,
+    /** The cloud forecast (cloud-forecast.md); null where the platform supplies none. */
+    private val cloudSource: TonightClouds? = null,
 ) : ViewModel() {
     private companion object {
         val EMPTY =
@@ -157,6 +163,29 @@ class TonightViewModel(
 
     private val _state = MutableStateFlow<TonightState?>(null)
     val state: StateFlow<TonightState?> = _state.asStateFlow()
+
+    // Kept apart from the states built in stages below, and applied to each by [emit], so no
+    // stage can drop it.
+    private var clouds: CloudsState? = null
+        set(value) {
+            field = value
+            _state.value = _state.value?.copy(clouds = value)
+        }
+
+    /** What a forecast is asked for and drawn on. */
+    private class CloudInputs(
+        val location: LatLong,
+        val window: NightWindow,
+        val formatTime: (Instant) -> String,
+    )
+
+    // The open sheet's, once its first state is out; null if it has no timeline.
+    private var cloudInputs: CloudInputs? = null
+    private var cloudLoad: Job? = null
+
+    // Set at the tap, as a sheet that has already read the offer may still be loading.
+    private var cloudsAnswered = false
+    private var savingAnswer: Job? = null
 
     private var loading: Job? = null
     private var noticeFind: Job? = null
@@ -184,12 +213,15 @@ class TonightViewModel(
         )
         trip = null
         _state.value = null
+        clouds = null
         show()
     }
 
     private fun show() {
         _visible.value = true
         loading?.cancel()
+        cloudLoad?.cancel()
+        cloudInputs = null
         loading =
             viewModelScope.launch {
                 // Opened from a notification tap: a catalog or I/O failure shows an empty sheet
@@ -199,17 +231,78 @@ class TonightViewModel(
                 // doesn't flash back to the placeholder; the rest is fresh.
                 val oldPick = _state.value?.pick?.takeIf { built?.finish != null }
                 val fresh = built?.state ?: EMPTY
-                _state.value = if (oldPick != null) fresh.copy(pick = oldPick) else fresh
+                val firstClouds = built?.clouds?.let { cloudsWithoutRequest(it) }
+                clouds = firstClouds
+                emit(if (oldPick != null) fresh.copy(pick = oldPick) else fresh)
                 if (built == null) return@launch
+                cloudInputs = built.clouds
+                val answeredSince = firstClouds == CloudsState.Offer && cloudsAnswered
+                if (firstClouds == CloudsState.Loading || answeredSince) loadClouds()
                 // Off the first render's path: the Moon and the photo lookups would delay the sheet.
                 val share = built.share()
                 _state.value = _state.value?.copy(share = share)
                 // The pick can take over a second the first time, so the sheet shows first.
                 val finish = built.finish ?: return@launch
                 // finish() rebuilds from the pre-share state, so the share card is re-attached.
-                _state.value =
-                    (guarded { finish() } ?: built.state.copy(pick = null)).copy(share = share)
+                emit((guarded { finish() } ?: built.state.copy(pick = null)).copy(share = share))
             }
+    }
+
+    private fun emit(state: TonightState) {
+        _state.value = state.copy(clouds = clouds)
+    }
+
+    private suspend fun cloudsWithoutRequest(inputs: CloudInputs): CloudsState? {
+        val source = cloudSource ?: return null
+        savingAnswer?.join()
+        return guarded {
+            if (!cloudsAnswered && source.offered()) return@guarded CloudsState.Offer
+            val cached = source.cached(inputs.location)
+            cached.forecast?.let { cloudsState(it, inputs.window, inputs.formatTime) }
+                ?: CloudsState.Loading.takeIf { cached.requestFollows }
+        }
+    }
+
+    private suspend fun fetchClouds(inputs: CloudInputs) {
+        val result =
+            guarded {
+                cloudSource?.fetch(inputs.location)
+                    ?.let { cloudsState(it, inputs.window, inputs.formatTime) }
+            }
+        // A source that ignores cancellation must not write to a newer sheet.
+        currentCoroutineContext().ensureActive()
+        clouds = result
+    }
+
+    /** Reads the clouds again for the sheet as it stands; the rest of it is left alone. */
+    private fun loadClouds() {
+        val inputs = cloudInputs ?: return
+        cloudLoad?.cancel()
+        cloudLoad =
+            viewModelScope.launch {
+                val first = cloudsWithoutRequest(inputs)
+                currentCoroutineContext().ensureActive()
+                clouds = first
+                if (first == CloudsState.Loading) fetchClouds(inputs)
+            }
+    }
+
+    /** Turn on, in the first-use dialog: remembers it and loads the forecast into the sheet. */
+    fun agreeToClouds() = answerClouds(CloudsState.Loading) { it.agree() }
+
+    /** Not now, in the first-use dialog: the offer doesn't come back. */
+    fun declineClouds() = answerClouds(null) { it.decline() }
+
+    private fun answerClouds(
+        meanwhile: CloudsState?,
+        save: suspend (TonightClouds) -> Unit,
+    ) {
+        val source = cloudSource ?: return
+        cloudsAnswered = true
+        clouds = meanwhile
+        // Not cloudLoad: closing the sheet must not lose the answer.
+        savingAnswer = viewModelScope.launch { guarded { save(source) } }
+        loadClouds()
     }
 
     /** Closes the sheet for [objectId]'s card or Find; ending that reopens it (D151p). */
@@ -327,6 +420,8 @@ class TonightViewModel(
     // Also drops a notice's Find still resolving, so it can't act after the sheet has gone.
     private fun hide() {
         loading?.cancel()
+        cloudLoad?.cancel()
+        cloudInputs = null
         noticeFind?.cancel()
         _visible.value = false
     }
@@ -336,6 +431,8 @@ class TonightViewModel(
         val state: TonightState,
         val finish: (suspend () -> TonightState)?,
         val share: suspend () -> TonightShareCard?,
+        /** Null without a timeline to draw clouds on. */
+        val clouds: CloudInputs? = null,
     )
 
     private suspend fun build(): Built {
@@ -436,7 +533,8 @@ class TonightViewModel(
                 pick = pick?.let { guarded { pickCard(it, at, where, text, format) } },
             )
         }
-        return Built(state, share = share, finish = finish)
+        val clouds = timeline?.second?.let { CloudInputs(where, night, format) }
+        return Built(state, share = share, finish = finish, clouds = clouds)
     }
 
     private suspend fun shareCard(

@@ -21,6 +21,9 @@ import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.catalog.PickKind
+import com.google.android.stardroid.clouds.CachedClouds
+import com.google.android.stardroid.events.CloudCredit
+import com.google.android.stardroid.events.CloudForecast
 import com.google.android.stardroid.events.NightKind
 import com.google.android.stardroid.events.NightWindow
 import com.google.android.stardroid.events.SkyEvent
@@ -40,15 +43,18 @@ import com.google.android.stardroid.text.TextSource
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
 import kotlinx.coroutines.test.setMain
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.TimeZone
@@ -56,6 +62,8 @@ import kotlinx.datetime.toInstant
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -95,6 +103,7 @@ class TonightViewModelTest {
         analytics: Analytics = NoOpAnalytics,
         // A fake: the real replay takes seconds on the iOS simulator; TonightPickStateTest has it.
         pick: suspend (NightWindow, PickInputs) -> TonightPick? = { _, _ -> null },
+        clouds: TonightClouds? = null,
     ) = TonightViewModel(
         now = { at },
         location = { location },
@@ -117,6 +126,7 @@ class TonightViewModelTest {
         tileImage = tileImage,
         analytics = analytics,
         pick = pick,
+        cloudSource = clouds,
     )
 
     @Test
@@ -936,6 +946,417 @@ class TonightViewModelTest {
                 )
         }
 
+    /** A cloud source each test steers: what is offered and cached, and when a request ends. */
+    private class FakeClouds(
+        var offer: Boolean = false,
+        var cached: CachedClouds = CachedClouds(null, requestFollows = true),
+    ) : TonightClouds {
+        var answer: suspend () -> CloudForecast? = { null }
+        var save: suspend () -> Unit = {}
+        val asked = mutableListOf<LatLong>()
+        val choices = mutableListOf<String>()
+
+        override suspend fun offered() = offer
+
+        override suspend fun cached(location: LatLong) = cached
+
+        override suspend fun fetch(location: LatLong): CloudForecast? {
+            asked += location
+            return answer()
+        }
+
+        override suspend fun agree() {
+            save()
+            choices += "on"
+            offer = false
+            cached = CachedClouds(null, requestFollows = true)
+        }
+
+        override suspend fun decline() {
+            save()
+            choices += "off"
+            offer = false
+            cached = NO_CLOUDS
+        }
+    }
+
+    // Three days of one cover value around [now], so any night in the tests is covered.
+    private fun forecast(cover: Int = 10) =
+        CloudForecast(now - 1.days, List(72) { cover }, now, CREDIT)
+
+    private val TonightViewModel.clouds get() = state.value!!.clouds
+
+    private val TonightViewModel.sentence get() = (clouds as? CloudsState.Forecast)?.sentence
+
+    @Test
+    fun `without a cloud source there are no clouds`() =
+        runTest(dispatcher) {
+            assertThat(openedViewModel().clouds).isNull()
+        }
+
+    @Test
+    fun `a cached forecast is in the first state and makes no request`() =
+        runTest(dispatcher) {
+            val clouds = FakeClouds(cached = CachedClouds(forecast(), requestFollows = false))
+            val vm = viewModel(clouds = clouds)
+            val states = mutableListOf<TonightState?>()
+            backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+                vm.state.collect { states += it }
+            }
+            vm.open(SOURCE)
+            runCurrent()
+
+            val shown = states.filterNotNull()
+            assertThat(shown.all { it.clouds is CloudsState.Forecast }).isTrue()
+            val first = shown.first().clouds as CloudsState.Forecast
+            assertThat(first.sentence).isEqualTo(CloudSentence.ClearAllNight)
+            assertThat(first.credit).isEqualTo(CREDIT)
+            val window = shown.first().window!!
+            assertThat(first.hours.first().span.start).isEqualTo(window.start)
+            assertThat(first.hours.last().span.end).isEqualTo(window.end)
+            assertThat(clouds.asked).isEmpty()
+        }
+
+    @Test
+    fun `the lane is held while a request runs and the sheet does not wait`() =
+        runTest(dispatcher) {
+            val arrived = CompletableDeferred<CloudForecast?>()
+            val clouds = FakeClouds().apply { answer = { arrived.await() } }
+            val vm = viewModel(clouds = clouds, pick = { night, _ -> vegaPick(night) })
+            vm.open(SOURCE)
+            runCurrent()
+
+            assertThat(vm.clouds).isEqualTo(CloudsState.Loading)
+            assertThat(vm.state.value!!.pick is PickState.Card).isTrue()
+            assertThat(vm.state.value!!.share).isNotNull()
+            assertThat(clouds.asked).isEqualTo(listOf(LONDON))
+
+            arrived.complete(forecast())
+            runCurrent()
+            assertThat(vm.sentence).isEqualTo(CloudSentence.ClearAllNight)
+            assertThat(vm.state.value!!.pick is PickState.Card).isTrue()
+            assertThat(vm.state.value!!.share).isNotNull()
+        }
+
+    @Test
+    fun `a forecast arriving first survives the share card and the pick`() =
+        runTest(dispatcher) {
+            val image = CompletableDeferred<String?>()
+            val picked = CompletableDeferred<Unit>()
+            val clouds = FakeClouds().apply { answer = { forecast() } }
+            val vm =
+                viewModel(
+                    clouds = clouds,
+                    tileImage = { image.await() },
+                    pick = { night, _ ->
+                        picked.await()
+                        vegaPick(night)
+                    },
+                )
+            vm.open(SOURCE)
+            runCurrent()
+            assertThat(vm.state.value!!.share).isNull()
+            assertThat(vm.sentence).isNotNull()
+
+            image.complete(null)
+            runCurrent()
+            assertThat(vm.state.value!!.share).isNotNull()
+            assertThat(vm.state.value!!.pick).isEqualTo(PickState.Loading)
+            assertThat(vm.sentence).isNotNull()
+
+            picked.complete(Unit)
+            runCurrent()
+            assertThat(vm.state.value!!.pick is PickState.Card).isTrue()
+            assertThat(vm.sentence).isNotNull()
+        }
+
+    @Test
+    fun `a forecast arriving between the share card and the pick survives a failing pick`() =
+        runTest(dispatcher) {
+            val arrived = CompletableDeferred<CloudForecast?>()
+            val picked = CompletableDeferred<Unit>()
+            val vm =
+                viewModel(
+                    clouds = FakeClouds().apply { answer = { arrived.await() } },
+                    pick = { _, _ ->
+                        picked.await()
+                        error("catalog unreadable")
+                    },
+                )
+            vm.open(SOURCE)
+            runCurrent()
+            assertThat(vm.state.value!!.share).isNotNull()
+
+            arrived.complete(forecast())
+            runCurrent()
+            assertThat(vm.sentence).isNotNull()
+
+            picked.complete(Unit)
+            runCurrent()
+            assertThat(vm.state.value!!.pick).isNull()
+            assertThat(vm.sentence).isNotNull()
+        }
+
+    @Test
+    fun `a request that fails or throws leaves no clouds and the rest of the sheet`() =
+        runTest(dispatcher) {
+            val failures = listOf<suspend () -> CloudForecast?>({ null }, { error("no network") })
+            for (failure in failures) {
+                val vm = viewModel(clouds = FakeClouds().apply { answer = failure })
+                vm.open(SOURCE)
+                runCurrent()
+
+                assertThat(vm.clouds).isNull()
+                assertThat(vm.state.value!!.timeline).isNotNull()
+            }
+        }
+
+    @Test
+    fun `a forecast for another day counts as none`() =
+        runTest(dispatcher) {
+            val old = forecast().let { it.copy(start = it.start - 30.days) }
+            val cached = FakeClouds(cached = CachedClouds(old, requestFollows = false))
+            val fetched = FakeClouds().apply { answer = { old } }
+            for (clouds in listOf(cached, fetched)) {
+                val vm = viewModel(clouds = clouds)
+                vm.open(SOURCE)
+                runCurrent()
+                assertThat(vm.clouds).isNull()
+            }
+        }
+
+    @Test
+    fun `the times in the sentence are formatted`() =
+        runTest(dispatcher) {
+            val window = nightWindow(now, LONDON)
+            val turns = window.darkStart!! + 3.hours
+            val cover = List(72) { if (now - 1.days + it.hours < turns) 0 else 100 }
+            val clouds =
+                FakeClouds(
+                    cached = CachedClouds(forecast().copy(cover = cover), requestFollows = false),
+                )
+            val vm = viewModel(clouds = clouds)
+            vm.open(SOURCE)
+            runCurrent()
+
+            assertThat(vm.sentence).isEqualTo(CloudSentence.ClearUntil("t"))
+        }
+
+    @Test
+    fun `nothing is offered or requested without a location or a timeline`() =
+        runTest(dispatcher) {
+            val noon = LocalDateTime(2024, 6, 21, 12, 0, 0).toInstant(TimeZone.UTC)
+            for (offer in listOf(true, false)) {
+                val clouds = FakeClouds(offer = offer)
+                val nowhere = viewModel(location = null, clouds = clouds)
+                val midnightSun =
+                    viewModel(location = LatLong(70.0, 25.0), at = noon, clouds = clouds)
+                for (vm in listOf(nowhere, midnightSun)) {
+                    vm.open(SOURCE)
+                    runCurrent()
+                    assertThat(vm.clouds).isNull()
+                }
+                assertThat(clouds.asked).isEmpty()
+            }
+        }
+
+    @Test
+    fun `a forecast arriving after the sheet closed is dropped`() =
+        runTest(dispatcher) {
+            val arrived = CompletableDeferred<CloudForecast?>()
+            // Ignores cancellation, as a blocking client would.
+            val clouds =
+                FakeClouds().apply {
+                    answer = { withContext(NonCancellable) { arrived.await() } }
+                }
+            val vm = viewModel(clouds = clouds)
+            vm.open(SOURCE)
+            runCurrent()
+            vm.close()
+
+            arrived.complete(forecast())
+            runCurrent()
+            assertThat(vm.sentence).isNull()
+        }
+
+    @Test
+    fun `a late forecast from an earlier sheet never reaches a newer one`() =
+        runTest(dispatcher) {
+            val first = CompletableDeferred<CloudForecast?>()
+            val clouds =
+                FakeClouds().apply {
+                    answer = { withContext(NonCancellable) { first.await() } }
+                }
+            val vm = viewModel(clouds = clouds)
+            vm.open(SOURCE)
+            runCurrent()
+            vm.close()
+
+            val second = CompletableDeferred<CloudForecast?>()
+            clouds.answer = { second.await() }
+            vm.open(SOURCE)
+            runCurrent()
+            first.complete(forecast(cover = 100))
+            runCurrent()
+            assertThat(vm.clouds).isEqualTo(CloudsState.Loading)
+
+            second.complete(forecast())
+            runCurrent()
+            assertThat(vm.sentence).isEqualTo(CloudSentence.ClearAllNight)
+        }
+
+    @Test
+    fun `a sheet returning from a card shows the forecast cached meanwhile`() =
+        runTest(dispatcher) {
+            val clouds = FakeClouds().apply { answer = { CompletableDeferred<Nothing>().await() } }
+            val vm = viewModel(clouds = clouds)
+            vm.open(SOURCE)
+            runCurrent()
+            vm.leave(TonightExit.CARD, MARS)
+            vm.cardShown(MARS)
+
+            clouds.cached = CachedClouds(forecast(), requestFollows = false)
+            vm.cardClosed(MARS)
+            runCurrent()
+            assertThat(vm.sentence).isEqualTo(CloudSentence.ClearAllNight)
+            assertThat(clouds.asked).hasSize(1)
+        }
+
+    @Test
+    fun `the offer survives every stage and requests nothing until answered`() =
+        runTest(dispatcher) {
+            val clouds = FakeClouds(offer = true)
+            val vm = viewModel(clouds = clouds, pick = { night, _ -> vegaPick(night) })
+            vm.open(SOURCE)
+            runCurrent()
+
+            assertThat(vm.state.value!!.pick is PickState.Card).isTrue()
+            assertThat(vm.clouds).isEqualTo(CloudsState.Offer)
+            assertThat(clouds.asked).isEmpty()
+
+            // Dismissing the dialog tells the ViewModel nothing, so the next sheet offers again.
+            vm.close()
+            vm.open(SOURCE)
+            runCurrent()
+            assertThat(vm.clouds).isEqualTo(CloudsState.Offer)
+            assertThat(clouds.choices).isEmpty()
+        }
+
+    @Test
+    fun `turning it on loads the forecast and leaves the rest of the sheet alone`() =
+        runTest(dispatcher) {
+            val arrived = CompletableDeferred<CloudForecast?>()
+            val clouds = FakeClouds(offer = true).apply { answer = { arrived.await() } }
+            var builds = 0
+            val vm =
+                viewModel(
+                    clouds = clouds,
+                    notices = {
+                        builds++
+                        emptyList()
+                    },
+                )
+            vm.open(SOURCE)
+            runCurrent()
+            val before = vm.state.value!!
+
+            vm.agreeToClouds()
+            assertThat(vm.clouds).isEqualTo(CloudsState.Loading)
+            runCurrent()
+            assertThat(clouds.choices).isEqualTo(listOf("on"))
+            assertThat(clouds.asked).isEqualTo(listOf(LONDON))
+
+            arrived.complete(forecast())
+            runCurrent()
+            assertThat(vm.sentence).isEqualTo(CloudSentence.ClearAllNight)
+            assertThat(vm.state.value!!.copy(clouds = null))
+                .isEqualTo(before.copy(clouds = null))
+            assertThat(builds).isEqualTo(1)
+        }
+
+    @Test
+    fun `nothing is requested until the agreement is saved`() =
+        runTest(dispatcher) {
+            val saved = CompletableDeferred<Unit>()
+            val clouds = FakeClouds(offer = true).apply { save = { saved.await() } }
+            val vm = viewModel(clouds = clouds)
+            vm.open(SOURCE)
+            runCurrent()
+            vm.agreeToClouds()
+            runCurrent()
+            assertThat(clouds.asked).isEmpty()
+
+            saved.complete(Unit)
+            runCurrent()
+            assertThat(clouds.asked).hasSize(1)
+        }
+
+    @Test
+    fun `an agreement is saved even if the sheet closes at once`() =
+        runTest(dispatcher) {
+            val saved = CompletableDeferred<Unit>()
+            val clouds = FakeClouds(offer = true).apply { save = { saved.await() } }
+            val vm = viewModel(clouds = clouds)
+            vm.open(SOURCE)
+            runCurrent()
+            vm.agreeToClouds()
+            runCurrent()
+            vm.close()
+            saved.complete(Unit)
+            runCurrent()
+
+            assertThat(clouds.choices).isEqualTo(listOf("on"))
+            assertThat(clouds.asked).isEmpty()
+        }
+
+    @Test
+    fun `turning it on while the sheet is rebuilding still loads the forecast`() =
+        runTest(dispatcher) {
+            val clouds = FakeClouds(offer = true).apply { answer = { forecast() } }
+            var gate = CompletableDeferred(Unit)
+            val vm =
+                viewModel(
+                    clouds = clouds,
+                    notices = {
+                        gate.await()
+                        emptyList()
+                    },
+                )
+            vm.open(SOURCE)
+            runCurrent()
+            vm.leave(TonightExit.CARD, MARS)
+            vm.cardShown(MARS)
+            gate = CompletableDeferred()
+            vm.cardClosed(MARS)
+            runCurrent()
+
+            vm.agreeToClouds()
+            runCurrent()
+            gate.complete(Unit)
+            runCurrent()
+            assertThat(vm.sentence).isEqualTo(CloudSentence.ClearAllNight)
+        }
+
+    @Test
+    fun `not now removes the offer for good and requests nothing`() =
+        runTest(dispatcher) {
+            val clouds = FakeClouds(offer = true)
+            val vm = viewModel(clouds = clouds)
+            vm.open(SOURCE)
+            runCurrent()
+
+            vm.declineClouds()
+            assertThat(vm.clouds).isNull()
+            runCurrent()
+            vm.close()
+            vm.open(SOURCE)
+            runCurrent()
+
+            assertThat(vm.clouds).isNull()
+            assertThat(clouds.choices).isEqualTo(listOf("off"))
+            assertThat(clouds.asked).isEmpty()
+        }
+
     private fun vegaPick(night: NightWindow): TonightPick {
         val dark = TimeSpan(night.darkStart!!, night.darkEnd!!)
         return TonightPick(VEGA, dark, 80.0, dark.start + (dark.end - dark.start) / 2, null)
@@ -950,6 +1371,8 @@ class TonightViewModelTest {
 
     private companion object {
         val DENVER = LatLong(39.74, -104.99)
+        val NO_CLOUDS = CachedClouds(null, requestFollows = false)
+        val CREDIT = CloudCredit("Weather data by Example", "https://example.com/")
         const val SOURCE = AnalyticsEvents.TONIGHT_SOURCE_MENU
         const val MARS = "planet/mars"
         const val VEGA_ID = "star/vega"

@@ -1,0 +1,159 @@
+/*
+ * Copyright (c) 2026 Penterakt LLC.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.google.android.stardroid.ui.tonight
+
+import com.google.android.stardroid.clouds.CachedClouds
+import com.google.android.stardroid.clouds.CloudForecastRepository
+import com.google.android.stardroid.events.CloudCredit
+import com.google.android.stardroid.events.CloudForecast
+import com.google.android.stardroid.events.CloudHour
+import com.google.android.stardroid.events.CloudOutlook
+import com.google.android.stardroid.events.NightWindow
+import com.google.android.stardroid.events.TimeSpan
+import com.google.android.stardroid.events.cloudNight
+import com.google.android.stardroid.math.LatLong
+import com.google.android.stardroid.settings.CloudForecastChoice
+import com.google.android.stardroid.settings.Settings
+import com.google.android.stardroid.startup.Experiment
+import com.google.android.stardroid.startup.ExperimentConfig
+import kotlinx.coroutines.flow.first
+import kotlinx.datetime.Instant
+
+/** Where the Tonight sheet gets its cloud forecast, and records the user's answer to the offer. */
+interface TonightClouds {
+    /** Whether to offer the forecast: the feature is on and the user has not been asked. */
+    suspend fun offered(): Boolean
+
+    suspend fun cached(location: LatLong): CachedClouds
+
+    suspend fun fetch(location: LatLong): CloudForecast?
+
+    suspend fun agree()
+
+    suspend fun decline()
+}
+
+/** [TonightClouds] over the app's one [repository]. */
+class RepositoryTonightClouds(
+    private val repository: CloudForecastRepository,
+    private val settings: Settings,
+    private val experiments: ExperimentConfig,
+) : TonightClouds {
+    override suspend fun offered(): Boolean =
+        experiments.isEnabled(Experiment.CLOUD_FORECAST) &&
+            experiments.isEnabledNow(Experiment.CLOUD_FORECAST) &&
+            settings.cloudForecast.first() == CloudForecastChoice.NOT_ASKED
+
+    override suspend fun cached(location: LatLong): CachedClouds = repository.cached(location)
+
+    override suspend fun fetch(location: LatLong): CloudForecast? = repository.fetch(location)
+
+    override suspend fun agree() = settings.agreeToCloudForecast()
+
+    override suspend fun decline() = settings.declineCloudForecast()
+}
+
+/** What the sheet shows about clouds; null in [TonightState] for nothing at all. */
+sealed interface CloudsState {
+    /** The user has not been asked yet: a row that opens the first-use dialog. */
+    data object Offer : CloudsState
+
+    /** A request is running: an empty lane. */
+    data object Loading : CloudsState
+
+    data class Forecast(
+        val hours: List<CloudHour>,
+        val sentence: CloudSentence,
+        val credit: CloudCredit,
+    ) : CloudsState
+}
+
+/** A [CloudOutlook] with its times formatted; the sheet supplies the words. */
+sealed interface CloudSentence {
+    data object ClearAllNight : CloudSentence
+
+    data object CloudyAllNight : CloudSentence
+
+    data class ClearUntil(
+        val until: String,
+    ) : CloudSentence
+
+    data class ClearingAfter(
+        val after: String,
+    ) : CloudSentence
+
+    data class ClearestBetween(
+        val from: String,
+        val until: String,
+    ) : CloudSentence
+
+    data object MostlyCloudy : CloudSentence
+
+    data object PartlyCloudy : CloudSentence
+}
+
+internal fun cloudSentence(
+    outlook: CloudOutlook,
+    formatTime: (Instant) -> String,
+): CloudSentence =
+    when (outlook) {
+        CloudOutlook.ClearAllNight -> CloudSentence.ClearAllNight
+        CloudOutlook.CloudyAllNight -> CloudSentence.CloudyAllNight
+        is CloudOutlook.ClearUntil -> CloudSentence.ClearUntil(formatTime(outlook.until))
+        is CloudOutlook.ClearingAfter -> CloudSentence.ClearingAfter(formatTime(outlook.after))
+        is CloudOutlook.ClearestBetween ->
+            CloudSentence.ClearestBetween(formatTime(outlook.from), formatTime(outlook.until))
+        CloudOutlook.MostlyCloudy -> CloudSentence.MostlyCloudy
+        CloudOutlook.PartlyCloudy -> CloudSentence.PartlyCloudy
+    }
+
+/** Null when [forecast] has nothing to say about the night, such as one for another day. */
+internal fun cloudsState(
+    forecast: CloudForecast,
+    window: NightWindow,
+    formatTime: (Instant) -> String,
+): CloudsState.Forecast? {
+    val night = cloudNight(forecast, window)
+    val outlook = night.outlook ?: return null
+    return CloudsState.Forecast(
+        night.hours,
+        cloudSentence(outlook, formatTime),
+        forecast.credit,
+    )
+}
+
+/** One hour of the cloud lane as drawn: its place across the card and its opacity. */
+data class CloudCell(
+    val left: Float,
+    val right: Float,
+    val alpha: Float,
+)
+
+/** The lane's cells across [widthPx] for [span]; an hour with no value has none. */
+fun cloudCells(
+    hours: List<CloudHour>,
+    span: TimeSpan,
+    widthPx: Float,
+): List<CloudCell> =
+    hours.mapNotNull { hour ->
+        val cover = hour.cover ?: return@mapNotNull null
+        CloudCell(
+            timelineX(hour.span.start, span, widthPx),
+            timelineX(hour.span.end, span, widthPx),
+            cloudAlpha(cover),
+        )
+    }
+
+// Above zero, so a clear hour still looks different from a lane with no forecast yet.
+private const val CLOUD_ALPHA_MIN = 0.08f
+private const val CLOUD_ALPHA_RANGE = 0.72f
+
+internal fun cloudAlpha(cover: Int): Float =
+    CLOUD_ALPHA_MIN + CLOUD_ALPHA_RANGE * cover.coerceIn(0, 100) / 100f
