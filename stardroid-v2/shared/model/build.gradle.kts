@@ -20,6 +20,8 @@ kotlin {
             api(project(":render:api"))
             // An announcement's language lookup takes a LocaleSpec.
             api(project(":core:catalog"))
+            // The cloud forecast's request URL is built from its grid cell.
+            implementation(project(":core:events"))
             api(libs.kotlinx.coroutines.core)
             // The announcements payload and seen-state, read as JSON trees (no compiler plugin).
             implementation(libs.kotlinx.serialization.json)
