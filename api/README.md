@@ -56,8 +56,10 @@ copy, and have no CORS headers, so other sites' pages can't read them.
 ## Setting it up on Cloudflare
 
 1. **Workers & Pages > Create > import this repository.** Name `skymap-api` (it must match
-   `wrangler.jsonc`), root directory `api`, production branch `master`, no build command, deploy
-   command `npx wrangler deploy`. Then, in Settings > Build > Build watch paths, *replace* the
+   `wrangler.jsonc`), root directory `api`, production branch `master`, build command
+   `npm run check && npm test`, so that a failing test stops the deploy, deploy command
+   `npx wrangler deploy`. At the first deploy, read the build log to confirm that the tests ran: they
+   need Cloudflare's build image to run the Workers runtime. Then, in Settings > Build > Build watch paths, *replace* the
    default include path `*` with `api/*`, so that app changes don't redeploy it. Adding `api/*` beside
    `*` does nothing. Workers Analytics Engine needs no setup according to
    Cloudflare's [guide](https://developers.cloudflare.com/analytics/analytics-engine/get-started/): the
@@ -90,10 +92,21 @@ copy, and have no CORS headers, so other sites' pages can't read them.
 7. **See what the zone's analytics show.** After a few requests, open Security > Analytics for the
    `getskymap.app` zone and note whether the query string appears. See "Logging must stay off".
 8. **Check that bot protection doesn't block the app.** The app can't solve a challenge. In the
-   `getskymap.app` zone's Security settings, look at Bot Fight Mode, which covers the whole zone, and
-   at any custom, rate limiting or managed rules, Security Level and Under Attack Mode. None may block
-   or challenge requests to `api.getskymap.app`. Then request a forecast with the app's own HTTP
-   clients, from a phone on mobile data, and look for challenges in Security > Analytics.
+   `getskymap.app` zone, open Security > Settings:
+   - [Bot Fight Mode](https://developers.cloudflare.com/bots/get-started/bot-fight-mode/) must be off.
+     It covers the whole zone, website included, and no custom rule or Page Rule can skip it for one
+     hostname.
+   - [Browser Integrity Check](https://developers.cloudflare.com/waf/tools/browser-integrity-check/) is
+     on by default and challenges clients with a missing or unusual `User-Agent`. Turn it off for
+     `api.getskymap.app` with a Configuration Rule.
+   - [Under Attack mode](https://developers.cloudflare.com/fundamentals/reference/under-attack-mode/)
+     challenges everyone. If the website ever needs it, turn it on with a Configuration Rule that
+     leaves out `api.getskymap.app`.
+   - No custom or rate limiting rule may block or challenge `api.getskymap.app`, and AI crawler and
+     agent access policies should stay at Allow.
+
+   Then request a forecast with the app's own HTTP clients, from a phone on mobile data, and look in
+   Security > Events for anything blocked or challenged.
 
 ## Logging must stay off
 
