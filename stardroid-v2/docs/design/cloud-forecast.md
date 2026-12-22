@@ -119,11 +119,23 @@ only if it is `https`. New fields may be added within `v1`; the app ignores unkn
 
 ### Caching and the cap
 
-- Each cell's answer is cached for 3 hours with the Workers Cache API. That cache is per data
-  center, so a cell can be fetched once per data center.
-- **Not Workers KV**, Cloudflare's store shared by all data centers. Every cache miss would be a
-  write, and the free plan allows 1,000 a day against a possible 4,000 or more misses. If the
-  per-data-center cache proves too leaky, the $5 plan's 1M KV writes a month would do.
+Each cell's answer is cached for 3 hours. Cloudflare offers two places to keep it:
+
+| | Workers KV | Cache API (**chosen**) |
+|---|---|---|
+| Shared between | all Cloudflare data centers | users of the same data center |
+| Writes on the free plan | 1,000 a day | no daily limit documented |
+
+- **Why not KV.** Every open that finds no fresh forecast for its cell is a write. Users are spread
+  around the world, so in the worst case that is every open: about 4,100 on our busiest recent day
+  from the menu alone, far over 1,000.
+- **What the Cache API costs us.** Two people in one cell who reach different data centers cause
+  two upstream calls. That is acceptable: if caching never helped at all, those 4,100 opens would
+  still be under the cap below. The cap is the number to watch, not the cache.
+- **If it proves too leaky,** the $5 plan includes 1M KV writes a month, about 33,000 a day.
+
+The cap:
+
 - On a cache miss, one Durable Object counts upstream calls **before** they are made: at most
   **9,000 per UTC day and 500 per minute**. Over the cap, the proxy answers 503 with
   `Retry-After` and calls nobody.
