@@ -31,6 +31,9 @@ fun interface CloudForecastSource {
     /**
      * One GET of [cloudForecastUrl], with no retries: when to ask is `CloudForecastRepository`'s
      * decision. [location] is already rounded to the 0.25° grid. May block its thread.
+     *
+     * Implementations set their own connect and read timeouts, as a blocked call outlives the
+     * repository's 5 s limit, and stop reading a body far larger than a forecast (a few KB).
      */
     suspend fun fetch(location: LatLong): CloudForecastResponse
 
