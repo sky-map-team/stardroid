@@ -269,12 +269,16 @@ class CloudOutlookTest {
         assertThat(night.hours.map { it.cover })
             .containsExactly(CLEAR, CLEAR, CLOUDY, CLEAR, CLEAR)
             .inOrder()
+        // Counting the cloudy hour that just ended would give ClearingAfter.
+        assertThat(lateNight(hour(3)).outlook).isEqualTo(CloudOutlook.ClearAllNight)
     }
 
     @Test
     fun midHour_theHourInProgressCounts() {
-        // Past its midpoint, the second clear hour still makes a run of one with nothing after.
+        // The hour in progress counts, even past its midpoint.
         assertThat(lateNight(hour(1) + 45.minutes).outlook)
+            .isEqualTo(CloudOutlook.ClearingAfter(hour(3)))
+        assertThat(lateNight(hour(2) + 45.minutes).outlook)
             .isEqualTo(CloudOutlook.ClearingAfter(hour(3)))
         assertThat(lateNight(hour(3) + 45.minutes).outlook).isEqualTo(CloudOutlook.ClearAllNight)
     }
