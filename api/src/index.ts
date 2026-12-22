@@ -1,15 +1,14 @@
-import { CIRCUIT_OPEN_SECONDS, UPSTREAM_TIMEOUT_SECONDS, type UpstreamResult } from "./limiter";
+import { CIRCUIT_OPEN_SECONDS, HOUR, UPSTREAM_TIMEOUT_SECONDS, type UpstreamResult } from "./limiter";
 
 export { UpstreamLimiter } from "./limiter";
 
 // Never log here: the URL holds the user's grid cell. See README.md, "Logging must stay off".
 
-const CACHE_SECONDS = 3 * 60 * 60;
+const CACHE_SECONDS = 3 * HOUR;
 const LIMITER_DOWN_RETRY_SECONDS = 5 * 60;
 const USER_AGENT = "SkyMap-api/1.0 (+https://getskymap.app)";
 const CREDIT = { text: "Weather data by Open-Meteo.com", url: "https://open-meteo.com/" };
 
-const HOUR_SECONDS = 60 * 60;
 /** past_days=1 plus forecast_days=3. */
 const EXPECTED_HOURS = 4 * 24;
 
@@ -164,8 +163,8 @@ function parseForecast(body: unknown): Forecast | null {
   if (time.length !== EXPECTED_HOURS || cover.length !== EXPECTED_HOURS) return null;
 
   const start: unknown = time[0];
-  if (typeof start !== "number" || start <= 0 || !Number.isInteger(start / HOUR_SECONDS)) return null;
-  if (!time.every((t, i) => t === start + i * HOUR_SECONDS)) return null;
+  if (typeof start !== "number" || start <= 0 || !Number.isInteger(start / HOUR)) return null;
+  if (!time.every((t, i) => t === start + i * HOUR)) return null;
   if (!cover.every(isCover)) return null;
 
   return {

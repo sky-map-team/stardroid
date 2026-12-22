@@ -1,7 +1,7 @@
 import { DurableObject } from "cloudflare:workers";
 
 const MINUTE = 60;
-const HOUR = 60 * MINUTE;
+export const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
 // Below Open-Meteo's free limits of 600 a minute, 5,000 an hour and 10,000 a day. Windows are aligned
@@ -81,7 +81,10 @@ export class UpstreamLimiter extends DurableObject<Env> {
     return { allowed: true, lease };
   }
 
-  /** A late or repeated report finds no lease of its own, and so releases nothing. */
+  /**
+   * Releases only the lease it is given. A repeated report finds none; a late one may still find its
+   * own expired lease, which is harmless.
+   */
   report(lease: string, result: UpstreamResult): void {
     const loaded = this.load();
     const state = { ...loaded, leases: loaded.leases.filter(({ id }) => id !== lease) };

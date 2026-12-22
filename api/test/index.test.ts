@@ -43,6 +43,7 @@ describe("answer", () => {
         "&hourly=cloud_cover&past_days=1&forecast_days=3&timeformat=unixtime",
     );
     expect(init.headers).toEqual({ "User-Agent": "SkyMap-api/1.0 (+https://getskymap.app)" });
+    expect(init.redirect).toBe("manual");
   });
 
   it("has no CORS headers and may not be stored, whatever the outcome", async () => {
@@ -228,7 +229,9 @@ describe("privacy", () => {
     await get(LONDON);
     upstream.mockRejectedValueOnce(new Error("down"));
     await get("/v1/clouds?lat=0&lon=0");
-    await get("/v1/clouds?lat=1&lon=1", undefined, noLimiter);
+    const broken = await get("/v1/clouds?lat=1&lon=1", undefined, noLimiter);
+    expect(broken.status).toBe(500);
+    expect(await broken.json()).toEqual({ error: "Internal error" });
     expect(outcomes).toEqual(["upstream_ok", "upstream_failed", "internal_error"]);
     for (const spy of spies) expect(spy).not.toHaveBeenCalled();
   });

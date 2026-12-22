@@ -56,14 +56,19 @@ describe("calls in flight", () => {
   it("are at most four; the rest are refused without opening the circuit", async () => {
     let finish!: () => void;
     const finished = new Promise<void>((resolve) => (finish = resolve));
+    // Holds the allowed calls until all 30 requests have either called upstream or been answered.
+    // Counting both means that a wrong number of refusals fails below instead of hanging here.
+    const finishWhenSettled = () => {
+      if (upstream.mock.calls.length + outcomes.length === 30) finish();
+    };
     upstream.mockImplementation(async () => {
+      finishWhenSettled();
       await finished;
       return Response.json(upstreamBody());
     });
     const pending = Array.from({ length: 30 }, (_, i) =>
       get(cell(i)).then((response) => {
-        // Every refusal arrives while the allowed calls are still waiting.
-        if (outcomes.length === 26) finish();
+        finishWhenSettled();
         return response;
       }),
     );
