@@ -132,30 +132,28 @@ class CloudForecastRepository(
         val body = (response as? CloudForecastResponse.Body)?.text
         val forecast = body?.let(::parseCloudForecast)
         if (forecast != null) {
-            val now = clock.now()
-            // Another cell's request may have failed meanwhile, and its wait still holds.
-            update {
-                CloudCacheState(
-                    copy = CloudCopy(cell.key, now, body, forecast),
-                    wait = it.wait?.takeUnless { wait -> wait.isOver(now) },
-                )
+            updateCache { state, now ->
+                // Another cell's request may have failed meanwhile, and its wait still holds.
+                val wait = state.wait?.takeUnless { it.isOver(now) }
+                cache.write(CloudCacheState(CloudCopy(cell.key, now, body, forecast), wait))
             }
             return forecast
         }
 
-        val now = clock.now()
         val pause =
-            (response as? CloudForecastResponse.Failure)?.retryAfter?.takeUnless { it.isNegative() }
+            (response as? CloudForecastResponse.Failure)?.retryAfter?.takeIf { it.isPositive() }
                 ?: RETRY_AFTER
-        val wait = CloudWait(now, now + pause)
-        val state =
-            update {
-                val earlier = it.wait?.takeUnless { other -> other.isOver(now) }
-                it.copy(wait = listOfNotNull(earlier, wait).maxBy(CloudWait::retryAt))
+        val fallback =
+            updateCache { state, now ->
+                val earlier = state.wait?.takeUnless { it.isOver(now) }
+                val wait = CloudWait(now, now + pause)
+                val longer = listOfNotNull(earlier, wait).maxBy(CloudWait::retryAt)
+                cache.write(state.copy(wait = longer))
+                state.copy?.takeIf { it.cellKey == cell.key }.fallback(now)
             }
         // Only a report: if it throws, the caller still gets its answer.
         runCatching(onRequestFailed)
-        return state.copy?.takeIf { it.cellKey == cell.key }.fallback(now)
+        return fallback
     }
 
     private suspend fun ask(cell: CloudGridCell): CloudForecastResponse =
@@ -168,9 +166,13 @@ class CloudForecastRepository(
             CloudForecastResponse.Failure()
         }
 
-    private suspend fun update(change: (CloudCacheState) -> CloudCacheState): CloudCacheState =
+    /**
+     * The time is read under the lock, so that updates see it in order: one with an earlier time
+     * than a wait already saved would take the clock to have been set back, and drop the wait.
+     */
+    private suspend fun <T> updateCache(update: (CloudCacheState, Instant) -> T): T =
         lock.withLock {
-            withContext(ioContext) { change(cache.read()).also(cache::write) }
+            withContext(ioContext) { update(cache.read(), clock.now()) }
         }
 
     private fun CloudCopy?.fallback(now: Instant): CloudForecast? {

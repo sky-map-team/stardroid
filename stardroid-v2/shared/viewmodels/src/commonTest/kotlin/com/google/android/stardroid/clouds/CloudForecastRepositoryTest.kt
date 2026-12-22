@@ -321,6 +321,22 @@ class CloudForecastRepositoryTest {
         }
 
     @Test
+    fun theCopyInMemoryIsPreferredToAnOlderFile() =
+        runTest {
+            val repository = repository()
+            repository.fetch(LONDON)
+            files.failWrites = true
+            clock.now = start + 3.hours + 1.minutes
+            source.respond = { Body(body(cover = 90)) }
+            repository.fetch(LONDON)
+
+            val newer = CachedClouds(forecast(90, clock.now), false)
+            assertThat(repository.cached(LONDON)).isEqualTo(newer)
+            assertThat(repository.fetch(LONDON)).isEqualTo(newer.forecast)
+            assertThat(requests).isEqualTo(2)
+        }
+
+    @Test
     fun aWriteThatWorksAgainReplacesTheCopyInMemory() =
         runTest {
             files.failWrites = true
@@ -377,6 +393,9 @@ class CloudForecastRepositoryTest {
     fun aNegativeRetryAfterCountsAsNone() = waitsAfter(Failure(retryAfter = -(1.hours)), 15.minutes)
 
     @Test
+    fun aZeroRetryAfterCountsAsNone() = waitsAfter(Failure(retryAfter = Duration.ZERO), 15.minutes)
+
+    @Test
     fun aStoredWaitIsCutToADay() =
         runTest {
             files.text = "failedAt=$start\nretryAt=${start + 1000.hours}\n\n"
@@ -398,34 +417,38 @@ class CloudForecastRepositoryTest {
             assertThat(requests).isEqualTo(1)
         }
 
-    /** London fails with a 6 h wait while a request for Paris, answered by [paris], is out. */
-    private fun londonsWaitOutlasts(paris: CloudForecastResponse) =
-        runTest {
-            source.respond = {
-                if (requests == 1) {
-                    delay(1.seconds).let { Failure(retryAfter = 6.hours) }
-                } else {
-                    delay(2.seconds).let { paris }
-                }
-            }
-            val repository = repository()
-            val calls = listOf(LONDON, PARIS).map { async { repository.fetch(it) } }
-            calls.forEach { it.await() }
-            assertThat(requests).isEqualTo(2)
-
-            clock.now = start + 6.hours - 1.seconds
-            for (each in listOf(repository, repository())) {
-                assertThat(each.cached(LONDON).requestFollows).isFalse()
-            }
-            clock.now = start + 6.hours
-            assertThat(repository.cached(LONDON).requestFollows).isTrue()
+    /** Overlapping requests, answered [first] then [second], leave a 6 h wait. */
+    private fun sixHourWaitHolds(
+        first: CloudForecastResponse,
+        second: CloudForecastResponse,
+    ) = runTest {
+        source.respond = {
+            if (requests == 1) delay(1.seconds).let { first } else delay(2.seconds).let { second }
         }
+        val repository = repository()
+        val calls = listOf(LONDON, PARIS).map { async { repository.fetch(it) } }
+        calls.forEach { it.await() }
+        assertThat(requests).isEqualTo(2)
+
+        clock.now = start + 6.hours - 1.seconds
+        for (each in listOf(repository, repository())) {
+            assertThat(each.cached(LONDON).requestFollows).isFalse()
+        }
+        clock.now = start + 6.hours
+        assertThat(repository.cached(LONDON).requestFollows).isTrue()
+    }
 
     @Test
-    fun anotherCellsSuccessKeepsTheWait() = londonsWaitOutlasts(paris = Body(body()))
+    fun anotherCellsSuccessKeepsTheWait() =
+        sixHourWaitHolds(first = Failure(retryAfter = 6.hours), second = Body(body()))
 
     @Test
-    fun anotherCellsFailureDoesNotShortenTheWait() = londonsWaitOutlasts(paris = Failure())
+    fun aShorterWaitDoesNotReplaceALongerOne() =
+        sixHourWaitHolds(first = Failure(retryAfter = 6.hours), second = Failure())
+
+    @Test
+    fun aLongerWaitReplacesAShorterOne() =
+        sixHourWaitHolds(first = Failure(), second = Failure(retryAfter = 6.hours))
 
     @Test
     fun aThrowingFailureHookLosesNothing() =

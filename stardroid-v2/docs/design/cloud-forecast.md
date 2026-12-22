@@ -218,11 +218,11 @@ backups.
 - If the file can't be written, the forecast and any wait are kept in memory instead.
 
 **After a failure.** No automatic retry. The next sheet open may try again after 15 minutes, or
-after `Retry-After` if the proxy sent one, whether shorter or longer, up to 24 hours; a negative one
-is ignored. The wait covers every cell, and another cell's answer never shortens it. It is saved, so
-a restart doesn't end it. No answer in 5 s and an unusable answer are failures too; a closed sheet
-is not. CelesTrak's days-long circuit breaker is not needed here, because the proxy is ours and
-protects the provider itself.
+after `Retry-After` if the proxy sent one, whether shorter or longer, up to 24 hours; a zero or
+negative one is ignored. The wait covers every cell, and another cell's answer never shortens it. It
+is saved with the forecast, so a restart doesn't end it unless the file couldn't be written. No
+answer in 5 s and an unusable answer are failures too; a closed sheet is not. CelesTrak's days-long
+circuit breaker is not needed here, because the proxy is ours and protects the provider itself.
 
 **Where the code goes.**
 
