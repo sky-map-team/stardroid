@@ -137,9 +137,9 @@ Each cell's answer is cached for 3 hours. Cloudflare offers two places to keep i
 The cap:
 
 - On a cache miss, one Durable Object counts upstream calls **before** they are made: at most
-  **9,000 per UTC day and 500 per minute**. Over the cap, the proxy answers 503 with
-  `Retry-After` and calls nobody.
-- If Open-Meteo answers 429, or fails repeatedly, all upstream calls stop for an hour.
+  **9,000 per UTC day, 4,500 per hour and 500 per minute**, counted by the clock hour and minute.
+  Over a cap, the proxy answers 503 with `Retry-After` and calls nobody.
+- If Open-Meteo answers 429, or fails 5 times in a row, all upstream calls stop for an hour.
 
 ### Keeping others out
 
@@ -158,6 +158,10 @@ The app is open source, so no key or header in it can be secret. Instead:
 The request URL holds the grid cell, so per-request logs must be **off** in the Worker's settings,
 and the code must not log URLs, cells or IP addresses. We keep only totals: requests, cache hits,
 upstream calls, errors.
+
+The totals go to Workers Analytics Engine: one data point per request, holding only a label for how
+the request ended (such as `cache_hit` or `capped`). The free plan allows 100,000 data points a day,
+the same as Worker requests. `api/README.md` lists the labels and how to read them.
 
 ### Cost
 
