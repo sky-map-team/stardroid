@@ -981,9 +981,11 @@ class TonightViewModelTest {
         }
     }
 
-    // Three days of one cover value around [now], so any night in the tests is covered.
-    private fun forecast(cover: Int = 10) =
-        CloudForecast(now - 1.days, List(72) { cover }, now, CREDIT)
+    // Three days of one cover value, so the night at [around] is covered.
+    private fun forecast(
+        cover: Int = 10,
+        around: Instant = now,
+    ) = CloudForecast(around - 1.days, List(72) { cover }, around, CREDIT)
 
     private val TonightViewModel.clouds get() = state.value!!.clouds
 
@@ -1167,22 +1169,64 @@ class TonightViewModelTest {
         }
 
     @Test
-    fun `after dark ends there are no clouds though the forecast has them`() =
+    fun `after dark ends nothing is drawn or held or offered or requested`() =
         runTest(dispatcher) {
             val window = nightWindow(now, LONDON)
             val dawn = window.darkEnd!! + 1.minutes
             val cached = FakeClouds(cached = CachedClouds(forecast(), requestFollows = false))
-            val fetched = FakeClouds().apply { answer = { forecast() } }
-            for (clouds in listOf(cached, fetched)) {
+            val pending = FakeClouds().apply { answer = { forecast() } }
+            val unasked = FakeClouds(offer = true)
+            for (clouds in listOf(cached, pending, unasked)) {
                 val vm = viewModel(at = dawn, clouds = clouds)
+                val states = mutableListOf<TonightState?>()
+                val watching =
+                    backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+                        vm.state.collect { states += it }
+                    }
                 vm.open(SOURCE)
                 runCurrent()
+                watching.cancel()
 
                 // Still the same night, with its timeline.
                 assertThat(vm.state.value!!.timeline!!.window.darkEnd).isEqualTo(window.darkEnd)
-                assertThat(vm.clouds).isNull()
+                assertThat(states.filterNotNull().all { it.clouds == null }).isTrue()
+                assertThat(clouds.asked).isEmpty()
             }
         }
+
+    @Test
+    fun `between sunset and dark the forecast is offered and requested`() =
+        runTest(dispatcher) {
+            val window = nightWindow(now, LONDON)
+            val dusk = window.start + (window.darkStart!! - window.start) / 2
+            checkOfferedAndRequested(dusk, LONDON, NightKind.NORMAL)
+        }
+
+    @Test
+    fun `on a night that never gets dark the forecast is offered and requested`() =
+        runTest(dispatcher) {
+            val midnight = LocalDateTime(2024, 6, 22, 0, 0, 0).toInstant(TimeZone.UTC)
+            checkOfferedAndRequested(midnight, LatLong(58.0, 0.0), NightKind.NO_FULL_DARKNESS)
+        }
+
+    private fun TestScope.checkOfferedAndRequested(
+        at: Instant,
+        where: LatLong,
+        kind: NightKind,
+    ) {
+        val unasked = viewModel(at = at, location = where, clouds = FakeClouds(offer = true))
+        unasked.open(SOURCE)
+        runCurrent()
+        assertThat(unasked.state.value!!.window!!.kind).isEqualTo(kind)
+        assertThat(unasked.clouds).isEqualTo(CloudsState.Offer)
+
+        val clouds = FakeClouds().apply { answer = { forecast(around = at) } }
+        val agreed = viewModel(at = at, location = where, clouds = clouds)
+        agreed.open(SOURCE)
+        runCurrent()
+        assertThat(clouds.asked).isEqualTo(listOf(where))
+        assertThat(agreed.sentence).isNotNull()
+    }
 
     @Test
     fun `nothing is offered or requested without a location or a timeline`() =

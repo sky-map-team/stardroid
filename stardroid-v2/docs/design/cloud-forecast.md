@@ -34,8 +34,8 @@ Non-goals:
   content description, so nothing depends on seeing the shading. It describes only what is left of
   the night: dark hours that have ended don't count, and one in progress does, so "starts the
   night" means starting with the first hour still counted. Once dark has begun, "all night" reads
-  "for the rest of the night". The lane still covers the whole night. After
-  dark ends there is no sentence, and so no lane or credit either.
+  "for the rest of the night". The lane still covers the whole night. After dark ends there is no
+  sentence, and so no lane or credit either, and no offer or request.
 - **The credit**, "Weather data by Open-Meteo.com", linked, next to the sentence. The provider
   requires a link beside the data.
 
@@ -201,8 +201,9 @@ no forecast.
 
 **When it fetches.** Only when the Tonight sheet opens, and only if all of these hold: the
 flag is on, the user has turned the forecast on (§6; not asked yet counts as off), the terms are
-accepted, there is a location, and no usable forecast is cached. Never from a widget, worker,
-notification or app start. With the flag or the setting off, a cached forecast isn't shown either.
+accepted, there is a location, tonight still has hours to describe (§2), and no usable forecast is
+cached. Never from a widget, worker, notification or app start. With the flag or the setting off, a
+cached forecast isn't shown either.
 
 Calls for the same cell share one request. It carries on if the sheet closes, so its answer is
 cached for the next open.

@@ -257,6 +257,7 @@ class TonightViewModel(
         val source = cloudSource ?: return null
         savingAnswer?.join()
         return guarded {
+            if (!forecastCanHelp(inputs.window, now())) return@guarded null
             if (!cloudsAnswered && source.offered()) return@guarded CloudsState.Offer
             val cached = source.cached(inputs.location)
             cached.forecast?.let { shownClouds(it, inputs) }

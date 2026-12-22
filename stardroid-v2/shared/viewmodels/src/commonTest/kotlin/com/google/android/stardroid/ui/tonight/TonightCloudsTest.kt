@@ -14,6 +14,8 @@ import com.google.android.stardroid.clouds.CloudForecastSource
 import com.google.android.stardroid.data.satellites.TextFiles
 import com.google.android.stardroid.events.CloudHour
 import com.google.android.stardroid.events.CloudOutlook
+import com.google.android.stardroid.events.NightKind
+import com.google.android.stardroid.events.NightWindow
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.settings.CloudForecastChoice
 import com.google.android.stardroid.settings.FakeSettings
@@ -102,6 +104,51 @@ class TonightCloudsTest {
         afterDark.forEach { (outlook, sentence) ->
             assertThat(cloudSentence(outlook, true, format)).isEqualTo(sentence)
         }
+    }
+
+    private fun night(
+        kind: NightKind,
+        dark: TimeSpan?,
+    ) = NightWindow(
+        kind,
+        span.start,
+        span.end,
+        sunset = span.start,
+        darkStart = dark?.start,
+        darkEnd = dark?.end,
+        astroStart = null,
+        astroEnd = null,
+        sunrise = span.end,
+    )
+
+    @Test
+    fun aForecastCanHelp_fromSunsetUntilNoDarkHourIsLeft() {
+        // Dark from 18:00 to 01:20.
+        val darkEnd = start + 8.hours + 50.minutes
+        val night = night(NightKind.NORMAL, TimeSpan(start + 90.minutes, darkEnd))
+
+        for (now in listOf(start - 3.hours, start, start + 1.hours, start + 5.hours)) {
+            assertThat(forecastCanHelp(night, now)).isTrue()
+        }
+        // 00:59: the hour to 01:00 is the last whose midpoint is dark.
+        assertThat(forecastCanHelp(night, start + 8.hours + 29.minutes)).isTrue()
+        assertThat(forecastCanHelp(night, start + 8.hours + 30.minutes)).isFalse()
+        assertThat(forecastCanHelp(night, darkEnd)).isFalse()
+        assertThat(forecastCanHelp(night, span.end - 1.minutes)).isFalse()
+    }
+
+    @Test
+    fun aForecastCanHelp_allNightWhenItNeverGetsDark() {
+        val night = night(NightKind.NO_FULL_DARKNESS, dark = null)
+        // To 02:00: the window's end, 02:30, is that hour's midpoint, so it doesn't count.
+        assertThat(forecastCanHelp(night, start)).isTrue()
+        assertThat(forecastCanHelp(night, start + 9.hours)).isTrue()
+        assertThat(forecastCanHelp(night, span.end)).isFalse()
+    }
+
+    @Test
+    fun aForecastCantHelp_underAMidnightSun() {
+        assertThat(forecastCanHelp(night(NightKind.MIDNIGHT_SUN, null), start)).isFalse()
     }
 
     private class Flags(
