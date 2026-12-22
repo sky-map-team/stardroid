@@ -19,7 +19,7 @@ Nothing else is accepted.
 
 ```json
 {
-  "start": 1798070400,
+  "start": 1797984000,
   "cover": [12, 8, null],
   "fetched": 1798113600,
   "credit": { "text": "Weather data by Open-Meteo.com", "url": "https://open-meteo.com/" }
@@ -38,8 +38,9 @@ New fields may be added within `v1`; clients must ignore ones they don't know.
 |---|---|
 | 400 | Missing, repeated, extra, malformed, out-of-range or off-grid parameter |
 | 404 / 405 | Any other path / any method but GET |
+| 500 | A bug in the Worker |
 | 502 | The provider failed, timed out (4 s) or sent something unexpected |
-| 503 | Over a cap, calls stopped, or the limiter is unreachable. `Retry-After` is in seconds |
+| 503 | Over a cap, 4 calls already in flight, calls stopped, or the limiter is unreachable. `Retry-After` is in seconds |
 
 Errors are `{"error": "..."}`. Responses are `Cache-Control: no-store`, because the app keeps its own
 copy, and have no CORS headers, so other sites' pages can't read them.
@@ -47,14 +48,20 @@ copy, and have no CORS headers, so other sites' pages can't read them.
 ## Limits
 
 - An answer is cached for 3 hours per cell, in each Cloudflare data center.
-- Upstream calls: at most 9,000 per UTC day, 4,500 per clock hour and 500 per clock minute.
+- Upstream calls: at most 9,000 per UTC day, 4,500 per clock hour and 300 per clock minute.
+- At most 4 upstream calls in flight. Open-Meteo allows a free client 1 running call and 5 in total,
+  and sees this Worker as one client. A request over this is refused with a 5 s `Retry-After`.
 - A 429 from the provider, or 5 failures in a row, stops all upstream calls for an hour.
 
 ## Setting it up on Cloudflare
 
 1. **Workers & Pages > Create > import this repository.** Name `skymap-api` (it must match
    `wrangler.jsonc`), root directory `api`, production branch `master`, no build command, deploy
-   command `npx wrangler deploy`.
+   command `npx wrangler deploy`. Then set Settings > Build > Build watch paths to include `api/*`, so
+   that app changes don't redeploy it. Workers Analytics Engine needs no setup according to
+   Cloudflare's [guide](https://developers.cloudflare.com/analytics/analytics-engine/get-started/): the
+   dataset is created on the first write. If the first deploy still asks for it to be enabled, do that
+   in the dashboard and deploy again.
 2. **Turn off preview deployments:** Settings > Build > Branch control, untick preview builds.
    Otherwise every branch pushed to the repository starts a build.
 3. **Add the hostname by hand:** Settings > Domains & Routes > Add > Custom domain,
@@ -62,25 +69,42 @@ copy, and have no CORS headers, so other sites' pages can't read them.
    the Worker is unreachable until this is done.
 4. **Check logging is off,** as below.
 5. **Check caching on the custom domain.** The Cache API does nothing on `workers.dev`. Request the
-   same cell twice within a few minutes: `fetched` must be the same both times. (A different value
-   can also mean the two requests reached different data centers, so try a few times.)
+   same cell twice within a few minutes and compare `fetched`. It matches only when both requests
+   reach the same data center (the end of the `CF-Ray` response header names it), so compare two that
+   did.
 
    ```
-   curl 'https://api.getskymap.app/v1/clouds?lat=51.50&lon=-0.25'
+   curl -i 'https://api.getskymap.app/v1/clouds?lat=51.50&lon=-0.25'
    ```
+6. **Check that no client IP reaches the provider.** The code forwards no headers, but Cloudflare adds
+   some of its own. Attach a throwaway Worker to a temporary hostname in the same zone, with only this:
+
+   ```js
+   export default { fetch: () => fetch("https://httpbin.org/headers") };
+   ```
+
+   Open it and look for your own IP address in any header. There should be none: Cloudflare
+   [documents](https://developers.cloudflare.com/fundamentals/reference/http-headers/) a fixed address,
+   `2a06:98c0:3600::103`, in `CF-Connecting-IP` for calls to another Cloudflare zone. Then delete the
+   Worker and the hostname. If your address does appear, don't launch.
 
 ## Logging must stay off
 
 The URL holds the user's grid cell, and Cloudflare's request logs would put it next to an IP address.
-The app's privacy policy says we keep no record of who asked. So:
+When the feature ships, the app's privacy policy will say we keep no record of who asked. So:
 
-- `wrangler.jsonc` turns off observability, invocation logs, traces and Logpush. Keep them there: a
-  deploy overrides the dashboard. New Workers have logs on by default.
+- `wrangler.jsonc` turns off observability, invocation logs, traces, Issues and Logpush. Keep
+  them there: a deploy overrides the dashboard. New Workers have logs on by default.
 - After the first deploy, and after changing settings, check the dashboard as well:
-  - **the Worker:** Settings > Observability shows logs and traces off, with no Tail Worker;
+  - **the Worker:** Settings > Observability shows logs, traces and Issues off, with no Tail Worker;
   - **the `getskymap.app` zone:** no Logpush job covers HTTP requests.
 - Don't leave `wrangler tail` or the dashboard's live logs running: they show full URLs.
 - Never log URLs, cells or IP addresses in the code, or put them in a data point.
+
+**These settings do not cover the zone's own analytics.** Whatever `wrangler.jsonc` says, Cloudflare
+keeps a sample of the requests to `getskymap.app` hostnames, with the source IP address and the path
+and query, and so the grid cell. Anyone with analytics access to the zone can read them. Settle this
+before the privacy policy says that no record is kept.
 
 ## Totals
 
@@ -94,6 +118,7 @@ holding only an outcome label:
 | `upstream_failed` | Provider error, timeout or unexpected body | yes |
 | `upstream_rate_limited` | Provider answered 429 | yes |
 | `capped` | Refused, over one of our caps | no |
+| `busy` | Refused, 4 calls were already in flight | no |
 | `circuit_open` | Refused, calls are stopped for an hour | no |
 | `rejected` | 400, 404 or 405 | no |
 | `internal_error` | Our bug, or the limiter is unreachable | usually not |
