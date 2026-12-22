@@ -34,6 +34,7 @@ import com.google.android.stardroid.events.NightKind
 import com.google.android.stardroid.events.NightTimeline
 import com.google.android.stardroid.events.NightWindow
 import com.google.android.stardroid.events.TimeSpan
+import com.google.android.stardroid.ui.common.dismissDialog
 import com.google.android.stardroid.ui.theme.SkyMapTheme
 import kotlinx.datetime.Instant
 import kotlin.test.Test
@@ -184,6 +185,9 @@ class TonightCloudsUiTest {
                 if (description.isEmpty()) {
                     onNodeWithText(CREDIT).assertDoesNotExist()
                     onNodeWithText(OFFER).assertDoesNotExist()
+                } else {
+                    // The provider's license: wherever its data is drawn.
+                    onNodeWithText(CREDIT).assertExists()
                 }
             }
         }
@@ -205,6 +209,19 @@ class TonightCloudsUiTest {
         onNodeWithText(DIALOG).assertDoesNotExist()
         assertEquals(listOf(expected), answers)
     }
+
+    @Test
+    fun dismissingWithoutChoosingKeepsTheOffer() =
+        runComposeUiTest {
+            show(CloudsState.Offer)
+            onNodeWithText(OFFER).performClick()
+            onNodeWithText(DIALOG).assertExists()
+
+            dismissDialog()
+            onNodeWithText(DIALOG).assertDoesNotExist()
+            onNodeWithText(OFFER).assertExists()
+            assertEquals(emptyList(), answers)
+        }
 
     @Test
     fun turnOnAgrees() = checkAnswer("Turn on", "on")

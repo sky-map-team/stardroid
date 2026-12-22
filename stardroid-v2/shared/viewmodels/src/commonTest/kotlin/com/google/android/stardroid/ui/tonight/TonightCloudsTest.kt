@@ -90,7 +90,17 @@ class TonightCloudsTest {
                 CloudOutlook.PartlyCloudy to CloudSentence.PartlyCloudy,
             )
         expected.forEach { (outlook, sentence) ->
-            assertThat(cloudSentence(outlook, format)).isEqualTo(sentence)
+            assertThat(cloudSentence(outlook, false, format)).isEqualTo(sentence)
+        }
+
+        val afterDark =
+            expected +
+                mapOf(
+                    CloudOutlook.ClearAllNight to CloudSentence.ClearRestOfNight,
+                    CloudOutlook.CloudyAllNight to CloudSentence.CloudyRestOfNight,
+                )
+        afterDark.forEach { (outlook, sentence) ->
+            assertThat(cloudSentence(outlook, true, format)).isEqualTo(sentence)
         }
     }
 

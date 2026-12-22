@@ -34,8 +34,8 @@ Non-goals:
   content description, so nothing depends on seeing the shading. It describes only what is left of
   the night: dark hours that have ended don't count, and one in progress does, so "starts the
   night" means starting with the first hour still counted. Once dark has begun, "all night" reads
-  "for the rest of the night". After dark ends there is no sentence. The lane still covers the
-  whole night.
+  "for the rest of the night". The lane still covers the whole night. After
+  dark ends there is no sentence, and so no lane or credit either.
 - **The credit**, "Weather data by Open-Meteo.com", linked, next to the sentence. The provider
   requires a link beside the data.
 
@@ -67,8 +67,8 @@ How hours are counted (`cloudNight`):
 **The offer.** The forecast is opt-in (§6). Until the user has been asked, a row under the timeline
 takes the place of the lane: "Cloud forecast", "See when the sky may be clear tonight". It needs the
 flag on and a timeline to put the forecast on, and requests nothing. Tapping it opens the first-use
-dialog, which says that the forecast needs the approximate location, rounded to about 28 km and sent
-to Sky Map's server; that it comes from Open-Meteo; and that it can be turned off in Settings.
+dialog, which says that the forecast needs the approximate location, rounded to about 28 km (17
+miles) and sent to Sky Map's server; that it comes from Open-Meteo; and that it can be turned off in Settings.
 
 - *Turn on* saves the agreement, then loads the forecast into the open sheet.
 - *Not now* saves off. The offer doesn't come back; Settings can still turn the forecast on.

@@ -47,10 +47,12 @@ import com.google.android.stardroid.ui.resources.cloud_forecast_dialog_source
 import com.google.android.stardroid.ui.resources.cloud_forecast_dialog_title
 import com.google.android.stardroid.ui.resources.cloud_forecast_dialog_turn_on
 import com.google.android.stardroid.ui.resources.tonight_clouds_clear_all_night
+import com.google.android.stardroid.ui.resources.tonight_clouds_clear_rest_of_night
 import com.google.android.stardroid.ui.resources.tonight_clouds_clear_until
 import com.google.android.stardroid.ui.resources.tonight_clouds_clearest_between
 import com.google.android.stardroid.ui.resources.tonight_clouds_clearing_after
 import com.google.android.stardroid.ui.resources.tonight_clouds_cloudy_all_night
+import com.google.android.stardroid.ui.resources.tonight_clouds_cloudy_rest_of_night
 import com.google.android.stardroid.ui.resources.tonight_clouds_mostly_cloudy
 import com.google.android.stardroid.ui.resources.tonight_clouds_offer_detail
 import com.google.android.stardroid.ui.resources.tonight_clouds_offer_title
@@ -64,6 +66,10 @@ internal fun cloudText(sentence: CloudSentence): String =
     when (sentence) {
         CloudSentence.ClearAllNight -> stringResource(Res.string.tonight_clouds_clear_all_night)
         CloudSentence.CloudyAllNight -> stringResource(Res.string.tonight_clouds_cloudy_all_night)
+        CloudSentence.ClearRestOfNight ->
+            stringResource(Res.string.tonight_clouds_clear_rest_of_night)
+        CloudSentence.CloudyRestOfNight ->
+            stringResource(Res.string.tonight_clouds_cloudy_rest_of_night)
         is CloudSentence.ClearUntil ->
             formattedStringResource(Res.string.tonight_clouds_clear_until, sentence.until)
         is CloudSentence.ClearingAfter ->

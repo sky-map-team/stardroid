@@ -81,6 +81,10 @@ sealed interface CloudSentence {
 
     data object CloudyAllNight : CloudSentence
 
+    data object ClearRestOfNight : CloudSentence
+
+    data object CloudyRestOfNight : CloudSentence
+
     data class ClearUntil(
         val until: String,
     ) : CloudSentence
@@ -101,11 +105,14 @@ sealed interface CloudSentence {
 
 internal fun cloudSentence(
     outlook: CloudOutlook,
+    darkHasBegun: Boolean,
     formatTime: (Instant) -> String,
 ): CloudSentence =
     when (outlook) {
-        CloudOutlook.ClearAllNight -> CloudSentence.ClearAllNight
-        CloudOutlook.CloudyAllNight -> CloudSentence.CloudyAllNight
+        CloudOutlook.ClearAllNight ->
+            if (darkHasBegun) CloudSentence.ClearRestOfNight else CloudSentence.ClearAllNight
+        CloudOutlook.CloudyAllNight ->
+            if (darkHasBegun) CloudSentence.CloudyRestOfNight else CloudSentence.CloudyAllNight
         is CloudOutlook.ClearUntil -> CloudSentence.ClearUntil(formatTime(outlook.until))
         is CloudOutlook.ClearingAfter -> CloudSentence.ClearingAfter(formatTime(outlook.after))
         is CloudOutlook.ClearestBetween ->
@@ -114,17 +121,21 @@ internal fun cloudSentence(
         CloudOutlook.PartlyCloudy -> CloudSentence.PartlyCloudy
     }
 
-/** Null when [forecast] has nothing to say about the night, such as one for another day. */
+/**
+ * Null when [forecast] has nothing to say about what is left of the night at [now]: it is for
+ * another day, or dark has ended. The lane's hours are then dropped too.
+ */
 internal fun cloudsState(
     forecast: CloudForecast,
     window: NightWindow,
+    now: Instant,
     formatTime: (Instant) -> String,
 ): CloudsState.Forecast? {
-    val night = cloudNight(forecast, window)
+    val night = cloudNight(forecast, window, now)
     val outlook = night.outlook ?: return null
     return CloudsState.Forecast(
         night.hours,
-        cloudSentence(outlook, formatTime),
+        cloudSentence(outlook, night.darkHasBegun, formatTime),
         forecast.credit,
     )
 }

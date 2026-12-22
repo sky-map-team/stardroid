@@ -64,6 +64,7 @@ import kotlin.test.BeforeTest
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.days
 import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -1140,6 +1141,47 @@ class TonightViewModelTest {
             runCurrent()
 
             assertThat(vm.sentence).isEqualTo(CloudSentence.ClearUntil("t"))
+        }
+
+    @Test
+    fun `once dark has begun the sentence is about the rest of the night`() =
+        runTest(dispatcher) {
+            val dark = nightWindow(now, LONDON).darkStart!! + 1.hours
+            val expected =
+                mapOf(
+                    10 to CloudSentence.ClearRestOfNight,
+                    90 to CloudSentence.CloudyRestOfNight,
+                )
+            for ((cover, sentence) in expected) {
+                val clouds = FakeClouds(cached = CachedClouds(forecast(cover), false))
+                val vm = viewModel(at = dark, clouds = clouds)
+                vm.open(SOURCE)
+                runCurrent()
+
+                val shown = vm.clouds as CloudsState.Forecast
+                assertThat(shown.sentence).isEqualTo(sentence)
+                // The lane still covers the whole night.
+                assertThat(shown.hours.first().span.start)
+                    .isEqualTo(vm.state.value!!.window!!.start)
+            }
+        }
+
+    @Test
+    fun `after dark ends there are no clouds though the forecast has them`() =
+        runTest(dispatcher) {
+            val window = nightWindow(now, LONDON)
+            val dawn = window.darkEnd!! + 1.minutes
+            val cached = FakeClouds(cached = CachedClouds(forecast(), requestFollows = false))
+            val fetched = FakeClouds().apply { answer = { forecast() } }
+            for (clouds in listOf(cached, fetched)) {
+                val vm = viewModel(at = dawn, clouds = clouds)
+                vm.open(SOURCE)
+                runCurrent()
+
+                // Still the same night, with its timeline.
+                assertThat(vm.state.value!!.timeline!!.window.darkEnd).isEqualTo(window.darkEnd)
+                assertThat(vm.clouds).isNull()
+            }
         }
 
     @Test

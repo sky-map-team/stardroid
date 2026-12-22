@@ -19,6 +19,7 @@ import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.SolarSystemIds
+import com.google.android.stardroid.events.CloudForecast
 import com.google.android.stardroid.events.ComingUp
 import com.google.android.stardroid.events.NightKind
 import com.google.android.stardroid.events.NightTimeline
@@ -258,16 +259,20 @@ class TonightViewModel(
         return guarded {
             if (!cloudsAnswered && source.offered()) return@guarded CloudsState.Offer
             val cached = source.cached(inputs.location)
-            cached.forecast?.let { cloudsState(it, inputs.window, inputs.formatTime) }
+            cached.forecast?.let { shownClouds(it, inputs) }
                 ?: CloudsState.Loading.takeIf { cached.requestFollows }
         }
     }
 
+    private fun shownClouds(
+        forecast: CloudForecast,
+        inputs: CloudInputs,
+    ): CloudsState? = cloudsState(forecast, inputs.window, now(), inputs.formatTime)
+
     private suspend fun fetchClouds(inputs: CloudInputs) {
         val result =
             guarded {
-                cloudSource?.fetch(inputs.location)
-                    ?.let { cloudsState(it, inputs.window, inputs.formatTime) }
+                cloudSource?.fetch(inputs.location)?.let { shownClouds(it, inputs) }
             }
         // A source that ignores cancellation must not write to a newer sheet.
         currentCoroutineContext().ensureActive()
