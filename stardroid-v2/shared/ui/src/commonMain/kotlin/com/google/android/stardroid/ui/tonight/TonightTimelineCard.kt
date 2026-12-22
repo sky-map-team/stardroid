@@ -53,6 +53,10 @@ import kotlinx.datetime.Instant
 import org.jetbrains.compose.resources.stringResource
 
 private val BAND_HEIGHT = 16.dp
+private val CLOUD_LANE_HEIGHT = 12.dp
+private val CLOUD_CELL_TOP = 2.dp
+private val CLOUD_CELL_HEIGHT = 8.dp
+private val CLOUD_CELL_GAP = 1.dp
 private val LANE_HEIGHT = 22.dp
 private val AXIS_HEIGHT = 20.dp
 private val LABEL_TO_BAR = 14.dp
@@ -70,6 +74,9 @@ internal fun TimelineCard(
     // Keeps an empty lane for a pick still being worked out, so the card doesn't grow when it
     // arrives (D151m).
     pickPending: Boolean = false,
+    clouds: CloudsState? = null,
+    // The forecast in words, for the content description.
+    cloudSentence: String? = null,
 ) {
     val colors = MaterialTheme.colorScheme
     val measurer = rememberTextMeasurer()
@@ -88,12 +95,20 @@ internal fun TimelineCard(
             }
         }
     val sentences = sentences()
-    val description = remember(labels, sentences) { labels.describe(sentences) }
-    // Lane order: the Moon, the highlights, then the pick.
+    val description =
+        remember(labels, sentences, cloudSentence) {
+            listOfNotNull(labels.describe(sentences), cloudSentence)
+                .joinToString(" ")
+                .ifEmpty { null }
+        }
+    val cloudHours = (clouds as? CloudsState.Forecast)?.hours.orEmpty()
+    val cloudLane =
+        if (cloudHours.isNotEmpty() || clouds == CloudsState.Loading) CLOUD_LANE_HEIGHT else 0.dp
+    // Lane order under the clouds: the Moon, the highlights, then the pick.
     val firstHighlight = if (timeline.moon != null) 1 else 0
     val pickIndex = firstHighlight + timeline.lanes.size
     val laneCount = pickIndex + if (timeline.pick != null || pickPending) 1 else 0
-    val height = BAND_HEIGHT + LANE_HEIGHT * laneCount + AXIS_HEIGHT
+    val height = BAND_HEIGHT + cloudLane + LANE_HEIGHT * laneCount + AXIS_HEIGHT
     val span = TimeSpan(timeline.window.start, timeline.window.end)
 
     val bandColors =
@@ -110,6 +125,7 @@ internal fun TimelineCard(
     val tickColor = colors.outlineVariant
     val nowColor = colors.onSurface
     val pickColor = colors.secondary
+    val cloudColor = colors.onSurfaceVariant
 
     Box(
         Modifier
@@ -152,7 +168,18 @@ internal fun TimelineCard(
                 )
             }
 
-            fun laneTop(index: Int) = BAND_HEIGHT.toPx() + LANE_HEIGHT.toPx() * index
+            cloudCells(cloudHours, span, w).forEach {
+                drawRect(
+                    cloudColor.copy(alpha = it.alpha),
+                    Offset(it.left, (BAND_HEIGHT + CLOUD_CELL_TOP).toPx()),
+                    Size(
+                        (it.right - it.left - CLOUD_CELL_GAP.toPx()).coerceAtLeast(0f),
+                        CLOUD_CELL_HEIGHT.toPx(),
+                    ),
+                )
+            }
+
+            fun laneTop(index: Int) = (BAND_HEIGHT + cloudLane).toPx() + LANE_HEIGHT.toPx() * index
             timeline.moon?.let { moon ->
                 val bar = moon.mark as? TimelineMark.Bar
                 val alpha = moonAlpha(timeline.moonIllumination)
@@ -207,7 +234,7 @@ internal fun TimelineCard(
                     drawLabel(measurer, label, style.copy(color = pickColor), x(start), top, w)
                 }
             }
-            val lanesBottom = BAND_HEIGHT.toPx() + LANE_HEIGHT.toPx() * laneCount
+            val lanesBottom = laneTop(laneCount)
 
             labels.ticks.forEach {
                 val tx = x(it.at)

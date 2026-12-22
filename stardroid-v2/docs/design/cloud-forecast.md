@@ -60,9 +60,22 @@ How hours are counted (`cloudNight`):
 - The lane's cells are clipped to the window. Under a midnight sun there are no cells and no
   sentence.
 
+**The offer.** The forecast is opt-in (§6). Until the user has been asked, a row under the timeline
+takes the place of the lane: "Cloud forecast", "See when the sky may be clear tonight". It needs the
+flag on and a timeline to put the forecast on, and requests nothing. Tapping it opens the first-use
+dialog, which says that the forecast needs the approximate location, rounded to about 28 km and sent
+to Sky Map's server; that it comes from Open-Meteo; and that it can be turned off in Settings.
+
+- *Turn on* saves the agreement, then loads the forecast into the open sheet.
+- *Not now* saves off. The offer doesn't come back; Settings can still turn the forecast on.
+- Dismissing the dialog saves nothing, so the offer stays.
+
+Settings shows the same dialog (`CloudForecastDialog`) before turning the forecast on.
+
 **Loading and failure.** The sheet never waits for the forecast. A cached forecast is drawn with
 the sheet; otherwise the lane is held empty while the request runs (as `pickPending` does for the
-pick) and the request gives up after 5 s. With no forecast, the lane, sentence and credit are all
+pick) and the request gives up after 5 s. A clear hour is drawn faintly, so that a clear night
+doesn't look like an empty lane. With no forecast, the lane, sentence and credit are all
 absent, with no error message. Without a location there is no request.
 
 ## 3. Provider
@@ -216,8 +229,9 @@ protects the provider itself.
 | State | `TonightViewModel`, a new constructor parameter, as `passes` and `notices` are |
 | Drawing | `TimelineCard` and `TonightContent` in `shared/ui` |
 
-`TonightViewModel` copies the forecast into the state when it arrives. `show()` already replaces
-the state in stages for the share card and the pick, and each stage must keep the forecast.
+`TonightViewModel` reaches the repository and the setting through `TonightClouds`. `show()` replaces
+the state in stages for the share card and the pick, so the clouds are kept in a field of their own
+and applied to every state it emits. A result is dropped if its sheet has closed or been replaced.
 
 The sheet always uses the real clock, not the map's, so time travel needs no special case.
 
