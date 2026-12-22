@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated:** 13 December 2026
+**Last Updated:** 22 December 2026
 
 This policy covers Sky Map on Android (Google Play and F-Droid), on iOS (the App Store), and this website, getskymap.app.
 
@@ -20,8 +20,9 @@ process your data; where this policy says "we", it means Penterakt LLC.
   in Settings.
 - Sky Map has no accounts, no ads, and does not use the advertising identifier. It does not
   track you across other apps or websites.
-- Your location is used on your device to draw the sky. The only time it leaves your device is
-  to fetch a map picture on the location screen (see **Map images**).
+- Your location is used on your device to draw the sky. It leaves your device in two cases: to
+  fetch a map picture on the location screen (see **Map images**) and, only if you turn it on,
+  to fetch the cloud forecast (see **Cloud forecast**).
 
 ## Analytics
 
@@ -78,6 +79,8 @@ which anyone can read. If the categories change, we will update this policy.
   and when the app will try again) and, for each successful download, a bare count
   with no details. We use these to spot problems and to estimate how much load Sky Map puts on
   the data provider.
+- **Cloud forecast**: whether you turn it on or off, and a bare count, with no details, each
+  time a request for it fails.
 - **Graphics engine**: which of the two sky renderers the app is using (classic or enhanced),
   so we can see how many people use the enhanced one and whether it falls back on some devices.
 - **Language**: your device locale (e.g. `en-US`) to help us prioritise translations.
@@ -135,6 +138,25 @@ you typed a place in yourself. This applies to all three versions of the app. Th
 reveals your IP address to Geoapify, as any request over the internet does. No other personal
 data is sent, and we run no server that receives these requests. See Geoapify's privacy policy
 at https://www.geoapify.com/privacy-policy for how it handles them.
+
+## Cloud forecast (Google Play and iOS versions)
+
+Sky Map can show the hours of tonight when the sky may be clear. The feature may not be available
+to you yet. It is off until you turn it on: nothing is sent unless you agree in the dialog that
+explains what it sends. The F-Droid version does not have it.
+
+- **When:** only when you open the Tonight sheet, and only if the app has no recent forecast for
+  your area stored on your device. Never from a widget, a notification or in the background.
+- **What is sent:** your location rounded to a grid of 0.25 degrees, which is at most about 28 km
+  (17 miles) a side. The request also carries the Sky Map version and platform, and no account or
+  identifier.
+- **Who receives it:** our server, which runs on **Cloudflare**. As with any request over the
+  internet, Cloudflare sees your IP address. We don't record who asked. Cloudflare may briefly
+  keep a sample of requests, for up to 31 days, including the IP address and the rounded location.
+- **Where the forecast comes from:** our server asks **Open-Meteo** and sends it the rounded
+  location only, not your IP address. Open-Meteo says its server logs may hold coordinates for up
+  to 90 days; see https://open-meteo.com/en/terms.
+- **Turning it off:** **Settings → Cloud forecast**. Turning it off stops the requests.
 
 ## Other requests the app makes
 
