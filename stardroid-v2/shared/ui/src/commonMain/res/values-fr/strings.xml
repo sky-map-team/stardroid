@@ -289,7 +289,6 @@
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Aller</string>
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">Annuler</string>
-    <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
     <string name="time_travel_second_speed">Voyage dans le futur (vitesse : 1 s/s)</string>
     <string name="time_travel_minute_speed">Voyage dans le futur (vitesse : 1 mn/s)</string>
     <string name="time_travel_10minute_speed">Voyage dans le futur (vitesse : 10 mn/s)</string>

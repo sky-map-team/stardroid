@@ -231,7 +231,6 @@
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">이동</string>
     <string name="time_travel_ok" translation_description="Confirmation button in the date and time pickers.">확인</string>
     <string name="time_travel_cancel">취소</string>
-    <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
     <string name="time_travel_second_speed">여행 &gt; @ 1 초/초</string>
     <string name="time_travel_minute_speed">여행 &gt; @ 1 분/초</string>
     <string name="time_travel_10minute_speed">여행 &gt; @ 10분/초</string>

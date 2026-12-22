@@ -273,7 +273,6 @@
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Pojdi</string>
     <string name="time_travel_ok">V redu</string>
     <string name="time_travel_cancel">Prekliči</string>
-    <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
     <string name="time_travel_second_speed">Potovanje &gt; @ 1 sek/sek</string>
     <string name="time_travel_minute_speed">Potovanje &gt; @ 1 min/sek</string>
     <string name="time_travel_10minute_speed">Potovanje &gt; @ 10 min/sek</string>

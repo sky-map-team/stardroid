@@ -231,7 +231,6 @@
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">移動</string>
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">キャンセル</string>
-    <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
     <string name="time_travel_second_speed">1秒/秒で時間進行中</string>
     <string name="time_travel_minute_speed">1分/秒で時間進行中</string>
     <string name="time_travel_10minute_speed">10分/秒で時間進行中</string>
