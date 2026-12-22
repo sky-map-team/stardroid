@@ -1,6 +1,8 @@
+import { createExecutionContext, waitOnExecutionContext } from "cloudflare:test";
 import { env } from "cloudflare:workers";
 import { describe, expect, it, vi } from "vitest";
-import { HOURS, NOW, START, get, outcomes, setUpWorld, upstream, upstreamBody } from "./helpers";
+import worker from "../src/index";
+import { HOURS, NOW, START, get, outcomes, setUpWorld, totals, upstream, upstreamBody } from "./helpers";
 
 setUpWorld();
 
@@ -56,6 +58,18 @@ describe("answer", () => {
       expect([...headers.keys()].filter((h) => h.startsWith("access-control-"))).toEqual([]);
       expect(headers.get("Cache-Control")).toBe("no-store");
     }
+  });
+});
+
+describe("an app that hangs up", () => {
+  it("leaves the whole request, its total included, to waitUntil", async () => {
+    const ctx = createExecutionContext();
+    const waitUntil = vi.spyOn(ctx, "waitUntil");
+    const request = new Request<unknown, IncomingRequestCfProperties>(`https://api.getskymap.app${LONDON}`);
+    void worker.fetch(request, { ...env, TOTALS: totals }, ctx);
+    await waitUntil.mock.calls[0]![0];
+    expect(outcomes).toEqual(["upstream_ok"]);
+    await waitOnExecutionContext(ctx);
   });
 });
 

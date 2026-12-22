@@ -4,8 +4,9 @@ const MINUTE = 60;
 export const HOUR = 60 * MINUTE;
 const DAY = 24 * HOUR;
 
-// Below Open-Meteo's free limits of 600 a minute, 5,000 an hour and 10,000 a day. Windows are aligned
-// to the UTC clock, so the minute cap is half the limit: two adjacent windows total at most 600.
+// Below Open-Meteo's free limits of 600 a minute, 5,000 an hour and 10,000 a day. It counts hours and
+// days by the clock, as we do, but starts a client's minute at any second, so the minute cap is half
+// the limit: two adjacent windows of ours total at most 600.
 // Longest first, so that a refusal reports the longest wait.
 export const CAPS = [
   { seconds: DAY, max: 9_000 },

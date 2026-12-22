@@ -40,22 +40,23 @@ export function upstreamBody(cover: unknown[] = Array(HOURS).fill(40)) {
   };
 }
 
+export const totals = {
+  writeDataPoint(point?: AnalyticsEngineDataPoint) {
+    const label = point?.blobs?.[0];
+    // A second field would be something recorded about the request.
+    if (Object.keys(point ?? {}).join() !== "blobs" || point?.blobs?.length !== 1) {
+      throw new Error("A data point must hold only an outcome label");
+    }
+    outcomes.push(String(label));
+  },
+};
+
 export async function get(
   pathAndQuery: string,
   init?: RequestInit<IncomingRequestCfProperties>,
   overrides: Partial<Env> = {},
 ): Promise<Response> {
   const ctx = createExecutionContext();
-  const totals = {
-    writeDataPoint(point?: AnalyticsEngineDataPoint) {
-      const label = point?.blobs?.[0];
-      // A second field would be something recorded about the request.
-      if (Object.keys(point ?? {}).join() !== "blobs" || point?.blobs?.length !== 1) {
-        throw new Error("A data point must hold only an outcome label");
-      }
-      outcomes.push(String(label));
-    },
-  };
   const request = new Request<unknown, IncomingRequestCfProperties>(
     `https://api.getskymap.app${pathAndQuery}`,
     init,

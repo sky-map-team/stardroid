@@ -45,20 +45,27 @@ interface Answer {
 }
 
 export default {
-  async fetch(request, env, ctx): Promise<Response> {
-    let answer: Answer;
-    try {
-      answer = await handle(request, env, ctx);
-    } catch {
-      // Swallowed on purpose: an uncaught exception is reported together with its request.
-      answer = { outcome: "internal_error", response: failure(500, "Internal error") };
-    }
-    env.TOTALS.writeDataPoint({ blobs: [answer.outcome] });
-    return answer.response;
+  fetch(request, env, ctx): Promise<Response> {
+    // Finishes even if the app hangs up, so that an upstream call is reported, cached and counted.
+    const response = respond(request, env);
+    ctx.waitUntil(response);
+    return response;
   },
 } satisfies ExportedHandler<Env>;
 
-async function handle(request: Request, env: Env, ctx: ExecutionContext): Promise<Answer> {
+async function respond(request: Request, env: Env): Promise<Response> {
+  let answer: Answer;
+  try {
+    answer = await handle(request, env);
+  } catch {
+    // Swallowed on purpose: an uncaught exception is reported together with its request.
+    answer = { outcome: "internal_error", response: failure(500, "Internal error") };
+  }
+  env.TOTALS.writeDataPoint({ blobs: [answer.outcome] });
+  return answer.response;
+}
+
+async function handle(request: Request, env: Env): Promise<Answer> {
   const url = new URL(request.url);
   if (url.pathname !== "/v1/clouds") return rejected(404, "Not found");
   if (request.method !== "GET") return rejected(405, "Method not allowed", { Allow: "GET" });
@@ -67,12 +74,10 @@ async function handle(request: Request, env: Env, ctx: ExecutionContext): Promis
 
   const key = cacheKey(cell);
   const cached = await caches.default.match(key);
-  if (cached) return { outcome: "cache_hit", response: success(await cached.text()) };
+  if (cached) return { outcome: "cache_hit", response: json(200, await cached.text()) };
 
-  // Finishes even if the app hangs up, so that the call is reported and its answer cached.
-  const work = fetchAndCache(cell, key, env);
-  ctx.waitUntil(work.catch(() => {}));
-  return work;
+  // Concurrent misses for a cell each call upstream; MAX_IN_FLIGHT bounds that.
+  return fetchAndCache(cell, key, env);
 }
 
 async function fetchAndCache(cell: Cell, key: string, env: Env): Promise<Answer> {
@@ -114,7 +119,7 @@ async function fetchAndCache(cell: Cell, key: string, env: Env): Promise<Answer>
   } catch {
     // Uncached is still an answer.
   }
-  return { outcome: "upstream_ok", response: success(body) };
+  return { outcome: "upstream_ok", response: json(200, body) };
 }
 
 function parseCell(params: URLSearchParams): Cell | null {
@@ -177,10 +182,6 @@ function parseForecast(body: unknown): Forecast | null {
 
 function isCover(value: unknown): value is number | null {
   return value === null || (typeof value === "number" && value >= 0 && value <= 100);
-}
-
-function success(body: string): Response {
-  return json(200, body);
 }
 
 function rejected(status: number, message: string, headers?: Record<string, string>): Answer {
