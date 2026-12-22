@@ -118,6 +118,7 @@ above), cropped to remove the same banner. The info card is padded at the sides 
 tools/ios_store_screenshots.sh <simulator-udid> testShots   # Orion, night, card, close-up
 tools/ios_store_screenshots.sh <simulator-udid> testSunset  # sunset
 tools/ios_store_screenshots.sh <simulator-udid> testMoonGrouping  # Moon, Saturn, Neptune
+tools/ios_store_screenshots.sh <simulator-udid> testTonight  # the Tonight sheet
 ```
 
 Use a 6.1" iPhone (1206×2622) and a 13" iPad Air (2048×2732). The script reinstalls the app, so
@@ -129,6 +130,9 @@ the good ones to `fastlane/screenshots/ios/en-US/` as JPEG.
   were chosen for 10 December, so expect to adjust both at other times of year.
 - The other shots show the sky as it is when run, so planet positions and times will differ.
 - `testNight` retakes night mode alone.
+- `testTonight` runs from London, not the sunset longitude: the simulator's clock is UTC and the
+  sheet shows times in it, so any other place gives a sunset at the wrong hour. The iOS set is
+  sunset, Tonight, Orion, Saturn card, Moon grouping, night.
 - The close-up is the Moon grouping (20 November 2026), which replaces the Saturn-only shot from
   `testShots`. Crop off the time travel banner and scale back to size: from a 6.9" iPhone,
   crop (0, 520, 1080, 2868) to 1206×2622; from the iPad Air, crop (108, 300, 1931, 2732) to
