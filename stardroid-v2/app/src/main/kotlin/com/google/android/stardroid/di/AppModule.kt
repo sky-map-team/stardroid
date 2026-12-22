@@ -21,9 +21,11 @@ import androidx.lifecycle.flowWithLifecycle
 import com.google.android.stardroid.CatalogAccess
 import com.google.android.stardroid.FlavorEdges
 import com.google.android.stardroid.analytics.Analytics
+import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.announcements.AnnouncementSource
 import com.google.android.stardroid.announcements.AnnouncementState
 import com.google.android.stardroid.announcements.DataStoreAnnouncementState
+import com.google.android.stardroid.clouds.CloudForecastRepository
 import com.google.android.stardroid.data.satellites.DirectoryTextFiles
 import com.google.android.stardroid.data.satellites.HttpUrlConnectionCelesTrakClient
 import com.google.android.stardroid.data.satellites.SatelliteElementsRepository
@@ -140,6 +142,31 @@ object AppModule {
                                 .getPackageInfo(application.packageName, 0).versionName
                         }.getOrNull().orEmpty(),
                 ),
+        )
+
+    /**
+     * One per app (cloud-forecast.md §5). Building it requests nothing: only the Tonight sheet
+     * asks it for a forecast. The cache is in `cacheDir`, which backups leave out.
+     */
+    @Provides
+    @Singleton
+    fun cloudForecastRepository(
+        application: Application,
+        experimentConfig: ExperimentConfig,
+        settings: Settings,
+        startupRouter: StartupRouter,
+        analytics: Analytics,
+    ): CloudForecastRepository =
+        CloudForecastRepository(
+            source = FlavorEdges.cloudForecastSource(application),
+            files = DirectoryTextFiles(File(application.cacheDir, "clouds")),
+            experiments = experimentConfig,
+            settings = settings,
+            startupRouter = startupRouter,
+            scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+            onRequestFailed = {
+                analytics.trackEvent(AnalyticsEvents.CLOUD_FORECAST_FAILED_EVENT)
+            },
         )
 
     /** First-run bookkeeping for the startup gates, in the same DataStore file. */
