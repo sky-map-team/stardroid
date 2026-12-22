@@ -279,7 +279,6 @@
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Pergi</string>
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">Batal</string>
-    <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
     <string name="time_travel_second_speed">Perjalanan &gt; @ 1 saat/saat</string>
     <string name="time_travel_minute_speed">Perjalanan &gt; @ 1 min/saat</string>
     <string name="time_travel_10minute_speed">Perjalanan &gt; @ 10 min/saat</string>

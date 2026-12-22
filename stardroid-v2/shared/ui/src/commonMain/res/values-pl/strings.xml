@@ -264,7 +264,6 @@
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Idź</string>
     <!-- tm:omitted name="time_travel_ok" reason="identical_to_source" -->
     <string name="time_travel_cancel">Anuluj</string>
-    <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
     <string name="time_travel_second_speed">Podróżowanie &gt; 1 sek./sek.</string>
     <string name="time_travel_minute_speed">Podróżowanie &gt; 1 min./sek.</string>
     <string name="time_travel_10minute_speed">Podróżowanie &gt; 10 min./sek.</string>

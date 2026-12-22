@@ -282,7 +282,6 @@
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">برو</string>
     <string name="time_travel_ok">باشه</string>
     <string name="time_travel_cancel">لغو</string>
-    <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
     <string name="time_travel_second_speed">سفر با سرعت &gt; @ 1 sec/sec</string>
     <string name="time_travel_minute_speed">سفر با سرعت &gt; @ 1 min/sec</string>
     <string name="time_travel_10minute_speed">سفر با سرعت &gt; @ 10 min/sec</string>

@@ -93,7 +93,6 @@
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Ir</string>
     <string name="time_travel_ok" translation_description="Confirmation button in the date and time pickers.">Aceptar</string>
     <string name="time_travel_cancel" translation_description="Button that closes a time travel dialog without doing anything.">Cancelar</string>
-    <string name="time_travel_pause" translation_description="Player button that freezes time travel playback. Rendered as a pause symbol.">❚❚</string>
     <string name="time_travel_second_speed" translation_description="Label showing rate of travel through time. The symbol means forward.">Viaxando a &gt; @ 1 seg/seg</string>
     <string name="time_travel_minute_speed" translation_description="Label showing rate of travel through time. The symbol means forward.">Viaxando a &gt; @ 1 min/seg</string>
     <string name="time_travel_10minute_speed" translation_description="Label showing rate of travel through time. The symbol means forward.">Viaxando a &gt; @ 10 min/seg</string>

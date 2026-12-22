@@ -277,7 +277,6 @@
     <string name="time_travel_go" translation_description="Button that starts time travel to the chosen date.">Mulai</string>
     <string name="time_travel_ok" translation_description="Confirmation button in the date and time pickers.">OKE</string>
     <string name="time_travel_cancel">Batal</string>
-    <!-- tm:omitted name="time_travel_pause" reason="identical_to_source" -->
     <string name="time_travel_second_speed">Bepergian &gt; @ 1 det/det</string>
     <string name="time_travel_minute_speed">Bepergian &gt; @ 1 menit/det</string>
     <string name="time_travel_10minute_speed">Bepergian &gt; @ 10 menit/det</string>
