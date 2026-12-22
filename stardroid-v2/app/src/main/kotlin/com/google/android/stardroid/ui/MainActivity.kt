@@ -755,6 +755,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             val nightMode by mapViewModel.nightMode.collectAsStateWithLifecycle()
             val startup by startupViewModel.state.collectAsStateWithLifecycle()
+            val sharingEnabled = settingsViewModel.state.collectAsStateWithLifecycle().value.sharing
             val sensorWarningSuppressed by startupViewModel
                 .suppressMissingSensorWarning
                 .collectAsStateWithLifecycle()
@@ -832,8 +833,10 @@ class MainActivity : ComponentActivity() {
                         },
                         widgetRow = { TonightWidgetRow() },
                         share =
-                            remember(experimentConfig) {
-                                if (experimentConfig.isEnabled(Experiment.SHARE_OBJECT)) {
+                            remember(experimentConfig, sharingEnabled) {
+                                if (sharingEnabled &&
+                                    experimentConfig.isEnabled(Experiment.SHARE_OBJECT)
+                                ) {
                                     tonightShareAction(this@MainActivity, lifecycleScope)
                                 } else {
                                     null

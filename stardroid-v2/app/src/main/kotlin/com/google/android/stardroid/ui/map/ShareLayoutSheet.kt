@@ -47,6 +47,7 @@ import com.google.android.stardroid.share.SkyShare
 @Composable
 fun ShareLayoutSheet(
     layouts: SkyShare.ShareLayouts,
+    title: String,
     onPick: (Bitmap) -> Unit,
     onDismiss: () -> Unit,
 ) {
@@ -60,7 +61,7 @@ fun ShareLayoutSheet(
                 .padding(bottom = 24.dp),
         ) {
             Text(
-                stringResource(R.string.share_chooser_title),
+                title,
                 style = MaterialTheme.typography.titleMedium,
             )
             Row(

@@ -502,8 +502,8 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="settings_section_appearance" translation_description="Preferences title for section about app appearance">Appearance</string>
     <string name="settings_section_sensors" translation_description="Preferences category heading for sensor settings">Sensors</string>
     <string name="settings_section_other" translation_description="Preferences category heading for miscellaneous settings such as the usage statistics opt-out">Other</string>
-    <string name="enable_analytics" translation_description="Preference label to opt in to sending anonymous usage statistics">Send usage statistics</string>
-    <string name="enable_analytics_desc" translation_description="Description/summary for the usage statistics preference">Make Sky Map better by sending anonymous data to Google Analytics</string>
+    <string name="enable_analytics" translation_description="Preference label to opt in to sending usage statistics">Send usage statistics</string>
+    <string name="enable_analytics_desc" translation_description="Description/summary for the usage statistics preference">Make Sky Map better by sending usage statistics, not linked to your name or account, to Firebase Analytics</string>
     <string name="settings_diagnostics_summary" translation_description="Summary for the settings row that opens the diagnostics screen, which shows technical sensor, location and performance readouts useful when reporting a problem">Sensor, location and performance details</string>
     <string name="settings_section_advanced" translation_description="Preferences category heading for advanced or experimental settings that most people will not need to change">Advanced</string>
     <string name="settings_renderer" translation_description="Preference title for choosing which graphics engine draws the sky map">Graphics engine (beta)</string>
@@ -567,6 +567,8 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="settings_announcements" translation_description="Preference title: occasional messages from the Sky Map team about rare sky events, shown as a notification, in the widget and when the app opens">Messages from Sky Map</string>
     <string name="settings_announcements_summary" translation_description="Explanation of the announcements preference">Rare heads-ups such as a strong aurora or a bright planet. Shown as a notification, in the Sky Tonight widget, or when you open the app.</string>
     <string name="settings_announcements_summary_ios" translation_description="Explanation of the announcements preference on iPhone, where messages are shown when the app is opened and in the Tonight sheet, not as notifications or in widgets. Tonight is that sheet's name.">Rare heads-ups such as a strong aurora or a bright planet. Shown when you open the app, and in Tonight.</string>
+    <string name="settings_sharing" translation_description="Preference title: turns every way of sharing from the app on or off">Sharing</string>
+    <string name="settings_sharing_summary" translation_description="Explanation of the sharing preference: when off, share buttons are hidden and AR photos are only saved">Show share buttons. When off, AR photos are saved but never offered for sharing.</string>
     <string name="settings_tonight_digest" translation_description="Preference title: a single evening notification summarizing what\'s visible tonight">Tonight\'s sky digest</string>
     <string name="settings_tonight_digest_summary" translation_description="Explanation of the tonight-digest notification preference">One summary after sunset, skipped on quiet nights</string>
     <string name="settings_notifications_blocked" translation_description="Warning row shown when the user enabled notifications in the app but blocked them at the system level">Notifications are blocked for Sky Map</string>
