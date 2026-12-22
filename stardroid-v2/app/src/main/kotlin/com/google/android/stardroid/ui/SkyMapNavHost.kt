@@ -147,6 +147,7 @@ fun SkyMapNavHost(
     experimentConfig: ExperimentConfig = ExperimentConfig.Static,
 ) {
     val nightMode by mapViewModel.nightMode.collectAsStateWithLifecycle()
+    val sharingEnabled = settingsViewModel.state.collectAsStateWithLifecycle().value.sharing
     // Owned here, hosted by the map screen, so a destination that pops back to the map can
     // enqueue a snackbar that shows once the map is up.
     val snackbarHostState = remember { SnackbarHostState() }
@@ -168,6 +169,7 @@ fun SkyMapNavHost(
                 // the map activity's life).
                 calibrationViewModel,
                 sensorWarningSuppressed = sensorWarningSuppressed,
+                sharingEnabled = sharingEnabled,
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) },
                 onOpenGallery = { navController.navigate(Routes.GALLERY) },
                 onOpenTutorial = { navController.navigate(Routes.welcomeReplay()) },

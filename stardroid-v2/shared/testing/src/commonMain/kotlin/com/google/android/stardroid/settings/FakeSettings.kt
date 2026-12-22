@@ -300,6 +300,14 @@ class FakeSettings : Settings {
         tonightDigestEnabledState.value = enabled
     }
 
+    val sharingEnabledState = MutableStateFlow(true)
+
+    override val sharingEnabled: Flow<Boolean> = sharingEnabledState
+
+    override suspend fun setSharingEnabled(enabled: Boolean) {
+        sharingEnabledState.value = enabled
+    }
+
     val hapticFeedbackState = MutableStateFlow(true)
 
     override val hapticFeedback: Flow<Boolean> = hapticFeedbackState

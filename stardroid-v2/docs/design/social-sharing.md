@@ -11,6 +11,12 @@ This builds on two existing designs and does not replace them:
   side-by-side layouts, a branding footer and the `getskymap.app` link (D110).
 - [share-object-card.md](share-object-card.md) shares *an object* and builds the link targets.
 
+**The sharing switch.** Settings → Sharing (`Settings.sharingEnabled`, default on) turns off every
+way out of the app: the Tonight/info-card share and the AR photo's share sheet. The support page's
+"share the app" stays. Off, the buttons are hidden; the AR shutter still takes the photo and saves it to
+Pictures, but never opens the share sheet. **Every new share feature must honour it** (hide the
+entry point when it is off), alongside its experiment flag.
+
 ## 1. What exists, what is missing
 
 | Today | Missing |

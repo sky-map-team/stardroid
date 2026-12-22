@@ -110,6 +110,7 @@ fun MapRoute(
     onRequestLocationPermission: () -> Unit,
     onRequestAutoLocation: () -> Unit,
     onOpenAppSettings: () -> Unit,
+    sharingEnabled: Boolean,
     onCardShown: (String) -> Unit,
     onCardClosed: (String) -> Unit,
     onSearchStarted: (String?) -> Unit,
@@ -142,6 +143,7 @@ fun MapRoute(
     // Don't hold ~25 MB of layouts once the camera layer is off.
     LaunchedEffect(arModeOn) { if (!arModeOn) capture.shareLayouts = null }
     val shareFailedMessage = stringResource(R.string.share_failed_message)
+    val photoSavedMessage = stringResource(R.string.photo_saved_message)
     val startShare: (String?) -> Unit = { timeLabel ->
         mapViewModel.logMenuItem(AnalyticsEvents.SHARE_SKY_LABEL)
         scope.launch {
@@ -192,7 +194,9 @@ fun MapRoute(
                         }
                     capture.shareLayouts =
                         SkyShare.arShareLayouts(context, map, still, scrim, timeLabel, stamp)
-                } else if (!SkyShare.shareSky(context, glSurfaceView, timeLabel)) {
+                } else if (
+                    !sharingEnabled || !SkyShare.shareSky(context, glSurfaceView, timeLabel)
+                ) {
                     snackbarHostState.showSnackbar(shareFailedMessage)
                 }
             } finally {
@@ -323,13 +327,25 @@ fun MapRoute(
     shareLayouts?.let { layouts ->
         ShareLayoutSheet(
             layouts = layouts,
+            title =
+                stringResource(
+                    if (sharingEnabled) {
+                        R.string.share_chooser_title
+                    } else {
+                        R.string.save_chooser_title
+                    },
+                ),
             onPick = { picked ->
                 capture.shareLayouts = null
                 // NonCancellable: a rotation mid-save must not swallow the share.
                 scope.launch(NonCancellable) {
                     // Saved so it can be shared again later; the saved copy is what is sent.
                     val saved = SkyShare.saveToGallery(context, picked)
-                    if (saved != null) {
+                    if (!sharingEnabled) {
+                        snackbarHostState.showSnackbar(
+                            if (saved != null) photoSavedMessage else shareFailedMessage,
+                        )
+                    } else if (saved != null) {
                         SkyShare.sendUri(context, saved)
                     } else {
                         SkyShare.sendBitmap(context, picked)

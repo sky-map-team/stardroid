@@ -349,6 +349,15 @@ interface Settings {
     suspend fun setAnnouncementsEnabled(enabled: Boolean)
 
     /**
+     * Every way of sending something out of the app: the Tonight/info-card share and the AR
+     * photo's share sheet. On by default; off hides the buttons and the share step. Check it
+     * from any new share feature (see social-sharing.md).
+     */
+    val sharingEnabled: Flow<Boolean>
+
+    suspend fun setSharingEnabled(enabled: Boolean)
+
+    /**
      * Consent to fetch satellite element sets from CelesTrak (D92).
      *
      * Not the same act as wanting to *see* the satellite layer — a user can have the feature and

@@ -59,6 +59,7 @@ data class SettingsUiState(
     val satelliteData: Boolean = false,
     val rendererBackend: RendererBackend = RendererBackend.GLES1,
     val announcements: Boolean = true,
+    val sharing: Boolean = true,
 )
 
 // Grouped so `state` below combines at most 5 flows at a time, each into a small typed data
@@ -102,7 +103,12 @@ private data class OtherPrefs(
     val notifications: NotificationPrefs,
     val satelliteDataEnabled: Boolean,
     val rendererBackend: RendererBackend,
+    val messaging: MessagingPrefs,
+)
+
+private data class MessagingPrefs(
     val announcementsEnabled: Boolean,
+    val sharingEnabled: Boolean,
 )
 
 /**
@@ -220,7 +226,7 @@ class SettingsViewModel(
                 ),
                 settings.satelliteDataEnabled,
                 settings.rendererBackend,
-                settings.announcementsEnabled,
+                combine(settings.announcementsEnabled, settings.sharingEnabled, ::MessagingPrefs),
                 ::OtherPrefs,
             ),
         ) { controls, appearance, sensors, magnetic, other ->
@@ -245,7 +251,8 @@ class SettingsViewModel(
                 tonightDigest = other.notifications.tonightDigestEnabled,
                 satelliteData = other.satelliteDataEnabled,
                 rendererBackend = other.rendererBackend,
-                announcements = other.announcementsEnabled,
+                announcements = other.messaging.announcementsEnabled,
+                sharing = other.messaging.sharingEnabled,
             )
         }.stateIn(viewModelScope, SharingStarted.Eagerly, SettingsUiState())
 
@@ -341,6 +348,11 @@ class SettingsViewModel(
     fun setPassAlerts(enabled: Boolean) {
         trackChange("pass_alerts_enabled", enabled)
         viewModelScope.launch { settings.setPassAlertsEnabled(enabled) }
+    }
+
+    fun setSharing(enabled: Boolean) {
+        trackChange("sharing_enabled", enabled)
+        viewModelScope.launch { settings.setSharingEnabled(enabled) }
     }
 
     fun setAnnouncements(enabled: Boolean) {
