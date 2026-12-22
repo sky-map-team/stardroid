@@ -302,7 +302,7 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="time_travel_ok" translation_description="Confirmation button in the date and time pickers.">OK</string>
     <string name="time_travel_cancel" translation_description="Button that closes a time travel dialog without doing anything.">Cancel</string>
     <string name="time_travel_pause" translation_description="Player button that freezes time travel playback. Rendered as a pause symbol.">❚❚</string>
-    <string name="time_travel_play" translation_description="Player button that starts time travel playback. Rendered as a play symbol.">▶</string>
+    <string name="time_travel_play" translatable="false">▶</string>
     <string name="time_travel_play_back" translatable="false">◀</string>
     <string name="time_travel_play_description" translation_description="Screen reader label of the time travel button that starts playback.">Play</string>
     <string name="time_travel_pause_description" translation_description="Screen reader label of the time travel button that freezes playback.">Pause</string>
