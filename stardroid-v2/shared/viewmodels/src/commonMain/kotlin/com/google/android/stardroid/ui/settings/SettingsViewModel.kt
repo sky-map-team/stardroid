@@ -16,6 +16,7 @@ import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.astronomy.ViewDirectionMode
 import com.google.android.stardroid.settings.AutoDimness
+import com.google.android.stardroid.settings.CloudForecastChoice
 import com.google.android.stardroid.settings.FontSize
 import com.google.android.stardroid.settings.OneEuroEaseOff
 import com.google.android.stardroid.settings.OneEuroSteadiness
@@ -60,6 +61,7 @@ data class SettingsUiState(
     val rendererBackend: RendererBackend = RendererBackend.GLES1,
     val announcements: Boolean = true,
     val sharing: Boolean = true,
+    val cloudForecast: Boolean = false,
 )
 
 // Grouped so `state` below combines at most 5 flows at a time, each into a small typed data
@@ -109,6 +111,7 @@ private data class OtherPrefs(
 private data class MessagingPrefs(
     val announcementsEnabled: Boolean,
     val sharingEnabled: Boolean,
+    val cloudForecastEnabled: Boolean,
 )
 
 /**
@@ -164,6 +167,10 @@ class SettingsViewModel(
      */
     val satelliteAlertsAvailable: Boolean =
         notificationsAvailable && experimentConfig.isEnabled(Experiment.SATELLITES)
+
+    /** Whether the cloud forecast switch shows (its experiment gate; never on F-Droid). */
+    val cloudForecastAvailable: Boolean =
+        experimentConfig.isEnabled(Experiment.CLOUD_FORECAST)
 
     /**
      * Whether to offer a choice of rendering backend at all.
@@ -226,7 +233,12 @@ class SettingsViewModel(
                 ),
                 settings.satelliteDataEnabled,
                 settings.rendererBackend,
-                combine(settings.announcementsEnabled, settings.sharingEnabled, ::MessagingPrefs),
+                combine(
+                    settings.announcementsEnabled,
+                    settings.sharingEnabled,
+                    settings.cloudForecast.map { it == CloudForecastChoice.ON },
+                    ::MessagingPrefs,
+                ),
                 ::OtherPrefs,
             ),
         ) { controls, appearance, sensors, magnetic, other ->
@@ -253,6 +265,7 @@ class SettingsViewModel(
                 rendererBackend = other.rendererBackend,
                 announcements = other.messaging.announcementsEnabled,
                 sharing = other.messaging.sharingEnabled,
+                cloudForecast = other.messaging.cloudForecastEnabled,
             )
         }.stateIn(viewModelScope, SharingStarted.Eagerly, SettingsUiState())
 
@@ -353,6 +366,18 @@ class SettingsViewModel(
     fun setSharing(enabled: Boolean) {
         trackChange("sharing_enabled", enabled)
         viewModelScope.launch { settings.setSharingEnabled(enabled) }
+    }
+
+    /** Only for the first-use dialog's "Turn on": the switch alone must not turn it on. */
+    fun agreeToCloudForecast() {
+        trackChange("cloud_forecast", true)
+        viewModelScope.launch { settings.agreeToCloudForecast() }
+    }
+
+    /** The switch turned off, or the dialog's "Not now". */
+    fun declineCloudForecast() {
+        trackChange("cloud_forecast", false)
+        viewModelScope.launch { settings.declineCloudForecast() }
     }
 
     fun setAnnouncements(enabled: Boolean) {
