@@ -94,7 +94,8 @@ night. The highlight wording in the mockup is illustrative: the rows keep today'
 `NotificationText`, unchanged.
 
 Colours come only from `MaterialTheme.colorScheme`, so the night-mode scheme turns everything
-red. The highlight dot colours stay `highlightDot` and `WidgetColors`, as today.
+red. That includes the highlight dots and the timeline's bars: `primary`, `secondary` and `outline`
+are the same colours as the widgets' gold, blue and grey dots by day.
 
 ## 4. Header, highlights and the quiet state
 
