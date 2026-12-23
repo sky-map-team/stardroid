@@ -118,6 +118,18 @@ class DataStoreSettingsTest {
         }
 
     @Test
+    fun cloudForecastIsNotAskedUntilAnswered() =
+        runTest {
+            val settings =
+                DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
+            assertThat(settings.cloudForecast.first()).isEqualTo(CloudForecastChoice.NOT_ASKED)
+            settings.agreeToCloudForecast()
+            assertThat(settings.cloudForecast.first()).isEqualTo(CloudForecastChoice.ON)
+            settings.declineCloudForecast()
+            assertThat(settings.cloudForecast.first()).isEqualTo(CloudForecastChoice.OFF)
+        }
+
+    @Test
     fun startupStateSharesTheFile() =
         runTest {
             val store = settingsDataStore(path, CoroutineScope(Dispatchers.IO))

@@ -9,6 +9,8 @@ kotlin {
             api(project(":core:math"))
             api(project(":core:astronomy"))
             api(project(":core:catalog"))
+            // The cloud forecast response, read as a JSON tree (no compiler plugin).
+            implementation(libs.kotlinx.serialization.json)
         }
     }
 }

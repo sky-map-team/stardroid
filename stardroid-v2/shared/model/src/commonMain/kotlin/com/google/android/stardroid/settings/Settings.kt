@@ -89,6 +89,14 @@ enum class RendererBackend {
     GLES3,
 }
 
+/** The user's answer to the cloud forecast's first-use dialog, or their later change of mind. */
+enum class CloudForecastChoice {
+    /** Counts as off. */
+    NOT_ASKED,
+    ON,
+    OFF,
+}
+
 /**
  * The app's persisted preferences, as flows so consumers react to changes from any writer
  * (map controls now, the settings screen later). Keys are new — v1's `source_provider.N`
@@ -368,6 +376,21 @@ interface Settings {
     val satelliteDataEnabled: Flow<Boolean>
 
     suspend fun setSatelliteDataEnabled(enabled: Boolean)
+
+    /**
+     * The user's answer on sending a coarse location for the cloud forecast: not asked yet, on or
+     * off (cloud-forecast.md §6). Only [CloudForecastChoice.ON] permits a request.
+     */
+    val cloudForecast: Flow<CloudForecastChoice>
+
+    /**
+     * Records the user's agreement, given in a dialog that says what is sent, and turns the
+     * forecast on. The only way to turn it on, so nothing can do so without asking.
+     */
+    suspend fun agreeToCloudForecast()
+
+    /** The user said no when asked, or turned the forecast off later. */
+    suspend fun declineCloudForecast()
 
     /**
      * Whether the "labels don't scale with zoom" hint has been shown. Fires at most once ever,
