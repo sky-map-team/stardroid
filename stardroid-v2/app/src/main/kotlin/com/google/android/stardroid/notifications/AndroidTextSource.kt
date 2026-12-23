@@ -60,6 +60,7 @@ class AndroidTextSource(
             TextId.NOTIF_SOLAR_ECLIPSE_ANNULAR_TEXT -> R.string.notif_solar_eclipse_annular_text
             TextId.SATELLITE_NAME_ISS -> R.string.satellite_name_iss
             TextId.SATELLITE_NAME_TIANGONG -> R.string.satellite_name_tiangong
+            TextId.SATELLITE_LANE_ISS -> R.string.gallery_label_iss
             TextId.TONIGHT_WELL_PLACED -> R.string.tonight_well_placed
             TextId.TONIGHT_SHOWER_PEAK -> R.string.tonight_shower_peak
             TextId.TONIGHT_SHOWER_TOMORROW -> R.string.tonight_shower_tomorrow

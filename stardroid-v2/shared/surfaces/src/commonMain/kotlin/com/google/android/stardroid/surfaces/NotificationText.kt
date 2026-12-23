@@ -249,7 +249,11 @@ class NotificationText(
             is SkyEvent.WellPlacedPlanet -> bodyName(event.body)
             is SkyEvent.ShowerPeak -> event.shower.name
             is SkyEvent.SatellitePassTonight ->
-                stationName(event.pass.noradId, event.pass.satelliteName)
+                if (event.pass.noradId == SpaceStations.ISS_NORAD_ID) {
+                    texts.text(TextId.SATELLITE_LANE_ISS)
+                } else {
+                    stationName(event.pass.noradId, event.pass.satelliteName)
+                }
             else -> null
         }
 

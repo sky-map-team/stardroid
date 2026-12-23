@@ -36,6 +36,9 @@ enum class TextId(
     SATELLITE_NAME_ISS("satellite_name_iss"),
     SATELLITE_NAME_TIANGONG("satellite_name_tiangong"),
 
+    // The ISS's abbreviation, for the Tonight lanes and share card, where its full name is too long.
+    SATELLITE_LANE_ISS("gallery_label_iss"),
+
     // Tonight rows, shared by the digest and the widget.
     TONIGHT_WELL_PLACED("tonight_well_placed"),
     TONIGHT_SHOWER_PEAK("tonight_shower_peak"),

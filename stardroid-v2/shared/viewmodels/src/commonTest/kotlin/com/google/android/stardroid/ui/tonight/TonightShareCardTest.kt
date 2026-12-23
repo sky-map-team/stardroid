@@ -177,7 +177,7 @@ class TonightShareCardTest {
         assertThat(card(listOf(pass(0.54)))!!.tiles).isEmpty()
         val kept = card(listOf(pass(0.56)))!!.tiles.single()
         assertThat(kept.kind).isEqualTo(ShareTileKind.SATELLITE)
-        assertThat(kept.name).isEqualTo("SATELLITE_NAME_ISS()")
+        assertThat(kept.name).isEqualTo("SATELLITE_LANE_ISS()")
     }
 
     @Test
