@@ -57,14 +57,14 @@ copy, and have no CORS headers, so other sites' pages can't read them.
 
 1. **Workers & Pages > Create > import this repository.** Name `skymap-api` (it must match
    `wrangler.jsonc`), root directory `api`, production branch `master`, build command
-   `npm run check && npm test`, so that a failing test stops the deploy, deploy command
-   `npx wrangler deploy`. At the first deploy, read the build log to confirm that the tests ran: they
-   need Cloudflare's build image to run the Workers runtime. Then, in Settings > Build > Build watch paths, *replace* the
-   default include path `*` with `api/*`, so that app changes don't redeploy it. Adding `api/*` beside
-   `*` does nothing. Workers Analytics Engine needs no setup according to
-   Cloudflare's [guide](https://developers.cloudflare.com/analytics/analytics-engine/get-started/): the
-   dataset is created on the first write. If the first deploy still asks for it to be enabled, do that
-   in the dashboard and deploy again.
+   `npm run check && npm test`, so that a failing test stops the deploy, deploy command `npx wrangler deploy`. At
+   the first deploy, read the build log to confirm that the tests ran: they need Cloudflare's build
+   image to run the Workers runtime. Then, in Settings > Build > Build watch paths, *replace* the
+   default include path `*` with `api/*`, so that app changes don't redeploy it. Adding `api/*`
+   beside `*` does nothing. Workers Analytics Engine needs no setup according to Cloudflare's
+   [guide](https://developers.cloudflare.com/analytics/analytics-engine/get-started/): the dataset is
+   created on the first write. If the first deploy still asks for it to be enabled, do that in the
+   dashboard and deploy again.
 2. **Turn off preview deployments:** Settings > Build > Branch control, untick preview builds.
    Otherwise every branch pushed to the repository starts a build.
 3. **Add the hostname by hand:** Settings > Domains & Routes > Add > Custom domain,

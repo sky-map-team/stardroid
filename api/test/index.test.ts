@@ -62,7 +62,7 @@ describe("answer", () => {
 });
 
 describe("an app that hangs up", () => {
-  it("leaves the whole request, its total included, to waitUntil", async () => {
+  it("keeps the total inside the waitUntil promise", async () => {
     const ctx = createExecutionContext();
     const waitUntil = vi.spyOn(ctx, "waitUntil");
     const request = new Request<unknown, IncomingRequestCfProperties>(`https://api.getskymap.app${LONDON}`);
