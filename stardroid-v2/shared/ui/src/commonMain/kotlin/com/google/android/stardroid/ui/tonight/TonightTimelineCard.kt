@@ -136,7 +136,8 @@ internal fun TimelineCard(
                 lerp(colors.surfaceBright, colors.surfaceContainerLowest, fraction)
             }
         }
-    val laneColors = remember(labels.lanes) { labels.lanes.map { dotColor(it.quality) } }
+    val laneColors =
+        remember(labels.lanes, colors) { labels.lanes.map { colors.dotColor(it.quality) } }
     val textColor = colors.onSurfaceVariant
     val barColor = colors.onSurface
     val dimColor = colors.surfaceContainerLow.copy(alpha = DIM_ALPHA)
