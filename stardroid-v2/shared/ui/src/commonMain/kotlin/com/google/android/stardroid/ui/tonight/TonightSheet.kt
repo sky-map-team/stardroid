@@ -206,7 +206,8 @@ internal fun TonightContent(
         val labels = state.timelineLabels
         if (timeline != null && labels != null) {
             val clouds = state.clouds
-            val cloudSentence = (clouds as? CloudsState.Forecast)?.let { cloudText(it.sentence) }
+            val forecast = clouds as? CloudsState.Forecast
+            val cloudSentence = forecast?.let { cloudText(it.sentence) }
             TimelineCard(
                 timeline,
                 labels,
@@ -214,11 +215,8 @@ internal fun TonightContent(
                 clouds = clouds,
                 cloudSentence = cloudSentence,
             )
-            when (clouds) {
-                is CloudsState.Forecast -> CloudLine(cloudSentence.orEmpty(), clouds.credit)
-                CloudsState.Offer -> CloudOffer(onAgreeToClouds, onDeclineClouds)
-                CloudsState.Loading, null -> Unit
-            }
+            if (forecast != null && cloudSentence != null) CloudLine(cloudSentence, forecast.credit)
+            if (clouds == CloudsState.Offer) CloudOffer(onAgreeToClouds, onDeclineClouds)
         }
         if (state.notices.isNotEmpty()) {
             Text(

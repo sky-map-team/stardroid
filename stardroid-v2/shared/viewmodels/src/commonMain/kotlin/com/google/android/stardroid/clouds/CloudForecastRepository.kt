@@ -39,7 +39,10 @@ import kotlin.time.Duration.Companion.hours
 import kotlin.time.Duration.Companion.minutes
 import kotlin.time.Duration.Companion.seconds
 
-/** What can be drawn without waiting. */
+/**
+ * What can be drawn without waiting. While a request follows, [forecast] is null even if an older
+ * copy is cached: that one is only for when the request fails.
+ */
 data class CachedClouds(
     val forecast: CloudForecast?,
     /** Whether [CloudForecastRepository.fetch] would make, or join, a request. */
@@ -96,6 +99,7 @@ class CloudForecastRepository(
 
     /** The cell to ask about, or null unless the flag, the user and the terms all allow it. */
     private suspend fun permittedCell(location: LatLong?): CloudGridCell? {
+        // Both reads: a feature that appears only at the next launch, but stops at once.
         val permitted =
             location != null &&
                 experiments.isEnabled(Experiment.CLOUD_FORECAST) &&
@@ -113,7 +117,7 @@ class CloudForecastRepository(
     private suspend fun lookUp(cell: CloudGridCell): CachedClouds {
         val state = withContext(ioContext) { cache.read() }
         val now = clock.now()
-        val copy = state.copy?.takeIf { it.cellKey == cell.key }
+        val copy = state.copy?.takeIf { it.cellKey == cell.cacheKey }
         val sinceDownload = copy?.sinceDownload(now)
         return when {
             sinceDownload != null && sinceDownload < FRESH_FOR -> CachedClouds(copy.forecast, false)
@@ -123,8 +127,7 @@ class CloudForecastRepository(
     }
 
     private suspend fun request(cell: CloudGridCell): CloudForecast? {
-        // In scope rather than a child of this coroutine, which would otherwise have to wait for
-        // a source that blocks and ignores cancellation.
+        // Not a child, so a source that ignores cancellation can't hold up the caller.
         val call = scope.async(ioContext) { ask(cell) }
         val response = withTimeoutOrNull(REQUEST_TIMEOUT) { call.await() }
         call.cancel()
@@ -132,45 +135,44 @@ class CloudForecastRepository(
         val body = (response as? CloudForecastResponse.Body)?.text
         val forecast = body?.let(::parseCloudForecast)
         if (forecast != null) {
-            val now = clock.now()
-            // Another cell's request may have failed meanwhile, and its wait still holds.
-            update {
-                CloudCacheState(
-                    copy = CloudCopy(cell.key, now, body, forecast),
-                    wait = it.wait?.takeUnless { wait -> wait.isOver(now) },
-                )
+            updateCache { state, now ->
+                // Another cell's request may have failed meanwhile, and its wait still holds.
+                val wait = state.wait?.takeUnless { it.isOver(now) }
+                cache.write(CloudCacheState(CloudCopy(cell.cacheKey, now, body, forecast), wait))
             }
             return forecast
         }
 
-        val now = clock.now()
         val pause =
-            (response as? CloudForecastResponse.Failure)?.retryAfter?.takeUnless { it.isNegative() }
+            (response as? CloudForecastResponse.Failure)?.retryAfter?.takeIf { it.isPositive() }
                 ?: RETRY_AFTER
-        val wait = CloudWait(now, now + pause)
-        val state =
-            update {
-                val earlier = it.wait?.takeUnless { other -> other.isOver(now) }
-                it.copy(wait = listOfNotNull(earlier, wait).maxBy(CloudWait::retryAt))
+        val fallback =
+            updateCache { state, now ->
+                val earlier = state.wait?.takeUnless { it.isOver(now) }
+                val wait = CloudWait(now, now + pause)
+                val longer = listOfNotNull(earlier, wait).maxBy(CloudWait::retryAt)
+                cache.write(state.copy(wait = longer))
+                state.copy?.takeIf { it.cellKey == cell.cacheKey }.fallback(now)
             }
         // Only a report: if it throws, the caller still gets its answer.
         runCatching(onRequestFailed)
-        return state.copy?.takeIf { it.cellKey == cell.key }.fallback(now)
+        return fallback
     }
 
     private suspend fun ask(cell: CloudGridCell): CloudForecastResponse =
         try {
             source.fetch(LatLong(cell.lat.toDouble(), cell.lon.toDouble()))
         } catch (e: Exception) {
-            // Rethrows if this request was cancelled. A CancellationException otherwise came from
-            // inside the source, such as a timeout of its own, and is a failure like any other.
+            // Rethrows if cancelled; a CancellationException from inside the source is a failure.
             currentCoroutineContext().ensureActive()
             CloudForecastResponse.Failure()
         }
 
-    private suspend fun update(change: (CloudCacheState) -> CloudCacheState): CloudCacheState =
+    // The time is read under the lock: an update with an earlier time than a saved wait would
+    // take the clock to have been set back, and drop the wait.
+    private suspend fun <T> updateCache(update: (CloudCacheState, Instant) -> T): T =
         lock.withLock {
-            withContext(ioContext) { change(cache.read()).also(cache::write) }
+            withContext(ioContext) { update(cache.read(), clock.now()) }
         }
 
     private fun CloudCopy?.fallback(now: Instant): CloudForecast? {

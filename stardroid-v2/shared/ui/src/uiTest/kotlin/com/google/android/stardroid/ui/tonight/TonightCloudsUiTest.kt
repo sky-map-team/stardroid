@@ -19,8 +19,10 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.platform.UriHandler
 import androidx.compose.ui.test.ComposeUiTest
 import androidx.compose.ui.test.ExperimentalTestApi
+import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertHasNoClickAction
 import androidx.compose.ui.test.getBoundsInRoot
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -174,9 +176,9 @@ class TonightCloudsUiTest {
         }
 
     @Test
-    fun loadingAddsALaneAndNoForecastAddsNothing() {
+    fun onlyLoadingAndAForecastAddALane() {
         val heights = mutableListOf<Float>()
-        for (clouds in listOf(null, CloudsState.Loading, forecast())) {
+        for (clouds in listOf(null, CloudsState.Offer, CloudsState.Loading, forecast())) {
             runComposeUiTest {
                 show(clouds)
                 val description = if (clouds is CloudsState.Forecast) " $SENTENCE" else ""
@@ -184,14 +186,16 @@ class TonightCloudsUiTest {
                 heights += (card.bottom - card.top).value
                 if (description.isEmpty()) {
                     onNodeWithText(CREDIT).assertDoesNotExist()
-                    onNodeWithText(OFFER).assertDoesNotExist()
                 } else {
                     // The provider's license: wherever its data is drawn.
                     onNodeWithText(CREDIT).assertExists()
                 }
+                val offers = if (clouds == CloudsState.Offer) 1 else 0
+                onAllNodesWithText(OFFER).assertCountEquals(offers)
             }
         }
-        val (none, loading, loaded) = heights
+        val (none, offer, loading, loaded) = heights
+        assertEquals(none, offer, "the offer is under the card, not a lane in it")
         assertTrue(none < loading, "a lane is held while loading")
         assertEquals(loading, loaded, "the card doesn't grow when the forecast arrives")
     }
@@ -209,6 +213,22 @@ class TonightCloudsUiTest {
         onNodeWithText(DIALOG).assertDoesNotExist()
         assertEquals(listOf(expected), answers)
     }
+
+    @Test
+    fun theDialogSaysWhatIsSentAndToWhomAndHowToStop() =
+        runComposeUiTest {
+            show(CloudsState.Offer)
+            onNodeWithText(OFFER).performClick()
+
+            val disclosures =
+                listOf(
+                    "The forecast needs your approximate location. It is rounded to about 28 km " +
+                        "(17 miles) and sent to Sky Map's server.",
+                    "The forecast comes from Open-Meteo.",
+                    "You can turn it off at any time in Settings.",
+                )
+            disclosures.forEach { onNodeWithText(it).assertExists() }
+        }
 
     @Test
     fun dismissingWithoutChoosingKeepsTheOffer() =

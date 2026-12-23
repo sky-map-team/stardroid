@@ -23,7 +23,6 @@ import kotlin.math.floor
 
 /** The proxy's answer (cloud-forecast.md §4). */
 data class CloudForecast(
-    /** The start of the first hour. */
     val start: Instant,
     /** Total cloud cover in percent; entry i covers [start] + i h until an hour later. */
     val cover: List<Int?>,

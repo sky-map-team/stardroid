@@ -32,10 +32,10 @@ Non-goals:
 - **One sentence** under the card, about the dark part of the night (`darkStart` to `darkEnd` in
   `NightWindow`, or the whole window if it never gets dark). It is also added to the timeline's
   content description, so nothing depends on seeing the shading. It describes only what is left of
-  the night: dark hours that have ended don't count, and one in progress does, so "starts the
-  night" means starting with the first hour still counted. Once dark has begun, "all night" reads
-  "for the rest of the night". The lane still covers the whole night. After
-  dark ends there is no sentence, and so no lane or credit either.
+  the night: dark hours that have ended don't count, and one in progress does, so "starts the night"
+  means starting with the first hour still counted. Once dark has begun, "all night" reads "for the
+  rest of the night". The lane still covers the whole night. After dark ends there is no sentence,
+  and so no lane or credit either, and no offer or request.
 - **The credit**, "Weather data by Open-Meteo.com", linked, next to the sentence. The provider
   requires a link beside the data.
 
@@ -60,7 +60,8 @@ How hours are counted (`cloudNight`):
 - A clear run starts or ends the night when it includes the first or last counted hour. Of equally
   long runs, the earliest is used.
 - There is no sentence if any counted hour has no value, or if the dark span is too short to hold
-  an hour's midpoint.
+  an hour's midpoint. The lane and credit are then dropped too, as after dark ends: a forecast shows
+  all three or nothing.
 - The lane's cells are clipped to the window. Under a midnight sun there are no cells and no
   sentence.
 
@@ -68,11 +69,13 @@ How hours are counted (`cloudNight`):
 takes the place of the lane: "Cloud forecast", "See when the sky may be clear tonight". It needs the
 flag on and a timeline to put the forecast on, and requests nothing. Tapping it opens the first-use
 dialog, which says that the forecast needs the approximate location, rounded to about 28 km (17
-miles) and sent to Sky Map's server; that it comes from Open-Meteo; and that it can be turned off in Settings.
+miles) and sent to Sky Map's server; that it comes from Open-Meteo; and that it can be turned off in
+Settings.
 
 - *Turn on* saves the agreement, then loads the forecast into the open sheet.
 - *Not now* saves off. The offer doesn't come back; Settings can still turn the forecast on.
-- Dismissing the dialog saves nothing, so the offer stays.
+- Dismissing the dialog saves nothing, so the offer stays. If an answer can't be saved, the offer
+  comes back.
 
 Settings shows the same dialog (`CloudForecastDialog`) before turning the forecast on.
 
@@ -201,8 +204,9 @@ no forecast.
 
 **When it fetches.** Only when the Tonight sheet opens, and only if all of these hold: the
 flag is on, the user has turned the forecast on (§6; not asked yet counts as off), the terms are
-accepted, there is a location, and no usable forecast is cached. Never from a widget, worker,
-notification or app start. With the flag or the setting off, a cached forecast isn't shown either.
+accepted, there is a location, tonight still has hours to describe (§2), and no usable forecast is
+cached. Never from a widget, worker, notification or app start. With the flag or the setting off, a
+cached forecast isn't shown either.
 
 Calls for the same cell share one request. It carries on if the sheet closes, so its answer is
 cached for the next open.
@@ -217,11 +221,11 @@ backups.
 - If the file can't be written, the forecast and any wait are kept in memory instead.
 
 **After a failure.** No automatic retry. The next sheet open may try again after 15 minutes, or
-after `Retry-After` if the proxy sent one, whether shorter or longer, up to 24 hours; a negative one
-is ignored. The wait covers every cell, and another cell's answer never shortens it. It is saved, so
-a restart doesn't end it. No answer in 5 s and an unusable answer are failures too; a closed sheet
-is not. CelesTrak's days-long circuit breaker is not needed here, because the proxy is ours and
-protects the provider itself.
+after `Retry-After` if the proxy sent one, whether shorter or longer, up to 24 hours; a zero or
+negative one is ignored. The wait covers every cell, and another cell's answer never shortens it. It
+is saved with the forecast, so a restart doesn't end it unless the file couldn't be written. No
+answer in 5 s and an unusable answer are failures too; a closed sheet is not. CelesTrak's days-long
+circuit breaker is not needed here, because the proxy is ours and protects the provider itself.
 
 **Where the code goes.**
 

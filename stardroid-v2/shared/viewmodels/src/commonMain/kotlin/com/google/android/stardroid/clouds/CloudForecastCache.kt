@@ -59,7 +59,7 @@ internal data class CloudCacheState(
     val wait: CloudWait? = null,
 )
 
-internal val CloudGridCell.key: String get() = "$lat,$lon"
+internal val CloudGridCell.cacheKey: String get() = "$lat,$lon"
 
 /** One text file: `key=value` lines, a blank line, then the response body as received. */
 internal class CloudForecastCache(

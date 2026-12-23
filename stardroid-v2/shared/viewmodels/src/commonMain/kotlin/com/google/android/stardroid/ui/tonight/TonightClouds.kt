@@ -140,6 +140,24 @@ internal fun cloudsState(
     )
 }
 
+/**
+ * Whether any forecast could still say something about the night in [window] at [now]. If not,
+ * there is no point in asking for one. Asks [cloudNight] about a forecast with every hour known,
+ * so the two can't disagree; forecasts start on a whole UTC hour.
+ */
+internal fun forecastCanHelp(
+    window: NightWindow,
+    now: Instant,
+): Boolean {
+    val firstHour = window.start.epochSeconds.floorDiv(SECONDS_PER_HOUR) * SECONDS_PER_HOUR
+    val start = Instant.fromEpochSeconds(firstHour)
+    val hours = (window.end - start).inWholeHours.toInt() + 1
+    val complete = CloudForecast(start, List(hours) { 0 }, start, CloudCredit("", null))
+    return cloudNight(complete, window, now).outlook != null
+}
+
+private const val SECONDS_PER_HOUR = 3600L
+
 /** One hour of the cloud lane as drawn: its place across the card and its opacity. */
 data class CloudCell(
     val left: Float,
