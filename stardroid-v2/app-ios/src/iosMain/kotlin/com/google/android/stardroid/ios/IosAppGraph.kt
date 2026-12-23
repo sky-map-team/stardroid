@@ -23,8 +23,10 @@ import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
+import com.google.android.stardroid.clouds.CloudForecastRepository
 import com.google.android.stardroid.data.RoomCatalogRepository
 import com.google.android.stardroid.data.SkyMapDatabaseFactory
+import com.google.android.stardroid.data.satellites.DirectoryTextFiles
 import com.google.android.stardroid.ios.widgets.WidgetSharedStore
 import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.layers.SatelliteLayer
@@ -80,10 +82,12 @@ import com.google.android.stardroid.ui.search.SearchViewModel
 import com.google.android.stardroid.ui.settings.SettingsViewModel
 import com.google.android.stardroid.ui.startup.AnnouncementViewModel
 import com.google.android.stardroid.ui.startup.StartupViewModel
+import com.google.android.stardroid.ui.startup.iosAppVersionName
 import com.google.android.stardroid.ui.timetravel.ScrubberObjectRef
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
 import com.google.android.stardroid.ui.timetravel.scrubberOverlaySource
 import com.google.android.stardroid.ui.tonight.PickInputs
+import com.google.android.stardroid.ui.tonight.RepositoryTonightClouds
 import com.google.android.stardroid.ui.tonight.TonightPickCache
 import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
 import com.google.android.stardroid.ui.tonight.TonightViewModel
@@ -122,6 +126,7 @@ import org.jetbrains.compose.resources.getString
 import platform.CoreMotion.CMMotionManager
 import platform.Foundation.NSApplicationSupportDirectory
 import platform.Foundation.NSBundle
+import platform.Foundation.NSCachesDirectory
 import platform.Foundation.NSDate
 import platform.Foundation.NSFileManager
 import platform.Foundation.NSLocale
@@ -524,6 +529,28 @@ class IosAppGraph(
         )
     }
 
+    /**
+     * One per app. Its cache is in Caches, so backups leave it out. Only the Tonight sheet asks it
+     * for anything (cloud-forecast.md §5).
+     */
+    private val cloudForecast by lazy {
+        val caches =
+            NSFileManager.defaultManager
+                .URLForDirectory(NSCachesDirectory, NSUserDomainMask, null, true, null)
+                ?.path
+        CloudForecastRepository(
+            source = UrlSessionCloudForecastSource(iosAppVersionName()),
+            files = DirectoryTextFiles("${checkNotNull(caches) { "no Caches directory" }}/clouds"),
+            experiments = experiments,
+            settings = settings,
+            startupRouter = startupRouter,
+            scope = CoroutineScope(SupervisorJob() + Dispatchers.Default),
+            onRequestFailed = {
+                analytics.trackEvent(AnalyticsEvents.CLOUD_FORECAST_FAILED_EVENT)
+            },
+        )
+    }
+
     /** The Tonight sheet (D149), with the messages from the team in its notices. */
     fun tonightViewModel(): TonightViewModel =
         TonightViewModel(
@@ -558,6 +585,7 @@ class IosAppGraph(
             tileImage = { catalog().objectInfo(CelestialObjectId(it), locale.value)?.imageRef },
             analytics = analytics,
             pick = tonightPickCache::pick,
+            cloudSource = RepositoryTonightClouds(cloudForecast, settings, experiments),
         )
 
     /** Tells [onResult] whether a background refresh has anything to do now. */
