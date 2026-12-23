@@ -10,7 +10,11 @@
 package com.google.android.stardroid.astronomy
 
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
+import com.google.android.stardroid.math.RADIANS_TO_DEGREES
+import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.math.normalizeDegrees
+import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -50,3 +54,10 @@ internal fun toEquatorialCoordinates(eclipticPlane: Vector3): Vector3 =
         eclipticPlane.y * COS_OBLIQUITY - eclipticPlane.z * SIN_OBLIQUITY,
         eclipticPlane.y * SIN_OBLIQUITY + eclipticPlane.z * COS_OBLIQUITY,
     )
+
+/** Ecliptic longitude of [position] in degrees, `[0, 360)`: the reverse of the rotation above. */
+internal fun eclipticLongitudeDeg(position: RaDec): Double {
+    val v = position.toGeocentricVector()
+    val y = v.y * COS_OBLIQUITY + v.z * SIN_OBLIQUITY
+    return normalizeDegrees(atan2(y, v.x) * RADIANS_TO_DEGREES)
+}
