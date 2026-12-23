@@ -17,7 +17,6 @@ import com.google.android.stardroid.analytics.Analytics
 import com.google.android.stardroid.analytics.FirebaseAnalyticsAdapter
 import com.google.android.stardroid.announcements.AnnouncementSource
 import com.google.android.stardroid.announcements.RemoteConfigAnnouncementSource
-import com.google.android.stardroid.announcements.appVersionName
 import com.google.android.stardroid.clouds.CloudForecastSource
 import com.google.android.stardroid.clouds.HttpUrlConnectionCloudForecastSource
 import com.google.android.stardroid.location.FusedLocationProvider

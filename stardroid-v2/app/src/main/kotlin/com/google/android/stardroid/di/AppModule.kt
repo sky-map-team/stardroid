@@ -25,7 +25,7 @@ import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.announcements.AnnouncementSource
 import com.google.android.stardroid.announcements.AnnouncementState
 import com.google.android.stardroid.announcements.DataStoreAnnouncementState
-import com.google.android.stardroid.announcements.appVersionName
+import com.google.android.stardroid.appVersionName
 import com.google.android.stardroid.clouds.CloudForecastRepository
 import com.google.android.stardroid.data.satellites.DirectoryTextFiles
 import com.google.android.stardroid.data.satellites.HttpUrlConnectionCelesTrakClient
