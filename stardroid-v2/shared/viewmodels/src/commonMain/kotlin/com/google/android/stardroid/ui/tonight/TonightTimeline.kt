@@ -235,3 +235,29 @@ fun labelStartX(
     textWidthPx: Float,
     widthPx: Float,
 ): Float = x.coerceAtMost(widthPx - textWidthPx).coerceAtLeast(0f)
+
+/**
+ * Where each hour label starts, or null for one left out because it would come within [gapPx] of
+ * another. [centresPx] are the ticks from the chart's left edge, in ascending order. A label pushed
+ * off its tick by either edge gives way to one that isn't; otherwise the earlier one stays.
+ */
+fun hourLabelStarts(
+    centresPx: List<Float>,
+    textWidthsPx: List<Float>,
+    widthPx: Float,
+    gapPx: Float,
+): List<Float?> {
+    val centred = centresPx.zip(textWidthsPx) { centre, width -> centre - width / 2f }
+    val starts = centred.zip(textWidthsPx) { x, width -> labelStartX(x, width, widthPx) }
+    val kept = mutableSetOf<Int>()
+    val (onTick, pushed) = starts.indices.partition { starts[it] == centred[it] }
+    for (i in onTick + pushed) {
+        val clear =
+            kept.all {
+                starts[i] >= starts[it] + textWidthsPx[it] + gapPx ||
+                    starts[it] >= starts[i] + textWidthsPx[i] + gapPx
+            }
+        if (clear) kept += i
+    }
+    return starts.mapIndexed { i, start -> start.takeIf { i in kept } }
+}

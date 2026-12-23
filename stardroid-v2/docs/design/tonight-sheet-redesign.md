@@ -314,7 +314,9 @@ a fixed height: 16 dp band + 22 dp per lane + 20 dp hour labels.
 - **Tonight's pick:** a lane in `colorScheme.secondary` over its window (§6.3), labelled with its
   name. Added by W8.
 - **Hour ticks** every two hours on even local hours, labelled with the hour only ("18", "20"…,
-  or "6 PM" style in 12-hour locales, using the platform time format), `labelSmall`.
+  or "6 PM" style in 12-hour locales, using the platform time format), `labelSmall`. A label
+  that would touch another is left out and its tick kept; one pushed off its tick by the card's
+  edge is the first to be dropped.
 - **Now:** a dashed 1 dp vertical line at `now` when it is inside the span, and the part of the
   card before it dimmed (a 45% `surfaceContainerLow` overlay).
 
