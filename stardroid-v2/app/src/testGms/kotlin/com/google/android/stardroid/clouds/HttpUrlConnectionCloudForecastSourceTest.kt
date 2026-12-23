@@ -30,6 +30,7 @@ class HttpUrlConnectionCloudForecastSourceTest {
         private val body: String = "",
         private val headers: Map<String, String> = emptyMap(),
         private val failure: IOException? = null,
+        private val stream: (() -> InputStream)? = null,
     ) : HttpURLConnection(url) {
         var disconnected = false
         var bodyRead = false
@@ -41,7 +42,7 @@ class HttpUrlConnectionCloudForecastSourceTest {
 
         override fun getInputStream(): InputStream {
             bodyRead = true
-            return ByteArrayInputStream(body.toByteArray())
+            return stream?.invoke() ?: ByteArrayInputStream(body.toByteArray())
         }
 
         override fun getHeaderField(name: String): String? = headers[name]
@@ -119,6 +120,7 @@ class HttpUrlConnectionCloudForecastSourceTest {
 
             assertThat(response).isEqualTo(CloudForecastResponse.Failure())
             assertThat(opened).hasSize(1)
+            assertThat(opened.single().instanceFollowRedirects).isFalse()
             assertThat(opened.single().bodyRead).isFalse()
         }
 
@@ -139,5 +141,36 @@ class HttpUrlConnectionCloudForecastSourceTest {
                 source { FakeConnection(it, body = "x".repeat(64 * 1024 + 1)) }.fetch(location)
 
             assertThat(response).isEqualTo(CloudForecastResponse.Failure())
+        }
+
+    @Test
+    fun `a body of exactly the cap is accepted`() =
+        runTest {
+            val body = "x".repeat(64 * 1024)
+
+            val response = source { FakeConnection(it, body = body) }.fetch(location)
+
+            assertThat(response).isEqualTo(CloudForecastResponse.Body(body))
+        }
+
+    @Test
+    fun `a connection lost mid-body is a failure`() =
+        runTest {
+            val broken = {
+                object : InputStream() {
+                    private var sent = false
+
+                    override fun read(): Int {
+                        if (sent) throw IOException("reset")
+                        sent = true
+                        return '{'.code
+                    }
+                }
+            }
+
+            val response = source { FakeConnection(it, stream = broken) }.fetch(location)
+
+            assertThat(response).isEqualTo(CloudForecastResponse.Failure())
+            assertThat(opened.single().disconnected).isTrue()
         }
 }

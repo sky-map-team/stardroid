@@ -9,7 +9,7 @@
 
 package com.google.android.stardroid.clouds
 
-import com.google.android.stardroid.data.satellites.CelesTrakEndpoint
+import com.google.android.stardroid.data.skyMapUserAgent
 import com.google.android.stardroid.math.LatLong
 import java.io.IOException
 import java.net.HttpURLConnection
@@ -26,7 +26,7 @@ class HttpUrlConnectionCloudForecastSource(
         it.openConnection() as HttpURLConnection
     },
 ) : CloudForecastSource {
-    private val userAgent = CelesTrakEndpoint.userAgent(appVersionName, "Android")
+    private val userAgent = skyMapUserAgent(appVersionName, "Android")
 
     override suspend fun fetch(location: LatLong): CloudForecastResponse {
         var connection: HttpURLConnection? = null
@@ -72,7 +72,7 @@ class HttpUrlConnectionCloudForecastSource(
     private companion object {
         val TIMEOUT = 5.seconds
 
-        /** Far above the three days of hourly values the proxy sends, about 500 bytes. */
+        /** Far above the few KB of hourly values the proxy sends. */
         const val MAX_BODY_CHARS = 64 * 1024
         const val CHUNK_CHARS = 4 * 1024
     }

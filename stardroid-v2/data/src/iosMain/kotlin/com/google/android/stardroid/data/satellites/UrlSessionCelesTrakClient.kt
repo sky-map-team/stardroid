@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.data.satellites
 
+import com.google.android.stardroid.data.skyMapUserAgent
 import kotlinx.cinterop.ExperimentalForeignApi
 import platform.Foundation.NSData
 import platform.Foundation.NSError
@@ -57,7 +58,7 @@ import platform.darwin.dispatch_time
 class UrlSessionCelesTrakClient(
     appVersionName: String,
     private val baseUrl: String = CelesTrakEndpoint.GP_URL,
-    private val userAgent: String = CelesTrakEndpoint.userAgent(appVersionName, "iOS"),
+    private val userAgent: String = skyMapUserAgent(appVersionName, "iOS"),
 ) : CelesTrakClient {
     override fun fetch(target: SatelliteTarget): FetchOutcome {
         val path = PathWatch()
