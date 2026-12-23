@@ -268,7 +268,7 @@ In the same change as the feature, `PRIVACY_POLICY.md` needs:
 - The summary's statement that location leaves the device only for the map picture corrected.
 - A new section: when the request is made, that it carries a location rounded to about 28 km, that
   it goes to our server on Cloudflare (which sees the IP address), that we don't record who asked,
-  that Cloudflare may briefly keep a sample of requests, for up to 31 days, including the IP
+  that Cloudflare may keep a sample of requests, for up to 31 days, including the IP
   address and the rounded location, that Open-Meteo gets the rounded location only, that nothing is
   sent until the user agrees in the first-use dialog (§6), and how to turn it off again. It also
   lists the failure event and says F-Droid is excluded.
