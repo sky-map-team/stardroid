@@ -59,12 +59,13 @@ private val BAND_HEIGHT = 16.dp
 private val CLOUD_CELL_HEIGHT = 8.dp
 private val CLOUD_CELL_GAP = 1.dp
 private val LANE_HEIGHT = 22.dp
-private val AXIS_HEIGHT = 20.dp
-private val LABEL_TO_BAR = 14.dp
-private val BAR_HEIGHT = 6.dp
 
 // Between a lane's bar and the next lane's label.
 private val LANE_GAP = 2.dp
+
+private val AXIS_HEIGHT = 20.dp
+private val LABEL_TO_BAR = 14.dp
+private val BAR_HEIGHT = 6.dp
 private val POINT_RADIUS = 4.dp
 private val TICK_HEIGHT = 4.dp
 private const val FAINT_ALPHA = 0.4f
