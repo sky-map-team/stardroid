@@ -260,7 +260,7 @@ internal fun TimelineCard(
             val lanesBottom = laneTop(laneCount)
 
             val hourLabels = labels.ticks.map { measurer.measure(it.label, style) }
-            val hourLabelStarts =
+            val labelStarts =
                 hourLabelStarts(
                     labels.ticks.map { x(it.at) },
                     hourLabels.map { it.size.width.toFloat() },
@@ -274,8 +274,9 @@ internal fun TimelineCard(
                     Offset(tx, lanesBottom),
                     Offset(tx, lanesBottom + TICK_HEIGHT.toPx()),
                 )
-                hourLabelStarts[i]?.let {
-                    drawText(hourLabels[i], topLeft = Offset(it, lanesBottom + TICK_HEIGHT.toPx()))
+                labelStarts[i]?.let { left ->
+                    val topLeft = Offset(left, lanesBottom + TICK_HEIGHT.toPx())
+                    drawText(hourLabels[i], topLeft = topLeft)
                 }
             }
 

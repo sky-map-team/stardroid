@@ -255,6 +255,25 @@ class TonightTimelineTest {
     }
 
     @Test
+    fun hourLabelStarts_keepLabelsExactlyTheGapApart() {
+        assertThat(hourLabelStarts(listOf(50f, 94f), listOf(40f, 40f), 300f, 4f))
+            .isEqualTo(listOf(30f, 74f))
+        assertThat(hourLabelStarts(listOf(50f, 93f), listOf(40f, 40f), 300f, 4f))
+            .isEqualTo(listOf(30f, null))
+    }
+
+    @Test
+    fun hourLabelStarts_keepALoneLabelWiderThanTheChart() {
+        assertThat(hourLabelStarts(listOf(150f), listOf(400f), 300f, 4f)).isEqualTo(listOf(0f))
+    }
+
+    @Test
+    fun hourLabelStarts_whenBothEdgeLabelsCollide_keepTheFirst() {
+        assertThat(hourLabelStarts(listOf(5f, 55f), listOf(40f, 40f), 60f, 4f))
+            .isEqualTo(listOf(0f, null))
+    }
+
+    @Test
     fun hourLabelStarts_withNoTicks_areEmpty() {
         assertThat(hourLabelStarts(emptyList(), emptyList(), 300f, 4f))
             .isEqualTo(emptyList<Float?>())

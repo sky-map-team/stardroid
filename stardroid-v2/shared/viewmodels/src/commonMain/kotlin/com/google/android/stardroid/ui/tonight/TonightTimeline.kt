@@ -238,8 +238,8 @@ fun labelStartX(
 
 /**
  * Where each hour label starts, or null for one left out because it would come within [gapPx] of
- * another. [centresPx] are the ticks, in ascending order. A label pushed off its tick by the edge
- * gives way to one that isn't.
+ * another. [centresPx] are the ticks from the chart's left edge, in ascending order. A label pushed
+ * off its tick by either edge gives way to one that isn't; otherwise the earlier one stays.
  */
 fun hourLabelStarts(
     centresPx: List<Float>,
