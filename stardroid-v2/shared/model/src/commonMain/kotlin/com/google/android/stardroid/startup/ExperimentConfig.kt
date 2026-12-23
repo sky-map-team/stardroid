@@ -67,7 +67,7 @@ enum class Experiment(val key: String) {
      */
     AR_DEBUG_STAMP("ar_debug_stamp_enabled"),
 
-    /** The cloud forecast on the Tonight sheet, its setting and its requests (cloud-forecast.md). */
+    /** The Tonight sheet's cloud forecast, its setting and its requests (cloud-forecast.md). */
     CLOUD_FORECAST("cloud_forecast_enabled"),
 }
 

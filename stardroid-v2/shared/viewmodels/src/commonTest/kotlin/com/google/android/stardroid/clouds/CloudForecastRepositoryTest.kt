@@ -98,6 +98,7 @@ class CloudForecastRepositoryTest {
     private val requests get() = source.requests.size
 
     private fun TestScope.repository(
+        source: CloudForecastSource = this@CloudForecastRepositoryTest.source,
         experiments: ExperimentConfig = flags,
         onRequestFailed: () -> Unit = { failuresReported++ },
     ) = CloudForecastRepository(
@@ -243,6 +244,19 @@ class CloudForecastRepositoryTest {
             val repository = repository()
             repository.fetch(LONDON)
             clock.now = start + 9.hours + 1.minutes
+            source.respond = { Failure() }
+
+            assertThat(repository.fetch(LONDON)).isNull()
+        }
+
+    @Test
+    fun theFallbackIsNoYoungerThanItsDownload() =
+        runTest {
+            // This device's clock is two hours behind the proxy's.
+            source.respond = { Body(body(fetched = start + 2.hours)) }
+            val repository = repository()
+            repository.fetch(LONDON)
+            clock.now = start + 12.hours + 1.minutes
             source.respond = { Failure() }
 
             assertThat(repository.fetch(LONDON)).isNull()
@@ -602,11 +616,12 @@ class CloudForecastRepositoryTest {
     @Test
     fun theFDroidConfigMakesNoRequest() =
         runTest {
-            val repository = repository(experiments = ExperimentConfig.Static)
+            val repository = repository(CloudForecastSource.None, ExperimentConfig.Static)
             assertThat(repository.cached(LONDON)).isEqualTo(CachedClouds(null, false))
             assertThat(repository.fetch(LONDON)).isNull()
-            assertThat(requests).isEqualTo(0)
+            // None answers every request with a failure, so no failure means it was never asked.
             assertThat(failuresReported).isEqualTo(0)
+            assertThat(files.text).isNull()
         }
 
     private companion object {
