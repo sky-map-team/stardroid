@@ -202,7 +202,7 @@ private val NightDocumentColors =
  * top bars resolve their containers from those roles, and left unset they stay the baseline's
  * purple-tinted grey even once the core roles are branded.
  */
-private val DayColors =
+internal val DayColors =
     darkColorScheme(
         primary = Color(0xFFFFC107),
         onPrimary = Color(0xFF231A00),
@@ -246,7 +246,7 @@ private val DayColors =
         inversePrimary = Color(0xFFF5C77E),
     )
 
-private val NightColors =
+internal val NightColors =
     darkColorScheme(
         primary = Color(0xFFC03030),
         onPrimary = Color.Black,
