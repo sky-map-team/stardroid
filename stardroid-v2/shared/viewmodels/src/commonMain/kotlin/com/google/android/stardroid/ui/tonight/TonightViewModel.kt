@@ -234,7 +234,7 @@ class TonightViewModel(
                 val fresh = built?.state ?: EMPTY
                 val answerBefore = savingAnswer
                 val firstClouds = built?.clouds?.let { cloudsWithoutRequest(it) }
-                // Then what was read is out of date, and [clouds] already reflects the tap.
+                // An answer tapped during that read makes its result stale: loadClouds reads again.
                 val answeredSince = built?.clouds != null && savingAnswer !== answerBefore
                 if (!answeredSince) clouds = firstClouds
                 emit(if (oldPick != null) fresh.copy(pick = oldPick) else fresh)

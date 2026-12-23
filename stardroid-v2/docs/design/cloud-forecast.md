@@ -60,7 +60,8 @@ How hours are counted (`cloudNight`):
 - A clear run starts or ends the night when it includes the first or last counted hour. Of equally
   long runs, the earliest is used.
 - There is no sentence if any counted hour has no value, or if the dark span is too short to hold
-  an hour's midpoint.
+  an hour's midpoint. The lane and credit are then dropped too, as after dark ends: a forecast shows
+  all three or nothing.
 - The lane's cells are clipped to the window. Under a midnight sun there are no cells and no
   sentence.
 
