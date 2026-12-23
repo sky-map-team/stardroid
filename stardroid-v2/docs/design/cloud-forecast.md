@@ -28,7 +28,8 @@ Non-goals:
 
 - **A cloud lane** in the timeline card (`TimelineCard`), under the sky band and on the same time
   axis: one cell per hour, more opaque with more cloud. It uses theme colors, so night mode
-  tints it like the rest.
+  tints it like the rest. A "Clouds" label sits above the cells, styled and placed like the other
+  rows' labels, at the start of the window. It isn't read out: the sentence already says it.
 - **One sentence** under the card, about the dark part of the night (`darkStart` to `darkEnd` in
   `NightWindow`, or the whole window if it never gets dark). It is also added to the timeline's
   content description, so nothing depends on seeing the shading. It describes only what is left of
@@ -79,11 +80,11 @@ Settings.
 
 Settings shows the same dialog (`CloudForecastDialog`) before turning the forecast on.
 
-**Loading and failure.** The sheet never waits for the forecast. A cached forecast is drawn with
-the sheet; otherwise the lane is held empty while the request runs (as `pickPending` does for the
-pick) and the request gives up after 5 s. A clear hour is drawn faintly, so that a clear night
-doesn't look like an empty lane. With no forecast, the lane, sentence and credit are all
-absent, with no error message. Without a location there is no request.
+**Loading and failure.** The sheet never waits for the forecast. A cached forecast is drawn with the
+sheet; otherwise the labelled lane is held empty while the request runs (as `pickPending` does for
+the pick) and the request gives up after 5 s. A clear hour is drawn faintly, so that a clear night
+doesn't look like an empty lane. With no forecast, the lane, sentence and credit are all absent,
+with no error message. Without a location there is no request.
 
 ## 3. Provider
 
