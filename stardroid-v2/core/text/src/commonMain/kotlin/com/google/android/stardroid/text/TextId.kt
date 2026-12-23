@@ -11,7 +11,8 @@ package com.google.android.stardroid.text
 /**
  * Every string the shared surfaces ask a [TextSource] for.
  *
- * [resourceName] is the string resource it reads, which is also its key in the Apple `.strings`
+ * [resourceName] is the string resource it reads (more than one id may read the same one), which
+ * is also its key in the Apple `.strings`
  * that `ExportAppleStrings` writes. A compass point is an item of the `hud_cardinal_directions`
  * array, exported as `hud_cardinal_directions.<index>`.
  */
@@ -35,6 +36,9 @@ enum class TextId(
     NOTIF_SOLAR_ECLIPSE_ANNULAR_TEXT("notif_solar_eclipse_annular_text"),
     SATELLITE_NAME_ISS("satellite_name_iss"),
     SATELLITE_NAME_TIANGONG("satellite_name_tiangong"),
+
+    // Short ISS label for Tonight lanes and the share card; the full name is too long.
+    SATELLITE_LANE_ISS("gallery_label_iss"),
 
     // Tonight rows, shared by the digest and the widget.
     TONIGHT_WELL_PLACED("tonight_well_placed"),

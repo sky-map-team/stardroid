@@ -11,6 +11,7 @@ package com.google.android.stardroid.surfaces
 import com.google.android.stardroid.astronomy.LunarEclipseCircumstances
 import com.google.android.stardroid.astronomy.LunarEclipseType
 import com.google.android.stardroid.astronomy.LunarPhase
+import com.google.android.stardroid.astronomy.SatellitePass
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.nextLunarEclipse
 import com.google.android.stardroid.catalog.CelestialObjectId
@@ -104,6 +105,25 @@ class NotificationTextTest {
             .isEqualTo("NOTIF_PASS_TITLE(SATELLITE_NAME_TIANGONG())")
         assertThat(text.passTitle(99999, "SOMETHING"))
             .isEqualTo("NOTIF_PASS_TITLE(SOMETHING)")
+    }
+
+    @Test
+    fun `a lane names the ISS by its short label and other stations by their names`() {
+        fun lane(
+            noradId: Int,
+            name: String,
+        ) = text.laneName(
+            SkyEvent.SatellitePassTonight(
+                SatellitePass(
+                    name, noradId, peakTime, peakTime, peakTime, 60.0, 270.0, 90.0, -3.0, null,
+                ),
+                quality = 0.5,
+            ),
+        )
+
+        assertThat(lane(25544, "ISS (ZARYA)")).isEqualTo("SATELLITE_LANE_ISS()")
+        assertThat(lane(48274, "CSS (TIANHE)")).isEqualTo("SATELLITE_NAME_TIANGONG()")
+        assertThat(lane(99999, "SOMETHING")).isEqualTo("SOMETHING")
     }
 
     @Test
