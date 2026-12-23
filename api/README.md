@@ -89,6 +89,9 @@ copy, and have no CORS headers, so other sites' pages can't read them.
    Keep `show_env=1`: without it httpbin hides the proxy headers, and the check can pass wrongly. Open
    the page and look for your own address, both IPv4 and IPv6. It passes only if neither appears
    anywhere in the output; if one does, don't launch. Then delete the Worker and the hostname.
+
+   Passed on 2026-12-23, on a `getskymap.app` hostname, over IPv4 and IPv6: `X-Forwarded-For` held only
+   Cloudflare's own addresses.
 7. **See what the zone's analytics show.** After a few requests, open Security > Analytics for the
    `getskymap.app` zone and note whether the query string appears. See "Logging must stay off".
 8. **Check that bot protection doesn't block the app.** The app can't solve a challenge. In the
@@ -123,8 +126,9 @@ We don't want to keep a record of who asked. So:
 
 **These settings do not cover the zone's own analytics.** Whatever `wrangler.jsonc` says, Cloudflare
 keeps sampled request logs for `getskymap.app` hostnames, for up to 31 days on the free plan, and its
-dashboards show the IP address and path. They may also hold the query string, and so the grid cell:
-Cloudflare's docs don't say. The cell stays in the URL, so the privacy policy must allow for this.
+dashboards show the IP address and path. On 2026-12-23 the dashboard's request details (Observability >
+Logs, `httpRequestsAdaptive`) showed no query string, and so no grid cell. That doesn't prove that
+Cloudflare doesn't hold it, so the privacy policy must still allow for this.
 
 ## Totals
 
