@@ -179,3 +179,9 @@ class AnnouncementWorker(
 /** The running build's versionCode, for each message's `min_version` gate. */
 internal fun appVersionCode(context: Context): Long =
     context.packageManager.getPackageInfo(context.packageName, 0).longVersionCode
+
+/** The release's name ("2.5.0:Curiosity"), or empty if it can't be read. */
+internal fun appVersionName(context: Context): String =
+    runCatching {
+        context.packageManager.getPackageInfo(context.packageName, 0).versionName
+    }.getOrNull().orEmpty()

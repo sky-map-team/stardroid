@@ -157,7 +157,7 @@ internal fun CloudOffer(
 /**
  * Says what the cloud forecast sends, and to whom, and asks (cloud-forecast.md §6). It must be
  * shown before the forecast is turned on from anywhere. [onDismiss] must close it: it is called
- * alone on leaving without choosing, and before [onTurnOn] or [onNotNow].
+ * alone on leaving without choosing, and also with either answer.
  */
 @Composable
 fun CloudForecastDialog(

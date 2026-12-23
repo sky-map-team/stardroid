@@ -152,6 +152,8 @@ class SettingsViewModelTest {
     private object CloudForecastOn : ExperimentConfig by ExperimentConfig.Static {
         override fun isEnabled(experiment: Experiment): Boolean =
             experiment == Experiment.CLOUD_FORECAST
+
+        override fun isEnabledNow(experiment: Experiment): Boolean = isEnabled(experiment)
     }
 
     @BeforeTest
