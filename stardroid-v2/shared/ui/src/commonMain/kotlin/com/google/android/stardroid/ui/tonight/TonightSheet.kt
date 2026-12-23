@@ -134,6 +134,8 @@ fun TonightSheet(
                 viewModel.close()
                 onSetLocation()
             },
+            onAgreeToClouds = viewModel::agreeToClouds,
+            onDeclineClouds = viewModel::declineClouds,
             widgetRow = widgetRow,
             shareButton = shareButton,
         )
@@ -165,6 +167,8 @@ internal fun TonightContent(
     onOpenPick: (String) -> Unit,
     onFindPick: (String) -> Unit,
     onSetLocation: () -> Unit,
+    onAgreeToClouds: () -> Unit,
+    onDeclineClouds: () -> Unit,
     widgetRow: (@Composable () -> Unit)? = null,
     shareButton: TonightShareButtonState? = null,
 ) {
@@ -201,7 +205,18 @@ internal fun TonightContent(
         val timeline = state.timeline
         val labels = state.timelineLabels
         if (timeline != null && labels != null) {
-            TimelineCard(timeline, labels, pickPending = state.pick == PickState.Loading)
+            val clouds = state.clouds
+            val forecast = clouds as? CloudsState.Forecast
+            val cloudSentence = forecast?.let { cloudText(it.sentence) }
+            TimelineCard(
+                timeline,
+                labels,
+                pickPending = state.pick == PickState.Loading,
+                clouds = clouds,
+                cloudSentence = cloudSentence,
+            )
+            if (forecast != null && cloudSentence != null) CloudLine(cloudSentence, forecast.credit)
+            if (clouds == CloudsState.Offer) CloudOffer(onAgreeToClouds, onDeclineClouds)
         }
         if (state.notices.isNotEmpty()) {
             Text(

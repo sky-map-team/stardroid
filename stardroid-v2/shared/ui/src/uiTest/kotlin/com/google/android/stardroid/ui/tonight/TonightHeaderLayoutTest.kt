@@ -74,6 +74,8 @@ class TonightHeaderLayoutTest {
                         onOpenPick = {},
                         onFindPick = {},
                         onSetLocation = {},
+                        onAgreeToClouds = {},
+                        onDeclineClouds = {},
                         shareButton = TonightShareButtonState(busy = false) {},
                     )
                 }
