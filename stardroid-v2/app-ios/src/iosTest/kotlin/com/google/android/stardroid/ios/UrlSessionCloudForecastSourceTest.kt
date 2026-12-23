@@ -12,16 +12,30 @@ package com.google.android.stardroid.ios
 import com.google.android.stardroid.clouds.CloudForecastResponse
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.testing.assertThat
+import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.ExperimentalForeignApi
+import kotlinx.cinterop.addressOf
+import kotlinx.cinterop.convert
+import kotlinx.cinterop.usePinned
 import kotlinx.coroutines.runBlocking
 import platform.Foundation.HTTPShouldHandleCookies
+import platform.Foundation.NSData
+import platform.Foundation.NSHTTPURLResponse
 import platform.Foundation.NSURL
+import platform.Foundation.NSURLRequest
 import platform.Foundation.NSURLRequestReloadIgnoringLocalCacheData
+import platform.Foundation.NSURLSession
+import platform.Foundation.NSURLSessionResponseAllow
+import platform.Foundation.NSURLSessionResponseCancel
+import platform.Foundation.NSURLSessionResponseDisposition
+import platform.Foundation.NSURLSessionTaskStateSuspended
+import platform.Foundation.create
+import platform.Foundation.dataTaskWithURL
 import platform.Foundation.valueForHTTPHeaderField
 import kotlin.test.Test
 import kotlin.time.Duration.Companion.seconds
 
-@OptIn(ExperimentalForeignApi::class)
+@OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
 class UrlSessionCloudForecastSourceTest {
     private fun answer(
         status: Int = 200,
@@ -128,6 +142,63 @@ class UrlSessionCloudForecastSourceTest {
         assertThat(request.HTTPShouldHandleCookies).isFalse()
         assertThat(request.cachePolicy).isEqualTo(NSURLRequestReloadIgnoringLocalCacheData)
     }
+
+    private val session =
+        NSURLSession.sessionWithConfiguration(cloudForecastSessionConfiguration())
+    private val exampleUrl = checkNotNull(NSURL.URLWithString("https://example.com/"))
+
+    // Never resumed, so nothing goes out: the delegate's callbacks are called by hand.
+    private val task = session.dataTaskWithURL(exampleUrl)
+
+    private val answers = mutableListOf<CloudForecastResponse>()
+    private val delegate = UrlSessionCloudForecastSource.Delegate(answers::add)
+
+    private fun respond(status: Long): NSURLSessionResponseDisposition? {
+        val response = NSHTTPURLResponse(exampleUrl, status, "HTTP/1.1", mapOf<Any?, Any>())
+        var disposition: NSURLSessionResponseDisposition? = null
+        delegate.URLSession(session, task, didReceiveResponse = response) { disposition = it }
+        return disposition
+    }
+
+    @Test
+    fun theDelegateFollowsNoRedirect() {
+        val response = NSHTTPURLResponse(exampleUrl, 302, "HTTP/1.1", mapOf<Any?, Any>())
+        var followed: NSURLRequest? = NSURLRequest.requestWithURL(exampleUrl)
+
+        delegate.URLSession(
+            session,
+            task,
+            willPerformHTTPRedirection = response,
+            newRequest = NSURLRequest.requestWithURL(exampleUrl),
+        ) { followed = it }
+
+        assertThat(followed).isNull()
+    }
+
+    @Test
+    fun theDelegateReadsA200AndReportsIt() {
+        assertThat(respond(200)).isEqualTo(NSURLSessionResponseAllow)
+        delegate.URLSession(session, task, didReceiveData = data("{}".encodeToByteArray()))
+        delegate.URLSession(session, task, didCompleteWithError = null)
+
+        assertThat(answers).isEqualTo(listOf(CloudForecastResponse.Body("{}")))
+    }
+
+    @Test
+    fun theDelegateRefusesTheBodyOfAnythingElse() {
+        assertThat(respond(503)).isEqualTo(NSURLSessionResponseCancel)
+    }
+
+    @Test
+    fun theDelegateCancelsATaskWhoseBodyIsTooBig() {
+        respond(200)
+        delegate.URLSession(session, task, didReceiveData = data(ByteArray(64 * 1024 + 1)))
+
+        assertThat(task.state).isNotEqualTo(NSURLSessionTaskStateSuspended)
+    }
+
+    private fun data(bytes: ByteArray): NSData =
+        bytes.usePinned { NSData.create(bytes = it.addressOf(0), length = bytes.size.convert()) }
 
     @Test
     fun aRefusedConnectionIsAFailure() {

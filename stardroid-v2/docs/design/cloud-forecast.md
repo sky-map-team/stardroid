@@ -251,8 +251,7 @@ The sheet always uses the real clock, not the map's, so time travel needs no spe
 
 - **Flag:** `Experiment.CLOUD_FORECAST("cloud_forecast_enabled")`, false in every shipped default.
   `isEnabled` decides whether the lane and setting exist; `isEnabledNow` is checked again just
-  before a request. On iOS it is also in the
-  `ServerControlled` set.
+  before a request. On iOS it is also in the `ServerControlled` set.
 - **Setting:** "Cloud forecast", opt-in, shown only when the flag is on. It has three states: not
   asked yet (the default, which counts as off), on and off.
 - **First use:** a dialog says what is sent and to whom, and asks. Agreeing is the only way to turn
@@ -330,8 +329,10 @@ apparent trouble (#1274), so this is insurance, not a fix.
 2. Common code: model, sentence, cache and fetch policy.
 3. The sheet, setting, Android wiring and F-Droid test, plus the privacy changes. Flag off.
 4. iOS wiring.
-5. The courtesy note to Open-Meteo, then rollout by Remote Config percentage: beta, 10%, 50%,
-   100%, watching upstream calls against the cap at each step.
+5. The courtesy note to Open-Meteo, and a check of the App Store privacy answers and the Play Data
+   safety form against the forecast request, both before the flag is turned on. Then rollout by
+   Remote Config percentage: beta, 10%, 50%, 100%, watching upstream calls against the cap at each
+   step.
 
 New strings are left for the release's translation pass.
 

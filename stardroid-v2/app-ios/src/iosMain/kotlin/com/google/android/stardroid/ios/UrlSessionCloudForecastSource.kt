@@ -75,7 +75,7 @@ internal class UrlSessionCloudForecastSource(
     }
 
     /** Called on the session's own serial queue. */
-    private class Delegate(
+    internal class Delegate(
         private val onDone: (CloudForecastResponse) -> Unit,
     ) : NSObject(),
         NSURLSessionDataDelegateProtocol {
@@ -125,11 +125,11 @@ internal class UrlSessionCloudForecastSource(
 
 internal fun cloudForecastSessionConfiguration(): NSURLSessionConfiguration =
     NSURLSessionConfiguration.ephemeralSessionConfiguration().apply {
-        // Offline is a failure now, not a request that goes out later.
+        // Offline fails at once instead of waiting for a connection.
         waitsForConnectivity = false
         timeoutIntervalForRequest = TIMEOUT_SECONDS
         timeoutIntervalForResource = TIMEOUT_SECONDS
-        // Ephemeral keeps these in memory; none at all means nothing is ever sent back.
+        // Nil storage keeps no cookies, cache or credentials, so none is sent back.
         setHTTPCookieStorage(null)
         setURLCache(null)
         setURLCredentialStorage(null)

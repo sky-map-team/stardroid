@@ -56,10 +56,6 @@ kotlin {
         iosMain {
             kotlin.srcDir(generateSecrets)
         }
-        iosTest.dependencies {
-            implementation(kotlin("test"))
-            implementation(project(":core:testing"))
-        }
         iosMain.dependencies {
             implementation(project(":shared:viewmodels"))
             implementation(project(":shared:ui"))
