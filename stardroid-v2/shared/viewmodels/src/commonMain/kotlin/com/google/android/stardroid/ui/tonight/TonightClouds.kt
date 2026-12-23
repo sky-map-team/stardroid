@@ -180,9 +180,9 @@ fun cloudCells(
         )
     }
 
-// Above zero, so a clear hour still looks different from a lane with no forecast yet.
-private const val CLOUD_ALPHA_MIN = 0.08f
-private const val CLOUD_ALPHA_RANGE = 0.72f
+// High enough that a clear hour shows in night mode, unlike a lane with no forecast yet.
+private const val CLOUD_ALPHA_MIN = 0.25f
+private const val CLOUD_ALPHA_RANGE = 0.55f
 
 internal fun cloudAlpha(cover: Int): Float =
     CLOUD_ALPHA_MIN + CLOUD_ALPHA_RANGE * cover.coerceIn(0, 100) / 100f
