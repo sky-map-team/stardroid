@@ -5,7 +5,7 @@
 <p>To get you stargazing, please review this quick summary of our terms.</p>
 <h2>Privacy</h2>
 <p><b>Sky Map has no accounts and never asks for your name.</b> The Google Play and iOS versions send usage statistics to Firebase Analytics (Google) to help us fix bugs and improve features. They are not linked to your name or account, though Google works out your approximate country or city from your IP address. You can turn this off at any time in Settings. The F-Droid version sends none.</p>
-<p>Your location is used on your device to draw the sky. The location screen\'s map picture sends a rounded version of it to Geoapify, a map service. The full privacy policy has the details.</p>
+<p>Your location is used on your device to draw the sky. Your phone\'s geocoding service also gets your location, and any place name you type, to look up places. The location screen\'s map picture sends a rounded version of your location to Geoapify, a map service. If you turn on the cloud forecast, where it is offered, a coarser version is sent to Sky Map\'s server. The full privacy policy has the details.</p>
 <h2>Safety &amp; Liability</h2>
 <p>Sky Map is provided \"as is.\" Use it safely—we aren\'t responsible for any damages or injuries (like neck ache!) resulting from your use of the app.</p>
 <h2>Open Source</h2>
@@ -43,8 +43,10 @@ any time under <b>Settings → Apps → Sky Map → Permissions</b> on your devi
 location to draw the correct sky.</p>
 <p><b>If you refuse:</b> you can type in a place name or coordinates instead, and the whole app
 keeps working.</p>
-<blockquote>Your location is used on your device to draw the sky. The location screen\'s map picture
-sends a rounded version of it to Geoapify, a map service (see the privacy policy).</blockquote>
+<blockquote>Your location is used on your device to draw the sky. Your phone\'s geocoding service also gets your
+location, and any place name you type, to look up places. The location screen\'s map picture sends a
+rounded version of your location to Geoapify, a map service. If you turn on the cloud forecast,
+where it is offered, a coarser version is sent to Sky Map\'s server (see the privacy policy).</blockquote>
 <h3>Camera — optional</h3>
 <p><b>What is accessed:</b> the camera preview.</p>
 <p><b>Why:</b> through-camera mode draws the sky on top of the live camera view, so you can match
@@ -74,8 +76,10 @@ time under <b>Settings → Sky Map</b> on your device.</p>
 location to draw the correct sky.</p>
 <p><b>If you refuse:</b> you can type in a place name or coordinates instead, and the whole app
 keeps working.</p>
-<blockquote>Your location is used on your device to draw the sky. The location screen\'s map picture
-sends a rounded version of it to Geoapify, a map service (see the privacy policy).</blockquote>
+<blockquote>Your location is used on your device to draw the sky. Your phone\'s geocoding service also gets your
+location, and any place name you type, to look up places. The location screen\'s map picture sends a
+rounded version of your location to Geoapify, a map service. If you turn on the cloud forecast,
+where it is offered, a coarser version is sent to Sky Map\'s server (see the privacy policy).</blockquote>
 <h3>Notifications — optional</h3>
 <p><b>What is accessed:</b> permission to show notifications.</p>
 <p><b>Why:</b> to let you know about meteor-shower peaks, satellite passes, lunar eclipses and what

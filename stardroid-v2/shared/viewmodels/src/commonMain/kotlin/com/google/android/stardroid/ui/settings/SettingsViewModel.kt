@@ -16,6 +16,7 @@ import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.astronomy.ViewDirectionMode
 import com.google.android.stardroid.settings.AutoDimness
+import com.google.android.stardroid.settings.CloudForecastChoice
 import com.google.android.stardroid.settings.FontSize
 import com.google.android.stardroid.settings.OneEuroEaseOff
 import com.google.android.stardroid.settings.OneEuroSteadiness
@@ -29,9 +30,12 @@ import com.google.android.stardroid.settings.setShowerAlertsEnabled
 import com.google.android.stardroid.settings.showerAlertsEnabled
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.startup.ExperimentConfig
+import com.google.android.stardroid.ui.CLOUD_FORECAST_PREFERENCE
+import com.google.android.stardroid.ui.trackPreferenceChange
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -60,6 +64,7 @@ data class SettingsUiState(
     val rendererBackend: RendererBackend = RendererBackend.GLES1,
     val announcements: Boolean = true,
     val sharing: Boolean = true,
+    val cloudForecast: Boolean = false,
 )
 
 // Grouped so `state` below combines at most 5 flows at a time, each into a small typed data
@@ -109,6 +114,7 @@ private data class OtherPrefs(
 private data class MessagingPrefs(
     val announcementsEnabled: Boolean,
     val sharingEnabled: Boolean,
+    val cloudForecastEnabled: Boolean,
 )
 
 /**
@@ -164,6 +170,10 @@ class SettingsViewModel(
      */
     val satelliteAlertsAvailable: Boolean =
         notificationsAvailable && experimentConfig.isEnabled(Experiment.SATELLITES)
+
+    /** Whether the cloud forecast switch shows (its experiment gate; never on F-Droid). */
+    val cloudForecastAvailable: Boolean =
+        experimentConfig.isEnabled(Experiment.CLOUD_FORECAST)
 
     /**
      * Whether to offer a choice of rendering backend at all.
@@ -226,7 +236,12 @@ class SettingsViewModel(
                 ),
                 settings.satelliteDataEnabled,
                 settings.rendererBackend,
-                combine(settings.announcementsEnabled, settings.sharingEnabled, ::MessagingPrefs),
+                combine(
+                    settings.announcementsEnabled,
+                    settings.sharingEnabled,
+                    settings.cloudForecast.map { it == CloudForecastChoice.ON },
+                    ::MessagingPrefs,
+                ),
                 ::OtherPrefs,
             ),
         ) { controls, appearance, sensors, magnetic, other ->
@@ -253,6 +268,7 @@ class SettingsViewModel(
                 rendererBackend = other.rendererBackend,
                 announcements = other.messaging.announcementsEnabled,
                 sharing = other.messaging.sharingEnabled,
+                cloudForecast = other.messaging.cloudForecastEnabled,
             )
         }.stateIn(viewModelScope, SharingStarted.Eagerly, SettingsUiState())
 
@@ -355,6 +371,22 @@ class SettingsViewModel(
         viewModelScope.launch { settings.setSharingEnabled(enabled) }
     }
 
+    /** Only for the first-use dialog's "Turn on": the switch alone must not turn it on. */
+    fun agreeToCloudForecast() {
+        trackChange(CLOUD_FORECAST_PREFERENCE, true)
+        viewModelScope.launch { settings.agreeToCloudForecast() }
+    }
+
+    /** The switch turned off, or the dialog's "Not now". */
+    fun declineCloudForecast() {
+        viewModelScope.launch {
+            // "Not now" after an earlier refusal changes nothing, so it isn't logged.
+            val before = settings.cloudForecast.first()
+            settings.declineCloudForecast()
+            if (before != CloudForecastChoice.OFF) trackChange(CLOUD_FORECAST_PREFERENCE, false)
+        }
+    }
+
     fun setAnnouncements(enabled: Boolean) {
         trackChange("announcements_enabled", enabled)
         viewModelScope.launch { settings.setAnnouncementsEnabled(enabled) }
@@ -385,14 +417,8 @@ class SettingsViewModel(
         )
     }
 
-    /** v1 `PreferenceChangeAnalyticsTracker`'s `"$key:$value"` payload. */
     private fun trackChange(
         key: String,
         value: Any,
-    ) {
-        analytics.trackEvent(
-            AnalyticsEvents.PREFERENCE_CHANGE_EVENT,
-            mapOf(AnalyticsEvents.PREFERENCE_CHANGE_EVENT_VALUE to "$key:$value"),
-        )
-    }
+    ) = analytics.trackPreferenceChange(key, value)
 }

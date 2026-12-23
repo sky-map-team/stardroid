@@ -184,6 +184,9 @@ object AnalyticsEvents {
     const val SATELLITE_CIRCUIT_CLOSED_EVENT = "satellite_circuit_closed"
     const val SATELLITE_CIRCUIT_OPEN_HOURS = "open_hours"
 
+    // One per failed cloud forecast request, with no parameters (cloud-forecast.md §7).
+    const val CLOUD_FORECAST_FAILED_EVENT = "cloud_forecast_failed_ev"
+
     // Search (SEARCH_EVENT/SEARCH_TERM mirror Firebase's built-in names).
     // SEARCH_TERM is the resolved target name on success, the typed text on failure.
     // SEARCH_QUERY is the typed text, success events only. Both are normalised.

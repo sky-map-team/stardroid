@@ -38,6 +38,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -73,6 +74,8 @@ import com.google.android.stardroid.ui.resources.settings_auto_level_horizon_sum
 import com.google.android.stardroid.ui.resources.settings_back
 import com.google.android.stardroid.ui.resources.settings_cancel
 import com.google.android.stardroid.ui.resources.settings_classic_sensors_only
+import com.google.android.stardroid.ui.resources.settings_cloud_forecast
+import com.google.android.stardroid.ui.resources.settings_cloud_forecast_summary
 import com.google.android.stardroid.ui.resources.settings_diagnostics_summary
 import com.google.android.stardroid.ui.resources.settings_disable_gyro
 import com.google.android.stardroid.ui.resources.settings_disable_gyro_summary
@@ -137,6 +140,7 @@ import com.google.android.stardroid.ui.resources.settings_view_direction_telesco
 import com.google.android.stardroid.ui.resources.support_privacy_desc
 import com.google.android.stardroid.ui.resources.support_privacy_title
 import com.google.android.stardroid.ui.theme.disabledContent
+import com.google.android.stardroid.ui.tonight.CloudForecastDialog
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.stringResource
 
@@ -343,6 +347,9 @@ fun SettingsScreen(
                     checked = state.sharing,
                     onCheckedChange = viewModel::setSharing,
                 )
+                if (viewModel.cloudForecastAvailable) {
+                    CloudForecastRow(state, viewModel)
+                }
                 // Relocated from the ⋮ overflow sheet: a sensor/location readout is a
                 // support tool, not something most people need most of the time, and it
                 // was crowding out Help there (Hannah's feedback, 2026-08). "Settings →
@@ -359,6 +366,28 @@ fun SettingsScreen(
                 }
             }
         }
+    }
+}
+
+/** Turning the forecast on asks first, with the sheet's first-use dialog; off is immediate. */
+@Composable
+private fun CloudForecastRow(
+    state: SettingsUiState,
+    viewModel: SettingsViewModel,
+) {
+    var asking by rememberSaveable { mutableStateOf(false) }
+    SwitchRow(
+        title = stringResource(Res.string.settings_cloud_forecast),
+        summary = stringResource(Res.string.settings_cloud_forecast_summary),
+        checked = state.cloudForecast,
+        onCheckedChange = { if (it) asking = true else viewModel.declineCloudForecast() },
+    )
+    if (asking) {
+        CloudForecastDialog(
+            onTurnOn = viewModel::agreeToCloudForecast,
+            onNotNow = viewModel::declineCloudForecast,
+            onDismiss = { asking = false },
+        )
     }
 }
 

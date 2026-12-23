@@ -1,6 +1,6 @@
 # Sky Map: Terms of Service & Privacy Policy
 
-**Last Updated:** November 2026  
+**Last Updated:** December 2026  
 **Project Site:** [getskymap.app](https://getskymap.app)  
 **Operator:** Penterakt LLC
 
@@ -32,6 +32,8 @@ Sky Map comes with **no warranties**. While we can think of no conceivable way i
 
 ## 3. Privacy Policy
 How Sky Map handles data is set out in the [Privacy Policy](PRIVACY_POLICY.md), which is part of these terms. In short, Sky Map has no accounts and does not ask for your name or contact details. The Google Play and iOS versions send usage statistics, not linked to your name or account, to Firebase Analytics (Google), and you can turn this off at any time in Settings. The F-Droid version sends none.
+
+Your location is used on your device to draw the sky. Your location is sent to your phone's geocoding service to name the place, and any place name you type is sent to it to find the coordinates. A rounded version of your location goes to a map service for the map picture on the location screen. If you turn on the cloud forecast (not in the F-Droid version, and it may not be available to you yet), a coarser version is also sent to our server. The Privacy Policy says who receives it and what they keep.
 
 ---
 

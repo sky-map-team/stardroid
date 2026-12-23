@@ -12,6 +12,7 @@ package com.google.android.stardroid.data.satellites
 import android.content.Context
 import android.net.ConnectivityManager
 import android.net.NetworkCapabilities
+import com.google.android.stardroid.data.skyMapUserAgent
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.SocketTimeoutException
@@ -34,7 +35,7 @@ class HttpUrlConnectionCelesTrakClient(
     private val validatedNetwork: () -> Long?,
     appVersionName: String,
     private val baseUrl: String = CelesTrakEndpoint.GP_URL,
-    private val userAgent: String = CelesTrakEndpoint.userAgent(appVersionName, "Android"),
+    private val userAgent: String = skyMapUserAgent(appVersionName, "Android"),
     private val openConnection: (
         URL,
     ) -> HttpURLConnection = { it.openConnection() as HttpURLConnection },

@@ -13,6 +13,7 @@ import android.app.Application
 import com.google.android.stardroid.analytics.Analytics
 import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.announcements.AnnouncementSource
+import com.google.android.stardroid.clouds.CloudForecastSource
 import com.google.android.stardroid.location.LocationProvider
 import com.google.android.stardroid.location.PlatformLocationProvider
 import com.google.android.stardroid.startup.ExperimentConfig
@@ -43,6 +44,10 @@ object FlavorEdges {
     fun experimentConfig(application: Application): ExperimentConfig = ExperimentConfig.Static
 
     fun announcementSource(application: Application): AnnouncementSource = AnnouncementSource.None
+
+    /** Never: F-Droid does not get the cloud forecast (cloud-forecast.md §6). */
+    fun cloudForecastSource(application: Application): CloudForecastSource =
+        CloudForecastSource.None
 
     fun locationProvider(application: Application): LocationProvider =
         PlatformLocationProvider(application)

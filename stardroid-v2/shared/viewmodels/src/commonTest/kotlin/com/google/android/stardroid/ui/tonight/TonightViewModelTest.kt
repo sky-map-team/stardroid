@@ -1511,6 +1511,37 @@ class TonightViewModelTest {
             assertThat(clouds.asked).isEmpty()
         }
 
+    @Test
+    fun `the answer to the offer is logged as a preference change once saved`() =
+        runTest(dispatcher) {
+            val answers =
+                listOf(
+                    TonightViewModel::agreeToClouds to "cloud_forecast:true",
+                    TonightViewModel::declineClouds to "cloud_forecast:false",
+                )
+            for ((answer, value) in answers) {
+                val analytics = FakeAnalytics()
+                val clouds = FakeClouds(offer = true).apply { save = { error("disk full") } }
+                val vm = viewModel(clouds = clouds, analytics = analytics)
+                vm.open(SOURCE)
+                runCurrent()
+                val opened = analytics.events.size
+
+                answer(vm)
+                runCurrent()
+                assertThat(analytics.events.size).isEqualTo(opened)
+
+                clouds.save = {}
+                answer(vm)
+                runCurrent()
+                val event = analytics.events.last()
+                assertThat(analytics.events.size).isEqualTo(opened + 1)
+                assertThat(event.name).isEqualTo(AnalyticsEvents.PREFERENCE_CHANGE_EVENT)
+                assertThat(event.params)
+                    .isEqualTo(mapOf(AnalyticsEvents.PREFERENCE_CHANGE_EVENT_VALUE to value))
+            }
+        }
+
     private fun vegaPick(night: NightWindow): TonightPick {
         val dark = TimeSpan(night.darkStart!!, night.darkEnd!!)
         return TonightPick(VEGA, dark, 80.0, dark.start + (dark.end - dark.start) / 2, null)

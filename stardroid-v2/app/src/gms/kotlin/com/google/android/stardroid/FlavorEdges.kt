@@ -17,6 +17,8 @@ import com.google.android.stardroid.analytics.Analytics
 import com.google.android.stardroid.analytics.FirebaseAnalyticsAdapter
 import com.google.android.stardroid.announcements.AnnouncementSource
 import com.google.android.stardroid.announcements.RemoteConfigAnnouncementSource
+import com.google.android.stardroid.clouds.CloudForecastSource
+import com.google.android.stardroid.clouds.HttpUrlConnectionCloudForecastSource
 import com.google.android.stardroid.location.FusedLocationProvider
 import com.google.android.stardroid.location.LocationProvider
 import com.google.android.stardroid.location.PlatformLocationProvider
@@ -51,6 +53,9 @@ object FlavorEdges {
 
     fun announcementSource(application: Application): AnnouncementSource =
         RemoteConfigAnnouncementSource()
+
+    fun cloudForecastSource(application: Application): CloudForecastSource =
+        HttpUrlConnectionCloudForecastSource(appVersionName(application))
 
     /**
      * The fused provider when Play Services is up, else the platform fallback — v1 instead

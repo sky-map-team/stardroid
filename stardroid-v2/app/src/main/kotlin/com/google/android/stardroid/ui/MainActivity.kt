@@ -67,10 +67,12 @@ import com.google.android.stardroid.announcements.EXTRA_ANNOUNCEMENT_OBJECT
 import com.google.android.stardroid.announcements.EXTRA_ANNOUNCEMENT_SEARCH
 import com.google.android.stardroid.announcements.appVersionCode
 import com.google.android.stardroid.announcements.tonightNotices
+import com.google.android.stardroid.appVersionName
 import com.google.android.stardroid.astronomy.MeeusEphemeris
 import com.google.android.stardroid.camera.SkyCameraPreview
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.LayerKind
+import com.google.android.stardroid.clouds.CloudForecastRepository
 import com.google.android.stardroid.locale.LocaleSource
 import com.google.android.stardroid.location.AndroidGeocoding
 import com.google.android.stardroid.location.LocationController
@@ -137,6 +139,7 @@ import com.google.android.stardroid.ui.theme.SkyMapTheme
 import com.google.android.stardroid.ui.timetravel.ScrubberObjectRef
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
 import com.google.android.stardroid.ui.timetravel.scrubberOverlaySource
+import com.google.android.stardroid.ui.tonight.RepositoryTonightClouds
 import com.google.android.stardroid.ui.tonight.TonightPickCache
 import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
 import com.google.android.stardroid.ui.tonight.TonightSheet
@@ -198,6 +201,8 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var experimentConfig: ExperimentConfig
 
     @Inject lateinit var startupRouter: StartupRouter
+
+    @Inject lateinit var cloudForecastRepository: CloudForecastRepository
 
     @Inject lateinit var startupState: StartupState
 
@@ -415,6 +420,12 @@ class MainActivity : ComponentActivity() {
                         tonightPickWarmUp.hurry()
                         tonightPickCache.pick(night, inputs)
                     },
+                    cloudSource =
+                        RepositoryTonightClouds(
+                            cloudForecastRepository,
+                            settings,
+                            experimentConfig,
+                        ),
                 )
             }
         }
@@ -747,10 +758,7 @@ class MainActivity : ComponentActivity() {
         // Once per process (D151m): a recreated activity doesn't start it again.
         tonightPickWarmUp.start()
 
-        val appVersionName =
-            runCatching { packageManager.getPackageInfo(packageName, 0).versionName }
-                .getOrNull()
-                .orEmpty()
+        val appVersionName = appVersionName(this)
 
         setContent {
             val nightMode by mapViewModel.nightMode.collectAsStateWithLifecycle()
