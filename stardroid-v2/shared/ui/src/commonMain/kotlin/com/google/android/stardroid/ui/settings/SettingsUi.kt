@@ -384,14 +384,8 @@ private fun CloudForecastRow(
     )
     if (asking) {
         CloudForecastDialog(
-            onTurnOn = {
-                asking = false
-                viewModel.agreeToCloudForecast()
-            },
-            onNotNow = {
-                asking = false
-                viewModel.declineCloudForecast()
-            },
+            onTurnOn = viewModel::agreeToCloudForecast,
+            onNotNow = viewModel::declineCloudForecast,
             onDismiss = { asking = false },
         )
     }

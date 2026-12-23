@@ -30,9 +30,12 @@ import com.google.android.stardroid.settings.setShowerAlertsEnabled
 import com.google.android.stardroid.settings.showerAlertsEnabled
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.startup.ExperimentConfig
+import com.google.android.stardroid.ui.CLOUD_FORECAST_PREFERENCE
+import com.google.android.stardroid.ui.trackPreferenceChange
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -370,14 +373,18 @@ class SettingsViewModel(
 
     /** Only for the first-use dialog's "Turn on": the switch alone must not turn it on. */
     fun agreeToCloudForecast() {
-        trackChange("cloud_forecast", true)
+        trackChange(CLOUD_FORECAST_PREFERENCE, true)
         viewModelScope.launch { settings.agreeToCloudForecast() }
     }
 
     /** The switch turned off, or the dialog's "Not now". */
     fun declineCloudForecast() {
-        trackChange("cloud_forecast", false)
-        viewModelScope.launch { settings.declineCloudForecast() }
+        viewModelScope.launch {
+            // "Not now" after an earlier refusal changes nothing, so it isn't logged.
+            val before = settings.cloudForecast.first()
+            settings.declineCloudForecast()
+            if (before != CloudForecastChoice.OFF) trackChange(CLOUD_FORECAST_PREFERENCE, false)
+        }
     }
 
     fun setAnnouncements(enabled: Boolean) {
@@ -410,14 +417,8 @@ class SettingsViewModel(
         )
     }
 
-    /** v1 `PreferenceChangeAnalyticsTracker`'s `"$key:$value"` payload. */
     private fun trackChange(
         key: String,
         value: Any,
-    ) {
-        analytics.trackEvent(
-            AnalyticsEvents.PREFERENCE_CHANGE_EVENT,
-            mapOf(AnalyticsEvents.PREFERENCE_CHANGE_EVENT_VALUE to "$key:$value"),
-        )
-    }
+    ) = analytics.trackPreferenceChange(key, value)
 }

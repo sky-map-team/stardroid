@@ -135,6 +135,20 @@ class SettingsViewModelTest {
                 )
         }
 
+    @Test
+    fun `not now is logged the first time only`() =
+        testScope.runTest {
+            viewModel.declineCloudForecast()
+            runCurrent()
+            viewModel.declineCloudForecast()
+            runCurrent()
+
+            assertThat(analytics.events.map { it.params })
+                .containsExactly(
+                    mapOf(AnalyticsEvents.PREFERENCE_CHANGE_EVENT_VALUE to "cloud_forecast:false"),
+                )
+        }
+
     private object CloudForecastOn : ExperimentConfig by ExperimentConfig.Static {
         override fun isEnabled(experiment: Experiment): Boolean =
             experiment == Experiment.CLOUD_FORECAST

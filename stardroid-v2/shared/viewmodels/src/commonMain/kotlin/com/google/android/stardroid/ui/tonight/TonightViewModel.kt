@@ -37,6 +37,8 @@ import com.google.android.stardroid.surfaces.MOON_OBJECT_ID
 import com.google.android.stardroid.surfaces.NotificationText
 import com.google.android.stardroid.surfaces.dayOffset
 import com.google.android.stardroid.surfaces.targetObjectId
+import com.google.android.stardroid.ui.CLOUD_FORECAST_PREFERENCE
+import com.google.android.stardroid.ui.trackPreferenceChange
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -296,19 +298,26 @@ class TonightViewModel(
     }
 
     /** Turn on, in the first-use dialog: remembers it and loads the forecast into the sheet. */
-    fun agreeToClouds() = answerClouds(CloudsState.Loading) { it.agree() }
+    fun agreeToClouds() = answerClouds(CloudsState.Loading, on = true) { it.agree() }
 
     /** Not now, in the first-use dialog: the offer doesn't come back. */
-    fun declineClouds() = answerClouds(null) { it.decline() }
+    fun declineClouds() = answerClouds(null, on = false) { it.decline() }
 
     private fun answerClouds(
         meanwhile: CloudsState?,
+        on: Boolean,
         save: suspend (TonightClouds) -> Unit,
     ) {
         val source = cloudSource ?: return
         clouds = meanwhile
         // Not cloudLoad: closing the sheet must not lose the answer.
-        savingAnswer = viewModelScope.launch { guarded { save(source) } }
+        savingAnswer =
+            viewModelScope.launch {
+                guarded {
+                    save(source)
+                    analytics.trackPreferenceChange(CLOUD_FORECAST_PREFERENCE, on)
+                }
+            }
         loadClouds()
     }
 

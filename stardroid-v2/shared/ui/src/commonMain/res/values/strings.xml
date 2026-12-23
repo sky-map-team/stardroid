@@ -570,7 +570,7 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="settings_sharing" translation_description="Preference title: turns every way of sharing from the app on or off">Sharing</string>
     <string name="settings_sharing_summary" translation_description="Explanation of the sharing preference: when off, share buttons are hidden and AR photos are only saved">Show share buttons. When off, AR photos are saved but never offered for sharing.</string>
     <string name="settings_cloud_forecast" translation_description="Settings switch that turns the cloud forecast on the Tonight screen on or off">Cloud forecast</string>
-    <string name="settings_cloud_forecast_summary" translation_description="Summary under the cloud forecast setting">Show on the Tonight sheet when the sky may be clear</string>
+    <string name="settings_cloud_forecast_summary" translation_description="Summary under the cloud forecast setting">See on the Tonight sheet when the sky may be clear</string>
     <string name="settings_tonight_digest" translation_description="Preference title: a single evening notification summarizing what\'s visible tonight">Tonight\'s sky digest</string>
     <string name="settings_tonight_digest_summary" translation_description="Explanation of the tonight-digest notification preference">One summary after sunset, skipped on quiet nights</string>
     <string name="settings_notifications_blocked" translation_description="Warning row shown when the user enabled notifications in the app but blocked them at the system level">Notifications are blocked for Sky Map</string>
