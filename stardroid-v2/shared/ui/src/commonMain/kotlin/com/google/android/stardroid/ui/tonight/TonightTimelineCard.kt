@@ -68,6 +68,7 @@ private val LABEL_TO_BAR = 14.dp
 private val BAR_HEIGHT = 6.dp
 private val POINT_RADIUS = 4.dp
 private val TICK_HEIGHT = 4.dp
+private val HOUR_LABEL_GAP = 4.dp
 private const val FAINT_ALPHA = 0.4f
 private const val DIM_ALPHA = 0.45f
 
@@ -258,16 +259,24 @@ internal fun TimelineCard(
             }
             val lanesBottom = laneTop(laneCount)
 
-            labels.ticks.forEach {
-                val tx = x(it.at)
+            val hourLabels = labels.ticks.map { measurer.measure(it.label, style) }
+            val hourLabelStarts =
+                hourLabelStarts(
+                    labels.ticks.map { x(it.at) },
+                    hourLabels.map { it.size.width.toFloat() },
+                    w,
+                    HOUR_LABEL_GAP.toPx(),
+                )
+            labels.ticks.forEachIndexed { i, tick ->
+                val tx = x(tick.at)
                 drawLine(
                     tickColor,
                     Offset(tx, lanesBottom),
                     Offset(tx, lanesBottom + TICK_HEIGHT.toPx()),
                 )
-                val layout = measurer.measure(it.label, style)
-                val left = labelStartX(tx - layout.size.width / 2f, layout.size.width.toFloat(), w)
-                drawText(layout, topLeft = Offset(left, lanesBottom + TICK_HEIGHT.toPx()))
+                hourLabelStarts[i]?.let {
+                    drawText(hourLabels[i], topLeft = Offset(it, lanesBottom + TICK_HEIGHT.toPx()))
+                }
             }
 
             labels.now?.let {

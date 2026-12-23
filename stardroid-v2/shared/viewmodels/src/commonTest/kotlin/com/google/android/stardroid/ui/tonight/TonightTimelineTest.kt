@@ -228,6 +228,39 @@ class TonightTimelineTest {
     }
 
     @Test
+    fun hourLabelStarts_centreEveryLabelThatFits() {
+        assertThat(hourLabelStarts(listOf(50f, 150f, 250f), listOf(40f, 30f, 40f), 300f, 4f))
+            .isEqualTo(listOf(30f, 135f, 230f))
+    }
+
+    @Test
+    fun hourLabelStarts_keepAnEdgeLabelWithRoom() {
+        assertThat(hourLabelStarts(listOf(5f, 150f, 298f), listOf(40f, 40f, 40f), 300f, 4f))
+            .isEqualTo(listOf(0f, 130f, 260f))
+    }
+
+    @Test
+    fun hourLabelStarts_leaveOutAnEdgeLabelThatWouldTouchItsNeighbour() {
+        // Pushed in from either edge, the outer labels end 2 px from the next one.
+        assertThat(
+            hourLabelStarts(listOf(2f, 62f, 238f, 298f), listOf(40f, 40f, 40f, 40f), 300f, 4f),
+        ).isEqualTo(listOf(null, 42f, 218f, null))
+    }
+
+    @Test
+    fun hourLabelStarts_thinOutLabelsTooWideForTheirSpacing() {
+        assertThat(
+            hourLabelStarts(listOf(40f, 90f, 140f, 190f), listOf(60f, 60f, 60f, 60f), 300f, 4f),
+        ).isEqualTo(listOf(10f, null, 110f, null))
+    }
+
+    @Test
+    fun hourLabelStarts_withNoTicks_areEmpty() {
+        assertThat(hourLabelStarts(emptyList(), emptyList(), 300f, 4f))
+            .isEqualTo(emptyList<Float?>())
+    }
+
+    @Test
     fun laneLabels_nameTheHighlightAndTimeASatellitePass() {
         val jupiter = SkyEvent.WellPlacedPlanet(SolarSystemBody.JUPITER, at(19), 60.0, 90.0, 0.7)
         val pass =
