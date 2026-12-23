@@ -9,7 +9,8 @@
 	<key>NSPrivacyCollectedDataTypes</key>
 	<array>
 		<!-- The location screen's map image: the fix, rounded to 3 decimal places, goes to
-		     Geoapify in the image URL. Nothing else leaves the device. -->
+		     Geoapify in the image URL. The cloud forecast, only once the user turns it on: the
+		     location, rounded to a 0.25 degree grid, goes to Sky Map's server on Cloudflare. -->
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeCoarseLocation</string>

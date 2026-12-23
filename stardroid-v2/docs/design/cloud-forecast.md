@@ -1,7 +1,7 @@
 # Detailed Design: Cloud Forecast on the Tonight Sheet
 
-**Status: IN PROGRESS.** The proxy (§4) is built, in `api/`, but not deployed. Decision numbers are
-unassigned.
+**Status: BUILT, flag off** on Android and iOS. The proxy (§4) is built, in `api/`, but not deployed,
+and rollout (§11, step 5) has not started. Decision numbers are unassigned.
 
 **Release:** the code merges when it is ready and ships with the flag off in whichever release is
 next. Turning the flag on is a separate decision (§11, step 5).
@@ -262,7 +262,7 @@ The sheet always uses the real clock, not the map's, so time travel needs no spe
 
 - **Flag:** `Experiment.CLOUD_FORECAST("cloud_forecast_enabled")`, false in every shipped default.
   `isEnabled` decides whether the lane and setting exist; `isEnabledNow` is checked again just
-  before a request. On iOS it must be added to the `serverControlled` set.
+  before a request. On iOS it is also in the `ServerControlled` set.
 - **Setting:** "Cloud forecast", opt-in, shown only when the flag is on. It has three states: not
   asked yet (the default, which counts as off), on and off.
 - **First use:** a dialog says what is sent and to whom, and asks. Agreeing is the only way to turn
@@ -340,8 +340,10 @@ apparent trouble (#1274), so this is insurance, not a fix.
 2. Common code: model, sentence, cache and fetch policy.
 3. The sheet, setting, Android wiring and F-Droid test, plus the privacy changes. Flag off.
 4. iOS wiring.
-5. The courtesy note to Open-Meteo, then rollout by Remote Config percentage: beta, 10%, 50%,
-   100%, watching upstream calls against the cap at each step.
+5. The courtesy note to Open-Meteo, and a check of the App Store privacy answers and the Play Data
+   safety form against the forecast request, both before the flag is turned on. Then rollout by
+   Remote Config percentage: beta, 10%, 50%, 100%, watching upstream calls against the cap at each
+   step.
 
 New strings are left for the release's translation pass.
 
@@ -363,3 +365,7 @@ New strings are left for the release's translation pass.
 - 2026-12-22: A cached forecast 3 to 12 hours old is used only if a new request fails.
 - 2026-12-22: App changes merge when ready, flag off, rather than waiting for a release to ship.
 - 2026-12-22: The proxy launches without a per-IP limit unless the free plan is shown to have one.
+- 2026-12-23: If the first request after *Turn on* fails, the sheet says nothing.
+- 2026-12-23: Answering the offer on the sheet is logged like a change of the setting.
+- 2026-12-23: The iOS client reads the body through a session delegate, so that it can stop at
+  the size cap, and sends `Accept-Language: *` in place of the device's languages.

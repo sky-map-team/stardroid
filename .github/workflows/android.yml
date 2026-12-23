@@ -65,10 +65,10 @@ jobs:
         uses: asadmansr/android-test-report-action@v1.2.0
         if: always()
 
-  # The shared (Kotlin Multiplatform) core's commonTest suites on the iOS simulator. The Linux
-  # job above cannot build Apple targets, so without this the golden tests would only ever run on
-  # the JVM — and running them on iOS is the point of sharing the core. See
-  # stardroid-v2/docs/design/build-and-tooling.md.
+  # The shared (Kotlin Multiplatform) core's commonTest suites, and the iOS app's own tests, on
+  # the iOS simulator. The Linux job above cannot build Apple targets, so without this the golden
+  # tests would only ever run on the JVM — and running them on iOS is the point of sharing the
+  # core. See stardroid-v2/docs/design/build-and-tooling.md.
   shared_core_ios:
     runs-on: macos-15
     timeout-minutes: 30
@@ -94,7 +94,7 @@ jobs:
           key: konan-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('stardroid-v2/gradle/libs.versions.toml') }}
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
-      - name: Shared core tests on the iOS simulator
+      - name: Shared core and iOS app tests on the iOS simulator
         run: ./gradlew iosSimulatorArm64Test --no-daemon
         env:
           ORG_GRADLE_PROJECT_org_gradle_java_home: ${{ env.JAVA_HOME }}
