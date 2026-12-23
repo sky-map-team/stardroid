@@ -141,14 +141,14 @@ internal fun cloudsState(
 }
 
 /**
- * Whether any forecast could still say something about the night in [window] at [now]. If not,
- * there is no point in asking for one. Asks [cloudNight] about a forecast with every hour known,
- * so the two can't disagree; forecasts start on a whole UTC hour.
+ * Whether any forecast could still say something about [window] at [now], so is worth asking for.
+ * Goes through [cloudNight], with every hour known, so the two can't disagree.
  */
 internal fun forecastCanHelp(
     window: NightWindow,
     now: Instant,
 ): Boolean {
+    // Forecasts start on a whole UTC hour.
     val firstHour = window.start.epochSeconds.floorDiv(SECONDS_PER_HOUR) * SECONDS_PER_HOUR
     val start = Instant.fromEpochSeconds(firstHour)
     val hours = (window.end - start).inWholeHours.toInt() + 1
@@ -180,9 +180,9 @@ fun cloudCells(
         )
     }
 
-// Above zero, so a clear hour still looks different from a lane with no forecast yet.
-private const val CLOUD_ALPHA_MIN = 0.08f
-private const val CLOUD_ALPHA_RANGE = 0.72f
+// High enough that a clear hour shows in night mode, unlike a lane with no forecast yet.
+private const val CLOUD_ALPHA_MIN = 0.25f
+private const val CLOUD_ALPHA_RANGE = 0.55f
 
 internal fun cloudAlpha(cover: Int): Float =
     CLOUD_ALPHA_MIN + CLOUD_ALPHA_RANGE * cover.coerceIn(0, 100) / 100f

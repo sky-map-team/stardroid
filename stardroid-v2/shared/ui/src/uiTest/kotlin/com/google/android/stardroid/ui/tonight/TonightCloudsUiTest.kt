@@ -200,6 +200,46 @@ class TonightCloudsUiTest {
         assertEquals(loading, loaded, "the card doesn't grow when the forecast arrives")
     }
 
+    private fun cardHeight(
+        clouds: CloudsState?,
+        fontScale: Float,
+        direction: LayoutDirection,
+    ): Float {
+        var height = 0f
+        runComposeUiTest {
+            show(clouds, fontScale, direction)
+            val description = if (clouds is CloudsState.Forecast) " $SENTENCE" else ""
+            val card = onNodeWithContentDescription("Moon up.$description").getBoundsInRoot()
+            height = (card.bottom - card.top).value
+        }
+        return height
+    }
+
+    // The label is drawn on the canvas, so the row's height is what can be seen of it.
+    private fun checkCloudRow(
+        fontScale: Float,
+        direction: LayoutDirection,
+    ) {
+        val none = cardHeight(null, fontScale, direction)
+        val loading = cardHeight(CloudsState.Loading, fontScale, direction)
+        val loaded = cardHeight(forecast(), fontScale, direction)
+        // A labelSmall line is 16 sp; the cells under it are 8 dp.
+        assertTrue(loading - none >= 16 * fontScale + 8, "room for the label and the cells")
+        assertEquals(loading, loaded, "the lane doesn't move when the forecast arrives")
+    }
+
+    @Test
+    fun cloudRowLtrNormalFont() = checkCloudRow(1f, LayoutDirection.Ltr)
+
+    @Test
+    fun cloudRowLtrLargestFont() = checkCloudRow(2f, LayoutDirection.Ltr)
+
+    @Test
+    fun cloudRowRtlNormalFont() = checkCloudRow(1f, LayoutDirection.Rtl)
+
+    @Test
+    fun cloudRowRtlLargestFont() = checkCloudRow(2f, LayoutDirection.Rtl)
+
     private fun checkAnswer(
         button: String,
         expected: String,

@@ -80,9 +80,8 @@ which anyone can read. If the categories change, we will update this policy.
   and when the app will try again) and, for each successful download, a bare count
   with no details. We use these to spot problems and to estimate how much load Sky Map puts on
   the data provider.
-- **Cloud forecast**: whether you turn it on or off (answering "Not now" the first time counts as
-  off), and a bare count, with no details, each
-  time a request for it fails.
+- **Cloud forecast**: whether you turn it on or off (answering "Not now" the first time counts
+  as off), and a bare count, with no details, each time a request for it fails.
 - **Graphics engine**: which of the two sky renderers the app is using (classic or enhanced),
   so we can see how many people use the enhanced one and whether it falls back on some devices.
 - **Language**: your device locale (e.g. `en-US`) to help us prioritise translations.

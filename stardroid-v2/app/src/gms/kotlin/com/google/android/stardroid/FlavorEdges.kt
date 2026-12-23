@@ -55,13 +55,7 @@ object FlavorEdges {
         RemoteConfigAnnouncementSource()
 
     fun cloudForecastSource(application: Application): CloudForecastSource =
-        HttpUrlConnectionCloudForecastSource(
-            appVersionName =
-                runCatching {
-                    application.packageManager
-                        .getPackageInfo(application.packageName, 0).versionName
-                }.getOrNull().orEmpty(),
-        )
+        HttpUrlConnectionCloudForecastSource(appVersionName(application))
 
     /**
      * The fused provider when Play Services is up, else the platform fallback — v1 instead
