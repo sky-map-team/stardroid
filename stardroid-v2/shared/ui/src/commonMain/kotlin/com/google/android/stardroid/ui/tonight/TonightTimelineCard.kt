@@ -28,6 +28,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextMeasurer
@@ -35,11 +36,13 @@ import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.max
 import com.google.android.stardroid.events.NightTimeline
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.events.TimelineMark
 import com.google.android.stardroid.ui.common.formatForLocale
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.tonight_timeline_clouds
 import com.google.android.stardroid.ui.resources.tonight_timeline_dark
 import com.google.android.stardroid.ui.resources.tonight_timeline_description_dark
 import com.google.android.stardroid.ui.resources.tonight_timeline_description_moon_all_night
@@ -53,11 +56,13 @@ import kotlinx.datetime.Instant
 import org.jetbrains.compose.resources.stringResource
 
 private val BAND_HEIGHT = 16.dp
-private val CLOUD_LANE_HEIGHT = 12.dp
-private val CLOUD_CELL_TOP = 2.dp
 private val CLOUD_CELL_HEIGHT = 8.dp
 private val CLOUD_CELL_GAP = 1.dp
 private val LANE_HEIGHT = 22.dp
+
+// Between a lane's bar and the next lane's label.
+private val LANE_GAP = 2.dp
+
 private val AXIS_HEIGHT = 20.dp
 private val LABEL_TO_BAR = 14.dp
 private val BAR_HEIGHT = 6.dp
@@ -102,8 +107,21 @@ internal fun TimelineCard(
                 .ifEmpty { null }
         }
     val cloudHours = (clouds as? CloudsState.Forecast)?.hours.orEmpty()
+    val cloudsWord = stringResource(Res.string.tonight_timeline_clouds)
+    val cloudLabelHeight =
+        with(LocalDensity.current) {
+            remember(measurer, cloudsWord, labelStyle) {
+                measurer.measure(cloudsWord, labelStyle)
+            }.size.height.toDp()
+        }
+    // Grows with the font, so the label stays off its cells and the lane below.
+    val cloudCellTop = max(LABEL_TO_BAR, cloudLabelHeight - LANE_GAP)
     val cloudLane =
-        if (cloudHours.isNotEmpty() || clouds == CloudsState.Loading) CLOUD_LANE_HEIGHT else 0.dp
+        if (cloudHours.isNotEmpty() || clouds == CloudsState.Loading) {
+            cloudCellTop + CLOUD_CELL_HEIGHT + LANE_GAP
+        } else {
+            0.dp
+        }
     // Lane order under the clouds: the Moon, the highlights, then the pick.
     val firstHighlight = if (timeline.moon != null) 1 else 0
     val pickIndex = firstHighlight + timeline.lanes.size
@@ -168,10 +186,13 @@ internal fun TimelineCard(
                 )
             }
 
+            if (cloudLane > 0.dp) {
+                drawLabel(measurer, cloudsWord, style, 0f, BAND_HEIGHT.toPx(), w)
+            }
             cloudCells(cloudHours, span, w).forEach {
                 drawRect(
                     cloudColor.copy(alpha = it.alpha),
-                    Offset(it.left, (BAND_HEIGHT + CLOUD_CELL_TOP).toPx()),
+                    Offset(it.left, (BAND_HEIGHT + cloudCellTop).toPx()),
                     Size(
                         (it.right - it.left - CLOUD_CELL_GAP.toPx()).coerceAtLeast(0f),
                         CLOUD_CELL_HEIGHT.toPx(),
