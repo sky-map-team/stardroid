@@ -153,8 +153,11 @@ class UrlSessionCloudForecastSourceTest {
     private val answers = mutableListOf<CloudForecastResponse>()
     private val delegate = UrlSessionCloudForecastSource.Delegate(answers::add)
 
-    private fun respond(status: Long): NSURLSessionResponseDisposition? {
-        val response = NSHTTPURLResponse(exampleUrl, status, "HTTP/1.1", mapOf<Any?, Any>())
+    private fun respond(
+        status: Long,
+        headers: Map<Any?, Any> = emptyMap(),
+    ): NSURLSessionResponseDisposition? {
+        val response = NSHTTPURLResponse(exampleUrl, status, "HTTP/1.1", headers)
         var disposition: NSURLSessionResponseDisposition? = null
         delegate.URLSession(session, task, didReceiveResponse = response) { disposition = it }
         return disposition
@@ -187,6 +190,14 @@ class UrlSessionCloudForecastSourceTest {
     @Test
     fun theDelegateRefusesTheBodyOfAnythingElse() {
         assertThat(respond(503)).isEqualTo(NSURLSessionResponseCancel)
+    }
+
+    @Test
+    fun theDelegateReadsRetryAfterFromTheResponse() {
+        respond(503, mapOf("Retry-After" to "120"))
+        delegate.URLSession(session, task, didCompleteWithError = null)
+
+        assertThat(answers).isEqualTo(listOf(CloudForecastResponse.Failure(120.seconds)))
     }
 
     @Test
