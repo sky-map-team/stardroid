@@ -30,7 +30,12 @@ sealed interface CloudForecastResponse {
 fun interface CloudForecastSource {
     /**
      * One GET of [cloudForecastUrl], with no retries: when to ask is `CloudForecastRepository`'s
-     * decision. [location] is already rounded to the 0.25° grid. May block its thread.
+     * decision. [location] is already rounded to the 0.25° grid. Called off the main thread, which
+     * it may block.
+     *
+     * Only a 200 is a [CloudForecastResponse.Body]; redirects are not followed, and anything else
+     * is a failure. The proxy sends `Retry-After` in whole seconds only. Send no cookies,
+     * credentials or identifiers.
      *
      * Implementations set their own connect and read timeouts, as a blocked call outlives the
      * repository's 5 s limit, and stop reading a body far larger than a forecast (a few KB).
