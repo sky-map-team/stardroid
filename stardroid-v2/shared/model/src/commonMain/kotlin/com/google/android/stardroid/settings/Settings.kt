@@ -357,6 +357,14 @@ interface Settings {
     suspend fun setAnnouncementsEnabled(enabled: Boolean)
 
     /**
+     * Off hides every share entry point and keeps AR photos save-only. New share features must
+     * check it.
+     */
+    val sharingEnabled: Flow<Boolean>
+
+    suspend fun setSharingEnabled(enabled: Boolean)
+
+    /**
      * Consent to fetch satellite element sets from CelesTrak (D92).
      *
      * Not the same act as wanting to *see* the satellite layer — a user can have the feature and
