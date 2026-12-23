@@ -1,7 +1,7 @@
 # Detailed Design: Cloud Forecast on the Tonight Sheet
 
-**Status: BUILT, flag off** on Android and iOS. Rollout (§11, step 5) has not started. Decision
-numbers are unassigned.
+**Status: BUILT, flag off** on Android and iOS. The proxy (§4) is built, in `api/`, but not deployed,
+and rollout (§11, step 5) has not started. Decision numbers are unassigned.
 
 **Release:** the code merges when it is ready and ships with the flag off in whichever release is
 next. Turning the flag on is a separate decision (§11, step 5).
@@ -134,7 +134,7 @@ proxy answers 400 to anything out of range, off the grid, or with other paramete
 
 ```json
 {
-  "start": 1798070400,
+  "start": 1797984000,
   "cover": [12, 8, 35],
   "fetched": 1798113600,
   "credit": { "text": "Weather data by Open-Meteo.com", "url": "https://open-meteo.com/" }
@@ -142,7 +142,7 @@ proxy answers 400 to anything out of range, off the grid, or with other paramete
 ```
 
 `start` is the first hour (epoch seconds, UTC), and `cover` is total cloud cover in percent, one
-entry per hour. The proxy asks Open-Meteo for `hourly=cloud_cover`, `past_days=1`,
+entry per hour, or `null` for an hour the provider has no value for. The proxy asks Open-Meteo for `hourly=cloud_cover`, `past_days=1`,
 `forecast_days=3`, `timeformat=unixtime`: the past day is needed because at 2 a.m. "tonight" began
 yesterday. That is one call by their counting.
 
@@ -169,9 +169,11 @@ Each cell's answer is cached for 3 hours. Cloudflare offers two places to keep i
 The cap:
 
 - On a cache miss, one Durable Object counts upstream calls **before** they are made: at most
-  **9,000 per UTC day and 500 per minute**. Over the cap, the proxy answers 503 with
-  `Retry-After` and calls nobody.
-- If Open-Meteo answers 429, or fails repeatedly, all upstream calls stop for an hour.
+  **9,000 per UTC day, 4,500 per hour and 300 per minute**, counted by the clock hour and minute.
+  Over a cap, the proxy answers 503 with `Retry-After` and calls nobody.
+- At most **4 calls in flight**: Open-Meteo allows a free client 1 running call and 5 in total, and
+  sees the whole proxy as one client. Over that, the answer is a 503 with a short `Retry-After`.
+- If Open-Meteo answers 429, or fails 5 times in a row, all upstream calls stop for an hour.
 
 ### Keeping others out
 
@@ -179,17 +181,26 @@ The app is open source, so no key or header in it can be secret. Instead:
 
 1. The endpoint does one narrow thing and never forwards URLs or parameters.
 2. The cap bounds the harm: the worst an abuser can do is hide the forecast until midnight UTC.
-3. A loose per-IP rate limit. Mobile carriers put many users behind one address, so a tight one
-   would block real people.
-4. No CORS headers, so other websites' pages can't read it.
-5. If abuse appears: Firebase App Check (Play Integrity, App Attest). Not at first, as it can lock
+3. No CORS headers, so other websites' pages can't read it.
+4. If abuse appears: Firebase App Check (Play Integrity, App Attest). Not at first, as it can lock
    out sideloaded copies and modified phones.
+
+There is no per-IP rate limit at launch (§12). If one is added it must be loose: mobile carriers put
+many users behind one address, so a tight one would block real people.
 
 ### Logging
 
 The request URL holds the grid cell, so per-request logs must be **off** in the Worker's settings,
 and the code must not log URLs, cells or IP addresses. We keep only totals: requests, cache hits,
 upstream calls, errors.
+
+The totals go to Workers Analytics Engine: one data point per request, holding only a label for how
+the request ended (such as `cache_hit` or `capped`). The free plan allows 100,000 data points a day,
+the same as Worker requests. `api/README.md` lists the labels and how to read them.
+
+Our settings don't cover Cloudflare's own analytics for the zone. On the free plan it may keep sampled
+request logs for up to 31 days, with the IP address and path, and possibly the query, which holds the
+grid cell. The privacy policy must say so.
 
 ### Cost
 

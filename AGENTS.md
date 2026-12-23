@@ -18,6 +18,10 @@ This repository holds two applications:
   [`stardroid-v2/AGENTS.md`](stardroid-v2/AGENTS.md) for its architecture, code style,
   licensing, and testing conventions.
 
+Beside them, `web/` is the getskymap.app website and **`api/`** is the Cloudflare Worker behind
+`api.getskymap.app` (TypeScript; see [`api/README.md`](api/README.md)). Request logging must stay off
+in `api/`: its URLs hold users' coarse locations.
+
 Most work happens inside one module or the other — check the relevant `AGENTS.md` there first.
 This root file covers only what's shared across both.
 
