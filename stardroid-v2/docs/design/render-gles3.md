@@ -633,7 +633,8 @@ commitment.
 7. Does Part B's API growth stay additive on `:render:api`, or does the spherical patch justify a
    contract revision? (§7.3) *So far additive:* `SkyGradient` gained `zenithDirection`,
    `turbidity` and `Ground`, and the glow primitive was removed outright (§10.3). The
-   spherical patch is still undecided.
+   spherical patch is designed as an additive primitive (sky-legibility.md §6.4), first used by
+   the Milky Way band.
 8. Should the sky model be Preetham (cheaper, well-trodden) or Hošek–Wilkie (better, especially at
    twilight)? A spike, not a debate. (§7.1) *Preetham shipped* (§10.1). PR #1058 noted that the
    daytime horizon reads mauve rather than pale blue and that the cause is undiagnosed, so
