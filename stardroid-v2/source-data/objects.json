@@ -705,6 +705,12 @@
    "ra": 266.4051,
    "dec": -28.93617,
    "search_fov": 90.0,
+   "extent": {
+    "kind": "band",
+    "pole_ra": 192.859,
+    "pole_dec": 27.128,
+    "half_width_deg": 10.0
+   },
    "see_also": [
     "dso/sgr_a_star"
    ]

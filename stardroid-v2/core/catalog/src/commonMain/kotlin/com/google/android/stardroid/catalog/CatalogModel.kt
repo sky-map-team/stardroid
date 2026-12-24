@@ -45,6 +45,18 @@ enum class LayerKind {
     METEOR_SHOWERS,
 }
 
+/** The area of sky an extended object covers, for objects that a point doesn't describe. */
+sealed interface Extent {
+    /** A strip either side of a great circle, such as the Milky Way. */
+    data class Band(
+        /** J2000 pole of the great circle. */
+        val pole: RaDec,
+        val halfWidthDeg: Double,
+        /** Relative brightness along the centre line; `null` until the catalog has one. */
+        val profile: List<Double>? = null,
+    ) : Extent
+}
+
 /**
  * One render-ready catalog object: semantic data only (type, magnitude, color index) — styling
  * is layer/backend policy (D12). [name] is already resolved for the requesting [LocaleSpec].
@@ -68,6 +80,8 @@ data class CatalogObject(
     val searchFovDeg: Double?,
     /** Deep-sky angular size, for the sky limit's surface-brightness penalty; not loaded yet (issue 1428). */
     val sizeArcmin: Double? = null,
+    /** Not loaded by the layer queries yet; read it from [ObjectInfo.extent]. */
+    val extent: Extent? = null,
 )
 
 /**

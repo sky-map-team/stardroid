@@ -10,7 +10,10 @@
 package com.google.android.stardroid.data.generator
 
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
+import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.JsonPrimitive
 import kotlinx.serialization.json.boolean
 import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.double
@@ -35,6 +38,8 @@ object SourceDataLoader {
     private const val DEEP_SKY_LAYER = "deep_sky"
     private const val CONSTELLATIONS_LAYER = "constellations"
     private const val METEOR_SHOWERS_LAYER = "meteor_showers"
+    private val EXTENT_KEYS =
+        setOf("kind", "pole_ra", "pole_dec", "half_width_deg", "profile")
     private val FEATURED_KEYS = setOf("equipment", "interest", "needs_dark_sky")
 
     /** Universal-locale file name; its rows get locale `''` (designations match everywhere). */
@@ -170,12 +175,14 @@ object SourceDataLoader {
             val featuredInterest = featured?.get("interest")?.jsonPrimitive?.doubleOrNull
             val featuredDarkSky =
                 featured?.get("needs_dark_sky")?.jsonPrimitive?.boolean ?: false
+            val extent = meta["extent"]?.let { parseExtent(id, it) }
             val existing = objects[id]
             objects[id] =
                 existing?.copy(
                     featuredEquipment = featuredEquipment,
                     featuredInterest = featuredInterest,
                     featuredDarkSky = featuredDarkSky,
+                    extent = extent,
                     parentObjectId = string("parent") ?: existing.parentObjectId,
                     imageRef = string("image_ref") ?: existing.imageRef,
                     magnitude = existing.magnitude ?: meta["magnitude"]?.jsonPrimitive?.double,
@@ -201,6 +208,7 @@ object SourceDataLoader {
                     featuredEquipment = featuredEquipment,
                     featuredInterest = featuredInterest,
                     featuredDarkSky = featuredDarkSky,
+                    extent = extent,
                 )
             meta["see_also"]?.jsonArray?.forEachIndexed { seq, target ->
                 links += LinkRow(id, target.jsonPrimitive.content, seq)
@@ -292,6 +300,39 @@ object SourceDataLoader {
             figures = figures,
             vertices = vertices,
         ).also { it.validate() }
+    }
+
+    /** Ranges are checked by [CatalogData.validate]; this checks the shape. */
+    private fun parseExtent(
+        id: String,
+        element: JsonElement,
+    ): BandExtentRow {
+        val where = "objects.json entry '$id' extent"
+        require(element is JsonObject) { "$where must be an object" }
+        require(element.keys.all { it in EXTENT_KEYS }) {
+            "$where has unknown keys ${element.keys - EXTENT_KEYS}, expected only $EXTENT_KEYS"
+        }
+        val kind = (element["kind"] as? JsonPrimitive)?.contentOrNull
+        require(kind == "band") { "$where has unknown kind '$kind', expected 'band'" }
+
+        fun number(value: JsonElement?) =
+            (value as? JsonPrimitive)?.takeUnless { it.isString }?.doubleOrNull
+
+        fun field(key: String) =
+            requireNotNull(
+                number(element[key]),
+            ) { "$where needs a number '$key'" }
+        val profile =
+            element["profile"]?.let { values ->
+                require(values is JsonArray) { "$where profile must be an array of numbers" }
+                values.map { requireNotNull(number(it)) { "$where profile has a non-number: $it" } }
+            }
+        return BandExtentRow(
+            poleRa = field("pole_ra"),
+            poleDec = field("pole_dec"),
+            halfWidthDeg = field("half_width_deg"),
+            profile = profile,
+        )
     }
 
     private fun Path.sortedFiles(ext: String) =

@@ -87,6 +87,7 @@ data class ObjectInfo(
     val links: List<SearchHit> = emptyList(),
     /** Deep-sky angular size in arcminutes, where known; not loaded from the catalog yet (issue 1428). */
     val sizeArcmin: Double? = null,
+    val extent: Extent? = null,
 )
 
 /** This object as a search hit, as if found by its display name. */

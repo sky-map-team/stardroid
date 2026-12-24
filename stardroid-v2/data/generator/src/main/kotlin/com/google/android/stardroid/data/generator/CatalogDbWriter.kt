@@ -114,8 +114,9 @@ object CatalogDbWriter {
         conn.batch(
             "INSERT INTO celestial_object (id, pack_id, layer_kind, type, ra, dec, magnitude, " +
                 "color_index, search_fov, parent_object_id, image_ref, featured_equipment, " +
-                "featured_interest, featured_dark_sky) " +
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                "featured_interest, featured_dark_sky, extent_kind, extent_pole_ra, " +
+                "extent_pole_dec, extent_half_width, extent_profile) " +
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             catalog.objects.sortedBy { it.id },
         ) { o ->
             setString(1, o.id)
@@ -132,6 +133,11 @@ object CatalogDbWriter {
             setNullableString(12, o.featuredEquipment)
             setNullableDouble(13, o.featuredInterest)
             setInt(14, if (o.featuredDarkSky) 1 else 0)
+            setNullableString(15, o.extent?.let { "band" })
+            setNullableDouble(16, o.extent?.poleRa)
+            setNullableDouble(17, o.extent?.poleDec)
+            setNullableDouble(18, o.extent?.halfWidthDeg)
+            setNullableString(19, o.extent?.profile?.joinToString(","))
         }
         conn.batch(
             "INSERT INTO meteor_shower (object_id, active_from, peak, active_to, peak_zhr) " +

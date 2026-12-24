@@ -94,6 +94,15 @@ data class CelestialObjectEntity(
     @ColumnInfo(name = "featured_interest") val featuredInterest: Double? = null,
     /** Low surface brightness: skipped under a bright sky or a lit Moon. */
     @ColumnInfo(name = "featured_dark_sky") val featuredDarkSky: Boolean = false,
+    /** `band`, or `null` for an object with no extent; the other `extent_*` columns go with it. */
+    @ColumnInfo(name = "extent_kind") val extentKind: String? = null,
+    /** J2000 degrees. */
+    @ColumnInfo(name = "extent_pole_ra") val extentPoleRa: Double? = null,
+    @ColumnInfo(name = "extent_pole_dec") val extentPoleDec: Double? = null,
+    /** Degrees. */
+    @ColumnInfo(name = "extent_half_width") val extentHalfWidth: Double? = null,
+    /** Comma-separated brightness samples along the band. */
+    @ColumnInfo(name = "extent_profile") val extentProfile: String? = null,
 )
 
 /** Non-hierarchical "see also" relation, rendered as info-card chips in [seq] order. */

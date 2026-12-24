@@ -422,6 +422,20 @@ class CatalogDbGeneratorTest {
         )
     }
 
+    @Test
+    fun `the Milky Way alone has extent columns`() {
+        assertThat(
+            queryInt("SELECT COUNT(*) FROM celestial_object WHERE extent_kind IS NOT NULL"),
+        ).isEqualTo(1)
+        assertThat(
+            queryStrings(
+                "SELECT extent_kind || ' ' || extent_pole_ra || ' ' || extent_pole_dec || ' ' || " +
+                    "extent_half_width || ' ' || COALESCE(extent_profile, 'none') " +
+                    "FROM celestial_object WHERE id = 'dso/milky_way'",
+            ),
+        ).containsExactly("band 192.859 27.128 10.0 none")
+    }
+
     // --- validation ---
 
     @Test
