@@ -23,14 +23,14 @@ If they are missing or return auth errors, tell the user — don't try to work a
    50 event-scoped dimensions, so a new one means archiving another first. Registered event
    params: `announcement_id`, `announcement_surface`, `calibration_source`, `check_asterism`,
    `check_group`, `check_reason`, `check_step`, `circuit_opened`, `circuit_open_until`,
-   `day_of_week`, `dismiss_count`, `enabled`, `error_type`, `fetch_outcome`, `http_code`,
+   `day_of_week`, `dismiss_count`, `enabled`, `error_type`, `fail_reason`, `fetch_outcome`, `http_code`,
    `image_name`, `layer_enabled`, `layer_name`, `limit_mag`, `limit_preset`, `limit_source`,
-   `local_hour`, `menu_item`, `mode`, `navigation_mode`, `new_version`, `object_id`,
+   `local_hour`, `menu_item`, `mode`, `navigation_mode`, `object_id`,
    `object_name`, `open_hours`, `parameter`, `pin_outcome`, `pin_source`, `search_query`,
    `search_source`, `search_success`, `search_term`, `session_bucket`, `session_length`,
    `sensor_path`, `slide_number`, `support_action`, `tonight_action`, `tonight_source`,
-   `travel_event`, `value`, `widget`, plus v1-only `auto_level_horizon`, `disable_gyro`,
-   `sensor_damping`, `sensor_speed`. User props: `device_sensors_prop`, `first_install_ver_prop`,
+   `travel_event`, `value`, `widget`, plus `sensor_damping`, `sensor_speed`
+   (`auto_level_horizon`, `disable_gyro` and `new_version` were archived 2026-12-24). User props: `device_sensors_prop`, `first_install_ver_prop`,
    `has_gyro_prop`, `has_rotation_vector_prop`, `new_user_prop`, `renderer_backend_prop`,
    `user_locale_prop`, `warm_welcome_done_prop`. Custom metric: `seconds_to_reach`.
    **Not registered:** `night_mode_on` (start-up event) and `bookmark_set_ev`'s `on`. Event
