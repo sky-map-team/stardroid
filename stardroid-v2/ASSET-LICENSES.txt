@@ -73,6 +73,11 @@ shared/ui/src/commonMain/res/drawable/ic_*.xml
 assets/celestial_images/**
 assets/planets/*.webp
 
+# The Milky Way isophote band: an adaptation of "The Milky Way panorama" by ESO/S. Brunier,
+# CC BY 4.0 - https://www.eso.org/public/images/eso0932a/. Built by tools/milky-way/.
+# Grey, galactic coordinates: u = l/360 (l = 0 at the left edge), v = 0 at b = +35, v = 1 at -35.
+assets/sky/milky_way_band.webp
+
 # Version-banner portrait: the current release's circular portrait, overwritten each release by
 # `skymap.release-splashscreen`'s Step 4 from `assets/release-icons/` (at the stardroid-v2/
 # module root, not shipped). Must always be public-domain/CC-BY imagery — usually celestial,
