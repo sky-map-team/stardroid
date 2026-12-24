@@ -13,15 +13,15 @@ import com.google.android.stardroid.testing.assertThat
 import kotlinx.datetime.Instant
 import kotlin.math.abs
 import kotlin.test.Test
-import kotlin.time.Duration.Companion.days
+import kotlin.time.Duration.Companion.hours
+import kotlin.time.Duration.Companion.minutes
 
 /**
  * Lunar phase classification and event finding. Phase-event reference times are from published
- * almanacs (timeanddate.com); the tolerance reflects the low-precision ephemeris plus the
- * RA-based elongation proxy.
+ * almanacs (timeanddate.com, USNO); the tolerance reflects the low-precision ephemeris.
  */
 class LunarPhaseTest {
-    private val eventTol = 0.3.days // ~7 hours
+    private val eventTol = 2.hours
 
     private fun assertNear(
         actual: Instant,
@@ -55,10 +55,9 @@ class LunarPhaseTest {
         }
         repeat(13) {
             assertNext(LunarPhase.NEW, 0.0, 0.01)
-            // Looser: the quarters are solved on RA difference, not true elongation.
-            assertNext(LunarPhase.FIRST_QUARTER, 0.5, 0.08)
+            assertNext(LunarPhase.FIRST_QUARTER, 0.5, 0.01)
             assertNext(LunarPhase.FULL, 1.0, 0.01)
-            assertNext(LunarPhase.LAST_QUARTER, 0.5, 0.08)
+            assertNext(LunarPhase.LAST_QUARTER, 0.5, 0.01)
         }
     }
 
@@ -74,6 +73,38 @@ class LunarPhaseTest {
         val new = nextLunarPhaseEvent(LunarPhase.NEW, utc(2024, 2, 1))
         assertNear(new, utc(2024, 2, 9, 22, 59))
         assertThat(lunarPhaseBucket(new)).isEqualTo(LunarPhase.NEW)
+    }
+
+    @Test
+    fun nextLunarPhaseEvent_matchesTheAlmanacToMinutes() {
+        // USNO, "Phases of the Moon", UTC. Solved on right ascension, the new moon of 6 April and
+        // the full moon of 20 April come out on the next date.
+        val published =
+            listOf(
+                LunarPhase.NEW to utc(2027, 3, 8, 9, 29),
+                LunarPhase.FIRST_QUARTER to utc(2027, 3, 15, 16, 25),
+                LunarPhase.FULL to utc(2027, 3, 22, 10, 44),
+                LunarPhase.LAST_QUARTER to utc(2027, 3, 30, 0, 54),
+                LunarPhase.NEW to utc(2027, 4, 6, 23, 51),
+                LunarPhase.FIRST_QUARTER to utc(2027, 4, 13, 22, 56),
+                LunarPhase.FULL to utc(2027, 4, 20, 22, 27),
+                LunarPhase.LAST_QUARTER to utc(2027, 4, 28, 20, 18),
+            )
+        var time = utc(2027, 3, 1)
+        for ((phase, expected) in published) {
+            time = nextLunarPhaseEvent(phase, time, MeeusEphemeris)
+            assertThat((time - expected).absoluteValue).isLessThan(3.minutes)
+        }
+    }
+
+    @Test
+    fun nextLunarPhaseEvent_searchedFromTheEventItself_movesOnAMonth() {
+        var time = nextLunarPhaseEvent(LunarPhase.FULL, utc(2026, 1, 1), MeeusEphemeris)
+        repeat(60) {
+            val next = nextLunarPhaseEvent(LunarPhase.FULL, time, MeeusEphemeris)
+            assertThat((next - time).inWholeDays).isAtLeast(29)
+            time = next
+        }
     }
 
     @Test
