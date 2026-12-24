@@ -509,7 +509,7 @@ as an art project with a rendering component, not the reverse.
 plus per-figure anchor data in the catalog, with the three-star registration done on the CPU when
 the `SkyPatchMesh` is built. The primitive takes one single-channel image (the red channel is
 coverage) with a tint and an opacity; it draws after its layer's lines and before its images,
-is skipped over the camera feed unless `drawOverCamera` is set, and is capped at half opacity in
+is skipped over the camera feed unless `drawOverCamera` is set, and draws at half its opacity in
 night mode. No backend draws it yet. This is the single clearest example of why §6 recommends
 retiring GLES1 rather than dual-implementing.
 

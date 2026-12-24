@@ -49,15 +49,10 @@ class SkyPatchTest {
     }
 
     @Test
-    fun nightOpacityCap_isHalf() {
-        assertThat(SkyPatch.NIGHT_OPACITY_CAP).isEqualTo(0.5)
-    }
-
-    @Test
-    fun drawnOpacity_capsOnlyInNightMode() {
+    fun drawnOpacity_halvesInNightMode() {
         assertThat(SkyPatch.drawnOpacity(0.8, nightMode = false)).isEqualTo(0.8)
-        assertThat(SkyPatch.drawnOpacity(0.8, nightMode = true)).isEqualTo(0.5)
-        assertThat(SkyPatch.drawnOpacity(0.2, nightMode = true)).isEqualTo(0.2)
+        assertThat(SkyPatch.drawnOpacity(0.8, nightMode = true)).isEqualTo(0.4)
+        assertThat(SkyPatch.drawnOpacity(0.2, nightMode = true)).isEqualTo(0.1)
     }
 
     @Test

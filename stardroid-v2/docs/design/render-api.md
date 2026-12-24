@@ -172,7 +172,7 @@ data class SkyPatchPrimitive(
     val mesh: SkyPatchMesh,                // held by reference: backends cache buffers by identity
     val image: ImageRef,                   // red channel is coverage
     val tint: Rgba,
-    val opacity: Double,                   // capped at SkyPatch.NIGHT_OPACITY_CAP in night mode
+    val opacity: Double,                   // scaled by SkyPatch.NIGHT_OPACITY_FACTOR in night mode
     val drawOverCamera: Boolean,           // false: skipped when transparentBackground
 )
 

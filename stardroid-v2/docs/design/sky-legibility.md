@@ -524,7 +524,7 @@ CPU when the mesh is built. GLES3 and Metal only, like everything else here.
   rebuild.
 - **Drawn in its scene's image pass,** before the images, points and labels. Within the Milky Way
   layer that is the only thing drawn.
-- **Night mode** draws `min(opacity, 0.5)` (`SkyPatch.NIGHT_OPACITY_CAP`, §8.3).
+- **Night mode** draws half the opacity (`SkyPatch.NIGHT_OPACITY_FACTOR`, §8.3).
 
 ### 6.5 Other uses for extents and patches
 
@@ -573,7 +573,7 @@ In order of payoff:
    ~25°, and lines and stars take over.
 4. **The info card entry point:** a constellation's card gets "Show the figure", which selects
    it and shows the art even if the layer is off. That's how casual users discover it.
-5. **Night mode caps it at half opacity.** Large bright areas cost dark adaptation.
+5. **Night mode halves its opacity.** Large bright areas cost dark adaptation.
 6. **Delivery:** 88 figures at ~1024² single-channel is ~10–15 MB as WebP. Ship the ~12 zodiac
    figures plus a few famous ones (Orion, the Bears, Cassiopeia, Cygnus, Crux) in the APK, and
    the rest as a data pack (D79).

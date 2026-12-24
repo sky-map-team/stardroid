@@ -9,13 +9,14 @@
 
 package com.google.android.stardroid.render.api
 
-import kotlin.math.min
-
 /**
  * A triangle mesh on the celestial sphere. [vertices] is interleaved `x, y, z, u, v`, with
  * `x, y, z` a unit direction in the scene's [SceneFrame] and `(0, 0)` in `u, v` the first texel
  * of the image's first row. [indices] takes three per triangle, in either winding: backends do
  * not cull.
+ *
+ * The UVs are plain texture coordinates. How the image is oriented on the sphere is the
+ * producer's choice; the primitive implies none.
  *
  * Deliberately not a data class: backends cache GPU buffers by the mesh's identity, so build it
  * once, reuse the instance, and do not write to the arrays afterwards.
@@ -66,13 +67,13 @@ data class SkyPatchPrimitive(
 
 /** The draw-time rules of [SkyPatchPrimitive], shared so the backends cannot differ. */
 object SkyPatch {
-    /** The most a patch may be opaque in night mode: large bright areas cost dark adaptation. */
-    const val NIGHT_OPACITY_CAP = 0.5
+    /** Scales opacity in night mode: large bright areas cost dark adaptation. */
+    const val NIGHT_OPACITY_FACTOR = 0.5
 
     fun drawnOpacity(
         opacity: Double,
         nightMode: Boolean,
-    ): Double = if (nightMode) min(opacity, NIGHT_OPACITY_CAP) else opacity
+    ): Double = if (nightMode) opacity * NIGHT_OPACITY_FACTOR else opacity
 
     /** False only for a patch that opts out, when the sky is drawn over the camera feed. */
     fun isDrawn(
