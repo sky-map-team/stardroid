@@ -3,39 +3,45 @@
 # requires-python = ">=3.11"
 # dependencies = ["numpy==2.3.5", "pillow==12.0.0"]
 # ///
-"""Build the Milky Way band texture and its brightness profile from Tycho-2.
+"""Build the Milky Way band texture and its brightness profile from ESO's all-sky panorama.
 
-See README.md beside this file, including the licence of the source data, and
-docs/design/sky-legibility.md §6.
+The source is eso0932a, "The Milky Way panorama", credit ESO/S. Brunier, CC BY 4.0; what this
+writes is an adaptation of it. See README.md beside this file and docs/design/sky-legibility.md §6.
 """
 
 from __future__ import annotations
 
 import argparse
-import gzip
 import hashlib
 import shutil
 import urllib.request
 from pathlib import Path
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageFilter
 
 TOOL_DIR = Path(__file__).resolve().parent
 CACHE_DIR = TOOL_DIR / ".cache"
 
-# The CfA mirror of VizieR I/259.
-SOURCE_URL = "https://vizier.cfa.harvard.edu/ftp/cats/I/259/"
-SOURCE_FILES = [f"tyc2.dat.{i:02d}.gz" for i in range(20)]
-CHECKSUMS = TOOL_DIR / "tyc2.sha256"
+# The 6000x3000 web version. The full-resolution original is not under CC BY.
+SOURCE_URL = "https://cdn.eso.org/images/large/eso0932a.jpg"
+SOURCE_NAME = "eso0932a.jpg"
+SOURCE_SHA256 = "60400c92c54b7c1bd12299c69e83b16e5b6256e7dabacc478c021758ecd28179"
 
-BRIGHT_LIMIT_V = 6.0
+# Eight pixels per degree: enough for 0.25 degree cells, and quick to median filter.
+WORKING_SIZE = (2880, 1440)
+# About 1.1 degrees: wider than a star and its halo, much narrower than the dust lanes.
+MEDIAN_PIXELS = 9
 CELL_DEG = 0.25
-# Binned wider than the output so smoothing at the output's edge sees real stars.
+# Sampled wider than the output, to measure the sky background and to smooth across the edge.
 BIN_MAX_B = 45.0
 BAND_MAX_B = 35.0
 TAPER_FROM_B = 28.0
-SMOOTH_SIGMA_DEG = 1.2
+SMOOTH_SIGMA_DEG = 0.8
+# Rows at least this far from the plane are taken to be empty sky.
+BACKGROUND_FROM_B = 38.0
+BACKGROUND_SIGMA_L_DEG = 15.0
+FILL_SIGMA_DEG = 4.0
 WIDTH = 2048
 HEIGHT = 400
 # Fraction of the band's area below each of the three isophotes.
@@ -46,75 +52,80 @@ PROFILE_BINS = 72
 # The band extent's half-width (§6.2): the profile describes the line a search can point at.
 PROFILE_MAX_B = 10.0
 
-# ICRS to galactic (Hipparcos catalogue, vol. 1, eq. 1.5.11).
-EQUATORIAL_TO_GALACTIC = np.array(
+# The panorama is about 3.6 degrees off the galactic frame it is drawn in. This rotates a true
+# galactic direction into the picture's: a least-squares fit to 28 bright stars and objects
+# (0.1 degree RMS).
+GALACTIC_TO_PANORAMA = np.array(
     [
-        [-0.0548755604, -0.8734370902, -0.4838350155],
-        [0.4941094279, -0.4448296300, 0.7469822445],
-        [-0.8676661490, -0.1980763734, 0.4559837762],
+        [0.997985, 0.056247, -0.029350],
+        [-0.055711, 0.998270, 0.018784],
+        [0.030356, -0.017111, 0.999393],
     ]
 )
 
-
-def v_magnitude(bt: float | None, vt: float | None) -> float | None:
-    """Johnson V from Tycho magnitudes, or whichever one is given."""
-    if bt is not None and vt is not None:
-        return vt - 0.090 * (bt - vt)
-    return vt if vt is not None else bt
-
-
-def parse_star(line: str) -> tuple[float, float, float] | None:
-    """(ra_deg, dec_deg, V) from a tyc2.dat record, or None if it has no magnitude."""
-    fields = line.split("|")
-
-    def number(index: int) -> float | None:
-        text = fields[index].strip()
-        return float(text) if text else None
-
-    ra, dec = number(2), number(3)
-    if ra is None or dec is None:
-        # pflag X: no mean position, only the observed one.
-        ra, dec = number(24), number(25)
-    v = v_magnitude(number(17), number(19))
-    if ra is None or dec is None or v is None:
-        return None
-    return ra, dec, v
+# Bright things that are not the band: (name, l, b, radius), in degrees.
+NOT_THE_BAND: tuple[tuple[str, float, float, float], ...] = (
+    ("Large Magellanic Cloud", 280.5, -32.9, 8.0),
+    ("Small Magellanic Cloud", 302.8, -44.3, 5.0),
+    ("Andromeda Galaxy", 121.2, -21.6, 3.0),
+    ("Pleiades", 166.6, -23.4, 2.0),
+    ("Orion Nebula", 208.9, -19.4, 5.0),
+    ("California Nebula", 160.4, -12.4, 2.5),
+    ("Jupiter, where it was in 2008-09", 17.1, -17.9, 2.5),
+    ("a bright point in Carina's outskirts", 273.6, -15.9, 2.0),
+)
 
 
-def to_galactic(ra_deg: np.ndarray, dec_deg: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
-    ra, dec = np.radians(ra_deg), np.radians(dec_deg)
-    xyz = np.stack([np.cos(dec) * np.cos(ra), np.cos(dec) * np.sin(ra), np.sin(dec)])
-    x, y, z = EQUATORIAL_TO_GALACTIC @ xyz
-    return np.degrees(np.arctan2(y, x)) % 360.0, np.degrees(np.arcsin(np.clip(z, -1.0, 1.0)))
+def unit_vectors(l_deg: np.ndarray, b_deg: np.ndarray) -> np.ndarray:
+    l, b = np.radians(l_deg), np.radians(b_deg)
+    return np.stack([np.cos(b) * np.cos(l), np.cos(b) * np.sin(l), np.sin(b)])
+
+
+def remove_stars(image: Image.Image, size: int = MEDIAN_PIXELS) -> np.ndarray:
+    """Median filter that wraps at the picture's left and right edges."""
+    pixels = np.asarray(image)
+    pad = size // 2
+    wrapped = Image.fromarray(np.pad(pixels, ((0, 0), (pad, pad)), mode="wrap"))
+    return np.asarray(wrapped.filter(ImageFilter.MedianFilter(size)))[:, pad:-pad]
+
+
+def sample_panorama(picture: np.ndarray, l_deg: np.ndarray, b_deg: np.ndarray,
+                    rotation: np.ndarray) -> np.ndarray:
+    """Bilinear samples of the panorama (l = 0 in the middle, increasing leftwards)."""
+    height, width = picture.shape
+    xyz = np.tensordot(rotation, unit_vectors(l_deg, b_deg), axes=1)
+    l = np.degrees(np.arctan2(xyz[1], xyz[0]))
+    b = np.degrees(np.arcsin(np.clip(xyz[2], -1.0, 1.0)))
+    x = (180.0 - l) / 360.0 * width - 0.5
+    y = np.clip((90.0 - b) / 180.0 * height - 0.5, 0, height - 1)
+    x0, y0 = np.floor(x).astype(np.int64), np.floor(y).astype(np.int64)
+    fx, fy = x - x0, y - y0
+    x0, x1 = x0 % width, (x0 + 1) % width
+    y1 = np.minimum(y0 + 1, height - 1)
+    top = picture[y0, x0] * (1 - fx) + picture[y0, x1] * fx
+    bottom = picture[y1, x0] * (1 - fx) + picture[y1, x1] * fx
+    return top * (1 - fy) + bottom * fy
+
+
+def reproject(picture: np.ndarray, rotation: np.ndarray = GALACTIC_TO_PANORAMA,
+              max_b: float = BIN_MAX_B, cell: float = CELL_DEG) -> np.ndarray:
+    """Brightness in (latitude, longitude) cells, north first, column 0 starting at l = 0."""
+    cols = round(360 / cell)
+    l = cell * (np.arange(cols) + 0.5)
+    b = cell_latitudes(max_b, cell)
+    # Four samples a cell.
+    samples = [
+        sample_panorama(picture, *np.meshgrid(l + dl * cell, b + db * cell), rotation)
+        for dl in (-0.25, 0.25)
+        for db in (-0.25, 0.25)
+    ]
+    return sum(samples) / len(samples)
 
 
 def cell_latitudes(max_b: float = BIN_MAX_B, cell: float = CELL_DEG) -> np.ndarray:
     """Cell-centre latitudes, north first."""
     rows = round(2 * max_b / cell)
     return max_b - cell * (np.arange(rows) + 0.5)
-
-
-def bin_flux(
-    l_deg: np.ndarray,
-    b_deg: np.ndarray,
-    v: np.ndarray,
-    max_b: float = BIN_MAX_B,
-    cell: float = CELL_DEG,
-    bright_limit: float = BRIGHT_LIMIT_V,
-) -> np.ndarray:
-    """Flux per square degree in (latitude, longitude) cells, north first, l = 0 at column 0.
-
-    Stars brighter than `bright_limit` are left out: each would be a blob of its own, and the
-    app draws them anyway.
-    """
-    rows, cols = round(2 * max_b / cell), round(360 / cell)
-    keep = (v >= bright_limit) & (np.abs(b_deg) < max_b)
-    row = np.minimum(((max_b - b_deg[keep]) / cell).astype(np.int64), rows - 1)
-    col = (l_deg[keep] / cell).astype(np.int64) % cols
-    flux = 10.0 ** (-0.4 * v[keep])
-    total = np.bincount(row * cols + col, weights=flux, minlength=rows * cols)
-    area = cell * cell * np.cos(np.radians(cell_latitudes(max_b, cell)))
-    return total.reshape(rows, cols) / area[:, None]
 
 
 def smooth(
@@ -136,6 +147,44 @@ def smooth(
     padded = np.pad(along_l, ((radius, radius), (0, 0)), mode="edge")
     blurred = sum(k * padded[i : i + rows] for i, k in enumerate(kernel))
     return np.maximum(blurred, 0.0)
+
+
+def mask_objects(
+    grid: np.ndarray,
+    objects: tuple[tuple[str, float, float, float], ...],
+    max_b: float = BIN_MAX_B,
+    cell: float = CELL_DEG,
+    fill_sigma: float = FILL_SIGMA_DEG,
+) -> np.ndarray:
+    """Replace each circle with a blur of the sky around it."""
+    latitudes = cell_latitudes(max_b, cell)
+    l, b = np.meshgrid(cell * (np.arange(grid.shape[1]) + 0.5), latitudes)
+    directions = unit_vectors(l, b)
+    hole = np.zeros(grid.shape, dtype=bool)
+    for _, centre_l, centre_b, radius in objects:
+        dot = np.tensordot(unit_vectors(centre_l, centre_b), directions, axes=1)
+        hole |= dot > np.cos(np.radians(radius))
+    if not hole.any():
+        return grid
+    around = smooth(np.where(hole, 0.0, grid), latitudes, fill_sigma, cell)
+    weight = smooth((~hole).astype(float), latitudes, fill_sigma, cell)
+    return np.where(hole, around / np.maximum(weight, 1e-9), grid)
+
+
+def subtract_background(
+    grid: np.ndarray,
+    max_b: float = BIN_MAX_B,
+    cell: float = CELL_DEG,
+    from_b: float = BACKGROUND_FROM_B,
+    sigma_l: float = BACKGROUND_SIGMA_L_DEG,
+) -> np.ndarray:
+    """Take off the sky's own glow, measured far from the plane and varying slowly with l."""
+    empty = grid[np.abs(cell_latitudes(max_b, cell)) >= from_b]
+    level = np.median(empty, axis=0)
+    frequency = np.fft.rfftfreq(level.size)
+    transfer = np.exp(-2.0 * (np.pi * frequency * sigma_l / cell) ** 2)
+    level = np.fft.irfft(np.fft.rfft(level) * transfer, n=level.size)
+    return np.maximum(grid - level, 0.0)
 
 
 def resample(
@@ -233,39 +282,28 @@ def sha256(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def expected_checksums() -> dict[str, str]:
-    return {
-        name: digest
-        for digest, name in (line.split() for line in CHECKSUMS.read_text().splitlines())
-    }
-
-
-def fetch(cache: Path) -> list[Path]:
-    """Download whatever is missing, and check every file against the pinned checksum."""
+def fetch(cache: Path) -> Path:
+    """Download the panorama if it is missing, and check it against the pinned checksum."""
     cache.mkdir(parents=True, exist_ok=True)
-    expected = expected_checksums()
-    paths = []
-    for name in SOURCE_FILES:
-        path = cache / name
-        if not path.exists():
-            print(f"fetching {name}")
-            partial = path.with_suffix(".part")
-            with urllib.request.urlopen(SOURCE_URL + name, timeout=300) as response:
-                with partial.open("wb") as out:
-                    shutil.copyfileobj(response, out)
-            partial.replace(path)
-        if sha256(path) != expected[name]:
-            raise SystemExit(f"{path}: checksum mismatch; delete it and re-run")
-        paths.append(path)
-    return paths
+    path = cache / SOURCE_NAME
+    if not path.exists():
+        print(f"fetching {SOURCE_URL}")
+        partial = path.with_suffix(".part")
+        with urllib.request.urlopen(SOURCE_URL, timeout=300) as response:
+            with partial.open("wb") as out:
+                shutil.copyfileobj(response, out)
+        partial.replace(path)
+    if sha256(path) != SOURCE_SHA256:
+        raise SystemExit(f"{path}: checksum mismatch; delete it and re-run")
+    return path
 
 
-def read_stars(paths: list[Path]) -> np.ndarray:
-    stars = []
-    for path in paths:
-        with gzip.open(path, "rt", encoding="ascii") as stream:
-            stars.extend(star for line in stream if (star := parse_star(line)) is not None)
-    return np.array(stars)
+def load_brightness(path: Path) -> np.ndarray:
+    """Star-free linear luminance of the panorama."""
+    Image.MAX_IMAGE_PIXELS = None
+    with Image.open(path) as image:
+        working = image.convert("L").resize(WORKING_SIZE, Image.Resampling.BOX)
+    return (remove_stars(working) / 255.0) ** 2.2
 
 
 def main() -> None:
@@ -274,10 +312,9 @@ def main() -> None:
     parser.add_argument("--out", type=Path, required=True, help="directory for all three outputs")
     args = parser.parse_args()
 
-    stars = read_stars(fetch(args.cache))
-    print(f"{len(stars)} stars")
-    l, b = to_galactic(stars[:, 0], stars[:, 1])
-    field = taper(resample(smooth(bin_flux(l, b, stars[:, 2]), cell_latitudes())))
+    sky = reproject(load_brightness(fetch(args.cache)))
+    sky = subtract_background(mask_objects(sky, NOT_THE_BAND))
+    field = taper(resample(smooth(sky, cell_latitudes())))
     band = quantise(field, thresholds(field))
 
     args.out.mkdir(parents=True, exist_ok=True)

@@ -9,59 +9,61 @@ import pytest
 import generate_band as band
 
 
-def record(ra="10.0", dec="20.0", bt="9.000", vt="8.000", observed=("11.0", "21.0")):
-    fields = [""] * 32
-    fields[2], fields[3] = ra, dec
-    fields[17], fields[19] = bt, vt
-    fields[24], fields[25] = observed
-    return "|".join(fields)
+def panorama(height=180, width=360):
+    """A picture whose bright pixels can be placed by galactic coordinates."""
+    return np.zeros((height, width))
 
 
-def stars(*rows):
-    l, b, v = np.array(rows, dtype=float).T
-    return l, b, v
+def test_reproject_recentres_and_mirrors_the_picture():
+    picture = panorama()
+    # l = +90 is a quarter of the way from the left; b = +30 is a third of the way down.
+    picture[58:62, 88:92] = 1.0
+    grid = band.reproject(picture, np.eye(3), max_b=45, cell=1)
+    row, column = np.unravel_index(grid.argmax(), grid.shape)
+    assert column in range(87, 93)
+    assert band.cell_latitudes(45, 1)[row] == pytest.approx(30, abs=2.5)
 
 
-def test_v_magnitude_uses_colour_when_both_are_given():
-    assert band.v_magnitude(9.0, 8.0) == pytest.approx(7.91)
-    assert band.v_magnitude(None, 8.0) == 8.0
-    assert band.v_magnitude(9.0, None) == 9.0
-    assert band.v_magnitude(None, None) is None
+def test_reproject_applies_the_rotation():
+    picture = panorama()
+    picture[88:92, 178:182] = 1.0  # the picture's own centre
+    angle = np.radians(10)
+    turn = np.array(
+        [[np.cos(angle), -np.sin(angle), 0], [np.sin(angle), np.cos(angle), 0], [0, 0, 1]]
+    )
+    grid = band.reproject(picture, turn, max_b=10, cell=1)
+    # True l = 350 lands on the picture's centre once turned by +10 degrees.
+    assert grid[9:11, 349:351].mean() == pytest.approx(1.0)
+    assert grid[9:11, 0].max() == 0
 
 
-def test_parse_star_reads_mean_position():
-    assert band.parse_star(record()) == (10.0, 20.0, pytest.approx(7.91))
+def test_remove_stars_keeps_wide_features_and_wraps():
+    pixels = np.zeros((40, 80), dtype=np.uint8)
+    pixels[10, 40] = 255
+    pixels[20:30, -5:] = 200
+    pixels[20:30, :5] = 200
+    out = band.remove_stars(band.Image.fromarray(pixels), size=5)
+    assert out.shape == pixels.shape
+    assert out[10, 40] == 0
+    assert out[25, 0] == 200 and out[25, 79] == 200
 
 
-def test_parse_star_falls_back_to_observed_position():
-    ra, dec, _ = band.parse_star(record(ra="   ", dec="   "))
-    assert (ra, dec) == (11.0, 21.0)
+def test_mask_objects_replaces_a_blob_with_its_surroundings():
+    latitudes = band.cell_latitudes(max_b=10, cell=1)
+    grid = np.full((latitudes.size, 360), 0.25)
+    grid[9:11, 99:101] = 50.0
+    out = band.mask_objects(grid, (("blob", 100, 0, 3),), max_b=10, cell=1, fill_sigma=4)
+    assert out == pytest.approx(np.full_like(grid, 0.25))
 
 
-def test_parse_star_without_magnitude_is_skipped():
-    assert band.parse_star(record(bt="", vt="")) is None
-
-
-def test_to_galactic_places_known_directions():
-    # The galactic centre and the north galactic pole, J2000.
-    l, b = band.to_galactic(np.array([266.405, 192.859]), np.array([-28.936, 27.128]))
-    assert min(l[0], 360 - l[0]) == pytest.approx(0, abs=0.01)
-    assert b[0] == pytest.approx(0, abs=0.01)
-    assert b[1] == pytest.approx(90, abs=0.01)
-
-
-def test_bin_flux_sums_per_square_degree_and_drops_bright_stars():
-    grid = band.bin_flux(*stars((0.5, 0.5, 10), (0.6, 0.6, 10), (90.5, 0.5, 2)), max_b=2, cell=1)
-    area = np.cos(np.radians(0.5))
-    assert grid.shape == (4, 360)
-    assert grid[1, 0] == pytest.approx(2e-4 / area)
-    assert grid.sum() == pytest.approx(2e-4 / area)
-
-
-def test_bin_flux_puts_north_first_and_ignores_stars_outside():
-    grid = band.bin_flux(*stars((10, 1.5, 10), (10, -1.5, 10), (10, 30, 10)), max_b=2, cell=1)
-    assert grid[0, 10] > 0 and grid[3, 10] > 0
-    assert np.count_nonzero(grid) == 2
+def test_subtract_background_removes_a_glow_that_varies_with_longitude():
+    latitudes = band.cell_latitudes(max_b=45, cell=1)
+    glow = 2.0 + np.cos(np.radians(np.arange(360)))
+    grid = np.tile(glow, (latitudes.size, 1))
+    grid[45, :] += 1.0
+    out = band.subtract_background(grid, max_b=45, cell=1, sigma_l=2)
+    assert out[0] == pytest.approx(0, abs=0.01)
+    assert out[45] == pytest.approx(1, abs=0.01)
 
 
 def test_smooth_wraps_in_longitude_and_keeps_flux():
@@ -124,5 +126,7 @@ def test_profile_csv_has_one_row_per_bin():
     assert len(lines) == 73
 
 
-def test_checksums_cover_every_source_file():
-    assert set(band.expected_checksums()) == set(band.SOURCE_FILES)
+def test_fetch_rejects_a_file_with_the_wrong_checksum(tmp_path):
+    (tmp_path / band.SOURCE_NAME).write_bytes(b"not the panorama")
+    with pytest.raises(SystemExit):
+        band.fetch(tmp_path)

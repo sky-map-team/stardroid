@@ -1,33 +1,46 @@
 # Milky Way band texture
 
 `generate_band.py` builds the isophote band of
-[`docs/design/sky-legibility.md`](../../docs/design/sky-legibility.md) §6 from the Tycho-2
-catalogue.
+[`docs/design/sky-legibility.md`](../../docs/design/sky-legibility.md) §6 and its brightness
+profile. From `stardroid-v2/`:
 
 ```
 uv run --script tools/milky-way/generate_band.py --out /tmp/band
+cp /tmp/band/milky_way_band.webp app/src/main/assets/sky/
+cp /tmp/band/milky_way_profile.csv source-data/
+cp /tmp/band/milky_way_preview.png tools/milky-way/preview.png
 ```
 
-**Do not check in its output yet.** Tycho-2 is distributed under
-[CC BY-NC 3.0 IGO](https://www.cosmos.esa.int/web/hipparcos/catalogues) (credit "ESA"), which is
-non-commercial. Whether Sky Map may ship data derived from it, or takes the band from another
-source, is an open decision (issue 1669).
+## Source and licence
 
-The first run downloads the 20 `tyc2.dat.*.gz` files (about 160 MB) into `.cache/`
-(git-ignored) from the CfA VizieR mirror, and every run checks them against `tyc2.sha256`. numpy
-and Pillow are pinned in the script, so the same cached inputs give the same bytes. A run takes
-about three minutes.
+[The Milky Way panorama](https://www.eso.org/public/images/eso0932a/) (eso0932a), credit
+**ESO/S. Brunier**, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Both checked-in
+outputs are **adaptations** of it (stars removed, re-projected, smoothed and reduced to levels),
+and the app credits it on its credits screen.
 
-Supplement 1 (the Hipparcos and Tycho-1 stars that Tycho-2 lacks) is not read: it is mostly
-stars bright enough to be left out anyway.
+The tool uses the public 6000×3000 web version; the full-resolution original is not under CC BY.
+It is downloaded once into `.cache/` (git-ignored) and checked against a pinned SHA-256. numpy
+and Pillow are pinned too, so the same input gives the same bytes.
+
+Tycho-2 star flux was tried first and dropped: the catalogue is CC BY-NC 3.0 IGO, and its
+picture was weaker.
+
+## Steps
+
+1. Median filter (about 1.1°) to remove stars, and convert to linear luminance.
+2. Re-project into true galactic coordinates. The picture is about 3.6° off the frame it is drawn
+   in; `GALACTIC_TO_PANORAMA` corrects that.
+3. Fill in the things that are not the band (`NOT_THE_BAND`): the Magellanic Clouds, M31, bright
+   clusters and nebulae, and Jupiter.
+4. Subtract the sky background, smooth, fade out towards b = ±35°, and quantise.
 
 ## Outputs
 
 | File | Contents |
 |---|---|
 | `milky_way_band.webp` | 2048×400 lossless grey (WebP stores it as equal R, G and B), with four values: 0, 85, 170 and 255, softened at the boundaries |
-| `milky_way_profile.csv` | `l_deg,brightness`: mean within 10° of the plane for each 5° of longitude from `l_deg`, brightest = 1 |
-| `milky_way_preview.png` | For judging the levels, not shipped. Drawn as the sky looks: l = 0 in the middle, increasing to the left |
+| `milky_way_profile.csv` | `l_deg,brightness`: mean linear luminance within 10° of the plane for each 5° of longitude from `l_deg`, brightest = 1 |
+| `milky_way_preview.png` | For judging the levels, not shipped. Drawn as the sky looks: l = 0 in the middle, increasing to the left. [`preview.png`](preview.png) is a copy of the current one |
 
 ## Orientation
 
