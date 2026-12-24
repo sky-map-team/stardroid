@@ -141,9 +141,8 @@ data class LunarEclipseCircumstances(
 /**
  * The circumstances of the eclipse (if any) at the full moon nearest [fullMoon] — callers get
  * [fullMoon] from [nextLunarPhaseEvent], since eclipses only occur at full moon. Searches up to
- * 18 hours either side for the true greatest-eclipse instant, since the RA-elongation-based full
- * moon time and the true syzygy (zero ecliptic-latitude-independent moment nearest the shadow
- * axis) can differ by several hours.
+ * 18 hours either side for the true greatest-eclipse instant, since the full moon (Moon and Sun
+ * opposite in ecliptic longitude) isn't the moment the Moon is nearest the shadow axis.
  */
 fun lunarEclipseNear(
     fullMoon: Instant,
