@@ -505,9 +505,13 @@ recoloured and cut out, with the derived assets living under
 own decision entry before any art is commissioned or traced, and it is the long pole: budget it
 as an art project with a rendering component, not the reverse.
 
-**API extension:** a new `SkyPatchPrimitive` (or `ImagePrimitive` gains a `sphericalPatch` mode)
-plus per-figure anchor data in the catalog. This is the single clearest example of why §6
-recommends retiring GLES1 rather than dual-implementing.
+**API extension:** `SkyPatchPrimitive` in `:render:api` (`SkyPatch.kt`, sky-legibility.md §6.4),
+plus per-figure anchor data in the catalog, with the three-star registration done on the CPU when
+the `SkyPatchMesh` is built. The primitive takes one single-channel image (the red channel is
+coverage) with a tint and an opacity; it draws after its layer's lines and before its images,
+is skipped over the camera feed unless `drawOverCamera` is set, and is capped at half opacity in
+night mode. No backend draws it yet. This is the single clearest example of why §6 recommends
+retiring GLES1 rather than dual-implementing.
 
 ### 7.4 Lunar eclipses
 

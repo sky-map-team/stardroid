@@ -22,6 +22,8 @@ import com.google.android.stardroid.render.api.LinePrimitive
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
 import com.google.android.stardroid.render.api.Rgba
+import com.google.android.stardroid.render.api.SkyPatchMesh
+import com.google.android.stardroid.render.api.SkyPatchPrimitive
 import kotlin.math.PI
 import kotlin.math.acos
 import kotlin.math.cos
@@ -49,6 +51,7 @@ object TestScene {
     val GRID_LAYER = LayerId("test/grid")
     val IMAGES_LAYER = LayerId("test/images")
     val LABELS_LAYER = LayerId("test/labels")
+    val PATCHES_LAYER = LayerId("test/patches")
 
     const val STAR_COUNT = 100_000
 
@@ -131,6 +134,65 @@ object TestScene {
         )
     }
 
+    /**
+     * Two sky patches side by side below the test camera's centre: the western one draws over the
+     * camera feed, the eastern one does not. Both use [TestImageRef.PATCH].
+     */
+    fun buildPatchScene(): LayerScene =
+        LayerScene(
+            depth = -1,
+            patches =
+                listOf(
+                    testPatch(raStartDeg = 70, drawOverCamera = true),
+                    testPatch(raStartDeg = 95, drawOverCamera = false),
+                ),
+        )
+
+    private fun testPatch(
+        raStartDeg: Int,
+        drawOverCamera: Boolean,
+    ) = SkyPatchPrimitive(
+        mesh = gridMesh(raStartDeg, decStartDeg = -20, widthDeg = 15, heightDeg = 15),
+        image = TestImageRef.PATCH,
+        tint = Rgba(0.6f, 0.7f, 0.9f),
+        opacity = 0.8,
+        drawOverCamera = drawOverCamera,
+    )
+
+    /** A 5° RA/Dec grid; `u` runs east and `v` runs south, so the image's top edge is north. */
+    private fun gridMesh(
+        raStartDeg: Int,
+        decStartDeg: Int,
+        widthDeg: Int,
+        heightDeg: Int,
+    ): SkyPatchMesh {
+        val step = 5
+        val columns = widthDeg / step
+        val rows = heightDeg / step
+        val vertices = mutableListOf<Float>()
+        for (row in 0..rows) {
+            val dec = (decStartDeg + row * step) * DEGREES_TO_RADIANS
+            for (column in 0..columns) {
+                val ra = (raStartDeg + column * step) * DEGREES_TO_RADIANS
+                vertices.add((cos(dec) * cos(ra)).toFloat())
+                vertices.add((cos(dec) * sin(ra)).toFloat())
+                vertices.add(sin(dec).toFloat())
+                vertices.add(column.toFloat() / columns)
+                vertices.add(1f - row.toFloat() / rows)
+            }
+        }
+        val indices = mutableListOf<Int>()
+        for (row in 0 until rows) {
+            for (column in 0 until columns) {
+                val southWest = row * (columns + 1) + column
+                val northWest = southWest + columns + 1
+                indices.addAll(listOf(southWest, southWest + 1, northWest))
+                indices.addAll(listOf(southWest + 1, northWest + 1, northWest))
+            }
+        }
+        return SkyPatchMesh(vertices.toFloatArray(), indices.toIntArray())
+    }
+
     fun buildLabelsScene(): LayerScene {
         return LayerScene(depth = 3, labels = testLabels())
     }
@@ -192,4 +254,7 @@ object TestScene {
 /** [ImageRef] keys used by the test scene; each backend's harness resolves them. */
 object TestImageRef {
     val PLANET = ImageRef("test/planet")
+
+    /** A single-channel coverage mask for [TestScene.buildPatchScene]. */
+    val PATCH = ImageRef("test/patch")
 }

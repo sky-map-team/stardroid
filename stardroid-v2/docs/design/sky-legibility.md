@@ -513,7 +513,8 @@ whichever layer owns the object, and when that layer is off.
 ### 6.4 The sky patch primitive
 
 A new `:render:api` primitive: a mesh of unit vectors on the celestial sphere with UVs, one
-single-channel `ImageRef`, a tint and an opacity. It is the **spherical patch** render-gles3 §7.3
+single-channel `ImageRef` (coverage in the red channel), a tint, an opacity and whether it draws
+over the camera feed (`SkyPatch.kt`). It is the **spherical patch** render-gles3 §7.3
 asks for, so constellation art (§7) uses it too, with its three-star registration done on the
 CPU when the mesh is built. GLES3 and Metal only, like everything else here.
 
@@ -521,8 +522,9 @@ CPU when the mesh is built. GLES3 and Metal only, like everything else here.
   triangles), rotated into equatorial once at load.
 - **Opacity and tint per frame,** so the limit fade, the search pulse and night mode cost no
   rebuild.
-- **Drawn in its scene's image pass,** before points and labels. Within the Milky Way layer that
-  is the only thing drawn.
+- **Drawn in its scene's image pass,** before the images, points and labels. Within the Milky Way
+  layer that is the only thing drawn.
+- **Night mode** draws `min(opacity, 0.5)` (`SkyPatch.NIGHT_OPACITY_CAP`, §8.3).
 
 ### 6.5 Other uses for extents and patches
 
@@ -737,7 +739,7 @@ Can start before phase D; it needs nothing from it.
 | # | Task | What it delivers | Notes |
 |---|---|---|---|
 | W20 | Milky Way anchor rule | Searching "Milky Way" points at the brightest stretch of the band that is well up, not the galactic centre. | Band extent on `dso/milky_way` (catalog schema gains an optional extent). Altitude only until W22 gives a brightness profile. No rendering. |
-| W21 | Sky patch primitive | A textured mesh on the sphere, drawn on GLES3 and Metal. Seen only in the renderer test activity. | `:render:api` primitive and parity tests; mirror the shader in `.metal`. |
+| W21 | Sky patch primitive | A textured mesh on the sphere, drawn on GLES3 and Metal. Seen only in the renderer test activity. | `:render:api` primitive and parity tests; mirror the shader in `.metal`. W21a, the primitive and test scene, lands first so the two backends can be built in parallel. |
 | W22 | Band texture tool | `tools/` script: Tycho-2 flux in galactic cells, smoothed and quantised to a single-channel band texture. **No visible change.** | Reproducible output; classify in `ASSET-LICENSES.txt` as `[third-party]` with the ESA credit. |
 | W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | Depth below the grid; night-mode cap (§8.3); not drawn over the camera. |
 | W24 | Search highlight for extents | A searched Milky Way pulses, and manual mode frames it. | Outline in `SearchPinLayer` from the extent; drawn while held even with the layer off. |
