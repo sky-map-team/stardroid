@@ -59,9 +59,9 @@ private const val SYNODIC_MONTH_DAYS = 29.530588853
  * The first instant strictly after [after] at which the Moon reaches the given [phase].
  *
  * Replaces v1's hour-stepping `getNextFullMoonSlow` loop with an analytic solve: a linear
- * estimate from the synodic month, refined by Newton steps on the Moon–Sun elongation. Accuracy
- * is limited by the underlying low-precision ephemeris and the RA-based elongation proxy (good to
- * a few hours), which is ample for time-travel presets.
+ * estimate from the synodic month, refined by Newton steps on the Moon–Sun elongation. The result
+ * is as good as [ephemeris]: within a few minutes of the almanac with [MeeusEphemeris], within
+ * about two hours with [KeplerianEphemeris] (2000 to 2050).
  */
 fun nextLunarPhaseEvent(
     phase: LunarPhase,
@@ -79,20 +79,23 @@ fun nextLunarPhaseEvent(
     return time
 }
 
-/** Approximate days since the last new moon at [time] (mean-rate, good to ~0.7 d), in `[0, SYNODIC_MONTH_DAYS)`. */
+/** Approximate days since the last new moon at [time] (mean-rate, good to ~1 d), in `[0, SYNODIC_MONTH_DAYS)`. */
 fun moonAgeDays(
     time: Instant,
     ephemeris: Ephemeris = KeplerianEphemeris,
 ): Double = elongationDeg(time, ephemeris) / 360.0 * SYNODIC_MONTH_DAYS
 
-/** Moon–Sun elongation (Moon RA minus Sun RA), normalized to `[0, 360)`. */
+/**
+ * Moon–Sun elongation, normalized to `[0, 360)`. Phases are defined by the difference in ecliptic
+ * longitude; the difference in right ascension reaches them hours early or late.
+ */
 private fun elongationDeg(
     time: Instant,
     ephemeris: Ephemeris,
 ): Double {
-    val moonRa = ephemeris.geocentricPosition(SolarSystemBody.MOON, time).raDeg
-    val sunRa = ephemeris.geocentricPosition(SolarSystemBody.SUN, time).raDeg
-    return normalizeDegrees(moonRa - sunRa)
+    val moon = ephemeris.geocentricPosition(SolarSystemBody.MOON, time)
+    val sun = ephemeris.geocentricPosition(SolarSystemBody.SUN, time)
+    return normalizeDegrees(eclipticLongitudeDeg(moon) - eclipticLongitudeDeg(sun))
 }
 
 /** Maps an angle difference to `[-180, 180)`. */
