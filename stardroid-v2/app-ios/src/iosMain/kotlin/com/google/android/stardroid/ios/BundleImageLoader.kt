@@ -19,25 +19,22 @@ import platform.UIKit.UIImage
  * `planets` into the bundle as they are. iOS decodes WebP natively.
  */
 object BundleImageLoader {
-    private const val ICON_PREFIX = "icon/"
-    private const val PLANET_PREFIX = "planet/"
+    private val DIRECTORIES =
+        mapOf("icon" to "catalog/icons", "planet" to "planets", "sky" to "sky")
 
     fun load(ref: ImageRef): UIImage? {
-        val (directory, name) =
-            when {
-                ref.key.startsWith(
-                    ICON_PREFIX,
-                ) -> "catalog/icons" to ref.key.removePrefix(ICON_PREFIX)
-                ref.key.startsWith(
-                    PLANET_PREFIX,
-                ) -> "planets" to ref.key.removePrefix(PLANET_PREFIX)
-                else -> return null
-            }
-        // Keys are internal, but cheap defense keeps a malformed one from becoming a path.
+        val (directory, name) = resource(ref.key) ?: return null
+        val path = NSBundle.mainBundle.pathForResource(name, "webp", directory) ?: return null
+        return UIImage.imageWithContentsOfFile(path)
+    }
+
+    /** The bundle (directory, name) for a key. A malformed one never becomes a path. */
+    internal fun resource(key: String): Pair<String, String>? {
+        val directory = DIRECTORIES[key.substringBefore('/', "")] ?: return null
+        val name = key.substringAfter('/')
         if (name.isEmpty() || !name.all { it.isLowerCase() || it.isDigit() || it == '_' }) {
             return null
         }
-        val path = NSBundle.mainBundle.pathForResource(name, "webp", directory) ?: return null
-        return UIImage.imageWithContentsOfFile(path)
+        return directory to name
     }
 }

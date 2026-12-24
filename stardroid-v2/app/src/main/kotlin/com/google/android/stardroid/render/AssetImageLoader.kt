@@ -20,33 +20,15 @@ import java.io.IOException
  * The app-side [ImageRef] resolver for the GLES1 backend: maps the `icon/<name>` namespace
  * (deep-sky type markers, [CatalogLayers.iconFor][com.google.android.stardroid.layers.CatalogLayers])
  * to the bundled `.webp` files under `assets/catalog/icons`, and the `planet/<name>` namespace
- * ([PlanetImages][com.google.android.stardroid.layers.PlanetImages]) to `assets/planets`.
+ * ([PlanetImages][com.google.android.stardroid.layers.PlanetImages]) to `assets/planets`,
+ * and `sky/<name>` (large textures drawn on the celestial sphere) to `assets/sky`.
  * Unknown keys and decode failures resolve to `null`, which the backend skips silently (D24).
  *
  * Called on the GL thread; returned bitmaps are owned (and recycled) by the renderer.
  */
 class AssetImageLoader(private val assets: AssetManager) {
     fun load(ref: ImageRef): Bitmap? {
-        val path =
-            when {
-                ref.key.startsWith(ICON_PREFIX) ->
-                    assetPath("catalog/icons", ref.key.removePrefix(ICON_PREFIX))
-                ref.key.startsWith(PLANET_PREFIX) ->
-                    assetPath("planets", ref.key.removePrefix(PLANET_PREFIX))
-                else -> null
-            }
-        return path?.let { decodeAsset(it) }
-    }
-
-    /** Keys are internal, but cheap defense keeps a malformed one from becoming a path. */
-    private fun assetPath(
-        dir: String,
-        name: String,
-    ): String? {
-        if (name.isEmpty() || !name.all { it.isLowerCase() || it.isDigit() || it == '_' }) {
-            return null
-        }
-        return "$dir/$name.webp"
+        return assetPath(ref.key)?.let { decodeAsset(it) }
     }
 
     private fun decodeAsset(path: String): Bitmap? =
@@ -57,9 +39,19 @@ class AssetImageLoader(private val assets: AssetManager) {
             null
         }
 
-    private companion object {
-        const val TAG = "AssetImageLoader"
-        const val ICON_PREFIX = "icon/"
-        const val PLANET_PREFIX = "planet/"
+    internal companion object {
+        private const val TAG = "AssetImageLoader"
+        private val DIRECTORIES =
+            mapOf("icon" to "catalog/icons", "planet" to "planets", "sky" to "sky")
+
+        /** Keys are internal, but cheap defense keeps a malformed one from becoming a path. */
+        fun assetPath(key: String): String? {
+            val directory = DIRECTORIES[key.substringBefore('/', "")] ?: return null
+            val name = key.substringAfter('/')
+            if (name.isEmpty() || !name.all { it.isLowerCase() || it.isDigit() || it == '_' }) {
+                return null
+            }
+            return "$directory/$name.webp"
+        }
     }
 }
