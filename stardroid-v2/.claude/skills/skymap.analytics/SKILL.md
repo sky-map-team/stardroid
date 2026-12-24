@@ -75,8 +75,11 @@ If they are missing or return auth errors, tell the user — don't try to work a
     with no position). Nothing in the event tells them apart. A known name (mercury, moon, sun)
     in the failed list means the second path: compare against the `search` count for the same
     term to get a failure rate before calling it a bug. 2026-11 baseline, all Android 2.3.2:
-    mercury ~27% of searches failed, moon ~3%, sun ~4%; iOS ~0%. Suggest adding a `reason`
-    param to the event if this comes up again.
+    mercury ~27% of searches failed, moon ~3%, sun ~4%; iOS ~0%. From the first release after
+    2026-12-24 the event carries `fail_reason` (`no_hits`, `no_position`, `satellite_untracked`);
+    register it in GA4 first (gotcha 1: the property is at the 50-dimension cap, so archive one).
+    Dec 2026: `moon` failed ~5% (6.8% on 12-23), not a locale gap, null position or caught
+    exception (no `search_query_error_ev`) — `fail_reason` should say which.
 14. **The Android onboarding funnel mixes new installs with v1→v2 upgraders.** In the week to
     2026-11-21 Android had ~71k users firing `upgraded_to_v2_ev` and ~72k firing
     `TOS_accepted_ev` (upgraders re-accept the terms), against only ~27.7k `first_open` users.

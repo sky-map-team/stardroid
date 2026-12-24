@@ -207,6 +207,12 @@ object AnalyticsEvents {
     const val SEARCH_SOURCE_DID_YOU_MEAN = "did_you_mean"
     const val SEARCH_FAILED_EVENT = "search_failed_ev"
 
+    // Why a search failed. Fixed values, no user text.
+    const val SEARCH_FAIL_REASON = "fail_reason"
+    const val SEARCH_FAIL_NO_HITS = "no_hits"
+    const val SEARCH_FAIL_NO_POSITION = "no_position"
+    const val SEARCH_FAIL_SATELLITE_UNTRACKED = "satellite_untracked"
+
     // A caught exception from the catalog query itself (issue #1003), distinct from
     // [SEARCH_FAILED_EVENT]'s "the query legitimately matched nothing". Same rationale as the
     // satellite-fetch events above: no per-device stack trace, so the aggregate count by

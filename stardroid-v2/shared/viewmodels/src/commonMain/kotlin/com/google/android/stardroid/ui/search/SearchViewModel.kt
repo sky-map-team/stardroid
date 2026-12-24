@@ -743,7 +743,9 @@ class SearchViewModel(
             if (source == SearchSource.RECENT) {
                 guardedStore("Dropping a dead recent search") { remove(SearchEntry.Object(id, "")) }
             }
-            if (SatelliteIds.noradIdFor(id) != null) searchFailed(id.value)
+            if (SatelliteIds.noradIdFor(id) != null) {
+                searchFailed(id.value, AnalyticsEvents.SEARCH_FAIL_SATELLITE_UNTRACKED)
+            }
         }
     }
 
@@ -815,7 +817,7 @@ class SearchViewModel(
                     SolarSystemIds.bodyFor(hit.id),
                 )
             } else {
-                searchFailed(hit.name)
+                searchFailed(hit.name, AnalyticsEvents.SEARCH_FAIL_NO_POSITION)
             }
         }
     }
@@ -838,7 +840,7 @@ class SearchViewModel(
             if (chosen != null) {
                 select(chosen, source)
             } else if (hits.isEmpty()) {
-                searchFailed(q)
+                searchFailed(q, AnalyticsEvents.SEARCH_FAIL_NO_HITS)
             }
         }
     }
@@ -1097,10 +1099,16 @@ class SearchViewModel(
     private fun normalizeTerm(term: String): String =
         term.trim().replace(WHITESPACE, " ").lowercase()
 
-    private fun searchFailed(term: String) {
+    private fun searchFailed(
+        term: String,
+        reason: String,
+    ) {
         analytics.trackEvent(
             AnalyticsEvents.SEARCH_FAILED_EVENT,
-            mapOf(AnalyticsEvents.SEARCH_TERM to normalizeTerm(term)),
+            mapOf(
+                AnalyticsEvents.SEARCH_TERM to normalizeTerm(term),
+                AnalyticsEvents.SEARCH_FAIL_REASON to reason,
+            ),
         )
         _noResults.value = true
     }

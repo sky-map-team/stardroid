@@ -895,6 +895,11 @@ class SearchViewModelTest {
                 .containsExactly(AnalyticsEvents.SEARCH_FAILED_EVENT)
             assertThat(analytics.events[0].params)
                 .containsEntry(AnalyticsEvents.SEARCH_TERM, "xyzzy")
+            assertThat(analytics.events[0].params)
+                .containsEntry(
+                    AnalyticsEvents.SEARCH_FAIL_REASON,
+                    AnalyticsEvents.SEARCH_FAIL_NO_HITS,
+                )
         }
 
     @Test
