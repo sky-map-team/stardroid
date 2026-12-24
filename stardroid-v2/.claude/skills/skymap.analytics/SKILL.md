@@ -23,14 +23,14 @@ If they are missing or return auth errors, tell the user — don't try to work a
    50 event-scoped dimensions, so a new one means archiving another first. Registered event
    params: `announcement_id`, `announcement_surface`, `calibration_source`, `check_asterism`,
    `check_group`, `check_reason`, `check_step`, `circuit_opened`, `circuit_open_until`,
-   `day_of_week`, `dismiss_count`, `enabled`, `error_type`, `fetch_outcome`, `http_code`,
+   `day_of_week`, `dismiss_count`, `enabled`, `error_type`, `fail_reason`, `fetch_outcome`, `http_code`,
    `image_name`, `layer_enabled`, `layer_name`, `limit_mag`, `limit_preset`, `limit_source`,
-   `local_hour`, `menu_item`, `mode`, `navigation_mode`, `new_version`, `object_id`,
+   `local_hour`, `menu_item`, `mode`, `navigation_mode`, `object_id`,
    `object_name`, `open_hours`, `parameter`, `pin_outcome`, `pin_source`, `search_query`,
    `search_source`, `search_success`, `search_term`, `session_bucket`, `session_length`,
    `sensor_path`, `slide_number`, `support_action`, `tonight_action`, `tonight_source`,
-   `travel_event`, `value`, `widget`, plus v1-only `auto_level_horizon`, `disable_gyro`,
-   `sensor_damping`, `sensor_speed`. User props: `device_sensors_prop`, `first_install_ver_prop`,
+   `travel_event`, `value`, `widget`, plus `sensor_damping`, `sensor_speed`
+   (`auto_level_horizon`, `disable_gyro` and `new_version` were archived 2026-12-24). User props: `device_sensors_prop`, `first_install_ver_prop`,
    `has_gyro_prop`, `has_rotation_vector_prop`, `new_user_prop`, `renderer_backend_prop`,
    `user_locale_prop`, `warm_welcome_done_prop`. Custom metric: `seconds_to_reach`.
    **Not registered:** `night_mode_on` (start-up event) and `bookmark_set_ev`'s `on`. Event
@@ -75,8 +75,11 @@ If they are missing or return auth errors, tell the user — don't try to work a
     with no position). Nothing in the event tells them apart. A known name (mercury, moon, sun)
     in the failed list means the second path: compare against the `search` count for the same
     term to get a failure rate before calling it a bug. 2026-11 baseline, all Android 2.3.2:
-    mercury ~27% of searches failed, moon ~3%, sun ~4%; iOS ~0%. Suggest adding a `reason`
-    param to the event if this comes up again.
+    mercury ~27% of searches failed, moon ~3%, sun ~4%; iOS ~0%. From the first release after
+    2026-12-24 the event carries `fail_reason` (`no_hits`, `no_position`, `satellite_untracked`);
+    register it in GA4 first (gotcha 1: the property is at the 50-dimension cap, so archive one).
+    Dec 2026: `moon` failed ~5% (6.8% on 12-23), not a locale gap, null position or caught
+    exception (no `search_query_error_ev`) — `fail_reason` should say which.
 14. **The Android onboarding funnel mixes new installs with v1→v2 upgraders.** In the week to
     2026-11-21 Android had ~71k users firing `upgraded_to_v2_ev` and ~72k firing
     `TOS_accepted_ev` (upgraders re-accept the terms), against only ~27.7k `first_open` users.

@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated:** 23 December 2026
+**Last Updated:** 24 December 2026
 
 This policy covers Sky Map on Android (Google Play and F-Droid), on iOS (the App Store), and this website, getskymap.app.
 
@@ -46,7 +46,8 @@ which anyone can read. If the categories change, we will update this policy.
   session lasts, and which features you open (gallery, time travel, settings, etc.). For the
   compass screen this includes which part of the app you reached it from.
 - **Search terms**: the text you type when you search, the name of the object you pick,
-  whether the search succeeded, where on the search screen you picked it (one of: typed,
+  whether the search succeeded (and, if not, a fixed label for why: nothing matched, the
+  object has no position, or a satellite is not tracked), where on the search screen you picked it (one of: typed,
   recent, browse, up now, saved or did you mean; this is a fixed label, never your text),
   and, when the on-screen guide reaches the object, how many seconds that took and whether
   the map was following your phone or moved by hand. We use
