@@ -443,7 +443,8 @@ friendly: more people search "Big Dipper" than "Ursa Major".
 - **A stylised isophote band, not a photograph.** Three or four smooth brightness levels in a
   cool, desaturated grey-blue at 6–18% alpha, the way Sky Atlas 2000 draws it. The Great Rift
   and the Cygnus/Sagittarius star clouds should read clearly.
-- **License-clean source we generate ourselves:** sum Tycho-2 star flux (ESA; free with credit)
+- **License-clean source we generate ourselves** (source open, issue 1669): Tycho-2 turned out to
+  be CC BY-NC 3.0 IGO, not free with credit. The plan was to sum its star flux
   into ~0.25° cells in galactic coordinates, smooth it, and quantise it to levels. Dust lanes
   show up as deficits, so the rift comes for free. The tool lives in `tools/`, and the
   reproducible output keeps F-Droid happy.
