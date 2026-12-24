@@ -448,25 +448,95 @@ friendly: more people search "Big Dipper" than "Ursa Major".
   show up as deficits, so the rift comes for free. The tool lives in `tools/`, and the
   reproducible output keeps F-Droid happy.
 - **Texture:** a galactic-coordinate band (longitude 0–360°, latitude ±35°), ~2048×400, one
-  channel. A few hundred KB. It is sampled per pixel by direction in the sky shader, so it needs
-  no patch geometry. Single-channel means it's tinted at draw time, and night mode is free.
+  channel. A few hundred KB. Single-channel means it's tinted at draw time, and night mode is
+  free.
+- **Drawn as a sky patch (§6.4), not sampled in the sky shader.** An earlier draft sampled the
+  texture per pixel in the sky pass. That pass does not run in night mode or with Sky coloring
+  off (`RenderState.drawnSkyGradient` is null), which is exactly when people go looking for the
+  Milky Way, and it would tie the band to a background setting rather than a layer of its own.
 - **Visibility follows the limit:** opacity ramps from 0 at limit 4.0 to full at 6.0. A city
   user doesn't see it by default, which is honest. Power users can force "show the Milky Way
   even when I can't see it" as a faint outline.
 
 ### 6.2 Search and tap for extended objects
 
-Add an optional **outline** to catalogue objects (polygon or ellipse) and a **search anchor
-rule**:
+Search finds the Milky Way already: since search slice F it is `dso/milky_way`, centred on the
+galactic centre with a 90° search field of view (search.md). That lands on a point with nothing
+drawn at it, and the galactic centre is below the horizon for much of the year. What's missing
+is an **extent** on catalogue objects and a **search anchor rule** (issue 1525).
 
-- **Search "Milky Way"** points the arrow at the **highest visible point on the galactic
-  equator right now**, not the galactic centre (which may be below your horizon), and pulses the
-  band's opacity. The info card is ordinary.
-- **Same pattern** for the LMC/SMC (already DSOs with size), the Coalsack, the Hyades, M31
-  (ellipse), constellations (boundary) and asterisms (lines). The search highlight draws the
-  **outline** instead of a reticle whenever an object has one.
+- **Extents, three kinds,** optional on any catalogue object in `objects.json`:
+  - **ellipse** (centre, axes, position angle) for DSOs, from `size_arcmin` (issue 1428) and a
+    position angle where one is known;
+  - **polygon** for constellation boundaries (§5) and dark nebulae like the Coalsack;
+  - **band** (a great circle's pole and a half-width) for the Milky Way, on the galactic
+    equator (pole RA 192.859°, Dec +27.128°, J2000) with a half-width of about 10°. The
+    zodiacal light (§6.5) is the same shape on the ecliptic.
+- **Anchor rule.** The search target is a direction computed from the extent, at search time and
+  again when the time changes. For a band it is the **brightest stretch that is well up**: along
+  the centre line, maximise band brightness × sin(altitude), so Cygnus or Sagittarius when either
+  is up, and the highest point of the faint half when both are down. Ellipses and polygons use
+  their centre.
+- **Framing.** In manual mode the view slews and zooms to fit the extent, capped at the 90°
+  widest field of view. In sensor mode the arrow goes to the anchor, and the target counts as in
+  view when the anchor is on screen.
+- **The search highlight draws the outline** instead of the ring whenever an object has an
+  extent, and pulses the band's opacity for the Milky Way. A searched object whose layer is off,
+  or which the limit hides, is drawn anyway while the target is held, as W9b does for points.
+  The info card is ordinary.
 - **Tap-to-identify** falls back in order: point object near the tap → extended object
-  containing the tap → the constellation containing it. Every tap gets an answer.
+  containing the tap → the constellation containing it. Every tap gets an answer, and a tap on
+  the band says "Milky Way".
+
+### 6.3 Where it lives: its own layer
+
+The Milky Way is a **new layer, `catalog/milky_way`**, with its own "Milky Way" toggle in the
+Objects group of the Layers sheet, after Deep sky. Default on: it follows the limit, so once the
+presets or Auto land, a city sky hides it without a setting. Not drawn over the camera feed,
+where a grey band adds nothing.
+
+Not in the Deep sky layer, and not in Sky coloring:
+
+1. **Draw order is per layer.** Layers draw in `LayerScene.depth` order (grid 0, constellations
+   10, deep sky 20, stars 30). Inside Deep sky the band would draw over the grid and constellation
+   lines. It needs the lowest depth, below the grid's 0, so everything else sits on top.
+2. **Independent switches.** Turning off deep-sky icons should not take the Milky Way with them.
+   The band is what most people want; the icons are clutter to many of them.
+3. **Sky coloring is the background pass,** off in night mode (§6.1).
+
+The catalogue entry `dso/milky_way` stays where it is, for search, the info card and its
+extent. The layer draws the band; search reads the extent. Other extended objects belong to
+their own object's layer: DSO ellipses and large DSO images to Deep sky, region fill and art to
+Constellations. The search outline is drawn by `SearchPinLayer` from the extent, so it works
+whichever layer owns the object, and when that layer is off.
+
+### 6.4 The sky patch primitive
+
+A new `:render:api` primitive: a mesh of unit vectors on the celestial sphere with UVs, one
+single-channel `ImageRef`, a tint and an opacity. It is the **spherical patch** render-gles3 §7.3
+asks for, so constellation art (§7) uses it too, with its three-star registration done on the
+CPU when the mesh is built. GLES3 and Metal only, like everything else here.
+
+- **The Milky Way band** is a 5° grid in galactic coordinates (72 × 14 cells, about 2,000
+  triangles), rotated into equatorial once at load.
+- **Opacity and tint per frame,** so the limit fade, the search pulse and night mode cost no
+  rebuild.
+- **Drawn in its scene's image pass,** before points and labels. Within the Milky Way layer that
+  is the only thing drawn.
+
+### 6.5 Other uses for extents and patches
+
+In order of payoff:
+
+1. **Constellation art** (§7), on the same primitive.
+2. **DSOs at their true size.** The LMC and SMC, M31, the Pleiades, the Hyades, the Orion Nebula
+   and the Coalsack show at their real extent instead of as an icon (needs issue 1428).
+3. **Constellations and asterisms as regions** (§4.4, §5): framing in search, a faint fill when
+   selected, and "You're looking at Taurus" on a tap.
+4. **Zodiacal light and the gegenschein:** a dim band on the ecliptic, best near the equinoxes,
+   with the same limit rule and a Sun-elongation brightness profile.
+5. **"Where to look" for aurora announcements:** a glow on the poleward horizon while one is live.
+6. **Comet tails,** later: a flat `ImagePrimitive` distorts once it spans tens of degrees.
 
 ---
 
@@ -660,7 +730,21 @@ and ask before running `tm translate`.
 |---|---|---|
 | S1 | Bode scan spike | A go/no-go note on whether clean Bode scans exist for Orion, the Bears and Cassiopeia, with licence status of each source. No code. |
 
+**Phase E: the Milky Way (§6)**
+
+Can start before phase D; it needs nothing from it.
+
+| # | Task | What it delivers | Notes |
+|---|---|---|---|
+| W20 | Milky Way anchor rule | Searching "Milky Way" points at the brightest stretch of the band that is well up, not the galactic centre. | Band extent on `dso/milky_way` (catalog schema gains an optional extent). Altitude only until W22 gives a brightness profile. No rendering. |
+| W21 | Sky patch primitive | A textured mesh on the sphere, drawn on GLES3 and Metal. Seen only in the renderer test activity. | `:render:api` primitive and parity tests; mirror the shader in `.metal`. |
+| W22 | Band texture tool | `tools/` script: Tycho-2 flux in galactic cells, smoothed and quantised to a single-channel band texture. **No visible change.** | Reproducible output; classify in `ASSET-LICENSES.txt` as `[third-party]` with the ESA credit. |
+| W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | Depth below the grid; night-mode cap (§8.3); not drawn over the camera. |
+| W24 | Search highlight for extents | A searched Milky Way pulses, and manual mode frames it. | Outline in `SearchPinLayer` from the extent; drawn while held even with the layer off. |
+| W25 | Tap the band | Tapping empty sky on the band opens the Milky Way card. | First rung of the §6.2 tap fallback. |
+
 **Not yet broken down.** These get the same treatment once phase D lands: the computed terms
 (twilight, Moon, daytime floor, and the Sky coloring question in §1.4), asterisms, boundaries and
 "you're looking at Taurus", Auto with the light-pollution grid (needs the licence check first),
-the Milky Way, DSO outlines, constellation art, and the deep-star pack with binoculars.
+DSO outlines at true size, constellation art, the zodiacal light, and the deep-star pack with
+binoculars.

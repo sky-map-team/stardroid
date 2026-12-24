@@ -362,7 +362,8 @@ metric.
 
 Also from slice F (2026-12-12): the Milky Way (#1292) is a search-only object
 (`dso/milky_way`) centred on the galactic centre with a 90° search field of view, the widest
-manual mode allows; #1525 covers framing regions properly. Fixed catalog gaps (#1288) are added
+manual mode allows; #1525 covers framing regions properly, designed in sky-legibility.md §6.2
+(extents and an anchor rule) and §6.3 (a Milky Way layer). Fixed catalog gaps (#1288) are added
 in failed-search order. Exoplanets were left out at first, as the catalog had no exoplanet
 type; the December 2026 pass added `exoplanet` and `star.pulsar` types and the most-searched
 of each, all search-only like the black holes.
