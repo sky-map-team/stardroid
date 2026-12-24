@@ -522,8 +522,8 @@ CPU when the mesh is built. GLES3 and Metal only, like everything else here.
   triangles), rotated into equatorial once at load.
 - **Opacity and tint per frame,** so the limit fade, the search pulse and night mode cost no
   rebuild.
-- **Drawn in its scene's image pass,** before the images, points and labels. Within the Milky Way
-  layer that is the only thing drawn.
+- **Draw order within its layer:** lines → patches → glow-only points → images → points →
+  labels. Within the Milky Way layer the patch is the only thing drawn.
 - **Night mode** draws half the opacity (`SkyPatch.NIGHT_OPACITY_FACTOR`, §8.3).
 
 ### 6.5 Other uses for extents and patches
@@ -741,7 +741,7 @@ Can start before phase D; it needs nothing from it.
 | W20 | Milky Way anchor rule | Searching "Milky Way" points at the brightest stretch of the band that is well up, not the galactic centre. | Band extent on `dso/milky_way` (catalog schema gains an optional extent). Altitude only until W22 gives a brightness profile. No rendering. |
 | W21 | Sky patch primitive | A textured mesh on the sphere, drawn on GLES3 and Metal. Seen only in the renderer test activity. | `:render:api` primitive and parity tests; mirror the shader in `.metal`. W21a, the primitive and test scene, lands first so the two backends can be built in parallel. |
 | W22 | Band texture tool | `tools/` script: Tycho-2 flux in galactic cells, smoothed and quantised to a single-channel band texture. **No visible change.** | Reproducible output; classify in `ASSET-LICENSES.txt` as `[third-party]` with the ESA credit. |
-| W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | Depth below the grid; night-mode cap (§8.3); not drawn over the camera. |
+| W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | Depth below the grid; night mode halves opacity (§8.3); not drawn over the camera. |
 | W24 | Search highlight for extents | A searched Milky Way pulses, and manual mode frames it. | Outline in `SearchPinLayer` from the extent; drawn while held even with the layer off. |
 | W25 | Tap the band | Tapping empty sky on the band opens the Milky Way card. | First rung of the §6.2 tap fallback. |
 

@@ -56,6 +56,13 @@ class SkyPatchTest {
     }
 
     @Test
+    fun drawnOpacity_clampsBeforeHalving() {
+        assertThat(SkyPatch.drawnOpacity(1.5, nightMode = false)).isEqualTo(1.0)
+        assertThat(SkyPatch.drawnOpacity(-0.5, nightMode = false)).isEqualTo(0.0)
+        assertThat(SkyPatch.drawnOpacity(1.5, nightMode = true)).isEqualTo(0.5)
+    }
+
+    @Test
     fun isDrawn_skipsOptedOutPatchOnlyOverTheCamera() {
         val sky = RenderState()
         val camera = RenderState(transparentBackground = true)

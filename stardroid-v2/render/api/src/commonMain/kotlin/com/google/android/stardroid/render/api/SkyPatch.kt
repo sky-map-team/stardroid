@@ -49,12 +49,13 @@ class SkyPatchMesh(val vertices: FloatArray, val indices: IntArray) {
  * - [image] is coverage in its **red channel**; other channels are ignored. Each pixel has
  *   [tint]'s colour (night-mode transformed like any other) and alpha
  *   `red * tint.a * opacity`, blended over what is already there;
- * - patches draw in their layer's image pass, before its [LayerScene.images], in list order;
+ * - within a layer the order is lines → patches → glow-only points → images → points → labels,
+ *   patches in list order;
  * - [SkyPatch.isDrawn] says whether it draws at all, and [SkyPatch.drawnOpacity] what [opacity]
  *   becomes in night mode;
  * - an unresolvable [image] skips the patch (D24).
  *
- * [opacity] is in `[0, 1]`. It and [tint] may change on every submission without the mesh being
+ * [opacity] is in `[0, 1]`, and clamped to it when drawn. It and [tint] may change on every submission without the mesh being
  * uploaded again.
  */
 data class SkyPatchPrimitive(
@@ -73,7 +74,10 @@ object SkyPatch {
     fun drawnOpacity(
         opacity: Double,
         nightMode: Boolean,
-    ): Double = if (nightMode) opacity * NIGHT_OPACITY_FACTOR else opacity
+    ): Double {
+        val clamped = opacity.coerceIn(0.0, 1.0)
+        return if (nightMode) clamped * NIGHT_OPACITY_FACTOR else clamped
+    }
 
     /** False only for a patch that opts out, when the sky is drawn over the camera feed. */
     fun isDrawn(

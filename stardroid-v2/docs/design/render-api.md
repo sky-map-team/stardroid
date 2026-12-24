@@ -55,9 +55,9 @@ class LayerScene(
     val points: List<PointPrimitive>,
     val lines: List<LinePrimitive>,
     val images: List<ImagePrimitive>,
-    val patches: List<SkyPatchPrimitive>,  // large images on the sphere; GLES3 and Metal only
     val labels: List<LabelPrimitive>,
     val frame: SceneFrame = SceneFrame.SKY, // SKY: celestial vectors; GROUND: GroundFrame
+    val patches: List<SkyPatchPrimitive> = emptyList(), // large images; GLES3 and Metal only
 )
 ```
 
@@ -76,7 +76,8 @@ paths and a scrubber drag showed them a frame apart. Without a `groundToSky` (a 
 ground scenes are not drawn.
 
 **Within-scene ordering is part of the contract:** primitives of each type draw in list order
-(painter's algorithm), and the types draw in the order lines → patches → images → points → labels.
+(painter's algorithm), and the types draw in the order
+lines → patches → glow-only points → images → points → labels.
 The `Ground` render-state block draws *between* layers rather than within one, at
 `LayerScene.GROUND_DEPTH`, so it washes over everything it should obscure while the horizon
 layer's line and cardinal labels stay crisp on top of it.
