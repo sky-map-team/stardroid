@@ -170,7 +170,7 @@ interface CatalogRepository {
      * The extent of every object that has one, for lists of hits, which don't carry it. Only a
      * few objects do.
      */
-    suspend fun extents(): Map<CelestialObjectId, Extent> = emptyMap()
+    suspend fun extents(): Map<CelestialObjectId, Extent>
 
     /**
      * "Did you mean": up to [limit] objects with a name in the locale chain that is a close

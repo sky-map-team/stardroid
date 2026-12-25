@@ -136,9 +136,9 @@ import com.google.android.stardroid.ui.startup.StartupViewModel
 import com.google.android.stardroid.ui.startup.VersionBanner
 import com.google.android.stardroid.ui.startup.WhatsNewDialog
 import com.google.android.stardroid.ui.theme.SkyMapTheme
-import com.google.android.stardroid.ui.timetravel.ScrubberObjectRef
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
 import com.google.android.stardroid.ui.timetravel.scrubberOverlaySource
+import com.google.android.stardroid.ui.timetravel.toScrubberObjectRef
 import com.google.android.stardroid.ui.tonight.RepositoryTonightClouds
 import com.google.android.stardroid.ui.tonight.TonightPickCache
 import com.google.android.stardroid.ui.tonight.TonightPickWarmUp
@@ -309,7 +309,7 @@ class MainActivity : ComponentActivity() {
                                 catalogAccess
                                     .repository()
                                     .objectInfo(id, localeSource.current)
-                                    ?.let { ScrubberObjectRef(it.parent, it.position) }
+                                    ?.toScrubberObjectRef()
                             },
                             locations = locations,
                             logError = { message, cause ->
@@ -340,7 +340,6 @@ class MainActivity : ComponentActivity() {
                     logError = { message, cause -> Log.e("SearchViewModel", message, cause) },
                     analytics = analytics,
                     isManualMode = { map.referenceFrame.value == ReferenceFrame.MANUAL },
-                    location = { locations.value },
                     locations = locations,
                     satellites = {
                         trackedSatellites(

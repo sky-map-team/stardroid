@@ -134,6 +134,8 @@ class ObjectInfoViewModelTest {
 
         override suspend fun infoCardObjectIds(): Set<CelestialObjectId> = cardedIds ?: infos.keys
 
+        override suspend fun extents(): Map<CelestialObjectId, Extent> = emptyMap()
+
         override fun meteorShowers(locale: LocaleSpec): Flow<List<MeteorShower>> = showers
 
         override suspend fun galleryItems(locale: LocaleSpec): List<GalleryItem> = emptyList()

@@ -124,7 +124,7 @@ data class SearchTarget(
  * Solar-system hits are position-less in the DB (the `planet/` rows and their moons are
  * card-only), so resolution falls through to the [ephemeris] at the shared clock's [now] —
  * matching v1, where `SearchResult.coords()` read the renderable's live location at search
- * time. Resolution is topocentric for the observer at [location] (D54), so the search arrow
+ * time. Resolution is topocentric for the observer at [locations] (D54), so the search arrow
  * aims at the Moon where the layer draws it, not up to ~1° away.
  */
 class SearchViewModel(
@@ -139,9 +139,8 @@ class SearchViewModel(
     private val logError: (message: String, cause: Throwable) -> Unit,
     private val analytics: Analytics = NoOpAnalytics,
     private val isManualMode: () -> Boolean = { false },
-    private val location: () -> LatLong = { LatLong(0.0, 0.0) },
-    /** [location] as it changes, so a target on the sky moves when the observer does. */
-    private val locations: Flow<LatLong>,
+    /** Where the observer is. A target on the sky moves when it changes. */
+    private val locations: StateFlow<LatLong>,
     /**
      * The satellites that can be searched, with their current sky positions. Satellites are not
      * in the bundled catalog (see [SatelliteIds]), so the catalog's FTS query can never find
@@ -607,8 +606,7 @@ class SearchViewModel(
     /**
      * Whether [hit] can be seen at [at]: a satellite by its passes, a solar-system body by the
      * ephemeris, a band at the anchor a search aims at, everything else at its catalog position.
-     * Null when there is nothing to say: no
-     * position (Earth, an untimed satellite) or a failed lookup.
+     * Null when there is nothing to say: no position (Earth, an untimed satellite) or a failed lookup.
      */
     private suspend fun visibility(
         hit: SearchHit,
@@ -961,6 +959,8 @@ class SearchViewModel(
         query: String,
     ): SearchHit? =
         hits.firstOrNull { it.name.equals(query, ignoreCase = true) } ?: hits.singleOrNull()
+
+    private fun location(): LatLong = locations.value
 
     override fun onCleared() {
         searchPin.pin(null)

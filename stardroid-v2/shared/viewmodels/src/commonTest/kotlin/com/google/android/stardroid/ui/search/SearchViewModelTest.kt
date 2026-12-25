@@ -224,7 +224,6 @@ class SearchViewModelTest {
             now = { NOW },
             skyTimes = skyTimes,
             skyNow = { clock.value },
-            location = { locations.value },
             locations = locations,
             settings = settings,
             logError = { _, _ -> },

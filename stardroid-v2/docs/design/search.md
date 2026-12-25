@@ -361,16 +361,17 @@ After release, register `search_target_reached_ev`'s `seconds_to_reach` as a GA4
 metric.
 
 Also from slice F (2026-12-12): the Milky Way (#1292) is a search-only object
-(`dso/milky_way`) with a 90° search field of view, the widest manual mode allows. It carries a
-band extent, so a search aims at the brightest stretch of the band that is well up and follows
-the sky time and the observer's location, not at its catalog position, the galactic centre
-(sky-legibility.md §6.2). The point is `anchor()` in `:core:astronomy` (#1663): the one on the
-band's centre line with the most brightness × sin(altitude). The result row's visibility line
-describes the same point, and the info card gives no rise or set times, as half of the band is
-always up. #1525 covers framing regions properly (§6.2) and a Milky Way layer (§6.3). Fixed catalog gaps (#1288) are added
-in failed-search order. Exoplanets were left out at first, as the catalog had no exoplanet
-type; the December 2026 pass added `exoplanet` and `star.pulsar` types and the most-searched
-of each, all search-only like the black holes.
+(`dso/milky_way`) with a 90° search field of view, the widest manual mode allows. It carries
+a band extent, so a search aims at the brightest stretch of the band that is well up and
+follows the sky time and the observer's location, not at its catalog position, the galactic
+centre (sky-legibility.md §6.2). The point is `anchor()` in `:core:astronomy` (#1663): the
+one on the band's centre line with the most brightness × sin(altitude). The result row's
+visibility line describes the same point, and the info card gives no rise or set times, as
+half of the band is always up. #1525 covers framing regions properly (§6.2) and a Milky Way
+layer (§6.3). Fixed catalog gaps (#1288) are added in failed-search order. Exoplanets were
+left out at first, as the catalog had no exoplanet type; the December 2026 pass added
+`exoplanet` and `star.pulsar` types and the most-searched of each, all search-only like the
+black holes.
 
 Foreign-language failures, sized in GA4 the same day: #1201 fixed what it targeted. What
 remains is mostly local names missing from locale files, and romanized Indian names typed on

@@ -15,8 +15,11 @@ import com.google.android.stardroid.astronomy.RiseSetIndicator
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.astronomy.nextRiseSetTime
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
+import com.google.android.stardroid.catalog.ObjectInfo
+import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.events.SkyBrightness
 import com.google.android.stardroid.events.TimeSpan
 import com.google.android.stardroid.math.LatLong
@@ -130,6 +133,33 @@ class ScrubberOverlayTest {
         init {
             scope.backgroundScope.launch { overlay.state.collect {} }
         }
+    }
+
+    @Test
+    fun `a band object has no position to chart - others keep theirs`() {
+        val position = RaDec(266.4, -28.9)
+        val info =
+            ObjectInfo(
+                id = CelestialObjectId("dso/milky_way"),
+                name = "Milky Way",
+                type = TypeCode("galaxy.spiral"),
+                position = position,
+                parent = null,
+                magnitude = null,
+                description = null,
+                funFact = null,
+                distance = null,
+                size = null,
+                mass = null,
+                spectralClass = null,
+                imageRef = null,
+                imageCredit = null,
+                searchSubtext = null,
+            )
+        val band = info.copy(extent = Extent.Band(RaDec(192.859, 27.128), 10.0))
+
+        assertThat(info.toScrubberObjectRef()).isEqualTo(ScrubberObjectRef(null, position))
+        assertThat(band.toScrubberObjectRef()).isEqualTo(ScrubberObjectRef(null, null))
     }
 
     @Test
