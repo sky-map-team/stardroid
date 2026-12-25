@@ -8,6 +8,7 @@ uniform sampler2D uTexture;
 uniform vec4 uTint;
 // SkyPatch.drawnOpacity: clamped to [0, 1] and already halved in night mode, on the CPU.
 uniform float uOpacity;
+// Night mode: applyNightMode's red shift. Opacity is already halved on the CPU.
 uniform bool uNightMode;
 
 out vec4 fragColor;
