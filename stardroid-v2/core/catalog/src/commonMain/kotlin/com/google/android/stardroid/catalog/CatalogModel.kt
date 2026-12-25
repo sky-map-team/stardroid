@@ -52,7 +52,7 @@ sealed interface Extent {
         /** J2000 pole of the great circle. */
         val pole: RaDec,
         val halfWidthDeg: Double,
-        /** Relative brightness along the centre line; `null` until the catalog has one. */
+        /** Relative brightness along the centre line, if known. */
         val profile: List<Double>? = null,
     ) : Extent {
         companion object {

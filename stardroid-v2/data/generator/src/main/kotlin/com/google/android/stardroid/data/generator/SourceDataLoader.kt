@@ -39,8 +39,7 @@ object SourceDataLoader {
     private const val DEEP_SKY_LAYER = "deep_sky"
     private const val CONSTELLATIONS_LAYER = "constellations"
     private const val METEOR_SHOWERS_LAYER = "meteor_showers"
-    private val EXTENT_KEYS =
-        setOf("kind", "pole_ra", "pole_dec", "half_width_deg", "profile")
+    private val EXTENT_KEYS = setOf("kind", "pole_ra", "pole_dec", "half_width_deg", "profile")
     private val FEATURED_KEYS = setOf("equipment", "interest", "needs_dark_sky")
 
     /** Universal-locale file name; its rows get locale `''` (designations match everywhere). */
