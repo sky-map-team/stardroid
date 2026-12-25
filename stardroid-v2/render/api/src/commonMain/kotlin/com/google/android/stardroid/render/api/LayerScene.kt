@@ -16,8 +16,9 @@ package com.google.android.stardroid.render.api
  * There are **no partial updates** (D13): a layer that changes resubmits its whole [LayerScene] via
  * [SkyRenderer.submit]. [depth] orders layers back-to-front (v1's depth table carries over).
  *
- * **Within-scene draw order is part of the contract:** the primitive types draw lines → images →
- * points → labels, and within each type in list order (painter's algorithm, depth buffer off).
+ * **Within-scene draw order is part of the contract:** lines → patches → glow-only points
+ * ([PointAppearance.Glow]) → images → points → labels, and within each type in list order
+ * (painter's algorithm, depth buffer off).
  * This is what makes solar-system occlusion correct — the solar-system layer sorts its [images]
  * by descending Earth-distance at every submission, so the Moon (nearest, last) occludes the Sun
  * during an eclipse.
@@ -38,6 +39,7 @@ data class LayerScene(
     val images: List<ImagePrimitive> = emptyList(),
     val labels: List<LabelPrimitive> = emptyList(),
     val frame: SceneFrame = SceneFrame.SKY,
+    val patches: List<SkyPatchPrimitive> = emptyList(),
 ) {
     companion object {
         /**

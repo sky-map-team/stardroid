@@ -57,6 +57,7 @@ class LayerScene(
     val images: List<ImagePrimitive>,
     val labels: List<LabelPrimitive>,
     val frame: SceneFrame = SceneFrame.SKY, // SKY: celestial vectors; GROUND: GroundFrame
+    val patches: List<SkyPatchPrimitive> = emptyList(), // large images; GLES3 and Metal only
 )
 ```
 
@@ -75,7 +76,8 @@ paths and a scrubber drag showed them a frame apart. Without a `groundToSky` (a 
 ground scenes are not drawn.
 
 **Within-scene ordering is part of the contract:** primitives of each type draw in list order
-(painter's algorithm), and the types draw in the order lines → images → points → labels.
+(painter's algorithm), and the types draw in the order
+lines → patches → glow-only points → images → points → labels.
 The `Ground` render-state block draws *between* layers rather than within one, at
 `LayerScene.GROUND_DEPTH`, so it washes over everything it should obscure while the horizon
 layer's line and cardinal labels stay crisp on top of it.
@@ -163,6 +165,17 @@ data class ImagePrimitive(
     val rotationDeg: Double,               // photo covers sky); the up-orientation on the
     val image: ImageRef,                   // sphere, and an opaque image key resolved by the
 )                                          // backend (resource, asset, or DB blob)
+
+// A single-channel image on a subdivided mesh, for spans too large for a flat quad
+// (sky-legibility.md §6.4). The full contract is on the KDoc.
+class SkyPatchMesh(val vertices: FloatArray /* x,y,z,u,v */, val indices: IntArray)
+data class SkyPatchPrimitive(
+    val mesh: SkyPatchMesh,                // held by reference: backends cache buffers by identity
+    val image: ImageRef,                   // red channel is coverage
+    val tint: Rgba,
+    val opacity: Double,                   // scaled by SkyPatch.NIGHT_OPACITY_FACTOR in night mode
+    val drawOverCamera: Boolean,           // false: skipped when transparentBackground
+)
 
 data class LabelPrimitive(
     val pos: Vector3,
