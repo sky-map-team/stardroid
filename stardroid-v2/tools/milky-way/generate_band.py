@@ -244,16 +244,20 @@ def quantise(
 
 
 def profile(
-    field: np.ndarray,
+    band: np.ndarray,
     band_max_b: float = BAND_MAX_B,
     max_b: float = PROFILE_MAX_B,
     bins: int = PROFILE_BINS,
 ) -> np.ndarray:
-    """Mean brightness near the plane in each bin of longitude, scaled so the brightest is 1."""
-    b = np.linspace(band_max_b, -band_max_b, field.shape[0])
-    l = np.linspace(0.0, 360.0, field.shape[1])
+    """Mean drawn level near the plane in each bin of longitude, scaled so the brightest is 1.
+
+    Taken from the quantised band, not the luminance behind it: the search anchor weighs this
+    against altitude, and linear luminance would let a low bulge beat Cygnus overhead.
+    """
+    b = np.linspace(band_max_b, -band_max_b, band.shape[0])
+    l = np.linspace(0.0, 360.0, band.shape[1])
     # The last column repeats l = 0, so it is not counted twice.
-    near = field[np.abs(b) <= max_b][:, :-1]
+    near = band[np.abs(b) <= max_b][:, :-1] / 255.0
     index = (l[:-1] * bins / 360.0).astype(np.int64)
     sums = np.bincount(index, weights=near.sum(axis=0), minlength=bins)
     means = sums / (np.bincount(index, minlength=bins) * near.shape[0])
@@ -263,7 +267,8 @@ def profile(
 def profile_csv(values: np.ndarray) -> str:
     step = 360.0 / len(values)
     rows = [f"{i * step:g},{value:.4f}" for i, value in enumerate(values)]
-    return "\n".join(["l_deg,brightness", *rows]) + "\n"
+    comment = "# Mean drawn band level within 10 degrees of the plane, by galactic longitude; max 1."
+    return "\n".join([comment, "l_deg,brightness", *rows]) + "\n"
 
 
 def preview(band: np.ndarray) -> Image.Image:
@@ -321,7 +326,7 @@ def main() -> None:
     Image.fromarray(band).save(
         args.out / "milky_way_band.webp", lossless=True, quality=100, method=6
     )
-    (args.out / "milky_way_profile.csv").write_text(profile_csv(profile(field)))
+    (args.out / "milky_way_profile.csv").write_text(profile_csv(profile(band)))
     preview(band).save(args.out / "milky_way_preview.png")
     for path in sorted(args.out.glob("milky_way_*")):
         print(f"{path.name}: {path.stat().st_size} bytes, sha256 {sha256(path)[:16]}")

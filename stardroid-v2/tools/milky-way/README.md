@@ -39,7 +39,7 @@ picture was weaker.
 | File | Contents |
 |---|---|
 | `milky_way_band.webp` | 2048×400 lossless grey (WebP stores it as equal R, G and B), with four values: 0, 85, 170 and 255, softened at the boundaries |
-| `milky_way_profile.csv` | `l_deg,brightness`: mean linear luminance within 10° of the plane for each 5° of longitude from `l_deg`, brightest = 1 |
+| `milky_way_profile.csv` | A `#` comment line, then `l_deg,brightness`: the mean of the band's levels (0, 1/3, 2/3, 1, what the map draws) within 10° of the plane for each 5° of longitude from `l_deg`, brightest = 1. Levels rather than luminance, so the bulge does not outweigh every other stretch in the search anchor. Readers must skip the comment |
 | `milky_way_preview.png` | For judging the levels, not shipped. Drawn as the sky looks: l = 0 in the middle, increasing to the left. [`preview.png`](preview.png) is a copy of the current one |
 
 ## Orientation

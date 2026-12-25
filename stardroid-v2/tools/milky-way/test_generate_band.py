@@ -107,23 +107,32 @@ def test_quantise_rejects_an_empty_sky():
         band.quantise(np.zeros(4), [0.0])
 
 
-def test_profile_averages_near_the_plane_and_normalises():
-    field = np.zeros((71, 721))
-    field[35, :] = 1.0
-    field[35, :10] = 2.0
-    field[0, :] = 100.0
-    values = band.profile(field)
+def test_profile_averages_band_levels_near_the_plane_and_normalises():
+    levels = np.full((71, 721), 85, dtype=np.uint8)
+    levels[:, :10] = 255
+    levels[0, :] = 255
+    values = band.profile(levels)
     assert len(values) == 72
     assert values[0] == 1.0
-    assert values[1] == pytest.approx(0.5)
+    assert values[1] == pytest.approx(1 / 3)
+
+
+def test_checked_in_profile_follows_the_drawn_levels():
+    # With linear luminance Cygnus is about a tenth of the bulge, and a bulge near the horizon
+    # would outrank Cygnus overhead as the search target.
+    path = band.TOOL_DIR.parent.parent / "source-data" / "milky_way_profile.csv"
+    values = np.loadtxt(path.read_text().splitlines()[2:], delimiter=",")
+    cygnus = values[(values[:, 0] >= 65) & (values[:, 0] <= 85), 1]
+    assert cygnus.min() > values[:, 1].max() / 3
 
 
 def test_profile_csv_has_one_row_per_bin():
     lines = band.profile_csv(np.linspace(0, 1, 72)).splitlines()
-    assert lines[0] == "l_deg,brightness"
-    assert lines[1] == "0,0.0000"
+    assert lines[0].startswith("# ")
+    assert lines[1] == "l_deg,brightness"
+    assert lines[2] == "0,0.0000"
     assert lines[-1] == "355,1.0000"
-    assert len(lines) == 73
+    assert len(lines) == 74
 
 
 def test_fetch_rejects_a_file_with_the_wrong_checksum(tmp_path):
