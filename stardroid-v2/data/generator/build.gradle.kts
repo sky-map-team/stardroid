@@ -6,6 +6,8 @@ dependencies {
     // Shares NameNormalizer with :data so generated name_normalized values cannot drift
     // from what the runtime pack writer would compute (D33).
     implementation(project(":core:catalog"))
+    // For BandAnchor's BAND_PROFILE_SIZE.
+    implementation(project(":core:astronomy"))
     implementation(libs.sqlite.jdbc)
     // Used as a JSON DOM only (parseToJsonElement); no @Serializable classes, so the
     // serialization compiler plugin is not needed.

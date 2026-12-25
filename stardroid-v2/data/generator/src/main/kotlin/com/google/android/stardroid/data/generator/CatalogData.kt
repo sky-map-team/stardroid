@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.data.generator
 
+import com.google.android.stardroid.astronomy.BAND_PROFILE_SIZE
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.catalog.NameNormalizer
@@ -173,8 +174,12 @@ data class CatalogData(
                     "'${o.id}' extent half_width_deg out of range: ${e.halfWidthDeg}"
                 }
                 e.profile?.let { profile ->
-                    require(profile.isNotEmpty() && profile.all { it.isFinite() && it >= 0.0 }) {
-                        "'${o.id}' extent profile must be non-empty and non-negative: $profile"
+                    require(profile.size == BAND_PROFILE_SIZE) {
+                        "'${o.id}' extent profile must have $BAND_PROFILE_SIZE values, " +
+                            "not ${profile.size}"
+                    }
+                    require(profile.all { it.isFinite() && it >= 0.0 }) {
+                        "'${o.id}' extent profile must be finite and non-negative: $profile"
                     }
                 }
             }
