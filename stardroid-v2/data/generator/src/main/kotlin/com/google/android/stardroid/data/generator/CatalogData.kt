@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.data.generator
 
+import com.google.android.stardroid.astronomy.BAND_PROFILE_SIZE
 import com.google.android.stardroid.catalog.MeteorShower
 import com.google.android.stardroid.catalog.MonthDay
 import com.google.android.stardroid.catalog.NameNormalizer
@@ -46,9 +47,6 @@ data class ObjectRow(
     val featuredDarkSky: Boolean = false,
     val extent: BandExtentRow? = null,
 )
-
-/** Values in a band profile: one per 5° of longitude around the band, as BandAnchor reads them. */
-const val BAND_PROFILE_SIZE = 72
 
 /** A band extent (the only kind so far), in J2000 degrees. */
 data class BandExtentRow(

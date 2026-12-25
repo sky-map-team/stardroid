@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.data.generator
 
+import com.google.android.stardroid.astronomy.BAND_PROFILE_SIZE
 import com.google.common.truth.Truth.assertThat
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject

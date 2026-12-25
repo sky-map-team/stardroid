@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.data.generator
 
+import com.google.android.stardroid.astronomy.BAND_PROFILE_SIZE
 import com.google.common.truth.Truth.assertThat
 import com.google.common.truth.Truth.assertWithMessage
 import kotlinx.serialization.encodeToString
@@ -161,6 +162,12 @@ class SourceDataLoaderTest {
     fun `a Milky Way profile out of 5 degree order fails naming the row`() {
         val rows = (0 until 72).joinToString("\n") { "${it * 5 + if (it == 3) 1 else 0},1.0" }
         assertBadProfile("l_deg,brightness\n$rows\n") { it.contains("row 3 has l_deg 16") }
+    }
+
+    @Test
+    fun `a non-numeric Milky Way brightness fails naming the row`() {
+        val rows = (0 until 72).joinToString("\n") { "${it * 5},${if (it == 3) "x" else "1.0"}" }
+        assertBadProfile("l_deg,brightness\n$rows\n") { it.contains("row 3 has brightness x") }
     }
 
     /** objects.json and the CSV must not both supply the band's profile. */

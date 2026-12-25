@@ -18,8 +18,9 @@ import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
 
-private const val PROFILE_STEP_DEG = 5
-private const val PROFILE_SIZE = 360 / PROFILE_STEP_DEG
+/** Values in a band profile: one per 5° of longitude around the band. */
+const val BAND_PROFILE_SIZE = 72
+private const val PROFILE_STEP_DEG = 360 / BAND_PROFILE_SIZE
 
 private val GALACTIC_CENTRE =
     galacticToEquatorial(GalacticCoordinates(0.0, 0.0)).toGeocentricVector()
@@ -41,8 +42,8 @@ fun anchor(
     profile: DoubleArray?,
     frame: LocalFrame,
 ): RaDec {
-    require(profile == null || profile.size == PROFILE_SIZE) {
-        "A band profile has $PROFILE_SIZE values, not ${profile?.size}"
+    require(profile == null || profile.size == BAND_PROFILE_SIZE) {
+        "A band profile has $BAND_PROFILE_SIZE values, not ${profile?.size}"
     }
     require(profile == null || profile.all { it >= 0.0 && it.isFinite() }) {
         "Band brightnesses must be finite and non-negative"

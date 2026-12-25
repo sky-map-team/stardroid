@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.data.generator
 
+import com.google.android.stardroid.astronomy.BAND_PROFILE_SIZE
 import com.google.android.stardroid.catalog.Extent
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
@@ -43,7 +44,7 @@ object SourceDataLoader {
     private val FEATURED_KEYS = setOf("equipment", "interest", "needs_dark_sky")
     private const val MILKY_WAY_ID = "dso/milky_way"
     private const val MILKY_WAY_PROFILE = "milky_way_profile.csv"
-    private const val PROFILE_STEP_DEG = 5
+    private const val PROFILE_STEP_DEG = 360 / BAND_PROFILE_SIZE
 
     /** Universal-locale file name; its rows get locale `''` (designations match everywhere). */
     private const val UNIVERSAL = "universal"
@@ -363,17 +364,20 @@ object SourceDataLoader {
     private fun readJson(path: Path): JsonObject =
         Json.parseToJsonElement(Files.readString(path)).jsonObject
 
-    /** Brightness for each 5° of galactic longitude from 0°; row i must cover 5i°. */
+    /** Row i covers galactic longitude l = 5i° to 5i + 5°. */
     private fun readBandProfile(path: Path): List<Double> {
         val rows = readCsv(path)
         require(rows.size == BAND_PROFILE_SIZE) {
             "$path needs $BAND_PROFILE_SIZE rows, found ${rows.size}"
         }
         return rows.mapIndexed { i, row ->
-            require(row.getValue("l_deg").toInt() == i * PROFILE_STEP_DEG) {
-                "$path row $i has l_deg ${row.getValue("l_deg")}, expected ${i * PROFILE_STEP_DEG}"
+            val expected = i * PROFILE_STEP_DEG
+            require(row["l_deg"]?.toIntOrNull() == expected) {
+                "$path row $i has l_deg ${row["l_deg"]}, expected $expected"
             }
-            row.getValue("brightness").toDouble()
+            requireNotNull(row["brightness"]?.toDoubleOrNull()) {
+                "$path row $i has brightness ${row["brightness"]}, expected a number"
+            }
         }
     }
 
