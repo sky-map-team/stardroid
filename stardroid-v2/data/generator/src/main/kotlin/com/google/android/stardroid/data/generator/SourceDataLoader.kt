@@ -41,6 +41,10 @@ object SourceDataLoader {
     private const val METEOR_SHOWERS_LAYER = "meteor_showers"
     private val EXTENT_KEYS = setOf("kind", "pole_ra", "pole_dec", "half_width_deg", "profile")
     private val FEATURED_KEYS = setOf("equipment", "interest", "needs_dark_sky")
+    private const val MILKY_WAY_ID = "dso/milky_way"
+    private const val MILKY_WAY_PROFILE = "milky_way_profile.csv"
+    private const val PROFILE_STEP_DEG = 5
+    private const val PROFILE_SIZE = 360 / PROFILE_STEP_DEG
 
     /** Universal-locale file name; its rows get locale `''` (designations match everywhere). */
     private const val UNIVERSAL = "universal"
@@ -215,6 +219,21 @@ object SourceDataLoader {
             }
         }
 
+        // The band's brightness by longitude lives in its own CSV, so objects.json may not
+        // also carry one.
+        val milkyWay =
+            requireNotNull(objects[MILKY_WAY_ID]) { "objects.json lacks '$MILKY_WAY_ID'" }
+        val band = requireNotNull(milkyWay.extent) { "'$MILKY_WAY_ID' needs a band extent" }
+        require(band.profile == null) {
+            "objects.json entry '$MILKY_WAY_ID' extent must not carry a profile; " +
+                "$MILKY_WAY_PROFILE supplies it"
+        }
+        objects[MILKY_WAY_ID] =
+            milkyWay.copy(
+                extent =
+                    band.copy(profile = readBandProfile(sourceDir.resolve(MILKY_WAY_PROFILE))),
+            )
+
         // Localized names; universal.csv carries the '' locale.
         val names = mutableListOf<NameRow>()
         for (file in sourceDir.resolve("names").sortedFiles("csv")) {
@@ -345,9 +364,27 @@ object SourceDataLoader {
     private fun readJson(path: Path): JsonObject =
         Json.parseToJsonElement(Files.readString(path)).jsonObject
 
-    /** Minimal RFC-4180 reader: quoted fields, doubled-quote escapes, no embedded newlines. */
+    /** Brightness for each 5° of galactic longitude from 0°; row i must cover 5i°. */
+    private fun readBandProfile(path: Path): List<Double> {
+        val rows = readCsv(path)
+        require(rows.size == PROFILE_SIZE) {
+            "$path needs $PROFILE_SIZE rows, found ${rows.size}"
+        }
+        return rows.mapIndexed { i, row ->
+            require(row.getValue("l_deg").toInt() == i * PROFILE_STEP_DEG) {
+                "$path row $i has l_deg ${row.getValue("l_deg")}, expected ${i * PROFILE_STEP_DEG}"
+            }
+            row.getValue("brightness").toDouble()
+        }
+    }
+
+    /**
+     * Minimal RFC-4180 reader: quoted fields, doubled-quote escapes, no embedded newlines.
+     * Blank lines and `#` comment lines are skipped.
+     */
     private fun readCsv(path: Path): List<Map<String, String>> {
-        val lines = Files.readAllLines(path).filter { it.isNotBlank() }
+        val lines =
+            Files.readAllLines(path).filter { it.isNotBlank() && !it.startsWith("#") }
         if (lines.isEmpty()) return emptyList()
         val header = splitCsvLine(lines.first())
         return lines.drop(1).map { line ->

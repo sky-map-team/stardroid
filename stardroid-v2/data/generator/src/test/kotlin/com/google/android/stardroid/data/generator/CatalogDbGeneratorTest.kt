@@ -434,10 +434,10 @@ class CatalogDbGeneratorTest {
         assertThat(
             queryStrings(
                 "SELECT extent_kind || ' ' || extent_pole_ra || ' ' || extent_pole_dec || ' ' || " +
-                    "extent_half_width || ' ' || COALESCE(extent_profile, 'none') " +
+                    "extent_half_width || ' ' || SUBSTR(extent_profile, 1, 12) " +
                     "FROM celestial_object WHERE id = 'dso/milky_way'",
             ),
-        ).containsExactly("band 192.859 27.128 10.0 none")
+        ).containsExactly("band 192.859 27.128 10.0 0.9401,0.987")
     }
 
     @Test
