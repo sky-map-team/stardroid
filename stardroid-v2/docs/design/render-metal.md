@@ -88,7 +88,8 @@ buffer, and the sky's skip rules (night mode, transparent background).
 - **One channel.** The image is decoded to RGBA, then only its red channel is uploaded, as
   `R8Unorm`: a quarter of the memory. CoreGraphics decodes to premultiplied alpha, so
   `stageRedChannel` undoes that first: coverage is the image's own red. These textures have their
-  own `ImageCache`, so a ref used both as a patch and as an image is loaded once for each.
+  own `ImageCache`, so a ref used both as a patch and as an image is loaded once for each, and
+  each cache has its own byte budget.
 - **Meshes outlive scenes.** Buffers are keyed on the `SkyPatchMesh` instance and carried into the
   layer's next scene, so a changing opacity or tint uploads nothing.
 

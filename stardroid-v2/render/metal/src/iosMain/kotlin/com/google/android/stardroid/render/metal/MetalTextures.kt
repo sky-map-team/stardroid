@@ -82,9 +82,8 @@ internal class MetalTextures(
     }
 
     /**
-     * A single-channel texture that will hold [image]'s red channel once [flush] runs, or null if
-     * it cannot be decoded. The red is the image's own, not scaled by its alpha: CoreGraphics only
-     * decodes to premultiplied, so that is undone here.
+     * [image]'s own red channel (premultiplication undone) as an R8 texture, filled on [flush];
+     * null if it cannot be decoded.
      */
     fun stageRedChannel(image: UIImage): MTLTextureProtocol? {
         val cgImage = image.CGImage ?: return null
