@@ -126,9 +126,10 @@ class SourceDataLoaderTest {
         val plain = loadWithGeminiPatch(mapOf("extent" to band()))
         assertThat(plain.gemini().extent).isEqualTo(BandExtentRow(10.0, -20.0, 5.0))
 
-        val profile = JsonArray(listOf(JsonPrimitive(1.0), JsonPrimitive(0.5)))
+        val values = List(BAND_PROFILE_SIZE) { it / 100.0 }
+        val profile = JsonArray(values.map(::JsonPrimitive))
         val profiled = loadWithGeminiPatch(mapOf("extent" to band("profile" to profile)))
-        assertThat(profiled.gemini().extent?.profile).containsExactly(1.0, 0.5).inOrder()
+        assertThat(profiled.gemini().extent?.profile).containsExactlyElementsIn(values).inOrder()
     }
 
     @Test
@@ -233,6 +234,8 @@ class SourceDataLoaderTest {
                 band("profile" to JsonArray(listOf(JsonPrimitive(1.0), JsonPrimitive(-0.1)))),
                 band("half_width" to JsonPrimitive(5.0)),
                 band("profile" to JsonPrimitive(1.0)),
+                band("profile" to JsonArray(List(BAND_PROFILE_SIZE - 1) { JsonPrimitive(1.0) })),
+                band("profile" to JsonArray(List(BAND_PROFILE_SIZE + 1) { JsonPrimitive(1.0) })),
                 band("profile" to JsonArray(emptyList())),
                 band("profile" to JsonArray(listOf(JsonPrimitive("bright")))),
                 JsonPrimitive("band"),

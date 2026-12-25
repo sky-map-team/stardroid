@@ -47,6 +47,9 @@ data class ObjectRow(
     val extent: BandExtentRow? = null,
 )
 
+/** Values in a band profile: one per 5° of longitude around the band, as BandAnchor reads them. */
+const val BAND_PROFILE_SIZE = 72
+
 /** A band extent (the only kind so far), in J2000 degrees. */
 data class BandExtentRow(
     val poleRa: Double,
@@ -173,8 +176,12 @@ data class CatalogData(
                     "'${o.id}' extent half_width_deg out of range: ${e.halfWidthDeg}"
                 }
                 e.profile?.let { profile ->
-                    require(profile.isNotEmpty() && profile.all { it.isFinite() && it >= 0.0 }) {
-                        "'${o.id}' extent profile must be non-empty and non-negative: $profile"
+                    require(profile.size == BAND_PROFILE_SIZE) {
+                        "'${o.id}' extent profile must have $BAND_PROFILE_SIZE values, " +
+                            "not ${profile.size}"
+                    }
+                    require(profile.all { it.isFinite() && it >= 0.0 }) {
+                        "'${o.id}' extent profile must be finite and non-negative: $profile"
                     }
                 }
             }

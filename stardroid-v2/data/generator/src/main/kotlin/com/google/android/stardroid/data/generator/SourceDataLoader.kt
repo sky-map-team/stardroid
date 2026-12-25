@@ -44,7 +44,6 @@ object SourceDataLoader {
     private const val MILKY_WAY_ID = "dso/milky_way"
     private const val MILKY_WAY_PROFILE = "milky_way_profile.csv"
     private const val PROFILE_STEP_DEG = 5
-    private const val PROFILE_SIZE = 360 / PROFILE_STEP_DEG
 
     /** Universal-locale file name; its rows get locale `''` (designations match everywhere). */
     private const val UNIVERSAL = "universal"
@@ -367,8 +366,8 @@ object SourceDataLoader {
     /** Brightness for each 5° of galactic longitude from 0°; row i must cover 5i°. */
     private fun readBandProfile(path: Path): List<Double> {
         val rows = readCsv(path)
-        require(rows.size == PROFILE_SIZE) {
-            "$path needs $PROFILE_SIZE rows, found ${rows.size}"
+        require(rows.size == BAND_PROFILE_SIZE) {
+            "$path needs $BAND_PROFILE_SIZE rows, found ${rows.size}"
         }
         return rows.mapIndexed { i, row ->
             require(row.getValue("l_deg").toInt() == i * PROFILE_STEP_DEG) {

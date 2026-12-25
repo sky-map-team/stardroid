@@ -443,11 +443,12 @@ class CatalogDbGeneratorTest {
     @Test
     fun `an extent profile is stored comma-separated`() {
         val loaded = SourceDataLoader.load(sourceData)
+        val profile = List(BAND_PROFILE_SIZE) { it / 100.0 }
         val profiled =
             loaded.copy(
                 objects =
                     loaded.objects.map { o ->
-                        o.copy(extent = o.extent?.copy(profile = listOf(1.0, 0.5, 0.0)))
+                        o.copy(extent = o.extent?.copy(profile = profile))
                     },
             )
         val out = workDir.resolve("profiled.db")
@@ -457,7 +458,7 @@ class CatalogDbGeneratorTest {
                 "SELECT extent_profile FROM celestial_object WHERE id = 'dso/milky_way'",
                 out,
             ),
-        ).containsExactly("1.0,0.5,0.0")
+        ).containsExactly(profile.joinToString(","))
     }
 
     // --- validation ---
