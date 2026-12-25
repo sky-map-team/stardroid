@@ -113,7 +113,6 @@ def reproject(picture: np.ndarray, rotation: np.ndarray = GALACTIC_TO_PANORAMA,
     cols = round(360 / cell)
     l = cell * (np.arange(cols) + 0.5)
     b = cell_latitudes(max_b, cell)
-    # Four samples a cell.
     samples = [
         sample_panorama(picture, *np.meshgrid(l + dl * cell, b + db * cell), rotation)
         for dl in (-0.25, 0.25)
@@ -205,11 +204,9 @@ def resample(
     fx, fy = x - x0, (y - y0)[:, None]
     x1, y1 = (x0 + 1) % cols, np.minimum(y0 + 1, rows - 1)
     x0 %= cols
-    top = grid[y0][:, x0] * (1 - fx) + grid[y0][:, x1] * fx
-    bottom = grid[y1][:, x0] * (1 - fx) + grid[y1][:, x1] * fx
-    out = top * (1 - fy) + bottom * fy
-    out[:, -1] = out[:, 0]
-    return out
+    top = grid[np.ix_(y0, x0)] * (1 - fx) + grid[np.ix_(y0, x1)] * fx
+    bottom = grid[np.ix_(y1, x0)] * (1 - fx) + grid[np.ix_(y1, x1)] * fx
+    return top * (1 - fy) + bottom * fy
 
 
 def taper(
@@ -233,7 +230,7 @@ def quantise(
     total = np.zeros_like(field)
     for threshold in levels_at:
         if threshold <= 0:
-            raise ValueError("thresholds must be positive")
+            raise ValueError(f"thresholds must be positive: {levels_at}")
         low, high = threshold * (1 - softness), threshold * (1 + softness)
         if high > low:
             t = np.clip((field - low) / (high - low), 0.0, 1.0)
@@ -267,7 +264,10 @@ def profile(
 def profile_csv(values: np.ndarray) -> str:
     step = 360.0 / len(values)
     rows = [f"{i * step:g},{value:.4f}" for i, value in enumerate(values)]
-    comment = "# Mean drawn band level within 10 degrees of the plane, by galactic longitude; max 1."
+    comment = (
+        f"# Mean drawn band level within {PROFILE_MAX_B:g} degrees of the plane, max 1; "
+        f"each row covers galactic longitude l_deg to l_deg + {step:g}."
+    )
     return "\n".join([comment, "l_deg,brightness", *rows]) + "\n"
 
 
@@ -297,15 +297,17 @@ def fetch(cache: Path) -> Path:
         with urllib.request.urlopen(SOURCE_URL, timeout=300) as response:
             with partial.open("wb") as out:
                 shutil.copyfileobj(response, out)
+        if sha256(partial) != SOURCE_SHA256:
+            partial.unlink()
+            raise SystemExit(f"{SOURCE_URL}: checksum mismatch")
         partial.replace(path)
-    if sha256(path) != SOURCE_SHA256:
+    elif sha256(path) != SOURCE_SHA256:
         raise SystemExit(f"{path}: checksum mismatch; delete it and re-run")
     return path
 
 
 def load_brightness(path: Path) -> np.ndarray:
     """Star-free linear luminance of the panorama."""
-    Image.MAX_IMAGE_PIXELS = None
     with Image.open(path) as image:
         working = image.convert("L").resize(WORKING_SIZE, Image.Resampling.BOX)
     return (remove_stars(working) / 255.0) ** 2.2

@@ -1,4 +1,4 @@
-# Mean drawn band level within 10 degrees of the plane, by galactic longitude; max 1.
+# Mean drawn band level within 10 degrees of the plane, max 1; each row covers galactic longitude l_deg to l_deg + 5.
 l_deg,brightness
 0,0.9401
 5,0.9873

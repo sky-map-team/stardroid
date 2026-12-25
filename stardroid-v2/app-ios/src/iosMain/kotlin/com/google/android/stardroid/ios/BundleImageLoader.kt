@@ -15,8 +15,8 @@ import platform.UIKit.UIImage
 
 /**
  * The renderer's images from the app bundle — the iOS twin of Android's `AssetImageLoader`,
- * with the same keys and paths: the Xcode project copies `app/src/main/assets/catalog` and
- * `planets` into the bundle as they are. iOS decodes WebP natively.
+ * with the same keys and paths: the Xcode project copies `app/src/main/assets/catalog`,
+ * `planets` and `sky` into the bundle as they are. iOS decodes WebP natively.
  */
 object BundleImageLoader {
     private val DIRECTORIES =
@@ -32,7 +32,7 @@ object BundleImageLoader {
     internal fun resource(key: String): Pair<String, String>? {
         val directory = DIRECTORIES[key.substringBefore('/', "")] ?: return null
         val name = key.substringAfter('/')
-        if (name.isEmpty() || !name.all { it.isLowerCase() || it.isDigit() || it == '_' }) {
+        if (name.isEmpty() || !name.all { it in 'a'..'z' || it in '0'..'9' || it == '_' }) {
             return null
         }
         return directory to name

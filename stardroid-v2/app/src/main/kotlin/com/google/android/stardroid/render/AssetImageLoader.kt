@@ -17,11 +17,7 @@ import com.google.android.stardroid.render.api.ImageRef
 import java.io.IOException
 
 /**
- * The app-side [ImageRef] resolver for the GLES1 backend: maps the `icon/<name>` namespace
- * (deep-sky type markers, [CatalogLayers.iconFor][com.google.android.stardroid.layers.CatalogLayers])
- * to the bundled `.webp` files under `assets/catalog/icons`, and the `planet/<name>` namespace
- * ([PlanetImages][com.google.android.stardroid.layers.PlanetImages]) to `assets/planets`,
- * and `sky/<name>` (large textures drawn on the celestial sphere) to `assets/sky`.
+ * The app-side [ImageRef] resolver for the GLES1 backend, over the bundled `.webp` assets.
  * Unknown keys and decode failures resolve to `null`, which the backend skips silently (D24).
  *
  * Called on the GL thread; returned bitmaps are owned (and recycled) by the renderer.
@@ -48,7 +44,7 @@ class AssetImageLoader(private val assets: AssetManager) {
         fun assetPath(key: String): String? {
             val directory = DIRECTORIES[key.substringBefore('/', "")] ?: return null
             val name = key.substringAfter('/')
-            if (name.isEmpty() || !name.all { it.isLowerCase() || it.isDigit() || it == '_' }) {
+            if (name.isEmpty() || !name.all { it in 'a'..'z' || it in '0'..'9' || it == '_' }) {
                 return null
             }
             return "$directory/$name.webp"

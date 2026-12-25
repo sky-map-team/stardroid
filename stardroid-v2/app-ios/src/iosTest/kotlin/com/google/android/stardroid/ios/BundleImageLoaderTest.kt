@@ -33,6 +33,7 @@ class BundleImageLoaderTest {
             "sky/a/b",
             "sky/Band",
             "sky/band.webp",
+            "sky/é",
         ).forEach { assertThat(BundleImageLoader.resource(it)).isEqualTo(null) }
     }
 }

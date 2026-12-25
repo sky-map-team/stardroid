@@ -32,6 +32,7 @@ class AssetImageLoaderTest {
             "sky/a/b",
             "sky/Band",
             "sky/band.webp",
+            "sky/é",
         ).forEach { assertThat(assetPath(it)).isNull() }
     }
 }

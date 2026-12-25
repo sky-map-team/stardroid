@@ -20,7 +20,7 @@ and the app credits it on its credits screen.
 
 The tool uses the public 6000×3000 web version; the full-resolution original is not under CC BY.
 It is downloaded once into `.cache/` (git-ignored) and checked against a pinned SHA-256. numpy
-and Pillow are pinned too, so the same input gives the same bytes.
+and Pillow are pinned too, so re-runs on one machine give the same bytes.
 
 Tycho-2 star flux was tried first and dropped: the catalogue is CC BY-NC 3.0 IGO, and its
 picture was weaker.

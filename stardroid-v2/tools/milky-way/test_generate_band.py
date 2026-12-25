@@ -3,6 +3,8 @@
 uv run --with pytest --with numpy==2.3.5 --with pillow==12.0.0 pytest tools/milky-way
 """
 
+import io
+
 import numpy as np
 import pytest
 
@@ -139,3 +141,12 @@ def test_fetch_rejects_a_file_with_the_wrong_checksum(tmp_path):
     (tmp_path / band.SOURCE_NAME).write_bytes(b"not the panorama")
     with pytest.raises(SystemExit):
         band.fetch(tmp_path)
+
+
+def test_fetch_does_not_cache_a_bad_download(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        band.urllib.request, "urlopen", lambda *args, **kwargs: io.BytesIO(b"truncated")
+    )
+    with pytest.raises(SystemExit):
+        band.fetch(tmp_path)
+    assert not list(tmp_path.iterdir())
