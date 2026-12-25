@@ -68,14 +68,15 @@ class ShaderProgram private constructor(
         const val COMMON_ASSET = "shaders/common.glsl"
 
         /** Every program this backend compiles at surface creation. */
-        val PROGRAM_NAMES = listOf("point", "line", "sprite", "skyquad", "ground", "sky", "scrim")
+        val PROGRAM_NAMES =
+            listOf("point", "line", "skypatch", "sprite", "skyquad", "ground", "sky", "scrim")
 
         /**
          * Compiles and links `shaders/[name].vert` and `shaders/[name].frag` from [assets].
          *
          * The version directive and [COMMON_ASSET] are prepended here rather than repeated in
          * every file: `#version` must be the first line, so a literal include would have to come
-         * after it in each of fourteen sources, and one file drifting out of step with the rest
+         * after it in every one of them, and one file drifting out of step with the rest
          * is the kind of bug that shows up on one driver and nowhere else.
          *
          * @throws IllegalStateException if either stage fails to compile or the program fails to

@@ -46,6 +46,9 @@ targets:
       - path: ../../app/src/main/assets/catalog
         type: folder
         buildPhase: resources
+      - path: ../../app/src/main/assets/sky
+        type: folder
+        buildPhase: resources
       # The object cards' photos, read by name (rememberCelestialImage).
       - path: ../../app/src/main/assets/celestial_images
         type: folder

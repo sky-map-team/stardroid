@@ -220,4 +220,13 @@ class ShaderConstantParityTest {
         // ObjectFade.alpha is computed in Kotlin for both backends; the shader only multiplies.
         assertThat(source("skyquad.frag")).contains("texel.a * uAlpha")
     }
+
+    @Test
+    fun `the patch shader applies SkyPatch's opacity and no night factor of its own`() {
+        // SkyPatch.drawnOpacity has already halved it, so a second factor here would quarter it.
+        val patch = source("skypatch.frag")
+        assertThat(patch)
+            .contains("applyNightMode(vec4(uTint.rgb, coverage * uTint.a * uOpacity), uNightMode)")
+        assertThat(patch).doesNotContainMatch("const\\s+float")
+    }
 }
