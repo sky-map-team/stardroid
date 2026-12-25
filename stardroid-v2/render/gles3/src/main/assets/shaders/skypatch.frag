@@ -4,8 +4,9 @@ in vec2 vUv;
 
 // Coverage in the red channel; the texture is R8, so there is no other.
 uniform sampler2D uTexture;
+// Straight (not premultiplied) RGBA, before the night-mode shift.
 uniform vec4 uTint;
-// SkyPatch.drawnOpacity: clamped and already halved in night mode, on the CPU.
+// SkyPatch.drawnOpacity: clamped to [0, 1] and already halved in night mode, on the CPU.
 uniform float uOpacity;
 uniform bool uNightMode;
 

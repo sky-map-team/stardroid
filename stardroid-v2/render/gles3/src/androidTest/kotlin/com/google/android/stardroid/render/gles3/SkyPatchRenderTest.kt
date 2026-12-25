@@ -117,7 +117,7 @@ class SkyPatchRenderTest {
     }
 
     @Test
-    fun aPatchCoversItsLayersLinesAndNothingElse() {
+    fun aPatchDrawsAfterItsLayersLinesAndBeforeItsImagesPointsAndLabels() {
         val green = Rgba(0f, 1f, 0f)
         val center = Vector3.UNIT_Y
         val red = patch(tint = Rgba(1f, 0f, 0f))
@@ -159,7 +159,9 @@ class SkyPatchRenderTest {
     @Test
     fun patchesComeBackAfterContextLoss() {
         render(patch())
+        target.recreateContext()
         renderer.onSurfaceCreated(target.gl10, null)
+        renderer.onSurfaceChanged(target.gl10, SIZE, SIZE)
         assertPixel(draw().at(UP), TINT, alpha = 1.0)
     }
 
