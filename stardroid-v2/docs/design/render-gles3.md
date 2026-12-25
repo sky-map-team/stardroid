@@ -213,7 +213,8 @@ Small, and deliberately so:
 3. `sprite.vert/frag` — instanced screen-space quads; serves icons **and** labels (labels bind an
    `R8` atlas and modulate by colour; icons bind RGBA and modulate by tint). One shader, two
    configurations.
-4. `skyquad.vert/frag` — world-space textured quads: images, and later the constellation patches.
+4. `skyquad.vert/frag` — world-space textured quads: images. Sky patches are a mesh, not a quad, so
+   they have a program of their own, `skypatch.vert/frag` (§7.3).
 5. `glow.vert/frag` — additive gradient bands.
 6. `sky.vert/frag` — the gradient dome.
 
@@ -359,7 +360,7 @@ could not wait for a separate slice.
 | --- | --- | --- |
 | §7.1 Sky gradient | Mostly built | Preetham per pixel, twilight (warm band, Earth's shadow, Belt of Venus), linear-space tone map and dither: §10.1. **Not built:** moonlight, light pollution, and driving `magnitudeLimit` from sky brightness (§10.2). |
 | §7.2 Horizon and ground | Partly built | A translucent ground with a depth cue (§10.3), which also subsumes "the glow, properly". **Not built:** the horizon profile, extinction and refraction. |
-| §7.3 Constellation art | Not built | Needs the spherical patch primitive; this is where the unused indexed-mesh helpers in `Mesh` would be used. |
+| §7.3 Constellation art | Not built | The spherical patch primitive it needs is drawn (`SkyPatchDrawer`); the art is not made. |
 | §7.4 Lunar eclipses | Built | The CPU version on GLES1 (D106) and a per-pixel version on GLES3 (`eclipseTint` in `common.glsl`, used by `skyquad.frag`). |
 | §8.14 Night mode | Built, but as a uniform | Not a post-process: `applyNightMode` is one function and one `bool` uniform, and each image keeps a single texture. |
 | §8.15 Label halos | Built | §10.1 item 2. |
@@ -509,6 +510,13 @@ as an art project with a rendering component, not the reverse.
 is on its KDoc), plus per-figure anchor data in the catalog, with the three-star registration done
 on the CPU when the `SkyPatchMesh` is built. This is the single clearest example of why §6
 recommends retiring GLES1 rather than dual-implementing.
+
+**How it is drawn:** `SkyPatchDrawer`, an indexed mesh per patch, between a layer's lines and its
+glow-only points. Meshes are cached by identity and carry over when a scene is resubmitted, so a new
+opacity or tint is only a uniform. The image's red channel is uploaded as `R8`, through a second
+`TextureCache` of that format: a quarter of the RGBA cost, with its own byte budget. Night mode's
+halved opacity comes from `SkyPatch.drawnOpacity` on the CPU, so the shader has no constant to keep
+in step.
 
 ### 7.4 Lunar eclipses
 

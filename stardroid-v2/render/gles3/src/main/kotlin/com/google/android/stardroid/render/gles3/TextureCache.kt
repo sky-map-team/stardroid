@@ -32,11 +32,14 @@ import com.google.android.stardroid.render.api.ImageRef
  *
  * @param loader resolves an [ImageRef] to a [Bitmap], or null if it is unavailable, in which case
  *   the image is silently skipped (D24). The returned bitmap is recycled here.
+ * @param format how images are stored. One per cache, so a ref wanted in two formats gets a texture
+ *   from each cache rather than whichever format was asked for first.
  * @param byteBudget soft ceiling on estimated GPU texture bytes.
  */
 class TextureCache(
     private val loader: (ImageRef) -> Bitmap?,
     private val gl: GlState,
+    private val format: TextureFormat = TextureFormat.RGBA,
     private val byteBudget: Long = DEFAULT_BYTE_BUDGET,
 ) {
     private class Entry {
@@ -63,8 +66,8 @@ class TextureCache(
             entry.loadFailed = true
             return
         }
-        entry.textureId = uploadRgbaTexture(bitmap)
-        entry.bytes = textureByteSize(bitmap)
+        entry.textureId = format.upload(gl, bitmap)
+        entry.bytes = format.byteSize(bitmap)
         totalBytes += entry.bytes
         bitmap.recycle()
         evict(keep = ref)

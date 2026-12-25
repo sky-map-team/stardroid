@@ -47,8 +47,9 @@ class SkyPatchMesh(val vertices: FloatArray, val indices: IntArray) {
  * [ImagePrimitive] (sky-legibility.md §6.4). GLES3 and Metal draw it; GLES1 ignores it.
  *
  * The contract every drawing backend follows:
- * - [image] is coverage in its **red channel**; other channels are ignored. Each pixel has
- *   [tint]'s colour (night-mode transformed like any other) and alpha
+ * - [image] is coverage in its **red channel**; other channels are ignored. Ship it opaque, as
+ *   a decoder may premultiply red by alpha. Each pixel has [tint]'s colour (night-mode
+ *   transformed like any other) and alpha
  *   `red * tint.a * opacity`, blended over what is already there;
  * - within a layer the order is lines → patches → glow-only points → images → points → labels,
  *   patches in list order;

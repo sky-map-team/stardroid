@@ -80,6 +80,7 @@ import java.util.concurrent.atomic.AtomicLong
 import javax.microedition.khronos.egl.EGLConfig
 import javax.microedition.khronos.opengles.GL10
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -88,13 +89,14 @@ import kotlin.math.sin
 /**
  * Development-only activity: drives [GLSkyRenderer] with the real bundled catalog (slice 4d) —
  * the three [CatalogLayers] instances read from the generated `skymap.db` — plus the slice-6
- * computed layers (grid, ecliptic, horizon, solar system). [TestScene]'s synthetic scenes remain
- * for benchmark mode only. It also serves as the D19 perf-gate harness.
+ * computed layers (grid, ecliptic, horizon, solar system) and [TestScene]'s sky patches, which
+ * only GLES3 draws ([EXTRA_BACKEND]). The other synthetic scenes are for benchmark mode only. It
+ * also serves as the D19 perf-gate harness.
  *
  * **What it exercises that unit tests cannot:** the GL resource lifecycle (texture upload,
- * atlas build, context loss/recreate on backgrounding), the draw order (lines → images →
- * points → icons → labels), [RenderConnector]'s RENDERMODE_WHEN_DIRTY trigger, and the whole
- * DB-to-pixels path (Room flows → [CatalogLayers] mappings → GL).
+ * atlas build, context loss/recreate on backgrounding), the draw order (lines → patches →
+ * images → points → icons → labels), [RenderConnector]'s RENDERMODE_WHEN_DIRTY trigger, and the
+ * whole DB-to-pixels path (Room flows → [CatalogLayers] mappings → GL).
  *
  * **Benchmark mode:** launch with intent extra [EXTRA_BENCHMARK] = true to switch to
  * RENDERMODE_CONTINUOUSLY for FPS measurement with [TestScene]'s synthetic 100k-star scene —
@@ -269,6 +271,7 @@ class RendererTestActivity : Activity() {
         } else {
             startCatalogLayers()
             startComputedLayers()
+            connector.submit(TestScene.PATCHES_LAYER, TestScene.buildPatchScene())
             requestLocation()
         }
         connector.setCamera(camera)
@@ -521,7 +524,10 @@ class RendererTestActivity : Activity() {
         connector.setCamera(camera)
     }
 
-    /** The full synthetic scene: the 100k-point D19 stress load plus every primitive type. */
+    /**
+     * The synthetic scene: the 100k-point D19 stress load plus every primitive type both backends
+     * draw. Sky patches are left out so the measurements stay comparable.
+     */
     private fun submitBenchmarkScene() {
         connector.submit(TestScene.STARS_LAYER, TestScene.buildStarsScene())
         connector.submit(TestScene.GRID_LAYER, TestScene.buildGridScene())
@@ -638,6 +644,7 @@ class RendererTestActivity : Activity() {
     private fun resolveImage(ref: ImageRef): Bitmap? =
         when (ref) {
             TestImageRef.PLANET -> buildPlanetBitmap()
+            TestImageRef.PATCH -> buildPatchBitmap()
             else -> null
         }
 
@@ -647,6 +654,20 @@ class RendererTestActivity : Activity() {
         val canvas = Canvas(bmp)
         val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply { color = Color.WHITE }
         canvas.drawCircle(size / 2f, size / 2f, size / 2f - 1f, paint)
+        return bmp
+    }
+
+    /** An east-west band, brightest a third of the way down so a flipped texture shows. */
+    private fun buildPatchBitmap(): Bitmap {
+        val size = 64
+        val peak = size / 3
+        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        for (y in 0 until size) {
+            val span = if (y < peak) peak else size - peak
+            val distance = abs(y - peak) / span.toFloat()
+            val coverage = (255 * (1f - distance)).toInt()
+            for (x in 0 until size) bmp.setPixel(x, y, Color.rgb(coverage, coverage, coverage))
+        }
         return bmp
     }
 

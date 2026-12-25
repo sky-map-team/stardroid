@@ -35,6 +35,12 @@ class OffscreenTarget(
 
     fun bind() = GLES30.glBindFramebuffer(GLES30.GL_FRAMEBUFFER, fbo)
 
+    /** Loses the EGL context and every GL object in it, then sets the target up in a new one. */
+    fun recreateContext() {
+        after()
+        before()
+    }
+
     // ExternalResource skips after() when this throws, so release the context ourselves.
     override fun before() {
         val ctx =
