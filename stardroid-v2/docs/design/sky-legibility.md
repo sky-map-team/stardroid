@@ -497,6 +497,11 @@ Objects group of the Layers sheet, after Deep sky. Default on: it follows the li
 presets or Auto land, a city sky hides it without a setting. Not drawn over the camera feed,
 where a grey band adds nothing.
 
+It sits behind the Remote Config experiment `milky_way_enabled` (`Experiment.MILKY_WAY`), which
+also gates the search highlight and the tap (§6.2). With it off there is no layer and no row. It
+is on by default while it is tested, and is to be switched off before the Euclid launch. The
+search anchor rule is not gated.
+
 Not in the Deep sky layer, and not in Sky coloring:
 
 1. **Draw order is per layer.** Layers draw in `LayerScene.depth` order (grid 0, constellations
@@ -741,10 +746,10 @@ Can start before phase D; it needs nothing from it.
 | # | Task | What it delivers | Notes |
 |---|---|---|---|
 | W20 | Milky Way anchor rule | Searching "Milky Way" points at the brightest stretch of the band that is well up, not the galactic centre. | Band extent on `dso/milky_way` (catalog schema gains an optional extent). The brightness profile from `source-data/milky_way_profile.csv` is in the catalog's band extent (W22b, issue 1670), so the anchor uses real brightness once search wiring lands; until then search points at the object's fixed position (the galactic centre). No rendering. Anchor maths done, wiring in a later PR. The extent is in the catalog (schema 5, issue 1664). |
-| W21 | Sky patch primitive | A textured mesh on the sphere, drawn on GLES3 and Metal. Seen only in the renderer test activity. | `:render:api` primitive and parity tests; mirror the shader in `.metal`. W21a, the primitive and test scene, lands first so the two backends can be built in parallel. W21b, GLES3 (`SkyPatchDrawer`), is built. |
+| W21 | Sky patch primitive | A textured mesh on the sphere, drawn on GLES3 and Metal. Seen only in the renderer test activity. | `:render:api` primitive and parity tests; mirror the shader in `.metal`. **Done.** `SkyPatchPrimitive`, drawn by GLES3 (`SkyPatchDrawer`) and Metal. |
 | W22 | Band texture tool | `tools/` script: ESO panorama eso0932a, stars removed, smoothed and quantised to a single-channel band texture, plus a brightness profile by longitude. **No visible change.** | **Done.** `tools/milky-way/`; `assets/sky/milky_way_band.webp` and `source-data/milky_way_profile.csv`, loadable as `sky/milky_way_band`. The WebP is grey stored as RGB (R = G = B): consumers read the red channel. Classified `[third-party]`, credit ESO/S. Brunier, CC BY 4.0. Tycho-2 was dropped as CC BY-NC 3.0 IGO. |
 | W22b | Band profile in the catalog | The generator reads `source-data/milky_way_profile.csv` into `dso/milky_way`'s band extent. **No visible change.** | **Done** (issue 1670). No schema change; the CSV reader skips `#` comment lines. |
-| W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | Depth below the grid; night mode halves opacity (§8.3); not drawn over the camera. |
+| W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | **Done.** `MilkyWayLayer`, depth −10, behind the `milky_way_enabled` experiment (§6.3); night mode halves opacity (§8.3); not drawn over the camera. |
 | W24 | Search highlight for extents | A searched Milky Way pulses, and manual mode frames it. | Outline in `SearchPinLayer` from the extent; drawn while held even with the layer off. |
 | W25 | Tap the band | Tapping empty sky on the band opens the Milky Way card. | First rung of the §6.2 tap fallback. |
 
