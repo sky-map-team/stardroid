@@ -23,20 +23,19 @@ import java.io.IOException
  * screen when `logcat` isn't reachable.
  */
 object DiagnosticsLog {
+    // The framework logs these on nearly every frame on some devices (seen on Android 17),
+    // which left a 200-line report covering under two seconds.
+    private val noise = listOf("setRequestedFrameRate", "setFrameRateCategory")
+
     fun recentLines(maxLines: Int = 200): List<String> =
         try {
+            // No `-t`: it would cut to the last N lines before the noise is filtered out.
             val process =
-                ProcessBuilder(
-                    "logcat",
-                    "-d",
-                    "-t",
-                    maxLines.toString(),
-                    "--pid",
-                    Process.myPid().toString(),
-                )
+                ProcessBuilder("logcat", "-d", "--pid", Process.myPid().toString())
                     .redirectErrorStream(true)
                     .start()
-            val lines = process.inputStream.bufferedReader().use { it.readLines() }
+            val lines =
+                process.inputStream.bufferedReader().useLines { lastUseful(it, maxLines) }
             process.waitFor()
             lines
         } catch (e: IOException) {
@@ -44,4 +43,17 @@ object DiagnosticsLog {
         } catch (e: SecurityException) {
             emptyList()
         }
+
+    internal fun lastUseful(
+        lines: Sequence<String>,
+        maxLines: Int,
+    ): List<String> {
+        val kept = ArrayDeque<String>()
+        for (line in lines) {
+            if (noise.any { it in line }) continue
+            kept.addLast(line)
+            if (kept.size > maxLines) kept.removeFirst()
+        }
+        return kept.toList()
+    }
 }
