@@ -13,13 +13,13 @@ import android.opengl.GLES30
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.FloatBuffer
-import java.nio.ShortBuffer
+import java.nio.IntBuffer
 
 /** Bytes in a `float`, for stride and offset arithmetic. */
 const val FLOAT_BYTES = 4
 
-/** Bytes in a `short`, for index-buffer arithmetic. */
-const val SHORT_BYTES = 2
+/** Bytes in an `int`, for index-buffer arithmetic. */
+const val INT_BYTES = 4
 
 /** A native-order direct [FloatBuffer] of [size] floats, ready for a GL upload. */
 fun directFloatBuffer(size: Int): FloatBuffer =
@@ -28,12 +28,12 @@ fun directFloatBuffer(size: Int): FloatBuffer =
         .order(ByteOrder.nativeOrder())
         .asFloatBuffer()
 
-/** A native-order direct [ShortBuffer] of [size] shorts, ready for a GL upload. */
-fun directShortBuffer(size: Int): ShortBuffer =
+/** A native-order direct [IntBuffer] of [size] ints, ready for a GL upload. */
+fun directIntBuffer(size: Int): IntBuffer =
     ByteBuffer
-        .allocateDirect(size * SHORT_BYTES)
+        .allocateDirect(size * INT_BYTES)
         .order(ByteOrder.nativeOrder())
-        .asShortBuffer()
+        .asIntBuffer()
 
 /**
  * A vertex array object and the buffer objects it owns.
@@ -94,17 +94,20 @@ class Mesh(
             )
         }
 
-        /** Uploads [data]'s first [shorts] shorts into [buffer] as a static element buffer. */
+        /**
+         * Uploads [data]'s first [ints] ints into [buffer] as a static element buffer, to be
+         * drawn as `GL_UNSIGNED_INT`. The binding is recorded in the bound VAO.
+         */
         fun uploadIndices(
             buffer: Int,
-            data: ShortBuffer,
-            shorts: Int,
+            data: IntBuffer,
+            ints: Int,
         ) {
             data.position(0)
             GLES30.glBindBuffer(GLES30.GL_ELEMENT_ARRAY_BUFFER, buffer)
             GLES30.glBufferData(
                 GLES30.GL_ELEMENT_ARRAY_BUFFER,
-                shorts * SHORT_BYTES,
+                ints * INT_BYTES,
                 data,
                 GLES30.GL_STATIC_DRAW,
             )

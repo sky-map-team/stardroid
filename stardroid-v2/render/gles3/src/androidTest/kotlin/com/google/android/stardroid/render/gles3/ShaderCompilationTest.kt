@@ -74,6 +74,19 @@ class ShaderCompilationTest {
     }
 
     @Test
+    fun theSkyPatchProgramDeclaresWhatTheDrawerBinds() {
+        val assets = InstrumentationRegistry.getInstrumentation().context.assets
+        val program = ShaderProgram.fromAssets(assets, "skypatch")
+        for (attrib in listOf("aPos", "aUv")) {
+            assertThat(program.attrib(attrib)).isAtLeast(0)
+        }
+        for (uniform in listOf("uViewProj", "uTexture", "uTint", "uOpacity", "uNightMode")) {
+            assertThat(program.uniform(uniform)).isAtLeast(0)
+        }
+        program.release()
+    }
+
+    @Test
     fun thePointProgramDeclaresTheAttributesTheDrawerBinds() {
         val assets = InstrumentationRegistry.getInstrumentation().context.assets
         val program = ShaderProgram.fromAssets(assets, "point")

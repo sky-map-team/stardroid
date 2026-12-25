@@ -30,6 +30,8 @@ import platform.CoreGraphics.CGBitmapContextCreateImage
 import platform.CoreGraphics.CGColorSpaceCreateDeviceRGB
 import platform.CoreGraphics.CGColorSpaceRelease
 import platform.CoreGraphics.CGContextFillEllipseInRect
+import platform.CoreGraphics.CGContextFillRect
+import platform.CoreGraphics.CGContextRef
 import platform.CoreGraphics.CGContextRelease
 import platform.CoreGraphics.CGContextSetRGBFillColor
 import platform.CoreGraphics.CGImageAlphaInfo
@@ -52,6 +54,7 @@ import platform.UIKit.UIScreen
 import platform.UIKit.UITapGestureRecognizer
 import platform.UIKit.UIViewController
 import platform.darwin.NSObject
+import kotlin.math.abs
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -60,11 +63,10 @@ import kotlin.math.sin
  * Metal backend drawing the shared seeded [TestScene] in an `MTKView`, with the same camera, so the
  * two platforms can be compared side by side.
  *
- * It draws every test layer: stars, grid, planet and labels. Drag to look around, pinch to zoom,
- * tap to cycle the render state (night sky, daytime sky,
- * twilight, night mode). Swift only has to host [viewController], and must keep this object alive
- * as long as it shows it: the view's delegate and the gesture targets are weak references, held
- * here.
+ * It draws every test layer: sky patches, stars, grid, planet and labels. Drag to look around,
+ * pinch to zoom, tap to cycle the render state (night sky, daytime sky, twilight, night mode).
+ * Swift only has to host [viewController], and must keep this object alive as long as it shows it:
+ * the view's delegate and the gesture targets are weak references, held here.
  */
 @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
 class RendererHarness {
@@ -73,7 +75,13 @@ class RendererHarness {
         MetalSkyRenderer(
             device,
             density = UIScreen.mainScreen.scale.toFloat(),
-            imageLoader = { ref -> if (ref == TestImageRef.PLANET) syntheticPlanet() else null },
+            imageLoader = { ref ->
+                when (ref) {
+                    TestImageRef.PLANET -> syntheticPlanet()
+                    TestImageRef.PATCH -> syntheticPatch()
+                    else -> null
+                }
+            },
         )
     private val drawLoop = DrawLoop(renderer, device.newCommandQueue() ?: error("no command queue"))
     private val gestures = Gestures()
@@ -97,6 +105,7 @@ class RendererHarness {
         view.addGestureRecognizer(UITapGestureRecognizer(gestures, NSSelectorFromString("tap:")))
         viewController.view = view
 
+        renderer.submit(TestScene.PATCHES_LAYER, TestScene.buildPatchScene())
         renderer.submit(TestScene.STARS_LAYER, TestScene.buildStarsScene())
         renderer.submit(TestScene.GRID_LAYER, TestScene.buildGridScene())
         renderer.submit(TestScene.IMAGES_LAYER, TestScene.buildImagesScene())
@@ -184,7 +193,30 @@ class RendererHarness {
 
     private companion object {
         /** Android's harness planet, drawn the same way: a white disc filling a 64 px square. */
-        fun syntheticPlanet(): UIImage {
+        fun syntheticPlanet(): UIImage =
+            syntheticImage { context, px ->
+                CGContextSetRGBFillColor(context, 1.0, 1.0, 1.0, 1.0)
+                CGContextFillEllipseInRect(context, CGRectMake(1.0, 1.0, px - 2.0, px - 2.0))
+            }
+
+        /**
+         * Android's harness patch, drawn the same way: a band of coverage peaking a third of the
+         * way down from the north edge, so a flipped image shows.
+         */
+        fun syntheticPatch(): UIImage =
+            syntheticImage { context, px ->
+                val peak = px / 3
+                for (y in 0 until px) {
+                    val span = if (y < peak) peak else px - peak
+                    val gray = 1.0 - abs(y - peak) / span.toDouble()
+                    CGContextSetRGBFillColor(context, gray, gray, gray, 1.0)
+                    // CoreGraphics counts rows from the bottom.
+                    val row = px - 1.0 - y
+                    CGContextFillRect(context, CGRectMake(0.0, row, px.toDouble(), 1.0))
+                }
+            }
+
+        private fun syntheticImage(draw: (CGContextRef?, Int) -> Unit): UIImage {
             val px = 64
             val colorSpace = CGColorSpaceCreateDeviceRGB()
             val rgba =
@@ -199,8 +231,7 @@ class RendererHarness {
                     colorSpace,
                     rgba,
                 )
-            CGContextSetRGBFillColor(context, 1.0, 1.0, 1.0, 1.0)
-            CGContextFillEllipseInRect(context, CGRectMake(1.0, 1.0, px - 2.0, px - 2.0))
+            draw(context, px)
             val cgImage = CGBitmapContextCreateImage(context)
             val image = UIImage.imageWithCGImage(cgImage)
             CGImageRelease(cgImage)

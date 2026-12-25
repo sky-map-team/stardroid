@@ -216,6 +216,19 @@ class SourceDataLoaderTest {
     }
 
     @Test
+    fun `a negative band profile value fails naming the object`() {
+        val values = List(BAND_PROFILE_SIZE) { JsonPrimitive(1.0) }.toMutableList()
+        values[7] = JsonPrimitive(-0.1)
+        val error =
+            runCatching {
+                loadWithGeminiPatch(mapOf("extent" to band("profile" to JsonArray(values))))
+            }.exceptionOrNull()
+        assertThat(error).isInstanceOf(IllegalArgumentException::class.java)
+        assertThat(error).hasMessageThat().contains("finite and non-negative")
+        assertThat(error).hasMessageThat().contains(gemini)
+    }
+
+    @Test
     fun `a malformed extent fails naming the object`() {
         val bad =
             listOf(
@@ -231,7 +244,6 @@ class SourceDataLoaderTest {
                 band("half_width_deg" to JsonPrimitive(-5.0)),
                 band("half_width_deg" to JsonPrimitive(90.5)),
                 band("pole_dec" to JsonPrimitive(-91.0)),
-                band("profile" to JsonArray(listOf(JsonPrimitive(1.0), JsonPrimitive(-0.1)))),
                 band("half_width" to JsonPrimitive(5.0)),
                 band("profile" to JsonPrimitive(1.0)),
                 band("profile" to JsonArray(List(BAND_PROFILE_SIZE - 1) { JsonPrimitive(1.0) })),
