@@ -508,15 +508,15 @@ as an art project with a rendering component, not the reverse.
 
 **API extension:** `SkyPatchPrimitive` in `:render:api` (sky-legibility.md §6.4; the draw contract
 is on its KDoc), plus per-figure anchor data in the catalog, with the three-star registration done
-on the CPU when the `SkyPatchMesh` is built.
+on the CPU when the `SkyPatchMesh` is built. This is the single clearest example of why §6
+recommends retiring GLES1 rather than dual-implementing.
 
 **How it is drawn:** `SkyPatchDrawer`, an indexed mesh per patch, between a layer's lines and its
 glow-only points. Meshes are cached by identity and carry over when a scene is resubmitted, so a new
 opacity or tint is only a uniform. The image's red channel is uploaded as `R8`, through a second
 `TextureCache` of that format: a quarter of the RGBA cost, with its own byte budget. Night mode's
 halved opacity comes from `SkyPatch.drawnOpacity` on the CPU, so the shader has no constant to keep
-in step. This is the single clearest example of why §6
-recommends retiring GLES1 rather than dual-implementing.
+in step.
 
 ### 7.4 Lunar eclipses
 
