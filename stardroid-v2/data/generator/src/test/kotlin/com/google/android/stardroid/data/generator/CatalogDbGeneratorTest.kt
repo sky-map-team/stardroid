@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.data.generator
 
+import com.google.android.stardroid.astronomy.BAND_PROFILE_SIZE
 import com.google.common.truth.Truth.assertThat
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
@@ -434,20 +435,21 @@ class CatalogDbGeneratorTest {
         assertThat(
             queryStrings(
                 "SELECT extent_kind || ' ' || extent_pole_ra || ' ' || extent_pole_dec || ' ' || " +
-                    "extent_half_width || ' ' || COALESCE(extent_profile, 'none') " +
+                    "extent_half_width || ' ' || SUBSTR(extent_profile, 1, 12) " +
                     "FROM celestial_object WHERE id = 'dso/milky_way'",
             ),
-        ).containsExactly("band 192.859 27.128 10.0 none")
+        ).containsExactly("band 192.859 27.128 10.0 0.9401,0.987")
     }
 
     @Test
     fun `an extent profile is stored comma-separated`() {
         val loaded = SourceDataLoader.load(sourceData)
+        val profile = List(BAND_PROFILE_SIZE) { it / 100.0 }
         val profiled =
             loaded.copy(
                 objects =
                     loaded.objects.map { o ->
-                        o.copy(extent = o.extent?.copy(profile = listOf(1.0, 0.5, 0.0)))
+                        o.copy(extent = o.extent?.copy(profile = profile))
                     },
             )
         val out = workDir.resolve("profiled.db")
@@ -457,7 +459,7 @@ class CatalogDbGeneratorTest {
                 "SELECT extent_profile FROM celestial_object WHERE id = 'dso/milky_way'",
                 out,
             ),
-        ).containsExactly("1.0,0.5,0.0")
+        ).containsExactly(profile.joinToString(","))
     }
 
     // --- validation ---
