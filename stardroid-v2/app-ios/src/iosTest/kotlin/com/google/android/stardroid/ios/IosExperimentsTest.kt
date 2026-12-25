@@ -16,12 +16,17 @@ import kotlin.test.Test
 
 class IosExperimentsTest {
     private class Server(
-        private val cloudForecast: Boolean?,
+        private val cloudForecast: Boolean? = null,
+        private val milkyWay: Boolean? = null,
     ) : FlagSource {
         override val canFetch = true
 
         override fun serverValue(key: String) =
-            cloudForecast.takeIf { key == Experiment.CLOUD_FORECAST.key }
+            when (key) {
+                Experiment.CLOUD_FORECAST.key -> cloudForecast
+                Experiment.MILKY_WAY.key -> milkyWay
+                else -> null
+            }
 
         override fun serverText(key: String): String? = null
 
@@ -36,7 +41,17 @@ class IosExperimentsTest {
     @Test
     fun theCloudForecastIsOffUntilTheServerTurnsItOn() {
         assertThat(iosExperiments(NoFlagSource).isEnabled(Experiment.CLOUD_FORECAST)).isFalse()
-        assertThat(iosExperiments(Server(null)).isEnabled(Experiment.CLOUD_FORECAST)).isFalse()
-        assertThat(iosExperiments(Server(true)).isEnabled(Experiment.CLOUD_FORECAST)).isTrue()
+        assertThat(iosExperiments(Server()).isEnabled(Experiment.CLOUD_FORECAST)).isFalse()
+        assertThat(
+            iosExperiments(Server(cloudForecast = true)).isEnabled(Experiment.CLOUD_FORECAST),
+        ).isTrue()
+    }
+
+    // On only while it is tested: change with ExperimentConfig.MILKY_WAY_DEFAULT.
+    @Test
+    fun theMilkyWayIsOnUntilTheServerTurnsItOff() {
+        assertThat(iosExperiments(Server()).isEnabled(Experiment.MILKY_WAY)).isTrue()
+        assertThat(iosExperiments(Server(milkyWay = false)).isEnabled(Experiment.MILKY_WAY))
+            .isFalse()
     }
 }

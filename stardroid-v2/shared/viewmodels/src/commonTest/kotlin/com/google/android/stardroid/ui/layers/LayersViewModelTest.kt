@@ -57,9 +57,7 @@ class LayersViewModelTest {
                 )
             runCurrent()
             assertThat(vm.toggles.value.map { it.id })
-                .containsExactlyElementsIn(
-                    rowsWithExperimentsOff,
-                )
+                .containsExactlyElementsIn(rowsWithExperimentsOff)
                 .inOrder()
             for (toggle in vm.toggles.value) {
                 assertThat(toggle.enabled).isEqualTo(LayerRegistry.defaultEnabled(toggle.id))

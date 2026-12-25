@@ -70,7 +70,10 @@ enum class Experiment(val key: String) {
     /** The Tonight sheet's cloud forecast, its setting and its requests (cloud-forecast.md). */
     CLOUD_FORECAST("cloud_forecast_enabled"),
 
-    /** The Milky Way band, its Layers-sheet row, search highlight and tap (sky-legibility.md §6). */
+    /**
+     * The Milky Way band and its Layers-sheet row; its search highlight and tap will be gated too
+     * when they land (sky-legibility.md §6).
+     */
     MILKY_WAY("milky_way_enabled"),
 }
 

@@ -497,10 +497,10 @@ Objects group of the Layers sheet, after Deep sky. Default on: it follows the li
 presets or Auto land, a city sky hides it without a setting. Not drawn over the camera feed,
 where a grey band adds nothing.
 
-It sits behind the Remote Config experiment `milky_way_enabled` (`Experiment.MILKY_WAY`), which
-also gates the search highlight and the tap (§6.2). With it off there is no layer and no row. It
-is on by default while it is tested, and is to be switched off before the Euclid launch. The
-search anchor rule is not gated.
+It sits behind the Remote Config experiment `milky_way_enabled` (`Experiment.MILKY_WAY`). With it
+off there is no layer and no row. The search highlight and the tap (§6.2) will be gated by it too
+when they land; the search anchor rule is not gated. It is on by default while it is tested, and
+is to be switched off before the Euclid launch.
 
 Not in the Deep sky layer, and not in Sky coloring:
 
