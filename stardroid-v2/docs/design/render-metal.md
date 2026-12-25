@@ -1,7 +1,7 @@
 # Detailed Design: `:render:metal` — the Metal backend (iOS)
 
 **Status: IN PROGRESS** — slices 2a–2d built: everything `:render:gles3` draws (stars, lines,
-the sky dome and the ground below the horizon, camera scrim, images with phase and eclipse, icons, labels), offscreen render
+the sky dome and the ground below the horizon, camera scrim, sky patches, images with phase and eclipse, icons, labels), offscreen render
 tests, and an iOS harness app. The on-device perf gate remains (§6). D128.
 
 `:render:metal` is the iOS `SkyRenderer`: an iOS-only Kotlin Multiplatform module that calls
@@ -30,6 +30,7 @@ counts), Xcode's build-time shader compilation, and contributors who know only S
 | `SkyProjection` / `Matrix4` — the byte-identical view-projection matrix | `MetalPipelines` — the shader library and one pipeline state per program |
 | `PointVertices`, `LineStrips` — each primitive type's vertex data, pure and tested; `GroundRamp`, `MoonShading` — the golden references the sky, ground and image shaders transcribe | `shaders/*.metal` — Metal Shading Language |
 | `ImageQuad` — an image's per-frame drawn size (FOV cull + `SizeFloor`), quad half-axes, and texture-space lit-limb and shadow vectors | `MetalTextures` — images decoded into staging buffers, copied into textures ahead of the frame's render pass |
+| `SkyPatch` — whether a sky patch draws, and at what opacity | `skypatch.metal` — the mesh, tinted by its image's red channel |
 | `ImageCache` — reference-counted, byte-budgeted texture bookkeeping with the GPU calls passed in | `MetalInterop` — Kotlin arrays into Metal buffers |
 | `LabelAtlas` — measure, pack and rasterize a layer's labels into coverage pages; `LabelFrame` — per frame: cull, project, offset, declutter, fade, emit glyph quads | `UIKitGlyphRasterizer` — the one label step that is platform code: UIKit string drawing into an alpha-only bitmap |
 | `IconSprites` — icon quads per frame, one run per image; `SpriteInstances` — the instance buffer, in runs; `ScreenSpace` — frustum and pixels-per-degree | `sprite.metal` — icons and glyphs with their halo in one instanced shader |
@@ -81,6 +82,17 @@ mipmaps (as GLES3 uploads Android bitmaps, so disc edges blend identically), ble
 non-sRGB `bgra8Unorm` framebuffer, the night-mode transform, painter's order with no depth
 buffer, and the sky's skip rules (night mode, transparent background).
 
+**Sky patches** (sky-legibility.md §6.4) differ from images in two ways:
+
+- **One channel.** The image is decoded to RGBA, then only its red channel is uploaded, as
+  `R8Unorm`: a quarter of the memory. These textures have their own `ImageCache`, so a ref used
+  both as a patch and as an image is loaded once for each.
+- **Meshes outlive scenes.** Buffers are keyed on the `SkyPatchMesh` instance and carried into the
+  layer's next scene, so a changing opacity or tint uploads nothing.
+
+The shader holds no constants: the night-mode factor and the clamp are `SkyPatch.drawnOpacity`,
+applied before the uniform is written.
+
 ## 5. Testing
 
 `MetalRenderTest` renders offscreen on the simulator's GPU and samples the frame. Each test pins
@@ -92,6 +104,8 @@ one thing the port could get wrong:
 - the sky is blue overhead by day and warm toward a set sun;
 - the sky ends at the horizon, and the ground matches `GroundRamp` pixel for pixel, washing over
   shallow layers while the horizon layer at `LayerScene.GROUND_DEPTH` draws on top of it;
+- a sky patch follows its contract (`MetalSkyPatchTest`): tint, opacity, night mode, the camera
+  opt-out, draw order, orientation, red-channel coverage, and one upload per mesh;
 - every tuning constant in the Metal source matches its Kotlin original
   (`MetalShaderConstantParityTest`, the counterpart of GLES3's `ShaderConstantParityTest`).
 

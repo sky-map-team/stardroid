@@ -31,6 +31,9 @@ import com.google.android.stardroid.render.api.RenderState
 import com.google.android.stardroid.render.api.SceneViews
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyGradient
+import com.google.android.stardroid.render.api.SkyPatch
+import com.google.android.stardroid.render.api.SkyPatchMesh
+import com.google.android.stardroid.render.api.SkyPatchPrimitive
 import com.google.android.stardroid.render.api.SkyRenderer
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.Viewport
@@ -64,9 +67,9 @@ import kotlin.math.tan
  * `:render:gles3` draws with the same contract, thread model and draw order.
  *
  * - **Painter's algorithm, no depth buffer** (D18). Layers by [LayerScene.depth]; within a layer,
- *   lines → images → points → icons → labels. The ground draws between layers, at
- *   [LayerScene.GROUND_DEPTH], so it washes over what it should occlude while the horizon layer
- *   stays crisp on top.
+ *   lines → patches → glow-only points → images → points → icons → labels. The ground draws
+ *   between layers, at [LayerScene.GROUND_DEPTH], so it washes over what it should occlude while
+ *   the horizon layer stays crisp on top.
  * - **Retained scenes, derived GPU data.** Producers publish immutable [LayerScene]s from any
  *   thread; [encode] builds a layer's buffers from the shared `:render:api` builders the first
  *   time it sees that scene instance, and reuses them until the layer is resubmitted.
@@ -113,6 +116,13 @@ class MetalSkyRenderer(
             load = { ref -> imageLoader(ref)?.let(textures::stage) },
             bytes = { it.byteSize },
         )
+
+    /** Sky patches' images, kept apart from [images] because they upload as one channel. */
+    private val patchImages =
+        ImageCache<MTLTextureProtocol>(
+            load = { ref -> imageLoader(ref)?.let(textures::stageRedChannel) },
+            bytes = { it.byteSize },
+        )
     private val layers = HashMap<LayerId, LayerGpu>()
     private val labels = HashMap<LayerId, LabelGpu>()
     private val faders = HashMap<LayerId, LabelFader>()
@@ -124,14 +134,16 @@ class MetalSkyRenderer(
 
     /**
      * One layer's buffers and icon layout, valid for exactly the [scene] instance they were built
-     * from, and its claims on the textures of the scene's images and icons, which [release]
-     * gives back.
+     * from, and its claims on the textures of the scene's images, patches and icons, which
+     * [release] gives back. [patches] is keyed by mesh identity, so the next scene can take over
+     * the buffers of any mesh it still draws.
      */
     private class LayerGpu(
         val scene: LayerScene,
         val points: Mesh?,
         val glowCount: Int,
         val lines: Mesh?,
+        val patches: Map<SkyPatchMesh, Mesh?>,
         val icons: IconSprites,
     )
 
@@ -262,6 +274,7 @@ class MetalSkyRenderer(
             if (view == null || frame == null) continue
             val gpu = layers[layerId] ?: continue
             gpu.lines?.let { drawIndexed(encoder, pipelines.line, it, frame) }
+            drawPatches(encoder, scene.patches, gpu, frame, state)
             // Glow-only points under the images, so a planet hides its own glow wherever it is
             // drawn larger than it.
             drawPoints(encoder, gpu, frame, 0, gpu.glowCount)
@@ -369,10 +382,18 @@ class MetalSkyRenderer(
         mesh: Mesh,
         frame: FloatArray,
     ) {
-        val indices = mesh.indices ?: return
         encoder.setRenderPipelineState(pipeline)
-        encoder.setVertexBuffer(mesh.vertices, 0u, 0u)
         encoder.setVertexFloats(frame, 1)
+        drawTriangles(encoder, mesh)
+    }
+
+    /** Draws [mesh] with whatever pipeline and uniforms are already set. */
+    private fun drawTriangles(
+        encoder: MTLRenderCommandEncoderProtocol,
+        mesh: Mesh,
+    ) {
+        val indices = mesh.indices ?: return
+        encoder.setVertexBuffer(mesh.vertices, 0u, 0u)
         encoder.drawIndexedPrimitives(
             MTLPrimitiveTypeTriangle,
             mesh.count.toULong(),
@@ -380,6 +401,31 @@ class MetalSkyRenderer(
             indices,
             0u,
         )
+    }
+
+    /** The layer's [SkyPatchPrimitive]s in list order, by the shared [SkyPatch] rules. */
+    private fun drawPatches(
+        encoder: MTLRenderCommandEncoderProtocol,
+        patches: List<SkyPatchPrimitive>,
+        gpu: LayerGpu,
+        frame: FloatArray,
+        state: RenderState,
+    ) {
+        if (patches.isEmpty()) return
+        encoder.setRenderPipelineState(pipelines.skyPatch)
+        encoder.setVertexFloats(frame, 1)
+        encoder.setFragmentFloats(frame, 1)
+        for (patch in patches) {
+            if (!SkyPatch.isDrawn(patch, state)) continue
+            val opacity = SkyPatch.drawnOpacity(patch.opacity, state.nightMode).toFloat()
+            if (opacity <= 0f) continue
+            val mesh = gpu.patches[patch.mesh] ?: continue
+            val texture = patchImages[patch.image] ?: continue
+            val tint = patch.tint
+            encoder.setFragmentFloats(floatArrayOf(tint.r, tint.g, tint.b, tint.a * opacity), 2)
+            encoder.setFragmentTexture(texture, 0u)
+            drawTriangles(encoder, mesh)
+        }
     }
 
     private fun drawPoints(
@@ -451,17 +497,27 @@ class MetalSkyRenderer(
         // never drops to zero holders in between. Replacing buffers is safe mid-flight: a command
         // buffer retains every resource it references until the GPU is done with it.
         for (image in scene.images) images.retain(image.image)
+        for (patch in scene.patches) patchImages.retain(patch.image)
         val icons = IconSprites.build(scene.points, density)
         for (ref in icons.refs) images.retain(ref)
         existing?.let(::release)
         val points = PointVertices.build(scene.points)
         val lines = LineStrips.build(scene.lines)
+        // A changing opacity or tint resubmits the scene, so meshes carry over from the last one.
+        val patches = HashMap<SkyPatchMesh, Mesh?>()
+        for (patch in scene.patches) {
+            patches.getOrPut(patch.mesh) {
+                existing?.patches?.get(patch.mesh)
+                    ?: indexedMesh(patch.mesh.vertices, patch.mesh.indices)
+            }
+        }
         val gpu =
             LayerGpu(
                 scene = scene,
                 points = device.bufferOf(points.data)?.let { Mesh(it, null, points.vertexCount) },
                 glowCount = points.glowCount,
                 lines = indexedMesh(lines.vertices, lines.indices),
+                patches = patches,
                 icons = icons,
             )
         layers[layerId] = gpu
@@ -470,6 +526,7 @@ class MetalSkyRenderer(
 
     private fun release(gpu: LayerGpu) {
         for (image in gpu.scene.images) images.release(image.image)
+        for (patch in gpu.scene.patches) patchImages.release(patch.image)
         for (ref in gpu.icons.refs) images.release(ref)
     }
 

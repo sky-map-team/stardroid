@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.render.metal
 
+import kotlinx.cinterop.COpaquePointer
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
@@ -20,12 +21,14 @@ import platform.CoreGraphics.CGContextRelease
 import platform.CoreGraphics.CGImageAlphaInfo
 import platform.CoreGraphics.CGImageGetHeight
 import platform.CoreGraphics.CGImageGetWidth
+import platform.CoreGraphics.CGImageRef
 import platform.CoreGraphics.CGRectMake
 import platform.CoreGraphics.kCGBitmapByteOrder32Big
 import platform.Metal.MTLBlitCommandEncoderProtocol
 import platform.Metal.MTLBufferProtocol
 import platform.Metal.MTLDeviceProtocol
 import platform.Metal.MTLOriginMake
+import platform.Metal.MTLPixelFormat
 import platform.Metal.MTLPixelFormatR8Unorm
 import platform.Metal.MTLPixelFormatRGBA8Unorm
 import platform.Metal.MTLResourceStorageModeShared
@@ -45,7 +48,8 @@ import platform.UIKit.UIImage
  * Textures are private storage (the simulator allows nothing else for textures). Images are
  * premultiplied RGBA — what CoreGraphics decodes to, and what Android's `GLUtils.texImage2D`
  * uploads for `:render:gles3`, so the two blend identically at a disc's anti-aliased edge. Label
- * atlas pages are single-channel coverage ([stageCoverage]), as GLES3's `R8` pages are.
+ * atlas pages and sky patches' images are single-channel coverage ([stageCoverage],
+ * [stageRedChannel]), as GLES3's `R8` pages are.
  */
 @OptIn(ExperimentalForeignApi::class)
 internal class MetalTextures(
@@ -67,46 +71,57 @@ internal class MetalTextures(
         val width = CGImageGetWidth(cgImage).toInt()
         val height = CGImageGetHeight(cgImage).toInt()
         if (width == 0 || height == 0) return null
-        val bytesPerRow = width * 4
         val staging =
             device.newBufferWithLength(
-                (bytesPerRow * height).toULong(),
+                (width * height * RGBA_BYTES).toULong(),
                 MTLResourceStorageModeShared,
             ) ?: return null
+        if (!decodeRgba(cgImage, width, height, staging.contents())) return null
+        return enqueue(staging, width, height, MTLPixelFormatRGBA8Unorm, RGBA_BYTES)
+    }
 
-        // Decode straight into the staging buffer: RGBA byte order, premultiplied, top row first.
+    /**
+     * A single-channel texture that will hold [image]'s red channel once [flush] runs, or null if
+     * it cannot be decoded.
+     */
+    fun stageRedChannel(image: UIImage): MTLTextureProtocol? {
+        val cgImage = image.CGImage ?: return null
+        val width = CGImageGetWidth(cgImage).toInt()
+        val height = CGImageGetHeight(cgImage).toInt()
+        if (width == 0 || height == 0) return null
+        val rgba = ByteArray(width * height * RGBA_BYTES)
+        val decoded = rgba.usePinned { decodeRgba(cgImage, width, height, it.addressOf(0)) }
+        if (!decoded) return null
+        return stageCoverage(ByteArray(width * height) { rgba[it * RGBA_BYTES] }, width, height)
+    }
+
+    /** Decodes into [out] as RGBA bytes, premultiplied, top row first. False if it cannot. */
+    private fun decodeRgba(
+        cgImage: CGImageRef,
+        width: Int,
+        height: Int,
+        out: COpaquePointer?,
+    ): Boolean {
         val colorSpace = CGColorSpaceCreateDeviceRGB()
         val context =
             CGBitmapContextCreate(
-                staging.contents(),
+                out,
                 width.toULong(),
                 height.toULong(),
                 8u,
-                bytesPerRow.toULong(),
+                (width * RGBA_BYTES).toULong(),
                 colorSpace,
                 CGImageAlphaInfo.kCGImageAlphaPremultipliedLast.value or kCGBitmapByteOrder32Big,
             )
         CGColorSpaceRelease(colorSpace)
-        if (context == null) return null
+        if (context == null) return false
         CGContextDrawImage(
             context,
             CGRectMake(0.0, 0.0, width.toDouble(), height.toDouble()),
             cgImage,
         )
         CGContextRelease(context)
-
-        val descriptor =
-            MTLTextureDescriptor.texture2DDescriptorWithPixelFormat(
-                MTLPixelFormatRGBA8Unorm,
-                width.toULong(),
-                height.toULong(),
-                false,
-            )
-        descriptor.usage = MTLTextureUsageShaderRead
-        descriptor.storageMode = MTLStorageModePrivate
-        val texture = device.newTextureWithDescriptor(descriptor) ?: return null
-        pending += Pending(staging, texture, width, height, bytesPerPixel = 4)
-        return texture
+        return true
     }
 
     /**
@@ -127,9 +142,20 @@ internal class MetalTextures(
                     MTLResourceStorageModeShared,
                 )
             } ?: return null
+        return enqueue(staging, width, height, MTLPixelFormatR8Unorm, bytesPerPixel = 1)
+    }
+
+    /** Creates the private texture [staging] will be copied into by the next [flush]. */
+    private fun enqueue(
+        staging: MTLBufferProtocol,
+        width: Int,
+        height: Int,
+        format: MTLPixelFormat,
+        bytesPerPixel: Int,
+    ): MTLTextureProtocol? {
         val descriptor =
             MTLTextureDescriptor.texture2DDescriptorWithPixelFormat(
-                MTLPixelFormatR8Unorm,
+                format,
                 width.toULong(),
                 height.toULong(),
                 false,
@@ -137,7 +163,7 @@ internal class MetalTextures(
         descriptor.usage = MTLTextureUsageShaderRead
         descriptor.storageMode = MTLStorageModePrivate
         val texture = device.newTextureWithDescriptor(descriptor) ?: return null
-        pending += Pending(staging, texture, width, height, bytesPerPixel = 1)
+        pending += Pending(staging, texture, width, height, bytesPerPixel)
         return texture
     }
 
@@ -161,8 +187,15 @@ internal class MetalTextures(
     }
 
     val hasPending: Boolean get() = pending.isNotEmpty()
+
+    private companion object {
+        const val RGBA_BYTES = 4
+    }
 }
 
-/** A texture's size as the image cache budgets it: four bytes per texel. */
+/** A texture's size as the image cache budgets it. */
 internal val MTLTextureProtocol.byteSize: Long
-    get() = width.toLong() * height.toLong() * 4L
+    get() {
+        val bytesPerTexel = if (pixelFormat == MTLPixelFormatR8Unorm) 1L else 4L
+        return width.toLong() * height.toLong() * bytesPerTexel
+    }

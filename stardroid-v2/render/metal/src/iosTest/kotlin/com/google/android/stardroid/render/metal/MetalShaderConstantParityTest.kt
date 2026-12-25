@@ -14,6 +14,7 @@ import com.google.android.stardroid.render.api.FirstMagnitudeGlow
 import com.google.android.stardroid.render.api.GroundRamp
 import com.google.android.stardroid.render.api.HorizonDimming
 import com.google.android.stardroid.render.api.MoonShading
+import com.google.android.stardroid.render.api.SkyPatchMesh
 import com.google.android.stardroid.render.api.SpriteInstances
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.testing.assertThat
@@ -174,6 +175,22 @@ class MetalShaderConstantParityTest {
         for ((name, kotlinValue) in expected) {
             assertThat(metalConstant(name)).isWithin(1e-12).of(kotlinValue)
         }
+    }
+
+    @Test
+    fun theSkyPatchVertexMatchesTheMeshLayout() {
+        // SkyPatch's rules run on the CPU, so the vertex layout is all the shader transcribes.
+        val struct =
+            MetalShaderSource.SOURCE
+                .substringAfter("struct SkyPatchVertex {")
+                .substringBefore("};")
+        val fields =
+            Regex("""packed_float(\d) (\w+);""")
+                .findAll(struct)
+                .map { it.groupValues[2] to it.groupValues[1].toInt() }
+                .toList()
+        assertThat(fields).isEqualTo(listOf("position" to 3, "uv" to 2))
+        assertThat(fields.sumOf { it.second }).isEqualTo(SkyPatchMesh.FLOATS_PER_VERTEX)
     }
 
     @Test
