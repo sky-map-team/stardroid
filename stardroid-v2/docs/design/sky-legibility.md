@@ -443,10 +443,12 @@ friendly: more people search "Big Dipper" than "Ursa Major".
 - **A stylised isophote band, not a photograph.** Three or four smooth brightness levels in a
   cool, desaturated grey-blue at 6–18% alpha, the way Sky Atlas 2000 draws it. The Great Rift
   and the Cygnus/Sagittarius star clouds should read clearly.
-- **License-clean source we generate ourselves:** sum Tycho-2 star flux (ESA; free with credit)
-  into ~0.25° cells in galactic coordinates, smooth it, and quantise it to levels. Dust lanes
-  show up as deficits, so the rift comes for free. The tool lives in `tools/`, and the
-  reproducible output keeps F-Droid happy.
+- **License-clean source we process ourselves:** ESO's all-sky panorama
+  [eso0932a](https://www.eso.org/public/images/eso0932a/) (ESO/S. Brunier, CC BY 4.0), with the
+  stars median-filtered out, then smoothed and quantised to levels. The dust lanes are in the
+  picture, so the rift comes for free. Summing Tycho-2 star flux was the first plan, dropped
+  because Tycho-2 is CC BY-NC 3.0 IGO (non-commercial). The tool lives in `tools/milky-way/`, and
+  the reproducible output keeps F-Droid happy.
 - **Texture:** a galactic-coordinate band (longitude 0–360°, latitude ±35°), ~2048×400, one
   channel. A few hundred KB. Single-channel means it's tinted at draw time, and night mode is
   free.
@@ -740,7 +742,7 @@ Can start before phase D; it needs nothing from it.
 |---|---|---|---|
 | W20 | Milky Way anchor rule | Searching "Milky Way" points at the brightest stretch of the band that is well up, not the galactic centre. | Band extent on `dso/milky_way` (catalog schema gains an optional extent). Altitude only until W22 gives a brightness profile. No rendering. Anchor maths done, wiring in a later PR. The extent is in the catalog (schema 5, issue 1664). |
 | W21 | Sky patch primitive | A textured mesh on the sphere, drawn on GLES3 and Metal. Seen only in the renderer test activity. | `:render:api` primitive and parity tests; mirror the shader in `.metal`. W21a, the primitive and test scene, lands first so the two backends can be built in parallel. W21b, GLES3 (`SkyPatchDrawer`), is built. |
-| W22 | Band texture tool | `tools/` script: Tycho-2 flux in galactic cells, smoothed and quantised to a single-channel band texture. **No visible change.** | Reproducible output; classify in `ASSET-LICENSES.txt` as `[third-party]` with the ESA credit. |
+| W22 | Band texture tool | `tools/` script: ESO panorama eso0932a, stars removed, smoothed and quantised to a single-channel band texture, plus a brightness profile by longitude. **No visible change.** | **Done.** `tools/milky-way/`; `assets/sky/milky_way_band.webp` and `source-data/milky_way_profile.csv`, loadable as `sky/milky_way_band`. The WebP is grey stored as RGB (R = G = B): consumers read the red channel. Classified `[third-party]`, credit ESO/S. Brunier, CC BY 4.0. Tycho-2 was dropped as CC BY-NC 3.0 IGO. |
 | W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | Depth below the grid; night mode halves opacity (§8.3); not drawn over the camera. |
 | W24 | Search highlight for extents | A searched Milky Way pulses, and manual mode frames it. | Outline in `SearchPinLayer` from the extent; drawn while held even with the layer off. |
 | W25 | Tap the band | Tapping empty sky on the band opens the Milky Way card. | First rung of the §6.2 tap fallback. |
