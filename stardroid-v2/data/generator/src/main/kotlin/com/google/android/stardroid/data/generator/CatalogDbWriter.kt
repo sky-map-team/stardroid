@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.data.generator
 
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.NameNormalizer
 import java.io.RandomAccessFile
 import java.nio.file.Files
@@ -133,7 +134,7 @@ object CatalogDbWriter {
             setNullableString(12, o.featuredEquipment)
             setNullableDouble(13, o.featuredInterest)
             setInt(14, if (o.featuredDarkSky) 1 else 0)
-            setNullableString(15, o.extent?.let { "band" })
+            setNullableString(15, o.extent?.let { Extent.Band.KIND })
             setNullableDouble(16, o.extent?.poleRa)
             setNullableDouble(17, o.extent?.poleDec)
             setNullableDouble(18, o.extent?.halfWidthDeg)

@@ -54,7 +54,12 @@ sealed interface Extent {
         val halfWidthDeg: Double,
         /** Relative brightness along the centre line; `null` until the catalog has one. */
         val profile: List<Double>? = null,
-    ) : Extent
+    ) : Extent {
+        companion object {
+            /** The catalog's `extent_kind` for a band, also its `kind` in `objects.json`. */
+            const val KIND = "band"
+        }
+    }
 }
 
 /**

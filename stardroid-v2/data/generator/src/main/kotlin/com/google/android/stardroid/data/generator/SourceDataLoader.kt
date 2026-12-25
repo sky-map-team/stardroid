@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.data.generator
 
+import com.google.android.stardroid.catalog.Extent
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
@@ -313,7 +314,9 @@ object SourceDataLoader {
             "$where has unknown keys ${element.keys - EXTENT_KEYS}, expected only $EXTENT_KEYS"
         }
         val kind = (element["kind"] as? JsonPrimitive)?.contentOrNull
-        require(kind == "band") { "$where has unknown kind '$kind', expected 'band'" }
+        require(kind == Extent.Band.KIND) {
+            "$where has unknown kind '$kind', expected '${Extent.Band.KIND}'"
+        }
 
         fun number(value: JsonElement?) =
             (value as? JsonPrimitive)?.takeUnless { it.isString }?.doubleOrNull

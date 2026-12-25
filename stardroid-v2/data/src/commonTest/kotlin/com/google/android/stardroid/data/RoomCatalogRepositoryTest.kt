@@ -441,7 +441,7 @@ class RoomCatalogRepositoryTest {
     // --- objectInfo ---
 
     @Test
-    fun objectInfo_readsABandExtentAndIgnoresAnUnknownKind() =
+    fun objectInfo_readsABandExtentAndDropsAnUnreadableOne() =
         runTest {
             fun extentRow(
                 id: String,
@@ -463,6 +463,9 @@ class RoomCatalogRepositoryTest {
                             extentRow("concept/band", "band"),
                             extentRow("concept/profiled", "band", profile = "1.0,0.5"),
                             extentRow("concept/blob", "polygon"),
+                            extentRow("concept/no-pole", "band").copy(extentPoleDec = null),
+                            extentRow("concept/no-width", "band").copy(extentHalfWidth = null),
+                            extentRow("concept/bad-profile", "band", profile = "1.0,x"),
                         ),
                 ),
             )
@@ -475,6 +478,9 @@ class RoomCatalogRepositoryTest {
             assertThat(extent("concept/profiled"))
                 .isEqualTo(Extent.Band(pole, 10.0, listOf(1.0, 0.5)))
             assertThat(extent("concept/blob")).isNull()
+            assertThat(extent("concept/no-pole")).isNull()
+            assertThat(extent("concept/no-width")).isNull()
+            assertThat(extent("concept/bad-profile")).isNull()
             assertThat(extent("dso/m31")).isNull()
         }
 

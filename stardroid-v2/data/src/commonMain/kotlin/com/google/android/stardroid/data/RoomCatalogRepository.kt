@@ -376,13 +376,14 @@ class RoomCatalogRepository(
         )
     }
 
-    /** `null` for a kind this build doesn't know, or a row missing a field. */
+    /** `null` for a kind this build doesn't know, or a row with a missing or unreadable field. */
     private fun CelestialObjectEntity.toExtent(): Extent? {
-        if (extentKind != "band") return null
+        if (extentKind != Extent.Band.KIND) return null
         return Extent.Band(
             pole = RaDec(extentPoleRa ?: return null, extentPoleDec ?: return null),
             halfWidthDeg = extentHalfWidth ?: return null,
-            profile = extentProfile?.split(',')?.map { it.toDouble() },
+            profile =
+                extentProfile?.split(',')?.map { it.toDoubleOrNull() ?: return null },
         )
     }
 
