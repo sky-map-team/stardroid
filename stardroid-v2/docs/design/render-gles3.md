@@ -130,10 +130,10 @@ Android SDK, and nothing may depend on `:render:gles3` except `:app`.
 These are contract, not implementation, and the new backend inherits them unchanged:
 
 - **Painter's algorithm, depth test off** (D18). Layer order by `LayerScene.depth`; within a
-  layer, glows → lines → images → points → labels; within a type, list order. This is what makes
-  solar-system occlusion correct (Moon over Sun at an eclipse). GLES3 makes a depth buffer
-  cheap and *we still do not want one* — the sky is a sphere at unit distance and the ordering
-  is semantic, not geometric.
+  layer, lines → patches → glow-only points → images → points → labels; within a type, list
+  order. This is what makes solar-system occlusion correct (Moon over Sun at an eclipse). GLES3
+  makes a depth buffer cheap and *we still do not want one* — the sky is a sphere at unit
+  distance and the ordering is semantic, not geometric.
 - **`RENDERMODE_WHEN_DIRTY`** (D23). A still device draws nothing. Off-screen post-processing
   passes (§7) are a standing temptation to go continuous; they must not.
 - **G9 resource lifecycle.** CPU-retained `LayerScene`s are the source of truth; GPU resources
@@ -505,8 +505,9 @@ recoloured and cut out, with the derived assets living under
 own decision entry before any art is commissioned or traced, and it is the long pole: budget it
 as an art project with a rendering component, not the reverse.
 
-**API extension:** a new `SkyPatchPrimitive` (or `ImagePrimitive` gains a `sphericalPatch` mode)
-plus per-figure anchor data in the catalog. This is the single clearest example of why §6
+**API extension:** `SkyPatchPrimitive` in `:render:api` (sky-legibility.md §6.4; the draw contract
+is on its KDoc), plus per-figure anchor data in the catalog, with the three-star registration done
+on the CPU when the `SkyPatchMesh` is built. This is the single clearest example of why §6
 recommends retiring GLES1 rather than dual-implementing.
 
 ### 7.4 Lunar eclipses

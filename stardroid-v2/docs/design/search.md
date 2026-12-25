@@ -368,6 +368,10 @@ in failed-search order. Exoplanets were left out at first, as the catalog had no
 type; the December 2026 pass added `exoplanet` and `star.pulsar` types and the most-searched
 of each, all search-only like the black holes.
 
+The anchor rule (#1663) is built but not yet used by search: `anchor()` in `:core:astronomy` picks
+the point on a band's centre line with the most brightness × sin(altitude), so the highest point
+of the band when no brightness profile is given.
+
 Foreign-language failures, sized in GA4 the same day: #1201 fixed what it targeted. What
 remains is mostly local names missing from locale files, and romanized Indian names typed on
 English devices (which want an `en-in` file, not `en.csv`). Two causes are not aliases:

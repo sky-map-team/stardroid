@@ -48,14 +48,18 @@ class CatalogDbGeneratorTest {
 
     private fun <T> query(
         sql: String,
+        file: Path = db,
         read: (java.sql.ResultSet) -> T,
     ): T =
-        DriverManager.getConnection("jdbc:sqlite:$db").use { conn ->
+        DriverManager.getConnection("jdbc:sqlite:$file").use { conn ->
             conn.createStatement().use { st -> st.executeQuery(sql).use(read) }
         }
 
-    private fun queryStrings(sql: String): List<String> =
-        query(sql) { rs ->
+    private fun queryStrings(
+        sql: String,
+        file: Path = db,
+    ): List<String> =
+        query(sql, file) { rs ->
             buildList { while (rs.next()) add(rs.getString(1)) }
         }
 
@@ -420,6 +424,40 @@ class CatalogDbGeneratorTest {
             "In binoculars, a fuzzy ball like an out-of-focus star, on one side of the Keystone " +
                 "of Hercules. A telescope begins to break its edge into stars.",
         )
+    }
+
+    @Test
+    fun `the Milky Way alone has extent columns`() {
+        assertThat(
+            queryInt("SELECT COUNT(*) FROM celestial_object WHERE extent_kind IS NOT NULL"),
+        ).isEqualTo(1)
+        assertThat(
+            queryStrings(
+                "SELECT extent_kind || ' ' || extent_pole_ra || ' ' || extent_pole_dec || ' ' || " +
+                    "extent_half_width || ' ' || COALESCE(extent_profile, 'none') " +
+                    "FROM celestial_object WHERE id = 'dso/milky_way'",
+            ),
+        ).containsExactly("band 192.859 27.128 10.0 none")
+    }
+
+    @Test
+    fun `an extent profile is stored comma-separated`() {
+        val loaded = SourceDataLoader.load(sourceData)
+        val profiled =
+            loaded.copy(
+                objects =
+                    loaded.objects.map { o ->
+                        o.copy(extent = o.extent?.copy(profile = listOf(1.0, 0.5, 0.0)))
+                    },
+            )
+        val out = workDir.resolve("profiled.db")
+        CatalogDbWriter.write(parseRoomSchema(schemaPath), profiled, out)
+        assertThat(
+            queryStrings(
+                "SELECT extent_profile FROM celestial_object WHERE id = 'dso/milky_way'",
+                out,
+            ),
+        ).containsExactly("1.0,0.5,0.0")
     }
 
     // --- validation ---

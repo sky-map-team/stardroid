@@ -11,10 +11,12 @@ package com.google.android.stardroid.data
 
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.Equipment
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.PickKind
 import com.google.android.stardroid.catalog.toSearchHit
+import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.testing.assertWithMessage
 import kotlinx.coroutines.flow.first
@@ -294,6 +296,16 @@ class BundledCatalogTest {
         runTest {
             val hit = repository.searchByPrefix("milky way", english, 1).single()
             assertThat(hit.searchFovDeg).isEqualTo(90.0)
+        }
+
+    @Test
+    fun theMilkyWayCardCarriesItsBandExtent() =
+        runTest {
+            val info = repository.objectInfo(CelestialObjectId("dso/milky_way"), english)!!
+            assertThat(info.extent)
+                .isEqualTo(Extent.Band(pole = RaDec(192.859, 27.128), halfWidthDeg = 10.0))
+            assertThat(repository.objectInfo(CelestialObjectId("dso/m31"), english)!!.extent)
+                .isNull()
         }
 
     @Test

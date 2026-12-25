@@ -515,7 +515,8 @@ whichever layer owns the object, and when that layer is off.
 ### 6.4 The sky patch primitive
 
 A new `:render:api` primitive: a mesh of unit vectors on the celestial sphere with UVs, one
-single-channel `ImageRef`, a tint and an opacity. It is the **spherical patch** render-gles3 §7.3
+single-channel `ImageRef` (coverage in the red channel), a tint, an opacity and whether it draws
+over the camera feed (`SkyPatch.kt`). It is the **spherical patch** render-gles3 §7.3
 asks for, so constellation art (§7) uses it too, with its three-star registration done on the
 CPU when the mesh is built. GLES3 and Metal only, like everything else here.
 
@@ -523,8 +524,9 @@ CPU when the mesh is built. GLES3 and Metal only, like everything else here.
   triangles), rotated into equatorial once at load.
 - **Opacity and tint per frame,** so the limit fade, the search pulse and night mode cost no
   rebuild.
-- **Drawn in its scene's image pass,** before points and labels. Within the Milky Way layer that
-  is the only thing drawn.
+- **Draw order within its layer:** lines → patches → glow-only points → images → points →
+  labels. Within the Milky Way layer the patch is the only thing drawn.
+- **Night mode** draws half the opacity (`SkyPatch.NIGHT_OPACITY_FACTOR`, §8.3).
 
 ### 6.5 Other uses for extents and patches
 
@@ -573,7 +575,7 @@ In order of payoff:
    ~25°, and lines and stars take over.
 4. **The info card entry point:** a constellation's card gets "Show the figure", which selects
    it and shows the art even if the layer is off. That's how casual users discover it.
-5. **Night mode caps it at half opacity.** Large bright areas cost dark adaptation.
+5. **Night mode halves its opacity.** Large bright areas cost dark adaptation.
 6. **Delivery:** 88 figures at ~1024² single-channel is ~10–15 MB as WebP. Ship the ~12 zodiac
    figures plus a few famous ones (Orion, the Bears, Cassiopeia, Cygnus, Crux) in the APK, and
    the rest as a data pack (D79).
@@ -738,10 +740,10 @@ Can start before phase D; it needs nothing from it.
 
 | # | Task | What it delivers | Notes |
 |---|---|---|---|
-| W20 | Milky Way anchor rule | Searching "Milky Way" points at the brightest stretch of the band that is well up, not the galactic centre. | Band extent on `dso/milky_way` (catalog schema gains an optional extent). Altitude only until W22 gives a brightness profile. No rendering. |
-| W21 | Sky patch primitive | A textured mesh on the sphere, drawn on GLES3 and Metal. Seen only in the renderer test activity. | `:render:api` primitive and parity tests; mirror the shader in `.metal`. |
+| W20 | Milky Way anchor rule | Searching "Milky Way" points at the brightest stretch of the band that is well up, not the galactic centre. | Band extent on `dso/milky_way` (catalog schema gains an optional extent). Altitude only until W22 gives a brightness profile. No rendering. Anchor maths done, wiring in a later PR. The extent is in the catalog (schema 5, issue 1664). |
+| W21 | Sky patch primitive | A textured mesh on the sphere, drawn on GLES3 and Metal. Seen only in the renderer test activity. | `:render:api` primitive and parity tests; mirror the shader in `.metal`. W21a, the primitive and test scene, lands first so the two backends can be built in parallel. |
 | W22 | Band texture tool | `tools/` script: ESO panorama eso0932a, stars removed, smoothed and quantised to a single-channel band texture, plus a brightness profile by longitude. **No visible change.** | **Done.** `tools/milky-way/`; `assets/sky/milky_way_band.webp` and `source-data/milky_way_profile.csv`, loadable as `sky/milky_way_band`. The WebP is grey stored as RGB (R = G = B): consumers read the red channel. Classified `[third-party]`, credit ESO/S. Brunier, CC BY 4.0. Tycho-2 was dropped as CC BY-NC 3.0 IGO. |
-| W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | Depth below the grid; night-mode cap (§8.3); not drawn over the camera. |
+| W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | Depth below the grid; night mode halves opacity (§8.3); not drawn over the camera. |
 | W24 | Search highlight for extents | A searched Milky Way pulses, and manual mode frames it. | Outline in `SearchPinLayer` from the extent; drawn while held even with the layer off. |
 | W25 | Tap the band | Tapping empty sky on the band opens the Milky Way card. | First rung of the §6.2 tap fallback. |
 
