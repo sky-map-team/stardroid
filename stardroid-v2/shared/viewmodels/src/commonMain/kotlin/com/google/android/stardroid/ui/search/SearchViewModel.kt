@@ -606,7 +606,8 @@ class SearchViewModel(
     /**
      * Whether [hit] can be seen at [at]: a satellite by its passes, a solar-system body by the
      * ephemeris, a band at the anchor a search aims at, everything else at its catalog position.
-     * Null when there is nothing to say: no position (Earth, an untimed satellite) or a failed lookup.
+     * Null when there is nothing to say: no position (Earth, an untimed satellite) or a failed
+     * lookup.
      */
     private suspend fun visibility(
         hit: SearchHit,

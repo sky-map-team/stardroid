@@ -1042,6 +1042,21 @@ class SearchViewModelTest {
             assertThat(vm.target.value!!.direction.distanceTo(moonAsDrawn(sky))).isLessThan(TOL)
         }
 
+    @Test
+    fun `a Moon target moves with the observer while the clock stands still`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.select(MOON_HIT)
+            runCurrent()
+
+            locations.value = SOUTH
+            runCurrent()
+
+            val direction = vm.target.value!!.direction
+            assertThat(direction.distanceTo(moonAt(NOW, SOUTH))).isLessThan(TOL)
+            assertThat(direction.distanceTo(moonAt(NOW, TEST_OBSERVER))).isGreaterThan(1e-3)
+        }
+
     // The screen shows the whole day, the sky is 8 h past it.
     private fun midGlide(shown: Instant) = SkyTime.holdingTimeOfDay(shown, shown + 8.hours)
 
