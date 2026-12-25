@@ -1,8 +1,9 @@
 # Detailed Design: `:render:metal` — the Metal backend (iOS)
 
 **Status: IN PROGRESS** — slices 2a–2d built: everything `:render:gles3` draws (stars, lines,
-the sky dome and the ground below the horizon, camera scrim, sky patches, images with phase and eclipse, icons, labels), offscreen render
-tests, and an iOS harness app. The on-device perf gate remains (§6). D128.
+the sky dome and the ground below the horizon, camera scrim, sky patches, images with phase and
+eclipse, icons, labels), offscreen render tests, and an iOS harness app. The on-device perf gate
+remains (§6). D128.
 
 `:render:metal` is the iOS `SkyRenderer`: an iOS-only Kotlin Multiplatform module that calls
 Metal directly through Kotlin/Native. It is a sibling of `:render:gles1` and `:render:gles3`
@@ -86,8 +87,8 @@ buffer, and the sky's skip rules (night mode, transparent background).
 
 - **One channel.** The image is decoded to RGBA, then only its red channel is uploaded, as
   `R8Unorm`: a quarter of the memory. CoreGraphics decodes to premultiplied alpha, so
-  `stageRedChannel` undoes that first: coverage is the image's own red. These textures have their own `ImageCache`, so a ref used
-  both as a patch and as an image is loaded once for each.
+  `stageRedChannel` undoes that first: coverage is the image's own red. These textures have their
+  own `ImageCache`, so a ref used both as a patch and as an image is loaded once for each.
 - **Meshes outlive scenes.** Buffers are keyed on the `SkyPatchMesh` instance and carried into the
   layer's next scene, so a changing opacity or tint uploads nothing.
 
