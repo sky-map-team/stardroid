@@ -59,6 +59,9 @@ internal class MetalPipelines(
     /** Blended, not alpha-tested (D85): an alpha test would stair-step every disc's limb. */
     val image = pipeline(device, pixelFormat, "image", Blend.ALPHA)
 
+    /** Images draped over a mesh on the sphere, such as the Milky Way band. */
+    val skyPatch = pipeline(device, pixelFormat, "skypatch", Blend.ALPHA)
+
     /** Icons and label glyph runs. */
     val sprite = pipeline(device, pixelFormat, "sprite", Blend.ALPHA)
 
