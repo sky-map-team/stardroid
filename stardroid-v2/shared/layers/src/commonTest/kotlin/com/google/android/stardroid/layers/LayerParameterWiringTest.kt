@@ -97,6 +97,21 @@ class LayerParameterWiringTest {
     }
 
     @Test
+    fun `the sky limit reaches the Milky Way layer`() =
+        runTest {
+            val settings = FakeSettings()
+            val skySettings = SkySettings(settings)
+            skySettings.commit(5.0)
+
+            val layer =
+                registryOver(settings, skySettings = skySettings, milkyWayEnabled = true)
+                    .layers
+                    .single { it.id == MilkyWayLayer.LAYER_ID }
+
+            assertThat(layer.scenes().first().patches.single().opacity).isEqualTo(0.5)
+        }
+
+    @Test
     fun `a stored choice reaches the primitives the layer submits`() =
         runTest {
             val settings = FakeSettings()

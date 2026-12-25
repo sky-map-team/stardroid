@@ -47,7 +47,8 @@ class IosExperimentsTest {
         ).isTrue()
     }
 
-    // On only while it is tested: change with ExperimentConfig.MILKY_WAY_DEFAULT.
+    // On only while it is tested. To switch it off, change ExperimentConfig.MILKY_WAY_DEFAULT,
+    // milky_way_enabled in remote_config_defaults.xml and the isTrue() below.
     @Test
     fun theMilkyWayIsOnUntilTheServerTurnsItOff() {
         assertThat(iosExperiments(Server()).isEnabled(Experiment.MILKY_WAY)).isTrue()

@@ -9,7 +9,7 @@
 
 package com.google.android.stardroid.layers
 
-import com.google.android.stardroid.math.RaDec
+import com.google.android.stardroid.math.GalacticCoordinates
 import com.google.android.stardroid.math.galacticToEquatorial
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.LayerId
@@ -48,9 +48,8 @@ object MilkyWayBand {
                 // Wrapped, so that both seam vertices are bit for bit the same direction.
                 val l = column * CELL_DEG % 360
                 val direction =
-                    galacticToEquatorial(
-                        RaDec(l.toDouble(), b.toDouble()).toGeocentricVector(),
-                    )
+                    galacticToEquatorial(GalacticCoordinates(l.toDouble(), b.toDouble()))
+                        .toGeocentricVector()
                 vertices[next++] = direction.x.toFloat()
                 vertices[next++] = direction.y.toFloat()
                 vertices[next++] = direction.z.toFloat()

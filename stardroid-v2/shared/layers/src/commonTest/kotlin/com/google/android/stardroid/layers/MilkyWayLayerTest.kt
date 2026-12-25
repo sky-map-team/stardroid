@@ -81,6 +81,15 @@ class MilkyWayLayerTest {
         assertThat(direction(0, EQUATOR_ROW) dot sgrAStar).isGreaterThan(COS_0_1_DEG)
     }
 
+    // A mesh mirrored in longitude would put this point at l = 270°.
+    @Test
+    fun longitudeIncreasesWithU() {
+        // l = 90°, b = 0°, in Cygnus.
+        val l90 = RaDec(318.004, 48.330).toGeocentricVector()
+        assertThat(uv(18, EQUATOR_ROW).first).isEqualTo(0.25f)
+        assertThat(direction(18, EQUATOR_ROW) dot l90).isGreaterThan(COS_0_1_DEG)
+    }
+
     @Test
     fun vRunsFromTheNorthEdgeToTheSouthEdge() {
         val northPole = RaDec(192.85948, 27.12825).toGeocentricVector()
