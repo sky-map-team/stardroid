@@ -460,10 +460,10 @@ friendly: more people search "Big Dipper" than "Ursa Major".
 
 ### 6.2 Search and tap for extended objects
 
-Search finds the Milky Way already: since search slice F it is `dso/milky_way`, centred on the
-galactic centre with a 90° search field of view (search.md). That lands on a point with nothing
-drawn at it, and the galactic centre is below the horizon for much of the year. What's missing
-is an **extent** on catalogue objects and a **search anchor rule** (issue 1525).
+Search has found the Milky Way since search slice F: it is `dso/milky_way`, with a 90° search
+field of view (search.md). Its catalog position is the galactic centre, which has nothing drawn
+at it and is below the horizon for much of the year, so search aims by an **extent** on the
+catalogue object and a **search anchor rule** instead (issue 1525).
 
 - **Extents, three kinds,** optional on any catalogue object in `objects.json`:
   - **ellipse** (centre, axes, position angle) for DSOs, from `size_arcmin` (issue 1428) and a
@@ -738,7 +738,7 @@ Can start before phase D; it needs nothing from it.
 
 | # | Task | What it delivers | Notes |
 |---|---|---|---|
-| W20 | Milky Way anchor rule | Searching "Milky Way" points at the brightest stretch of the band that is well up, not the galactic centre. | Band extent on `dso/milky_way` (catalog schema gains an optional extent). Altitude only until W22 gives a brightness profile. No rendering. Anchor maths done, wiring in a later PR. The extent is in the catalog (schema 5, issue 1664). |
+| W20 | Milky Way anchor rule | Searching "Milky Way" points at the brightest stretch of the band that is well up, not the galactic centre. | **Done.** Band extent on `dso/milky_way` (catalog schema 5); search works the anchor out again as the sky time changes (issues 1663–1665). Altitude only until W22 gives a brightness profile. No rendering. |
 | W21 | Sky patch primitive | A textured mesh on the sphere, drawn on GLES3 and Metal. Seen only in the renderer test activity. | `:render:api` primitive and parity tests; mirror the shader in `.metal`. W21a, the primitive and test scene, lands first so the two backends can be built in parallel. |
 | W22 | Band texture tool | `tools/` script: Tycho-2 flux in galactic cells, smoothed and quantised to a single-channel band texture. **No visible change.** | Reproducible output; classify in `ASSET-LICENSES.txt` as `[third-party]` with the ESA credit. |
 | W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | Depth below the grid; night mode halves opacity (§8.3); not drawn over the camera. |

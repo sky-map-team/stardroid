@@ -17,12 +17,15 @@ import com.google.android.stardroid.analytics.NoOpAnalytics
 import com.google.android.stardroid.analytics.trackLayerToggled
 import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.astronomy.SatellitePass
+import com.google.android.stardroid.astronomy.SkyModel
 import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.astronomy.SolarSystemBody
+import com.google.android.stardroid.astronomy.anchor
 import com.google.android.stardroid.astronomy.horizonAltitudeDeg
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.CoordinateParser
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.MonthDay
@@ -93,7 +96,8 @@ import kotlin.time.TimeSource
  * The active search target: a **static celestial snapshot**, exactly as v1's `SearchHelper`
  * copied the target on activation, except a satellite ([trackedId]) or a solar-system [body]
  * whose [direction] is refreshed while the search lasts, so the ring stays on it as time
- * travels; a card-only moon follows its parent planet. [fovDeg] is the catalog's
+ * travels; a card-only moon follows its parent planet, and a band [extent] (the Milky Way) aims
+ * at its brightest well-up stretch, which moves with the sky. [fovDeg] is the catalog's
  * `search_level`, `null` for coordinates and objects without one. [objectId] is the catalog
  * entry the target came from, so the search bar can open its card; `null` for coordinates and
  * ids the catalog doesn't know. [session] tells one search from the next, even for the same
@@ -108,6 +112,7 @@ data class SearchTarget(
     val objectId: CelestialObjectId? = null,
     val session: Int = 0,
     val body: SolarSystemBody? = null,
+    val extent: Extent? = null,
 )
 
 /**
@@ -791,6 +796,7 @@ class SearchViewModel(
                         trackedId,
                         objectId,
                         body = body,
+                        extent = info?.extent,
                     ),
                     source,
                 )
@@ -966,13 +972,23 @@ class SearchViewModel(
         reachedLogged = false
         trackingJob?.cancel()
         _target.value = target.copy(session = ++sessions)
-        trackingJob =
-            when {
-                target.trackedId != null -> viewModelScope.launch { track(target.trackedId) }
-                target.body != null -> viewModelScope.launch { follow(target.body) }
-                else -> null
-            }
+        trackingJob = keepOnTarget(target)
         clearView()
+    }
+
+    /** The job that moves [target] while the search lasts, `null` if it never moves. */
+    private fun keepOnTarget(target: SearchTarget): Job? {
+        val id = target.trackedId
+        val body = target.body
+        val band = target.extent as? Extent.Band
+        return when {
+            id != null -> viewModelScope.launch { track(id) }
+            body != null ->
+                viewModelScope.launch { follow({ it.body == body }) { bodyDirection(body, it) } }
+            band != null ->
+                viewModelScope.launch { follow({ it.extent == band }) { bandDirection(band, it) } }
+            else -> null
+        }
     }
 
     /**
@@ -1012,12 +1028,17 @@ class SearchViewModel(
         }
     }
 
-    private suspend fun follow(body: SolarSystemBody) {
+    private suspend fun follow(
+        isFollowed: (SearchTarget) -> Boolean,
+        directionAt: (SkyTime) -> Vector3,
+    ) {
         skyTimes
-            .map { bodyDirection(body, it) }
+            .map { directionAt(it) }
             .flowOn(computeContext)
             .collect { direction ->
-                _target.update { if (it?.body == body) it.copy(direction = direction) else it }
+                _target.update {
+                    if (it != null && isFollowed(it)) it.copy(direction = direction) else it
+                }
             }
     }
 
@@ -1114,8 +1135,8 @@ class SearchViewModel(
     }
 
     /**
-     * The schema's independent-capabilities rule, extended to the solar system: the hit's own
-     * resolved position, else the ephemeris for a `planet/` id, else the parent's — which for
+     * A band's anchor, else the schema's independent-capabilities rule, extended to the solar
+     * system: the hit's own resolved position, else the ephemeris for a `planet/` id, else the parent's — which for
      * a card-only moon (`moon/io` → Jupiter) again means the ephemeris.
      */
     private fun resolveDirection(
@@ -1123,6 +1144,7 @@ class SearchViewModel(
         info: ObjectInfo?,
         body: SolarSystemBody?,
     ): Vector3? {
+        (info?.extent as? Extent.Band)?.let { return bandDirection(it, skyNow()) }
         hit.position?.let { return it.toGeocentricVector() }
         body?.let { return bodyDirection(it, skyNow()) }
         return info?.position?.toGeocentricVector()
@@ -1167,6 +1189,17 @@ class SearchViewModel(
         ephemeris
             .topocentricPosition(body, sky.instant, sky.observerFor(location()))
             .toGeocentricVector()
+
+    // In the horizon the map shows, which turns with the sky's rotation.
+    private fun bandDirection(
+        band: Extent.Band,
+        sky: SkyTime,
+    ): Vector3 =
+        anchor(
+            band.pole,
+            band.profile?.toDoubleArray(),
+            SkyModel.localFrame(sky.rotation, location()),
+        ).toGeocentricVector()
 
     companion object {
         private val PINNABLE_KINDS = setOf(LayerKind.STARS, LayerKind.DEEP_SKY)
