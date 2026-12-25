@@ -55,6 +55,7 @@ class LayersViewModelSkyAnalyticsTest {
         skySettings,
         analytics,
         satellitesEnabled = false,
+        milkyWayEnabled = false,
         notificationsEnabled = false,
         skyCheckLocation = { location },
         skyCheckClock = { Instant.parse(time) },

@@ -11,6 +11,7 @@ package com.google.android.stardroid.ui.layers
 
 import com.google.android.stardroid.layers.CatalogLayers
 import com.google.android.stardroid.layers.LayerRegistry
+import com.google.android.stardroid.layers.MilkyWayLayer
 import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.SkySettings
@@ -30,6 +31,8 @@ import kotlin.test.Test
 class LayersViewModelTest {
     private val dispatcher = StandardTestDispatcher()
     private val settings = FakeSettings()
+    private val rowsWithExperimentsOff =
+        LayerRegistry.toggleableIds(satellitesEnabled = false, milkyWayEnabled = false)
 
     @BeforeTest
     fun setUp() {
@@ -49,11 +52,14 @@ class LayersViewModelTest {
                     settings,
                     SkySettings(settings),
                     satellitesEnabled = false,
+                    milkyWayEnabled = false,
                     notificationsEnabled = true,
                 )
             runCurrent()
             assertThat(vm.toggles.value.map { it.id })
-                .containsExactlyElementsIn(LayerRegistry.toggleableIds(satellitesEnabled = false))
+                .containsExactlyElementsIn(
+                    rowsWithExperimentsOff,
+                )
                 .inOrder()
             for (toggle in vm.toggles.value) {
                 assertThat(toggle.enabled).isEqualTo(LayerRegistry.defaultEnabled(toggle.id))
@@ -68,6 +74,7 @@ class LayersViewModelTest {
                     settings,
                     SkySettings(settings),
                     satellitesEnabled = false,
+                    milkyWayEnabled = false,
                     notificationsEnabled = true,
                 )
             runCurrent()
@@ -78,7 +85,7 @@ class LayersViewModelTest {
             // The explicit disable, plus every layer that defaults off on its own.
             val expectedDisabled =
                 1 +
-                    LayerRegistry.toggleableIds(satellitesEnabled = false).count {
+                    rowsWithExperimentsOff.count {
                         !LayerRegistry.defaultEnabled(it)
                     }
             assertThat(vm.toggles.value.count { !it.enabled }).isEqualTo(expectedDisabled)
@@ -92,6 +99,7 @@ class LayersViewModelTest {
                     settings,
                     SkySettings(settings),
                     satellitesEnabled = false,
+                    milkyWayEnabled = false,
                     notificationsEnabled = true,
                 )
             runCurrent()
@@ -109,6 +117,7 @@ class LayersViewModelTest {
                     settings,
                     SkySettings(settings),
                     satellitesEnabled = false,
+                    milkyWayEnabled = false,
                     notificationsEnabled = true,
                 )
             runCurrent()
@@ -133,6 +142,7 @@ class LayersViewModelTest {
                     settings,
                     SkySettings(settings),
                     satellitesEnabled = false,
+                    milkyWayEnabled = false,
                     notificationsEnabled = true,
                 )
             assertThat(off.toggles.value.map { it.id })
@@ -143,8 +153,29 @@ class LayersViewModelTest {
                     settings,
                     SkySettings(settings),
                     satellitesEnabled = true,
+                    milkyWayEnabled = false,
                     notificationsEnabled = true,
                 )
             assertThat(on.toggles.value.map { it.id }).contains(SatelliteLayer.LAYER_ID)
+        }
+
+    @Test
+    fun `the Milky Way row appears after deep sky exactly when the experiment is on`() =
+        runTest {
+            val settings = FakeSettings()
+
+            fun ids(milkyWayEnabled: Boolean) =
+                LayersViewModel(
+                    settings,
+                    SkySettings(settings),
+                    satellitesEnabled = false,
+                    milkyWayEnabled = milkyWayEnabled,
+                    notificationsEnabled = true,
+                ).toggles.value.map { it.id }
+
+            val on = ids(milkyWayEnabled = true)
+            assertThat(on.indexOf(MilkyWayLayer.LAYER_ID))
+                .isEqualTo(on.indexOf(CatalogLayers.DEEP_SKY_LAYER_ID) + 1)
+            assertThat(ids(milkyWayEnabled = false)).doesNotContain(MilkyWayLayer.LAYER_ID)
         }
 }

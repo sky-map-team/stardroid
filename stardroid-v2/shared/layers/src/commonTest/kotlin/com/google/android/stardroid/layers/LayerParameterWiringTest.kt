@@ -57,6 +57,7 @@ class LayerParameterWiringTest {
         settings: FakeSettings,
         catalog: FakeCatalogRepository = FakeCatalogRepository(),
         skySettings: SkySettings = SkySettings(settings),
+        milkyWayEnabled: Boolean = false,
     ) = LayerRegistry.create(
         catalog = catalog,
         locale = flowOf(LocaleSpec("en")),
@@ -72,6 +73,7 @@ class LayerParameterWiringTest {
                 SatelliteElements(emptyList(), ElementFreshness.ABSENT, null, null),
             ),
         satellitesEnabled = false,
+        milkyWayEnabled = milkyWayEnabled,
     )
 
     private suspend fun jupiterSizeFrom(settings: FakeSettings): Double {
@@ -83,6 +85,15 @@ class LayerParameterWiringTest {
             .images
             .single { it.image == ImageRef("planet/jupiter") }
             .angularSizeDeg
+    }
+
+    @Test
+    fun `the Milky Way layer is registered only when its experiment is on`() {
+        fun ids(milkyWayEnabled: Boolean) =
+            registryOver(FakeSettings(), milkyWayEnabled = milkyWayEnabled).layers.map { it.id }
+
+        assertThat(ids(true)).contains(MilkyWayLayer.LAYER_ID)
+        assertThat(ids(false)).doesNotContain(MilkyWayLayer.LAYER_ID)
     }
 
     @Test

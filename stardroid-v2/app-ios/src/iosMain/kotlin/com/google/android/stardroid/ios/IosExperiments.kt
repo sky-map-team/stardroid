@@ -30,6 +30,7 @@ private val ServerControlled: Set<Experiment> =
         Experiment.ANNOUNCEMENTS,
         Experiment.SHARE_OBJECT,
         Experiment.CLOUD_FORECAST,
+        Experiment.MILKY_WAY,
     )
 
 internal fun iosExperiments(source: FlagSource): ExperimentConfig =

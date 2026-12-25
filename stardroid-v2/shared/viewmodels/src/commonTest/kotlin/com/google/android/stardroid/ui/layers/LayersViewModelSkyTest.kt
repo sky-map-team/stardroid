@@ -56,6 +56,7 @@ class LayersViewModelSkyTest {
             settings,
             skySettings,
             satellitesEnabled = false,
+            milkyWayEnabled = false,
             notificationsEnabled = false,
         )
 
@@ -71,6 +72,7 @@ class LayersViewModelSkyTest {
                 settings,
                 skySettings,
                 satellitesEnabled = false,
+                milkyWayEnabled = false,
                 notificationsEnabled = false,
                 skyCheckLocation = { LatLong(50.0, 0.0) },
                 skyCheckClock = { Instant.parse("2027-04-15T23:00:00Z") },
@@ -192,6 +194,7 @@ class LayersViewModelSkyTest {
             settings,
             skySettings,
             satellitesEnabled = false,
+            milkyWayEnabled = false,
             notificationsEnabled = false,
             visibleStars =
                 VisibleStarCounter(

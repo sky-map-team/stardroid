@@ -262,6 +262,7 @@ class MainActivity : ComponentActivity() {
                     skySettings,
                     analytics,
                     satellitesEnabled = experimentConfig.isEnabled(Experiment.SATELLITES),
+                    milkyWayEnabled = experimentConfig.isEnabled(Experiment.MILKY_WAY),
                     notificationsEnabled =
                         experimentConfig.isEnabled(Experiment.NOTIFICATIONS),
                     satelliteStatus =
