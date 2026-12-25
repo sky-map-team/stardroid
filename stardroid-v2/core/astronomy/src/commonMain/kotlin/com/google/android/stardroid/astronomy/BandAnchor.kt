@@ -18,17 +18,21 @@ import kotlin.math.cos
 import kotlin.math.max
 import kotlin.math.sin
 
-private const val PROFILE_SIZE = 72
 private const val PROFILE_STEP_DEG = 5
+private const val PROFILE_SIZE = 360 / PROFILE_STEP_DEG
+
+private val GALACTIC_CENTRE =
+    galacticToEquatorial(GalacticCoordinates(0.0, 0.0)).toGeocentricVector()
 
 /**
  * Where to point for a band across the sky (sky-legibility.md §6.2): the point on its centre
  * line with the most brightness × sin(altitude), sampled every degree. Never below the horizon
  * while some of the line is above it.
  *
- * @param pole the pole of the great circle that is the band's centre line, J2000.
- * @param profile 72 non-negative brightnesses, one per 5° of longitude along the line, or null
- *   for an even band. Longitude is counted around [pole] from the point nearest the galactic
+ * @param pole the pole of the great circle that is the band's centre line, J2000. Must not point
+ *   at the galactic centre or anticentre, where longitude along the line has no starting point.
+ * @param profile 72 finite, non-negative brightnesses, or null for an even band. Value i covers
+ *   longitudes 5i° up to 5i + 5°, counted around [pole] from the point nearest the galactic
  *   centre, so on the galactic equator it is galactic longitude.
  * @param frame the observer's horizon at the time in question.
  */
@@ -40,9 +44,12 @@ fun anchor(
     require(profile == null || profile.size == PROFILE_SIZE) {
         "A band profile has $PROFILE_SIZE values, not ${profile?.size}"
     }
+    require(profile == null || profile.all { it >= 0.0 && it.isFinite() }) {
+        "Band brightnesses must be finite and non-negative"
+    }
     val axis = pole.toGeocentricVector()
-    val galacticCentre = galacticToEquatorial(GalacticCoordinates(0.0, 0.0)).toGeocentricVector()
-    val start = (galacticCentre - galacticCentre.projectOnto(axis)).normalized()
+    val start = (GALACTIC_CENTRE - GALACTIC_CENTRE.projectOnto(axis)).normalized()
+    require(start != Vector3.ZERO) { "No longitude origin for a band with its pole at $pole" }
     val quarter = axis cross start
 
     val samples =

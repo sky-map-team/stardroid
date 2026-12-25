@@ -9,10 +9,12 @@
 
 package com.google.android.stardroid.astronomy
 
+import com.google.android.stardroid.math.GalacticCoordinates
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.equatorialToGalactic
+import com.google.android.stardroid.math.galacticToEquatorial
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.datetime.Instant
 import kotlin.math.abs
@@ -104,6 +106,16 @@ class BandAnchorTest {
     }
 
     @Test
+    fun lastProfileValueCoversTheStretchBeforeTheGalacticCentre() {
+        val frame = SkyModel.localFrame(cygnusUp - 1.hours, south)
+        val profile = DoubleArray(72) { if (it == 71) 5.0 else 1.0 }
+
+        val anchor = anchor(galacticPole, profile, frame)
+
+        assertThat(equatorialToGalactic(anchor).lDeg).isIn(354.999..360.0)
+    }
+
+    @Test
     fun followsAnyGreatCircle() {
         val frame = SkyModel.localFrame(cygnusUp, north)
         val eclipticPole = RaDec(270.0, 66.561)
@@ -120,6 +132,28 @@ class BandAnchorTest {
 
         assertFailsWith<IllegalArgumentException> {
             anchor(galacticPole, DoubleArray(71), frame)
+        }
+    }
+
+    @Test
+    fun rejectsNegativeOrNonFiniteBrightness() {
+        val frame = SkyModel.localFrame(cygnusUp, north)
+
+        for (bad in listOf(-1.0, Double.NaN, Double.POSITIVE_INFINITY)) {
+            val profile = DoubleArray(72) { if (it == 0) bad else 1.0 }
+
+            assertFailsWith<IllegalArgumentException> { anchor(galacticPole, profile, frame) }
+        }
+    }
+
+    @Test
+    fun rejectsAPoleAtTheGalacticCentreOrAnticentre() {
+        val frame = SkyModel.localFrame(cygnusUp, north)
+
+        for (longitude in listOf(0.0, 180.0)) {
+            val pole = galacticToEquatorial(GalacticCoordinates(longitude, 0.0))
+
+            assertFailsWith<IllegalArgumentException> { anchor(pole, null, frame) }
         }
     }
 

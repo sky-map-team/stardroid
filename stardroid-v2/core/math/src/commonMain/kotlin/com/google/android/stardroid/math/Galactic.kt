@@ -14,7 +14,7 @@ import kotlin.math.sin
 
 /**
  * A direction in galactic coordinates, in degrees: longitude [lDeg] from the galactic centre,
- * latitude [bDeg] from the galactic equator.
+ * latitude [bDeg] from the galactic equator. Conversions return [lDeg] in [0, 360).
  */
 data class GalacticCoordinates(val lDeg: Double, val bDeg: Double)
 
