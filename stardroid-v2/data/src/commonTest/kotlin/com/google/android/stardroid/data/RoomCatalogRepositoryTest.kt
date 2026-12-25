@@ -10,6 +10,7 @@
 package com.google.android.stardroid.data
 
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.MonthDay
@@ -438,6 +439,50 @@ class RoomCatalogRepositoryTest {
         }
 
     // --- objectInfo ---
+
+    @Test
+    fun objectInfo_readsABandExtentAndDropsAnUnreadableOne() =
+        runTest {
+            fun extentRow(
+                id: String,
+                kind: String,
+                profile: String? = null,
+            ) = FixtureCatalog.obj(id, null, "concept", null, packId = FixtureCatalog.EXTRA)
+                .copy(
+                    extentKind = kind,
+                    extentPoleRa = 192.859,
+                    extentPoleDec = 27.128,
+                    extentHalfWidth = 10.0,
+                    extentProfile = profile,
+                )
+            database.packDao().applyPack(
+                FixtureCatalog.extraPack(version = 2),
+                PackContents(
+                    objects =
+                        listOf(
+                            extentRow("concept/band", "band"),
+                            extentRow("concept/profiled", "band", profile = "1.0,0.5"),
+                            extentRow("concept/blob", "polygon"),
+                            extentRow("concept/no-pole", "band").copy(extentPoleDec = null),
+                            extentRow("concept/no-width", "band").copy(extentHalfWidth = null),
+                            extentRow("concept/bad-profile", "band", profile = "1.0,x"),
+                        ),
+                ),
+            )
+
+            suspend fun extent(id: String) =
+                repository.objectInfo(CelestialObjectId(id), english)!!.extent
+
+            val pole = RaDec(192.859, 27.128)
+            assertThat(extent("concept/band")).isEqualTo(Extent.Band(pole, 10.0))
+            assertThat(extent("concept/profiled"))
+                .isEqualTo(Extent.Band(pole, 10.0, listOf(1.0, 0.5)))
+            assertThat(extent("concept/blob")).isNull()
+            assertThat(extent("concept/no-pole")).isNull()
+            assertThat(extent("concept/no-width")).isNull()
+            assertThat(extent("concept/bad-profile")).isNull()
+            assertThat(extent("dso/m31")).isNull()
+        }
 
     @Test
     fun objectInfo_unknownObjectIsNull() =
