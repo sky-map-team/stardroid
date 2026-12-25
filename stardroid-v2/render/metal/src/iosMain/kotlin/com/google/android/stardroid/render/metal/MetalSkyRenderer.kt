@@ -83,7 +83,8 @@ import kotlin.math.tan
  *
  * @param density the display density (dp → px) of the surface being drawn.
  * @param imageLoader resolves an [ImageRef] to an image, or null to skip it (D24). Called on the
- *   render thread, at most once per ref while its texture stays cached.
+ *   render thread, at most once per ref in each of the image and sky patch caches, while its
+ *   texture stays there.
  * @param glyphRasterizer turns label text into atlas coverage; UIKit's string drawing by default.
  * @param labelFadeMillis how long a label takes to fade in or out; 0 makes the declutterer's
  *   decisions instant, which is what a single-frame render test wants.

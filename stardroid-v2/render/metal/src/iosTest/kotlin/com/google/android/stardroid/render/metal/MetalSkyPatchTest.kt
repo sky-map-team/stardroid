@@ -175,6 +175,18 @@ class MetalSkyPatchTest {
         render(patch(), renderer = renderer { solid(128, 0, 0) }).assertMiddle(128, 128, 128)
         val none = render(patch(), renderer = renderer { solid(0, 255, 255) })
         assertThat(none.litPixels()).isEqualTo(0)
+
+        // Red 200 at half alpha, stored premultiplied as 100: coverage is still 200.
+        val translucent = solid(100, 0, 0, alpha = 128)
+        render(patch(), renderer = renderer { translucent }).assertMiddle(200, 200, 200)
+        val transparent = render(patch(), renderer = renderer { solid(0, 0, 0, alpha = 0) })
+        assertThat(transparent.litPixels()).isEqualTo(0)
+    }
+
+    @Test
+    fun aPatchTextureTakesOneBytePerTexel() {
+        val texture = MetalTextures(device).stageRedChannel(solid(255, 255, 255))!!
+        assertThat(texture.byteSize).isEqualTo(16L)
     }
 
     @Test
@@ -275,12 +287,14 @@ class MetalSkyPatchTest {
         red: Int,
         green: Int,
         blue: Int,
-    ): UIImage = image(4) { _, _ -> (red shl 16) or (green shl 8) or blue }
+        alpha: Int = 255,
+    ): UIImage = image(4, alpha) { _, _ -> (red shl 16) or (green shl 8) or blue }
 
-    /** An opaque [px]-square image from 0xRRGGBB per pixel, first row at the top. */
+    /** A [px]-square image from premultiplied 0xRRGGBB per pixel, first row at the top. */
     @OptIn(ExperimentalForeignApi::class)
     private fun image(
         px: Int,
+        alpha: Int = 255,
         rgb: (x: Int, y: Int) -> Int,
     ): UIImage {
         val bytes = ByteArray(px * px * 4)
@@ -291,7 +305,7 @@ class MetalSkyPatchTest {
                 bytes[at] = (color shr 16).toByte()
                 bytes[at + 1] = (color shr 8).toByte()
                 bytes[at + 2] = color.toByte()
-                bytes[at + 3] = 0xFF.toByte()
+                bytes[at + 3] = alpha.toByte()
             }
         }
         val colorSpace = CGColorSpaceCreateDeviceRGB()

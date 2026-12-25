@@ -38,6 +38,7 @@ import platform.Metal.MTLTextureDescriptor
 import platform.Metal.MTLTextureProtocol
 import platform.Metal.MTLTextureUsageShaderRead
 import platform.UIKit.UIImage
+import kotlin.math.min
 
 /**
  * Turns images into GPU textures. Each upload happens in two halves: [stage] decodes the image
@@ -82,7 +83,8 @@ internal class MetalTextures(
 
     /**
      * A single-channel texture that will hold [image]'s red channel once [flush] runs, or null if
-     * it cannot be decoded.
+     * it cannot be decoded. The red is the image's own, not scaled by its alpha: CoreGraphics only
+     * decodes to premultiplied, so that is undone here.
      */
     fun stageRedChannel(image: UIImage): MTLTextureProtocol? {
         val cgImage = image.CGImage ?: return null
@@ -92,8 +94,24 @@ internal class MetalTextures(
         val rgba = ByteArray(width * height * RGBA_BYTES)
         val decoded = rgba.usePinned { decodeRgba(cgImage, width, height, it.addressOf(0)) }
         if (!decoded) return null
-        return stageCoverage(ByteArray(width * height) { rgba[it * RGBA_BYTES] }, width, height)
+        val coverage =
+            ByteArray(width * height) {
+                val red = rgba[it * RGBA_BYTES].toInt() and 0xFF
+                val alpha = rgba[it * RGBA_BYTES + 3].toInt() and 0xFF
+                unpremultiply(red, alpha).toByte()
+            }
+        return stageCoverage(coverage, width, height)
     }
+
+    private fun unpremultiply(
+        channel: Int,
+        alpha: Int,
+    ): Int =
+        when (alpha) {
+            0 -> 0
+            255 -> channel
+            else -> min(255, (channel * 255 + alpha / 2) / alpha)
+        }
 
     /** Decodes into [out] as RGBA bytes, premultiplied, top row first. False if it cannot. */
     private fun decodeRgba(
