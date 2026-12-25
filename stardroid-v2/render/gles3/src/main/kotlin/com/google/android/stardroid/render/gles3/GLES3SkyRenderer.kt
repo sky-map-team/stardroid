@@ -48,9 +48,9 @@ import javax.microedition.khronos.opengles.GL10
  * thread model and the resource lifecycle are identical:
  *
  * - **Painter's algorithm, depth test off** (D18). Layer order by [LayerScene.depth]; within a
- *   layer, lines → images → points → icons → labels. GL ES 3.0 makes a depth
- *   buffer cheap and we still do not want one: the sky is a sphere at unit distance and the
- *   ordering is semantic, not geometric.
+ *   layer, lines → patches → glow-only points → images → points → icons → labels. GL ES 3.0
+ *   makes a depth buffer cheap and we still do not want one: the sky is a sphere at unit distance
+ *   and the ordering is semantic, not geometric.
  * - **`RENDERMODE_WHEN_DIRTY`** (D23). A still device draws nothing. The one new exception is
  *   label fading, which asks for the next frame through [onAnimating] and only while a fade is
  *   actually in flight.
@@ -63,7 +63,8 @@ import javax.microedition.khronos.opengles.GL10
  * @param assets source of the shader sources under `assets/shaders`.
  * @param density the display density (dp→px multiplier) of the surface.
  * @param imageLoader resolves an [ImageRef] to a [Bitmap]; `null` skips that image (D24). Called
- *   on the GL thread, once per ref — unlike GLES1, never a second time for a night-mode variant.
+ *   on the GL thread, once per ref and [TextureFormat] — unlike GLES1, never a second time for a
+ *   night-mode variant.
  * @param onRendererInfo invoked on the GL thread once per surface creation with what the GPU and
  *   driver turned out to be. Called again after EGL context loss.
  * @param onAnimating invoked on the GL thread at the end of any frame that left an animation in
@@ -100,9 +101,11 @@ class GLES3SkyRenderer(
     private var drawOrderVersion = -1L
 
     private val textureCache = TextureCache(imageLoader, gl)
+    private val patchTextureCache = TextureCache(imageLoader, gl, TextureFormat.RED)
 
     private val pointCache = HashMap<LayerId, PointCache>()
     private val lineCache = HashMap<LayerId, LineCache>()
+    private val patchCache = HashMap<LayerId, PatchLayerCache>()
     private val imageCache = HashMap<LayerId, ImageLayerCache>()
     private val iconCache = HashMap<LayerId, IconLayerCache>()
     private val labelCache = HashMap<LayerId, LabelLayerCache>()
@@ -135,6 +138,8 @@ class GLES3SkyRenderer(
         val mesh: Mesh,
         val segments: List<LineBuffers.Segment>,
     )
+
+    private class PatchLayerCache(val scene: LayerScene, val gpuData: SkyPatchGpuData)
 
     private class ImageLayerCache(val scene: LayerScene, val gpuData: ImageGpuData)
 
@@ -184,8 +189,10 @@ class GLES3SkyRenderer(
         // exists. Drop them all; the retained scenes rebuild everything on the next frame (G9).
         // Nothing is deleted here — the context loss already freed it.
         textureCache.onContextLost()
+        patchTextureCache.onContextLost()
         pointCache.clear()
         lineCache.clear()
+        patchCache.clear()
         imageCache.clear()
         iconCache.clear()
         labelCache.clear()
@@ -316,7 +323,17 @@ class GLES3SkyRenderer(
                 state.nightMode,
             )
 
-            // 2. Images, over the layer's glow-only points, so a planet hides its own glow
+            // 2. Sky patches: large washes, so everything but the layer's lines goes on top.
+            SkyPatchDrawer.draw(
+                gl = gl,
+                program = program("skypatch"),
+                gpu = cachedPatches(layerId, scene),
+                cache = patchTextureCache,
+                viewProj = viewProj,
+                state = state,
+            )
+
+            // 3. Images, over the layer's glow-only points, so a planet hides its own glow
             // wherever it is drawn larger than it. Points are not baked with magnitudeLimit or
             // night mode, so neither invalidates this buffer: they are uniforms.
             val points = cachedPoints(layerId, scene)
@@ -344,7 +361,7 @@ class GLES3SkyRenderer(
                 limit = limit,
             )
 
-            // 3. Points.
+            // 4. Points.
             drawPoints(
                 state.nightMode,
                 points,
@@ -356,7 +373,7 @@ class GLES3SkyRenderer(
                 points.mesh.count - points.glowCount,
             )
 
-            // 3b. Icon points: screen-space quads above the dots, one instanced draw per image.
+            // 4b. Icon points: screen-space quads above the dots, one instanced draw per image.
             val icons = cachedIcon(layerId, scene, viewport.density)
             sprites.clear()
             icons.layout(view.camera, view.projection, viewport, sprites, limit)
@@ -372,7 +389,7 @@ class GLES3SkyRenderer(
                 texelSize = { SpriteBatch.NO_TEXEL },
             )
 
-            // 4. Labels: laid out, decluttered and faded by LabelFrame; one run per atlas page.
+            // 5. Labels: laid out, decluttered and faded by LabelFrame; one run per atlas page.
             val labels = cachedLabel(layerId, scene, state, viewport.density)
             val fader = faders.getOrPut(layerId) { LabelFader() }
             fader.beginFrame(nowMillis)
@@ -439,6 +456,7 @@ class GLES3SkyRenderer(
         // it again, so the next frame re-sorts.
         val version = scenesVersion.get()
         if (version == drawOrderVersion) return
+        pruneCache(patchCache) { SkyPatchDrawer.release(gl, patchTextureCache, it.gpuData) }
         pruneCache(imageCache) { ImageDrawer.release(textureCache, it.gpuData) }
         pruneCache(iconCache) { releaseIcons(it.icons) }
         pruneCache(labelCache) { deleteTextures(gl, it.pageTextureIds) }
@@ -506,6 +524,25 @@ class GLES3SkyRenderer(
             )
         lineCache[layerId] = cache
         return cache
+    }
+
+    /** Meshes carry over from the previous scene by identity, so only new ones are uploaded. */
+    private fun cachedPatches(
+        layerId: LayerId,
+        scene: LayerScene,
+    ): SkyPatchGpuData {
+        val existing = patchCache[layerId]
+        if (existing != null && existing.scene === scene) return existing.gpuData
+        val gpu =
+            SkyPatchDrawer.build(
+                gl,
+                program("skypatch"),
+                scene.patches,
+                patchTextureCache,
+                existing?.gpuData,
+            )
+        patchCache[layerId] = PatchLayerCache(scene, gpu)
+        return gpu
     }
 
     /**
@@ -578,7 +615,12 @@ class GLES3SkyRenderer(
                 // glTexImage2D reads the pixels during the call, so a heap buffer needs no copy.
                 IntArray(atlas.pages.size) {
                     val page = atlas.pages[it]
-                    uploadR8Texture(page.widthPx, page.heightPx, ByteBuffer.wrap(page.coverage))
+                    uploadR8Texture(
+                        gl,
+                        page.widthPx,
+                        page.heightPx,
+                        ByteBuffer.wrap(page.coverage),
+                    )
                 },
                 atlas.pages.map { floatArrayOf(1f / it.widthPx, 1f / it.heightPx) },
             )

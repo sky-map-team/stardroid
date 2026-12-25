@@ -10,6 +10,7 @@
 package com.google.android.stardroid.render.gles3
 
 import android.graphics.Bitmap
+import android.graphics.Color
 import android.opengl.GLES30
 import android.opengl.GLUtils
 import java.nio.ByteBuffer
@@ -70,10 +71,16 @@ private fun setTextureParams(
  * Unlike GLES1 there is no second, red-shifted copy: night mode is a colour transform in every
  * fragment shader, so one upload serves both modes. That halves image texture memory and removes
  * the whole night-variant branch from the cache.
+ *
+ * Binds through [gl], as every upload here must: a bind it did not see would leave it skipping
+ * the next bind of the texture it still believes is current.
  */
-fun uploadRgbaTexture(bitmap: Bitmap): Int {
+fun uploadRgbaTexture(
+    gl: GlState,
+    bitmap: Bitmap,
+): Int {
     val name = genTexture()
-    GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, name)
+    gl.bindTexture(name)
     setLinearClampParams()
     GLUtils.texImage2D(GLES30.GL_TEXTURE_2D, 0, bitmap, 0)
     return name
@@ -85,15 +92,19 @@ fun uploadRgbaTexture(bitmap: Bitmap): Int {
  * The label atlas is a coverage mask, not colour — GLES1 stores it as ARGB_8888 only because
  * GLES1 has no single-channel format to store it in. `R8` is core in GL ES 3.0 and costs a
  * quarter as much, which is what makes a catalog-scale label set affordable.
+ *
+ * Nearest-filtered for text by default; [linear] is for masks that are magnified.
  */
 fun uploadR8Texture(
+    gl: GlState,
     widthPx: Int,
     heightPx: Int,
     pixels: ByteBuffer,
+    linear: Boolean = false,
 ): Int {
     val name = genTexture()
-    GLES30.glBindTexture(GLES30.GL_TEXTURE_2D, name)
-    setNearestClampParams()
+    gl.bindTexture(name)
+    if (linear) setLinearClampParams() else setNearestClampParams()
     // Rows are byte-aligned, not word-aligned: an R8 row of, say, 1023 px would otherwise be
     // read with 4-byte row padding that is not there, skewing every row after the first.
     GLES30.glPixelStorei(GLES30.GL_UNPACK_ALIGNMENT, 1)
@@ -113,5 +124,41 @@ fun uploadR8Texture(
     return name
 }
 
-/** A rough byte cost for budgeting: four bytes per pixel, as uploaded. */
-fun textureByteSize(bitmap: Bitmap): Long = bitmap.width.toLong() * bitmap.height.toLong() * 4L
+/** How a [TextureCache] stores its images, and what a pixel of one costs. */
+enum class TextureFormat(val bytesPerPixel: Long) {
+    RGBA(4) {
+        override fun upload(
+            gl: GlState,
+            bitmap: Bitmap,
+        ) = uploadRgbaTexture(gl, bitmap)
+    },
+
+    /** The red channel alone, as `R8`: coverage masks shipped as ordinary images. */
+    RED(1) {
+        override fun upload(
+            gl: GlState,
+            bitmap: Bitmap,
+        ) = uploadR8Texture(gl, bitmap.width, bitmap.height, redChannel(bitmap), linear = true)
+    }, ;
+
+    /** Uploads [bitmap] and returns the texture's name. Must be called on the GL thread. */
+    abstract fun upload(
+        gl: GlState,
+        bitmap: Bitmap,
+    ): Int
+
+    /** A rough byte cost for budgeting. */
+    fun byteSize(bitmap: Bitmap): Long =
+        bitmap.width.toLong() * bitmap.height.toLong() * bytesPerPixel
+}
+
+private fun redChannel(bitmap: Bitmap): ByteBuffer {
+    val red = ByteBuffer.allocateDirect(bitmap.width * bitmap.height)
+    // A row at a time, so a wide mask does not need a second full-size copy.
+    val row = IntArray(bitmap.width)
+    for (y in 0 until bitmap.height) {
+        bitmap.getPixels(row, 0, bitmap.width, 0, y, bitmap.width, 1)
+        for (pixel in row) red.put(Color.red(pixel).toByte())
+    }
+    return red
+}
