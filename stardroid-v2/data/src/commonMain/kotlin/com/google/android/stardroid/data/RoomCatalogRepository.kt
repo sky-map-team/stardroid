@@ -13,6 +13,7 @@ import com.google.android.stardroid.catalog.CatalogObject
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.Equipment
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.Figure
 import com.google.android.stardroid.catalog.FuzzyMatch
@@ -371,6 +372,18 @@ class RoomCatalogRepository(
                             ),
                     )
                 },
+            extent = entity.toExtent(),
+        )
+    }
+
+    /** `null` for a kind this build doesn't know, or a row with a missing or unreadable field. */
+    private fun CelestialObjectEntity.toExtent(): Extent? {
+        if (extentKind != Extent.Band.KIND) return null
+        return Extent.Band(
+            pole = RaDec(extentPoleRa ?: return null, extentPoleDec ?: return null),
+            halfWidthDeg = extentHalfWidth ?: return null,
+            profile =
+                extentProfile?.split(',')?.map { it.toDoubleOrNull() ?: return null },
         )
     }
 

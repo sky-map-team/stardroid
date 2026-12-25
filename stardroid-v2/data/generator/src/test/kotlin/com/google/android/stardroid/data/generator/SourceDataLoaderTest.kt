@@ -10,8 +10,10 @@
 package com.google.android.stardroid.data.generator
 
 import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
 import kotlinx.serialization.encodeToString
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -105,6 +107,69 @@ class SourceDataLoaderTest {
             runCatching { loadWithGeminiPatch(mapOf("featured" to featured)) }.exceptionOrNull()
         assertThat(error).isInstanceOf(IllegalArgumentException::class.java)
         assertThat(error).hasMessageThat().contains(gemini)
+    }
+
+    private fun band(vararg overrides: Pair<String, JsonElement?>): JsonObject {
+        val values =
+            mutableMapOf<String, JsonElement?>(
+                "kind" to JsonPrimitive("band"),
+                "pole_ra" to JsonPrimitive(10.0),
+                "pole_dec" to JsonPrimitive(-20.0),
+                "half_width_deg" to JsonPrimitive(5.0),
+            )
+        values.putAll(overrides)
+        return JsonObject(values.mapNotNull { (k, v) -> v?.let { k to it } }.toMap())
+    }
+
+    @Test
+    fun `a band extent is parsed, with and without a profile`() {
+        val plain = loadWithGeminiPatch(mapOf("extent" to band()))
+        assertThat(plain.gemini().extent).isEqualTo(BandExtentRow(10.0, -20.0, 5.0))
+
+        val profile = JsonArray(listOf(JsonPrimitive(1.0), JsonPrimitive(0.5)))
+        val profiled = loadWithGeminiPatch(mapOf("extent" to band("profile" to profile)))
+        assertThat(profiled.gemini().extent?.profile).containsExactly(1.0, 0.5).inOrder()
+    }
+
+    @Test
+    fun `only the Milky Way has a shipped extent`() {
+        val extents =
+            SourceDataLoader.load(sourceData).objects
+                .mapNotNull { o -> o.extent?.let { o.id to it } }
+        assertThat(extents)
+            .containsExactly("dso/milky_way" to BandExtentRow(192.859, 27.128, 10.0))
+    }
+
+    @Test
+    fun `a malformed extent fails naming the object`() {
+        val bad =
+            listOf(
+                band("kind" to JsonPrimitive("ellipse")),
+                band("kind" to null),
+                band("pole_ra" to null),
+                band("pole_dec" to null),
+                band("half_width_deg" to null),
+                band("pole_ra" to JsonPrimitive("10")),
+                band("pole_ra" to JsonPrimitive(361.0)),
+                band("pole_dec" to JsonPrimitive(91.0)),
+                band("half_width_deg" to JsonPrimitive(0.0)),
+                band("half_width_deg" to JsonPrimitive(-5.0)),
+                band("half_width_deg" to JsonPrimitive(90.5)),
+                band("pole_dec" to JsonPrimitive(-91.0)),
+                band("profile" to JsonArray(listOf(JsonPrimitive(1.0), JsonPrimitive(-0.1)))),
+                band("half_width" to JsonPrimitive(5.0)),
+                band("profile" to JsonPrimitive(1.0)),
+                band("profile" to JsonArray(emptyList())),
+                band("profile" to JsonArray(listOf(JsonPrimitive("bright")))),
+                JsonPrimitive("band"),
+            )
+        for (extent in bad) {
+            val error =
+                runCatching { loadWithGeminiPatch(mapOf("extent" to extent)) }.exceptionOrNull()
+            assertWithMessage("$extent").that(error)
+                .isInstanceOf(IllegalArgumentException::class.java)
+            assertWithMessage("$extent").that(error).hasMessageThat().contains(gemini)
+        }
     }
 
     /** The shipped data declares no constellation FOV — the field stays opt-in. */

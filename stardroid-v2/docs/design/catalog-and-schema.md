@@ -91,7 +91,11 @@ celestial_object(
   image_ref TEXT NULL,                     -- info-card photo key
   featured_equipment TEXT NULL,            -- tonight's pick pool: naked_eye | binoculars | telescope
   featured_interest REAL NULL,             -- 0..1; set with featured_equipment
-  featured_dark_sky INT NOT NULL           -- low surface brightness (default 0)
+  featured_dark_sky INT NOT NULL,          -- low surface brightness (default 0)
+  extent_kind TEXT NULL,                   -- band; NULL = a point (sky-legibility.md §6.2)
+  extent_pole_ra REAL NULL, extent_pole_dec REAL NULL,  -- J2000 pole of the band's great circle
+  extent_half_width REAL NULL,             -- degrees either side of it
+  extent_profile TEXT NULL                 -- comma-separated brightness along the band
 )                                          -- INDEX (layer_kind), (parent_object_id)
 
 object_link(                               -- non-hierarchical "see also" relations
