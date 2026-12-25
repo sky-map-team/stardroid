@@ -19,7 +19,8 @@ package com.google.android.stardroid.render.api
  * producer's choice; the primitive implies none.
  *
  * Deliberately not a data class: backends cache GPU buffers by the mesh's identity, so build it
- * once, reuse the instance, and do not write to the arrays afterwards.
+ * once, reuse the instance, and do not write to the arrays afterwards: the indices are only
+ * checked on construction.
  */
 class SkyPatchMesh(val vertices: FloatArray, val indices: IntArray) {
     val vertexCount: Int get() = vertices.size / FLOATS_PER_VERTEX
@@ -55,8 +56,8 @@ class SkyPatchMesh(val vertices: FloatArray, val indices: IntArray) {
  *   becomes in night mode;
  * - an unresolvable [image] skips the patch (D24).
  *
- * [opacity] is in `[0, 1]`, and clamped to it when drawn. It and [tint] may change on every submission without the mesh being
- * uploaded again.
+ * [opacity] is in `[0, 1]`, and clamped to it when drawn. It and [tint] may change on every
+ * submission without the mesh being uploaded again.
  */
 data class SkyPatchPrimitive(
     val mesh: SkyPatchMesh,
@@ -71,6 +72,7 @@ object SkyPatch {
     /** Scales opacity in night mode: large bright areas cost dark adaptation. */
     const val NIGHT_OPACITY_FACTOR = 0.5
 
+    /** Clamps before scaling, so out-of-range input cannot exceed the night-mode limit. */
     fun drawnOpacity(
         opacity: Double,
         nightMode: Boolean,

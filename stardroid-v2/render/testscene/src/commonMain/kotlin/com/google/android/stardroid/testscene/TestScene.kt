@@ -10,6 +10,7 @@
 package com.google.android.stardroid.testscene
 
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
+import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.ImagePrimitive
 import com.google.android.stardroid.render.api.ImageRef
@@ -171,12 +172,13 @@ object TestScene {
         val rows = heightDeg / step
         val vertices = mutableListOf<Float>()
         for (row in 0..rows) {
-            val dec = (decStartDeg + row * step) * DEGREES_TO_RADIANS
+            val decDeg = (decStartDeg + row * step).toDouble()
             for (column in 0..columns) {
-                val ra = (raStartDeg + column * step) * DEGREES_TO_RADIANS
-                vertices.add((cos(dec) * cos(ra)).toFloat())
-                vertices.add((cos(dec) * sin(ra)).toFloat())
-                vertices.add(sin(dec).toFloat())
+                val raDeg = (raStartDeg + column * step).toDouble()
+                val direction = RaDec(raDeg, decDeg).toGeocentricVector()
+                vertices.add(direction.x.toFloat())
+                vertices.add(direction.y.toFloat())
+                vertices.add(direction.z.toFloat())
                 vertices.add(column.toFloat() / columns)
                 vertices.add(1f - row.toFloat() / rows)
             }
