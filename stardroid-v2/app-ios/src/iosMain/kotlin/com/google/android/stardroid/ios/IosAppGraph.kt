@@ -705,6 +705,7 @@ class IosAppGraph(
             logError = { message, cause -> println("SearchViewModel: $message: $cause") },
             isManualMode = { map.referenceFrame.value == ReferenceFrame.MANUAL },
             location = { locationController.locations.value },
+            locations = locationController.locations,
             satellites = ::searchableSatellites,
             satelliteAliases = ::satelliteSearchAliases,
             satellitePasses = ::upcomingSatellitePasses,

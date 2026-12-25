@@ -140,6 +140,8 @@ class SearchViewModel(
     private val analytics: Analytics = NoOpAnalytics,
     private val isManualMode: () -> Boolean = { false },
     private val location: () -> LatLong = { LatLong(0.0, 0.0) },
+    /** [location] as it changes, so a target on the sky moves when the observer does. */
+    private val locations: Flow<LatLong>,
     /**
      * The satellites that can be searched, with their current sky positions. Satellites are not
      * in the bundled catalog (see [SatelliteIds]), so the catalog's FTS query can never find
@@ -587,12 +589,25 @@ class SearchViewModel(
         observer: LatLong,
     ): List<SearchRow> {
         val limits = limitsToward(at, observer)
-        return hits.map { SearchRow(it, visibility(it, at, observer, limits)) }
+        val extents = if (hits.isEmpty()) emptyMap() else extentsSafely()
+        return hits.map { SearchRow(it, visibility(it, at, observer, limits, extents)) }
     }
+
+    // A failed lookup costs a band its own visibility line, not the results.
+    private suspend fun extentsSafely(): Map<CelestialObjectId, Extent> =
+        try {
+            catalog().extents()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            logError("Extent lookup failed", e)
+            emptyMap()
+        }
 
     /**
      * Whether [hit] can be seen at [at]: a satellite by its passes, a solar-system body by the
-     * ephemeris, everything else at its catalog position. Null when there is nothing to say: no
+     * ephemeris, a band at the anchor a search aims at, everything else at its catalog position.
+     * Null when there is nothing to say: no
      * position (Earth, an untimed satellite) or a failed lookup.
      */
     private suspend fun visibility(
@@ -600,6 +615,7 @@ class SearchViewModel(
         at: Instant,
         observer: LatLong,
         limits: (Vector3) -> Double?,
+        extents: Map<CelestialObjectId, Extent>,
     ): Visibility? {
         SatelliteIds.noradIdFor(hit.id)?.let { norad ->
             val passes =
@@ -614,6 +630,15 @@ class SearchViewModel(
             return SearchVisibility.ofSatellite(hit.position, passes, at, observer)
         }
         if (hit.id == SolarSystemIds.EARTH_ID) return null
+        (extents[hit.id] as? Extent.Band)?.let { band ->
+            // In the map's horizon, as Find is: the sky's rotation, not the time on screen.
+            val rotation = skyNow().rotation
+            return SearchVisibility.ofBand(
+                bandAnchor(band, rotation, observer),
+                rotation,
+                observer,
+            )
+        }
         val body = bodyOf(hit)
         if (body != null) {
             return SearchVisibility.of(
@@ -667,6 +692,7 @@ class SearchViewModel(
         try {
             val repo = catalog()
             val limits = limitsToward(at, observer)
+            val extents = extentsSafely()
             NEAR_THERE_KINDS
                 .flatMap { repo.layerObjects(it, spec).first() }
                 // A third of the stars have no name at all: a row would be a blank line.
@@ -678,7 +704,7 @@ class SearchViewModel(
                 .mapNotNull { (obj, separation) ->
                     val info = repo.objectInfo(obj.id, spec) ?: return@mapNotNull null
                     val hit = info.toSearchHit()
-                    SearchRow(hit, visibility(hit, at, observer, limits), separation)
+                    SearchRow(hit, visibility(hit, at, observer, limits, extents), separation)
                 }
         } catch (e: CancellationException) {
             throw e
@@ -984,9 +1010,13 @@ class SearchViewModel(
         return when {
             id != null -> viewModelScope.launch { track(id) }
             body != null ->
-                viewModelScope.launch { follow({ it.body == body }) { bodyDirection(body, it) } }
+                viewModelScope.launch {
+                    follow({ it.body == body }) { sky, place -> bodyDirection(body, sky, place) }
+                }
             band != null ->
-                viewModelScope.launch { follow({ it.extent == band }) { bandDirection(band, it) } }
+                viewModelScope.launch {
+                    follow({ it.extent == band }) { sky, place -> bandDirection(band, sky, place) }
+                }
             else -> null
         }
     }
@@ -1030,10 +1060,9 @@ class SearchViewModel(
 
     private suspend fun follow(
         isFollowed: (SearchTarget) -> Boolean,
-        directionAt: (SkyTime) -> Vector3,
+        directionAt: (SkyTime, LatLong) -> Vector3,
     ) {
-        skyTimes
-            .map { directionAt(it) }
+        combine(skyTimes, locations) { sky, place -> directionAt(sky, place) }
             .flowOn(computeContext)
             .collect { direction ->
                 _target.update {
@@ -1136,17 +1165,17 @@ class SearchViewModel(
 
     /**
      * A band's anchor, else the schema's independent-capabilities rule, extended to the solar
-     * system: the hit's own resolved position, else the ephemeris for a `planet/` id, else the parent's — which for
-     * a card-only moon (`moon/io` → Jupiter) again means the ephemeris.
+     * system: the hit's own resolved position, else the ephemeris for a `planet/` id, else the
+     * parent's — which for a card-only moon (`moon/io` → Jupiter) again means the ephemeris.
      */
     private fun resolveDirection(
         hit: SearchHit,
         info: ObjectInfo?,
         body: SolarSystemBody?,
     ): Vector3? {
-        (info?.extent as? Extent.Band)?.let { return bandDirection(it, skyNow()) }
+        (info?.extent as? Extent.Band)?.let { return bandDirection(it, skyNow(), location()) }
         hit.position?.let { return it.toGeocentricVector() }
-        body?.let { return bodyDirection(it, skyNow()) }
+        body?.let { return bodyDirection(it, skyNow(), location()) }
         return info?.position?.toGeocentricVector()
     }
 
@@ -1185,21 +1214,25 @@ class SearchViewModel(
     private fun bodyDirection(
         body: SolarSystemBody,
         sky: SkyTime,
+        place: LatLong,
     ): Vector3 =
         ephemeris
-            .topocentricPosition(body, sky.instant, sky.observerFor(location()))
+            .topocentricPosition(body, sky.instant, sky.observerFor(place))
             .toGeocentricVector()
 
-    // In the horizon the map shows, which turns with the sky's rotation.
+    // The rotation, not the instant, so the anchor matches the horizon the map draws.
     private fun bandDirection(
         band: Extent.Band,
         sky: SkyTime,
-    ): Vector3 =
-        anchor(
-            band.pole,
-            band.profile?.toDoubleArray(),
-            SkyModel.localFrame(sky.rotation, location()),
-        ).toGeocentricVector()
+        place: LatLong,
+    ): Vector3 = bandAnchor(band, sky.rotation, place).toGeocentricVector()
+
+    private fun bandAnchor(
+        band: Extent.Band,
+        rotation: Instant,
+        place: LatLong,
+    ): RaDec =
+        anchor(band.pole, band.profile?.toDoubleArray(), SkyModel.localFrame(rotation, place))
 
     companion object {
         private val PINNABLE_KINDS = setOf(LayerKind.STARS, LayerKind.DEEP_SKY)

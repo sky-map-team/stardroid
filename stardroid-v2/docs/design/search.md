@@ -363,16 +363,14 @@ metric.
 Also from slice F (2026-12-12): the Milky Way (#1292) is a search-only object
 (`dso/milky_way`) with a 90° search field of view, the widest manual mode allows. It carries a
 band extent, so a search aims at the brightest stretch of the band that is well up and follows
-the sky time, not at its catalog position, the galactic centre (sky-legibility.md §6.2); the
-result row's visibility line still describes the galactic centre. #1525 covers framing regions
-properly (§6.2) and a Milky Way layer (§6.3). Fixed catalog gaps (#1288) are added
+the sky time and the observer's location, not at its catalog position, the galactic centre
+(sky-legibility.md §6.2). The point is `anchor()` in `:core:astronomy` (#1663): the one on the
+band's centre line with the most brightness × sin(altitude). The result row's visibility line
+describes the same point, and the info card gives no rise or set times, as half of the band is
+always up. #1525 covers framing regions properly (§6.2) and a Milky Way layer (§6.3). Fixed catalog gaps (#1288) are added
 in failed-search order. Exoplanets were left out at first, as the catalog had no exoplanet
 type; the December 2026 pass added `exoplanet` and `star.pulsar` types and the most-searched
 of each, all search-only like the black holes.
-
-The anchor rule (#1663) is built but not yet used by search: `anchor()` in `:core:astronomy` picks
-the point on a band's centre line with the most brightness × sin(altitude), so the highest point
-of the band when no brightness profile is given.
 
 Foreign-language failures, sized in GA4 the same day: #1201 fixed what it targeted. What
 remains is mostly local names missing from locale files, and romanized Indian names typed on

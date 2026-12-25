@@ -25,6 +25,7 @@ import com.google.android.stardroid.astronomy.nextLunarPhaseEvent
 import com.google.android.stardroid.catalog.CatalogObject
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.Figure
 import com.google.android.stardroid.catalog.GalleryItem
@@ -1261,6 +1262,24 @@ class ObjectInfoViewModelTest {
             vm.show(acruxId)
             runCurrent()
             assertThat(vm.riseSetState()).isEqualTo(RiseSetState.AlwaysBelow)
+        }
+
+    @Test
+    fun `a band card has no rise-set line although it has a position`() =
+        testScope.runCurrentTest {
+            repository.infos[SIRIUS_ID] =
+                objectInfo(SIRIUS_ID, "Milky Way")
+                    .copy(
+                        position = SIRIUS_POSITION,
+                        extent = Extent.Band(RaDec(192.859, 27.128), 10.0),
+                    )
+            val vm = viewModel()
+
+            vm.show(SIRIUS_ID)
+            runCurrent()
+
+            assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
+            assertThat(vm.riseSetState()).isNull()
         }
 
     @Test

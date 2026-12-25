@@ -341,6 +341,7 @@ class MainActivity : ComponentActivity() {
                     analytics = analytics,
                     isManualMode = { map.referenceFrame.value == ReferenceFrame.MANUAL },
                     location = { locations.value },
+                    locations = locations,
                     satellites = {
                         trackedSatellites(
                             appContext,

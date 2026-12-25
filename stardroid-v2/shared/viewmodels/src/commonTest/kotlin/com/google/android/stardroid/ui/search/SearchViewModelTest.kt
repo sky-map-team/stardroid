@@ -95,6 +95,8 @@ class SearchViewModelTest {
     // The clock bus, as `TimeController.skyTimes` replays its latest tick.
     private val clock = MutableStateFlow(SkyTime(NOW))
 
+    private val locations = MutableStateFlow(TEST_OBSERVER)
+
     private class FakeSearchRepository : CatalogRepository {
         var hits = listOf<SearchHit>()
         val infos = mutableMapOf<CelestialObjectId, ObjectInfo>()
@@ -143,6 +145,11 @@ class SearchViewModelTest {
         ): ObjectInfo? = infos[id]
 
         override suspend fun infoCardObjectIds(): Set<CelestialObjectId> = infos.keys
+
+        override suspend fun extents(): Map<CelestialObjectId, Extent> =
+            infos.values
+                .mapNotNull { info -> info.extent?.let { info.id to it } }
+                .toMap()
 
         var showers = listOf<MeteorShower>()
 
@@ -217,7 +224,8 @@ class SearchViewModelTest {
             now = { NOW },
             skyTimes = skyTimes,
             skyNow = { clock.value },
-            location = { TEST_OBSERVER },
+            location = { locations.value },
+            locations = locations,
             settings = settings,
             logError = { _, _ -> },
             analytics = analytics,
@@ -1171,6 +1179,68 @@ class SearchViewModelTest {
         }
 
     @Test
+    fun `a band target made mid-glide aims in the drawn horizon`() =
+        testScope.runCurrentTest {
+            val sky = midGlide(NOW + 10.days)
+            clock.value = sky
+            // No ticks, so only the activation's own direction is seen.
+            val vm = viewModel(skyTimes = emptyFlow())
+            selectBand(vm)
+
+            val direction = vm.target.value!!.direction
+            assertThat(direction.distanceTo(bandAnchor(sky.rotation))).isLessThan(TOL)
+        }
+
+    @Test
+    fun `a band target moves with the observer while the clock stands still`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            selectBand(vm)
+            val before = vm.target.value!!.direction
+
+            locations.value = SOUTH
+            runCurrent()
+
+            val direction = vm.target.value!!.direction
+            assertThat(direction.distanceTo(bandAnchor(NOW, observer = SOUTH))).isLessThan(TOL)
+            assertThat(direction.distanceTo(before)).isGreaterThan(0.1)
+        }
+
+    @Test
+    fun `a band target is not re-emitted when the observer barely moves`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            selectBand(vm)
+            val emitted = mutableListOf<SearchTarget?>()
+            backgroundScope.launch { vm.target.collect { emitted += it } }
+            runCurrent()
+
+            locations.value = LatLong(0.0001, 0.0)
+            runCurrent()
+
+            assertThat(emitted).hasSize(1)
+        }
+
+    @Test
+    fun `a band's result row says where its anchor is - not its catalog position`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            selectBand(vm)
+            // The galactic centre is under the horizon 12 hours from now.
+            val later = NOW + 12.hours
+            clock.value = SkyTime(later)
+            repository.hits = listOf(MILKY_WAY_HIT)
+
+            val row = search(vm, "milky").rows.single()
+
+            val frame = SkyModel.localFrame(later, TEST_OBSERVER)
+            val anchor = anchor(GALACTIC_POLE, null, frame)
+            assertThat(row.visibility)
+                .isEqualTo(SearchVisibility.ofBand(anchor, later, TEST_OBSERVER))
+            assertThat(row.visibility).isInstanceOf(Visibility.Up::class)
+        }
+
+    @Test
     fun `replacing or cancelling a band target stops following the clock`() =
         testScope.runCurrentTest {
             val vm = viewModel()
@@ -1198,6 +1268,7 @@ class SearchViewModelTest {
         repository.infos[MILKY_WAY_HIT.id] =
             objectInfo(MILKY_WAY_HIT.id, parent = null, name = "Milky Way")
                 .copy(
+                    type = TypeCode("galaxy.spiral"),
                     position = GALACTIC_CENTRE,
                     extent = Extent.Band(GALACTIC_POLE, 10.0, profile),
                 )
@@ -1208,10 +1279,11 @@ class SearchViewModelTest {
     private fun bandAnchor(
         time: Instant,
         profile: List<Double>? = null,
+        observer: LatLong = TEST_OBSERVER,
     ) = anchor(
         GALACTIC_POLE,
         profile?.toDoubleArray(),
-        SkyModel.localFrame(time, TEST_OBSERVER),
+        SkyModel.localFrame(time, observer),
     ).toGeocentricVector()
 
     @Test
@@ -2092,6 +2164,7 @@ class SearchViewModelTest {
         val SIRIUS_POSITION = RaDec(101.287, -16.716)
         val GALACTIC_CENTRE = RaDec(266.4051, -28.93617)
         val GALACTIC_POLE = RaDec(192.859, 27.128)
+        val SOUTH = LatLong(-60.0, 0.0)
         val MILKY_WAY_HIT =
             SearchHit(CelestialObjectId("dso/milky_way"), "Milky Way", null, GALACTIC_CENTRE, 90.0)
         val IO_ID = CelestialObjectId("moon/io")

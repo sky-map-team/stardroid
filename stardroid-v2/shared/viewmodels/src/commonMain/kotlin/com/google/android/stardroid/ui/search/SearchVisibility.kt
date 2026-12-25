@@ -93,6 +93,16 @@ object SearchVisibility {
     }
 
     /**
+     * A band's visibility, at the [anchor] a search aims at. Half of a great circle is always up,
+     * so it never rises or sets.
+     */
+    fun ofBand(
+        anchor: RaDec,
+        at: Instant,
+        observer: LatLong,
+    ): Visibility = up(anchor, altitudeDeg(anchor, at, observer), at, observer)
+
+    /**
      * A satellite's visibility from its good [passes]: up while one is under way, else when the
      * next starts; null when none is known (the elements may be too old to time one honestly).
      */
