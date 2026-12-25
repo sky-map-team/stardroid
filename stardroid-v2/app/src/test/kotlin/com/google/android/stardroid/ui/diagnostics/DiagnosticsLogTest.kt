@@ -19,4 +19,20 @@ class DiagnosticsLogTest {
         // same IOException fallback that a sandboxed OEM ROM would hit on-device.
         assertThat(DiagnosticsLog.recentLines()).isNotNull()
     }
+
+    @Test
+    fun `keeps the last lines after dropping frame-rate noise`() {
+        val lines =
+            sequenceOf(
+                "I App: first",
+                "I App: second",
+                "I View    : setRequestedFrameRate frameRate=NaN",
+                "I App: third",
+                "I VRI[MainActivity]: call setFrameRateCategory for touch hint",
+            )
+
+        assertThat(DiagnosticsLog.lastUseful(lines, maxLines = 2))
+            .containsExactly("I App: second", "I App: third")
+            .inOrder()
+    }
 }
