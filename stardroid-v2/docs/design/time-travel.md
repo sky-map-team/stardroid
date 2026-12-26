@@ -283,11 +283,14 @@ On the fine path the bands are rects and the strip is a 5 dp bar along the botto
 path each local day is a column: the five levels stacked by their share of the day, brightest at
 the top, with the strip a bar up from the bottom, 12 dark hours up filling the trough. That scale
 is fixed, so polar winter nights saturate and short summer nights nearly vanish. The
-object is the search target's (`setScrubberObject`; none draws no strip). The open info
-card does not drive it: the card covers the track in portrait. The strip carries the object it was computed for and is drawn only for the current one, so
-a changed object shows no strip until its own arrives. The overlay is fed the app's `MeeusEphemeris`, a location rounded to 0.05 degrees (about
-5 km) and debounced by a second after the first (so GPS jitter rarely refills the caches; a fix on a cell boundary can still flip cells), and
-runs on `Dispatchers.Default`.
+object is the search target's (`setScrubberObject`; none draws no strip). A band target (the
+Milky Way) draws none either: half of its great circle is always up, so there is no one position
+whose rising and setting would say anything. The open info card does not drive it: the card
+covers the track in portrait. The strip carries the object it was computed for and is drawn only
+for the current one, so a changed object shows no strip until its own arrives. The overlay is
+fed the app's `MeeusEphemeris`, a location rounded to 0.05 degrees (about 5 km) and debounced by
+a second after the first (so GPS jitter rarely refills the caches; a fix on a cell boundary can
+still flip cells), and runs on `Dispatchers.Default`.
 
 **Ticks are built but off** (`EVENT_TICKS_ENABLED` in `ScrubberTicks.kt`: no presets reach the
 overlay, so nothing is searched or drawn, and the screen-reader hint is skipped). See "Open". When

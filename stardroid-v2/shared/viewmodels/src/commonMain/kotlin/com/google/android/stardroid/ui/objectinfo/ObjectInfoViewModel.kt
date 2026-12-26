@@ -422,7 +422,10 @@ class ObjectInfoViewModel(
                 }
             if (hidden) add(CardFact.TooFaint)
             if (liveMagnitude != null) add(CardFact.Magnitude(liveMagnitude))
-            riseSetFor(info, time)?.let { add(CardFact.RiseSet(it)) }
+            // Half of a band's great circle is always up, so it has no rise or set.
+            if (info.extent !is Extent.Band) {
+                riseSetFor(info, time)?.let { add(CardFact.RiseSet(it)) }
+            }
             if (info.id == MOON_ID) {
                 // The widget's own model, so the card and the widget cannot disagree.
                 val moon = moonWidgetModel(time, location = null)

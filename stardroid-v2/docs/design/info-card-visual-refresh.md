@@ -36,7 +36,7 @@ shared by Android and iOS. On a device the Moon card reads as a wall of text:
 |---|---|---|---|---|---|
 | `star` (with a written card) | 78 | most | rise/set, magnitude | distance, size, mass, spectral class | — |
 | `star` (no written card) | ~5,900 | none | rise/set, magnitude | — | — |
-| `galaxy.*`, `nebula.*`, `cluster.*` … | 138 | most | rise/set, magnitude | distance, size, mass | — |
+| `galaxy.*`, `nebula.*`, `cluster.*` … | 138 | most | rise/set (not the Milky Way, a band), magnitude | distance, size, mass | — |
 | `constellation` | 89 | **IAU chart** (white diagram) | rise/set | size | — |
 | `planet`, `dwarf_planet`, the Sun | 11 | yes | rise/set, live magnitude | yes | well placed; solar eclipse (Sun) |
 | `moon` (the Moon and planets' moons) | 16 | yes | Moon: phase, age, illumination | yes | Moon: new/full Moon, lunar eclipse |

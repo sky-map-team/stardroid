@@ -83,9 +83,9 @@ import com.google.android.stardroid.ui.settings.SettingsViewModel
 import com.google.android.stardroid.ui.startup.AnnouncementViewModel
 import com.google.android.stardroid.ui.startup.StartupViewModel
 import com.google.android.stardroid.ui.startup.iosAppVersionName
-import com.google.android.stardroid.ui.timetravel.ScrubberObjectRef
 import com.google.android.stardroid.ui.timetravel.TimeTravelViewModel
 import com.google.android.stardroid.ui.timetravel.scrubberOverlaySource
+import com.google.android.stardroid.ui.timetravel.toScrubberObjectRef
 import com.google.android.stardroid.ui.tonight.PickInputs
 import com.google.android.stardroid.ui.tonight.RepositoryTonightClouds
 import com.google.android.stardroid.ui.tonight.TonightPickCache
@@ -707,7 +707,7 @@ class IosAppGraph(
             // Android's Log.e; stdout reaches the device console (devicectl --console).
             logError = { message, cause -> println("SearchViewModel: $message: $cause") },
             isManualMode = { map.referenceFrame.value == ReferenceFrame.MANUAL },
-            location = { locationController.locations.value },
+            locations = locationController.locations,
             satellites = ::searchableSatellites,
             satelliteAliases = ::satelliteSearchAliases,
             satellitePasses = ::upcomingSatellitePasses,
@@ -779,7 +779,7 @@ class IosAppGraph(
                     objectRef = { id ->
                         catalog()
                             .objectInfo(id, locale.value)
-                            ?.let { ScrubberObjectRef(it.parent, it.position) }
+                            ?.toScrubberObjectRef()
                     },
                     locations = locationController.locations,
                     logError = { message, cause -> println("ScrubberOverlay: $message: $cause") },
