@@ -230,6 +230,7 @@ class SearchPinLayerTest {
             // The ring is gone in AR too, so the highlight must not be.
             assertThat(patch.drawOverCamera).isTrue()
             assertThat(scene.depth).isEqualTo(MilkyWayLayer.DEPTH)
+            assertThat(scene.depth).isLessThan(GridLayer(flowOf(strings)).depth)
             assertThat(scene.points).isEmpty()
             assertThat(scene.labels).isEmpty()
         }
@@ -247,6 +248,7 @@ class SearchPinLayerTest {
 
             advanceTimeBy(1.seconds + 1.milliseconds)
 
+            // At most 21 emissions, one every 50 ms from t = 0 to 1000 ms: exactly 20 Hz.
             assertThat(scenes.size).isLessThan(22)
         }
 

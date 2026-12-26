@@ -485,7 +485,8 @@ catalogue object and a **search anchor rule** instead (issue 1525).
 - **The search highlight replaces the ring** whenever an extent can be highlighted. The Milky
   Way's band pulses, drawn by `SearchPinLayer` while the target is held, even with its layer off or
   the limit hiding it, as W9b does for points; over the camera too, as nothing else marks it there.
-  Classic (GLES1) draws no patches, so it shows no search highlight for the Milky Way, and no ring.
+  A highlighted target never gets the ring, on any renderer. Classic (GLES1) draws no patches, so
+  there a searched Milky Way gets neither.
   The guide arrow and angle stay, as they are what leads in sensor mode. Outlines for ellipses and
   polygons come with their extents. The info card is ordinary.
 - **Tap-to-identify** falls back in order: point object near the tap → extended object
