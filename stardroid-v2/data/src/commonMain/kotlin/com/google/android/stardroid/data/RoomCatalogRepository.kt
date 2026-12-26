@@ -402,6 +402,12 @@ class RoomCatalogRepository(
         return null
     }
 
+    override suspend fun extents(): Map<CelestialObjectId, Extent> =
+        dao
+            .objectsWithExtent()
+            .mapNotNull { row -> row.toExtent()?.let { CelestialObjectId(row.id) to it } }
+            .toMap()
+
     override suspend fun infoCardObjectIds(): Set<CelestialObjectId> =
         dao.infoCardObjectIds().mapTo(mutableSetOf()) { CelestialObjectId(it) }
 

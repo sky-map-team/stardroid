@@ -11,7 +11,9 @@ package com.google.android.stardroid.ui.timetravel
 
 import com.google.android.stardroid.astronomy.Ephemeris
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.MeteorShower
+import com.google.android.stardroid.catalog.ObjectInfo
 import com.google.android.stardroid.events.DayBrightness
 import com.google.android.stardroid.events.DayDarkHoursUp
 import com.google.android.stardroid.events.SkyBrightnessSpan
@@ -94,6 +96,10 @@ data class ScrubberObjectRef(
     val parent: CelestialObjectId?,
     val position: RaDec?,
 )
+
+/** A band (the Milky Way) is never wholly up or down, so it gets no position and no strip. */
+fun ObjectInfo.toScrubberObjectRef() =
+    ScrubberObjectRef(parent, position.takeIf { extent !is Extent.Band })
 
 /** What the track draws for [window]; the [objectUp] strip belongs to the selected object. */
 data class ScrubberOverlayState(

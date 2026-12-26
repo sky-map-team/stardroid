@@ -206,6 +206,8 @@ The strings involved are:
 | Meteor showers | Rise/set of the radiant (any shower with a catalog position) | Upcoming peak, with moonlight |
 | Stars, deep-sky objects, Sun | Rise/set | No section |
 
+A band object (the Milky Way) has no rise/set: half of its great circle is always up.
+
 ## 7. Phasing
 
 0. ~~**Wait for `feature/ios-screens` to merge.**~~ **Done** (#1160). `ObjectInfoUi` is in

@@ -203,6 +203,9 @@ interface CatalogDao {
     @Query("SELECT * FROM celestial_object WHERE id = :id")
     suspend fun objectById(id: String): CelestialObjectEntity?
 
+    @Query("SELECT * FROM celestial_object WHERE extent_kind IS NOT NULL")
+    suspend fun objectsWithExtent(): List<CelestialObjectEntity>
+
     /** All candidate names in the chain for a batch of objects (search hits, info-card links). */
     @Query("SELECT * FROM object_name WHERE object_id IN (:objectIds) AND locale IN (:locales)")
     suspend fun namesFor(

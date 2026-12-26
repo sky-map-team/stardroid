@@ -462,10 +462,10 @@ friendly: more people search "Big Dipper" than "Ursa Major".
 
 ### 6.2 Search and tap for extended objects
 
-Search finds the Milky Way already: since search slice F it is `dso/milky_way`, centred on the
-galactic centre with a 90° search field of view (search.md). That lands on a point with nothing
-drawn at it, and the galactic centre is below the horizon for much of the year. What's missing
-is an **extent** on catalogue objects and a **search anchor rule** (issue 1525).
+Search has found the Milky Way since search slice F: it is `dso/milky_way`, with a 90° search
+field of view (search.md). Its catalog position is the galactic centre, which has nothing drawn
+at it and is below the horizon for much of the year, so search aims by an **extent** on the
+catalogue object and a **search anchor rule** instead (issue 1525).
 
 - **Extents, three kinds,** optional on any catalogue object in `objects.json`:
   - **ellipse** (centre, axes, position angle) for DSOs, from `size_arcmin` (issue 1428) and a
@@ -475,7 +475,7 @@ is an **extent** on catalogue objects and a **search anchor rule** (issue 1525).
     equator (pole RA 192.859°, Dec +27.128°, J2000) with a half-width of about 10°. The
     zodiacal light (§6.5) is the same shape on the ecliptic.
 - **Anchor rule.** The search target is a direction computed from the extent, at search time and
-  again when the time changes. For a band it is the **brightest stretch that is well up**: along
+  again when the sky time or the observer's location changes. For a band it is the **brightest stretch that is well up**: along
   the centre line, maximise band brightness × sin(altitude), so Cygnus or Sagittarius when either
   is up, and the highest point of the faint half when both are down. Ellipses and polygons use
   their centre.
@@ -748,7 +748,7 @@ Can start before phase D; it needs nothing from it.
 
 | # | Task | What it delivers | Notes |
 |---|---|---|---|
-| W20 | Milky Way anchor rule | Searching "Milky Way" points at the brightest stretch of the band that is well up, not the galactic centre. | Band extent on `dso/milky_way` (catalog schema gains an optional extent). The brightness profile from `source-data/milky_way_profile.csv` is in the catalog's band extent (W22b, issue 1670), so the anchor uses real brightness once search wiring lands; until then search points at the object's fixed position (the galactic centre). No rendering. Anchor maths done, wiring in a later PR. The extent is in the catalog (schema 5, issue 1664). |
+| W20 | Milky Way anchor rule | Searching "Milky Way" points at the brightest stretch of the band that is well up, not the galactic centre. | **Done.** Band extent on `dso/milky_way` (catalog schema 5); search works the anchor out again as the sky time or location changes (issues 1663–1665). No rendering. |
 | W21 | Sky patch primitive | A textured mesh on the sphere, drawn on GLES3 and Metal. Seen only in the renderer test activity. | `:render:api` primitive and parity tests; mirror the shader in `.metal`. **Done.** `SkyPatchPrimitive`, drawn by GLES3 (`SkyPatchDrawer`) and Metal. |
 | W22 | Band texture tool | `tools/` script: ESO panorama eso0932a, stars removed, smoothed and quantised to a single-channel band texture, plus a brightness profile by longitude. **No visible change.** | **Done.** `tools/milky-way/`; `assets/sky/milky_way_band.webp` and `source-data/milky_way_profile.csv`, loadable as `sky/milky_way_band`. The WebP is grey stored as RGB (R = G = B): consumers read the red channel. Classified `[third-party]`, credit ESO/S. Brunier, CC BY 4.0. Tycho-2 was dropped as CC BY-NC 3.0 IGO. |
 | W22b | Band profile in the catalog | The generator reads `source-data/milky_way_profile.csv` into `dso/milky_way`'s band extent. **No visible change.** | **Done** (issue 1670). No schema change; the CSV reader skips `#` comment lines. |
