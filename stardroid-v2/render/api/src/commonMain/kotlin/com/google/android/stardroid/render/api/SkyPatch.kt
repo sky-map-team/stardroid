@@ -54,7 +54,7 @@ class SkyPatchMesh(val vertices: FloatArray, val indices: IntArray) {
  * - within a layer the order is lines → patches → glow-only points → images → points → labels,
  *   patches in list order;
  * - [SkyPatch.isDrawn] says whether it draws at all, and [SkyPatch.drawnOpacity] what [opacity]
- *   draws as. Night mode shifts the colour and does not dim further;
+ *   draws as;
  * - an unresolvable [image] skips the patch (D24).
  *
  * [opacity] is in `[0, 1]`, and clamped to it when drawn. It and [tint] may change on every
