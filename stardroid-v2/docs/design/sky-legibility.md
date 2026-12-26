@@ -482,10 +482,11 @@ catalogue object and a **search anchor rule** instead (issue 1525).
 - **Framing.** In manual mode the view slews and zooms to fit the extent, capped at the 90°
   widest field of view. In sensor mode the arrow goes to the anchor, and the target counts as in
   view when the anchor is on screen.
-- **The search highlight draws the outline** instead of the ring whenever an object has an
-  extent, and pulses the band's opacity for the Milky Way. A searched object whose layer is off,
-  or which the limit hides, is drawn anyway while the target is held, as W9b does for points.
-  The info card is ordinary.
+- **The search highlight replaces the ring** whenever an extent can be highlighted. The Milky
+  Way's band pulses, drawn by `SearchPinLayer` while the target is held, even with its layer off or
+  the limit hiding it, as W9b does for points; over the camera too, as nothing else marks it there.
+  The guide arrow and angle stay, as they are what leads in sensor mode. Outlines for ellipses and
+  polygons come with their extents. The info card is ordinary.
 - **Tap-to-identify** falls back in order: point object near the tap → extended object
   containing the tap → the constellation containing it. Every tap gets an answer, and a tap on
   the band says "Milky Way".
@@ -498,8 +499,8 @@ presets or Auto land, a city sky hides it without a setting. Not drawn over the 
 where a grey band adds nothing.
 
 It sits behind the Remote Config experiment `milky_way_enabled` (`Experiment.MILKY_WAY`). With it
-off there is no layer and no row. The search highlight and the tap (§6.2) will be gated by it too
-when they land; the search anchor rule is not gated. It is on by default while it is tested, and
+off there is no layer, no row and no search highlight (search keeps its ring). The tap (§6.2) will
+be gated by it too when it lands; the search anchor rule is not gated. It is on by default while it is tested, and
 is to be switched off before the Euclid launch.
 
 Not in the Deep sky layer, and not in Sky coloring:
@@ -514,7 +515,7 @@ Not in the Deep sky layer, and not in Sky coloring:
 The catalogue entry `dso/milky_way` stays where it is, for search, the info card and its
 extent. The layer draws the band; search reads the extent. Other extended objects belong to
 their own object's layer: DSO ellipses and large DSO images to Deep sky, region fill and art to
-Constellations. The search outline is drawn by `SearchPinLayer` from the extent, so it works
+Constellations. The search highlight is drawn by `SearchPinLayer` from the extent, so it works
 whichever layer owns the object, and when that layer is off.
 
 ### 6.4 The sky patch primitive
@@ -753,7 +754,7 @@ Can start before phase D; it needs nothing from it.
 | W22 | Band texture tool | `tools/` script: ESO panorama eso0932a, stars removed, smoothed and quantised to a single-channel band texture, plus a brightness profile by longitude. **No visible change.** | **Done.** `tools/milky-way/`; `assets/sky/milky_way_band.webp` and `source-data/milky_way_profile.csv`, loadable as `sky/milky_way_band`. The WebP is grey stored as RGB (R = G = B): consumers read the red channel. Classified `[third-party]`, credit ESO/S. Brunier, CC BY 4.0. Tycho-2 was dropped as CC BY-NC 3.0 IGO. |
 | W22b | Band profile in the catalog | The generator reads `source-data/milky_way_profile.csv` into `dso/milky_way`'s band extent. **No visible change.** | **Done** (issue 1670). No schema change; the CSV reader skips `#` comment lines. |
 | W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | **Done.** `MilkyWayLayer`, depth −10, behind the `milky_way_enabled` experiment (§6.3); night mode only shifts it to red (§8.3); not drawn over the camera. |
-| W24 | Search highlight for extents | A searched Milky Way pulses, and manual mode frames it. | Outline in `SearchPinLayer` from the extent; drawn while held even with the layer off. |
+| W24 | Search highlight for extents | A searched Milky Way pulses, and manual mode frames it. | **Done.** The band pulses in `SearchPinLayer` in place of the ring, held even with the layer off (§6.2). |
 | W25 | Tap the band | Tapping empty sky on the band opens the Milky Way card. | First rung of the §6.2 tap fallback. |
 
 **Not yet broken down.** These get the same treatment once phase D lands: the computed terms

@@ -367,8 +367,9 @@ follows the sky time and the observer's location, not at its catalog position, t
 centre (sky-legibility.md §6.2). The point is `anchor()` in `:core:astronomy` (#1663): the
 one on the band's centre line with the most brightness × sin(altitude). The result row's
 visibility line describes the same point, and the info card gives no rise or set times, as
-half of the band is always up. #1525 covers framing regions properly (§6.2) and a Milky Way
-layer (§6.3). Fixed catalog gaps (#1288) are added in failed-search order. Exoplanets were
+half of the band is always up. While it is the target, the band pulses on the map and the guide
+keeps its arrow and angle but draws no ring (`milky_way_enabled`; off, it is ringed as a point is).
+#1525 covers framing regions properly (§6.2) and a Milky Way layer (§6.3). Fixed catalog gaps (#1288) are added in failed-search order. Exoplanets were
 left out at first, as the catalog had no exoplanet type; the December 2026 pass added
 `exoplanet` and `star.pulsar` types and the most-searched of each, all search-only like the
 black holes.

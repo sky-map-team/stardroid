@@ -9,8 +9,11 @@
 
 package com.google.android.stardroid.layers
 
+import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.TypeCode
+import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.PointAppearance
@@ -19,17 +22,23 @@ import com.google.android.stardroid.render.api.PointVertices
 import com.google.android.stardroid.render.api.Rgba
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.settings.FakeSettings
+import com.google.android.stardroid.settings.PinnedExtent
 import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.TestScope
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
+import kotlin.time.Duration.Companion.milliseconds
+import kotlin.time.Duration.Companion.seconds
 
 class SearchPinLayerTest {
     private val strings = FakeLayerStrings()
@@ -178,6 +187,89 @@ class SearchPinLayerTest {
         assertThat(layer.sceneFor(null, limit = 4.0, starColors = true, strings).points).isEmpty()
         assertThat(layer.sceneFor(faint, limit = null, starColors = true, strings).points).isEmpty()
     }
+
+    private val milkyWay =
+        PinnedExtent(
+            CelestialObjectId("dso/milky_way"),
+            "Milky Way",
+            Extent.Band(RaDec(192.859, 27.128), 10.0),
+        )
+
+    private fun bandLayer(
+        extent: Flow<PinnedExtent?>,
+        limit: Double? = null,
+    ) = SearchPinLayer(
+        flowOf(null),
+        flowOf(limit),
+        flowOf(null),
+        flowOf(true),
+        flowOf(strings),
+        extent,
+    )
+
+    private fun TestScope.collect(layer: SearchPinLayer): List<LayerScene> {
+        val scenes = mutableListOf<LayerScene>()
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) {
+            layer.scenes().toList(scenes)
+        }
+        return scenes
+    }
+
+    @Test
+    fun `a pinned band is drawn with the Milky Way's mesh below the grid`() =
+        runTest {
+            // A city limit, at which the layer itself has faded out.
+            val scene = bandLayer(flowOf(milkyWay), limit = 3.0).scenes().first()
+
+            val patch = scene.patches.single()
+            assertThat(patch.mesh === MilkyWayBand.mesh).isTrue()
+            assertThat(patch.image).isEqualTo(MilkyWayBand.IMAGE)
+            assertThat(patch.tint).isEqualTo(SkyColors.MILKY_WAY_HIGHLIGHT)
+            // The ring is gone in AR too, so the highlight must not be.
+            assertThat(patch.drawOverCamera).isTrue()
+            assertThat(scene.depth).isLessThan(0)
+            assertThat(scene.points).isEmpty()
+            assertThat(scene.labels).isEmpty()
+        }
+
+    @Test
+    fun `a pinned band is drawn with no limit set`() =
+        runTest {
+            assertThat(bandLayer(flowOf(milkyWay)).scenes().first().patches).hasSize(1)
+        }
+
+    @Test
+    fun `the band pulses at no more than 20 Hz`() =
+        runTest {
+            val scenes = collect(bandLayer(flowOf(milkyWay)))
+
+            advanceTimeBy(SearchPinLayer.PULSE_PERIOD + 1.milliseconds)
+
+            assertThat(scenes.size).isLessThan(20 * 2)
+            val opacities = scenes.map { it.patches.single().opacity }
+            assertThat(opacities.max()).isWithin(1e-9).of(1.0)
+            assertThat(opacities.min()).isWithin(1e-9).of(SearchPinLayer.PULSE_MIN_OPACITY)
+            assertThat(opacities.last()).isWithin(1e-9).of(opacities.first())
+        }
+
+    @Test
+    fun `clearing the band removes it and stops the ticker`() =
+        runTest {
+            val pin = MutableStateFlow<PinnedExtent?>(null)
+            val scenes = collect(bandLayer(pin))
+            advanceTimeBy(1.seconds)
+            // No pin, no ticker.
+            assertThat(scenes).hasSize(1)
+
+            pin.value = milkyWay
+            advanceTimeBy(1.seconds)
+            pin.value = null
+            val count = scenes.size
+            advanceTimeBy(10.seconds)
+
+            assertThat(scenes.last().patches).isEmpty()
+            assertThat(scenes).hasSize(count)
+        }
 
     @Test
     fun `a searched deep-sky object past the limit is drawn as an icon with its label`() {

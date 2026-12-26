@@ -20,18 +20,31 @@ import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.render.api.PointPrimitive
+import com.google.android.stardroid.render.api.SkyPatchPrimitive
 import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.settings.HiddenObjects
+import com.google.android.stardroid.settings.PinnedExtent
 import com.google.android.stardroid.settings.PinnedObject
+import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.flatMapLatest
+import kotlinx.coroutines.flow.flow
+import kotlinx.coroutines.flow.flowOf
+import kotlin.math.PI
+import kotlin.math.cos
+import kotlin.time.Duration.Companion.milliseconds
 
 /**
  * Draws the object being searched for whenever a limit is set, so the search arrow never leads to
  * empty sky (sky-legibility.md §1.9: search always wins). Labeled "too faint" exactly where the
  * map drops the object's own label: past the limit as lowered toward the horizon, the rule
  * `LabelFrame` applies.
+ *
+ * A searched extent has no point to draw: its band pulses instead, whatever the limit and whether
+ * or not its own layer is on.
  *
  * Not user-toggleable: it is a part of search, not a layer of the sky.
  */
@@ -42,11 +55,19 @@ class SearchPinLayer(
     private val horizonZenith: Flow<Vector3?>,
     private val starColors: Flow<Boolean>,
     private val strings: Flow<LayerStrings>,
+    private val extent: Flow<PinnedExtent?> = flowOf(null),
 ) : SkyLayer {
     override val id: LayerId = LAYER_ID
     override val depth: Int = DEPTH
 
+    @OptIn(ExperimentalCoroutinesApi::class)
     override fun scenes(): Flow<LayerScene> =
+        extent
+            .distinctUntilChanged()
+            // The only band in the catalog is the Milky Way, so the pin picks no mesh.
+            .flatMapLatest { if (it == null) pointScenes() else pulseScenes() }
+
+    private fun pointScenes(): Flow<LayerScene> =
         combine(
             pinned,
             magnitudeLimit,
@@ -56,6 +77,39 @@ class SearchPinLayer(
         ) { target, limit, zenith, colors, str -> sceneFor(target, limit, colors, str, zenith) }
             // Each new scene rebuilds the backend's buffers and label atlas.
             .distinctUntilChanged()
+
+    private fun pulseScenes(): Flow<LayerScene> =
+        flow {
+            var step = 0
+            while (true) {
+                emit(bandScene(pulseOpacity(step)))
+                delay(PULSE_STEP)
+                step = (step + 1) % PULSE_STEPS
+            }
+        }
+
+    private fun bandScene(opacity: Double) =
+        LayerScene(
+            // With the band's own layer, so the grid, figures and stars stay over it.
+            depth = MilkyWayLayer.DEPTH,
+            patches =
+                listOf(
+                    SkyPatchPrimitive(
+                        mesh = MilkyWayBand.mesh,
+                        image = MilkyWayBand.IMAGE,
+                        tint = SkyColors.MILKY_WAY_HIGHLIGHT,
+                        opacity = opacity,
+                        // There is no ring either, so this is all that marks it in AR.
+                        drawOverCamera = true,
+                    ),
+                ),
+        )
+
+    /** A cosine from full strength down to [PULSE_MIN_OPACITY] and back. */
+    private fun pulseOpacity(step: Int): Double {
+        val swing = (1.0 + cos(2.0 * PI * step / PULSE_STEPS)) / 2.0
+        return PULSE_MIN_OPACITY + (1.0 - PULSE_MIN_OPACITY) * swing
+    }
 
     internal fun sceneFor(
         pinned: PinnedObject?,
@@ -121,6 +175,12 @@ class SearchPinLayer(
         internal const val LABEL_OFFSET_DP = 24.0
 
         val LAYER_ID = LayerId("search/pin")
+
+        /** 20 Hz: smooth enough for a slow pulse without redrawing at the display's rate. */
+        private val PULSE_STEP = 50.milliseconds
+        private const val PULSE_STEPS = 30
+        internal val PULSE_PERIOD = PULSE_STEP * PULSE_STEPS
+        internal const val PULSE_MIN_OPACITY = 0.3
 
         // Over the Stars layer (30), under the horizon furniture.
         private const val DEPTH = 35

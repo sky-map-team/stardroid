@@ -169,6 +169,7 @@ class LayerRegistry(
                             skySettings.horizonZeniths(rotations, location),
                             settings.starColors,
                             strings,
+                            skySettings.searchPin.extent,
                         ),
                         GridLayer.create(strings, settings),
                         EclipticLayer(strings),
