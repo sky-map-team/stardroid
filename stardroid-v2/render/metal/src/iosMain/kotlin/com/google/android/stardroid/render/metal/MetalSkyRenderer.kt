@@ -308,6 +308,7 @@ class MetalSkyRenderer(
                 viewport,
                 sprites,
                 view.limit,
+                overCamera = state.transparentBackground,
             )
             fader.endFrame()
             animating = animating || fader.animating

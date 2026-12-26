@@ -41,6 +41,7 @@ import com.google.android.stardroid.events.EventTarget
 import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.events.upcomingEvents
 import com.google.android.stardroid.layers.CatalogLayers
+import com.google.android.stardroid.layers.LayerRegistry
 import com.google.android.stardroid.layers.MeteorShowerLayer
 import com.google.android.stardroid.layers.MilkyWayBand
 import com.google.android.stardroid.layers.MilkyWayLayer
@@ -162,8 +163,8 @@ class ObjectInfoViewModel(
     private val logError: (message: String, cause: Throwable) -> Unit = { _, _ -> },
     /** Wall time for the post-dismiss tap guard; [now] is map time, which time travel moves. */
     private val timeSource: TimeSource = TimeSource.Monotonic,
-    /** `Experiment.MILKY_WAY`: with it off there is no band to tap. */
-    private val milkyWayEnabled: Boolean = false,
+    /** `Experiment.MILKY_WAY`: with it off there are no Milky Way names to tap. */
+    private val milkyWayEnabled: Boolean,
 ) : ViewModel() {
     /** The card being shown, `null` when no card is up. */
     private val _card = MutableStateFlow<ObjectInfo?>(null)
@@ -262,8 +263,7 @@ class ObjectInfoViewModel(
      * A sky tap (v1 `ObjectInfoTapHandler.handleTap`): if the feature gates allow, hit-test the
      * tap against every [candidates] object and open the card of the nearest within
      * [IdentifyGeometry.labelInclusiveTapThresholdDeg], favoring those with a curated card (see
-     * [TapCandidate.carded]). A tap that hits none of them but lands on the Milky Way band opens
-     * its card. Calls [onMiss] when no card opens, so the
+     * [TapCandidate.carded]). Calls [onMiss] when no card opens, so the
      * caller can give the tap its other meaning (the chrome toggle) only then: a tap that opens a
      * card is consumed by it.
      *
@@ -272,7 +272,7 @@ class ObjectInfoViewModel(
      *
      * [densityDpPerPx] lets the tolerance cover each object's label as well as the object,
      * which is what people actually aim at; see the threshold's own documentation.
-     * [overCamera] says the sky is drawn over the camera feed, which leaves the band out.
+     * [overCamera] says the sky is drawn over the camera feed, which leaves the Milky Way out.
      */
     fun onSkyTap(
         xPx: Float,
@@ -282,7 +282,7 @@ class ObjectInfoViewModel(
         camera: SkyCamera,
         sensorFrame: Boolean,
         densityDpPerPx: Float,
-        overCamera: Boolean = false,
+        overCamera: Boolean,
         onMiss: () -> Unit = {},
     ) {
         // Not a miss either: the stray tap must not toggle the chrome instead.
@@ -342,6 +342,7 @@ class ObjectInfoViewModel(
                     skySettings.horizonZenith(now(), location()),
                     skySettings.searchPin.pinned.first(),
                     skySettings.searchPin.body.first(),
+                    overCamera,
                 )
                     .map {
                         it to IdentifyGeometry.angularSeparationDeg(tapDirection, it.direction)
@@ -351,26 +352,10 @@ class ObjectInfoViewModel(
                         if (candidate.carded) separation else separation + uncardedPenalty
                     }
                     ?.first
-            }
-        val id = hit?.id ?: bandAt(tapDirection, overCamera) ?: return false
-        val info = cardFor(id) ?: return false
+            } ?: return false
+        val info = cardFor(hit.id) ?: return false
         openCard(info)
         return true
-    }
-
-    private var extents: Map<CelestialObjectId, Extent>? = null
-
-    /** The Milky Way's id if [direction] is on its band and the band is drawn, else null. */
-    private suspend fun bandAt(
-        direction: Vector3,
-        overCamera: Boolean,
-    ): CelestialObjectId? {
-        if (!milkyWayEnabled || overCamera) return null
-        if (!settings.layerEnabled(MilkyWayLayer.LAYER_ID).first()) return null
-        if (!MilkyWayLayer.isVisible(skySettings.effectiveLimit.first())) return null
-        val known = extents ?: catalog().extents().also { extents = it }
-        val band = known[MilkyWayBand.OBJECT_ID] as? Extent.Band ?: return null
-        return MilkyWayBand.OBJECT_ID.takeIf { IdentifyGeometry.isInBand(band, direction) }
     }
 
     private var liveJob: Job? = null
@@ -570,7 +555,8 @@ class ObjectInfoViewModel(
 
     /**
      * What a tap can hit: anything on an enabled layer that is labeled at this zoom or has a
-     * curated card, plus solar-system bodies, active shower radiants and satellites. What isn't
+     * curated card, plus solar-system bodies, active shower radiants, satellites and the Milky
+     * Way's names. What isn't
      * drawn can't be tapped, except that a label dropped by the declutterer still counts (only
      * the renderer knows). Hidden is judged by [limit] lowered toward [zenith], as the map draws
      * it; the searched-for object stays tappable.
@@ -581,6 +567,7 @@ class ObjectInfoViewModel(
         zenith: Vector3?,
         pinned: PinnedObject?,
         pinnedBody: SolarSystemBody?,
+        overCamera: Boolean,
     ): List<TapCandidate> =
         coroutineScope {
             val repo = catalog()
@@ -671,8 +658,25 @@ class ObjectInfoViewModel(
                     emptyList()
                 }
             catalogCandidates + showerCandidates + solarSystemDeferred.await() +
-                satelliteCandidates + pinCandidates
+                satelliteCandidates + pinCandidates + milkyWayCandidates(limit, carded, overCamera)
         }
+
+    /** One candidate per Milky Way name, while the layer draws them. */
+    private suspend fun milkyWayCandidates(
+        limit: Double?,
+        carded: Set<CelestialObjectId>,
+        overCamera: Boolean,
+    ): List<TapCandidate> {
+        val drawn =
+            milkyWayEnabled &&
+                !overCamera &&
+                MilkyWayLayer.isVisible(limit) &&
+                LayerRegistry.layerEnabled(settings, MilkyWayLayer.LAYER_ID).first() &&
+                LayerRegistry.labelsEnabled(settings, MilkyWayLayer.LAYER_ID).first()
+        if (!drawn) return emptyList()
+        val id = MilkyWayBand.OBJECT_ID
+        return MilkyWayBand.LABEL_DIRECTIONS.map { TapCandidate(id, it, id in carded) }
+    }
 
     /**
      * [id]'s card content in the current locale. A satellite's card is synthesized from its live

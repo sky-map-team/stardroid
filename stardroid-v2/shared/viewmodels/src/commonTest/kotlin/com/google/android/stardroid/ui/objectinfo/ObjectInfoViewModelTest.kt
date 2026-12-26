@@ -40,6 +40,7 @@ import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.layers.CatalogLayers
+import com.google.android.stardroid.layers.LayerParameter
 import com.google.android.stardroid.layers.MeteorShowerLayer
 import com.google.android.stardroid.layers.MilkyWayBand
 import com.google.android.stardroid.layers.MilkyWayLayer
@@ -136,13 +137,7 @@ class ObjectInfoViewModelTest {
 
         override suspend fun infoCardObjectIds(): Set<CelestialObjectId> = cardedIds ?: infos.keys
 
-        val extentsById = mutableMapOf<CelestialObjectId, Extent>()
-        var extentReads = 0
-
-        override suspend fun extents(): Map<CelestialObjectId, Extent> {
-            extentReads++
-            return extentsById.toMap()
-        }
+        override suspend fun extents(): Map<CelestialObjectId, Extent> = emptyMap()
 
         override fun meteorShowers(locale: LocaleSpec): Flow<List<MeteorShower>> = showers
 
@@ -501,7 +496,16 @@ class ObjectInfoViewModelTest {
             val vm = viewModel()
             var misses = 0
 
-            vm.onSkyTap(0f, 0f, 0, 0, CAMERA, sensorFrame = false, densityDpPerPx = DENSITY) {
+            vm.onSkyTap(
+                0f,
+                0f,
+                0,
+                0,
+                CAMERA,
+                sensorFrame = false,
+                densityDpPerPx = DENSITY,
+                overCamera = false,
+            ) {
                 misses++
             }
             assertThat(misses).isEqualTo(1)
@@ -691,6 +695,7 @@ class ObjectInfoViewModelTest {
                 camera = camera(jupiter),
                 sensorFrame = false,
                 densityDpPerPx = DENSITY,
+                overCamera = false,
             )
             runCurrent()
             assertThat(vm.card.value?.id).isEqualTo(jupiterId)
@@ -737,6 +742,7 @@ class ObjectInfoViewModelTest {
                 camera = camera(neptune),
                 sensorFrame = false,
                 densityDpPerPx = DENSITY,
+                overCamera = false,
             )
             runCurrent()
             assertThat(vm.card.value?.id).isNull()
@@ -750,6 +756,7 @@ class ObjectInfoViewModelTest {
                 camera = camera(neptune),
                 sensorFrame = false,
                 densityDpPerPx = DENSITY,
+                overCamera = false,
             )
             runCurrent()
             assertThat(tolerant.card.value?.id).isEqualTo(neptuneId)
@@ -1140,6 +1147,7 @@ class ObjectInfoViewModelTest {
                 camera = camera(jupiter),
                 sensorFrame = false,
                 densityDpPerPx = DENSITY,
+                overCamera = false,
             )
             runCurrent()
             assertThat(vm.card.value).isNull()
@@ -1735,125 +1743,125 @@ class ObjectInfoViewModelTest {
                 camera = camera(neptune),
                 sensorFrame = false,
                 densityDpPerPx = DENSITY,
+                overCamera = false,
             )
             runCurrent()
             assertThat(pinned.card.value?.id).isEqualTo(neptuneId)
         }
 
-    /** The band [offsetDeg] from the look direction, measured from its 10° wide centre line. */
-    private fun givenBand(offsetDeg: Double = 0.0) {
-        // The pole is 90° from the look direction along its meridian, less the offset.
-        repository.extentsById[MILKY_WAY_ID] =
-            Extent.Band(RaDec(LOOK_RA + 180.0, 90.0 - LOOK_DEC - offsetDeg), 10.0)
+    private fun givenMilkyWayCard() {
         repository.infos[MILKY_WAY_ID] = objectInfo(MILKY_WAY_ID, "Milky Way")
         repository.cardedIds = repository.infos.keys.toSet()
     }
 
-    @Test
-    fun `a tap on the band with nothing else there opens the Milky Way card`() =
-        testScope.runCurrentTest {
-            givenBand(offsetDeg = 9.0)
-            val vm = viewModel()
-            var misses = 0
+    /** A camera looking [offsetDeg] north of the Milky Way's [index]th name. */
+    private fun atMilkyWayName(
+        index: Int = 0,
+        offsetDeg: Double = 0.0,
+    ): SkyCamera {
+        val name = RaDec.fromGeocentricVector(MilkyWayBand.LABEL_DIRECTIONS[index])
+        return camera(RaDec(name.raDeg, name.decDeg + offsetDeg))
+    }
 
-            vm.tapAtCenter(onMiss = { misses++ })
-            runCurrent()
-            assertThat(vm.card.value?.id).isEqualTo(MILKY_WAY_ID)
-            assertThat(misses).isEqualTo(0)
+    private fun TestScope.assertOpensMilkyWay(
+        vm: ObjectInfoViewModel,
+        at: SkyCamera = atMilkyWayName(),
+    ) {
+        var misses = 0
+        vm.tapAtCenter(camera = at, onMiss = { misses++ })
+        runCurrent()
+        assertThat(vm.card.value?.id).isEqualTo(MILKY_WAY_ID)
+        assertThat(misses).isEqualTo(0)
+    }
+
+    @Test
+    fun `a tap near any of the Milky Way names opens its card`() =
+        testScope.runCurrentTest {
+            givenMilkyWayCard()
+
+            MilkyWayBand.LABEL_DIRECTIONS.indices.forEach {
+                assertOpensMilkyWay(viewModel(), atMilkyWayName(it, offsetDeg = 2.0))
+            }
         }
 
     @Test
-    fun `an object near a tap on the band wins over the band`() =
+    fun `a tap on the band away from its names is a miss`() =
         testScope.runCurrentTest {
-            givenBand()
-            givenStars(star(SIRIUS_ID, offsetDeg = 2.0))
+            givenMilkyWayCard()
+
+            assertMiss(viewModel(), atMilkyWayName(offsetDeg = 10.0))
+        }
+
+    @Test
+    fun `an object nearer the tap than a Milky Way name wins`() =
+        testScope.runCurrentTest {
+            givenMilkyWayCard()
+            val name = RaDec.fromGeocentricVector(MilkyWayBand.LABEL_DIRECTIONS[0])
+            repository.infos[SIRIUS_ID] = objectInfo(SIRIUS_ID, "Sirius")
+            repository.cardedIds = repository.infos.keys.toSet()
+            repository.objectsByKind.getValue(LayerKind.STARS).value =
+                listOf(catalogObject(SIRIUS_ID, RaDec(name.raDeg, name.decDeg + 0.5)))
             val vm = viewModel()
 
-            vm.tapAtCenter()
+            vm.tapAtCenter(camera = atMilkyWayName(offsetDeg = 1.0))
             runCurrent()
             assertThat(vm.card.value?.id).isEqualTo(SIRIUS_ID)
         }
 
     @Test
-    fun `a tap off the band is a miss`() =
+    fun `the Milky Way names cannot be tapped with its experiment off`() =
         testScope.runCurrentTest {
-            givenBand(offsetDeg = 11.0)
+            givenMilkyWayCard()
 
-            assertMiss(viewModel())
+            assertMiss(viewModel(milkyWayEnabled = false), atMilkyWayName())
         }
 
     @Test
-    fun `the band cannot be tapped with its experiment off`() =
+    fun `the Milky Way names cannot be tapped with its layer off`() =
         testScope.runCurrentTest {
-            givenBand()
-
-            assertMiss(viewModel(milkyWayEnabled = false))
-        }
-
-    @Test
-    fun `the band cannot be tapped with its layer off`() =
-        testScope.runCurrentTest {
-            givenBand()
+            givenMilkyWayCard()
             settings.setLayerEnabled(MilkyWayLayer.LAYER_ID, false)
 
-            assertMiss(viewModel())
+            assertMiss(viewModel(), atMilkyWayName())
         }
 
     @Test
-    fun `the band cannot be tapped once the limit has faded it out`() =
+    fun `the Milky Way names cannot be tapped with its labels off`() =
         testScope.runCurrentTest {
-            givenBand()
+            givenMilkyWayCard()
+            settings.setLayerParameter(MilkyWayLayer.LAYER_ID, LayerParameter.LABELS, "false")
 
-            assertMiss(viewModel(magnitudeLimit = 4.0))
-
-            val faint = viewModel(magnitudeLimit = 4.5)
-            faint.tapAtCenter()
-            runCurrent()
-            assertThat(faint.card.value?.id).isEqualTo(MILKY_WAY_ID)
+            assertMiss(viewModel(), atMilkyWayName())
         }
 
     @Test
-    fun `the band cannot be tapped over the camera`() =
+    fun `the Milky Way names can be tapped only while the limit shows them`() =
         testScope.runCurrentTest {
-            givenBand()
+            givenMilkyWayCard()
+
+            assertMiss(viewModel(magnitudeLimit = 4.0), atMilkyWayName())
+            assertOpensMilkyWay(viewModel(magnitudeLimit = 4.5))
+        }
+
+    @Test
+    fun `the Milky Way names cannot be tapped over the camera`() =
+        testScope.runCurrentTest {
+            givenMilkyWayCard()
             val vm = viewModel()
             var misses = 0
 
-            vm.tapAtCenter(overCamera = true, onMiss = { misses++ })
+            vm.tapAtCenter(camera = atMilkyWayName(), overCamera = true, onMiss = { misses++ })
             runCurrent()
             assertThat(vm.card.value).isNull()
             assertThat(misses).isEqualTo(1)
         }
 
-    @Test
-    fun `the band cannot be tapped with tap-to-identify off`() =
-        testScope.runCurrentTest {
-            givenBand()
-            settings.setTapToIdentify(false)
-
-            assertMiss(viewModel())
-        }
-
-    @Test
-    fun `a catalog without the band is a miss`() =
-        testScope.runCurrentTest { assertMiss(viewModel()) }
-
-    @Test
-    fun `the extents are read once however often the band is tapped`() =
-        testScope.runCurrentTest {
-            givenBand()
-            val vm = viewModel()
-
-            repeat(2) {
-                vm.tapAtCenter()
-                runCurrent()
-            }
-            assertThat(repository.extentReads).isEqualTo(1)
-        }
-
-    private fun TestScope.assertMiss(vm: ObjectInfoViewModel) {
+    private fun TestScope.assertMiss(
+        vm: ObjectInfoViewModel,
+        at: SkyCamera,
+    ) {
         var misses = 0
-        vm.tapAtCenter(onMiss = { misses++ })
+        vm.tapAtCenter(camera = at, onMiss = { misses++ })
         runCurrent()
         assertThat(vm.card.value).isNull()
         assertThat(misses).isEqualTo(1)

@@ -9,12 +9,10 @@
 
 package com.google.android.stardroid.ui.objectinfo
 
-import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
 import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.SkyCamera
-import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.min
 import kotlin.math.tan
@@ -129,13 +127,4 @@ object IdentifyGeometry {
         a: Vector3,
         b: Vector3,
     ): Double = acos((a dot b).coerceIn(-1.0, 1.0)) * RADIANS_TO_DEGREES
-
-    /** Whether the unit [direction] is on [band]: within its half-width of the great circle. */
-    fun isInBand(
-        band: Extent.Band,
-        direction: Vector3,
-    ): Boolean {
-        val fromPole = angularSeparationDeg(direction, band.pole.toGeocentricVector())
-        return abs(90.0 - fromPole) <= band.halfWidthDeg
-    }
 }

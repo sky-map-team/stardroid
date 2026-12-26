@@ -9,8 +9,6 @@
 
 package com.google.android.stardroid.ui.objectinfo
 
-import com.google.android.stardroid.catalog.Extent
-import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyProjection
@@ -19,31 +17,6 @@ import com.google.android.stardroid.testing.assertThat
 import kotlin.test.Test
 
 class IdentifyGeometryTest {
-    // A band on the celestial equator, so that a direction's distance from it is its declination.
-    private val band = Extent.Band(pole = RaDec(0.0, 90.0), halfWidthDeg = 10.0)
-
-    private fun onBand(decDeg: Double) =
-        IdentifyGeometry.isInBand(band, RaDec(123.0, decDeg).toGeocentricVector())
-
-    @Test
-    fun `the centre line and both sides up to the half-width are on the band`() {
-        assertThat(onBand(0.0)).isTrue()
-        assertThat(onBand(9.999)).isTrue()
-        assertThat(onBand(-9.999)).isTrue()
-    }
-
-    @Test
-    fun `just outside the half-width is off the band on both sides`() {
-        assertThat(onBand(10.001)).isFalse()
-        assertThat(onBand(-10.001)).isFalse()
-    }
-
-    @Test
-    fun `neither pole of the great circle is on the band`() {
-        assertThat(onBand(90.0)).isFalse()
-        assertThat(onBand(-90.0)).isFalse()
-    }
-
     @Test
     fun `the screen center maps to the look direction`() {
         val direction =
