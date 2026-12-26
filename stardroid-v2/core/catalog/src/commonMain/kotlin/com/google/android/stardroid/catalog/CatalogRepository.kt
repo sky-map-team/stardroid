@@ -166,10 +166,7 @@ interface CatalogRepository {
         locale: LocaleSpec,
     ): List<SearchHit> = ids.mapNotNull { objectInfo(it, locale)?.toSearchHit() }
 
-    /**
-     * The extent of every object that has one, for lists of hits, which don't carry it. Only a
-     * few objects do.
-     */
+    /** The extent of every object that has one, for lists of hits, which don't carry it. */
     suspend fun extents(): Map<CelestialObjectId, Extent>
 
     /**

@@ -124,7 +124,7 @@ data class SearchTarget(
  * Solar-system hits are position-less in the DB (the `planet/` rows and their moons are
  * card-only), so resolution falls through to the [ephemeris] at the shared clock's [now] —
  * matching v1, where `SearchResult.coords()` read the renderable's live location at search
- * time. Resolution is topocentric for the observer at [locations] (D54), so the search arrow
+ * time. Resolution is topocentric for the observer's location (D54), so the search arrow
  * aims at the Moon where the layer draws it, not up to ~1° away.
  */
 class SearchViewModel(
@@ -139,7 +139,7 @@ class SearchViewModel(
     private val logError: (message: String, cause: Throwable) -> Unit,
     private val analytics: Analytics = NoOpAnalytics,
     private val isManualMode: () -> Boolean = { false },
-    /** Where the observer is. A target on the sky moves when it changes. */
+    /** A target on the sky moves when this changes. */
     private val locations: StateFlow<LatLong>,
     /**
      * The satellites that can be searched, with their current sky positions. Satellites are not
@@ -311,7 +311,7 @@ class SearchViewModel(
         if (query.isEmpty() && category == null) return SearchResults()
         // One time and place for every row, so they cannot disagree.
         val at = now()
-        val observer = location()
+        val observer = locations.value
         if (query.isEmpty()) {
             val browsed = category?.let { browseRows(it, spec, at, observer) }.orEmpty()
             val offers =
@@ -489,7 +489,7 @@ class SearchViewModel(
     private suspend fun upNowRows(spec: LocaleSpec): List<SearchRow> =
         try {
             val at = now()
-            val observer = location()
+            val observer = locations.value
             withContext(computeContext) {
                 val repo = catalog()
                 // Passes come from the real now: while travelling, only those that fall in the
@@ -532,7 +532,7 @@ class SearchViewModel(
     ): List<SearchRow>? =
         try {
             val at = now()
-            val observer = location()
+            val observer = locations.value
             withContext(computeContext) {
                 val objects = entries.filterIsInstance<SearchEntry.Object>()
                 val (satellites, catalogued) =
@@ -630,7 +630,6 @@ class SearchViewModel(
         }
         if (hit.id == SolarSystemIds.EARTH_ID) return null
         (extents[hit.id] as? Extent.Band)?.let { band ->
-            // In the map's horizon, as Find is: the sky's rotation, not the time on screen.
             val rotation = skyNow().rotation
             return SearchVisibility.ofBand(
                 bandAnchor(band, rotation, observer),
@@ -961,8 +960,6 @@ class SearchViewModel(
     ): SearchHit? =
         hits.firstOrNull { it.name.equals(query, ignoreCase = true) } ?: hits.singleOrNull()
 
-    private fun location(): LatLong = locations.value
-
     override fun onCleared() {
         searchPin.pin(null)
     }
@@ -1165,18 +1162,17 @@ class SearchViewModel(
     }
 
     /**
-     * A band's anchor, else the schema's independent-capabilities rule, extended to the solar
-     * system: the hit's own resolved position, else the ephemeris for a `planet/` id, else the
-     * parent's — which for a card-only moon (`moon/io` → Jupiter) again means the ephemeris.
+     * A band aims at its anchor. Anything else: the hit's own position, else the ephemeris for a
+     * `planet/` id, else the parent's (`moon/io` → Jupiter).
      */
     private fun resolveDirection(
         hit: SearchHit,
         info: ObjectInfo?,
         body: SolarSystemBody?,
     ): Vector3? {
-        (info?.extent as? Extent.Band)?.let { return bandDirection(it, skyNow(), location()) }
+        (info?.extent as? Extent.Band)?.let { return bandDirection(it, skyNow(), locations.value) }
         hit.position?.let { return it.toGeocentricVector() }
-        body?.let { return bodyDirection(it, skyNow(), location()) }
+        body?.let { return bodyDirection(it, skyNow(), locations.value) }
         return info?.position?.toGeocentricVector()
     }
 
@@ -1221,13 +1217,13 @@ class SearchViewModel(
             .topocentricPosition(body, sky.instant, sky.observerFor(place))
             .toGeocentricVector()
 
-    // The rotation, not the instant, so the anchor matches the horizon the map draws.
     private fun bandDirection(
         band: Extent.Band,
         sky: SkyTime,
         place: LatLong,
     ): Vector3 = bandAnchor(band, sky.rotation, place).toGeocentricVector()
 
+    // Callers pass the sky's rotation, not the time on screen: the horizon the map draws.
     private fun bandAnchor(
         band: Extent.Band,
         rotation: Instant,
