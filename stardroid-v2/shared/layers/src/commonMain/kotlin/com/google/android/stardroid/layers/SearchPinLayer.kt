@@ -59,7 +59,7 @@ class SearchPinLayer(
 ) : SkyLayer {
     override val id: LayerId = LAYER_ID
 
-    // The band scene draws at MilkyWayLayer.DEPTH (-10) instead, to pulse behind the grid.
+    // The band scene draws at MilkyWayLayer.DEPTH instead, so the grid, figures and stars stay over it.
     override val depth: Int = DEPTH
 
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -92,7 +92,6 @@ class SearchPinLayer(
 
     private fun bandScene(opacity: Double) =
         LayerScene(
-            // With the band's own layer, so the grid, figures and stars stay over it.
             depth = MilkyWayLayer.DEPTH,
             patches =
                 listOf(
@@ -107,7 +106,6 @@ class SearchPinLayer(
                 ),
         )
 
-    /** A cosine from full strength down to [PULSE_MIN_OPACITY] and back. */
     private fun pulseOpacity(step: Int): Double {
         val swing = (1.0 + cos(2.0 * PI * step / PULSE_STEPS)) / 2.0
         return PULSE_MIN_OPACITY + (1.0 - PULSE_MIN_OPACITY) * swing

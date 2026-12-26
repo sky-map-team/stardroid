@@ -115,6 +115,7 @@ data class SearchTarget(
     val session: Int = 0,
     val body: SolarSystemBody? = null,
     val extent: Extent? = null,
+    /** Set by the view model, as the UI can't see the experiment flag [extent] is gated by. */
     val highlighted: Boolean = false,
 )
 
@@ -818,10 +819,9 @@ class SearchViewModel(
                 // A live satellite has a card even with no catalog row.
                 val objectId = hit.id.takeIf { isSatellite || info != null }
                 val band =
-                    info?.let { row ->
-                        val band = row.extent as? Extent.Band ?: return@let null
-                        PinnedExtent(row.id, hit.name, band).takeIf { milkyWayEnabled() }
-                    }
+                    (info?.extent as? Extent.Band)
+                        ?.takeIf { milkyWayEnabled() }
+                        ?.let { PinnedExtent(info.id, hit.name, it) }
                 activate(
                     SearchTarget(
                         hit.name,
