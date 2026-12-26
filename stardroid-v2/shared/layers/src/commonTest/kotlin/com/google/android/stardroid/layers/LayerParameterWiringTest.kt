@@ -57,6 +57,7 @@ class LayerParameterWiringTest {
         settings: FakeSettings,
         catalog: FakeCatalogRepository = FakeCatalogRepository(),
         skySettings: SkySettings = SkySettings(settings),
+        milkyWayEnabled: Boolean = false,
     ) = LayerRegistry.create(
         catalog = catalog,
         locale = flowOf(LocaleSpec("en")),
@@ -72,6 +73,7 @@ class LayerParameterWiringTest {
                 SatelliteElements(emptyList(), ElementFreshness.ABSENT, null, null),
             ),
         satellitesEnabled = false,
+        milkyWayEnabled = milkyWayEnabled,
     )
 
     private suspend fun jupiterSizeFrom(settings: FakeSettings): Double {
@@ -84,6 +86,30 @@ class LayerParameterWiringTest {
             .single { it.image == ImageRef("planet/jupiter") }
             .angularSizeDeg
     }
+
+    @Test
+    fun `the Milky Way layer is registered only when its experiment is on`() {
+        fun ids(milkyWayEnabled: Boolean) =
+            registryOver(FakeSettings(), milkyWayEnabled = milkyWayEnabled).layers.map { it.id }
+
+        assertThat(ids(true)).contains(MilkyWayLayer.LAYER_ID)
+        assertThat(ids(false)).doesNotContain(MilkyWayLayer.LAYER_ID)
+    }
+
+    @Test
+    fun `the sky limit reaches the Milky Way layer`() =
+        runTest {
+            val settings = FakeSettings()
+            val skySettings = SkySettings(settings)
+            skySettings.commit(5.0)
+
+            val layer =
+                registryOver(settings, skySettings = skySettings, milkyWayEnabled = true)
+                    .layers
+                    .single { it.id == MilkyWayLayer.LAYER_ID }
+
+            assertThat(layer.scenes().first().patches.single().opacity).isEqualTo(0.5)
+        }
 
     @Test
     fun `a stored choice reaches the primitives the layer submits`() =

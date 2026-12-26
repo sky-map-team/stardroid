@@ -157,6 +157,7 @@ class IosAppGraph(
     val experiments: ExperimentConfig = iosExperiments(remoteConfig)
 
     private val satellitesEnabled: Boolean = experiments.isEnabled(Experiment.SATELLITES)
+    private val milkyWayEnabled: Boolean = experiments.isEnabled(Experiment.MILKY_WAY)
 
     private val supportDirectory: String =
         checkNotNull(
@@ -348,6 +349,7 @@ class IosAppGraph(
                             emptyFlow()
                         },
                     satellitesEnabled = satellitesEnabled,
+                    milkyWayEnabled = milkyWayEnabled,
                 ).also { registry = it }
         }
     }
@@ -668,6 +670,7 @@ class IosAppGraph(
             settings,
             skySettings,
             satellitesEnabled = satellitesEnabled,
+            milkyWayEnabled = milkyWayEnabled,
             notificationsEnabled = experiments.isEnabled(Experiment.NOTIFICATIONS),
             satelliteStatus =
                 if (satellitesEnabled) {

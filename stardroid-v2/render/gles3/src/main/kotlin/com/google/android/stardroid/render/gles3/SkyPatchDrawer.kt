@@ -108,7 +108,7 @@ object SkyPatchDrawer {
         for (i in gpu.patches.indices) {
             val patch = gpu.patches[i]
             if (!SkyPatch.isDrawn(patch, state)) continue
-            val opacity = SkyPatch.drawnOpacity(patch.opacity, state.nightMode).toFloat()
+            val opacity = SkyPatch.drawnOpacity(patch.opacity).toFloat()
             val mesh = gpu.meshes[patch.mesh]
             val textureId = cache.textureId(patch.image)
             if (opacity <= 0f || mesh == null || textureId == 0) continue

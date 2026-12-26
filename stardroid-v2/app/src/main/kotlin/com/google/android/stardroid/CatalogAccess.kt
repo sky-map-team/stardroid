@@ -100,6 +100,7 @@ class CatalogAccess
                                 ),
                             satellitesEnabled =
                                 experimentConfig.isEnabled(Experiment.SATELLITES),
+                            milkyWayEnabled = experimentConfig.isEnabled(Experiment.MILKY_WAY),
                             realTime =
                                 timeController.state.map { it == TimeTravelState.REAL_TIME },
                         ).also { registry = it }

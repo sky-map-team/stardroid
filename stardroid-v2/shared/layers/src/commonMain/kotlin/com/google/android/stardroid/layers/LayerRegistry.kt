@@ -45,6 +45,7 @@ class LayerRegistry(
                 CatalogLayers.STARS_LAYER_ID,
                 CatalogLayers.CONSTELLATIONS_LAYER_ID,
                 CatalogLayers.DEEP_SKY_LAYER_ID,
+                MilkyWayLayer.LAYER_ID,
                 SolarSystemLayer.LAYER_ID,
                 MeteorShowerLayer.LAYER_ID,
                 HorizonLayer.LAYER_ID,
@@ -96,18 +97,20 @@ class LayerRegistry(
         ): Flow<Boolean> = settings.layerEnabled(id, defaultEnabled(id))
 
         /**
-         * The toggle rows to show, with satellites present only when [Experiment.SATELLITES] is on
-         * (D92).
+         * The toggle rows to show: satellites only when [Experiment.SATELLITES] is on (D92), the
+         * Milky Way only when [Experiment.MILKY_WAY] is.
          *
          * Absent rather than disabled, matching how the `CAMERA_AR`-gated surfaces behave: a
          * toggle for a feature that cannot do anything is worse than no toggle, because it invites
          * a user to turn it on and conclude the app is broken.
          */
-        fun toggleableIds(satellitesEnabled: Boolean): List<LayerId> =
-            if (satellitesEnabled) {
-                TOGGLEABLE_IDS
-            } else {
-                TOGGLEABLE_IDS - SatelliteLayer.LAYER_ID
+        fun toggleableIds(
+            satellitesEnabled: Boolean,
+            milkyWayEnabled: Boolean,
+        ): List<LayerId> =
+            TOGGLEABLE_IDS.filter {
+                (satellitesEnabled || it != SatelliteLayer.LAYER_ID) &&
+                    (milkyWayEnabled || it != MilkyWayLayer.LAYER_ID)
             }
 
         /**
@@ -118,7 +121,8 @@ class LayerRegistry(
          * in exactly one place.
          */
         val PARAMETERS: List<Pair<LayerId, LayerParameter>> =
-            TOGGLEABLE_IDS.map { it to LayerParameter.LABELS_PARAMETER } +
+            (TOGGLEABLE_IDS - MilkyWayLayer.LAYER_ID)
+                .map { it to LayerParameter.LABELS_PARAMETER } +
                 SolarSystemLayer.PARAMETERS.map { SolarSystemLayer.LAYER_ID to it } +
                 SatelliteLayer.PARAMETERS.map { SatelliteLayer.LAYER_ID to it } +
                 MeteorShowerLayer.PARAMETERS.map { MeteorShowerLayer.LAYER_ID to it } +
@@ -146,6 +150,7 @@ class LayerRegistry(
             skySettings: SkySettings,
             satelliteElements: Flow<SatelliteElements>,
             satellitesEnabled: Boolean,
+            milkyWayEnabled: Boolean,
             realTime: Flow<Boolean> = flowOf(false),
         ): LayerRegistry {
             val rotations = skyClock.map { it.rotation }
@@ -156,6 +161,7 @@ class LayerRegistry(
                         // absent rather than present-but-inert.
                         SatelliteLayer(satelliteElements, clock, location, realTime)
                             .takeIf { satellitesEnabled },
+                        MilkyWayLayer(skySettings.effectiveLimit).takeIf { milkyWayEnabled },
                         MeteorShowerLayer(catalog, locale, clock),
                         SearchPinLayer(
                             skySettings.searchPin.pinned,

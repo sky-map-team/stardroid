@@ -130,9 +130,9 @@ class SatelliteLayerTest {
     fun `the toggle is absent - not merely off - when the experiment is disabled`() {
         // Matching how the CAMERA_AR-gated surfaces behave. A toggle for a feature that cannot do
         // anything invites a user to turn it on and conclude the app is broken.
-        assertThat(LayerRegistry.toggleableIds(satellitesEnabled = false))
+        assertThat(LayerRegistry.toggleableIds(satellitesEnabled = false, milkyWayEnabled = false))
             .doesNotContain(SatelliteLayer.LAYER_ID)
-        assertThat(LayerRegistry.toggleableIds(satellitesEnabled = true))
+        assertThat(LayerRegistry.toggleableIds(satellitesEnabled = true, milkyWayEnabled = false))
             .contains(SatelliteLayer.LAYER_ID)
     }
 

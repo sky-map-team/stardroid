@@ -30,6 +30,12 @@ import com.google.android.stardroid.render.api.Rgba
  * The night-mode red transform stays the backend's (D12); these are day-mode colors.
  */
 object SkyColors {
+    /**
+     * The Milky Way band's cool, desaturated grey-blue. The texture's levels are thirds, so this
+     * alpha draws them at 6, 12 and 18% (sky-legibility.md §6.1).
+     */
+    val MILKY_WAY = Rgba(0x9e / 255f, 0xaf / 255f, 0xcc / 255f, 0.18f)
+
     /** Horizon circle: a muted green (upstream `horizon_line` `#78597C4A`). */
     val HORIZON_LINE = Rgba(0x59 / 255f, 0x7c / 255f, 0x4a / 255f, 0x78 / 255f)
 

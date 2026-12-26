@@ -13,6 +13,7 @@ import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.FakeAnalytics
 import com.google.android.stardroid.layers.LayerParameter
 import com.google.android.stardroid.layers.LayerRegistry
+import com.google.android.stardroid.layers.MilkyWayLayer
 import com.google.android.stardroid.layers.SolarSystemLayer
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.SkySettings
@@ -49,6 +50,7 @@ class LayersViewModelParameterTest {
             SkySettings(settings),
             analytics,
             satellitesEnabled = false,
+            milkyWayEnabled = false,
             notificationsEnabled = true,
         )
 
@@ -62,6 +64,7 @@ class LayersViewModelParameterTest {
                     SkySettings(settings),
                     analytics,
                     satellitesEnabled = true,
+                    milkyWayEnabled = false,
                     notificationsEnabled = false,
                 )
             val keys = vm.parameters.first().map { it.parameter.key }
@@ -71,7 +74,7 @@ class LayersViewModelParameterTest {
         }
 
     @Test
-    fun `every toggleable layer offers a labels switch that defaults on`() =
+    fun `every toggleable layer with labels offers a labels switch that defaults on`() =
         runTest {
             val vm =
                 LayersViewModel(
@@ -79,10 +82,13 @@ class LayersViewModelParameterTest {
                     SkySettings(settings),
                     analytics,
                     satellitesEnabled = true,
+                    milkyWayEnabled = false,
                     notificationsEnabled = true,
                 )
             val labels = vm.parameters.first().filter { it.parameter.key == LayerParameter.LABELS }
-            assertThat(labels.map { it.id }).containsExactlyElementsIn(LayerRegistry.TOGGLEABLE_IDS)
+            // The Milky Way draws no labels.
+            assertThat(labels.map { it.id })
+                .containsExactlyElementsIn(LayerRegistry.TOGGLEABLE_IDS - MilkyWayLayer.LAYER_ID)
             assertThat(labels.map { it.selected }.distinct()).containsExactly("true")
         }
 
@@ -95,6 +101,7 @@ class LayersViewModelParameterTest {
                     SkySettings(settings),
                     analytics,
                     satellitesEnabled = true,
+                    milkyWayEnabled = false,
                     notificationsEnabled = true,
                 )
             val keys = vm.parameters.first().map { it.parameter.key }

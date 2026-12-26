@@ -321,7 +321,8 @@ Platform services:
   GA4 stream doesn't fork. gms sends them to Firebase; fdroid's `Analytics` is a no-op. What is
   collected, and the opt-out, are in [PRIVACY_POLICY.md](../../PRIVACY_POLICY.md).
 - **Experiments**: `ExperimentConfig` (in `:shared:model`) over the `Experiment` flags.
-  `NOTIFICATIONS`, `GLES3_RENDERER` and `ANNOUNCEMENTS` (except on fdroid) default on;
+  `NOTIFICATIONS`, `GLES3_RENDERER`, `ANNOUNCEMENTS` (except on fdroid) and `MILKY_WAY` default
+  on (`MILKY_WAY` only while it is tested: it goes off before the 2.8.0 launch);
   `CAMERA_AR`, `SHARE_SKY`, `SHARE_OBJECT`, `SATELLITES`, `AR_DEBUG_STAMP` and
   `CLOUD_FORECAST` default off. `SATELLITES` reads the key `satellites_v2_enabled`, because
   2.3.0–2.3.2 read the old key with on-by-default behaviour (#1269). Retired: `WARM_WELCOME`

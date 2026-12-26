@@ -53,7 +53,14 @@ class LayerDepthOrderTest {
             // On, so SatelliteLayer is actually enumerated: with it off the registry omits the
             // layer entirely and its depth escapes every assertion below.
             satellitesEnabled = true,
+            milkyWayEnabled = true,
         )
+
+    @Test
+    fun `the Milky Way is behind every other layer`() {
+        val (milkyWay, others) = registry.layers.partition { it.id == MilkyWayLayer.LAYER_ID }
+        assertThat(others.minOf { it.depth }).isGreaterThan(milkyWay.single().depth)
+    }
 
     @Test
     fun `the horizon is the only layer drawn after the ground`() {

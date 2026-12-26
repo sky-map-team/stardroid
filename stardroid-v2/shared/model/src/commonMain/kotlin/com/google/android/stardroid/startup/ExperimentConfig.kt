@@ -69,6 +69,12 @@ enum class Experiment(val key: String) {
 
     /** The Tonight sheet's cloud forecast, its setting and its requests (cloud-forecast.md). */
     CLOUD_FORECAST("cloud_forecast_enabled"),
+
+    /**
+     * The Milky Way band and its Layers-sheet row; its search highlight and tap will be gated too
+     * when they land (sky-legibility.md §6).
+     */
+    MILKY_WAY("milky_way_enabled"),
 }
 
 /** The outcome of [ExperimentConfig.fetchNow]. */
@@ -119,6 +125,12 @@ fun interface ExperimentConfig {
 
     companion object {
         /**
+         * The shipped default of [Experiment.MILKY_WAY]: on while it is tested, to be switched
+         * off before the Euclid launch, here and in `remote_config_defaults.xml`.
+         */
+        const val MILKY_WAY_DEFAULT = true
+
+        /**
          * The shipped defaults, kept in sync with `remote_config_defaults.xml` except for
          * [Experiment.ANNOUNCEMENTS], which that file turns on: fdroid has no messages to show.
          */
@@ -135,6 +147,7 @@ fun interface ExperimentConfig {
                     Experiment.ANNOUNCEMENTS -> false
                     Experiment.AR_DEBUG_STAMP -> false
                     Experiment.CLOUD_FORECAST -> false
+                    Experiment.MILKY_WAY -> MILKY_WAY_DEFAULT
                 }
             }
     }

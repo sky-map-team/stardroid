@@ -54,7 +54,7 @@ class SkyPatchMesh(val vertices: FloatArray, val indices: IntArray) {
  * - within a layer the order is lines → patches → glow-only points → images → points → labels,
  *   patches in list order;
  * - [SkyPatch.isDrawn] says whether it draws at all, and [SkyPatch.drawnOpacity] what [opacity]
- *   becomes in night mode;
+ *   draws as;
  * - an unresolvable [image] skips the patch (D24).
  *
  * [opacity] is in `[0, 1]`, and clamped to it when drawn. It and [tint] may change on every
@@ -70,17 +70,11 @@ data class SkyPatchPrimitive(
 
 /** The draw-time rules of [SkyPatchPrimitive], shared so the backends cannot differ. */
 object SkyPatch {
-    /** Scales opacity in night mode: large bright areas cost dark adaptation. */
-    const val NIGHT_OPACITY_FACTOR = 0.5
-
-    /** Clamps before scaling, so out-of-range input cannot exceed the night-mode limit. */
-    fun drawnOpacity(
-        opacity: Double,
-        nightMode: Boolean,
-    ): Double {
-        val clamped = opacity.coerceIn(0.0, 1.0)
-        return if (nightMode) clamped * NIGHT_OPACITY_FACTOR else clamped
-    }
+    /**
+     * Night mode does not scale this: the red shift already dims a patch, and dimming it again
+     * left the Milky Way barely visible (sky-legibility.md §8.3).
+     */
+    fun drawnOpacity(opacity: Double): Double = opacity.coerceIn(0.0, 1.0)
 
     /** False only for a patch that opts out, when the sky is drawn over the camera feed. */
     fun isDrawn(
