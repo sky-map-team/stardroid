@@ -54,6 +54,7 @@ class LayersFreshnessTest {
         settings,
         SkySettings(settings),
         satellitesEnabled = true,
+        milkyWayEnabled = false,
         notificationsEnabled = true,
         satelliteStatus = MutableStateFlow(freshness?.let { SatelliteUiStatus(it) }),
     )
@@ -123,6 +124,7 @@ class LayersFreshnessTest {
                     settings,
                     SkySettings(settings),
                     satellitesEnabled = false,
+                    milkyWayEnabled = false,
                     notificationsEnabled = true,
                     satelliteStatus =
                         MutableStateFlow(SatelliteUiStatus(ElementFreshness.ABSENT)),

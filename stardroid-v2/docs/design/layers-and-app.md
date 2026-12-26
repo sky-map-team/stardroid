@@ -66,7 +66,8 @@ designed so a future downloaded pack can contribute catalog-backed layers as dat
 | Horizon | `HorizonLayer`: horizon great circle + cardinal labels from `SkyModel.localFrame`, sharing one green. Reference geometry only — the glow that used to hang below the line became the `Ground` render-state block, so this layer's toggle governs "where am I pointing" while the sky-gradient preference governs "draw the atmosphere". Submitted once as `SceneFrame.GROUND` geometry; the camera's `groundToSky` places it each frame, so it moves with the camera snapshot rather than on its own clock path (#1586, render-api.md). Zenith/nadir labels moved to `AltAzGridLayer` (#1022). |
 | Ecliptic | `EclipticLayer`: static graduated Star Gold line — opaque, ticked every 10° with degree labels at the 30° zodiac boundaries — at depth 5 so it stays behind the catalog layers (D38). |
 | — (new in v2) | `AltAzGridLayer` (#1022): the horizontal graticule — azimuth meridians through the zenith and nadir plus altitude circles, for naked-eye/manual alt-az-mount observers. Off by default (`LayerRegistry.defaultEnabled`); azimuth line count is a D87 `Choice` parameter (8/12/24), altitude circles fixed every 10°. Owns the zenith/nadir labels (moved here from `HorizonLayer`), the same relationship `GridLayer` has with the celestial poles; azimuth labels skip the four cardinal directions, which `HorizonLayer` already labels. Ground-frame geometry like `HorizonLayer`'s, rebuilt only when its settings or strings change. |
-| — (new in v2) | Per-layer **Labels** switch: a D87 `Toggle` (on by default) on every toggleable layer; `RenderBinder` strips `LayerScene.labels` when it is off. Deliberately uniform: Horizon's cardinals and the grids' pole and degree labels hide too. |
+| — (new in v2) | `MilkyWayLayer` (sky-legibility.md §6): the band as one sky patch at depth −10, behind the grid (0) and everything else, fading in between limiting magnitudes 4 and 6 and not drawn over the camera. Toggle after Deep sky in the Layers sheet only, no rail slot. Exists only with the `milky_way_enabled` experiment. |
+| — (new in v2) | Per-layer **Labels** switch: a D87 `Toggle` (on by default) on every toggleable layer but the Milky Way, which has no labels; `RenderBinder` strips `LayerScene.labels` when it is off. Deliberately uniform: Horizon's cardinals and the grids' pole and degree labels hide too. |
 | Sky Gradient | **Not a layer.** See below. |
 
 ### Sky gradient: a render-state, not a scene
@@ -89,9 +90,8 @@ The app computes the sun's geocentric direction (ephemeris) on the slow tick; th
 owns the dome geometry/colors exactly as v1's renderer did. The direction is a celestial
 vector, not alt/az — the backend draws in celestial coordinates and has no local frame to
 convert horizontal coordinates with (D41; an earlier sketch here said alt/az). The user's
-show-sky-gradient preference simply leaves it null. If a future feature needs real meshes
-(Milky Way extent, light-pollution dome — both on the roadmap), a `MeshPrimitive` gets added
-*then*, with the gradient as a candidate migration.
+show-sky-gradient preference simply leaves it null. Textured meshes on the sphere now exist
+(`SkyPatchPrimitive`, which the Milky Way layer uses), but the gradient has not moved to them.
 
 ### Search arrow and crosshair
 

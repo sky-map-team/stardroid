@@ -92,6 +92,8 @@ class LayersViewModel(
     // No default. A defaulted gate is one nobody has to wire, and an unwired one silently hides
     // the feature with nothing failing to say so — which is exactly what happened first time.
     satellitesEnabled: Boolean,
+    /** Whether the Milky Way experiment is on. No default, for the same reason. */
+    milkyWayEnabled: Boolean,
     /**
      * Whether the notifications experiment is on. Parameters that exist only to opt in to a
      * notification are withheld from [parameters] when it is off: nothing would ever be sent, so
@@ -110,7 +112,7 @@ class LayersViewModel(
     private val skyCheckLocation: () -> LatLong? = { null },
     private val skyCheckClock: () -> Instant = { Clock.System.now() },
 ) : ViewModel() {
-    private val toggleableIds = LayerRegistry.toggleableIds(satellitesEnabled)
+    private val toggleableIds = LayerRegistry.toggleableIds(satellitesEnabled, milkyWayEnabled)
 
     val toggles: StateFlow<List<LayerToggle>> =
         combine(

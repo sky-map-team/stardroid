@@ -93,8 +93,8 @@ buffer, and the sky's skip rules (night mode, transparent background).
 - **Meshes outlive scenes.** Buffers are keyed on the `SkyPatchMesh` instance and carried into the
   layer's next scene, so a changing opacity or tint uploads nothing.
 
-The shader holds no constants: the night-mode factor and the clamp are `SkyPatch.drawnOpacity`,
-applied before the uniform is written.
+The shader holds no constants: the clamp is `SkyPatch.drawnOpacity`, applied before the uniform
+is written, and night mode only shifts the colour to red.
 
 ## 5. Testing
 

@@ -514,9 +514,9 @@ recommends retiring GLES1 rather than dual-implementing.
 **How it is drawn:** `SkyPatchDrawer`, an indexed mesh per patch, between a layer's lines and its
 glow-only points. Meshes are cached by identity and carry over when a scene is resubmitted, so a new
 opacity or tint is only a uniform. The image's red channel is uploaded as `R8`, through a second
-`TextureCache` of that format: a quarter of the RGBA cost, with its own byte budget. Night mode's
-halved opacity comes from `SkyPatch.drawnOpacity` on the CPU, so the shader has no constant to keep
-in step.
+`TextureCache` of that format: a quarter of the RGBA cost, with its own byte budget. Night mode
+only shifts the colour to red, so the shader has no constant to keep in step; the clamp is
+`SkyPatch.drawnOpacity`, on the CPU.
 
 ### 7.4 Lunar eclipses
 

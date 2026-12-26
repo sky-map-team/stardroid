@@ -41,6 +41,7 @@
     <string name="layer_stars" translation_description="Toggle label for the layer showing stars.">Stars</string>
     <string name="layer_constellations" translation_description="Toggle label for the layer showing constellation figures and names.">Constellations</string>
     <string name="layer_deep_sky" translation_description="Toggle label for the layer showing deep-sky objects such as galaxies and nebulae.">Deep-sky objects</string>
+    <string name="layer_milky_way" translation_description="Toggle label for the layer showing the band of the Milky Way.">Milky Way</string>
     <string name="layer_solar_system" translation_description="Toggle label for the layer showing the Sun, Moon, and planets.">Solar system</string>
     <string name="layer_meteor_showers" translation_description="Toggle label for the layer showing the radiant points of annual meteor showers.">Meteor showers</string>
     <string name="layer_satellites" translation_description="Toggle label for the layer showing artificial satellites such as the International Space Station.">Satellites</string>
@@ -79,6 +80,7 @@
     <string name="layer_help_stars" translation_description="Long-press explanation of the stars layer.">The stars, sized by brightness and tinted by color. Tap any star for details.</string>
     <string name="layer_help_constellations" translation_description="Long-press explanation of the constellations layer.">The lines and names of the constellations, to help you find your way around the star patterns.</string>
     <string name="layer_help_deep_sky" translation_description="Long-press explanation of the deep-sky layer.">Galaxies, nebulae and star clusters: objects far beyond our solar system. Many need binoculars or a telescope to see for real.</string>
+    <string name="layer_help_milky_way" translation_description="Long-press explanation of the Milky Way layer.">The faint band of our own galaxy across the sky. It fades as the map is set to show fewer faint objects.</string>
     <string name="layer_help_solar_system" translation_description="Long-press explanation of the solar system layer.">The Sun, the Moon (with its current phase) and the planets.</string>
     <string name="layer_help_meteor_showers" translation_description="Long-press explanation of the meteor showers layer.">The radiant of each annual meteor shower: the point in the sky the meteors appear to stream from.</string>
     <string name="layer_help_satellites" translation_description="Long-press explanation of the satellites layer.">Satellites such as the International Space Station (ISS) and Tiangong (CSS), shown where they are right now. Needs recently downloaded orbit data.</string>

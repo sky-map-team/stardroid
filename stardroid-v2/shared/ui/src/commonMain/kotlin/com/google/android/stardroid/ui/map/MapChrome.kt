@@ -116,6 +116,7 @@ import com.google.android.stardroid.layers.GridLayer
 import com.google.android.stardroid.layers.HorizonLayer
 import com.google.android.stardroid.layers.LayerParameter
 import com.google.android.stardroid.layers.MeteorShowerLayer
+import com.google.android.stardroid.layers.MilkyWayLayer
 import com.google.android.stardroid.layers.SatelliteLayer
 import com.google.android.stardroid.layers.SolarSystemLayer
 import com.google.android.stardroid.render.api.LayerId
@@ -142,6 +143,7 @@ import com.google.android.stardroid.ui.resources.ic_layer_grid
 import com.google.android.stardroid.ui.resources.ic_layer_horizon
 import com.google.android.stardroid.ui.resources.ic_layer_hud
 import com.google.android.stardroid.ui.resources.ic_layer_meteor_showers
+import com.google.android.stardroid.ui.resources.ic_layer_milky_way
 import com.google.android.stardroid.ui.resources.ic_layer_satellites
 import com.google.android.stardroid.ui.resources.ic_layer_sky_gradient
 import com.google.android.stardroid.ui.resources.ic_layer_solar_system
@@ -174,6 +176,7 @@ import com.google.android.stardroid.ui.resources.layer_help_grid
 import com.google.android.stardroid.ui.resources.layer_help_horizon
 import com.google.android.stardroid.ui.resources.layer_help_hud
 import com.google.android.stardroid.ui.resources.layer_help_meteor_showers
+import com.google.android.stardroid.ui.resources.layer_help_milky_way
 import com.google.android.stardroid.ui.resources.layer_help_satellites
 import com.google.android.stardroid.ui.resources.layer_help_sky_gradient
 import com.google.android.stardroid.ui.resources.layer_help_solar_system
@@ -182,6 +185,7 @@ import com.google.android.stardroid.ui.resources.layer_horizon
 import com.google.android.stardroid.ui.resources.layer_hud
 import com.google.android.stardroid.ui.resources.layer_long_click_label
 import com.google.android.stardroid.ui.resources.layer_meteor_showers
+import com.google.android.stardroid.ui.resources.layer_milky_way
 import com.google.android.stardroid.ui.resources.layer_param_altaz_grid_density
 import com.google.android.stardroid.ui.resources.layer_param_altaz_grid_density_coarse
 import com.google.android.stardroid.ui.resources.layer_param_altaz_grid_density_coarse_desc
@@ -1629,6 +1633,7 @@ private fun layerDescription(id: LayerId): StringResource =
         CatalogLayers.STARS_LAYER_ID -> Res.string.layer_help_stars
         CatalogLayers.CONSTELLATIONS_LAYER_ID -> Res.string.layer_help_constellations
         CatalogLayers.DEEP_SKY_LAYER_ID -> Res.string.layer_help_deep_sky
+        MilkyWayLayer.LAYER_ID -> Res.string.layer_help_milky_way
         SolarSystemLayer.LAYER_ID -> Res.string.layer_help_solar_system
         MeteorShowerLayer.LAYER_ID -> Res.string.layer_help_meteor_showers
         SatelliteLayer.LAYER_ID -> Res.string.layer_help_satellites
@@ -1700,6 +1705,7 @@ private fun layerName(id: LayerId): StringResource =
         CatalogLayers.STARS_LAYER_ID -> Res.string.layer_stars
         CatalogLayers.CONSTELLATIONS_LAYER_ID -> Res.string.layer_constellations
         CatalogLayers.DEEP_SKY_LAYER_ID -> Res.string.layer_deep_sky
+        MilkyWayLayer.LAYER_ID -> Res.string.layer_milky_way
         SolarSystemLayer.LAYER_ID -> Res.string.layer_solar_system
         MeteorShowerLayer.LAYER_ID -> Res.string.layer_meteor_showers
         SatelliteLayer.LAYER_ID -> Res.string.layer_satellites
@@ -1774,6 +1780,7 @@ private fun layerIcon(id: LayerId): DrawableResource =
         CatalogLayers.STARS_LAYER_ID -> Res.drawable.ic_layer_stars
         CatalogLayers.CONSTELLATIONS_LAYER_ID -> Res.drawable.ic_layer_constellations
         CatalogLayers.DEEP_SKY_LAYER_ID -> Res.drawable.ic_layer_deep_sky
+        MilkyWayLayer.LAYER_ID -> Res.drawable.ic_layer_milky_way
         SolarSystemLayer.LAYER_ID -> Res.drawable.ic_layer_solar_system
         MeteorShowerLayer.LAYER_ID -> Res.drawable.ic_layer_meteor_showers
         SatelliteLayer.LAYER_ID -> Res.drawable.ic_layer_satellites

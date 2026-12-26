@@ -223,7 +223,7 @@ class ShaderConstantParityTest {
 
     @Test
     fun `the patch shader applies SkyPatch's opacity and no night factor of its own`() {
-        // SkyPatch.drawnOpacity has already halved it, so a second factor here would quarter it.
+        // Night mode only shifts a patch to red (SkyPatch.drawnOpacity), so no dimming constant.
         val patch = source("skypatch.frag")
         assertThat(patch)
             .contains("applyNightMode(vec4(uTint.rgb, coverage * uTint.a * uOpacity), uNightMode)")

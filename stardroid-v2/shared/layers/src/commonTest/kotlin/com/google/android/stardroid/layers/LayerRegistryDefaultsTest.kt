@@ -24,6 +24,31 @@ class LayerRegistryDefaultsTest {
     }
 
     @Test
+    fun theMilkyWayStartsOnAndSitsAfterDeepSky() {
+        assertThat(LayerRegistry.defaultEnabled(MilkyWayLayer.LAYER_ID)).isTrue()
+        val ids = LayerRegistry.TOGGLEABLE_IDS
+        assertThat(ids.indexOf(MilkyWayLayer.LAYER_ID))
+            .isEqualTo(ids.indexOf(CatalogLayers.DEEP_SKY_LAYER_ID) + 1)
+    }
+
+    @Test
+    fun theMilkyWayRowFollowsItsExperiment() {
+        fun ids(milkyWayEnabled: Boolean) =
+            LayerRegistry.toggleableIds(
+                satellitesEnabled = true,
+                milkyWayEnabled = milkyWayEnabled,
+            )
+        assertThat(ids(true)).contains(MilkyWayLayer.LAYER_ID)
+        assertThat(ids(false)).doesNotContain(MilkyWayLayer.LAYER_ID)
+    }
+
+    @Test
+    fun theMilkyWayOffersNoLabelsSwitch() {
+        assertThat(LayerRegistry.PARAMETERS.map { it.first })
+            .doesNotContain(MilkyWayLayer.LAYER_ID)
+    }
+
+    @Test
     fun otherLayersStartOn() {
         assertThat(LayerRegistry.defaultEnabled(CatalogLayers.STARS_LAYER_ID)).isTrue()
     }
