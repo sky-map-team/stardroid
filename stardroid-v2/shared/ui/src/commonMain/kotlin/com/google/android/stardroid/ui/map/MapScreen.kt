@@ -489,6 +489,7 @@ fun MapScreen(
             camera = camera,
             sensorFrame = referenceFrame == ReferenceFrame.SENSOR,
             densityDpPerPx = tapDensity,
+            overCamera = arModeOn,
             onMiss = {
                 chromeToggledByUser = true
                 // Persisted, so later runs get v1's auto-hide: they have now seen the chrome go

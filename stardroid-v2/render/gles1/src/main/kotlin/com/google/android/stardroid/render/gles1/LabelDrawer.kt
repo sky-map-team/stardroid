@@ -51,6 +51,7 @@ internal data class LabelGlyph(
     /** The same size floors the named image carries, so clearance follows the *drawn* disc. */
     val clearanceMinScreenFraction: Double,
     val clearanceMinSizeDp: Double,
+    val drawOverCamera: Boolean,
 )
 
 /** GL atlas page textures + per-glyph data for one layer's labels. Empty pages = no labels. */
@@ -230,6 +231,7 @@ internal object LabelDrawer {
                     clearanceDeg = label.style.clearanceDeg,
                     clearanceMinScreenFraction = label.style.clearanceMinScreenFraction,
                     clearanceMinSizeDp = label.style.clearanceMinSizeDp,
+                    drawOverCamera = label.drawOverCamera,
                 )
             }
 
@@ -314,6 +316,7 @@ internal object LabelDrawer {
         candidates.clear()
         for (glyphIndex in gpu.glyphs.indices) {
             val glyph = gpu.glyphs[glyphIndex]
+            if (state.transparentBackground && !glyph.drawOverCamera) continue
             if (!LabelDeclutterer.passesPreFilter(
                     glyph.pos,
                     lookDir,

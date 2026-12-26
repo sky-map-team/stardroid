@@ -9,20 +9,27 @@
 
 package com.google.android.stardroid.layers
 
+import com.google.android.stardroid.catalog.LocaleSpec
+import com.google.android.stardroid.catalog.ObjectInfo
+import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.math.Vector3
+import com.google.android.stardroid.math.equatorialToGalactic
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.SkyPatchMesh
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
+import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.toList
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import kotlin.math.abs
+import kotlin.math.roundToInt
 import kotlin.test.Test
 
 @OptIn(ExperimentalCoroutinesApi::class)
@@ -114,7 +121,7 @@ class MilkyWayLayerTest {
     fun theSceneIsOnePatchBelowTheGridAndNotOverTheCamera() =
         runTest {
             val scenes = ArrayList<LayerScene>()
-            MilkyWayLayer(flowOf(5.0)).scenes().toList(scenes)
+            layer(flowOf(5.0)).scenes().toList(scenes)
 
             val scene = scenes.single()
             assertThat(scene.depth).isLessThan(0)
@@ -126,11 +133,73 @@ class MilkyWayLayerTest {
         }
 
     @Test
+    fun theBandIsNamedAtFourPointsOnTheGalacticEquator() =
+        runTest {
+            val labels = layer(flowOf(5.0)).scenes().first().labels
+
+            assertThat(labels.map { it.text }.distinct()).containsExactly("Milky Way")
+            assertThat(labels.all { !it.drawOverCamera }).isTrue()
+            val where = labels.map { equatorialToGalactic(RaDec.fromGeocentricVector(it.pos)) }
+            assertThat(where.map { (it.lDeg * 10).roundToInt() })
+                .containsExactly(30, 650, 1535, 2810)
+                .inOrder()
+            assertThat(where.all { abs(it.bDeg) < 1e-6 }).isTrue()
+        }
+
+    @Test
+    fun theNamesFadeWithTheBand() =
+        runTest {
+            suspend fun alphas(limit: Double) =
+                layer(flowOf(limit)).scenes().first().labels.map { it.style.color.a }.distinct()
+
+            assertThat(alphas(5.0)).containsExactly(SkyColors.DEEP_SKY_LABEL.a * 0.5f)
+            assertThat(alphas(6.0)).containsExactly(SkyColors.DEEP_SKY_LABEL.a)
+            assertThat(alphas(4.0)).isEmpty()
+        }
+
+    @Test
+    fun aCatalogWithoutTheNameStillDrawsTheBand() =
+        runTest {
+            val scene =
+                MilkyWayLayer(flowOf(5.0), FakeCatalogRepository(), flowOf(LocaleSpec("en")))
+                    .scenes()
+                    .first()
+
+            assertThat(scene.labels).isEmpty()
+            assertThat(scene.patches.size).isEqualTo(1)
+        }
+
+    private fun layer(limit: Flow<Double?>): MilkyWayLayer {
+        val catalog = FakeCatalogRepository()
+        catalog.infoById[MilkyWayBand.OBJECT_ID] = milkyWayInfo()
+        return MilkyWayLayer(limit, catalog, flowOf(LocaleSpec("en")))
+    }
+
+    private fun milkyWayInfo() =
+        ObjectInfo(
+            id = MilkyWayBand.OBJECT_ID,
+            name = "Milky Way",
+            type = TypeCode("galaxy.spiral"),
+            position = null,
+            parent = null,
+            magnitude = null,
+            description = null,
+            funFact = null,
+            distance = null,
+            size = null,
+            mass = null,
+            spectralClass = null,
+            imageRef = null,
+            imageCredit = null,
+            searchSubtext = null,
+        )
+
+    @Test
     fun aNewSceneOnlyWhenTheOpacityChangesAndAlwaysWithTheSameMesh() =
         runTest(UnconfinedTestDispatcher()) {
             val limit = MutableStateFlow<Double?>(2.0)
             val scenes = ArrayList<LayerScene>()
-            val job = launch { MilkyWayLayer(limit).scenes().toList(scenes) }
+            val job = launch { layer(limit).scenes().toList(scenes) }
 
             limit.value = 3.0
             limit.value = 5.0

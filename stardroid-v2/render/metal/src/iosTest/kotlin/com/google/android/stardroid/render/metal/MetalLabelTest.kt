@@ -130,6 +130,16 @@ class MetalLabelTest {
     }
 
     @Test
+    fun overTheCameraALabelNotMarkedForItIsNotDrawn() {
+        val camera = RenderState(transparentBackground = true)
+        val marked = LayerScene(0, labels = listOf(label().copy(drawOverCamera = false)))
+        assertThat(render(marked).count(bright)).isGreaterThan(0)
+        assertThat(render(marked, camera).count(bright)).isEqualTo(0)
+        assertThat(render(LayerScene(0, labels = listOf(label())), camera).count(bright))
+            .isGreaterThan(0)
+    }
+
+    @Test
     fun nightModeTurnsLabelsRed() {
         val frame = render(LayerScene(0, labels = listOf(label())), RenderState(nightMode = true))
         assertThat(frame.count { _, g, b -> g > 0 || b > 0 }).isEqualTo(0)

@@ -487,8 +487,11 @@ catalogue object and a **search anchor rule** instead (issue 1525).
   or which the limit hides, is drawn anyway while the target is held, as W9b does for points.
   The info card is ordinary.
 - **Tap-to-identify** falls back in order: point object near the tap → extended object
-  containing the tap → the constellation containing it. Every tap gets an answer, and a tap on
-  the band says "Milky Way".
+  containing the tap → the constellation containing it. The last two are not built. The Milky Way
+  is not an extent to tap: a band that wide would answer most taps on blank sky, which are how
+  the controls are toggled. It is tapped like a point, near one of its labels (§6.3), and only
+  while they are drawn: the experiment, its layer and its labels on, a limit above 4.0, and not
+  over the camera.
 
 ### 6.3 Where it lives: its own layer
 
@@ -498,9 +501,9 @@ presets or Auto land, a city sky hides it without a setting. Not drawn over the 
 where a grey band adds nothing.
 
 It sits behind the Remote Config experiment `milky_way_enabled` (`Experiment.MILKY_WAY`). With it
-off there is no layer and no row. The search highlight and the tap (§6.2) will be gated by it too
-when they land; the search anchor rule is not gated. It is on by default while it is tested, and
-is to be switched off before the Euclid launch.
+off there is no layer, no row, no labels and so nothing to tap. The search highlight (§6.2) will be
+gated by it too when it lands; the search anchor rule is not gated. It is on by default while it is
+tested, and is to be switched off before the Euclid launch.
 
 Not in the Deep sky layer, and not in Sky coloring:
 
@@ -510,6 +513,24 @@ Not in the Deep sky layer, and not in Sky coloring:
 2. **Independent switches.** Turning off deep-sky icons should not take the Milky Way with them.
    The band is what most people want; the icons are clutter to many of them.
 3. **Sky coloring is the background pass,** off in night mode (§6.1).
+
+The layer also names the band "Milky Way", with the catalogue object's localized name, at four
+points on the galactic equator, so that there is always a name in reach to tap:
+
+| Longitude | Region | Nearest labelled or carded object |
+|---|---|---|
+| 3° | Sagittarius, by the galactic centre | Sgr A*, 3.1° |
+| 65° | southern Cygnus | χ Cygni, 4.8° |
+| 153.5° | Perseus and Auriga | Mirfak, 9.1° |
+| 281° | Carina | Markeb (κ Velorum), 6.2° |
+
+Each is at least 3° from every object with a map label or an info card, so that a name neither
+overprints another nor takes its taps. `BundledCatalogTest` checks it. The centre side is crowded:
+3° is nearly the only longitude near it with that much room.
+
+They are styled as deep-sky labels, fade with the band, and have the layer's Labels switch. Like
+the band they are left out over the camera. The classic (GLES1) renderer draws the labels though
+it has no band.
 
 The catalogue entry `dso/milky_way` stays where it is, for search, the info card and its
 extent. The layer draws the band; search reads the extent. Other extended objects belong to
@@ -530,7 +551,7 @@ CPU when the mesh is built. GLES3 and Metal only, like everything else here.
 - **Opacity and tint per frame,** so the limit fade, the search pulse and night mode cost no
   rebuild.
 - **Draw order within its layer:** lines → patches → glow-only points → images → points →
-  labels. Within the Milky Way layer the patch is the only thing drawn.
+  labels. Within the Milky Way layer it draws the patch and its four names over it.
 - **Night mode** shifts the patch to red and leaves its opacity alone (§8.3).
 
 ### 6.5 Other uses for extents and patches
@@ -754,7 +775,7 @@ Can start before phase D; it needs nothing from it.
 | W22b | Band profile in the catalog | The generator reads `source-data/milky_way_profile.csv` into `dso/milky_way`'s band extent. **No visible change.** | **Done** (issue 1670). No schema change; the CSV reader skips `#` comment lines. |
 | W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | **Done.** `MilkyWayLayer`, depth −10, behind the `milky_way_enabled` experiment (§6.3); night mode only shifts it to red (§8.3); not drawn over the camera. |
 | W24 | Search highlight for extents | A searched Milky Way pulses, and manual mode frames it. | Outline in `SearchPinLayer` from the extent; drawn while held even with the layer off. |
-| W25 | Tap the band | Tapping empty sky on the band opens the Milky Way card. | First rung of the §6.2 tap fallback. |
+| W25 | Name and tap the Milky Way | Four "Milky Way" labels on the band (§6.3); tapping one opens the card. | **Done.** Replaces tapping anywhere on the band (§6.2). |
 
 **Not yet broken down.** These get the same treatment once phase D lands: the computed terms
 (twilight, Moon, daytime floor, and the Sky coloring question in §1.4), asterisms, boundaries and

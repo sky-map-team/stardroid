@@ -804,6 +804,7 @@ class IosAppGraph(
             savedObjects = searchLists.saved,
             logError = { message, cause -> println("ObjectInfoViewModel: $message: $cause") },
             analytics = analytics,
+            milkyWayEnabled = milkyWayEnabled,
         )
 
     /** Core Motion is the only sensor path and already reports true north, so those rows hide. */

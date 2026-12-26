@@ -9,14 +9,24 @@
 
 package com.google.android.stardroid.layers
 
+import com.google.android.stardroid.catalog.CatalogRepository
+import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.LocaleSpec
+import com.google.android.stardroid.catalog.MILKY_WAY_LABEL_LONGITUDES_DEG
+import com.google.android.stardroid.layers.SkyColors.withAlphaScaled
 import com.google.android.stardroid.math.GalacticCoordinates
+import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.math.galacticToEquatorial
 import com.google.android.stardroid.render.api.ImageRef
+import com.google.android.stardroid.render.api.LabelPrimitive
+import com.google.android.stardroid.render.api.LabelSize
+import com.google.android.stardroid.render.api.LabelStyle
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
 import com.google.android.stardroid.render.api.SkyPatchMesh
 import com.google.android.stardroid.render.api.SkyPatchPrimitive
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 
@@ -26,6 +36,15 @@ import kotlinx.coroutines.flow.map
  */
 object MilkyWayBand {
     val IMAGE = ImageRef("sky/milky_way_band")
+
+    /** The catalog object whose extent and card are the band's. */
+    val OBJECT_ID = CelestialObjectId("dso/milky_way")
+
+    /** Where the band is named, and so where it can be tapped. */
+    val LABEL_DIRECTIONS: List<Vector3> =
+        MILKY_WAY_LABEL_LONGITUDES_DEG.map { l ->
+            galacticToEquatorial(GalacticCoordinates(l, 0.0)).toGeocentricVector()
+        }
 
     private const val CELL_DEG = 5
     private const val HALF_WIDTH_DEG = 35
@@ -76,22 +95,27 @@ object MilkyWayBand {
 }
 
 /**
- * The Milky Way as a faint band under everything else (sky-legibility.md §6.3), fading out as the
- * sky brightens. Night mode needs nothing here: the backends redden patches.
+ * The Milky Way as a faint band under everything else (sky-legibility.md §6.3), named at
+ * [MilkyWayBand.LABEL_DIRECTIONS], fading out as the sky brightens. Night mode needs nothing
+ * here: the backends redden patches and labels.
  */
 class MilkyWayLayer(
     private val limit: Flow<Double?>,
+    private val catalog: CatalogRepository,
+    private val locale: Flow<LocaleSpec>,
 ) : SkyLayer {
     override val id = LAYER_ID
     override val depth = DEPTH
 
     override fun scenes(): Flow<LayerScene> =
-        limit
-            .map(::opacity)
-            .distinctUntilChanged()
-            .map(::buildScene)
+        combine(limit.map(::opacity).distinctUntilChanged(), names(), ::buildScene)
 
-    private fun buildScene(opacity: Double): LayerScene =
+    private fun names(): Flow<String?> = locale.distinctUntilChanged().map { name(catalog, it) }
+
+    private fun buildScene(
+        opacity: Double,
+        name: String?,
+    ): LayerScene =
         LayerScene(
             depth = depth,
             patches =
@@ -104,7 +128,30 @@ class MilkyWayLayer(
                         drawOverCamera = false,
                     ),
                 ),
+            labels =
+                if (name != null && namesDrawn(opacity, name)) {
+                    labels(name, opacity)
+                } else {
+                    emptyList()
+                },
         )
+
+    /** Styled as deep-sky names, and as faint as the band itself. */
+    private fun labels(
+        name: String,
+        opacity: Double,
+    ): List<LabelPrimitive> {
+        val color = SkyColors.DEEP_SKY_LABEL.withAlphaScaled(opacity.toFloat())
+        return MilkyWayBand.LABEL_DIRECTIONS.map {
+            LabelPrimitive(
+                pos = it,
+                text = name,
+                style = LabelStyle(LabelSize.MINOR, color),
+                priority = CatalogLayers.labelPriority(magnitude = null),
+                drawOverCamera = false,
+            )
+        }
+    }
 
     companion object {
         val LAYER_ID = LayerId("catalog/milky_way")
@@ -116,8 +163,23 @@ class MilkyWayLayer(
         private const val HIDDEN_LIMIT = 4.0
         private const val FULL_LIMIT = 6.0
 
+        /** The band's name in [locale], or null if the catalog has none. */
+        suspend fun name(
+            catalog: CatalogRepository,
+            locale: LocaleSpec,
+        ): String? = catalog.searchHits(listOf(MilkyWayBand.OBJECT_ID), locale).firstOrNull()?.name
+
+        /**
+         * Whether the names are on the map, for drawing and for tapping alike, as far as the layer
+         * decides it: its switches and the camera feed are the caller's to apply.
+         */
+        fun namesDrawn(
+            opacity: Double,
+            name: String?,
+        ): Boolean = name != null && opacity > 0.0
+
         /** [limit] is the faintest magnitude shown; null shows everything. */
-        internal fun opacity(limit: Double?): Double =
+        fun opacity(limit: Double?): Double =
             if (limit == null) {
                 1.0
             } else {
