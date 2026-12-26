@@ -58,6 +58,8 @@ class SearchPinLayer(
     private val extent: Flow<PinnedExtent?> = flowOf(null),
 ) : SkyLayer {
     override val id: LayerId = LAYER_ID
+
+    // The band scene draws at MilkyWayLayer.DEPTH (-10) instead, to pulse behind the grid.
     override val depth: Int = DEPTH
 
     @OptIn(ExperimentalCoroutinesApi::class)

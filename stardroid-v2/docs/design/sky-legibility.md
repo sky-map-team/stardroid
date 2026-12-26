@@ -502,8 +502,8 @@ where a grey band adds nothing.
 
 It sits behind the Remote Config experiment `milky_way_enabled` (`Experiment.MILKY_WAY`). With it
 off there is no layer, no row and no search highlight (search keeps its ring). The tap (§6.2) will
-be gated by it too when it lands; the search anchor rule is not gated. It is on by default while it is tested, and
-is to be switched off before the Euclid launch.
+be gated by it too when it lands; the search anchor rule is not gated. It is on by default while
+it is tested, and is to be switched off before the Euclid launch.
 
 Not in the Deep sky layer, and not in Sky coloring:
 
