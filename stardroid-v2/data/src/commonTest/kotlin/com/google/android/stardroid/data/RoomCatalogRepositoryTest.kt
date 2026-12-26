@@ -482,6 +482,13 @@ class RoomCatalogRepositoryTest {
             assertThat(extent("concept/no-width")).isNull()
             assertThat(extent("concept/bad-profile")).isNull()
             assertThat(extent("dso/m31")).isNull()
+            assertThat(repository.extents())
+                .containsExactly(
+                    CelestialObjectId("concept/band"),
+                    Extent.Band(pole, 10.0),
+                    CelestialObjectId("concept/profiled"),
+                    Extent.Band(pole, 10.0, listOf(1.0, 0.5)),
+                )
         }
 
     @Test

@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.layers
 
+import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.math.GalacticCoordinates
 import com.google.android.stardroid.math.galacticToEquatorial
 import com.google.android.stardroid.render.api.ImageRef
@@ -26,6 +27,9 @@ import kotlinx.coroutines.flow.map
  */
 object MilkyWayBand {
     val IMAGE = ImageRef("sky/milky_way_band")
+
+    /** The catalog object whose extent and card are the band's. */
+    val OBJECT_ID = CelestialObjectId("dso/milky_way")
 
     private const val CELL_DEG = 5
     private const val HALF_WIDTH_DEG = 35
@@ -115,6 +119,9 @@ class MilkyWayLayer(
         /** The limiting magnitudes at which the band is gone and at which it is at full strength. */
         private const val HIDDEN_LIMIT = 4.0
         private const val FULL_LIMIT = 6.0
+
+        /** Whether the band shows at all at [limit], so that it can be tapped. */
+        fun isVisible(limit: Double?): Boolean = opacity(limit) > 0.0
 
         /** [limit] is the faintest magnitude shown; null shows everything. */
         internal fun opacity(limit: Double?): Double =

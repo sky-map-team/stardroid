@@ -29,6 +29,7 @@ import com.google.android.stardroid.astronomy.nextLunarPhaseEvent
 import com.google.android.stardroid.astronomy.nextRiseSetTime
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.ObjectInfo
@@ -41,6 +42,8 @@ import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.events.upcomingEvents
 import com.google.android.stardroid.layers.CatalogLayers
 import com.google.android.stardroid.layers.MeteorShowerLayer
+import com.google.android.stardroid.layers.MilkyWayBand
+import com.google.android.stardroid.layers.MilkyWayLayer
 import com.google.android.stardroid.layers.SolarSystemLayer
 import com.google.android.stardroid.layers.utcMonthDay
 import com.google.android.stardroid.math.LatLong
@@ -159,6 +162,8 @@ class ObjectInfoViewModel(
     private val logError: (message: String, cause: Throwable) -> Unit = { _, _ -> },
     /** Wall time for the post-dismiss tap guard; [now] is map time, which time travel moves. */
     private val timeSource: TimeSource = TimeSource.Monotonic,
+    /** `Experiment.MILKY_WAY`: with it off there is no band to tap. */
+    private val milkyWayEnabled: Boolean = false,
 ) : ViewModel() {
     /** The card being shown, `null` when no card is up. */
     private val _card = MutableStateFlow<ObjectInfo?>(null)
@@ -257,7 +262,8 @@ class ObjectInfoViewModel(
      * A sky tap (v1 `ObjectInfoTapHandler.handleTap`): if the feature gates allow, hit-test the
      * tap against every [candidates] object and open the card of the nearest within
      * [IdentifyGeometry.labelInclusiveTapThresholdDeg], favoring those with a curated card (see
-     * [TapCandidate.carded]). Calls [onMiss] when no card opens, so the
+     * [TapCandidate.carded]). A tap that hits none of them but lands on the Milky Way band opens
+     * its card. Calls [onMiss] when no card opens, so the
      * caller can give the tap its other meaning (the chrome toggle) only then: a tap that opens a
      * card is consumed by it.
      *
@@ -266,6 +272,7 @@ class ObjectInfoViewModel(
      *
      * [densityDpPerPx] lets the tolerance cover each object's label as well as the object,
      * which is what people actually aim at; see the threshold's own documentation.
+     * [overCamera] says the sky is drawn over the camera feed, which leaves the band out.
      */
     fun onSkyTap(
         xPx: Float,
@@ -275,13 +282,24 @@ class ObjectInfoViewModel(
         camera: SkyCamera,
         sensorFrame: Boolean,
         densityDpPerPx: Float,
+        overCamera: Boolean = false,
         onMiss: () -> Unit = {},
     ) {
         // Not a miss either: the stray tap must not toggle the chrome instead.
         if (dismissedAt?.let { it.elapsedNow() < DISMISS_TAP_GUARD } == true) return
         if (widthPx <= 0 || heightPx <= 0) return onMiss()
         viewModelScope.launch {
-            val opened = identify(xPx, yPx, widthPx, heightPx, camera, sensorFrame, densityDpPerPx)
+            val opened =
+                identify(
+                    xPx,
+                    yPx,
+                    widthPx,
+                    heightPx,
+                    camera,
+                    sensorFrame,
+                    densityDpPerPx,
+                    overCamera,
+                )
             if (!opened) onMiss()
         }
     }
@@ -294,6 +312,7 @@ class ObjectInfoViewModel(
         camera: SkyCamera,
         sensorFrame: Boolean,
         densityDpPerPx: Float,
+        overCamera: Boolean,
     ): Boolean {
         if (!settings.tapToIdentify.first()) return false
         if (sensorFrame && !settings.tapToIdentifyInAutoMode.first()) return false
@@ -332,10 +351,26 @@ class ObjectInfoViewModel(
                         if (candidate.carded) separation else separation + uncardedPenalty
                     }
                     ?.first
-            } ?: return false
-        val info = cardFor(hit.id) ?: return false
+            }
+        val id = hit?.id ?: bandAt(tapDirection, overCamera) ?: return false
+        val info = cardFor(id) ?: return false
         openCard(info)
         return true
+    }
+
+    private var extents: Map<CelestialObjectId, Extent>? = null
+
+    /** The Milky Way's id if [direction] is on its band and the band is drawn, else null. */
+    private suspend fun bandAt(
+        direction: Vector3,
+        overCamera: Boolean,
+    ): CelestialObjectId? {
+        if (!milkyWayEnabled || overCamera) return null
+        if (!settings.layerEnabled(MilkyWayLayer.LAYER_ID).first()) return null
+        if (!MilkyWayLayer.isVisible(skySettings.effectiveLimit.first())) return null
+        val known = extents ?: catalog().extents().also { extents = it }
+        val band = known[MilkyWayBand.OBJECT_ID] as? Extent.Band ?: return null
+        return MilkyWayBand.OBJECT_ID.takeIf { IdentifyGeometry.isInBand(band, direction) }
     }
 
     private var liveJob: Job? = null

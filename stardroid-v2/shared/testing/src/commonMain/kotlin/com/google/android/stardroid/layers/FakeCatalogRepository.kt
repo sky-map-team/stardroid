@@ -12,6 +12,7 @@ package com.google.android.stardroid.layers
 import com.google.android.stardroid.catalog.CatalogObject
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.FeaturedCandidate
 import com.google.android.stardroid.catalog.Figure
 import com.google.android.stardroid.catalog.GalleryItem
@@ -78,6 +79,8 @@ class FakeCatalogRepository : CatalogRepository {
     ): ObjectInfo? = infoById[id]
 
     override suspend fun infoCardObjectIds(): Set<CelestialObjectId> = emptySet()
+
+    override suspend fun extents(): Map<CelestialObjectId, Extent> = emptyMap()
 
     override suspend fun galleryItems(locale: LocaleSpec): List<GalleryItem> = emptyList()
 

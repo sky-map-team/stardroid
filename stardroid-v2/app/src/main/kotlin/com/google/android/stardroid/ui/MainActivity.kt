@@ -446,6 +446,7 @@ class MainActivity : ComponentActivity() {
                     settings = settings,
                     skySettings = skySettings,
                     analytics = analytics,
+                    milkyWayEnabled = experimentConfig.isEnabled(Experiment.MILKY_WAY),
                     savedObjects = searchLists.saved,
                     logError = { message, cause -> Log.e("ObjectInfoViewModel", message, cause) },
                     location = { locations.value },

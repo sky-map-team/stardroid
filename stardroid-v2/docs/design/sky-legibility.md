@@ -488,7 +488,9 @@ is an **extent** on catalogue objects and a **search anchor rule** (issue 1525).
   The info card is ordinary.
 - **Tap-to-identify** falls back in order: point object near the tap → extended object
   containing the tap → the constellation containing it. Every tap gets an answer, and a tap on
-  the band says "Milky Way".
+  the band says "Milky Way". So far only the Milky Way's extent is tested, and only while the band
+  is drawn: the experiment and its layer on, a limit above 4.0, and not over the camera. The
+  constellation rung is not built.
 
 ### 6.3 Where it lives: its own layer
 
@@ -498,8 +500,8 @@ presets or Auto land, a city sky hides it without a setting. Not drawn over the 
 where a grey band adds nothing.
 
 It sits behind the Remote Config experiment `milky_way_enabled` (`Experiment.MILKY_WAY`). With it
-off there is no layer and no row. The search highlight and the tap (§6.2) will be gated by it too
-when they land; the search anchor rule is not gated. It is on by default while it is tested, and
+off there is no layer, no row and no tap on the band. The search highlight (§6.2) will be gated by
+it too when it lands; the search anchor rule is not gated. It is on by default while it is tested, and
 is to be switched off before the Euclid launch.
 
 Not in the Deep sky layer, and not in Sky coloring:
@@ -754,7 +756,7 @@ Can start before phase D; it needs nothing from it.
 | W22b | Band profile in the catalog | The generator reads `source-data/milky_way_profile.csv` into `dso/milky_way`'s band extent. **No visible change.** | **Done** (issue 1670). No schema change; the CSV reader skips `#` comment lines. |
 | W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | **Done.** `MilkyWayLayer`, depth −10, behind the `milky_way_enabled` experiment (§6.3); night mode only shifts it to red (§8.3); not drawn over the camera. |
 | W24 | Search highlight for extents | A searched Milky Way pulses, and manual mode frames it. | Outline in `SearchPinLayer` from the extent; drawn while held even with the layer off. |
-| W25 | Tap the band | Tapping empty sky on the band opens the Milky Way card. | First rung of the §6.2 tap fallback. |
+| W25 | Tap the band | Tapping empty sky on the band opens the Milky Way card. | **Done.** First rung of the §6.2 tap fallback. |
 
 **Not yet broken down.** These get the same treatment once phase D lands: the computed terms
 (twilight, Moon, daytime floor, and the Sky coloring question in §1.4), asterisms, boundaries and

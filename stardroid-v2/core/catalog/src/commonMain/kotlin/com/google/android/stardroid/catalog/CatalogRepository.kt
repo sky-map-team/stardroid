@@ -166,6 +166,9 @@ interface CatalogRepository {
         locale: LocaleSpec,
     ): List<SearchHit> = ids.mapNotNull { objectInfo(it, locale)?.toSearchHit() }
 
+    /** The extent of every object that has one, for lists of hits, which don't carry it. */
+    suspend fun extents(): Map<CelestialObjectId, Extent>
+
     /**
      * "Did you mean": up to [limit] objects with a name in the locale chain that is a close
      * misspelling of [query] ("betelguese" for Betelgeuse), by [FuzzyNameMatcher]; closest
