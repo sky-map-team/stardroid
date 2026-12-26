@@ -479,12 +479,13 @@ catalogue object and a **search anchor rule** instead (issue 1525).
   the centre line, maximise band brightness × sin(altitude), so Cygnus or Sagittarius when either
   is up, and the highest point of the faint half when both are down. Ellipses and polygons use
   their centre.
-- **Framing.** In manual mode the view slews and zooms to fit the extent, capped at the 90°
-  widest field of view. In sensor mode the arrow goes to the anchor, and the target counts as in
-  view when the anchor is on screen.
+- **Framing.** In manual mode the view slews and zooms to the object's `search_fov` (90° for the
+  Milky Way, the widest there is). In sensor mode the arrow goes to the anchor, and the target
+  counts as in view when the anchor is on screen.
 - **The search highlight replaces the ring** whenever an extent can be highlighted. The Milky
   Way's band pulses, drawn by `SearchPinLayer` while the target is held, even with its layer off or
   the limit hiding it, as W9b does for points; over the camera too, as nothing else marks it there.
+  Classic (GLES1) draws no patches, so it shows no search highlight for the Milky Way, and no ring.
   The guide arrow and angle stay, as they are what leads in sensor mode. Outlines for ellipses and
   polygons come with their extents. The info card is ordinary.
 - **Tap-to-identify** falls back in order: point object near the tap → extended object

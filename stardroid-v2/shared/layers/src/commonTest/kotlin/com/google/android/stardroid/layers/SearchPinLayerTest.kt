@@ -24,6 +24,7 @@ import com.google.android.stardroid.render.api.StellarRamps
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.PinnedExtent
 import com.google.android.stardroid.settings.PinnedObject
+import com.google.android.stardroid.settings.SkyPreset
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.flow.Flow
@@ -219,7 +220,8 @@ class SearchPinLayerTest {
     fun `a pinned band is drawn with the Milky Way's mesh below the grid`() =
         runTest {
             // A city limit, at which the layer itself has faded out.
-            val scene = bandLayer(flowOf(milkyWay), limit = 3.0).scenes().first()
+            val scene =
+                bandLayer(flowOf(milkyWay), limit = SkyPreset.CITY.magnitude).scenes().first()
 
             val patch = scene.patches.single()
             assertThat(patch.mesh === MilkyWayBand.mesh).isTrue()
@@ -227,7 +229,7 @@ class SearchPinLayerTest {
             assertThat(patch.tint).isEqualTo(SkyColors.MILKY_WAY_HIGHLIGHT)
             // The ring is gone in AR too, so the highlight must not be.
             assertThat(patch.drawOverCamera).isTrue()
-            assertThat(scene.depth).isLessThan(0)
+            assertThat(scene.depth).isEqualTo(MilkyWayLayer.DEPTH)
             assertThat(scene.points).isEmpty()
             assertThat(scene.labels).isEmpty()
         }
@@ -239,13 +241,22 @@ class SearchPinLayerTest {
         }
 
     @Test
-    fun `the band pulses at no more than 20 Hz`() =
+    fun `the band redraws at no more than 20 Hz`() =
+        runTest {
+            val scenes = collect(bandLayer(flowOf(milkyWay)))
+
+            advanceTimeBy(1.seconds + 1.milliseconds)
+
+            assertThat(scenes.size).isLessThan(22)
+        }
+
+    @Test
+    fun `the band pulses between full strength and the minimum`() =
         runTest {
             val scenes = collect(bandLayer(flowOf(milkyWay)))
 
             advanceTimeBy(SearchPinLayer.PULSE_PERIOD + 1.milliseconds)
 
-            assertThat(scenes.size).isLessThan(20 * 2)
             val opacities = scenes.map { it.patches.single().opacity }
             assertThat(opacities.max()).isWithin(1e-9).of(1.0)
             assertThat(opacities.min()).isWithin(1e-9).of(SearchPinLayer.PULSE_MIN_OPACITY)
