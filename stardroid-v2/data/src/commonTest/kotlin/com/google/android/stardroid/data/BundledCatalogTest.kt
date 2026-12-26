@@ -14,13 +14,18 @@ import com.google.android.stardroid.catalog.Equipment
 import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
+import com.google.android.stardroid.catalog.MILKY_WAY_LABEL_LONGITUDES_DEG
 import com.google.android.stardroid.catalog.PickKind
 import com.google.android.stardroid.catalog.toSearchHit
+import com.google.android.stardroid.math.GalacticCoordinates
+import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import com.google.android.stardroid.math.RaDec
+import com.google.android.stardroid.math.galacticToEquatorial
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.testing.assertWithMessage
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
+import kotlin.math.acos
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -77,6 +82,34 @@ class BundledCatalogTest {
                     assertThat(hit.position).isEqualTo(card.position)
                     assertThat(hit.searchFovDeg).isEqualTo(card.searchFovDeg)
                 }
+            }
+        }
+
+    @Test
+    fun theMilkyWayNamesKeepClearOfEverythingNamedOrCarded() =
+        runTest {
+            val labelled =
+                listOf(LayerKind.STARS, LayerKind.DEEP_SKY, LayerKind.CONSTELLATIONS)
+                    .flatMap { repository.layerObjects(it, english).first() }
+                    .filter { it.name.isNotEmpty() && it.nameIsPrimary }
+                    .map { it.id to it.position }
+            val radiants = repository.meteorShowers(english).first().map { it.id to it.radiant }
+            val carded =
+                (repository.infoCardObjectIds() - CelestialObjectId("dso/milky_way"))
+                    .mapNotNull { id ->
+                        repository.objectInfo(id, english)?.position?.let { id to it }
+                    }
+            val objects = labelled + radiants + carded
+            for (l in MILKY_WAY_LABEL_LONGITUDES_DEG) {
+                val spot =
+                    galacticToEquatorial(GalacticCoordinates(l, 0.0)).toGeocentricVector()
+                val (id, cosine) =
+                    objects
+                        .map { (id, at) -> id to (spot dot at.toGeocentricVector()) }
+                        .maxBy { it.second }
+                assertWithMessage("nearest to l = $l is ${id.value}")
+                    .that(acos(cosine) * RADIANS_TO_DEGREES)
+                    .isAtLeast(3.0)
             }
         }
 

@@ -38,6 +38,7 @@ import com.google.android.stardroid.catalog.SatelliteIds
 import com.google.android.stardroid.catalog.SearchHit
 import com.google.android.stardroid.catalog.SolarSystemIds
 import com.google.android.stardroid.catalog.TypeCode
+import com.google.android.stardroid.catalog.toSearchHit
 import com.google.android.stardroid.events.SkyEvent
 import com.google.android.stardroid.layers.CatalogLayers
 import com.google.android.stardroid.layers.LayerParameter
@@ -138,6 +139,14 @@ class ObjectInfoViewModelTest {
         override suspend fun infoCardObjectIds(): Set<CelestialObjectId> = cardedIds ?: infos.keys
 
         override suspend fun extents(): Map<CelestialObjectId, Extent> = emptyMap()
+
+        /** Objects with a card but no name to draw. */
+        val unnamed = mutableSetOf<CelestialObjectId>()
+
+        override suspend fun searchHits(
+            ids: List<CelestialObjectId>,
+            locale: LocaleSpec,
+        ): List<SearchHit> = ids.filterNot { it in unnamed }.mapNotNull { infos[it]?.toSearchHit() }
 
         override fun meteorShowers(locale: LocaleSpec): Flow<List<MeteorShower>> = showers
 
@@ -1841,6 +1850,15 @@ class ObjectInfoViewModelTest {
 
             assertMiss(viewModel(magnitudeLimit = 4.0), atMilkyWayName())
             assertOpensMilkyWay(viewModel(magnitudeLimit = 4.5))
+        }
+
+    @Test
+    fun `the Milky Way cannot be tapped where the catalog gives it no name to draw`() =
+        testScope.runCurrentTest {
+            givenMilkyWayCard()
+            repository.unnamed += MILKY_WAY_ID
+
+            assertMiss(viewModel(), atMilkyWayName())
         }
 
     @Test

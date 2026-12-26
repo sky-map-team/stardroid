@@ -12,6 +12,7 @@ package com.google.android.stardroid.layers
 import com.google.android.stardroid.catalog.CatalogRepository
 import com.google.android.stardroid.catalog.CelestialObjectId
 import com.google.android.stardroid.catalog.LocaleSpec
+import com.google.android.stardroid.catalog.MILKY_WAY_LABEL_LONGITUDES_DEG
 import com.google.android.stardroid.layers.SkyColors.withAlphaScaled
 import com.google.android.stardroid.math.GalacticCoordinates
 import com.google.android.stardroid.math.Vector3
@@ -39,12 +40,9 @@ object MilkyWayBand {
     /** The catalog object whose extent and card are the band's. */
     val OBJECT_ID = CelestialObjectId("dso/milky_way")
 
-    /**
-     * Where the band is named, and so where it can be tapped: on the galactic equator in the
-     * Sagittarius star cloud, Cygnus, Perseus and Auriga, and Carina.
-     */
+    /** Where the band is named, and so where it can be tapped. */
     val LABEL_DIRECTIONS: List<Vector3> =
-        listOf(5.0, 80.0, 160.0, 287.0).map { l ->
+        MILKY_WAY_LABEL_LONGITUDES_DEG.map { l ->
             galacticToEquatorial(GalacticCoordinates(l, 0.0)).toGeocentricVector()
         }
 
@@ -112,10 +110,7 @@ class MilkyWayLayer(
     override fun scenes(): Flow<LayerScene> =
         combine(limit.map(::opacity).distinctUntilChanged(), names(), ::buildScene)
 
-    private fun names(): Flow<String?> =
-        locale
-            .distinctUntilChanged()
-            .map { catalog.searchHits(listOf(MilkyWayBand.OBJECT_ID), it).firstOrNull()?.name }
+    private fun names(): Flow<String?> = locale.distinctUntilChanged().map { name(catalog, it) }
 
     private fun buildScene(
         opacity: Double,
@@ -133,7 +128,12 @@ class MilkyWayLayer(
                         drawOverCamera = false,
                     ),
                 ),
-            labels = if (name == null || opacity == 0.0) emptyList() else labels(name, opacity),
+            labels =
+                if (name != null && namesDrawn(opacity, name)) {
+                    labels(name, opacity)
+                } else {
+                    emptyList()
+                },
         )
 
     /** Styled as deep-sky names, and as faint as the band itself. */
@@ -163,11 +163,23 @@ class MilkyWayLayer(
         private const val HIDDEN_LIMIT = 4.0
         private const val FULL_LIMIT = 6.0
 
-        /** Whether the band and its names show at all at [limit], so that they can be tapped. */
-        fun isVisible(limit: Double?): Boolean = opacity(limit) > 0.0
+        /** The band's name in [locale], or null if the catalog has none. */
+        suspend fun name(
+            catalog: CatalogRepository,
+            locale: LocaleSpec,
+        ): String? = catalog.searchHits(listOf(MilkyWayBand.OBJECT_ID), locale).firstOrNull()?.name
+
+        /**
+         * Whether the names are on the map, for drawing and for tapping alike, as far as the layer
+         * decides it: its switches and the camera feed are the caller's to apply.
+         */
+        fun namesDrawn(
+            opacity: Double,
+            name: String?,
+        ): Boolean = name != null && opacity > 0.0
 
         /** [limit] is the faintest magnitude shown; null shows everything. */
-        internal fun opacity(limit: Double?): Double =
+        fun opacity(limit: Double?): Double =
             if (limit == null) {
                 1.0
             } else {

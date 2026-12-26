@@ -140,8 +140,8 @@ class MilkyWayLayerTest {
             assertThat(labels.map { it.text }.distinct()).containsExactly("Milky Way")
             assertThat(labels.all { !it.drawOverCamera }).isTrue()
             val where = labels.map { equatorialToGalactic(RaDec.fromGeocentricVector(it.pos)) }
-            assertThat(where.map { it.lDeg.roundToInt() })
-                .containsExactly(5, 80, 160, 287)
+            assertThat(where.map { (it.lDeg * 10).roundToInt() })
+                .containsExactly(30, 650, 1535, 2810)
                 .inOrder()
             assertThat(where.all { abs(it.bDeg) < 1e-6 }).isTrue()
         }

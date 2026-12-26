@@ -517,10 +517,16 @@ Not in the Deep sky layer, and not in Sky coloring:
 The layer also names the band "Milky Way", with the catalogue object's localized name, at four
 points on the galactic equator, so that there is always a name in reach to tap:
 
-- l = 5°, the Sagittarius star cloud near the galactic centre
-- l = 80°, Cygnus
-- l = 160°, Perseus and Auriga
-- l = 287°, Carina
+| Longitude | Region | Nearest labelled or carded object |
+|---|---|---|
+| 3° | Sagittarius, by the galactic centre | Sgr A*, 3.1° |
+| 65° | southern Cygnus | χ Cygni, 4.8° |
+| 153.5° | Perseus and Auriga | Mirfak, 9.1° |
+| 281° | Carina | Markeb (κ Velorum), 6.2° |
+
+Each is at least 3° from every object with a map label or an info card, so that a name neither
+overprints another nor takes its taps. `BundledCatalogTest` checks it. The centre side is crowded:
+3° is nearly the only longitude near it with that much room.
 
 They are styled as deep-sky labels, fade with the band, and have the layer's Labels switch. Like
 the band they are left out over the camera. The classic (GLES1) renderer draws the labels though
@@ -545,7 +551,7 @@ CPU when the mesh is built. GLES3 and Metal only, like everything else here.
 - **Opacity and tint per frame,** so the limit fade, the search pulse and night mode cost no
   rebuild.
 - **Draw order within its layer:** lines → patches → glow-only points → images → points →
-  labels. Within the Milky Way layer the patch is the only thing drawn.
+  labels. Within the Milky Way layer it draws the patch and its four names over it.
 - **Night mode** shifts the patch to red and leaves its opacity alone (§8.3).
 
 ### 6.5 Other uses for extents and patches

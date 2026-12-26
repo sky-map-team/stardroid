@@ -86,6 +86,22 @@ class LabelRenderTest {
     }
 
     @Test
+    fun overTheCameraALabelNotMarkedForItIsNotDrawn() {
+        val labels =
+            listOf(
+                label(WHITE_TITLE, "Sirius", LabelSize.TITLE, Rgba.WHITE),
+                label(RED_STANDARD, "Band", LabelSize.STANDARD, Rgba(1f, 0f, 0f))
+                    .copy(drawOverCamera = false),
+            )
+        val map = render("map", RenderState(), labels)
+        assertThat(map.peak(RED_STANDARD, 0)).isGreaterThan(240)
+
+        val camera = render("camera", RenderState(transparentBackground = true), labels)
+        assertThat(camera.peak(RED_STANDARD, 0)).isLessThan(HALO_TRACE)
+        assertThat(camera.peak(WHITE_TITLE, 1)).isGreaterThan(240)
+    }
+
+    @Test
     fun nightModeTakesTheGreenAndBlueOutOfLabels() {
         val frame = render("night", RenderState(nightMode = true), mixedScene(withIcon = false))
         // The clear colour is black and nothing but the labels is drawn.

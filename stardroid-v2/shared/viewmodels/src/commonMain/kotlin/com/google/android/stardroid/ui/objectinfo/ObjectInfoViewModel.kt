@@ -263,9 +263,8 @@ class ObjectInfoViewModel(
      * A sky tap (v1 `ObjectInfoTapHandler.handleTap`): if the feature gates allow, hit-test the
      * tap against every [candidates] object and open the card of the nearest within
      * [IdentifyGeometry.labelInclusiveTapThresholdDeg], favoring those with a curated card (see
-     * [TapCandidate.carded]). Calls [onMiss] when no card opens, so the
-     * caller can give the tap its other meaning (the chrome toggle) only then: a tap that opens a
-     * card is consumed by it.
+     * [TapCandidate.carded]). Calls [onMiss] when no card opens, so the caller can give the tap
+     * its other meaning (the chrome toggle) only then: a tap that opens a card is consumed by it.
      *
      * Ignored entirely for [DISMISS_TAP_GUARD] after a dismissal: it's usually the tail of the
      * closing gesture.
@@ -556,10 +555,9 @@ class ObjectInfoViewModel(
     /**
      * What a tap can hit: anything on an enabled layer that is labeled at this zoom or has a
      * curated card, plus solar-system bodies, active shower radiants, satellites and the Milky
-     * Way's names. What isn't
-     * drawn can't be tapped, except that a label dropped by the declutterer still counts (only
-     * the renderer knows). Hidden is judged by [limit] lowered toward [zenith], as the map draws
-     * it; the searched-for object stays tappable.
+     * Way's names. What isn't drawn can't be tapped, except that a label dropped by the
+     * declutterer still counts (only the renderer knows). Hidden is judged by [limit] lowered
+     * toward [zenith], as the map draws it; the searched-for object stays tappable.
      */
     private suspend fun candidates(
         fovDeg: Double,
@@ -670,9 +668,12 @@ class ObjectInfoViewModel(
         val drawn =
             milkyWayEnabled &&
                 !overCamera &&
-                MilkyWayLayer.isVisible(limit) &&
                 LayerRegistry.layerEnabled(settings, MilkyWayLayer.LAYER_ID).first() &&
-                LayerRegistry.labelsEnabled(settings, MilkyWayLayer.LAYER_ID).first()
+                LayerRegistry.labelsEnabled(settings, MilkyWayLayer.LAYER_ID).first() &&
+                MilkyWayLayer.namesDrawn(
+                    MilkyWayLayer.opacity(limit),
+                    MilkyWayLayer.name(catalog(), locale.value),
+                )
         if (!drawn) return emptyList()
         val id = MilkyWayBand.OBJECT_ID
         return MilkyWayBand.LABEL_DIRECTIONS.map { TapCandidate(id, it, id in carded) }

@@ -63,6 +63,12 @@ sealed interface Extent {
 }
 
 /**
+ * The galactic longitudes, at latitude 0, where the map names the Milky Way. Each is at least
+ * 3° from every object with a map label or an info card (sky-legibility.md §6.3).
+ */
+val MILKY_WAY_LABEL_LONGITUDES_DEG: List<Double> = listOf(3.0, 65.0, 153.5, 281.0)
+
+/**
  * One render-ready catalog object: semantic data only (type, magnitude, color index) — styling
  * is layer/backend policy (D12). [name] is already resolved for the requesting [LocaleSpec].
  */
