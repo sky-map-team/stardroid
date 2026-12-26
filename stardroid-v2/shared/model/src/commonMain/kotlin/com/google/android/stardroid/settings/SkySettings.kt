@@ -52,7 +52,7 @@ class SkySettings(
     private val generation = MutableStateFlow(0)
     private val animatingTo = MutableStateFlow<Preview?>(null)
 
-    /** The star, deep-sky object or planet being searched for, drawn even past the limit. */
+    /** The object or extent being searched for, drawn even past the limit. */
     val searchPin = SearchPin()
 
     /** The faintest object the user wants drawn, or null for no limit (the default). */

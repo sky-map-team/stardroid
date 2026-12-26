@@ -201,6 +201,8 @@ class SearchViewModelTest {
 
     private var satellitesFlag = false
 
+    private var milkyWayFlag = true
+
     private var tonightPassList = listOf<SatellitePass>()
 
     private val satelliteStatus = MutableStateFlow<SatelliteUiStatus?>(null)
@@ -229,6 +231,7 @@ class SearchViewModelTest {
             logError = { _, _ -> },
             analytics = analytics,
             isManualMode = { manualMode },
+            milkyWayEnabled = { milkyWayFlag },
             searchPin = searchPin,
             timeSource = timeSource,
             satelliteAliases = { aliases[it].orEmpty() },
@@ -1273,6 +1276,59 @@ class SearchViewModelTest {
             vm.cancelSearch()
             runCurrent()
             assertThat(clock.subscriptionCount.value).isEqualTo(0)
+        }
+
+    @Test
+    fun `a band target is highlighted on the map and pinned by its extent`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            selectBand(vm)
+
+            assertThat(vm.target.value!!.highlighted).isTrue()
+            val pinned = searchPin.extent.value!!
+            assertThat(pinned.id).isEqualTo(MILKY_WAY_HIT.id)
+            assertThat(pinned.name).isEqualTo(MILKY_WAY_HIT.name)
+            assertThat(pinned.band).isEqualTo(Extent.Band(GALACTIC_POLE, 10.0))
+            assertThat(searchPin.pinned.value).isNull()
+        }
+
+    @Test
+    fun `with the Milky Way experiment off a band keeps the ring and pins nothing`() =
+        testScope.runCurrentTest {
+            milkyWayFlag = false
+            val vm = viewModel()
+            selectBand(vm)
+
+            assertThat(vm.target.value!!.highlighted).isFalse()
+            assertThat(vm.target.value!!.extent).isNotNull()
+            assertThat(searchPin.extent.value).isNull()
+        }
+
+    @Test
+    fun `a point target is not highlighted and replaces the band pin`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            selectBand(vm)
+
+            vm.select(SIRIUS_HIT)
+            runCurrent()
+
+            assertThat(vm.target.value!!.highlighted).isFalse()
+            assertThat(searchPin.extent.value).isNull()
+        }
+
+    @Test
+    fun `cancelling and typed coordinates clear the band pin`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            selectBand(vm)
+            vm.cancelSearch()
+            assertThat(searchPin.extent.value).isNull()
+
+            selectBand(vm)
+            vm.selectCoordinates(RaDec(10.0, 10.0))
+            runCurrent()
+            assertThat(searchPin.extent.value).isNull()
         }
 
     private fun TestScope.selectBand(

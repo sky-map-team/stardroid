@@ -847,6 +847,23 @@ class MapViewModelTest {
         }
 
     @Test
+    fun `a second aimAt replaces the first - framing no wider than 90 degrees`() =
+        testScope.runCurrentTest {
+            val vm = viewModel(sensors = false)
+            vm.aimAt(Vector3(0.0, 1.0, 1.0), fovDeg = 10.0)
+            advanceTimeBy(MapViewModel.SLEW_MILLIS / 2)
+            runCurrent()
+
+            val band = Vector3(1.0, 1.0, 0.0).normalized()
+            vm.aimAt(band, fovDeg = 120.0)
+            advanceTimeBy(SLEW_SETTLE_MILLIS)
+            runCurrent()
+
+            assertThat(vm.camera.value.lineOfSight.distanceTo(band)).isLessThan(TOL)
+            assertThat(vm.camera.value.fovDeg).isEqualTo(90.0)
+        }
+
+    @Test
     fun `aimAt arrives level when auto-level is on`() =
         testScope.runCurrentTest {
             val vm = viewModel(sensors = false)
