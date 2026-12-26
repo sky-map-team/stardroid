@@ -77,7 +77,7 @@ object MilkyWayBand {
 
 /**
  * The Milky Way as a faint band under everything else (sky-legibility.md §6.3), fading out as the
- * sky brightens. Night mode needs nothing here: the backends redden and halve patches.
+ * sky brightens. Night mode needs nothing here: the backends redden patches.
  */
 class MilkyWayLayer(
     private val limit: Flow<Double?>,

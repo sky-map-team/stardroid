@@ -1,7 +1,6 @@
 // Sky patches: a single-channel image draped over a triangle mesh on the celestial sphere
 // (SkyPatchPrimitive, sky-legibility.md §6.4). The counterpart of GLES3's skypatch.vert/
-// skypatch.frag, which must match this. The draw rules (night-mode opacity, clamping, skipping
-// over the camera) are SkyPatch's in :render:api and are applied before the uniforms are written.
+// skypatch.frag, which must match this. The draw rules (clamping, skipping over the camera) are SkyPatch's in :render:api and are applied before the uniforms are written.
 
 // Layout matches SkyPatchMesh.vertices.
 struct SkyPatchVertex {

@@ -92,12 +92,12 @@ class SkyPatchRenderTest {
     }
 
     @Test
-    fun nightModeShiftsToRedAtHalfTheOpacity() {
+    fun nightModeShiftsToRedWithoutDimmingTheOpacity() {
         val state = RenderState(nightMode = true)
         val luminance = 0.299 * TINT.r + 0.587 * TINT.g + 0.114 * TINT.b
         for (opacity in listOf(1.0, 0.5)) {
             val (r, g, b) = render(patch(opacity = opacity), state = state).at(UP)
-            assertThat(r.toDouble()).isWithin(TOLERANCE).of(255 * luminance * opacity / 2)
+            assertThat(r.toDouble()).isWithin(TOLERANCE).of(255 * luminance * opacity)
             assertThat(g).isEqualTo(0)
             assertThat(b).isEqualTo(0)
         }

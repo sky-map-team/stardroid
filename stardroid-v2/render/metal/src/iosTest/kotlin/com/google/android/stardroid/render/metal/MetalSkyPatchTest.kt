@@ -115,8 +115,8 @@ class MetalSkyPatchTest {
     }
 
     @Test
-    fun nightModeDrawsHalfTheOpacityInRed() {
-        render(patch(opacity = 0.8), RenderState(nightMode = true)).assertMiddle(102, 0, 0)
+    fun nightModeDrawsInRedAtTheSameOpacity() {
+        render(patch(opacity = 0.8), RenderState(nightMode = true)).assertMiddle(204, 0, 0)
     }
 
     @Test

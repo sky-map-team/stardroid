@@ -49,17 +49,10 @@ class SkyPatchTest {
     }
 
     @Test
-    fun drawnOpacity_halvesInNightMode() {
-        assertThat(SkyPatch.drawnOpacity(0.8, nightMode = false)).isEqualTo(0.8)
-        assertThat(SkyPatch.drawnOpacity(0.8, nightMode = true)).isEqualTo(0.4)
-        assertThat(SkyPatch.drawnOpacity(0.2, nightMode = true)).isEqualTo(0.1)
-    }
-
-    @Test
-    fun drawnOpacity_clampsBeforeHalving() {
-        assertThat(SkyPatch.drawnOpacity(1.5, nightMode = false)).isEqualTo(1.0)
-        assertThat(SkyPatch.drawnOpacity(-0.5, nightMode = false)).isEqualTo(0.0)
-        assertThat(SkyPatch.drawnOpacity(1.5, nightMode = true)).isEqualTo(0.5)
+    fun drawnOpacity_clampsToZeroToOne() {
+        assertThat(SkyPatch.drawnOpacity(0.8)).isEqualTo(0.8)
+        assertThat(SkyPatch.drawnOpacity(1.5)).isEqualTo(1.0)
+        assertThat(SkyPatch.drawnOpacity(-0.5)).isEqualTo(0.0)
     }
 
     @Test

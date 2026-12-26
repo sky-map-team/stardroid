@@ -531,7 +531,7 @@ CPU when the mesh is built. GLES3 and Metal only, like everything else here.
   rebuild.
 - **Draw order within its layer:** lines → patches → glow-only points → images → points →
   labels. Within the Milky Way layer the patch is the only thing drawn.
-- **Night mode** draws half the opacity (`SkyPatch.NIGHT_OPACITY_FACTOR`, §8.3).
+- **Night mode** shifts the patch to red and leaves its opacity alone (§8.3).
 
 ### 6.5 Other uses for extents and patches
 
@@ -580,7 +580,8 @@ In order of payoff:
    ~25°, and lines and stars take over.
 4. **The info card entry point:** a constellation's card gets "Show the figure", which selects
    it and shows the art even if the layer is off. That's how casual users discover it.
-5. **Night mode halves its opacity.** Large bright areas cost dark adaptation.
+5. **Night mode halves its opacity.** Large bright areas cost dark adaptation. The sky patch
+   does not do this for it (§8.3), so the art layer has to.
 6. **Delivery:** 88 figures at ~1024² single-channel is ~10–15 MB as WebP. Ship the ~12 zodiac
    figures plus a few famous ones (Orion, the Bears, Cassiopeia, Cygnus, Crux) in the APK, and
    the rest as a data pack (D79).
@@ -624,7 +625,9 @@ fade is running, as `LabelFader` already does. A still device still draws nothin
 - Hierarchy survives the luminance-only red: size ramp, halo and brightness ramp; dashed
   boundaries vs solid figures; core vs extended by width.
 - Star tints are luminance-normalised (§3), so red stars dim by at most ~10%.
-- The Milky Way and art are capped at 50% of their normal opacity, and the glow accent is off.
+- The Milky Way is not dimmed beyond the red shift. It was capped at 50% of its normal opacity
+  until on-device testing (2026-12-26) showed it was then barely visible.
+- Art is capped at 50% of its normal opacity, and the glow accent is off.
 - Turning on night mode is a strong hint the user is outdoors in the dark. If Sky is on a manual
   preset, offer "Match my sky?" once.
 
@@ -749,7 +752,7 @@ Can start before phase D; it needs nothing from it.
 | W21 | Sky patch primitive | A textured mesh on the sphere, drawn on GLES3 and Metal. Seen only in the renderer test activity. | `:render:api` primitive and parity tests; mirror the shader in `.metal`. **Done.** `SkyPatchPrimitive`, drawn by GLES3 (`SkyPatchDrawer`) and Metal. |
 | W22 | Band texture tool | `tools/` script: ESO panorama eso0932a, stars removed, smoothed and quantised to a single-channel band texture, plus a brightness profile by longitude. **No visible change.** | **Done.** `tools/milky-way/`; `assets/sky/milky_way_band.webp` and `source-data/milky_way_profile.csv`, loadable as `sky/milky_way_band`. The WebP is grey stored as RGB (R = G = B): consumers read the red channel. Classified `[third-party]`, credit ESO/S. Brunier, CC BY 4.0. Tycho-2 was dropped as CC BY-NC 3.0 IGO. |
 | W22b | Band profile in the catalog | The generator reads `source-data/milky_way_profile.csv` into `dso/milky_way`'s band extent. **No visible change.** | **Done** (issue 1670). No schema change; the CSV reader skips `#` comment lines. |
-| W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | **Done.** `MilkyWayLayer`, depth −10, behind the `milky_way_enabled` experiment (§6.3); night mode halves opacity (§8.3); not drawn over the camera. |
+| W23 | Milky Way layer | The band on the map, its own toggle after Deep sky, fading with the limit. | **Done.** `MilkyWayLayer`, depth −10, behind the `milky_way_enabled` experiment (§6.3); night mode only shifts it to red (§8.3); not drawn over the camera. |
 | W24 | Search highlight for extents | A searched Milky Way pulses, and manual mode frames it. | Outline in `SearchPinLayer` from the extent; drawn while held even with the layer off. |
 | W25 | Tap the band | Tapping empty sky on the band opens the Milky Way card. | First rung of the §6.2 tap fallback. |
 

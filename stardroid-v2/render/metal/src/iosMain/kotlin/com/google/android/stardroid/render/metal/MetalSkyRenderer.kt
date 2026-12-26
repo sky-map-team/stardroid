@@ -418,7 +418,7 @@ class MetalSkyRenderer(
         encoder.setFragmentFloats(frame, 1)
         for (patch in patches) {
             if (!SkyPatch.isDrawn(patch, state)) continue
-            val opacity = SkyPatch.drawnOpacity(patch.opacity, state.nightMode).toFloat()
+            val opacity = SkyPatch.drawnOpacity(patch.opacity).toFloat()
             if (opacity <= 0f) continue
             val mesh = gpu.patches[patch.mesh] ?: continue
             val texture = patchImages[patch.image] ?: continue
