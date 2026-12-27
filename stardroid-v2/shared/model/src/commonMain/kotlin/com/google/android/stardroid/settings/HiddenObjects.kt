@@ -11,6 +11,7 @@ package com.google.android.stardroid.settings
 
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.TypeCode
 import com.google.android.stardroid.math.Vector3
@@ -61,21 +62,33 @@ data class PinnedObject(
     val sizeArcmin: Double? = null,
 )
 
+/** An extended object being searched for, which the map highlights in place of a pin. */
+data class PinnedExtent(
+    val id: CelestialObjectId,
+    val name: String,
+    val band: Extent.Band,
+)
+
 /**
  * The searched-for object, shared between the search bar that sets it and the map layers: a star
- * or deep-sky object as a [PinnedObject], or a solar-system [body], which its own layer draws.
+ * or deep-sky object as a [PinnedObject], an extended one as a [PinnedExtent], or a solar-system
+ * [body], which its own layer draws. [pin] replaces all three.
  */
 class SearchPin {
     private val _pinned = MutableStateFlow<PinnedObject?>(null)
     val pinned: StateFlow<PinnedObject?> = _pinned.asStateFlow()
     private val _body = MutableStateFlow<SolarSystemBody?>(null)
     val body: StateFlow<SolarSystemBody?> = _body.asStateFlow()
+    private val _extent = MutableStateFlow<PinnedExtent?>(null)
+    val extent: StateFlow<PinnedExtent?> = _extent.asStateFlow()
 
     fun pin(
         pinned: PinnedObject?,
         body: SolarSystemBody? = null,
+        extent: PinnedExtent? = null,
     ) {
         _pinned.value = pinned
         _body.value = body
+        _extent.value = extent
     }
 }

@@ -332,6 +332,7 @@ class MainActivity : ComponentActivity() {
                 SearchViewModel(
                     catalog = catalogAccess::repository,
                     searchPin = skySettings.searchPin,
+                    milkyWayEnabled = { experimentConfig.isEnabled(Experiment.MILKY_WAY) },
                     locale = localeSource.specs,
                     ephemeris = MeeusEphemeris,
                     now = timeController::now,

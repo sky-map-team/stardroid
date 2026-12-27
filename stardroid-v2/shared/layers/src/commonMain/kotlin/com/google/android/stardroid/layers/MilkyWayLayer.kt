@@ -110,7 +110,7 @@ class MilkyWayLayer(
         val LAYER_ID = LayerId("catalog/milky_way")
 
         /** Below the grid (0), so every line, figure and star draws over the band. */
-        private const val DEPTH = -10
+        internal const val DEPTH = -10
 
         /** The limiting magnitudes at which the band is gone and at which it is at full strength. */
         private const val HIDDEN_LIMIT = 4.0

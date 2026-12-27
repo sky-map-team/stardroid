@@ -108,7 +108,8 @@ fun rememberSearchRingState(session: Int?): SearchRingState =
  * tinted amber (near) to blue (far), flat red at night, with the angle to the target under it.
  * Once the target is clearly in view the ring flies to it and lands as v1's crosshair, calling
  * [onLanded]; it flies back when the target leaves the screen. [bottomInsetPx] is the strip
- * owned by whatever sits on the bottom edge, where a target counts as hidden.
+ * owned by whatever sits on the bottom edge, where a target counts as hidden. A
+ * [SearchTarget.highlighted] target keeps the arrow and angle but gets no ring.
  *
  * Projects through the same [SkyProjection] as the GL backend (D21); why this is a Canvas
  * rather than a scene layer is in D43.
@@ -187,7 +188,7 @@ fun SearchOverlay(
                     drawArrow(pose, color)
                 }
             }
-            drawRing(pose, color)
+            if (!target.highlighted) drawRing(pose, color)
         }
         if (showAngle) {
             Text(
