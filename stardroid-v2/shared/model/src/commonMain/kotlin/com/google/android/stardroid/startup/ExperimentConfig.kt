@@ -71,8 +71,8 @@ enum class Experiment(val key: String) {
     CLOUD_FORECAST("cloud_forecast_enabled"),
 
     /**
-     * The Milky Way band, its Layers-sheet row and its search highlight; its tap will be gated too
-     * when it lands (sky-legibility.md §6).
+     * The Milky Way band, its names, the tap on them, its Layers-sheet row and its search
+     * highlight (sky-legibility.md §6).
      */
     MILKY_WAY("milky_way_enabled"),
 }

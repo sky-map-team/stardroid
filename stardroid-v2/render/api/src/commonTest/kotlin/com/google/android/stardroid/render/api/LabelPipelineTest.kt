@@ -83,6 +83,7 @@ class LabelPipelineTest {
         horizonZenith: Vector3? = null,
         zoomReveals: Boolean = false,
         camera: SkyCamera = this.camera,
+        overCamera: Boolean = false,
     ): SpriteInstances {
         val out = SpriteInstances()
         val fader = LabelFader(fadeMillis = 0)
@@ -98,6 +99,7 @@ class LabelPipelineTest {
                 ZoomReveal.limit(magnitudeLimit, zoomReveals, camera.fovDeg),
                 horizonZenith?.normalized(),
             ),
+            overCamera,
         )
         fader.endFrame()
         return out
@@ -172,6 +174,14 @@ class LabelPipelineTest {
         assertThat(quad[2]).isEqualTo(36f)
         assertThat(quad[12]).isEqualTo(SpriteInstances.MODE_GLYPH.toFloat())
         assertThat(quad[11]).isEqualTo(1f)
+    }
+
+    @Test
+    fun onlyALabelMarkedForItIsLeftOffTheCameraFeed() {
+        val built = atlas(label("Band").copy(drawOverCamera = false))
+        assertThat(layout(built).size).isEqualTo(1)
+        assertThat(layout(built, overCamera = true).size).isEqualTo(0)
+        assertThat(layout(atlas(label("Sirius")), overCamera = true).size).isEqualTo(1)
     }
 
     @Test
@@ -320,7 +330,16 @@ class LabelPipelineTest {
         ): Float {
             val out = SpriteInstances()
             fader.beginFrame(nowMillis)
-            frame.layout(built, fader, camera, projection, viewport, out, FrameLimit(limit, null))
+            frame.layout(
+                built,
+                fader,
+                camera,
+                projection,
+                viewport,
+                out,
+                FrameLimit(limit, null),
+                overCamera = false,
+            )
             fader.endFrame()
             return if (out.size == 0) 0f else instance(out, 0)[11]
         }

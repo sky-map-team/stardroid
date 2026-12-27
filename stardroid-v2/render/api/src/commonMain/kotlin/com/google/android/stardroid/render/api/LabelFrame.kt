@@ -39,6 +39,7 @@ class LabelFrame {
         viewport: Viewport,
         out: SpriteInstances,
         limit: FrameLimit,
+        overCamera: Boolean,
     ) {
         if (atlas.glyphs.isEmpty()) return
         val lookDir = camera.lineOfSight
@@ -51,6 +52,7 @@ class LabelFrame {
         for (glyphIndex in atlas.glyphs.indices) {
             val glyph = atlas.glyphs[glyphIndex]
             val label = glyph.label
+            if (overCamera && !label.drawOverCamera) continue
             // The frustum test is a hard cull — an off-screen label has nowhere to fade — but the
             // magnitude test is not: a label a zoom-out has just made too faint is still on
             // screen, and should be seen to leave, so it stays a candidate that cannot win space.

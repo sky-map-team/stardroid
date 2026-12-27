@@ -167,6 +167,8 @@ data class LabelPrimitive(
     val priority: Int,
     val magnitudeForThresholding: Double? = null,
     val skyLimitMagnitude: Double? = null,
+    /** False leaves the label out over the camera feed, like [SkyPatchPrimitive.drawOverCamera]. */
+    val drawOverCamera: Boolean = true,
 )
 
 /**

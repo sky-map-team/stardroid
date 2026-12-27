@@ -22,9 +22,9 @@ package com.google.android.stardroid.render.api
  *   finishes — makes every arrival wait out a departure, which reads as lag rather than polish.
  * - **Labels are keyed by text, not by index.** Dynamic producers resubmit a whole `LayerScene`
  *   (the solar system does, roughly once a minute) and glyph indices are not stable across that,
- *   so index-keyed state would re-fade every planet name every minute. Text is stable and unique
- *   within a layer in practice; two labels with the same text in one layer would share a fade,
- *   which is harmless because the declutterer would not keep both anyway.
+ *   so index-keyed state would re-fade every planet name every minute. Text is stable and mostly
+ *   unique within a layer. Labels with equal text share one fade, which steps once per on-screen
+ *   copy; the Milky Way's names do, and sit too far apart for the declutterer to choose.
  *
  * Holds mutable state, is owned by the GL thread, and is **not** thread-safe.
  *

@@ -121,8 +121,7 @@ class LayerRegistry(
          * in exactly one place.
          */
         val PARAMETERS: List<Pair<LayerId, LayerParameter>> =
-            (TOGGLEABLE_IDS - MilkyWayLayer.LAYER_ID)
-                .map { it to LayerParameter.LABELS_PARAMETER } +
+            TOGGLEABLE_IDS.map { it to LayerParameter.LABELS_PARAMETER } +
                 SolarSystemLayer.PARAMETERS.map { SolarSystemLayer.LAYER_ID to it } +
                 SatelliteLayer.PARAMETERS.map { SatelliteLayer.LAYER_ID to it } +
                 MeteorShowerLayer.PARAMETERS.map { MeteorShowerLayer.LAYER_ID to it } +
@@ -161,7 +160,8 @@ class LayerRegistry(
                         // absent rather than present-but-inert.
                         SatelliteLayer(satelliteElements, clock, location, realTime)
                             .takeIf { satellitesEnabled },
-                        MilkyWayLayer(skySettings.effectiveLimit).takeIf { milkyWayEnabled },
+                        MilkyWayLayer(skySettings.effectiveLimit, catalog, locale)
+                            .takeIf { milkyWayEnabled },
                         MeteorShowerLayer(catalog, locale, clock),
                         SearchPinLayer(
                             skySettings.searchPin.pinned,

@@ -186,9 +186,13 @@ data class LabelPrimitive(
                                            //   so labels clear angularly-sized images)
     val priority: Int,                     // decluttering rank (higher wins)
     val magnitudeForThresholding: Double? = null,
-)                                          // enables FOV-dependent label depth (see decluttering
-                                           //   below); only stars set it; DSOs and planets drop it and use
-                                           //   `skyLimitMagnitude` — `priority` keeps true brightness
+                                           // enables FOV-dependent label depth (see decluttering
+                                           //   below); only stars set it; DSOs and planets drop it
+                                           //   and use `skyLimitMagnitude`; `priority` keeps true
+                                           //   brightness
+    val skyLimitMagnitude: Double? = null, // dropped once past the sky limit
+    val drawOverCamera: Boolean = true,    // false leaves it out over the camera feed
+)
 ```
 
 Design notes:

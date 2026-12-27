@@ -43,9 +43,9 @@ class LayerRegistryDefaultsTest {
     }
 
     @Test
-    fun theMilkyWayOffersNoLabelsSwitch() {
-        assertThat(LayerRegistry.PARAMETERS.map { it.first })
-            .doesNotContain(MilkyWayLayer.LAYER_ID)
+    fun theMilkyWayOffersALabelsSwitch() {
+        assertThat(LayerRegistry.PARAMETERS)
+            .contains(MilkyWayLayer.LAYER_ID to LayerParameter.LABELS_PARAMETER)
     }
 
     @Test

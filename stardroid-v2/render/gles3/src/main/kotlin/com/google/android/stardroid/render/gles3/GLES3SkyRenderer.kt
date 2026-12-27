@@ -402,6 +402,7 @@ class GLES3SkyRenderer(
                 viewport,
                 sprites,
                 limit,
+                overCamera = state.transparentBackground,
             )
             fader.endFrame()
             animating = animating || fader.animating

@@ -13,7 +13,6 @@ import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.FakeAnalytics
 import com.google.android.stardroid.layers.LayerParameter
 import com.google.android.stardroid.layers.LayerRegistry
-import com.google.android.stardroid.layers.MilkyWayLayer
 import com.google.android.stardroid.layers.SolarSystemLayer
 import com.google.android.stardroid.settings.FakeSettings
 import com.google.android.stardroid.settings.SkySettings
@@ -86,9 +85,8 @@ class LayersViewModelParameterTest {
                     notificationsEnabled = true,
                 )
             val labels = vm.parameters.first().filter { it.parameter.key == LayerParameter.LABELS }
-            // The Milky Way draws no labels.
             assertThat(labels.map { it.id })
-                .containsExactlyElementsIn(LayerRegistry.TOGGLEABLE_IDS - MilkyWayLayer.LAYER_ID)
+                .containsExactlyElementsIn(LayerRegistry.TOGGLEABLE_IDS)
             assertThat(labels.map { it.selected }.distinct()).containsExactly("true")
         }
 
