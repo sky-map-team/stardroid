@@ -111,6 +111,12 @@ If they are missing or return auth errors, tell the user — don't try to work a
     Before then, the only signal is `preference_change_ev` with `customEvent:value` starting
     `renderer_backend:`, which counts switches only, not users on the default.
 
+16. **`activeUsers` undercounts events logged in the background** (announcement notifications,
+    and likely other worker- or widget-fired events). It leaves out users who never opened the app
+    that day, so events ÷ `activeUsers` looks like repeats. Use `totalUsers` for reach and per-user
+    ratios. 2026-12 moon–Jupiter notification: 16.3k `announcement_shown_ev`, 16.3k total users,
+    2.1k active. This was once misread as a repeat-posting bug (issue 1691).
+
 ## Standard check-in (default when the user just says "how are our analytics")
 
 Run these in parallel, then write a short narrative — numbers first, then one line of
