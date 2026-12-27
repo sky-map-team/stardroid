@@ -659,7 +659,6 @@ class ObjectInfoViewModel(
                 satelliteCandidates + pinCandidates + milkyWayCandidates(limit, carded, overCamera)
         }
 
-    /** One candidate per Milky Way name, while the layer draws them. */
     private suspend fun milkyWayCandidates(
         limit: Double?,
         carded: Set<CelestialObjectId>,
@@ -670,10 +669,8 @@ class ObjectInfoViewModel(
                 !overCamera &&
                 LayerRegistry.layerEnabled(settings, MilkyWayLayer.LAYER_ID).first() &&
                 LayerRegistry.labelsEnabled(settings, MilkyWayLayer.LAYER_ID).first() &&
-                MilkyWayLayer.namesDrawn(
-                    MilkyWayLayer.opacity(limit),
-                    MilkyWayLayer.name(catalog(), locale.value),
-                )
+                MilkyWayLayer.namesDrawn(MilkyWayLayer.opacity(limit)) &&
+                MilkyWayLayer.name(catalog(), locale.value) != null
         if (!drawn) return emptyList()
         val id = MilkyWayBand.OBJECT_ID
         return MilkyWayBand.LABEL_DIRECTIONS.map { TapCandidate(id, it, id in carded) }

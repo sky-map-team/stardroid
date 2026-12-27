@@ -129,7 +129,7 @@ class MilkyWayLayer(
                     ),
                 ),
             labels =
-                if (name != null && namesDrawn(opacity, name)) {
+                if (name != null && namesDrawn(opacity)) {
                     labels(name, opacity)
                 } else {
                     emptyList()
@@ -170,13 +170,11 @@ class MilkyWayLayer(
         ): String? = catalog.searchHits(listOf(MilkyWayBand.OBJECT_ID), locale).firstOrNull()?.name
 
         /**
-         * Whether the names are on the map, for drawing and for tapping alike, as far as the layer
-         * decides it: its switches and the camera feed are the caller's to apply.
+         * Whether the names are on the map, for drawing and for tapping alike, as far as the
+         * opacity decides it: a [name], the layer's switches and the camera feed are the caller's
+         * to check.
          */
-        fun namesDrawn(
-            opacity: Double,
-            name: String?,
-        ): Boolean = name != null && opacity > 0.0
+        fun namesDrawn(opacity: Double): Boolean = opacity > 0.0
 
         /** [limit] is the faintest magnitude shown; null shows everything. */
         fun opacity(limit: Double?): Double =
