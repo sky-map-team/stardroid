@@ -36,6 +36,9 @@ object SkyColors {
      */
     val MILKY_WAY = Rgba(0x9e / 255f, 0xaf / 255f, 0xcc / 255f, 0.18f)
 
+    /** The searched band: [MILKY_WAY] made strong enough to stand out as it pulses. */
+    val MILKY_WAY_HIGHLIGHT = MILKY_WAY.copy(a = 0.35f)
+
     /** Horizon circle: a muted green (upstream `horizon_line` `#78597C4A`). */
     val HORIZON_LINE = Rgba(0x59 / 255f, 0x7c / 255f, 0x4a / 255f, 0x78 / 255f)
 

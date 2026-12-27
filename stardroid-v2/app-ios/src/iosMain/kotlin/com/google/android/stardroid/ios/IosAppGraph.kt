@@ -698,6 +698,7 @@ class IosAppGraph(
         SearchViewModel(
             catalog = ::catalog,
             searchPin = skySettings.searchPin,
+            milkyWayEnabled = { milkyWayEnabled },
             locale = locale,
             ephemeris = MeeusEphemeris,
             now = timeController::now,

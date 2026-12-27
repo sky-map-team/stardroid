@@ -51,6 +51,7 @@ import com.google.android.stardroid.satellites.TrackedSatellite
 import com.google.android.stardroid.search.SearchEntry
 import com.google.android.stardroid.search.SearchEntryStore
 import com.google.android.stardroid.settings.HiddenObjects
+import com.google.android.stardroid.settings.PinnedExtent
 import com.google.android.stardroid.settings.PinnedObject
 import com.google.android.stardroid.settings.SearchPin
 import com.google.android.stardroid.settings.Settings
@@ -102,7 +103,8 @@ import kotlin.time.TimeSource
  * entry the target came from, so the search bar can open its card; `null` for coordinates and
  * ids the catalog doesn't know. [session] tells one search from the next, even for the same
  * object, and survives [direction] updates, so the guide ring can key on it; 0 until a search
- * engages the target.
+ * engages the target. [highlighted] is set when the map marks the [extent] itself, so the guide
+ * draws no ring.
  */
 data class SearchTarget(
     val name: String,
@@ -113,6 +115,8 @@ data class SearchTarget(
     val session: Int = 0,
     val body: SolarSystemBody? = null,
     val extent: Extent? = null,
+    /** Set by the view model, as the UI can't see the experiment flag [extent] is gated by. */
+    val highlighted: Boolean = false,
 )
 
 /**
@@ -158,6 +162,8 @@ class SearchViewModel(
     private val searchPin: SearchPin,
     /** A satellite's next good visible passes, soonest first, for its row's visibility line. */
     private val satellitePasses: suspend (noradId: Int) -> List<SatellitePass> = { emptyList() },
+    /** Whether the Milky Way flag is on, which brings its highlight in place of the ring. */
+    private val milkyWayEnabled: () -> Boolean = { false },
     /**
      * The faintest magnitude the map draws toward each direction at a time and place, null for
      * no limit: `SkySettings.limitsToward`, so a row's "too faint" agrees with the map.
@@ -812,6 +818,10 @@ class SearchViewModel(
                 val trackedId = hit.id.takeIf { isSatellite }
                 // A live satellite has a card even with no catalog row.
                 val objectId = hit.id.takeIf { isSatellite || info != null }
+                val band =
+                    (info?.extent as? Extent.Band)
+                        ?.takeIf { milkyWayEnabled() }
+                        ?.let { PinnedExtent(info.id, hit.name, it) }
                 activate(
                     SearchTarget(
                         hit.name,
@@ -821,6 +831,7 @@ class SearchViewModel(
                         objectId,
                         body = body,
                         extent = info?.extent,
+                        highlighted = band != null,
                     ),
                     source,
                 )
@@ -845,6 +856,7 @@ class SearchViewModel(
                 searchPin.pin(
                     pinned,
                     SolarSystemIds.bodyFor(hit.id),
+                    band,
                 )
             } else {
                 searchFailed(hit.name, AnalyticsEvents.SEARCH_FAIL_NO_POSITION)

@@ -15,6 +15,7 @@ import com.google.android.stardroid.astronomy.SkyTime
 import com.google.android.stardroid.astronomy.SolarSystemBody
 import com.google.android.stardroid.catalog.CatalogObject
 import com.google.android.stardroid.catalog.CelestialObjectId
+import com.google.android.stardroid.catalog.Extent
 import com.google.android.stardroid.catalog.LayerKind
 import com.google.android.stardroid.catalog.LocaleSpec
 import com.google.android.stardroid.catalog.TypeCode
@@ -25,6 +26,7 @@ import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.render.api.ImageRef
 import com.google.android.stardroid.render.api.PointAppearance
 import com.google.android.stardroid.settings.FakeSettings
+import com.google.android.stardroid.settings.PinnedExtent
 import com.google.android.stardroid.settings.SkySettings
 import com.google.android.stardroid.testing.assertThat
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -177,6 +179,28 @@ class LayerParameterWiringTest {
                     else -> 0.0087
                 }
             assertThat(size).isWithin(expected * 0.1).of(expected)
+        }
+
+    @Test
+    fun `a pinned band reaches the search pin layer`() =
+        runTest {
+            val settings = FakeSettings()
+            val sky = SkySettings(settings)
+            sky.searchPin.pin(
+                null,
+                extent =
+                    PinnedExtent(
+                        CelestialObjectId("dso/milky_way"),
+                        "Milky Way",
+                        Extent.Band(RaDec(192.859, 27.128), 10.0),
+                    ),
+            )
+            val layer =
+                registryOver(settings, skySettings = sky).layers.single {
+                    it.id == SearchPinLayer.LAYER_ID
+                }
+
+            assertThat(layer.scenes().first().patches).hasSize(1)
         }
 
     @Test

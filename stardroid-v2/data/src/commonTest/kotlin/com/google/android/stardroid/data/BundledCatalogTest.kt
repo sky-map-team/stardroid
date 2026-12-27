@@ -95,6 +95,7 @@ class BundledCatalogTest {
                     .map { it.id to it.position }
             val radiants = repository.meteorShowers(english).first().map { it.id to it.radiant }
             val carded =
+                // The names open this card themselves, so its own position is no collision.
                 (repository.infoCardObjectIds() - CelestialObjectId("dso/milky_way"))
                     .mapNotNull { id ->
                         repository.objectInfo(id, english)?.position?.let { id to it }
