@@ -13,8 +13,9 @@ and missing any of them makes tm see every moved translation as new or stale:
 
 - the <string>, <string-array> and <plurals> elements, in every values* folder;
 - tm's `<!-- tm:omitted name="..." -->` markers for those names (strings identical to English);
-- the snapshots in .tmstate.toml (`source_snapshot.<source>."<file>".<locale>` and any other
-  per-source table), keyed by name or, for arrays and plurals, `"name[index]"`.
+- their lines in .tmstate.toml (table `strings."<source>"."<file>"`), keyed by name or, for arrays
+  and plurals, `"name[index]"` and `"name#category"`. Without them tm takes every moved
+  translation for one a person added.
 
 Run from stardroid-v2/. Check `tm languages` before and after: strings, same, stale and coverage
 must not change.
@@ -71,52 +72,30 @@ def move_elements(args, keys):
 
 def move_state(args, keys):
     path = ".tmstate.toml"
-    lines = open(path, encoding="utf-8").read().split("\n")
-    header = re.compile(r"^\[(\w+)\.%s\.\"%s\"\.(.+)\]$" % (
-        re.escape(args.from_source), re.escape(args.from_file)))
-    key = re.compile(r'^"?(%s)(\[[^\]]*\])?"? = ' % "|".join(re.escape(k) for k in keys))
+    lines = open(path, encoding="utf-8").read().splitlines()
+    if lines[0] != "version = 2":
+        sys.exit(f"{path} isn't in the format this script knows (version = 2)")
+    source = f'[strings."{args.from_source}"."{args.from_file}"]'
+    target = f'[strings."{args.to_source}"."{args.to_file}"]'
+    key = re.compile(r'^"(%s)(\[\d+\]|#\w+)?" = ' % "|".join(re.escape(k) for k in keys))
 
-    sections = []  # [header line or None, [lines]]
-    for line in lines:
+    tables = {}  # header -> its lines
+    for line in lines[1:]:
         if line.startswith("["):
-            sections.append([line, []])
-        elif sections:
-            sections[-1][1].append(line)
-        else:
-            sections.append([None, [line]])
+            entries = tables.setdefault(line, [])
+        elif line:
+            entries.append(line)
 
-    moved = {}
-    for section in sections:
-        match = header.match(section[0] or "")
-        if not match:
-            continue
-        target = f'[{match.group(1)}.{args.to_source}."{args.to_file}".{match.group(2)}]'
-        keep = []
-        for line in section[1]:
-            (moved.setdefault(target, []) if key.match(line) else keep).append(line)
-        section[1] = keep
+    moved = [line for line in tables.get(source, []) if key.match(line)]
+    tables[source] = [line for line in tables.get(source, []) if not key.match(line)]
+    tables[target] = sorted(tables.get(target, []) + moved)
 
-    for target, entries in moved.items():
-        existing = next((s for s in sections if s[0] == target), None)
-        if existing is None:
-            # A new table, at the end, blank-line separated like the rest.
-            while sections[-1][1] and sections[-1][1][-1] == "":
-                sections[-1][1].pop()
-            sections[-1][1].append("")
-            sections.append([target, sorted(entries) + [""]])
-        else:
-            body = existing[1]
-            while body and body[-1] == "":
-                body.pop()
-            existing[1] = sorted(body + entries) + [""]
-
-    out = []
-    for head, body in sections:
-        if head is not None:
-            out.append(head)
-        out.extend(body)
-    open(path, "w", encoding="utf-8").write("\n".join(out).rstrip("\n") + "\n")
-    print(f"moved {sum(len(v) for v in moved.values())} snapshot entries in {len(moved)} table(s)")
+    out = [lines[0]]
+    for header, entries in sorted(tables.items()):
+        if entries:
+            out += ["", header, *entries]
+    open(path, "w", encoding="utf-8").write("\n".join(out) + "\n")
+    print(f"moved {len(moved)} line(s) in {path}")
 
 
 def main():
