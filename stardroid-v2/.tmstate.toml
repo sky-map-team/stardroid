@@ -2266,9 +2266,9 @@ version = 2
 "credits_body" = ["laP1rJ57 ar:0EcT cs:anSh cy:4jYy da:zKeI de:QMWj el:EOvn en-GB= es:ZvD1 fa:tWIL fr:3qUJ hi:x4CG id:gJ96 it:poBR ja:Dtdx ko:I3El ms:zOc1 nb:dSKi nl:Nb3J pl:NdKm pt:39Yt sk:rdgG sl:OlRn sv:QrYm th:ncdc tr:pDl5 uk:QYHj zh-Hans:M1xh zh-Hant:nO7D", "2NDj2lg0 ru*r3cb"]
 
 [strings."shared-ui"."eula.xml"]
-"eula_agree_line" = ["AhMB--Ta ar:WYbp cs:Dk2F cy:MMsN da:JCnp de:BP9_ el:1lGU en-GB= es:lAMC fa:qIB4 fr:tlE7 gl:lb-A hi:eWuD id:sR19 it:oAcY ja:RECr ko:8Rqn ms:pT8n nb:leAd nl:UZ4Q pl:L29r pt:udnC ru*D6uX sk:2GzZ sl:bzXw sv:0Tll th:8sAL tr:PW-I uk:k7qC zh-Hans:L3MN zh-Hant:iVIt"]
-"eula_text" = ["tUN6mITu ar:pGwL cs:TeYC cy:agXZ da:7ya8 de:YlGK el:4ZDI en-GB:JHNf es:skY4 fa:3scG fr:9KNM hi:Qe-U id:36mN it:ZXeo ja:Qys9 ko:cKfD ms:PPSk nb:VCb6 nl:FuF8 pl:pC9X pt:ocfT sk:a6LD sl:IQ3u sv:ysiz th:vZ-J tr:C8_g uk:RMnP zh-Hans:gD0g zh-Hant:gg49", "qbp9MQpM gl:oorZ ru:uGYD"]
-"permissions_notice" = ["oFIS3wPf ar:veO9 cs:OS5O cy:g_-J da:ofxJ de:WXee el:QqRQ en-GB= es:G1o7 fa:AHOI fr:2RsF hi:zRCq id:Z07H it:6pN8 ja:Az21 ko:lKU6 ms:tpm1 nb:pndG nl:eF-6 pl:tVnJ pt:JXZo sk:-W2r sl:FN1N sv:9-Lx th:2ogq tr:-5dV uk:t2Ad zh-Hans:H7LN zh-Hant:ew8x", "dzHzqLit gl:Dzme ru*zdt5"]
+"eula_agree_line" = ["AhMB--Ta ar:FsUc cs:HA_M cy:MMsN da:Ibm- de:XOtV el:K-ks en-GB= es:lAMC fa:OBmN fr:tlE7 gl:lb-A hi:6JZx id:sR19 it:oAcY ja:RECr ko:1B9Q ms:pT8n nb:leAd nl:UZ4Q pl:jZpr pt:udnC ru*D6uX sk:2GzZ sl:jjA3 sv:qXsI th:rH3N tr:xqbK uk:k7qC zh-Hans:L3MN zh-Hant:iVIt"]
+"eula_text" = ["tUN6mITu ar:bCPZ cs:TeYC cy:agXZ da:V4O9 de:nmHO el:l2Mz en-GB:ARW- es:wQEV fa:Z61i fr:c9rs hi:HHQT id:36mN it:kEhP ja:Qys9 ko:tEda ms:KNME nb:nMwE nl:B56- pl:yhsD pt:I0E5 sk:vAjK sl:IQ3u sv:8EDR th:PQ3E tr:42Nw uk:RMnP zh-Hans:gD0g zh-Hant:gg49", "qbp9MQpM gl:zQfy ru:uGYD"]
+"permissions_notice" = ["oFIS3wPf ar:veO9 cs:OS5O cy:g_-J da:ofxJ de:WXee el:QqRQ en-GB= es:G1o7 fa:AHOI fr:2RsF hi:zRCq id:Z07H it:7Z3_ ja:Az21 ko:lKU6 ms:tpm1 nb:pndG nl:eF-6 pl:tVnJ pt:JXZo sk:-W2r sl:FN1N sv:9-Lx th:2ogq tr:-5dV uk:t2Ad zh-Hans:H7LN zh-Hant:ew8x", "dzHzqLit gl:Dzme ru*zdt5"]
 "permissions_notice_ios" = ["Mx4AhJFR ar:sntm cs:rnnt cy:c9sM da:nRxX de:sX9b el:D9LX en-GB= es:TGYN fa:ZI-Q fr:tpaa hi:0a1b id:_c5M it:Zs12 ja:YuRk ko:BrZn ms:oq-z nb:Sqlh nl:coSR pl:xjuI pt:WSdy sk:FER- sl:79s1 sv:jPzM th:iQHa tr:6pXp uk:rKjl zh-Hans:GO6R zh-Hant:uwcW", "-3F5QCxb ru:Ui37"]
 
 [strings."shared-ui"."help.xml"]
