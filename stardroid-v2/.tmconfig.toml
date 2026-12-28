@@ -177,13 +177,14 @@ files = [
 ]
 
 # getskymap.app copy (web/): flat English strings.json with sparse strings_<locale>.json overlays,
-# which web/src/i18n/index.ts reads. Only the web locales in web/src/i18n/locales.ts are
-# translated (not all 28), so run it per locale: `tm translate es --source web`.
+# which web/src/i18n/index.ts reads. Keep `languages` the same as web/src/i18n/locales.ts: tm
+# skips the website in any other language.
 [[sources]]
 type = "json-flat"
 name = "web"
 path = "../web/src"
 pattern = "i18n/strings.json"
+languages = ["de", "es", "fr", "id", "it", "ja", "pt"]
 
 # Remote announcements, merged into the Remote Config payload by tools/announcements.
 # Translated per message when it is written, not at release.
