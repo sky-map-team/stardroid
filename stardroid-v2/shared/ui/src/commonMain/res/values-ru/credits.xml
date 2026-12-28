@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="credits_body"><![CDATA[
+    <string name="credits_body" tm_human="true"><![CDATA[
 <h1>Благодарности</h1>
 <h2>Посвящение</h2>
 <p>Sky Map 2.0 посвящён Margaret Hamilton, написавшей программу, которая доставила Apollo на Луну, и всем недооценённым женщинам-пионерам в науке и инженерии.</p>

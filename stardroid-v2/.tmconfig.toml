@@ -86,6 +86,13 @@ ko = "Do not use italics: omit the <i> and </i> tags from the source and keep th
 th = "Do not use italics: omit the <i> and </i> tags from the source and keep the enclosed text unchanged."
 fa = "Do not use italics: omit the <i> and </i> tags from the source and keep the enclosed text unchanged."
 
+# Tags these locales may leave out, matching the no-italics guidance above. Without this, tm
+# treats the missing <i> as broken markup and withholds the translation.
+[optional_tags]
+ko = ["i"]
+th = ["i"]
+fa = ["i"]
+
 # Android UI strings. Every string carries a translation_description
 # attribute with translator-facing context — preserved automatically.
 [[sources]]
