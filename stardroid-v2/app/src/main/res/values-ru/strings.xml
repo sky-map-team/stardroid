@@ -4,54 +4,54 @@
     <!-- Метки карты: полюса, зенит, надир, стороны света, эклиптика -->
 
     <!-- Каналы уведомлений: пролёты спутников и затмения -->
-    <string name="channel_passes_name">Пролёты спутников</string>
-    <string name="channel_passes_description">Одно оповещение незадолго до лучшего видимого пролёта за ночь</string>
-    <string name="channel_passes_now_name">Спутник поднимается сейчас</string>
-    <string name="channel_passes_now_description">Оповещение с вибрацией в момент начала лучшего видимого пролёта за ночь</string>
-    <string name="notif_pass_now_title">%1$s сейчас поднимается</string>
-    <string name="notif_pass_now_text">Посмотрите вверх — он пересекает небо прямо сейчас</string>
-    <string name="channel_eclipses_name">Лунные затмения</string>
-    <string name="channel_eclipses_description">Одно оповещение перед началом лунного затмения</string>
+    <string name="channel_passes_name" tm_human="true">Пролёты спутников</string>
+    <string name="channel_passes_description" tm_human="true">Одно оповещение незадолго до лучшего видимого пролёта за ночь</string>
+    <string name="channel_passes_now_name" tm_human="true">Спутник поднимается сейчас</string>
+    <string name="channel_passes_now_description" tm_human="true">Оповещение с вибрацией в момент начала лучшего видимого пролёта за ночь</string>
+    <string name="notif_pass_now_title" tm_human="true">%1$s сейчас поднимается</string>
+    <string name="notif_pass_now_text" tm_human="true">Посмотрите вверх — он пересекает небо прямо сейчас</string>
+    <string name="channel_eclipses_name" tm_human="true">Лунные затмения</string>
+    <string name="channel_eclipses_description" tm_human="true">Одно оповещение перед началом лунного затмения</string>
 
     <!-- Общий доступ (шаринг) снимков неба -->
-    <string name="share_chooser_title">Поделиться этим небом</string>
-    <string name="share_layout_overlay">Наложение</string>
-    <string name="share_layout_side_by_side">Рядом</string>
-    <string name="share_failed_message">Не удалось сделать снимок неба — попробуйте ещё раз</string>
+    <string name="share_chooser_title" tm_human="true">Поделиться этим небом</string>
+    <string name="share_layout_overlay" tm_human="true">Наложение</string>
+    <string name="share_layout_side_by_side" tm_human="true">Рядом</string>
+    <string name="share_failed_message" tm_human="true">Не удалось сделать снимок неба — попробуйте ещё раз</string>
 
     <!-- Заголовок "Что нового" -->
-    <string name="whats_new_version_heading">Новое в версии %1$s</string>
+    <string name="whats_new_version_heading" tm_human="true">Новое в версии %1$s</string>
 
     <!-- Каталог виджетов домашнего экрана -->
-    <string name="widgets_sheet_title">Виджеты домашнего экрана</string>
-    <string name="widgets_sheet_subtitle">Небо этой ночи — на вашем домашнем экране. Выберите виджет, чтобы добавить его.</string>
+    <string name="widgets_sheet_title" tm_human="true">Виджеты домашнего экрана</string>
+    <string name="widgets_sheet_subtitle" tm_human="true">Небо этой ночи — на вашем домашнем экране. Выберите виджет, чтобы добавить его.</string>
 
     <!-- Виджет фазы Луны -->
-    <string name="moon_widget_illumination_short">%1$d%%</string>
-    <string name="moon_widget_rise_time">восход %1$s</string>
-    <string name="moon_widget_time_day_offset">" +%1$d"</string>
-    <string name="moon_widget_promo_title">Держите Луну на домашнем экране</string>
-    <string name="moon_widget_promo_subtitle">Фаза, освещённость и время восхода — обновляется ежедневно</string>
-    <string name="moon_widget_promo_add">Добавить виджет</string>
-    <string name="moon_widget_pin_unsupported_title">Добавьте виджет с домашнего экрана</string>
-    <string name="moon_widget_pin_unsupported_body">Ваш лаунчер не поддерживает добавление виджетов из приложения. Нажмите и удерживайте домашний экран, выберите «Виджеты» и найдите Sky Map.</string>
-    <string name="moon_widget_pin_unsupported_ok">Понятно</string>
-    <string name="moon_widget_preview_illumination">освещено 83%</string>
+    <string name="moon_widget_illumination_short" tm_human="true">%1$d%%</string>
+    <string name="moon_widget_rise_time" tm_human="true">восход %1$s</string>
+    <string name="moon_widget_time_day_offset" tm_human="true">" +%1$d"</string>
+    <string name="moon_widget_promo_title" tm_human="true">Держите Луну на домашнем экране</string>
+    <string name="moon_widget_promo_subtitle" tm_human="true">Фаза, освещённость и время восхода — обновляется ежедневно</string>
+    <string name="moon_widget_promo_add" tm_human="true">Добавить виджет</string>
+    <string name="moon_widget_pin_unsupported_title" tm_human="true">Добавьте виджет с домашнего экрана</string>
+    <string name="moon_widget_pin_unsupported_body" tm_human="true">Ваш лаунчер не поддерживает добавление виджетов из приложения. Нажмите и удерживайте домашний экран, выберите «Виджеты» и найдите Sky Map.</string>
+    <string name="moon_widget_pin_unsupported_ok" tm_human="true">Понятно</string>
+    <string name="moon_widget_preview_illumination" tm_human="true">освещено 83%</string>
 
     <!-- Виджет "Небо сегодня ночью" и отсчёт -->
-    <string name="countdown_days">дн.</string>
-    <string name="countdown_tonight">сейчас</string>
-    <string name="countdown_new_moon_peak">Максимум в новолуние</string>
-    <string name="tonight_widget_preview_row">Юпитер хорошо виден с 21:30</string>
-    <string name="countdown_widget_preview_days">14</string>
-    <string name="countdown_widget_preview_name">Максимум Персеид</string>
+    <string name="countdown_days" tm_human="true">дн.</string>
+    <string name="countdown_tonight" tm_human="true">сейчас</string>
+    <string name="countdown_new_moon_peak" tm_human="true">Максимум в новолуние</string>
+    <string name="tonight_widget_preview_row" tm_human="true">Юпитер хорошо виден с 21:30</string>
+    <string name="countdown_widget_preview_days" tm_human="true">14</string>
+    <string name="countdown_widget_preview_name" tm_human="true">Максимум Персеид</string>
 
     <!-- Уведомления о небесных событиях -->
-    <string name="channel_announcements_name">Сообщения от Sky Map</string>
-    <string name="channel_announcements_description">Редкие уведомления о заметных небесных событиях</string>
-    <string name="channel_showers_name">Максимумы метеорных потоков</string>
-    <string name="channel_showers_description">Около дюжины в год, вечером в день максимума</string>
-    <string name="channel_digest_name">Сводка неба на сегодня</string>
-    <string name="channel_digest_description">Одна вечерняя сводка; пропускается в спокойные ночи</string>
-    <string name="notif_action_mute_showers">Отключить потоки</string>
+    <string name="channel_announcements_name" tm_human="true">Сообщения от Sky Map</string>
+    <string name="channel_announcements_description" tm_human="true">Редкие уведомления о заметных небесных событиях</string>
+    <string name="channel_showers_name" tm_human="true">Максимумы метеорных потоков</string>
+    <string name="channel_showers_description" tm_human="true">Около дюжины в год, вечером в день максимума</string>
+    <string name="channel_digest_name" tm_human="true">Сводка неба на сегодня</string>
+    <string name="channel_digest_description" tm_human="true">Одна вечерняя сводка; пропускается в спокойные ночи</string>
+    <string name="notif_action_mute_showers" tm_human="true">Отключить потоки</string>
 </resources>

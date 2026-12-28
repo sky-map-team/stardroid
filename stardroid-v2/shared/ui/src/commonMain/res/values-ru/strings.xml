@@ -2,27 +2,27 @@
 <resources>
 
     <!-- Условия использования -->
-    <string name="eula_title">Условия использования</string>
+    <string name="eula_title" tm_human="true">Условия использования</string>
     <string name="dialog_accept">Принять</string>
     <string name="dialog_decline">Нет, спасибо</string>
 
     <!-- Показания направления (HUD) -->
-    <string name="hud_ra_label">α</string>
-    <string name="hud_dec_label">δ</string>
-    <string name="hud_alt_label">h</string>
-    <string name="hud_az_label">A</string>
-    <string name="hud_fov_label">Поле</string>
-    <string name="hud_correction_label">Поп.</string>
-    <string name="hud_ra_value">%1$dч %2$02dм</string>
-    <string name="hud_signed_degrees_value">%1$+.1f°</string>
-    <string name="hud_azimuth_value">%1$d° %2$s</string>
-    <string name="hud_fov_value">%1$d°</string>
-    <string name="hud_fov_value_fine">%1$.1f°</string>
-    <string name="hud_fov_value_finest">%1$.2f°</string>
-    <string name="hud_correction_value">%1$+.1f° %2$+.1f°</string>
-    <string name="hud_correction_reset">Сбросить поправку выравнивания</string>
-    <string name="hud_fov_locked">Масштаб привязан к камере</string>
-    <string-array name="hud_cardinal_directions">
+    <string name="hud_ra_label" tm_human="true">α</string>
+    <string name="hud_dec_label" tm_human="true">δ</string>
+    <string name="hud_alt_label" tm_human="true">h</string>
+    <string name="hud_az_label" tm_human="true">A</string>
+    <string name="hud_fov_label" tm_human="true">Поле</string>
+    <string name="hud_correction_label" tm_human="true">Поп.</string>
+    <string name="hud_ra_value" tm_human="true">%1$dч %2$02dм</string>
+    <string name="hud_signed_degrees_value" tm_human="true">%1$+.1f°</string>
+    <string name="hud_azimuth_value" tm_human="true">%1$d° %2$s</string>
+    <string name="hud_fov_value" tm_human="true">%1$d°</string>
+    <string name="hud_fov_value_fine" tm_human="true">%1$.1f°</string>
+    <string name="hud_fov_value_finest" tm_human="true">%1$.2f°</string>
+    <string name="hud_correction_value" tm_human="true">%1$+.1f° %2$+.1f°</string>
+    <string name="hud_correction_reset" tm_human="true">Сбросить поправку выравнивания</string>
+    <string name="hud_fov_locked" tm_human="true">Масштаб привязан к камере</string>
+    <string-array name="hud_cardinal_directions" tm_human="true">
         <item>С</item>
         <item>ССВ</item>
         <item>СВ</item>
@@ -43,120 +43,120 @@
 
     <!-- Слои и их параметры -->
     <string name="search_button">Поиск</string>
-    <string name="layer_stars">Звёзды</string>
+    <string name="layer_stars" tm_human="true">Звёзды</string>
     <string name="layer_constellations">Созвездия</string>
-    <string name="layer_deep_sky">Глубокий космос</string>
-    <string name="layer_solar_system">Солнечная система</string>
-    <string name="layer_meteor_showers">Метеорные потоки</string>
-    <string name="layer_satellites">Спутники Земли</string>
-    <string name="layer_param_shower_alerts">Оповещения о максимуме</string>
-    <string name="layer_param_shower_alerts_description">Уведомить вечером в день максимума потока</string>
-    <string name="layer_param_pass_alerts">Оповещения о пролётах</string>
-    <string name="layer_param_pass_alerts_description">Уведомить перед лучшим видимым пролётом за ночь</string>
-    <string name="layer_param_eclipse_alerts">Оповещения о затмениях</string>
-    <string name="layer_param_eclipse_alerts_description">Уведомить перед началом лунного затмения</string>
-    <string name="layer_param_altaz_grid_density">Число линий</string>
-    <string name="layer_param_altaz_grid_density_coarse">Редкая</string>
-    <string name="layer_param_altaz_grid_density_coarse_desc">8 линий направлений — по румбам компаса</string>
-    <string name="layer_param_altaz_grid_density_medium">Средняя</string>
-    <string name="layer_param_altaz_grid_density_medium_desc">12 линий направлений с шагом 30°</string>
-    <string name="layer_param_altaz_grid_density_fine">Частая</string>
-    <string name="layer_param_altaz_grid_density_fine_desc">24 линии направлений — как в небесной сетке</string>
-    <string name="layer_param_grid_brightness">Яркость линий</string>
-    <string name="layer_param_grid_brightness_normal">Обычная</string>
-    <string name="layer_param_grid_brightness_normal_desc">Приглушённые линии — щадят привыкшее к темноте зрение</string>
-    <string name="layer_param_grid_brightness_bright">Яркая</string>
-    <string name="layer_param_grid_brightness_bright_desc">Более чёткие линии для сумерек или засвеченного неба</string>
-    <string name="layer_param_grid_brightness_brightest">Максимальная</string>
-    <string name="layer_param_grid_brightness_brightest_desc">Самые заметные линии — для дня или городского неба</string>
-    <string name="layer_param_radec_grid_density">Число линий</string>
-    <string name="layer_param_radec_grid_density_coarse_desc">Меридианы каждые 3 часа, параллели каждые 30°</string>
-    <string name="layer_param_radec_grid_density_medium_desc">Меридианы каждые 2 часа, параллели каждые 15°</string>
-    <string name="layer_param_radec_grid_density_fine_desc">Меридианы каждый час, параллели каждые 10°</string>
-    <string name="satellites_no_data">Положения спутников загружаются из интернета. В первый раз они могут появиться через несколько минут.</string>
-    <string name="layer_grid">Небесная сетка</string>
+    <string name="layer_deep_sky" tm_human="true">Глубокий космос</string>
+    <string name="layer_solar_system" tm_human="true">Солнечная система</string>
+    <string name="layer_meteor_showers" tm_human="true">Метеорные потоки</string>
+    <string name="layer_satellites" tm_human="true">Спутники Земли</string>
+    <string name="layer_param_shower_alerts" tm_human="true">Оповещения о максимуме</string>
+    <string name="layer_param_shower_alerts_description" tm_human="true">Уведомить вечером в день максимума потока</string>
+    <string name="layer_param_pass_alerts" tm_human="true">Оповещения о пролётах</string>
+    <string name="layer_param_pass_alerts_description" tm_human="true">Уведомить перед лучшим видимым пролётом за ночь</string>
+    <string name="layer_param_eclipse_alerts" tm_human="true">Оповещения о затмениях</string>
+    <string name="layer_param_eclipse_alerts_description" tm_human="true">Уведомить перед началом лунного затмения</string>
+    <string name="layer_param_altaz_grid_density" tm_human="true">Число линий</string>
+    <string name="layer_param_altaz_grid_density_coarse" tm_human="true">Редкая</string>
+    <string name="layer_param_altaz_grid_density_coarse_desc" tm_human="true">8 линий направлений — по румбам компаса</string>
+    <string name="layer_param_altaz_grid_density_medium" tm_human="true">Средняя</string>
+    <string name="layer_param_altaz_grid_density_medium_desc" tm_human="true">12 линий направлений с шагом 30°</string>
+    <string name="layer_param_altaz_grid_density_fine" tm_human="true">Частая</string>
+    <string name="layer_param_altaz_grid_density_fine_desc" tm_human="true">24 линии направлений — как в небесной сетке</string>
+    <string name="layer_param_grid_brightness" tm_human="true">Яркость линий</string>
+    <string name="layer_param_grid_brightness_normal" tm_human="true">Обычная</string>
+    <string name="layer_param_grid_brightness_normal_desc" tm_human="true">Приглушённые линии — щадят привыкшее к темноте зрение</string>
+    <string name="layer_param_grid_brightness_bright" tm_human="true">Яркая</string>
+    <string name="layer_param_grid_brightness_bright_desc" tm_human="true">Более чёткие линии для сумерек или засвеченного неба</string>
+    <string name="layer_param_grid_brightness_brightest" tm_human="true">Максимальная</string>
+    <string name="layer_param_grid_brightness_brightest_desc" tm_human="true">Самые заметные линии — для дня или городского неба</string>
+    <string name="layer_param_radec_grid_density" tm_human="true">Число линий</string>
+    <string name="layer_param_radec_grid_density_coarse_desc" tm_human="true">Меридианы каждые 3 часа, параллели каждые 30°</string>
+    <string name="layer_param_radec_grid_density_medium_desc" tm_human="true">Меридианы каждые 2 часа, параллели каждые 15°</string>
+    <string name="layer_param_radec_grid_density_fine_desc" tm_human="true">Меридианы каждый час, параллели каждые 10°</string>
+    <string name="satellites_no_data" tm_human="true">Положения спутников загружаются из интернета. В первый раз они могут появиться через несколько минут.</string>
+    <string name="layer_grid" tm_human="true">Небесная сетка</string>
     <string name="layer_horizon">Горизонт</string>
-    <string name="layer_ecliptic">Эклиптика</string>
-    <string name="layer_altaz_grid">Сетка высот и азимутов</string>
-    <string name="layer_sky_gradient">Окраска неба</string>
+    <string name="layer_ecliptic" tm_human="true">Эклиптика</string>
+    <string name="layer_altaz_grid" tm_human="true">Сетка высот и азимутов</string>
+    <string name="layer_sky_gradient" tm_human="true">Окраска неба</string>
 
     <!-- Пояснения к слоям -->
-    <string name="layer_help_stars">Звёзды: размер — по яркости, оттенок — по цвету. Нажмите на звезду, чтобы узнать о ней подробнее.</string>
-    <string name="layer_help_constellations">Линии и названия созвездий — помогают ориентироваться в звёздных узорах.</string>
-    <string name="layer_help_deep_sky">Галактики, туманности и звёздные скопления — объекты далеко за пределами Солнечной системы. Многие из них по-настоящему увидеть можно только в бинокль или телескоп.</string>
-    <string name="layer_help_solar_system">Солнце, Луна (в текущей фазе) и планеты.</string>
-    <string name="layer_help_meteor_showers">Радиант каждого ежегодного метеорного потока — точка неба, из которой, кажется, вылетают метеоры.</string>
-    <string name="layer_help_satellites">Спутники вроде Международной космической станции (МКС) и «Тяньгуна» — там, где они находятся прямо сейчас. Нужны недавно загруженные данные об орбитах.</string>
-    <string name="layer_help_grid">Небесная сетка прямых восхождений и склонений — небесный аналог широты и долготы. Она привязана к звёздам.</string>
-    <string name="layer_help_horizon">Линия горизонта и стороны света — чтобы понимать, где север и где земля.</string>
-    <string name="layer_help_ecliptic">Путь, который Солнце проходит по небу за год. Луна и планеты всегда держатся рядом с ним.</string>
-    <string name="layer_help_altaz_grid">Сетка высоты (над горизонтом) и азимута (стороны света). В отличие от небесной сетки, она привязана к вашему горизонту, а не к звёздам.</string>
-    <string name="layer_help_sky_gradient">Окрашивает небо по времени суток — светло днём и темно ночью, а также раскрашивает землю.</string>
-    <string name="layer_help_hud">Показывает, куда направлен телефон: сторону света и высоту над горизонтом.</string>
-    <string name="layer_help_camera">Показывает живое изображение с камеры под картой неба, чтобы нарисованное небо легло поверх настоящего. Нужны датчики движения.</string>
-    <string name="layers_sheet_title">Слои</string>
-    <string name="layers_group_objects">Объекты</string>
-    <string name="layers_group_reference">Ориентиры</string>
-    <string name="layers_group_display">Отображение</string>
-    <string name="show_layers">Другие слои и настройки</string>
-    <string name="more_button">Другие действия</string>
-    <string name="night_mode">Ночной режим</string>
-    <string name="switch_to_manual">Переключить в ручной режим</string>
-    <string name="switch_to_auto">Переключить в автоматический режим</string>
-    <string name="layer_hud">Координаты направления</string>
-    <string name="layer_camera">Режим «через камеру»</string>
-    <string name="layer_camera_needs_sensors">Нужны датчики движения, которых на этом устройстве нет</string>
+    <string name="layer_help_stars" tm_human="true">Звёзды: размер — по яркости, оттенок — по цвету. Нажмите на звезду, чтобы узнать о ней подробнее.</string>
+    <string name="layer_help_constellations" tm_human="true">Линии и названия созвездий — помогают ориентироваться в звёздных узорах.</string>
+    <string name="layer_help_deep_sky" tm_human="true">Галактики, туманности и звёздные скопления — объекты далеко за пределами Солнечной системы. Многие из них по-настоящему увидеть можно только в бинокль или телескоп.</string>
+    <string name="layer_help_solar_system" tm_human="true">Солнце, Луна (в текущей фазе) и планеты.</string>
+    <string name="layer_help_meteor_showers" tm_human="true">Радиант каждого ежегодного метеорного потока — точка неба, из которой, кажется, вылетают метеоры.</string>
+    <string name="layer_help_satellites" tm_human="true">Спутники вроде Международной космической станции (МКС) и «Тяньгуна» — там, где они находятся прямо сейчас. Нужны недавно загруженные данные об орбитах.</string>
+    <string name="layer_help_grid" tm_human="true">Небесная сетка прямых восхождений и склонений — небесный аналог широты и долготы. Она привязана к звёздам.</string>
+    <string name="layer_help_horizon" tm_human="true">Линия горизонта и стороны света — чтобы понимать, где север и где земля.</string>
+    <string name="layer_help_ecliptic" tm_human="true">Путь, который Солнце проходит по небу за год. Луна и планеты всегда держатся рядом с ним.</string>
+    <string name="layer_help_altaz_grid" tm_human="true">Сетка высоты (над горизонтом) и азимута (стороны света). В отличие от небесной сетки, она привязана к вашему горизонту, а не к звёздам.</string>
+    <string name="layer_help_sky_gradient" tm_human="true">Окрашивает небо по времени суток — светло днём и темно ночью, а также раскрашивает землю.</string>
+    <string name="layer_help_hud" tm_human="true">Показывает, куда направлен телефон: сторону света и высоту над горизонтом.</string>
+    <string name="layer_help_camera" tm_human="true">Показывает живое изображение с камеры под картой неба, чтобы нарисованное небо легло поверх настоящего. Нужны датчики движения.</string>
+    <string name="layers_sheet_title" tm_human="true">Слои</string>
+    <string name="layers_group_objects" tm_human="true">Объекты</string>
+    <string name="layers_group_reference" tm_human="true">Ориентиры</string>
+    <string name="layers_group_display" tm_human="true">Отображение</string>
+    <string name="show_layers" tm_human="true">Другие слои и настройки</string>
+    <string name="more_button" tm_human="true">Другие действия</string>
+    <string name="night_mode" tm_human="true">Ночной режим</string>
+    <string name="switch_to_manual" tm_human="true">Переключить в ручной режим</string>
+    <string name="switch_to_auto" tm_human="true">Переключить в автоматический режим</string>
+    <string name="layer_hud" tm_human="true">Координаты направления</string>
+    <string name="layer_camera" tm_human="true">Режим «через камеру»</string>
+    <string name="layer_camera_needs_sensors" tm_human="true">Нужны датчики движения, которых на этом устройстве нет</string>
 
     <!-- Режим «через камеру» -->
-    <string name="ar_exposure_slider">Экспозиция камеры</string>
-    <string name="ar_dimmer_slider">Затемнение камеры</string>
-    <string name="ar_iso_slider_label">ISO</string>
-    <string name="ar_iso_slider">ISO камеры</string>
-    <string name="ar_shutter_slider_label">Выд.</string>
-    <string name="ar_shutter_slider">Выдержка камеры</string>
-    <string name="ar_group_auto">Автоэкспозиция</string>
-    <string name="ar_group_manual">Ручная экспозиция</string>
-    <string name="ar_auto_off_note">Выключена, пока включён ручной режим</string>
-    <string name="ar_manual_off_note">Сдвиньте, чтобы выключить автоматическую</string>
-    <string name="share_shutter_button">Поделиться этим видом</string>
-    <string name="ar_exposure_auto">Авто</string>
+    <string name="ar_exposure_slider" tm_human="true">Экспозиция камеры</string>
+    <string name="ar_dimmer_slider" tm_human="true">Затемнение камеры</string>
+    <string name="ar_iso_slider_label" tm_human="true">ISO</string>
+    <string name="ar_iso_slider" tm_human="true">ISO камеры</string>
+    <string name="ar_shutter_slider_label" tm_human="true">Выд.</string>
+    <string name="ar_shutter_slider" tm_human="true">Выдержка камеры</string>
+    <string name="ar_group_auto" tm_human="true">Автоэкспозиция</string>
+    <string name="ar_group_manual" tm_human="true">Ручная экспозиция</string>
+    <string name="ar_auto_off_note" tm_human="true">Выключена, пока включён ручной режим</string>
+    <string name="ar_manual_off_note" tm_human="true">Сдвиньте, чтобы выключить автоматическую</string>
+    <string name="share_shutter_button" tm_human="true">Поделиться этим видом</string>
+    <string name="ar_exposure_auto" tm_human="true">Авто</string>
 
     <!-- Главные кнопки -->
     <string name="time_travel_button">Путешествие во времени</string>
-    <string name="location_button">Местоположение</string>
-    <string name="gallery_button">Галерея неба</string>
+    <string name="location_button" tm_human="true">Местоположение</string>
+    <string name="gallery_button" tm_human="true">Галерея неба</string>
     <string name="settings_button">Настройки</string>
     <string name="help_button">Справка</string>
-    <string name="tutorial_button">Обучение</string>
-    <string name="whats_new_button">Что нового</string>
-    <string name="widgets_button">Виджеты</string>
-    <string name="support_button">Поддержать</string>
+    <string name="tutorial_button" tm_human="true">Обучение</string>
+    <string name="whats_new_button" tm_human="true">Что нового</string>
+    <string name="widgets_button" tm_human="true">Виджеты</string>
+    <string name="support_button" tm_human="true">Поддержать</string>
 
     <!-- Экран поддержки проекта -->
-    <string name="support_screen_title">Поддержать Sky Map</string>
-    <string name="support_intro">Sky Map — бесплатное приложение с открытым исходным кодом, и таким оно останется. Если оно вам нравится, вот несколько способов помочь.</string>
-    <string name="support_star_title">Поставить звезду Sky Map на GitHub</string>
-    <string name="support_star_desc">Это помогает другим людям найти приложение.</string>
-    <string name="support_issues_title">Сообщить о проблеме или предложить идею</string>
-    <string name="support_issues_desc">Создать задачу (issue) на GitHub.</string>
-    <string name="support_rate_title">Оценить Sky Map</string>
-    <string name="support_rate_desc">Отзыв в магазине приложений помогает другим любителям неба нас найти.</string>
-    <string name="support_share_title">Рассказать другу</string>
-    <string name="support_share_desc">Поделитесь Sky Map с тем, кто любит ночное небо.</string>
-    <string name="support_bmac_title">Купить нам кофе</string>
-    <string name="support_bmac_desc">Небольшой добровольный вклад в расходы на разработку.</string>
-    <string name="support_tip_title">Оставить чаевые</string>
-    <string name="support_tip_desc">Разовая добровольная благодарность в счёт расходов на разработку. Sky Map остаётся бесплатным в любом случае.</string>
-    <string name="tip_mercury">Меркурий</string>
-    <string name="tip_mars">Марс</string>
-    <string name="tip_jupiter">Юпитер</string>
-    <string name="support_tip_thanks">Спасибо, и ясного неба!</string>
-    <string name="support_tip_pending">Ваши чаевые ждут подтверждения. Спасибо!</string>
-    <string name="support_tip_failed">Покупка не прошла. Попробуйте позже.</string>
-    <string name="support_privacy_title">Политика конфиденциальности</string>
-    <string name="support_privacy_desc">Что собирает Sky Map и как от этого отказаться.</string>
-    <string name="support_share_message">Вы пробовали Sky Map? Это бесплатный планетарий с открытым исходным кодом для вашего телефона: %1$s</string>
-    <string name="support_thanks_html"><![CDATA[
+    <string name="support_screen_title" tm_human="true">Поддержать Sky Map</string>
+    <string name="support_intro" tm_human="true">Sky Map — бесплатное приложение с открытым исходным кодом, и таким оно останется. Если оно вам нравится, вот несколько способов помочь.</string>
+    <string name="support_star_title" tm_human="true">Поставить звезду Sky Map на GitHub</string>
+    <string name="support_star_desc" tm_human="true">Это помогает другим людям найти приложение.</string>
+    <string name="support_issues_title" tm_human="true">Сообщить о проблеме или предложить идею</string>
+    <string name="support_issues_desc" tm_human="true">Создать задачу (issue) на GitHub.</string>
+    <string name="support_rate_title" tm_human="true">Оценить Sky Map</string>
+    <string name="support_rate_desc" tm_human="true">Отзыв в магазине приложений помогает другим любителям неба нас найти.</string>
+    <string name="support_share_title" tm_human="true">Рассказать другу</string>
+    <string name="support_share_desc" tm_human="true">Поделитесь Sky Map с тем, кто любит ночное небо.</string>
+    <string name="support_bmac_title" tm_human="true">Купить нам кофе</string>
+    <string name="support_bmac_desc" tm_human="true">Небольшой добровольный вклад в расходы на разработку.</string>
+    <string name="support_tip_title" tm_human="true">Оставить чаевые</string>
+    <string name="support_tip_desc" tm_human="true">Разовая добровольная благодарность в счёт расходов на разработку. Sky Map остаётся бесплатным в любом случае.</string>
+    <string name="tip_mercury" tm_human="true">Меркурий</string>
+    <string name="tip_mars" tm_human="true">Марс</string>
+    <string name="tip_jupiter" tm_human="true">Юпитер</string>
+    <string name="support_tip_thanks" tm_human="true">Спасибо, и ясного неба!</string>
+    <string name="support_tip_pending" tm_human="true">Ваши чаевые ждут подтверждения. Спасибо!</string>
+    <string name="support_tip_failed" tm_human="true">Покупка не прошла. Попробуйте позже.</string>
+    <string name="support_privacy_title" tm_human="true">Политика конфиденциальности</string>
+    <string name="support_privacy_desc" tm_human="true">Что собирает Sky Map и как от этого отказаться.</string>
+    <string name="support_share_message" tm_human="true">Вы пробовали Sky Map? Это бесплатный планетарий с открытым исходным кодом для вашего телефона: %1$s</string>
+    <string name="support_thanks_html" tm_human="true"><![CDATA[
 <h2>Спасибо</h2>
 <h3>Нас поддержали</h3>
 <p>%1$s</p>
@@ -166,382 +166,382 @@
 ]]></string>
 
     <!-- Размер дисков планет -->
-    <string name="layer_param_disc_size">Размер дисков</string>
-    <string name="layer_param_disc_size_true">Истинный масштаб</string>
-    <string name="layer_param_disc_size_true_desc">Реальный размер на небе при любом масштабе. Планеты остаются точками, пока вы сильно не приблизите.</string>
-    <string name="layer_param_disc_size_glyphs">Значки</string>
-    <string name="layer_param_disc_size_glyphs_desc">Размер зависит от того, насколько тело велико на самом деле, а не от того, как оно выглядит. Хорошо видно при любом масштабе.</string>
-    <string name="layer_param_disc_size_auto">Постоянный</string>
-    <string name="layer_param_disc_size_auto_desc">Сохраняет фиксированный размер на экране при увеличении, а затем переключается на реальный.</string>
-    <string name="layer_param_expand">Показать настройки слоя «%1$s»</string>
+    <string name="layer_param_disc_size" tm_human="true">Размер дисков</string>
+    <string name="layer_param_disc_size_true" tm_human="true">Истинный масштаб</string>
+    <string name="layer_param_disc_size_true_desc" tm_human="true">Реальный размер на небе при любом масштабе. Планеты остаются точками, пока вы сильно не приблизите.</string>
+    <string name="layer_param_disc_size_glyphs" tm_human="true">Значки</string>
+    <string name="layer_param_disc_size_glyphs_desc" tm_human="true">Размер зависит от того, насколько тело велико на самом деле, а не от того, как оно выглядит. Хорошо видно при любом масштабе.</string>
+    <string name="layer_param_disc_size_auto" tm_human="true">Постоянный</string>
+    <string name="layer_param_disc_size_auto_desc" tm_human="true">Сохраняет фиксированный размер на экране при увеличении, а затем переключается на реальный.</string>
+    <string name="layer_param_expand" tm_human="true">Показать настройки слоя «%1$s»</string>
 
     <!-- Поиск -->
-    <string name="search_hint">например, Марс или M31</string>
-    <string name="search_standing_on_earth">Вы на ней стоите!</string>
+    <string name="search_hint" tm_human="true">например, Марс или M31</string>
+    <string name="search_standing_on_earth" tm_human="true">Вы на ней стоите!</string>
 
     <!-- Путешествие во времени -->
-    <string name="time_travel_pick_date">Выбрать дату</string>
-    <string name="time_travel_pick_time">Выбрать время</string>
-    <string name="time_travel_go">Перейти</string>
-    <string name="time_travel_ok">ОК</string>
+    <string name="time_travel_pick_date" tm_human="true">Выбрать дату</string>
+    <string name="time_travel_pick_time" tm_human="true">Выбрать время</string>
+    <string name="time_travel_go" tm_human="true">Перейти</string>
+    <string name="time_travel_ok" tm_human="true">ОК</string>
     <string name="time_travel_cancel">Отмена</string>
-    <string name="time_travel_second_speed">Путешествие &gt; @ 1 с/с</string>
-    <string name="time_travel_minute_speed">Путешествие &gt; @ 1 мин/с</string>
-    <string name="time_travel_10minute_speed">Путешествие &gt; @ 10 мин/с</string>
-    <string name="time_travel_hour_speed">Путешествие &gt; @ 1 ч/с</string>
-    <string name="time_travel_day_speed">Путешествие &gt; @ 1 дн/с</string>
-    <string name="time_travel_week_speed">Путешествие &gt; @ 1 нед/с</string>
-    <string name="time_travel_second_speed_back">Путешествие &lt; @ 1 с/с</string>
-    <string name="time_travel_minute_speed_back">Путешествие &lt; @ 1 мин/с</string>
-    <string name="time_travel_10minute_speed_back">Путешествие &lt; @ 10 мин/с</string>
-    <string name="time_travel_hour_speed_back">Путешествие &lt; @ 1 ч/с</string>
-    <string name="time_travel_day_speed_back">Путешествие &lt; @ 1 дн/с</string>
-    <string name="time_travel_week_speed_back">Путешествие &lt; @ 1 нед/с</string>
-    <string name="time_travel_now">Сейчас</string>
-    <string name="time_travel_next_sunset">Ближайший вечерний закат</string>
-    <string name="time_travel_next_sunrise">Ближайший утренний восход</string>
-    <string name="time_travel_next_full_moon">Ближайшее полнолуние</string>
-    <string name="time_travel_next_new_moon">Ближайшее новолуние</string>
+    <string name="time_travel_second_speed" tm_human="true">Путешествие &gt; @ 1 с/с</string>
+    <string name="time_travel_minute_speed" tm_human="true">Путешествие &gt; @ 1 мин/с</string>
+    <string name="time_travel_10minute_speed" tm_human="true">Путешествие &gt; @ 10 мин/с</string>
+    <string name="time_travel_hour_speed" tm_human="true">Путешествие &gt; @ 1 ч/с</string>
+    <string name="time_travel_day_speed" tm_human="true">Путешествие &gt; @ 1 дн/с</string>
+    <string name="time_travel_week_speed" tm_human="true">Путешествие &gt; @ 1 нед/с</string>
+    <string name="time_travel_second_speed_back" tm_human="true">Путешествие &lt; @ 1 с/с</string>
+    <string name="time_travel_minute_speed_back" tm_human="true">Путешествие &lt; @ 1 мин/с</string>
+    <string name="time_travel_10minute_speed_back" tm_human="true">Путешествие &lt; @ 10 мин/с</string>
+    <string name="time_travel_hour_speed_back" tm_human="true">Путешествие &lt; @ 1 ч/с</string>
+    <string name="time_travel_day_speed_back" tm_human="true">Путешествие &lt; @ 1 дн/с</string>
+    <string name="time_travel_week_speed_back" tm_human="true">Путешествие &lt; @ 1 нед/с</string>
+    <string name="time_travel_now" tm_human="true">Сейчас</string>
+    <string name="time_travel_next_sunset" tm_human="true">Ближайший вечерний закат</string>
+    <string name="time_travel_next_sunrise" tm_human="true">Ближайший утренний восход</string>
+    <string name="time_travel_next_full_moon" tm_human="true">Ближайшее полнолуние</string>
+    <string name="time_travel_next_new_moon" tm_human="true">Ближайшее новолуние</string>
     <string name="time_travel_mercury_transit_2016">Транзит Меркурия 9 мая 2016 г.</string>
-    <string name="time_travel_solar_eclipse_2024">Солнечное затмение 8 апреля 2024 г.</string>
-    <string name="time_travel_apollo_11">Высадка «Аполлона-11» на Луну</string>
-    <string name="time_travel_jupiter_saturn_2020">Соединение Юпитера и Сатурна 2020 г.</string>
-    <string name="time_travel_stopped">Путешествие во времени приостановлено</string>
-    <string name="sun_wont_set_message">В ближайшие 24 часа Солнце в вашем текущем местоположении не зайдёт.</string>
-    <string name="time_travel_start_message">Путешествие во времени к %1$s…</string>
-    <string name="time_travel_close_message">Возвращаемся в настоящее…</string>
+    <string name="time_travel_solar_eclipse_2024" tm_human="true">Солнечное затмение 8 апреля 2024 г.</string>
+    <string name="time_travel_apollo_11" tm_human="true">Высадка «Аполлона-11» на Луну</string>
+    <string name="time_travel_jupiter_saturn_2020" tm_human="true">Соединение Юпитера и Сатурна 2020 г.</string>
+    <string name="time_travel_stopped" tm_human="true">Путешествие во времени приостановлено</string>
+    <string name="sun_wont_set_message" tm_human="true">В ближайшие 24 часа Солнце в вашем текущем местоположении не зайдёт.</string>
+    <string name="time_travel_start_message" tm_human="true">Путешествие во времени к %1$s…</string>
+    <string name="time_travel_close_message" tm_human="true">Возвращаемся в настоящее…</string>
 
     <!-- Пролёты спутников и ближайшие события -->
-    <string name="satellite_pass_shadow">Скроется в тени Земли в %1$s</string>
-    <string name="satellite_no_pass">В ближайшие дни хороших пролётов не будет</string>
-    <string name="satellite_pass_unknown">Данные об орбите слишком старые для прогноза пролётов</string>
-    <string name="upcoming_well_placed">Хорошо виден с %1$s</string>
+    <string name="satellite_pass_shadow" tm_human="true">Скроется в тени Земли в %1$s</string>
+    <string name="satellite_no_pass" tm_human="true">В ближайшие дни хороших пролётов не будет</string>
+    <string name="satellite_pass_unknown" tm_human="true">Данные об орбите слишком старые для прогноза пролётов</string>
+    <string name="upcoming_well_placed" tm_human="true">Хорошо виден с %1$s</string>
 
     <!-- Карточка объекта -->
-    <string name="object_info_upcoming">Ближайшие события</string>
-    <string name="object_info_eclipse_totality">Полная фаза: %1$s – %2$s</string>
-    <string name="object_info_image_credit">Изображение: %1$s</string>
-    <string name="object_info_distance">Расстояние:</string>
-    <string name="object_info_size">Размер:</string>
-    <string name="object_info_mass">Масса:</string>
-    <string name="object_info_spectral_class">Спектральный класс:</string>
-    <string name="object_info_magnitude">Блеск:</string>
-    <string name="object_info_rises">Восход:</string>
-    <string name="object_info_sets">Заход:</string>
-    <string name="object_info_always_above_horizon">Всегда над горизонтом в вашем местоположении</string>
-    <string name="object_info_always_below_horizon">Всегда под горизонтом в вашем местоположении</string>
-    <string name="object_info_see_also">Смотрите также</string>
-    <string name="object_info_find_in_sky">Найти на небе</string>
-    <string name="object_info_close">Закрыть</string>
-    <string name="object_info_tap_to_close">Нажмите, чтобы закрыть</string>
-    <string name="tonight_lunar_eclipse_total">Полное лунное затмение</string>
-    <string name="tonight_lunar_eclipse_partial">Частное лунное затмение</string>
-    <string name="tonight_lunar_eclipse_penumbral">Полутеневое лунное затмение</string>
+    <string name="object_info_upcoming" tm_human="true">Ближайшие события</string>
+    <string name="object_info_eclipse_totality" tm_human="true">Полная фаза: %1$s – %2$s</string>
+    <string name="object_info_image_credit" tm_human="true">Изображение: %1$s</string>
+    <string name="object_info_distance" tm_human="true">Расстояние:</string>
+    <string name="object_info_size" tm_human="true">Размер:</string>
+    <string name="object_info_mass" tm_human="true">Масса:</string>
+    <string name="object_info_spectral_class" tm_human="true">Спектральный класс:</string>
+    <string name="object_info_magnitude" tm_human="true">Блеск:</string>
+    <string name="object_info_rises" tm_human="true">Восход:</string>
+    <string name="object_info_sets" tm_human="true">Заход:</string>
+    <string name="object_info_always_above_horizon" tm_human="true">Всегда над горизонтом в вашем местоположении</string>
+    <string name="object_info_always_below_horizon" tm_human="true">Всегда под горизонтом в вашем местоположении</string>
+    <string name="object_info_see_also" tm_human="true">Смотрите также</string>
+    <string name="object_info_find_in_sky" tm_human="true">Найти на небе</string>
+    <string name="object_info_close" tm_human="true">Закрыть</string>
+    <string name="object_info_tap_to_close" tm_human="true">Нажмите, чтобы закрыть</string>
+    <string name="tonight_lunar_eclipse_total" tm_human="true">Полное лунное затмение</string>
+    <string name="tonight_lunar_eclipse_partial" tm_human="true">Частное лунное затмение</string>
+    <string name="tonight_lunar_eclipse_penumbral" tm_human="true">Полутеневое лунное затмение</string>
 
     <!-- Местоположение -->
-    <string name="location_management_title">Ваше местоположение</string>
-    <string name="location_source_auto">Автоматически</string>
-    <string name="location_source_manual">Вручную</string>
-    <string name="location_source_acquiring">Определяем…</string>
-    <string name="location_source_unset">Местоположение не задано</string>
-    <string name="location_source_hardware_unavailable">На этом устройстве определение местоположения недоступно</string>
-    <string name="location_switch_to_auto">Определять автоматически</string>
-    <string name="location_switch_to_manual">Ввести местоположение вручную</string>
-    <string name="location_change">Изменить местоположение</string>
-    <string name="location_set_toast">Местоположение: %1$s</string>
-    <string name="location_long_lat">Долгота: %1$.2f, широта: %2$.2f</string>
-    <string name="location_map_unavailable">Карта недоступна</string>
-    <string name="location_map_content_description">Карта вашего текущего местоположения</string>
-    <string name="location_permission_dialog_title">Местоположение (необязательно)</string>
-    <string name="location_permission_dialog_message">Sky Map использует ваше приблизительное местоположение, чтобы показывать правильное ночное небо. Это разрешение необязательно: можно отказаться и ввести местоположение вручную или решить позже. Если решить позже, карта будет неточной, пока местоположение не задано.</string>
-    <string name="location_permission_grant">Разрешить</string>
-    <string name="location_permission_enter_manually">Ввести вручную</string>
-    <string name="location_permission_later">Позже</string>
-    <string name="location_permanently_denied_title">Требуется разрешение</string>
-    <string name="location_permanently_denied_message">Разрешение на определение местоположения отклонено навсегда. Откройте настройки приложения, чтобы включить его снова.</string>
-    <string name="location_open_settings">Открыть настройки приложения</string>
-    <string name="location_acquiring_title">Определяем ваше местоположение…</string>
-    <string name="location_acquiring_message">Всё ещё пытаемся определить ваше местоположение…</string>
-    <string name="location_keep_waiting">Продолжить ожидание</string>
-    <string name="location_manual_entry_title">Введите ваше местоположение</string>
-    <string name="location_place_name_hint">Город или название места</string>
-    <string name="location_latitude_hint">Широта</string>
-    <string name="location_latitude_placeholder">51.5</string>
-    <string name="location_longitude_hint">Долгота</string>
-    <string name="location_longitude_placeholder">0.1</string>
-    <string name="location_resolve_button">Найти координаты</string>
-    <string name="location_set_button">Задать местоположение</string>
-    <string name="location_place_not_found">Место не найдено — попробуйте более точное название</string>
-    <string name="location_geocoder_offline">Нет интернета — введите координаты вручную</string>
-    <string name="location_geocoder_unavailable">На этом устройстве нет службы геокодирования — введите координаты вручную</string>
-    <string name="location_geocoder_failed">Не удалось найти место — введите координаты вручную</string>
-    <string name="location_invalid_latitude">Широта должна быть от −90 до 90</string>
-    <string name="location_invalid_longitude">Долгота должна быть от −180 до 180</string>
-    <string name="location_hemisphere_north_description">Северное полушарие (положительная широта)</string>
-    <string name="location_hemisphere_south_description">Южное полушарие (отрицательная широта)</string>
-    <string name="location_hemisphere_east_description">Восточное полушарие (положительная долгота)</string>
-    <string name="location_hemisphere_west_description">Западное полушарие (отрицательная долгота)</string>
+    <string name="location_management_title" tm_human="true">Ваше местоположение</string>
+    <string name="location_source_auto" tm_human="true">Автоматически</string>
+    <string name="location_source_manual" tm_human="true">Вручную</string>
+    <string name="location_source_acquiring" tm_human="true">Определяем…</string>
+    <string name="location_source_unset" tm_human="true">Местоположение не задано</string>
+    <string name="location_source_hardware_unavailable" tm_human="true">На этом устройстве определение местоположения недоступно</string>
+    <string name="location_switch_to_auto" tm_human="true">Определять автоматически</string>
+    <string name="location_switch_to_manual" tm_human="true">Ввести местоположение вручную</string>
+    <string name="location_change" tm_human="true">Изменить местоположение</string>
+    <string name="location_set_toast" tm_human="true">Местоположение: %1$s</string>
+    <string name="location_long_lat" tm_human="true">Долгота: %1$.2f, широта: %2$.2f</string>
+    <string name="location_map_unavailable" tm_human="true">Карта недоступна</string>
+    <string name="location_map_content_description" tm_human="true">Карта вашего текущего местоположения</string>
+    <string name="location_permission_dialog_title" tm_human="true">Местоположение (необязательно)</string>
+    <string name="location_permission_dialog_message" tm_human="true">Sky Map использует ваше приблизительное местоположение, чтобы показывать правильное ночное небо. Это разрешение необязательно: можно отказаться и ввести местоположение вручную или решить позже. Если решить позже, карта будет неточной, пока местоположение не задано.</string>
+    <string name="location_permission_grant" tm_human="true">Разрешить</string>
+    <string name="location_permission_enter_manually" tm_human="true">Ввести вручную</string>
+    <string name="location_permission_later" tm_human="true">Позже</string>
+    <string name="location_permanently_denied_title" tm_human="true">Требуется разрешение</string>
+    <string name="location_permanently_denied_message" tm_human="true">Разрешение на определение местоположения отклонено навсегда. Откройте настройки приложения, чтобы включить его снова.</string>
+    <string name="location_open_settings" tm_human="true">Открыть настройки приложения</string>
+    <string name="location_acquiring_title" tm_human="true">Определяем ваше местоположение…</string>
+    <string name="location_acquiring_message" tm_human="true">Всё ещё пытаемся определить ваше местоположение…</string>
+    <string name="location_keep_waiting" tm_human="true">Продолжить ожидание</string>
+    <string name="location_manual_entry_title" tm_human="true">Введите ваше местоположение</string>
+    <string name="location_place_name_hint" tm_human="true">Город или название места</string>
+    <string name="location_latitude_hint" tm_human="true">Широта</string>
+    <string name="location_latitude_placeholder" tm_human="true">51.5</string>
+    <string name="location_longitude_hint" tm_human="true">Долгота</string>
+    <string name="location_longitude_placeholder" tm_human="true">0.1</string>
+    <string name="location_resolve_button" tm_human="true">Найти координаты</string>
+    <string name="location_set_button" tm_human="true">Задать местоположение</string>
+    <string name="location_place_not_found" tm_human="true">Место не найдено — попробуйте более точное название</string>
+    <string name="location_geocoder_offline" tm_human="true">Нет интернета — введите координаты вручную</string>
+    <string name="location_geocoder_unavailable" tm_human="true">На этом устройстве нет службы геокодирования — введите координаты вручную</string>
+    <string name="location_geocoder_failed" tm_human="true">Не удалось найти место — введите координаты вручную</string>
+    <string name="location_invalid_latitude" tm_human="true">Широта должна быть от −90 до 90</string>
+    <string name="location_invalid_longitude" tm_human="true">Долгота должна быть от −180 до 180</string>
+    <string name="location_hemisphere_north_description" tm_human="true">Северное полушарие (положительная широта)</string>
+    <string name="location_hemisphere_south_description" tm_human="true">Южное полушарие (отрицательная широта)</string>
+    <string name="location_hemisphere_east_description" tm_human="true">Восточное полушарие (положительная долгота)</string>
+    <string name="location_hemisphere_west_description" tm_human="true">Западное полушарие (отрицательная долгота)</string>
 
     <!-- Справка и «Что нового» -->
-    <string name="settings_back">Назад</string>
-    <string name="dialog_ok_button">ОК</string>
+    <string name="settings_back" tm_human="true">Назад</string>
+    <string name="dialog_ok_button" tm_human="true">ОК</string>
     <string name="whats_new_dialog_title">Что нового</string>
     <string name="help_dialog_title">Справка</string>
-    <string name="help_version">Версия %1$s</string>
-    <string name="whats_new_screen_title">Что нового и авторы</string>
-    <string name="help_search_hint">Поиск по справке</string>
-    <string name="help_search_clear">Очистить поиск</string>
-    <string name="help_search_no_results">Нет разделов справки, соответствующих «%1$s».</string>
-    <string name="help_symbol_key_title">Обозначения на карте</string>
-    <string name="help_symbol_key_intro">Объекты глубокого космоса и метеорные потоки отмечены значком, показывающим их тип:</string>
-    <string name="symbol_key_galaxy">Галактика</string>
-    <string name="symbol_key_open_cluster">Рассеянное скопление</string>
-    <string name="symbol_key_globular_cluster">Шаровое скопление</string>
-    <string name="symbol_key_diffuse_nebula">Диффузная туманность</string>
-    <string name="symbol_key_planetary_nebula">Планетарная туманность</string>
-    <string name="symbol_key_supernova_remnant">Остаток сверхновой</string>
-    <string name="symbol_key_asterism">Астеризм или звёздное облако</string>
-    <string name="symbol_key_other">Другой объект глубокого космоса</string>
-    <string name="symbol_key_meteor_radiant">Радиант метеорного потока</string>
-    <string name="symbol_key_meteor_radiant_peak">Метеорный поток вблизи максимума</string>
+    <string name="help_version" tm_human="true">Версия %1$s</string>
+    <string name="whats_new_screen_title" tm_human="true">Что нового и авторы</string>
+    <string name="help_search_hint" tm_human="true">Поиск по справке</string>
+    <string name="help_search_clear" tm_human="true">Очистить поиск</string>
+    <string name="help_search_no_results" tm_human="true">Нет разделов справки, соответствующих «%1$s».</string>
+    <string name="help_symbol_key_title" tm_human="true">Обозначения на карте</string>
+    <string name="help_symbol_key_intro" tm_human="true">Объекты глубокого космоса и метеорные потоки отмечены значком, показывающим их тип:</string>
+    <string name="symbol_key_galaxy" tm_human="true">Галактика</string>
+    <string name="symbol_key_open_cluster" tm_human="true">Рассеянное скопление</string>
+    <string name="symbol_key_globular_cluster" tm_human="true">Шаровое скопление</string>
+    <string name="symbol_key_diffuse_nebula" tm_human="true">Диффузная туманность</string>
+    <string name="symbol_key_planetary_nebula" tm_human="true">Планетарная туманность</string>
+    <string name="symbol_key_supernova_remnant" tm_human="true">Остаток сверхновой</string>
+    <string name="symbol_key_asterism" tm_human="true">Астеризм или звёздное облако</string>
+    <string name="symbol_key_other" tm_human="true">Другой объект глубокого космоса</string>
+    <string name="symbol_key_meteor_radiant" tm_human="true">Радиант метеорного потока</string>
+    <string name="symbol_key_meteor_radiant_peak" tm_human="true">Метеорный поток вблизи максимума</string>
     <string name="diagnostics_accelerometer">Акселерометр</string>
     <string name="diagnostics_compass">Компас</string>
     <string name="diagnostics_gyroscope">Гироскоп</string>
 
     <!-- Приветственное обучение -->
-    <string name="warm_welcome_slide1_title">Исследуйте космос</string>
-    <string name="warm_welcome_slide1_desc">Слои слева позволяют отбирать звёзды, созвездия, планеты и многое другое. Кнопки справа внизу ищут объекты на небе, путешествуют во времени и переключают режимы отображения. Нажмите на небо в любой момент, чтобы скрыть или показать элементы управления.</string>
-    <string name="warm_welcome_slide2_title">Ориентируйтесь в небе</string>
-    <string name="warm_welcome_slide2_desc"><![CDATA[Наведите телефон, чтобы осмотреться в <b>автоматическом режиме</b>, или нажмите, чтобы включить <b>ручной</b> и исследовать небо, перетаскивая карту и меняя масштаб двумя пальцами.]]></string>
-    <string name="warm_welcome_slide2_info_desc">Нажмите на любой подписанный объект, чтобы открыть такую же карточку: с фотографией, интересными фактами и астрономическими данными.</string>
+    <string name="warm_welcome_slide1_title" tm_human="true">Исследуйте космос</string>
+    <string name="warm_welcome_slide1_desc" tm_human="true">Слои слева позволяют отбирать звёзды, созвездия, планеты и многое другое. Кнопки справа внизу ищут объекты на небе, путешествуют во времени и переключают режимы отображения. Нажмите на небо в любой момент, чтобы скрыть или показать элементы управления.</string>
+    <string name="warm_welcome_slide2_title" tm_human="true">Ориентируйтесь в небе</string>
+    <string name="warm_welcome_slide2_desc" tm_human="true"><![CDATA[Наведите телефон, чтобы осмотреться в <b>автоматическом режиме</b>, или нажмите, чтобы включить <b>ручной</b> и исследовать небо, перетаскивая карту и меняя масштаб двумя пальцами.]]></string>
+    <string name="warm_welcome_slide2_info_desc" tm_human="true">Нажмите на любой подписанный объект, чтобы открыть такую же карточку: с фотографией, интересными фактами и астрономическими данными.</string>
     <string name="warm_welcome_card_name">Крабовидная туманность</string>
-    <string name="warm_welcome_card_description">Крабовидная туманность — остаток сверхновой в Тельце, результат взрыва звезды, записанного китайскими астрономами в 1054 году.</string>
-    <string name="warm_welcome_card_fun_fact">В Крабовидной туманности находится пульсар, вращающийся 30 раз в секунду, — схлопнувшееся ядро взорвавшейся звезды!</string>
-    <string name="warm_welcome_card_distance">6500 световых лет</string>
-    <string name="warm_welcome_card_size">11 световых лет в поперечнике</string>
-    <string name="warm_welcome_slide3_title">Датчики и калибровка</string>
-    <string name="warm_welcome_slide3_no_sensors"><![CDATA[Похоже, на вашем устройстве нет датчиков, необходимых для автоматического слежения. Не беда — вы можете исследовать весь космос в <b>ручном режиме</b>!]]></string>
-    <string name="warm_welcome_skip">Пропустить</string>
-    <string name="warm_welcome_next">Далее</string>
-    <string name="warm_welcome_finish">Поехали!</string>
-    <string name="warm_welcome_sensor_ok">Работает</string>
-    <string name="warm_welcome_sensor_missing">Отсутствует</string>
+    <string name="warm_welcome_card_description" tm_human="true">Крабовидная туманность — остаток сверхновой в Тельце, результат взрыва звезды, записанного китайскими астрономами в 1054 году.</string>
+    <string name="warm_welcome_card_fun_fact" tm_human="true">В Крабовидной туманности находится пульсар, вращающийся 30 раз в секунду, — схлопнувшееся ядро взорвавшейся звезды!</string>
+    <string name="warm_welcome_card_distance" tm_human="true">6500 световых лет</string>
+    <string name="warm_welcome_card_size" tm_human="true">11 световых лет в поперечнике</string>
+    <string name="warm_welcome_slide3_title" tm_human="true">Датчики и калибровка</string>
+    <string name="warm_welcome_slide3_no_sensors" tm_human="true"><![CDATA[Похоже, на вашем устройстве нет датчиков, необходимых для автоматического слежения. Не беда — вы можете исследовать весь космос в <b>ручном режиме</b>!]]></string>
+    <string name="warm_welcome_skip" tm_human="true">Пропустить</string>
+    <string name="warm_welcome_next" tm_human="true">Далее</string>
+    <string name="warm_welcome_finish" tm_human="true">Поехали!</string>
+    <string name="warm_welcome_sensor_ok" tm_human="true">Работает</string>
+    <string name="warm_welcome_sensor_missing" tm_human="true">Отсутствует</string>
 
     <!-- Настройки -->
     <string name="settings_title">Настройки</string>
     <string name="settings_cancel">Отмена</string>
-    <string name="settings_section_controls">Управление</string>
-    <string name="settings_section_appearance">Внешний вид</string>
-    <string name="settings_section_sensors">Датчики</string>
-    <string name="settings_section_other">Прочее</string>
-    <string name="enable_analytics">Отправлять статистику использования</string>
-    <string name="enable_analytics_desc">Помогите сделать Sky Map лучше: отправляйте анонимные данные в Google Analytics</string>
-    <string name="settings_diagnostics_summary">Данные датчиков, местоположения и производительности</string>
-    <string name="settings_section_advanced">Расширенные</string>
-    <string name="settings_renderer">Графический движок (бета)</string>
-    <string name="settings_renderer_summary">Новый движок рисует более реалистичное дневное и сумеречное небо и более чёткие подписи. При смене настройки карта перезапускается.</string>
-    <string name="settings_renderer_gles1">Классический</string>
-    <string name="settings_renderer_gles3">Улучшенный</string>
-    <string name="settings_tap_to_identify">Показывать информацию по нажатию</string>
-    <string name="settings_tap_to_identify_summary">Нажимайте на небесные объекты, чтобы узнать о них больше</string>
+    <string name="settings_section_controls" tm_human="true">Управление</string>
+    <string name="settings_section_appearance" tm_human="true">Внешний вид</string>
+    <string name="settings_section_sensors" tm_human="true">Датчики</string>
+    <string name="settings_section_other" tm_human="true">Прочее</string>
+    <string name="enable_analytics" tm_human="true">Отправлять статистику использования</string>
+    <string name="enable_analytics_desc" tm_human="true">Помогите сделать Sky Map лучше: отправляйте анонимные данные в Google Analytics</string>
+    <string name="settings_diagnostics_summary" tm_human="true">Данные датчиков, местоположения и производительности</string>
+    <string name="settings_section_advanced" tm_human="true">Расширенные</string>
+    <string name="settings_renderer" tm_human="true">Графический движок (бета)</string>
+    <string name="settings_renderer_summary" tm_human="true">Новый движок рисует более реалистичное дневное и сумеречное небо и более чёткие подписи. При смене настройки карта перезапускается.</string>
+    <string name="settings_renderer_gles1" tm_human="true">Классический</string>
+    <string name="settings_renderer_gles3" tm_human="true">Улучшенный</string>
+    <string name="settings_tap_to_identify" tm_human="true">Показывать информацию по нажатию</string>
+    <string name="settings_tap_to_identify_summary" tm_human="true">Нажимайте на небесные объекты, чтобы узнать о них больше</string>
     <string name="settings_tap_in_auto_mode">Карточки в автоматическом режиме</string>
-    <string name="settings_tap_in_auto_mode_summary">Показывать карточки и при нажатии на объекты в автоматическом (сенсорном) режиме</string>
-    <string name="settings_auto_level_horizon">Автовыравнивание горизонта</string>
-    <string name="settings_auto_level_horizon_summary">В ручном режиме горизонт постепенно возвращается в горизонтальное положение, когда вы убираете пальцы</string>
-    <string name="settings_font_size">Размер подписей на небе</string>
-    <string name="settings_font_size_summary">Подписи сохраняют этот размер при любом масштабе</string>
-    <string name="settings_font_size_small">Мелкий</string>
-    <string name="settings_font_size_medium">Средний</string>
-    <string name="settings_font_size_large">Крупный</string>
-    <string name="settings_font_size_extra_large">Очень крупный</string>
-    <string name="settings_auto_dimness">Автозатемнение экрана</string>
-    <string name="settings_auto_dimness_summary">Насколько ночной режим затемняет экран</string>
-    <string name="settings_auto_dimness_system">Как в системе</string>
-    <string name="settings_auto_dimness_dim">Очень тусклый</string>
-    <string name="settings_auto_dimness_classic">Классический</string>
-    <string name="settings_disable_gyro">Использовать старые датчики</string>
-    <string name="settings_disable_gyro_summary">Наводить карту по компасу и акселерометру вместо гироскопа. Попробуйте, если карта уплывает или гироскоп устройства ведёт себя странно; на устройствах без гироскопа эти датчики используются автоматически.</string>
-    <string name="settings_classic_sensors_only">Действует только при использовании старых датчиков</string>
-    <string name="settings_smoothing">Сглаживание движений датчиков</string>
-    <string name="settings_smoothing_summary">Стабилизирует вид неба. Это новая функция, включённая по умолчанию, пока мы её настраиваем: если заметите задержку, дрожание или что-то странное — расскажите нам. Здесь её можно в любой момент выключить и использовать «сырые» данные датчиков.</string>
-    <string name="settings_steadiness">Стабильность</string>
-    <string name="settings_steadiness_summary">Насколько сильно вид стабилизируется, пока вы держите телефон неподвижно. Более высокие значения уменьшают дрожание, но чуть дольше успокаиваются.</string>
-    <string name="settings_steadiness_low">Низкая</string>
-    <string name="settings_steadiness_medium">Средняя</string>
-    <string name="settings_steadiness_high">Высокая</string>
-    <string name="settings_steadiness_very_high">Очень высокая</string>
-    <string name="settings_steadiness_extreme">Максимальная</string>
-    <string name="settings_ease_off">Ослаблять при движении</string>
-    <string name="settings_ease_off_summary">Насколько стабилизация ослабевает, когда вы начинаете двигать телефон, чтобы вид успевал за вами. Выберите «Нет», чтобы стабилизация была одинаковой и в покое, и в движении.</string>
-    <string name="settings_ease_off_none">Нет</string>
-    <string name="settings_ease_off_low">Немного</string>
-    <string name="settings_ease_off_medium">Умеренно</string>
-    <string name="settings_ease_off_high">Сильно</string>
-    <string name="settings_reverse_magnetic_z">Инвертировать магнитную ось Z</string>
-    <string name="settings_magnetic_correction">Использовать магнитную поправку</string>
-    <string name="settings_magnetic_correction_summary">Учитывает разницу между магнитным и истинным севером</string>
-    <string name="settings_view_direction">Направление обзора</string>
-    <string name="settings_view_direction_summary">Повернуть горизонт на 90 градусов (для устройств с принудительной альбомной ориентацией) или включить режим указки, чтобы экран показывал то, куда направлена верхняя грань телефона</string>
-    <string name="settings_view_direction_standard">Обычное</string>
-    <string name="settings_view_direction_rotate90">Повёрнутый горизонт</string>
-    <string name="settings_view_direction_telescope">Режим указки</string>
+    <string name="settings_tap_in_auto_mode_summary" tm_human="true">Показывать карточки и при нажатии на объекты в автоматическом (сенсорном) режиме</string>
+    <string name="settings_auto_level_horizon" tm_human="true">Автовыравнивание горизонта</string>
+    <string name="settings_auto_level_horizon_summary" tm_human="true">В ручном режиме горизонт постепенно возвращается в горизонтальное положение, когда вы убираете пальцы</string>
+    <string name="settings_font_size" tm_human="true">Размер подписей на небе</string>
+    <string name="settings_font_size_summary" tm_human="true">Подписи сохраняют этот размер при любом масштабе</string>
+    <string name="settings_font_size_small" tm_human="true">Мелкий</string>
+    <string name="settings_font_size_medium" tm_human="true">Средний</string>
+    <string name="settings_font_size_large" tm_human="true">Крупный</string>
+    <string name="settings_font_size_extra_large" tm_human="true">Очень крупный</string>
+    <string name="settings_auto_dimness" tm_human="true">Автозатемнение экрана</string>
+    <string name="settings_auto_dimness_summary" tm_human="true">Насколько ночной режим затемняет экран</string>
+    <string name="settings_auto_dimness_system" tm_human="true">Как в системе</string>
+    <string name="settings_auto_dimness_dim" tm_human="true">Очень тусклый</string>
+    <string name="settings_auto_dimness_classic" tm_human="true">Классический</string>
+    <string name="settings_disable_gyro" tm_human="true">Использовать старые датчики</string>
+    <string name="settings_disable_gyro_summary" tm_human="true">Наводить карту по компасу и акселерометру вместо гироскопа. Попробуйте, если карта уплывает или гироскоп устройства ведёт себя странно; на устройствах без гироскопа эти датчики используются автоматически.</string>
+    <string name="settings_classic_sensors_only" tm_human="true">Действует только при использовании старых датчиков</string>
+    <string name="settings_smoothing" tm_human="true">Сглаживание движений датчиков</string>
+    <string name="settings_smoothing_summary" tm_human="true">Стабилизирует вид неба. Это новая функция, включённая по умолчанию, пока мы её настраиваем: если заметите задержку, дрожание или что-то странное — расскажите нам. Здесь её можно в любой момент выключить и использовать «сырые» данные датчиков.</string>
+    <string name="settings_steadiness" tm_human="true">Стабильность</string>
+    <string name="settings_steadiness_summary" tm_human="true">Насколько сильно вид стабилизируется, пока вы держите телефон неподвижно. Более высокие значения уменьшают дрожание, но чуть дольше успокаиваются.</string>
+    <string name="settings_steadiness_low" tm_human="true">Низкая</string>
+    <string name="settings_steadiness_medium" tm_human="true">Средняя</string>
+    <string name="settings_steadiness_high" tm_human="true">Высокая</string>
+    <string name="settings_steadiness_very_high" tm_human="true">Очень высокая</string>
+    <string name="settings_steadiness_extreme" tm_human="true">Максимальная</string>
+    <string name="settings_ease_off" tm_human="true">Ослаблять при движении</string>
+    <string name="settings_ease_off_summary" tm_human="true">Насколько стабилизация ослабевает, когда вы начинаете двигать телефон, чтобы вид успевал за вами. Выберите «Нет», чтобы стабилизация была одинаковой и в покое, и в движении.</string>
+    <string name="settings_ease_off_none" tm_human="true">Нет</string>
+    <string name="settings_ease_off_low" tm_human="true">Немного</string>
+    <string name="settings_ease_off_medium" tm_human="true">Умеренно</string>
+    <string name="settings_ease_off_high" tm_human="true">Сильно</string>
+    <string name="settings_reverse_magnetic_z" tm_human="true">Инвертировать магнитную ось Z</string>
+    <string name="settings_magnetic_correction" tm_human="true">Использовать магнитную поправку</string>
+    <string name="settings_magnetic_correction_summary" tm_human="true">Учитывает разницу между магнитным и истинным севером</string>
+    <string name="settings_view_direction" tm_human="true">Направление обзора</string>
+    <string name="settings_view_direction_summary" tm_human="true">Повернуть горизонт на 90 градусов (для устройств с принудительной альбомной ориентацией) или включить режим указки, чтобы экран показывал то, куда направлена верхняя грань телефона</string>
+    <string name="settings_view_direction_standard" tm_human="true">Обычное</string>
+    <string name="settings_view_direction_rotate90" tm_human="true">Повёрнутый горизонт</string>
+    <string name="settings_view_direction_telescope" tm_human="true">Режим указки</string>
     <string name="diagnostics_button">Диагностика</string>
 
     <!-- Уведомления -->
-    <string name="settings_section_notifications">Уведомления</string>
-    <string name="settings_notifications_intro">Sky Map уведомляет только о редких небесных событиях, не чаще раза в день. Всё выключено, пока вы сами не включите.</string>
-    <string name="settings_shower_alerts">Максимумы метеорных потоков</string>
-    <string name="settings_shower_alerts_summary">Около десятка раз в год, вечером в день максимума</string>
-    <string name="settings_eclipse_alerts">Лунные затмения</string>
-    <string name="settings_eclipse_alerts_summary">Одно уведомление перед началом лунного затмения</string>
-    <string name="settings_pass_alerts">Пролёты спутников</string>
-    <string name="settings_pass_alerts_summary">Одно уведомление перед лучшим видимым пролётом за ночь</string>
-    <string name="settings_announcements">Сообщения от Sky Map</string>
-    <string name="settings_announcements_summary">Редкие предупреждения — например, о сильном полярном сиянии или яркой планете. Показываются как уведомление, в виджете «Небо сегодня» или при открытии приложения.</string>
-    <string name="settings_tonight_digest">Обзор неба на сегодня</string>
-    <string name="settings_tonight_digest_summary">Одна сводка после заката; в спокойные ночи пропускается</string>
-    <string name="settings_notifications_blocked">Уведомления для Sky Map заблокированы</string>
-    <string name="settings_notifications_blocked_action">Нажмите, чтобы разрешить их в настройках системы</string>
+    <string name="settings_section_notifications" tm_human="true">Уведомления</string>
+    <string name="settings_notifications_intro" tm_human="true">Sky Map уведомляет только о редких небесных событиях, не чаще раза в день. Всё выключено, пока вы сами не включите.</string>
+    <string name="settings_shower_alerts" tm_human="true">Максимумы метеорных потоков</string>
+    <string name="settings_shower_alerts_summary" tm_human="true">Около десятка раз в год, вечером в день максимума</string>
+    <string name="settings_eclipse_alerts" tm_human="true">Лунные затмения</string>
+    <string name="settings_eclipse_alerts_summary" tm_human="true">Одно уведомление перед началом лунного затмения</string>
+    <string name="settings_pass_alerts" tm_human="true">Пролёты спутников</string>
+    <string name="settings_pass_alerts_summary" tm_human="true">Одно уведомление перед лучшим видимым пролётом за ночь</string>
+    <string name="settings_announcements" tm_human="true">Сообщения от Sky Map</string>
+    <string name="settings_announcements_summary" tm_human="true">Редкие предупреждения — например, о сильном полярном сиянии или яркой планете. Показываются как уведомление, в виджете «Небо сегодня» или при открытии приложения.</string>
+    <string name="settings_tonight_digest" tm_human="true">Обзор неба на сегодня</string>
+    <string name="settings_tonight_digest_summary" tm_human="true">Одна сводка после заката; в спокойные ночи пропускается</string>
+    <string name="settings_notifications_blocked" tm_human="true">Уведомления для Sky Map заблокированы</string>
+    <string name="settings_notifications_blocked_action" tm_human="true">Нажмите, чтобы разрешить их в настройках системы</string>
 
     <!-- Диагностика -->
     <string name="diagnostics_title">Диагностика</string>
-    <string name="diagnostics_share">Отправить разработчикам</string>
-    <string name="diagnostics_share_subject">Отчёт диагностики Sky Map</string>
-    <string name="diagnostics_report_header">--- Диагностика Sky Map. Опишите проблему выше этой строки. ---</string>
-    <string name="diagnostics_section_recent_log">Свежий журнал</string>
+    <string name="diagnostics_share" tm_human="true">Отправить разработчикам</string>
+    <string name="diagnostics_share_subject" tm_human="true">Отчёт диагностики Sky Map</string>
+    <string name="diagnostics_report_header" tm_human="true">--- Диагностика Sky Map. Опишите проблему выше этой строки. ---</string>
+    <string name="diagnostics_section_recent_log" tm_human="true">Свежий журнал</string>
     <string name="diagnostics_section_general">Общие</string>
     <string name="diagnostics_device">Устройство</string>
-    <string name="diagnostics_phone_format">%1$s (%2$s) %3$s</string>
+    <string name="diagnostics_phone_format" tm_human="true">%1$s (%2$s) %3$s</string>
     <string name="diagnostics_android_version">Версия Android</string>
-    <string name="diagnostics_ios_version">Версия iOS</string>
+    <string name="diagnostics_ios_version" tm_human="true">Версия iOS</string>
     <string name="diagnostics_sky_map_version">Версия Sky Map</string>
-    <string name="diagnostics_section_graphics">Графика</string>
-    <string name="diagnostics_gl_renderer">Рендерер</string>
-    <string name="diagnostics_gl_version">OpenGL</string>
-    <string name="diagnostics_gl_limits">Ограничения GL</string>
-    <string name="diagnostics_metal_limits">Ограничения Metal</string>
-    <string name="diagnostics_gl_limits_format">текс. %1$d, линии %2$s, точки %3$s</string>
-    <string name="diagnostics_gl_unavailable">Пока недоступно</string>
+    <string name="diagnostics_section_graphics" tm_human="true">Графика</string>
+    <string name="diagnostics_gl_renderer" tm_human="true">Рендерер</string>
+    <string name="diagnostics_gl_version" tm_human="true">OpenGL</string>
+    <string name="diagnostics_gl_limits" tm_human="true">Ограничения GL</string>
+    <string name="diagnostics_metal_limits" tm_human="true">Ограничения Metal</string>
+    <string name="diagnostics_gl_limits_format" tm_human="true">текс. %1$d, линии %2$s, точки %3$s</string>
+    <string name="diagnostics_gl_unavailable" tm_human="true">Пока недоступно</string>
     <string name="diagnostics_section_sensors">Датчики</string>
     <string name="diagnostics_rotation">Вращение</string>
-    <string name="diagnostics_rotation_matrix">Матрица поворота</string>
-    <string name="diagnostics_light_level">Уровень освещённости</string>
+    <string name="diagnostics_rotation_matrix" tm_human="true">Матрица поворота</string>
+    <string name="diagnostics_light_level" tm_human="true">Уровень освещённости</string>
     <string name="diagnostics_sensor_absent">Отсутствует</string>
-    <string name="diagnostics_sensor_rate_format">(%1$.1f Гц, %2$.1f с назад)</string>
-    <string name="diagnostics_section_orientation_settings">Настройки ориентации</string>
-    <string name="diagnostics_gyro_mode">Гироскоп</string>
-    <string name="diagnostics_gyro_fused">Комбинированный вектор поворота</string>
-    <string name="diagnostics_gyro_disabled">Акселерометр + компас</string>
-    <string name="diagnostics_smoothing">Сглаживание</string>
-    <string name="diagnostics_steadiness">Стабильность</string>
-    <string name="diagnostics_ease_off">Ослабление</string>
-    <string name="diagnostics_reverse_magnetic_z">Инверсия магнитной оси Z</string>
-    <string name="diagnostics_use_magnetic_correction_setting">Магнитная поправка</string>
-    <string name="diagnostics_view_direction_mode">Направление обзора</string>
-    <string name="diagnostics_jitter_raw">Дрожание (без сглаживания)</string>
-    <string name="diagnostics_jitter_smoothed">Дрожание (со сглаживанием)</string>
-    <string name="diagnostics_jitter_format">аз σ%1$.2f°, выс σ%2$.2f°</string>
-    <string name="diagnostics_jitter_pending">Собираем данные…</string>
+    <string name="diagnostics_sensor_rate_format" tm_human="true">(%1$.1f Гц, %2$.1f с назад)</string>
+    <string name="diagnostics_section_orientation_settings" tm_human="true">Настройки ориентации</string>
+    <string name="diagnostics_gyro_mode" tm_human="true">Гироскоп</string>
+    <string name="diagnostics_gyro_fused" tm_human="true">Комбинированный вектор поворота</string>
+    <string name="diagnostics_gyro_disabled" tm_human="true">Акселерометр + компас</string>
+    <string name="diagnostics_smoothing" tm_human="true">Сглаживание</string>
+    <string name="diagnostics_steadiness" tm_human="true">Стабильность</string>
+    <string name="diagnostics_ease_off" tm_human="true">Ослабление</string>
+    <string name="diagnostics_reverse_magnetic_z" tm_human="true">Инверсия магнитной оси Z</string>
+    <string name="diagnostics_use_magnetic_correction_setting" tm_human="true">Магнитная поправка</string>
+    <string name="diagnostics_view_direction_mode" tm_human="true">Направление обзора</string>
+    <string name="diagnostics_jitter_raw" tm_human="true">Дрожание (без сглаживания)</string>
+    <string name="diagnostics_jitter_smoothed" tm_human="true">Дрожание (со сглаживанием)</string>
+    <string name="diagnostics_jitter_format" tm_human="true">аз σ%1$.2f°, выс σ%2$.2f°</string>
+    <string name="diagnostics_jitter_pending" tm_human="true">Собираем данные…</string>
     <string name="diagnostics_section_location_time">Местоположение и время</string>
-    <string name="diagnostics_location_permission">Разрешение на местоположение</string>
-    <string name="diagnostics_permission_granted">Предоставлено</string>
-    <string name="diagnostics_permission_denied">Отклонено</string>
-    <string name="diagnostics_gps">GPS</string>
+    <string name="diagnostics_location_permission" tm_human="true">Разрешение на местоположение</string>
+    <string name="diagnostics_permission_granted" tm_human="true">Предоставлено</string>
+    <string name="diagnostics_permission_denied" tm_human="true">Отклонено</string>
+    <string name="diagnostics_gps" tm_human="true">GPS</string>
     <string name="diagnostics_no_gps">Нет GPS</string>
     <string name="diagnostics_enabled">Включено</string>
     <string name="diagnostics_disabled">Выключено</string>
-    <string name="diagnostics_permission_disabled">Разрешение не предоставлено</string>
+    <string name="diagnostics_permission_disabled" tm_human="true">Разрешение не предоставлено</string>
     <string name="diagnostics_location">Местоположение (ш, д)</string>
-    <string name="diagnostics_location_format">%1$.4f°, %2$.4f° (%3$s)</string>
-    <string name="diagnostics_location_unset">Не задано</string>
-    <string name="diagnostics_location_acquiring">Определяем…</string>
-    <string name="diagnostics_location_hardware_unavailable">Нет доступного источника местоположения</string>
-    <string name="diagnostics_pointing">Координаты центра экрана</string>
-    <string name="diagnostics_dec_format">%1$.2f°</string>
-    <string name="diagnostics_magnetic_correction">Магн. поправка</string>
-    <string name="diagnostics_alignment_adjustment">Поправка выравнивания</string>
-    <string name="diagnostics_alignment_format">%1$+.1f° аз, %2$+.1f° выс</string>
-    <string name="diagnostics_magnetic_correction_format">%1$.2f° %2$s</string>
-    <string name="diagnostics_east">Восток</string>
-    <string name="diagnostics_west">Запад</string>
+    <string name="diagnostics_location_format" tm_human="true">%1$.4f°, %2$.4f° (%3$s)</string>
+    <string name="diagnostics_location_unset" tm_human="true">Не задано</string>
+    <string name="diagnostics_location_acquiring" tm_human="true">Определяем…</string>
+    <string name="diagnostics_location_hardware_unavailable" tm_human="true">Нет доступного источника местоположения</string>
+    <string name="diagnostics_pointing" tm_human="true">Координаты центра экрана</string>
+    <string name="diagnostics_dec_format" tm_human="true">%1$.2f°</string>
+    <string name="diagnostics_magnetic_correction" tm_human="true">Магн. поправка</string>
+    <string name="diagnostics_alignment_adjustment" tm_human="true">Поправка выравнивания</string>
+    <string name="diagnostics_alignment_format" tm_human="true">%1$+.1f° аз, %2$+.1f° выс</string>
+    <string name="diagnostics_magnetic_correction_format" tm_human="true">%1$.2f° %2$s</string>
+    <string name="diagnostics_east" tm_human="true">Восток</string>
+    <string name="diagnostics_west" tm_human="true">Запад</string>
     <string name="diagnostics_local_datetime">Местное время</string>
-    <string name="diagnostics_utc_datetime">Всемирное время (UTC)</string>
+    <string name="diagnostics_utc_datetime" tm_human="true">Всемирное время (UTC)</string>
     <string name="diagnostics_section_network">Сеть</string>
     <string name="diagnostics_connection">Соединение</string>
-    <string name="diagnostics_section_experiments">Флаги экспериментов</string>
-    <string name="diagnostics_experiments_last_fetched">Последняя загрузка</string>
-    <string name="diagnostics_experiments_never_fetched">Никогда</string>
-    <string name="diagnostics_experiments_fetch_now">Загрузить флаги экспериментов сейчас</string>
-    <string name="diagnostics_satellite_force_fetch">Загрузить данные спутников сейчас (отладка)</string>
-    <string name="diagnostics_connected">Подключено</string>
-    <string name="diagnostics_disconnected">Не подключено</string>
-    <string name="diagnostics_wifi">" (Wi-Fi)"</string>
-    <string name="diagnostics_cell">" (мобильная сеть)"</string>
+    <string name="diagnostics_section_experiments" tm_human="true">Флаги экспериментов</string>
+    <string name="diagnostics_experiments_last_fetched" tm_human="true">Последняя загрузка</string>
+    <string name="diagnostics_experiments_never_fetched" tm_human="true">Никогда</string>
+    <string name="diagnostics_experiments_fetch_now" tm_human="true">Загрузить флаги экспериментов сейчас</string>
+    <string name="diagnostics_satellite_force_fetch" tm_human="true">Загрузить данные спутников сейчас (отладка)</string>
+    <string name="diagnostics_connected" tm_human="true">Подключено</string>
+    <string name="diagnostics_disconnected" tm_human="true">Не подключено</string>
+    <string name="diagnostics_wifi" tm_human="true">" (Wi-Fi)"</string>
+    <string name="diagnostics_cell" tm_human="true">" (мобильная сеть)"</string>
 
     <!-- Галерея, заставка, общие кнопки -->
-    <string name="gallery_title">Галерея неба</string>
-    <string name="gallery_back">Назад</string>
-    <string name="app_name">Карта звёздного неба</string>
-    <string name="splash_version">v%1$s</string>
-    <string name="splash_dismiss">Закрыть</string>
-    <string name="settings_ok">ОК</string>
+    <string name="gallery_title" tm_human="true">Галерея неба</string>
+    <string name="gallery_back" tm_human="true">Назад</string>
+    <string name="app_name" tm_human="true">Карта звёздного неба</string>
+    <string name="splash_version" tm_human="true">v%1$s</string>
+    <string name="splash_dismiss" tm_human="true">Закрыть</string>
+    <string name="settings_ok" tm_human="true">ОК</string>
 
     <!-- Калибровка компаса -->
-    <string name="no_sensor_warning">На этом устройстве нет компаса и датчиков движения, поэтому Sky Map не может следовать за тем, куда вы его направляете. Перетаскивайте карту вручную.</string>
-    <string name="no_sensor_warning_dismiss">ОК</string>
+    <string name="no_sensor_warning" tm_human="true">На этом устройстве нет компаса и датчиков движения, поэтому Sky Map не может следовать за тем, куда вы его направляете. Перетаскивайте карту вручную.</string>
+    <string name="no_sensor_warning_dismiss" tm_human="true">ОК</string>
 
     <!-- Всплывающие сообщения -->
-    <string name="hud_alignment_reset_message">Поправка выравнивания сброшена</string>
-    <string name="ar_auto_mode_snackbar">Для вида через камеру включён автоматический режим</string>
-    <string name="ar_permission_denied">Режиму «через камеру» нужно разрешение на доступ к камере</string>
+    <string name="hud_alignment_reset_message" tm_human="true">Поправка выравнивания сброшена</string>
+    <string name="ar_auto_mode_snackbar" tm_human="true">Для вида через камеру включён автоматический режим</string>
+    <string name="ar_permission_denied" tm_human="true">Режиму «через камеру» нужно разрешение на доступ к камере</string>
     <string name="ar_permission_settings_action">Настройки</string>
-    <string name="ar_alignment_adjusted_message">Выравнивание карты изменено</string>
-    <string name="snackbar_action_undo">Отменить</string>
-    <string name="label_size_hint_message">Размер подписей не меняется при масштабировании — задайте его в настройках</string>
-    <string name="label_size_hint_action">Настройки</string>
-    <string name="auto_level_on_toast">Автовыравнивание горизонта включено</string>
-    <string name="auto_level_off_toast">Автовыравнивание горизонта выключено</string>
+    <string name="ar_alignment_adjusted_message" tm_human="true">Выравнивание карты изменено</string>
+    <string name="snackbar_action_undo" tm_human="true">Отменить</string>
+    <string name="label_size_hint_message" tm_human="true">Размер подписей не меняется при масштабировании — задайте его в настройках</string>
+    <string name="label_size_hint_action" tm_human="true">Настройки</string>
+    <string name="auto_level_on_toast" tm_human="true">Автовыравнивание горизонта включено</string>
+    <string name="auto_level_off_toast" tm_human="true">Автовыравнивание горизонта выключено</string>
 
     <!-- Диагностика карты -->
-    <string name="diagnostics_app_lifecycle">Состояние жизненного цикла приложения</string>
-    <string name="diagnostics_gyro_none">Нет</string>
-    <string name="diagnostics_map_mode">Режим</string>
-    <string name="diagnostics_map_mode_auto">Авто (датчики)</string>
-    <string name="diagnostics_map_mode_manual">Ручной</string>
-    <string name="diagnostics_map_orientation">Последнее обновление ориентации</string>
-    <string name="diagnostics_map_orientation_format">%1$.1f с назад</string>
-    <string name="diagnostics_map_orientation_none">Не получена</string>
-    <string name="diagnostics_rejected_samples">Отклонённые показания датчиков (с запуска)</string>
-    <string name="diagnostics_section_map">Карта</string>
-    <string name="diagnostics_smoother_heals">Сбросы сглаживания (с запуска)</string>
+    <string name="diagnostics_app_lifecycle" tm_human="true">Состояние жизненного цикла приложения</string>
+    <string name="diagnostics_gyro_none" tm_human="true">Нет</string>
+    <string name="diagnostics_map_mode" tm_human="true">Режим</string>
+    <string name="diagnostics_map_mode_auto" tm_human="true">Авто (датчики)</string>
+    <string name="diagnostics_map_mode_manual" tm_human="true">Ручной</string>
+    <string name="diagnostics_map_orientation" tm_human="true">Последнее обновление ориентации</string>
+    <string name="diagnostics_map_orientation_format" tm_human="true">%1$.1f с назад</string>
+    <string name="diagnostics_map_orientation_none" tm_human="true">Не получена</string>
+    <string name="diagnostics_rejected_samples" tm_human="true">Отклонённые показания датчиков (с запуска)</string>
+    <string name="diagnostics_section_map" tm_human="true">Карта</string>
+    <string name="diagnostics_smoother_heals" tm_human="true">Сбросы сглаживания (с запуска)</string>
 
     <!-- Луна и виджет «Небо сегодня» -->
-    <string name="moon_widget_illumination">Освещено %1$d%%</string>
-    <string name="moon_phase_new">Новолуние</string>
-    <string name="moon_phase_waxing_crescent">Растущий серп</string>
-    <string name="moon_phase_first_quarter">Первая четверть</string>
-    <string name="moon_phase_waxing_gibbous">Растущая Луна</string>
-    <string name="moon_phase_full">Полнолуние</string>
-    <string name="moon_phase_waning_gibbous">Убывающая Луна</string>
-    <string name="moon_phase_last_quarter">Последняя четверть</string>
-    <string name="moon_phase_waning_crescent">Убывающий серп</string>
-    <string name="moon_widget_age">День %1$d</string>
-    <string name="tonight_trailing_direction">%1$s · %2$d°</string>
-    <string name="tonight_dark_skies">тёмное небо</string>
-    <string name="tonight_trailing_moon">Луна %1$d%%</string>
+    <string name="moon_widget_illumination" tm_human="true">Освещено %1$d%%</string>
+    <string name="moon_phase_new" tm_human="true">Новолуние</string>
+    <string name="moon_phase_waxing_crescent" tm_human="true">Растущий серп</string>
+    <string name="moon_phase_first_quarter" tm_human="true">Первая четверть</string>
+    <string name="moon_phase_waxing_gibbous" tm_human="true">Растущая Луна</string>
+    <string name="moon_phase_full" tm_human="true">Полнолуние</string>
+    <string name="moon_phase_waning_gibbous" tm_human="true">Убывающая Луна</string>
+    <string name="moon_phase_last_quarter" tm_human="true">Последняя четверть</string>
+    <string name="moon_phase_waning_crescent" tm_human="true">Убывающий серп</string>
+    <string name="moon_widget_age" tm_human="true">День %1$d</string>
+    <string name="tonight_trailing_direction" tm_human="true">%1$s · %2$d°</string>
+    <string name="tonight_dark_skies" tm_human="true">тёмное небо</string>
+    <string name="tonight_trailing_moon" tm_human="true">Луна %1$d%%</string>
 
     <!-- Спутники -->
-    <string name="diagnostics_section_satellites">Спутники</string>
-    <string name="diagnostics_satellite_data">Данные об орбитах</string>
-    <string name="diagnostics_satellite_data_none">Не загружены</string>
-    <string name="diagnostics_satellite_data_format">Спутников: %1$d, данным %2$.1f дн.</string>
-    <string name="diagnostics_satellite_last_fetch">Последняя загрузка</string>
-    <string name="diagnostics_satellite_never_fetched">Никогда</string>
-    <string name="diagnostics_satellite_circuit_open">Загрузки приостановлены</string>
-    <string name="diagnostics_satellite_circuit_open_format">До %1$s (сбоев: %2$d)</string>
-    <string name="satellite_description">Искусственный спутник на низкой околоземной орбите, освещённый Солнцем на тёмном небе. Он пересекает небо от горизонта до горизонта за несколько минут, двигаясь ровно и не мигая.</string>
-    <string name="satellite_search_name_iss">Международная космическая станция (МКС)</string>
-    <string name="satellite_search_name_tiangong">Космическая станция «Тяньгун»</string>
+    <string name="diagnostics_section_satellites" tm_human="true">Спутники</string>
+    <string name="diagnostics_satellite_data" tm_human="true">Данные об орбитах</string>
+    <string name="diagnostics_satellite_data_none" tm_human="true">Не загружены</string>
+    <string name="diagnostics_satellite_data_format" tm_human="true">Спутников: %1$d, данным %2$.1f дн.</string>
+    <string name="diagnostics_satellite_last_fetch" tm_human="true">Последняя загрузка</string>
+    <string name="diagnostics_satellite_never_fetched" tm_human="true">Никогда</string>
+    <string name="diagnostics_satellite_circuit_open" tm_human="true">Загрузки приостановлены</string>
+    <string name="diagnostics_satellite_circuit_open_format" tm_human="true">До %1$s (сбоев: %2$d)</string>
+    <string name="satellite_description" tm_human="true">Искусственный спутник на низкой околоземной орбите, освещённый Солнцем на тёмном небе. Он пересекает небо от горизонта до горизонта за несколько минут, двигаясь ровно и не мигая.</string>
+    <string name="satellite_search_name_iss" tm_human="true">Международная космическая станция (МКС)</string>
+    <string name="satellite_search_name_tiangong" tm_human="true">Космическая станция «Тяньгун»</string>
 
     <!-- Названия тел и уведомления (перенесено из app) -->
     <string name="sun">Солнце</string>
@@ -555,37 +555,37 @@
     <string name="uranus">Уран</string>
     <string name="neptune">Нептун</string>
     <string name="pluto">Плутон</string>
-    <string name="notif_pass_title">%1$s скоро пролетит над вами</string>
-    <string name="notif_pass_text">Виден примерно с %1$s — выходите и дайте глазам привыкнуть к темноте</string>
-    <string name="notif_eclipse_title">Скоро начнётся %1$s</string>
-    <string name="notif_eclipse_text">Начнётся примерно в %1$s — стоит выйти на улицу</string>
-    <string name="satellite_name_iss">МКС</string>
-    <string name="satellite_name_tiangong">Тяньгун</string>
-    <string name="tonight_satellite_pass">%2$s · %1$s</string>
-    <string name="moon_widget_set_time">заход %1$s</string>
-    <string name="tonight_well_placed">%1$s хорошо виден с %2$s</string>
-    <string name="tonight_shower_peak">Максимум %1$s сегодня ночью</string>
-    <string name="tonight_shower_days">Максимум %1$s через %2$d дн.</string>
-    <string name="tonight_new_moon">Новолуние — самое тёмное небо месяца</string>
-    <string name="tonight_full_moon">Сегодня полнолуние</string>
-    <string name="tonight_bright_moon">Яркая Луна «засвечивает» слабые объекты</string>
-    <string name="notif_shower_title">Сегодня ночью максимум %1$s</string>
-    <string name="notif_shower_direction">Лучше всего после полуночи, смотрите на %1$s.</string>
-    <string name="notif_shower_dark_moon">Тёмное безлунное небо — ждите до %1$d метеоров в час вдали от городской засветки.</string>
-    <string name="notif_shower_bright_moon">Луна, освещённая на %1$d%%, скроет слабые метеоры — до %2$d в час при идеальном небе.</string>
-    <string name="notif_digest_title">Сегодня стоит посмотреть на небо</string>
-    <string name="tonight_trailing_pass_peak">Макс. %1$d°, блеск %2$.1f</string>
-    <string name="tonight_widget_header">Сегодня · %1$s</string>
-    <string name="tonight_widget_sun_times">закат %1$s · темно с %2$s</string>
-    <string name="tonight_widget_sunset_only">закат %1$s</string>
-    <string name="tonight_quiet">Сегодня небо спокойное</string>
-    <string name="tonight_quiet_next">Далее: %1$s через %2$d дн.</string>
-    <string name="countdown_shower_peak">Максимум %1$s</string>
-    <string name="countdown_new_moon">Новолуние</string>
-    <string name="countdown_full_moon">Полнолуние</string>
-    <string name="announcement_dialog_dismiss">Закрыть</string>
-    <string name="announcement_dialog_open">Посмотреть</string>
-    <string name="announcement_dialog_continue">Продолжить</string>
+    <string name="notif_pass_title" tm_human="true">%1$s скоро пролетит над вами</string>
+    <string name="notif_pass_text" tm_human="true">Виден примерно с %1$s — выходите и дайте глазам привыкнуть к темноте</string>
+    <string name="notif_eclipse_title" tm_human="true">Скоро начнётся %1$s</string>
+    <string name="notif_eclipse_text" tm_human="true">Начнётся примерно в %1$s — стоит выйти на улицу</string>
+    <string name="satellite_name_iss" tm_human="true">МКС</string>
+    <string name="satellite_name_tiangong" tm_human="true">Тяньгун</string>
+    <string name="tonight_satellite_pass" tm_human="true">%2$s · %1$s</string>
+    <string name="moon_widget_set_time" tm_human="true">заход %1$s</string>
+    <string name="tonight_well_placed" tm_human="true">%1$s хорошо виден с %2$s</string>
+    <string name="tonight_shower_peak" tm_human="true">Максимум %1$s сегодня ночью</string>
+    <string name="tonight_shower_days" tm_human="true">Максимум %1$s через %2$d дн.</string>
+    <string name="tonight_new_moon" tm_human="true">Новолуние — самое тёмное небо месяца</string>
+    <string name="tonight_full_moon" tm_human="true">Сегодня полнолуние</string>
+    <string name="tonight_bright_moon" tm_human="true">Яркая Луна «засвечивает» слабые объекты</string>
+    <string name="notif_shower_title" tm_human="true">Сегодня ночью максимум %1$s</string>
+    <string name="notif_shower_direction" tm_human="true">Лучше всего после полуночи, смотрите на %1$s.</string>
+    <string name="notif_shower_dark_moon" tm_human="true">Тёмное безлунное небо — ждите до %1$d метеоров в час вдали от городской засветки.</string>
+    <string name="notif_shower_bright_moon" tm_human="true">Луна, освещённая на %1$d%%, скроет слабые метеоры — до %2$d в час при идеальном небе.</string>
+    <string name="notif_digest_title" tm_human="true">Сегодня стоит посмотреть на небо</string>
+    <string name="tonight_trailing_pass_peak" tm_human="true">Макс. %1$d°, блеск %2$.1f</string>
+    <string name="tonight_widget_header" tm_human="true">Сегодня · %1$s</string>
+    <string name="tonight_widget_sun_times" tm_human="true">закат %1$s · темно с %2$s</string>
+    <string name="tonight_widget_sunset_only" tm_human="true">закат %1$s</string>
+    <string name="tonight_quiet" tm_human="true">Сегодня небо спокойное</string>
+    <string name="tonight_quiet_next" tm_human="true">Далее: %1$s через %2$d дн.</string>
+    <string name="countdown_shower_peak" tm_human="true">Максимум %1$s</string>
+    <string name="countdown_new_moon" tm_human="true">Новолуние</string>
+    <string name="countdown_full_moon" tm_human="true">Полнолуние</string>
+    <string name="announcement_dialog_dismiss" tm_human="true">Закрыть</string>
+    <string name="announcement_dialog_open" tm_human="true">Посмотреть</string>
+    <string name="announcement_dialog_continue" tm_human="true">Продолжить</string>
     <string name="north_pole">СП</string>
     <string name="south_pole">ЮП</string>
     <string name="zenith">ЗЕНИТ</string>
@@ -594,13 +594,13 @@
     <string name="south">ЮГ</string>
     <string name="east">ВОСТОК</string>
     <string name="west">ЗАПАД</string>
-    <string name="ecliptic">Эклиптика</string>
-    <string name="moon_widget_label">Фаза Луны</string>
-    <string name="moon_widget_description">Фаза Луны, освещённость, время восхода и захода — обновляется ежедневно.</string>
-    <string name="tonight_widget_label">Небо этой ночью</string>
-    <string name="tonight_widget_description">Лучшее на небе этой ночью: планеты в удобном положении, метеорные потоки и лунные события — обновляется ежедневно.</string>
-    <string name="countdown_widget_label">Небесный отсчёт</string>
-    <string name="countdown_widget_description">Дни до следующего максимума метеорного потока или лунного события.</string>
-    <string name="share_invitation">Вселенная в кармане — получите Sky Map бесплатно</string>
-    <string name="share_text">Вселенная в кармане — получите Sky Map бесплатно: %1$s</string>
+    <string name="ecliptic" tm_human="true">Эклиптика</string>
+    <string name="moon_widget_label" tm_human="true">Фаза Луны</string>
+    <string name="moon_widget_description" tm_human="true">Фаза Луны, освещённость, время восхода и захода — обновляется ежедневно.</string>
+    <string name="tonight_widget_label" tm_human="true">Небо этой ночью</string>
+    <string name="tonight_widget_description" tm_human="true">Лучшее на небе этой ночью: планеты в удобном положении, метеорные потоки и лунные события — обновляется ежедневно.</string>
+    <string name="countdown_widget_label" tm_human="true">Небесный отсчёт</string>
+    <string name="countdown_widget_description" tm_human="true">Дни до следующего максимума метеорного потока или лунного события.</string>
+    <string name="share_invitation" tm_human="true">Вселенная в кармане — получите Sky Map бесплатно</string>
+    <string name="share_text" tm_human="true">Вселенная в кармане — получите Sky Map бесплатно: %1$s</string>
 </resources>
