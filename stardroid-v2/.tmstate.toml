@@ -2173,10 +2173,10 @@ version = 2
 "full_description.txt" = ["KIFxNZ7L ar:1DnE cs:cTK6 da:Vs84 de:PSXW el:WaCR en-GB:ES8- es:AhrN fa:Q5GK fr:DHwc hi:PsjM id:scaJ it:WCTC ja:u8Sw ko:oLRu ms:UxdP nb:MEFS nl:gKeO pl:kFlV sk:97zp sl:EjD5 sv:y2lF th:SExX tr:WlUA uk:kTbO zh-Hans:6ShH zh-Hant:AmWN"]
 
 [strings."playstore"."short_description.txt"]
-"short_description.txt" = ["6j5_ImhV ar:goDX cs:FTQP da:zC7x de:PvJs el:TEx7 en-GB= es:rbrk fa:A3Sd fr:lZHR hi:GWd0 id:L2uj it:2aFC ja:OYkL ko:hfNC ms:c4mK nb:dK6b nl:8QVp pl:lop- sk:wRQa sl:rnki sv:2VHr th:b-oO tr:XZct uk:5E-p zh-Hans:dJde zh-Hant:NWK_"]
+"short_description.txt" = ["6j5_ImhV ar:goDX cs:FTQP da:zC7x de:PvJs el:TEx7 en-GB=6j5_ es:rbrk fa:A3Sd fr:lZHR hi:GWd0 id:L2uj it:2aFC ja:OYkL ko:hfNC ms:c4mK nb:dK6b nl:8QVp pl:lop- sk:wRQa sl:rnki sv:2VHr th:b-oO tr:XZct uk:5E-p zh-Hans:dJde zh-Hant:NWK_"]
 
 [strings."playstore"."title.txt"]
-"title.txt" = ["WAuJHSZM ar= cs= da= de= el= en-GB= es= fa= fr= hi= id= it= ja= ko= ms= nb= nl= pl= sk= sl= sv= th= tr= uk= zh-Hans= zh-Hant="]
+"title.txt" = ["WAuJHSZM ar=WAuJ cs=WAuJ da=WAuJ de=WAuJ el=WAuJ en-GB=WAuJ es=WAuJ fa=WAuJ fr=WAuJ hi=WAuJ id=WAuJ it=WAuJ ja=WAuJ ko=WAuJ ms=WAuJ nb=WAuJ nl=WAuJ pl=WAuJ sk=WAuJ sl=WAuJ sv=WAuJ th=WAuJ tr=WAuJ uk=WAuJ zh-Hans=WAuJ zh-Hant=WAuJ"]
 
 [strings."shared-ui"."credits.xml"]
 "credits_body" = ["laP1rJ57 ar:0EcT cs:anSh cy:4jYy da:zKeI de:QMWj el:EOvn en-GB= es:ZvD1 fa:tWIL fr:3qUJ hi:x4CG id:gJ96 it:poBR ja:Dtdx ko:I3El ms:zOc1 nb:dSKi nl:Nb3J pl:NdKm pt:39Yt ru:r3cb sk:rdgG sl:OlRn sv:QrYm th:ncdc tr:pDl5 uk:QYHj zh-Hans:M1xh zh-Hant:nO7D"]
@@ -2206,7 +2206,7 @@ version = 2
 "help_search" = ["-vZiiPfu ar:M4mc cs:rIFT cy:u0E7 da:Ccqg de:knKs el:_INN en-GB:O7P7 es:jnOc fa:TLZQ fr:Mawl gl:sjjC hi:pN3J id:hw6f it:62cO ja:Ke4G ko:_2h_ ms:xkC- nb:deQQ nl:frIe pl:HMak pt:7ISs ru:4RzV sk:xL_q sl:K60z sv:FL0_ th:m47Z tr:egOJ uk:mQ3O zh-Hans:Czgj zh-Hant:d20L"]
 "help_sky_limit" = ["EoJ-UNkO ar:mgvK cs:Flgk cy:jmqF da:DFEj de:ugRQ el:znpN en-GB:AnSC es:uVkh fa:enrF fr:dEB0 hi:Byr8 id:hImo it:RVIk ja:3BJi ko:xwbY ms:sXeU nb:gg0m nl:CZnQ pl:VD1V pt:f20r sk:ocd2 sl:N8yJ sv:nJ71 th:-hhf tr:hI6Q uk:oYeZ zh-Hans:5e2i zh-Hant:Tt6_"]
 "help_support" = ["yuh1LHVM ar:g8MV cs:PaS5 cy:y64s da:oIp5 de:MJG- el:rfXB en-GB= es:LUOB fa:1TJs fr:FriA hi:htJB id:ywNT it:NrH8 ja:gasU ko:w3BE ms:xdDo nb:fWHZ nl:vaZs pl:hV0y pt:0wWQ sk:LCFy sl:7m5B sv:tkd5 th:vwl4 tr:2syT uk:zYOm zh-Hans:P-4k zh-Hant:Ep-W"]
-"help_time_travel" = ["ueqxmWK6 ar:D69g cs:Sy-O cy:ytDw da:wKUS de:Sqsl el:COht en-GB:ueqx es:5JgP fa:ITFS fr:woGj gl:qD29 hi:S3Zu id:6N1_ it:ZU5R ja:HpaZ ko:7Wki ms:qFyX nb:Vgxp nl:vFrs pl:5hnt pt:ZUvm ru:Gb9q sk:z4cD sl:UssN sv:XymO th:oNxR tr:mEo5 uk:1fbF zh-Hans:7wVh zh-Hant:Y6ft"]
+"help_time_travel" = ["ueqxmWK6 ar:D69g cs:Sy-O cy:ytDw da:wKUS de:Sqsl el:COht en-GB:CdJO es:5JgP fa:ITFS fr:woGj gl:qD29 hi:S3Zu id:6N1_ it:ZU5R ja:HpaZ ko:7Wki ms:qFyX nb:Vgxp nl:vFrs pl:5hnt pt:ZUvm ru:Gb9q sk:z4cD sl:UssN sv:XymO th:oNxR tr:mEo5 uk:1fbF zh-Hans:7wVh zh-Hant:Y6ft"]
 "help_tonight" = ["ClE9jEDj ar:s2Ji cs:vsbl cy:5H8R da:oFRE de:Xbj0 el:erCV en-GB= es:FFS5 fa:zwTx fr:S8P9 hi:9xDZ id:5EjN it:xHXV ja:vMtT ko:zd3u ms:8TNy nb:ztje nl:7cNj pl:yWTD pt:j0bo sk:Kst8 sl:LfoG sv:I5jp th:bBGK tr:jcXA uk:g1z9 zh-Hans:tbko zh-Hant:wl3y"]
 "help_troubleshooting" = ["ZODBly92 ar:5Wf_ cs:eMT8 cy:JuAf da:qjs1 de:0x1b el:DCed en-GB= es:ZJ_h fa:w-iC fr:Rgad gl:RTfL hi:Ba-i id:dxfP it:oyEU ja:n1Wp ko:mdfI ms:GsA9 nb:giX4 nl:6v9v pl:hvPE pt:v0TQ ru:lQf7 sk:M6PD sl:12_q sv:fBzg th:_Gw- tr:1xKB uk:olwv zh-Hans:CKjJ zh-Hant:gLxG"]
 "help_widgets" = ["yWBOSeR_ ar:NT5b cs:wxVc cy:aghn da:H8Ea de:-Jj_ el:wbDR en-GB= es:SSY3 fa:Elvc fr:nRTO hi:nRm8 id:D5OC it:9g4W ja:NT1Q ko:2A38 ms:Pij- nb:uYw3 nl:0IYv pl:YHG_ pt:YXzI ru:veXR sk:31k8 sl:RxnD sv:vmmG th:s2Tj tr:iUM5 uk:RkjL zh-Hans:8i4U zh-Hant:2Dpx"]
