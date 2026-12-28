@@ -5,7 +5,7 @@
 <h2>ความเป็นส่วนตัว</h2>
 <p><b>เราไม่รู้ว่าคุณคือใคร.</b> เรารวบรวมข้อมูลการใช้งานที่ไม่ระบุตัวตนเพื่อช่วยเราแก้ไขข้อบกพร่องและปรับปรุงฟีเจอร์ต่างๆ คุณสามารถยกเลิกได้ทุกเมื่อในเมนูการตั้งค่า</p>
 <h2>ความปลอดภัยและความรับผิดชอบ</h2>
-<p>Sky Map มีให้ "ตามสภาพ" ใช้งานอย่างปลอดภัย—เราไม่รับผิดชอบต่อความเสียหายหรือการบาดเจ็บใดๆ (เช่น อาการปวดคอ!) ที่เกิดจากการใช้แอปของคุณ</p>
+<p>Sky Map มีให้ \"ตามสภาพ\" ใช้งานอย่างปลอดภัย—เราไม่รับผิดชอบต่อความเสียหายหรือการบาดเจ็บใดๆ (เช่น อาการปวดคอ!) ที่เกิดจากการใช้แอปของคุณ</p>
 <h2>โอเพนซอร์ส</h2>
 <p>Sky Map เป็นผลงานจากความรัก คุณมีอิสระที่จะใช้ซอร์สโค้ดของเรา แต่โปรดเคารพแบรนด์และโลโก้ของเรา</p>
 <p>อ่านเอกสารทางกฎหมายฉบับเต็มได้ที่นี่: <a href="https://getskymap.app/terms">ข้อกำหนดและนโยบายความเป็นส่วนตัวฉบับเต็ม</a></p>]]></string>
@@ -13,7 +13,7 @@
     <!-- Rendered last on the terms screen, after the permissions notice, so the sentence the
          Accept button refers to is the final thing the user reads. -->
     <string name="eula_agree_line" translation_description="Closing line of the first-launch terms screen, immediately above the Accept button. Please do not change the markup"><![CDATA[<br/>
-<p>การคลิก "ยอมรับ" ถือว่าคุณยอมรับข้อกำหนดเหล่านี้</p>]]></string>
+<p>การคลิก \"ยอมรับ\" ถือว่าคุณยอมรับข้อกำหนดเหล่านี้</p>]]></string>
 
     <!--
       The access-permission notice (KISA / Korean Network Act art. 22-2, and good practice
