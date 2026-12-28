@@ -165,6 +165,8 @@ Practical notes from running it:
   from the same shell command: it matches the wrapper shell. Use `ps aux | grep "[t]m translate"`.
 - If a run is interrupted on purpose, `git checkout --` the partial locale files and
   `.tmstate.toml` before starting again.
+- `tm` takes any translation that changed without it for a person's, and won't retranslate it. After
+  a bulk edit made by a script or by Claude (a changed URL, say), run `tm accept --all`.
 - **Always run a string check straight after, before any long build.** `tm` has produced bad
   output that only the build catches:
   ```bash
