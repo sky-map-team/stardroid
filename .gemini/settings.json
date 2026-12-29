@@ -4,7 +4,7 @@
       "command": "npx",
       "args": [
         "-y",
-        "@mobilenext/mobile-mcp@latest"
+        "@mobilenext/mobile-mcp@1.0.24"
       ]
     }
   }
