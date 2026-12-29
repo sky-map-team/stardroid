@@ -10,6 +10,9 @@ on:
       - 'stardroid-v2/app-ios/**'
       - '.github/workflows/ios-build.yml'
 
+permissions:
+  contents: read
+
 jobs:
   ios-app:
     name: Xcode ${{ matrix.xcode }}
