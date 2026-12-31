@@ -1,6 +1,6 @@
 # AR share still vs. drawn sky — investigation notes
 
-Working notes from 2026-11-21/22. Status: **in progress**. Written so the work can resume
+Working notes from 2026-11-21/22. Status: **in progress**; latest under "Status 31 Dec 2026". Written so the work can resume
 from a cold start. Related design doc: [`design/camera-ar-mode.md`](design/camera-ar-mode.md).
 
 Branch `feature/ar-photo-debug-stamp`, worktree `.worktrees/stardroid-iota`
@@ -27,6 +27,7 @@ with no meaningful rotation (≤ ~3°).
 | Orion, zoomed-in map | 1.14 | Betelgeuse–Rigel |
 | Orion, wide, night on, noisy | **1.245** | Betelgeuse–Rigel; Sirius then *predicted* within ~5 px, so it is not a fit error |
 | Jupiter/Mars/Regulus/Algieba, after midnight, night on | 1.11–1.13 | several pairs agree |
+| Xiaomi 13T Pro (tester), Orion–Sirius, night on, 4 shots | **0.99** | scale matches; see "Xiaomi 13T Pro result" |
 | Indoor, Sky Map plain vs night still | **1.01** | same scale: the night extension is not the cause |
 | Indoor, Sky Map plain vs stock camera 1× | **1.15–1.18** | TV, tissue box and mug all scale by the same factor, so it is a real FOV difference, not parallax from moving the phone |
 
@@ -91,6 +92,78 @@ Other Pixel 5 observations: Jupiter sat ~1.4 deg right of the map's position in 
 (0.9-2.5 deg across shots, varying) while drift was only 0.1-0.4 deg, so it looks like
 compass error, which drag-to-match corrects. Plain stills are capped at ~1/28 s (ISO 3.5-7k)
 and stars barely register at zoom 1.0-1.77; at zoom 3.27 the sky is grainy but Jupiter shows.
+
+### Xiaomi 13T Pro result (user tester, 14 Dec 2026, Dawn beta 2.6.0)
+
+Four stamped share images from a tester's phone (model code `23078PND5G`, API 36), taken
+21:51–21:52 UTC looking SE (Az ≈ 138°, Alt ≈ +28–31°) at Orion/Canis Major from a hazy, lit
+suburban spot. Two side-by-side, two overlay. Measured by eye from downscaled images, so
+±0.5° on offsets and ±1–2% on scale.
+
+Stamp: sensor 9.99x7.5 mm, focal 6.92 mm, still 3072x4096 → 1536x2048, crop 921x2048 (60% of
+width), `lens@1x 36.0`, zoom 1.00, `img cropRect` full frame, sensor→buffer identity,
+`scaler crop n/a (extension session)`, `ext=night` with `camerax: night; platform: night`.
+The night extension takes **1.5–1.8 s** here (6–7 s on the Pixel 9 Pro).
+
+- **Scale matches.** Sirius–Betelgeuse separation, still ÷ map: 0.986–0.993 in all four
+  shots (assuming the two stars were identified correctly in the still). The
+  60% crop of the 7.5 mm side gives exactly 36.0°, and the vertical (≈ 71.7°) agrees between
+  camera and a rectilinear map. So the **~15% tighter still seen on the Pixel 9 Pro is not
+  universal**: this phone's night extension shows the sky at the sensor-derived FOV. The
+  Pixel's pipeline (or its stamp inputs) is the odd one out.
+- **Azimuth offset, camera right of map** (reported Az too high by this much), no drag
+  alignment in any shot (`drag az +0.0 sensor`): shot 1 (decl off, still held) ≈ 0.6°;
+  shot 2 (decl off, `MOVED`) ≈ 1.7°; shots 3 and 4 (decl **on**, +2.5°) ≈ 4–5° and ≈ 3.7°.
+  Altitude within ≈ 1°.
+- **What `decl` is.** The stamp's `decl` is the WMM magnetic declination at the user's location
+  with "magnetic correction" on, or 0 with it off (`MapViewModel.declinationFor`), shown
+  *without* the drag offset. The tester toggled that setting between shots 2 and 3; nothing
+  was dragged.
+- **Reading it.** 1–5° is within normal phone-compass error (see `sensor-correction-model.md`),
+  so the offset on its own is not alarming. The point of interest is that switching the
+  correction on moved the offset the *wrong* way by about the declination (+2.5°). With two
+  shots per setting, a balcony full of rebar and no way to know the true heading, that is
+  weak evidence for a sign or double-application bug and it could equally be a local anomaly.
+  A cheap check: re-shoot on/off at a second heading, away from buildings, and read the sign
+  convention in `SkyModel.localFrame`.
+- **Motion is not the cause of the offset.** `moved dAz` was +1.63 (shot 2) and −0.96 / −1.04
+  (shots 3, 4) but the offset was to the right in all four. The `track` lines do show the
+  phone still drifting up to ~1.6° during the 1.5–1.8 s capture in shots 2–4; shot 1
+  (`moved` −0.25/−0.37) is the cleanest.
+- **Night extension works and is fast** on this phone; luma 7–8%, scrim 0, stars to roughly
+  mag 3–4 visible through light pollution. `subj dist` is n/a (JPEG has no exposure tags), so
+  focus quality on stars is still unknown.
+- Overlay label collisions seen again: Aldebaran/Hyades, Arneb/Lepus, Saiph/−10°.
+
+### Galaxy S26 Ultra result (user tester, 14 Dec 2026, Dawn beta 2.6.0, Android 17)
+
+Two stamped shots (`SM-S948B`, API 37, Italian UI), Orion/Canis Major at Az ≈ 146–151°,
+Alt ≈ +32–37°, from a balcony, 22:22 UTC (side by side) and 22:33 UTC (overlay). Reading
+done by cropping the side-by-side shot and matching Betelgeuse, Rigel, the belt and Sirius by
+eye (±~10 px at 945 px wide, ≈ ±0.4°).
+
+Stamp: sensor 9.792x7.344 mm, focal 6.5 mm (EXIF agrees: 6.5 mm, 23 mm-eq, f/1.4), still
+4080x3060 rot90 → 1536x2048, crop 945x2048 (62%), `lens@1x 38.3` (matches the sensor maths),
+`img cropRect` full frame, identity transform, `ext=night` (extension offers night, bokeh,
+face), capture **6.4–6.7 s**, EXIF 1/4 s ISO 1600. `subj dist n/a` so focus on stars is still
+unverified, but the stars are sharp and Orion's sword is resolved in a lit suburb.
+
+- **Scale:** the still is ≈ **1.06–1.08x tighter** than the map (Betelgeuse–Sirius,
+  Betelgeuse–Rigel, belt–Sirius). Between the Xiaomi (0.99) and the Pixel 9 Pro (1.11–1.25).
+- **Azimuth:** the still's stars sit ≈ **250–290 px left of the map's (≈ 10–13°)**, *after* the
+  tester's drag alignment (`drag az -2.7 alt +3.8`, same in both shots; decl +3.9 on). The
+  opposite direction to the Xiaomi, so the Xiaomi's "decl made it worse" reading does not
+  generalise: a one-sided declination bug would push both phones the same way. Compass
+  error (balcony metal, heading-dependent) fits better. Altitude: stars ≈ 1.5–5° higher in
+  the still than the map.
+- **Apparent rotation ≈ 7°** between the star pattern in the still and the map. An 11° azimuth
+  shift at Alt 32° turns a pattern by roughly 11 × sin 32° ≈ 6°, so most of it is the azimuth
+  error. The map horizon is drawn tilted 2.5° (stamp roll +2.7) while the still's rooflines
+  look level, so the roll sensor may carry a couple of degrees of its own.
+- **Open:** how the tester dragged (against the live preview or the stamp's map?) and whether
+  the live preview showed the same 10°. If preview and still agree after a drag and then the
+  still is 10° off, something differs between the two paths; if the drag was against the map
+  only, it just says nothing about the still.
 
 ### Reference: the stock camera frame
 
@@ -189,7 +262,7 @@ is marked `TODO(ar-debug-stamp)` for removal.
 Lines, top to bottom: app version and device; UTC and capture duration (plus `SKY TIME` if time
 travel shifts the sky clock); magnetic declination (no location); RA/Dec, Az/Alt, roll;
 drag-to-align offsets and sensor/manual frame; `moved dAz/dAlt` before→after (`MOVED` over
-0.5°); **`track`** (up to five pose samples through the capture, time:dAz/dAlt from the start);
+0.5°); **`track`** (up to five pose samples through the capture, time:dAz/dAlt/dRoll from the start);
 map FOV rendered, lens FOV at 1×, zoom, expected lens/zoom, bitmap size, px/deg; still path
 (`auto`, `auto (manual kept)`, `night`, `night failed -> auto`, `auto (night unavailable)`) and extension mode;
 source size, rotation, share size and the centre-crop (% of width kept); camera-reported zoom
@@ -206,7 +279,17 @@ Diagnostics (EXIF read, result callback, result wait, the stamp report) and the
 "manual options kept on the still" behaviour run only while the stamp is on; with it off the
 plain still drops manual options and lets AE settle, as before.
 
-## 7. Test plan (not yet done — cloudy night)
+## 7. Test plan and what we need from testers
+
+**Ask for beta testers** (they only have the share button and the stamp switch): on a clear
+night, phone propped or braced, stamp on, side-by-side layout, **Night on**, a target with two
+bright, widely separated stars (Orion + Sirius). Take the same view at **1×, 2× and 3–5×
+zoom**, plus one shot of a second target well away from the first. Say whether they used
+drag-to-align (and against what), and share the images unedited. The zoom set is what tells
+us whether the scale factor is constant per device or moves with zoom; nothing so far has
+been shot above 1× except on the Pixels.
+
+Lab plan (our own phones):
 
 Same aim for each, phone propped, **no drag** (reset alignment first), side-by-side layout,
 stamp on. Targets with two bright, widely separated stars (Orion + Sirius, or Jupiter +
@@ -225,6 +308,38 @@ cause of the 15% (fix: derive the real still FOV and crop the map to match, or f
 stream). If crop fields are full-frame and the ratio persists, revisit hypothesis 4/5. An
 indoor repeat with the phone **not moved** between the stock and Sky Map shots would give a
 cleaner stock-vs-plain comparison than the first one did.
+
+### Status 18 Dec 2026 (to resume from a cold start)
+
+- Waiting on **stamped Pixel 9 Pro shots** (Orion at 1× and 2×, plus a second target): the 21
+  stampless shares in `~/Downloads` (`sky_map_1794*`, `sky_map_1795*`) could not be solved.
+  Enable "Debug stamp on shared image" under Night photo.
+- Branch `feature/ar-stamp-roll-track`: roll added to the stamp's `track` line, and these notes.
+
+### Status 31 Dec 2026: stamped shots solved
+
+14 stamped Pixel 9 Pro night shots (2.8.0 beta) and one Galaxy S26 Ultra share (2.6.0 beta).
+Measured by matching the stars in each photo to the catalog.
+
+**Pixel 9 Pro scale (photo ÷ overlay)**
+
+| Zoom | Ratio |
+|---|---|
+| 0.95× (ultrawide, 2.0 mm) | 1.23 |
+| 1.0× to 3.45× (main) | 1.12–1.19, median 1.155 |
+
+One correction per lens should do. At 1× the real short-side FOV is about 30.8°, not 35.3°.
+All shots were Night mode, so whether Night mode causes the magnification is still untested.
+
+**S26 Ultra:** scale 1.00. Heading about 26° out. The stamped correction of −16.1° altitude
+caused the whole vertical error: the sensor altitude alone was within 0.3° of the stars.
+
+**Compass (Pixel):** sideways error −7° to +8°, vertical within about 2°, and it changed by about
+7° between two shots 21 s apart. A stored per-phone offset cannot fix this.
+
+**Saved alignment correction.** It persists across sessions and applies to the sensor sky view
+generally, not just AR, so a stale one can leave the user with a wrong map. Proposal: stop
+persisting it, and clear it when a new session starts (PR 1706).
 
 ## 8. Next steps (ordered)
 

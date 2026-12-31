@@ -171,6 +171,7 @@ class ArStampTest {
                     epochMillis = pointing.epochMillis + i * 1_000L,
                     azDeg = pointing.azDeg + i * 0.5,
                     altDeg = pointing.altDeg - i * 0.25,
+                    rollDeg = pointing.rollDeg + i * 0.25,
                 )
             }
         val lines =
@@ -186,7 +187,8 @@ class ArStampTest {
             )
         assertThat(
             lines.contains(
-                "track 0.0s:+0.0/+0.0 2.0s:+1.0/-0.5 4.0s:+2.0/-1.0 6.0s:+3.0/-1.5 8.0s:+4.0/-2.0",
+                "track 0.0s:+0.0/+0.0/+0.0 2.0s:+1.0/-0.5/+0.5 4.0s:+2.0/-1.0/+1.0 " +
+                    "6.0s:+3.0/-1.5/+1.5 8.0s:+4.0/-2.0/+2.0",
             ),
         ).isTrue()
     }
