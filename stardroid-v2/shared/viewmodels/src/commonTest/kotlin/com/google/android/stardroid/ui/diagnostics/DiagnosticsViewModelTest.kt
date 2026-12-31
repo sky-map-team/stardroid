@@ -21,11 +21,11 @@ import com.google.android.stardroid.math.Matrix3
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.math.rotationMatrix
 import com.google.android.stardroid.render.api.SkyCamera
-import com.google.android.stardroid.sensors.COMPASS_SILENT_AFTER_MILLIS
 import com.google.android.stardroid.sensors.FakeSensorStatusSource
 import com.google.android.stardroid.sensors.MagneticDeclinationSource
 import com.google.android.stardroid.sensors.OrientationSample
 import com.google.android.stardroid.sensors.OrientationSource
+import com.google.android.stardroid.sensors.SENSOR_SILENT_AFTER_MILLIS
 import com.google.android.stardroid.sensors.SensorAccuracy
 import com.google.android.stardroid.sensors.SensorKind
 import com.google.android.stardroid.sensors.SensorPath
@@ -150,7 +150,7 @@ class DiagnosticsViewModelTest {
             runCurrent()
             assertThat(magnetometer.value).isEqualTo(SensorRow.Present(reading = null))
 
-            advanceTimeBy(COMPASS_SILENT_AFTER_MILLIS + 1)
+            advanceTimeBy(SENSOR_SILENT_AFTER_MILLIS + 1)
             runCurrent()
 
             assertThat(magnetometer.value).isEqualTo(SensorRow.NoData)
@@ -168,7 +168,7 @@ class DiagnosticsViewModelTest {
             val reading = SensorReading(SensorAccuracy.HIGH, listOf(10f, -4f, 33f))
             sensors.emit(SensorKind.MAGNETOMETER, reading)
 
-            advanceTimeBy(COMPASS_SILENT_AFTER_MILLIS + 1)
+            advanceTimeBy(SENSOR_SILENT_AFTER_MILLIS + 1)
             runCurrent()
 
             assertThat(magnetometer.value).isEqualTo(SensorRow.Present(reading))

@@ -92,36 +92,39 @@ class CompassCalibrationViewModel(
             launch { checkForSilentCompass() }
             val readings =
                 sensorStatus.readings(SensorKind.MAGNETOMETER).onEach {
-                    if (it.accuracy == SensorAccuracy.HIGH) currentReminder.value = null
+                    // Any reading at all means a not-responding compass has recovered.
+                    if (it.accuracy == SensorAccuracy.HIGH ||
+                        currentReminder.value == CompassReminder.NOT_RESPONDING
+                    ) {
+                        currentReminder.value = null
+                    }
                 }
             monitor.warnings(readings).collect { raiseReminder() }
         }
     }
 
     /**
-     * Once per session, tells the user a listed-but-silent compass isn't responding. Phones with
-     * no compass are [CompassLiveness.ABSENT] and never hear of it; a compass that never answers
-     * is announced at most [MAX_SILENT_NOTICES] times until it next works. Independent of
-     * the low-accuracy reminders switch: this is a fault, not a calibration nudge.
+     * Once per session, tells the user a listed-but-silent compass isn't responding, at most
+     * [MAX_SILENT_NOTICES] times until it next works. Independent of the low-accuracy reminders
+     * switch: this is a fault, not a calibration nudge.
      */
     private suspend fun checkForSilentCompass() {
         if (checkedForSilentCompass) return
-        when (sensorStatus.compassLiveness()) {
-            CompassLiveness.LIVE -> {
-                checkedForSilentCompass = true
+        val liveness = sensorStatus.compassLiveness()
+        // Couldn't tell; the map re-runs this when it next starts monitoring.
+        if (liveness == CompassLiveness.UNKNOWN) return
+        checkedForSilentCompass = true
+        when (liveness) {
+            CompassLiveness.LIVE ->
                 if (settings.silentCompassNotices.first() != 0) settings.setSilentCompassNotices(0)
-            }
             CompassLiveness.SILENT -> {
-                checkedForSilentCompass = true
                 val shown = settings.silentCompassNotices.first()
                 if (shown >= MAX_SILENT_NOTICES) return
                 if (currentReminder.value != null) return
                 settings.setSilentCompassNotices(shown + 1)
                 currentReminder.value = CompassReminder.NOT_RESPONDING
             }
-            CompassLiveness.ABSENT -> checkedForSilentCompass = true
-            // Couldn't tell; the map re-runs this when it next starts monitoring.
-            CompassLiveness.UNKNOWN -> Unit
+            else -> Unit
         }
     }
 
@@ -142,8 +145,7 @@ class CompassCalibrationViewModel(
     fun dismissReminder() {
         val reminder = currentReminder.value ?: return
         currentReminder.value = null
-        // A not-responding notice isn't a low-accuracy one: closing it mustn't count toward
-        // offering to stop those.
+        // Not a low-accuracy notice: don't count it toward OFFER_STOP.
         if (reminder == CompassReminder.NOT_RESPONDING) return
         snoozed = true
         viewModelScope.launch {

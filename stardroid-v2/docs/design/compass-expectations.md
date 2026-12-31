@@ -224,8 +224,9 @@ absent (`getDefaultSensor` returned it), so it needed its own treatment:
 - **Snackbar:** "Your phone's compass isn't responding. Restarting your phone usually fixes
   this." with a close button and no Show me, since the Compass screen can't help.
 - **No spam.** A phone with no compass is *absent* and never sees it. The notice shows once
-  per session, at most twice in total until the compass next delivers (which resets the count),
-  and independent of the Stop reminders switch (a fault, not a calibration nudge). Closing it doesn't count toward C4.
+  per session and at most twice in total until the compass next delivers (which resets the
+  count). It is independent of the Stop reminders switch (a fault, not a calibration nudge),
+  and closing it doesn't count toward C4. It clears itself if the compass starts delivering.
 
 *Implemented:* the count is `Settings.silentCompassNotices`. No analytics event, so the
 privacy policy is unchanged.

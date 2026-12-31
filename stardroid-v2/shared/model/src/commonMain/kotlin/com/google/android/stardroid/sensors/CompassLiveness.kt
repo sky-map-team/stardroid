@@ -34,16 +34,20 @@ enum class CompassLiveness {
  * control: a silent compass only counts as stuck when a sibling sensor proves events can flow.
  */
 suspend fun SensorStatusSource.compassLiveness(
-    timeoutMillis: Long = COMPASS_SILENT_AFTER_MILLIS,
+    timeoutMillis: Long = SENSOR_SILENT_AFTER_MILLIS,
 ): CompassLiveness {
     if (!hasSensor(SensorKind.MAGNETOMETER)) return CompassLiveness.ABSENT
     return coroutineScope {
         val compass = async { delivers(SensorKind.MAGNETOMETER, timeoutMillis) }
         val control = async { delivers(SensorKind.ACCELEROMETER, timeoutMillis) }
-        when {
-            compass.await() -> CompassLiveness.LIVE
-            control.await() -> CompassLiveness.SILENT
-            else -> CompassLiveness.UNKNOWN
+        if (compass.await()) {
+            // No need to wait out the control's timeout, or hold its listener.
+            control.cancel()
+            CompassLiveness.LIVE
+        } else if (control.await()) {
+            CompassLiveness.SILENT
+        } else {
+            CompassLiveness.UNKNOWN
         }
     }
 }
@@ -56,5 +60,5 @@ private suspend fun SensorStatusSource.delivers(
         readings(kind).firstOrNull()
     } != null
 
-/** Real sensors answer within milliseconds of registering; this is generous for slow hubs. */
-const val COMPASS_SILENT_AFTER_MILLIS = 5_000L
+/** Generous for slow sensor hubs; not yet measured on devices. */
+const val SENSOR_SILENT_AFTER_MILLIS = 5_000L

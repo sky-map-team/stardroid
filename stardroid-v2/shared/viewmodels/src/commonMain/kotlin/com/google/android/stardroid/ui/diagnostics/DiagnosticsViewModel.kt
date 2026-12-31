@@ -22,9 +22,9 @@ import com.google.android.stardroid.location.LocationState
 import com.google.android.stardroid.math.RaDec
 import com.google.android.stardroid.render.api.RendererInfo
 import com.google.android.stardroid.render.api.SkyCamera
-import com.google.android.stardroid.sensors.COMPASS_SILENT_AFTER_MILLIS
 import com.google.android.stardroid.sensors.MagneticDeclinationSource
 import com.google.android.stardroid.sensors.OrientationSource
+import com.google.android.stardroid.sensors.SENSOR_SILENT_AFTER_MILLIS
 import com.google.android.stardroid.sensors.SensorKind
 import com.google.android.stardroid.sensors.SensorPath
 import com.google.android.stardroid.sensors.SensorReading
@@ -81,7 +81,7 @@ sealed class SensorRow {
 
     data class Present(val reading: SensorReading?) : SensorRow()
 
-    /** Listed and registered, but silent past [COMPASS_SILENT_AFTER_MILLIS]: a hung driver. */
+    /** Listed and registered, but silent past [SENSOR_SILENT_AFTER_MILLIS]: a hung driver. */
     data object NoData : SensorRow()
 }
 
@@ -224,21 +224,23 @@ class DiagnosticsViewModel(
                 MutableStateFlow(SensorRow.Absent)
             } else {
                 channelFlow<SensorRow> {
-                    var delivered = false
                     // Light reports only on change, so its silence means nothing.
-                    if (kind != SensorKind.LIGHT) {
-                        launch {
-                            delay(COMPASS_SILENT_AFTER_MILLIS)
-                            if (!delivered) send(SensorRow.NoData)
+                    val silenceTimer =
+                        if (kind == SensorKind.LIGHT) {
+                            null
+                        } else {
+                            launch {
+                                delay(SENSOR_SILENT_AFTER_MILLIS)
+                                send(SensorRow.NoData)
+                            }
                         }
-                    }
                     sensorStatus
                         .readings(kind)
                         // Runs on every raw event, ahead of the sample() below, so the rate
                         // tracker sees the sensor's real arrival cadence rather than one sample
                         // every UPDATE_PERIOD_MILLIS.
                         .onEach {
-                            delivered = true
+                            silenceTimer?.cancel()
                             sensorRateAccumulators.getValue(kind).recordEvent(wallClockMillis())
                         }
                         // Sensors can report far faster than the eye can read; match the polled

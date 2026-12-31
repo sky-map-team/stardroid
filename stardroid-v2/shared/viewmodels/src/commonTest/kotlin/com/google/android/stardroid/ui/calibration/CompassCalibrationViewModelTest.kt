@@ -11,8 +11,8 @@ package com.google.android.stardroid.ui.calibration
 
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.FakeAnalytics
-import com.google.android.stardroid.sensors.COMPASS_SILENT_AFTER_MILLIS
 import com.google.android.stardroid.sensors.FakeSensorStatusSource
+import com.google.android.stardroid.sensors.SENSOR_SILENT_AFTER_MILLIS
 import com.google.android.stardroid.sensors.SensorAccuracy
 import com.google.android.stardroid.sensors.SensorAccuracyMonitor
 import com.google.android.stardroid.sensors.SensorKind
@@ -313,7 +313,7 @@ class CompassCalibrationViewModelTest {
         )
 
     private fun TestScope.runPastSilenceTimeout() {
-        advanceTimeBy(COMPASS_SILENT_AFTER_MILLIS + 1)
+        advanceTimeBy(SENSOR_SILENT_AFTER_MILLIS + 1)
         runCurrent()
     }
 
@@ -400,6 +400,44 @@ class CompassCalibrationViewModelTest {
             runPastSilenceTimeout()
 
             assertThat(settings.silentCompassNoticesState.value).isEqualTo(0)
+            monitor.cancel()
+        }
+
+    @Test
+    fun `a compass that recovers and fails again is announced again`() =
+        testScope.runTest {
+            settings.silentCompassNoticesState.value =
+                CompassCalibrationViewModel.MAX_SILENT_NOTICES
+            reportAccuracy(SensorAccuracy.HIGH)
+            val monitor = monitor()
+            runPastSilenceTimeout()
+            monitor.cancel()
+
+            val silent = FakeSensorStatusSource()
+            silent.emit(
+                SensorKind.ACCELEROMETER,
+                SensorReading(SensorAccuracy.HIGH, listOf(0f, 9.8f, 0f)),
+            )
+            val later = CompassCalibrationViewModel(silent, settings, nowMillis = { nowMillis })
+            val laterMonitor = launch { later.monitorLowAccuracy() }
+            runPastSilenceTimeout()
+
+            assertThat(later.reminder.value).isEqualTo(CompassReminder.NOT_RESPONDING)
+            laterMonitor.cancel()
+        }
+
+    @Test
+    fun `the not-responding notice clears when the compass starts delivering`() =
+        testScope.runTest {
+            accelerometerRuns()
+            val monitor = monitor()
+            runPastSilenceTimeout()
+            assertThat(viewModel.reminder.value).isEqualTo(CompassReminder.NOT_RESPONDING)
+
+            reportAccuracy(SensorAccuracy.MEDIUM)
+            runCurrent()
+
+            assertThat(viewModel.reminder.value).isNull()
             monitor.cancel()
         }
 }
