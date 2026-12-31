@@ -24,6 +24,7 @@ import com.google.android.stardroid.render.api.RendererInfo
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.sensors.MagneticDeclinationSource
 import com.google.android.stardroid.sensors.OrientationSource
+import com.google.android.stardroid.sensors.SENSOR_SILENT_AFTER_MILLIS
 import com.google.android.stardroid.sensors.SensorKind
 import com.google.android.stardroid.sensors.SensorPath
 import com.google.android.stardroid.sensors.SensorReading
@@ -42,6 +43,7 @@ import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.channelFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.flow.flowOn
@@ -78,6 +80,9 @@ sealed class SensorRow {
     data object Absent : SensorRow()
 
     data class Present(val reading: SensorReading?) : SensorRow()
+
+    /** Listed and registered, but silent past [SENSOR_SILENT_AFTER_MILLIS]: a hung driver. */
+    data object NoData : SensorRow()
 }
 
 /** The 500 ms snapshot of everything the diagnostics screen polls (v1's update runnable). */
@@ -218,16 +223,31 @@ class DiagnosticsViewModel(
             if (!sensorStatus.hasSensor(kind)) {
                 MutableStateFlow(SensorRow.Absent)
             } else {
-                sensorStatus
-                    .readings(kind)
-                    // Runs on every raw event, ahead of the sample() below, so the rate
-                    // tracker sees the sensor's real arrival cadence rather than one sample
-                    // every UPDATE_PERIOD_MILLIS.
-                    .onEach { sensorRateAccumulators.getValue(kind).recordEvent(wallClockMillis()) }
-                    // Sensors can report far faster than the eye can read; match the polled
-                    // snapshot's cadence instead of recomposing on every raw sample.
-                    .sample(UPDATE_PERIOD_MILLIS)
-                    .map<SensorReading, SensorRow> { SensorRow.Present(it) }
+                channelFlow<SensorRow> {
+                    // Light reports only on change, so its silence means nothing.
+                    val silenceTimer =
+                        if (kind == SensorKind.LIGHT) {
+                            null
+                        } else {
+                            launch {
+                                delay(SENSOR_SILENT_AFTER_MILLIS)
+                                send(SensorRow.NoData)
+                            }
+                        }
+                    sensorStatus
+                        .readings(kind)
+                        // Runs on every raw event, ahead of the sample() below, so the rate
+                        // tracker sees the sensor's real arrival cadence rather than one sample
+                        // every UPDATE_PERIOD_MILLIS.
+                        .onEach {
+                            silenceTimer?.cancel()
+                            sensorRateAccumulators.getValue(kind).recordEvent(wallClockMillis())
+                        }
+                        // Sensors can report far faster than the eye can read; match the polled
+                        // snapshot's cadence instead of recomposing on every raw sample.
+                        .sample(UPDATE_PERIOD_MILLIS)
+                        .collect { send(SensorRow.Present(it)) }
+                }
                     .stateIn(
                         viewModelScope,
                         // A short timeout survives config-change recomposition without

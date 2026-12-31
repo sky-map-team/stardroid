@@ -210,6 +210,30 @@ error this design talks about — a constant compass yaw offset — but it lives
 has not launched. When it does, the Compass screen's card gains a last line ("Still off? Line
 the sky up yourself") linking to it. Not in scope now.
 
+### C10. A compass that is listed but silent
+
+A magnetometer that Android lists but that delivers no events is a hung driver, not a
+missing sensor; a reboot clears it. It is neither low accuracy (no event carries a level) nor
+absent (`getDefaultSensor` returned it), so it needed its own treatment:
+
+- **Detection** (`compassLiveness`): after the map starts monitoring, listen for 5 seconds. The
+  compass is *silent* only if it sent nothing **and** the accelerometer did, which proves events
+  can flow. Both silent (sensors switched off, an emulator) is *unknown* and blames nothing.
+- **Diagnostics:** the row reads **No data** in red, apart from **Absent** in grey. Light is
+  exempt: it reports only on change.
+- **Snackbar:** "Your phone's compass isn't responding. Restarting your phone usually fixes
+  this." with a close button and no Show me, since the Compass screen can't help.
+- **No spam.** A phone with no compass is *absent* and never sees it. The notice shows once
+  per session and at most twice in total until the compass next delivers (which resets the
+  count). It is independent of the Stop reminders switch (a fault, not a calibration nudge),
+  and closing it doesn't count toward C4. It clears itself if the compass starts delivering.
+
+*Implemented:* behind the Remote Config flag `silent_compass_notice_enabled`
+(`Experiment.SILENT_COMPASS_NOTICE`), on by default, as a kill switch: the 5-second threshold
+can't be tried on every phone's sensor hub. Off, the check registers no listeners. The No data
+row is not gated. The count is `Settings.silentCompassNotices`. No analytics event, so the
+privacy policy is unchanged.
+
 ---
 
 ## 2. Strings

@@ -201,6 +201,16 @@ class DataStoreSettingsTest {
         }
 
     @Test
+    fun silentCompassNoticesRoundTrip() =
+        runTest {
+            val settings =
+                DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
+            assertThat(settings.silentCompassNotices.first()).isEqualTo(0)
+            settings.setSilentCompassNotices(2)
+            assertThat(settings.silentCompassNotices.first()).isEqualTo(2)
+        }
+
+    @Test
     fun theOldDontShowCalibrationDialogOptOutReadsAsRemindersStopped() =
         runTest {
             val store = settingsDataStore(path, CoroutineScope(Dispatchers.IO))

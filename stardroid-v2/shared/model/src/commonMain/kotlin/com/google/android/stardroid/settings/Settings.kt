@@ -327,6 +327,14 @@ interface Settings {
     suspend fun setCompassReminderDismissals(count: Int)
 
     /**
+     * How many "compass isn't responding" notices have been shown since the compass last worked.
+     * Caps the notice for a phone whose compass is listed but never answers; reset on recovery.
+     */
+    val silentCompassNotices: Flow<Int>
+
+    suspend fun setSilentCompassNotices(count: Int)
+
+    /**
      * Whether usage statistics are collected (v1's `enable_analytics`). The default is
      * per-flavor, as in v1: opted in on gms, permanently false on fdroid (whose analytics
      * edge is a no-op regardless).

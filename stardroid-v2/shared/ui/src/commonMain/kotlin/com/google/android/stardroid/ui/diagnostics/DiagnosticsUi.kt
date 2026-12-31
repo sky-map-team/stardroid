@@ -130,6 +130,7 @@ import com.google.android.stardroid.ui.resources.diagnostics_section_orientation
 import com.google.android.stardroid.ui.resources.diagnostics_section_recent_log
 import com.google.android.stardroid.ui.resources.diagnostics_section_sensors
 import com.google.android.stardroid.ui.resources.diagnostics_sensor_absent
+import com.google.android.stardroid.ui.resources.diagnostics_sensor_no_data
 import com.google.android.stardroid.ui.resources.diagnostics_sensor_rate_format
 import com.google.android.stardroid.ui.resources.diagnostics_share
 import com.google.android.stardroid.ui.resources.diagnostics_share_subject
@@ -819,6 +820,7 @@ private fun rangeText(
 private fun sensorText(row: SensorRow): String =
     when (row) {
         is SensorRow.Absent -> stringResource(Res.string.diagnostics_sensor_absent)
+        is SensorRow.NoData -> stringResource(Res.string.diagnostics_sensor_no_data)
         is SensorRow.Present -> row.reading?.values?.joinToString(",") { twoPlaces(it) } ?: ""
     }
 
@@ -849,6 +851,7 @@ private fun sensorColor(
 ): Color =
     when (row) {
         is SensorRow.Absent -> colors.absent
+        is SensorRow.NoData -> colors.bad
         is SensorRow.Present ->
             when (row.reading?.accuracy) {
                 SensorAccuracy.HIGH -> colors.good

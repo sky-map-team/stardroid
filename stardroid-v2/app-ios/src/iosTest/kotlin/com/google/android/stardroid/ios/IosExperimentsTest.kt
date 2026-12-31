@@ -18,6 +18,7 @@ class IosExperimentsTest {
     private class Server(
         private val cloudForecast: Boolean? = null,
         private val milkyWay: Boolean? = null,
+        private val silentCompass: Boolean? = null,
     ) : FlagSource {
         override val canFetch = true
 
@@ -25,6 +26,7 @@ class IosExperimentsTest {
             when (key) {
                 Experiment.CLOUD_FORECAST.key -> cloudForecast
                 Experiment.MILKY_WAY.key -> milkyWay
+                Experiment.SILENT_COMPASS_NOTICE.key -> silentCompass
                 else -> null
             }
 
@@ -45,6 +47,15 @@ class IosExperimentsTest {
         assertThat(
             iosExperiments(Server(cloudForecast = true)).isEnabled(Experiment.CLOUD_FORECAST),
         ).isTrue()
+    }
+
+    @Test
+    fun theSilentCompassNoticeIsOnUntilTheServerTurnsItOff() {
+        assertThat(iosExperiments(Server()).isEnabled(Experiment.SILENT_COMPASS_NOTICE)).isTrue()
+        assertThat(
+            iosExperiments(Server(silentCompass = false))
+                .isEnabled(Experiment.SILENT_COMPASS_NOTICE),
+        ).isFalse()
     }
 
     // On only while it is tested. To switch it off, change ExperimentConfig.MILKY_WAY_DEFAULT,

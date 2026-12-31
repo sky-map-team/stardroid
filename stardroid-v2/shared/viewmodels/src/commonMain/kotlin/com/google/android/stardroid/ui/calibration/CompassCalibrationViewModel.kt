@@ -14,11 +14,14 @@ import androidx.lifecycle.viewModelScope
 import com.google.android.stardroid.analytics.Analytics
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.NoOpAnalytics
+import com.google.android.stardroid.sensors.CompassLiveness
 import com.google.android.stardroid.sensors.SensorAccuracy
 import com.google.android.stardroid.sensors.SensorAccuracyMonitor
 import com.google.android.stardroid.sensors.SensorKind
 import com.google.android.stardroid.sensors.SensorStatusSource
+import com.google.android.stardroid.sensors.compassLiveness
 import com.google.android.stardroid.settings.Settings
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -37,6 +40,9 @@ enum class CompassReminder {
 
     /** After repeated dismissals: "keeps reporting low accuracy", with Stop reminders. */
     OFFER_STOP,
+
+    /** "Compass isn't responding": a listed magnetometer that sends nothing. No Show me. */
+    NOT_RESPONDING,
 }
 
 /**
@@ -49,6 +55,7 @@ class CompassCalibrationViewModel(
     private val settings: Settings,
     nowMillis: () -> Long,
     private val analytics: Analytics = NoOpAnalytics,
+    private val silentCompassNoticeEnabled: () -> Boolean = { true },
 ) : ViewModel() {
     val hasMagnetometer: Boolean = sensorStatus.hasSensor(SensorKind.MAGNETOMETER)
 
@@ -64,6 +71,7 @@ class CompassCalibrationViewModel(
     private val monitor = SensorAccuracyMonitor(settings, nowMillis)
     private val currentReminder = MutableStateFlow<CompassReminder?>(null)
     private var snoozed = false
+    private var checkedForSilentCompass = false
 
     /** The snackbar the map should show; null for none. */
     val reminder: StateFlow<CompassReminder?> = currentReminder.asStateFlow()
@@ -81,11 +89,45 @@ class CompassCalibrationViewModel(
      * and started.
      */
     suspend fun monitorLowAccuracy() {
-        val readings =
-            sensorStatus.readings(SensorKind.MAGNETOMETER).onEach {
-                if (it.accuracy == SensorAccuracy.HIGH) currentReminder.value = null
+        coroutineScope {
+            launch { checkForSilentCompass() }
+            val readings =
+                sensorStatus.readings(SensorKind.MAGNETOMETER).onEach {
+                    // Any reading at all means a not-responding compass has recovered.
+                    if (it.accuracy == SensorAccuracy.HIGH ||
+                        currentReminder.value == CompassReminder.NOT_RESPONDING
+                    ) {
+                        currentReminder.value = null
+                    }
+                }
+            monitor.warnings(readings).collect { raiseReminder() }
+        }
+    }
+
+    /**
+     * Once per session, tells the user a listed-but-silent compass isn't responding, at most
+     * [MAX_SILENT_NOTICES] times until it next works. Independent of the low-accuracy reminders
+     * switch: this is a fault, not a calibration nudge.
+     */
+    private suspend fun checkForSilentCompass() {
+        // Read each time, so the remote flag can switch the check off without registering anything.
+        if (checkedForSilentCompass || !silentCompassNoticeEnabled()) return
+        val liveness = sensorStatus.compassLiveness()
+        // Couldn't tell; the map re-runs this when it next starts monitoring.
+        if (liveness == CompassLiveness.UNKNOWN) return
+        checkedForSilentCompass = true
+        when (liveness) {
+            CompassLiveness.LIVE ->
+                if (settings.silentCompassNotices.first() != 0) settings.setSilentCompassNotices(0)
+            CompassLiveness.SILENT -> {
+                val shown = settings.silentCompassNotices.first()
+                if (shown >= MAX_SILENT_NOTICES) return
+                if (currentReminder.value != null) return
+                settings.setSilentCompassNotices(shown + 1)
+                currentReminder.value = CompassReminder.NOT_RESPONDING
             }
-        monitor.warnings(readings).collect { raiseReminder() }
+            CompassLiveness.ABSENT, CompassLiveness.UNKNOWN -> Unit
+        }
     }
 
     private suspend fun raiseReminder() {
@@ -103,8 +145,10 @@ class CompassCalibrationViewModel(
 
     /** Close or swipe: snoozes the reminder for the session and counts toward [OFFER_STOP]. */
     fun dismissReminder() {
-        if (currentReminder.value == null) return
+        val reminder = currentReminder.value ?: return
         currentReminder.value = null
+        // Not a low-accuracy notice: don't count it toward OFFER_STOP.
+        if (reminder == CompassReminder.NOT_RESPONDING) return
         snoozed = true
         viewModelScope.launch {
             val count = settings.compassReminderDismissals.first() + 1
@@ -139,5 +183,8 @@ class CompassCalibrationViewModel(
     companion object {
         /** C4: dismissals before the reminder offers to stop itself. */
         const val OFFER_STOP_AFTER_DISMISSALS = 3
+
+        /** Notices for a compass that stays silent, so a permanently dead one isn't nagged. */
+        const val MAX_SILENT_NOTICES = 2
     }
 }

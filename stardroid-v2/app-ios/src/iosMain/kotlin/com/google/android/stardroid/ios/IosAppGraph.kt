@@ -853,6 +853,9 @@ class IosAppGraph(
             settings = settings,
             nowMillis = { (NSDate().timeIntervalSince1970 * MILLIS_PER_SECOND).toLong() },
             analytics = analytics,
+            silentCompassNoticeEnabled = {
+                experiments.isEnabled(Experiment.SILENT_COMPASS_NOTICE)
+            },
         )
 
     /** The photo grid over the catalog, in the app's language. */

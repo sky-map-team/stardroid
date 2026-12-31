@@ -263,6 +263,15 @@ class DataStoreSettings(
         dataStore.edit { it[COMPASS_REMINDER_DISMISSALS] = count }
     }
 
+    override val silentCompassNotices: Flow<Int> =
+        safeData()
+            .map { it[SILENT_COMPASS_NOTICES] ?: 0 }
+            .distinctUntilChanged()
+
+    override suspend fun setSilentCompassNotices(count: Int) {
+        dataStore.edit { it[SILENT_COMPASS_NOTICES] = count }
+    }
+
     override val enableAnalytics: Flow<Boolean> =
         boolean(ENABLE_ANALYTICS, default = enableAnalyticsDefault)
 
@@ -465,6 +474,8 @@ class DataStoreSettings(
 
         private val COMPASS_REMINDER_DISMISSALS =
             intPreferencesKey("compass_reminder_dismissals")
+
+        private val SILENT_COMPASS_NOTICES = intPreferencesKey("silent_compass_notices")
 
         private val LAST_CALIBRATION_WARNING = longPreferencesKey("last_calibration_warning")
 
