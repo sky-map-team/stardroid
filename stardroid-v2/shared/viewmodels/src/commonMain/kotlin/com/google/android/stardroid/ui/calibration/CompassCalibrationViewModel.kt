@@ -124,7 +124,7 @@ class CompassCalibrationViewModel(
                 settings.setSilentCompassNotices(shown + 1)
                 currentReminder.value = CompassReminder.NOT_RESPONDING
             }
-            else -> Unit
+            CompassLiveness.ABSENT, CompassLiveness.UNKNOWN -> Unit
         }
     }
 
