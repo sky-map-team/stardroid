@@ -9,51 +9,65 @@
 package com.google.android.stardroid.settings
 
 import com.google.android.stardroid.testing.assertThat
-import kotlinx.coroutines.CoroutineScope
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
-import okio.FileSystem
-import okio.Path.Companion.toPath
-import kotlin.random.Random
-import kotlin.test.AfterTest
 import kotlin.test.Test
+import kotlin.time.Duration
+import kotlin.time.Duration.Companion.minutes
+import kotlin.time.Duration.Companion.seconds
 
 class AlignmentExpiryTest {
-    private val path =
-        FileSystem.SYSTEM_TEMPORARY_DIRECTORY
-            .resolve("settings-test-${Random.nextLong()}.preferences_pb")
-            .toString()
-
-    @AfterTest
-    fun deleteFile() {
-        FileSystem.SYSTEM.delete(path.toPath(), mustExist = false)
-    }
-
     private var now = 0L
+    private val settings = FakeSettings()
+    private val expiry = AlignmentExpiry(settings) { now }
 
-    private suspend fun awayFor(minutes: Int): Pair<Double, Double> {
-        val settings = DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
-        val expiry = AlignmentExpiry(settings) { now }
+    private suspend fun correct() {
         settings.setSensorAzimuthAdjustmentDeg(12.0)
         settings.setSensorAltitudeAdjustmentDeg(-16.0)
-        expiry.onBackground()
-        now += minutes * 60_000L
-        expiry.onForeground()
-        return settings.sensorAzimuthAdjustmentDeg.first() to
-            settings.sensorAltitudeAdjustmentDeg.first()
     }
+
+    private suspend fun awayFor(duration: Duration) {
+        expiry.onBackground()
+        now += duration.inWholeMilliseconds
+        expiry.onForeground()
+    }
+
+    private suspend fun correction() =
+        settings.sensorAzimuthAdjustmentDeg.first() to
+            settings.sensorAltitudeAdjustmentDeg.first()
+
+    @Test
+    fun aColdStartLeavesTheCorrectionAlone() =
+        runTest {
+            correct()
+            now += 60.minutes.inWholeMilliseconds
+            expiry.onForeground()
+            assertThat(correction()).isEqualTo(12.0 to -16.0)
+        }
 
     @Test
     fun aShortAbsenceKeepsTheCorrection() =
         runTest {
-            assertThat(awayFor(minutes = 9)).isEqualTo(12.0 to -16.0)
+            correct()
+            awayFor(10.minutes - 1.seconds)
+            assertThat(correction()).isEqualTo(12.0 to -16.0)
         }
 
     @Test
     fun aNewSessionClearsTheCorrection() =
         runTest {
-            assertThat(awayFor(minutes = 10)).isEqualTo(0.0 to 0.0)
+            correct()
+            awayFor(10.minutes)
+            assertThat(correction()).isEqualTo(0.0 to 0.0)
+        }
+
+    @Test
+    fun aLongAbsenceDoesNotCountAgainstALaterShortOne() =
+        runTest {
+            awayFor(60.minutes)
+            correct()
+            awayFor(1.minutes)
+            expiry.onForeground()
+            assertThat(correction()).isEqualTo(12.0 to -16.0)
         }
 }
