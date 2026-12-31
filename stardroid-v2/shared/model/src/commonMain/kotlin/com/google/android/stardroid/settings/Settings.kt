@@ -297,7 +297,7 @@ interface Settings {
      * zenith, in degrees — the successor of v1's `manual_compass_adjustment`, whose key and
      * settings row are gone (D64: everyone starts from zero). Set only by dragging in AR
      * mode; shown in the map HUD and diagnostics, cleared by the HUD's reset (D65). Never
-     * exposed in the settings screen.
+     * exposed in the settings screen. Not persisted, and [AlignmentExpiry] clears it.
      */
     val sensorAzimuthAdjustmentDeg: Flow<Double>
 

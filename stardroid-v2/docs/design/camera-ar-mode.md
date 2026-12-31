@@ -18,8 +18,7 @@ records the decisions inline.
 1. **Camera passthrough** — a toggle that puts the live rear-camera image *under* the sky
    map, so the drawn sky overlays the real one.
 2. **Drag-to-align** — the sensors will never line the two up exactly; the user drags the
-   map until it matches the camera view, and the correction is remembered (as the manual
-   compass adjustment is today).
+   map until it matches the camera view, and the correction is kept for the session.
 3. **Share** (follow-on) — capture the moment as an image (map-over-camera overlay, or map
    and camera side by side), stamped with branding and an invitation to download Sky Map.
 
@@ -158,7 +157,7 @@ for alignment.
   snackbar); devices without usable orientation sensors don't get AR (toggle disabled with
   an explanatory row subtitle).
 
-## Part 2: Drag-to-align and the remembered correction
+## Part 2: Drag-to-align and the session correction
 
 ### What the correction *is*
 
@@ -208,10 +207,12 @@ applied and an easy reset. The surfaces are:
 - **Diagnostics**: the diagnostics screen exposes the az/alt correction values (it already
   reads `manualCompassAdjustmentDeg`; altitude joins it).
 
-Persistence: immediate write-through to DataStore (same as every other setting; no
-commit/abandon state machine), undo via the snackbar. Correction applies in sensor mode
-generally (it corrects the *sensors*, not the camera), AR just makes it visible and
-settable.
+Persistence (revised 2026-12-31): **held in memory only**, and cleared when the app returns
+after 10 or more minutes in the background (`AlignmentExpiry`). A share sheet or permission prompt
+does not end the session. The correction was originally written to DataStore, but a compass error
+changes between sessions, so a saved value went stale and, because it applies in sensor mode
+generally, left the normal sky view wrong too. Undo via the snackbar. No migration: the old keys
+are no longer read.
 
 Decided (2026-07-26): the correction feature is simply **unavailable without the camera**.
 On camera-less devices, or when camera permission is denied, there is no way to set a
