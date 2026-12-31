@@ -31,6 +31,7 @@ private val ServerControlled: Set<Experiment> =
         Experiment.SHARE_OBJECT,
         Experiment.CLOUD_FORECAST,
         Experiment.MILKY_WAY,
+        Experiment.SILENT_COMPASS_NOTICE,
     )
 
 internal fun iosExperiments(source: FlagSource): ExperimentConfig =

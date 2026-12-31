@@ -75,6 +75,14 @@ enum class Experiment(val key: String) {
      * highlight (sky-legibility.md §6).
      */
     MILKY_WAY("milky_way_enabled"),
+
+    /**
+     * The "your compass isn't responding" notice on the map and the liveness check behind it
+     * (compass-expectations.md C10). On by default: a kill switch, because the 5-second silence
+     * threshold can't be tried on every phone's sensor hub. The Diagnostics "No data" row is not
+     * gated.
+     */
+    SILENT_COMPASS_NOTICE("silent_compass_notice_enabled"),
 }
 
 /** The outcome of [ExperimentConfig.fetchNow]. */
@@ -148,6 +156,7 @@ fun interface ExperimentConfig {
                     Experiment.AR_DEBUG_STAMP -> false
                     Experiment.CLOUD_FORECAST -> false
                     Experiment.MILKY_WAY -> MILKY_WAY_DEFAULT
+                    Experiment.SILENT_COMPASS_NOTICE -> true
                 }
             }
     }

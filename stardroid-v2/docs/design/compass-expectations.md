@@ -228,7 +228,10 @@ absent (`getDefaultSensor` returned it), so it needed its own treatment:
   count). It is independent of the Stop reminders switch (a fault, not a calibration nudge),
   and closing it doesn't count toward C4. It clears itself if the compass starts delivering.
 
-*Implemented:* the count is `Settings.silentCompassNotices`. No analytics event, so the
+*Implemented:* behind the Remote Config flag `silent_compass_notice_enabled`
+(`Experiment.SILENT_COMPASS_NOTICE`), on by default, as a kill switch: the 5-second threshold
+can't be tried on every phone's sensor hub. Off, the check registers no listeners. The No data
+row is not gated. The count is `Settings.silentCompassNotices`. No analytics event, so the
 privacy policy is unchanged.
 
 ---

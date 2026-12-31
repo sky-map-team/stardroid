@@ -55,6 +55,7 @@ class CompassCalibrationViewModel(
     private val settings: Settings,
     nowMillis: () -> Long,
     private val analytics: Analytics = NoOpAnalytics,
+    private val silentCompassNoticeEnabled: () -> Boolean = { true },
 ) : ViewModel() {
     val hasMagnetometer: Boolean = sensorStatus.hasSensor(SensorKind.MAGNETOMETER)
 
@@ -109,7 +110,8 @@ class CompassCalibrationViewModel(
      * switch: this is a fault, not a calibration nudge.
      */
     private suspend fun checkForSilentCompass() {
-        if (checkedForSilentCompass) return
+        // Read each time, so the remote flag can switch the check off without registering anything.
+        if (checkedForSilentCompass || !silentCompassNoticeEnabled()) return
         val liveness = sensorStatus.compassLiveness()
         // Couldn't tell; the map re-runs this when it next starts monitoring.
         if (liveness == CompassLiveness.UNKNOWN) return

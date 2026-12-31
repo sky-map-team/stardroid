@@ -440,4 +440,23 @@ class CompassCalibrationViewModelTest {
             assertThat(viewModel.reminder.value).isNull()
             monitor.cancel()
         }
+
+    @Test
+    fun `the remote flag switches the not-responding notice off`() =
+        testScope.runTest {
+            accelerometerRuns()
+            val flagged =
+                CompassCalibrationViewModel(
+                    sensors,
+                    settings,
+                    nowMillis = { nowMillis },
+                    silentCompassNoticeEnabled = { false },
+                )
+            val monitor = launch { flagged.monitorLowAccuracy() }
+            runPastSilenceTimeout()
+
+            assertThat(flagged.reminder.value).isNull()
+            assertThat(settings.silentCompassNoticesState.value).isEqualTo(0)
+            monitor.cancel()
+        }
 }

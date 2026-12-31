@@ -557,6 +557,9 @@ class MainActivity : ComponentActivity() {
                     settings = settings,
                     nowMillis = System::currentTimeMillis,
                     analytics = analytics,
+                    silentCompassNoticeEnabled = {
+                        experimentConfig.isEnabled(Experiment.SILENT_COMPASS_NOTICE)
+                    },
                 )
             }
         }
