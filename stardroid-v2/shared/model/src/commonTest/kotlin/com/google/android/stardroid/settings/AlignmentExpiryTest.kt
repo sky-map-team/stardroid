@@ -67,7 +67,6 @@ class AlignmentExpiryTest {
             awayFor(60.minutes)
             correct()
             awayFor(1.minutes)
-            expiry.onForeground()
             assertThat(correction()).isEqualTo(12.0 to -16.0)
         }
 }
