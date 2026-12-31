@@ -11,6 +11,7 @@ package com.google.android.stardroid.ui.calibration
 
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.analytics.FakeAnalytics
+import com.google.android.stardroid.sensors.COMPASS_SILENT_AFTER_MILLIS
 import com.google.android.stardroid.sensors.FakeSensorStatusSource
 import com.google.android.stardroid.sensors.SensorAccuracy
 import com.google.android.stardroid.sensors.SensorAccuracyMonitor
@@ -23,6 +24,7 @@ import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.StandardTestDispatcher
 import kotlinx.coroutines.test.TestScope
+import kotlinx.coroutines.test.advanceTimeBy
 import kotlinx.coroutines.test.resetMain
 import kotlinx.coroutines.test.runCurrent
 import kotlinx.coroutines.test.runTest
@@ -303,4 +305,101 @@ class CompassCalibrationViewModelTest {
             )
         assertThat(without.hasMagnetometer).isFalse()
     }
+
+    private suspend fun accelerometerRuns() =
+        sensors.emit(
+            SensorKind.ACCELEROMETER,
+            SensorReading(SensorAccuracy.HIGH, listOf(0f, 9.8f, 0f)),
+        )
+
+    private fun TestScope.runPastSilenceTimeout() {
+        advanceTimeBy(COMPASS_SILENT_AFTER_MILLIS + 1)
+        runCurrent()
+    }
+
+    @Test
+    fun `a silent compass raises the not-responding notice once and counts it`() =
+        testScope.runTest {
+            accelerometerRuns()
+            val monitor = monitor()
+            runPastSilenceTimeout()
+
+            assertThat(viewModel.reminder.value).isEqualTo(CompassReminder.NOT_RESPONDING)
+            assertThat(settings.silentCompassNoticesState.value).isEqualTo(1)
+
+            viewModel.dismissReminder()
+            runCurrent()
+            // Closing it is not a low-accuracy dismissal, and the session isn't nagged again.
+            assertThat(settings.compassReminderDismissalsState.value).isEqualTo(0)
+            monitor.cancel()
+            val again = monitor()
+            runPastSilenceTimeout()
+            assertThat(viewModel.reminder.value).isNull()
+            again.cancel()
+        }
+
+    @Test
+    fun `a phone without a compass is never told about one`() =
+        testScope.runTest {
+            val noCompass = FakeSensorStatusSource(setOf(SensorKind.ACCELEROMETER))
+            noCompass.emit(
+                SensorKind.ACCELEROMETER,
+                SensorReading(SensorAccuracy.HIGH, listOf(0f, 9.8f, 0f)),
+            )
+            val model = CompassCalibrationViewModel(noCompass, settings, nowMillis = { nowMillis })
+            val monitor = launch { model.monitorLowAccuracy() }
+            runPastSilenceTimeout()
+
+            assertThat(model.reminder.value).isNull()
+            assertThat(settings.silentCompassNoticesState.value).isEqualTo(0)
+            monitor.cancel()
+        }
+
+    @Test
+    fun `when no sensor answers the compass is not blamed`() =
+        testScope.runTest {
+            val monitor = monitor()
+            runPastSilenceTimeout()
+
+            assertThat(viewModel.reminder.value).isNull()
+            monitor.cancel()
+        }
+
+    @Test
+    fun `a compass that stays silent is announced at most twice`() =
+        testScope.runTest {
+            settings.silentCompassNoticesState.value =
+                CompassCalibrationViewModel.MAX_SILENT_NOTICES
+            accelerometerRuns()
+            val monitor = monitor()
+            runPastSilenceTimeout()
+
+            assertThat(viewModel.reminder.value).isNull()
+            monitor.cancel()
+        }
+
+    @Test
+    fun `stopped accuracy reminders do not silence the not-responding notice`() =
+        testScope.runTest {
+            settings.setCompassRemindersStopped(true)
+            accelerometerRuns()
+            val monitor = monitor()
+            runPastSilenceTimeout()
+
+            assertThat(viewModel.reminder.value).isEqualTo(CompassReminder.NOT_RESPONDING)
+            monitor.cancel()
+        }
+
+    @Test
+    fun `a compass that works again resets the notice count`() =
+        testScope.runTest {
+            settings.silentCompassNoticesState.value =
+                CompassCalibrationViewModel.MAX_SILENT_NOTICES
+            reportAccuracy(SensorAccuracy.HIGH)
+            val monitor = monitor()
+            runPastSilenceTimeout()
+
+            assertThat(settings.silentCompassNoticesState.value).isEqualTo(0)
+            monitor.cancel()
+        }
 }

@@ -276,6 +276,14 @@ class FakeSettings : Settings {
         compassReminderDismissalsState.value = count
     }
 
+    val silentCompassNoticesState = MutableStateFlow(0)
+
+    override val silentCompassNotices: Flow<Int> = silentCompassNoticesState
+
+    override suspend fun setSilentCompassNotices(count: Int) {
+        silentCompassNoticesState.value = count
+    }
+
     val lastCalibrationWarningMillisState = MutableStateFlow(0L)
 
     override val lastCalibrationWarningMillis: Flow<Long> = lastCalibrationWarningMillisState

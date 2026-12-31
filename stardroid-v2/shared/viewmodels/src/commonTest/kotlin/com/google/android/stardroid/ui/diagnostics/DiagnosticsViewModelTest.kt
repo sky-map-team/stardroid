@@ -21,6 +21,7 @@ import com.google.android.stardroid.math.Matrix3
 import com.google.android.stardroid.math.Vector3
 import com.google.android.stardroid.math.rotationMatrix
 import com.google.android.stardroid.render.api.SkyCamera
+import com.google.android.stardroid.sensors.COMPASS_SILENT_AFTER_MILLIS
 import com.google.android.stardroid.sensors.FakeSensorStatusSource
 import com.google.android.stardroid.sensors.MagneticDeclinationSource
 import com.google.android.stardroid.sensors.OrientationSample
@@ -140,6 +141,39 @@ class DiagnosticsViewModelTest {
     fun tearDown() {
         Dispatchers.resetMain()
     }
+
+    @Test
+    fun `a listed sensor that never delivers reads as no data while absent stays absent`() =
+        testScope.runTest {
+            val magnetometer = viewModel.sensors.getValue(SensorKind.MAGNETOMETER)
+            val collector = launch { magnetometer.collect {} }
+            runCurrent()
+            assertThat(magnetometer.value).isEqualTo(SensorRow.Present(reading = null))
+
+            advanceTimeBy(COMPASS_SILENT_AFTER_MILLIS + 1)
+            runCurrent()
+
+            assertThat(magnetometer.value).isEqualTo(SensorRow.NoData)
+            assertThat(viewModel.sensors.getValue(SensorKind.GYROSCOPE).value)
+                .isEqualTo(SensorRow.Absent)
+            collector.cancel()
+        }
+
+    @Test
+    fun `a sensor that delivered in time never reads as no data`() =
+        testScope.runTest {
+            val magnetometer = viewModel.sensors.getValue(SensorKind.MAGNETOMETER)
+            val collector = launch { magnetometer.collect {} }
+            runCurrent()
+            val reading = SensorReading(SensorAccuracy.HIGH, listOf(10f, -4f, 33f))
+            sensors.emit(SensorKind.MAGNETOMETER, reading)
+
+            advanceTimeBy(COMPASS_SILENT_AFTER_MILLIS + 1)
+            runCurrent()
+
+            assertThat(magnetometer.value).isEqualTo(SensorRow.Present(reading))
+            collector.cancel()
+        }
 
     @Test
     fun `missing sensors report absent - present ones stream readings`() =

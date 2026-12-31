@@ -48,6 +48,7 @@ import com.google.android.stardroid.ui.calibration.CompassReminder
 import com.google.android.stardroid.ui.resources.Res
 import com.google.android.stardroid.ui.resources.compass_snackbar_close
 import com.google.android.stardroid.ui.resources.compass_snackbar_message
+import com.google.android.stardroid.ui.resources.compass_snackbar_not_responding_message
 import com.google.android.stardroid.ui.resources.compass_snackbar_repeat_message
 import com.google.android.stardroid.ui.resources.compass_snackbar_show_me
 import com.google.android.stardroid.ui.resources.compass_snackbar_stop
@@ -86,6 +87,7 @@ internal fun rememberCompassReminderVisuals(
 ): (CompassReminder) -> CompassReminderVisuals {
     val message = stringResource(Res.string.compass_snackbar_message)
     val repeatMessage = stringResource(Res.string.compass_snackbar_repeat_message)
+    val notRespondingMessage = stringResource(Res.string.compass_snackbar_not_responding_message)
     val showMe = stringResource(Res.string.compass_snackbar_show_me)
     val stop = stringResource(Res.string.compass_snackbar_stop)
     val close = stringResource(Res.string.compass_snackbar_close)
@@ -96,6 +98,7 @@ internal fun rememberCompassReminderVisuals(
                 when (reminder) {
                     CompassReminder.STANDARD -> message
                     CompassReminder.OFFER_STOP -> repeatMessage
+                    CompassReminder.NOT_RESPONDING -> notRespondingMessage
                 },
             showMeLabel = showMe,
             stopLabel = stop,
@@ -140,7 +143,7 @@ internal fun CompassReminderSnackbar(
                 ),
     ) {
         when (visuals.reminder) {
-            CompassReminder.STANDARD ->
+            CompassReminder.STANDARD, CompassReminder.NOT_RESPONDING ->
                 Row(
                     verticalAlignment = Alignment.CenterVertically,
                     modifier = Modifier.padding(start = 16.dp, end = 4.dp),
@@ -150,8 +153,11 @@ internal fun CompassReminderSnackbar(
                         style = MaterialTheme.typography.bodyMedium,
                         modifier = Modifier.weight(1f).padding(vertical = 14.dp),
                     )
-                    TextButton(onClick = visuals.onShowMe, colors = actionColors) {
-                        Text(visuals.showMeLabel)
+                    // Nothing on the Compass screen helps a compass that sends no readings.
+                    if (visuals.reminder == CompassReminder.STANDARD) {
+                        TextButton(onClick = visuals.onShowMe, colors = actionColors) {
+                            Text(visuals.showMeLabel)
+                        }
                     }
                     IconButton(onClick = visuals.onDismiss) {
                         Icon(Icons.Filled.Close, contentDescription = visuals.closeDescription)
