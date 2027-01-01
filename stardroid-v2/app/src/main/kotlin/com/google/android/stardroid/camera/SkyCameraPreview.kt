@@ -237,6 +237,10 @@ class SkyCameraPreview(
                 provider.bindToLifecycle(owner, selector, *useCases.toTypedArray())
             camera = session
             imageCapture = capture
+            // Lever 3 of the exposure plan. A runtime control, so every rebind sets it again.
+            if (!night && session.cameraInfo.isLowLightBoostSupported) {
+                session.cameraControl.enableLowLightBoostAsync(true)
+            }
             session
         } catch (e: Exception) {
             Log.w(TAG, "Camera bind failed (night=$night)", e)
@@ -688,9 +692,8 @@ class SkyCameraPreview(
     /**
      * The temporary manual-exposure dev controls (lever 4 of the exposure plan, exposed
      * while the night behavior is tuned): AE off with the given sensitivity and exposure
-     * time, or null to return to auto (which also restores the Low Light Boost opt-in from
-     * the build-time config). The frame duration stretches with long exposures so the HAL
-     * never has to clip them.
+     * time, or null to return to auto (where Low Light Boost, if enabled, applies again).
+     * The frame duration stretches with long exposures so the HAL never has to clip them.
      */
     @SuppressLint("UnsafeOptInUsageError")
     fun setManualExposure(manual: ArManualExposure?) {
@@ -731,9 +734,7 @@ class SkyCameraPreview(
     /**
      * The sky tuning shared by the preview and the still: focus fixed at infinity (focus
      * distance 0 diopters) instead of letting AF hunt across the room the phone happens to be
-     * in, and — lever 3 of the exposure plan — Low Light Boost AE (Android 15+, supported
-     * devices), a large night-time win exactly where this feature lives. Fixed-focus hardware
-     * ignores the focus keys.
+     * in. Fixed-focus hardware ignores the focus keys.
      */
     @SuppressLint("UnsafeOptInUsageError")
     private fun applySkyTuning(extender: Camera2Interop.Extender<*>) {
@@ -743,12 +744,6 @@ class SkyCameraPreview(
                 CameraMetadata.CONTROL_AF_MODE_OFF,
             )
             .setCaptureRequestOption(CaptureRequest.LENS_FOCUS_DISTANCE, 0.0f)
-        if (lowLightBoostAvailable()) {
-            extender.setCaptureRequestOption(
-                CaptureRequest.CONTROL_AE_MODE,
-                LOW_LIGHT_BOOST_AE_MODE,
-            )
-        }
     }
 
     /** EIS crops the picture without reporting it, so the map's FOV stops matching the camera's. */
@@ -758,21 +753,6 @@ class SkyCameraPreview(
             CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE,
             CameraMetadata.CONTROL_VIDEO_STABILIZATION_MODE_OFF,
         )
-    }
-
-    @SuppressLint("UnsafeOptInUsageError")
-    private fun lowLightBoostAvailable(): Boolean {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return false
-        return try {
-            provider?.availableCameraInfos.orEmpty().any { info ->
-                Camera2CameraInfo.from(info)
-                    .getCameraCharacteristic(CameraCharacteristics.CONTROL_AE_AVAILABLE_MODES)
-                    ?.contains(LOW_LIGHT_BOOST_AE_MODE) == true
-            }
-        } catch (e: Exception) {
-            Log.w(TAG, "Low Light Boost probe failed", e)
-            false
-        }
     }
 
     /**
@@ -919,9 +899,5 @@ class SkyCameraPreview(
 
         /** ~30 fps; long manual exposures stretch the frame duration past this. */
         private const val DEFAULT_FRAME_DURATION_NS = 33_333_333L
-
-        /** `CONTROL_AE_MODE_ON_LOW_LIGHT_BOOST_BRIGHTNESS_PRIORITY` (API 35). */
-        private const val LOW_LIGHT_BOOST_AE_MODE =
-            CameraMetadata.CONTROL_AE_MODE_ON_LOW_LIGHT_BOOST_BRIGHTNESS_PRIORITY
     }
 }
