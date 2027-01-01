@@ -33,5 +33,9 @@
 <h1>Support Sky Map</h1>
 <p>Sky Map is free and open source. <a href="skymap://coffee">Buy us a coffee</a> or <a href="skymap://support">see other ways to help</a>.</p>
     ]]></string>
-    <string name="beta_user_help_text" translation_description="Usually-empty HTML content shown to beta testers asking for feedback, appended in the What's new dialog and the Help screen. Please do not change the &lt; and &gt; markup."></string>
+    <string name="beta_user_help_text" translation_description="Usually-empty HTML content shown to beta testers asking for feedback, appended in the What's new dialog and the Help screen. Please do not change the &lt; and &gt; markup."><![CDATA[
+<h2>Beta testers: help us line up camera mode</h2>
+<p>If you have camera mode, take a photo of the night sky with it and tap <b>Send to developer</b>. Photos from as many different phones as possible help us most, even ones where the map is badly out.</p>
+<p>The picture shows your phone model, the time and where you were pointing, which can reveal roughly where you are. Nothing is sent until you press send in your email app.</p>
+    ]]></string>
 </resources>
