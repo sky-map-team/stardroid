@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 402" width="400" height="402"><rect width="100%" height="100%" fill="#0b1020"/>
+<circle cx="107" cy="296" r="3.6" fill="#dfe6f5"/>
+<circle cx="293" cy="106" r="2.2" fill="#dfe6f5"/>
+<circle cx="278" cy="67" r="1.4" fill="#dfe6f5"/>
+<circle cx="316" cy="45" r="1.1" fill="#dfe6f5"/>
+<circle cx="280" cy="190" r="1.0" fill="#dfe6f5"/>
+<polyline points="107,296 293,107" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Canis Minor (after)</text></svg>

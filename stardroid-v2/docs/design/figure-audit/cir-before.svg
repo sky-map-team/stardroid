@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 480" width="400" height="480"><rect width="100%" height="100%" fill="#0b1020"/>
+<circle cx="352" cy="193" r="3.8" fill="#dfe6f5"/>
+<circle cx="352" cy="193" r="3.1" fill="#dfe6f5"/>
+<circle cx="315" cy="395" r="2.0" fill="#dfe6f5"/>
+<circle cx="121" cy="85" r="1.6" fill="#dfe6f5"/>
+<circle cx="40" cy="463" r="1.5" fill="#dfe6f5"/>
+<circle cx="85" cy="112" r="1.3" fill="#dfe6f5"/>
+<circle cx="129" cy="322" r="1.1" fill="#dfe6f5"/>
+<circle cx="128" cy="191" r="1.0" fill="#dfe6f5"/>
+<circle cx="246" cy="282" r="1.0" fill="#dfe6f5"/>
+<circle cx="199" cy="342" r="1.0" fill="#dfe6f5"/>
+<circle cx="258" cy="150" r="1.0" fill="#dfe6f5"/>
+<circle cx="310" cy="291" r="1.0" fill="#dfe6f5"/>
+<circle cx="116" cy="169" r="1.0" fill="#dfe6f5"/>
+<polyline points="85,113 315,395 121,85" fill="none" stroke="#4da3ff" stroke-width="1.6"/>
+<text x="8" y="18" fill="#9fb0d0" font-family="sans-serif" font-size="14">Circinus (before)</text></svg>
