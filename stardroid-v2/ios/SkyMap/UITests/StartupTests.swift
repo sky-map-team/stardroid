@@ -52,11 +52,11 @@ final class StartupTests: XCTestCase {
 /// Accepts the EULA, skips the warm welcome and allows location, if this launch still asks, and
 /// leaves the map with its controls showing.
 func passStartup(_ app: XCUIApplication) {
-    // The version banner covers the first few seconds of every launch; a tap dismisses it, and
-    // would otherwise land on it rather than on Accept.
+    // The version banner covers the first few seconds of every launch, and would take the tap
+    // meant for Accept. Waited out, since it can go between being found and being tapped.
     let banner = app.staticTexts["Sky Map"]
     if banner.waitForExistence(timeout: 5) {
-        banner.tap()
+        _ = banner.isGone(within: 5)
     }
     // The EULA, the welcome and the location prompt each show only until answered, so take
     // whichever come up, and count the map as reached once none has for a few seconds. The map's
@@ -65,12 +65,14 @@ func passStartup(_ app: XCUIApplication) {
     // launch and hides the map's controls from accessibility; the tests must be done by then.
     let accept = app.buttons["Accept"]
     let skip = app.buttons["Skip"].firstMatch
+    // What's New, on a simulator that last ran an older version.
+    let whatsNew = app.buttons["OK"]
     let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
     let allow = springboard.alerts.buttons["Allow While Using App"]
     let deadline = Date().addingTimeInterval(20)
     var quietSince = Date()
     while Date() < deadline && Date().timeIntervalSince(quietSince) < 3 {
-        for step in [accept, skip, allow] where step.exists {
+        for step in [accept, skip, whatsNew, allow] where step.exists {
             step.tap()
             quietSince = Date()
         }
@@ -109,4 +111,12 @@ func capture(_ test: XCTestCase, _ name: String) {
     shot.name = name
     shot.lifetime = .keepAlways
     test.add(shot)
+}
+
+extension XCUIElement {
+    func isGone(within seconds: TimeInterval) -> Bool {
+        let gone = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == false"), object: self)
+        return XCTWaiter().wait(for: [gone], timeout: seconds) == .completed
+    }
 }

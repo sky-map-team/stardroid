@@ -33,8 +33,7 @@ private val forcedOn: Set<String> by lazy {
 
 internal actual fun createArCamera(): IosArCamera = FakeArCamera()
 
-internal actual fun flagSourceForTarget(source: FlagSource): FlagSource =
-    if (forcedOn.isEmpty()) source else ForcedFlags(source)
+internal actual fun flagSourceForTarget(source: FlagSource): FlagSource = ForcedFlags(source)
 
 // AR needs sensors, so forcing it on also holds an imaginary phone up at the sky.
 internal actual fun orientationSourceForTarget(source: OrientationSource): OrientationSource =
@@ -43,8 +42,13 @@ internal actual fun orientationSourceForTarget(source: OrientationSource): Orien
 private class ForcedFlags(
     private val real: FlagSource,
 ) : FlagSource by real {
+    // The camera's own flags never come from the live server here: the tests need them off too.
     override fun serverValue(key: String): Boolean? =
-        if (key in forcedOn) true else real.serverValue(key)
+        when (key) {
+            in forcedOn -> true
+            Experiment.CAMERA_AR.key, Experiment.SHARE_SKY.key -> null
+            else -> real.serverValue(key)
+        }
 }
 
 /** An upright phone with its back to the north, tipped 30° up. */

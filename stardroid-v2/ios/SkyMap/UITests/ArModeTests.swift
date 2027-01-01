@@ -7,6 +7,7 @@
  * (at your option) any later version.
  */
 
+import CoreLocation
 import XCTest
 
 /// Through-camera mode on the simulator, over its stand-in camera and compass
@@ -103,8 +104,12 @@ final class ArModeTests: XCTestCase {
         XCTAssertTrue(element(app, "Save this sky").exists)
         capture(self, "13-save-layouts")
         element(app, "Overlay").tap()
-        answerPhotosPrompt(allow: true)
-        XCTAssertTrue(element(app, "Saved to Photos").waitForExistence(timeout: 15), "not saved")
+        // The message is short, and comes at once if the permission was given earlier.
+        let saved = element(app, "Saved to Photos")
+        if !saved.waitForExistence(timeout: 5) {
+            answerPhotosPrompt(allow: true)
+            XCTAssertTrue(saved.waitForExistence(timeout: 15), "not saved")
+        }
         capture(self, "14-saved")
         XCTAssertFalse(app.cells["Save Image"].exists, "the share sheet opened")
     }
@@ -166,6 +171,9 @@ final class ArModeTests: XCTestCase {
     }
 
     private func launch(flags: String) -> XCUIApplication {
+        // Without a fix, the location timeout's dialog covers the map after 30 s.
+        XCUIDevice.shared.location = XCUILocation(
+            location: CLLocation(latitude: 51.48, longitude: 0))
         let app = XCUIApplication()
         app.launchEnvironment["SKYMAP_EXPERIMENTS"] = flags
         app.launch()
@@ -194,11 +202,6 @@ final class ArModeTests: XCTestCase {
     }
 
     private func offerLayouts(_ app: XCUIApplication) {
-        // A simulator can have no fix, and these can run past the location timeout's 30 s.
-        let keepWaiting = app.buttons["Keep Waiting"]
-        if keepWaiting.exists {
-            keepWaiting.tap()
-        }
         let button = app.buttons[shutter]
         XCTAssertTrue(button.waitForExistence(timeout: 10), "no shutter")
         button.tap()
@@ -212,8 +215,8 @@ final class ArModeTests: XCTestCase {
         guard prompt.waitForExistence(timeout: 8) else { return }
         capture(self, "8-photos-prompt")
         let titles = allow ? ["Allow", "OK"] : ["Don’t Allow", "Don't Allow"]
-        for title in titles where prompt.buttons[title].exists {
-            prompt.buttons[title].tap()
+        for title in titles where prompt.buttons[title].firstMatch.exists {
+            prompt.buttons[title].firstMatch.tap()
             break
         }
     }
@@ -227,7 +230,11 @@ final class ArModeTests: XCTestCase {
             NSPredicate(format: "label BEGINSWITH %@", "Sharing")).firstMatch
         for _ in 1...8 where !sharing.isHittable { app.swipeUp() }
         XCTAssertTrue(sharing.isHittable, "no Sharing setting")
-        if (sharing.value as? String == "1") != on { sharing.tap() }
+        // A tap during the fling only stops it. Compose gives the state as selected, not a value.
+        sleep(2)
+        if sharing.isSelected != on { sharing.tap() }
+        sleep(1)
+        XCTAssertEqual(sharing.isSelected, on, "the Sharing setting didn't change")
         capture(self, "sharing-\(on ? "on" : "off")")
         app.buttons["Back"].tap()
     }
@@ -254,13 +261,5 @@ final class ArModeTests: XCTestCase {
         }
         guard let left = magenta.first, let right = magenta.last else { return 0 }
         return Double(right - left)
-    }
-}
-
-private extension XCUIElement {
-    func isGone(within seconds: TimeInterval) -> Bool {
-        let gone = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "exists == false"), object: self)
-        return XCTWaiter().wait(for: [gone], timeout: seconds) == .completed
     }
 }

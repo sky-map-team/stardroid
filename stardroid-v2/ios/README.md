@@ -37,15 +37,15 @@ after each as attachments (`xcrun xcresulttool export attachments --path <result
 
 ### Through-camera mode
 
-It is behind `CAMERA_AR`, off by default. A simulator build has a stand-in camera and compass,
-and takes the flag from the environment (device builds have none of this):
+It is behind `CAMERA_AR`, and its shutter behind `SHARE_SKY`, both off by default. A simulator build has a stand-in camera and compass,
+and takes the flags from the environment (device builds have none of this):
 
 ```bash
-SIMCTL_CHILD_SKYMAP_EXPERIMENTS=camera_ar_enabled \
+SIMCTL_CHILD_SKYMAP_EXPERIMENTS=camera_ar_enabled,share_sky_enabled \
   xcrun simctl launch booted io.penterakt.skymap.dev
 ```
 
-`ArModeTests` drives it. To try it on an iPhone, the flag comes from Remote Config: use a
+`ArModeTests` drives it. To try it on an iPhone, the flags come from Remote Config: use a
 condition limited to the `io.penterakt.skymap.dev` app.
 
 ### Analytics
