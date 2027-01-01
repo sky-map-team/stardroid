@@ -196,8 +196,9 @@ Today, in sensor mode, drag does nothing (only MANUAL consumes it). Two candidat
   will never find it.
 
 Revised (2027-01-01): the drag takes **two fingers**, and moves nothing until their centre has
-travelled 3% of the screen's short side, so a pinch doesn't count. One finger adjusted the
-alignment by accident too easily. A banner explains the gesture until it is dismissed or used.
+travelled 6% of the screen's short side. One finger adjusted the alignment by accident too
+easily. A gesture whose finger spread changes by 8% first is a pinch and never aligns; one that
+travels first is a drag and never zooms (3% of travel alone let nearly every pinch align). A banner explains the gesture until it is dismissed or used.
 
 Decided (2026-07-26): **direct drag**, with a clear visible receipt that a correction was
 applied and an easy reset. The surfaces are:

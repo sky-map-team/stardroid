@@ -67,6 +67,7 @@ import kotlin.math.acos
 import kotlin.math.atan2
 import kotlin.math.exp
 import kotlin.math.hypot
+import kotlin.math.ln
 
 /** Where the camera comes from (D14): the sensor pipeline, or the user's fingers. */
 enum class ReferenceFrame { SENSOR, MANUAL }
@@ -606,11 +607,16 @@ class MapViewModel(
 
     private var lastAlignmentGestureStart: Pair<Double, Double>? = null
 
-    // How far the two fingers have moved together in this gesture, in pixels, and whether
-    // that has cleared the slop. Once it has, moving back towards the start still counts.
+    // A two-finger AR gesture is a pinch or an alignment drag, whichever clears its threshold
+    // first, and stays that until the fingers lift. These are the travel of the fingers'
+    // centre, the spread between them relative to the start, and the zoom to give back if it
+    // turns out to be a drag.
     private var alignTravelX = 0f
     private var alignTravelY = 0f
+    private var pinchScale = 1f
+    private var zoomAtGestureStart: Double? = null
     private var aligning = false
+    private var pinching = false
 
     /**
      * One drag step of drag-to-align (camera-ar-mode.md/D64): the drawn sky tracks the
@@ -885,16 +891,21 @@ class MapViewModel(
         pointerCount: Int = 1,
     ) {
         // Drag-to-align (D64): while the camera layer is on, a two-finger drag adjusts the
-        // alignment; one finger was too easy to brush by accident. The slop keeps a pinch,
-        // whose centre barely moves, from adjusting it.
+        // alignment; one finger was too easy to brush by accident.
         if (_arMode.value && _referenceFrame.value == ReferenceFrame.SENSOR) {
-            if (pointerCount == 2) {
+            if (pointerCount == 2 && !pinching) {
                 alignTravelX += dxPixels
                 alignTravelY += dyPixels
                 // The travel up to here is dropped, so the sky doesn't jump.
-                aligning =
-                    aligning ||
+                if (!aligning &&
                     hypot(alignTravelX, alignTravelY) > ALIGN_SLOP * screenShortSidePx
+                ) {
+                    aligning = true
+                    zoomAtGestureStart?.let {
+                        _arZoomRatio.value = it
+                        applyArFov()
+                    }
+                }
                 if (aligning) {
                     onAlignDrag(dxPixels, dyPixels, screenShortSidePx)
                 }
@@ -927,6 +938,10 @@ class MapViewModel(
         // than the map's — you can't point a camera at a 90° sky anyway.
         val specs = arSpecs.value
         if (_arMode.value && specs?.shortSideFovDeg != null) {
+            if (aligning) return
+            if (zoomAtGestureStart == null) zoomAtGestureStart = _arZoomRatio.value
+            pinchScale *= ratio
+            pinching = pinching || abs(ln(pinchScale)) > ln(PINCH_SLOP)
             _arZoomRatio.value =
                 (_arZoomRatio.value * ratio).coerceIn(specs.zoomMin, specs.zoomMax)
             applyArFov()
@@ -1093,7 +1108,10 @@ class MapViewModel(
     fun onGestureEnd() {
         alignTravelX = 0f
         alignTravelY = 0f
+        pinchScale = 1f
+        zoomAtGestureStart = null
         aligning = false
+        pinching = false
         // A finished drag-to-align gesture (D64): persist and offer undo — unless the whole
         // gesture was tap-slop noise, which quietly rolls back instead of snackbaring.
         val dragStart = alignmentBeforeDrag
@@ -1410,7 +1428,14 @@ class MapViewModel(
         const val MAX_ALTITUDE_ADJUSTMENT_DEG = 45.0
 
         /** Two-finger travel, as a share of the screen's short side, before the sky moves. */
-        const val ALIGN_SLOP = 0.03f
+        const val ALIGN_SLOP = 0.06f
+
+        /**
+         * Change in finger spread that makes a gesture a pinch. A pinch with one finger still
+         * moves the centre by half the change, which for spreads under a screen's width stays
+         * inside [ALIGN_SLOP] until this is passed.
+         */
+        const val PINCH_SLOP = 1.08f
 
         /** Below this a "drag" was tap noise: silently rolled back, no receipt. */
         const val ALIGN_RECEIPT_MIN_DEG = 0.05
