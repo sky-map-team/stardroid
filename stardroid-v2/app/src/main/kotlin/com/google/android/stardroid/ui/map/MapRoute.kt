@@ -30,7 +30,6 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -485,31 +484,6 @@ private fun SendToDeveloper(onClick: () -> Unit) {
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
     ) {
         Text(stringResource(R.string.share_to_developer))
-    }
-}
-
-/** First use of through-camera mode: the align gesture can't be discovered by chance. */
-@Composable
-private fun AlignHintBanner(
-    onDismiss: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        horizontalAlignment = Alignment.End,
-        modifier =
-            modifier
-                // Clear of the button columns on either side.
-                .padding(horizontal = 96.dp)
-                .background(Color.Black.copy(alpha = 0.8f), RoundedCornerShape(16.dp))
-                .padding(start = 20.dp, top = 12.dp, end = 8.dp),
-    ) {
-        Text(
-            stringResource(R.string.ar_align_hint),
-            color = Color.White,
-            style = MaterialTheme.typography.bodyMedium,
-            modifier = Modifier.padding(end = 12.dp),
-        )
-        TextButton(onClick = onDismiss) { Text(stringResource(R.string.ar_align_hint_dismiss)) }
     }
 }
 

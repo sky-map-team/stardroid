@@ -1,0 +1,37 @@
+language = Objective-C
+package = com.google.android.stardroid.ios.objc
+---
+#import <AVFoundation/AVFoundation.h>
+#import <objc/runtime.h>
+
+// AVFoundation holds its sample delegate weakly and loads it on every frame under the runtime's
+// global weak-reference lock. Loading a Kotlin object there can stop for a garbage collection
+// with the lock held, which deadlocks the app. So the delegate is a plain Objective-C object,
+// and reaches Kotlin only through a block it holds strongly. It is built at run time because a
+// .def file can't hold an @implementation.
+typedef void (^SMSampleHandler)(CMSampleBufferRef);
+
+static const char SMHandlerKey = 0;
+
+static void SMForwardSample(id self, SEL _cmd, AVCaptureOutput *output,
+                            CMSampleBufferRef sample, AVCaptureConnection *connection) {
+    SMSampleHandler handler = objc_getAssociatedObject(self, &SMHandlerKey);
+    if (handler) handler(sample);
+}
+
+static inline id<AVCaptureVideoDataOutputSampleBufferDelegate> SMMakeSampleForwarder(
+    SMSampleHandler handler) {
+    static Class type;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        type = objc_allocateClassPair([NSObject class], "SMSampleForwarder", 0);
+        class_addProtocol(type, @protocol(AVCaptureVideoDataOutputSampleBufferDelegate));
+        class_addMethod(type, @selector(captureOutput:didOutputSampleBuffer:fromConnection:),
+                        (IMP)SMForwardSample, "v@:@^v@");
+        objc_registerClassPair(type);
+    });
+    id forwarder = [[type alloc] init];
+    objc_setAssociatedObject(forwarder, &SMHandlerKey, handler,
+                             OBJC_ASSOCIATION_COPY_NONATOMIC);
+    return forwarder;
+}

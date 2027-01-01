@@ -19,6 +19,8 @@ class IosExperimentsTest {
         private val cloudForecast: Boolean? = null,
         private val milkyWay: Boolean? = null,
         private val silentCompass: Boolean? = null,
+        private val cameraAr: Boolean? = null,
+        private val shareSky: Boolean? = null,
     ) : FlagSource {
         override val canFetch = true
 
@@ -27,6 +29,8 @@ class IosExperimentsTest {
                 Experiment.CLOUD_FORECAST.key -> cloudForecast
                 Experiment.MILKY_WAY.key -> milkyWay
                 Experiment.SILENT_COMPASS_NOTICE.key -> silentCompass
+                Experiment.CAMERA_AR.key -> cameraAr
+                Experiment.SHARE_SKY.key -> shareSky
                 else -> null
             }
 
@@ -47,6 +51,20 @@ class IosExperimentsTest {
         assertThat(
             iosExperiments(Server(cloudForecast = true)).isEnabled(Experiment.CLOUD_FORECAST),
         ).isTrue()
+    }
+
+    @Test
+    fun cameraArIsOffUntilTheServerTurnsItOn() {
+        assertThat(iosExperiments(Server()).isEnabled(Experiment.CAMERA_AR)).isFalse()
+        assertThat(iosExperiments(Server(cameraAr = true)).isEnabled(Experiment.CAMERA_AR))
+            .isTrue()
+    }
+
+    // iOS has no sky sharing yet.
+    @Test
+    fun skySharingStaysOffWhateverTheServerSays() {
+        assertThat(iosExperiments(Server(shareSky = true)).isEnabled(Experiment.SHARE_SKY))
+            .isFalse()
     }
 
     @Test

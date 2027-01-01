@@ -45,6 +45,7 @@ val generateSecrets by tasks.registering {
 
 kotlin {
     targets.withType<KotlinNativeTarget>().configureEach {
+        compilations.getByName("main").cinterops.create("sampleForwarder")
         binaries.framework {
             baseName = "SkyMapKit"
             isStatic = true
@@ -55,6 +56,10 @@ kotlin {
     sourceSets {
         iosMain {
             kotlin.srcDir(generateSecrets)
+        }
+        // Simulator-only stand-ins (a camera, a compass, flag overrides): never in a device binary.
+        for (simulator in listOf("iosSimulatorArm64Main", "iosX64Main")) {
+            getByName(simulator).kotlin.srcDir("src/simulatorMain/kotlin")
         }
         iosMain.dependencies {
             implementation(project(":shared:viewmodels"))

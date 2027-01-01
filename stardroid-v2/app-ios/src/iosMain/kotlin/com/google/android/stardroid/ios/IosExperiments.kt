@@ -32,10 +32,12 @@ private val ServerControlled: Set<Experiment> =
         Experiment.CLOUD_FORECAST,
         Experiment.MILKY_WAY,
         Experiment.SILENT_COMPASS_NOTICE,
+        // Off by default: one server change launches both apps (camera-ar-launch.md §5).
+        Experiment.CAMERA_AR,
     )
 
 internal fun iosExperiments(source: FlagSource): ExperimentConfig =
-    FlagSourceExperimentConfig(source, IosDefaults, ServerControlled)
+    FlagSourceExperimentConfig(flagSourceForTarget(source), IosDefaults, ServerControlled)
 
 /** No server: the shipped defaults, for a build without a Firebase configuration. */
 internal object NoFlagSource : FlagSource {
