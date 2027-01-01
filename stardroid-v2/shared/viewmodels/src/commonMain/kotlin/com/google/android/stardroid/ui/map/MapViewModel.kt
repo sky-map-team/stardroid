@@ -777,9 +777,9 @@ class MapViewModel(
     /** Holds the map FOV to the zoomed camera's while the lock is engaged (D64). */
     private fun applyArFov() {
         if (!_arMode.value) return
-        val baseFov = arSpecs.value?.shortSideFovDeg ?: return
+        val cameraFov = arSpecs.value?.fovAtZoom(_arZoomRatio.value) ?: return
         val cam = _camera.value
-        val fov = zoomedFovDeg(baseFov, _arZoomRatio.value).coerceIn(MIN_FOV_DEG, MAX_FOV_DEG)
+        val fov = cameraFov.coerceIn(MIN_FOV_DEG, MAX_FOV_DEG)
         _camera.value = cam.copy(fovDeg = fov)
     }
 

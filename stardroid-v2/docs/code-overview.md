@@ -353,8 +353,8 @@ Surfaces beyond the map:
   surfaces, behind `ANNOUNCEMENTS`. The model and policy are in `:shared:model`, the dialog in
   `:shared:ui`; `:app`'s `announcements/` holds the worker. iOS has the dialog and sheet only.
 - **Camera-AR** (D64/D67–D71, still off behind `CAMERA_AR` and `SHARE_SKY`): CameraX
-  `PreviewView` *under* a translucent GL surface; `CameraFov` computes the FILL_CENTER-cropped
-  FOV to lock the map's camera to the lens; `CameraScrimDrawer` dims the video plane; two
+  `PreviewView` *under* a translucent GL surface; `CameraFov` (in `:shared:viewmodels`) computes
+  the FILL_CENTER-cropped FOV to lock the map's camera to the lens; `CameraScrimDrawer` dims the video plane; two
   exposure levers (scrim + AE compensation); `SkyShare` composites GL + camera stills via
   `PixelCopy` for the share sheet, gated independently via `SHARE_SKY` so camera-on/share-off
   keeps the AR controls panel and drops only the shutter. See

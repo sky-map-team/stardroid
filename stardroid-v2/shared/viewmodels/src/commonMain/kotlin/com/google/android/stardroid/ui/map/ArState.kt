@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.ui.map
 
+import com.google.android.stardroid.camera.fullAngleDeg
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
 import com.google.android.stardroid.math.RADIANS_TO_DEGREES
 import kotlin.math.atan
@@ -17,6 +18,15 @@ import kotlin.math.ln
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 import kotlin.math.tan
+
+/**
+ * One lens of a virtual multi-lens camera: from zoom ratio [fromZoom] it supplies the picture,
+ * and there the visible short half-side's tangent is [halfTan].
+ */
+data class ArLens(
+    val fromZoom: Double,
+    val halfTan: Double,
+)
 
 /**
  * What the physical camera can do, reported once it is up (camera-ar-mode.md/D64): the
@@ -33,7 +43,17 @@ data class ArCameraSpecs(
     val exposureMax: Int,
     val isoRange: IntRange? = null,
     val exposureTimeRangeNs: LongRange? = null,
-)
+    val lenses: List<ArLens> = emptyList(),
+) {
+    /** The short-side FOV at zoom [ratio]: per lens where [lenses] says, else from one lens. */
+    fun fovAtZoom(ratio: Double): Double? {
+        val base = shortSideFovDeg ?: return null
+        val lens =
+            lenses.lastOrNull { ratio >= it.fromZoom } ?: lenses.firstOrNull()
+                ?: return zoomedFovDeg(base, ratio)
+        return fullAngleDeg(lens.halfTan * lens.fromZoom / ratio)
+    }
+}
 
 /**
  * The FOV a lens of [baseFovDeg] shows at [zoomRatio]. Zoom magnifies the image plane, so it
