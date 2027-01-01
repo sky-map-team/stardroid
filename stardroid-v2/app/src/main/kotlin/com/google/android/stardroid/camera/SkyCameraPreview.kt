@@ -451,11 +451,8 @@ class SkyCameraPreview(
             focalLengthMm = exif?.focalLengthMm,
             focalLength35mm = exif?.focalLength35mm,
             exifNote = exif?.note ?: "no capture info",
-            subjectDistanceM = exif?.subjectDistanceM,
-            imageCropRect = info?.cropRect ?: "n/a",
-            sensorToBuffer = info?.sensorToBuffer ?: "n/a",
             scalerCrop = scalerCropSummary(usedNight),
-            resultExtras = lastResultExtras ?: "n/a",
+            resultExtras = lastResultExtras.orEmpty(),
             fovInputs = fovInputsSummary(),
         )
     }
@@ -472,21 +469,21 @@ class SkyCameraPreview(
             } else {
                 null
             }
-        return "zoomRatio ${fmt(zoomRatio)} " +
-            "vstab ${result.get(CaptureResult.CONTROL_VIDEO_STABILIZATION_MODE)} " +
-            "ois ${result.get(CaptureResult.LENS_OPTICAL_STABILIZATION_MODE)} " +
-            "distCorr ${result.get(CaptureResult.DISTORTION_CORRECTION_MODE)} " +
-            "focusDist ${fmt(result.get(CaptureResult.LENS_FOCUS_DISTANCE))} " +
-            "focalLen ${fmt(result.get(CaptureResult.LENS_FOCAL_LENGTH))} " +
-            "intrinsics " +
+        return "zoomratio=${fmt(zoomRatio)} " +
+            "vstab=${result.get(CaptureResult.CONTROL_VIDEO_STABILIZATION_MODE)} " +
+            "ois=${result.get(CaptureResult.LENS_OPTICAL_STABILIZATION_MODE)} " +
+            "distcorr=${result.get(CaptureResult.DISTORTION_CORRECTION_MODE)} " +
+            "focusdist=${fmt(result.get(CaptureResult.LENS_FOCUS_DISTANCE))} " +
+            "focal=${fmt(result.get(CaptureResult.LENS_FOCAL_LENGTH))} " +
+            "intrinsics=" +
             (intrinsics?.joinToString(",") { String.format(Locale.ROOT, "%.0f", it) } ?: "-")
     }
 
     private fun fovInputsSummary(): String {
         val view = previewView
         val measured = view?.let { "${it.width}x${it.height}" } ?: "?"
-        return String.format(Locale.ROOT, "view aspect %.3f", viewAspectLongOverShort) +
-            " previewView $measured"
+        return String.format(Locale.ROOT, "aspect=%.3f", viewAspectLongOverShort) +
+            " view=$measured"
     }
 
     private fun scalerCropSummary(usedNight: Boolean): String {
@@ -509,8 +506,6 @@ class SkyCameraPreview(
         val rotationDegrees: Int,
         val zoomReported: Double?,
         val exif: ExifSummary,
-        val cropRect: String,
-        val sensorToBuffer: String,
     )
 
     private class ExifSummary(
@@ -520,22 +515,7 @@ class SkyCameraPreview(
         val focalLengthMm: Double? = null,
         val focalLength35mm: Int? = null,
         val note: String? = null,
-        val subjectDistanceM: Double? = null,
     )
-
-    private fun matrixSummary(matrix: Matrix): String {
-        val v = FloatArray(MATRIX_VALUES).also { matrix.getValues(it) }
-        return String.format(
-            Locale.ROOT,
-            "sx %.4f sy %.4f tx %.1f ty %.1f skew %.4f/%.4f",
-            v[Matrix.MSCALE_X],
-            v[Matrix.MSCALE_Y],
-            v[Matrix.MTRANS_X],
-            v[Matrix.MTRANS_Y],
-            v[Matrix.MSKEW_X],
-            v[Matrix.MSKEW_Y],
-        )
-    }
 
     /** In-memory JPEG captures carry the camera's own EXIF; YUV ones have none. */
     private fun readExif(image: ImageProxy): ExifSummary {
@@ -563,9 +543,6 @@ class SkyCameraPreview(
                     focalLength35mm =
                         exif.getAttributeInt(ExifInterface.TAG_FOCAL_LENGTH_IN_35MM_FILM, -1)
                             .takeIf { it > 0 },
-                    subjectDistanceM =
-                        exif.getAttributeDouble(ExifInterface.TAG_SUBJECT_DISTANCE, -1.0)
-                            .takeIf { it >= 0.0 },
                 )
             if (summary.exposureTimeSec == null && summary.iso == null) {
                 ExifSummary(note = "JPEG has no exposure tags")
@@ -611,8 +588,6 @@ class SkyCameraPreview(
             rotationDegrees = image.imageInfo.rotationDegrees,
             zoomReported = camera?.cameraInfo?.zoomState?.value?.zoomRatio?.toDouble(),
             exif = readExif(image),
-            cropRect = image.cropRect.flattenToString(),
-            sensorToBuffer = matrixSummary(image.imageInfo.sensorToBufferTransformMatrix),
         )
 
     private suspend fun capture(): Bitmap? {
@@ -838,9 +813,9 @@ class SkyCameraPreview(
             )
         val focalLength = focalLengths?.firstOrNull()
         lensSummary =
-            "id ${characteristics.cameraId} " +
-            "sensor ${sensorSize?.width}x${sensorSize?.height}mm " +
-            "focal ${focalLengths?.joinToString("/") ?: "?"}mm (first used)"
+            "camera=${characteristics.cameraId} " +
+            "sensor=${sensorSize?.width}x${sensorSize?.height} " +
+            "lensmm=${focalLengths?.joinToString("/") ?: "?"}"
         val fovDeg =
             if (sensorSize != null && focalLength != null) {
                 cameraShortSideFovDeg(
@@ -921,7 +896,6 @@ class SkyCameraPreview(
         private const val RESULT_WAIT_MS = 250L
         private const val AE_SETTLE_MS = 600L
         private const val DARK_SKY_LUMA = 0.10
-        private const val MATRIX_VALUES = 9
         private const val LUMA_INTERVAL_MS = 250L
         private const val LUMA_GRID = 24
 

@@ -51,7 +51,7 @@ class ArStampTest {
             path = "night",
             extension = "night",
             extensionReport = "camerax: night",
-            lens = "id 0 sensor 9.8x7.3mm focal 6.9mm (first used)",
+            lens = "camera=0 sensor=9.8x7.3 lensmm=6.9",
             zoomReported = 1.0,
             sourceWidth = 4080,
             sourceHeight = 3072,
@@ -94,6 +94,8 @@ class ArStampTest {
         assertThat(ArStampFormat.signed(-0.9, 1)).isEqualTo("-0.9")
     }
 
+    private fun tokens(lines: List<String>) = lines.flatMap { it.split(' ') }
+
     @Test
     fun `stamp records the key tuning numbers`() {
         val lines =
@@ -101,22 +103,46 @@ class ArStampTest {
                 before = pointing,
                 after = pointing.copy(azDeg = 124.44),
                 map = map,
-                still = still,
+                still = still.copy(resultExtras = "vstab=0 ois=1"),
                 crop = ArStampCrop(width = 864, height = 1920),
                 appVersion = "2.0",
                 device = "Pixel 9 Pro API36",
             )
-        val text = lines.joinToString("\n")
-        assertThat(text.contains("UTC 2026-11-21 01:02:00")).isTrue()
-        assertThat(text.contains("took 3.2s")).isTrue()
-        assertThat(text.contains("decl -0.9")).isTrue()
-        assertThat(text.contains("moved dAz +1.00")).isTrue()
-        assertThat(text.contains("MOVED")).isTrue()
-        assertThat(text.contains("map fov 35.6 lens@1x 35.6 zoom 1.00")).isTrue()
-        assertThat(text.contains("22.0px/deg")).isTrue()
-        assertThat(text.contains("crop 864x1920 (60% of width)")).isTrue()
-        assertThat(text.contains("exif 1/3s ISO16899 f/1.68 6.9mm(24eq)")).isTrue()
-        assertThat(text.contains("ev 0 auto")).isTrue()
+        val tokens = tokens(lines)
+        for (expected in listOf(
+            "skymap=2.0",
+            "dev=Pixel_9_Pro_API36",
+            "utc=2026-11-21T01:02:00Z",
+            "took=3.2",
+            "decl=-0.9",
+            "moved=+1.00,+0.00",
+            "fov=35.6",
+            "zoom=1.00",
+            "crop=864x1920",
+            "vstab=0",
+            "shutter=1/3",
+            "iso=16899",
+            "ev=0",
+            "manual=off",
+        )) {
+            assertThat(tokens.contains(expected)).isTrue()
+        }
+    }
+
+    @Test
+    fun `every token is a key and a value and lines stay within the wrap`() {
+        val lines =
+            ArStampFormat.lines(
+                before = pointing,
+                after = pointing,
+                map = map,
+                still = still.copy(extensionReport = "camerax: night; platform: night, #5"),
+                crop = ArStampCrop(864, 1920),
+                appVersion = "2.0",
+                device = "a phone",
+            )
+        assertThat(tokens(lines).all { it.indexOf('=') > 0 }).isTrue()
+        assertThat(lines.all { it.length <= 100 }).isTrue()
     }
 
     @Test
@@ -139,8 +165,9 @@ class ArStampTest {
                 appVersion = "2.0",
                 device = "x",
             )
-        assertThat(lines.any { it == "exif n/a (format 35, not JPEG)" }).isTrue()
-        assertThat(lines.none { it.startsWith("moved") }).isTrue()
+        val tokens = tokens(lines)
+        assertThat(tokens.contains("exifnote=format_35,_not_JPEG")).isTrue()
+        assertThat(tokens.none { it.startsWith("moved=") || it.startsWith("iso=") }).isTrue()
     }
 
     @Test
@@ -158,9 +185,9 @@ class ArStampTest {
                 appVersion = "2.0",
                 device = "x",
             )
-        val text = lines.joinToString("\n")
-        assertThat(text.contains("SKY TIME")).isTrue()
-        assertThat(text.contains("manual ISO3200 2.0s")).isTrue()
+        val tokens = tokens(lines)
+        assertThat(tokens.contains("sky=2026-11-21T02:02:00Z")).isTrue()
+        assertThat(tokens.contains("manual=3200,2.0")).isTrue()
     }
 
     @Test
@@ -185,32 +212,9 @@ class ArStampTest {
                 track = track,
             )
         assertThat(
-            lines.contains(
-                "track 0.0s:+0.0/+0.0 2.0s:+1.0/-0.5 4.0s:+2.0/-1.0 6.0s:+3.0/-1.5 8.0s:+4.0/-2.0",
+            tokens(lines).contains(
+                "track=0.0:+0.0/+0.0;2.0:+1.0/-0.5;4.0:+2.0/-1.0;6.0:+3.0/-1.5;8.0:+4.0/-2.0",
             ),
         ).isTrue()
-    }
-
-    @Test
-    fun `crop and focus fields are printed`() {
-        val lines =
-            ArStampFormat.lines(
-                before = pointing,
-                after = null,
-                map = map,
-                still =
-                    still.copy(
-                        subjectDistanceM = 0.9,
-                        imageCropRect = "Rect(0, 0 - 4080, 3072)",
-                        scalerCrop = "Rect(0, 0 - 8160, 6120) of 8160x6120 (100.0% of width)",
-                    ),
-                crop = ArStampCrop(864, 1920),
-                appVersion = "2.0",
-                device = "x",
-            )
-        val text = lines.joinToString("\n")
-        assertThat(text.contains("subj dist 0.90m")).isTrue()
-        assertThat(text.contains("img cropRect Rect(0, 0 - 4080, 3072)")).isTrue()
-        assertThat(text.contains("scaler crop Rect(0, 0 - 8160, 6120)")).isTrue()
     }
 }
