@@ -73,9 +73,10 @@ which anyone can read. If the categories change, we will update this policy.
   magnetometer, rotation vector) and which sensor path is active. This helps us understand
   which hardware to support. On Android this includes whether you navigate by buttons or
   gestures.
-- **Compass orientation check** (Android): on some devices, whether the compass readings look
-  wrongly oriented compared with the Earth's magnetic field where you are. It is a yes or no
-  answer worked out on your phone; neither the readings nor your location are sent.
+- **Compass orientation check** (Android): if your phone has a compass and is finding its
+  location automatically, whether the compass readings look wrongly oriented compared with the
+  Earth's magnetic field where you are. The answer (yes, no or couldn't tell) is worked out on
+  your phone; neither the readings nor your location are sent.
 - **Settings snapshot**: key preference values at each session start (e.g. whether gyro is
   disabled, sensor speed/damping, night mode state). This helps us understand which settings
   people actually use.

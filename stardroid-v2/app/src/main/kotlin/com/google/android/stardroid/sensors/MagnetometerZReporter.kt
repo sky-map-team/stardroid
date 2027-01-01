@@ -40,7 +40,7 @@ class MagnetometerZReporter(
 ) {
     private var finished = false
 
-    /** Gives up after [LISTEN_BUDGET_MS] without a verdict, until the next process. */
+    /** Reports `inconclusive` if [LISTEN_BUDGET_MS] passes without a verdict. */
     suspend fun run() {
         if (finished) return
         val manager = sensorManager ?: return
@@ -58,10 +58,10 @@ class MagnetometerZReporter(
                 verdicts(manager, accelerometer, magnetometer, location).first()
             }
         finished = true
-        if (verdict == null) return
+        val result = verdict?.name?.lowercase() ?: "inconclusive"
         analytics.trackEvent(
             AnalyticsEvents.MAGNETOMETER_Z_EVENT,
-            mapOf(AnalyticsEvents.MAGNETOMETER_Z_VALUE to verdict.name.lowercase()),
+            mapOf(AnalyticsEvents.MAGNETOMETER_Z_VALUE to result),
         )
     }
 

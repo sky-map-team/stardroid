@@ -99,7 +99,11 @@ class MagnetometerZCheck {
 
         // Nearly three tolerances, so no reading is close to matching both.
         const val MIN_SEPARATION_DEG = 35.0
+
+        // More than a phone wobbles while resting on the same surface.
         const val MIN_POSE_CHANGE_DEG = 30.0
+
+        // About 10 s of agreement, given one reading a second.
         const val MIN_READINGS = 10
         const val MAJORITY = 0.8
     }
