@@ -108,20 +108,19 @@ object SkyShare {
         withContext(Dispatchers.Default) {
             val branding = branding(context)
             try {
+                // The stamp goes last so that it can be cropped off.
                 ShareLayouts(
                     overlay =
-                        appendFooter(
-                            withStamp(overlayComposite(map, cameraStill, scrim), stampLines, map),
-                            branding,
+                        withStamp(
+                            appendFooter(overlayComposite(map, cameraStill, scrim), branding),
+                            stampLines,
+                            map,
                         ),
                     sideBySide =
-                        appendFooter(
-                            withStamp(
-                                sideBySideComposite(map, cameraStill, scrim),
-                                stampLines,
-                                map,
-                            ),
-                            branding,
+                        withStamp(
+                            appendFooter(sideBySideComposite(map, cameraStill, scrim), branding),
+                            stampLines,
+                            map,
                         ),
                 )
             } finally {
