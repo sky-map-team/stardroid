@@ -73,5 +73,8 @@ fun centerCrop(
     }
 }
 
-/** Longest edge of a capture before compositing (audit-2026-08 M5). */
+/**
+ * Longest edge of a capture before compositing (audit-2026-08 M5): a 1440×3120 capture drops from
+ * about 18 MB to 7.7 MB, and the share target re-encodes it anyway.
+ */
 const val MAX_SHARE_EDGE_PX = 2048

@@ -38,7 +38,14 @@ fun imageBitmapOfPixels(
 }
 
 /** A PNG made from the pixels alone, so it carries no EXIF and no location. */
-fun ImageBitmap.encodePng(): ByteArray? =
-    Image.makeFromBitmap(asSkiaBitmap()).encodeToData(EncodedImageFormat.PNG)?.bytes
+fun ImageBitmap.encodePng(): ByteArray? {
+    val image = Image.makeFromBitmap(asSkiaBitmap())
+    return try {
+        val data = image.encodeToData(EncodedImageFormat.PNG)
+        data?.bytes.also { data?.close() }
+    } finally {
+        image.close()
+    }
+}
 
 private const val BYTES_PER_PIXEL = 4

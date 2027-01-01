@@ -14,7 +14,6 @@ import kotlinx.coroutines.launch
 
 /**
  * The through-camera mode's hardware edge (camera-ar-launch.md §4.2), as shared code drives it.
- * Android's `SkyCameraPreview` does not implement it.
  *
  * @param Target what the platform draws the preview into.
  * @param Still the platform's image type for a share still.
@@ -44,7 +43,10 @@ interface ArCamera<in Target, out Still> {
     suspend fun takeStill(): Still?
 }
 
-/** Carries the ViewModel's zoom and exposure decisions to the hardware, until cancelled. */
+/**
+ * Carries the ViewModel's zoom and exposure decisions to the hardware, until cancelled. Start it
+ * after [ArCamera.bind].
+ */
 suspend fun ArCamera<*, *>.followControls(mapViewModel: MapViewModel) {
     coroutineScope {
         launch { mapViewModel.arZoomRatio.collect(::setZoomRatio) }

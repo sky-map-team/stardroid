@@ -12,6 +12,7 @@ package com.google.android.stardroid.camera
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
 import com.google.android.stardroid.testing.assertThat
 import com.google.android.stardroid.ui.map.ArCameraSpecs
+import com.google.android.stardroid.ui.map.zoomedFovDeg
 import kotlin.math.tan
 import kotlin.test.Test
 
@@ -118,11 +119,19 @@ class ArLensFovTest {
     @Test
     fun withoutLensesTheTangentIsDividedByTheZoom() {
         val android = specs(ultraWide, wide).copy(shortSideFovDeg = 50.0, lenses = emptyList())
-        assertThat(android.fovAtZoom(2.0)!!).isWithin(0.05).of(26.2)
+        assertThat(android.fovAtZoom(2.0)!!).isWithin(1e-9).of(zoomedFovDeg(50.0, 2.0))
+    }
+
+    @Test
+    fun noUsableMainFactorMeansNoLenses() {
+        assertThat(arLenses(listOf(2.0), listOf(ultraWide, wide), mainFactor = 0.0)).isEmpty()
     }
 
     @Test
     fun degenerateFormatsAreRejected() {
+        assertThat(
+            cameraShortHalfTan(180.0, 4, 3, 1.0, 2.0, sensorWidthAlongViewWidth = false),
+        ).isNull()
         assertThat(
             cameraShortHalfTan(0.0, 4, 3, 1.0, 2.0, sensorWidthAlongViewWidth = false),
         ).isNull()
