@@ -143,6 +143,7 @@ fun MapRoute(
     // Don't hold ~25 MB of layouts once the camera layer is off.
     LaunchedEffect(arModeOn) { if (!arModeOn) capture.shareLayouts = null }
     val shareFailedMessage = stringResource(R.string.share_failed_message)
+    val noMailAppMessage = stringResource(R.string.share_to_developer_no_app)
     val photoSavedMessage = stringResource(R.string.photo_saved_message)
     val saveFailedMessage = stringResource(R.string.photo_save_failed_message)
     val startShare: (String?) -> Unit = { timeLabel ->
@@ -193,6 +194,7 @@ fun MapRoute(
                         } else {
                             null
                         }
+                    capture.stamped = stamp != null
                     capture.shareLayouts =
                         SkyShare.arShareLayouts(context, map, still, scrim, timeLabel, stamp)
                 } else if (
@@ -362,6 +364,24 @@ fun MapRoute(
                 }
             },
             onDismiss = { capture.shareLayouts = null },
+            onSendToDeveloper =
+                if (capture.stamped && sharingEnabled) {
+                    {
+                        capture.shareLayouts = null
+                        scope.launch(NonCancellable) {
+                            val sent =
+                                SkyShare.sendToDeveloper(
+                                    context,
+                                    layouts.sideBySide,
+                                    context.getString(R.string.support_email),
+                                    context.getString(R.string.share_to_developer_subject),
+                                )
+                            if (!sent) snackbarHostState.showSnackbar(noMailAppMessage)
+                        }
+                    }
+                } else {
+                    null
+                },
         )
     }
 

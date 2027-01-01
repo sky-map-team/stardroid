@@ -9,7 +9,9 @@
 
 package com.google.android.stardroid.share
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
+import android.content.ComponentName
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -213,6 +215,69 @@ object SkyShare {
         },
     )
 
+    /**
+     * Opens an email to [address] with [bitmap] attached, for testers helping tune AR. False if
+     * there is no mail app.
+     */
+    suspend fun sendToDeveloper(
+        context: Context,
+        bitmap: Bitmap,
+        address: String,
+        subject: String,
+    ): Boolean {
+        // Its own name: a later share must not overwrite the file before the mail app sends it.
+        val uri =
+            writeShareFile(context, SHARE_DEVELOPER_FILE) {
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        val send =
+            Intent(Intent.ACTION_SEND).apply {
+                type = "image/png"
+                putExtra(Intent.EXTRA_EMAIL, arrayOf(address))
+                putExtra(Intent.EXTRA_SUBJECT, subject)
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                clipData = ClipData.newRawUri(null, uri)
+            }
+        // One intent per composer: Android refuses a SEND with a mailto selector.
+        val targets = mailComposers(context, send).map { Intent(send).setComponent(it) }
+        if (targets.isEmpty()) return false
+        val intent =
+            if (targets.size == 1) {
+                targets.first()
+            } else {
+                Intent
+                    .createChooser(targets.first(), null)
+                    .putExtra(Intent.EXTRA_INITIAL_INTENTS, targets.drop(1).toTypedArray())
+            }
+        return try {
+            context.startActivity(intent)
+            true
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "No mail app", e)
+            false
+        }
+    }
+
+    /**
+     * The screens that take both `mailto:` and [send]: mail composers, without the chat screens
+     * of a mail app or the non-mail apps that claim `mailto:` (issue 1209).
+     */
+    private fun mailComposers(
+        context: Context,
+        send: Intent,
+    ): List<ComponentName> {
+        val pm = context.packageManager
+
+        fun screens(intent: Intent) =
+            pm.queryIntentActivities(intent, 0).map {
+                ComponentName(it.activityInfo.packageName, it.activityInfo.name)
+            }
+        val attaching = screens(send).toSet()
+        return screens(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")))
+            .filter { it in attaching }
+    }
+
     /** As [sendBitmap], for an already-encoded PNG; [text] replaces the default invitation. */
     suspend fun sendPng(
         context: Context,
@@ -228,13 +293,14 @@ object SkyShare {
 
     private suspend fun writeShareFile(
         context: Context,
+        name: String = SHARE_FILE,
         write: (OutputStream) -> Unit,
     ): Uri =
         withContext(Dispatchers.IO) {
             val dir = File(context.cacheDir, SHARE_DIR).apply { mkdirs() }
-            // One well-known name: successive shares overwrite instead of piling up
+            // One well-known name per purpose: successive shares overwrite instead of piling up
             // stale captures in the cache.
-            val file = File(dir, SHARE_FILE)
+            val file = File(dir, name)
             file.outputStream().use(write)
             FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         }
@@ -420,7 +486,10 @@ object SkyShare {
         }
     }
 
-    /** Adds everything that goes under an AR composite. **Recycles [composite]**. */
+    /**
+     * Adds everything that goes under an AR composite. **Recycles [composite]**. The stamp is
+     * added last, so that cropping its strip off leaves the banner intact.
+     */
     private fun finish(
         composite: Bitmap,
         timeLabel: String?,
@@ -428,9 +497,10 @@ object SkyShare {
         map: Bitmap,
         branding: Branding,
     ): Bitmap =
-        appendFooter(
-            withStamp(withTimeLabel(composite, timeLabel, map.width), stampLines, map),
-            branding,
+        withStamp(
+            appendFooter(withTimeLabel(composite, timeLabel, map.width), branding),
+            stampLines,
+            map,
         )
 
     /**
@@ -606,6 +676,7 @@ object SkyShare {
     private const val MONOSPACE_ADVANCE = 0.6f
     private const val SHARE_DIR = "share"
     private const val SHARE_FILE = "sky_map.png"
+    private const val SHARE_DEVELOPER_FILE = "sky_map_developer.png"
 
     /** The seam between the two side-by-side columns, as a fraction of one column. */
     private const val SIDE_BY_SIDE_GAP_FRACTION = 0.008
