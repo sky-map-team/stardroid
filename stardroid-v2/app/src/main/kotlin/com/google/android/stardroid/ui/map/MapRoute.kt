@@ -447,7 +447,8 @@ private fun AlignHintBanner(
         horizontalAlignment = Alignment.End,
         modifier =
             modifier
-                .padding(horizontal = 48.dp)
+                // Clear of the button columns on either side.
+                .padding(horizontal = 96.dp)
                 .background(Color.Black.copy(alpha = 0.8f), RoundedCornerShape(16.dp))
                 .padding(start = 20.dp, top = 12.dp, end = 8.dp),
     ) {
