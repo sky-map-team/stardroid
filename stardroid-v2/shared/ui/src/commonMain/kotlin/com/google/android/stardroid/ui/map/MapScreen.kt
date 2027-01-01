@@ -184,6 +184,8 @@ fun MapScreen(
     // timeLabel is what to print on the image while time travelling, when the drawn sky isn't
     // the present one.
     onShareSky: ((timeLabel: String?) -> Unit)? = null,
+    // A shot is still being taken: a long exposure gives no other sign of it.
+    shareBusy: Boolean = false,
     // Null leaves the Widgets row out: no widget is on offer.
     onOpenWidgets: (() -> Unit)? = null,
     // The object card's moon-widget promotion; null leaves it out.
@@ -987,6 +989,7 @@ fun MapScreen(
             val formatDateTime = rememberDateTimeFormatter()
             val timeLabelTemplate = stringResource(Res.string.share_sky_time_label)
             ShareShutter(
+                busy = shareBusy,
                 onClick = {
                     onShareSky?.invoke(
                         sharedSkyTimeLabel(

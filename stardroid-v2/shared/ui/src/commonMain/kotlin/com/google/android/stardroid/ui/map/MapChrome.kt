@@ -54,6 +54,7 @@ import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material.icons.filled.KeyboardArrowUp
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilledIconButton
 import androidx.compose.material3.FilledTonalIconButton
@@ -993,6 +994,7 @@ internal fun isLandscapeWindow(): Boolean =
 internal fun ShareShutter(
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    busy: Boolean = false,
 ) {
     val ring = MaterialTheme.colorScheme.onSurface
     val shutterDescription = stringResource(Res.string.share_shutter_button)
@@ -1003,12 +1005,17 @@ internal fun ShareShutter(
                 .clip(CircleShape)
                 .background(ring.copy(alpha = 0.18f))
                 .border(3.dp, ring.copy(alpha = 0.85f), CircleShape)
-                .clickable(onClick = onClick)
+                .clickable(enabled = !busy, onClick = onClick)
                 .semantics {
                     role = Role.Button
                     contentDescription = shutterDescription
                 },
-    )
+        contentAlignment = Alignment.Center,
+    ) {
+        if (busy) {
+            CircularProgressIndicator(color = ring)
+        }
+    }
 }
 
 /** M3 tooltip carrying the label of an icon-only action button (D56 implementation notes). */

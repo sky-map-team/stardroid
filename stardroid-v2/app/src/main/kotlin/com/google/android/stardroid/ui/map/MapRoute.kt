@@ -151,7 +151,9 @@ fun MapRoute(
     val photoSavedMessage = stringResource(R.string.photo_saved_message)
     val saveFailedMessage = stringResource(R.string.photo_save_failed_message)
     val compositor = rememberShareCompositor()
-    val startShare: (String?) -> Unit = { timeLabel ->
+    val startShare: (String?) -> Unit = share@{ timeLabel ->
+        if (capture.capturing) return@share
+        capture.capturing = true
         if (sharingEnabled) mapViewModel.logMenuItem(AnalyticsEvents.SHARE_SKY_LABEL)
         scope.launch {
             val map = if (arModeOn) SkyShare.captureMap(glSurfaceView) else null
@@ -224,7 +226,7 @@ fun MapRoute(
                 map?.recycle()
                 still?.recycle()
             }
-        }
+        }.invokeOnCompletion { capture.capturing = false }
     }
 
     MapScreen(
@@ -254,6 +256,7 @@ fun MapRoute(
             stringResource(R.string.geoapify_maps_api_key)
                 .takeUnless { it == "unset" || it.isEmpty() },
         onShareSky = startShare.takeIf { shareEnabled },
+        shareBusy = capture.capturing,
         onOpenWidgets = { showWidgetsSheet = true },
         widgetPromoRow = { placed, sunCard -> WidgetPromoRow(placed, sunCard) },
         onCardShown = onCardShown,
