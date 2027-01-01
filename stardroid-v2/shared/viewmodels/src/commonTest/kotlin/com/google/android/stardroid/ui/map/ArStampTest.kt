@@ -146,6 +146,27 @@ class ArStampTest {
     }
 
     @Test
+    fun `malformed camera strings still give keyed tokens`() {
+        val lines =
+            ArStampFormat.lines(
+                before = pointing,
+                after = null,
+                map = map,
+                still =
+                    still.copy(
+                        lens = "unknown",
+                        resultExtras = "a b\tc=d",
+                        fovInputs = "junk\nx=1",
+                    ),
+                crop = ArStampCrop(864, 1920),
+                appVersion = "2.0",
+                device = "x",
+            )
+        assertThat(tokens(lines).all { it.indexOf('=') > 0 }).isTrue()
+        assertThat(tokens(lines).contains("note=unknown")).isTrue()
+    }
+
+    @Test
     fun `missing exif says why instead of printing blanks`() {
         val lines =
             ArStampFormat.lines(

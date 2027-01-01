@@ -104,7 +104,7 @@ class SkyCameraPreview(
     var lastStillReport: ArStillReport? = null
         private set
 
-    private var lensSummary = "unknown"
+    private var lensSummary = "camera=unknown"
     private var activeArray: Rect? = null
 
     // Whether the current takeStill is collecting debug-stamp diagnostics.

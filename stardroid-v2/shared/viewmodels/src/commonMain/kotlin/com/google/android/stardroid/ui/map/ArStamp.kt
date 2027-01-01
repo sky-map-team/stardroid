@@ -104,6 +104,7 @@ object ArStampMath {
  * whitespace, then on the first `=`. Spaces inside a value become `_`.
  */
 object ArStampFormat {
+    private val WHITESPACE = Regex("\\s")
     private const val WRAP_COLUMNS = 100
     private const val SKY_TIME_DIFF_MS = 2_000L
     private const val TRACK_SAMPLES = 5
@@ -133,10 +134,13 @@ object ArStampFormat {
     private fun token(
         key: String,
         value: String,
-    ): String = "$key=${value.replace(' ', '_')}"
+    ): String = "$key=${value.replace(WHITESPACE, "_")}"
 
-    /** [text] is already `key=value` pairs, from the camera. */
-    private fun split(text: String): List<String> = text.split(' ').filter { it.isNotEmpty() }
+    /** [text] is `key=value` pairs from the camera; a piece without `=` is kept under `note`. */
+    private fun split(text: String): List<String> =
+        text.split(WHITESPACE)
+            .filter { it.isNotEmpty() }
+            .map { if ('=' in it) it else token("note", it) }
 
     private fun pack(tokens: List<String>): List<String> =
         buildList {

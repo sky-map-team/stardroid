@@ -420,7 +420,10 @@ object SkyShare {
         }
     }
 
-    /** Adds everything that goes under an AR composite. **Recycles [composite]**. */
+    /**
+     * Adds everything that goes under an AR composite. **Recycles [composite]**. The stamp is
+     * added last, so that cropping its strip off leaves the banner intact.
+     */
     private fun finish(
         composite: Bitmap,
         timeLabel: String?,
@@ -428,7 +431,6 @@ object SkyShare {
         map: Bitmap,
         branding: Branding,
     ): Bitmap =
-        // The stamp goes last so that it can be cropped off.
         withStamp(
             appendFooter(withTimeLabel(composite, timeLabel, map.width), branding),
             stampLines,
