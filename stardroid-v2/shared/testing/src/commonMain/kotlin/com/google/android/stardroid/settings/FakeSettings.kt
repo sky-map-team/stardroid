@@ -164,6 +164,14 @@ class FakeSettings : Settings {
         chromeEverToggledState.value = toggled
     }
 
+    val arAlignHintSeenState = MutableStateFlow(false)
+
+    override val arAlignHintSeen: Flow<Boolean> = arAlignHintSeenState
+
+    override suspend fun setArAlignHintSeen(seen: Boolean) {
+        arAlignHintSeenState.value = seen
+    }
+
     val autoLevelHorizonState = MutableStateFlow(true)
 
     override val autoLevelHorizon: Flow<Boolean> = autoLevelHorizonState

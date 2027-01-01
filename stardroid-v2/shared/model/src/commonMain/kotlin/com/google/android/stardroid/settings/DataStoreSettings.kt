@@ -164,6 +164,12 @@ class DataStoreSettings(
         dataStore.edit { it[CHROME_EVER_TOGGLED] = toggled }
     }
 
+    override val arAlignHintSeen: Flow<Boolean> = boolean(AR_ALIGN_HINT_SEEN, default = false)
+
+    override suspend fun setArAlignHintSeen(seen: Boolean) {
+        dataStore.edit { it[AR_ALIGN_HINT_SEEN] = seen }
+    }
+
     override val autoLevelHorizon: Flow<Boolean> = boolean(AUTO_LEVEL_HORIZON, default = true)
 
     override suspend fun setAutoLevelHorizon(enabled: Boolean) {
@@ -436,6 +442,7 @@ class DataStoreSettings(
         private val SHOW_HUD = booleanPreferencesKey("show_hud")
 
         private val CHROME_EVER_TOGGLED = booleanPreferencesKey("chrome_ever_toggled")
+        private val AR_ALIGN_HINT_SEEN = booleanPreferencesKey("ar_align_hint_seen")
 
         private val AUTO_LEVEL_HORIZON = booleanPreferencesKey("auto_level_horizon")
 
