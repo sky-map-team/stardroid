@@ -67,7 +67,7 @@ object SkyShare {
         homeLink(LocaleSpec(context.resources.configuration.locales[0].toLanguageTag()))
 
     /**
-     * Map-only share (slice 3): capture, brand, and launch the chooser in one go. Call from the
+     * Map-only share: capture, brand, and launch the chooser in one go. Call from the
      * main thread, as [ShareCompositor] needs.
      */
     suspend fun shareSky(
@@ -83,14 +83,17 @@ object SkyShare {
             } finally {
                 map.recycle()
             }.asAndroidBitmap()
-        sendBitmap(context, branded)
-        // sendBitmap has compressed it to the share file; nothing reads the bitmap again.
-        branded.recycle()
+        try {
+            sendBitmap(context, branded)
+        } finally {
+            // sendBitmap has compressed it to the share file; nothing reads the bitmap again.
+            branded.recycle()
+        }
         return true
     }
 
     /**
-     * The AR share layouts (slice 4): the map plane and the camera still composited both
+     * The AR share layouts: the map plane and the camera still composited both
      * ways, footered and ready to send — the user picks one from the layout sheet.
      * [map] and [cameraStill] stay the caller's to recycle. Call from the main thread.
      */
