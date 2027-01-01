@@ -498,7 +498,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     Richting geven aan de kaart met het kompas en de versnellingsmeter in plaats van de gyroscoop. Probeer dit als de kaart afdrijft of als de gyroscoop van je apparaat hapert; apparaten zonder gyroscoop gebruiken deze sensoren automatisch.
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">Alleen van toepassing wanneer oudere sensoren in gebruik zijn</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">Sensorbeweging vervlakken</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     Maakt het sterrenbeeld rustiger. Dit is nieuw en staat standaard aan terwijl we het afstemmen — als je vertraging, schokkerigheid of iets vreemd merkt, horen we dat graag. Schakel dit hier op elk moment uit als je liever de ruwe sensor gebruikt.
@@ -520,7 +519,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">Een beetje</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">Matig</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">Veel</string>
-    <string name="settings_reverse_magnetic_z">Magnetische Z omkeren</string>
     <string name="settings_magnetic_correction">Magnetische correctie gebruiken</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">Corrigeert het kompas voor het verschil tussen magnetisch en geografisch noorden</string>
     <string name="settings_view_direction">Weergaverichting</string>
@@ -585,7 +583,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">Afvlakking</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">Stabiliteit</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">Loslaten</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Magnetische Z omkeren</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Magnetische correctie</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Kijkrichting</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Herinneringen voor kompasnauwkeurigheid</string>

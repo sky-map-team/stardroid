@@ -533,7 +533,6 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="settings_auto_dimness_classic" translation_description="Screen dimming option: the hand-tuned brightness Sky Map used for its first 15 years">Classic</string>
     <string name="settings_disable_gyro" translation_description="Preference title for switching from the gyroscope to the legacy compass + accelerometer sensor pipeline">Use legacy sensors</string>
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">Point the map using the compass and accelerometer instead of the gyroscope. Try this if the map drifts or your device\'s gyro misbehaves; devices without a gyro use these sensors automatically.</string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">Only applies when legacy sensors are in use</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">Smooth sensor movement</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">Steadies the sky view. This is new and on by default while we tune it — if you notice lag, jitter, or anything odd, we\'d love to hear about it. Turn it off here any time if you\'d rather use the raw sensor.</string>
     <string name="settings_steadiness" translation_description="Preference title for how much the sky view is steadied while the phone is held still">Steadiness</string>
@@ -549,7 +548,6 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">A little</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">Moderate</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">A lot</string>
-    <string name="settings_reverse_magnetic_z" translation_description="Preference title for reversing the magnetometer Z axis, a workaround for devices with a mis-mounted compass sensor">Reverse magnetic Z</string>
     <string name="settings_magnetic_correction" translation_description="Preference label: apply magnetic declination correction so the compass points to true north instead of magnetic north">Use magnetic correction</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">Corrects the compass for the difference between magnetic and true north</string>
     <string name="settings_view_direction" translation_description="Preference title for choosing the view/pointing direction mode">View direction</string>
@@ -612,7 +610,6 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">Smoothing</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">Steadiness</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">Ease-off</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Reverse magnetic Z</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Magnetic correction</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">View direction</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Compass accuracy reminders</string>

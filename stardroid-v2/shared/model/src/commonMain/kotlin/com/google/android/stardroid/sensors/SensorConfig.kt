@@ -26,7 +26,6 @@ import com.google.android.stardroid.settings.OneEuroSteadiness
  */
 data class SensorConfig(
     val disableGyro: Boolean = false,
-    val reverseMagneticZ: Boolean = false,
     val smoothingEnabled: Boolean = false,
     val steadiness: OneEuroSteadiness = OneEuroSteadiness.HIGH,
     val easeOff: OneEuroEaseOff = OneEuroEaseOff.MEDIUM,

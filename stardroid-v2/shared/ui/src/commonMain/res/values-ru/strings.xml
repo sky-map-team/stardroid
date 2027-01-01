@@ -361,7 +361,6 @@
     <string name="settings_auto_dimness_classic" tm_human="true">Классический</string>
     <string name="settings_disable_gyro" tm_human="true">Использовать старые датчики</string>
     <string name="settings_disable_gyro_summary" tm_human="true">Наводить карту по компасу и акселерометру вместо гироскопа. Попробуйте, если карта уплывает или гироскоп устройства ведёт себя странно; на устройствах без гироскопа эти датчики используются автоматически.</string>
-    <string name="settings_classic_sensors_only" tm_human="true">Действует только при использовании старых датчиков</string>
     <string name="settings_smoothing" tm_human="true">Сглаживание движений датчиков</string>
     <string name="settings_smoothing_summary" tm_human="true">Стабилизирует вид неба. Это новая функция, включённая по умолчанию, пока мы её настраиваем: если заметите задержку, дрожание или что-то странное — расскажите нам. Здесь её можно в любой момент выключить и использовать «сырые» данные датчиков.</string>
     <string name="settings_steadiness" tm_human="true">Стабильность</string>
@@ -377,7 +376,6 @@
     <string name="settings_ease_off_low" tm_human="true">Немного</string>
     <string name="settings_ease_off_medium" tm_human="true">Умеренно</string>
     <string name="settings_ease_off_high" tm_human="true">Сильно</string>
-    <string name="settings_reverse_magnetic_z" tm_human="true">Инвертировать магнитную ось Z</string>
     <string name="settings_magnetic_correction" tm_human="true">Использовать магнитную поправку</string>
     <string name="settings_magnetic_correction_summary" tm_human="true">Учитывает разницу между магнитным и истинным севером</string>
     <string name="settings_view_direction" tm_human="true">Направление обзора</string>
@@ -435,7 +433,6 @@
     <string name="diagnostics_smoothing" tm_human="true">Сглаживание</string>
     <string name="diagnostics_steadiness" tm_human="true">Стабильность</string>
     <string name="diagnostics_ease_off" tm_human="true">Ослабление</string>
-    <string name="diagnostics_reverse_magnetic_z" tm_human="true">Инверсия магнитной оси Z</string>
     <string name="diagnostics_use_magnetic_correction_setting" tm_human="true">Магнитная поправка</string>
     <string name="diagnostics_view_direction_mode" tm_human="true">Направление обзора</string>
     <string name="diagnostics_jitter_raw" tm_human="true">Дрожание (без сглаживания)</string>

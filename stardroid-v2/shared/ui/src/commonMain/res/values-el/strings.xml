@@ -512,7 +512,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     Στρέψτε τον χάρτη χρησιμοποιώντας την πυξίδα και το επιταχυνσιόμετρο αντί για το γυροσκόπιο. Δοκιμάστε το αν ο χάρτης παρασύρεται ή αν το γυροσκόπιο της συσκευής σας δυσλειτουργεί. Οι συσκευές χωρίς γυροσκόπιο χρησιμοποιούν αυτούς τους αισθητήρες αυτόματα.
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">Εφαρμόζεται μόνο όταν χρησιμοποιούνται παλαιοί αισθητήρες</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">Ομαλή κίνηση αισθητήρων</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     Σταθεροποιεί την προβολή του ουρανού. Αυτή είναι μια νέα λειτουργία που είναι ενεργοποιημένη από προεπιλογή όσο τη ρυθμίζουμε — αν παρατηρήσετε καθυστέρηση, τρεμόπαιγμα ή οτιδήποτε ασυνήθιστο, θα χαρούμε να μας ενημερώσετε. Μπορείτε να την απενεργοποιήσετε εδώ ανά πάσα στιγμή αν προτιμάτε να χρησιμοποιήσετε τους ακατέργαστους αισθητήρες.
@@ -534,7 +533,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">Λίγο</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">Μέτρια</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">Πολύ</string>
-    <string name="settings_reverse_magnetic_z">Αντιστροφή του μαγνητικού Ζ</string>
     <string name="settings_magnetic_correction">Χρήση μαγνητικής διόρθωσης</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">Διορθώνει την πυξίδα για τη διαφορά μεταξύ μαγνητικού και αληθινού βορρά</string>
     <string name="settings_view_direction">Περιστροφή ορίζοντα</string>
@@ -601,7 +599,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">Εξομάλυνση</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">Σταθερότητα</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">Χαλάρωση</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Αντιστροφή μαγνητικού Z</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Μαγνητική διόρθωση</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Κατεύθυνση θέασης</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Υπενθυμίσεις ακρίβειας πυξίδας</string>

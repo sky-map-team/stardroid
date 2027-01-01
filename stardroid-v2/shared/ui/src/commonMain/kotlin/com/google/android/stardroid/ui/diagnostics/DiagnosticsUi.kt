@@ -116,7 +116,6 @@ import com.google.android.stardroid.ui.resources.diagnostics_phone_format
 import com.google.android.stardroid.ui.resources.diagnostics_pointing
 import com.google.android.stardroid.ui.resources.diagnostics_rejected_samples
 import com.google.android.stardroid.ui.resources.diagnostics_report_header
-import com.google.android.stardroid.ui.resources.diagnostics_reverse_magnetic_z
 import com.google.android.stardroid.ui.resources.diagnostics_rotation
 import com.google.android.stardroid.ui.resources.diagnostics_rotation_matrix
 import com.google.android.stardroid.ui.resources.diagnostics_satellite_force_fetch
@@ -499,10 +498,6 @@ private fun orientationSettingsSection(
             DiagnosticsRow(
                 stringResource(Res.string.diagnostics_ease_off),
                 enumDisplayName(snapshot.easeOff),
-            ),
-            DiagnosticsRow(
-                stringResource(Res.string.diagnostics_reverse_magnetic_z),
-                onOffText(snapshot.reverseMagneticZ),
             ),
             DiagnosticsRow(
                 stringResource(Res.string.diagnostics_use_magnetic_correction_setting),

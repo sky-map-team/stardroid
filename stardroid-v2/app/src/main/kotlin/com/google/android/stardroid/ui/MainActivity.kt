@@ -97,6 +97,7 @@ import com.google.android.stardroid.satellites.upcomingGoodPasses
 import com.google.android.stardroid.search.SearchLists
 import com.google.android.stardroid.sensors.DisplayRotationBus
 import com.google.android.stardroid.sensors.MagneticDeclinationSource
+import com.google.android.stardroid.sensors.MagnetometerZReporter
 import com.google.android.stardroid.sensors.OrientationSource
 import com.google.android.stardroid.sensors.SensorKind
 import com.google.android.stardroid.sensors.SensorStatusSource
@@ -195,6 +196,8 @@ class MainActivity : ComponentActivity() {
     @Inject lateinit var orientationSource: OrientationSource
 
     @Inject lateinit var declinationSource: MagneticDeclinationSource
+
+    @Inject lateinit var magnetometerZReporter: MagnetometerZReporter
 
     @Inject lateinit var sensorStatusSource: SensorStatusSource
 
@@ -745,6 +748,10 @@ class MainActivity : ComponentActivity() {
                     ::Pair,
                 ).collect { (night, dimness) -> applyScreenDimming(night, dimness) }
             }
+        }
+
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.STARTED) { magnetometerZReporter.run() }
         }
 
         // Fetches announcements and feature flags here, not at process start (#1498).

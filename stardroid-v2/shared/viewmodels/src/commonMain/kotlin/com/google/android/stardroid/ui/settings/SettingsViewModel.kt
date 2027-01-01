@@ -52,7 +52,6 @@ data class SettingsUiState(
     val smoothingEnabled: Boolean = true,
     val steadiness: OneEuroSteadiness = OneEuroSteadiness.HIGH,
     val easeOff: OneEuroEaseOff = OneEuroEaseOff.MEDIUM,
-    val reverseMagneticZ: Boolean = false,
     val useMagneticCorrection: Boolean = true,
     val viewDirectionMode: ViewDirectionMode = ViewDirectionMode.STANDARD,
     val enableAnalytics: Boolean = true,
@@ -85,7 +84,6 @@ private data class AppearancePrefs(
 
 private data class SensorPrefs(
     val disableGyro: Boolean,
-    val reverseMagneticZ: Boolean,
     val smoothingEnabled: Boolean,
     val steadiness: OneEuroSteadiness,
     val easeOff: OneEuroEaseOff,
@@ -185,23 +183,6 @@ class SettingsViewModel(
      */
     val rendererChoiceAvailable: Boolean = gles3Available
 
-    /**
-     * Whether the classic accelerometer+magnetometer path is what's actually running, and so
-     * whether its settings are the ones worth showing. `disableGyro` alone isn't enough:
-     * `SensorOrientationSource` also falls back to that path on a device with no
-     * `TYPE_ROTATION_VECTOR` sensor at all, where `disableGyro` stays false and the user would
-     * otherwise be shown only the fused-path controls, which do nothing for them. Never, on a
-     * platform without that path.
-     */
-    val legacyPathActive: StateFlow<Boolean> =
-        settings.disableGyro
-            .map { classicSensorsAvailable && (it || !fusedSensorAvailable) }
-            .stateIn(
-                viewModelScope,
-                SharingStarted.Eagerly,
-                classicSensorsAvailable && !fusedSensorAvailable,
-            )
-
     val state: StateFlow<SettingsUiState> =
         combine(
             combine(
@@ -218,7 +199,6 @@ class SettingsViewModel(
             ),
             combine(
                 settings.disableGyro,
-                settings.reverseMagneticZ,
                 settings.smoothingEnabled,
                 settings.steadiness,
                 settings.easeOff,
@@ -253,7 +233,6 @@ class SettingsViewModel(
                 fontSize = appearance.fontSize,
                 autoDimness = appearance.autoDimness,
                 disableGyro = sensors.disableGyro,
-                reverseMagneticZ = sensors.reverseMagneticZ,
                 smoothingEnabled = sensors.smoothingEnabled,
                 steadiness = sensors.steadiness,
                 easeOff = sensors.easeOff,
@@ -325,11 +304,6 @@ class SettingsViewModel(
     fun setEaseOff(level: OneEuroEaseOff) {
         trackChange("sensor_ease_off", level)
         viewModelScope.launch { settings.setEaseOff(level) }
-    }
-
-    fun setReverseMagneticZ(enabled: Boolean) {
-        trackChange("reverse_magnetic_z", enabled)
-        viewModelScope.launch { settings.setReverseMagneticZ(enabled) }
     }
 
     fun setUseMagneticCorrection(enabled: Boolean) {

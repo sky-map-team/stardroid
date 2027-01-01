@@ -247,7 +247,6 @@ class IosAppGraph(
             config =
                 combine(
                     settings.disableGyro,
-                    settings.reverseMagneticZ,
                     settings.smoothingEnabled,
                     settings.steadiness,
                     settings.easeOff,

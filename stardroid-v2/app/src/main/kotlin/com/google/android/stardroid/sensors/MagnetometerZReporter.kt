@@ -1,0 +1,122 @@
+/*
+ * Copyright (c) 2026 Penterakt LLC.
+ *
+ * This program is free software: you can redistribute it and/or modify
+ * it under the terms of the GNU General Public License as published by
+ * the Free Software Foundation, either version 3 of the License, or
+ * (at your option) any later version.
+ */
+
+package com.google.android.stardroid.sensors
+
+import android.hardware.GeomagneticField
+import android.hardware.Sensor
+import android.hardware.SensorEvent
+import android.hardware.SensorEventListener
+import android.hardware.SensorManager
+import com.google.android.stardroid.analytics.Analytics
+import com.google.android.stardroid.analytics.AnalyticsEvents
+import com.google.android.stardroid.location.LocationController
+import com.google.android.stardroid.location.LocationSource
+import com.google.android.stardroid.location.LocationState
+import com.google.android.stardroid.math.LatLong
+import com.google.android.stardroid.math.Vector3
+import kotlinx.coroutines.channels.awaitClose
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.callbackFlow
+import kotlinx.coroutines.flow.filterIsInstance
+import kotlinx.coroutines.flow.filterNotNull
+import kotlinx.coroutines.flow.first
+import kotlinx.datetime.Clock
+
+/**
+ * Feeds [MagnetometerZCheck] from the sensors and logs its verdict, to find out whether any
+ * phones still need the removed "reverse magnetic Z" setting.
+ */
+class MagnetometerZReporter(
+    private val sensorManager: SensorManager?,
+    private val locationController: LocationController,
+    private val analytics: Analytics,
+) {
+    private var reported = false
+
+    /** Listens until there is a verdict; cancel to stop. */
+    suspend fun run() {
+        if (reported) return
+        val manager = sensorManager ?: return
+        val accelerometer = manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) ?: return
+        val magnetometer = manager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD) ?: return
+        // A typed-in location may be on the other side of the world, where the dip has the
+        // opposite sign and a healthy phone would look reversed.
+        val location =
+            locationController.state
+                .filterIsInstance<LocationState.Confirmed>()
+                .first { it.source == LocationSource.AUTO }
+                .location
+        val verdict = verdicts(manager, accelerometer, magnetometer, location).first()
+        reported = true
+        analytics.trackEvent(
+            AnalyticsEvents.MAGNETOMETER_Z_EVENT,
+            mapOf(AnalyticsEvents.MAGNETOMETER_Z_VALUE to verdict.name.lowercase()),
+        )
+    }
+
+    private fun verdicts(
+        manager: SensorManager,
+        accelerometer: Sensor,
+        magnetometer: Sensor,
+        location: LatLong,
+    ): Flow<MagnetometerZCheck.Verdict> =
+        callbackFlow<MagnetometerZCheck.Verdict?> {
+            val field =
+                GeomagneticField(
+                    location.latitudeDeg.toFloat(),
+                    location.longitudeDeg.toFloat(),
+                    0f,
+                    Clock.System.now().toEpochMilliseconds(),
+                )
+            val check = MagnetometerZCheck()
+            var acceleration: Vector3? = null
+            var lastReading = 0L
+            val listener =
+                object : SensorEventListener {
+                    override fun onSensorChanged(event: SensorEvent) {
+                        val values =
+                            Vector3(
+                                event.values[0].toDouble(),
+                                event.values[1].toDouble(),
+                                event.values[2].toDouble(),
+                            )
+                        if (event.sensor.type == Sensor.TYPE_ACCELEROMETER) {
+                            acceleration = values
+                            return
+                        }
+                        if (event.accuracy < SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM) return
+                        // Spaced out so one brief disturbance can't decide the verdict.
+                        if (event.timestamp - lastReading < READING_INTERVAL_NANOS) return
+                        lastReading = event.timestamp
+                        trySend(
+                            check.add(
+                                acceleration ?: return,
+                                values,
+                                field.inclination.toDouble(),
+                                field.fieldStrength / NANOTESLA_PER_MICROTESLA,
+                            ),
+                        )
+                    }
+
+                    override fun onAccuracyChanged(
+                        sensor: Sensor,
+                        accuracy: Int,
+                    ) = Unit
+                }
+            manager.registerListener(listener, accelerometer, SensorManager.SENSOR_DELAY_NORMAL)
+            manager.registerListener(listener, magnetometer, SensorManager.SENSOR_DELAY_NORMAL)
+            awaitClose { manager.unregisterListener(listener) }
+        }.filterNotNull()
+
+    private companion object {
+        const val READING_INTERVAL_NANOS = 1_000_000_000L
+        const val NANOTESLA_PER_MICROTESLA = 1000.0
+    }
+}

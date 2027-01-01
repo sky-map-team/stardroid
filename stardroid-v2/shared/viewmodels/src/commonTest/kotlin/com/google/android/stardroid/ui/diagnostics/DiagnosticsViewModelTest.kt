@@ -248,7 +248,6 @@ class DiagnosticsViewModelTest {
             settings.smoothingEnabledState.value = true
             settings.steadinessState.value = OneEuroSteadiness.HIGH
             settings.easeOffState.value = OneEuroEaseOff.LOW
-            settings.reverseMagneticZState.value = true
             settings.viewDirectionModeState.value = ViewDirectionMode.TELESCOPE
             val collector = launch { viewModel.snapshots.collect {} }
             runCurrent()
@@ -258,7 +257,6 @@ class DiagnosticsViewModelTest {
             assertThat(snapshot.smoothingEnabled).isTrue()
             assertThat(snapshot.steadiness).isEqualTo(OneEuroSteadiness.HIGH)
             assertThat(snapshot.easeOff).isEqualTo(OneEuroEaseOff.LOW)
-            assertThat(snapshot.reverseMagneticZ).isTrue()
             assertThat(snapshot.useMagneticCorrection).isTrue()
             assertThat(snapshot.viewDirectionMode).isEqualTo(ViewDirectionMode.TELESCOPE)
             collector.cancel()

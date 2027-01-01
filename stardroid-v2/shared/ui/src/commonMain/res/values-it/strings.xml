@@ -512,7 +512,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     Punta la mappa usando la bussola e l\'accelerometro invece del giroscopio. Prova questa opzione se la mappa si sposta o il giroscopio del tuo dispositivo funziona male; i dispositivi senza giroscopio usano questi sensori automaticamente.
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">Si applica solo quando sono in uso i sensori legacy</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">Movimento sensore fluido</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     Stabilizza la vista del cielo. Questa è una novità ed è attiva per impostazione predefinita mentre la perfezioniamo: se noti ritardi, sfarfallii o qualsiasi anomalia, ci farebbe molto piacere ricevere il tuo riscontro. Puoi disattivarla qui in qualsiasi momento se preferisci usare il sensore grezzo.
@@ -534,7 +533,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">Poca</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">Moderata</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">Molta</string>
-    <string name="settings_reverse_magnetic_z">Inverti asse Z magnetico</string>
     <string name="settings_magnetic_correction">Usa correzione magnetica</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">Corregge la bussola per la differenza tra nord magnetico e nord vero</string>
     <string name="settings_view_direction">Direzione di visualizzazione</string>
@@ -599,7 +597,6 @@
     <!-- tm:omitted name="diagnostics_smoothing" reason="identical_to_source" -->
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">Stabilità</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">Attenuazione</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Inverti Z magnetico</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Correzione magnetica</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Direzione di visualizzazione</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Avvisi precisione bussola</string>

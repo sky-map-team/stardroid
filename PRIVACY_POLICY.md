@@ -1,6 +1,6 @@
 # Privacy Policy
 
-**Last Updated:** 24 December 2026
+**Last Updated:** 1 January 2027
 
 This policy covers Sky Map on Android (Google Play and F-Droid), on iOS (the App Store), and this website, getskymap.app.
 
@@ -70,7 +70,10 @@ which anyone can read. If the categories change, we will update this policy.
   any", or why it was unavailable, such as daylight); whether you open the "About magnitude"
   explanation; and the on/off state of the sky display switches. These record only your choices, never your location or the time you were looking.
 - **Device capabilities**: which motion sensors your device has (accelerometer, gyroscope,
-  magnetometer, rotation vector) and which sensor path is active. This helps us understand
+  magnetometer, rotation vector) and which sensor path is active. On Android this also
+  includes whether the compass readings look wrongly oriented compared with the Earth's magnetic
+  field where you are (a yes or no answer, worked out on your phone; neither the readings nor your
+  location are sent). This helps us understand
   which hardware to support. On Android this includes whether you navigate by buttons or
   gestures.
 - **Settings snapshot**: key preference values at each session start (e.g. whether gyro is

@@ -133,16 +133,7 @@ class SensorOrientationSource(
             }
         }
 
-    private fun configChanges(): Flow<SensorConfig> =
-        config.distinctUntilChanged { old, new ->
-            // The smoothing parameters now drive both paths, so the only setting that doesn't
-            // always matter is the magnetic-Z reversal, which the fused path never reads.
-            old.disableGyro == new.disableGyro &&
-                old.smoothingEnabled == new.smoothingEnabled &&
-                old.steadiness == new.steadiness &&
-                old.easeOff == new.easeOff &&
-                (usesFusedPath(old) || old.reverseMagneticZ == new.reverseMagneticZ)
-        }
+    private fun configChanges(): Flow<SensorConfig> = config.distinctUntilChanged()
 
     /** Whether [config] selects the fused rotation-vector path over the legacy one. */
     private fun usesFusedPath(config: SensorConfig) = route(config.disableGyro) is Route.Fused
@@ -243,10 +234,7 @@ class SensorOrientationSource(
                 object : SensorEventListener {
                     override fun onSensorChanged(event: SensorEvent) {
                         if (event.sensor.type == Sensor.TYPE_MAGNETIC_FIELD) {
-                            // v1 PlainSmootherModelAdaptor: the mis-mounted-magnetometer
-                            // workaround negates Z.
-                            magneticField =
-                                event.values.toVector3(negateZ = config.reverseMagneticZ)
+                            magneticField = event.values.toVector3()
                             // Cached, not acted on. Emitting an orientation from each stream
                             // would interleave two sensors' hardware timestamps, which are
                             // independent and step backwards against each other — and the
@@ -320,8 +308,7 @@ class SensorOrientationSource(
                 object : SensorEventListener {
                     override fun onSensorChanged(event: SensorEvent) {
                         if (event.sensor.type == Sensor.TYPE_MAGNETIC_FIELD) {
-                            magneticField =
-                                event.values.toVector3(negateZ = config.reverseMagneticZ)
+                            magneticField = event.values.toVector3()
                             return
                         }
                         acceleration = event.values.toVector3()
@@ -363,13 +350,8 @@ class SensorOrientationSource(
             awaitClose { manager.unregisterListener(listener) }
         }.conflate()
 
-    /** One raw 3-axis sample as a [Vector3], optionally with Z negated. */
-    private fun FloatArray.toVector3(negateZ: Boolean = false) =
-        Vector3(
-            this[0].toDouble(),
-            this[1].toDouble(),
-            if (negateZ) -this[2].toDouble() else this[2].toDouble(),
-        )
+    private fun FloatArray.toVector3() =
+        Vector3(this[0].toDouble(), this[1].toDouble(), this[2].toDouble())
 
     /**
      * Rotates a natural-frame rotation matrix into the current display frame. The axis pairs
