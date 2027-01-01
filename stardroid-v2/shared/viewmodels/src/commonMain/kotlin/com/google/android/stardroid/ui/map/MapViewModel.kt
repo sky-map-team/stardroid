@@ -606,9 +606,11 @@ class MapViewModel(
 
     private var lastAlignmentGestureStart: Pair<Double, Double>? = null
 
-    // How far the two fingers have moved together in this gesture, in pixels.
+    // How far the two fingers have moved together in this gesture, in pixels, and whether
+    // that has cleared the slop. Once it has, moving back towards the start still counts.
     private var alignTravelX = 0f
     private var alignTravelY = 0f
+    private var aligning = false
 
     /**
      * One drag step of drag-to-align (camera-ar-mode.md/D64): the drawn sky tracks the
@@ -871,7 +873,8 @@ class MapViewModel(
     // ---- Gestures (v1 semantics; drag/rotate/fling no-op while sensors own the camera) ---
 
     /**
-     * One-finger drag in screen pixels. v1 `MapMover.onDrag`: pixels convert to radians via the
+     * A drag in screen pixels: a one-finger pan of the manual map, or, with the camera layer
+     * on, the two-finger alignment. v1 `MapMover.onDrag`: pixels convert to radians via the
      * FOV over the screen side the FOV spans — [SkyCamera.fovDeg] spans the **short** side — so
      * the sky tracks the finger ~1:1 at any zoom.
      */
@@ -888,7 +891,11 @@ class MapViewModel(
             if (pointerCount == 2) {
                 alignTravelX += dxPixels
                 alignTravelY += dyPixels
-                if (hypot(alignTravelX, alignTravelY) > ALIGN_SLOP * screenShortSidePx) {
+                // The travel up to here is dropped, so the sky doesn't jump.
+                aligning =
+                    aligning ||
+                    hypot(alignTravelX, alignTravelY) > ALIGN_SLOP * screenShortSidePx
+                if (aligning) {
                     onAlignDrag(dxPixels, dyPixels, screenShortSidePx)
                 }
             }
@@ -1086,6 +1093,7 @@ class MapViewModel(
     fun onGestureEnd() {
         alignTravelX = 0f
         alignTravelY = 0f
+        aligning = false
         // A finished drag-to-align gesture (D64): persist and offer undo — unless the whole
         // gesture was tap-slop noise, which quietly rolls back instead of snackbaring.
         val dragStart = alignmentBeforeDrag
@@ -1098,7 +1106,7 @@ class MapViewModel(
                 lastAlignmentGestureStart = dragStart
                 persistAlignment()
                 arAlignmentReceipts.tryEmit(Unit)
-                dismissArAlignHint()
+                if (arAlignHintSeen.value != true) dismissArAlignHint()
             } else {
                 applyAlignment(dragStart.first, dragStart.second)
             }

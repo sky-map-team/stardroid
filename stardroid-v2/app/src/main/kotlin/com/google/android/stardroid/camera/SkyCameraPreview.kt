@@ -198,6 +198,7 @@ class SkyCameraPreview(
         lifecycleOwner = null
         onReady = null
         onPreviewLuma = null
+        previewLuma = null
         provider?.unbindAll()
         analysisExecutor?.shutdown()
         analysisExecutor = null
@@ -389,12 +390,13 @@ class SkyCameraPreview(
     /**
      * Manual options apply to stills too, so drop them and let AE settle before the shot. With
      * the debug stamp on they are kept instead, so the still matches what the preview showed
-     * (TODO(ar-debug-stamp)). Without them, a dark sky gets the most exposure compensation.
+     * (TODO(ar-debug-stamp)). On auto exposure, a dark sky gets the most compensation there is.
      */
     private suspend fun takeAutoStill(): Bitmap? {
         val manual = manualExposure
         if (manual != null && diagnostics) return capture()
-        val boost = darkSkyBoost()
+        // Under manual exposure the preview's brightness says nothing about the auto still.
+        val boost = if (manual == null) darkSkyBoost() else null
         if (manual == null && boost == null) return capture()
         if (manual != null) applyManualOptions(null)
         try {

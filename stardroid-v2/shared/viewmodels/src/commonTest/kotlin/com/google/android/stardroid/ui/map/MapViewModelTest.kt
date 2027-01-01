@@ -1380,6 +1380,26 @@ class MapViewModelTest {
         }
 
     @Test
+    fun `a two-finger drag keeps aligning after coming back inside the slop`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.setArMode(true)
+            vm.onArCameraReady(AR_SPECS)
+            runCurrent()
+
+            // 40° over 1000 px → 0.04°/px. The first 20 px is inside the 30 px slop and dropped;
+            // the next 20 clears it; coming back 30 still counts.
+            vm.onDrag(-20f, 0f, 1000, pointerCount = 2)
+            vm.onDrag(-20f, 0f, 1000, pointerCount = 2)
+            vm.onDrag(30f, 0f, 1000, pointerCount = 2)
+            vm.onGestureEnd()
+            runCurrent()
+
+            assertThat(settings.sensorAzimuthAdjustmentState.value).isWithin(1e-9).of(-0.4)
+            assertThat(settings.arAlignHintSeenState.value).isTrue()
+        }
+
+    @Test
     fun `one-finger and pinch-jitter drags never align`() =
         testScope.runCurrentTest {
             val vm = viewModel()
