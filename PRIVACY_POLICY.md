@@ -192,6 +192,15 @@ explains what it sends. The F-Droid version does not have it.
   address and the Sky Map version and platform (Android or iOS) to that service and contains no
   location.
 
+## Sending us an AR photo (testing builds)
+
+While we tune the camera (AR) mode, some testing builds offer **Send to developer** after you
+take a photo. Nothing is sent unless you tap it and then send the email your mail app opens. The
+email goes to skymapdevs@gmail.com with the picture attached, and shows us your email address.
+The picture shows whatever the camera saw, and text printed on it records your phone model, the
+time, the direction the camera pointed and camera settings, from which your rough location can be
+worked out. We use these only to improve the app. Email us to have yours deleted.
+
 ## Notifications
 
 Sky Map can remind you about meteor-shower peaks, what is worth seeing tonight, satellite passes

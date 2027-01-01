@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.share
 
+import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ContentValues
 import android.content.Context
@@ -212,6 +213,39 @@ object SkyShare {
             bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
         },
     )
+
+    /**
+     * Opens an email to [address] with [bitmap] attached, for testers helping tune AR. The
+     * selector limits the choice to mail apps. False if there is none.
+     */
+    suspend fun sendToDeveloper(
+        context: Context,
+        bitmap: Bitmap,
+        address: String,
+        subject: String,
+    ): Boolean {
+        val uri =
+            writeShareFile(context) {
+                bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
+            }
+        val send =
+            Intent(Intent.ACTION_SEND).apply {
+                type = "image/png"
+                putExtra(Intent.EXTRA_EMAIL, arrayOf(address))
+                putExtra(Intent.EXTRA_SUBJECT, subject)
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                clipData = ClipData.newRawUri(null, uri)
+                selector = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+            }
+        return try {
+            context.startActivity(send)
+            true
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "No mail app", e)
+            false
+        }
+    }
 
     /** As [sendBitmap], for an already-encoded PNG; [text] replaces the default invitation. */
     suspend fun sendPng(

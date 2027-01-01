@@ -194,6 +194,7 @@ fun MapRoute(
                         } else {
                             null
                         }
+                    capture.stamped = stamp != null
                     capture.shareLayouts =
                         SkyShare.arShareLayouts(context, map, still, scrim, timeLabel, stamp)
                 } else if (
@@ -363,6 +364,24 @@ fun MapRoute(
                 }
             },
             onDismiss = { capture.shareLayouts = null },
+            onSendToDeveloper =
+                if (capture.stamped && sharingEnabled) {
+                    {
+                        capture.shareLayouts = null
+                        scope.launch(NonCancellable) {
+                            val sent =
+                                SkyShare.sendToDeveloper(
+                                    context,
+                                    layouts.sideBySide,
+                                    context.getString(R.string.support_email),
+                                    context.getString(R.string.share_to_developer_subject),
+                                )
+                            if (!sent) snackbarHostState.showSnackbar(shareFailedMessage)
+                        }
+                    }
+                } else {
+                    null
+                },
         )
     }
 
