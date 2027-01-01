@@ -1365,7 +1365,7 @@ class MapViewModelTest {
             // FOV locked at 40° over a 1000 px short side → 0.04°/px. The azimuth drag
             // subtracts (sky tracks the finger): dx = −250 px → +10° az; dy = +250 px
             // (downward) → +10° alt.
-            vm.onDrag(-250f, 250f, 1000, pointerCount = 1)
+            vm.onDrag(-250f, 250f, 1000, pointerCount = 2)
             vm.onGestureEnd()
             runCurrent()
 
@@ -1380,7 +1380,7 @@ class MapViewModelTest {
         }
 
     @Test
-    fun `tap-slop noise rolls back silently and two-finger pans never align`() =
+    fun `one-finger and pinch-jitter drags never align`() =
         testScope.runCurrentTest {
             val vm = viewModel()
             val receipts = mutableListOf<Unit>()
@@ -1389,15 +1389,15 @@ class MapViewModelTest {
             vm.onArCameraReady(AR_SPECS)
             runCurrent()
 
-            // A sub-threshold wiggle: applied momentarily, rolled back at gesture end.
-            vm.onDrag(0.5f, 0.0f, 1000, pointerCount = 1)
+            // One finger no longer aligns.
+            vm.onDrag(-250f, 250f, 1000, pointerCount = 1)
             vm.onGestureEnd()
             runCurrent()
             assertThat(settings.sensorAzimuthAdjustmentState.value).isEqualTo(0.0)
             assertThat(receipts).isEmpty()
 
-            // Two-finger pan noise during a pinch never touches the correction.
-            vm.onDrag(-250f, 250f, 1000, pointerCount = 2)
+            // Nor does the little a pinch moves the two fingers' centre.
+            vm.onDrag(-10f, 10f, 1000, pointerCount = 2)
             vm.onGestureEnd()
             runCurrent()
             assertThat(settings.sensorAzimuthAdjustmentState.value).isEqualTo(0.0)
