@@ -209,6 +209,10 @@ To check on an iPhone, none of which a simulator can show:
   denial;
 - two-finger drag to align, and a pinch that zooms without moving the alignment;
 - heat, battery, and an interruption (a call, another app taking the camera);
+- **tune the exposure range on a clear night.** The slider offers the phone's whole range (about
+  ±8 EV on an iPhone 13), and near the top a lit scene turns white, which the dimmer shows as flat
+  grey. Find out how much the upper end adds on a dark sky, and with a streetlight in frame, before
+  choosing a limit;
 - an iPad, whose windows can sit crossways to the interface;
 - closing one of two iPad windows with AR on: the camera indicator must go out (this relies on
   Compose disposing the composition when the scene goes).
