@@ -73,6 +73,15 @@ class FlagSourceExperimentConfig(
     /** Read through to the source, so a fetch activated since launch counts. */
     override fun isEnabledNow(experiment: Experiment): Boolean = read(experiment)
 
+    override fun diagnosticValue(experiment: Experiment): String {
+        val server = source.serverValue(experiment.key)
+        return when {
+            server == null -> isEnabled(experiment).toString()
+            experiment in serverControlled -> server.toString()
+            else -> "$server (ignored)"
+        }
+    }
+
     /**
      * A successful fetch within [FRESH_FETCH_FLOOR] counts as fresh without another, as on gms:
      * it skips the fetch the app just made, and keeps background wakes clear of Firebase's

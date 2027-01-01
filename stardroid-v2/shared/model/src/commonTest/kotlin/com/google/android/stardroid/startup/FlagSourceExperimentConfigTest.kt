@@ -87,6 +87,26 @@ class FlagSourceExperimentConfigTest {
     }
 
     @Test
+    fun diagnosticsShowTheServersValueAndWhetherItIsIgnored() {
+        val server =
+            mutableMapOf(
+                Experiment.GLES3_RENDERER.key to true,
+                Experiment.CAMERA_AR.key to true,
+            )
+        val config = config(FakeSource(server))
+
+        assertThat(config.diagnosticValue(Experiment.GLES3_RENDERER)).isEqualTo("true")
+        assertThat(config.diagnosticValue(Experiment.CAMERA_AR)).isEqualTo("true (ignored)")
+        // No server value: the default.
+        assertThat(config.diagnosticValue(Experiment.SATELLITES)).isEqualTo("true")
+
+        // A fetch since launch shows, though the frozen value still applies.
+        server[Experiment.GLES3_RENDERER.key] = false
+        assertThat(config.diagnosticValue(Experiment.GLES3_RENDERER)).isEqualTo("false")
+        assertThat(config.isEnabled(Experiment.GLES3_RENDERER)).isTrue()
+    }
+
+    @Test
     fun valuesAreFrozenAtConstruction() {
         val server = mutableMapOf(Experiment.SATELLITES.key to true)
         val config = config(FakeSource(server))

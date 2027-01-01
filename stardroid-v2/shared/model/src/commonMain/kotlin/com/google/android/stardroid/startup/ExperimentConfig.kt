@@ -111,6 +111,12 @@ fun interface ExperimentConfig {
     fun isEnabledNow(experiment: Experiment): Boolean = isEnabled(experiment)
 
     /**
+     * [experiment]'s value for Diagnostics: the server's, if it has sent one, marked "(ignored)"
+     * where this platform doesn't use it.
+     */
+    fun diagnosticValue(experiment: Experiment): String = isEnabled(experiment).toString()
+
+    /**
      * Epoch millis of the last successful fetch from the server, or null if there has been none
      * (or this config never fetches, as on fdroid).
      */
