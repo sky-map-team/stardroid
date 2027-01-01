@@ -46,6 +46,7 @@ import com.google.android.stardroid.satellites.upcomingGoodPasses
 import com.google.android.stardroid.search.SearchLists
 import com.google.android.stardroid.sensors.SensorConfig
 import com.google.android.stardroid.sensors.ZeroMagneticDeclinationSource
+import com.google.android.stardroid.settings.AlignmentExpiry
 import com.google.android.stardroid.settings.DataStoreSettings
 import com.google.android.stardroid.settings.Settings
 import com.google.android.stardroid.settings.SkySettings
@@ -284,6 +285,12 @@ class IosAppGraph(
         )
 
     init {
+        val alignmentExpiry = AlignmentExpiry(settings)
+        scope.launch {
+            foreground.isForeground.collect {
+                if (it) alignmentExpiry.onForeground() else alignmentExpiry.onBackground()
+            }
+        }
         // Never from a background launch. Latest: leaving cancels an open still waiting.
         scope.launch {
             foreground.isForeground.collectLatest {

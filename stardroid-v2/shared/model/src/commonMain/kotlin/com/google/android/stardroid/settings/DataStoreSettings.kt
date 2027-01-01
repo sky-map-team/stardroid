@@ -23,6 +23,8 @@ import com.google.android.stardroid.astronomy.ViewDirectionMode
 import com.google.android.stardroid.math.LatLong
 import com.google.android.stardroid.render.api.LayerId
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
@@ -162,6 +164,12 @@ class DataStoreSettings(
         dataStore.edit { it[CHROME_EVER_TOGGLED] = toggled }
     }
 
+    override val arAlignHintSeen: Flow<Boolean> = boolean(AR_ALIGN_HINT_SEEN, default = false)
+
+    override suspend fun setArAlignHintSeen(seen: Boolean) {
+        dataStore.edit { it[AR_ALIGN_HINT_SEEN] = seen }
+    }
+
     override val autoLevelHorizon: Flow<Boolean> = boolean(AUTO_LEVEL_HORIZON, default = true)
 
     override suspend fun setAutoLevelHorizon(enabled: Boolean) {
@@ -222,22 +230,20 @@ class DataStoreSettings(
         dataStore.edit { it[USE_MAGNETIC_CORRECTION] = enabled }
     }
 
-    override val sensorAzimuthAdjustmentDeg: Flow<Double> =
-        safeData()
-            .map { it[SENSOR_AZIMUTH_ADJUSTMENT] ?: 0.0 }
-            .distinctUntilChanged()
+    // Held in memory only: a saved correction goes stale and leaves the map wrong.
+    private val azimuthAdjustment = MutableStateFlow(0.0)
+    private val altitudeAdjustment = MutableStateFlow(0.0)
+
+    override val sensorAzimuthAdjustmentDeg: Flow<Double> = azimuthAdjustment.asStateFlow()
 
     override suspend fun setSensorAzimuthAdjustmentDeg(degrees: Double) {
-        dataStore.edit { it[SENSOR_AZIMUTH_ADJUSTMENT] = degrees }
+        azimuthAdjustment.value = degrees
     }
 
-    override val sensorAltitudeAdjustmentDeg: Flow<Double> =
-        safeData()
-            .map { it[SENSOR_ALTITUDE_ADJUSTMENT] ?: 0.0 }
-            .distinctUntilChanged()
+    override val sensorAltitudeAdjustmentDeg: Flow<Double> = altitudeAdjustment.asStateFlow()
 
     override suspend fun setSensorAltitudeAdjustmentDeg(degrees: Double) {
-        dataStore.edit { it[SENSOR_ALTITUDE_ADJUSTMENT] = degrees }
+        altitudeAdjustment.value = degrees
     }
 
     override val viewDirectionMode: Flow<ViewDirectionMode> =
@@ -407,6 +413,7 @@ class DataStoreSettings(
         private val SHOW_HUD = booleanPreferencesKey("show_hud")
 
         private val CHROME_EVER_TOGGLED = booleanPreferencesKey("chrome_ever_toggled")
+        private val AR_ALIGN_HINT_SEEN = booleanPreferencesKey("ar_align_hint_seen")
 
         private val AUTO_LEVEL_HORIZON = booleanPreferencesKey("auto_level_horizon")
 
@@ -425,11 +432,6 @@ class DataStoreSettings(
         private val REVERSE_MAGNETIC_Z = booleanPreferencesKey("reverse_magnetic_z")
 
         private val USE_MAGNETIC_CORRECTION = booleanPreferencesKey("use_magnetic_correction")
-
-        private val SENSOR_AZIMUTH_ADJUSTMENT = doublePreferencesKey("sensor_azimuth_adjustment")
-
-        private val SENSOR_ALTITUDE_ADJUSTMENT =
-            doublePreferencesKey("sensor_altitude_adjustment")
 
         private val VIEW_DIRECTION_MODE = stringPreferencesKey("view_direction_mode")
 

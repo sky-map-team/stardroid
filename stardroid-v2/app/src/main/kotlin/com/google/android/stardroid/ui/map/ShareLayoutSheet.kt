@@ -25,6 +25,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -49,6 +50,7 @@ fun ShareLayoutSheet(
     layouts: SkyShare.ShareLayouts,
     onPick: (Bitmap) -> Unit,
     onDismiss: () -> Unit,
+    onSendToDeveloper: (() -> Unit)? = null,
 ) {
     // One anchor, and scrollable: the same landscape jitter fix as the Location sheet (#1331).
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -79,6 +81,20 @@ fun ShareLayoutSheet(
                     onClick = { onPick(layouts.sideBySide) },
                     modifier = Modifier.weight(1f),
                 )
+            }
+            if (onSendToDeveloper != null) {
+                Text(
+                    stringResource(R.string.share_to_developer_note),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(top = 16.dp),
+                )
+                OutlinedButton(
+                    onClick = onSendToDeveloper,
+                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+                ) {
+                    Text(stringResource(R.string.share_to_developer))
+                }
             }
         }
     }

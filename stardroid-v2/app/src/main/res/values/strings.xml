@@ -41,6 +41,11 @@
     <string name="share_store_link" translatable="false">https://getskymap.app</string>
     <string name="share_layout_overlay" translation_description="Caption of the share-layout choice that draws the star map over the camera photo, as seen on screen.">Overlay</string>
     <string name="share_layout_side_by_side" translation_description="Caption of the share-layout choice that puts the camera photo and the star map next to each other.">Side by side</string>
+    <!-- Beta testing tool, shown only with the AR debug stamp; English on purpose. -->
+    <string name="share_to_developer" translatable="false">Send to developer</string>
+    <string name="share_to_developer_note" translatable="false">Help improve AR: email us this side-by-side picture. It shows your surroundings, and its small print shows your phone model and when and which way it pointed, which can reveal roughly where you were.</string>
+    <string name="share_to_developer_subject" translatable="false">Sky Map AR photo</string>
+    <string name="share_to_developer_no_app" translatable="false">No email app found</string>
     <string name="share_failed_message" translation_description="Snackbar shown when capturing the sky image for sharing failed.">Couldn\'t capture the sky — try again</string>
 
     <!-- Time travel: entry button, dialog, and the player bar shown while travelling. -->
@@ -129,4 +134,6 @@
     <string name="channel_digest_description" translation_description="Description of the tonight-digest notification channel in the system\'s notification settings">One evening summary, skipped on quiet nights</string>
     <string name="notif_action_mute_showers" translation_description="Notification action button that opens the system toggle for the meteor-shower channel">Mute showers</string>
     <!-- Layers sheet: per-layer parameters (D87). -->
+    <string name="ar_align_hint" translation_description="Banner on first use of through-camera mode, explaining the gesture that lines the drawn sky up with the camera picture">Sky not lined up with the camera? Drag with two fingers to move it.</string>
+    <string name="ar_align_hint_dismiss" translation_description="Button that closes the alignment gesture banner">Got it</string>
 </resources>

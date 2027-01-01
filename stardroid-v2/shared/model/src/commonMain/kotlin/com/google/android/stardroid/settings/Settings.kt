@@ -215,6 +215,11 @@ interface Settings {
 
     suspend fun setChromeEverToggled(toggled: Boolean)
 
+    /** Whether the user has dismissed, or no longer needs, the AR align gesture banner. */
+    val arAlignHintSeen: Flow<Boolean>
+
+    suspend fun setArAlignHintSeen(seen: Boolean)
+
     /**
      * After a manual drag ends, spring the horizon back to level (v1's `auto_level_horizon`,
      * on by default).
@@ -286,10 +291,9 @@ interface Settings {
 
     /**
      * Azimuth half of the drag-to-align sensor correction (D64): a rotation about the
-     * zenith, in degrees — the successor of v1's `manual_compass_adjustment`, whose key and
-     * settings row are gone (D64: everyone starts from zero). Set only by dragging in AR
-     * mode; shown in the map HUD and diagnostics, cleared by the HUD's reset (D65). Never
-     * exposed in the settings screen.
+     * zenith, in degrees. Set only by dragging in AR mode; shown in the map HUD and
+     * diagnostics, cleared by the HUD's reset (D65). Never exposed in the settings screen.
+     * Not persisted, and [AlignmentExpiry] clears it.
      */
     val sensorAzimuthAdjustmentDeg: Flow<Double>
 

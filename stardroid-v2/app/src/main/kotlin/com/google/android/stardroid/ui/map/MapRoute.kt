@@ -28,6 +28,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -142,6 +143,7 @@ fun MapRoute(
     // Don't hold ~25 MB of layouts once the camera layer is off.
     LaunchedEffect(arModeOn) { if (!arModeOn) capture.shareLayouts = null }
     val shareFailedMessage = stringResource(R.string.share_failed_message)
+    val noMailAppMessage = stringResource(R.string.share_to_developer_no_app)
     val startShare: () -> Unit = {
         mapViewModel.logMenuItem(AnalyticsEvents.SHARE_SKY_LABEL)
         scope.launch {
@@ -190,6 +192,7 @@ fun MapRoute(
                         } else {
                             null
                         }
+                    capture.stamped = stamp != null
                     capture.shareLayouts =
                         SkyShare.arShareLayouts(context, map, still, scrim, stamp)
                 } else if (!SkyShare.shareSky(context, glSurfaceView)) {
@@ -318,6 +321,14 @@ fun MapRoute(
         if (arCamera.capturingNight) {
             HoldStillMessage(Modifier.align(Alignment.Center))
         }
+        val alignHintSeen by mapViewModel.arAlignHintSeen.collectAsStateWithLifecycle()
+        if (arModeOn && alignHintSeen == false) {
+            AlignHintBanner(
+                onDismiss = mapViewModel::dismissArAlignHint,
+                // The camera panel covers the top of the screen.
+                modifier = Modifier.align(Alignment.Center),
+            )
+        }
     }
 
     shareLayouts?.let { layouts ->
@@ -337,6 +348,24 @@ fun MapRoute(
                 }
             },
             onDismiss = { capture.shareLayouts = null },
+            onSendToDeveloper =
+                if (capture.stamped) {
+                    {
+                        capture.shareLayouts = null
+                        scope.launch(NonCancellable) {
+                            val sent =
+                                SkyShare.sendToDeveloper(
+                                    context,
+                                    layouts.sideBySide,
+                                    context.getString(R.string.support_email),
+                                    context.getString(R.string.share_to_developer_subject),
+                                )
+                            if (!sent) snackbarHostState.showSnackbar(noMailAppMessage)
+                        }
+                    }
+                } else {
+                    null
+                },
         )
     }
 
@@ -411,6 +440,31 @@ private fun StillModeControl(
     }
 }
 
+/** First use of through-camera mode: the align gesture can't be discovered by chance. */
+@Composable
+private fun AlignHintBanner(
+    onDismiss: () -> Unit,
+    modifier: Modifier = Modifier,
+) {
+    Column(
+        horizontalAlignment = Alignment.End,
+        modifier =
+            modifier
+                // Clear of the button columns on either side.
+                .padding(horizontal = 96.dp)
+                .background(Color.Black.copy(alpha = 0.8f), RoundedCornerShape(16.dp))
+                .padding(start = 20.dp, top = 12.dp, end = 8.dp),
+    ) {
+        Text(
+            stringResource(R.string.ar_align_hint),
+            color = Color.White,
+            style = MaterialTheme.typography.bodyMedium,
+            modifier = Modifier.padding(end = 12.dp),
+        )
+        TextButton(onClick = onDismiss) { Text(stringResource(R.string.ar_align_hint_dismiss)) }
+    }
+}
+
 /** Shown over the sky while a night photo is taken, wherever the controls are. */
 @Composable
 private fun HoldStillMessage(modifier: Modifier = Modifier) {
@@ -448,6 +502,7 @@ private suspend fun PointerInputScope.detectSkyGestures(
         val down = awaitFirstDown(requireUnconsumed = false)
         mapViewModel.stopFling()
         mapViewModel.stopLeveling()
+        mapViewModel.onGestureStart()
         val velocityTracker = VelocityTracker()
         velocityTracker.addPosition(down.uptimeMillis, down.position)
         var sawSecondFinger = false

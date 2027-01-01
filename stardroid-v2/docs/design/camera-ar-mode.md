@@ -18,8 +18,7 @@ records the decisions inline.
 1. **Camera passthrough** — a toggle that puts the live rear-camera image *under* the sky
    map, so the drawn sky overlays the real one.
 2. **Drag-to-align** — the sensors will never line the two up exactly; the user drags the
-   map until it matches the camera view, and the correction is remembered (as the manual
-   compass adjustment is today).
+   map until it matches the camera view, and the correction is kept for the session.
 3. **Share** (follow-on) — capture the moment as an image (map-over-camera overlay, or map
    and camera side by side), stamped with branding and an invitation to download Sky Map.
 
@@ -126,10 +125,17 @@ plane. The tuning knobs are on the map side, and matter more than they sound:
   corrected for the preview's crop (a `FILL_CENTER` `PreviewView` crops to the view
   aspect; compute against the *cropped* sensor region). Typical main-camera short-side FOV
   is ≈ 45–50° — pleasingly close to the map's `INITIAL_FOV_DEG = 45`.
+- **Send to developer** (testing builds): while the debug stamp is on the share sheet offers to
+  email the stamped side-by-side picture to the support address, for tuning on other phones. Gated
+  by `ar_debug_stamp_enabled`.
+- **Electronic video stabilization is requested off** (preview and still, Night included). It
+  crops the picture without reporting it: a Pixel 9 Pro, which turns it on by default, drew the
+  sky about 16% too small against the camera. Optical stabilization is left alone.
 - While the layer is on, the map's FOV is **locked to the camera's**: pinch drives CameraX
   `zoomRatio` (digital zoom, possibly lens switching on multi-camera devices), and the map
-  FOV follows `zoomState` (`fov ≈ baseFov / zoomRatio`, or exact per-lens recompute when
-  the active lens changes). Restore the user's previous map FOV when the layer turns off.
+  FOV follows `zoomState` (`tan(fov/2) = tan(baseFov/2) / zoomRatio`, or exact per-lens
+  recompute when the active lens changes; zoom divides the tangent, not the angle). Restore the user's previous map FOV when the layer turns
+  off.
 - Consequence to accept: in AR mode the zoom *range* is the camera's (~0.5×–8× typical),
   far narrower than the map's 0.5°–90°. Fine — you can't point a camera at a 90° sky
   anyway.
@@ -158,7 +164,7 @@ for alignment.
   snackbar); devices without usable orientation sensors don't get AR (toggle disabled with
   an explanatory row subtitle).
 
-## Part 2: Drag-to-align and the remembered correction
+## Part 2: Drag-to-align and the session correction
 
 ### What the correction *is*
 
@@ -196,6 +202,12 @@ Today, in sensor mode, drag does nothing (only MANUAL consumes it). Two candidat
   confirm/cancel. Safe but heavy — an extra mode, an extra chrome element, and most users
   will never find it.
 
+Revised (2027-01-01): the drag takes **two fingers**, and moves nothing until their centre has
+travelled 6% of the screen's short side. One finger adjusted the alignment by accident too
+easily. A gesture whose finger spread changes by about 8% first is a pinch and never aligns;
+one that travels first is a drag and never zooms. Travel alone, at 3%, let nearly every pinch
+align. A banner explains the gesture until it is dismissed or used.
+
 Decided (2026-07-26): **direct drag**, with a clear visible receipt that a correction was
 applied and an easy reset. The surfaces are:
 
@@ -208,10 +220,12 @@ applied and an easy reset. The surfaces are:
 - **Diagnostics**: the diagnostics screen exposes the az/alt correction values (it already
   reads `manualCompassAdjustmentDeg`; altitude joins it).
 
-Persistence: immediate write-through to DataStore (same as every other setting; no
-commit/abandon state machine), undo via the snackbar. Correction applies in sensor mode
-generally (it corrects the *sensors*, not the camera), AR just makes it visible and
-settable.
+Persistence (revised 2026-12-31): **held in memory only**, and cleared when the app returns
+after 10 or more minutes in the background (`AlignmentExpiry`). A share sheet or permission prompt
+does not end the session. The correction was originally written to DataStore, but a compass error
+changes between sessions, so a saved value went stale and, because it applies in sensor mode
+generally, left the normal sky view wrong too. Undo via the snackbar. No migration: the old keys
+are no longer read.
 
 Decided (2026-07-26): the correction feature is simply **unavailable without the camera**.
 On camera-less devices, or when camera permission is denied, there is no way to set a

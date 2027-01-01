@@ -9,6 +9,9 @@
 
 package com.google.android.stardroid.share
 
+import android.content.ActivityNotFoundException
+import android.content.ClipData
+import android.content.ComponentName
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -108,20 +111,19 @@ object SkyShare {
         withContext(Dispatchers.Default) {
             val branding = branding(context)
             try {
+                // The stamp goes last so that it can be cropped off.
                 ShareLayouts(
                     overlay =
-                        appendFooter(
-                            withStamp(overlayComposite(map, cameraStill, scrim), stampLines, map),
-                            branding,
+                        withStamp(
+                            appendFooter(overlayComposite(map, cameraStill, scrim), branding),
+                            stampLines,
+                            map,
                         ),
                     sideBySide =
-                        appendFooter(
-                            withStamp(
-                                sideBySideComposite(map, cameraStill, scrim),
-                                stampLines,
-                                map,
-                            ),
-                            branding,
+                        withStamp(
+                            appendFooter(sideBySideComposite(map, cameraStill, scrim), branding),
+                            stampLines,
+                            map,
                         ),
                 )
             } finally {
@@ -209,6 +211,72 @@ object SkyShare {
                 )
             }
         sendUri(context, uri)
+    }
+
+    /**
+     * Opens an email to [address] with [bitmap] attached, for testers helping tune AR. False if
+     * there is no mail app.
+     */
+    suspend fun sendToDeveloper(
+        context: Context,
+        bitmap: Bitmap,
+        address: String,
+        subject: String,
+    ): Boolean {
+        val uri =
+            withContext(Dispatchers.IO) {
+                val dir = File(context.cacheDir, SHARE_DIR).apply { mkdirs() }
+                // Its own name: a later share must not overwrite it before the mail app sends it.
+                val file = File(dir, SHARE_DEVELOPER_FILE)
+                file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+            }
+        val send =
+            Intent(Intent.ACTION_SEND).apply {
+                type = "image/png"
+                putExtra(Intent.EXTRA_EMAIL, arrayOf(address))
+                putExtra(Intent.EXTRA_SUBJECT, subject)
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                clipData = ClipData.newRawUri(null, uri)
+            }
+        // One intent per composer: Android refuses a SEND with a mailto selector.
+        val targets = mailComposers(context, send).map { Intent(send).setComponent(it) }
+        if (targets.isEmpty()) return false
+        val intent =
+            if (targets.size == 1) {
+                targets.first()
+            } else {
+                Intent
+                    .createChooser(targets.first(), null)
+                    .putExtra(Intent.EXTRA_INITIAL_INTENTS, targets.drop(1).toTypedArray())
+            }
+        return try {
+            context.startActivity(intent)
+            true
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "No mail app", e)
+            false
+        }
+    }
+
+    /**
+     * The screens that take both `mailto:` and [send]: mail composers, without the chat screens
+     * of a mail app or the non-mail apps that claim `mailto:` (issue 1209).
+     */
+    private fun mailComposers(
+        context: Context,
+        send: Intent,
+    ): List<ComponentName> {
+        val pm = context.packageManager
+
+        fun screens(intent: Intent) =
+            pm.queryIntentActivities(intent, 0).map {
+                ComponentName(it.activityInfo.packageName, it.activityInfo.name)
+            }
+        val attaching = screens(send).toSet()
+        return screens(Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:")))
+            .filter { it in attaching }
     }
 
     /** Launches the system share sheet for an image already at [uri]. */
@@ -524,6 +592,7 @@ object SkyShare {
     private const val MONOSPACE_ADVANCE = 0.6f
     private const val SHARE_DIR = "share"
     private const val SHARE_FILE = "sky_map.png"
+    private const val SHARE_DEVELOPER_FILE = "sky_map_developer.png"
 
     /**
      * Longest edge of a capture before compositing (audit-2026-08 M5).
