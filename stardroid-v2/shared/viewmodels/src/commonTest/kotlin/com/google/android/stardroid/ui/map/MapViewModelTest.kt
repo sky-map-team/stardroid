@@ -1231,12 +1231,13 @@ class MapViewModelTest {
 
             vm.onStretch(2f)
             assertThat(vm.arZoomRatio.value).isWithin(TOL).of(2.0)
-            assertThat(vm.camera.value.fovDeg).isWithin(TOL).of(20.0)
+            // Zoom halves tan(fov/2), so the FOV is a little wider than 40°/2.
+            assertThat(vm.camera.value.fovDeg).isWithin(1e-3).of(20.6282)
 
             // The zoom range is the camera's, far narrower than the map's 0.5°–90°.
             vm.onStretch(10f)
             assertThat(vm.arZoomRatio.value).isWithin(TOL).of(4.0)
-            assertThat(vm.camera.value.fovDeg).isWithin(TOL).of(10.0)
+            assertThat(vm.camera.value.fovDeg).isWithin(1e-3).of(10.3983)
             vm.onStretch(0.01f)
             assertThat(vm.arZoomRatio.value).isWithin(TOL).of(1.0)
             assertThat(vm.camera.value.fovDeg).isWithin(TOL).of(40.0)

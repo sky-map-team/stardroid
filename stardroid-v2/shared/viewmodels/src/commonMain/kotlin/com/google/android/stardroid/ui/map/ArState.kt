@@ -9,10 +9,14 @@
 
 package com.google.android.stardroid.ui.map
 
+import com.google.android.stardroid.math.DEGREES_TO_RADIANS
+import com.google.android.stardroid.math.RADIANS_TO_DEGREES
+import kotlin.math.atan
 import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
+import kotlin.math.tan
 
 /**
  * What the physical camera can do, reported once it is up (camera-ar-mode.md/D64): the
@@ -30,6 +34,15 @@ data class ArCameraSpecs(
     val isoRange: IntRange? = null,
     val exposureTimeRangeNs: LongRange? = null,
 )
+
+/**
+ * The FOV a lens of [baseFovDeg] shows at [zoomRatio]. Zoom magnifies the image plane, so it
+ * divides the tangent of the half angle, not the angle.
+ */
+fun zoomedFovDeg(
+    baseFovDeg: Double,
+    zoomRatio: Double,
+): Double = 2 * atan(tan(baseFovDeg / 2 * DEGREES_TO_RADIANS) / zoomRatio) * RADIANS_TO_DEGREES
 
 /** A manual sensor exposure (AE off): what the hardware edge applies while set. */
 data class ArManualExposure(
