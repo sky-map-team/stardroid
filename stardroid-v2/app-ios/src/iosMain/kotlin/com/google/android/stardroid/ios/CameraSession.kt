@@ -31,6 +31,7 @@ import platform.AVFoundation.AVCaptureSessionPresetPhoto
 import platform.AVFoundation.AVCaptureSessionRuntimeErrorNotification
 import platform.AVFoundation.AVCaptureSessionWasInterruptedNotification
 import platform.AVFoundation.AVCaptureVideoDataOutput
+import platform.AVFoundation.AVCaptureVideoDataOutputSampleBufferDelegateProtocol
 import platform.AVFoundation.AVCaptureVideoOrientation
 import platform.AVFoundation.AVCaptureVideoOrientationLandscapeLeft
 import platform.AVFoundation.AVCaptureVideoOrientationLandscapeRight
@@ -86,6 +87,7 @@ internal class CameraSession(
     private val previewLayer = AVCaptureVideoPreviewLayer(session = session)
 
     // The video output doesn't retain its delegate; the photo receivers are kept to fail on close.
+    private var sampleForwarder: AVCaptureVideoDataOutputSampleBufferDelegateProtocol? = null
     private val lumaProbe = PreviewLumaProbe(::reportLuma)
     private val photos = mutableSetOf<PhotoReceiver>()
 
@@ -316,10 +318,11 @@ internal class CameraSession(
             if (session.canAddOutput(photoOutput)) session.addOutput(photoOutput)
             if (session.canAddOutput(videoOutput)) {
                 session.addOutput(videoOutput)
-                lumaProbe.attachTo(
-                    videoOutput,
-                    dispatch_queue_create("io.penterakt.skymap.camera.luma", null),
-                )
+                sampleForwarder =
+                    lumaProbe.attachTo(
+                        videoOutput,
+                        dispatch_queue_create("io.penterakt.skymap.camera.luma", null),
+                    )
             }
         }
         session.commitConfiguration()

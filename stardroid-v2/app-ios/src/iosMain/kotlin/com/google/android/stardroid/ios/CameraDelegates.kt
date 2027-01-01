@@ -9,12 +9,11 @@
 
 package com.google.android.stardroid.ios
 
+import com.google.android.stardroid.ios.objc.SMMakeSampleForwarder
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.UByteVar
 import kotlinx.cinterop.get
 import kotlinx.cinterop.reinterpret
-import platform.AVFoundation.AVCaptureConnection
-import platform.AVFoundation.AVCaptureOutput
 import platform.AVFoundation.AVCapturePhoto
 import platform.AVFoundation.AVCapturePhotoCaptureDelegateProtocol
 import platform.AVFoundation.AVCapturePhotoOutput
@@ -73,35 +72,35 @@ internal class PhotoReceiver(
 /**
  * A few brightness samples a second from the preview, as on Android, so the map can dim a camera
  * image bright enough to drown it out (`ArScrimMath`). Only the mean leaves this class.
+ * Its frames come through `SMMakeSampleForwarder`: no Kotlin object may be the delegate (see the .def).
  */
 @OptIn(ExperimentalForeignApi::class)
 internal class PreviewLumaProbe(
     private val onLuma: (Double) -> Unit,
-) : NSObject(), AVCaptureVideoDataOutputSampleBufferDelegateProtocol {
+) {
     private var lastSampleSeconds = 0.0
 
+    /** The output holds the returned delegate weakly, so the caller keeps it. */
     fun attachTo(
         output: AVCaptureVideoDataOutput,
         queue: dispatch_queue_t,
-    ) {
+    ): AVCaptureVideoDataOutputSampleBufferDelegateProtocol {
         output.alwaysDiscardsLateVideoFrames = true
         // Plane 0 of this format is brightness, 0–255.
         output.videoSettings =
             mapOf<Any?, Any>(
                 pixelFormatKey to kCVPixelFormatType_420YpCbCr8BiPlanarFullRange,
             )
-        output.setSampleBufferDelegate(this, queue)
+        val forwarder = checkNotNull(SMMakeSampleForwarder(::sample))
+        output.setSampleBufferDelegate(forwarder, queue)
+        return forwarder
     }
 
-    override fun captureOutput(
-        output: AVCaptureOutput,
-        didOutputSampleBuffer: CMSampleBufferRef?,
-        fromConnection: AVCaptureConnection,
-    ) {
+    private fun sample(frame: CMSampleBufferRef?) {
         val now = NSProcessInfo.processInfo.systemUptime
         if (now - lastSampleSeconds < INTERVAL_SECONDS) return
         lastSampleSeconds = now
-        val buffer = CMSampleBufferGetImageBuffer(didOutputSampleBuffer) ?: return
+        val buffer = CMSampleBufferGetImageBuffer(frame) ?: return
         if (CVPixelBufferLockBaseAddress(buffer, kCVPixelBufferLock_ReadOnly) != kCVReturnSuccess) {
             return
         }

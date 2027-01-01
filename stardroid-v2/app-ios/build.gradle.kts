@@ -45,6 +45,10 @@ val generateSecrets by tasks.registering {
 
 kotlin {
     targets.withType<KotlinNativeTarget>().configureEach {
+        compilations.getByName("main").cinterops.create("sampleForwarder")
+    }
+
+    targets.withType<KotlinNativeTarget>().configureEach {
         binaries.framework {
             baseName = "SkyMapKit"
             isStatic = true
