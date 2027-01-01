@@ -428,9 +428,11 @@ object SkyShare {
         map: Bitmap,
         branding: Branding,
     ): Bitmap =
-        appendFooter(
-            withStamp(withTimeLabel(composite, timeLabel, map.width), stampLines, map),
-            branding,
+        // The stamp goes last so that it can be cropped off.
+        withStamp(
+            appendFooter(withTimeLabel(composite, timeLabel, map.width), branding),
+            stampLines,
+            map,
         )
 
     /**
