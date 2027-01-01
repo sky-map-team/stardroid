@@ -66,6 +66,25 @@ class DataStoreSettingsTest {
         }
 
     @Test
+    fun theAlignmentCorrectionIsNotPersisted() =
+        runTest {
+            val firstJob = SupervisorJob()
+            val settings =
+                DataStoreSettings(
+                    settingsDataStore(path, CoroutineScope(Dispatchers.IO + firstJob)),
+                )
+            settings.setSensorAzimuthAdjustmentDeg(12.0)
+            settings.setSensorAltitudeAdjustmentDeg(-16.0)
+            assertThat(settings.sensorAltitudeAdjustmentDeg.first()).isEqualTo(-16.0)
+
+            firstJob.cancelAndJoin()
+            val reopened =
+                DataStoreSettings(settingsDataStore(path, CoroutineScope(Dispatchers.IO)))
+            assertThat(reopened.sensorAzimuthAdjustmentDeg.first()).isEqualTo(0.0)
+            assertThat(reopened.sensorAltitudeAdjustmentDeg.first()).isEqualTo(0.0)
+        }
+
+    @Test
     fun faintestStarRoundTripsAndClearsBackToNoLimit() =
         runTest {
             val settings =

@@ -10,6 +10,10 @@
 package com.google.android.stardroid
 
 import android.app.Application
+import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.LifecycleOwner
+import androidx.lifecycle.ProcessLifecycleOwner
+import androidx.lifecycle.lifecycleScope
 import coil.ImageLoader
 import coil.ImageLoaderFactory
 import com.google.android.stardroid.announcements.AnnouncementScheduler
@@ -24,6 +28,7 @@ import com.google.android.stardroid.satellites.PassAlerts
 import com.google.android.stardroid.satellites.SatellitePassNotifier
 import com.google.android.stardroid.satellites.SatelliteScheduler
 import com.google.android.stardroid.satellites.tonightSatellitePasses
+import com.google.android.stardroid.settings.AlignmentExpiry
 import com.google.android.stardroid.settings.Settings
 import com.google.android.stardroid.settings.passAlertsEnabled
 import com.google.android.stardroid.settings.showerAlertsEnabled
@@ -60,8 +65,23 @@ class SkyMapApplication : Application(), ImageLoaderFactory {
             .respectCacheHeaders(false)
             .build()
 
+    private fun expireAlignmentBetweenSessions() {
+        val expiry = AlignmentExpiry(settings)
+        val lifecycle = ProcessLifecycleOwner.get().lifecycle
+        lifecycle.addObserver(
+            object : DefaultLifecycleObserver {
+                override fun onStart(owner: LifecycleOwner) {
+                    owner.lifecycleScope.launch { expiry.onForeground() }
+                }
+
+                override fun onStop(owner: LifecycleOwner) = expiry.onBackground()
+            },
+        )
+    }
+
     override fun onCreate() {
         super.onCreate()
+        expireAlignmentBetweenSessions()
         WidgetScheduler.syncSchedule(this)
         // Every app start refreshes placed widgets: recent Android doesn't deliver
         // TIME_SET/DATE_CHANGED to dead apps at all, so a clock change made while the
