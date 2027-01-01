@@ -1,10 +1,13 @@
 # Detailed Design: Launching Through-Camera (AR) Mode on Android and iOS
 
-**Status: PROPOSED.** Nothing here is built. Decision numbers are unassigned.
+**Status: PARTLY BUILT, not launched.** iOS has AR mode: the shared camera math, the layering and
+the camera edge (slices 2, 3 and 4), with `CAMERA_AR` off by default on both platforms. It has had
+a first try on an iPhone 13; most of the device checks remain (§4.7). Sharing on
+iOS is not built. Decision numbers are unassigned.
 
 [camera-ar-mode.md](camera-ar-mode.md) designed AR mode, drag-to-align and share, and all four
 slices are built on Android behind `CAMERA_AR` and `SHARE_SKY`, both off. This doc covers what
-stands between that and a public launch **on Android and iOS together**: the iOS port, the
+stood between that and a public launch **on Android and iOS together**: the iOS port, the
 Android loose ends, and how the two releases are coordinated. Anything not restated here is
 unchanged from the original design.
 
@@ -13,15 +16,14 @@ unchanged from the original design.
 | Piece | Android | iOS |
 |---|---|---|
 | Transparent map, camera scrim | Built (GLES1 and GLES3) | **Built** in `MetalSkyRenderer` (`transparentBackground`, `cameraScrim`) |
-| AR state, controls, alignment logic | Shared: `ArState`, `ArControls`, `MapViewModel`, `MapScreen` hooks (`hasArCamera`, `hasCameraPermission`, `onRequestCameraPermission`, `onShareSky`) | Shared, but no host supplies a camera, so the toggle never shows |
-| Camera edge | `SkyCameraPreview` (CameraX): preview, zoom, exposure, still | **None** |
-| Camera FOV | `cameraShortSideFovDeg`, from sensor geometry | **None** |
+| AR state, controls, alignment logic | Shared: `ArState`, `ArControls`, `MapViewModel`, `MapScreen` hooks (`hasArCamera`, `hasCameraPermission`, `onRequestCameraPermission`, `onShareSky`) | Shared; `IosArMode` supplies the camera |
+| Camera edge | `SkyCameraPreview` (CameraX): preview, zoom, exposure, still | **Built**: `AvArCamera` (AVFoundation); partly tried on a device |
+| Camera FOV | `cameraShortSideFovDeg`, from sensor geometry | **Built**: per lens, from the format's FOV; not measured |
 | Share | `SkyShare` (PixelCopy, Canvas, `FileProvider`) and `ShareLayoutSheet`, both in `app/` | **None** |
-| Drag-to-align | Built; keys `sensorAzimuthAdjustmentDeg`, `sensorAltitudeAdjustmentDeg` | Works once a camera exists; the keys are shared |
-| Flags | `CAMERA_AR`, `SHARE_SKY` default false | No Remote Config yet ([ios-platform-surfaces.md](ios-platform-surfaces.md) §3) |
+| Drag-to-align | Built; keys `sensorAzimuthAdjustmentDeg`, `sensorAltitudeAdjustmentDeg` | Works; the keys are shared |
+| Flags | `CAMERA_AR`, `SHARE_SKY` default false | `CAMERA_AR` default false and server-controlled; `SHARE_SKY` stays off until sharing is built |
 
-So the iOS work is one platform edge (the camera), one share path, and the flag plumbing. The
-rendering and the interaction are done.
+So what iOS still lacks is the share path.
 
 ## 2. Principles
 
@@ -53,11 +55,10 @@ Removing the shared state also keeps iOS from inheriting it (§4.4).
 
 ### 3.2 Privacy and store forms
 
-`PRIVACY_POLICY.md` and `TERMS.md` do not mention the camera. In the same change as the launch
-flip, add: the camera is used only for the live background; frames are processed on the device
-and are never stored or sent; a still is created only when the user shares, and goes only to the
-app they choose. Check `eula.xml`, `TERMS.md` section 3, and the Play Data safety form (the
-`CAMERA` permission is declared; no data is collected). Update the policy's `Last Updated`.
+The policy's camera section landed with iOS AR mode, which had to add it along with its new
+permission (`AGENTS.md` → Privacy), and covers Android too, including the copy it saves to
+Pictures/Sky Map. Left for launch: read it against what ships, and check the Play Data safety
+form (the `CAMERA` permission is declared; no data is collected).
 
 ### 3.3 Analytics
 
@@ -93,8 +94,9 @@ bottom to top: **camera, Metal map, Compose chrome**.
   clears to alpha 0 and draws the scrim.
 - The preview layer is composited by the system with no copy, the iOS equivalent of Android's
   stacked-surface "Option A", so the original compositing decision carries over unchanged.
-- Spike this first: Compose chrome over a transparent Metal view over a camera layer is the
-  one assumption in the port the codebase has not yet tested.
+- Spike this first: Compose chrome over a transparent Metal view over a camera layer was the
+  one assumption in the port the codebase had not tested. **It holds** on the simulator, with
+  the stand-in preview view where the preview layer goes.
 
 ### 4.2 The camera edge
 
@@ -103,6 +105,9 @@ An `ArCamera` interface in `shared/viewmodels` mirrors what `SkyCameraPreview` o
 class implements it with CameraX, iOS's with AVFoundation, in Kotlin/Native in `iosMain` as the
 Core Motion and Metal code already is. (Fall back to Swift only if an API is not reachable.)
 
+- **Zoom ratio, as built.** The app's ratio counts from the main wide lens, as CameraX's does,
+  so AR opens on that lens (the sensitive one, at night) and pinches out to 0.5× for the
+  ultra-wide. `videoZoomFactor` is the ratio times the wide lens's switch-over factor.
 - **Lens: the virtual multi-lens device, as on Android.** Use the dual-wide or triple camera
   where the phone has one (the iPhone 13 test device has the dual-wide) and the single wide
   camera otherwise. Zoom is `videoZoomFactor`, where 1.0 is the ultra-wide, and the system
@@ -117,13 +122,17 @@ Core Motion and Metal code already is. (Fall back to Swift only if an API is not
   through the existing `onRequestCameraPermission` hook. A denial gets the same snackbar as
   location, with a link to Settings. Add `NSCameraUsageDescription` to `Info.plist`, written
   for the benefit ("shows the real sky behind the map; nothing is recorded"), and localised
-  with the other permission strings.
+  with the other permission strings (as built it is English, as theirs still are).
 - **Lifecycle.** Stop the session when the app backgrounds or the layer turns off, and restart
   on return only if the layer was on. Follow `ProcessInfo.thermalState`: at `.serious`, stop
-  AR with a snackbar explaining why.
+  AR with a snackbar explaining why. As built, an interruption or runtime error also hides the
+  preview, so no frozen frame sits under the moving map (an error gets a restart, at most one
+  every 10 s), and the screen's composition owns the camera, so a closed iPad window releases it.
 - **Orientation.** iPhone landscape is supported (D143). Keep the preview's rotation in step
   with the interface orientation. The FOV is defined on the shorter view side, so it does not
-  depend on orientation.
+  depend on orientation. As built, a turn doesn't report new specs (that would reset the zoom).
+  Mid-turn an iPhone's interface orientation changes one layout before the bounds do, so a view
+  that fills the screen is never treated as crossways (`PreviewShape`).
 
 ### 4.3 Matching the map zoom to the camera
 
@@ -134,6 +143,8 @@ the format's aspect ratio and the crop, then `2·atan` of the visible short half
 
 - Extract the crop-and-angle step into common code with two entry points (sensor geometry for
   Android, horizontal FOV for iOS), so one set of unit tests covers both.
+- An ultra-wide corrects its distortion by default, which narrows the view, so the FOV read is
+  `geometricDistortionCorrectedVideoFieldOfView` while that correction is on.
 - `videoFieldOfView` is reported per format and is not always exact. Measure it on the iPhone 13
   by aligning on the Moon or a known star pair, and record the error beside Android's (§3.5).
 - **With lens switching, the FOV is computed per lens.** Take each constituent lens's own FOV
@@ -182,12 +193,51 @@ The simulator has no camera. Provide a `FakeArCamera` that supplies a static nig
 fixed specs, so the layering, scrim, zoom lock and share can be driven in the simulator and in
 UI tests. Real-camera checks happen on the iPhone 13 only.
 
+As built, the fake paints its scene instead of shipping an image, and lives with two other
+stand-ins in `app-ios/src/simulatorMain`, which device builds don't compile: a held-still compass,
+and the `SKYMAP_EXPERIMENTS` environment variable that turns flags on. `ios/README.md` has the
+commands; `ArModeTests` drives it.
+
+### 4.7 Open after the port
+
+First try on an iPhone 13 (2027-01-01): pinch zoom and the switch between lenses work. It also
+found a deadlock between the camera's frames and Kotlin's garbage collector, since fixed
+(`sampleForwarder.def`); the freeze has not recurred.
+
+To check on an iPhone, none of which a simulator can show:
+
+- the preview and its rotation in both landscapes;
+- the measured FOV of each lens (§4.3), including when low light makes the
+  system fall back to another lens;
+- stabilisation off, exposure, low-light boost, focus on stars, and the permission prompt with a
+  denial;
+- two-finger drag to align, and a pinch that zooms without moving the alignment;
+- heat, battery, and an interruption (a call, another app taking the camera);
+- **tune the exposure range on a clear night.** The slider offers the phone's whole range (about
+  ±8 EV on an iPhone 13), and near the top a lit scene turns white, which the dimmer shows as flat
+  grey. Find out how much the upper end adds on a dark sky, and with a streetlight in frame, before
+  choosing a limit;
+- an iPad, whose windows can sit crossways to the interface;
+- closing one of two iPad windows with AR on: the camera indicator must go out (this relies on
+  Compose disposing the composition when the scene goes).
+
+Found in shared code during the port, and left as it is: **the dimmer is weaker than its number**
+on every backend. The renderers blend alpha with the colour's factors, so a scrim of opacity `s`
+dims the camera on screen by `s²`, and night mode's 65% ceiling dims it by about 42%.
+
 ## 5. Coordinating the release
 
 Both stores' builds ship with AR **dark**, then one Remote Config change turns it on for both.
 
 1. **Prerequisite:** the iOS Remote Config adapter (ios-platform-surfaces.md §3), shipped in
    iOS 2.0.1 or earlier. Without it iOS cannot be switched on remotely.
+   - **Before any iOS build with this code goes out** (TestFlight included), look at
+     `camera_ar_enabled` in the Remote Config console. iOS now obeys it, so a `true` left there
+     for Android testing, by default or through a condition that matches iOS, would turn AR on
+     for those users at once. Scope any such value to Android first. Older iOS builds ignore
+     the key.
+   - The iOS permissions notice gained Camera. It must be translated before that build ships
+     (Korean above all: it is a legal notice).
 2. **Android:** the build with the §3 changes ships dark. `CAMERA_AR` and `SHARE_SKY` stay false.
 3. **iOS:** the AR build goes to App Review.
    - Apple guideline 2.3.1 forbids hidden or dormant features. **Turn the flags on for the
@@ -207,9 +257,9 @@ Both stores' builds ship with AR **dark**, then one Remote Config change turns i
 | # | Slice | Platform | Notes |
 |---|---|---|---|
 | 1 | Remove manual-exposure dev controls; AR analytics; privacy text | Android (shared UI) | Unblocks iOS inheriting clean state |
-| 2 | `ArCamera` interface and common FOV math | Shared | Android implements it with no behaviour change |
-| 3 | Layering spike: Compose over transparent Metal over `AVCaptureVideoPreviewLayer` | iOS | Highest risk; do first |
-| 4 | iOS camera edge: permission, lifecycle, zoom lock, exposure | iOS | Needs a device |
+| 2 | `ArCamera` interface and common FOV math | Shared | **Built.** Android shares the math; its camera doesn't implement the interface |
+| 3 | Layering spike: Compose over transparent Metal over `AVCaptureVideoPreviewLayer` | iOS | **Done** on the simulator; confirm with the real layer |
+| 4 | iOS camera edge: permission, lifecycle, zoom lock, exposure | iOS | **Built**; needs a device (§4.7) |
 | 5 | Device FOV measurement and sign-off | Both | §3.5, §4.3 |
 | 6 | Share: common geometry, layout sheet and compositor, then iOS capture and send | Shared, iOS | |
 | 7 | Copy, translations, listings, privacy forms | Both | `tm translate` is the maintainer's call |
@@ -231,9 +281,13 @@ Slice 1 and 2 are Android-side refactors with no visible change and should merge
 
 ## 8. Privacy checklist
 
-Per `AGENTS.md`, in the launch change update `PRIVACY_POLICY.md`, `eula.xml`/`TERMS.md` section
-3, the iOS `PrivacyInfo.xcprivacy` (confirm no new required-reason API is used), the App Store
-privacy answers (no collection), and the Play Data safety form. Say in the PR that you checked.
+Done with iOS AR mode, since `AGENTS.md` wants it in the change that adds the permission: the
+policy and `permissions_notice_ios` are updated, and `TERMS.md` §3 (no data reaches us) and
+`PrivacyInfo.xcprivacy` (nothing collected, no new required-reason API) needed no change.
+
+Left for the launch change: look at the live App Store privacy answers and Play Data safety form
+(neither should need a change, as nothing is collected), recheck all of the above if what ships
+differs, such as §3.3's analytics or iOS sharing, and say in the PR that you checked.
 
 ## 9. Decisions and open questions
 

@@ -23,6 +23,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.backhandler.BackHandler
@@ -56,6 +57,7 @@ import com.google.android.stardroid.ui.help.HelpScreen
 import com.google.android.stardroid.ui.help.WhatsNewScreen
 import com.google.android.stardroid.ui.layers.LayersViewModel
 import com.google.android.stardroid.ui.location.LocationViewModel
+import com.google.android.stardroid.ui.map.AlignHintBanner
 import com.google.android.stardroid.ui.map.MapScreen
 import com.google.android.stardroid.ui.map.MapViewModel
 import com.google.android.stardroid.ui.objectinfo.Bookmark
@@ -64,6 +66,7 @@ import com.google.android.stardroid.ui.objectinfo.ObjectInfoCard
 import com.google.android.stardroid.ui.objectinfo.ObjectInfoViewModel
 import com.google.android.stardroid.ui.onboarding.WelcomeScreen
 import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.ar_stopped_hot_message
 import com.google.android.stardroid.ui.resources.support_email
 import com.google.android.stardroid.ui.resources.support_share_message
 import com.google.android.stardroid.ui.search.SearchViewModel
@@ -116,10 +119,20 @@ fun skyMapViewController(
     val tonight = graph.tonightViewModel()
     // Once per process (D151m): it delays itself so it doesn't compete with startup.
     graph.tonightPickWarmUp.start()
+    val camera = createArCamera()
+    val ar =
+        IosArMode(
+            map,
+            mapViewModel,
+            camera,
+            graph.isForeground,
+            enabled = graph.experiments.isEnabled(Experiment.CAMERA_AR),
+        )
     return ComposeUIViewController {
         SkyMapScreen(
             map,
             mapViewModel,
+            ar,
             layers,
             search,
             timeTravel,
@@ -148,6 +161,7 @@ fun skyMapViewController(
 private fun SkyMapScreen(
     map: MapViewController,
     mapViewModel: MapViewModel,
+    ar: IosArMode,
     layersViewModel: LayersViewModel,
     searchViewModel: SearchViewModel,
     timeTravelViewModel: TimeTravelViewModel,
@@ -190,6 +204,12 @@ private fun SkyMapScreen(
     }
     val diagnosticsPlatform = remember { iosDiagnosticsPlatform() }
     val supportEmail = stringResource(Res.string.support_email)
+    val heatMessage = stringResource(Res.string.ar_stopped_hot_message)
+    LaunchedEffect(ar) { ar.run() }
+    LaunchedEffect(page) { ar.setMapShowing(page == null) }
+    LaunchedEffect(heatMessage) {
+        ar.stoppedForHeat.collect { snackbarHostState.showSnackbar(heatMessage) }
+    }
     val shareMessage = formattedStringResource(Res.string.support_share_message, shareLink())
     val sharingEnabled = settingsViewModel.state.collectAsState().value.sharing
     val tonightShare =
@@ -258,6 +278,9 @@ private fun SkyMapScreen(
                 onOpenAppSettings = onOpenAppSettings,
                 covered = covered,
                 onIdleChanged = { mapIdle = it },
+                hasArCamera = ar.available,
+                hasCameraPermission = ar::hasPermission,
+                onRequestCameraPermission = ar::requestPermission,
                 mapApiKey = GEOAPIFY_MAPS_API_KEY.takeUnless { it == "unset" || it.isEmpty() },
                 onCardShown = tonightViewModel::cardShown,
                 onCardClosed = tonightViewModel::cardClosed,
@@ -265,6 +288,15 @@ private fun SkyMapScreen(
                 onSearchEnded = tonightViewModel::searchEnded,
             ) { onTap, onDoubleTap ->
                 MetalSky(map, onTap, onDoubleTap)
+                val arMode by mapViewModel.arMode.collectAsState()
+                val alignHintSeen by mapViewModel.arAlignHintSeen.collectAsState()
+                if (arMode && alignHintSeen == false) {
+                    AlignHintBanner(
+                        onDismiss = mapViewModel::dismissArAlignHint,
+                        // The camera panel covers the top of the screen.
+                        modifier = Modifier.align(Alignment.Center),
+                    )
+                }
             }
             if (showWidgetsExplainer) {
                 WidgetsExplainerSheet(onDismiss = { showWidgetsExplainer = false })
