@@ -38,8 +38,9 @@
     <string name="share_layout_side_by_side" translation_description="Caption of the share-layout choice that puts the camera photo and the star map next to each other.">Side by side</string>
     <!-- Beta testing tool, shown only with the AR debug stamp; English on purpose. -->
     <string name="share_to_developer" translatable="false">Send to developer</string>
-    <string name="share_to_developer_note" translatable="false">Help improve AR: email us this side-by-side picture. It shows your surroundings, and its small print shows your phone model and when and where it pointed, which can reveal roughly where you were.</string>
+    <string name="share_to_developer_note" translatable="false">Help improve AR: email us this side-by-side picture. It shows your surroundings, and its small print shows your phone model and when and which way it pointed, which can reveal roughly where you were.</string>
     <string name="share_to_developer_subject" translatable="false">Sky Map AR photo</string>
+    <string name="share_to_developer_no_app" translatable="false">No email app found</string>
     <string name="share_failed_message" translation_description="Snackbar shown when capturing the sky image for sharing failed.">Couldn\'t capture the sky — try again</string>
 
     <!-- Time travel: entry button, dialog, and the player bar shown while travelling. -->

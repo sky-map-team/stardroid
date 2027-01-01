@@ -224,8 +224,9 @@ object SkyShare {
         address: String,
         subject: String,
     ): Boolean {
+        // Its own name: a later share must not overwrite the file before the mail app sends it.
         val uri =
-            writeShareFile(context) {
+            writeShareFile(context, SHARE_DEVELOPER_FILE) {
                 bitmap.compress(Bitmap.CompressFormat.PNG, 100, it)
             }
         val send =
@@ -262,13 +263,14 @@ object SkyShare {
 
     private suspend fun writeShareFile(
         context: Context,
+        name: String = SHARE_FILE,
         write: (OutputStream) -> Unit,
     ): Uri =
         withContext(Dispatchers.IO) {
             val dir = File(context.cacheDir, SHARE_DIR).apply { mkdirs() }
-            // One well-known name: successive shares overwrite instead of piling up
+            // One well-known name per purpose: successive shares overwrite instead of piling up
             // stale captures in the cache.
-            val file = File(dir, SHARE_FILE)
+            val file = File(dir, name)
             file.outputStream().use(write)
             FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
         }
@@ -640,6 +642,7 @@ object SkyShare {
     private const val MONOSPACE_ADVANCE = 0.6f
     private const val SHARE_DIR = "share"
     private const val SHARE_FILE = "sky_map.png"
+    private const val SHARE_DEVELOPER_FILE = "sky_map_developer.png"
 
     /**
      * Longest edge of a capture before compositing (audit-2026-08 M5).
