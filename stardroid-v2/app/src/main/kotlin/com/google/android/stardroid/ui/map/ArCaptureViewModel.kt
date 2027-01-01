@@ -25,6 +25,9 @@ class ArCaptureViewModel : ViewModel() {
     // honours it where the stamp is available (debug builds or the beta flag).
     var debugStamp by mutableStateOf(true)
 
+    // One shot at a time: further taps would queue a capture and a share sheet each.
+    var capturing by mutableStateOf(false)
+
     // Never recycled here: the layout sheet may still be drawing them (see SkyShare).
     var shareLayouts by mutableStateOf<ShareLayouts?>(null)
 
