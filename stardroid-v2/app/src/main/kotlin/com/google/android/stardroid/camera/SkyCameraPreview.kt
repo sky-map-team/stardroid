@@ -776,6 +776,19 @@ class SkyCameraPreview(
         }
     }
 
+    /**
+     * Electronic stabilization crops the picture without reporting it, so the map's field of view
+     * comes out wrong (16% on a Pixel 9 Pro, which turns it on by default). Night sessions too.
+     * Optical stabilization is unaffected.
+     */
+    @SuppressLint("UnsafeOptInUsageError")
+    private fun turnOffStabilization(extender: Camera2Interop.Extender<*>) {
+        extender.setCaptureRequestOption(
+            CaptureRequest.CONTROL_VIDEO_STABILIZATION_MODE,
+            CameraMetadata.CONTROL_VIDEO_STABILIZATION_MODE_OFF,
+        )
+    }
+
     @SuppressLint("UnsafeOptInUsageError")
     private fun lowLightBoostAvailable(): Boolean {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.VANILLA_ICE_CREAM) return false
@@ -795,6 +808,7 @@ class SkyCameraPreview(
     @SuppressLint("UnsafeOptInUsageError")
     private fun buildPreview(tuned: Boolean): Preview {
         val builder = Preview.Builder()
+        turnOffStabilization(Camera2Interop.Extender(builder))
         if (tuned) applySkyTuning(Camera2Interop.Extender(builder))
         return builder.build()
     }
@@ -813,6 +827,7 @@ class SkyCameraPreview(
             ImageCapture.Builder()
                 .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
                 .setTargetRotation(rotation)
+        turnOffStabilization(Camera2Interop.Extender(builder))
         if (tuned) {
             val extender = Camera2Interop.Extender(builder)
             applySkyTuning(extender)
