@@ -30,7 +30,7 @@ data class ShareSize(
  * when it already fits and should be used as-is (audit-2026-08 M5).
  *
  * Aspect is preserved and the long edge is capped at [maxEdge]. Split out from
- * `SkyShare.toShareSize` because this arithmetic — not the `Bitmap` plumbing around it — is
+ * each platform's capture because this arithmetic — not the bitmap plumbing around it — is
  * what decides the resolution of every image the app shares.
  */
 fun shareScaledSize(
@@ -72,3 +72,9 @@ fun centerCrop(
         CropRegion(0, (sourceHeight - height) / 2, sourceWidth, height)
     }
 }
+
+/**
+ * Longest edge of a capture before compositing (audit-2026-08 M5): a 1440×3120 capture drops from
+ * about 18 MB to 7.7 MB, and the share target re-encodes it anyway.
+ */
+const val MAX_SHARE_EDGE_PX = 2048

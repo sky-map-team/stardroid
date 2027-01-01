@@ -45,6 +45,7 @@ kotlin {
         }
         commonTest.dependencies {
             implementation(kotlin("test"))
+            implementation(project(":core:testing"))
         }
         getByName("androidHostTest").dependencies {
             implementation(kotlin("test-junit5"))

@@ -678,15 +678,6 @@ object SkyShare {
     private const val SHARE_FILE = "sky_map.png"
     private const val SHARE_DEVELOPER_FILE = "sky_map_developer.png"
 
-    /**
-     * Longest edge of a capture before compositing (audit-2026-08 M5).
-     *
-     * Generous — above 1080p, and the share target re-encodes the image anyway — while
-     * cutting a 1440×3120 capture from ~18 MB to ~7.7 MB, and every downstream composite
-     * with it. This is the number that decides the shared image's resolution.
-     */
-    private const val MAX_SHARE_EDGE_PX = 2048
-
     /** The seam between the two side-by-side columns, as a fraction of one column. */
     private const val SIDE_BY_SIDE_GAP_FRACTION = 0.008
 

@@ -9,12 +9,12 @@
 
 package com.google.android.stardroid.share
 
-import com.google.common.truth.Truth.assertThat
-import org.junit.jupiter.api.Test
+import com.google.android.stardroid.testing.assertThat
+import kotlin.test.Test
 
 class CropRegionTest {
     @Test
-    fun `wide source crops its sides to a portrait window`() {
+    fun wideSourceCropsItsSidesToAPortraitWindow() {
         // A 4:3 still (3000×4000 portrait-rotated is 3:4; use landscape 4000×3000) cropped
         // for a 9:19.5 portrait screen keeps full height and trims the sides.
         val crop = centerCrop(4000, 3000, 1080.0 / 2424.0)
@@ -25,7 +25,7 @@ class CropRegionTest {
     }
 
     @Test
-    fun `tall source crops top and bottom to a wide window`() {
+    fun tallSourceCropsTopAndBottomToAWideWindow() {
         val crop = centerCrop(3000, 4000, 2.0)
         assertThat(crop.width).isEqualTo(3000)
         assertThat(crop.height).isEqualTo(1500)
@@ -34,7 +34,7 @@ class CropRegionTest {
     }
 
     @Test
-    fun `matching aspect crops nothing`() {
+    fun matchingAspectCropsNothing() {
         val crop = centerCrop(1080, 2424, 1080.0 / 2424.0)
         assertThat(crop).isEqualTo(CropRegion(0, 0, 1080, 2424))
     }

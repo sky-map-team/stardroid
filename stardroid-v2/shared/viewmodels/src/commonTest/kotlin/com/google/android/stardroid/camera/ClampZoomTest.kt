@@ -9,19 +9,19 @@
 
 package com.google.android.stardroid.camera
 
-import com.google.common.truth.Truth.assertThat
-import org.junit.jupiter.api.Test
+import com.google.android.stardroid.testing.assertThat
+import kotlin.test.Test
 
 class ClampZoomTest {
     @Test
-    fun `clamps to the session range`() {
+    fun clampsToTheSessionRange() {
         assertThat(clampZoom(8f, 1f, 5f)).isEqualTo(5f)
         assertThat(clampZoom(0.5f, 1f, 5f)).isEqualTo(1f)
         assertThat(clampZoom(2f, 1f, 5f)).isEqualTo(2f)
     }
 
     @Test
-    fun `leaves the request alone while the range is unknown`() {
+    fun leavesTheRequestAloneWhileTheRangeIsUnknown() {
         assertThat(clampZoom(3f, null, null)).isEqualTo(3f)
     }
 }
