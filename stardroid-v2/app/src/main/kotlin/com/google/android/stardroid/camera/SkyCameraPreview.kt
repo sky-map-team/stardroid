@@ -776,11 +776,7 @@ class SkyCameraPreview(
         }
     }
 
-    /**
-     * Electronic stabilization crops the picture without reporting it, so the map's field of view
-     * comes out wrong (16% on a Pixel 9 Pro, which turns it on by default). Night sessions too.
-     * Optical stabilization is unaffected.
-     */
+    /** EIS crops the picture without reporting it, so the map's FOV stops matching the camera's. */
     @SuppressLint("UnsafeOptInUsageError")
     private fun turnOffStabilization(extender: Camera2Interop.Extender<*>) {
         extender.setCaptureRequestOption(
@@ -804,12 +800,16 @@ class SkyCameraPreview(
         }
     }
 
-    /** [tuned] false for the night-extension session, which owns its own capture settings. */
+    /**
+     * [tuned] false for the night-extension session, which owns its own capture settings.
+     * Stabilization is requested off either way.
+     */
     @SuppressLint("UnsafeOptInUsageError")
     private fun buildPreview(tuned: Boolean): Preview {
         val builder = Preview.Builder()
-        turnOffStabilization(Camera2Interop.Extender(builder))
-        if (tuned) applySkyTuning(Camera2Interop.Extender(builder))
+        val extender = Camera2Interop.Extender(builder)
+        turnOffStabilization(extender)
+        if (tuned) applySkyTuning(extender)
         return builder.build()
     }
 
@@ -827,9 +827,9 @@ class SkyCameraPreview(
             ImageCapture.Builder()
                 .setCaptureMode(ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY)
                 .setTargetRotation(rotation)
-        turnOffStabilization(Camera2Interop.Extender(builder))
+        val extender = Camera2Interop.Extender(builder)
+        turnOffStabilization(extender)
         if (tuned) {
-            val extender = Camera2Interop.Extender(builder)
             applySkyTuning(extender)
             extender.setSessionCaptureCallback(stillResultCallback)
         }

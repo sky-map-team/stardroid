@@ -127,7 +127,7 @@ plane. The tuning knobs are on the map side, and matter more than they sound:
   is ≈ 45–50° — pleasingly close to the map's `INITIAL_FOV_DEG = 45`.
 - **Electronic video stabilization is requested off** (preview and still, Night included). It
   crops the picture without reporting it: a Pixel 9 Pro, which turns it on by default, drew the
-  sky about 16% too small against the camera. Optical stabilization stays on.
+  sky about 16% too small against the camera. Optical stabilization is left alone.
 - While the layer is on, the map's FOV is **locked to the camera's**: pinch drives CameraX
   `zoomRatio` (digital zoom, possibly lens switching on multi-camera devices), and the map
   FOV follows `zoomState` (`tan(fov/2) = tan(baseFov/2) / zoomRatio`, or exact per-lens
