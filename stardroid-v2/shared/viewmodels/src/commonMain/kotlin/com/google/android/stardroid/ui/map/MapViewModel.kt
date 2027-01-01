@@ -67,6 +67,7 @@ import kotlin.math.acos
 import kotlin.math.atan2
 import kotlin.math.exp
 import kotlin.math.hypot
+import kotlin.math.ln
 
 /** Where the camera comes from (D14): the sensor pipeline, or the user's fingers. */
 enum class ReferenceFrame { SENSOR, MANUAL }
@@ -606,11 +607,14 @@ class MapViewModel(
 
     private var lastAlignmentGestureStart: Pair<Double, Double>? = null
 
-    // How far the two fingers have moved together in this gesture, in pixels, and whether
-    // that has cleared the slop. Once it has, moving back towards the start still counts.
+    // A two-finger AR gesture is a pinch or an alignment drag, whichever clears its threshold
+    // first, until the fingers lift. zoomAtGestureStart is restored if it is a drag.
     private var alignTravelX = 0f
     private var alignTravelY = 0f
+    private var pinchScale = 1f
+    private var zoomAtGestureStart: Double? = null
     private var aligning = false
+    private var pinching = false
 
     /**
      * One drag step of drag-to-align (camera-ar-mode.md/D64): the drawn sky tracks the
@@ -885,16 +889,21 @@ class MapViewModel(
         pointerCount: Int = 1,
     ) {
         // Drag-to-align (D64): while the camera layer is on, a two-finger drag adjusts the
-        // alignment; one finger was too easy to brush by accident. The slop keeps a pinch,
-        // whose centre barely moves, from adjusting it.
+        // alignment; one finger was too easy to brush by accident.
         if (_arMode.value && _referenceFrame.value == ReferenceFrame.SENSOR) {
-            if (pointerCount == 2) {
+            if (pointerCount == 2 && !pinching) {
                 alignTravelX += dxPixels
                 alignTravelY += dyPixels
-                // The travel up to here is dropped, so the sky doesn't jump.
-                aligning =
-                    aligning ||
+                if (!aligning &&
                     hypot(alignTravelX, alignTravelY) > ALIGN_SLOP * screenShortSidePx
+                ) {
+                    aligning = true
+                    zoomAtGestureStart?.let {
+                        _arZoomRatio.value = it
+                        applyArFov()
+                    }
+                }
+                // The travel before this is dropped, so the sky doesn't jump.
                 if (aligning) {
                     onAlignDrag(dxPixels, dyPixels, screenShortSidePx)
                 }
@@ -926,7 +935,13 @@ class MapViewModel(
         // map FOV follows the lens (D64); the zoom range becomes the camera's, far narrower
         // than the map's — you can't point a camera at a 90° sky anyway.
         val specs = arSpecs.value
+        if (_arMode.value) {
+            if (aligning) return
+            pinchScale *= ratio
+            pinching = pinching || abs(ln(pinchScale)) > ln(PINCH_SLOP)
+        }
         if (_arMode.value && specs?.shortSideFovDeg != null) {
+            if (zoomAtGestureStart == null) zoomAtGestureStart = _arZoomRatio.value
             _arZoomRatio.value =
                 (_arZoomRatio.value * ratio).coerceIn(specs.zoomMin, specs.zoomMax)
             applyArFov()
@@ -1083,6 +1098,20 @@ class MapViewModel(
         return atan2((up cross target) dot los, up dot target) * RADIANS_TO_DEGREES
     }
 
+    /** A finger has touched down: forget a gesture that was cancelled without ending. */
+    fun onGestureStart() {
+        resetTwoFingerGesture()
+    }
+
+    private fun resetTwoFingerGesture() {
+        alignTravelX = 0f
+        alignTravelY = 0f
+        pinchScale = 1f
+        zoomAtGestureStart = null
+        aligning = false
+        pinching = false
+    }
+
     /**
      * A manual gesture ended: if auto-level is on, spring the horizon back to level — the
      * port of v1's `HorizonLeveler` (20 Hz, 20% of the remaining angle per tick, stop under
@@ -1091,9 +1120,7 @@ class MapViewModel(
      * here, and the Compose activity rotates with the display, so screen-up is the natural up.
      */
     fun onGestureEnd() {
-        alignTravelX = 0f
-        alignTravelY = 0f
-        aligning = false
+        resetTwoFingerGesture()
         // A finished drag-to-align gesture (D64): persist and offer undo — unless the whole
         // gesture was tap-slop noise, which quietly rolls back instead of snackbaring.
         val dragStart = alignmentBeforeDrag
@@ -1410,7 +1437,14 @@ class MapViewModel(
         const val MAX_ALTITUDE_ADJUSTMENT_DEG = 45.0
 
         /** Two-finger travel, as a share of the screen's short side, before the sky moves. */
-        const val ALIGN_SLOP = 0.03f
+        const val ALIGN_SLOP = 0.06f
+
+        /**
+         * Change in finger spread that makes a gesture a pinch. A pinch with one finger still
+         * moves the centre by half the change, which stays inside [ALIGN_SLOP] until this is
+         * passed for spreads under 1.5 times the short side.
+         */
+        const val PINCH_SLOP = 1.08f
 
         /** Below this a "drag" was tap noise: silently rolled back, no receipt. */
         const val ALIGN_RECEIPT_MIN_DEG = 0.05
