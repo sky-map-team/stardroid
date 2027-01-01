@@ -1,8 +1,8 @@
 # Detailed Design: Launching Through-Camera (AR) Mode on Android and iOS
 
 **Status: PARTLY BUILT, not launched.** iOS has AR mode: the shared camera math, the layering and
-the camera edge (slices 2, 3 and 4), with `CAMERA_AR` off by default on both platforms. It has run
-only on simulators with a stand-in camera: no real camera has been through it (§4.7). Sharing on
+the camera edge (slices 2, 3 and 4), with `CAMERA_AR` off by default on both platforms. It has had
+a first try on an iPhone 13; most of the device checks remain (§4.7). Sharing on
 iOS is not built. Decision numbers are unassigned.
 
 [camera-ar-mode.md](camera-ar-mode.md) designed AR mode, drag-to-align and share, and all four
@@ -17,7 +17,7 @@ unchanged from the original design.
 |---|---|---|
 | Transparent map, camera scrim | Built (GLES1 and GLES3) | **Built** in `MetalSkyRenderer` (`transparentBackground`, `cameraScrim`) |
 | AR state, controls, alignment logic | Shared: `ArState`, `ArControls`, `MapViewModel`, `MapScreen` hooks (`hasArCamera`, `hasCameraPermission`, `onRequestCameraPermission`, `onShareSky`) | Shared; `IosArMode` supplies the camera |
-| Camera edge | `SkyCameraPreview` (CameraX): preview, zoom, exposure, still | **Built**: `AvArCamera` (AVFoundation); untested on a device |
+| Camera edge | `SkyCameraPreview` (CameraX): preview, zoom, exposure, still | **Built**: `AvArCamera` (AVFoundation); partly tried on a device |
 | Camera FOV | `cameraShortSideFovDeg`, from sensor geometry | **Built**: per lens, from the format's FOV; not measured |
 | Share | `SkyShare` (PixelCopy, Canvas, `FileProvider`) and `ShareLayoutSheet`, both in `app/` | **None** |
 | Drag-to-align | Built; keys `sensorAzimuthAdjustmentDeg`, `sensorAltitudeAdjustmentDeg` | Works; the keys are shared |
@@ -200,10 +200,14 @@ commands; `ArModeTests` drives it.
 
 ### 4.7 Open after the port
 
+First try on an iPhone 13 (2027-01-01): pinch zoom and the switch between lenses work. It also
+found a deadlock between the camera's frames and Kotlin's garbage collector, since fixed
+(`sampleForwarder.def`); the freeze has not recurred.
+
 To check on an iPhone, none of which a simulator can show:
 
 - the preview and its rotation in both landscapes;
-- the FOV of each lens and the jump at the switch (§4.3), including when low light makes the
+- the measured FOV of each lens (§4.3), including when low light makes the
   system fall back to another lens;
 - stabilisation off, exposure, low-light boost, focus on stars, and the permission prompt with a
   denial;
