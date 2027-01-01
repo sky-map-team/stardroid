@@ -113,7 +113,7 @@ internal class CameraSession(
             // Read once running, when the preset has certainly chosen the active format.
             val configured = if (usable) CameraOptics.read(device) else null
             dispatch_async(dispatch_get_main_queue()) {
-                // Without one (in use, restricted) the layer stays on, showing the map over black.
+                // No optics: the camera is unusable, and the layer stays, the map over black.
                 if (!closed && configured != null) {
                     optics = configured
                     applyZoom()
@@ -132,6 +132,9 @@ internal class CameraSession(
         previewView.removeFromSuperview()
         dispatch_async(queue) {
             videoOutput.setSampleBufferDelegate(null, null)
+            // Its block leads back here from the Objective-C side, which Kotlin's GC can't follow:
+            // held, it would keep this session and its camera alive.
+            sampleForwarder = null
             if (session.running) session.stopRunning()
         }
     }

@@ -43,7 +43,10 @@ import platform.darwin.NSObject
 import platform.darwin.dispatch_queue_t
 import kotlin.concurrent.AtomicInt
 
-/** Receives one photo's encoded data, or null; answers once. */
+/**
+ * Receives one photo's encoded data, or null; answers once. Before anything calls `takeStill`:
+ * if the output holds this weakly, it needs `SMMakeSampleForwarder`'s treatment.
+ */
 internal class PhotoReceiver(
     private val onDone: (NSData?) -> Unit,
 ) : NSObject(), AVCapturePhotoCaptureDelegateProtocol {
