@@ -499,6 +499,7 @@ private suspend fun PointerInputScope.detectSkyGestures(
         val down = awaitFirstDown(requireUnconsumed = false)
         mapViewModel.stopFling()
         mapViewModel.stopLeveling()
+        mapViewModel.onGestureStart()
         val velocityTracker = VelocityTracker()
         velocityTracker.addPosition(down.uptimeMillis, down.position)
         var sawSecondFinger = false

@@ -608,9 +608,7 @@ class MapViewModel(
     private var lastAlignmentGestureStart: Pair<Double, Double>? = null
 
     // A two-finger AR gesture is a pinch or an alignment drag, whichever clears its threshold
-    // first, and stays that until the fingers lift. These are the travel of the fingers'
-    // centre, the spread between them relative to the start, and the zoom to give back if it
-    // turns out to be a drag.
+    // first, until the fingers lift. zoomAtGestureStart is restored if it is a drag.
     private var alignTravelX = 0f
     private var alignTravelY = 0f
     private var pinchScale = 1f
@@ -896,7 +894,6 @@ class MapViewModel(
             if (pointerCount == 2 && !pinching) {
                 alignTravelX += dxPixels
                 alignTravelY += dyPixels
-                // The travel up to here is dropped, so the sky doesn't jump.
                 if (!aligning &&
                     hypot(alignTravelX, alignTravelY) > ALIGN_SLOP * screenShortSidePx
                 ) {
@@ -906,6 +903,7 @@ class MapViewModel(
                         applyArFov()
                     }
                 }
+                // The travel before this is dropped, so the sky doesn't jump.
                 if (aligning) {
                     onAlignDrag(dxPixels, dyPixels, screenShortSidePx)
                 }
@@ -937,11 +935,13 @@ class MapViewModel(
         // map FOV follows the lens (D64); the zoom range becomes the camera's, far narrower
         // than the map's — you can't point a camera at a 90° sky anyway.
         val specs = arSpecs.value
-        if (_arMode.value && specs?.shortSideFovDeg != null) {
+        if (_arMode.value) {
             if (aligning) return
-            if (zoomAtGestureStart == null) zoomAtGestureStart = _arZoomRatio.value
             pinchScale *= ratio
             pinching = pinching || abs(ln(pinchScale)) > ln(PINCH_SLOP)
+        }
+        if (_arMode.value && specs?.shortSideFovDeg != null) {
+            if (zoomAtGestureStart == null) zoomAtGestureStart = _arZoomRatio.value
             _arZoomRatio.value =
                 (_arZoomRatio.value * ratio).coerceIn(specs.zoomMin, specs.zoomMax)
             applyArFov()
@@ -1098,6 +1098,20 @@ class MapViewModel(
         return atan2((up cross target) dot los, up dot target) * RADIANS_TO_DEGREES
     }
 
+    /** A finger has touched down: forget a gesture that was cancelled without ending. */
+    fun onGestureStart() {
+        resetTwoFingerGesture()
+    }
+
+    private fun resetTwoFingerGesture() {
+        alignTravelX = 0f
+        alignTravelY = 0f
+        pinchScale = 1f
+        zoomAtGestureStart = null
+        aligning = false
+        pinching = false
+    }
+
     /**
      * A manual gesture ended: if auto-level is on, spring the horizon back to level — the
      * port of v1's `HorizonLeveler` (20 Hz, 20% of the remaining angle per tick, stop under
@@ -1106,12 +1120,7 @@ class MapViewModel(
      * here, and the Compose activity rotates with the display, so screen-up is the natural up.
      */
     fun onGestureEnd() {
-        alignTravelX = 0f
-        alignTravelY = 0f
-        pinchScale = 1f
-        zoomAtGestureStart = null
-        aligning = false
-        pinching = false
+        resetTwoFingerGesture()
         // A finished drag-to-align gesture (D64): persist and offer undo — unless the whole
         // gesture was tap-slop noise, which quietly rolls back instead of snackbaring.
         val dragStart = alignmentBeforeDrag
@@ -1432,8 +1441,8 @@ class MapViewModel(
 
         /**
          * Change in finger spread that makes a gesture a pinch. A pinch with one finger still
-         * moves the centre by half the change, which for spreads under a screen's width stays
-         * inside [ALIGN_SLOP] until this is passed.
+         * moves the centre by half the change, which stays inside [ALIGN_SLOP] until this is
+         * passed for spreads under 1.5 times the short side.
          */
         const val PINCH_SLOP = 1.08f
 

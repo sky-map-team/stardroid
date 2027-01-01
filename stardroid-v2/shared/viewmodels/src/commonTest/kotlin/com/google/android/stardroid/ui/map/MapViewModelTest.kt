@@ -1445,6 +1445,41 @@ class MapViewModelTest {
         }
 
     @Test
+    fun `a pinch that builds up slowly stays a pinch once past its threshold`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.setArMode(true)
+            vm.onArCameraReady(AR_SPECS)
+            runCurrent()
+
+            vm.onStretch(1.05f)
+            vm.onDrag(-40f, 0f, 1000, pointerCount = 2)
+            vm.onStretch(1.05f)
+            vm.onDrag(-200f, 0f, 1000, pointerCount = 2)
+            vm.onGestureEnd()
+            runCurrent()
+
+            assertThat(settings.sensorAzimuthAdjustmentState.value).isEqualTo(0.0)
+        }
+
+    @Test
+    fun `a new touch forgets a gesture that never ended`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.setArMode(true)
+            vm.onArCameraReady(AR_SPECS)
+            runCurrent()
+
+            vm.onStretch(1.5f)
+            vm.onGestureStart()
+            vm.onDrag(-200f, 0f, 1000, pointerCount = 2)
+            vm.onGestureEnd()
+            runCurrent()
+
+            assertThat(settings.sensorAzimuthAdjustmentState.value).isNotEqualTo(0.0)
+        }
+
+    @Test
     fun `an alignment drag does not zoom`() =
         testScope.runCurrentTest {
             val vm = viewModel()
