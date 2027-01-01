@@ -79,8 +79,8 @@ the Kotlin framework at startup, implementing a small `RemoteConfigSource` inter
 is the Swift side. Three choices beyond the design above:
 
 - **Frozen at launch.** Flags are read once when the app starts, and a fetch is activated and
-  stored for the next launch, so Diagnostics' "Fetch now" updates the fetch time but not the
-  values shown until a relaunch. The first frame waits (up to 1.5 s) for Firebase to load its
+  stored for the next launch, so after Diagnostics' "Fetch now" the values shown are the
+  server's, but the app uses them only after a relaunch. The first frame waits (up to 1.5 s) for Firebase to load its
   stored values.
 - **A server-controlled allow-list.** Only flags with an iOS surface (`ServerControlled` in
   `IosExperiments.kt`) listen to the server. The key names are shared with Android, so
@@ -103,7 +103,8 @@ line to iOS.
 ### Tests
 
 Common tests cover the wrapper with a fake source. A debug-only Diagnostics row shows each
-flag's value and the last fetch time, as on Android.
+flag's value and the last fetch time, as on Android; a server value this platform doesn't use is
+marked "(ignored)".
 
 ## 4. Satellites
 
