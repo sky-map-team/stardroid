@@ -290,7 +290,7 @@ sheet's "illuminated" wording, so it stays level with the other tiles.
 2. **Done.** `formatDate` is short ("Mon 7 Dec"); `TonightState.share.date` is the medium format
    with the year (`TonightWords.formatDateMedium`).
 3. **Done.** The poster's footer (`ShareCardParts.Footer`), `share_text` and the handle are in
-   `:shared:ui`. The sky share's own bitmap footer stays in `SkyShare`; only the strings are
+   `:shared:ui`. The sky share's own bitmap footer is in `ShareCompositor`; only the strings are
    common.
 4. **Done.** The pick arrives late (`PickState.Loading`): the Share button is disabled until it
    resolves, then the poster uses the `Card` or falls back.

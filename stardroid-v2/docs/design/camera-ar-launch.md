@@ -16,7 +16,7 @@ unchanged from the original design.
 | AR state, controls, alignment logic | Shared: `ArState`, `ArControls`, `MapViewModel`, `MapScreen` hooks (`hasArCamera`, `hasCameraPermission`, `onRequestCameraPermission`, `onShareSky`) | Shared, but no host supplies a camera, so the toggle never shows |
 | Camera edge | `SkyCameraPreview` (CameraX): preview, zoom, exposure, still | **None** |
 | Camera FOV | `cameraShortSideFovDeg`, from sensor geometry | **None** |
-| Share | `SkyShare` (PixelCopy, Canvas, `FileProvider`) and `ShareLayoutSheet`, both in `app/` | **None** |
+| Share | `SkyShare` (PixelCopy, `FileProvider`) in `app/`; `ShareCompositor` and `ShareLayoutSheet` are shared | **None** |
 | Drag-to-align | Built; keys `sensorAzimuthAdjustmentDeg`, `sensorAltitudeAdjustmentDeg` | Works once a camera exists; the keys are shared |
 | Flags | `CAMERA_AR`, `SHARE_SKY` default false | No Remote Config yet ([ios-platform-surfaces.md](ios-platform-surfaces.md) §3) |
 
@@ -160,10 +160,10 @@ The share path splits into shared geometry and platform capture.
 | Step | Where |
 |---|---|
 | Output size and crop (`shareScaledSize`, `centerCrop`) | Move to common (pure) |
-| Layout sheet (overlay or side by side, with thumbnails) | Move `ShareLayoutSheet` from `app/` to `shared/ui` |
+| Layout sheet (overlay or side by side, with thumbnails) | **Moved** to `shared/ui` |
 | Capture the map with alpha | Android: `PixelCopy`. iOS: render the current scene offscreen with the Metal renderer (the offscreen path the render tests already use) and read it back |
 | Capture the camera still | Android: `ImageCapture`. iOS: `AVCapturePhotoOutput` |
-| Composite the layouts and footer | Common code drawing into a Compose `ImageBitmap`, one compositor for both platforms (decided; the alternative was a Canvas and a Core Graphics compositor) |
+| Composite the layouts and footer | **Built**, and Android uses it: `ShareCompositor`, common code drawing into a Compose `ImageBitmap`, one compositor for both platforms (decided; the alternative was a Canvas and a Core Graphics compositor) |
 | Encode and send | Android: `FileProvider` and `ACTION_SEND`. iOS: write to a temporary file and present `UIActivityViewController` |
 
 - **One compositor**, so the two apps cannot drift in how a shared image looks. Encoding stays
@@ -211,7 +211,7 @@ Both stores' builds ship with AR **dark**, then one Remote Config change turns i
 | 3 | Layering spike: Compose over transparent Metal over `AVCaptureVideoPreviewLayer` | iOS | Highest risk; do first |
 | 4 | iOS camera edge: permission, lifecycle, zoom lock, exposure | iOS | Needs a device |
 | 5 | Device FOV measurement and sign-off | Both | §3.5, §4.3 |
-| 6 | Share: common geometry, layout sheet and compositor, then iOS capture and send | Shared, iOS | |
+| 6 | Share: common geometry, layout sheet and compositor, then iOS capture and send | Shared, iOS | Common part **built**, and Android uses it; iOS capture and send are left |
 | 7 | Copy, translations, listings, privacy forms | Both | `tm translate` is the maintainer's call |
 | 8 | Launch day and flag removal | Both | §5 |
 

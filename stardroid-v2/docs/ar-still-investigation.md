@@ -47,7 +47,7 @@ are not trustworthy (scale and rotation are not affected by a drag).
 ### Hypotheses and status
 
 1. **Aspect mismatch between FOV calc and share crop** — *rejected for the share crop*
-   (`SkyShare.drawCameraColumn` centre-crops to the map bitmap's own aspect), but see 6: the
+   (`ShareCompositor.drawCamera` centre-crops to the map bitmap's own aspect), but see 6: the
    FOV calc's own aspect input came from `displayMetrics` and is **wrong on the Pixel 5**.
 2. **Night extension crops tighter than the preview** — *rejected indoors:* plain (`ext=none`)
    and night stills have the same scale. (Could still differ for dark astro scenes; unverified.)
@@ -145,8 +145,8 @@ noted. Known from reading the code unless marked *inferred*.
   fell back to the plain still is **unknown for those shots** (taken before the stamp
   existed); the stamp's `still <path> ext=` line answers this from now on. The twilight shot
   of Leo/Jupiter looked clean, so the extension does produce good stills in some scenes.
-- **Share composite** (`share/SkyShare.kt`): `captureMap` (PixelCopy of the GL view), the still
-  is scaled to `MAX_SHARE_EDGE_PX`, then `drawCameraColumn` centre-crops it with
+- **Share composite** (`share/SkyShare.kt`, and `share/ShareCompositor.kt` in `shared/ui`):
+  `captureMap` (PixelCopy of the GL view), the still is scaled to `MAX_SHARE_EDGE_PX`, then `drawCamera` centre-crops it with
   `centerCrop(...)` (`share/CropRegion.kt`) to the map's aspect, dimmed by the scrim. The map
   bitmap is captured **before** the still starts, so its pose is the pose at the start.
 
@@ -182,7 +182,7 @@ noted. Known from reading the code unless marked *inferred*.
 
 Switch: **"Debug stamp on shared image"** under "Night photo" in the AR still controls
 (`StillModeControl` in `ui/map/MapRoute.kt`), state in `ArCaptureViewModel.debugStamp`. Text
-is drawn under both layouts by `SkyShare.appendStamp`. Code: `ArStamp.kt` (data + formatter,
+is drawn under both layouts by `ShareCompositor`. Code: `ArStamp.kt` (data + formatter,
 `shared/viewmodels`), `ShareDebugStamp.kt` (app side), tests in `ArStampTest.kt`. Everything
 is marked `TODO(ar-debug-stamp)` for removal.
 

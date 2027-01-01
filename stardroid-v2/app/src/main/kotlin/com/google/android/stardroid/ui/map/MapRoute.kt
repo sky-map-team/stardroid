@@ -22,9 +22,11 @@ import androidx.compose.foundation.gestures.calculateZoom
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
@@ -44,6 +46,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.input.pointer.PointerInputChange
 import androidx.compose.ui.input.pointer.PointerInputScope
 import androidx.compose.ui.input.pointer.pointerInput
@@ -62,6 +65,7 @@ import com.google.android.stardroid.R
 import com.google.android.stardroid.analytics.AnalyticsEvents
 import com.google.android.stardroid.camera.SkyCameraPreview
 import com.google.android.stardroid.share.SkyShare
+import com.google.android.stardroid.share.rememberShareCompositor
 import com.google.android.stardroid.startup.Experiment
 import com.google.android.stardroid.startup.ExperimentConfig
 import com.google.android.stardroid.ui.calibration.CompassCalibrationViewModel
@@ -147,6 +151,7 @@ fun MapRoute(
     val noMailAppMessage = stringResource(R.string.share_to_developer_no_app)
     val photoSavedMessage = stringResource(R.string.photo_saved_message)
     val saveFailedMessage = stringResource(R.string.photo_save_failed_message)
+    val compositor = rememberShareCompositor()
     val startShare: (String?) -> Unit = { timeLabel ->
         if (sharingEnabled) mapViewModel.logMenuItem(AnalyticsEvents.SHARE_SKY_LABEL)
         scope.launch {
@@ -197,10 +202,19 @@ fun MapRoute(
                         }
                     capture.stamped = stamp != null
                     capture.shareLayouts =
-                        SkyShare.arShareLayouts(context, map, still, scrim, timeLabel, stamp)
+                        SkyShare.arShareLayouts(
+                            context,
+                            compositor,
+                            map,
+                            still,
+                            scrim,
+                            timeLabel,
+                            stamp,
+                        )
                 } else if (
                     // Reached only when the AR capture failed; the non-AR path is share-only.
-                    !sharingEnabled || !SkyShare.shareSky(context, glSurfaceView, timeLabel)
+                    !sharingEnabled ||
+                    !SkyShare.shareSky(context, glSurfaceView, compositor, timeLabel)
                 ) {
                     snackbarHostState.showSnackbar(shareFailedMessage)
                 }
@@ -348,8 +362,9 @@ fun MapRoute(
                         R.string.save_chooser_title
                     },
                 ),
-            onPick = { picked ->
+            onPick = { image ->
                 capture.shareLayouts = null
+                val picked = image.asAndroidBitmap()
                 // NonCancellable: a rotation mid-save must not swallow the share.
                 scope.launch(NonCancellable) {
                     // Saved so it can be shared again later; the saved copy is what is sent.
@@ -365,24 +380,23 @@ fun MapRoute(
                 }
             },
             onDismiss = { capture.shareLayouts = null },
-            onSendToDeveloper =
+            belowLayouts = {
                 if (capture.stamped && sharingEnabled) {
-                    {
+                    SendToDeveloper {
                         capture.shareLayouts = null
                         scope.launch(NonCancellable) {
                             val sent =
                                 SkyShare.sendToDeveloper(
                                     context,
-                                    layouts.sideBySide,
+                                    layouts.sideBySide.asAndroidBitmap(),
                                     context.getString(R.string.support_email),
                                     context.getString(R.string.share_to_developer_subject),
                                 )
                             if (!sent) snackbarHostState.showSnackbar(noMailAppMessage)
                         }
                     }
-                } else {
-                    null
-                },
+                }
+            },
         )
     }
 
@@ -454,6 +468,23 @@ private fun StillModeControl(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
+    }
+}
+
+/** TODO(ar-debug-stamp): temporary, with the stamp. Asks testers to email us the picture. */
+@Composable
+private fun SendToDeveloper(onClick: () -> Unit) {
+    Text(
+        stringResource(R.string.share_to_developer_note),
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(top = 16.dp),
+    )
+    OutlinedButton(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
+    ) {
+        Text(stringResource(R.string.share_to_developer))
     }
 }
 

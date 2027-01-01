@@ -146,6 +146,10 @@
     <!-- tm:omitted name="ar_auto_off_note" reason="identical_to_source" -->
     <!-- tm:omitted name="ar_manual_off_note" reason="identical_to_source" -->
     <!-- tm:omitted name="share_shutter_button" reason="identical_to_source" -->
+    <!-- tm:omitted name="share_chooser_title" reason="identical_to_source" -->
+    <!-- tm:omitted name="share_layout_overlay" reason="identical_to_source" -->
+    <!-- tm:omitted name="share_layout_side_by_side" reason="identical_to_source" -->
+    <!-- tm:omitted name="share_failed_message" reason="identical_to_source" -->
     <!-- tm:omitted name="ar_exposure_auto" reason="identical_to_source" -->
     <!-- tm:omitted name="time_travel_button" reason="identical_to_source" -->
     <!-- tm:omitted name="location_button" reason="identical_to_source" -->

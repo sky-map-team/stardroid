@@ -190,6 +190,10 @@
     <string name="ar_auto_off_note" translation_description="Note under the auto-exposure heading while manual exposure is in use: auto exposure is switched off. Touching the slider switches it back on.">هنگامی که حالت دستی روشن است، خاموش است</string>
     <string name="ar_manual_off_note" translation_description="Note under the manual-exposure heading while auto exposure is in use: moving either slider switches auto exposure off.">برای خاموش کردن حالت خودکار جابجا کنید</string>
     <string name="share_shutter_button" translation_description="Accessibility label for the round shutter button that captures and shares the current through-camera view.">اشتراک‌گذاری این نما</string>
+    <string name="share_chooser_title" translation_description="Title of the system share sheet when sharing a captured sky image.">اشتراک‌گذاری این آسمان</string>
+    <string name="share_layout_overlay" translation_description="Caption of the share-layout choice that draws the star map over the camera photo, as seen on screen.">هم‌پوشانی</string>
+    <string name="share_layout_side_by_side" translation_description="Caption of the share-layout choice that puts the camera photo and the star map next to each other.">کنار هم</string>
+    <string name="share_failed_message" translation_description="Snackbar shown when capturing the sky image for sharing failed.">امکان ثبت آسمان وجود نداشت — دوباره تلاش کنید</string>
     <string name="ar_exposure_auto" translation_description="Readout shown when a manual camera exposure slider sits at its automatic position.">خودکار</string>
     <string name="time_travel_button">سفر زمانی</string>
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">مکان</string>
