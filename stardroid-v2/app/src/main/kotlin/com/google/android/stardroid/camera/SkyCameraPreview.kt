@@ -450,7 +450,7 @@ class SkyCameraPreview(
             fNumber = exif?.fNumber,
             focalLengthMm = exif?.focalLengthMm,
             focalLength35mm = exif?.focalLength35mm,
-            exifNote = exif?.note ?: "no capture info",
+            exifNote = if (exif == null) "no capture info" else exif.note,
             scalerCrop = scalerCropSummary(usedNight),
             resultExtras = lastResultExtras.orEmpty(),
             fovInputs = fovInputsSummary(),
