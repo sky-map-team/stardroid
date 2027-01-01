@@ -28,6 +28,25 @@ class MagnetometerZCheckTest {
         return Vector3(0.0, 50.0 * cos(dip), -50.0 * sin(dip))
     }
 
+    /** Gravity and field with the top of the phone raised [tiltDeg] from flat. */
+    private fun tilted(tiltDeg: Double): Vector3 {
+        val tilt = tiltDeg * PI / 180.0
+        return Vector3(0.0, 9.81 * sin(tilt), 9.81 * cos(tilt))
+    }
+
+    private fun tiltedField(
+        tiltDeg: Double,
+        dipDeg: Double,
+    ): Vector3 {
+        val tilt = tiltDeg * PI / 180.0
+        val flatField = fieldWhenFlat(dipDeg)
+        return Vector3(
+            flatField.x,
+            flatField.y * cos(tilt) + flatField.z * sin(tilt),
+            flatField.z * cos(tilt) - flatField.y * sin(tilt),
+        )
+    }
+
     private fun feed(
         acceleration: Vector3,
         field: Vector3,
@@ -49,7 +68,26 @@ class MagnetometerZCheckTest {
 
     @Test
     fun `a backwards Z axis is reversed`() {
-        assertThat(feed(flat, fieldWhenFlat(60.0).flipZ(), 60.0)).isEqualTo(Verdict.REVERSED)
+        val field = fieldWhenFlat(60.0).flipZ()
+        feed(flat, field, 60.0, times = 5)
+        assertThat(feed(tilted(45.0), tiltedField(45.0, 60.0).flipZ(), 60.0, times = 5))
+            .isEqualTo(Verdict.REVERSED)
+    }
+
+    @Test
+    fun `one pose alone cannot say reversed`() {
+        assertThat(feed(flat, fieldWhenFlat(60.0).flipZ(), 60.0, times = 30)).isNull()
+    }
+
+    @Test
+    fun `a tilted healthy phone is normal even at the equator`() {
+        assertThat(feed(tilted(45.0), tiltedField(45.0, 0.0), 0.0)).isEqualTo(Verdict.NORMAL)
+    }
+
+    @Test
+    fun `no verdict when readings disagree`() {
+        feed(flat, fieldWhenFlat(60.0).flipZ(), 60.0, times = 3)
+        assertThat(feed(flat, fieldWhenFlat(60.0), 60.0, times = 7)).isNull()
     }
 
     @Test
@@ -65,7 +103,7 @@ class MagnetometerZCheckTest {
     }
 
     @Test
-    fun `no verdict near the magnetic equator`() {
+    fun `no verdict from a flat phone near the magnetic equator`() {
         assertThat(feed(flat, fieldWhenFlat(5.0), 5.0)).isNull()
     }
 

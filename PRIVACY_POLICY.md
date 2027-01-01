@@ -70,12 +70,12 @@ which anyone can read. If the categories change, we will update this policy.
   any", or why it was unavailable, such as daylight); whether you open the "About magnitude"
   explanation; and the on/off state of the sky display switches. These record only your choices, never your location or the time you were looking.
 - **Device capabilities**: which motion sensors your device has (accelerometer, gyroscope,
-  magnetometer, rotation vector) and which sensor path is active. On Android this also
-  includes whether the compass readings look wrongly oriented compared with the Earth's magnetic
-  field where you are (a yes or no answer, worked out on your phone; neither the readings nor your
-  location are sent). This helps us understand
+  magnetometer, rotation vector) and which sensor path is active. This helps us understand
   which hardware to support. On Android this includes whether you navigate by buttons or
   gestures.
+- **Compass orientation check** (Android): on some devices, whether the compass readings look
+  wrongly oriented compared with the Earth's magnetic field where you are. It is a yes or no
+  answer worked out on your phone; neither the readings nor your location are sent.
 - **Settings snapshot**: key preference values at each session start (e.g. whether gyro is
   disabled, sensor speed/damping, night mode state). This helps us understand which settings
   people actually use.

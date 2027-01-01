@@ -95,7 +95,7 @@ class SensorOrientationSource(
 
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun orientations(): Flow<Matrix3> =
-        configChanges().flatMapLatest { current ->
+        config.distinctUntilChanged().flatMapLatest { current ->
             when (val route = route(current.disableGyro)) {
                 Route.None -> emptyFlow()
                 is Route.Fused ->
@@ -118,7 +118,7 @@ class SensorOrientationSource(
      */
     @OptIn(ExperimentalCoroutinesApi::class)
     override fun orientationSamples(): Flow<OrientationSample> =
-        configChanges().flatMapLatest { current ->
+        config.distinctUntilChanged().flatMapLatest { current ->
             when (val route = route(current.disableGyro)) {
                 Route.None -> emptyFlow()
                 is Route.Fused ->
@@ -132,8 +132,6 @@ class SensorOrientationSource(
                     )
             }
         }
-
-    private fun configChanges(): Flow<SensorConfig> = config.distinctUntilChanged()
 
     /** Whether [config] selects the fused rotation-vector path over the legacy one. */
     private fun usesFusedPath(config: SensorConfig) = route(config.disableGyro) is Route.Fused

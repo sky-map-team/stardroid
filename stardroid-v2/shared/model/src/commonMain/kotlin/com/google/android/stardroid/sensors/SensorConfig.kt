@@ -13,10 +13,8 @@ import com.google.android.stardroid.settings.OneEuroEaseOff
 import com.google.android.stardroid.settings.OneEuroSteadiness
 
 /**
- * The sensor-preference snapshot `SensorOrientationSource` runs under (v1's `disable_gyro` and
- * `reverse_magnetic_z`, plus v2's own 1€ filter parameters). The magnetic-Z reversal only
- * affects the classic accelerometer+magnetometer path — v1 fed the fused rotation-vector sensor
- * no raw magnetometer data, and neither does v2.
+ * The sensor-preference snapshot `SensorOrientationSource` runs under (v1's `disable_gyro`, plus
+ * v2's own 1€ filter parameters).
  *
  * [minCutoff]/[beta] apply to *both* paths, which is new: the fused path used to have its own
  * low-pass and deadband levels and the legacy path its own damping ladder (issues #963 / #1001 /

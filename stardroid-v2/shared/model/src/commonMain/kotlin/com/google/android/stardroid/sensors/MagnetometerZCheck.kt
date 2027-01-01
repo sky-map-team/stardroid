@@ -12,6 +12,7 @@ package com.google.android.stardroid.sensors
 import com.google.android.stardroid.math.Vector3
 import kotlin.math.PI
 import kotlin.math.abs
+import kotlin.math.acos
 import kotlin.math.asin
 import kotlin.math.sqrt
 
@@ -21,13 +22,16 @@ import kotlin.math.sqrt
  * the geomagnetic model both as reported and with Z negated.
  *
  * Only readings that can tell the two apart count, and readings matching neither (interference,
- * acceleration, bad calibration) are dropped.
+ * acceleration, bad calibration) are dropped. A steel desk or magnetic case can mimic a backwards
+ * axis while the phone sits still, so REVERSED also needs readings from different poses.
  */
 class MagnetometerZCheck {
     enum class Verdict { NORMAL, REVERSED }
 
     private var normal = 0
     private var reversed = 0
+    private var firstReversedUp: Vector3? = null
+    private var reversedPoseVaried = false
 
     /**
      * [acceleration] (m/s², pointing up at rest) and [magneticField] (µT) are in the same device
@@ -52,7 +56,11 @@ class MagnetometerZCheck {
         if (abs(reported - flipped) < MIN_SEPARATION_DEG) return null
         when {
             abs(reported - expectedDipDeg) <= DIP_TOLERANCE_DEG -> normal++
-            abs(flipped - expectedDipDeg) <= DIP_TOLERANCE_DEG -> reversed++
+            abs(flipped - expectedDipDeg) <= DIP_TOLERANCE_DEG -> {
+                reversed++
+                val first = firstReversedUp ?: acceleration.also { firstReversedUp = it }
+                if (angleDeg(first, acceleration) >= MIN_POSE_CHANGE_DEG) reversedPoseVaried = true
+            }
             else -> return null
         }
 
@@ -60,7 +68,7 @@ class MagnetometerZCheck {
         return when {
             total < MIN_READINGS -> null
             normal >= MAJORITY * total -> Verdict.NORMAL
-            reversed >= MAJORITY * total -> Verdict.REVERSED
+            reversed >= MAJORITY * total && reversedPoseVaried -> Verdict.REVERSED
             else -> null
         }
     }
@@ -70,14 +78,28 @@ class MagnetometerZCheck {
         magnitudes: Double,
     ) = asin((-dotWithUp / magnitudes).coerceIn(-1.0, 1.0)) * 180.0 / PI
 
+    private fun angleDeg(
+        a: Vector3,
+        b: Vector3,
+    ): Double {
+        val cosine = (a.x * b.x + a.y * b.y + a.z * b.z) / (a.length() * b.length())
+        return acos(cosine.coerceIn(-1.0, 1.0)) * 180.0 / PI
+    }
+
     private fun Vector3.length() = sqrt(x * x + y * y + z * z)
 
     private companion object {
         const val STANDARD_GRAVITY = 9.81
+
+        // Untested on hardware: loose enough for a phone's calibration error and the model's
+        // local error, tight enough to reject acceleration and nearby metal.
         const val GRAVITY_TOLERANCE = 0.5
         const val STRENGTH_TOLERANCE = 0.2
         const val DIP_TOLERANCE_DEG = 12.0
+
+        // Nearly three tolerances, so no reading is close to matching both.
         const val MIN_SEPARATION_DEG = 35.0
+        const val MIN_POSE_CHANGE_DEG = 30.0
         const val MIN_READINGS = 10
         const val MAJORITY = 0.8
     }

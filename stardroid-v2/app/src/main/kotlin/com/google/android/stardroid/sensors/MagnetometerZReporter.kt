@@ -25,8 +25,8 @@ import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.flow.filterIsInstance
-import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.datetime.Clock
 
 /**
@@ -38,11 +38,11 @@ class MagnetometerZReporter(
     private val locationController: LocationController,
     private val analytics: Analytics,
 ) {
-    private var reported = false
+    private var finished = false
 
-    /** Listens until there is a verdict; cancel to stop. */
+    /** Gives up after [LISTEN_BUDGET_MS] without a verdict, until the next process. */
     suspend fun run() {
-        if (reported) return
+        if (finished) return
         val manager = sensorManager ?: return
         val accelerometer = manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) ?: return
         val magnetometer = manager.getDefaultSensor(Sensor.TYPE_MAGNETIC_FIELD) ?: return
@@ -53,8 +53,12 @@ class MagnetometerZReporter(
                 .filterIsInstance<LocationState.Confirmed>()
                 .first { it.source == LocationSource.AUTO }
                 .location
-        val verdict = verdicts(manager, accelerometer, magnetometer, location).first()
-        reported = true
+        val verdict =
+            withTimeoutOrNull(LISTEN_BUDGET_MS) {
+                verdicts(manager, accelerometer, magnetometer, location).first()
+            }
+        finished = true
+        if (verdict == null) return
         analytics.trackEvent(
             AnalyticsEvents.MAGNETOMETER_Z_EVENT,
             mapOf(AnalyticsEvents.MAGNETOMETER_Z_VALUE to verdict.name.lowercase()),
@@ -67,7 +71,7 @@ class MagnetometerZReporter(
         magnetometer: Sensor,
         location: LatLong,
     ): Flow<MagnetometerZCheck.Verdict> =
-        callbackFlow<MagnetometerZCheck.Verdict?> {
+        callbackFlow {
             val field =
                 GeomagneticField(
                     location.latitudeDeg.toFloat(),
@@ -77,6 +81,7 @@ class MagnetometerZReporter(
                 )
             val check = MagnetometerZCheck()
             var acceleration: Vector3? = null
+            var steady = false
             var lastReading = 0L
             val listener =
                 object : SensorEventListener {
@@ -88,21 +93,23 @@ class MagnetometerZReporter(
                                 event.values[2].toDouble(),
                             )
                         if (event.sensor.type == Sensor.TYPE_ACCELEROMETER) {
+                            steady = acceleration?.let { isSteady(it, values) } ?: false
                             acceleration = values
                             return
                         }
                         if (event.accuracy < SensorManager.SENSOR_STATUS_ACCURACY_MEDIUM) return
+                        // Rotation between the two sensors' samples would skew the dip.
+                        val up = acceleration?.takeIf { steady } ?: return
                         // Spaced out so one brief disturbance can't decide the verdict.
                         if (event.timestamp - lastReading < READING_INTERVAL_NANOS) return
                         lastReading = event.timestamp
-                        trySend(
-                            check.add(
-                                acceleration ?: return,
+                        check
+                            .add(
+                                up,
                                 values,
                                 field.inclination.toDouble(),
                                 field.fieldStrength / NANOTESLA_PER_MICROTESLA,
-                            ),
-                        )
+                            )?.let { trySend(it) }
                     }
 
                     override fun onAccuracyChanged(
@@ -113,10 +120,25 @@ class MagnetometerZReporter(
             manager.registerListener(listener, accelerometer, SensorManager.SENSOR_DELAY_NORMAL)
             manager.registerListener(listener, magnetometer, SensorManager.SENSOR_DELAY_NORMAL)
             awaitClose { manager.unregisterListener(listener) }
-        }.filterNotNull()
+        }
+
+    /** Whether the phone has turned by less than a few degrees between two samples. */
+    private fun isSteady(
+        previous: Vector3,
+        current: Vector3,
+    ): Boolean {
+        val dx = current.x - previous.x
+        val dy = current.y - previous.y
+        val dz = current.z - previous.z
+        return dx * dx + dy * dy + dz * dz < MAX_SAMPLE_CHANGE * MAX_SAMPLE_CHANGE
+    }
 
     private companion object {
         const val READING_INTERVAL_NANOS = 1_000_000_000L
         const val NANOTESLA_PER_MICROTESLA = 1000.0
+
+        /** m/s²; about 5° of tilt. */
+        const val MAX_SAMPLE_CHANGE = 0.85
+        const val LISTEN_BUDGET_MS = 120_000L
     }
 }
