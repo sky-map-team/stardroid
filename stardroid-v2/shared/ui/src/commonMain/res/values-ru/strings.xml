@@ -119,6 +119,10 @@
     <string name="ar_auto_off_note" tm_human="true">Выключена, пока включён ручной режим</string>
     <string name="ar_manual_off_note" tm_human="true">Сдвиньте, чтобы выключить автоматическую</string>
     <string name="share_shutter_button" tm_human="true">Поделиться этим видом</string>
+    <string name="share_chooser_title" tm_human="true">Поделиться этим небом</string>
+    <string name="share_layout_overlay" tm_human="true">Наложение</string>
+    <string name="share_layout_side_by_side" tm_human="true">Рядом</string>
+    <string name="share_failed_message" tm_human="true">Не удалось сделать снимок неба — попробуйте ещё раз</string>
     <string name="ar_exposure_auto" tm_human="true">Авто</string>
 
     <!-- Главные кнопки -->

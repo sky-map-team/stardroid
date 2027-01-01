@@ -14,10 +14,6 @@
     <string name="channel_eclipses_description" tm_human="true">Одно оповещение перед началом лунного затмения</string>
 
     <!-- Общий доступ (шаринг) снимков неба -->
-    <string name="share_chooser_title" tm_human="true">Поделиться этим небом</string>
-    <string name="share_layout_overlay" tm_human="true">Наложение</string>
-    <string name="share_layout_side_by_side" tm_human="true">Рядом</string>
-    <string name="share_failed_message" tm_human="true">Не удалось сделать снимок неба — попробуйте ещё раз</string>
 
     <!-- Заголовок "Что нового" -->
     <string name="whats_new_version_heading" tm_human="true">Новое в версии %1$s</string>

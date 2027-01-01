@@ -9,7 +9,6 @@
 
 package com.google.android.stardroid.ui.map
 
-import android.graphics.Bitmap
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -25,19 +24,20 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.google.android.stardroid.R
-import com.google.android.stardroid.share.SkyShare
+import com.google.android.stardroid.share.ShareLayouts
+import com.google.android.stardroid.ui.resources.Res
+import com.google.android.stardroid.ui.resources.share_layout_overlay
+import com.google.android.stardroid.ui.resources.share_layout_side_by_side
+import org.jetbrains.compose.resources.stringResource
 
 /**
  * The share layout picker (camera-ar-mode.md slice 4): while the camera layer is on, a
@@ -47,11 +47,11 @@ import com.google.android.stardroid.share.SkyShare
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ShareLayoutSheet(
-    layouts: SkyShare.ShareLayouts,
+    layouts: ShareLayouts,
     title: String,
-    onPick: (Bitmap) -> Unit,
+    onPick: (ImageBitmap) -> Unit,
     onDismiss: () -> Unit,
-    onSendToDeveloper: (() -> Unit)? = null,
+    belowLayouts: @Composable () -> Unit = {},
 ) {
     // One anchor, and scrollable: the same landscape jitter fix as the Location sheet (#1331).
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
@@ -72,38 +72,25 @@ fun ShareLayoutSheet(
             ) {
                 LayoutChoice(
                     bitmap = layouts.overlay,
-                    label = stringResource(R.string.share_layout_overlay),
+                    label = stringResource(Res.string.share_layout_overlay),
                     onClick = { onPick(layouts.overlay) },
                     modifier = Modifier.weight(1f),
                 )
                 LayoutChoice(
                     bitmap = layouts.sideBySide,
-                    label = stringResource(R.string.share_layout_side_by_side),
+                    label = stringResource(Res.string.share_layout_side_by_side),
                     onClick = { onPick(layouts.sideBySide) },
                     modifier = Modifier.weight(1f),
                 )
             }
-            if (onSendToDeveloper != null) {
-                Text(
-                    stringResource(R.string.share_to_developer_note),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = 16.dp),
-                )
-                OutlinedButton(
-                    onClick = onSendToDeveloper,
-                    modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
-                ) {
-                    Text(stringResource(R.string.share_to_developer))
-                }
-            }
+            belowLayouts()
         }
     }
 }
 
 @Composable
 private fun LayoutChoice(
-    bitmap: Bitmap,
+    bitmap: ImageBitmap,
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
@@ -119,7 +106,7 @@ private fun LayoutChoice(
                     .clickable(onClick = onClick),
         ) {
             Image(
-                bitmap.asImageBitmap(),
+                bitmap,
                 contentDescription = label,
                 contentScale = ContentScale.Fit,
                 modifier = Modifier.fillMaxWidth(),

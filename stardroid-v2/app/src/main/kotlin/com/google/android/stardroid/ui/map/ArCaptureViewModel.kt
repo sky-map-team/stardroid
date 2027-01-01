@@ -14,7 +14,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import com.google.android.stardroid.camera.SkyCameraPreview
-import com.google.android.stardroid.share.SkyShare
+import com.google.android.stardroid.share.ShareLayouts
 
 /** State that must survive activity recreation; [SkyCameraPreview] itself does not. */
 class ArCaptureViewModel : ViewModel() {
@@ -26,7 +26,7 @@ class ArCaptureViewModel : ViewModel() {
     var debugStamp by mutableStateOf(true)
 
     // Never recycled here: the layout sheet may still be drawing them (see SkyShare).
-    var shareLayouts by mutableStateOf<SkyShare.ShareLayouts?>(null)
+    var shareLayouts by mutableStateOf<ShareLayouts?>(null)
 
     // Whether shareLayouts carry the debug stamp, which is what makes them worth sending us.
     var stamped by mutableStateOf(false)
