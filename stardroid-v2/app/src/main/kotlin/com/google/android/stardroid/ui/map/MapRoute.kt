@@ -226,6 +226,7 @@ fun MapRoute(
                 map?.recycle()
                 still?.recycle()
             }
+            // Not in the finally: a scope cancelled before the body starts never runs it.
         }.invokeOnCompletion { capture.capturing = false }
     }
 
