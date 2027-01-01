@@ -14,7 +14,6 @@ import com.google.android.stardroid.math.Vector3
 import kotlinx.datetime.Instant
 import kotlin.math.abs
 import kotlin.math.atan2
-import kotlin.math.min
 import kotlin.math.pow
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
@@ -71,12 +70,9 @@ data class ArStillReport(
     val focalLengthMm: Double?,
     val focalLength35mm: Int?,
     val exifNote: String?,
-    val subjectDistanceM: Double? = null,
-    val imageCropRect: String = "n/a",
-    val sensorToBuffer: String = "n/a",
     val scalerCrop: String = "n/a",
-    val resultExtras: String = "n/a",
-    val fovInputs: String = "n/a",
+    val resultExtras: String = "",
+    val fovInputs: String = "",
 )
 
 /** The share's centre-crop of the still, in the still's pixels. */
@@ -103,9 +99,13 @@ object ArStampMath {
     }
 }
 
+/**
+ * The stamp as `key=value` tokens packed into lines, for a program to read back: split on
+ * whitespace, then on the first `=`. Spaces inside a value become `_`.
+ */
 object ArStampFormat {
-    private const val WRAP_COLUMNS = 62
-    private const val MOVED_WARN_DEG = 0.5
+    private val WHITESPACE = Regex("\\s")
+    private const val WRAP_COLUMNS = 100
     private const val SKY_TIME_DIFF_MS = 2_000L
     private const val TRACK_SAMPLES = 5
 
@@ -118,154 +118,148 @@ object ArStampFormat {
         appVersion: String,
         device: String,
         track: List<ArStampPointing> = emptyList(),
-    ): List<String> =
+    ): List<String> {
+        val tokens =
+            buildList {
+                add(token("skymap", appVersion))
+                add(token("dev", device))
+                addAll(poseTokens(before, after, still, track))
+                addAll(mapTokens(map))
+                addAll(stillTokens(still, crop))
+                addAll(settingTokens(map))
+            }
+        return pack(tokens)
+    }
+
+    private fun token(
+        key: String,
+        value: String,
+    ): String = "$key=${value.replace(WHITESPACE, "_")}"
+
+    /** [text] is `key=value` pairs from the camera; a piece without `=` is kept under `note`. */
+    private fun split(text: String): List<String> =
+        text.split(WHITESPACE)
+            .filter { it.isNotEmpty() }
+            .map { if ('=' in it) it else token("note", it) }
+
+    private fun pack(tokens: List<String>): List<String> =
         buildList {
-            add("SKY MAP DEBUG $appVersion  $device")
-            add(timeLine(before, still))
-            add(
-                "decl ${signed(before.declinationDeg, 1)} " +
-                    if (before.magneticCorrection) "(on)" else "(off)",
-            )
-            add(
-                "pt RA ${fixed(before.raDeg / 15.0, 2)}h Dec ${signed(before.decDeg, 1)}  " +
-                    "Az ${fixed(before.azDeg, 1)} Alt ${signed(before.altDeg, 1)} " +
-                    "roll ${signed(before.rollDeg, 1)}",
-            )
-            add(
-                "drag az ${signed(before.correctionAzDeg, 1)} " +
-                    "alt ${signed(before.correctionAltDeg, 1)}  " +
-                    if (before.sensorFrame) "sensor" else "MANUAL",
-            )
-            if (after != null) add(movedLine(before, after))
-            addAll(trackLines(before, track))
-            addAll(mapLines(map))
-            addAll(stillLines(still, crop))
-            addAll(settingLines(map))
+            var line = ""
+            for (token in tokens) {
+                line =
+                    when {
+                        line.isEmpty() -> token
+                        line.length + 1 + token.length <= WRAP_COLUMNS -> "$line $token"
+                        else -> token.also { add(line) }
+                    }
+            }
+            if (line.isNotEmpty()) add(line)
         }
 
-    private fun timeLine(
-        before: ArStampPointing,
-        still: ArStillReport,
-    ): String {
-        val utc = Instant.fromEpochMilliseconds(before.epochMillis).toString().take(19)
-        val skyNote =
-            if (abs(before.skyEpochMillis - before.epochMillis) > SKY_TIME_DIFF_MS) {
-                "  SKY TIME " +
-                    Instant.fromEpochMilliseconds(before.skyEpochMillis).toString().take(19)
-            } else {
-                ""
-            }
-        return "UTC ${utc.replace('T', ' ')}  took ${fixed(still.captureMillis / 1000.0, 1)}s" +
-            skyNote
-    }
+    private fun utc(epochMillis: Long): String =
+        Instant.fromEpochMilliseconds(epochMillis).toString().take(19) + "Z"
 
-    private fun movedLine(
+    private fun poseTokens(
         before: ArStampPointing,
-        after: ArStampPointing,
-    ): String {
-        val dAz = wrap180(after.azDeg - before.azDeg)
-        val dAlt = after.altDeg - before.altDeg
-        val flag = if (abs(dAz) > MOVED_WARN_DEG || abs(dAlt) > MOVED_WARN_DEG) " MOVED" else ""
-        return "moved dAz ${signed(dAz, 2)} dAlt ${signed(dAlt, 2)}$flag"
-    }
+        after: ArStampPointing?,
+        still: ArStillReport,
+        track: List<ArStampPointing>,
+    ): List<String> =
+        buildList {
+            add(token("utc", utc(before.epochMillis)))
+            if (abs(before.skyEpochMillis - before.epochMillis) > SKY_TIME_DIFF_MS) {
+                add(token("sky", utc(before.skyEpochMillis)))
+            }
+            add(token("took", fixed(still.captureMillis / 1000.0, 1)))
+            add(token("decl", signed(before.declinationDeg, 1)))
+            add(token("declon", if (before.magneticCorrection) "1" else "0"))
+            add(token("ra", fixed(before.raDeg / 15.0, 2)))
+            add(token("dec", signed(before.decDeg, 1)))
+            add(token("az", fixed(before.azDeg, 1)))
+            add(token("alt", signed(before.altDeg, 1)))
+            add(token("roll", signed(before.rollDeg, 1)))
+            add(
+                token(
+                    "drag",
+                    "${signed(before.correctionAzDeg, 1)},${signed(before.correctionAltDeg, 1)}",
+                ),
+            )
+            add(token("frame", if (before.sensorFrame) "sensor" else "manual"))
+            if (after != null) {
+                val dAz = signed(wrap180(after.azDeg - before.azDeg), 2)
+                add(token("moved", "$dAz,${signed(after.altDeg - before.altDeg, 2)}"))
+            }
+            if (track.size >= 2) add(trackToken(before, track))
+        }
 
     /** Up to [TRACK_SAMPLES] evenly spaced pose samples taken during the capture. */
-    private fun trackLines(
+    private fun trackToken(
         before: ArStampPointing,
         track: List<ArStampPointing>,
-    ): List<String> {
-        if (track.size < 2) return emptyList()
+    ): String {
         val picks =
             (0 until TRACK_SAMPLES)
                 .map { track[it * (track.size - 1) / (TRACK_SAMPLES - 1)] }
                 .distinct()
-        return listOf(
-            "track " +
-                picks.joinToString(" ") { sample ->
-                    val t = (sample.epochMillis - before.epochMillis) / 1000.0
-                    "${fixed(t, 1)}s:" +
-                        "${signed(wrap180(sample.azDeg - before.azDeg), 1)}/" +
-                        signed(sample.altDeg - before.altDeg, 1)
-                },
+        return token(
+            "track",
+            picks.joinToString(";") { sample ->
+                val t = (sample.epochMillis - before.epochMillis) / 1000.0
+                "${fixed(t, 1)}:${signed(wrap180(sample.azDeg - before.azDeg), 1)}/" +
+                    signed(sample.altDeg - before.altDeg, 1)
+            },
         )
     }
 
-    private fun mapLines(map: ArStampMap): List<String> {
-        val pxPerDeg = min(map.widthPx, map.heightPx) / map.fovDeg
-        val lens = map.lensFovDeg?.let { fixed(it, 1) } ?: "none"
-        val expected = map.lensFovDeg?.let { fixed(zoomedFovDeg(it, map.zoomRequested), 1) } ?: "-"
-        return listOf(
-            "map fov ${fixed(map.fovDeg, 1)} lens@1x $lens zoom ${fixed(map.zoomRequested, 2)}",
-            "map fov expected $expected  ${map.widthPx}x${map.heightPx} " +
-                "${fixed(pxPerDeg, 1)}px/deg",
+    private fun mapTokens(map: ArStampMap): List<String> =
+        listOf(
+            token("fov", fixed(map.fovDeg, 1)),
+            token("lensfov", map.lensFovDeg?.let { fixed(it, 1) } ?: "none"),
+            token("zoom", fixed(map.zoomRequested, 2)),
+            token("pane", "${map.widthPx}x${map.heightPx}"),
         )
-    }
 
-    private fun stillLines(
+    private fun stillTokens(
         still: ArStillReport,
         crop: ArStampCrop,
-    ): List<String> {
-        val keptPct = if (still.width > 0) (crop.width * 100.0 / still.width).roundToInt() else 0
-        val exposure =
-            listOfNotNull(
-                still.exposureTimeSec?.let { shutter(it) },
-                still.iso?.let { "ISO$it" },
-                still.fNumber?.let { "f/${fixed(it, 2)}" },
-                still.focalLengthMm?.let { mm ->
-                    "${fixed(mm, 1)}mm" +
-                        (still.focalLength35mm?.let { "(${it}eq)" } ?: "")
-                },
-            )
-        return buildList {
-            add("still ${still.path} ext=${still.extension}")
-            add(
-                "still ${still.sourceWidth}x${still.sourceHeight} rot${still.rotationDegrees} " +
-                    "-> ${still.width}x${still.height}  crop ${crop.width}x${crop.height} " +
-                    "($keptPct% of width)",
-            )
-            add(
-                "cam zoom reported " +
-                    (still.zoomReported?.let { fixed(it, 2) } ?: "n/a") +
-                    "  subj dist " +
-                    (still.subjectDistanceM?.let { "${fixed(it, 2)}m" } ?: "n/a"),
-            )
-            addAll(wrap("img cropRect ${still.imageCropRect}"))
-            addAll(wrap("sensor->buffer ${still.sensorToBuffer}"))
-            addAll(wrap("scaler crop ${still.scalerCrop}"))
-            addAll(wrap("result ${still.resultExtras}"))
-            addAll(wrap("fov in ${still.fovInputs}"))
-            add(
-                "exif " +
-                    if (exposure.isEmpty()) {
-                        "n/a" + (still.exifNote?.let { " ($it)" } ?: "")
-                    } else {
-                        exposure.joinToString(" ")
-                    },
-            )
-            addAll(wrap("lens ${still.lens}"))
-            addAll(wrap("ext ${still.extensionReport}"))
+    ): List<String> =
+        buildList {
+            add(token("path", still.path))
+            add(token("ext", still.extension))
+            add(token("src", "${still.sourceWidth}x${still.sourceHeight}"))
+            add(token("rot", still.rotationDegrees.toString()))
+            add(token("img", "${still.width}x${still.height}"))
+            add(token("crop", "${crop.width}x${crop.height}"))
+            still.zoomReported?.let { add(token("camzoom", fixed(it, 2))) }
+            add(token("scaler", still.scalerCrop))
+            addAll(split(still.resultExtras))
+            addAll(split(still.fovInputs))
+            still.exposureTimeSec?.let { add(token("shutter", shutter(it))) }
+            still.iso?.let { add(token("iso", it.toString())) }
+            still.fNumber?.let { add(token("f", fixed(it, 2))) }
+            still.focalLengthMm?.let { add(token("mm", fixed(it, 1))) }
+            still.focalLength35mm?.let { add(token("mm35", it.toString())) }
+            still.exifNote?.let { add(token("exifnote", it)) }
+            addAll(split(still.lens))
+            add(token("extensions", still.extensionReport))
         }
-    }
 
-    private fun settingLines(map: ArStampMap): List<String> {
-        val manual =
-            map.manual?.let {
-                "manual ISO${it.iso} ${shutter(it.exposureTimeNs / 1e9)}"
-            } ?: "auto"
-        return listOf(
-            "ev ${map.exposureIndex} $manual",
-            "scrim user ${fixed(map.scrimUser, 2)} applied ${fixed(map.scrimApplied, 2)} " +
-                "luma ${(map.previewLuma * 100).roundToInt()}%",
+    private fun settingTokens(map: ArStampMap): List<String> =
+        listOf(
+            token("ev", map.exposureIndex.toString()),
+            token(
+                "manual",
+                map.manual?.let { "${it.iso},${shutter(it.exposureTimeNs / 1e9)}" } ?: "off",
+            ),
+            token("scrim", "${fixed(map.scrimUser, 2)},${fixed(map.scrimApplied, 2)}"),
+            token("luma", fixed(map.previewLuma, 2)),
         )
-    }
-
-    private fun wrap(text: String): List<String> = text.chunked(WRAP_COLUMNS)
 
     private fun shutter(seconds: Double): String =
         if (seconds > 0.0 && seconds < 1.0) {
-            "1/${(1.0 / seconds).roundToInt()}s"
+            "1/${(1.0 / seconds).roundToInt()}"
         } else {
-            "${fixed(seconds, 1)}s"
+            fixed(seconds, 1)
         }
 
     private fun wrap180(deg: Double): Double {
