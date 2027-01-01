@@ -63,6 +63,7 @@ import kotlin.math.abs
 import kotlin.math.acos
 import kotlin.math.atan2
 import kotlin.math.exp
+import kotlin.math.hypot
 
 /** Where the camera comes from (D14): the sensor pipeline, or the user's fingers. */
 enum class ReferenceFrame { SENSOR, MANUAL }
@@ -116,6 +117,14 @@ class MapViewModel(
 
     val nightMode: StateFlow<Boolean> =
         settings.nightMode.stateIn(viewModelScope, SharingStarted.Eagerly, false)
+
+    /** Null until stored, so the banner doesn't flash for someone who has dismissed it. */
+    val arAlignHintSeen: StateFlow<Boolean?> =
+        settings.arAlignHintSeen.stateIn(viewModelScope, SharingStarted.Eagerly, null)
+
+    fun dismissArAlignHint() {
+        viewModelScope.launch { settings.setArAlignHintSeen(true) }
+    }
 
     /**
      * Whether the user has ever worked the chrome's show/hide toggle. Null until the stored
@@ -550,6 +559,12 @@ class MapViewModel(
 
     private var lastAlignmentGestureStart: Pair<Double, Double>? = null
 
+    // How far the two fingers have moved together in this gesture, in pixels, and whether
+    // that has cleared the slop. Once it has, moving back towards the start still counts.
+    private var alignTravelX = 0f
+    private var alignTravelY = 0f
+    private var aligning = false
+
     /**
      * One drag step of drag-to-align (camera-ar-mode.md/D64): the drawn sky tracks the
      * finger. Pixels convert through the FOV over the short side exactly as [onDrag]'s
@@ -800,7 +815,8 @@ class MapViewModel(
     // ---- Gestures (v1 semantics; drag/rotate/fling no-op while sensors own the camera) ---
 
     /**
-     * One-finger drag in screen pixels. v1 `MapMover.onDrag`: pixels convert to radians via the
+     * A drag in screen pixels: a one-finger pan of the manual map, or, with the camera layer
+     * on, the two-finger alignment. v1 `MapMover.onDrag`: pixels convert to radians via the
      * FOV over the screen side the FOV spans — [SkyCamera.fovDeg] spans the **short** side — so
      * the sky tracks the finger ~1:1 at any zoom.
      */
@@ -810,10 +826,21 @@ class MapViewModel(
         screenShortSidePx: Int,
         pointerCount: Int = 1,
     ) {
-        // Drag-to-align (D64): while the camera layer is on, a one-finger drag *is* the
-        // alignment adjustment. Two-finger pans stay zoom/rotate noise, never alignment.
+        // Drag-to-align (D64): while the camera layer is on, a two-finger drag adjusts the
+        // alignment; one finger was too easy to brush by accident. The slop keeps a pinch,
+        // whose centre barely moves, from adjusting it.
         if (_arMode.value && _referenceFrame.value == ReferenceFrame.SENSOR) {
-            if (pointerCount == 1) onAlignDrag(dxPixels, dyPixels, screenShortSidePx)
+            if (pointerCount == 2) {
+                alignTravelX += dxPixels
+                alignTravelY += dyPixels
+                // The travel up to here is dropped, so the sky doesn't jump.
+                aligning =
+                    aligning ||
+                    hypot(alignTravelX, alignTravelY) > ALIGN_SLOP * screenShortSidePx
+                if (aligning) {
+                    onAlignDrag(dxPixels, dyPixels, screenShortSidePx)
+                }
+            }
             return
         }
         if (_referenceFrame.value != ReferenceFrame.MANUAL || screenShortSidePx <= 0) return
@@ -971,6 +998,9 @@ class MapViewModel(
      * here, and the Compose activity rotates with the display, so screen-up is the natural up.
      */
     fun onGestureEnd() {
+        alignTravelX = 0f
+        alignTravelY = 0f
+        aligning = false
         // A finished drag-to-align gesture (D64): persist and offer undo — unless the whole
         // gesture was tap-slop noise, which quietly rolls back instead of snackbaring.
         val dragStart = alignmentBeforeDrag
@@ -983,6 +1013,7 @@ class MapViewModel(
                 lastAlignmentGestureStart = dragStart
                 persistAlignment()
                 arAlignmentReceipts.tryEmit(Unit)
+                if (arAlignHintSeen.value != true) dismissArAlignHint()
             } else {
                 applyAlignment(dragStart.first, dragStart.second)
             }
@@ -1218,6 +1249,9 @@ class MapViewModel(
 
         /** Pitch error is small (D64 caveat); corrections beyond this are finger slips. */
         const val MAX_ALTITUDE_ADJUSTMENT_DEG = 45.0
+
+        /** Two-finger travel, as a share of the screen's short side, before the sky moves. */
+        const val ALIGN_SLOP = 0.03f
 
         /** Below this a "drag" was tap noise: silently rolled back, no receipt. */
         const val ALIGN_RECEIPT_MIN_DEG = 0.05

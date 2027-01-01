@@ -90,6 +90,10 @@ class SkyCameraPreview(
     private var analysisExecutor: ExecutorService? = null
     private var lastLumaMillis = 0L
 
+    // Mean preview brightness, 0..1, once a frame has been measured.
+    @Volatile
+    private var previewLuma: Double? = null
+
     // The latest controls, re-applied after a rebind drops them.
     private var zoomRatio = 1.0
     private var exposureIndex = 0
@@ -194,6 +198,7 @@ class SkyCameraPreview(
         lifecycleOwner = null
         onReady = null
         onPreviewLuma = null
+        previewLuma = null
         provider?.unbindAll()
         analysisExecutor?.shutdown()
         analysisExecutor = null
@@ -259,6 +264,7 @@ class SkyCameraPreview(
                         if (now - lastLumaMillis < LUMA_INTERVAL_MS) return@use
                         lastLumaMillis = now
                         val luma = meanLuma(frame)
+                        previewLuma = luma
                         ContextCompat.getMainExecutor(
                             context,
                         ).execute { onPreviewLuma?.invoke(luma) }
@@ -384,18 +390,33 @@ class SkyCameraPreview(
     /**
      * Manual options apply to stills too, so drop them and let AE settle before the shot. With
      * the debug stamp on they are kept instead, so the still matches what the preview showed
-     * (TODO(ar-debug-stamp)).
+     * (TODO(ar-debug-stamp)). On auto exposure, a dark sky gets the most compensation there is.
      */
     private suspend fun takeAutoStill(): Bitmap? {
         val manual = manualExposure
-        if (manual == null || diagnostics) return capture()
-        applyManualOptions(null)
+        if (manual != null && diagnostics) return capture()
+        // Under manual exposure the preview's brightness says nothing about the auto still.
+        val boost = if (manual == null) darkSkyBoost() else null
+        if (manual == null && boost == null) return capture()
+        if (manual != null) applyManualOptions(null)
         try {
+            boost?.let { camera?.cameraControl?.setExposureCompensationIndex(it) }
             delay(AE_SETTLE_MS)
             return capture()
         } finally {
-            applyManualOptions(manual)
+            if (boost != null) camera?.cameraControl?.setExposureCompensationIndex(exposureIndex)
+            if (manual != null) applyManualOptions(manual)
         }
+    }
+
+    /**
+     * The compensation to borrow for an ordinary still of a dark sky, which otherwise comes out
+     * nearly black. Null leaves the exposure alone: the user has set it, or it isn't dark.
+     */
+    private fun darkSkyBoost(): Int? {
+        if (exposureIndex != 0 || (previewLuma ?: return null) >= DARK_SKY_LUMA) return null
+        val range = camera?.cameraInfo?.exposureState?.exposureCompensationRange ?: return null
+        return range.upper.takeIf { it > 0 }
     }
 
     private fun stillReport(
@@ -899,6 +920,7 @@ class SkyCameraPreview(
 
         private const val RESULT_WAIT_MS = 250L
         private const val AE_SETTLE_MS = 600L
+        private const val DARK_SKY_LUMA = 0.10
         private const val MATRIX_VALUES = 9
         private const val LUMA_INTERVAL_MS = 250L
         private const val LUMA_GRID = 24

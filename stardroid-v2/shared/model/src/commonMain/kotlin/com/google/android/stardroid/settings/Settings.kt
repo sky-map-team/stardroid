@@ -215,6 +215,11 @@ interface Settings {
 
     suspend fun setChromeEverToggled(toggled: Boolean)
 
+    /** Whether the user has dismissed, or no longer needs, the AR align gesture banner. */
+    val arAlignHintSeen: Flow<Boolean>
+
+    suspend fun setArAlignHintSeen(seen: Boolean)
+
     /**
      * After a manual drag ends, spring the horizon back to level (v1's `auto_level_horizon`,
      * on by default).
