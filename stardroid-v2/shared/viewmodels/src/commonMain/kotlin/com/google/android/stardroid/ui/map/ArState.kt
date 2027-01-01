@@ -11,8 +11,6 @@ package com.google.android.stardroid.ui.map
 
 import com.google.android.stardroid.camera.fullAngleDeg
 import com.google.android.stardroid.math.DEGREES_TO_RADIANS
-import com.google.android.stardroid.math.RADIANS_TO_DEGREES
-import kotlin.math.atan
 import kotlin.math.exp
 import kotlin.math.ln
 import kotlin.math.roundToInt
@@ -62,7 +60,7 @@ data class ArCameraSpecs(
 fun zoomedFovDeg(
     baseFovDeg: Double,
     zoomRatio: Double,
-): Double = 2 * atan(tan(baseFovDeg / 2 * DEGREES_TO_RADIANS) / zoomRatio) * RADIANS_TO_DEGREES
+): Double = fullAngleDeg(tan(baseFovDeg / 2 * DEGREES_TO_RADIANS) / zoomRatio)
 
 /** A manual sensor exposure (AE off): what the hardware edge applies while set. */
 data class ArManualExposure(

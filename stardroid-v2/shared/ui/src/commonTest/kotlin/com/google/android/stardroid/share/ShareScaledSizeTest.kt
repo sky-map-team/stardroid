@@ -9,9 +9,9 @@
 
 package com.google.android.stardroid.share
 
-import com.google.common.truth.Truth.assertThat
-import org.junit.jupiter.api.Test
+import com.google.android.stardroid.testing.assertThat
 import kotlin.math.abs
+import kotlin.test.Test
 
 /**
  * The share downsample policy (audit-2026-08 M5).
@@ -23,7 +23,7 @@ import kotlin.math.abs
  */
 class ShareScaledSizeTest {
     @Test
-    fun `a tall phone capture is capped on its long edge`() {
+    fun aTallPhoneCaptureIsCappedOnItsLongEdge() {
         val size = shareScaledSize(1440, 3120, MAX_EDGE)
 
         assertThat(size).isNotNull()
@@ -32,7 +32,7 @@ class ShareScaledSizeTest {
     }
 
     @Test
-    fun `a wide capture is capped on its width instead`() {
+    fun aWideCaptureIsCappedOnItsWidthInstead() {
         val size = shareScaledSize(4000, 3000, MAX_EDGE)
 
         assertThat(size!!.width).isEqualTo(MAX_EDGE)
@@ -40,7 +40,7 @@ class ShareScaledSizeTest {
     }
 
     @Test
-    fun `aspect ratio survives the scale`() {
+    fun aspectRatioSurvivesTheScale() {
         val size = shareScaledSize(1440, 3120, MAX_EDGE)!!
 
         val before = 1440.0 / 3120.0
@@ -50,19 +50,19 @@ class ShareScaledSizeTest {
     }
 
     @Test
-    fun `a capture already within the cap is left alone`() {
+    fun aCaptureAlreadyWithinTheCapIsLeftAlone() {
         // Null, not an identity size — the caller uses this to skip the copy entirely and
         // keep the bitmap it already has.
         assertThat(shareScaledSize(1080, 1920, MAX_EDGE)).isNull()
     }
 
     @Test
-    fun `a capture exactly at the cap is left alone`() {
+    fun aCaptureExactlyAtTheCapIsLeftAlone() {
         assertThat(shareScaledSize(1000, MAX_EDGE, MAX_EDGE)).isNull()
     }
 
     @Test
-    fun `an extreme aspect ratio still yields a drawable size`() {
+    fun anExtremeAspectRatioStillYieldsADrawableSize() {
         // Bitmap.createScaledBitmap throws on a zero dimension, so the short edge must never
         // round away to nothing however lopsided the source.
         val size = shareScaledSize(100_000, 3, MAX_EDGE)!!

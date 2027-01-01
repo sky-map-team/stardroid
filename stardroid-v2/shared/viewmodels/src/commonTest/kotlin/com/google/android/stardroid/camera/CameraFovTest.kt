@@ -9,12 +9,12 @@
 
 package com.google.android.stardroid.camera
 
-import com.google.common.truth.Truth.assertThat
-import org.junit.jupiter.api.Test
+import com.google.android.stardroid.testing.assertThat
+import kotlin.test.Test
 
 class CameraFovTest {
     @Test
-    fun `full-screen phone preview crops the short axis`() {
+    fun fullScreenPhonePreviewCropsTheShortAxis() {
         // A typical 1/2.55" main camera (6.4×4.8 mm, f=4.38 mm) behind a 20:9 screen:
         // FILL_CENTER keeps the sensor's long axis and crops the short one to 6.4/2.1667 mm.
         val fov =
@@ -29,7 +29,7 @@ class CameraFovTest {
     }
 
     @Test
-    fun `view fatter than the sensor keeps the whole short axis`() {
+    fun viewFatterThanTheSensorKeepsTheWholeShortAxis() {
         // A square-ish view (aspect 1.0) against a 4:3 sensor: the short axis survives
         // whole, so the FOV is the sensor's full short-side FOV.
         val fov =
@@ -44,7 +44,7 @@ class CameraFovTest {
     }
 
     @Test
-    fun `matching aspects agree with the uncropped short side`() {
+    fun matchingAspectsAgreeWithTheUncroppedShortSide() {
         val cropped =
             cameraShortSideFovDeg(6.4, 4.8, 4.38, viewAspectLongOverShort = 6.4 / 4.8)
         val whole = cameraShortSideFovDeg(6.4, 4.8, 4.38, viewAspectLongOverShort = 1.0)
@@ -52,7 +52,7 @@ class CameraFovTest {
     }
 
     @Test
-    fun `degenerate characteristics return null instead of nonsense`() {
+    fun degenerateCharacteristicsReturnNullInsteadOfNonsense() {
         assertThat(cameraShortSideFovDeg(0.0, 4.8, 4.38, 2.0)).isNull()
         assertThat(cameraShortSideFovDeg(6.4, 0.0, 4.38, 2.0)).isNull()
         assertThat(cameraShortSideFovDeg(6.4, 4.8, 0.0, 2.0)).isNull()

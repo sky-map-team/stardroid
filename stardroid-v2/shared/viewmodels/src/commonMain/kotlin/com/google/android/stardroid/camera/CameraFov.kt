@@ -68,8 +68,8 @@ fun cameraShortHalfTan(
  * A virtual multi-lens camera's lenses, widest first, in zoom ratios where 1 is the main wide
  * lens (as CameraX counts them).
  *
- * @param switchOverFactors the zoom factors at which each lens after the first takes over, with
- * 1 the widest lens's whole view.
+ * @param switchOverFactors the zoom factors at which each lens after the first takes over, where
+ * factor 1 is the widest lens, unzoomed.
  * @param halfTans each lens's own unzoomed [cameraShortHalfTan]; one that is unknown is assumed
  * to take over without a jump.
  * @param mainFactor the zoom factor that is ratio 1.
