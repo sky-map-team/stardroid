@@ -13,6 +13,7 @@ import XCTest
 /// (camera-ar-launch.md §4.6). `SKYMAP_EXPERIMENTS` only exists in simulator builds.
 final class ArModeTests: XCTestCase {
     private let toggle = "Through-camera mode"
+    private let shutter = "Share this view"
 
     override func setUp() {
         continueAfterFailure = false
@@ -36,7 +37,7 @@ final class ArModeTests: XCTestCase {
         turnOn(app)
         sleep(2)
         capture(self, "camera-only")
-        XCTAssertFalse(app.buttons["Share this view"].exists)
+        XCTAssertFalse(app.buttons[shutter].exists)
     }
 
     func testCameraUnderTheMap() {
@@ -70,8 +71,83 @@ final class ArModeTests: XCTestCase {
         XCTAssertEqual(ringWidth(), zoomed, accuracy: zoomed * 0.05, "a turn reset the zoom")
     }
 
+    func testShareToTheSystemSheet() {
+        let app = launch(flags: "camera_ar_enabled,share_sky_enabled")
+        turnOn(app)
+        openCameraControls(app)
+        // Dimmed, so the saved picture can be held against the screen's.
+        element(app, "Camera dimmer").coordinate(withNormalizedOffset: CGVector(dx: 0.85, dy: 0.5))
+            .tap()
+        sleep(1)
+        capture(self, "6a-dimmed")
+        offerLayouts(app)
+        XCTAssertTrue(element(app, "Share this sky").exists)
+        capture(self, "6-layouts")
+        element(app, "Overlay").tap()
+        let save = app.cells["Save Image"]
+        XCTAssertTrue(save.waitForExistence(timeout: 20), "no share sheet")
+        capture(self, "7-share-sheet")
+        save.tap()
+        answerPhotosPrompt(allow: true)
+        sleep(3)
+        capture(self, "9-after-save")
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+
+    func testWithSharingOffThePictureIsOnlySaved() {
+        let app = launch(flags: "camera_ar_enabled,share_sky_enabled")
+        setSharing(app, on: false)
+        defer { setSharing(app, on: true) }
+        turnOn(app)
+        offerLayouts(app)
+        XCTAssertTrue(element(app, "Save this sky").exists)
+        capture(self, "13-save-layouts")
+        element(app, "Overlay").tap()
+        answerPhotosPrompt(allow: true)
+        XCTAssertTrue(element(app, "Saved to Photos").waitForExistence(timeout: 15), "not saved")
+        capture(self, "14-saved")
+        XCTAssertFalse(app.cells["Save Image"].exists, "the share sheet opened")
+    }
+
+    func testLandscapeLayoutsCanBePicked() {
+        let app = launch(flags: "camera_ar_enabled,share_sky_enabled")
+        turnOn(app)
+        XCUIDevice.shared.orientation = .landscapeLeft
+        sleep(3)
+        offerLayouts(app)
+        sleep(1)
+        capture(self, "10-landscape-layouts")
+        let choice = element(app, "Side by side")
+        XCTAssertTrue(choice.isHittable, "the layouts don't fit in landscape")
+        choice.tap()
+        XCTAssertTrue(app.cells["Save Image"].waitForExistence(timeout: 20), "no share sheet")
+        capture(self, "11-landscape-share-sheet")
+    }
+
+    /// The layouts' pixels are freed as the sheet goes, so a mistake there is a crash here.
+    func testSharingAgainAfterDismissingAndAfterSharing() {
+        let app = launch(flags: "camera_ar_enabled,share_sky_enabled")
+        turnOn(app)
+        let aboveTheSheet = app.windows.firstMatch
+            .coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1))
+        for _ in 1...3 {
+            offerLayouts(app)
+            sleep(1)
+            aboveTheSheet.tap()
+            XCTAssertTrue(element(app, "Overlay").isGone(within: 5), "still up")
+        }
+        for choice in ["Overlay", "Side by side", "Overlay"] {
+            offerLayouts(app)
+            element(app, choice).tap()
+            XCTAssertTrue(app.cells["Copy"].waitForExistence(timeout: 20), "no share sheet")
+            aboveTheSheet.tap()
+            XCTAssertTrue(app.cells["Copy"].isGone(within: 10), "share sheet stuck")
+        }
+        XCTAssertEqual(app.state, .runningForeground)
+    }
+
     func testComesBackFromSettingsAndTheBackground() {
-        let app = launch(flags: "camera_ar_enabled")
+        let app = launch(flags: "camera_ar_enabled,share_sky_enabled")
         turnOn(app)
         app.buttons["More options"].tap()
         let settings = element(app, "Settings")
@@ -107,6 +183,55 @@ final class ArModeTests: XCTestCase {
         camera.tap()
     }
 
+    /// The panel starts collapsed (PR 1339); its header is merged with its title for accessibility.
+    private func openCameraControls(_ app: XCUIApplication) {
+        let header = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "Show camera controls")).firstMatch
+        if header.waitForExistence(timeout: 3) {
+            header.tap()
+        }
+        XCTAssertTrue(element(app, "Camera dimmer").waitForExistence(timeout: 5), "no dimmer")
+    }
+
+    private func offerLayouts(_ app: XCUIApplication) {
+        // A simulator can have no fix, and these can run past the location timeout's 30 s.
+        let keepWaiting = app.buttons["Keep Waiting"]
+        if keepWaiting.exists {
+            keepWaiting.tap()
+        }
+        let button = app.buttons[shutter]
+        XCTAssertTrue(button.waitForExistence(timeout: 10), "no shutter")
+        button.tap()
+        XCTAssertTrue(element(app, "Overlay").waitForExistence(timeout: 20), "no layouts")
+    }
+
+    /// The system asks to add to Photos the first time, and kills an app that can't say why.
+    private func answerPhotosPrompt(allow: Bool) {
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let prompt = springboard.alerts.firstMatch
+        guard prompt.waitForExistence(timeout: 8) else { return }
+        capture(self, "8-photos-prompt")
+        let titles = allow ? ["Allow", "OK"] : ["Don’t Allow", "Don't Allow"]
+        for title in titles where prompt.buttons[title].exists {
+            prompt.buttons[title].tap()
+            break
+        }
+    }
+
+    private func setSharing(_ app: XCUIApplication, on: Bool) {
+        app.buttons["More options"].tap()
+        let settings = element(app, "Settings")
+        XCTAssertTrue(settings.waitForExistence(timeout: 5))
+        settings.tap()
+        let sharing = app.switches.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "Sharing")).firstMatch
+        for _ in 1...8 where !sharing.isHittable { app.swipeUp() }
+        XCTAssertTrue(sharing.isHittable, "no Sharing setting")
+        if (sharing.value as? String == "1") != on { sharing.tap() }
+        capture(self, "sharing-\(on ? "on" : "off")")
+        app.buttons["Back"].tap()
+    }
+
     /// How wide the stand-in scene's magenta centre ring is across the screen, in pixels.
     private func ringWidth() -> Double {
         guard let image = XCUIScreen.main.screenshot().image.cgImage else { return 0 }
@@ -129,5 +254,13 @@ final class ArModeTests: XCTestCase {
         }
         guard let left = magenta.first, let right = magenta.last else { return 0 }
         return Double(right - left)
+    }
+}
+
+private extension XCUIElement {
+    func isGone(within seconds: TimeInterval) -> Bool {
+        let gone = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == false"), object: self)
+        return XCTWaiter().wait(for: [gone], timeout: seconds) == .completed
     }
 }

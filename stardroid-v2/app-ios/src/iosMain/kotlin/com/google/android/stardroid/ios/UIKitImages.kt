@@ -14,8 +14,12 @@ import com.google.android.stardroid.share.imageBitmapOfPixels
 import com.google.android.stardroid.share.shareScaledSize
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.addressOf
+import kotlinx.cinterop.reinterpret
 import kotlinx.cinterop.useContents
 import kotlinx.cinterop.usePinned
+import platform.CoreFoundation.CFRelease
+import platform.CoreFoundation.CFRetain
+import platform.CoreFoundation.CFStringRef
 import platform.CoreGraphics.CGBitmapContextCreate
 import platform.CoreGraphics.CGBitmapContextCreateImage
 import platform.CoreGraphics.CGColorSpaceCreateDeviceRGB
@@ -27,6 +31,14 @@ import platform.CoreGraphics.CGContextTranslateCTM
 import platform.CoreGraphics.CGImageAlphaInfo
 import platform.CoreGraphics.CGImageRelease
 import platform.CoreGraphics.CGRectMake
+import platform.Foundation.CFBridgingRelease
+import platform.Foundation.CFBridgingRetain
+import platform.Foundation.NSData
+import platform.ImageIO.CGImageSourceCreateThumbnailAtIndex
+import platform.ImageIO.CGImageSourceCreateWithData
+import platform.ImageIO.kCGImageSourceCreateThumbnailFromImageAlways
+import platform.ImageIO.kCGImageSourceCreateThumbnailWithTransform
+import platform.ImageIO.kCGImageSourceThumbnailMaxPixelSize
 import platform.UIKit.UIGraphicsPopContext
 import platform.UIKit.UIGraphicsPushContext
 import platform.UIKit.UIImage
@@ -97,6 +109,40 @@ internal fun UIImage.toImageBitmap(maxEdge: Int): ImageBitmap? {
         drawInRect(CGRectMake(0.0, 0.0, outWidth.toDouble(), outHeight.toDouble()))
     }
 }
+
+/**
+ * The encoded photo [data], upright, with its long edge at most [maxEdge]. Decoded at that size:
+ * a 48-megapixel photo in full takes enough memory to get the app killed on an older phone.
+ */
+@OptIn(ExperimentalForeignApi::class)
+internal fun decodeUpright(
+    data: NSData,
+    maxEdge: Int,
+): ImageBitmap? {
+    val bytes = CFBridgingRetain(data)
+    val source = CGImageSourceCreateWithData(bytes?.reinterpret(), null)
+    CFRelease(bytes)
+    if (source == null) return null
+    val options =
+        CFBridgingRetain(
+            mapOf<Any?, Any>(
+                bridged(kCGImageSourceCreateThumbnailFromImageAlways) to true,
+                bridged(kCGImageSourceCreateThumbnailWithTransform) to true,
+                bridged(kCGImageSourceThumbnailMaxPixelSize) to maxEdge,
+            ),
+        )
+    val decoded = CGImageSourceCreateThumbnailAtIndex(source, 0u, options?.reinterpret())
+    CFRelease(options)
+    CFRelease(source)
+    if (decoded == null) return null
+    val image = UIImage.imageWithCGImage(decoded)
+    CGImageRelease(decoded)
+    return image.toImageBitmap(maxEdge)
+}
+
+// A CF constant as a Kotlin map key; the retain balances the bridging release.
+@OptIn(ExperimentalForeignApi::class)
+internal fun bridged(constant: CFStringRef?): Any? = CFBridgingRelease(CFRetain(constant))
 
 /** What UIKit [draw]s, in pixels from the top left. */
 @OptIn(ExperimentalForeignApi::class)

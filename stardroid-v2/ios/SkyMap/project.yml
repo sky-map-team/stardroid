@@ -94,7 +94,11 @@ targets:
         # Asked when through-camera mode is first turned on, never at launch. English, as the
         # location prompt's is, until the plist strings are localized.
         NSCameraUsageDescription: >-
-          Sky Map shows the real sky behind the map. Nothing is recorded or sent to us.
+          Sky Map shows the real sky behind the map. It takes a photo only when you tap the shutter button, and never sends it to us.
+        # Add-only. Without it the share sheet leaves Save Image out, and saving with Sharing off
+        # would crash.
+        NSPhotoLibraryAddUsageDescription: >-
+          Sky Map saves a picture of the sky to your photos only when you choose to. It can't see your other photos.
         # Read by both bundles' Kotlin (WidgetSharedStore, MoonWidgets).
         SkyMapAppGroup: $(SKYMAP_APP_GROUP)
         SkyMapURLScheme: $(SKYMAP_URL_SCHEME)

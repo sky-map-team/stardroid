@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.ios
 
+import androidx.compose.ui.graphics.ImageBitmap
 import com.google.android.stardroid.render.RenderBinder
 import com.google.android.stardroid.render.api.LayerId
 import com.google.android.stardroid.render.api.LayerScene
@@ -17,6 +18,10 @@ import com.google.android.stardroid.render.api.RendererInfo
 import com.google.android.stardroid.render.api.SkyCamera
 import com.google.android.stardroid.render.api.SkyRenderer
 import com.google.android.stardroid.render.metal.MetalSkyRenderer
+import com.google.android.stardroid.render.metal.MetalSnapshot
+import com.google.android.stardroid.render.metal.snapshot
+import com.google.android.stardroid.share.imageBitmapOfPixels
+import com.google.android.stardroid.share.toShareSize
 import com.google.android.stardroid.ui.map.MapViewModel
 import kotlinx.cinterop.BetaInteropApi
 import kotlinx.cinterop.CValue
@@ -24,10 +29,12 @@ import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.ObjCAction
 import kotlinx.cinterop.readValue
 import kotlinx.cinterop.useContents
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import platform.CoreGraphics.CGPointZero
 import platform.CoreGraphics.CGRectZero
 import platform.CoreGraphics.CGSize
@@ -84,6 +91,7 @@ class MapViewController(
 
     // Bottom to top: the camera preview (inserted while it is on), this Metal view, then Compose.
     private val container = UIView(frame = CGRectZero.readValue())
+    private val queue = device.newCommandQueue() ?: error("no command queue")
     private val renderer =
         MetalSkyRenderer(
             device,
@@ -94,7 +102,7 @@ class MapViewController(
     private val drawLoop =
         DrawLoop(
             renderer,
-            device.newCommandQueue() ?: error("no command queue"),
+            queue,
             onResize = { requestFrame() },
         )
     private val gestures = Gestures()
@@ -130,6 +138,17 @@ class MapViewController(
         view.layer.setOpaque(!on)
         view.backgroundColor = if (on) UIColor.clearColor else UIColor.blackColor
         requestFrame()
+    }
+
+    /** The map as drawn, alpha included and without the scrim, at share size. */
+    suspend fun captureForShare(): ImageBitmap? {
+        val (width, height) = view.drawableSize.useContents { width.toInt() to height.toInt() }
+        val done = CompletableDeferred<MetalSnapshot?>()
+        renderer.snapshot(queue, width, height) { done.complete(it) }
+        val frame = done.await() ?: return null
+        return withContext(Dispatchers.Default) {
+            imageBitmapOfPixels(frame.bgra, frame.width, frame.height, bgra = true)?.toShareSize()
+        }
     }
 
     /** For Diagnostics' Graphics rows; the limits hold on every GPU iOS 15 runs on (A11+). */

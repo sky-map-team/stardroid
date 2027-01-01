@@ -175,6 +175,9 @@ Faintest object hides anything dimmer than the number you pick. The presets are 
     <string name="share_layout_overlay" translation_description="Caption of the share-layout choice that draws the star map over the camera photo, as seen on screen.">Overlay</string>
     <string name="share_layout_side_by_side" translation_description="Caption of the share-layout choice that puts the camera photo and the star map next to each other.">Side by side</string>
     <string name="share_failed_message" translation_description="Snackbar shown when capturing the sky image for sharing failed.">Couldn\'t capture the sky — try again</string>
+    <string name="photo_save_failed_message" translation_description="Snackbar shown when saving a photo of the sky to the phone\'s photos failed.">Couldn\'t save the photo — try again</string>
+    <string name="photos_saved_message" translation_description="iOS only. Snackbar shown after a picture of the sky was saved. Photos is Apple\'s app: use its name in this language.">Saved to Photos</string>
+    <string name="photos_permission_denied" translation_description="iOS only. Snackbar shown when a picture of the sky couldn\'t be saved because the user hasn\'t allowed Sky Map to add to Apple\'s Photos app. A button beside it opens Settings.">Sky Map needs permission to save pictures to Photos</string>
     <string name="ar_exposure_auto" translation_description="Readout shown when a manual camera exposure slider sits at its automatic position.">Auto</string>
     <string name="time_travel_button" translation_description="Label for the button opening the time travel dialog, which shows the sky at another date.">Time travel</string>
     <string name="location_button" translation_description="Button on the map screen that opens the location management sheet">Location</string>

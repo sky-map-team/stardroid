@@ -72,9 +72,11 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>NSCameraUsageDescription</key>
-	<string>Sky Map shows the real sky behind the map. Nothing is recorded or sent to us.</string>
+	<string>Sky Map shows the real sky behind the map. It takes a photo only when you tap the shutter button, and never sends it to us.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Sky Map uses your location to show the sky as it looks from where you are.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Sky Map saves a picture of the sky to your photos only when you choose to. It can't see your other photos.</string>
 	<key>SkyMapAppGroup</key>
 	<string>$(SKYMAP_APP_GROUP)</string>
 	<key>SkyMapURLScheme</key>

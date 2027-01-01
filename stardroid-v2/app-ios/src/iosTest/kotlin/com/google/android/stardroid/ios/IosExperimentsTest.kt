@@ -60,11 +60,11 @@ class IosExperimentsTest {
             .isTrue()
     }
 
-    // iOS has no sky sharing yet.
     @Test
-    fun skySharingStaysOffWhateverTheServerSays() {
+    fun skySharingIsOffUntilTheServerTurnsItOn() {
+        assertThat(iosExperiments(Server()).isEnabled(Experiment.SHARE_SKY)).isFalse()
         assertThat(iosExperiments(Server(shareSky = true)).isEnabled(Experiment.SHARE_SKY))
-            .isFalse()
+            .isTrue()
     }
 
     @Test

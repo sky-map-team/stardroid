@@ -9,9 +9,14 @@
 
 package com.google.android.stardroid.share
 
+import androidx.compose.ui.graphics.BlendMode
+import androidx.compose.ui.graphics.Canvas
+import androidx.compose.ui.graphics.FilterQuality
 import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.asComposeImageBitmap
 import androidx.compose.ui.graphics.asSkiaBitmap
+import androidx.compose.ui.unit.IntSize
 import org.jetbrains.skia.Bitmap
 import org.jetbrains.skia.ColorAlphaType
 import org.jetbrains.skia.ColorInfo
@@ -35,6 +40,24 @@ fun imageBitmapOfPixels(
     val bitmap = Bitmap()
     if (!bitmap.installPixels(info, pixels, width * BYTES_PER_PIXEL)) return null
     return bitmap.asComposeImageBitmap()
+}
+
+/** This image at share size ([MAX_SHARE_EDGE_PX]), releasing it if that took a copy. */
+fun ImageBitmap.toShareSize(): ImageBitmap {
+    val target = shareScaledSize(width, height, MAX_SHARE_EDGE_PX) ?: return this
+    val scaled = ImageBitmap(target.width, target.height)
+    Canvas(scaled).drawImageRect(
+        this,
+        dstSize = IntSize(target.width, target.height),
+        paint =
+            Paint().apply {
+                // A copy: the map's alpha must survive untouched.
+                blendMode = BlendMode.Src
+                filterQuality = FilterQuality.Low
+            },
+    )
+    release()
+    return scaled
 }
 
 /** A PNG made from the pixels alone, so it carries no EXIF and no location. */

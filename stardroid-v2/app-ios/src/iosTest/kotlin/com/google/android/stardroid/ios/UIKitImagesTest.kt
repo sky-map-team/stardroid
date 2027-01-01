@@ -16,6 +16,7 @@ import platform.CoreGraphics.CGRectMake
 import platform.UIKit.UIBezierPath
 import platform.UIKit.UIColor
 import platform.UIKit.UIImage
+import platform.UIKit.UIImageJPEGRepresentation
 import platform.UIKit.UIImageOrientation
 import kotlin.test.Test
 
@@ -47,6 +48,23 @@ class UIKitImagesTest {
         val pixels = still.toPixelMap()
         assertThat(pixels[150, 50].red > 0.9f).isTrue()
         assertThat(pixels[150, 350].blue > 0.9f).isTrue()
+    }
+
+    @Test
+    fun anEncodedPhotoIsDecodedUprightAtShareSize() {
+        val photo =
+            UIImage.imageWithCGImage(
+                sensorImage().CGImage,
+                scale = 1.0,
+                orientation = UIImageOrientation.UIImageOrientationRight,
+            )
+        val still = decodeUpright(UIImageJPEGRepresentation(photo, 0.9)!!, maxEdge = 200)!!
+
+        assertThat(still.width).isEqualTo(150)
+        assertThat(still.height).isEqualTo(200)
+        val pixels = still.toPixelMap()
+        assertThat(pixels[75, 25].red > 0.9f).isTrue()
+        assertThat(pixels[75, 175].blue > 0.9f).isTrue()
     }
 
     @Test

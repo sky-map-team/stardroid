@@ -14,8 +14,8 @@ import com.google.android.stardroid.share.MAX_SHARE_EDGE_PX
 import com.google.android.stardroid.ui.map.ArCameraSpecs
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.readValue
-import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.withTimeoutOrNull
 import platform.AVFoundation.AVCaptureAutoFocusRangeRestrictionFar
@@ -55,12 +55,10 @@ import platform.AVFoundation.setExposureTargetBias
 import platform.AVFoundation.videoZoomFactor
 import platform.CoreGraphics.CGRectMake
 import platform.CoreGraphics.CGRectZero
-import platform.Foundation.NSData
 import platform.Foundation.NSNotificationCenter
 import platform.Foundation.NSOperationQueue
 import platform.Foundation.NSProcessInfo
 import platform.QuartzCore.CATransaction
-import platform.UIKit.UIImage
 import platform.UIKit.UIView
 import platform.darwin.NSObjectProtocol
 import platform.darwin.dispatch_async
@@ -86,10 +84,10 @@ internal class CameraSession(
     private val previewView = UIView(frame = CGRectZero.readValue())
     private val previewLayer = AVCaptureVideoPreviewLayer(session = session)
 
-    // The video output doesn't retain its delegate; the photo receivers are kept to fail on close.
+    // Neither output retains its delegate. The pending photos are also kept to fail on close.
     private var sampleForwarder: AVCaptureVideoDataOutputSampleBufferDelegateProtocol? = null
     private val lumaProbe = PreviewLumaProbe(::reportLuma)
-    private val photos = mutableSetOf<PhotoReceiver>()
+    private val photos = mutableSetOf<PendingPhoto>()
 
     private var closed = false
     private var active = true
@@ -97,6 +95,7 @@ internal class CameraSession(
     private var reportedShape: PreviewShape? = null
     private var zoomRatio = 1.0
     private var exposureIndex = 0
+    private var previewLuma: Double? = null
     private var observers = emptyList<NSObjectProtocol>()
     private var lastRestartSeconds: Double? = null
 
@@ -191,7 +190,7 @@ internal class CameraSession(
     }
 
     // Their callbacks may never come once the session stops.
-    private fun failPendingPhotos() = photos.toList().forEach(PhotoReceiver::fail)
+    private fun failPendingPhotos() = photos.toList().forEach(PendingPhoto::fail)
 
     fun layoutChanged() {
         if (closed) return
@@ -249,9 +248,10 @@ internal class CameraSession(
         }
     }
 
-    private fun applyExposure() {
+    private fun applyExposure() = setExposureBias(exposureIndex.toFloat() / EXPOSURE_STEPS_PER_EV)
+
+    private fun setExposureBias(bias: Float) {
         if (optics == null) return
-        val bias = exposureIndex.toFloat() / EXPOSURE_STEPS_PER_EV
         configureDevice {
             device.setExposureTargetBias(
                 bias.coerceIn(device.minExposureTargetBias, device.maxExposureTargetBias),
@@ -270,22 +270,29 @@ internal class CameraSession(
         }
     }
 
-    suspend fun takeStill(): ImageBitmap? {
+    suspend fun takeStill(): ImageBitmap? =
+        withContext(Dispatchers.Main.immediate) {
+            if (!borrowsExposure(exposureIndex, previewLuma)) return@withContext capture()
+            try {
+                setExposureBias(device.maxExposureTargetBias)
+                delay(EXPOSURE_SETTLE_MILLIS)
+                capture()
+            } finally {
+                // Whatever the slider says by now.
+                applyExposure()
+            }
+        }
+
+    private suspend fun capture(): ImageBitmap? {
         if (closed || !active || optics == null) return null
         val orientation = target.rotation().videoOrientation
-        val data = CompletableDeferred<NSData?>()
-        lateinit var receiver: PhotoReceiver
-        receiver =
-            PhotoReceiver { photo ->
-                data.complete(photo)
-                dispatch_async(dispatch_get_main_queue()) { photos -= receiver }
-            }
-        photos += receiver
+        val photo = PendingPhoto()
+        photos += photo
         dispatch_async(queue) {
             val connection = photoOutput.connectionWithMediaType(AVMediaTypeVideo)
             // capturePhoto throws, uncatchably, without a live connection.
             if (connection == null || !connection.active || !session.running) {
-                receiver.fail()
+                photo.fail()
             } else {
                 if (connection.supportsVideoOrientation) connection.videoOrientation = orientation
                 if (connection.supportsVideoStabilization) {
@@ -293,18 +300,26 @@ internal class CameraSession(
                 }
                 photoOutput.capturePhotoWithSettings(
                     AVCapturePhotoSettings.photoSettings(),
-                    receiver,
+                    photo.delegate,
                 )
             }
         }
-        val jpeg = withTimeoutOrNull(STILL_TIMEOUT_MILLIS) { data.await() } ?: return null
-        return withContext(Dispatchers.Default) {
-            UIImage.imageWithData(jpeg)?.toImageBitmap(MAX_SHARE_EDGE_PX)
-        }
+        val encoded =
+            try {
+                withTimeoutOrNull(STILL_TIMEOUT_MILLIS) { photo.await() }
+            } finally {
+                photos -= photo
+            } ?: return null
+        return withContext(Dispatchers.Default) { decodeUpright(encoded, MAX_SHARE_EDGE_PX) }
     }
 
     private fun reportLuma(luma: Double) {
-        dispatch_async(dispatch_get_main_queue()) { if (!closed) onPreviewLuma(luma) }
+        dispatch_async(dispatch_get_main_queue()) {
+            if (!closed) {
+                previewLuma = luma
+                onPreviewLuma(luma)
+            }
+        }
     }
 
     /** On [queue]. False if the camera can't be used. */
@@ -347,9 +362,21 @@ internal class CameraSession(
 
     private companion object {
         const val STILL_TIMEOUT_MILLIS = 10_000L
+        const val EXPOSURE_SETTLE_MILLIS = 600L
         const val RESTART_BACKOFF_SECONDS = 10.0
     }
 }
+
+/**
+ * Whether a still borrows the top of the exposure range, as on Android: an ordinary still of a
+ * dark sky comes out nearly black. Not if the user has set the exposure, or it isn't dark.
+ */
+internal fun borrowsExposure(
+    exposureIndex: Int,
+    previewLuma: Double?,
+): Boolean = exposureIndex == 0 && previewLuma != null && previewLuma < DARK_SKY_LUMA
+
+private const val DARK_SKY_LUMA = 0.10
 
 // Both enums name a landscape by the side the home indicator is on (see DisplayRotation.from).
 private val DisplayRotation.videoOrientation: AVCaptureVideoOrientation
