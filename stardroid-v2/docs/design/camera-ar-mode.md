@@ -125,6 +125,9 @@ plane. The tuning knobs are on the map side, and matter more than they sound:
   corrected for the preview's crop (a `FILL_CENTER` `PreviewView` crops to the view
   aspect; compute against the *cropped* sensor region). Typical main-camera short-side FOV
   is ≈ 45–50° — pleasingly close to the map's `INITIAL_FOV_DEG = 45`.
+- **Send to developer** (testing builds): while the debug stamp is on the share sheet offers to
+  email the stamped side-by-side picture to the support address, for tuning on other phones. Gated
+  by `ar_debug_stamp_enabled` and the Sharing setting.
 - **Electronic video stabilization is requested off** (preview and still, Night included). It
   crops the picture without reporting it: a Pixel 9 Pro, which turns it on by default, drew the
   sky about 16% too small against the camera. Optical stabilization is left alone.
