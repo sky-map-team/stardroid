@@ -290,6 +290,7 @@ private fun SkyMapScreen(
                 // Offered with Sharing off too: the picture is then only saved.
                 onShareSky =
                     skySharing::start.takeIf { experiments.isEnabled(Experiment.SHARE_SKY) },
+                shareBusy = skySharing.capturing,
                 hasArCamera = ar.available,
                 hasCameraPermission = ar::hasPermission,
                 onRequestCameraPermission = ar::requestPermission,

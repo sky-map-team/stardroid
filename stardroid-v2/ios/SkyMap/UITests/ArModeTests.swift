@@ -25,9 +25,7 @@ final class ArModeTests: XCTestCase {
     }
 
     func testShipsDark() {
-        let app = XCUIApplication()
-        app.launch()
-        passStartup(app)
+        let app = launch(flags: "")
         capture(self, "dark-map")
         XCTAssertTrue(app.buttons["More options"].waitForExistence(timeout: 10))
         XCTAssertFalse(app.descendants(matching: .any)[toggle].exists)
@@ -97,8 +95,11 @@ final class ArModeTests: XCTestCase {
 
     func testWithSharingOffThePictureIsOnlySaved() {
         let app = launch(flags: "camera_ar_enabled,share_sky_enabled")
+        // Not a defer, which a failure skips, leaving Sharing off for the next test.
+        addTeardownBlock { @MainActor in
+            self.setSharing(self.launch(flags: "camera_ar_enabled"), on: true)
+        }
         setSharing(app, on: false)
-        defer { setSharing(app, on: true) }
         turnOn(app)
         offerLayouts(app)
         XCTAssertTrue(element(app, "Save this sky").exists)
@@ -172,8 +173,10 @@ final class ArModeTests: XCTestCase {
 
     private func launch(flags: String) -> XCUIApplication {
         // Without a fix, the location timeout's dialog covers the map after 30 s.
-        XCUIDevice.shared.location = XCUILocation(
-            location: CLLocation(latitude: 51.48, longitude: 0))
+        if #available(iOS 16.4, *) {
+            XCUIDevice.shared.location = XCUILocation(
+                location: CLLocation(latitude: 51.48, longitude: 0))
+        }
         let app = XCUIApplication()
         app.launchEnvironment["SKYMAP_EXPERIMENTS"] = flags
         app.launch()

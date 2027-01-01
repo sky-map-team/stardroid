@@ -146,7 +146,8 @@ passes the result to the app you choose, which then handles it under its own pri
 Android the picture you pick is also saved to your device, in Pictures/Sky Map. On iOS it is saved
 to Photos only if you choose Save Image, and Sky Map asks only to add pictures, so it can't see the
 photos you already have. With sharing turned off in Settings, the picture you pick is only saved.
-Sky Map does not add your location to the picture. Keep in mind that a picture of the sky can itself hint at where and when it was made.
+Sky Map does not add your location to the picture. Keep in mind that a picture of the sky can itself
+hint at where and when it was made.
 
 We receive neither the camera view nor the pictures.
 
