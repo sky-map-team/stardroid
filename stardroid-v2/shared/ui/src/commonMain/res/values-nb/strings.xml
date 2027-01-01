@@ -496,7 +496,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     Pek kartet ved hjelp av kompasset og akselerometeret i stedet for gyroskopet. Prøv dette hvis kartet driver eller enhetens gyroskop oppfører seg feil; enheter uten gyroskop bruker disse sensorene automatisk.
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">Gjelder kun når eldre sensorer er i bruk</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">Jevn sensubevegelse</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     Gjør himmelvisningen roligere. Denne funksjonen er ny og slått på som standard mens vi finjusterer den – hvis du merker forsinkelser, hakking eller noe rart, hører vi gjerne fra deg. Du kan slå den av her når som helst hvis du heller vil bruke rådataene fra sensoren.
@@ -518,7 +517,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">Litt</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">Moderat</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">Mye</string>
-    <string name="settings_reverse_magnetic_z">Reverser Magnetisk Z</string>
     <string name="settings_magnetic_correction">Bruk magnetisk korrigering</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">Korrigering av kompasset for forskjellen mellom magnetisk og sann nord</string>
     <string name="settings_view_direction">Visningsretning</string>
@@ -583,7 +581,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">Utjevning</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">Stabilitet</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">Avvikling</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Omvendt magnetisk Z</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Magnetisk korreksjon</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Visningsretning</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Påminnelser om kompassnøyaktighet</string>

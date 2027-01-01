@@ -500,7 +500,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     Arahkan peta menggunakan kompas dan pecutan dan bukannya giroskop. Cuba ini jika peta melayang atau giroskop peranti anda tidak berfungsi dengan baik; peranti tanpa giroskop menggunakan penderia ini secara automatik.
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">Hanya terpakai apabila penderia legasi digunakan</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">Licinkan pergerakan deria</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     Menstabilkan paparan langit. Ini adalah ciri baharu dan diaktifkan secara lalai semasa kami sedang menala ia — jika anda mengalami kelambatan, kegementaran, atau sebarang masalah pelik, kami amat mengalu-alukan maklum balas anda. Matikan ciri ini di sini pada bila-bila masa jika anda lebih suka menggunakan sensor mentah.
@@ -522,7 +521,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">Sedikit</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">Sederhana</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">Banyak</string>
-    <string name="settings_reverse_magnetic_z">Balikkan Magnet Z</string>
     <string name="settings_magnetic_correction">Gunakan pembetulan magnetik</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">Membetulkan kompas untuk perbezaan antara utara magnetik dan utara sebenar</string>
     <string name="settings_view_direction">Arah pandangan</string>
@@ -587,7 +585,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">Pelicinan</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">Kestabilan</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">Pelepasan</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Songsangkan Z magnetik</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Pembetulan magnetik</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Arah pandangan</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Peringatan ketepatan kompas</string>

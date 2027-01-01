@@ -104,7 +104,6 @@ data class DiagnosticsSnapshot(
     val smoothingEnabled: Boolean = false,
     val steadiness: OneEuroSteadiness = OneEuroSteadiness.MEDIUM,
     val easeOff: OneEuroEaseOff = OneEuroEaseOff.MEDIUM,
-    val reverseMagneticZ: Boolean = false,
     val useMagneticCorrection: Boolean = true,
     val viewDirectionMode: ViewDirectionMode = ViewDirectionMode.STANDARD,
     val sensorPath: SensorPath = SensorPath.FUSED,
@@ -137,7 +136,6 @@ private data class OrientationSettingsSnapshot(
     val smoothingEnabled: Boolean,
     val steadiness: OneEuroSteadiness,
     val easeOff: OneEuroEaseOff,
-    val reverseMagneticZ: Boolean,
     val viewDirectionMode: ViewDirectionMode,
 )
 
@@ -303,16 +301,14 @@ class DiagnosticsViewModel(
                 settings.easeOff,
                 ::SmoothingSettings,
             ),
-            settings.reverseMagneticZ,
             settings.viewDirectionMode,
-        ) { smoothing, reverseMagneticZ, viewDirectionMode ->
+        ) { smoothing, viewDirectionMode ->
             OrientationSettingsSnapshot(
                 useMagneticCorrection = smoothing.useMagneticCorrection,
                 disableGyro = smoothing.disableGyro,
                 smoothingEnabled = smoothing.smoothingEnabled,
                 steadiness = smoothing.steadiness,
                 easeOff = smoothing.easeOff,
-                reverseMagneticZ = reverseMagneticZ,
                 viewDirectionMode = viewDirectionMode,
             )
         }
@@ -390,7 +386,6 @@ class DiagnosticsViewModel(
                 smoothingEnabled = orientation.smoothingEnabled,
                 steadiness = orientation.steadiness,
                 easeOff = orientation.easeOff,
-                reverseMagneticZ = orientation.reverseMagneticZ,
                 useMagneticCorrection = orientation.useMagneticCorrection,
                 viewDirectionMode = orientation.viewDirectionMode,
                 sensorPath = orientationSource.sensorPath(orientation.disableGyro),

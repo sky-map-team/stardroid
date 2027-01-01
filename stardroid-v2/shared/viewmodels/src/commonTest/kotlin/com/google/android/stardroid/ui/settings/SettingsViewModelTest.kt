@@ -63,7 +63,6 @@ class SettingsViewModelTest {
             val android = SettingsViewModel(settings, analytics)
             runCurrent()
             assertThat(android.classicSensorChoiceAvailable).isTrue()
-            assertThat(android.legacyPathActive.value).isTrue()
         }
 
     @Test
@@ -75,7 +74,6 @@ class SettingsViewModelTest {
             val ios = SettingsViewModel(settings, analytics, classicSensorsAvailable = false)
             runCurrent()
             assertThat(ios.classicSensorChoiceAvailable).isFalse()
-            assertThat(ios.legacyPathActive.value).isFalse()
         }
 
     @Test
@@ -179,7 +177,6 @@ class SettingsViewModelTest {
             assertThat(state.fontSize).isEqualTo(FontSize.MEDIUM)
             assertThat(state.autoDimness).isEqualTo(AutoDimness.SYSTEM)
             assertThat(state.disableGyro).isFalse()
-            assertThat(state.reverseMagneticZ).isFalse()
             assertThat(state.useMagneticCorrection).isTrue()
             assertThat(state.viewDirectionMode).isEqualTo(ViewDirectionMode.STANDARD)
         }
@@ -196,7 +193,6 @@ class SettingsViewModelTest {
             viewModel.setAutoDimness(AutoDimness.CLASSIC)
             viewModel.setDisableGyro(true)
             viewModel.setEaseOff(OneEuroEaseOff.HIGH)
-            viewModel.setReverseMagneticZ(true)
             viewModel.setUseMagneticCorrection(false)
             viewModel.setViewDirectionMode(ViewDirectionMode.TELESCOPE)
             runCurrent()
@@ -213,7 +209,6 @@ class SettingsViewModelTest {
             assertThat(state.autoDimness).isEqualTo(AutoDimness.CLASSIC)
             assertThat(state.disableGyro).isTrue()
             assertThat(state.easeOff).isEqualTo(OneEuroEaseOff.HIGH)
-            assertThat(state.reverseMagneticZ).isTrue()
             assertThat(state.useMagneticCorrection).isFalse()
             assertThat(state.viewDirectionMode).isEqualTo(ViewDirectionMode.TELESCOPE)
         }

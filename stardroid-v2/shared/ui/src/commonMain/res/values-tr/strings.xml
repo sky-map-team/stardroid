@@ -500,7 +500,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     Pusula ve ivmeölçeri jiroskop yerine haritayı yönlendirmek için kullanın. Harita kayıyorsa veya cihazınızın jiroskopu düzgün çalışmıyorsa bunu deneyin; jiroskopu olmayan cihazlar bu sensörleri otomatik olarak kullanır.
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">Yalnızca eski sensörler kullanımda olduğunda geçerlidir</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">Sensör hareketini yumuşat</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     Gökyüzü görünümünü sabitler. Bu yenidir ve ayar yaparken varsayılan olarak açıktır; gecikme, titreme veya garip bir durum fark ederseniz geri bildirimde bulunmanızı çok isteriz. Ham sensörü kullanmayı tercih ederseniz istediğiniz zaman buradan kapatabilirsiniz.
@@ -522,7 +521,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">Az</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">Orta</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">Çok</string>
-    <string name="settings_reverse_magnetic_z">Manyetik Z Tersi</string>
     <string name="settings_magnetic_correction">Manyetik düzeltmeyi uygulayın</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">Pusulayı manyetik ve coğrafi kuzey arasındaki farka göre düzeltir</string>
     <string name="settings_view_direction">Görünüm Yönü</string>
@@ -587,7 +585,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">Yumuşatma</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">Kararlılık</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">Yavaşlama</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Manyetik Z eksenini ters çevir</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Manyetik düzeltme</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Bakış yönü</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Pusula doğruluğu hatırlatıcıları</string>

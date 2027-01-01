@@ -500,7 +500,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     मानचित्र को जाइरोस्कोप के बजाय कंपास और एक्सेलेरोमीटर का उपयोग करके इंगित करें। यदि मानचित्र भटकता है या आपके डिवाइस का जाइरो ठीक से काम नहीं करता है, तो इसे आज़माएँ; जाइरो के बिना वाले डिवाइस इन सेंसरों का स्वचालित रूप से उपयोग करते हैं।
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">केवल तभी लागू होता है जब पुराने सेंसर उपयोग में हों</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">सुगम सेंसर गति</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     आकाश के दृश्य को स्थिर करता है। यह नया है और जब तक हम इसे ठीक कर रहे हैं डिफ़ॉल्ट रूप से चालू है - यदि आपको कोई अंतराल, घबराहट या कुछ भी अजीब दिखाई देता है, तो हमें इसके बारे में सुनना अच्छा लगेगा। यदि आप इसके बजाय रॉ सेंसर का उपयोग करना चाहते हैं तो इसे किसी भी समय यहाँ बंद कर दें।
@@ -522,7 +521,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">थोड़ा</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">मध्यम</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">काफी</string>
-    <string name="settings_reverse_magnetic_z">चुंबकीय Z को उलटें</string>
     <string name="settings_magnetic_correction">चुंबकीय सुधार का उपयोग करें</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">चुंबकीय और वास्तविक उत्तर के बीच के अंतर के लिए कंपास को ठीक करता है</string>
     <string name="settings_view_direction">दृश्य दिशा</string>
@@ -587,7 +585,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">स्मूदिंग</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">स्थिरता</string>
     <!-- tm:omitted name="diagnostics_ease_off" reason="identical_to_source" -->
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">चुंबकीय Z उलटा करें</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">चुंबकीय सुधार</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">देखने की दिशा</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">कंपास सटीकता रिमाइंडर</string>

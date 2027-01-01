@@ -500,7 +500,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     Nasmerujte mapu pomocou kompasu a akcelerometra namiesto gyroskopu. Skúste to, ak sa mapa posúva alebo sa gyroskop vášho zariadenia správa nesprávne; zariadenia bez gyroskopu používajú tieto senzory automaticky.
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">Platí len pri použití starších senzorov</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">Uhladiť pohyb senzorov</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     Stabilizuje zobrazenie oblohy. Toto je nová funkcia a predbežne je zapnutá, kým ju ladiť – ak si všimnete oneskorenie, trhanie alebo čokoľvek neobvyklé, radi o tom budeme počuť. Kedykoľvek ju tu môžete vypnúť, ak radšej používate surové dáta zo senzorov.
@@ -522,7 +521,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">Trochu</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">Stredne</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">Veľmi</string>
-    <string name="settings_reverse_magnetic_z">Obrátiť magnetické pole v ose Z</string>
     <string name="settings_magnetic_correction">Použiť magnetickú korekciu</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">Koriguje kompas pre rozdiel medzi magnetickým a skutočným severom</string>
     <string name="settings_view_direction">Zobraziť smer</string>
@@ -587,7 +585,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">Vyhladzovanie</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">Stabilita</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">Uvoľnenie</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Obrátiť magnetickú os Z</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Magnetická korekcia</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Smer pohľadu</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Upozornenia na presnosť kompasu</string>

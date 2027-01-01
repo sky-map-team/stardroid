@@ -502,7 +502,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     Наведіть карту за допомогою компаса й акселерометра замість гіроскопа. Спробуйте це, якщо карта дрейфує або гіроскоп вашого пристрою працює некоректно; пристрої без гіроскопа використовують ці датчики автоматично.
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">Застосовується лише під час використання застарілих датчиків</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">Згладжування руху датчиків</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     Стабілізує зображення неба. Це нова функція, яка за замовчуванням увімкнена на етапі налаштування — якщо ви помітите затримки, тремтіння чи будь-які аномалії, будь ласка, повідомте нам. Ви можете вимкнути її тут у будь-який момент, якщо віддаєте перевагу використанню необроблених даних датчиків.
@@ -524,7 +523,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">Трохи</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">Помірно</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">Значно</string>
-    <string name="settings_reverse_magnetic_z">Зворотне магнітне Z</string>
     <string name="settings_magnetic_correction">Викор. магнітну корекцію</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">Коригує компас на різницю між магнітною та істинною півноччю</string>
     <string name="settings_view_direction">Обертати по горизонту</string>
@@ -589,7 +587,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">Згладжування</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">Стабільність</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">Послаблення</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Зворотна магнітна вісь Z</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Магнітна корекція</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Напрямок огляду</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Нагадування про точність компаса</string>

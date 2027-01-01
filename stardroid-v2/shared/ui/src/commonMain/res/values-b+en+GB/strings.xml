@@ -408,7 +408,6 @@
     <!-- tm:omitted name="settings_auto_dimness_classic" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_disable_gyro" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_disable_gyro_summary" reason="identical_to_source" -->
-    <!-- tm:omitted name="settings_classic_sensors_only" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_smoothing" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_smoothing_summary" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_steadiness" reason="identical_to_source" -->
@@ -424,7 +423,6 @@
     <!-- tm:omitted name="settings_ease_off_low" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_ease_off_medium" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_ease_off_high" reason="identical_to_source" -->
-    <!-- tm:omitted name="settings_reverse_magnetic_z" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_magnetic_correction" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_magnetic_correction_summary" reason="identical_to_source" -->
     <!-- tm:omitted name="settings_view_direction" reason="identical_to_source" -->
@@ -481,7 +479,6 @@
     <!-- tm:omitted name="diagnostics_smoothing" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_steadiness" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_ease_off" reason="identical_to_source" -->
-    <!-- tm:omitted name="diagnostics_reverse_magnetic_z" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_use_magnetic_correction_setting" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_view_direction_mode" reason="identical_to_source" -->
     <!-- tm:omitted name="diagnostics_compass_reminders" reason="identical_to_source" -->

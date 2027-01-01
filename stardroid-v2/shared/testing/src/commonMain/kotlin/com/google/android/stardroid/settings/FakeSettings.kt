@@ -220,14 +220,6 @@ class FakeSettings : Settings {
         easeOffState.value = level
     }
 
-    val reverseMagneticZState = MutableStateFlow(false)
-
-    override val reverseMagneticZ: Flow<Boolean> = reverseMagneticZState
-
-    override suspend fun setReverseMagneticZ(enabled: Boolean) {
-        reverseMagneticZState.value = enabled
-    }
-
     val useMagneticCorrectionState = MutableStateFlow(true)
 
     override val useMagneticCorrection: Flow<Boolean> = useMagneticCorrectionState

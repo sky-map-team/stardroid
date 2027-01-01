@@ -507,7 +507,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     نقشه را با استفاده از قطب‌نما و شتاب‌سنج به جای ژیروسکوپ جهت‌دهی کنید. اگر نقشه منحرف می‌شود یا ژیروسکوپ دستگاه شما درست کار نمی‌کند، این گزینه را امتحان کنید؛ دستگاه‌هایی که ژیروسکوپ ندارند به طور خودکار از این حسگرها استفاده می‌کنند.
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">فقط هنگام استفاده از حسگرهای قدیمی اعمال می‌شود</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">حسگر حرکتی روان</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     نمای آسمان را ثابت می‌کند. این ویژگی جدید است و برای تنظیم دقیق آن به طور پیش‌فرض فعال است. اگر متوجه تاخیر، لرزش یا مورد عجیبی شدید، خوشحال می‌شویم نظرات خود را با ما در میان بگذارید. اگر ترجیح می‌دهید از حسگر خام استفاده کنید، می‌توانید هر زمان آن را از اینجا خاموش کنید.
@@ -529,7 +528,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">کمی</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">متوسط</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">زیاد</string>
-    <string name="settings_reverse_magnetic_z">معکوس کردن حسگر مغناطیسی</string>
     <string name="settings_magnetic_correction">اصلاح با جهت‌نمای مغناطیسی</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">قطب‌نما را برای تفاوت بین شمال مغناطیسی و شمال واقعی تصحیح می‌کند</string>
     <string name="settings_view_direction">چرخش افق</string>
@@ -594,7 +592,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">هموارسازی</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">ثبات</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">کاهش تدریجی</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">معکوس کردن محور Z مغناطیسی</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">تصحیح مغناطیسی</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">جهت دید</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">یادآوری‌های دقت قطب‌نما</string>

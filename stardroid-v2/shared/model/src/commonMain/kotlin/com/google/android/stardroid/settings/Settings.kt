@@ -277,14 +277,6 @@ interface Settings {
     suspend fun setEaseOff(level: OneEuroEaseOff)
 
     /**
-     * Negate the magnetometer's Z axis before fusion (v1's `reverse_magnetic_z`) — a
-     * workaround for devices with a mis-mounted magnetometer.
-     */
-    val reverseMagneticZ: Flow<Boolean>
-
-    suspend fun setReverseMagneticZ(enabled: Boolean)
-
-    /**
      * Correct compass headings for local magnetic declination (v1's
      * `use_magnetic_correction`, on by default).
      */

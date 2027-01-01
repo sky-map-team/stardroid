@@ -434,7 +434,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     ジャイロスコープではなく、コンパスと加速度計を使用して地図を向けます。地図がずれたり、お使いのデバイスのジャイロが正常に動作しない場合は、これを試してください。ジャイロのないデバイスは、これらのセンサーを自動的に使用します。
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">レガシーセンサー使用時のみ適用されます</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">センサーの動きをスムーズにする</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     星空の表示を安定させます。これは新機能であり、調整中のためデフォルトでオンになっています。遅延、ちらつき、その他の異常にお気づきの際は、ぜひフィードバックをお寄せください。生のセンサーを使用したい場合は、いつでもここでオフにできます。
@@ -454,7 +453,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">少し</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">中程度</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">多く</string>
-    <string name="settings_reverse_magnetic_z">磁気センサーのZ軸を反転</string>
     <string name="settings_magnetic_correction">磁気補正機能を使用</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">磁北と真北の差をコンパスで補正します</string>
     <string name="settings_view_direction">方向を見る</string>
@@ -511,7 +509,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">スムージング</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">安定性</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">減衰</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">磁気Z軸を反転</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">磁気補正</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">視線方向</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">コンパス精度の通知</string>

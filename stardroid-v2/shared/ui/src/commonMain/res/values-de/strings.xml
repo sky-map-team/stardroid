@@ -510,7 +510,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     Richte die Karte mit Kompass und Beschleunigungssensor anstelle des Gyroskops aus. Probiere dies, wenn die Karte abdriftet oder der Gyro deines Handys nicht richtig funktioniert; Geräte ohne Gyro verwenden diese Sensoren automatisch.
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">Gilt nur, wenn ältere Sensoren verwendet werden</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">Sensorempfindlichkeit glätten</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     Beruhigt die Himmelsansicht. Dies ist neu und standardmäßig aktiviert, während wir sie optimieren – wenn dir Verzögerungen, Ruckler oder Auffälligkeiten auffallen, freuen wir uns über dein Feedback. Du sie hier jederzeit ausschalten, wenn du lieber die rohen Sensordaten verwenden möchtest.
@@ -532,7 +531,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">Etwas</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">Mäßig</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">Stark</string>
-    <string name="settings_reverse_magnetic_z">Magnetische Z-Achse invertieren</string>
     <string name="settings_magnetic_correction">Magnetische Korrektur verwenden</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">
     Korrigiert den Kompass für die Abweichung zwischen magnetischem und wahrem Norden
@@ -599,7 +597,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">Glättung</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">Stabilität</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">Abklingen</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Magnetische Z-Achse umkehren</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Magnetische Korrektur</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Blickrichtung</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Erinnerungen zur Kompassgenauigkeit</string>

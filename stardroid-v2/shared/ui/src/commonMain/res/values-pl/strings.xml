@@ -487,7 +487,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     Orientuj mapę za pomocą kompasu i akcelerometru zamiast żyroskopu. Wypróbuj to, jeśli mapa dryfuje lub żyroskop Twojego urządzenia działa nieprawidłowo; urządzenia bez żyroskopu używają tych czujników automatycznie.
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">Dotyczy tylko, gdy używane są starsze czujniki</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">Wygładź ruch czujnika</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     Stabilizuje widok nieba. Ta funkcja jest nowa i domyślnie włączona podczas dostrajania – jeśli zauważysz opóźnienia, drgania lub cokolwiek innego, chętnie poznamy Twoją opinię. Możesz ją w każdej chwili wyłączyć tutaj, jeśli wolisz korzystać z surowego odczytu czujników.
@@ -509,7 +508,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">Trochę</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">Umiarkowanie</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">Dużo</string>
-    <string name="settings_reverse_magnetic_z">Odwróć oś Z magnetometru</string>
     <string name="settings_magnetic_correction">Używaj poprawki magnetycznej</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">Koryguje kompas o różnicę między północą magnetyczną a geograficzną</string>
     <string name="settings_view_direction">Kierunek widzenia</string>
@@ -574,7 +572,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">Wygładzanie</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">Stabilność</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">Złagodzenie</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">Odwróć oś Z magnetyczną</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">Korekcja magnetyczna</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">Kierunek widzenia</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">Przypomnienia o dokładności kompasu</string>

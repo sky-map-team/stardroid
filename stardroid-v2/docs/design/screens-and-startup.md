@@ -54,7 +54,7 @@ DataStore-backed, Compose preference screens mirroring v1's four sections (contr
 appearance / sensors / other) with all v1 keys' semantics retained: object-info-on-tap (+
 auto mode), auto-level horizon, auto dimness, font size (→ `RenderState.labelScaleFactor`,
 D18), sky gradient toggle (→ `RenderState.skyGradient`), gyro disable, sensor speed/damping,
-reverse magnetic Z, magnetic correction toggle, manual compass adjustment, viewing direction
+magnetic correction toggle, manual compass adjustment, viewing direction
 (STANDARD/ROTATE90/TELESCOPE), rotate horizon, sound effects, analytics opt-in.
 `SettingsRepository` exposes typed Flows; consumers (`MapViewModel`, `OrientationSource`,
 `RenderConnector`) collect what they need — no `OnSharedPreferenceChangeListener` fan-out.

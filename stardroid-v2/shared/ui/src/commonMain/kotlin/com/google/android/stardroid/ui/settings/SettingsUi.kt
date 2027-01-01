@@ -73,7 +73,6 @@ import com.google.android.stardroid.ui.resources.settings_auto_level_horizon
 import com.google.android.stardroid.ui.resources.settings_auto_level_horizon_summary
 import com.google.android.stardroid.ui.resources.settings_back
 import com.google.android.stardroid.ui.resources.settings_cancel
-import com.google.android.stardroid.ui.resources.settings_classic_sensors_only
 import com.google.android.stardroid.ui.resources.settings_cloud_forecast
 import com.google.android.stardroid.ui.resources.settings_cloud_forecast_summary
 import com.google.android.stardroid.ui.resources.settings_diagnostics_summary
@@ -106,7 +105,6 @@ import com.google.android.stardroid.ui.resources.settings_renderer
 import com.google.android.stardroid.ui.resources.settings_renderer_gles1
 import com.google.android.stardroid.ui.resources.settings_renderer_gles3
 import com.google.android.stardroid.ui.resources.settings_renderer_summary
-import com.google.android.stardroid.ui.resources.settings_reverse_magnetic_z
 import com.google.android.stardroid.ui.resources.settings_section_appearance
 import com.google.android.stardroid.ui.resources.settings_section_controls
 import com.google.android.stardroid.ui.resources.settings_section_notifications
@@ -162,7 +160,6 @@ fun SettingsScreen(
     onOpenDiagnostics: (() -> Unit)?,
 ) {
     val state by viewModel.state.collectAsStateWithLifecycle()
-    val legacyPathActive by viewModel.legacyPathActive.collectAsStateWithLifecycle()
     val uriHandler = LocalUriHandler.current
     Scaffold(
         topBar = {
@@ -284,17 +281,6 @@ fun SettingsScreen(
                         selected = state.easeOff,
                         label = { easeOffLabel(it) },
                         onSelect = viewModel::setEaseOff,
-                    )
-                }
-                // Still legacy-path-only: the fused sensor never sees raw magnetometer data.
-                // Note the gate isn't `disableGyro` — a device with no rotation-vector sensor
-                // runs the legacy path with `disableGyro` false.
-                if (legacyPathActive) {
-                    SwitchRow(
-                        title = stringResource(Res.string.settings_reverse_magnetic_z),
-                        summary = stringResource(Res.string.settings_classic_sensors_only),
-                        checked = state.reverseMagneticZ,
-                        onCheckedChange = viewModel::setReverseMagneticZ,
                     )
                 }
                 if (viewModel.magneticCorrectionChoiceAvailable) {

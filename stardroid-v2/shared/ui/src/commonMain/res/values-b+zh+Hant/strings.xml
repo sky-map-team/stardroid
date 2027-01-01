@@ -428,7 +428,6 @@
     <string name="settings_auto_dimness_classic" translation_description="Screen dimming option: the hand-tuned brightness Sky Map used for its first 15 years">經典</string>
     <string name="settings_disable_gyro" translation_description="Preference title for switching from the gyroscope to the legacy compass + accelerometer sensor pipeline">使用舊版感測器</string>
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">使用指南針和加速計而非陀螺儀來指向地圖。如果地圖漂移或您裝置的陀螺儀出現異常，請嘗試此選項；沒有陀螺儀的裝置會自動使用這些感測器。</string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">僅適用於使用舊版感測器時</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">平滑感測器移動</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">平穩星空畫面。這是新功能，在我們調整期間預設為開啟——如果您注意到延遲、抖動或任何異常狀況，歡迎告訴我們。如果您偏好使用原始感應器，隨時可以在這裡將其關閉。</string>
     <string name="settings_steadiness" translation_description="Preference title for how much the sky view is steadied while the phone is held still">穩定度</string>
@@ -444,7 +443,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">少量</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">適中</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">大量</string>
-    <string name="settings_reverse_magnetic_z">磁場反向</string>
     <string name="settings_magnetic_correction">使用地磁校正</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">校正指南針以修正磁北與正北之間的差異</string>
     <string name="settings_view_direction">地平線旋轉</string>
@@ -501,7 +499,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">平滑化</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">穩定度</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">緩和速度</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">反轉磁場 Z 軸</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">磁偏角修正</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">觀看方向</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">指南針準確度提醒</string>

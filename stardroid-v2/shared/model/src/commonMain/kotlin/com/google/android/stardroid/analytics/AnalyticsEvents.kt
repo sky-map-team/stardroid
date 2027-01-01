@@ -289,6 +289,15 @@ object AnalyticsEvents {
     const val GALLERY_IMAGE_NAME = "image_name"
 
     // Sensor warnings.
+
+    /**
+     * Whether the magnetometer's Z axis agrees with the geomagnetic model: `normal`, `reversed`
+     * or `inconclusive`, at most once per process. Uses the `value` parameter, which is already
+     * a GA4 custom dimension.
+     */
+    const val MAGNETOMETER_Z_EVENT = "magnetometer_z_ev"
+    const val MAGNETOMETER_Z_VALUE = "value"
+
     const val NO_SENSORS_WARNING_EVENT = "no_sensors_warning_ev"
 
     // The low-accuracy compass snackbar (compass-expectations.md C3, C4). Dismissed carries the

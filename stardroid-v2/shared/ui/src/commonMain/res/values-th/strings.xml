@@ -463,7 +463,6 @@
     <string name="settings_disable_gyro_summary" translation_description="Explanation of the legacy sensors preference and when to use it">
     ใช้เข็มทิศและมาตรความเร่งในการเล็งแผนที่แทนไจโรสโคป ลองใช้วิธีนี้หากแผนที่เกิดการเคลื่อนหรือไจโรสโคปของอุปกรณ์ทำงานผิดปกติ โดยอุปกรณ์ที่ไม่มีไจโรสโคปจะใช้เซ็นเซอร์เหล่านี้โดยอัตโนมัติ
     </string>
-    <string name="settings_classic_sensors_only" translation_description="Summary noting a sensor preference only applies to the legacy non-gyroscope sensor path">ใช้ได้เฉพาะเมื่อใช้งานเซ็นเซอร์แบบเดิมเท่านั้น</string>
     <string name="settings_smoothing" translation_description="Preference title for the switch that turns sensor smoothing on or off">ทำให้การเคลื่อนไหวของเซนเซอร์ราบรื่นขึ้น</string>
     <string name="settings_smoothing_summary" translation_description="Explanation of the sensor smoothing switch: it steadies the sky view, is on by default during a beta trial, invites feedback, and explains how to turn it off">
     ช่วยให้มุมมองท้องฟ้ามีความนิ่งขึ้น ฟีเจอร์นี้ใหม่และเปิดใช้งานเป็นค่าเริ่มต้นระหว่างที่เรากำลังปรับแต่งอยู่ หากคุณพบอาการแลค กระตุก หรือความผิดปกติใดๆ เรายินดีรับฟังความคิดเห็นของคุณ คุณสามารถปิดการใช้งานได้ที่นี่ตลอดเวลาหากต้องการใช้เซ็นเซอร์ดิบ
@@ -485,7 +484,6 @@
     <string name="settings_ease_off_low" translation_description="Steadying relaxes a little when the phone moves">เล็กน้อย</string>
     <string name="settings_ease_off_medium" translation_description="Steadying relaxes a moderate amount when the phone moves">ปานกลาง</string>
     <string name="settings_ease_off_high" translation_description="Steadying relaxes a lot when the phone moves">มาก</string>
-    <string name="settings_reverse_magnetic_z">ย้อนกลับแกน Z แม่เหล็ก</string>
     <string name="settings_magnetic_correction">ใช้การแก้ไขแม่เหล็ก</string>
     <string name="settings_magnetic_correction_summary" translation_description="Summary for the magnetic correction preference">แก้ไขเข็มทิศสำหรับความแตกต่างระหว่างขั้วแม่เหล็กโลกและขั้วเหนือจริง</string>
     <string name="settings_view_direction">ทิศทางการมอง</string>
@@ -550,7 +548,6 @@
     <string name="diagnostics_smoothing" translation_description="Row label in the diagnostics screen for whether orientation smoothing is on">การทำให้ราบรื่น</string>
     <string name="diagnostics_steadiness" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's steadiness setting">ความนิ่ง</string>
     <string name="diagnostics_ease_off" translation_description="Row label in the diagnostics screen for the orientation smoothing filter's ease-off setting">ความเร็วในการคลาย</string>
-    <string name="diagnostics_reverse_magnetic_z" translation_description="Row label in the diagnostics screen for whether the magnetometer's Z axis is reversed">สลับแกน Z แม่เหล็ก</string>
     <string name="diagnostics_use_magnetic_correction_setting" translation_description="Row label in the diagnostics screen for whether magnetic declination correction is applied">การแก้ไขค่าแม่เหล็ก</string>
     <string name="diagnostics_view_direction_mode" translation_description="Row label in the diagnostics screen for which phone axis is treated as pointing at the sky">ทิศทางการมอง</string>
     <string name="diagnostics_compass_reminders" translation_description="Label of a switch in the diagnostics screen that turns on or off the notices shown on the sky map when the phone reports low compass accuracy">การแจ้งเตือนความแม่นยำของเข็มทิศ</string>

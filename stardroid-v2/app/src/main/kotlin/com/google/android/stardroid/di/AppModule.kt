@@ -39,6 +39,7 @@ import com.google.android.stardroid.search.SearchLists
 import com.google.android.stardroid.sensors.DisplayRotationBus
 import com.google.android.stardroid.sensors.GeomagneticDeclinationSource
 import com.google.android.stardroid.sensors.MagneticDeclinationSource
+import com.google.android.stardroid.sensors.MagnetometerZReporter
 import com.google.android.stardroid.sensors.OrientationSample
 import com.google.android.stardroid.sensors.OrientationSource
 import com.google.android.stardroid.sensors.SensorConfig
@@ -271,6 +272,19 @@ object AppModule {
 
     @Provides
     @Singleton
+    fun magnetometerZReporter(
+        application: Application,
+        locationController: LocationController,
+        analytics: Analytics,
+    ): MagnetometerZReporter =
+        MagnetometerZReporter(
+            application.getSystemService(SensorManager::class.java),
+            locationController,
+            analytics,
+        )
+
+    @Provides
+    @Singleton
     fun declinationSource(): MagneticDeclinationSource = GeomagneticDeclinationSource()
 
     /**
@@ -287,7 +301,6 @@ object AppModule {
         val sensorConfigs =
             combine(
                 settings.disableGyro,
-                settings.reverseMagneticZ,
                 settings.smoothingEnabled,
                 settings.steadiness,
                 settings.easeOff,

@@ -211,12 +211,6 @@ class DataStoreSettings(
         dataStore.edit { it[EASE_OFF] = level.name }
     }
 
-    override val reverseMagneticZ: Flow<Boolean> = boolean(REVERSE_MAGNETIC_Z, default = false)
-
-    override suspend fun setReverseMagneticZ(enabled: Boolean) {
-        dataStore.edit { it[REVERSE_MAGNETIC_Z] = enabled }
-    }
-
     override val useMagneticCorrection: Flow<Boolean> =
         boolean(USE_MAGNETIC_CORRECTION, default = true)
 
@@ -456,8 +450,6 @@ class DataStoreSettings(
         private val STEADINESS = stringPreferencesKey("sensor_steadiness")
 
         private val EASE_OFF = stringPreferencesKey("sensor_ease_off")
-
-        private val REVERSE_MAGNETIC_Z = booleanPreferencesKey("reverse_magnetic_z")
 
         private val USE_MAGNETIC_CORRECTION = booleanPreferencesKey("use_magnetic_correction")
 
