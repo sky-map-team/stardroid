@@ -21,7 +21,7 @@ reach your phone a little after that update.
 | Notifications (meteor showers, tonight's sky, satellite passes, eclipses) | Yes | Yes |
 | Home Screen widgets | Moon, Tonight, Countdown | Moon, Tonight, Countdown |
 | Lock Screen widgets | Moon, Tonight | No |
-| Through-the-camera (AR) mode | Not yet | In testing, not yet released |
+| Through-the-camera (AR) mode | Built, not yet released | In testing, not yet released |
 | Share a picture of the sky | Not yet | In testing, not yet released |
 | News and announcements from the Sky Map team | When you open the app | Notification, widget and when you open the app |
 | Compass and grid labels in your language | Yes | Yes |
@@ -112,11 +112,20 @@ for an app you don't use daily that can be rarely. So the iPhone app also fetche
 it if its data is more than about three days old. Pass times are hidden once the data is too old
 to be precise, on both platforms.
 
+## Through the camera
+
+**AR mode** (the sky drawn over the camera view) is built on both platforms. It is switched off on
+both for now, and the plan is to switch them on for both at once. It works the same way, with
+these differences:
+
+- **Zoom.** The iPhone's zoom reaches the ultra-wide lens on phones that have one, and the map's
+  zoom follows each lens.
+- **Heat.** An iPhone that gets too hot turns AR mode off and says so.
+
 ## Features that reached Android first
 
-- **AR mode** (the sky drawn over the camera view) and **sharing a picture of the sky** are built
-  on Android and being tested there. They aren't public on either platform yet, and the plan is
-  to release them on both at once.
+- **Sharing a picture of the sky** is built on Android and being tested there. It isn't public
+  on either platform yet.
 - **Compass and grid labels** (North, Zenith, Ecliptic and so on) follow your language on both
   platforms, as do planet names and object names.
 

@@ -124,6 +124,4 @@
     <string name="channel_digest_description" translation_description="Description of the tonight-digest notification channel in the system\'s notification settings">One evening summary, skipped on quiet nights</string>
     <string name="notif_action_mute_showers" translation_description="Notification action button that opens the system toggle for the meteor-shower channel">Mute showers</string>
     <!-- Layers sheet: per-layer parameters (D87). -->
-    <string name="ar_align_hint" translation_description="Banner on first use of through-camera mode, explaining the gesture that lines the drawn sky up with the camera picture">Sky not lined up with the camera? Drag with two fingers to move it.</string>
-    <string name="ar_align_hint_dismiss" translation_description="Button that closes the alignment gesture banner">Got it</string>
 </resources>

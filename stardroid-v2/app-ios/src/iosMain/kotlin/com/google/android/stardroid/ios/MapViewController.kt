@@ -47,6 +47,7 @@ import platform.Metal.MTLPixelFormatBGRA8Unorm
 import platform.MetalKit.MTKView
 import platform.MetalKit.MTKViewDelegateProtocol
 import platform.QuartzCore.CADisplayLink
+import platform.UIKit.UIColor
 import platform.UIKit.UIDevice
 import platform.UIKit.UIDeviceOrientationDidChangeNotification
 import platform.UIKit.UIGestureRecognizer
@@ -59,6 +60,7 @@ import platform.UIKit.UIPinchGestureRecognizer
 import platform.UIKit.UIRotationGestureRecognizer
 import platform.UIKit.UIScreen
 import platform.UIKit.UITapGestureRecognizer
+import platform.UIKit.UIView
 import platform.UIKit.UIViewController
 import platform.darwin.NSObject
 import platform.darwin.dispatch_async
@@ -79,6 +81,9 @@ class MapViewController(
 ) {
     private val device = MTLCreateSystemDefaultDevice() ?: error("this device has no Metal GPU")
     private val view = MTKView(CGRectZero.readValue(), device)
+
+    // Bottom to top: the camera preview (inserted while it is on), this Metal view, then Compose.
+    private val container = UIView(frame = CGRectZero.readValue())
     private val renderer =
         MetalSkyRenderer(
             device,
@@ -98,10 +103,17 @@ class MapViewController(
 
     val viewController: UIViewController = HostViewController()
 
+    /** Where through-camera mode's preview goes. */
+    val cameraTarget = ArPreviewTarget(container) { graph.displayRotation.rotation }
+
+    /** Called after a layout or a turn, for the camera's preview to follow. */
+    var onLayout: (() -> Unit)? = null
+
     /** Keeps [IosAppGraph.displayRotation] current (layout alone misses a 180° turn). */
     private inner class HostViewController : UIViewController(nibName = null, bundle = null) {
         override fun viewDidLayoutSubviews() {
             super.viewDidLayoutSubviews()
+            this@MapViewController.view.setFrame(container.bounds)
             refreshDisplayRotation()
         }
     }
@@ -109,6 +121,15 @@ class MapViewController(
     private fun refreshDisplayRotation() {
         val scene = view.window?.windowScene ?: return
         graph.displayRotation.rotation = DisplayRotation.from(scene.interfaceOrientation)
+        onLayout?.invoke()
+    }
+
+    /** Lets what is behind the map show through, while the camera layer is on. */
+    fun setSeeThrough(on: Boolean) {
+        view.setOpaque(!on)
+        view.layer.setOpaque(!on)
+        view.backgroundColor = if (on) UIColor.clearColor else UIColor.blackColor
+        requestFrame()
     }
 
     /** For Diagnostics' Graphics rows; the limits hold on every GPU iOS 15 runs on (A11+). */
@@ -165,7 +186,10 @@ class MapViewController(
             it.delegate = gestures
             view.addGestureRecognizer(it)
         }
-        viewController.view = view
+        container.backgroundColor = UIColor.blackColor
+        container.clipsToBounds = true
+        container.addSubview(view)
+        viewController.view = container
 
         val binder = RenderBinder(Redrawing(renderer))
         binder.bindCamera(scope, mapViewModel.camera)
@@ -291,7 +315,7 @@ class MapViewController(
         fun pinch(recognizer: UIPinchGestureRecognizer) {
             mapViewModel.onStretch(recognizer.scale.toFloat())
             recognizer.scale = 1.0
-            if (recognizer.state == UIGestureRecognizerStateEnded) mapViewModel.onGestureEnd()
+            endGestureIfOver(recognizer)
         }
 
         @ObjCAction
@@ -299,7 +323,16 @@ class MapViewController(
             // UIKit's rotation is clockwise-positive on screen, as the ViewModel expects.
             mapViewModel.onRotate((recognizer.rotation * 180.0 / PI).toFloat())
             recognizer.rotation = 0.0
-            if (recognizer.state == UIGestureRecognizerStateEnded) mapViewModel.onGestureEnd()
+            endGestureIfOver(recognizer)
+        }
+
+        // A cancelled pinch left open would go on blocking alignment.
+        private fun endGestureIfOver(recognizer: UIGestureRecognizer) {
+            when (recognizer.state) {
+                UIGestureRecognizerStateEnded, UIGestureRecognizerStateCancelled ->
+                    mapViewModel.onGestureEnd()
+                else -> Unit
+            }
         }
 
         // The last single tap, for spotting a double: the tap recognizer fires on every tap, so
