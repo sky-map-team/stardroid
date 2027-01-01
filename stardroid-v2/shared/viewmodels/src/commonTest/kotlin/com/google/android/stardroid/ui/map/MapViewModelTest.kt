@@ -1257,15 +1257,15 @@ class MapViewModelTest {
             vm.onArCameraReady(AR_SPECS)
             runCurrent()
 
-            // 40° over 1000 px → 0.04°/px. The first 20 px is inside the 30 px slop and dropped;
-            // the next 20 clears it; coming back 30 still counts.
-            vm.onDrag(-20f, 0f, 1000, pointerCount = 2)
-            vm.onDrag(-20f, 0f, 1000, pointerCount = 2)
-            vm.onDrag(30f, 0f, 1000, pointerCount = 2)
+            // 40° over 1000 px → 0.04°/px. The first 40 px is inside the 60 px slop and dropped;
+            // the next 40 clears it; coming back 60 still counts.
+            vm.onDrag(-40f, 0f, 1000, pointerCount = 2)
+            vm.onDrag(-40f, 0f, 1000, pointerCount = 2)
+            vm.onDrag(60f, 0f, 1000, pointerCount = 2)
             vm.onGestureEnd()
             runCurrent()
 
-            assertThat(settings.sensorAzimuthAdjustmentState.value).isWithin(1e-9).of(-0.4)
+            assertThat(settings.sensorAzimuthAdjustmentState.value).isWithin(1e-9).of(-0.8)
             assertThat(settings.arAlignHintSeenState.value).isTrue()
         }
 
@@ -1293,6 +1293,79 @@ class MapViewModelTest {
             assertThat(settings.sensorAzimuthAdjustmentState.value).isEqualTo(0.0)
             assertThat(settings.sensorAltitudeAdjustmentState.value).isEqualTo(0.0)
             assertThat(receipts).isEmpty()
+        }
+
+    @Test
+    fun `a pinch whose centre wanders does not align`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.setArMode(true)
+            vm.onArCameraReady(AR_SPECS)
+            runCurrent()
+
+            vm.onStretch(1.1f)
+            vm.onDrag(-200f, 100f, 1000, pointerCount = 2)
+            vm.onStretch(1.1f)
+            vm.onGestureEnd()
+            runCurrent()
+
+            assertThat(settings.sensorAzimuthAdjustmentState.value).isEqualTo(0.0)
+            assertThat(settings.sensorAltitudeAdjustmentState.value).isEqualTo(0.0)
+            assertThat(vm.arZoomRatio.value).isWithin(1e-6).of(1.21)
+        }
+
+    @Test
+    fun `a pinch that builds up slowly stays a pinch once past its threshold`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.setArMode(true)
+            vm.onArCameraReady(AR_SPECS)
+            runCurrent()
+
+            vm.onStretch(1.05f)
+            vm.onDrag(-40f, 0f, 1000, pointerCount = 2)
+            vm.onStretch(1.05f)
+            vm.onDrag(-200f, 0f, 1000, pointerCount = 2)
+            vm.onGestureEnd()
+            runCurrent()
+
+            assertThat(settings.sensorAzimuthAdjustmentState.value).isEqualTo(0.0)
+        }
+
+    @Test
+    fun `a new touch forgets a gesture that never ended`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.setArMode(true)
+            vm.onArCameraReady(AR_SPECS)
+            runCurrent()
+
+            vm.onStretch(1.5f)
+            vm.onGestureStart()
+            vm.onDrag(-200f, 0f, 1000, pointerCount = 2)
+            vm.onGestureEnd()
+            runCurrent()
+
+            assertThat(settings.sensorAzimuthAdjustmentState.value).isNotEqualTo(0.0)
+        }
+
+    @Test
+    fun `an alignment drag does not zoom`() =
+        testScope.runCurrentTest {
+            val vm = viewModel()
+            vm.setArMode(true)
+            vm.onArCameraReady(AR_SPECS)
+            runCurrent()
+
+            // Some spread before the drag is recognised is given back.
+            vm.onStretch(1.05f)
+            vm.onDrag(-100f, 0f, 1000, pointerCount = 2)
+            vm.onStretch(1.5f)
+            vm.onGestureEnd()
+            runCurrent()
+
+            assertThat(vm.arZoomRatio.value).isWithin(TOL).of(1.0)
+            assertThat(settings.sensorAzimuthAdjustmentState.value).isNotEqualTo(0.0)
         }
 
     @Test
