@@ -697,12 +697,12 @@ class MapViewModel(
     /** The exposure index the hardware edge applies. */
     val arExposureIndex: StateFlow<Int> = _arExposureIndex.asStateFlow()
 
-    /** Map FOV = camera FOV / zoom ratio while the lock is engaged (D64). */
+    /** Holds the map FOV to the zoomed camera's while the lock is engaged (D64). */
     private fun applyArFov() {
         if (!_arMode.value) return
         val baseFov = arSpecs.value?.shortSideFovDeg ?: return
         val cam = _camera.value
-        val fov = (baseFov / _arZoomRatio.value).coerceIn(MIN_FOV_DEG, MAX_FOV_DEG)
+        val fov = zoomedFovDeg(baseFov, _arZoomRatio.value).coerceIn(MIN_FOV_DEG, MAX_FOV_DEG)
         _camera.value = SkyCamera(cam.lineOfSight, cam.up, fov)
     }
 
