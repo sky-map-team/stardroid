@@ -44,6 +44,7 @@ the two ever drift.
 
 | Document | Purpose | Decision |
 |---|---|---|
+| [design/location-map-proxy.md](design/location-map-proxy.md) | The location sheet's map through our caching proxy: shared coarse images, pin placed on the device | PROPOSED |
 | [design/solar-system-imagery.md](design/solar-system-imagery.md) | Solar-system disc quality, true angular size, procedural phases, Saturn's rings, Jupiter's moons | D85–D88 and D91 implemented (PRs #104–#107); D89 deferred |
 | [design/data-packs.md](design/data-packs.md) | Downloadable data/image packs — format, storage, delivery, image-resolver seam | D79 (design accepted, implementation not scheduled) |
 | [design/localization.md](design/localization.md) | String chunking, v1 translation reuse, and what the Room catalog changes about i18n | undecided; the groundwork half shipped as D78 |
