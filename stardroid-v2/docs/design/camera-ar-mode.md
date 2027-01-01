@@ -128,8 +128,9 @@ plane. The tuning knobs are on the map side, and matter more than they sound:
   is ≈ 45–50° — pleasingly close to the map's `INITIAL_FOV_DEG = 45`.
 - While the layer is on, the map's FOV is **locked to the camera's**: pinch drives CameraX
   `zoomRatio` (digital zoom, possibly lens switching on multi-camera devices), and the map
-  FOV follows `zoomState` (`fov ≈ baseFov / zoomRatio`, or exact per-lens recompute when
-  the active lens changes). Restore the user's previous map FOV when the layer turns off.
+  FOV follows `zoomState` (`tan(fov/2) = tan(baseFov/2) / zoomRatio`, or exact per-lens
+  recompute when the active lens changes; zoom divides the tangent, not the angle). Restore the user's previous map FOV when the layer turns
+  off.
 - Consequence to accept: in AR mode the zoom *range* is the camera's (~0.5×–8× typical),
   far narrower than the map's 0.5°–90°. Fine — you can't point a camera at a 90° sky
   anyway.

@@ -193,10 +193,10 @@ object ArStampFormat {
     private fun mapLines(map: ArStampMap): List<String> {
         val pxPerDeg = min(map.widthPx, map.heightPx) / map.fovDeg
         val lens = map.lensFovDeg?.let { fixed(it, 1) } ?: "none"
-        val expected = map.lensFovDeg?.let { fixed(it / map.zoomRequested, 1) } ?: "-"
+        val expected = map.lensFovDeg?.let { fixed(zoomedFovDeg(it, map.zoomRequested), 1) } ?: "-"
         return listOf(
             "map fov ${fixed(map.fovDeg, 1)} lens@1x $lens zoom ${fixed(map.zoomRequested, 2)}",
-            "map fov expected lens/zoom=$expected  ${map.widthPx}x${map.heightPx} " +
+            "map fov expected $expected  ${map.widthPx}x${map.heightPx} " +
                 "${fixed(pxPerDeg, 1)}px/deg",
         )
     }
