@@ -9,6 +9,8 @@
 
 package com.google.android.stardroid.share
 
+import android.content.ActivityNotFoundException
+import android.content.ClipData
 import android.content.ContentValues
 import android.content.Context
 import android.content.Intent
@@ -208,6 +210,43 @@ object SkyShare {
                 )
             }
         sendUri(context, uri)
+    }
+
+    /**
+     * Opens an email to [address] with [bitmap] attached, for testers helping tune AR. The
+     * selector limits the choice to mail apps. False if there is none.
+     */
+    suspend fun sendToDeveloper(
+        context: Context,
+        bitmap: Bitmap,
+        address: String,
+        subject: String,
+    ): Boolean {
+        val uri =
+            withContext(Dispatchers.IO) {
+                val dir = File(context.cacheDir, SHARE_DIR).apply { mkdirs() }
+                // Its own name: a later share must not overwrite it before the mail app sends it.
+                val file = File(dir, SHARE_DEVELOPER_FILE)
+                file.outputStream().use { bitmap.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                FileProvider.getUriForFile(context, "${context.packageName}.fileprovider", file)
+            }
+        val send =
+            Intent(Intent.ACTION_SEND).apply {
+                type = "image/png"
+                putExtra(Intent.EXTRA_EMAIL, arrayOf(address))
+                putExtra(Intent.EXTRA_SUBJECT, subject)
+                putExtra(Intent.EXTRA_STREAM, uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                clipData = ClipData.newRawUri(null, uri)
+                selector = Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"))
+            }
+        return try {
+            context.startActivity(send)
+            true
+        } catch (e: ActivityNotFoundException) {
+            Log.w(TAG, "No mail app", e)
+            false
+        }
     }
 
     /** Launches the system share sheet for an image already at [uri]. */
@@ -523,6 +562,7 @@ object SkyShare {
     private const val MONOSPACE_ADVANCE = 0.6f
     private const val SHARE_DIR = "share"
     private const val SHARE_FILE = "sky_map.png"
+    private const val SHARE_DEVELOPER_FILE = "sky_map_developer.png"
 
     /**
      * Longest edge of a capture before compositing (audit-2026-08 M5).

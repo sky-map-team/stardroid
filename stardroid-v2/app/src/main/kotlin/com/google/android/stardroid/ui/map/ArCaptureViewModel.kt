@@ -27,4 +27,7 @@ class ArCaptureViewModel : ViewModel() {
 
     // Never recycled here: the layout sheet may still be drawing them (see SkyShare).
     var shareLayouts by mutableStateOf<SkyShare.ShareLayouts?>(null)
+
+    // Whether shareLayouts carry the debug stamp, which is what makes them worth sending us.
+    var stamped by mutableStateOf(false)
 }
