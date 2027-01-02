@@ -1,9 +1,9 @@
 # Detailed Design: Launching Through-Camera (AR) Mode on Android and iOS
 
 **Status: PARTLY BUILT, not launched.** iOS has AR mode: the shared camera math, the layering and
-the camera edge (slices 2, 3 and 4), with `CAMERA_AR` off by default on both platforms. It has had
-a first try on an iPhone 13; most of the device checks remain (§4.7). Sharing on
-iOS is not built. Decision numbers are unassigned.
+the camera edge (slices 2, 3 and 4), and sharing (slice 6), with `CAMERA_AR` and `SHARE_SKY` off by
+default on both platforms. The camera has had a first try on an iPhone 13; most of the device
+checks remain, and all of sharing's (§4.7). Decision numbers are unassigned.
 
 [camera-ar-mode.md](camera-ar-mode.md) designed AR mode, drag-to-align and share, and all four
 slices are built on Android behind `CAMERA_AR` and `SHARE_SKY`, both off. This doc covers what
@@ -19,11 +19,11 @@ unchanged from the original design.
 | AR state, controls, alignment logic | Shared: `ArState`, `ArControls`, `MapViewModel`, `MapScreen` hooks (`hasArCamera`, `hasCameraPermission`, `onRequestCameraPermission`, `onShareSky`) | Shared; `IosArMode` supplies the camera |
 | Camera edge | `SkyCameraPreview` (CameraX): preview, zoom, exposure, still | **Built**: `AvArCamera` (AVFoundation); partly tried on a device |
 | Camera FOV | `cameraShortSideFovDeg`, from sensor geometry | **Built**: per lens, from the format's FOV; not measured |
-| Share | `SkyShare` (PixelCopy, `FileProvider`) in `app/`; `ShareCompositor` and `ShareLayoutSheet` are shared | **None** |
+| Share | `SkyShare` (PixelCopy, `FileProvider`) in `app/`; `ShareCompositor` and `ShareLayoutSheet` are shared | **Built**: `SkySharing`, over the same compositor and sheet; not tried on a device |
 | Drag-to-align | Built; keys `sensorAzimuthAdjustmentDeg`, `sensorAltitudeAdjustmentDeg` | Works; the keys are shared |
-| Flags | `CAMERA_AR`, `SHARE_SKY` default false | `CAMERA_AR` default false and server-controlled; `SHARE_SKY` stays off until sharing is built |
+| Flags | `CAMERA_AR`, `SHARE_SKY` default false | The same, both server-controlled |
 
-So what iOS still lacks is the share path.
+What iOS still lacks is checking on a phone.
 
 ## 2. Principles
 
@@ -170,20 +170,30 @@ The share path splits into shared geometry and platform capture.
 
 | Step | Where |
 |---|---|
-| Output size and crop (`shareScaledSize`, `centerCrop`) | Move to common (pure) |
+| Output size and crop (`shareScaledSize`, `centerCrop`) | Common (pure) |
 | Layout sheet (overlay or side by side, with thumbnails) | **Moved** to `shared/ui` |
-| Capture the map with alpha | Android: `PixelCopy`. iOS: render the current scene offscreen with the Metal renderer (the offscreen path the render tests already use) and read it back |
+| Capture the map with alpha | Android: `PixelCopy`. iOS: `MetalSkyRenderer.snapshot` draws the current scene offscreen, without the scrim, and reads it back |
 | Capture the camera still | Android: `ImageCapture`. iOS: `AVCapturePhotoOutput` |
-| Composite the layouts and footer | **Built**, and Android uses it: `ShareCompositor`, common code drawing into a Compose `ImageBitmap`, one compositor for both platforms (decided; the alternative was a Canvas and a Core Graphics compositor) |
-| Encode and send | Android: `FileProvider` and `ACTION_SEND`. iOS: write to a temporary file and present `UIActivityViewController` |
+| Composite the layouts and footer | **Built**, and both apps use it: `ShareCompositor`, common code drawing into a Compose `ImageBitmap`, one compositor for both platforms (decided; the alternative was a Canvas and a Core Graphics compositor) |
+| Encode and send | Android: `FileProvider` and `ACTION_SEND`. iOS: PNG to `UIActivityViewController`, as the Tonight share does |
 
 - **One compositor**, so the two apps cannot drift in how a shared image looks. Encoding stays
   per platform.
 - **Footer:** the same brand strip and `getskymap.app` link as Android (D110). The brand icon is
   already classified in `ASSET-LICENSES.txt`; check the iOS bundle uses the same file.
 - **Metadata:** re-encode from the pixel data so the file carries no EXIF and no location.
-- **Photos permission:** none needed. The share sheet's Save Image action is handled by the
-  system.
+- **Sending and saving.** With Settings → Sharing on, iOS only sends: the share sheet's Save Image
+  does any saving, where Android always saves a copy first. With it off, the shutter stays and the
+  picked layout goes straight to Photos, as Android's goes to Pictures, with no share sheet and no
+  `share_sky` event. If the camera fails then, the map alone is not offered either.
+- **Photos permission:** to add only (`PHAccessLevelAddOnly`), asked by Save Image or the first
+  direct save. Without `NSPhotoLibraryAddUsageDescription` the share sheet hides Save Image and a
+  direct save crashes the app. A refusal points to Settings.
+- **Dark sky.** With the exposure slider untouched and the preview nearly black, the still borrows
+  the top of the exposure range for a moment, as on Android.
+- **The photo callback** goes through a plain Objective-C delegate, like the video frames
+  (`sampleForwarder.def`): the output holds it weakly, which can deadlock with a Kotlin object. The
+  photo is decoded at share size, since a 48-megapixel decode can get the app killed.
 - The shutter sound on a still photo is legally required in some regions, so do not try to
   silence it.
 
@@ -218,6 +228,10 @@ To check on an iPhone, none of which a simulator can show:
   grey. Find out how much the upper end adds on a dark sky, and with a streetlight in frame, before
   choosing a limit;
 - an iPad, whose windows can sit crossways to the interface;
+- **sharing:** the still lines up with the preview in every orientation and at each lens, a dark
+  sky's borrowed exposure settles in time (600 ms), Save Image works, the file has no location or
+  camera data, and with Sharing off the picture is saved, or a refusal is reported. Take a good
+  many in one session, watching for a freeze;
 - closing one of two iPad windows with AR on: the camera indicator must go out (this relies on
   Compose disposing the composition when the scene goes).
 
@@ -261,7 +275,7 @@ Both stores' builds ship with AR **dark**, then one Remote Config change turns i
 | 3 | Layering spike: Compose over transparent Metal over `AVCaptureVideoPreviewLayer` | iOS | **Done** on the simulator; confirm with the real layer |
 | 4 | iOS camera edge: permission, lifecycle, zoom lock, exposure | iOS | **Built**; needs a device (§4.7) |
 | 5 | Device FOV measurement and sign-off | Both | §3.5, §4.3 |
-| 6 | Share: common geometry, layout sheet and compositor, then iOS capture and send | Shared, iOS | Common part **built**, and Android uses it; iOS capture and send are left |
+| 6 | Share: common geometry, layout sheet and compositor, then iOS capture and send | Shared, iOS | **Built**; iOS needs a device (§4.7) |
 | 7 | Copy, translations, listings, privacy forms | Both | `tm translate` is the maintainer's call |
 | 8 | Launch day and flag removal | Both | §5 |
 
@@ -281,13 +295,14 @@ Slice 1 and 2 are Android-side refactors with no visible change and should merge
 
 ## 8. Privacy checklist
 
-Done with iOS AR mode, since `AGENTS.md` wants it in the change that adds the permission: the
-policy and `permissions_notice_ios` are updated, and `TERMS.md` §3 (no data reaches us) and
-`PrivacyInfo.xcprivacy` (nothing collected, no new required-reason API) needed no change.
+Done with iOS AR mode and again with iOS sharing, since `AGENTS.md` wants it in the change that adds
+the permission: the policy and `permissions_notice_ios` cover the camera and adding to Photos, and
+`TERMS.md` §3 (no data reaches us) and `PrivacyInfo.xcprivacy` (nothing collected, no new
+required-reason API) needed no change.
 
 Left for the launch change: look at the live App Store privacy answers and Play Data safety form
 (neither should need a change, as nothing is collected), recheck all of the above if what ships
-differs, such as §3.3's analytics or iOS sharing, and say in the PR that you checked.
+differs, such as §3.3's analytics, and say in the PR that you checked.
 
 ## 9. Decisions and open questions
 

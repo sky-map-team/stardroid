@@ -31,7 +31,6 @@
     <!-- Through-camera (AR) mode (camera-ar-mode.md, D64). -->
     <string name="share_chooser_title_neutral" translation_description="Title of the system share sheet when sharing something that is not a sky image, such as the Tonight card.">Share</string>
     <string name="photo_saved_message" translation_description="Snackbar shown after a photo of the sky was saved to the device\'s Pictures folder.">Saved to Pictures</string>
-    <string name="photo_save_failed_message" translation_description="Snackbar shown when saving a photo of the sky to the device\'s Pictures folder failed.">Couldn\'t save the photo — try again</string>
     <!-- Beta testing tool, shown only with the AR debug stamp; English on purpose. -->
     <string name="share_to_developer" translatable="false">Send to developer</string>
     <string name="share_to_developer_note" translatable="false">Help improve AR: email us this side-by-side picture. It shows your surroundings, and its small print shows your phone model and when and which way it pointed, which can reveal roughly where you were.</string>

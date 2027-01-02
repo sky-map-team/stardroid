@@ -212,6 +212,15 @@ private fun SkyMapScreen(
     }
     val shareMessage = formattedStringResource(Res.string.support_share_message, shareLink())
     val sharingEnabled = settingsViewModel.state.collectAsState().value.sharing
+    val skySharing =
+        rememberSkySharing(
+            map,
+            ar,
+            mapViewModel,
+            snackbarHostState,
+            sharingEnabled,
+            onOpenAppSettings,
+        )
     val tonightShare =
         remember(experiments, sharingEnabled) {
             if (sharingEnabled && experiments.isEnabled(Experiment.SHARE_OBJECT)) {
@@ -276,8 +285,12 @@ private fun SkyMapScreen(
                 onRequestLocationPermission = null,
                 onRequestAutoLocation = onRequestAutoLocation,
                 onOpenAppSettings = onOpenAppSettings,
-                covered = covered,
+                covered = covered || skySharing.layouts != null,
                 onIdleChanged = { mapIdle = it },
+                // Offered with Sharing off too: the picture is then only saved.
+                onShareSky =
+                    skySharing::start.takeIf { experiments.isEnabled(Experiment.SHARE_SKY) },
+                shareBusy = skySharing.capturing,
                 hasArCamera = ar.available,
                 hasCameraPermission = ar::hasPermission,
                 onRequestCameraPermission = ar::requestPermission,
@@ -298,6 +311,7 @@ private fun SkyMapScreen(
                     )
                 }
             }
+            if (!covered) SkySharingSheet(skySharing, sharingEnabled)
             if (showWidgetsExplainer) {
                 WidgetsExplainerSheet(onDismiss = { showWidgetsExplainer = false })
             }
@@ -470,7 +484,7 @@ private fun SkyMapScreen(
             // an open here, so also only over the bare map: a tap outside it dismisses for good.
             val tonightShowing by tonightViewModel.visible.collectAsState()
             val announceable =
-                !covered && mapIdle && !tonightShowing && !showBanner &&
+                !covered && mapIdle && !skySharing.inProgress && !tonightShowing && !showBanner &&
                     current?.needsWhatsNew == false
             val readyOpen by announcementViewModel.readyOpen.collectAsState()
             LaunchedEffect(announceable, readyOpen) {

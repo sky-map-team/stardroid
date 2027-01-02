@@ -135,11 +135,14 @@ fun sendDiagnosticsReport(
     }
 }
 
-internal fun shareText(text: String) = presentShareSheet(listOf(text))
+internal fun shareText(text: String) {
+    presentShareSheet(listOf(text))
+}
 
+/** Returns the sheet, or null if there is nothing to show it over. */
 @OptIn(ExperimentalForeignApi::class)
-internal fun presentShareSheet(items: List<Any>) {
-    val top = topViewController() ?: return
+internal fun presentShareSheet(items: List<Any>): UIViewController? {
+    val top = topViewController() ?: return null
     val sheet = UIActivityViewController(items, null)
     // An iPad shows the sheet as a popover, which needs an anchor. Centre it with no arrow, since
     // the tapped control isn't known here.
@@ -150,6 +153,7 @@ internal fun presentShareSheet(items: List<Any>) {
         popover.permittedArrowDirections = 0uL
     }
     top.presentViewController(sheet, animated = true, completion = null)
+    return sheet
 }
 
 internal fun topViewController(): UIViewController? {

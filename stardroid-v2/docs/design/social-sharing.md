@@ -14,7 +14,7 @@ This builds on two existing designs and does not replace them:
 **The sharing switch.** Settings → Sharing (`Settings.sharingEnabled`, default on) turns off the
 Tonight/info-card share and the AR photo's share sheet; the support page's "share the app" stays.
 Off, the buttons are hidden and the AR shutter still takes the photo and saves it to Pictures
-without opening a share sheet. **Every new share feature must honour it**, alongside its
+(Photos on iOS) without opening a share sheet. **Every new share feature must honour it**, alongside its
 experiment flag.
 
 ## 1. What exists, what is missing

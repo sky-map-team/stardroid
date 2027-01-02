@@ -26,25 +26,31 @@ import kotlin.math.sin
 // flags to turn on, comma-separated. Compiled for the simulator only.
 private const val EXPERIMENTS_VARIABLE = "SKYMAP_EXPERIMENTS"
 
-private val forcedOn: Set<String> by lazy {
+private val forcedOn: Set<String>? by lazy {
     val value = NSProcessInfo.processInfo.environment[EXPERIMENTS_VARIABLE] as? String
-    value?.split(',')?.toSet().orEmpty()
+    value?.split(',')?.toSet()
 }
 
 internal actual fun createArCamera(): IosArCamera = FakeArCamera()
 
 internal actual fun flagSourceForTarget(source: FlagSource): FlagSource =
-    if (forcedOn.isEmpty()) source else ForcedFlags(source)
+    if (forcedOn == null) source else ForcedFlags(source, forcedOn.orEmpty())
 
 // AR needs sensors, so forcing it on also holds an imaginary phone up at the sky.
 internal actual fun orientationSourceForTarget(source: OrientationSource): OrientationSource =
-    if (Experiment.CAMERA_AR.key in forcedOn && !source.available) HeldStill else source
+    if (Experiment.CAMERA_AR.key in forcedOn.orEmpty() && !source.available) HeldStill else source
 
 private class ForcedFlags(
     private val real: FlagSource,
+    private val on: Set<String>,
 ) : FlagSource by real {
+    // With the variable set, even empty, the live server has no say in the camera's own flags.
     override fun serverValue(key: String): Boolean? =
-        if (key in forcedOn) true else real.serverValue(key)
+        when (key) {
+            in on -> true
+            Experiment.CAMERA_AR.key, Experiment.SHARE_SKY.key -> null
+            else -> real.serverValue(key)
+        }
 }
 
 /** An upright phone with its back to the north, tipped 30° up. */

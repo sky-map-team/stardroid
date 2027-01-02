@@ -9,20 +9,16 @@
 
 package com.google.android.stardroid.ios
 
+import com.google.android.stardroid.ios.objc.SMMakePhotoForwarder
 import com.google.android.stardroid.ios.objc.SMMakeSampleForwarder
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.cinterop.UByteVar
 import kotlinx.cinterop.get
 import kotlinx.cinterop.reinterpret
-import platform.AVFoundation.AVCapturePhoto
+import kotlinx.coroutines.CompletableDeferred
 import platform.AVFoundation.AVCapturePhotoCaptureDelegateProtocol
-import platform.AVFoundation.AVCapturePhotoOutput
-import platform.AVFoundation.AVCaptureResolvedPhotoSettings
 import platform.AVFoundation.AVCaptureVideoDataOutput
 import platform.AVFoundation.AVCaptureVideoDataOutputSampleBufferDelegateProtocol
-import platform.AVFoundation.fileDataRepresentation
-import platform.CoreFoundation.CFRetain
-import platform.CoreFoundation.CFStringRef
 import platform.CoreMedia.CMSampleBufferGetImageBuffer
 import platform.CoreMedia.CMSampleBufferRef
 import platform.CoreVideo.CVPixelBufferGetBaseAddressOfPlane
@@ -35,41 +31,28 @@ import platform.CoreVideo.kCVPixelBufferLock_ReadOnly
 import platform.CoreVideo.kCVPixelBufferPixelFormatTypeKey
 import platform.CoreVideo.kCVPixelFormatType_420YpCbCr8BiPlanarFullRange
 import platform.CoreVideo.kCVReturnSuccess
-import platform.Foundation.CFBridgingRelease
 import platform.Foundation.NSData
-import platform.Foundation.NSError
 import platform.Foundation.NSProcessInfo
-import platform.darwin.NSObject
 import platform.darwin.dispatch_queue_t
-import kotlin.concurrent.AtomicInt
 
 /**
- * Receives one photo's encoded data, or null; answers once. Before anything calls `takeStill`:
- * if the output holds this weakly, it needs `SMMakeSampleForwarder`'s treatment.
+ * One photo being taken. Its delegate comes from `SMMakePhotoForwarder`: no Kotlin object may be
+ * the delegate (see the .def). The output holds that weakly, so this is kept until it answers.
  */
-internal class PhotoReceiver(
-    private val onDone: (NSData?) -> Unit,
-) : NSObject(), AVCapturePhotoCaptureDelegateProtocol {
-    private val answered = AtomicInt(0)
+@OptIn(ExperimentalForeignApi::class)
+internal class PendingPhoto {
+    private val data = CompletableDeferred<NSData?>()
 
-    fun fail() = answer(null)
+    // The handler reaches only the answer, never this, so the two sides can't keep each other.
+    val delegate: AVCapturePhotoCaptureDelegateProtocol =
+        data.let { answer -> checkNotNull(SMMakePhotoForwarder { answer.complete(it) }) }
 
-    override fun captureOutput(
-        output: AVCapturePhotoOutput,
-        didFinishProcessingPhoto: AVCapturePhoto,
-        error: NSError?,
-    ) = answer(if (error == null) didFinishProcessingPhoto.fileDataRepresentation() else null)
-
-    // Always the last callback, and the only one when the capture failed before processing.
-    override fun captureOutput(
-        output: AVCapturePhotoOutput,
-        didFinishCaptureForResolvedSettings: AVCaptureResolvedPhotoSettings,
-        error: NSError?,
-    ) = answer(null)
-
-    private fun answer(data: NSData?) {
-        if (answered.compareAndSet(0, 1)) onDone(data)
+    fun fail() {
+        data.complete(null)
     }
+
+    /** The encoded photo, or null if the capture failed. */
+    suspend fun await(): NSData? = data.await()
 }
 
 /**
@@ -129,9 +112,5 @@ private const val INTERVAL_SECONDS = 0.25
 private const val GRID = 24
 private const val MAX_LUMA = 255.0
 
-// A CF constant as a Kotlin map key; the retain balances the bridging release.
 @OptIn(ExperimentalForeignApi::class)
-private val pixelFormatKey: Any? by lazy {
-    val key: CFStringRef? = kCVPixelBufferPixelFormatTypeKey
-    CFBridgingRelease(CFRetain(key))
-}
+private val pixelFormatKey: Any? by lazy { bridged(kCVPixelBufferPixelFormatTypeKey) }

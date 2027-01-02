@@ -369,7 +369,8 @@ Swift shell hosts: the shared map screen over the Metal sky (`MapViewController`
 recognizers take every gesture), with full-screen pages standing in for Android's navigation
 routes. The iOS edges are Kotlin too: Core Motion orientation and sensor status, Core Location,
 the display link, geocoding, local notifications, the satellite background refresh, the tip jar,
-and camera-AR (`IosArMode` over `AvArCamera`, off behind `CAMERA_AR`; no sky sharing yet). The Swift in `ios/SkyMap/Sources` is the entry point plus adapters for SDKs used from
+and camera-AR (`IosArMode` over `AvArCamera`, off behind `CAMERA_AR`, with `SkySharing` behind
+`SHARE_SKY`). The Swift in `ios/SkyMap/Sources` is the entry point plus adapters for SDKs used from
 Swift — Firebase Analytics and Remote Config, StoreKit, `UNUserNotificationCenter`, and the
 background task — passed into Kotlin through the shared interfaces. The widgets are a separate
 extension over `:app-ios-widgets`.

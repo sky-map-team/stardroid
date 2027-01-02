@@ -25,6 +25,7 @@ import platform.Foundation.NSData
 import platform.Foundation.create
 import platform.UIKit.UIImage
 import platform.UIKit.UIImagePNGRepresentation
+import platform.UIKit.UIViewController
 import platform.posix.memcpy
 import org.jetbrains.skia.Image as SkiaImage
 
@@ -41,22 +42,23 @@ internal fun tonightShareAction(): TonightShareAction {
                     Image(bitmap, contentDescription = null, modifier = Modifier.fillMaxSize())
                 }
             },
-        send = ::sharePng,
+        send = { png, text -> sharePng(png, text) },
     )
 }
 
-private fun sharePng(
+/** Returns the sheet, or null if it couldn't be shown. */
+internal fun sharePng(
     png: ByteArray,
     text: String,
-) {
-    val image = UIImage.imageWithData(png.toNSData()) ?: return
-    presentShareSheet(listOf(image, text))
+): UIViewController? {
+    val image = UIImage.imageWithData(png.toNSData()) ?: return null
+    return presentShareSheet(listOf(image, text))
 }
 
 // The largest icon the bundle names (CFBundleIcons), as PNG. Null if it can't be found, and the
 // poster's footer then has no icon.
 @OptIn(ExperimentalForeignApi::class)
-private fun appIconBytes(): ByteArray? {
+internal fun appIconBytes(): ByteArray? {
     val primary =
         (NSBundle.mainBundle.infoDictionary?.get("CFBundleIcons") as? Map<*, *>)
             ?.get("CFBundlePrimaryIcon") as? Map<*, *>
@@ -70,7 +72,7 @@ private fun appIconBytes(): ByteArray? {
 }
 
 @OptIn(ExperimentalForeignApi::class, BetaInteropApi::class)
-private fun ByteArray.toNSData(): NSData =
+internal fun ByteArray.toNSData(): NSData =
     if (isEmpty()) {
         NSData()
     } else {

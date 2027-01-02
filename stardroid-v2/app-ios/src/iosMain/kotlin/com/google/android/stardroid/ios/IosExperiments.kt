@@ -34,6 +34,7 @@ private val ServerControlled: Set<Experiment> =
         Experiment.SILENT_COMPASS_NOTICE,
         // Off by default: one server change launches both apps (camera-ar-launch.md §5).
         Experiment.CAMERA_AR,
+        Experiment.SHARE_SKY,
     )
 
 internal fun iosExperiments(source: FlagSource): ExperimentConfig =

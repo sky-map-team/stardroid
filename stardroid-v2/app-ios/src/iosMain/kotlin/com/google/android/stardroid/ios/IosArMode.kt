@@ -9,6 +9,7 @@
 
 package com.google.android.stardroid.ios
 
+import androidx.compose.ui.graphics.ImageBitmap
 import com.google.android.stardroid.ui.map.MapViewModel
 import com.google.android.stardroid.ui.map.followControls
 import kotlinx.coroutines.channels.Channel
@@ -97,6 +98,8 @@ internal class IosArMode(
     }
 
     fun hasPermission(): Boolean = camera.isAuthorized
+
+    suspend fun takeStill(): ImageBitmap? = camera.takeStill()
 
     fun requestPermission() {
         camera.requestAccess { granted ->

@@ -35,3 +35,45 @@ static inline id<AVCaptureVideoDataOutputSampleBufferDelegate> SMMakeSampleForwa
                              OBJC_ASSOCIATION_COPY_NONATOMIC);
     return forwarder;
 }
+
+// The photo output holds its delegate weakly too, and calls it on a queue of its own, so it gets
+// the same treatment. The handler gets the encoded photo, or nil if the capture failed; it may be
+// called twice, since the last callback is the only one when the capture fails early.
+typedef void (^SMPhotoHandler)(NSData *_Nullable);
+
+static void SMForwardPhoto(id self, SEL _cmd, AVCapturePhotoOutput *output,
+                           AVCapturePhoto *photo, NSError *error) {
+    SMPhotoHandler handler = objc_getAssociatedObject(self, &SMHandlerKey);
+    if (handler) handler(error ? nil : [photo fileDataRepresentation]);
+}
+
+static void SMForwardPhotoEnd(id self, SEL _cmd, AVCapturePhotoOutput *output,
+                              AVCaptureResolvedPhotoSettings *settings, NSError *error) {
+    SMPhotoHandler handler = objc_getAssociatedObject(self, &SMHandlerKey);
+    if (handler) handler(nil);
+}
+
+static inline id<AVCapturePhotoCaptureDelegate> SMMakePhotoForwarder(SMPhotoHandler handler) {
+    static Class type;
+    static dispatch_once_t once;
+    dispatch_once(&once, ^{
+        type = objc_allocateClassPair([NSObject class], "SMPhotoForwarder", 0);
+        class_addProtocol(type, @protocol(AVCapturePhotoCaptureDelegate));
+        class_addMethod(type, @selector(captureOutput:didFinishProcessingPhoto:error:),
+                        (IMP)SMForwardPhoto, "v@:@@@");
+        class_addMethod(type,
+                        @selector(captureOutput:didFinishCaptureForResolvedSettings:error:),
+                        (IMP)SMForwardPhotoEnd, "v@:@@@");
+        objc_registerClassPair(type);
+    });
+    id forwarder = [[type alloc] init];
+    objc_setAssociatedObject(forwarder, &SMHandlerKey, handler,
+                             OBJC_ASSOCIATION_COPY_NONATOMIC);
+    return forwarder;
+}
+
+// Not called from Kotlin: its completion handler takes a CMTime, and mentioning that crashes the
+// Kotlin 2.2.10 compiler in Release builds ("The symbol table has been sealed").
+static inline void SMSetExposureBias(AVCaptureDevice *device, float bias) {
+    [device setExposureTargetBias:bias completionHandler:nil];
+}
