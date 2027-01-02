@@ -63,7 +63,6 @@ internal class SkySharing(
     var layouts by mutableStateOf<ShareLayouts?>(null)
         private set
 
-    /** From the shutter until there is something to choose from. */
     var capturing by mutableStateOf(false)
         private set
 
@@ -151,10 +150,9 @@ internal class SkySharing(
     fun onSheetGone(shown: ShareLayouts) {
         // Only covered by a page: it comes back with the same pictures.
         if (layouts === shown) return
-        scope.launch {
-            delivery?.join()
-            shown.release()
-        }
+        // Not launched: the scope may be gone with the screen.
+        val sending = delivery ?: return shown.release()
+        sending.invokeOnCompletion { shown.release() }
     }
 }
 

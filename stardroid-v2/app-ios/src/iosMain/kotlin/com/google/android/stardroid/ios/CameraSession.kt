@@ -10,6 +10,7 @@
 package com.google.android.stardroid.ios
 
 import androidx.compose.ui.graphics.ImageBitmap
+import com.google.android.stardroid.ios.objc.SMSetExposureBias
 import com.google.android.stardroid.share.MAX_SHARE_EDGE_PX
 import com.google.android.stardroid.ui.map.ArCameraSpecs
 import kotlinx.cinterop.ExperimentalForeignApi
@@ -51,7 +52,6 @@ import platform.AVFoundation.maxAvailableVideoZoomFactor
 import platform.AVFoundation.maxExposureTargetBias
 import platform.AVFoundation.minAvailableVideoZoomFactor
 import platform.AVFoundation.minExposureTargetBias
-import platform.AVFoundation.setExposureTargetBias
 import platform.AVFoundation.videoZoomFactor
 import platform.CoreGraphics.CGRectMake
 import platform.CoreGraphics.CGRectZero
@@ -253,9 +253,9 @@ internal class CameraSession(
     private fun setExposureBias(bias: Float) {
         if (optics == null) return
         configureDevice {
-            device.setExposureTargetBias(
+            SMSetExposureBias(
+                device,
                 bias.coerceIn(device.minExposureTargetBias, device.maxExposureTargetBias),
-                completionHandler = null,
             )
         }
     }

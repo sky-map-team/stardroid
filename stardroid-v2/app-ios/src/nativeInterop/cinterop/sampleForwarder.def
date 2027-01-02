@@ -71,3 +71,9 @@ static inline id<AVCapturePhotoCaptureDelegate> SMMakePhotoForwarder(SMPhotoHand
                              OBJC_ASSOCIATION_COPY_NONATOMIC);
     return forwarder;
 }
+
+// Not called from Kotlin: its completion handler takes a CMTime, and mentioning that crashes the
+// Kotlin 2.2.10 compiler in Release builds ("The symbol table has been sealed").
+static inline void SMSetExposureBias(AVCaptureDevice *device, float bias) {
+    [device setExposureTargetBias:bias completionHandler:nil];
+}

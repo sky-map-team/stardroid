@@ -142,13 +142,17 @@ class MapViewController(
 
     /** The map as drawn, alpha included and without the scrim, at share size. */
     suspend fun captureForShare(): ImageBitmap? {
-        val (width, height) = view.drawableSize.useContents { width.toInt() to height.toInt() }
         val done = CompletableDeferred<MetalSnapshot?>()
-        renderer.snapshot(queue, width, height) { done.complete(it) }
+        withContext(Dispatchers.Main.immediate) { snapshot(done::complete) }
         val frame = done.await() ?: return null
         return withContext(Dispatchers.Default) {
             imageBitmapOfPixels(frame.bgra, frame.width, frame.height, bgra = true)?.toShareSize()
         }
+    }
+
+    private fun snapshot(onDone: (MetalSnapshot?) -> Unit) {
+        val (width, height) = view.drawableSize.useContents { width.toInt() to height.toInt() }
+        renderer.snapshot(queue, width, height, onDone)
     }
 
     /** For Diagnostics' Graphics rows; the limits hold on every GPU iOS 15 runs on (A11+). */

@@ -192,8 +192,7 @@ class MetalSkyRenderer(
     /**
      * Encodes one frame into [commandBuffer], drawing into [pass]'s first colour attachment,
      * which is [widthPx] × [heightPx]. Clears it first — to transparent when the render state
-     * asks for a see-through background (D64), otherwise to opaque black. A share's capture
-     * turns [drawScrim] off.
+     * asks for a see-through background (D64), otherwise to opaque black.
      */
     fun encode(
         commandBuffer: MTLCommandBufferProtocol,
